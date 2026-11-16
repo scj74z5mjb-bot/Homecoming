@@ -1,0 +1,86 @@
+<title>Íconos por lugar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Una columna de lectura; cada lugar = encabezado con su número, la foto (hoy y opciones, día y noche) y las opciones con su código. Colores de Homecoming. */
+:root{
+  --papel:#F6F1E7; --tinta:#252B3A; --indigo:#304DB5; --celeste:#DBE5F1; --albaricoque:#F2A97E; --durazno:#F8DCC8;
+  --bg:var(--papel); --fg:var(--tinta); --suave:#5B6172; --linea:#E3DCCD; --tarjeta:#FFFDF8; --acento:var(--indigo); --acento-fg:#fff; --rec:#FCE9DC;
+  --f:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12151E;--fg:#EEF1F7;--suave:#A7AEBF;--linea:#2A3042;--tarjeta:#1A1F2C;--acento:#9DB0F2;--acento-fg:#12151E;--rec:#3A2C25;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151E;--fg:#EEF1F7;--suave:#A7AEBF;--linea:#2A3042;--tarjeta:#1A1F2C;--acento:#9DB0F2;--acento-fg:#12151E;--rec:#3A2C25;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--f);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+main{max-width:1100px;margin:0 auto;display:grid;gap:40px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:22px;line-height:1.25;margin:0;font-weight:700;text-wrap:balance}
+p{margin:0}
+.intro{display:grid;gap:12px;max-width:68ch}
+.intro .eb{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.lugar{display:grid;gap:16px;padding-top:24px;border-top:1px solid var(--linea)}
+.lugar header{display:flex;gap:12px;align-items:flex-start}
+.lugar header>div{min-width:0;display:grid;gap:4px}
+.num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--acento);color:var(--acento-fg);font-weight:800;font-size:22px}
+.num.chico{width:32px;height:32px;font-size:17px;border-radius:9px}
+.donde{color:var(--suave);font-size:15px}
+.foto{display:block;width:100%;padding:0;border:1px solid var(--linea);border-radius:12px;overflow:hidden;background:var(--papel);cursor:zoom-in}
+.foto:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.foto img{display:block;width:100%;height:auto}
+.ops{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.op{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--tarjeta);border:1px solid var(--linea)}
+.op.rec{background:var(--rec);border-color:var(--albaricoque)}
+.op>div{min-width:0;display:grid;gap:4px}
+.op .tit{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.op p{color:var(--suave);font-size:15px}
+.op.rec p{color:var(--fg)}
+.cod{flex:none;min-width:48px;text-align:center;padding:4px 8px;border-radius:8px;background:var(--acento);color:var(--acento-fg);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--albaricoque);color:var(--tinta);font-size:12px;font-weight:700;vertical-align:2px}
+.quedan{display:grid;gap:16px;padding-top:24px;border-top:1px solid var(--linea)}
+.quedan .fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.queda{margin:0;display:grid;gap:8px;align-content:start}
+.queda .foto{max-height:520px;overflow:hidden}
+.queda figcaption{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.queda figcaption p{grid-column:1/-1;color:var(--suave);font-size:15px}
+.notas{display:grid;gap:12px;padding-top:24px;border-top:1px solid var(--linea);max-width:72ch}
+.notas ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--suave)}
+.notas b{color:var(--fg)}
+#grande{position:fixed;inset:0;z-index:20;background:rgba(10,12,18,.92);overflow:auto;padding:calc(56px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+#grande img{display:block;width:max(100%,1200px);max-width:none;height:auto;margin:0 auto;border-radius:8px}
+#grande .ayuda{color:#fff;font-size:14px;margin:0 0 8px}
+#grande button{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--papel);color:var(--tinta);font:700 16px var(--f)}
+@media (prefers-reduced-motion:no-preference){.op{transition:background .2s}}
+</style>
+<main>
+  <section class="intro">
+    <span class="eb">Juego plano de la v8 · fila 27</span>
+    <h1>¿Qué ícono va en cada lugar?</h1>
+    <p>En la v8 quedan 6 lugares con dibujo, además de la bienvenida (esa ya la decidiste: los 34 íconos flotando). En 4 hay que escoger ícono. El álbum y el sticker grande se quedan igual.</p>
+    <p>Cada foto trae cómo está ahora («HOY») y cada opción, de día arriba y de noche abajo. Tocá una foto para verla en grande. La letra de cada foto es la misma de la tarjeta.</p>
+  </section>
+  <!--LUGARES-->
+  <section class="quedan">
+    <h2>Se quedan igual</h2>
+    <div class="fila"><!--QUEDA--></div>
+  </section>
+  <section class="notas">
+    <h2>Cómo salió esta lista y qué falta</h2>
+    <ul>
+      <li><b>De dónde sale.</b> Dos revisiones de la v8 que se está construyendo. La primera recorre la app tocando: la bienvenida completa, los 7 ejemplos y el estado vacío, las 4 pestañas y los botones de cada pestaña, «Ya pagué», el álbum, Armá tu plan y Ajustes; 479 paradas de día y 479 de noche. No tocó el «Anotar» de la barra, ni hojas dentro de otras hojas, ni el PRO, ni recordatorios ni respaldo. La segunda, hecha por el revisor, abrió esas: las 55 hojas de la app, «Anotar» con sus 7 entradas y los pasos de Armá tu plan, de día y de noche. Las dos hallan estos 6 lugares y la bienvenida, nada más. Los demás dibujos del código están escondidos por decisiones tuyas (sin dibujo en las hojas, sin reloj de arena, sin llave, la «h» en lugar de la puerta).</li>
+      <li><b>Contraste.</b> Las partes celestes del juego se separan poco de los fondos claros. Cada opción dice su cifra. Ningún ícono lleva texto, así que no hay una norma que cumplir, pero las cifras te dicen qué parte se va a ver suave.</li>
+      <li><b>Nitidez.</b> Ningún ícono se pinta a más de un tercio de su ancho natural, para que se vea nítido en tu iPhone. Por eso en el lugar 2 el ícono es más chico que el dibujo de hoy. Si lo querés del tamaño de ahora, hay que generar una versión grande del ícono.</li>
+      <li><b>Las fotos son de la maqueta.</b> El ícono nuevo se puso encima de la v8 abierta en el navegador de la compu, a 440 px de ancho. Nada de esto está en la app todavía.</li>
+      <li><b>No comprobado en iPhone ni en Safari.</b></li>
+    </ul>
+  </section>
+</main>
+<div id="grande" hidden><button type="button" id="cerrar">Cerrar</button><p class="ayuda">En el teléfono, deslizá hacia los lados para ver todas las opciones.</p><img alt=""></div>
+<script>
+(function(){var g=document.getElementById('grande'),gi=g.querySelector('img');
+document.querySelectorAll('.foto').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');gi.src=i.src;gi.alt=i.alt;g.hidden=false;document.getElementById('cerrar').focus();});});
+function cerrar(){g.hidden=true;gi.removeAttribute('src');}
+document.getElementById('cerrar').addEventListener('click',cerrar);
+g.addEventListener('click',function(e){if(e.target===g)cerrar();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!g.hidden)cerrar();});})();
+</script>

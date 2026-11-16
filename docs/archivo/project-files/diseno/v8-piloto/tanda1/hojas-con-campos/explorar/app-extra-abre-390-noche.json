@@ -1,0 +1,32 @@
+{
+ "clase": "sheet open",
+ "n": "",
+ "alto": [
+  659,
+  659,
+  183.8125
+ ],
+ "bg": "rgb(39, 46, 61)",
+ "out": [
+  "span.card-art | 279 | 210 | 96 | 72 | 16px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | ",
+  "img | 279 | 210 | 96 | 72 | 16px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | ",
+  "h3#sheetT | 23 | 216 | 344 | 26 | 22px/700 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Anotar un pago extra",
+  "p.hint | 23 | 250 | 344 | 77 | 17px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Pago extra que ya hiciste. Guardar para ",
+  "label | 23 | 345 | 344 | 26 | 17px/550 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Monto",
+  "input#xAmt | 23 | 377 | 344 | 48 | 17px/400 | rgb(246, 241, 231) | rgb(39, 46, 61) | rgb(181, 198, 255) 1px | ",
+  "label | 23 | 443 | 344 | 26 | 17px/550 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | ¿A qué deuda fue?",
+  "select#xDebt | 23 | 476 | 344 | 48 | 17px/400 | rgb(246, 241, 231) | rgb(39, 46, 61) | rgb(101, 112, 132) 1px | ",
+  "p.hint | 23 | 532 | 344 | 26 | 17px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Te sugiero Tarjeta: terminás antes.",
+  "label | 23 | 575 | 344 | 26 | 17px/550 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Fecha",
+  "input#xDate | 23 | 608 | 344 | 48 | 17px/400 | rgb(246, 241, 231) | rgb(39, 46, 61) | rgb(101, 112, 132) 1px | ",
+  "div#xCajitas.cajitas.par | 23 | 668 | 344 | 87 | 16px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | ",
+  "div#xB.cajita | 23 | 668 | 166 | 87 | 16px/400 | rgb(246, 241, 231) | rgb(52, 63, 96) | rgba(0, 0, 0, 0) 1px | ",
+  "span.eyebrow | 40 | 683 | 132 | 21 | 14px/650 | rgb(207, 210, 220) | rgba(0, 0, 0, 0) | rgb(207, 210, 220) 0px | Bajó la deuda",
+  "span.num | 40 | 712 | 132 | 28 | 22px/700 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | —",
+  "div#xH.cajita | 201 | 668 | 166 | 87 | 16px/400 | rgb(246, 241, 231) | rgb(52, 63, 96) | rgba(0, 0, 0, 0) 1px | ",
+  "span.eyebrow | 218 | 683 | 132 | 21 | 14px/650 | rgb(207, 210, 220) | rgba(0, 0, 0, 0) | rgb(207, 210, 220) 0px | Horas a casa",
+  "span.num | 218 | 712 | 132 | 28 | 22px/700 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | —",
+  "div.btnrow | 23 | 770 | 344 | 52 | 16px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | ",
+  "button#xBtn.btn.wide | 23 | 770 | 344 | 52 | 17px/600 | rgb(32, 43, 82) | rgb(181, 198, 255) | rgb(32, 43, 82) 0px | Anotar el pago extra"
+ ]
+}

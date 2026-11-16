@@ -1,0 +1,127 @@
+{
+ "con_un_pago_anotado": {
+  "toques_ya_pague": [
+   true,
+   true
+  ],
+  "antes": {
+   "pagos": [
+    [
+     "d1",
+     "2026-11-11",
+     140000
+    ]
+   ],
+   "saldos": [
+    [
+     "Tarjeta",
+     498600
+    ],
+    [
+     "Préstamo Popular",
+     6400000
+    ],
+    [
+     "Carro",
+     9200000
+    ]
+   ]
+  },
+  "deudas_antes": [
+   "Debés en total",
+   "₡16,098,600",
+   "En 3 deudas."
+  ],
+  "campo_antes": "498,600",
+  "campo_borrado": "",
+  "aviso_al_guardar": [],
+  "confirmacion": false,
+  "stickers_nuevos": [
+   "debt1"
+  ],
+  "despues": [
+   [
+    "Tarjeta",
+    0
+   ],
+   [
+    "Préstamo Popular",
+    6400000
+   ],
+   [
+    "Carro",
+    9200000
+   ]
+  ],
+  "deudas_despues": [
+   "Debés en total",
+   "₡15,600,000",
+   "En 3 deudas.",
+   "Ver deuda por deuda",
+   "›",
+   "Tus deudas",
+   "Tarjeta",
+   "Esta deuda ya está en cero.",
+   "₡0",
+   "›"
+  ],
+  "foto9": "9-deuda-en-cero.png",
+  "errores": []
+ },
+ "sin_pagos": {
+  "antes": {
+   "pagos": [],
+   "saldos": [
+    [
+     "Tarjeta",
+     620000
+    ],
+    [
+     "Préstamo Popular",
+     6400000
+    ],
+    [
+     "Carro",
+     9200000
+    ]
+   ]
+  },
+  "deudas_antes": [
+   "Debés en total",
+   "₡16,220,000",
+   "En 3 deudas."
+  ],
+  "campo_antes": "620,000",
+  "campo_borrado": "",
+  "aviso_al_guardar": [],
+  "confirmacion": false,
+  "stickers_nuevos": [],
+  "despues": [
+   [
+    "Tarjeta",
+    0
+   ],
+   [
+    "Préstamo Popular",
+    6400000
+   ],
+   [
+    "Carro",
+    9200000
+   ]
+  ],
+  "deudas_despues": [
+   "Debés en total",
+   "₡15,600,000",
+   "En 3 deudas.",
+   "Ver deuda por deuda",
+   "›",
+   "Tus deudas",
+   "Tarjeta",
+   "Esta deuda ya está en cero.",
+   "₡0",
+   "›"
+  ],
+  "errores": []
+ }
+}

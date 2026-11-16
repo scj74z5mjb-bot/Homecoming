@@ -1,0 +1,5494 @@
+[
+ {
+  "donde": "Bienvenida: primera pantalla",
+  "como": "abrir la app",
+  "dibujos": [
+   {
+    "clave": "data:(sin clave)",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "fl-obj",
+    "w": 132,
+    "h": 84
+   },
+   {
+    "clave": "data:(sin clave)",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "fl-obj",
+    "w": 66,
+    "h": 118
+   },
+   {
+    "clave": "data:(sin clave)",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "fl-obj",
+    "w": 72,
+    "h": 76
+   },
+   {
+    "clave": "data:(sin clave)",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "fl-obj",
+    "w": 86,
+    "h": 118
+   }
+  ]
+ },
+ {
+  "donde": "Bienvenida: tu nombre",
+  "como": "Empezar",
+  "dibujos": []
+ },
+ {
+  "donde": "Bienvenida: ¿cuánto debés?",
+  "como": "Saltar",
+  "dibujos": []
+ },
+ {
+  "donde": "Bienvenida: pregunta 2",
+  "como": "Siguiente",
+  "dibujos": []
+ },
+ {
+  "donde": "Bienvenida: pregunta 3 (salario)",
+  "como": "Siguiente",
+  "dibujos": []
+ },
+ {
+  "donde": "Bienvenida: semana de trabajo",
+  "como": "Siguiente",
+  "dibujos": []
+ },
+ {
+  "donde": "Bienvenida: Tus horas, página 1",
+  "como": "Ver mis horas",
+  "dibujos": []
+ },
+ {
+  "donde": "Bienvenida: Tus horas, página 2",
+  "como": "Siguiente",
+  "dibujos": []
+ },
+ {
+  "donde": "Hoy, recién entrado",
+  "como": "Entrar",
+  "dibujos": []
+ },
+ {
+  "donde": "vacío · pestaña today",
+  "como": "sin deudas",
+  "dibujos": []
+ },
+ {
+  "donde": "vacío · pestaña debts",
+  "como": "sin deudas",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "pestaña",
+    "dentro": "#wizBanner",
+    "padre": "card-art",
+    "w": 96,
+    "h": 72
+   }
+  ]
+ },
+ {
+  "donde": "vacío · pestaña savings",
+  "como": "sin deudas",
+  "dibujos": []
+ },
+ {
+  "donde": "vacío · pestaña progress",
+  "como": "sin deudas",
+  "dibujos": []
+ },
+ {
+  "donde": "errores bienvenida",
+  "errores": []
+ },
+ {
+  "donde": "base · today · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · today · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · today › Ya pagué",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "base · today › Ver los 3 pagos del mes",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · today › Ver los 3 pagos del mes · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · today › TU DEUDA, EN HORAS DE TRABAJO\n1,935 h\n56 h menos d",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "base · today › TU DEUDA, EN HORAS DE TRABAJO\n1,935 h\n56 h menos d · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "base · today › HASTA TU DÍA DE PAGO\n₡41,292\nhasta el 24\n›",
+  "como": "until",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "base · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde · y=800",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · debts · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · debts › Ver deuda por deuda\n›",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts › Ver deuda por deuda\n› · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts › pay",
+  "como": "pay",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · debts › Tarjeta\nEste mes ₡140,000\nmínimo ₡55,500 + ₡84,500",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts › Tarjeta\nEste mes ₡140,000\nmínimo ₡55,500 + ₡84,500 · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts › Préstamo Popular\nEste mes ₡165,000 · cuota · toca ",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · debts › Préstamo Popular\nEste mes ₡165,000 · cuota · toca  · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · debts › Carro\nEste mes ₡215,000 · cuota · toca pagar el 20",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts › Carro\nEste mes ₡215,000 · cuota · toca pagar el 20 · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts › Cambiar mi pago",
+  "como": "budget",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · debts › ¿Y si…?",
+  "como": "whatif",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts › ¿Y si…? · y=800",
+  "como": "whatif",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts › Revisar mi plan paso a paso",
+  "como": "wiz-open",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "onb-art atp-c1",
+    "w": 340,
+    "h": 255
+   },
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · debts › + Agregar una deuda",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "base · debts › + Agregar una deuda · y=800",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "base · savings · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · savings · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · savings › POR DÍA\n₡1,300\ndel mes, parejo\n›",
+  "como": "perday",
+  "dibujos": []
+ },
+ {
+  "donde": "base · savings › HASTA TU DÍA DE PAGO\n13 días\nhasta el 24\n›",
+  "como": "set-f",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · savings › Lo básico\n−₡800,000\n›",
+  "como": "ess",
+  "dibujos": []
+ },
+ {
+  "donde": "base · savings › Tus deudas\nPor pagar\n−₡520,000\n›",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · savings › Tus deudas\nPor pagar\n−₡520,000\n› · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · savings › Ver los 3 gastos del año\n›",
+  "como": "yr-list",
+  "dibujos": []
+ },
+ {
+  "donde": "base · savings › Ver los 3 gastos del año\n› · y=800",
+  "como": "yr-list",
+  "dibujos": []
+ },
+ {
+  "donde": "base · savings › + Agregar un gasto del año",
+  "como": "yearly",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · savings › PRO\nPresupuesto por grupo\n›",
+  "como": "pf-pro",
+  "dibujos": []
+ },
+ {
+  "donde": "base · savings › PRO\nPresupuesto por grupo\n› · y=800",
+  "como": "pf-pro",
+  "dibujos": []
+ },
+ {
+  "donde": "base · progress · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress · y=1600",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Cuánto del camino llevás\n2%\n›",
+  "como": "way",
+  "dibujos": []
+ },
+ {
+  "donde": "base · progress › Ver tus intereses\n›",
+  "como": "intereses",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Ver tus intereses\n› · y=800",
+  "como": "intereses",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Agregué",
+  "como": "fund",
+  "dibujos": []
+ },
+ {
+  "donde": "base · progress › Usé",
+  "como": "fund",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Siguiente paso\nfaltan ₡600,000\n›",
+  "como": "sav-next",
+  "dibujos": []
+ },
+ {
+  "donde": "base · progress › Entradas y salidas\n4\n›",
+  "como": "fund-log",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Entradas y salidas\n4\n› · y=800",
+  "como": "fund-log",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › ¿Querés ahorrar? Acá te ayudo\n›",
+  "como": "ahorrar",
+  "dibujos": []
+ },
+ {
+  "donde": "base · progress › ¿Querés ahorrar? Acá te ayudo\n› · y=800",
+  "como": "ahorrar",
+  "dibujos": []
+ },
+ {
+  "donde": "base · progress › Tus logros\n8 de 26\n›",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_plan",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 112,
+    "h": 90
+   },
+   {
+    "clave": "stk_ess",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_pay1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Tus logros\n8 de 26\n› · y=800",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_fund0",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   },
+   {
+    "clave": "stk_fund1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 107,
+    "h": 84
+   },
+   {
+    "clave": "stk_fund2",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 104,
+    "h": 80
+   },
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Tus logros\n8 de 26\n› · y=1600",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_h40",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Tus logros\n8 de 26\n› · y=2400",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Historial de pagos\n5\n›",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "base · progress › Historial de pagos\n5\n› · y=800",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "errores base",
+  "errores": []
+ },
+ {
+  "donde": "cards · today · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · today · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · today › Ya pagué",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · today › Ver los 4 pagos del mes\n1 ya pagado",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · today › Ver los 4 pagos del mes\n1 ya pagado · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · today › TU DEUDA, EN HORAS DE TRABAJO\n1,280 h\n125 h menos ",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · today › TU DEUDA, EN HORAS DE TRABAJO\n1,280 h\n125 h menos  · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · today › HASTA TU DÍA DE PAGO\n₡93,750\nhasta el 15\n›",
+  "como": "until",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde · y=800",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · debts · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › Ver deuda por deuda\n›",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · debts › Ver deuda por deuda\n› · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · debts › Préstamo de la cooperativa\nEste mes ₡55,000 · paga",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › Préstamo de la cooperativa\nEste mes ₡55,000 · paga · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › pay",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · debts › Préstamo familiar\nEste mes ₡40,000 · cuota · toca ",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › Préstamo familiar\nEste mes ₡40,000 · cuota · toca  · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › Préstamo personal\nEste mes ₡95,000 · cuota · toca ",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · debts › Préstamo personal\nEste mes ₡95,000 · cuota · toca  · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · debts › Tarjeta principal\nEste mes ₡230,000 · mínimo · toc",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › Tarjeta principal\nEste mes ₡230,000 · mínimo · toc · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › La más pequeña primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › La más cara primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › ¿Por qué este orden?\n›",
+  "como": "method-info",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › Cambiar mi pago",
+  "como": "budget",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · debts › ¿Y si…?",
+  "como": "whatif",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › ¿Y si…? · y=800",
+  "como": "whatif",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › Revisar mi plan paso a paso",
+  "como": "wiz-open",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "onb-art atp-c1",
+    "w": 340,
+    "h": 255
+   },
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › + Agregar una deuda",
+  "como": "edit",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · debts › + Agregar una deuda · y=800",
+  "como": "edit",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings · y=1600",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings › POR DÍA\n₡3,000\ndel mes, parejo\n›",
+  "como": "perday",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings › HASTA TU DÍA DE PAGO\n4 días\nhasta el 15\n›",
+  "como": "set-f",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings › Lo básico\n−₡650,000\n›",
+  "como": "ess",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · savings › Tus deudas\nPagado ✓\n−₡55,000\n›",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings › Tus deudas\nPagado ✓\n−₡55,000\n› · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings › Tus deudas\nPor pagar\n−₡365,000\n›",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · savings › Tus deudas\nPor pagar\n−₡365,000\n› · y=800",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · savings › Ver los 2 gastos del año\n›",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings › Ver los 2 gastos del año\n› · y=800",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings › + Agregar un gasto del año",
+  "como": "yearly",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · savings › PRO\nPresupuesto por grupo\n›",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · savings › PRO\nPresupuesto por grupo\n› · y=800",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress · y=0",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · progress · y=800",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · progress · y=1600",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · progress › Cuánto del camino llevás\n8%\n›",
+  "como": "way",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › Ver tus intereses\n›",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · progress › Ver tus intereses\n› · y=800",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · progress › Agregué",
+  "como": "fund",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › Usé",
+  "como": "fund",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · progress › Siguiente paso\nfaltan ₡500,000\n›",
+  "como": "sav-next",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › Entradas y salidas\n3\n›",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · progress › Entradas y salidas\n3\n› · y=800",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · progress › ¿Querés ahorrar? Acá te ayudo\n›",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › ¿Querés ahorrar? Acá te ayudo\n› · y=800",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › Tus logros\n9 de 26\n›",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_plan",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 112,
+    "h": 90
+   },
+   {
+    "clave": "stk_ess",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_pay1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "stk_ontime1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime2",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime3",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › Tus logros\n9 de 26\n› · y=800",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_fund0",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   },
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › Tus logros\n9 de 26\n› · y=1600",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_h40",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › Tus logros\n9 de 26\n› · y=2400",
+  "como": "album",
+  "dibujos": []
+ },
+ {
+  "donde": "cards · progress › Historial de pagos\n17\n›",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › Historial de pagos\n17\n› · y=800",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cards · progress › Historial de pagos\n17\n› · y=1600",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL5",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "errores cards",
+  "errores": []
+ },
+ {
+  "donde": "small · today · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · today · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · today › Ya pagué",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "small · today › Ver los 4 pagos del mes\n2 ya pagados",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · today › Ver los 4 pagos del mes\n2 ya pagados · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · today › TU DEUDA, EN HORAS DE TRABAJO\n273 h\n159 h menos de",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "small · today › TU DEUDA, EN HORAS DE TRABAJO\n273 h\n159 h menos de · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "small · today › HASTA TU DÍA DE PAGO\n₡93,333\nhasta el 30\n›",
+  "como": "until",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "small · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde · y=800",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts · y=1600",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › Ver deuda por deuda\n›",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts › Ver deuda por deuda\n› · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts › Crédito en la tienda\nEsta deuda ya está en cero.\n₡",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › Crédito en la tienda\nEsta deuda ya está en cero.\n₡ · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › Préstamo del celular\nEste mes ₡102,000 · pagado el",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts › Préstamo del celular\nEste mes ₡102,000 · pagado el · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts › Mueblería\nEste mes ₡32,000 · pagado el 5\n₡267,644\n",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › Mueblería\nEste mes ₡32,000 · pagado el 5\n₡267,644\n · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › pay",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts › Préstamo de mi hermana\nEste mes ₡25,000 · cuota · ",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › Préstamo de mi hermana\nEste mes ₡25,000 · cuota ·  · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › Tarjeta\nEste mes ₡26,000 · mínimo · toca pagar el ",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts › Tarjeta\nEste mes ₡26,000 · mínimo · toca pagar el  · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts › La más pequeña primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › La más cara primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › ¿Por qué este orden?\n›",
+  "como": "method-info",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › Cambiar mi pago",
+  "como": "budget",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › ¿Y si…?",
+  "como": "whatif",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › ¿Y si…? · y=800",
+  "como": "whatif",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts › Revisar mi plan paso a paso",
+  "como": "wiz-open",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "onb-art atp-c1",
+    "w": 340,
+    "h": 255
+   },
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · debts › + Agregar una deuda",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "small · debts › + Agregar una deuda · y=800",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "small · savings · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · savings · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · savings · y=1600",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · savings › POR DÍA\n₡3,000\ndel mes, parejo\n›",
+  "como": "perday",
+  "dibujos": []
+ },
+ {
+  "donde": "small · savings › HASTA TU DÍA DE PAGO\n19 días\nhasta el 30\n›",
+  "como": "set-f",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · savings › Lo básico\n−₡480,000\n›",
+  "como": "ess",
+  "dibujos": []
+ },
+ {
+  "donde": "small · savings › Tus deudas\nPagado ✓\n−₡134,000\n›",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · savings › Tus deudas\nPagado ✓\n−₡134,000\n› · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · savings › Tus deudas\nPor pagar\n−₡51,000\n›",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "small · savings › Tus deudas\nPor pagar\n−₡51,000\n› · y=800",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "small · savings › Ver los 2 gastos del año\n›",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · savings › Ver los 2 gastos del año\n› · y=800",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · savings › + Agregar un gasto del año",
+  "como": "yearly",
+  "dibujos": []
+ },
+ {
+  "donde": "small · savings › PRO\nPresupuesto por grupo\n›",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · savings › PRO\nPresupuesto por grupo\n› · y=800",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · progress · y=0",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "small · progress · y=800",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "small · progress · y=1600",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "small · progress › Cuánto del camino llevás\n36%\n›",
+  "como": "way",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Ver tus intereses\n›",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "small · progress › Ver tus intereses\n› · y=800",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "small · progress › Agregué",
+  "como": "fund",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Usé",
+  "como": "fund",
+  "dibujos": []
+ },
+ {
+  "donde": "small · progress › Siguiente paso\nfaltan ₡70,770\n›",
+  "como": "sav-next",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Entradas y salidas\n3\n›",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "small · progress › Entradas y salidas\n3\n› · y=800",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "small · progress › ¿Querés ahorrar? Acá te ayudo\n›",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › ¿Querés ahorrar? Acá te ayudo\n› · y=800",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Tus logros\n11 de 26\n›",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_plan",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 112,
+    "h": 90
+   },
+   {
+    "clave": "stk_ess",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_pay1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "stk_ontime1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime2",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime3",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Tus logros\n11 de 26\n› · y=800",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_fund0",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   },
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Tus logros\n11 de 26\n› · y=1600",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_h40",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "stk_debt1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Tus logros\n11 de 26\n› · y=2400",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_debt1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   },
+   {
+    "clave": "stk_s_early",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 104,
+    "h": 80
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Historial de pagos\n20\n›",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Historial de pagos\n20\n› · y=800",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "small · progress › Historial de pagos\n20\n› · y=1600",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "errores small",
+  "errores": []
+ },
+ {
+  "donde": "house · today · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · today · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · today › Ya pagué",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "house · today › Ver los 4 pagos del mes\n1 ya pagado",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · today › Ver los 4 pagos del mes\n1 ya pagado · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · today › TU DEUDA, EN HORAS DE TRABAJO\n3,602 h\n160 h menos ",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "house · today › TU DEUDA, EN HORAS DE TRABAJO\n3,602 h\n160 h menos  · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "house · today › HASTA TU DÍA DE PAGO\n₡187,083\nhasta el 25\n›",
+  "como": "until",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "house · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde · y=800",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts · y=1600",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › Ver deuda por deuda\n›",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts › Ver deuda por deuda\n› · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts › Microcrédito\nEsta deuda ya está en cero.\n₡0\n›",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › Microcrédito\nEsta deuda ya está en cero.\n₡0\n› · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › pay",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts › Tarjeta\nEste mes ₡355,000\nmínimo ₡82,000 + ₡273,00",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › Tarjeta\nEste mes ₡355,000\nmínimo ₡82,000 + ₡273,00 · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › Asociación solidarista\nEste mes ₡95,000 · cuota · ",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts › Asociación solidarista\nEste mes ₡95,000 · cuota ·  · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts › Carro\nEste mes ₡185,000 · cuota · toca pagar el 15",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › Carro\nEste mes ₡185,000 · cuota · toca pagar el 15 · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › Hipoteca\nEste mes ₡385,000 · pagado el 1\n₡38,143,5",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts › Hipoteca\nEste mes ₡385,000 · pagado el 1\n₡38,143,5 · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts › La más pequeña primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › La más cara primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › ¿Por qué este orden?\n›",
+  "como": "method-info",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › Cambiar mi pago",
+  "como": "budget",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › ¿Y si…?",
+  "como": "whatif",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › ¿Y si…? · y=800",
+  "como": "whatif",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts › Revisar mi plan paso a paso",
+  "como": "wiz-open",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "onb-art atp-c1",
+    "w": 340,
+    "h": 255
+   },
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · debts › + Agregar una deuda",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "house · debts › + Agregar una deuda · y=800",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "house · savings · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · savings · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · savings · y=1600",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · savings › POR DÍA\n₡6,000\ndel mes, parejo\n›",
+  "como": "perday",
+  "dibujos": []
+ },
+ {
+  "donde": "house · savings › HASTA TU DÍA DE PAGO\n14 días\nhasta el 25\n›",
+  "como": "set-f",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · savings › Lo básico\n−₡1,100,000\n›",
+  "como": "ess",
+  "dibujos": []
+ },
+ {
+  "donde": "house · savings › Tus deudas\nPagado ✓\n−₡385,000\n›",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · savings › Tus deudas\nPagado ✓\n−₡385,000\n› · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · savings › Tus deudas\nPor pagar\n−₡635,000\n›",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "house · savings › Tus deudas\nPor pagar\n−₡635,000\n› · y=800",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "house · savings › Ver los 3 gastos del año\n›",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · savings › Ver los 3 gastos del año\n› · y=800",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · savings › + Agregar un gasto del año",
+  "como": "yearly",
+  "dibujos": []
+ },
+ {
+  "donde": "house · savings › PRO\nPresupuesto por grupo\n›",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · savings › PRO\nPresupuesto por grupo\n› · y=800",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · progress · y=0",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "house · progress · y=800",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "house · progress · y=1600",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "house · progress › Cuánto del camino llevás\n4%\n›",
+  "como": "way",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Ver tus intereses\n›",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "house · progress › Ver tus intereses\n› · y=800",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "house · progress › Agregué",
+  "como": "fund",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Usé",
+  "como": "fund",
+  "dibujos": []
+ },
+ {
+  "donde": "house · progress › Siguiente paso\nfaltan ₡500,000\n›",
+  "como": "sav-next",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Entradas y salidas\n3\n›",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "house · progress › Entradas y salidas\n3\n› · y=800",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "house · progress › ¿Querés ahorrar? Acá te ayudo\n›",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › ¿Querés ahorrar? Acá te ayudo\n› · y=800",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Tus logros\n11 de 26\n›",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_plan",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 112,
+    "h": 90
+   },
+   {
+    "clave": "stk_ess",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_pay1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "stk_ontime1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime2",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime3",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Tus logros\n11 de 26\n› · y=800",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_fund0",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   },
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Tus logros\n11 de 26\n› · y=1600",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_h40",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "stk_debt1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Tus logros\n11 de 26\n› · y=2400",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_debt1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   },
+   {
+    "clave": "stk_s_early",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 104,
+    "h": 80
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Historial de pagos\n19\n›",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Historial de pagos\n19\n› · y=800",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "house · progress › Historial de pagos\n19\n› · y=1600",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "errores house",
+  "errores": []
+ },
+ {
+  "donde": "tight · today · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · today · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · today › Ya pagué",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · today › Ver los 3 pagos del mes\n1 ya pagado",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · today › Ver los 3 pagos del mes\n1 ya pagado · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · today › TU DEUDA, EN HORAS DE TRABAJO\n1,378 h\n112 h menos ",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · today › TU DEUDA, EN HORAS DE TRABAJO\n1,378 h\n112 h menos  · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · today › HASTA TU DÍA DE PAGO\nNo alcanza por ₡43,000\n›",
+  "como": "until",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde · y=800",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · debts · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › Ver deuda por deuda\n›",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · debts › Ver deuda por deuda\n› · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · debts › pay",
+  "como": "pay",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › Tarjeta 2\nEste mes ₡60,000\nmínimo ₡55,000 + ₡5,000",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · debts › Tarjeta 2\nEste mes ₡60,000\nmínimo ₡55,000 + ₡5,000 · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · debts › Tarjeta 1\nEste mes ₡95,000 · pagado el 3\n₡1,698,25",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › Tarjeta 1\nEste mes ₡95,000 · pagado el 3\n₡1,698,25 · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › Préstamo con póliza\nEste mes ₡88,000 · cuota · toc",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · debts › Préstamo con póliza\nEste mes ₡88,000 · cuota · toc · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · debts › La más pequeña primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › La más cara primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › ¿Por qué este orden?\n›",
+  "como": "method-info",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › Cambiar mi pago",
+  "como": "budget",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › ¿Y si…?",
+  "como": "whatif",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › ¿Y si…? · y=800",
+  "como": "whatif",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · debts › Revisar mi plan paso a paso",
+  "como": "wiz-open",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "onb-art atp-c1",
+    "w": 340,
+    "h": 255
+   },
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · debts › + Agregar una deuda",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · debts › + Agregar una deuda · y=800",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · savings · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · savings · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · savings › HASTA TU DÍA DE PAGO\n4 días\nhasta el 15\n›",
+  "como": "set-f",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · savings › Lo básico\n−₡450,000\n›",
+  "como": "ess",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · savings › Tus deudas\nPagado ✓\n−₡95,000\n›",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · savings › Tus deudas\nPagado ✓\n−₡95,000\n› · y=800",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · savings › Tus deudas\nPor pagar\n−₡148,000\n›",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · savings › Tus deudas\nPor pagar\n−₡148,000\n› · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · savings › Qué podés mover\n›",
+  "como": "move",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · savings › + Agregar un gasto del año",
+  "como": "yearly",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · savings › PRO\nPresupuesto por grupo\n›",
+  "como": "pf-pro",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · savings › PRO\nPresupuesto por grupo\n› · y=800",
+  "como": "pf-pro",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · progress · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Cuánto del camino llevás\n7%\n›",
+  "como": "way",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Ver tus intereses\n›",
+  "como": "intereses",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Ver tus intereses\n› · y=800",
+  "como": "intereses",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Agregué",
+  "como": "fund",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · progress › Usé",
+  "como": "fund",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Siguiente paso\nfaltan ₡103,847\n›",
+  "como": "sav-next",
+  "dibujos": []
+ },
+ {
+  "donde": "tight · progress › ¿Querés ahorrar? Acá te ayudo\n›",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › ¿Querés ahorrar? Acá te ayudo\n› · y=800",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Tus logros\n9 de 26\n›",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_plan",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 112,
+    "h": 90
+   },
+   {
+    "clave": "stk_ess",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_pay1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "stk_ontime1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime2",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime3",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Tus logros\n9 de 26\n› · y=800",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Tus logros\n9 de 26\n› · y=1600",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_h40",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Tus logros\n9 de 26\n› · y=2400",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_s_early",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 104,
+    "h": 80
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Historial de pagos\n13\n›",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "tight · progress › Historial de pagos\n13\n› · y=800",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL4",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "errores tight",
+  "errores": []
+ },
+ {
+  "donde": "split · today · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · today · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · today › Ya pagué",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "split · today › Ver los 3 pagos del mes\n1 ya pagado",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · today › Ver los 3 pagos del mes\n1 ya pagado · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · today › TU DEUDA, EN HORAS DE TRABAJO\n812 h\n149 h menos de",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "split · today › TU DEUDA, EN HORAS DE TRABAJO\n812 h\n149 h menos de · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "split · today › HASTA TU DÍA DE PAGO\n₡140,000\nhasta el 30\n›",
+  "como": "until",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "split · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde · y=800",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "split · debts · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › Ver deuda por deuda\n›",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "split · debts › Ver deuda por deuda\n› · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "split · debts › Préstamo del celular\nEste mes ₡115,000 · pagado el",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › Préstamo del celular\nEste mes ₡115,000 · pagado el · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › pay",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "split · debts › Tarjeta\nEste mes ₡65,000 · mínimo · toca pagar el ",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › Tarjeta\nEste mes ₡65,000 · mínimo · toca pagar el  · y=800",
+  "como": "dhist",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › Préstamo personal\nEste mes ₡80,000 · cuota · toca ",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "split · debts › Préstamo personal\nEste mes ₡80,000 · cuota · toca  · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "split · debts › La más pequeña primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › La más cara primero",
+  "como": "method",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › ¿Por qué este orden?\n›",
+  "como": "method-info",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › Cambiar mi pago",
+  "como": "budget",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › ¿Y si…?",
+  "como": "whatif",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › ¿Y si…? · y=800",
+  "como": "whatif",
+  "dibujos": []
+ },
+ {
+  "donde": "split · debts › Revisar mi plan paso a paso",
+  "como": "wiz-open",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "onb-art atp-c1",
+    "w": 340,
+    "h": 255
+   },
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · debts › + Agregar una deuda",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "split · debts › + Agregar una deuda · y=800",
+  "como": "edit",
+  "dibujos": []
+ },
+ {
+  "donde": "split · savings · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · savings · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · savings · y=1600",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · savings › POR DÍA\n₡4,500\ndel mes, parejo\n›",
+  "como": "perday",
+  "dibujos": []
+ },
+ {
+  "donde": "split · savings › HASTA TU DÍA DE PAGO\n19 días\nhasta el 30\n›",
+  "como": "set-f",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · savings › Lo básico\n−₡480,000\n›",
+  "como": "ess",
+  "dibujos": []
+ },
+ {
+  "donde": "split · savings › Tus deudas\nPagado ✓\n−₡115,000\n›",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · savings › Tus deudas\nPagado ✓\n−₡115,000\n› · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · savings › Tus deudas\nPor pagar\n−₡145,000\n›",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "split · savings › Tus deudas\nPor pagar\n−₡145,000\n› · y=800",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "split · savings › Ver el gasto del año\n›",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · savings › Ver el gasto del año\n› · y=800",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · savings › + Agregar un gasto del año",
+  "como": "yearly",
+  "dibujos": []
+ },
+ {
+  "donde": "split · savings › PRO\nPresupuesto por grupo\n›",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · savings › PRO\nPresupuesto por grupo\n› · y=800",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · progress · y=0",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "split · progress · y=800",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "split · progress · y=1600",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "split · progress › Cuánto del camino llevás\n15%\n›",
+  "como": "way",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · progress › Ver tus intereses\n›",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "split · progress › Ver tus intereses\n› · y=800",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "split · progress › Agregué",
+  "como": "fund",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · progress › Usé",
+  "como": "fund",
+  "dibujos": []
+ },
+ {
+  "donde": "split · progress › Siguiente paso\nfaltan ₡80,770\n›",
+  "como": "sav-next",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · progress › Entradas y salidas\n3\n›",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "split · progress › Entradas y salidas\n3\n› · y=800",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "split · progress › ¿Querés ahorrar? Acá te ayudo\n›",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · progress › ¿Querés ahorrar? Acá te ayudo\n› · y=800",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · progress › Tus logros\n9 de 26\n›",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_plan",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 112,
+    "h": 90
+   },
+   {
+    "clave": "stk_ess",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_pay1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "stk_ontime1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime2",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime3",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "split · progress › Tus logros\n9 de 26\n› · y=800",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_fund0",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   },
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   }
+  ]
+ },
+ {
+  "donde": "split · progress › Tus logros\n9 de 26\n› · y=1600",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_h40",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "split · progress › Tus logros\n9 de 26\n› · y=2400",
+  "como": "album",
+  "dibujos": []
+ },
+ {
+  "donde": "split · progress › Historial de pagos\n13\n›",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "split · progress › Historial de pagos\n13\n› · y=800",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "errores split",
+  "errores": []
+ },
+ {
+  "donde": "cuotas · today · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · today · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · today › Ya pagué",
+  "como": "pay",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · today › Ver los 5 pagos del mes\n2 ya pagados",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · today › Ver los 5 pagos del mes\n2 ya pagados · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · today › TU DEUDA, EN HORAS DE TRABAJO\n234 h\n165 h menos de",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · today › TU DEUDA, EN HORAS DE TRABAJO\n234 h\n165 h menos de · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · today › HASTA TU DÍA DE PAGO\n₡110,000\nhasta el 30\n›",
+  "como": "until",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · today › 01\nTu aguinaldo\nDecidí antes de que llegue a dónde · y=800",
+  "como": "agui-step",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · debts · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts › Ver deuda por deuda\n›",
+  "como": "total",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts › Ver deuda por deuda\n› · y=800",
+  "como": "total",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · debts › pay",
+  "como": "pay",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts › Tarjeta Credix\nEste mes ₡80,000\nmínimo ₡60,000 + ₡",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · debts › Tarjeta Credix\nEste mes ₡80,000\nmínimo ₡60,000 + ₡ · y=800",
+  "como": "dhist",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · debts › Tus cuotas · ₡115,000 al mes\nLa próxima termina en",
+  "como": "cuotas",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts › Tus cuotas · ₡115,000 al mes\nLa próxima termina en · y=800",
+  "como": "cuotas",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts › Cambiar mi pago",
+  "como": "budget",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · debts › ¿Y si…?",
+  "como": "whatif",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts › ¿Y si…? · y=800",
+  "como": "whatif",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts › Revisar mi plan paso a paso",
+  "como": "wiz-open",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "onb-art atp-c1",
+    "w": 340,
+    "h": 255
+   },
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts › + Agregar una deuda",
+  "como": "edit",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · debts › + Agregar una deuda · y=800",
+  "como": "edit",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings · y=1600",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings › POR DÍA\n₡3,500\ndel mes, parejo\n›",
+  "como": "perday",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings › HASTA TU DÍA DE PAGO\n19 días\nhasta el 30\n›",
+  "como": "set-f",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings › Lo básico\n−₡430,000\n›",
+  "como": "ess",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · savings › Tus deudas\nPagado ✓\n−₡75,000\n›",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings › Tus deudas\nPagado ✓\n−₡75,000\n› · y=800",
+  "como": "month",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings › Tus deudas\nPor pagar\n−₡120,000\n›",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · savings › Tus deudas\nPor pagar\n−₡120,000\n› · y=800",
+  "como": "month",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · savings › Ver el gasto del año\n›",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings › Ver el gasto del año\n› · y=800",
+  "como": "yr-list",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings › + Agregar un gasto del año",
+  "como": "yearly",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · savings › PRO\nPresupuesto por grupo\n›",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · savings › PRO\nPresupuesto por grupo\n› · y=800",
+  "como": "pf-pro",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress · y=0",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · progress · y=800",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · progress · y=1600",
+  "como": "pestaña",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · progress › Cuánto del camino llevás\n29%\n›",
+  "como": "way",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Ver tus intereses\n›",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · progress › Ver tus intereses\n› · y=800",
+  "como": "intereses",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · progress › Agregué",
+  "como": "fund",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Usé",
+  "como": "fund",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · progress › Siguiente paso\nfaltan ₡79,231\n›",
+  "como": "sav-next",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Entradas y salidas\n3\n›",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · progress › Entradas y salidas\n3\n› · y=800",
+  "como": "fund-log",
+  "dibujos": []
+ },
+ {
+  "donde": "cuotas · progress › ¿Querés ahorrar? Acá te ayudo\n›",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › ¿Querés ahorrar? Acá te ayudo\n› · y=800",
+  "como": "ahorrar",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Tus logros\n10 de 26\n›",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_plan",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 112,
+    "h": 90
+   },
+   {
+    "clave": "stk_ess",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_pay1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   },
+   {
+    "clave": "stk_ontime1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime2",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 105,
+    "h": 82
+   },
+   {
+    "clave": "stk_ontime3",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Tus logros\n10 de 26\n› · y=800",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_fund0",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 109,
+    "h": 87
+   },
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Tus logros\n10 de 26\n› · y=1600",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_h8",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_h40",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Tus logros\n10 de 26\n› · y=2400",
+  "como": "album",
+  "dibujos": [
+   {
+    "clave": "stk_s_double",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 107,
+    "h": 84
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Historial de pagos\n22\n›",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Historial de pagos\n22\n› · y=800",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "cuotas · progress › Historial de pagos\n22\n› · y=1600",
+  "como": "pays",
+  "dibujos": [
+   {
+    "clave": "jarL7",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "errores cuotas",
+  "errores": []
+ },
+ {
+  "donde": "Ya pagué (hoja)",
+  "como": "pay",
+  "dibujos": [
+   {
+    "clave": "jarE",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "Hoy después de pagar (con aviso)",
+  "como": "pay-confirm",
+  "dibujos": [
+   {
+    "clave": "mug",
+    "zona": "pestaña",
+    "dentro": "#tipCard",
+    "padre": "card-art",
+    "w": 96,
+    "h": 72
+   }
+  ]
+ },
+ {
+  "donde": "Hoy después de pagar · y=0",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "mug",
+    "zona": "pestaña",
+    "dentro": "#tipCard",
+    "padre": "card-art",
+    "w": 96,
+    "h": 72
+   },
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "Hoy después de pagar · y=800",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "mug",
+    "zona": "pestaña",
+    "dentro": "#tipCard",
+    "padre": "card-art",
+    "w": 96,
+    "h": 72
+   },
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "Tu álbum",
+  "como": "Tus logros",
+  "dibujos": [
+   {
+    "clave": "stk_plan",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 112,
+    "h": 90
+   },
+   {
+    "clave": "stk_ess",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 111,
+    "h": 89
+   },
+   {
+    "clave": "stk_pay1",
+    "zona": "hoja",
+    "dentro": "#sheetBody",
+    "padre": "ach-stk drop",
+    "w": 108,
+    "h": 85
+   }
+  ]
+ },
+ {
+  "donde": "Un sticker de cerca",
+  "como": "stk-zoom",
+  "dibujos": [
+   {
+    "clave": "stk-01.webp",
+    "zona": "hoja",
+    "dentro": "#stkBig",
+    "padre": "stk-zoom ",
+    "w": 320,
+    "h": 320
+   }
+  ]
+ },
+ {
+  "donde": "Armá tu plan, paso 1 (desde «Revisar mi plan paso a paso»)",
+  "como": "wiz-open",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "bienvenida",
+    "dentro": "#view",
+    "padre": "onb-art atp-c1",
+    "w": 340,
+    "h": 255
+   },
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "errores momentos",
+  "errores": []
+ },
+ {
+  "donde": "needsPlan con base",
+  "valor": true
+ },
+ {
+  "donde": "Deudas (base, needsPlan=true)",
+  "como": "pestaña",
+  "dibujos": [
+   {
+    "clave": "cards",
+    "zona": "pestaña",
+    "dentro": "#wizBanner",
+    "padre": "card-art",
+    "w": 96,
+    "h": 72
+   },
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "donde": "Ajustes",
+  "como": "engranaje",
+  "dibujos": [
+   {
+    "clave": "jarL1",
+    "zona": "aviso",
+    "dentro": "#toast",
+    "padre": "jar-r",
+    "w": 26,
+    "h": 37
+   }
+  ]
+ }
+]

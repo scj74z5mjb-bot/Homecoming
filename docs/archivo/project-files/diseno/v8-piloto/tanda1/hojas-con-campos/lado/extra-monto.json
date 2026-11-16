@@ -1,0 +1,39 @@
+{
+ "caja": {
+  "x": 0,
+  "y": 250,
+  "width": 390,
+  "height": 131
+ },
+ "antes": {
+  "label[for=xAmt]": [
+   23,
+   289,
+   344,
+   26
+  ],
+  "#xAmt": [
+   23,
+   321,
+   344,
+   48
+  ]
+ },
+ "despues": {
+  "label[for=xAmt]": [
+   24,
+   262,
+   342,
+   16
+  ],
+  "#xAmt": [
+   24,
+   286,
+   342,
+   52
+  ]
+ },
+ "version": "al-lado",
+ "tema": "dia",
+ "estado": "largo"
+}

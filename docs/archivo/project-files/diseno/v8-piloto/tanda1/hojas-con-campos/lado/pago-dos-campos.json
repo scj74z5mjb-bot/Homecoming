@@ -1,0 +1,39 @@
+{
+ "caja": {
+  "x": 0,
+  "y": 518,
+  "width": 390,
+  "height": 216
+ },
+ "antes": {
+  ".yp-in .two": [
+   23,
+   530,
+   344,
+   124
+  ],
+  "#pHint": [
+   23,
+   660,
+   344,
+   0
+  ]
+ },
+ "despues": {
+  ".yp-in .two": [
+   24,
+   596,
+   342,
+   120
+  ],
+  "#pHint": [
+   24,
+   722,
+   342,
+   0
+  ]
+ },
+ "version": "al-lado",
+ "tema": "dia",
+ "estado": "prestamo"
+}

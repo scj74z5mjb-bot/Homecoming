@@ -1,0 +1,4370 @@
+{
+ "fallas": [
+  "extra-mayor-320-dia: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 94711-ev4tjv\"] sobran []",
+  "extra-largo-320-dia: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 94711-ev4tjv\"] sobran []",
+  "extra-uno-mayor-320-dia: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 94711-ev4tjv\"] sobran []",
+  "extra-mayor-320-noche: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 99147-nu3h6s\"] sobran []",
+  "extra-largo-320-noche: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 99147-nu3h6s\"] sobran []",
+  "extra-uno-mayor-320-noche: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 99147-nu3h6s\"] sobran []",
+  "extra-mayor-440-dia: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 94711-ev4tjv\"] sobran []",
+  "extra-largo-440-dia: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 94711-ev4tjv\"] sobran []",
+  "extra-uno-mayor-440-dia: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 94711-ev4tjv\"] sobran []",
+  "extra-mayor-440-noche: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 99147-nu3h6s\"] sobran []",
+  "extra-largo-440-noche: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 99147-nu3h6s\"] sobran []",
+  "extra-uno-mayor-440-noche: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 99147-nu3h6s\"] sobran []"
+ ],
+ "partesNoTexto": {
+  "día · borde del campo (normal)": {
+   "ratio": 4,
+   "donde": "extra-largo-320-dia xDate"
+  },
+  "día · icono del menu": {
+   "ratio": 8.21,
+   "donde": "extra-largo-320-dia-bajada xDebt"
+  },
+  "día · icono del fecha": {
+   "ratio": 6.07,
+   "donde": "extra-mayor-320-dia-bajada xDate"
+  },
+  "día · borde del campo (error)": {
+   "ratio": 5.3,
+   "donde": "extra-largo-320-dia xAmt"
+  },
+  "noche · borde del campo (normal)": {
+   "ratio": 4.33,
+   "donde": "extra-largo-320-noche xDate"
+  },
+  "noche · icono del menu": {
+   "ratio": 10.26,
+   "donde": "extra-largo-320-noche-bajada xDebt"
+  },
+  "noche · icono del fecha": {
+   "ratio": 7.29,
+   "donde": "extra-mayor-320-noche-bajada xDate"
+  },
+  "noche · borde del campo (error)": {
+   "ratio": 6.49,
+   "donde": "extra-largo-320-noche xAmt"
+  }
+ },
+ "contrasteTexto": {
+  "extra-largo-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-320-dia": {
+   "peor": {
+    "t": "campo xDate: 2026-11-11",
+    "ratio": 8.73,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3C4358",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-320-noche": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 10.34,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#26262D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-largo-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-320-dia": {
+   "peor": {
+    "t": "campo xDate: 2026-11-11",
+    "ratio": 8.73,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3C4358",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-320-noche": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 10.34,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#26262D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-440-dia": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-440-noche": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-320-dia": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-320-noche": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 9.71,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#232B3F",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  }
+ },
+ "bordes": {
+  "extra-largo-320-dia-bajada": [
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.24,
+    "borde": "#898D97",
+    "hoja": "#252B3D",
+    "borde_vs_relleno": 3.35,
+    "pasa": true,
+    "icono_vs_relleno": 8.21,
+    "icono": "#F6F1E7",
+    "relleno": "#474654"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.18,
+    "borde": "#8A8E99",
+    "hoja": "#262D41",
+    "borde_vs_relleno": 3.29,
+    "pasa": true,
+    "icono_vs_relleno": 6.5,
+    "icono": "#CECFD3",
+    "relleno": "#3E414F"
+   }
+  ],
+  "extra-largo-320-dia": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "error",
+    "borde_vs_hoja": 5.3,
+    "borde": "#F47C7C",
+    "hoja": "#262C3F",
+    "borde_vs_relleno": 4.18,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.12,
+    "borde": "#8C8F9A",
+    "hoja": "#292F43",
+    "borde_vs_relleno": 3.24,
+    "pasa": true,
+    "icono_vs_relleno": 9.54,
+    "icono": "#F6F1E7",
+    "relleno": "#3A3D4D"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4,
+    "borde": "#8D919D",
+    "hoja": "#2A3349",
+    "borde_vs_relleno": 3.15,
+    "pasa": true,
+    "icono_vs_relleno": 6.96,
+    "icono": "#CCCED2",
+    "relleno": "#373C4D"
+   }
+  ],
+  "extra-largo-320-noche-bajada": [
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.58,
+    "borde": "#818389",
+    "hoja": "#161A26",
+    "borde_vs_relleno": 3.68,
+    "pasa": true,
+    "icono_vs_relleno": 10.26,
+    "icono": "#F6F1E7",
+    "relleno": "#3A383F"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.55,
+    "borde": "#82858D",
+    "hoja": "#181D2B",
+    "borde_vs_relleno": 3.66,
+    "pasa": true,
+    "icono_vs_relleno": 7.87,
+    "icono": "#CBCBCD",
+    "relleno": "#31323A"
+   }
+  ],
+  "extra-largo-320-noche": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "error",
+    "borde_vs_hoja": 6.49,
+    "borde": "#F47C7C",
+    "hoja": "#181C28",
+    "borde_vs_relleno": 5.23,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.48,
+    "borde": "#858790",
+    "hoja": "#1C2130",
+    "borde_vs_relleno": 3.57,
+    "pasa": true,
+    "icono_vs_relleno": 12,
+    "icono": "#F6F1E7",
+    "relleno": "#2C2E38"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.33,
+    "borde": "#868A95",
+    "hoja": "#1F2738",
+    "borde_vs_relleno": 3.41,
+    "pasa": true,
+    "icono_vs_relleno": 8.47,
+    "icono": "#C9CACC",
+    "relleno": "#292C38"
+   }
+  ],
+  "extra-largo-440-dia": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "error",
+    "borde_vs_hoja": 5.36,
+    "borde": "#F47C7C",
+    "hoja": "#262B3D",
+    "borde_vs_relleno": 4.24,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.18,
+    "borde": "#8B8E97",
+    "hoja": "#282D3D",
+    "borde_vs_relleno": 3.3,
+    "pasa": true,
+    "icono_vs_relleno": 9.34,
+    "icono": "#F6F1E7",
+    "relleno": "#3A3F4D"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.13,
+    "borde": "#8D8F98",
+    "hoja": "#2A2F40",
+    "borde_vs_relleno": 3.24,
+    "pasa": true,
+    "icono_vs_relleno": 6.84,
+    "icono": "#CDCED2",
+    "relleno": "#3A3D4C"
+   }
+  ],
+  "extra-largo-440-noche": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "error",
+    "borde_vs_hoja": 6.64,
+    "borde": "#F47C7C",
+    "hoja": "#161A25",
+    "borde_vs_relleno": 5.33,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.58,
+    "borde": "#818389",
+    "hoja": "#161A25",
+    "borde_vs_relleno": 3.68,
+    "pasa": true,
+    "icono_vs_relleno": 12.17,
+    "icono": "#F6F1E7",
+    "relleno": "#2B2D37"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.55,
+    "borde": "#82858D",
+    "hoja": "#191D2A",
+    "borde_vs_relleno": 3.66,
+    "pasa": true,
+    "icono_vs_relleno": 8.43,
+    "icono": "#C8C9CC",
+    "relleno": "#282C36"
+   }
+  ],
+  "extra-mayor-320-dia-bajada": [
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.24,
+    "borde": "#898D97",
+    "hoja": "#252B3D",
+    "borde_vs_relleno": 3.35,
+    "pasa": true,
+    "icono_vs_relleno": 6.07,
+    "icono": "#D1D1D4",
+    "relleno": "#474654"
+   },
+   {
+    "id": "xRest",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.14,
+    "borde": "#8B8E99",
+    "hoja": "#272E41",
+    "borde_vs_relleno": 3.26,
+    "pasa": true,
+    "icono_vs_relleno": 9.4,
+    "icono": "#F6F1E7",
+    "relleno": "#3B3E4E"
+   }
+  ],
+  "extra-mayor-320-dia": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "normal",
+    "borde_vs_hoja": 4.18,
+    "borde": "#898D98",
+    "hoja": "#262C3F",
+    "borde_vs_relleno": 3.3,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.12,
+    "borde": "#8C8F9A",
+    "hoja": "#292F43",
+    "borde_vs_relleno": 3.24,
+    "pasa": true,
+    "icono_vs_relleno": 9.54,
+    "icono": "#F6F1E7",
+    "relleno": "#3A3D4D"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4,
+    "borde": "#8D919D",
+    "hoja": "#2A3349",
+    "borde_vs_relleno": 3.15,
+    "pasa": true,
+    "icono_vs_relleno": 6.96,
+    "icono": "#CCCED2",
+    "relleno": "#373C4D"
+   }
+  ],
+  "extra-mayor-320-noche-bajada": [
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.58,
+    "borde": "#818389",
+    "hoja": "#161A26",
+    "borde_vs_relleno": 3.68,
+    "pasa": true,
+    "icono_vs_relleno": 7.29,
+    "icono": "#CECDCE",
+    "relleno": "#3A383F"
+   },
+   {
+    "id": "xRest",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.47,
+    "borde": "#84868F",
+    "hoja": "#1B202F",
+    "borde_vs_relleno": 3.58,
+    "pasa": true,
+    "icono_vs_relleno": 11.95,
+    "icono": "#F6F1E7",
+    "relleno": "#2D2E39"
+   }
+  ],
+  "extra-mayor-320-noche": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "normal",
+    "borde_vs_hoja": 4.56,
+    "borde": "#82848C",
+    "hoja": "#181C28",
+    "borde_vs_relleno": 3.67,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.48,
+    "borde": "#858790",
+    "hoja": "#1C2130",
+    "borde_vs_relleno": 3.57,
+    "pasa": true,
+    "icono_vs_relleno": 12,
+    "icono": "#F6F1E7",
+    "relleno": "#2C2E38"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.33,
+    "borde": "#868A95",
+    "hoja": "#1F2738",
+    "borde_vs_relleno": 3.41,
+    "pasa": true,
+    "icono_vs_relleno": 8.47,
+    "icono": "#C9CACC",
+    "relleno": "#292C38"
+   }
+  ],
+  "extra-mayor-440-dia": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "normal",
+    "borde_vs_hoja": 4.23,
+    "borde": "#898D96",
+    "hoja": "#252B3D",
+    "borde_vs_relleno": 3.35,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.23,
+    "borde": "#8A8D96",
+    "hoja": "#262B3D",
+    "borde_vs_relleno": 3.35,
+    "pasa": true,
+    "icono_vs_relleno": 9.45,
+    "icono": "#F6F1E7",
+    "relleno": "#3A3E4C"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.18,
+    "borde": "#8B8E97",
+    "hoja": "#282D3D",
+    "borde_vs_relleno": 3.3,
+    "pasa": true,
+    "icono_vs_relleno": 6.86,
+    "icono": "#CDCED2",
+    "relleno": "#393D4C"
+   },
+   {
+    "id": "xRest",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.11,
+    "borde": "#8D9099",
+    "hoja": "#2A3042",
+    "borde_vs_relleno": 3.23,
+    "pasa": true,
+    "icono_vs_relleno": 9.45,
+    "icono": "#F6F1E7",
+    "relleno": "#3A3E4C"
+   }
+  ],
+  "extra-mayor-440-noche": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "normal",
+    "borde_vs_hoja": 4.58,
+    "borde": "#818389",
+    "hoja": "#161A25",
+    "borde_vs_relleno": 3.68,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.58,
+    "borde": "#818389",
+    "hoja": "#161A25",
+    "borde_vs_relleno": 3.68,
+    "pasa": true,
+    "icono_vs_relleno": 12.01,
+    "icono": "#F6F1E7",
+    "relleno": "#2C2E37"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.58,
+    "borde": "#818389",
+    "hoja": "#161A25",
+    "borde_vs_relleno": 3.68,
+    "pasa": true,
+    "icono_vs_relleno": 8.43,
+    "icono": "#C8C9CC",
+    "relleno": "#282C36"
+   },
+   {
+    "id": "xRest",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.48,
+    "borde": "#84868E",
+    "hoja": "#1B202D",
+    "borde_vs_relleno": 3.58,
+    "pasa": true,
+    "icono_vs_relleno": 12.42,
+    "icono": "#F6F1E7",
+    "relleno": "#282C35"
+   }
+  ],
+  "extra-uno-mayor-320-dia-bajada": [
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.24,
+    "borde": "#8A8D97",
+    "hoja": "#262B3D",
+    "borde_vs_relleno": 3.35,
+    "pasa": true,
+    "icono_vs_relleno": 8.34,
+    "icono": "#F6F1E7",
+    "relleno": "#464553"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.16,
+    "borde": "#8A8E99",
+    "hoja": "#272D42",
+    "borde_vs_relleno": 3.28,
+    "pasa": true,
+    "icono_vs_relleno": 6.6,
+    "icono": "#CECFD3",
+    "relleno": "#3D404F"
+   }
+  ],
+  "extra-uno-mayor-320-dia": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "error",
+    "borde_vs_hoja": 5.3,
+    "borde": "#F47C7C",
+    "hoja": "#262C3F",
+    "borde_vs_relleno": 4.18,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.12,
+    "borde": "#8C8F9A",
+    "hoja": "#292F43",
+    "borde_vs_relleno": 3.24,
+    "pasa": true,
+    "icono_vs_relleno": 9.54,
+    "icono": "#F6F1E7",
+    "relleno": "#3A3D4D"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4,
+    "borde": "#8D919D",
+    "hoja": "#2A3349",
+    "borde_vs_relleno": 3.15,
+    "pasa": true,
+    "icono_vs_relleno": 6.96,
+    "icono": "#CCCED2",
+    "relleno": "#373C4D"
+   }
+  ],
+  "extra-uno-mayor-320-noche-bajada": [
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.62,
+    "borde": "#818489",
+    "hoja": "#161A26",
+    "borde_vs_relleno": 3.68,
+    "pasa": true,
+    "icono_vs_relleno": 10.31,
+    "icono": "#F6F1E7",
+    "relleno": "#39383E"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.52,
+    "borde": "#82858D",
+    "hoja": "#181E2B",
+    "borde_vs_relleno": 3.62,
+    "pasa": true,
+    "icono_vs_relleno": 8.08,
+    "icono": "#CBCBCD",
+    "relleno": "#2F303A"
+   }
+  ],
+  "extra-uno-mayor-320-noche": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "error",
+    "borde_vs_hoja": 6.49,
+    "borde": "#F47C7C",
+    "hoja": "#181C28",
+    "borde_vs_relleno": 5.23,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.48,
+    "borde": "#858790",
+    "hoja": "#1C2130",
+    "borde_vs_relleno": 3.57,
+    "pasa": true,
+    "icono_vs_relleno": 12,
+    "icono": "#F6F1E7",
+    "relleno": "#2C2E38"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.33,
+    "borde": "#868A95",
+    "hoja": "#1F2738",
+    "borde_vs_relleno": 3.41,
+    "pasa": true,
+    "icono_vs_relleno": 8.47,
+    "icono": "#C9CACC",
+    "relleno": "#292C38"
+   }
+  ],
+  "extra-uno-mayor-440-dia": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "error",
+    "borde_vs_hoja": 5.38,
+    "borde": "#F47C7C",
+    "hoja": "#252B3D",
+    "borde_vs_relleno": 4.25,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.18,
+    "borde": "#8B8E97",
+    "hoja": "#282D3D",
+    "borde_vs_relleno": 3.3,
+    "pasa": true,
+    "icono_vs_relleno": 9.31,
+    "icono": "#F6F1E7",
+    "relleno": "#3B3F4D"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.11,
+    "borde": "#8D8F98",
+    "hoja": "#2B2F41",
+    "borde_vs_relleno": 3.24,
+    "pasa": true,
+    "icono_vs_relleno": 6.77,
+    "icono": "#CDCED2",
+    "relleno": "#3A3E4C"
+   }
+  ],
+  "extra-uno-mayor-440-noche": [
+   {
+    "id": "xAmt",
+    "tipo": "texto",
+    "estado": "error",
+    "borde_vs_hoja": 6.64,
+    "borde": "#F47C7C",
+    "hoja": "#161A25",
+    "borde_vs_relleno": 5.33,
+    "pasa": true
+   },
+   {
+    "id": "xDebt",
+    "tipo": "menu",
+    "estado": "normal",
+    "borde_vs_hoja": 4.58,
+    "borde": "#818389",
+    "hoja": "#161A25",
+    "borde_vs_relleno": 3.68,
+    "pasa": true,
+    "icono_vs_relleno": 12.17,
+    "icono": "#F6F1E7",
+    "relleno": "#2B2D37"
+   },
+   {
+    "id": "xDate",
+    "tipo": "fecha",
+    "estado": "normal",
+    "borde_vs_hoja": 4.53,
+    "borde": "#83858D",
+    "hoja": "#191E2A",
+    "borde_vs_relleno": 3.63,
+    "pasa": true,
+    "icono_vs_relleno": 8.44,
+    "icono": "#C8C9CC",
+    "relleno": "#282C35"
+   }
+  ]
+ },
+ "res": {
+  "extra-mayor-320-dia": {
+   "pantalla": [
+    320,
+    568
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 56.8,
+    "bottom": 568,
+    "left": 0,
+    "right": 320,
+    "w": 320,
+    "h": 511.2
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 89.8,
+    "bottom": 865.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 776
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "17px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xRest",
+     "top": 601.8,
+     "bottom": 653.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xRest",
+     "top": 601.8,
+     "bottom": 653.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 809.8,
+     "bottom": 865.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar y pasar lo que sobra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xRest",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 222,
+     "cabe": true
+    },
+    {
+     "id": "xRest",
+     "texto": "Préstamo Popular",
+     "ancho": 144,
+     "libre": 222,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 809.8,
+    "bottom": 865.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 56
+   },
+   "botonVisible": false,
+   "avisos": [],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": true,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "geoBajada": {
+    "pantalla": [
+     320,
+     568
+    ],
+    "hoja": {
+     "id": "sheet",
+     "top": 56.8,
+     "bottom": 568,
+     "left": 0,
+     "right": 320,
+     "w": 320,
+     "h": 511.2
+    },
+    "cuerpo": {
+     "id": "sheetBody",
+     "top": -232.2,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 776
+    },
+    "titulo": {
+     "texto": "Anotar un pago extra",
+     "letra": "17px/600",
+     "lineas": 1
+    },
+    "monto": {
+     "id": "xAmt",
+     "letra": 28,
+     "fit": null
+    },
+    "montoManda": true,
+    "campos": [
+     {
+      "id": "xAmt",
+      "top": -120.2,
+      "bottom": -68.2,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": -20.2,
+      "bottom": 31.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 105.8,
+      "bottom": 157.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xRest",
+      "top": 279.8,
+      "bottom": 331.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     }
+    ],
+    "dato": null,
+    "filas2": [],
+    "toques": [
+     {
+      "id": "xAmt",
+      "top": -120.2,
+      "bottom": -68.2,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": -20.2,
+      "bottom": 31.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 105.8,
+      "bottom": 157.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xRest",
+      "top": 279.8,
+      "bottom": 331.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xBtn",
+      "top": 487.8,
+      "bottom": 543.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 56
+     }
+    ],
+    "apri": [
+     "Anotar y pasar lo que sobra"
+    ],
+    "borde": [
+     {
+      "id": "xAmt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDebt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDate",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xRest",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xCajitas",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xBtn",
+      "izq": 0,
+      "der": 0
+     }
+    ],
+    "menus": [
+     {
+      "id": "xDebt",
+      "texto": "Tarjeta",
+      "ancho": 54,
+      "libre": 222,
+      "cabe": true
+     },
+     {
+      "id": "xRest",
+      "texto": "Préstamo Popular",
+      "ancho": 144,
+      "libre": 222,
+      "cabe": true
+     }
+    ],
+    "boton": {
+     "id": "xBtn",
+     "top": 487.8,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    },
+    "botonVisible": true,
+    "avisos": [],
+    "dibujo": null,
+    "dibujoToca": [],
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 19,
+    "despues": 18,
+    "faltan": [
+     "dibujo: img | 94711-ev4tjv"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 224,
+     "cabe": true
+    },
+    {
+     "id": "xRest",
+     "texto": "Préstamo Popular",
+     "ancho": 142,
+     "libre": 224,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-largo-320-dia": {
+   "pantalla": [
+    320,
+    568
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 56.8,
+    "bottom": 568,
+    "left": 0,
+    "right": 320,
+    "w": 320,
+    "h": 511.2
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 89.8,
+    "bottom": 739.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 650
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "17px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 683.8,
+     "bottom": 739.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar el pago extra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 222,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 683.8,
+    "bottom": 739.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 56
+   },
+   "botonVisible": false,
+   "avisos": [
+    "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad."
+   ],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": true,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "geoBajada": {
+    "pantalla": [
+     320,
+     568
+    ],
+    "hoja": {
+     "id": "sheet",
+     "top": 56.8,
+     "bottom": 568,
+     "left": 0,
+     "right": 320,
+     "w": 320,
+     "h": 511.2
+    },
+    "cuerpo": {
+     "id": "sheetBody",
+     "top": -106.2,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 650
+    },
+    "titulo": {
+     "texto": "Anotar un pago extra",
+     "letra": "17px/600",
+     "lineas": 1
+    },
+    "monto": {
+     "id": "xAmt",
+     "letra": 28,
+     "fit": null
+    },
+    "montoManda": true,
+    "campos": [
+     {
+      "id": "xAmt",
+      "top": 5.8,
+      "bottom": 57.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": 105.8,
+      "bottom": 157.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 231.8,
+      "bottom": 283.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     }
+    ],
+    "dato": null,
+    "filas2": [],
+    "toques": [
+     {
+      "id": "xAmt",
+      "top": 5.8,
+      "bottom": 57.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": 105.8,
+      "bottom": 157.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 231.8,
+      "bottom": 283.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xBtn",
+      "top": 487.8,
+      "bottom": 543.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 56
+     }
+    ],
+    "apri": [
+     "Anotar el pago extra"
+    ],
+    "borde": [
+     {
+      "id": "xAmt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDebt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDate",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xCajitas",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xBtn",
+      "izq": 0,
+      "der": 0
+     }
+    ],
+    "menus": [
+     {
+      "id": "xDebt",
+      "texto": "Tarjeta",
+      "ancho": 54,
+      "libre": 222,
+      "cabe": true
+     }
+    ],
+    "boton": {
+     "id": "xBtn",
+     "top": 487.8,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    },
+    "botonVisible": true,
+    "avisos": [
+     "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad."
+    ],
+    "dibujo": null,
+    "dibujoToca": [],
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 17,
+    "despues": 16,
+    "faltan": [
+     "dibujo: img | 94711-ev4tjv"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 224,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-uno-mayor-320-dia": {
+   "pantalla": [
+    320,
+    568
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 56.8,
+    "bottom": 568,
+    "left": 0,
+    "right": 320,
+    "w": 320,
+    "h": 511.2
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 89.8,
+    "bottom": 719.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 630
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "17px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 663.8,
+     "bottom": 719.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar el pago extra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 222,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 663.8,
+    "bottom": 719.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 56
+   },
+   "botonVisible": false,
+   "avisos": [
+    "Tarjeta debe ₡620,000."
+   ],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": true,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "geoBajada": {
+    "pantalla": [
+     320,
+     568
+    ],
+    "hoja": {
+     "id": "sheet",
+     "top": 56.8,
+     "bottom": 568,
+     "left": 0,
+     "right": 320,
+     "w": 320,
+     "h": 511.2
+    },
+    "cuerpo": {
+     "id": "sheetBody",
+     "top": -86.2,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 630
+    },
+    "titulo": {
+     "texto": "Anotar un pago extra",
+     "letra": "17px/600",
+     "lineas": 1
+    },
+    "monto": {
+     "id": "xAmt",
+     "letra": 28,
+     "fit": null
+    },
+    "montoManda": true,
+    "campos": [
+     {
+      "id": "xAmt",
+      "top": 25.8,
+      "bottom": 77.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": 125.8,
+      "bottom": 177.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 251.8,
+      "bottom": 303.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     }
+    ],
+    "dato": null,
+    "filas2": [],
+    "toques": [
+     {
+      "id": "xAmt",
+      "top": 25.8,
+      "bottom": 77.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": 125.8,
+      "bottom": 177.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 251.8,
+      "bottom": 303.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xBtn",
+      "top": 487.8,
+      "bottom": 543.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 56
+     }
+    ],
+    "apri": [
+     "Anotar el pago extra"
+    ],
+    "borde": [
+     {
+      "id": "xAmt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDebt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDate",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xCajitas",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xBtn",
+      "izq": 0,
+      "der": 0
+     }
+    ],
+    "menus": [
+     {
+      "id": "xDebt",
+      "texto": "Tarjeta",
+      "ancho": 54,
+      "libre": 222,
+      "cabe": true
+     }
+    ],
+    "boton": {
+     "id": "xBtn",
+     "top": 487.8,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    },
+    "botonVisible": true,
+    "avisos": [
+     "Tarjeta debe ₡620,000."
+    ],
+    "dibujo": null,
+    "dibujoToca": [],
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 17,
+    "despues": 16,
+    "faltan": [
+     "dibujo: img | 94711-ev4tjv"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 224,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-mayor-320-noche": {
+   "pantalla": [
+    320,
+    568
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 56.8,
+    "bottom": 568,
+    "left": 0,
+    "right": 320,
+    "w": 320,
+    "h": 511.2
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 89.8,
+    "bottom": 865.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 776
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "17px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xRest",
+     "top": 601.8,
+     "bottom": 653.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xRest",
+     "top": 601.8,
+     "bottom": 653.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 809.8,
+     "bottom": 865.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar y pasar lo que sobra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xRest",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 222,
+     "cabe": true
+    },
+    {
+     "id": "xRest",
+     "texto": "Préstamo Popular",
+     "ancho": 144,
+     "libre": 222,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 809.8,
+    "bottom": 865.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 56
+   },
+   "botonVisible": false,
+   "avisos": [],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": true,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "geoBajada": {
+    "pantalla": [
+     320,
+     568
+    ],
+    "hoja": {
+     "id": "sheet",
+     "top": 56.8,
+     "bottom": 568,
+     "left": 0,
+     "right": 320,
+     "w": 320,
+     "h": 511.2
+    },
+    "cuerpo": {
+     "id": "sheetBody",
+     "top": -232.2,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 776
+    },
+    "titulo": {
+     "texto": "Anotar un pago extra",
+     "letra": "17px/600",
+     "lineas": 1
+    },
+    "monto": {
+     "id": "xAmt",
+     "letra": 28,
+     "fit": null
+    },
+    "montoManda": true,
+    "campos": [
+     {
+      "id": "xAmt",
+      "top": -120.2,
+      "bottom": -68.2,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": -20.2,
+      "bottom": 31.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 105.8,
+      "bottom": 157.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xRest",
+      "top": 279.8,
+      "bottom": 331.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     }
+    ],
+    "dato": null,
+    "filas2": [],
+    "toques": [
+     {
+      "id": "xAmt",
+      "top": -120.2,
+      "bottom": -68.2,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": -20.2,
+      "bottom": 31.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 105.8,
+      "bottom": 157.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xRest",
+      "top": 279.8,
+      "bottom": 331.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xBtn",
+      "top": 487.8,
+      "bottom": 543.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 56
+     }
+    ],
+    "apri": [
+     "Anotar y pasar lo que sobra"
+    ],
+    "borde": [
+     {
+      "id": "xAmt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDebt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDate",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xRest",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xCajitas",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xBtn",
+      "izq": 0,
+      "der": 0
+     }
+    ],
+    "menus": [
+     {
+      "id": "xDebt",
+      "texto": "Tarjeta",
+      "ancho": 54,
+      "libre": 222,
+      "cabe": true
+     },
+     {
+      "id": "xRest",
+      "texto": "Préstamo Popular",
+      "ancho": 144,
+      "libre": 222,
+      "cabe": true
+     }
+    ],
+    "boton": {
+     "id": "xBtn",
+     "top": 487.8,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    },
+    "botonVisible": true,
+    "avisos": [],
+    "dibujo": null,
+    "dibujoToca": [],
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 19,
+    "despues": 18,
+    "faltan": [
+     "dibujo: img | 99147-nu3h6s"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 224,
+     "cabe": true
+    },
+    {
+     "id": "xRest",
+     "texto": "Préstamo Popular",
+     "ancho": 142,
+     "libre": 224,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-largo-320-noche": {
+   "pantalla": [
+    320,
+    568
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 56.8,
+    "bottom": 568,
+    "left": 0,
+    "right": 320,
+    "w": 320,
+    "h": 511.2
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 89.8,
+    "bottom": 739.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 650
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "17px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 683.8,
+     "bottom": 739.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar el pago extra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 222,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 683.8,
+    "bottom": 739.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 56
+   },
+   "botonVisible": false,
+   "avisos": [
+    "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad."
+   ],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": true,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "geoBajada": {
+    "pantalla": [
+     320,
+     568
+    ],
+    "hoja": {
+     "id": "sheet",
+     "top": 56.8,
+     "bottom": 568,
+     "left": 0,
+     "right": 320,
+     "w": 320,
+     "h": 511.2
+    },
+    "cuerpo": {
+     "id": "sheetBody",
+     "top": -106.2,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 650
+    },
+    "titulo": {
+     "texto": "Anotar un pago extra",
+     "letra": "17px/600",
+     "lineas": 1
+    },
+    "monto": {
+     "id": "xAmt",
+     "letra": 28,
+     "fit": null
+    },
+    "montoManda": true,
+    "campos": [
+     {
+      "id": "xAmt",
+      "top": 5.8,
+      "bottom": 57.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": 105.8,
+      "bottom": 157.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 231.8,
+      "bottom": 283.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     }
+    ],
+    "dato": null,
+    "filas2": [],
+    "toques": [
+     {
+      "id": "xAmt",
+      "top": 5.8,
+      "bottom": 57.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": 105.8,
+      "bottom": 157.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 231.8,
+      "bottom": 283.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xBtn",
+      "top": 487.8,
+      "bottom": 543.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 56
+     }
+    ],
+    "apri": [
+     "Anotar el pago extra"
+    ],
+    "borde": [
+     {
+      "id": "xAmt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDebt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDate",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xCajitas",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xBtn",
+      "izq": 0,
+      "der": 0
+     }
+    ],
+    "menus": [
+     {
+      "id": "xDebt",
+      "texto": "Tarjeta",
+      "ancho": 54,
+      "libre": 222,
+      "cabe": true
+     }
+    ],
+    "boton": {
+     "id": "xBtn",
+     "top": 487.8,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    },
+    "botonVisible": true,
+    "avisos": [
+     "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad."
+    ],
+    "dibujo": null,
+    "dibujoToca": [],
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 17,
+    "despues": 16,
+    "faltan": [
+     "dibujo: img | 99147-nu3h6s"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 224,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-uno-mayor-320-noche": {
+   "pantalla": [
+    320,
+    568
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 56.8,
+    "bottom": 568,
+    "left": 0,
+    "right": 320,
+    "w": 320,
+    "h": 511.2
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 89.8,
+    "bottom": 719.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 630
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "17px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 201.8,
+     "bottom": 253.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 301.8,
+     "bottom": 353.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 427.8,
+     "bottom": 479.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 663.8,
+     "bottom": 719.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar el pago extra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 222,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 663.8,
+    "bottom": 719.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 56
+   },
+   "botonVisible": false,
+   "avisos": [
+    "Tarjeta debe ₡620,000."
+   ],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": true,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "geoBajada": {
+    "pantalla": [
+     320,
+     568
+    ],
+    "hoja": {
+     "id": "sheet",
+     "top": 56.8,
+     "bottom": 568,
+     "left": 0,
+     "right": 320,
+     "w": 320,
+     "h": 511.2
+    },
+    "cuerpo": {
+     "id": "sheetBody",
+     "top": -86.2,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 630
+    },
+    "titulo": {
+     "texto": "Anotar un pago extra",
+     "letra": "17px/600",
+     "lineas": 1
+    },
+    "monto": {
+     "id": "xAmt",
+     "letra": 28,
+     "fit": null
+    },
+    "montoManda": true,
+    "campos": [
+     {
+      "id": "xAmt",
+      "top": 25.8,
+      "bottom": 77.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": 125.8,
+      "bottom": 177.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 251.8,
+      "bottom": 303.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     }
+    ],
+    "dato": null,
+    "filas2": [],
+    "toques": [
+     {
+      "id": "xAmt",
+      "top": 25.8,
+      "bottom": 77.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDebt",
+      "top": 125.8,
+      "bottom": 177.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xDate",
+      "top": 251.8,
+      "bottom": 303.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 52
+     },
+     {
+      "id": "xBtn",
+      "top": 487.8,
+      "bottom": 543.8,
+      "left": 20,
+      "right": 300,
+      "w": 280,
+      "h": 56
+     }
+    ],
+    "apri": [
+     "Anotar el pago extra"
+    ],
+    "borde": [
+     {
+      "id": "xAmt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDebt",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xDate",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xCajitas",
+      "izq": 0,
+      "der": 0
+     },
+     {
+      "id": "xBtn",
+      "izq": 0,
+      "der": 0
+     }
+    ],
+    "menus": [
+     {
+      "id": "xDebt",
+      "texto": "Tarjeta",
+      "ancho": 54,
+      "libre": 222,
+      "cabe": true
+     }
+    ],
+    "boton": {
+     "id": "xBtn",
+     "top": 487.8,
+     "bottom": 543.8,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 56
+    },
+    "botonVisible": true,
+    "avisos": [
+     "Tarjeta debe ₡620,000."
+    ],
+    "dibujo": null,
+    "dibujoToca": [],
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 17,
+    "despues": 16,
+    "faltan": [
+     "dibujo: img | 99147-nu3h6s"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 224,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-mayor-440-dia": {
+   "pantalla": [
+    440,
+    956
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 141,
+    "bottom": 956,
+    "left": 0,
+    "right": 440,
+    "w": 440,
+    "h": 815
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 174,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 758
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "22px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 290,
+     "bottom": 342,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 390,
+     "bottom": 442,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 516,
+     "bottom": 568,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xRest",
+     "top": 668,
+     "bottom": 720,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 290,
+     "bottom": 342,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 390,
+     "bottom": 442,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 516,
+     "bottom": 568,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xRest",
+     "top": 668,
+     "bottom": 720,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 876,
+     "bottom": 932,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar y pasar lo que sobra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xRest",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 334,
+     "cabe": true
+    },
+    {
+     "id": "xRest",
+     "texto": "Préstamo Popular",
+     "ancho": 144,
+     "libre": 334,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 876,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 56
+   },
+   "botonVisible": true,
+   "avisos": [],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": false,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "errores": [],
+   "comparacion": {
+    "antes": 19,
+    "despues": 18,
+    "faltan": [
+     "dibujo: img | 94711-ev4tjv"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 344,
+     "cabe": true
+    },
+    {
+     "id": "xRest",
+     "texto": "Préstamo Popular",
+     "ancho": 142,
+     "libre": 344,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-largo-440-dia": {
+   "pantalla": [
+    440,
+    956
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 245,
+    "bottom": 956,
+    "left": 0,
+    "right": 440,
+    "w": 440,
+    "h": 711
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 278,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 654
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "22px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 394,
+     "bottom": 446,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 494,
+     "bottom": 546,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 620,
+     "bottom": 672,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 394,
+     "bottom": 446,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 494,
+     "bottom": 546,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 620,
+     "bottom": 672,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 876,
+     "bottom": 932,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar el pago extra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 334,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 876,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 56
+   },
+   "botonVisible": true,
+   "avisos": [
+    "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad."
+   ],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": false,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "errores": [],
+   "comparacion": {
+    "antes": 17,
+    "despues": 16,
+    "faltan": [
+     "dibujo: img | 94711-ev4tjv"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 344,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-uno-mayor-440-dia": {
+   "pantalla": [
+    440,
+    956
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 265,
+    "bottom": 956,
+    "left": 0,
+    "right": 440,
+    "w": 440,
+    "h": 691
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 298,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 634
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "22px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 414,
+     "bottom": 466,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 514,
+     "bottom": 566,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 640,
+     "bottom": 692,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 414,
+     "bottom": 466,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 514,
+     "bottom": 566,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 640,
+     "bottom": 692,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 876,
+     "bottom": 932,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar el pago extra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 334,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 876,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 56
+   },
+   "botonVisible": true,
+   "avisos": [
+    "Tarjeta debe ₡620,000."
+   ],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": false,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "errores": [],
+   "comparacion": {
+    "antes": 17,
+    "despues": 16,
+    "faltan": [
+     "dibujo: img | 94711-ev4tjv"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 344,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-mayor-440-noche": {
+   "pantalla": [
+    440,
+    956
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 141,
+    "bottom": 956,
+    "left": 0,
+    "right": 440,
+    "w": 440,
+    "h": 815
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 174,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 758
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "22px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 290,
+     "bottom": 342,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 390,
+     "bottom": 442,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 516,
+     "bottom": 568,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xRest",
+     "top": 668,
+     "bottom": 720,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 290,
+     "bottom": 342,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 390,
+     "bottom": 442,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 516,
+     "bottom": 568,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xRest",
+     "top": 668,
+     "bottom": 720,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 876,
+     "bottom": 932,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar y pasar lo que sobra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xRest",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 334,
+     "cabe": true
+    },
+    {
+     "id": "xRest",
+     "texto": "Préstamo Popular",
+     "ancho": 144,
+     "libre": 334,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 876,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 56
+   },
+   "botonVisible": true,
+   "avisos": [],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": false,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "errores": [],
+   "comparacion": {
+    "antes": 19,
+    "despues": 18,
+    "faltan": [
+     "dibujo: img | 99147-nu3h6s"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 344,
+     "cabe": true
+    },
+    {
+     "id": "xRest",
+     "texto": "Préstamo Popular",
+     "ancho": 142,
+     "libre": 344,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-largo-440-noche": {
+   "pantalla": [
+    440,
+    956
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 245,
+    "bottom": 956,
+    "left": 0,
+    "right": 440,
+    "w": 440,
+    "h": 711
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 278,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 654
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "22px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 394,
+     "bottom": 446,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 494,
+     "bottom": 546,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 620,
+     "bottom": 672,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 394,
+     "bottom": 446,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 494,
+     "bottom": 546,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 620,
+     "bottom": 672,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 876,
+     "bottom": 932,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar el pago extra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 334,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 876,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 56
+   },
+   "botonVisible": true,
+   "avisos": [
+    "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad."
+   ],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": false,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "errores": [],
+   "comparacion": {
+    "antes": 17,
+    "despues": 16,
+    "faltan": [
+     "dibujo: img | 99147-nu3h6s"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 344,
+     "cabe": true
+    }
+   ]
+  },
+  "extra-uno-mayor-440-noche": {
+   "pantalla": [
+    440,
+    956
+   ],
+   "hoja": {
+    "id": "sheet",
+    "top": 265,
+    "bottom": 956,
+    "left": 0,
+    "right": 440,
+    "w": 440,
+    "h": 691
+   },
+   "cuerpo": {
+    "id": "sheetBody",
+    "top": 298,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 634
+   },
+   "titulo": {
+    "texto": "Anotar un pago extra",
+    "letra": "22px/600",
+    "lineas": 1
+   },
+   "monto": {
+    "id": "xAmt",
+    "letra": 28,
+    "fit": null
+   },
+   "montoManda": true,
+   "campos": [
+    {
+     "id": "xAmt",
+     "top": 414,
+     "bottom": 466,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 514,
+     "bottom": 566,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 640,
+     "bottom": 692,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    }
+   ],
+   "dato": null,
+   "filas2": [],
+   "toques": [
+    {
+     "id": "xAmt",
+     "top": 414,
+     "bottom": 466,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDebt",
+     "top": 514,
+     "bottom": 566,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xDate",
+     "top": 640,
+     "bottom": 692,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 52
+    },
+    {
+     "id": "xBtn",
+     "top": 876,
+     "bottom": 932,
+     "left": 24,
+     "right": 416,
+     "w": 392,
+     "h": 56
+    }
+   ],
+   "apri": [
+    "Anotar el pago extra"
+   ],
+   "borde": [
+    {
+     "id": "xAmt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDebt",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xDate",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xCajitas",
+     "izq": 0,
+     "der": 0
+    },
+    {
+     "id": "xBtn",
+     "izq": 0,
+     "der": 0
+    }
+   ],
+   "menus": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 54,
+     "libre": 334,
+     "cabe": true
+    }
+   ],
+   "boton": {
+    "id": "xBtn",
+    "top": 876,
+    "bottom": 932,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 56
+   },
+   "botonVisible": true,
+   "avisos": [
+    "Tarjeta debe ₡620,000."
+   ],
+   "dibujo": null,
+   "dibujoToca": [],
+   "desliza": false,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "fallo": null,
+   "errores": [],
+   "comparacion": {
+    "antes": 17,
+    "despues": 16,
+    "faltan": [
+     "dibujo: img | 99147-nu3h6s"
+    ],
+    "sobran": []
+   },
+   "menusAntes": [
+    {
+     "id": "xDebt",
+     "texto": "Tarjeta",
+     "ancho": 55,
+     "libre": 344,
+     "cabe": true
+    }
+   ]
+  }
+ }
+}

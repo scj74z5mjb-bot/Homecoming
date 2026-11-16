@@ -1,0 +1,14 @@
+enc-lisa-titulo-en-la-barra-320-dia                  1.33:1 · título en la barra: Lo que debés, deuda por deuda · fondo #252C3F · 17px NO PASA
+enc-lisa-titulo-en-la-barra-320-noche                1.19:1 · título en la barra: Lo que debés, deuda por deuda · fondo #2A3350 · 17px NO PASA
+enc-lisa-titulo-en-la-barra-390-dia                  1.33:1 · título en la barra: Lo que debés, deuda por deuda · fondo #252C3F · 17px NO PASA
+enc-lisa-titulo-en-la-barra-390-noche                1.19:1 · título en la barra: Lo que debés, deuda por deuda · fondo #2A3350 · 17px NO PASA
+enc-lisa-titulo-en-la-barra-440-dia                  1.33:1 · título en la barra: Lo que debés, deuda por deuda · fondo #252C3F · 17px NO PASA
+enc-lisa-titulo-en-la-barra-440-noche                1.19:1 · título en la barra: Lo que debés, deuda por deuda · fondo #2A3350 · 17px NO PASA
+enc-lisa-titulo-en-la-barra-historial-390-dia        1.33:1 · título en la barra: Historial de pagos · fondo #252C3F · 17px NO PASA
+enc-lisa-titulo-grande-bajo-la-barra-320-dia         1.33:1 · título bajo la barra: Lo que debés, deuda por deuda · fondo #252C3F · 17px NO PASA
+enc-lisa-titulo-grande-bajo-la-barra-320-noche       1.65:1 · título bajo la barra: Lo que debés, deuda por deuda · fondo #171B27 · 17px NO PASA
+enc-lisa-titulo-grande-bajo-la-barra-390-dia         1.33:1 · título bajo la barra: Lo que debés, deuda por deuda · fondo #252C3F · 22px NO PASA
+enc-lisa-titulo-grande-bajo-la-barra-390-noche       1.65:1 · título bajo la barra: Lo que debés, deuda por deuda · fondo #171B27 · 22px NO PASA
+enc-lisa-titulo-grande-bajo-la-barra-440-dia         1.33:1 · título bajo la barra: Lo que debés, deuda por deuda · fondo #252C3F · 22px NO PASA
+enc-lisa-titulo-grande-bajo-la-barra-440-noche       1.65:1 · título bajo la barra: Lo que debés, deuda por deuda · fondo #171B27 · 22px NO PASA
+enc-lisa-titulo-grande-bajo-la-barra-historial-390-dia 1.33:1 · título bajo la barra: Historial de pagos · fondo #252C3F · 22px NO PASA

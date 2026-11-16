@@ -1,0 +1,17 @@
+{
+ "app": "/tmp/claude-0/wk023b/app",
+ "sw": "v7.114",
+ "fila": {
+  "texto": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+  "color_monto": "rgb(37, 43, 58)",
+  "color_texto": "rgb(37, 43, 58)"
+ },
+ "pagos": [
+  [
+   "v",
+   "2026-10-31",
+   300000
+  ]
+ ],
+ "errores": []
+}

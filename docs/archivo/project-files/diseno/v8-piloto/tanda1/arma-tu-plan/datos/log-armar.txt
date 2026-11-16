@@ -1,0 +1,900 @@
+entrada-hoy-sin-plan-antes-320-dia {"a":6,"b":0,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-320-dia {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-320-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-320-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-320-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-320-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-320-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-320-dia {"a":3,"b":2,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-320-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-320-dia {"a":3,"b":2,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-320-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-320-dia {"a":3,"b":3,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-320-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-320-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-320-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-320-dia {"a":4,"b":3,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-320-dia {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-320-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-320-dia {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-320-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-320-dia {"a":5,"b":1,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-320-dia {"a":6,"b":2,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-320-dia {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-320-dia {"a":3,"b":3,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-320-dia {"a":6,"b":4,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-320-dia {"a":7,"b":2,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-320-dia {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-320-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-320-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-320-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-320-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-320-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-320-dia {"a":5,"b":2,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-320-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-320-dia {"a":5,"b":2,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-320-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-320-dia {"a":5,"b":2,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-320-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-320-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-320-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-320-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-320-dia {"a":4,"b":1,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-320-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-320-dia {"a":3,"b":1,"c":6,"d":1,"e":1.79,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-320-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-320-dia {"a":6,"b":1,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-320-dia {"a":6,"b":1,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-320-dia {"a":4,"b":1,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-320-dia {"a":5,"b":2,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-320-dia {"a":8,"b":1,"c":18,"d":17,"e":2.07,"mayor":"58 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-320-noche {"a":6,"b":4,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-320-noche {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-320-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-320-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-320-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-320-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-320-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-320-noche {"a":3,"b":4,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-320-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-320-noche {"a":3,"b":5,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-320-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-320-noche {"a":3,"b":6,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-320-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-320-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-320-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-320-noche {"a":4,"b":4,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-320-noche {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-320-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-320-noche {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-320-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-320-noche {"a":5,"b":8,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-320-noche {"a":6,"b":8,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-320-noche {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-320-noche {"a":3,"b":6,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-320-noche {"a":6,"b":9,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-320-noche {"a":7,"b":6,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-320-noche {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-320-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-320-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-320-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-320-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-320-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-320-noche {"a":5,"b":3,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-320-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-320-noche {"a":5,"b":4,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-320-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-320-noche {"a":5,"b":4,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-320-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-320-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-320-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-320-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-320-noche {"a":4,"b":2,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-320-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-320-noche {"a":3,"b":1,"c":6,"d":1,"e":1.79,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-320-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-320-noche {"a":6,"b":5,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-320-noche {"a":6,"b":5,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-320-noche {"a":4,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-320-noche {"a":5,"b":4,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-320-noche {"a":8,"b":5,"c":18,"d":17,"e":2.07,"mayor":"58 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-360-dia {"a":6,"b":0,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-360-dia {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-360-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-360-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-360-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-360-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-360-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-360-dia {"a":3,"b":2,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-360-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-360-dia {"a":3,"b":2,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-360-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-360-dia {"a":3,"b":3,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-360-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-360-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-360-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-360-dia {"a":4,"b":3,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-360-dia {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-360-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-360-dia {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-360-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-360-dia {"a":5,"b":1,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-360-dia {"a":6,"b":2,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-360-dia {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-360-dia {"a":3,"b":3,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-360-dia {"a":6,"b":4,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-360-dia {"a":7,"b":2,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-360-dia {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-360-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-360-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-360-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-360-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-360-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-360-dia {"a":5,"b":2,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-360-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-360-dia {"a":5,"b":2,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-360-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-360-dia {"a":5,"b":2,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-360-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-360-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-360-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-360-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-360-dia {"a":4,"b":1,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-360-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-360-dia {"a":3,"b":1,"c":6,"d":1,"e":1.79,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-360-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-360-dia {"a":6,"b":1,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-360-dia {"a":6,"b":1,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-360-dia {"a":4,"b":1,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-360-dia {"a":5,"b":2,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-360-dia {"a":8,"b":1,"c":18,"d":17,"e":2.36,"mayor":"66 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-360-noche {"a":6,"b":4,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-360-noche {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-360-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-360-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-360-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-360-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-360-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-360-noche {"a":3,"b":4,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-360-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-360-noche {"a":3,"b":5,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-360-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-360-noche {"a":3,"b":6,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-360-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-360-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-360-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-360-noche {"a":4,"b":4,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-360-noche {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-360-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-360-noche {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-360-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-360-noche {"a":5,"b":8,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-360-noche {"a":6,"b":8,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-360-noche {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-360-noche {"a":3,"b":6,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-360-noche {"a":6,"b":9,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-360-noche {"a":7,"b":6,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-360-noche {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-360-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-360-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-360-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-360-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-360-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-360-noche {"a":5,"b":3,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-360-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-360-noche {"a":5,"b":4,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-360-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-360-noche {"a":5,"b":4,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-360-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-360-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-360-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-360-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-360-noche {"a":4,"b":2,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-360-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-360-noche {"a":3,"b":1,"c":6,"d":1,"e":1.79,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-360-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-360-noche {"a":6,"b":5,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-360-noche {"a":6,"b":5,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-360-noche {"a":4,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-360-noche {"a":5,"b":4,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-360-noche {"a":8,"b":5,"c":18,"d":17,"e":2.36,"mayor":"66 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-375-dia {"a":6,"b":0,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-375-dia {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-375-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-375-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-375-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-375-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-375-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-375-dia {"a":3,"b":2,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-375-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-375-dia {"a":3,"b":2,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-375-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-375-dia {"a":3,"b":3,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-375-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-375-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-375-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-375-dia {"a":4,"b":3,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-375-dia {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-375-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-375-dia {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-375-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-375-dia {"a":5,"b":1,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-375-dia {"a":4,"b":2,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-375-dia {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-375-dia {"a":3,"b":3,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-375-dia {"a":6,"b":4,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-375-dia {"a":7,"b":2,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-375-dia {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-375-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-375-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-375-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-375-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-375-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-375-dia {"a":5,"b":2,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-375-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-375-dia {"a":5,"b":2,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-375-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-375-dia {"a":5,"b":2,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-375-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-375-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-375-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-375-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-375-dia {"a":4,"b":1,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-375-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-375-dia {"a":3,"b":1,"c":6,"d":1,"e":1.79,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-375-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-375-dia {"a":6,"b":1,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-375-dia {"a":6,"b":1,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-375-dia {"a":4,"b":1,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-375-dia {"a":5,"b":2,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-375-dia {"a":8,"b":1,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-375-noche {"a":6,"b":4,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-375-noche {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-375-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-375-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-375-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-375-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-375-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-375-noche {"a":3,"b":4,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-375-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-375-noche {"a":3,"b":5,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-375-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-375-noche {"a":3,"b":6,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-375-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-375-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-375-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-375-noche {"a":4,"b":4,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-375-noche {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-375-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-375-noche {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-375-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-375-noche {"a":5,"b":8,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-375-noche {"a":4,"b":8,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-375-noche {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-375-noche {"a":3,"b":6,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-375-noche {"a":6,"b":9,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-375-noche {"a":7,"b":6,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-375-noche {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-375-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-375-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-375-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-375-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-375-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-375-noche {"a":5,"b":3,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-375-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-375-noche {"a":5,"b":4,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-375-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-375-noche {"a":5,"b":4,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-375-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-375-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-375-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-375-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-375-noche {"a":4,"b":2,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-375-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-375-noche {"a":3,"b":1,"c":6,"d":1,"e":1.79,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-375-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-375-noche {"a":6,"b":5,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-375-noche {"a":6,"b":5,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-375-noche {"a":4,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-375-noche {"a":5,"b":4,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-375-noche {"a":8,"b":5,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-390-dia {"a":6,"b":0,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-390-dia {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-390-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-390-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-390-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-390-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-390-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-390-dia {"a":3,"b":2,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-390-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-390-dia {"a":3,"b":2,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-390-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-390-dia {"a":3,"b":3,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-390-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-390-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-390-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-390-dia {"a":4,"b":3,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-390-dia {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-390-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-390-dia {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-390-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-390-dia {"a":5,"b":1,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-390-dia {"a":5,"b":2,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-390-dia {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-390-dia {"a":3,"b":3,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-390-dia {"a":6,"b":4,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-390-dia {"a":7,"b":2,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-390-dia {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-390-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-390-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-390-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-390-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-390-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-390-dia {"a":5,"b":2,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-390-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-390-dia {"a":5,"b":2,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-390-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-390-dia {"a":5,"b":2,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-390-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-390-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-390-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-390-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-390-dia {"a":4,"b":1,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-390-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-390-dia {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-390-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-390-dia {"a":6,"b":1,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-390-dia {"a":6,"b":1,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-390-dia {"a":4,"b":1,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-390-dia {"a":5,"b":2,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-390-dia {"a":8,"b":1,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-390-noche {"a":6,"b":4,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-390-noche {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-390-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-390-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-390-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-390-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-390-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-390-noche {"a":3,"b":4,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-390-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-390-noche {"a":3,"b":5,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-390-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-390-noche {"a":3,"b":6,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-390-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-390-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-390-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-390-noche {"a":4,"b":4,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-390-noche {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-390-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-390-noche {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-390-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-390-noche {"a":5,"b":8,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-390-noche {"a":5,"b":8,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-390-noche {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-390-noche {"a":3,"b":6,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-390-noche {"a":6,"b":9,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-390-noche {"a":7,"b":6,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-390-noche {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-390-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-390-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-390-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-390-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-390-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-390-noche {"a":5,"b":3,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-390-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-390-noche {"a":5,"b":4,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-390-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-390-noche {"a":5,"b":4,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-390-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-390-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-390-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-390-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-390-noche {"a":4,"b":2,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-390-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-390-noche {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-390-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-390-noche {"a":6,"b":5,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-390-noche {"a":6,"b":5,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-390-noche {"a":4,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-390-noche {"a":5,"b":4,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-390-noche {"a":8,"b":5,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-393-dia {"a":6,"b":0,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-393-dia {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-393-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-393-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-393-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-393-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-393-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-393-dia {"a":3,"b":2,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-393-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-393-dia {"a":3,"b":2,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-393-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-393-dia {"a":3,"b":3,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-393-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-393-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-393-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-393-dia {"a":4,"b":3,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-393-dia {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-393-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-393-dia {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-393-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-393-dia {"a":5,"b":1,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-393-dia {"a":5,"b":2,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-393-dia {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-393-dia {"a":3,"b":3,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-393-dia {"a":6,"b":4,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-393-dia {"a":7,"b":2,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-393-dia {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-393-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-393-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-393-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-393-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-393-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-393-dia {"a":5,"b":2,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-393-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-393-dia {"a":5,"b":2,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-393-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-393-dia {"a":5,"b":2,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-393-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-393-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-393-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-393-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-393-dia {"a":4,"b":1,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-393-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-393-dia {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-393-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-393-dia {"a":6,"b":1,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-393-dia {"a":6,"b":1,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-393-dia {"a":4,"b":1,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-393-dia {"a":5,"b":2,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-393-dia {"a":8,"b":1,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-393-noche {"a":6,"b":4,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-393-noche {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-393-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-393-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-393-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-393-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-393-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-393-noche {"a":3,"b":4,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-393-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-393-noche {"a":3,"b":5,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-393-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-393-noche {"a":3,"b":6,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-393-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-393-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-393-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-393-noche {"a":4,"b":4,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-393-noche {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-393-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-393-noche {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-393-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-393-noche {"a":5,"b":8,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-393-noche {"a":5,"b":8,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-393-noche {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-393-noche {"a":3,"b":6,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-393-noche {"a":6,"b":9,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-393-noche {"a":7,"b":6,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-393-noche {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-393-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-393-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-393-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-393-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-393-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-393-noche {"a":5,"b":3,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-393-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-393-noche {"a":5,"b":4,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-393-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-393-noche {"a":5,"b":4,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-393-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-393-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-393-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-393-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-393-noche {"a":4,"b":2,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-393-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-393-noche {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-393-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-393-noche {"a":6,"b":5,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-393-noche {"a":6,"b":5,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-393-noche {"a":4,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-393-noche {"a":5,"b":4,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-393-noche {"a":8,"b":5,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-402-dia {"a":6,"b":0,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-402-dia {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-402-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-402-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-402-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-402-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-402-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-402-dia {"a":3,"b":2,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-402-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-402-dia {"a":3,"b":2,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-402-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-402-dia {"a":3,"b":3,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-402-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-402-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-402-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-402-dia {"a":4,"b":3,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-402-dia {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-402-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-402-dia {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-402-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-402-dia {"a":5,"b":1,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-402-dia {"a":5,"b":2,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-402-dia {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-402-dia {"a":3,"b":3,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-402-dia {"a":6,"b":4,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-402-dia {"a":7,"b":2,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-402-dia {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-402-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-402-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-402-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-402-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-402-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-402-dia {"a":5,"b":2,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-402-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-402-dia {"a":5,"b":2,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-402-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-402-dia {"a":5,"b":2,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-402-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-402-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-402-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-402-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-402-dia {"a":4,"b":1,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-402-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-402-dia {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-402-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-402-dia {"a":6,"b":1,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-402-dia {"a":6,"b":1,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-402-dia {"a":4,"b":1,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-402-dia {"a":5,"b":2,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-402-dia {"a":8,"b":1,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-402-noche {"a":6,"b":4,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-402-noche {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-402-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-402-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-402-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-402-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-402-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-402-noche {"a":3,"b":4,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-402-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-402-noche {"a":3,"b":5,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-402-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-402-noche {"a":3,"b":6,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-402-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-402-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-402-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-402-noche {"a":4,"b":4,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-402-noche {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-402-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-402-noche {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-402-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-402-noche {"a":5,"b":8,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-402-noche {"a":5,"b":8,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-402-noche {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-402-noche {"a":3,"b":6,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-402-noche {"a":6,"b":9,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-402-noche {"a":7,"b":6,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-402-noche {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-402-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-402-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-402-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-402-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-402-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-402-noche {"a":5,"b":3,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-402-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-402-noche {"a":5,"b":4,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-402-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-402-noche {"a":5,"b":4,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-402-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-402-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-402-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-402-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-402-noche {"a":4,"b":2,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-402-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-402-noche {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-402-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-402-noche {"a":6,"b":5,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-402-noche {"a":6,"b":5,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-402-noche {"a":4,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-402-noche {"a":5,"b":4,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-402-noche {"a":8,"b":5,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-414-dia {"a":6,"b":0,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-414-dia {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-414-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-414-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-414-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-414-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-414-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-414-dia {"a":3,"b":2,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-414-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-414-dia {"a":3,"b":2,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-414-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-414-dia {"a":3,"b":3,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-414-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-414-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-414-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-414-dia {"a":4,"b":3,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-414-dia {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-414-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-414-dia {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-414-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-414-dia {"a":5,"b":1,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-414-dia {"a":4,"b":2,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-414-dia {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-414-dia {"a":3,"b":3,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-414-dia {"a":6,"b":4,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-414-dia {"a":7,"b":2,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-414-dia {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-414-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-414-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-414-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-414-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-414-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-414-dia {"a":5,"b":2,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-414-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-414-dia {"a":5,"b":2,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-414-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-414-dia {"a":5,"b":2,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-414-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-414-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-414-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-414-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-414-dia {"a":4,"b":1,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-414-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-414-dia {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-414-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-414-dia {"a":6,"b":1,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-414-dia {"a":6,"b":1,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-414-dia {"a":4,"b":1,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-414-dia {"a":5,"b":2,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-414-dia {"a":8,"b":1,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-414-noche {"a":6,"b":4,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-414-noche {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-414-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-414-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-414-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-414-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-414-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-414-noche {"a":3,"b":4,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-414-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-414-noche {"a":3,"b":5,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-414-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-414-noche {"a":3,"b":6,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-414-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-414-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-414-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-414-noche {"a":4,"b":4,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-414-noche {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-414-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-414-noche {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-414-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-414-noche {"a":5,"b":8,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-414-noche {"a":4,"b":8,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-414-noche {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-414-noche {"a":3,"b":6,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-414-noche {"a":6,"b":9,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-414-noche {"a":7,"b":6,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-414-noche {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-414-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-414-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-414-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-414-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-414-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-414-noche {"a":5,"b":3,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-414-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-414-noche {"a":5,"b":4,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-414-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-414-noche {"a":5,"b":4,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-414-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-414-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-414-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-414-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-414-noche {"a":4,"b":2,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-414-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-414-noche {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-414-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-414-noche {"a":6,"b":5,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-414-noche {"a":6,"b":5,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-414-noche {"a":4,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-414-noche {"a":5,"b":4,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-414-noche {"a":8,"b":5,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-430-dia {"a":6,"b":0,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-430-dia {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-430-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-430-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-430-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-430-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-430-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-430-dia {"a":3,"b":2,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-430-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-430-dia {"a":3,"b":2,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-430-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-430-dia {"a":3,"b":3,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-430-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-430-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-430-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-430-dia {"a":4,"b":3,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-430-dia {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-430-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-430-dia {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-430-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-430-dia {"a":5,"b":1,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-430-dia {"a":4,"b":2,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-430-dia {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-430-dia {"a":3,"b":3,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-430-dia {"a":6,"b":4,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-430-dia {"a":7,"b":2,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-430-dia {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-430-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-430-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-430-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-430-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-430-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-430-dia {"a":5,"b":2,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-430-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-430-dia {"a":5,"b":2,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-430-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-430-dia {"a":5,"b":2,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-430-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-430-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-430-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-430-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-430-dia {"a":4,"b":1,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-430-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-430-dia {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-430-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-430-dia {"a":6,"b":1,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-430-dia {"a":6,"b":1,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-430-dia {"a":4,"b":1,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-430-dia {"a":5,"b":2,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-430-dia {"a":8,"b":1,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-430-noche {"a":6,"b":4,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-430-noche {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-430-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-430-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-430-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-430-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-430-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-430-noche {"a":3,"b":4,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-430-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-430-noche {"a":3,"b":5,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-430-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-430-noche {"a":3,"b":6,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-430-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-430-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-430-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-430-noche {"a":4,"b":4,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-430-noche {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-430-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-430-noche {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-430-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-430-noche {"a":5,"b":8,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-430-noche {"a":4,"b":8,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-430-noche {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-430-noche {"a":3,"b":6,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-430-noche {"a":6,"b":9,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-430-noche {"a":7,"b":6,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-430-noche {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-430-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-430-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-430-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-430-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-430-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-430-noche {"a":5,"b":3,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-430-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-430-noche {"a":5,"b":4,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-430-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-430-noche {"a":5,"b":4,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-430-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-430-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-430-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-430-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-430-noche {"a":4,"b":2,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-430-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-430-noche {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-430-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-430-noche {"a":6,"b":5,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-430-noche {"a":6,"b":5,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-430-noche {"a":4,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-430-noche {"a":5,"b":4,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-430-noche {"a":8,"b":5,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-440-dia {"a":6,"b":0,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-440-dia {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-440-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-440-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-440-dia {"a":3,"b":2,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-440-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-440-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-440-dia {"a":3,"b":2,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-440-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-440-dia {"a":3,"b":2,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-440-dia {"a":3,"b":2,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-440-dia {"a":3,"b":3,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-440-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-440-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-440-dia {"a":4,"b":3,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-440-dia {"a":4,"b":3,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-440-dia {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-440-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-440-dia {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-440-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-440-dia {"a":5,"b":1,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-440-dia {"a":4,"b":2,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-440-dia {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-440-dia {"a":3,"b":3,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-440-dia {"a":6,"b":4,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-440-dia {"a":7,"b":2,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-440-dia {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-440-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-440-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-440-dia {"a":5,"b":2,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-440-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-440-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-440-dia {"a":5,"b":2,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-440-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-440-dia {"a":5,"b":2,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-440-dia {"a":5,"b":2,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-440-dia {"a":5,"b":2,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-440-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-440-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-440-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-440-dia {"a":6,"b":1,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-440-dia {"a":4,"b":1,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-440-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-440-dia {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-440-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-440-dia {"a":6,"b":1,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-440-dia {"a":6,"b":1,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-440-dia {"a":4,"b":1,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-440-dia {"a":5,"b":2,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-440-dia {"a":8,"b":1,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}
+entrada-hoy-sin-plan-antes-440-noche {"a":6,"b":4,"c":15,"d":6,"e":1.3,"mayor":"34.4 «Hola»","err":0}
+p0-inicio-antes-440-noche {"a":3,"b":3,"c":4,"d":2,"e":2.02,"mayor":"34.4 «Vamos paso a paso»","err":0}
+p1-sin-deudas-antes-440-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-ninguna-antes-440-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-error-tasa-antes-440-noche {"a":3,"b":4,"c":8,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-foco-antes-440-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-tarjeta-larga-antes-440-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-prestamo-poliza-antes-440-noche {"a":3,"b":4,"c":7,"d":14,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-una-deuda-antes-440-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-seis-deudas-antes-440-noche {"a":3,"b":5,"c":13,"d":25,"e":1.74,"mayor":"29.6 «Deuda 7»","err":0}
+p1-nombre-largo-lista-antes-440-noche {"a":3,"b":5,"c":8,"d":15,"e":1.74,"mayor":"29.6 «Deuda 2»","err":0}
+p1-editar-antes-440-noche {"a":3,"b":6,"c":9,"d":18,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+p2-pago-antes-440-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-antes-440-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-antes-440-noche {"a":4,"b":4,"c":7,"d":4,"e":1.35,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-antes-440-noche {"a":4,"b":4,"c":7,"d":4,"e":1.64,"mayor":"29.6 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-antes-440-noche {"a":3,"b":2,"c":4,"d":3,"e":1.74,"mayor":"29.6 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-antes-440-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-antes-440-noche {"a":4,"b":2,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-antes-440-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-antes-440-noche {"a":5,"b":8,"c":15,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-montos-largos-antes-440-noche {"a":4,"b":8,"c":13,"d":4,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-no-termina-antes-440-noche {"a":3,"b":2,"c":4,"d":2,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p5-editar-una-deuda-antes-440-noche {"a":3,"b":6,"c":10,"d":20,"e":1.74,"mayor":"29.6 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-antes-440-noche {"a":6,"b":9,"c":35,"d":17,"e":1.02,"mayor":"34.4 «Deudas»","err":0}
+entrada-hoy-sin-plan-despues-440-noche {"a":7,"b":6,"c":12,"d":6,"e":1.4,"mayor":"28 «Hola»","err":0}
+p0-inicio-despues-440-noche {"a":5,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Vamos paso a paso»","err":0}
+p1-sin-deudas-despues-440-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-ninguna-despues-440-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-error-tasa-despues-440-noche {"a":5,"b":3,"c":13,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-foco-despues-440-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-tarjeta-larga-despues-440-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-prestamo-poliza-despues-440-noche {"a":5,"b":3,"c":13,"d":14,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-una-deuda-despues-440-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-seis-deudas-despues-440-noche {"a":5,"b":4,"c":18,"d":25,"e":1.65,"mayor":"28 «Deuda 7»","err":0}
+p1-nombre-largo-lista-despues-440-noche {"a":5,"b":4,"c":13,"d":15,"e":1.65,"mayor":"28 «Deuda 2»","err":0}
+p1-editar-despues-440-noche {"a":5,"b":4,"c":15,"d":18,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+p2-pago-despues-440-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-foco-despues-440-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-no-termina-despues-440-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p2-monto-largo-despues-440-noche {"a":6,"b":3,"c":6,"d":4,"e":1.4,"mayor":"28 «¿Cuánto más podés pagar cada mes?»","err":0}
+p3-ahorro-despues-440-noche {"a":4,"b":2,"c":4,"d":3,"e":1.65,"mayor":"28 «¿Cuánto apartás al mes para tu aho»","err":0}
+p4-camino-despues-440-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p4-cual-me-conviene-despues-440-noche {"a":4,"b":1,"c":6,"d":1,"e":1.38,"mayor":"30.4 «Tarjeta de tienda»","err":0}
+p5-tu-plan-despues-440-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-cambiar-lo-de-mas-despues-440-noche {"a":6,"b":5,"c":8,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-montos-largos-despues-440-noche {"a":6,"b":5,"c":8,"d":4,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p5-no-termina-despues-440-noche {"a":4,"b":2,"c":3,"d":2,"e":1.65,"mayor":"28 «Así arrancás»","err":0}
+p5-editar-una-deuda-despues-440-noche {"a":5,"b":4,"c":16,"d":20,"e":1.65,"mayor":"28 «Editá esta deuda»","err":0}
+entrada-deudas-con-plan-despues-440-noche {"a":8,"b":5,"c":18,"d":17,"e":2.43,"mayor":"68 «₡3,510,000»","err":0}

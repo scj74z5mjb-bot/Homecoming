@@ -1,0 +1,27 @@
+{
+ "caja": {
+  "x": 0,
+  "y": 544,
+  "width": 390,
+  "height": 124
+ },
+ "antes": {
+  "#xDate": [
+   23,
+   608,
+   344,
+   48
+  ]
+ },
+ "despues": {
+  "#xDate": [
+   24,
+   556,
+   342,
+   52
+  ]
+ },
+ "version": "al-lado",
+ "tema": "dia",
+ "estado": "enfocado"
+}

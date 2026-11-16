@@ -1,0 +1,98 @@
+{
+ "pendiente-390-dia": {
+  "antes": 18,
+  "despues": 18,
+  "faltan": [],
+  "sobran": []
+ },
+ "pagado-390-dia": {
+  "antes": 17,
+  "despues": 17,
+  "faltan": [],
+  "sobran": []
+ },
+ "cambiar-390-dia": {
+  "antes": 16,
+  "despues": 16,
+  "faltan": [],
+  "sobran": []
+ },
+ "una-sola-vez-390-dia": {
+  "antes": 18,
+  "despues": 18,
+  "faltan": [],
+  "sobran": []
+ },
+ "una-sola-vez-pagado-390-dia": {
+  "antes": 17,
+  "despues": 17,
+  "faltan": [],
+  "sobran": []
+ },
+ "este-mes-390-dia": {
+  "antes": 17,
+  "despues": 17,
+  "faltan": [],
+  "sobran": []
+ },
+ "de-cual-390-dia": {
+  "antes": 14,
+  "despues": 14,
+  "faltan": [],
+  "sobran": []
+ },
+ "pagado-en-gracia-390-dia": {
+  "antes": 17,
+  "despues": 17,
+  "faltan": [],
+  "sobran": []
+ },
+ "pendiente-320-dia": {
+  "antes": 18,
+  "despues": 18,
+  "faltan": [],
+  "sobran": []
+ },
+ "pendiente-375-dia": {
+  "antes": 18,
+  "despues": 18,
+  "faltan": [],
+  "sobran": []
+ },
+ "pendiente-440-dia": {
+  "antes": 18,
+  "despues": 18,
+  "faltan": [],
+  "sobran": []
+ },
+ "pendiente-440-noche": {
+  "antes": 18,
+  "despues": 18,
+  "faltan": [],
+  "sobran": []
+ },
+ "pendiente-390-noche": {
+  "antes": 18,
+  "despues": 18,
+  "faltan": [],
+  "sobran": []
+ },
+ "cambiar-320-dia": {
+  "antes": 16,
+  "despues": 16,
+  "faltan": [],
+  "sobran": []
+ },
+ "cambiar-390-noche": {
+  "antes": 16,
+  "despues": 16,
+  "faltan": [],
+  "sobran": []
+ },
+ "de-cual-390-noche": {
+  "antes": 14,
+  "despues": 14,
+  "faltan": [],
+  "sobran": []
+ }
+}

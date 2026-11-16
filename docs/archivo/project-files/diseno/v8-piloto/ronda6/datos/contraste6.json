@@ -1,0 +1,122 @@
+{
+ "despues-hoy-440-dia": {
+  "svgQ": [
+   7.36,
+   "#304DB5"
+  ],
+  "svgGear": [
+   7.36,
+   "#304DB5"
+  ]
+ },
+ "despues-hoy-440-noche": {
+  "svgQ": [
+   9.36,
+   "#2F3C6E"
+  ],
+  "svgGear": [
+   9.36,
+   "#2F3C6E"
+  ]
+ },
+ "despues-hoy-320-dia": {
+  "svgQ": [
+   7.36,
+   "#304DB5"
+  ],
+  "svgGear": [
+   7.36,
+   "#304DB5"
+  ]
+ },
+ "despues-deudas-440-dia": {
+  "svgQ": [
+   7.36,
+   "#304DB5"
+  ],
+  "svgGear": [
+   7.36,
+   "#304DB5"
+  ]
+ },
+ "despues-deudas-440-noche": {
+  "svgQ": [
+   9.36,
+   "#2F3C6E"
+  ],
+  "svgGear": [
+   9.36,
+   "#2F3C6E"
+  ]
+ },
+ "despues-deudas-320-dia": {
+  "svgQ": [
+   7.36,
+   "#304DB5"
+  ],
+  "svgGear": [
+   7.36,
+   "#304DB5"
+  ]
+ },
+ "despues-plata-440-dia": {
+  "svgQ": [
+   7.36,
+   "#304DB5"
+  ],
+  "svgGear": [
+   7.36,
+   "#304DB5"
+  ]
+ },
+ "despues-plata-440-noche": {
+  "svgQ": [
+   9.36,
+   "#2F3C6E"
+  ],
+  "svgGear": [
+   9.36,
+   "#2F3C6E"
+  ]
+ },
+ "despues-plata-320-dia": {
+  "svgQ": [
+   7.36,
+   "#304DB5"
+  ],
+  "svgGear": [
+   7.36,
+   "#304DB5"
+  ]
+ },
+ "despues-progreso-440-dia": {
+  "svgQ": [
+   7.36,
+   "#304DB5"
+  ],
+  "svgGear": [
+   7.36,
+   "#304DB5"
+  ]
+ },
+ "despues-progreso-440-noche": {
+  "svgQ": [
+   9.36,
+   "#2F3C6E"
+  ],
+  "svgGear": [
+   9.36,
+   "#2F3C6E"
+  ]
+ },
+ "despues-progreso-320-dia": {
+  "svgQ": [
+   7.36,
+   "#304DB5"
+  ],
+  "svgGear": [
+   7.36,
+   "#304DB5"
+  ]
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "capas": {
+  "light hoy": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "hoyCajitas",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "hoyCajitas",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "hoyCajitas",
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "light deudas": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "debtsBlk",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "debtsBlk",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "tabs"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "tabs"
+     ]
+    },
+    {
+     "y": 1912,
+     "capas": [
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "light plata": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "mnTop",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "mnTop",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "tabs"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "light progreso": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "intCard",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "intCard",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "intCard",
+      "tabs"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "intCard",
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "dark hoy": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "hoyCajitas",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "hoyCajitas",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "hoyCajitas",
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "dark deudas": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "debtsBlk",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "debtsBlk",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "tabs"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "tabs"
+     ]
+    },
+    {
+     "y": 1912,
+     "capas": [
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "dark plata": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "mnTop",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "mnTop",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "tabs"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "dark progreso": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "intCard",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "intCard",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "intCard",
+      "tabs"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "intCard",
+      "tabs"
+     ]
+    }
+   ]
+  }
+ },
+ "menosTransparencia": {
+  "light hoy": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "light deudas": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "light plata": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "light progreso": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "dark hoy": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "dark deudas": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "dark plata": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "dark progreso": {
+   "coincide": true,
+   "capasConFiltro": []
+  }
+ },
+ "costuras": []
+}

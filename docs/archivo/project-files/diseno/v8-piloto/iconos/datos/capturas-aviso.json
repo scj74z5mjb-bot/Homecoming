@@ -1,0 +1,98 @@
+{
+ "aviso|hoy|light": {
+  "antes": [
+   26,
+   37
+  ],
+  "ancho": null,
+  "natural": null,
+  "tercio": null,
+  "anchoPagina": 440,
+  "recorte": [
+   760,
+   896
+  ],
+  "errores": []
+ },
+ "aviso|tarrito|light": {
+  "antes": [
+   26,
+   37
+  ],
+  "ancho": 26,
+  "natural": [
+   308,
+   378
+  ],
+  "tercio": 102,
+  "anchoPagina": 440,
+  "recorte": [
+   760,
+   896
+  ],
+  "errores": []
+ },
+ "aviso|sin|light": {
+  "antes": [
+   26,
+   37
+  ],
+  "ancho": null,
+  "natural": null,
+  "tercio": null,
+  "anchoPagina": 440,
+  "recorte": [
+   770,
+   896
+  ],
+  "errores": []
+ },
+ "aviso|hoy|dark": {
+  "antes": [
+   26,
+   37
+  ],
+  "ancho": null,
+  "natural": null,
+  "tercio": null,
+  "anchoPagina": 440,
+  "recorte": [
+   760,
+   896
+  ],
+  "errores": []
+ },
+ "aviso|tarrito|dark": {
+  "antes": [
+   26,
+   37
+  ],
+  "ancho": 26,
+  "natural": [
+   308,
+   378
+  ],
+  "tercio": 102,
+  "anchoPagina": 440,
+  "recorte": [
+   760,
+   896
+  ],
+  "errores": []
+ },
+ "aviso|sin|dark": {
+  "antes": [
+   26,
+   37
+  ],
+  "ancho": null,
+  "natural": null,
+  "tercio": null,
+  "anchoPagina": 440,
+  "recorte": [
+   770,
+   896
+  ],
+  "errores": []
+ }
+}

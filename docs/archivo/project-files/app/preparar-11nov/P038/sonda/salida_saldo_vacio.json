@@ -1,0 +1,85 @@
+{
+ "hoja_deuda_botones": [
+  "full-back|‹ Atrás",
+  "edit|Cambiar",
+  "dcol|Color\nAzul\n›"
+ ],
+ "campos": [
+  [
+   "dName",
+   "Tarjeta"
+  ],
+  [
+   "dBal",
+   "620,000"
+  ],
+  [
+   "dApr",
+   "36"
+  ],
+  [
+   "dMin",
+   "55,500"
+  ],
+  [
+   "dLeft",
+   ""
+  ],
+  [
+   "dDue",
+   "5"
+  ],
+  [
+   "dIns",
+   "0"
+  ]
+ ],
+ "campo_saldo": "",
+ "confirm_abierto": null,
+ "guardado": [
+  [
+   "Tarjeta",
+   0
+  ],
+  [
+   "Préstamo Popular",
+   6400000
+  ],
+  [
+   "Carro",
+   9200000
+  ]
+ ],
+ "stickers_nuevos": [
+  "debt1"
+ ],
+ "deudas": [
+  "Deudas",
+  "Todo lo que estás pagando, en un solo lugar.",
+  "Debés en total",
+  "₡15,600,000",
+  "En 3 deudas.",
+  "Ver deuda por deuda",
+  "›",
+  "Tus deudas",
+  "Tarjeta",
+  "Esta deuda ya está en cero.",
+  "₡0",
+  "›",
+  "Préstamo Popular",
+  "cuota ₡165,000 · 18% · toca pagar el 15",
+  "₡6,400,000",
+  "›"
+ ],
+ "hoy": [
+  "Tu próximo pago",
+  "₡305,000",
+  "Préstamo Popular",
+  "Toca pagar el 15 de noviembre.",
+  "Ya pagué",
+  "Ver los 2 pagos del mes",
+  "›",
+  "Anotar un pago extra"
+ ],
+ "errores": []
+}

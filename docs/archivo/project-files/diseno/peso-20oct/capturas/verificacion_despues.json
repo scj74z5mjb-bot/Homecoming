@@ -1,0 +1,16 @@
+{
+ "light": {
+  "esquema": "light",
+  "errores": [],
+  "imgs_total": 111,
+  "rotas": [],
+  "fallos_ev": []
+ },
+ "dark": {
+  "esquema": "dark",
+  "errores": [],
+  "imgs_total": 111,
+  "rotas": [],
+  "fallos_ev": []
+ }
+}

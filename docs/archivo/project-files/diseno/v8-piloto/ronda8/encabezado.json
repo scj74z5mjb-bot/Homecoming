@@ -1,0 +1,14 @@
+{"capturas":"/mnt/project-files/diseno/v8-piloto/ronda8/capturas/","plantilla":"/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html","salida":"encabezado-hoja-vidrio.html",
+"title":"Encabezado de las hojas","h1":"El encabezado de las hojas de pantalla completa",
+"intro":["Hoy el título va en la barra de arriba, al lado de «‹ Atrás». Todas las hojas de pantalla completa usan esa misma barra, así que lo que elijás vale para todas. Van dos opciones sobre la hoja lisa. Las frases son las mismas."],
+"tabla":[["Ancho del teléfono","Título en la barra","Título grande bajo la barra"],
+["320 a 402 px","2 líneas, barra de 60 px","1 línea, barra de 56 px"],
+["414 a 440 px (el tuyo mide 440)","1 línea, barra de 56 px","1 línea, barra de 56 px"]],
+"notas":["Medido a 320, 360, 375, 390, 393, 402, 414, 430 y 440 px en Chromium. El título grande mide 22 px desde 375 px de ancho y 17 px en pantallas más angostas. El total del anillo mide 28 px, así que el título no le gana. El título grande baja el contenido 36 px a 440 y 28 px a 320. Contraste del título: 12,35 a 1 de día y 15,26 a 1 de noche en las dos opciones (el mínimo es 4,5). No comprobado en iPhone ni en Safari: el corte de línea depende de la letra que dibuja cada navegador."],
+"secciones":[
+{"h":"A 440 px, de día","p":"El ancho de tu teléfono. Aquí las dos opciones caben en una línea.","imgs":[["enc-lisa-titulo-en-la-barra-440-dia.png","Título en la barra · 440","a"],["enc-lisa-titulo-grande-bajo-la-barra-440-dia.png","Título grande bajo la barra · 440","d"]]},
+{"h":"A 390 px, de día","p":"Un iPhone de tamaño normal. El título en la barra se parte en dos líneas.","imgs":[["enc-lisa-titulo-en-la-barra-390-dia.png","Título en la barra · 390","a"],["enc-lisa-titulo-grande-bajo-la-barra-390-dia.png","Título grande bajo la barra · 390","d"]]},
+{"h":"A 320 px, de día","p":"La pantalla más angosta que probamos.","imgs":[["enc-lisa-titulo-en-la-barra-320-dia.png","Título en la barra · 320","a"],["enc-lisa-titulo-grande-bajo-la-barra-320-dia.png","Título grande bajo la barra · 320","d"]]},
+{"h":"A 390 px, de noche","p":"Lo mismo de noche.","imgs":[["enc-lisa-titulo-en-la-barra-390-noche.png","Título en la barra · noche","a"],["enc-lisa-titulo-grande-bajo-la-barra-390-noche.png","Título grande bajo la barra · noche","d"]]},
+{"h":"Otra hoja: «Historial de pagos»","p":"Para ver la regla en una hoja con título corto.","imgs":[["enc-lisa-titulo-en-la-barra-historial-390-dia.png","Historial · título en la barra","a"],["enc-lisa-titulo-grande-bajo-la-barra-historial-390-dia.png","Historial · título grande bajo la barra","d"]],"nota":"Hay hojas con títulos más largos que no se capturaron, porque no se llega a ellas con los datos de ejemplo."}
+]}

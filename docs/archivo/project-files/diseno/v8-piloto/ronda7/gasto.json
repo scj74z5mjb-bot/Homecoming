@@ -1,0 +1,15 @@
+{"capturas":"/mnt/project-files/diseno/v8-piloto/ronda7/capturas/","plantilla":"/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html","salida":"gasto-vidrio.html",
+"title":"Gasto del año en Vidrio","h1":"La hoja de un gasto del año",
+"intro":["Es la hoja que abre un gasto de la lista «Gastos del año». Va el ejemplo del marchamo. Primero como está en la 7.114 y debajo en «Vidrio». Ninguna frase ni cifra cambia."],
+"tabla":[["Medida","7.114","Vidrio"],
+["Tamaño del monto, en px","17","28"],
+["Textos en negrita o de color","9","5"],
+["Tamaños de letra","4","4"],
+["Bloques con relleno","3","3"],
+["Acciones","2","2"]],
+"notas":["En la 7.114 el monto iba del mismo tamaño que cualquier fila. Ahora es el dato que manda. El dibujo del recibo queda donde estaba, al lado del título. Medido en Chromium a 440 y a 320 px. No comprobado en iPhone ni en Safari."],
+"secciones":[
+{"h":"De día","p":"«Gasto del año» pasa a rótulo, «Marchamo» queda de título y el monto sube arriba del bloque. Un solo botón albaricoque: «Ya lo pagué».","imgs":[["antes-gasto-440-dia.png","Gasto del año · 7.114","a"],["despues-gasto-440-dia.png","Gasto del año · Vidrio","d"]],"nota":"El título «Marchamo» y el monto miden lo mismo, 28 px. El monto va en negrita y el título no. Si querés que el monto mande más, el título puede bajar de tamaño."},
+{"h":"De noche","p":"La misma hoja en modo de noche.","imgs":[["antes-gasto-440-noche.png","Gasto del año de noche · 7.114","a"],["despues-gasto-440-noche.png","Gasto del año de noche · Vidrio","d"]]},
+{"h":"En una pantalla de 320 px","p":"La hoja no cabe entera y se baja. Abajo, la misma hoja bajada.","imgs":[["despues-gasto-320-dia.png","Gasto del año a 320 px · Vidrio","d"],["despues-gasto-320-dia-bajada.png","A 320 px, bajada · Vidrio","d"]]}
+]}

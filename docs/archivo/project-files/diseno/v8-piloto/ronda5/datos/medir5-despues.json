@@ -1,0 +1,266 @@
+{
+ "despues-hoy-440-dia": {
+  "glowH": 432,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 560,
+  "finFranja": 400,
+  "franjaABloque": 160,
+  "textoAYaPague": 25,
+  "yaPagueAbajo": 400,
+  "yaPagueACirculos": 32,
+  "circuloAEtiqueta": 8,
+  "etiquetaABloque": 25,
+  "lineasEtiquetas": [
+   2,
+   2
+  ],
+  "errores": []
+ },
+ "despues-hoy-tight-440-dia": {
+  "glowH": 432,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 580,
+  "finFranja": 400,
+  "franjaABloque": 180,
+  "textoAYaPague": 25,
+  "yaPagueAbajo": 400,
+  "yaPagueACirculos": 32,
+  "circuloAEtiqueta": 8,
+  "etiquetaABloque": 25,
+  "lineasEtiquetas": [
+   3,
+   2
+  ],
+  "errores": []
+ },
+ "despues-hoy-vacio-440-dia": {
+  "glowH": 164,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 164,
+  "finFranja": 132,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-deudas-440-dia": {
+  "glowH": 384,
+  "bloque": "debtsBlk",
+  "bloqueArriba": 384,
+  "finFranja": 352,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-plata-440-dia": {
+  "glowH": 304,
+  "bloque": "mnTop",
+  "bloqueArriba": 304,
+  "finFranja": 272,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-progreso-440-dia": {
+  "glowH": 360,
+  "bloque": "intCard",
+  "bloqueArriba": 360,
+  "finFranja": 328,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-hoy-440-noche": {
+  "glowH": 432,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 560,
+  "finFranja": 400,
+  "franjaABloque": 160,
+  "textoAYaPague": 25,
+  "yaPagueAbajo": 400,
+  "yaPagueACirculos": 32,
+  "circuloAEtiqueta": 8,
+  "etiquetaABloque": 25,
+  "lineasEtiquetas": [
+   2,
+   2
+  ],
+  "errores": []
+ },
+ "despues-hoy-tight-440-noche": {
+  "glowH": 432,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 580,
+  "finFranja": 400,
+  "franjaABloque": 180,
+  "textoAYaPague": 25,
+  "yaPagueAbajo": 400,
+  "yaPagueACirculos": 32,
+  "circuloAEtiqueta": 8,
+  "etiquetaABloque": 25,
+  "lineasEtiquetas": [
+   3,
+   2
+  ],
+  "errores": []
+ },
+ "despues-hoy-vacio-440-noche": {
+  "glowH": 164,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 164,
+  "finFranja": 132,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-deudas-440-noche": {
+  "glowH": 384,
+  "bloque": "debtsBlk",
+  "bloqueArriba": 384,
+  "finFranja": 352,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-plata-440-noche": {
+  "glowH": 304,
+  "bloque": "mnTop",
+  "bloqueArriba": 304,
+  "finFranja": 272,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-progreso-440-noche": {
+  "glowH": 360,
+  "bloque": "intCard",
+  "bloqueArriba": 360,
+  "finFranja": 328,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-hoy-320-dia": {
+  "glowH": 418,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 542,
+  "finFranja": 382,
+  "franjaABloque": 160,
+  "textoAYaPague": 25,
+  "yaPagueAbajo": 382,
+  "yaPagueACirculos": 32,
+  "circuloAEtiqueta": 8,
+  "etiquetaABloque": 25,
+  "lineasEtiquetas": [
+   2,
+   2
+  ],
+  "errores": []
+ },
+ "despues-hoy-tight-320-dia": {
+  "glowH": 418,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 562,
+  "finFranja": 382,
+  "franjaABloque": 180,
+  "textoAYaPague": 25,
+  "yaPagueAbajo": 382,
+  "yaPagueACirculos": 32,
+  "circuloAEtiqueta": 8,
+  "etiquetaABloque": 25,
+  "lineasEtiquetas": [
+   3,
+   2
+  ],
+  "errores": []
+ },
+ "despues-hoy-vacio-320-dia": {
+  "glowH": 168,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 164,
+  "finFranja": 132,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-deudas-320-dia": {
+  "glowH": 374,
+  "bloque": "debtsBlk",
+  "bloqueArriba": 370,
+  "finFranja": 338,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-plata-320-dia": {
+  "glowH": 290,
+  "bloque": "mnTop",
+  "bloqueArriba": 286,
+  "finFranja": 254,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-progreso-320-dia": {
+  "glowH": 364,
+  "bloque": "intCard",
+  "bloqueArriba": 360,
+  "finFranja": 328,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-hoy-320-noche": {
+  "glowH": 418,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 542,
+  "finFranja": 382,
+  "franjaABloque": 160,
+  "textoAYaPague": 25,
+  "yaPagueAbajo": 382,
+  "yaPagueACirculos": 32,
+  "circuloAEtiqueta": 8,
+  "etiquetaABloque": 25,
+  "lineasEtiquetas": [
+   2,
+   2
+  ],
+  "errores": []
+ },
+ "despues-hoy-tight-320-noche": {
+  "glowH": 418,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 562,
+  "finFranja": 382,
+  "franjaABloque": 180,
+  "textoAYaPague": 25,
+  "yaPagueAbajo": 382,
+  "yaPagueACirculos": 32,
+  "circuloAEtiqueta": 8,
+  "etiquetaABloque": 25,
+  "lineasEtiquetas": [
+   3,
+   2
+  ],
+  "errores": []
+ },
+ "despues-hoy-vacio-320-noche": {
+  "glowH": 168,
+  "bloque": "hoyCajitas",
+  "bloqueArriba": 164,
+  "finFranja": 132,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-deudas-320-noche": {
+  "glowH": 374,
+  "bloque": "debtsBlk",
+  "bloqueArriba": 370,
+  "finFranja": 338,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-plata-320-noche": {
+  "glowH": 290,
+  "bloque": "mnTop",
+  "bloqueArriba": 286,
+  "finFranja": 254,
+  "franjaABloque": 32,
+  "errores": []
+ },
+ "despues-progreso-320-noche": {
+  "glowH": 364,
+  "bloque": "intCard",
+  "bloqueArriba": 360,
+  "finFranja": 328,
+  "franjaABloque": 32,
+  "errores": []
+ }
+}

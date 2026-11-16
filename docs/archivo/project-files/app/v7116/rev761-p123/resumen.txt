@@ -1,0 +1,127 @@
+## rev761_banco: viejo ? de None · nuevo ? de None
+   viejo RESUMEN RESUMEN 9 casos, 1 fallas errores: []
+   viejo rojo assert: ["banco.py: 1 fallas (límite conocido K014, el medio céntimo: spec 8d y 6y.3, para después de la beta; ver la nota de arriba): (c) la app 240 m / 49937964.87 y el modelo 240 m / 49937964.88"]
+   nuevo RESUMEN RESUMEN 9 casos, 1 fallas errores: []
+   nuevo rojo assert: ["banco.py: 1 fallas (límite conocido K014, el medio céntimo: spec 8d y 6y.3, para después de la beta; ver la nota de arriba): (c) la app 240 m / 49937964.87 y el modelo 240 m / 49937964.88"]
+## rev761_nombres: viejo 150 de 150 · nuevo 150 de 150
+   viejo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+   nuevo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+## ronda2_nombres: viejo 150 de 150 · nuevo 150 de 150
+   viejo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+   nuevo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+## ronda2_quitadas_azar: viejo 119 de 119 · nuevo 119 de 119
+   viejo RESUMEN {"casos": 119, "fallas": 0, "g_mayor_que_lo_de_mas": 88, "escondido": 3, "f4_probadas": 119, "n2_f4": 1}
+   nuevo RESUMEN {"casos": 119, "fallas": 0, "g_mayor_que_lo_de_mas": 88, "escondido": 3, "f4_probadas": 119, "n2_f4": 1}
+## ronda2_quitadas_azar_s2: viejo 118 de 120 · nuevo 119 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 2, "g_mayor_que_lo_de_mas": 93, "escondido": 3, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 33: ["Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Banco Azul']"]
+   viejo rojo 40: ["8d.5: «Pongo un pago extra» no está y a alguna deuda le falta algo"]
+   nuevo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 93, "escondido": 3, "f4_probadas": 120, "n2_f4": 0}
+   nuevo rojo 40: ["8d.5: «Pongo un pago extra» no está y a alguna deuda le falta algo"]
+## ronda2_quitadas_azar_s23: viejo 119 de 120 · nuevo 120 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 93, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 63: ["Tu plan «Lo de más va a Casa Gris, Banco Azul» y el modelo ['Casa Gris']"]
+   nuevo RESUMEN {"casos": 120, "fallas": 0, "g_mayor_que_lo_de_mas": 93, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+## ronda2_quitadas_azar_s29: viejo 119 de 120 · nuevo 120 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 92, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 16: ["Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Casa Gris', 'Moto Verde']"]
+   nuevo RESUMEN {"casos": 120, "fallas": 0, "g_mayor_que_lo_de_mas": 92, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+## ronda3_extras_azar: viejo 59 de 59 · nuevo 59 de 59
+   viejo RESUMEN {"casos": 59, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 5, "n2_f4": 1}
+   nuevo RESUMEN {"casos": 59, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 5, "n2_f4": 1}
+## ronda3_medias_extra: viejo 60 de 60 · nuevo 60 de 60
+   viejo RESUMEN {"casos": 60, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 7, "filas_cero": 20}
+   nuevo RESUMEN {"casos": 60, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 7, "filas_cero": 20}
+## ronda3_nombres: viejo 150 de 150 · nuevo 150 de 150
+   viejo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+   nuevo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+## ronda3_quitadas_azar: viejo 119 de 119 · nuevo 119 de 119
+   viejo RESUMEN {"casos": 119, "fallas": 0, "g_mayor_que_lo_de_mas": 88, "escondido": 3, "f4_probadas": 119, "n2_f4": 1}
+   nuevo RESUMEN {"casos": 119, "fallas": 0, "g_mayor_que_lo_de_mas": 88, "escondido": 3, "f4_probadas": 119, "n2_f4": 1}
+## ronda3_quitadas_azar_s2: viejo 118 de 120 · nuevo 119 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 2, "g_mayor_que_lo_de_mas": 93, "escondido": 3, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 33: ["Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Banco Azul']"]
+   viejo rojo 40: ["8d.5: «Pongo un pago extra» no está y a alguna deuda le falta algo"]
+   nuevo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 93, "escondido": 3, "f4_probadas": 120, "n2_f4": 0}
+   nuevo rojo 40: ["8d.5: «Pongo un pago extra» no está y a alguna deuda le falta algo"]
+## ronda3_quitadas_azar_s23: viejo 119 de 120 · nuevo 120 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 93, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 63: ["Tu plan «Lo de más va a Casa Gris, Banco Azul» y el modelo ['Casa Gris']"]
+   nuevo RESUMEN {"casos": 120, "fallas": 0, "g_mayor_que_lo_de_mas": 93, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+## ronda3_quitadas_azar_s29: viejo 119 de 120 · nuevo 120 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 92, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 16: ["Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Casa Gris', 'Moto Verde']"]
+   nuevo RESUMEN {"casos": 120, "fallas": 0, "g_mayor_que_lo_de_mas": 92, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+## ronda3_ysi_azar: viejo 59 de 59 · nuevo 59 de 59
+   viejo RESUMEN {"casos": 59, "leidos": 55, "fallas": 0, "meses": 0, "interes_modelo": 0, "interes_app": 0, "terminas_modelo": 0, "n2": 4, "todas": 4}
+   nuevo RESUMEN {"casos": 59, "leidos": 55, "fallas": 0, "meses": 0, "interes_modelo": 0, "interes_app": 0, "terminas_modelo": 0, "n2": 4, "todas": 4}
+## ronda4_extras_azar: viejo 59 de 59 · nuevo 59 de 59
+   viejo RESUMEN {"casos": 59, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 5, "n2_f4": 1}
+   nuevo RESUMEN {"casos": 59, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 5, "n2_f4": 1}
+## ronda4_medias_extra: viejo 60 de 60 · nuevo 60 de 60
+   viejo RESUMEN {"casos": 60, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 7, "filas_cero": 20}
+   nuevo RESUMEN {"casos": 60, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 7, "filas_cero": 20}
+## ronda4_nombres: viejo 150 de 150 · nuevo 150 de 150
+   viejo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+   nuevo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+## ronda4_quitadas_azar: viejo 119 de 119 · nuevo 119 de 119
+   viejo RESUMEN {"casos": 119, "fallas": 0, "g_mayor_que_lo_de_mas": 88, "escondido": 3, "f4_probadas": 119, "n2_f4": 1}
+   nuevo RESUMEN {"casos": 119, "fallas": 0, "g_mayor_que_lo_de_mas": 88, "escondido": 3, "f4_probadas": 119, "n2_f4": 1}
+## ronda4_quitadas_azar_s2: viejo 118 de 120 · nuevo 119 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 2, "g_mayor_que_lo_de_mas": 93, "escondido": 3, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 33: ["Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Banco Azul']"]
+   viejo rojo 40: ["8d.5: «Pongo un pago extra» no está y a alguna deuda le falta algo"]
+   nuevo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 93, "escondido": 3, "f4_probadas": 120, "n2_f4": 0}
+   nuevo rojo 40: ["8d.5: «Pongo un pago extra» no está y a alguna deuda le falta algo"]
+## ronda4_quitadas_azar_s23: viejo 119 de 120 · nuevo 120 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 93, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 63: ["Tu plan «Lo de más va a Casa Gris, Banco Azul» y el modelo ['Casa Gris']"]
+   nuevo RESUMEN {"casos": 120, "fallas": 0, "g_mayor_que_lo_de_mas": 93, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+## ronda4_quitadas_azar_s29: viejo 119 de 120 · nuevo 120 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 92, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 16: ["Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Casa Gris', 'Moto Verde']"]
+   nuevo RESUMEN {"casos": 120, "fallas": 0, "g_mayor_que_lo_de_mas": 92, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+## ronda4_ysi_azar: viejo 59 de 59 · nuevo 59 de 59
+   viejo RESUMEN {"casos": 59, "leidos": 55, "fallas": 0, "meses": 0, "interes_modelo": 0, "interes_app": 0, "terminas_modelo": 0, "n2": 4, "f86": 0, "partes86": 69, "todas": 4}
+   nuevo RESUMEN {"casos": 59, "leidos": 55, "fallas": 0, "meses": 0, "interes_modelo": 0, "interes_app": 0, "terminas_modelo": 0, "n2": 4, "f86": 0, "partes86": 69, "todas": 4}
+## ronda5_centimos_azar: viejo 145 de 145 · nuevo 145 de 145
+   viejo RESUMEN {"casos": 145, "fallas": 0, "sin_centimos": 5, "boton_distinto": 0, "texto_distinto": 0, "nombra_centimos": 0, "por_lugar": {}}
+   nuevo RESUMEN {"casos": 145, "fallas": 0, "sin_centimos": 5, "boton_distinto": 0, "texto_distinto": 0, "nombra_centimos": 0, "por_lugar": {}}
+## ronda5_extras_azar: viejo 59 de 59 · nuevo 59 de 59
+   viejo RESUMEN {"casos": 59, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 5, "n2_f4": 1}
+   nuevo RESUMEN {"casos": 59, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 5, "n2_f4": 1}
+## ronda5_medias_extra: viejo 60 de 60 · nuevo 60 de 60
+   viejo RESUMEN {"casos": 60, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 7, "filas_cero": 20}
+   nuevo RESUMEN {"casos": 60, "fallas": 0, "n2": 4, "f3": 0, "f4": 0, "modelo": 0, "negativo": 0, "poliza": 0, "polizas_probadas": 7, "filas_cero": 20}
+## ronda5_nombres: viejo 150 de 150 · nuevo 150 de 150
+   viejo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+   nuevo RESUMEN {"casos": 150, "fallas": 0, "extra0": 25, "cero_hoy": 80, "con_nombres": 87}
+## ronda5_quitadas_azar: viejo 119 de 119 · nuevo 119 de 119
+   viejo RESUMEN {"casos": 119, "fallas": 0, "g_mayor_que_lo_de_mas": 88, "escondido": 3, "f4_probadas": 119, "n2_f4": 1}
+   nuevo RESUMEN {"casos": 119, "fallas": 0, "g_mayor_que_lo_de_mas": 88, "escondido": 3, "f4_probadas": 119, "n2_f4": 1}
+## ronda5_quitadas_azar_s2: viejo 118 de 120 · nuevo 119 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 2, "g_mayor_que_lo_de_mas": 93, "escondido": 3, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 33: ["Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Banco Azul']"]
+   viejo rojo 40: ["8d.5: «Pongo un pago extra» no está y a alguna deuda le falta algo"]
+   nuevo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 93, "escondido": 3, "f4_probadas": 120, "n2_f4": 0}
+   nuevo rojo 40: ["8d.5: «Pongo un pago extra» no está y a alguna deuda le falta algo"]
+## ronda5_quitadas_azar_s23: viejo 119 de 120 · nuevo 120 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 93, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 63: ["Tu plan «Lo de más va a Casa Gris, Banco Azul» y el modelo ['Casa Gris']"]
+   nuevo RESUMEN {"casos": 120, "fallas": 0, "g_mayor_que_lo_de_mas": 93, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+## ronda5_quitadas_azar_s29: viejo 119 de 120 · nuevo 120 de 120
+   viejo RESUMEN {"casos": 120, "fallas": 1, "g_mayor_que_lo_de_mas": 92, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+   viejo rojo 16: ["Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Casa Gris', 'Moto Verde']"]
+   nuevo RESUMEN {"casos": 120, "fallas": 0, "g_mayor_que_lo_de_mas": 92, "escondido": 0, "f4_probadas": 120, "n2_f4": 0}
+## ronda5_ysi_azar: viejo 59 de 59 · nuevo 59 de 59
+   viejo RESUMEN {"casos": 59, "leidos": 55, "fallas": 0, "meses": 0, "interes_modelo": 0, "interes_app": 0, "terminas_modelo": 0, "n2": 4, "variantes": {"none": 19, "todas": 4, "r": 26, "spill": 9, "spill_same": 1}, "f86": 0, "partes86": 69, "todas": 4}
+   nuevo RESUMEN {"casos": 59, "leidos": 55, "fallas": 0, "meses": 0, "interes_modelo": 0, "interes_app": 0, "terminas_modelo": 0, "n2": 4, "variantes": {"none": 19, "todas": 4, "r": 26, "spill": 9, "spill_same": 1}, "f86": 0, "partes86": 69, "todas": 4}
+## v7116_k064_nombres: viejo 9 de 9 · nuevo 9 de 9
+   viejo cola: }
+   nuevo cola: }
+## v7116_n4_f3: viejo 12 de 12 · nuevo 11 de 12
+   viejo cola: {"resumen": "n4_f3", "fallan": []}
+   nuevo cola: AssertionError: n4_f3 falla: barrido
+   nuevo rojo barrido: "FALLA: ok_los_otros_56_igual_que_la_v7115"
+## v7116_n4_f3_barrido_2: viejo — · nuevo 1 de 1
+   nuevo cola: {"resumen": "n4_f3", "fallan": []}

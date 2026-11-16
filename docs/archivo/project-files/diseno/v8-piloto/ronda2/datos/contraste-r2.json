@@ -1,0 +1,5238 @@
+{
+ "corredor-dark-deudas": [
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#343F60",
+   "ratio": 6.86,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Debés en total"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3E496C",
+   "ratio": 7.86,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Deudas"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "+ Agregar una deuda",
+    "Cambiar mi pago",
+    "¿Y si…?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3B4668",
+   "ratio": 8.25,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Todo lo que estás pagando, en un solo lu"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#374263",
+   "ratio": 8.79,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡16,220,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#272E3D",
+   "ratio": 9.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus deudas",
+    "mínimo ₡55,500 · 36% · toca pagar el 5",
+    "›"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#343F60",
+   "ratio": 9.21,
+   "minimo": 4.5,
+   "ejemplos": [
+    "En 3 deudas.",
+    "Ver deuda por deuda"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta",
+    "₡620,000",
+    "Préstamo Popular"
+   ],
+   "tam": [
+    15,
+    17,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#202532",
+   "ratio": 13.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-dark-hojadeuda": [
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Cambiar"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#272E3D",
+   "ratio": 9.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Sus datos",
+    "Pagaste en total",
+    "Bajó ₡117,864 · intereses ₡22,136"
+   ],
+   "tam": [
+    12,
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#202532",
+   "ratio": 9.1,
+   "minimo": 4.5,
+   "ejemplos": [
+    "‹ Atrás"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#202532",
+   "ratio": 10.13,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Historial de pagos"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Saldo",
+    "₡620,000",
+    "Tasa al año"
+   ],
+   "tam": [
+    15,
+    17,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#202532",
+   "ratio": 13.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-dark-hoy": [
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#343F60",
+   "ratio": 6.16,
+   "minimo": 4.5,
+   "ejemplos": [
+    "01"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#354061",
+   "ratio": 6.76,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu próximo pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3F4A6D",
+   "ratio": 7.74,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Hola"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ya pagué"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3D486A",
+   "ratio": 7.99,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Hoy es miércoles 11 de noviembre."
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#A8D4C8",
+   "fondo": "#272E3D",
+   "ratio": 8.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "56 h menos desde que empezaste"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#394466",
+   "ratio": 8.51,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡140,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#272E3D",
+   "ratio": 9.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu deuda, en horas de trabajo",
+    "Hasta tu día de pago",
+    "hasta el 24"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#343F60",
+   "ratio": 9.21,
+   "minimo": 4.5,
+   "ejemplos": [
+    "TarjetaToca pagar el 5 de noviembre.",
+    "Ver los 3 pagos del mes"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "h",
+    "1,935",
+    "₡41,292"
+   ],
+   "tam": [
+    17,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#202532",
+   "ratio": 13.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus próximos pasos",
+    "Anotar un pago extra",
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    12,
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-dark-plata": [
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#343F60",
+   "ratio": 6.86,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que te queda"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3D486B",
+   "ratio": 7.98,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Tu plata"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "+ Agregar un gasto del año"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#394566",
+   "ratio": 8.41,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que te queda este mes."
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#272E3D",
+   "ratio": 9.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Por día",
+    "del mes, parejo",
+    "Hasta tu día de pago"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#354061",
+   "ratio": 9.07,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡41,292"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#202532",
+   "fondo": "#B5C6FF",
+   "ratio": 9.1,
+   "minimo": 4.5,
+   "ejemplos": [
+    "PRO"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡1,300",
+    "13 días",
+    "₡800,000"
+   ],
+   "tam": [
+    17,
+    20,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#202532",
+   "ratio": 13.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar a mano",
+    "Presupuesto por grupo",
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-dark-progreso": [
+  {
+   "texto": "#202532",
+   "fondo": "#E98664",
+   "ratio": 5.87,
+   "minimo": 3.0,
+   "ejemplos": [
+    "2"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#202532",
+   "fondo": "#7BA3F6",
+   "ratio": 6.13,
+   "minimo": 3.0,
+   "ejemplos": [
+    "1"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#202532",
+   "fondo": "#21BFA0",
+   "ratio": 6.58,
+   "minimo": 3.0,
+   "ejemplos": [
+    "3"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#343F60",
+   "ratio": 6.86,
+   "minimo": 4.5,
+   "ejemplos": [
+    "horas a casa"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3E496C",
+   "ratio": 7.86,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Progreso"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Agregué",
+    "Usé"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#A8D4C8",
+   "fondo": "#272E3D",
+   "ratio": 8.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "1 mes",
+    "2 meses"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#384365",
+   "ratio": 8.64,
+   "minimo": 3.0,
+   "ejemplos": [
+    "56"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#364162",
+   "ratio": 8.93,
+   "minimo": 3.0,
+   "ejemplos": [
+    "h"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#272E3D",
+   "ratio": 9.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus intereses",
+    "pagaste este año",
+    "Tu lista"
+   ],
+   "tam": [
+    12,
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#343F60",
+   "ratio": 9.21,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Faltan 117 h para un mes de trabajo.",
+    "Cuánto del camino llevás",
+    "2%"
+   ],
+   "tam": [
+    15,
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡331,949",
+    "Con tu plan te ahorrás",
+    "₡2,340,015"
+   ],
+   "tam": [
+    15,
+    17,
+    20,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#202532",
+   "ratio": 13.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus logros",
+    "8 de 26",
+    "Historial de pagos"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-dark-yapague": [
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar el pago"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#A8D4C8",
+   "fondo": "#202532",
+   "ratio": 9.41,
+   "minimo": 3.0,
+   "ejemplos": [
+    "15 h"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#202532",
+   "ratio": 10.13,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Total pagado",
+    "Bajó la deuda",
+    "Horas a casa"
+   ],
+   "tam": [
+    12,
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 3.0,
+   "ejemplos": [
+    "140,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#202532",
+   "ratio": 13.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ya pagué",
+    "Tarjeta",
+    "₡121,400"
+   ],
+   "tam": [
+    17,
+    20,
+    28
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-light-deudas": [
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#4A64BE",
+   "ratio": 5.44,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Deudas"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Debés en total"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#425DBB",
+   "ratio": 5.97,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Todo lo que estás pagando, en un solo lu"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FFFFFF",
+   "ratio": 6.99,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus deudas",
+    "mínimo ₡55,500 · 36% · toca pagar el 5",
+    "›"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#324FB6",
+   "ratio": 7.17,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡16,220,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "En 3 deudas.",
+    "Ver deuda por deuda"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#FFFFFF",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "+ Agregar una deuda",
+    "Cambiar mi pago",
+    "¿Y si…?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1E7",
+   "ratio": 12.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FFFFFF",
+   "ratio": 14.14,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta",
+    "₡620,000",
+    "Préstamo Popular"
+   ],
+   "tam": [
+    15,
+    17,
+    28
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-light-hojadeuda": [
+  {
+   "texto": "#53596A",
+   "fondo": "#F6F1E7",
+   "ratio": 6.21,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Historial de pagos"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#F6F1E7",
+   "ratio": 6.54,
+   "minimo": 4.5,
+   "ejemplos": [
+    "‹ Atrás"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FFFFFF",
+   "ratio": 6.99,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Sus datos",
+    "Pagaste en total",
+    "Bajó ₡117,864 · intereses ₡22,136"
+   ],
+   "tam": [
+    12,
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#FFFFFF",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Cambiar"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1E7",
+   "ratio": 12.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FFFFFF",
+   "ratio": 14.14,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Saldo",
+    "₡620,000",
+    "Tasa al año"
+   ],
+   "tam": [
+    15,
+    17,
+    28
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-light-hoy": [
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#4B65BF",
+   "ratio": 5.37,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Hola"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#324FB6",
+   "ratio": 5.59,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu próximo pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#4661BD",
+   "ratio": 5.67,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Hoy es miércoles 11 de noviembre."
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#DBE5F1",
+   "ratio": 5.78,
+   "minimo": 4.5,
+   "ejemplos": [
+    "01"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#3B57B9",
+   "ratio": 6.46,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡140,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FFFFFF",
+   "ratio": 6.99,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu deuda, en horas de trabajo",
+    "Hasta tu día de pago",
+    "hasta el 24"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#285F55",
+   "fondo": "#FFFFFF",
+   "ratio": 7.35,
+   "minimo": 4.5,
+   "ejemplos": [
+    "56 h menos desde que empezaste"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "TarjetaToca pagar el 5 de noviembre.",
+    "Ver los 3 pagos del mes"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ya pagué"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1E7",
+   "ratio": 12.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus próximos pasos",
+    "Anotar un pago extra",
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    12,
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FFFFFF",
+   "ratio": 14.14,
+   "minimo": 4.5,
+   "ejemplos": [
+    "h",
+    "1,935",
+    "₡41,292"
+   ],
+   "tam": [
+    17,
+    28
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-light-plata": [
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#4761BD",
+   "ratio": 5.66,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Tu plata"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que te queda"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#3E59BA",
+   "ratio": 6.28,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que te queda este mes."
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#304DB5",
+   "ratio": 6.54,
+   "minimo": 4.5,
+   "ejemplos": [
+    "PRO"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FFFFFF",
+   "ratio": 6.99,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Por día",
+    "del mes, parejo",
+    "Hasta tu día de pago"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡41,292"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#FFFFFF",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "+ Agregar un gasto del año"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1E7",
+   "ratio": 12.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar a mano",
+    "Presupuesto por grupo",
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FFFFFF",
+   "ratio": 14.14,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡1,300",
+    "13 días",
+    "₡800,000"
+   ],
+   "tam": [
+    17,
+    20,
+    28
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-light-progreso": [
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#009276",
+   "ratio": 3.91,
+   "minimo": 3.0,
+   "ejemplos": [
+    "3"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#5277C7",
+   "ratio": 4.35,
+   "minimo": 3.0,
+   "ejemplos": [
+    "1"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#B95C3A",
+   "ratio": 4.51,
+   "minimo": 3.0,
+   "ejemplos": [
+    "2"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#4963BE",
+   "ratio": 5.51,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Progreso"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "ejemplos": [
+    "horas a casa"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#3955B8",
+   "ratio": 6.63,
+   "minimo": 3.0,
+   "ejemplos": [
+    "56"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FFFFFF",
+   "ratio": 6.99,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus intereses",
+    "pagaste este año",
+    "Tu lista"
+   ],
+   "tam": [
+    12,
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#3450B6",
+   "ratio": 7.07,
+   "minimo": 3.0,
+   "ejemplos": [
+    "h"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#285F55",
+   "fondo": "#FFFFFF",
+   "ratio": 7.35,
+   "minimo": 4.5,
+   "ejemplos": [
+    "1 mes",
+    "2 meses"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Faltan 117 h para un mes de trabajo.",
+    "Cuánto del camino llevás",
+    "2%"
+   ],
+   "tam": [
+    15,
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#FFFFFF",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Agregué",
+    "Usé"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1E7",
+   "ratio": 12.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus logros",
+    "8 de 26",
+    "Historial de pagos"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FFFFFF",
+   "ratio": 14.14,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡331,949",
+    "Con tu plan te ahorrás",
+    "₡2,340,015"
+   ],
+   "tam": [
+    15,
+    17,
+    20,
+    28
+   ],
+   "pasa": true
+  }
+ ],
+ "corredor-light-yapague": [
+  {
+   "texto": "#53596A",
+   "fondo": "#F6F1E7",
+   "ratio": 6.21,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Total pagado",
+    "Bajó la deuda",
+    "Horas a casa"
+   ],
+   "tam": [
+    12,
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#285F55",
+   "fondo": "#F6F1E7",
+   "ratio": 6.53,
+   "minimo": 3.0,
+   "ejemplos": [
+    "15 h"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar el pago"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1E7",
+   "ratio": 12.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ya pagué",
+    "Tarjeta",
+    "₡121,400"
+   ],
+   "tam": [
+    17,
+    20,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FFFFFF",
+   "ratio": 14.14,
+   "minimo": 3.0,
+   "ejemplos": [
+    "140,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  }
+ ],
+ "sincrema-light-deudas": [
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#4A64BE",
+   "ratio": 5.44,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Deudas"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#575E6E",
+   "fondo": "#F1F0EC",
+   "ratio": 5.7,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus deudas",
+    "mínimo ₡55,500 · 36% · toca pagar el 5",
+    "›"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Debés en total"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#425DBB",
+   "ratio": 5.97,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Todo lo que estás pagando, en un solo lu"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#F1F0EC",
+   "ratio": 6.45,
+   "minimo": 4.5,
+   "ejemplos": [
+    "+ Agregar una deuda",
+    "Cambiar mi pago",
+    "¿Y si…?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#324FB6",
+   "ratio": 7.17,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡16,220,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "En 3 deudas.",
+    "Ver deuda por deuda"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1F0EC",
+   "ratio": 12.4,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta",
+    "₡620,000",
+    "Préstamo Popular"
+   ],
+   "tam": [
+    15,
+    17,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBFAF8",
+   "ratio": 13.55,
+   "minimo": 4.5,
+   "ejemplos": [
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "sincrema-light-hoy": [
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#4B65BF",
+   "ratio": 5.37,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Hola"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#324FB6",
+   "ratio": 5.59,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu próximo pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#4661BD",
+   "ratio": 5.67,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Hoy es miércoles 11 de noviembre."
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#575E6E",
+   "fondo": "#F1F0EC",
+   "ratio": 5.7,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu deuda, en horas de trabajo",
+    "Hasta tu día de pago",
+    "hasta el 24"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#DBE5F1",
+   "ratio": 5.78,
+   "minimo": 4.5,
+   "ejemplos": [
+    "01"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#285F55",
+   "fondo": "#F1F0EC",
+   "ratio": 6.44,
+   "minimo": 4.5,
+   "ejemplos": [
+    "56 h menos desde que empezaste"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#3B57B9",
+   "ratio": 6.46,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡140,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "TarjetaToca pagar el 5 de noviembre.",
+    "Ver los 3 pagos del mes"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ya pagué"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1F0EC",
+   "ratio": 12.4,
+   "minimo": 4.5,
+   "ejemplos": [
+    "h",
+    "1,935",
+    "₡41,292"
+   ],
+   "tam": [
+    17,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBFAF8",
+   "ratio": 13.55,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus próximos pasos",
+    "Anotar un pago extra",
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    12,
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-dark-deudas": [
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "ratio": 6.98,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Debés en total"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#303244",
+   "ratio": 7.5,
+   "minimo": 4.5,
+   "ejemplos": [
+    "+ Agregar una deuda"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#353645",
+   "ratio": 7.88,
+   "minimo": 4.5,
+   "ejemplos": [
+    "›"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#343644",
+   "ratio": 7.91,
+   "minimo": 4.5,
+   "ejemplos": [
+    "›"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#32354A",
+   "ratio": 7.97,
+   "minimo": 4.5,
+   "ejemplos": [
+    "cuota ₡165,000 · 18% · toca pagar el 15"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Cambiar mi pago",
+    "¿Y si…?",
+    "Revisar mi plan paso a paso"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#313447",
+   "ratio": 8.12,
+   "minimo": 4.5,
+   "ejemplos": [
+    "cuota ₡215,000 · 11.5% · toca pagar el 2"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2F344A",
+   "ratio": 8.13,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mínimo ₡55,500 · 36% · toca pagar el 5"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2D344A",
+   "ratio": 8.17,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mínimo ₡55,500 · 36% · toca pagar el 5"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2C3248",
+   "ratio": 8.39,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus deudas"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2F3243",
+   "ratio": 8.39,
+   "minimo": 4.5,
+   "ejemplos": [
+    "›"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#272E3D",
+   "ratio": 9.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu plan",
+    "al mes, a tus deudas",
+    "Cuánto va a cada deuda este mes"
+   ],
+   "tam": [
+    12,
+    13,
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2F3C6E",
+   "ratio": 9.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Deudas",
+    "Todo lo que estás pagando, en un solo lu",
+    "₡16,220,000"
+   ],
+   "tam": [
+    15,
+    17,
+    28,
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#343646",
+   "ratio": 10.59,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡6,400,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#31354A",
+   "ratio": 10.73,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Préstamo Popular"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#333545",
+   "ratio": 10.75,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡620,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#323448",
+   "ratio": 10.84,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Carro"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2D3349",
+   "ratio": 11.1,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2F3244",
+   "ratio": 11.23,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡9,200,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡520,000",
+    "Tus pagos",
+    "₡435,500"
+   ],
+   "tam": [
+    15,
+    17,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#1A1E29",
+   "ratio": 14.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-dark-hojadeuda": [
+  {
+   "texto": "#CBD6FF",
+   "fondo": "#3A3944",
+   "ratio": 7.9,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Cambiar"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#323849",
+   "ratio": 8.04,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Bajó ₡114,431 · intereses ₡25,569"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#2F3646",
+   "ratio": 8.32,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Bajó ₡117,864 · intereses ₡22,136"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#272D3B",
+   "ratio": 9.48,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Sus datos"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#282C36",
+   "ratio": 9.61,
+   "minimo": 4.5,
+   "ejemplos": [
+    "13 h"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#272C37",
+   "ratio": 9.63,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Pagaste en total"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#272C35",
+   "ratio": 9.65,
+   "minimo": 4.5,
+   "ejemplos": [
+    "14 h"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#313748",
+   "ratio": 10.54,
+   "minimo": 4.5,
+   "ejemplos": [
+    "5 de agosto de 2026"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#353642",
+   "ratio": 10.61,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡620,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CBD6FF",
+   "fondo": "#1E2330",
+   "ratio": 10.91,
+   "minimo": 4.5,
+   "ejemplos": [
+    "‹ Atrás"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2E3444",
+   "ratio": 11.03,
+   "minimo": 4.5,
+   "ejemplos": [
+    "5 de setiembre de 2026"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2E3342",
+   "ratio": 11.18,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Pagos anotados"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#30323F",
+   "ratio": 11.28,
+   "minimo": 4.5,
+   "ejemplos": [
+    "36%"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2D303E",
+   "ratio": 11.63,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Horas a casa"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2B303D",
+   "ratio": 11.71,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡55,500"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2A2F3A",
+   "ratio": 11.91,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Intereses"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#161A28",
+   "ratio": 11.92,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Historial de pagos"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#282E39",
+   "ratio": 12.11,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡140,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#292D38",
+   "ratio": 12.22,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡140,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272D3B",
+   "ratio": 12.23,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Saldo",
+    "Tasa al año",
+    "Pago mínimo"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#282D38",
+   "ratio": 12.25,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Bajó la deuda"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#292C36",
+   "ratio": 12.37,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡232,295",
+    "₡47,705"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#282C36",
+   "ratio": 12.41,
+   "minimo": 4.5,
+   "ejemplos": [
+    "27 h",
+    "2"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272C37",
+   "ratio": 12.42,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡280,000"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#1E2330",
+   "ratio": 13.94,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-dark-hoy": [
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#384054",
+   "ratio": 6.15,
+   "minimo": 4.5,
+   "ejemplos": [
+    "01"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "ratio": 6.98,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu próximo pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#A8D4C8",
+   "fondo": "#32354A",
+   "ratio": 7.41,
+   "minimo": 4.5,
+   "ejemplos": [
+    "56 h menos desde que empezaste"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ya pagué"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#31354B",
+   "ratio": 7.98,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu deuda, en horas de trabajo"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#31354A",
+   "ratio": 8.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu deuda, en horas de trabajo"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#323547",
+   "ratio": 8.01,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Hasta tu día de pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#323447",
+   "ratio": 8.09,
+   "minimo": 4.5,
+   "ejemplos": [
+    "hasta el 24"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#272E3D",
+   "ratio": 9.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Decidí antes de que llegue a dónde va ca",
+    "›",
+    "Un consejo"
+   ],
+   "tam": [
+    12,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3E3E4E",
+   "ratio": 9.31,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar un pago extra"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2F3C6E",
+   "ratio": 9.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Hola",
+    "Hoy es miércoles 11 de noviembre.",
+    "₡140,000"
+   ],
+   "tam": [
+    15,
+    17,
+    28,
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3D3C4A",
+   "ratio": 9.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar un pago extra"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#383C52",
+   "ratio": 9.63,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ver los 3 pagos del mes"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#373A4E",
+   "ratio": 9.93,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ver los 3 pagos del mes"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3C3946",
+   "ratio": 10.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus próximos pasos"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#343646",
+   "ratio": 10.59,
+   "minimo": 3.0,
+   "ejemplos": [
+    "h"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#323547",
+   "ratio": 10.75,
+   "minimo": 3.0,
+   "ejemplos": [
+    "1,935"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#303345",
+   "ratio": 11.07,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡41,292"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu aguinaldo",
+    "Si pagás solo el mínimo de la tarjeta, l"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#1A1E29",
+   "ratio": 14.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-dark-plata": [
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "ratio": 6.98,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que te queda"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2F354A",
+   "ratio": 8.04,
+   "minimo": 4.5,
+   "ejemplos": [
+    "hasta el 24"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#323448",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo básico hasta tu día de pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "+ Agregar un gasto del año"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#323447",
+   "ratio": 8.09,
+   "minimo": 4.5,
+   "ejemplos": [
+    "te quedan de ₡800,000"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2D344C",
+   "ratio": 8.15,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Hasta tu día de pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2D3248",
+   "ratio": 8.37,
+   "minimo": 4.5,
+   "ejemplos": [
+    "del mes, parejo"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2C3248",
+   "ratio": 8.39,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Por día"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#272E3D",
+   "ratio": 9.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu mes",
+    "›",
+    "Por pagar"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#202532",
+   "fondo": "#B5C6FF",
+   "ratio": 9.1,
+   "minimo": 4.5,
+   "ejemplos": [
+    "PRO"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2F3C6E",
+   "ratio": 9.36,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Tu plata",
+    "Lo que te queda este mes.",
+    "₡41,292"
+   ],
+   "tam": [
+    15,
+    28,
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#343546",
+   "ratio": 10.7,
+   "minimo": 3.0,
+   "ejemplos": [
+    "13 días"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#323548",
+   "ratio": 10.73,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡800,000"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#303345",
+   "ratio": 11.07,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡1,300"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Te llega al mes",
+    "₡1,450,000",
+    "Lo básico"
+   ],
+   "tam": [
+    17,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#1A1E29",
+   "ratio": 14.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar a mano",
+    "Presupuesto por grupo",
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-dark-progreso": [
+  {
+   "texto": "#202532",
+   "fondo": "#E98664",
+   "ratio": 5.87,
+   "minimo": 3.0,
+   "ejemplos": [
+    "2"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#202532",
+   "fondo": "#7BA3F6",
+   "ratio": 6.13,
+   "minimo": 3.0,
+   "ejemplos": [
+    "1"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#202532",
+   "fondo": "#21BFA0",
+   "ratio": 6.58,
+   "minimo": 3.0,
+   "ejemplos": [
+    "3"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "ratio": 6.98,
+   "minimo": 4.5,
+   "ejemplos": [
+    "horas a casa"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Agregué",
+    "Usé"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#323346",
+   "ratio": 8.19,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu lista"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2F3349",
+   "ratio": 8.22,
+   "minimo": 4.5,
+   "ejemplos": [
+    "pagaste este año"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#A8D4C8",
+   "fondo": "#272E3D",
+   "ratio": 8.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "1 mes",
+    "2 meses"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2E3246",
+   "ratio": 8.37,
+   "minimo": 4.5,
+   "ejemplos": [
+    "La próxima"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#2C3248",
+   "ratio": 8.39,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus intereses"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#282F44",
+   "ratio": 8.8,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mar. 2027"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#272E3D",
+   "ratio": 9.0,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ahorro de emergencia",
+    "2.2 meses de lo básico",
+    "3 meses"
+   ],
+   "tam": [
+    12,
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#222B40",
+   "ratio": 9.35,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mar. 2029"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2F3C6E",
+   "ratio": 9.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Progreso",
+    "h",
+    "56"
+   ],
+   "tam": [
+    15,
+    17,
+    28,
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CFD2DC",
+   "fondo": "#21293C",
+   "ratio": 9.61,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mar. 2030"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#353645",
+   "ratio": 10.57,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡2,340,015"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#323549",
+   "ratio": 10.71,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ver tus intereses"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2D354C",
+   "ratio": 10.81,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Con tu plan te ahorrás"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2D3349",
+   "ratio": 11.1,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡331,949"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2D3146",
+   "ratio": 11.38,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2D3144",
+   "ratio": 11.41,
+   "minimo": 4.5,
+   "ejemplos": [
+    "en 4 meses"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2A2F42",
+   "ratio": 11.78,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Préstamo Popular"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2A2F41",
+   "ratio": 11.8,
+   "minimo": 4.5,
+   "ejemplos": [
+    "en 2 años y 4 meses"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272E3D",
+   "ratio": 12.08,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡1,800,000",
+    "Siguiente paso",
+    "faltan ₡600,000"
+   ],
+   "tam": [
+    17,
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272D3E",
+   "ratio": 12.18,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Carro"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272C3D",
+   "ratio": 12.32,
+   "minimo": 4.5,
+   "ejemplos": [
+    "en 3 años y 4 meses"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#1A1E29",
+   "ratio": 14.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus logros",
+    "8 de 26",
+    "Historial de pagos"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-dark-yapague": [
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar el pago"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#1F2537",
+   "ratio": 10.49,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Intereses ₡18,600 · 11 de noviembre de 2"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#A8D4C8",
+   "fondo": "#181B26",
+   "ratio": 10.56,
+   "minimo": 3.0,
+   "ejemplos": [
+    "15 h"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#1D2232",
+   "ratio": 10.89,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que pagás por encima de los intereses"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#1B2030",
+   "ratio": 11.15,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que pagás por encima de los intereses"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#1A1F2E",
+   "ratio": 11.3,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Homecoming nunca mueve plata, solo anota"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#1A1F2D",
+   "ratio": 11.31,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Horas a casa"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#191D29",
+   "ratio": 11.57,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Bajó la deuda"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#171C2A",
+   "ratio": 11.69,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Total pagado"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#272C39",
+   "ratio": 12.39,
+   "minimo": 3.0,
+   "ejemplos": [
+    "140,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#1E2435",
+   "ratio": 13.73,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Cambiar intereses o fecha"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#23222A",
+   "ratio": 13.99,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Ya pagué"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#22222B",
+   "ratio": 14.01,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#181C26",
+   "ratio": 15.13,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡121,400"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-light-deudas": [
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Debés en total"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FCE7DA",
+   "ratio": 5.85,
+   "minimo": 4.5,
+   "ejemplos": [
+    "›"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FCE7D9",
+   "ratio": 5.85,
+   "minimo": 4.5,
+   "ejemplos": [
+    "›"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FBEBE1",
+   "ratio": 6.01,
+   "minimo": 4.5,
+   "ejemplos": [
+    "›"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F7EDE7",
+   "ratio": 6.06,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mínimo ₡55,500 · 36% · toca pagar el 5"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F6EDE8",
+   "ratio": 6.06,
+   "minimo": 4.5,
+   "ejemplos": [
+    "cuota ₡165,000 · 18% · toca pagar el 15"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F3EFEF",
+   "ratio": 6.12,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus deudas"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F5F0ED",
+   "ratio": 6.18,
+   "minimo": 4.5,
+   "ejemplos": [
+    "cuota ₡215,000 · 11.5% · toca pagar el 2"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FBEFE8",
+   "ratio": 6.19,
+   "minimo": 4.5,
+   "ejemplos": [
+    "cuota ₡165,000 · 18% · toca pagar el 15"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FDEFE6",
+   "ratio": 6.21,
+   "minimo": 4.5,
+   "ejemplos": [
+    "cuota ₡215,000 · 11.5% · toca pagar el 2"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F9F0EB",
+   "ratio": 6.22,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mínimo ₡55,500 · 36% · toca pagar el 5"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#FDF0E7",
+   "ratio": 6.58,
+   "minimo": 4.5,
+   "ejemplos": [
+    "+ Agregar una deuda"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FBF8F3",
+   "ratio": 6.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu plan",
+    "al mes, a tus deudas",
+    "Cuánto va a cada deuda este mes"
+   ],
+   "tam": [
+    12,
+    13,
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#FBF8F3",
+   "ratio": 6.94,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Cambiar mi pago",
+    "¿Y si…?",
+    "Revisar mi plan paso a paso"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Deudas",
+    "Todo lo que estás pagando, en un solo lu",
+    "₡16,220,000"
+   ],
+   "tam": [
+    15,
+    17,
+    28,
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FCE8DC",
+   "ratio": 11.93,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡620,000",
+    "₡6,400,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FAECE3",
+   "ratio": 12.23,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡9,200,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F4EFED",
+   "ratio": 12.4,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Préstamo Popular"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F5F0E6",
+   "ratio": 12.45,
+   "minimo": 4.5,
+   "ejemplos": [
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FCEFE7",
+   "ratio": 12.55,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Carro"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1EF",
+   "ratio": 12.62,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBF8F3",
+   "ratio": 13.35,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡520,000",
+    "Tus pagos",
+    "₡435,500"
+   ],
+   "tam": [
+    15,
+    17,
+    28
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-light-hojadeuda": [
+  {
+   "texto": "#CBD6FF",
+   "fondo": "#595666",
+   "ratio": 4.95,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Cambiar"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#495374",
+   "ratio": 5.21,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Bajó ₡114,431 · intereses ₡25,569"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#4A526D",
+   "ratio": 5.32,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Bajó ₡117,864 · intereses ₡22,136"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#4B515C",
+   "ratio": 5.49,
+   "minimo": 4.5,
+   "ejemplos": [
+    "13 h"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#4B505C",
+   "ratio": 5.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Pagaste en total"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#4B505B",
+   "ratio": 5.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "14 h"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#495272",
+   "ratio": 6.83,
+   "minimo": 4.5,
+   "ejemplos": [
+    "5 de agosto de 2026"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4A526C",
+   "ratio": 6.87,
+   "minimo": 4.5,
+   "ejemplos": [
+    "5 de setiembre de 2026"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4B5268",
+   "ratio": 6.89,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Pagos anotados"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4B5263",
+   "ratio": 6.94,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Horas a casa"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4B515F",
+   "ratio": 7.06,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Intereses",
+    "₡140,000"
+   ],
+   "tam": [
+    15,
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4C505D",
+   "ratio": 7.14,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡140,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4B505C",
+   "ratio": 7.17,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Bajó la deuda"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4A505C",
+   "ratio": 7.19,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡280,000"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4E4E62",
+   "ratio": 7.2,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡620,000"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4C4F5A",
+   "ratio": 7.25,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡232,295",
+    "2"
+   ],
+   "tam": [
+    15,
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#4C4F59",
+   "ratio": 7.26,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡47,705",
+    "27 h"
+   ],
+   "tam": [
+    15,
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#343E5A",
+   "ratio": 7.29,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Sus datos"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#353C4E",
+   "ratio": 7.58,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Historial de pagos"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#454960",
+   "ratio": 7.85,
+   "minimo": 4.5,
+   "ejemplos": [
+    "36%"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3A425C",
+   "ratio": 8.83,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡55,500"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#37405A",
+   "ratio": 9.13,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Color",
+    "Azul"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#CBD6FF",
+   "fondo": "#2A3040",
+   "ratio": 9.15,
+   "minimo": 4.5,
+   "ejemplos": [
+    "‹ Atrás"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#343E5A",
+   "ratio": 9.41,
+   "minimo": 4.5,
+   "ejemplos": [
+    "5"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#333E5A",
+   "ratio": 9.43,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Saldo",
+    "Tasa al año",
+    "Pago mínimo"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#2A3040",
+   "ratio": 11.69,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-light-hoy": [
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu próximo pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#E6E6EC",
+   "ratio": 5.92,
+   "minimo": 4.5,
+   "ejemplos": [
+    "01"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F4EFED",
+   "ratio": 6.13,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu deuda, en horas de trabajo"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F5F0EE",
+   "ratio": 6.18,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Hasta tu día de pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FBEFE8",
+   "ratio": 6.19,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu deuda, en horas de trabajo"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FDEFE6",
+   "ratio": 6.21,
+   "minimo": 4.5,
+   "ejemplos": [
+    "hasta el 24"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#285F55",
+   "fondo": "#F6EEEA",
+   "ratio": 6.42,
+   "minimo": 4.5,
+   "ejemplos": [
+    "56 h menos desde que empezaste"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FBF8F3",
+   "ratio": 6.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Decidí antes de que llegue a dónde va ca",
+    "›"
+   ],
+   "tam": [
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FFFFFF",
+   "ratio": 6.99,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Un consejo"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Hola",
+    "Hoy es miércoles 11 de noviembre.",
+    "₡140,000"
+   ],
+   "tam": [
+    15,
+    17,
+    28,
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ya pagué"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#EAD6C9",
+   "ratio": 10.07,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar un pago extra"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#EAD7CC",
+   "ratio": 10.16,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar un pago extra"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#E5E1E0",
+   "ratio": 10.89,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ver los 3 pagos del mes"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#E6E2E1",
+   "ratio": 10.99,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ver los 3 pagos del mes"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F3E0D2",
+   "ratio": 11.04,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus próximos pasos"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FCE8DB",
+   "ratio": 11.92,
+   "minimo": 3.0,
+   "ejemplos": [
+    "h"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBE9DE",
+   "ratio": 11.99,
+   "minimo": 3.0,
+   "ejemplos": [
+    "1,935"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBEBE1",
+   "ratio": 12.17,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡41,292"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F5F0E6",
+   "ratio": 12.45,
+   "minimo": 4.5,
+   "ejemplos": [
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBF8F3",
+   "ratio": 13.35,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu aguinaldo"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FFFFFF",
+   "ratio": 14.14,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Si pagás solo el mínimo de la tarjeta, l"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-light-plata": [
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que te queda"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F5EEEA",
+   "ratio": 6.09,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo básico hasta tu día de pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F3EFEF",
+   "ratio": 6.12,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Por día"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F4F0EF",
+   "ratio": 6.18,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Hasta tu día de pago"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F5F0EE",
+   "ratio": 6.18,
+   "minimo": 4.5,
+   "ejemplos": [
+    "te quedan de ₡800,000"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F8F0EC",
+   "ratio": 6.21,
+   "minimo": 4.5,
+   "ejemplos": [
+    "hasta el 24"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F5F1F0",
+   "ratio": 6.23,
+   "minimo": 4.5,
+   "ejemplos": [
+    "del mes, parejo"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#304DB5",
+   "ratio": 6.54,
+   "minimo": 4.5,
+   "ejemplos": [
+    "PRO"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FBF8F3",
+   "ratio": 6.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu mes",
+    "›",
+    "Por pagar"
+   ],
+   "tam": [
+    12,
+    13,
+    15,
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#FBF8F3",
+   "ratio": 6.94,
+   "minimo": 4.5,
+   "ejemplos": [
+    "+ Agregar un gasto del año"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Tu plata",
+    "Lo que te queda este mes.",
+    "₡41,292"
+   ],
+   "tam": [
+    15,
+    28,
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FCE8DB",
+   "ratio": 11.92,
+   "minimo": 3.0,
+   "ejemplos": [
+    "13 días"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F8EAE1",
+   "ratio": 12.02,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡1,300"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F5F0E6",
+   "ratio": 12.45,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar a mano"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F0EE",
+   "ratio": 12.53,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡800,000"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1E7",
+   "ratio": 12.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Presupuesto por grupo",
+    "¿Cómo funciona esta pantalla?"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBF8F3",
+   "ratio": 13.35,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Te llega al mes",
+    "₡1,450,000",
+    "Lo básico"
+   ],
+   "tam": [
+    17,
+    20
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-light-progreso": [
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#009276",
+   "ratio": 3.91,
+   "minimo": 3.0,
+   "ejemplos": [
+    "3"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#5277C7",
+   "ratio": 4.35,
+   "minimo": 3.0,
+   "ejemplos": [
+    "1"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#B95C3A",
+   "ratio": 4.51,
+   "minimo": 3.0,
+   "ejemplos": [
+    "2"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "ejemplos": [
+    "horas a casa"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F3EFEF",
+   "ratio": 6.12,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus intereses"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FCEFE7",
+   "ratio": 6.2,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tu lista"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F4F1F0",
+   "ratio": 6.22,
+   "minimo": 4.5,
+   "ejemplos": [
+    "pagaste este año"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F9F1EC",
+   "ratio": 6.26,
+   "minimo": 4.5,
+   "ejemplos": [
+    "La próxima"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F5F4F3",
+   "ratio": 6.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mar. 2027"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F6F6F4",
+   "ratio": 6.46,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mar. 2029"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#F9F7F3",
+   "ratio": 6.53,
+   "minimo": 4.5,
+   "ejemplos": [
+    "mar. 2030"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#53596A",
+   "fondo": "#FBF8F3",
+   "ratio": 6.6,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ahorro de emergencia",
+    "2.2 meses de lo básico",
+    "3 meses"
+   ],
+   "tam": [
+    12,
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#285F55",
+   "fondo": "#FBF8F3",
+   "ratio": 6.94,
+   "minimo": 4.5,
+   "ejemplos": [
+    "1 mes",
+    "2 meses"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#304DB5",
+   "fondo": "#FBF8F3",
+   "ratio": 6.94,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Agregué",
+    "Usé"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#FFFFFF",
+   "fondo": "#304DB5",
+   "ratio": 7.36,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Progreso",
+    "h",
+    "56"
+   ],
+   "tam": [
+    15,
+    17,
+    28,
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FCE7DB",
+   "ratio": 11.84,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡2,340,015"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F4EFED",
+   "ratio": 12.4,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Con tu plan te ahorrás"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F5F0E6",
+   "ratio": 12.45,
+   "minimo": 4.5,
+   "ejemplos": [
+    "8 de 26"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F5F0EE",
+   "ratio": 12.51,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Ver tus intereses"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1E7",
+   "ratio": 12.56,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tus logros",
+    "Historial de pagos",
+    "5"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F6F1EE",
+   "ratio": 12.61,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡331,949"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FAF1EA",
+   "ratio": 12.68,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBF1EA",
+   "ratio": 12.71,
+   "minimo": 4.5,
+   "ejemplos": [
+    "en 4 meses"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBF2EB",
+   "ratio": 12.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Préstamo Popular"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F9F3EE",
+   "ratio": 12.85,
+   "minimo": 4.5,
+   "ejemplos": [
+    "en 2 años y 4 meses"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBF3ED",
+   "ratio": 12.89,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Carro"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBF4EE",
+   "ratio": 12.98,
+   "minimo": 4.5,
+   "ejemplos": [
+    "en 3 años y 4 meses"
+   ],
+   "tam": [
+    15
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#FBF8F3",
+   "ratio": 13.35,
+   "minimo": 4.5,
+   "ejemplos": [
+    "₡1,800,000",
+    "Siguiente paso",
+    "faltan ₡600,000"
+   ],
+   "tam": [
+    17,
+    28
+   ],
+   "pasa": true
+  }
+ ],
+ "vidrio-light-yapague": [
+  {
+   "texto": "#A8D4C8",
+   "fondo": "#3E3F4A",
+   "ratio": 6.41,
+   "minimo": 3.0,
+   "ejemplos": [
+    "15 h"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#3A4361",
+   "ratio": 6.71,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Intereses ₡18,600 · 11 de noviembre de 2"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#3C435B",
+   "ratio": 6.74,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que pagás por encima de los intereses"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#3B4359",
+   "ratio": 6.78,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Lo que pagás por encima de los intereses"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#3C4256",
+   "ratio": 6.86,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Horas a casa"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#3C4252",
+   "ratio": 6.91,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Homecoming nunca mueve plata, solo anota"
+   ],
+   "tam": [
+    13
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#3B4050",
+   "ratio": 7.1,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Bajó la deuda"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#484D5A",
+   "ratio": 7.51,
+   "minimo": 3.0,
+   "ejemplos": [
+    "140,000"
+   ],
+   "tam": [
+    68
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Anotar el pago"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#D3D6DF",
+   "fondo": "#2A334D",
+   "ratio": 8.61,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Total pagado"
+   ],
+   "tam": [
+    12
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3B4360",
+   "ratio": 8.65,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Cambiar intereses o fecha"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#3C3E4A",
+   "ratio": 9.42,
+   "minimo": 3.0,
+   "ejemplos": [
+    "₡121,400"
+   ],
+   "tam": [
+    20
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#343545",
+   "ratio": 10.71,
+   "minimo": 3.0,
+   "ejemplos": [
+    "Ya pagué"
+   ],
+   "tam": [
+    28
+   ],
+   "pasa": true
+  },
+  {
+   "texto": "#F6F1E7",
+   "fondo": "#323446",
+   "ratio": 10.88,
+   "minimo": 4.5,
+   "ejemplos": [
+    "Tarjeta"
+   ],
+   "tam": [
+    17
+   ],
+   "pasa": true
+  }
+ ]
+}

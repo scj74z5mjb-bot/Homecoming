@@ -1,0 +1,115 @@
+<title>Selector de emoji</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Una columna: arriba qué probar, en medio la hoja de la app a 440 de ancho que se mueve con el dedo, abajo las notas */
+:root{--bg:#F3EEE4;--card:#FBF8F1;--text:#252B3A;--muted:#53596A;--hair:#D3CEC4;--sample:#DCE5F0;--btn:#304DB5;--btnt:#FFFFFF;
+--g-dorado:#A77612;--g-verde:#297A4F;--g-celeste:#3D93BF;--g-rosado:#C0688E;--g-violeta:#8867DA;
+--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:"New York",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C2230;--card:#272E3D;--text:#F6F1E7;--muted:#CFD2DC;--hair:#424C60;--sample:#34405A;--btn:#B4C3FF;--btnt:#1C2230;
+--g-dorado:#B17F21;--g-verde:#37875A;--g-celeste:#2794C6;--g-rosado:#D06C98;--g-violeta:#7B5FC3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C2230;--card:#272E3D;--text:#F6F1E7;--muted:#CFD2DC;--hair:#424C60;--sample:#34405A;--btn:#B4C3FF;--btnt:#1C2230;
+--g-dorado:#B17F21;--g-verde:#37875A;--g-celeste:#2794C6;--g-rosado:#D06C98;--g-violeta:#7B5FC3;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:16px/1.5 var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+main{max-width:440px;margin:0 auto;display:grid;gap:16px}
+.intro{display:grid;gap:8px}
+.intro h1{font:700 1.4rem/1.2 var(--ui);margin:0;text-wrap:balance}
+.intro p,.notas p{margin:0;color:var(--muted);font-size:.95rem}
+.probar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.probar span{font:600 .8rem/1 var(--ui);color:var(--muted);margin-right:2px}
+.chip{border:1px solid var(--hair);background:var(--card);color:var(--text);border-radius:20px;padding:7px 12px;font:600 .85rem/1 var(--ui);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--card);border-color:var(--text)}
+.chip.reset{background:none}
+.hoja{min-width:0;background:var(--card);border:1px solid var(--hair);border-radius:24px;padding:10px 20px 20px;display:grid;gap:14px}
+.asa{width:36px;height:5px;border-radius:3px;background:var(--hair);margin:0 auto}
+.hoja h3{font:700 1.3rem/1.2 var(--serif);margin:4px 0 0}
+.hint{margin:-6px 0 0;font-size:.95rem}
+.cs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.c{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;color:var(--text);font:400 .8rem/1.2 var(--ui);cursor:pointer;min-width:0}
+.ci{width:48px;height:48px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;box-sizing:border-box}
+.c.on .ci{outline:3px solid var(--text);outline-offset:2px}
+.ci.q{color:#fff;font:700 22px/1 var(--ui)}
+.cu{font-size:.7rem;color:var(--muted);text-align:center}
+.lab{font:600 .8125rem/1.3 var(--ui);color:var(--muted);display:flex;justify-content:space-between;align-items:baseline}
+.otro{background:none;border:0;color:var(--btn);font:600 .8125rem/1 var(--ui);cursor:pointer;padding:4px 0}
+.picker{min-width:0;position:relative;height:64px;margin:0 -20px}
+.ventana{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:var(--c);transition:background .2s}
+.fila{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:64px;align-items:center;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.fila::-webkit-scrollbar{display:none}
+.fila .pad{flex:none;width:calc(50% - 28px)}
+.e{flex:none;width:56px;height:56px;scroll-snap-align:center;background:none;border:0;padding:0;font-size:32px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s}
+.e.cen{transform:scale(1.12)}
+.e.q{color:var(--muted);font:700 26px/1 var(--ui)}
+.e.q.cen{color:#fff}
+.campo{display:flex;gap:8px;align-items:center}
+.campo input{width:64px;height:48px;text-align:center;font-size:28px;border-radius:12px;border:1px solid var(--hair);background:var(--bg);color:var(--text)}
+.campo p{margin:0;font-size:.85rem;color:var(--muted)}
+.muestra{background:var(--sample);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.muestra .ey{font:600 .85rem/1.3 var(--ui)}
+.muestra .num{font:700 1.5rem/1.2 var(--ui);font-variant-numeric:tabular-nums}
+.muestra .sub{font-size:.85rem;color:var(--muted)}
+.barra{height:6px;border-radius:3px;background:var(--hair);margin-top:8px;overflow:hidden}.barra i{display:block;height:100%;width:100%;background:var(--c)}
+.listo{border:0;border-radius:12px;background:var(--btn);color:var(--btnt);font:600 1rem/1 var(--ui);height:50px;cursor:pointer}
+.notas{display:grid;gap:8px}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.e,.ventana{transition:none}}
+</style>
+<main>
+<div class="intro">
+<h1>El emoji de cada grupo</h1>
+<p>Maqueta para mover con el dedo. Deslizá la fila de emojis: el que queda dentro del círculo es el elegido, y arriba cambia en vivo. Tocar un emoji también lo elige.</p>
+<div class="probar" id="probar"><span>Probar con:</span></div>
+</div>
+
+<section class="hoja" aria-label="Hoja de color y emoji">
+<div class="asa"></div>
+<h3 id="tit">Color y emoji de Gustitos</h3>
+<p class="hint">El emoji va junto al nombre. El color, en la barrita.</p>
+<div class="cs" id="cs"></div>
+<div class="lab"><span>Emoji · deslizá</span><button class="otro" id="otroB" aria-expanded="false">Otro emoji</button></div>
+<div class="campo" id="campo" hidden><input id="otroI" aria-label="Escribí un emoji" maxlength="8"><p>Abrí el teclado de emojis del teléfono y escogé uno.</p></div>
+<div class="picker"><div class="ventana" id="ventana"></div><div class="fila" id="fila"></div></div>
+<div class="muestra" id="muestra"><div class="ey" id="mEy"></div><div class="num">₡90,000</div><div class="sub">de ₡90,000</div><div class="barra"><i id="mBar"></i></div></div>
+<button class="listo">Listo</button>
+</section>
+
+<div class="notas">
+<p>«?» quiere decir que el grupo todavía no tiene emoji. El primer lugar de la fila es «?», para quitarlo.</p>
+<p>Es una maqueta aparte, no la app. En la web el iPhone no vibra al pasar cada emoji; en la app nativa sí se podría.</p>
+</div>
+</main>
+<script>
+(function(){
+const G=[{id:'casa',n:'Casa',c:'dorado'},{id:'comida',n:'Comida',c:'verde'},{id:'pasajes',n:'Pasajes o gasolina',c:'celeste'},{id:'familia',n:'Familia y salud',c:'rosado'},{id:'gustos',n:'Gustitos',c:'violeta'}];
+const CN={dorado:'Dorado',verde:'Verde',celeste:'Celeste',rosado:'Rosado',violeta:'Violeta'};
+const L=['?','🏠','🍚','🛒','🚌','⛽','❤️','💊','👶','🎓','🐶','🍦','🎉','☕','📱','💡','🚗','👕','🎁','✈️','⚽'];
+const emo={};let cur='gustos',items=[],idx=0,lock=false;
+const $=id=>document.getElementById(id),g=()=>G.find(x=>x.id===cur);
+const probar=$('probar');
+G.forEach(x=>{const b=document.createElement('button');b.className='chip';b.textContent=x.n;b.dataset.g=x.id;b.onclick=()=>{cur=x.id;pinta();const i=L.indexOf(emo[cur]||'?');if(i<0){items.forEach(b=>b.classList.remove('cen'));idx=-1;}else centrar(i,false);};probar.appendChild(b);});
+const r=document.createElement('button');r.className='chip reset';r.textContent='Empezar de nuevo';r.onclick=()=>{for(const k in emo)delete emo[k];pinta();centrar(0,false);};probar.appendChild(r);
+function pinta(){
+  const gg=g();document.documentElement.style.setProperty('--c',`var(--g-${gg.c})`);
+  probar.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===cur));
+  $('tit').textContent=`Color y emoji de ${gg.n}`;
+  $('cs').innerHTML=G.map(x=>{const e=emo[x.id];const otro=x.id!==cur?`<span class="cu">en ${x.n}</span>`:'';
+    return `<button class="c${x.id===cur?' on':''}" style="--c:var(--g-${x.c})" aria-label="${CN[x.c]}${x.id!==cur?', en '+x.n:''}"><span class="ci${e?'':' q'}">${e||'?'}</span><span>${CN[x.c]}</span>${otro}</button>`;}).join('');
+  const e=emo[cur];$('mEy').textContent=(e?e+' ':'')+gg.n;
+  $('ventana').style.setProperty('--c',`var(--g-${gg.c})`);$('mBar').style.setProperty('--c',`var(--g-${gg.c})`);
+}
+const fila=$('fila');
+fila.innerHTML='<span class="pad"></span>'+L.map((e,i)=>`<button class="e${e==='?'?' q':''}" data-i="${i}" aria-label="${e==='?'?'Sin emoji':e}">${e}</button>`).join('')+'<span class="pad"></span>';
+items=[...fila.querySelectorAll('.e')];
+const W=56,suave=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function centrar(i,anim){fila.scrollTo({left:i*W,behavior:anim&&suave?'smooth':'auto'});marca(i);}
+function marca(i){i=Math.max(0,Math.min(L.length-1,i));if(i===idx&&items[i].classList.contains('cen'))return;idx=i;items.forEach((b,k)=>b.classList.toggle('cen',k===i));
+  const e=L[i];if(e==='?')delete emo[cur];else emo[cur]=e;pinta();}
+let raf=0;fila.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;marca(Math.round(fila.scrollLeft/W));});},{passive:true});
+fila.addEventListener('click',ev=>{const b=ev.target.closest('.e');if(b)centrar(+b.dataset.i,true);});
+$('otroB').onclick=()=>{const c=$('campo');c.hidden=!c.hidden;$('otroB').setAttribute('aria-expanded',!c.hidden);if(!c.hidden)$('otroI').focus();};
+$('otroI').addEventListener('input',ev=>{const v=ev.target.value.trim();if(!v)return;let ch=v;try{const s=new Intl.Segmenter(undefined,{granularity:'grapheme'});ch=[...s.segment(v)][0].segment;}catch(_){ch=[...v][0];}
+  emo[cur]=ch;ev.target.value=ch;items.forEach(b=>b.classList.remove('cen'));pinta();});
+pinta();requestAnimationFrame(()=>centrar(0,false));
+})();
+</script>

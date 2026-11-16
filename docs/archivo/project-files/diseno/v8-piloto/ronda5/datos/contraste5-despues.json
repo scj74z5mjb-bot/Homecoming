@@ -1,0 +1,322 @@
+{
+ "despues-deudas-320-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "Debés en total",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "debtsBlk"
+  },
+  "bloque1": {
+   "ratio": 4.64,
+   "texto": "Tus deudas",
+   "color": "#53596A",
+   "fondo": "#CBD1F3",
+   "fs": 12,
+   "bloque": "debtsBlk"
+  }
+ },
+ "despues-deudas-320-noche": {
+  "franja": {
+   "ratio": 6.98,
+   "texto": "Debés en total",
+   "color": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "fs": 12,
+   "bloque": "debtsBlk"
+  },
+  "bloque1": {
+   "ratio": 7.87,
+   "texto": "›",
+   "color": "#CFD2DC",
+   "fondo": "#353646",
+   "fs": 20,
+   "bloque": "debtsBlk"
+  }
+ },
+ "despues-deudas-440-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "Debés en total",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "debtsBlk"
+  },
+  "bloque1": {
+   "ratio": 4.64,
+   "texto": "Tus deudas",
+   "color": "#53596A",
+   "fondo": "#CBD1F3",
+   "fs": 12,
+   "bloque": "debtsBlk"
+  }
+ },
+ "despues-deudas-440-noche": {
+  "franja": {
+   "ratio": 6.98,
+   "texto": "Debés en total",
+   "color": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "fs": 12,
+   "bloque": "debtsBlk"
+  },
+  "bloque1": {
+   "ratio": 7.74,
+   "texto": "+ Agregar una deuda",
+   "color": "#B5C6FF",
+   "fondo": "#2D3042",
+   "fs": 17,
+   "bloque": "debtsBlk"
+  }
+ },
+ "despues-hoy-320-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "Tu próximo pago",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "hoyCajitas"
+  },
+  "acceso": {
+   "ratio": 9.61,
+   "texto": "Anotar un pago extra",
+   "color": "#252B3A",
+   "fondo": "#EECFBB",
+   "fs": 15,
+   "bloque": "hoyCajitas"
+  },
+  "bloque1": {
+   "ratio": 6.19,
+   "texto": "Tu deuda, en horas de trabajo",
+   "color": "#53596A",
+   "fondo": "#F6F0ED",
+   "fs": 12,
+   "bloque": "hoyCajitas"
+  }
+ },
+ "despues-hoy-320-noche": {
+  "franja": {
+   "ratio": 6.98,
+   "texto": "Tu próximo pago",
+   "color": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "fs": 12,
+   "bloque": "hoyCajitas"
+  },
+  "acceso": {
+   "ratio": 8.97,
+   "texto": "Anotar un pago extra",
+   "color": "#F6F1E7",
+   "fondo": "#44404B",
+   "fs": 15,
+   "bloque": "hoyCajitas"
+  },
+  "bloque1": {
+   "ratio": 7.54,
+   "texto": "56 h menos desde que empezaste",
+   "color": "#A8D4C8",
+   "fondo": "#313447",
+   "fs": 13,
+   "bloque": "hoyCajitas"
+  }
+ },
+ "despues-hoy-440-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "Tu próximo pago",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "hoyCajitas"
+  },
+  "acceso": {
+   "ratio": 9.88,
+   "texto": "Anotar un pago extra",
+   "color": "#252B3A",
+   "fondo": "#ECD3C3",
+   "fs": 15,
+   "bloque": "hoyCajitas"
+  },
+  "bloque1": {
+   "ratio": 6.18,
+   "texto": "Tu deuda, en horas de trabajo",
+   "color": "#53596A",
+   "fondo": "#F5F0ED",
+   "fs": 12,
+   "bloque": "hoyCajitas"
+  }
+ },
+ "despues-hoy-440-noche": {
+  "franja": {
+   "ratio": 6.98,
+   "texto": "Tu próximo pago",
+   "color": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "fs": 12,
+   "bloque": "hoyCajitas"
+  },
+  "acceso": {
+   "ratio": 9.04,
+   "texto": "Ver los 3 pagos del mes",
+   "color": "#F6F1E7",
+   "fondo": "#3C4057",
+   "fs": 15,
+   "bloque": "hoyCajitas"
+  },
+  "bloque1": {
+   "ratio": 7.51,
+   "texto": "56 h menos desde que empezaste",
+   "color": "#A8D4C8",
+   "fondo": "#323448",
+   "fs": 13,
+   "bloque": "hoyCajitas"
+  }
+ },
+ "despues-plata-320-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "Lo que te queda",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "mnTop"
+  },
+  "bloque1": {
+   "ratio": 4.64,
+   "texto": "Por día",
+   "color": "#53596A",
+   "fondo": "#CBD1F3",
+   "fs": 12,
+   "bloque": "mnTop"
+  }
+ },
+ "despues-plata-320-noche": {
+  "franja": {
+   "ratio": 6.98,
+   "texto": "Lo que te queda",
+   "color": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "fs": 12,
+   "bloque": "mnTop"
+  },
+  "bloque1": {
+   "ratio": 7.98,
+   "texto": "Hasta tu día de pago",
+   "color": "#CFD2DC",
+   "fondo": "#31354B",
+   "fs": 12,
+   "bloque": "mnTop"
+  }
+ },
+ "despues-plata-440-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "Lo que te queda",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "mnTop"
+  },
+  "bloque1": {
+   "ratio": 4.64,
+   "texto": "Por día",
+   "color": "#53596A",
+   "fondo": "#CBD1F3",
+   "fs": 12,
+   "bloque": "mnTop"
+  }
+ },
+ "despues-plata-440-noche": {
+  "franja": {
+   "ratio": 6.98,
+   "texto": "Lo que te queda",
+   "color": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "fs": 12,
+   "bloque": "mnTop"
+  },
+  "bloque1": {
+   "ratio": 7.99,
+   "texto": "hasta el 24",
+   "color": "#CFD2DC",
+   "fondo": "#323549",
+   "fs": 13,
+   "bloque": "mnTop"
+  }
+ },
+ "despues-progreso-320-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "horas a casa",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "intCard"
+  },
+  "bloque1": {
+   "ratio": 4.69,
+   "texto": "Tus intereses",
+   "color": "#53596A",
+   "fondo": "#CCD2F3",
+   "fs": 12,
+   "bloque": "intCard"
+  }
+ },
+ "despues-progreso-320-noche": {
+  "franja": {
+   "ratio": 6.98,
+   "texto": "horas a casa",
+   "color": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "fs": 12,
+   "bloque": "intCard"
+  },
+  "bloque1": {
+   "ratio": 8.05,
+   "texto": "pagaste este año",
+   "color": "#CFD2DC",
+   "fondo": "#2D354D",
+   "fs": 15,
+   "bloque": "intCard"
+  }
+ },
+ "despues-progreso-440-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "horas a casa",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "intCard"
+  },
+  "bloque1": {
+   "ratio": 4.64,
+   "texto": "Tus intereses",
+   "color": "#53596A",
+   "fondo": "#CBD1F3",
+   "fs": 12,
+   "bloque": "intCard"
+  }
+ },
+ "despues-progreso-440-noche": {
+  "franja": {
+   "ratio": 6.98,
+   "texto": "horas a casa",
+   "color": "#CFD2DC",
+   "fondo": "#2F3C6E",
+   "fs": 12,
+   "bloque": "intCard"
+  },
+  "bloque1": {
+   "ratio": 8.05,
+   "texto": "pagaste este año",
+   "color": "#CFD2DC",
+   "fondo": "#2D354D",
+   "fs": 15,
+   "bloque": "intCard"
+  }
+ }
+}

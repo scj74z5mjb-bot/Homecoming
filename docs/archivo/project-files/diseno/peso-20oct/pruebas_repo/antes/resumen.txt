@@ -1,0 +1,7 @@
+v740test exit=1
+stktest exit=1
+achtest exit=0
+hoytest exit=0
+onbtest exit=0
+zoomtest exit=0
+v764test exit=124

@@ -1,0 +1,3181 @@
+{
+ "casos": 48,
+ "fotosTexto": 50,
+ "graficos": 104,
+ "peorTexto": {
+  "caso": "nombre-enfocado-390-dia",
+  "t": "Nombre o apodo",
+  "ratio": 1,
+  "minimo": 4.5,
+  "texto": "#DDD6C8",
+  "fondo": "#CFD5F3",
+  "fs": 15
+ },
+ "peorGraf": {
+  "caso": "semana-elegida-390-dia",
+  "que": "aro de «20 h 5 días »",
+  "ratio": 1,
+  "color": "#DFD6DE",
+  "fondo": "#DFD6DE",
+  "lado": "afuera",
+  "pasa": false
+ },
+ "fallas": [
+  "bienvenida-normal-390-dia: no se pierde nada → faltan [\"txt: Un plan puede cambiar. Tu valor no.\"] sobran []",
+  "bienvenida-normal-390-noche: no se pierde nada → faltan [\"txt: Un plan puede cambiar. Tu valor no.\"] sobran []",
+  "nombre-normal-390-dia: fuera [\".brand-bar -34→356\",\".brand -14→143\",\"I -14→12\",\"#view -34→356\",\".onb -14→336\",\".bv-franja -14→336\",\".onb-back -14→38\",\".onb-q -14→336\",\".lead -14→336\",\".bv-bloque -14→406\",\".btn -14→336\",\".btn -14→336\",\"la página se desliza de lado: 440 > 390\"]",
+  "nombre-normal-390-dia: encima [\"¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par\"]",
+  "nombre-normal-390-dia: toque < 44 [{\"n\":\"Saltar\",\"w\":350,\"h\":30}]",
+  "nombre-normal-390-noche: fuera [\".brand-bar -31→359\",\".brand -11→146\",\"I -11→15\",\"#view -31→359\",\".onb -11→339\",\".bv-franja -11→339\",\".onb-back -11→41\",\".onb-q -11→339\",\".lead -11→339\",\".bv-bloque -11→409\",\".btn -11→339\",\".btn -11→339\",\"la página se desliza de lado: 440 > 390\"]",
+  "nombre-normal-390-noche: encima [\"¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par\"]",
+  "nombre-normal-390-noche: toque < 44 [{\"n\":\"Saltar\",\"w\":350,\"h\":30}]",
+  "nombre-enfocado-390-dia: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".onb-q -10→340\",\".lead -10→340\",\".bv-bloque -10→410\",\".btn -10→340\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "nombre-enfocado-390-dia: encima [\"¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par\"]",
+  "nombre-enfocado-390-dia: toque < 44 [{\"n\":\"Saltar\",\"w\":350,\"h\":30}]",
+  "nombre-enfocado-390-noche: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".onb-q -10→340\",\".lead -10→340\",\".bv-bloque -10→410\",\".btn -10→340\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "nombre-enfocado-390-noche: encima [\"¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par\"]",
+  "nombre-enfocado-390-noche: toque < 44 [{\"n\":\"Saltar\",\"w\":350,\"h\":30}]",
+  "nombre-nombre-largo-390-dia: fuera [\".bv-bloque 20→440\",\"LABEL 40→420\",\"#onbName 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "nombre-nombre-largo-390-dia: encima [\"¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par\"]",
+  "nombre-nombre-largo-390-dia: toque < 44 [{\"n\":\"Saltar\",\"w\":350,\"h\":30}]",
+  "nombre-nombre-largo-390-noche: fuera [\".bv-bloque 20→440\",\"LABEL 40→420\",\"#onbName 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "nombre-nombre-largo-390-noche: encima [\"¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par\"]",
+  "nombre-nombre-largo-390-noche: toque < 44 [{\"n\":\"Saltar\",\"w\":350,\"h\":30}]",
+  "debes-normal-390-dia: fuera [\".brand-bar -32→358\",\".brand -12→145\",\"I -12→14\",\"#view -32→358\",\".onb -12→338\",\".bv-franja -12→338\",\".onb-back -12→40\",\".eyebrow -12→67\",\".onb-q -12→297\",\".lead -12→338\",\".bv-bloque -12→408\",\".btn -12→338\",\"la página se desliza de lado: 440 > 390\"]",
+  "debes-normal-390-dia: encima [\"¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo\"]",
+  "debes-enfocado-390-dia: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→69\",\".onb-q -10→299\",\".lead -10→340\",\".bv-bloque -10→410\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "debes-enfocado-390-dia: encima [\"¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo\"]",
+  "debes-normal-390-noche: fuera [\".brand-bar -31→359\",\".brand -11→146\",\"I -11→15\",\"#view -31→359\",\".onb -11→339\",\".bv-franja -11→339\",\".onb-back -11→41\",\".eyebrow -11→68\",\".onb-q -11→298\",\".lead -11→339\",\".bv-bloque -11→409\",\".btn -11→339\",\"la página se desliza de lado: 440 > 390\"]",
+  "debes-normal-390-noche: encima [\"¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo\"]",
+  "debes-enfocado-390-noche: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→69\",\".onb-q -10→299\",\".lead -10→340\",\".bv-bloque -10→410\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "debes-enfocado-390-noche: encima [\"¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo\"]",
+  "debes-vacio-tocado-390-dia: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→69\",\".onb-q -10→299\",\".lead -10→340\",\".bv-bloque -10→410\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "debes-vacio-tocado-390-dia: encima [\"¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo\"]",
+  "debes-monto-largo-390-dia: fuera [\".bv-bloque 20→440\",\"LABEL 40→420\",\"#onbIn 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "debes-monto-largo-390-dia: encima [\"¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo\"]",
+  "debes-vacio-tocado-390-noche: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→69\",\".onb-q -10→299\",\".lead -10→340\",\".bv-bloque -10→410\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "debes-vacio-tocado-390-noche: encima [\"¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo\"]",
+  "debes-monto-largo-390-noche: fuera [\".bv-bloque 20→440\",\"LABEL 40→420\",\"#onbIn 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "debes-monto-largo-390-noche: encima [\"¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo\"]",
+  "pagas-normal-390-dia: fuera [\".brand-bar -31→359\",\".brand -11→146\",\"I -11→15\",\"#view -31→359\",\".onb -11→339\",\".bv-franja -11→339\",\".onb-back -11→41\",\".eyebrow -11→70\",\".onb-q -11→339\",\".lead -11→213\",\".bv-bloque -11→409\",\".btn -11→339\",\"la página se desliza de lado: 440 > 390\"]",
+  "pagas-normal-390-dia: encima [\"¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n\"]",
+  "pagas-vacio-tocado-390-dia: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→71\",\".onb-q -10→340\",\".lead -10→214\",\".bv-bloque -10→410\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "pagas-vacio-tocado-390-dia: encima [\"¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n\"]",
+  "pagas-normal-390-noche: fuera [\".brand-bar -31→359\",\".brand -11→146\",\"I -11→15\",\"#view -31→359\",\".onb -11→339\",\".bv-franja -11→339\",\".onb-back -11→41\",\".eyebrow -11→70\",\".onb-q -11→339\",\".lead -11→213\",\".bv-bloque -11→409\",\".btn -11→339\",\"la página se desliza de lado: 440 > 390\"]",
+  "pagas-normal-390-noche: encima [\"¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n\"]",
+  "pagas-monto-largo-390-dia: fuera [\".bv-bloque 20→440\",\"LABEL 40→420\",\"#onbIn 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "pagas-monto-largo-390-dia: encima [\"¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n\"]",
+  "pagas-vacio-tocado-390-noche: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→71\",\".onb-q -10→340\",\".lead -10→214\",\".bv-bloque -10→410\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "pagas-vacio-tocado-390-noche: encima [\"¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n\"]",
+  "pagas-monto-largo-390-noche: fuera [\".bv-bloque 20→440\",\"LABEL 40→420\",\"#onbIn 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "pagas-monto-largo-390-noche: encima [\"¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n\"]",
+  "te-llega-normal-390-dia: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-normal-390-dia: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-enfocado-390-dia: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-enfocado-390-dia: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-normal-390-noche: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-normal-390-noche: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-enfocado-390-noche: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-enfocado-390-noche: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-vacio-tocado-390-dia: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"#onbErr.onb-err 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-vacio-tocado-390-dia: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-vacio-tocado-390-noche: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"#onbErr.onb-err 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-vacio-tocado-390-noche: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-dia-mal-390-dia: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→72\",\".onb-q -10→294\",\".lead -10→277\",\".bv-bloque -10→410\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-dia-mal-390-dia: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-dia-mal-390-noche: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→72\",\".onb-q -10→294\",\".lead -10→277\",\".bv-bloque -10→410\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-dia-mal-390-noche: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-aviso-pago-390-dia: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"#onbErr.onb-err 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-aviso-pago-390-dia: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-monto-largo-390-dia: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-monto-largo-390-dia: cortado [\"#onbIn «1,116,220,000» 292>270\"]",
+  "te-llega-monto-largo-390-dia: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-aviso-pago-390-noche: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"#onbErr.onb-err 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-aviso-pago-390-noche: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "te-llega-monto-largo-390-noche: fuera [\".bv-bloque 20→440\",\".two 40→420\",\"DIV 324→420\",\"LABEL 324→420\",\"#onbDay 324→420\",\".onb-note3 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "te-llega-monto-largo-390-noche: cortado [\"#onbIn «1,116,220,000» 292>270\"]",
+  "te-llega-monto-largo-390-noche: encima [\"¿Cuánto te llega al mes? ✕ Salario, pensión, alquile\"]",
+  "semana-normal-390-dia: fuera [\".bv-bloque 20→440\",\".hw-grid 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-normal-390-dia: encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-normal-390-dia: toque < 44 [{\"n\":\"No sé\",\"w\":350,\"h\":30}]",
+  "semana-sin-elegir-tocado-390-dia: fuera [\".bv-bloque 20→440\",\".hw-grid 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\"#onbErr.onb-err 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-sin-elegir-tocado-390-dia: encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-sin-elegir-tocado-390-dia: toque < 44 [{\"n\":\"No sé\",\"w\":350,\"h\":30}]",
+  "semana-normal-390-noche: fuera [\".bv-bloque 20→440\",\".hw-grid 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-normal-390-noche: encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-normal-390-noche: toque < 44 [{\"n\":\"No sé\",\"w\":350,\"h\":30}]",
+  "semana-sin-elegir-tocado-390-noche: fuera [\".bv-bloque 20→440\",\".hw-grid 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\"#onbErr.onb-err 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-sin-elegir-tocado-390-noche: encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-sin-elegir-tocado-390-noche: toque < 44 [{\"n\":\"No sé\",\"w\":350,\"h\":30}]",
+  "semana-otro-numero-mal-390-dia: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→72\",\".onb-q -10→340\",\".lead -10→340\",\".bv-bloque -10→410\",\".btn -10→340\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-otro-numero-mal-390-dia: encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-otro-numero-mal-390-dia: toque < 44 [{\"n\":\"No sé\",\"w\":350,\"h\":30}]",
+  "semana-otro-numero-mal-390-noche: fuera [\".brand-bar -30→360\",\".brand -10→147\",\"I -10→16\",\"#view -30→360\",\".onb -10→340\",\".bv-franja -10→340\",\".onb-back -10→42\",\".eyebrow -10→72\",\".onb-q -10→340\",\".lead -10→340\",\".bv-bloque -10→410\",\".btn -10→340\",\".btn -10→340\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-otro-numero-mal-390-noche: encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-otro-numero-mal-390-noche: toque < 44 [{\"n\":\"No sé\",\"w\":350,\"h\":30}]",
+  "semana-otro-numero-mal-390-dia (abajo): fuera [\".bv-bloque 20→440\",\".hw-grid 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\"LABEL 40→420\",\"#onbIn 40→420\",\".onb-note3 40→420\",\"#onbErr.onb-err 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-otro-numero-mal-390-dia (abajo): encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-otro-numero-mal-390-noche (abajo): fuera [\".bv-bloque 20→440\",\".hw-grid 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\"LABEL 40→420\",\"#onbIn 40→420\",\".onb-note3 40→420\",\"#onbErr.onb-err 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-otro-numero-mal-390-noche (abajo): encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-elegida-390-dia: fuera [\".bv-bloque 20→440\",\".hw-grid 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-elegida-390-dia: encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-elegida-390-dia: toque < 44 [{\"n\":\"No sé\",\"w\":350,\"h\":30}]",
+  "semana-elegida-390-noche: fuera [\".bv-bloque 20→440\",\".hw-grid 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\".chip 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "semana-elegida-390-noche: encima [\"¿Cómo es tu semana de tra ✕ Tocá la que más se parezc\"]",
+  "semana-elegida-390-noche: toque < 44 [{\"n\":\"No sé\",\"w\":350,\"h\":30}]",
+  "horas-nombre-y-monto-largos-390-dia: no se pierde nada → faltan [\"dibujo: img | 90663-1fjmyrx\"] sobran []",
+  "horas-nombre-y-monto-largos-390-dia: fuera [\".bv-bloque 20→440\",\".body 40→420\",\".hint 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "horas-nombre-y-monto-largos-390-dia: encima [\"Tu deuda en horas de tu v ✕ ₡1,116,220,000, a ₡8,382 \"]",
+  "horas-nombre-y-monto-largos-390-noche: no se pierde nada → faltan [\"dibujo: img | 106423-6i7j7y\"] sobran []",
+  "horas-nombre-y-monto-largos-390-noche: fuera [\".bv-bloque 20→440\",\".body 40→420\",\".hint 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "horas-nombre-y-monto-largos-390-noche: encima [\"Tu deuda en horas de tu v ✕ ₡1,116,220,000, a ₡8,382 \"]",
+  "bienvenida-sin-enlace-390-dia: no se pierde nada → faltan [\"txt: Un plan puede cambiar. Tu valor no.\"] sobran []",
+  "bienvenida-sin-enlace-390-noche: no se pierde nada → faltan [\"txt: Un plan puede cambiar. Tu valor no.\"] sobran []",
+  "horas-normal-390-dia: no se pierde nada → faltan [\"dibujo: img | 90663-1fjmyrx\"] sobran []",
+  "horas-normal-390-dia: fuera [\".bv-bloque 20→440\",\".body 40→420\",\".hint 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "horas-normal-390-dia: encima [\"Tu deuda en horas de tu v ✕ ₡500,000, a ₡16,667 la ho\"]",
+  "horas-normal-390-noche: no se pierde nada → faltan [\"dibujo: img | 106423-6i7j7y\"] sobran []",
+  "horas-normal-390-noche: fuera [\".bv-bloque 20→440\",\".body 40→420\",\".hint 40→420\",\"la página se desliza de lado: 440 > 390\"]",
+  "horas-normal-390-noche: encima [\"Tu deuda en horas de tu v ✕ ₡500,000, a ₡16,667 la ho\"]",
+  "contraste debes-enfocado-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CED3F2",
+  "contraste debes-enfocado-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste debes-monto-largo-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CDD3F3",
+  "contraste debes-monto-largo-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste debes-normal-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CED3F2",
+  "contraste debes-normal-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste debes-vacio-tocado-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CED3F2",
+  "contraste debes-vacio-tocado-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste nombre-enfocado-390-dia: «Nombre o apodo» 1 (mín 4.5) #DDD6C8/#CFD5F3",
+  "contraste nombre-enfocado-390-noche: «Nombre o apodo» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste nombre-nombre-largo-390-dia: «Nombre o apodo» 1 (mín 4.5) #DDD6C8/#CFD5F3",
+  "contraste nombre-nombre-largo-390-noche: «Nombre o apodo» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste nombre-normal-390-dia: «Nombre o apodo» 1 (mín 4.5) #DDD6C8/#CFD5F3",
+  "contraste nombre-normal-390-noche: «Nombre o apodo» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste pagas-monto-largo-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CDD3F3",
+  "contraste pagas-monto-largo-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste pagas-normal-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CED3F2",
+  "contraste pagas-normal-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste pagas-vacio-tocado-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CED3F2",
+  "contraste pagas-vacio-tocado-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453",
+  "contraste semana-otro-numero-mal-390-dia-abajo: «Horas a la semana» 1.29 (mín 4.5) #DDD6C8/#FDF0E7",
+  "contraste semana-otro-numero-mal-390-dia: «Horas a la semana» 1.3 (mín 4.5) #DDD6C8/#FBF1E9",
+  "contraste semana-otro-numero-mal-390-noche-abajo: «Horas a la semana» 1.29 (mín 4.5) #3A4356/#2F3144",
+  "contraste semana-otro-numero-mal-390-noche: «Horas a la semana» 1.29 (mín 4.5) #3A4356/#2E3144",
+  "contraste te-llega-aviso-pago-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CDD3F3; «Día de pago» 1.06 (mín 4.5) #DDD6C8/#D1CEE7",
+  "contraste te-llega-aviso-pago-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453; «Día de pago» 1.21 (mín 4.5) #3A4356/#31354C",
+  "contraste te-llega-dia-mal-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CED3F2; «Día de pago» 1.05 (mín 4.5) #DDD6C8/#D3CFE7",
+  "contraste te-llega-dia-mal-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453; «Día de pago» 1.23 (mín 4.5) #3A4356/#2F344E",
+  "contraste te-llega-enfocado-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CDD3F3; «Día de pago» 1.06 (mín 4.5) #DDD6C8/#D1CEE7",
+  "contraste te-llega-enfocado-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453; «Día de pago» 1.21 (mín 4.5) #3A4356/#31354C",
+  "contraste te-llega-monto-largo-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CDD3F3; «Día de pago» 1.06 (mín 4.5) #DDD6C8/#D1CEE7",
+  "contraste te-llega-monto-largo-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453; «Día de pago» 1.21 (mín 4.5) #3A4356/#31354C",
+  "contraste te-llega-normal-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CDD3F3; «Día de pago» 1.06 (mín 4.5) #DDD6C8/#D1CEE7",
+  "contraste te-llega-normal-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453; «Día de pago» 1.21 (mín 4.5) #3A4356/#31354C",
+  "contraste te-llega-vacio-tocado-390-dia: «Monto (₡)» 1.02 (mín 4.5) #DDD6C8/#CDD3F3; «Día de pago» 1.06 (mín 4.5) #DDD6C8/#D1CEE7",
+  "contraste te-llega-vacio-tocado-390-noche: «Monto (₡)» 1.23 (mín 4.5) #3A4356/#2A3453; «Día de pago» 1.21 (mín 4.5) #3A4356/#31354C",
+  "contraste no-texto debes-enfocado-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F5EDEC",
+  "contraste no-texto debes-enfocado-390-noche: borde del campo onbIn 1.24 #3A4356/#2F344B",
+  "contraste no-texto debes-monto-largo-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F6EDEA",
+  "contraste no-texto debes-monto-largo-390-noche: borde del campo onbIn 1.23 #3A4356/#30344B",
+  "contraste no-texto debes-normal-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F4EDEC",
+  "contraste no-texto debes-normal-390-noche: borde del campo onbIn 1.24 #3A4356/#2F344B",
+  "contraste no-texto debes-vacio-tocado-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F4EDEB",
+  "contraste no-texto debes-vacio-tocado-390-noche: borde del campo onbIn 1.24 #3A4356/#2F344B",
+  "contraste no-texto nombre-enfocado-390-dia: borde del campo onbName 1.25 #DDD6C8/#F5EDEC",
+  "contraste no-texto nombre-enfocado-390-noche: borde del campo onbName 1.24 #3A4356/#2F344B",
+  "contraste no-texto nombre-nombre-largo-390-dia: borde del campo onbName 1.25 #DDD6C8/#F6EDEA",
+  "contraste no-texto nombre-nombre-largo-390-noche: borde del campo onbName 1.23 #3A4356/#30344B",
+  "contraste no-texto nombre-normal-390-dia: borde del campo onbName 1.25 #DDD6C8/#F4EDEC",
+  "contraste no-texto nombre-normal-390-noche: borde del campo onbName 1.24 #3A4356/#2F344B",
+  "contraste no-texto pagas-monto-largo-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F6EDEA",
+  "contraste no-texto pagas-monto-largo-390-noche: borde del campo onbIn 1.23 #3A4356/#30344B",
+  "contraste no-texto pagas-normal-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F5EDEC",
+  "contraste no-texto pagas-normal-390-noche: borde del campo onbIn 1.24 #3A4356/#2F344B",
+  "contraste no-texto pagas-vacio-tocado-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F4EDEB",
+  "contraste no-texto pagas-vacio-tocado-390-noche: borde del campo onbIn 1.24 #3A4356/#2F344B",
+  "contraste no-texto semana-elegida-390-dia: aro de «20 h 5 días » 1 #DFD6DE/#DFD6DE",
+  "contraste no-texto semana-elegida-390-dia: aro de «40 h 5 días » 1 #FAE5D7/#FAE5D7",
+  "contraste no-texto semana-elegida-390-dia: punto de la elegida 1 #FAE5D7/#FAE5D7",
+  "contraste no-texto semana-elegida-390-dia: aro de «48 h 6 días » 1 #FAE7DC/#FAE7DC",
+  "contraste no-texto semana-elegida-390-dia: aro de «60 h 6 días » 1 #FAEBE1/#FAEBE1",
+  "contraste no-texto semana-elegida-390-dia: aro de «Otro número» 1 #F9EEE6/#F9EEE6",
+  "contraste no-texto semana-elegida-390-noche: aro de «20 h 5 días » 1 #323649/#323649",
+  "contraste no-texto semana-elegida-390-noche: aro de «40 h 5 días » 1 #363643/#363643",
+  "contraste no-texto semana-elegida-390-noche: punto de la elegida 1 #363643/#363643",
+  "contraste no-texto semana-elegida-390-noche: aro de «48 h 6 días » 1 #333442/#333442",
+  "contraste no-texto semana-elegida-390-noche: aro de «60 h 6 días » 1 #2F3240/#2F3240",
+  "contraste no-texto semana-elegida-390-noche: aro de «Otro número» 1 #2B2F3E/#2B2F3E",
+  "contraste no-texto semana-normal-390-dia: aro de «20 h 5 días » 1 #DFD6DE/#DFD6DE",
+  "contraste no-texto semana-normal-390-dia: aro de «40 h 5 días » 1 #FAE5D7/#FAE5D7",
+  "contraste no-texto semana-normal-390-dia: aro de «48 h 6 días » 1 #FAE7DC/#FAE7DC",
+  "contraste no-texto semana-normal-390-dia: aro de «60 h 6 días » 1 #FAEBE1/#FAEBE1",
+  "contraste no-texto semana-normal-390-dia: aro de «Otro número» 1 #F9EEE6/#F9EEE6",
+  "contraste no-texto semana-normal-390-noche: aro de «20 h 5 días » 1 #323649/#323649",
+  "contraste no-texto semana-normal-390-noche: aro de «40 h 5 días » 1 #363643/#363643",
+  "contraste no-texto semana-normal-390-noche: aro de «48 h 6 días » 1 #333442/#333442",
+  "contraste no-texto semana-normal-390-noche: aro de «60 h 6 días » 1 #2F3240/#2F3240",
+  "contraste no-texto semana-normal-390-noche: aro de «Otro número» 1 #2B2F3E/#2B2F3E",
+  "contraste no-texto semana-otro-numero-mal-390-dia-abajo: borde del campo onbIn 1.3 #DDD6C8/#FDF1E8",
+  "contraste no-texto semana-otro-numero-mal-390-dia-abajo: aro de «20 h 5 días » 1 #DFD6DE/#DFD6DE",
+  "contraste no-texto semana-otro-numero-mal-390-dia-abajo: aro de «40 h 5 días » 1 #FAE5D7/#FAE5D7",
+  "contraste no-texto semana-otro-numero-mal-390-dia-abajo: aro de «48 h 6 días » 1 #FAE7DC/#FAE7DC",
+  "contraste no-texto semana-otro-numero-mal-390-dia-abajo: aro de «60 h 6 días » 1 #FAEBE1/#FAEBE1",
+  "contraste no-texto semana-otro-numero-mal-390-dia-abajo: aro de «Otro número» 1 #F9EFE6/#F9EFE6",
+  "contraste no-texto semana-otro-numero-mal-390-dia-abajo: punto de la elegida 1 #F9EFE6/#F9EFE6",
+  "contraste no-texto semana-otro-numero-mal-390-dia: borde del campo onbIn 1.31 #DDD6C8/#FCF2E9",
+  "contraste no-texto semana-otro-numero-mal-390-dia: aro de «20 h 5 días » 1.12 #53596A/#5B6071",
+  "contraste no-texto semana-otro-numero-mal-390-dia: aro de «40 h 5 días » 1.03 #53596A/#555B6C",
+  "contraste no-texto semana-otro-numero-mal-390-dia: aro de «48 h 6 días » 1.12 #53596A/#5B6071",
+  "contraste no-texto semana-otro-numero-mal-390-dia: aro de «60 h 6 días » 1.12 #53596A/#5B6071",
+  "contraste no-texto semana-otro-numero-mal-390-dia: aro de «Otro número» 1.11 #304DB5/#3955B8",
+  "contraste no-texto semana-otro-numero-mal-390-noche-abajo: borde del campo onbIn 1.31 #3A4356/#2D3041",
+  "contraste no-texto semana-otro-numero-mal-390-noche-abajo: aro de «20 h 5 días » 1 #323649/#323649",
+  "contraste no-texto semana-otro-numero-mal-390-noche-abajo: aro de «40 h 5 días » 1 #363643/#363643",
+  "contraste no-texto semana-otro-numero-mal-390-noche-abajo: aro de «48 h 6 días » 1 #333442/#333442",
+  "contraste no-texto semana-otro-numero-mal-390-noche-abajo: aro de «60 h 6 días » 1 #2F3240/#2F3240",
+  "contraste no-texto semana-otro-numero-mal-390-noche-abajo: aro de «Otro número» 1 #2C303E/#2C303E",
+  "contraste no-texto semana-otro-numero-mal-390-noche-abajo: punto de la elegida 1 #2C303E/#2C303F",
+  "contraste no-texto semana-otro-numero-mal-390-noche: borde del campo onbIn 1.31 #3A4356/#2D3042",
+  "contraste no-texto semana-otro-numero-mal-390-noche: aro de «20 h 5 días » 1.1 #CFD2DC/#C6C9D3",
+  "contraste no-texto semana-otro-numero-mal-390-noche: aro de «40 h 5 días » 1.04 #CFD2DC/#CBCED8",
+  "contraste no-texto semana-otro-numero-mal-390-noche: aro de «48 h 6 días » 1.1 #CFD2DC/#C6C9D3",
+  "contraste no-texto semana-otro-numero-mal-390-noche: aro de «60 h 6 días » 1.1 #CFD2DC/#C6C9D3",
+  "contraste no-texto semana-otro-numero-mal-390-noche: aro de «Otro número» 1.1 #B5C6FF/#ADBDF5",
+  "contraste no-texto semana-sin-elegir-tocado-390-dia: aro de «20 h 5 días » 1 #DFD6DE/#DFD6DE",
+  "contraste no-texto semana-sin-elegir-tocado-390-dia: aro de «40 h 5 días » 1 #FAE5D7/#FAE5D7",
+  "contraste no-texto semana-sin-elegir-tocado-390-dia: aro de «48 h 6 días » 1 #FAE7DC/#FAE7DC",
+  "contraste no-texto semana-sin-elegir-tocado-390-dia: aro de «60 h 6 días » 1 #FAEBE1/#FAEBE1",
+  "contraste no-texto semana-sin-elegir-tocado-390-dia: aro de «Otro número» 1 #F9EFE6/#F9EFE6",
+  "contraste no-texto semana-sin-elegir-tocado-390-noche: aro de «20 h 5 días » 1 #323649/#323649",
+  "contraste no-texto semana-sin-elegir-tocado-390-noche: aro de «40 h 5 días » 1 #363643/#363643",
+  "contraste no-texto semana-sin-elegir-tocado-390-noche: aro de «48 h 6 días » 1 #333442/#333442",
+  "contraste no-texto semana-sin-elegir-tocado-390-noche: aro de «60 h 6 días » 1 #2F3240/#2F3240",
+  "contraste no-texto semana-sin-elegir-tocado-390-noche: aro de «Otro número» 1 #2C303E/#2C303E",
+  "contraste no-texto te-llega-aviso-pago-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F5EDE9",
+  "contraste no-texto te-llega-aviso-pago-390-dia: borde del campo onbDay 1.18 #DDD6C8/#F7E5DC",
+  "contraste no-texto te-llega-aviso-pago-390-noche: borde del campo onbIn 1.23 #3A4356/#30344A",
+  "contraste no-texto te-llega-aviso-pago-390-noche: borde del campo onbDay 1.22 #3A4356/#333547",
+  "contraste no-texto te-llega-dia-mal-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F4EDEB",
+  "contraste no-texto te-llega-dia-mal-390-dia: borde del campo onbDay 1.18 #DDD6C8/#F7E5DC",
+  "contraste no-texto te-llega-dia-mal-390-noche: borde del campo onbIn 1.24 #3A4356/#2F344B",
+  "contraste no-texto te-llega-dia-mal-390-noche: borde del campo onbDay 1.22 #3A4356/#333547",
+  "contraste no-texto te-llega-enfocado-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F5EDE9",
+  "contraste no-texto te-llega-enfocado-390-dia: borde del campo onbDay 1.18 #DDD6C8/#F7E5DC",
+  "contraste no-texto te-llega-enfocado-390-noche: borde del campo onbIn 1.23 #3A4356/#30344A",
+  "contraste no-texto te-llega-enfocado-390-noche: borde del campo onbDay 1.22 #3A4356/#333547",
+  "contraste no-texto te-llega-monto-largo-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F5EDE9",
+  "contraste no-texto te-llega-monto-largo-390-dia: borde del campo onbDay 1.18 #DDD6C8/#F7E5DC",
+  "contraste no-texto te-llega-monto-largo-390-noche: borde del campo onbIn 1.23 #3A4356/#30344A",
+  "contraste no-texto te-llega-monto-largo-390-noche: borde del campo onbDay 1.22 #3A4356/#333547",
+  "contraste no-texto te-llega-normal-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F5EDE9",
+  "contraste no-texto te-llega-normal-390-dia: borde del campo onbDay 1.18 #DDD6C8/#F7E5DC",
+  "contraste no-texto te-llega-normal-390-noche: borde del campo onbIn 1.23 #3A4356/#30344A",
+  "contraste no-texto te-llega-normal-390-noche: borde del campo onbDay 1.22 #3A4356/#333547",
+  "contraste no-texto te-llega-vacio-tocado-390-dia: borde del campo onbIn 1.25 #DDD6C8/#F5EDE9",
+  "contraste no-texto te-llega-vacio-tocado-390-dia: borde del campo onbDay 1.18 #DDD6C8/#F7E5DC",
+  "contraste no-texto te-llega-vacio-tocado-390-noche: borde del campo onbIn 1.23 #3A4356/#30344A",
+  "contraste no-texto te-llega-vacio-tocado-390-noche: borde del campo onbDay 1.22 #3A4356/#333547"
+ ],
+ "res": {
+  "390-dia": {
+   "0-normal": {
+    "textos": {
+     "antes": 31,
+     "despues": 30,
+     "faltan": [
+      "txt: Un plan puede cambiar. Tu valor no."
+     ],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 608,
+     "botonAbajo": 664,
+     "pts": {
+      "dentro": [
+       195,
+       611
+      ],
+      "fuera": [
+       195,
+       603
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       48,
+       77,
+       181
+      ],
+      "razon": 4.05
+     }
+    },
+    "primera": {
+     "escenaAlto": 396,
+     "escenaArriba": 68,
+     "tituloArriba": 488,
+     "empezarArriba": 608,
+     "empezarAbajo": 664,
+     "empezarAlaVista": true,
+     "privAbajo": 812,
+     "todoAlaVista": true,
+     "apretado": false,
+     "pegado": false,
+     "alto": 844
+    }
+   },
+   "1-normal": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -34→356",
+      ".brand -14→143",
+      "I -14→12",
+      "#view -34→356",
+      ".onb -14→336",
+      ".bv-franja -14→336",
+      ".onb-back -14→38",
+      ".onb-q -14→336",
+      ".lead -14→336",
+      ".bv-bloque -14→406",
+      ".btn -14→336",
+      ".btn -14→336",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "Saltar",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       161,
+       381
+      ],
+      "fuera": [
+       161,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "1-enfocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".onb-q -10→340",
+      ".lead -10→340",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "Saltar",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       165,
+       381
+      ],
+      "fuera": [
+       165,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "1-nombre-largo": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      "LABEL 40→420",
+      "#onbName 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "Saltar",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       195,
+       381
+      ],
+      "fuera": [
+       195,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "2-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -32→358",
+      ".brand -12→145",
+      "I -12→14",
+      "#view -32→358",
+      ".onb -12→338",
+      ".bv-franja -12→338",
+      ".onb-back -12→40",
+      ".eyebrow -12→67",
+      ".onb-q -12→297",
+      ".lead -12→338",
+      ".bv-bloque -12→408",
+      ".btn -12→338",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 368,
+     "botonAbajo": 424,
+     "pts": {
+      "dentro": [
+       163,
+       371
+      ],
+      "fuera": [
+       163,
+       363
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "2-enfocado": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→69",
+      ".onb-q -10→299",
+      ".lead -10→340",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 368,
+     "botonAbajo": 424,
+     "pts": {
+      "dentro": [
+       165,
+       371
+      ],
+      "fuera": [
+       165,
+       363
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "2-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→69",
+      ".onb-q -10→299",
+      ".lead -10→340",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 396,
+     "botonAbajo": 452,
+     "pts": {
+      "dentro": [
+       165,
+       399
+      ],
+      "fuera": [
+       165,
+       391
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       216
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "2-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      "LABEL 40→420",
+      "#onbIn 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 368,
+     "botonAbajo": 424,
+     "pts": {
+      "dentro": [
+       195,
+       371
+      ],
+      "fuera": [
+       195,
+       363
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "3-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -31→359",
+      ".brand -11→146",
+      "I -11→15",
+      "#view -31→359",
+      ".onb -11→339",
+      ".bv-franja -11→339",
+      ".onb-back -11→41",
+      ".eyebrow -11→70",
+      ".onb-q -11→339",
+      ".lead -11→213",
+      ".bv-bloque -11→409",
+      ".btn -11→339",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 382,
+     "botonAbajo": 438,
+     "pts": {
+      "dentro": [
+       164,
+       385
+      ],
+      "fuera": [
+       164,
+       377
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "3-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→71",
+      ".onb-q -10→340",
+      ".lead -10→214",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 410,
+     "botonAbajo": 466,
+     "pts": {
+      "dentro": [
+       165,
+       413
+      ],
+      "fuera": [
+       165,
+       405
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       216
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "3-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      "LABEL 40→420",
+      "#onbIn 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 382,
+     "botonAbajo": 438,
+     "pts": {
+      "dentro": [
+       195,
+       385
+      ],
+      "fuera": [
+       195,
+       377
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "4-normal": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       195,
+       381
+      ],
+      "fuera": [
+       195,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       216
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "4-enfocado": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       195,
+       381
+      ],
+      "fuera": [
+       195,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       216
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "4-vacio-tocado": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "#onbErr.onb-err 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 406,
+     "botonAbajo": 462,
+     "pts": {
+      "dentro": [
+       195,
+       409
+      ],
+      "fuera": [
+       195,
+       401
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       227,
+       220,
+       217
+      ],
+      "razon": 1.35
+     }
+    }
+   },
+   "4-dia-mal": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→72",
+      ".onb-q -10→294",
+      ".lead -10→277",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 406,
+     "botonAbajo": 462,
+     "pts": {
+      "dentro": [
+       165,
+       409
+      ],
+      "fuera": [
+       165,
+       401
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       227,
+       220,
+       217
+      ],
+      "razon": 1.35
+     }
+    }
+   },
+   "4-aviso-pago": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "#onbErr.onb-err 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 426,
+     "botonAbajo": 482,
+     "pts": {
+      "dentro": [
+       195,
+       429
+      ],
+      "fuera": [
+       195,
+       421
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       222,
+       219
+      ],
+      "razon": 1.37
+     }
+    }
+   },
+   "4-monto-largo": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [
+      "#onbIn «1,116,220,000» 292>270"
+     ],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       195,
+       381
+      ],
+      "fuera": [
+       195,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       216
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "5-normal": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".hw-grid 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo es tu semana de tra ✕ Tocá la que más se parezc"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "No sé",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 689,
+     "botonAbajo": 745,
+     "pts": {
+      "dentro": [
+       195,
+       692
+      ],
+      "fuera": [
+       195,
+       684
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       230,
+       229,
+       228
+      ],
+      "razon": 1.46
+     }
+    }
+   },
+   "5-sin-elegir-tocado": {
+    "textos": {
+     "antes": 30,
+     "despues": 30,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".hw-grid 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      "#onbErr.onb-err 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo es tu semana de tra ✕ Tocá la que más se parezc"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "No sé",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 717,
+     "botonAbajo": 773,
+     "pts": {
+      "dentro": [
+       195,
+       720
+      ],
+      "fuera": [
+       195,
+       712
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       231,
+       230,
+       229
+      ],
+      "razon": 1.47
+     }
+    }
+   },
+   "5-otro-numero-mal": {
+    "textos": {
+     "antes": 33,
+     "despues": 33,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→72",
+      ".onb-q -10→340",
+      ".lead -10→340",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo es tu semana de tra ✕ Tocá la que más se parezc"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "No sé",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": false,
+     "botonArriba": 816,
+     "botonAbajo": 872,
+     "pts": {
+      "dentro": [
+       165,
+       819
+      ],
+      "fuera": [
+       165,
+       811
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       238,
+       235,
+       229
+      ],
+      "razon": 1.54
+     }
+    }
+   },
+   "5-elegida": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".hw-grid 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo es tu semana de tra ✕ Tocá la que más se parezc"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "No sé",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 689,
+     "botonAbajo": 745,
+     "pts": {
+      "dentro": [
+       195,
+       692
+      ],
+      "fuera": [
+       195,
+       684
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       230,
+       229,
+       228
+      ],
+      "razon": 1.46
+     }
+    }
+   },
+   "6-nombre-y-monto-largos": {
+    "textos": {
+     "antes": 16,
+     "despues": 15,
+     "faltan": [
+      "dibujo: img | 90663-1fjmyrx"
+     ],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".body 40→420",
+      ".hint 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "Tu deuda en horas de tu v ✕ ₡1,116,220,000, a ₡8,382 "
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": true,
+     "botonArriba": 438,
+     "botonAbajo": 494,
+     "pts": {
+      "dentro": [
+       195,
+       441
+      ],
+      "fuera": [
+       195,
+       433
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       216
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "0-sin-enlace": {
+    "textos": {
+     "antes": 29,
+     "despues": 28,
+     "faltan": [
+      "txt: Un plan puede cambiar. Tu valor no."
+     ],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 652,
+     "botonAbajo": 708,
+     "pts": {
+      "dentro": [
+       195,
+       655
+      ],
+      "fuera": [
+       195,
+       647
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       48,
+       77,
+       181
+      ],
+      "razon": 4.05
+     }
+    },
+    "primera": {
+     "escenaAlto": 440,
+     "escenaArriba": 68,
+     "tituloArriba": 532,
+     "empezarArriba": 652,
+     "empezarAbajo": 708,
+     "empezarAlaVista": true,
+     "privAbajo": 812,
+     "todoAlaVista": true,
+     "apretado": false,
+     "pegado": false,
+     "alto": 844
+    }
+   },
+   "6-normal": {
+    "textos": {
+     "antes": 16,
+     "despues": 15,
+     "faltan": [
+      "dibujo: img | 90663-1fjmyrx"
+     ],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".body 40→420",
+      ".hint 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "Tu deuda en horas de tu v ✕ ₡500,000, a ₡16,667 la ho"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": true,
+     "botonArriba": 414,
+     "botonAbajo": 470,
+     "pts": {
+      "dentro": [
+       195,
+       417
+      ],
+      "fuera": [
+       195,
+       409
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       225,
+       218,
+       215
+      ],
+      "razon": 1.33
+     }
+    }
+   }
+  },
+  "390-noche": {
+   "0-normal": {
+    "textos": {
+     "antes": 34,
+     "despues": 33,
+     "faltan": [
+      "txt: Un plan puede cambiar. Tu valor no."
+     ],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 608,
+     "botonAbajo": 664,
+     "pts": {
+      "dentro": [
+       195,
+       611
+      ],
+      "fuera": [
+       195,
+       603
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       47,
+       60,
+       110
+      ],
+      "razon": 5.81
+     }
+    },
+    "primera": {
+     "escenaAlto": 396,
+     "escenaArriba": 68,
+     "tituloArriba": 488,
+     "empezarArriba": 608,
+     "empezarAbajo": 664,
+     "empezarAlaVista": true,
+     "privAbajo": 812,
+     "todoAlaVista": true,
+     "apretado": false,
+     "pegado": false,
+     "alto": 844
+    }
+   },
+   "1-normal": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -31→359",
+      ".brand -11→146",
+      "I -11→15",
+      "#view -31→359",
+      ".onb -11→339",
+      ".bv-franja -11→339",
+      ".onb-back -11→41",
+      ".onb-q -11→339",
+      ".lead -11→339",
+      ".bv-bloque -11→409",
+      ".btn -11→339",
+      ".btn -11→339",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "Saltar",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       164,
+       381
+      ],
+      "fuera": [
+       164,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "1-enfocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".onb-q -10→340",
+      ".lead -10→340",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "Saltar",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       165,
+       381
+      ],
+      "fuera": [
+       165,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "1-nombre-largo": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      "LABEL 40→420",
+      "#onbName 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo te gustaría que te  ✕ Tu nombre o un apodo, par"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "Saltar",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       195,
+       381
+      ],
+      "fuera": [
+       195,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "2-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -31→359",
+      ".brand -11→146",
+      "I -11→15",
+      "#view -31→359",
+      ".onb -11→339",
+      ".bv-franja -11→339",
+      ".onb-back -11→41",
+      ".eyebrow -11→68",
+      ".onb-q -11→298",
+      ".lead -11→339",
+      ".bv-bloque -11→409",
+      ".btn -11→339",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 368,
+     "botonAbajo": 424,
+     "pts": {
+      "dentro": [
+       164,
+       371
+      ],
+      "fuera": [
+       164,
+       363
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "2-enfocado": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→69",
+      ".onb-q -10→299",
+      ".lead -10→340",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 368,
+     "botonAbajo": 424,
+     "pts": {
+      "dentro": [
+       165,
+       371
+      ],
+      "fuera": [
+       165,
+       363
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "2-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→69",
+      ".onb-q -10→299",
+      ".lead -10→340",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 396,
+     "botonAbajo": 452,
+     "pts": {
+      "dentro": [
+       165,
+       399
+      ],
+      "fuera": [
+       165,
+       391
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       73
+      ],
+      "razon": 6.2
+     }
+    }
+   },
+   "2-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      "LABEL 40→420",
+      "#onbIn 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto debés en total? ✕ Tarjetas, préstamos, todo"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 368,
+     "botonAbajo": 424,
+     "pts": {
+      "dentro": [
+       195,
+       371
+      ],
+      "fuera": [
+       195,
+       363
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "3-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -31→359",
+      ".brand -11→146",
+      "I -11→15",
+      "#view -31→359",
+      ".onb -11→339",
+      ".bv-franja -11→339",
+      ".onb-back -11→41",
+      ".eyebrow -11→70",
+      ".onb-q -11→339",
+      ".lead -11→213",
+      ".bv-bloque -11→409",
+      ".btn -11→339",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 382,
+     "botonAbajo": 438,
+     "pts": {
+      "dentro": [
+       164,
+       385
+      ],
+      "fuera": [
+       164,
+       377
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "3-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→71",
+      ".onb-q -10→340",
+      ".lead -10→214",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 410,
+     "botonAbajo": 466,
+     "pts": {
+      "dentro": [
+       165,
+       413
+      ],
+      "fuera": [
+       165,
+       405
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       73
+      ],
+      "razon": 6.2
+     }
+    }
+   },
+   "3-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      "LABEL 40→420",
+      "#onbIn 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto pagás al mes a tu ✕ Todas juntas, en un mes n"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 382,
+     "botonAbajo": 438,
+     "pts": {
+      "dentro": [
+       195,
+       385
+      ],
+      "fuera": [
+       195,
+       377
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "4-normal": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       195,
+       381
+      ],
+      "fuera": [
+       195,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       74
+      ],
+      "razon": 6.19
+     }
+    }
+   },
+   "4-enfocado": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       195,
+       381
+      ],
+      "fuera": [
+       195,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       74
+      ],
+      "razon": 6.19
+     }
+    }
+   },
+   "4-vacio-tocado": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "#onbErr.onb-err 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 406,
+     "botonAbajo": 462,
+     "pts": {
+      "dentro": [
+       195,
+       409
+      ],
+      "fuera": [
+       195,
+       401
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       49,
+       52,
+       71
+      ],
+      "razon": 6.39
+     }
+    }
+   },
+   "4-dia-mal": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→72",
+      ".onb-q -10→294",
+      ".lead -10→277",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 406,
+     "botonAbajo": 462,
+     "pts": {
+      "dentro": [
+       165,
+       409
+      ],
+      "fuera": [
+       165,
+       401
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       49,
+       52,
+       71
+      ],
+      "razon": 6.39
+     }
+    }
+   },
+   "4-aviso-pago": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "#onbErr.onb-err 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 426,
+     "botonAbajo": 482,
+     "pts": {
+      "dentro": [
+       195,
+       429
+      ],
+      "fuera": [
+       195,
+       421
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       47,
+       51,
+       69
+      ],
+      "razon": 6.51
+     }
+    }
+   },
+   "4-monto-largo": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".two 40→420",
+      "DIV 324→420",
+      "LABEL 324→420",
+      "#onbDay 324→420",
+      ".onb-note3 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [
+      "#onbIn «1,116,220,000» 292>270"
+     ],
+     "encima": [
+      "¿Cuánto te llega al mes? ✕ Salario, pensión, alquile"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 378,
+     "botonAbajo": 434,
+     "pts": {
+      "dentro": [
+       195,
+       381
+      ],
+      "fuera": [
+       195,
+       373
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       74
+      ],
+      "razon": 6.19
+     }
+    }
+   },
+   "5-normal": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".hw-grid 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo es tu semana de tra ✕ Tocá la que más se parezc"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "No sé",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 689,
+     "botonAbajo": 745,
+     "pts": {
+      "dentro": [
+       195,
+       692
+      ],
+      "fuera": [
+       195,
+       684
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       37,
+       43,
+       60
+      ],
+      "razon": 7.35
+     }
+    }
+   },
+   "5-sin-elegir-tocado": {
+    "textos": {
+     "antes": 30,
+     "despues": 30,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".hw-grid 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      "#onbErr.onb-err 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo es tu semana de tra ✕ Tocá la que más se parezc"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "No sé",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 717,
+     "botonAbajo": 773,
+     "pts": {
+      "dentro": [
+       195,
+       720
+      ],
+      "fuera": [
+       195,
+       712
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       35,
+       40,
+       57
+      ],
+      "razon": 7.63
+     }
+    }
+   },
+   "5-otro-numero-mal": {
+    "textos": {
+     "antes": 33,
+     "despues": 33,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".brand-bar -30→360",
+      ".brand -10→147",
+      "I -10→16",
+      "#view -30→360",
+      ".onb -10→340",
+      ".bv-franja -10→340",
+      ".onb-back -10→42",
+      ".eyebrow -10→72",
+      ".onb-q -10→340",
+      ".lead -10→340",
+      ".bv-bloque -10→410",
+      ".btn -10→340",
+      ".btn -10→340",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo es tu semana de tra ✕ Tocá la que más se parezc"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "No sé",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": false,
+     "botonArriba": 816,
+     "botonAbajo": 872,
+     "pts": {
+      "dentro": [
+       165,
+       819
+      ],
+      "fuera": [
+       165,
+       811
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       27,
+       31,
+       44
+      ],
+      "razon": 8.56
+     }
+    }
+   },
+   "5-elegida": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".hw-grid 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      ".chip 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "¿Cómo es tu semana de tra ✕ Tocá la que más se parezc"
+     ],
+     "tapado": []
+    },
+    "toque": [
+     {
+      "n": "No sé",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 689,
+     "botonAbajo": 745,
+     "pts": {
+      "dentro": [
+       195,
+       692
+      ],
+      "fuera": [
+       195,
+       684
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       37,
+       43,
+       60
+      ],
+      "razon": 7.35
+     }
+    }
+   },
+   "6-nombre-y-monto-largos": {
+    "textos": {
+     "antes": 16,
+     "despues": 15,
+     "faltan": [
+      "dibujo: img | 106423-6i7j7y"
+     ],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".body 40→420",
+      ".hint 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "Tu deuda en horas de tu v ✕ ₡1,116,220,000, a ₡8,382 "
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": true,
+     "botonArriba": 438,
+     "botonAbajo": 494,
+     "pts": {
+      "dentro": [
+       195,
+       441
+      ],
+      "fuera": [
+       195,
+       433
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       73
+      ],
+      "razon": 6.2
+     }
+    }
+   },
+   "0-sin-enlace": {
+    "textos": {
+     "antes": 32,
+     "despues": 31,
+     "faltan": [
+      "txt: Un plan puede cambiar. Tu valor no."
+     ],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 652,
+     "botonAbajo": 708,
+     "pts": {
+      "dentro": [
+       195,
+       655
+      ],
+      "fuera": [
+       195,
+       647
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       47,
+       60,
+       110
+      ],
+      "razon": 5.81
+     }
+    },
+    "primera": {
+     "escenaAlto": 440,
+     "escenaArriba": 68,
+     "tituloArriba": 532,
+     "empezarArriba": 652,
+     "empezarAbajo": 708,
+     "empezarAlaVista": true,
+     "privAbajo": 812,
+     "todoAlaVista": true,
+     "apretado": false,
+     "pegado": false,
+     "alto": 844
+    }
+   },
+   "6-normal": {
+    "textos": {
+     "antes": 16,
+     "despues": 15,
+     "faltan": [
+      "dibujo: img | 106423-6i7j7y"
+     ],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [
+      ".bv-bloque 20→440",
+      ".body 40→420",
+      ".hint 40→420",
+      "la página se desliza de lado: 440 > 390"
+     ],
+     "cortado": [],
+     "encima": [
+      "Tu deuda en horas de tu v ✕ ₡500,000, a ₡16,667 la ho"
+     ],
+     "tapado": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": true,
+     "botonArriba": 414,
+     "botonAbajo": 470,
+     "pts": {
+      "dentro": [
+       195,
+       417
+      ],
+      "fuera": [
+       195,
+       409
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       52,
+       55,
+       75
+      ],
+      "razon": 6.1
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1890 @@
+{
+ "app-320x568-dia": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 89,
+   "bottom": 142,
+   "left": 23,
+   "right": 297,
+   "w": 274,
+   "h": 53
+  },
+  "letraTitulo": "22px/700",
+  "lineasTitulo": 2,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 277,
+   "bottom": 325,
+   "left": 23,
+   "right": 297,
+   "w": 274,
+   "h": 48
+  },
+  "boton": {
+   "top": 782,
+   "bottom": 833,
+   "left": 23,
+   "right": 297,
+   "w": 274,
+   "h": 52
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 83,
+   "bottom": 155,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "app-320x568-noche": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 89,
+   "bottom": 142,
+   "left": 23,
+   "right": 297,
+   "w": 274,
+   "h": 53
+  },
+  "letraTitulo": "22px/700",
+  "lineasTitulo": 2,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 277,
+   "bottom": 325,
+   "left": 23,
+   "right": 297,
+   "w": 274,
+   "h": 48
+  },
+  "boton": {
+   "top": 782,
+   "bottom": 833,
+   "left": 23,
+   "right": 297,
+   "w": 274,
+   "h": 52
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 83,
+   "bottom": 155,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "app-375x667-dia": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 99,
+   "bottom": 125,
+   "left": 23,
+   "right": 352,
+   "w": 329,
+   "h": 26
+  },
+  "letraTitulo": "22px/700",
+  "lineasTitulo": 1,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 260,
+   "bottom": 308,
+   "left": 23,
+   "right": 352,
+   "w": 329,
+   "h": 48
+  },
+  "boton": {
+   "top": 649,
+   "bottom": 701,
+   "left": 23,
+   "right": 352,
+   "w": 329,
+   "h": 52
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 93,
+   "bottom": 165,
+   "left": 264,
+   "right": 360,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "app-375x667-noche": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 99,
+   "bottom": 125,
+   "left": 23,
+   "right": 352,
+   "w": 329,
+   "h": 26
+  },
+  "letraTitulo": "22px/700",
+  "lineasTitulo": 1,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 260,
+   "bottom": 308,
+   "left": 23,
+   "right": 352,
+   "w": 329,
+   "h": 48
+  },
+  "boton": {
+   "top": 649,
+   "bottom": 701,
+   "left": 23,
+   "right": 352,
+   "w": 329,
+   "h": 52
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 93,
+   "bottom": 165,
+   "left": 264,
+   "right": 360,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "app-390x844-dia": {
+  "hoja": {
+   "top": 184,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 660
+  },
+  "titulo": {
+   "top": 216,
+   "bottom": 242,
+   "left": 23,
+   "right": 367,
+   "w": 344,
+   "h": 26
+  },
+  "letraTitulo": "22px/700",
+  "lineasTitulo": 1,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 377,
+   "bottom": 425,
+   "left": 23,
+   "right": 367,
+   "w": 344,
+   "h": 48
+  },
+  "boton": {
+   "top": 770,
+   "bottom": 822,
+   "left": 23,
+   "right": 367,
+   "w": 344,
+   "h": 52
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 210,
+   "bottom": 282,
+   "left": 279,
+   "right": 375,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "app-390x844-noche": {
+  "hoja": {
+   "top": 184,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 660
+  },
+  "titulo": {
+   "top": 216,
+   "bottom": 242,
+   "left": 23,
+   "right": 367,
+   "w": 344,
+   "h": 26
+  },
+  "letraTitulo": "22px/700",
+  "lineasTitulo": 1,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 377,
+   "bottom": 425,
+   "left": 23,
+   "right": 367,
+   "w": 344,
+   "h": 48
+  },
+  "boton": {
+   "top": 770,
+   "bottom": 822,
+   "left": 23,
+   "right": 367,
+   "w": 344,
+   "h": 52
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 210,
+   "bottom": 282,
+   "left": 279,
+   "right": 375,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "app-440x956-dia": {
+  "hoja": {
+   "top": 321,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 635
+  },
+  "titulo": {
+   "top": 353,
+   "bottom": 380,
+   "left": 23,
+   "right": 417,
+   "w": 394,
+   "h": 26
+  },
+  "letraTitulo": "22px/700",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 489,
+   "bottom": 537,
+   "left": 23,
+   "right": 417,
+   "w": 394,
+   "h": 48
+  },
+  "boton": {
+   "top": 882,
+   "bottom": 934,
+   "left": 23,
+   "right": 417,
+   "w": 394,
+   "h": 52
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 347,
+   "bottom": 419,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ },
+ "app-440x956-noche": {
+  "hoja": {
+   "top": 321,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 635
+  },
+  "titulo": {
+   "top": 353,
+   "bottom": 380,
+   "left": 23,
+   "right": 417,
+   "w": 394,
+   "h": 26
+  },
+  "letraTitulo": "22px/700",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 489,
+   "bottom": 537,
+   "left": 23,
+   "right": 417,
+   "w": 394,
+   "h": 48
+  },
+  "boton": {
+   "top": 882,
+   "bottom": 934,
+   "left": 23,
+   "right": 417,
+   "w": 394,
+   "h": 52
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 347,
+   "bottom": 419,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ },
+ "sin-dibujo-320x568-dia": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 90,
+   "bottom": 114,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 216,
+   "bottom": 268,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "boton": {
+   "top": 701,
+   "bottom": 753,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "botonVisible": false,
+  "dibujo": null,
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "sin-dibujo-320x568-noche": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 90,
+   "bottom": 114,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 216,
+   "bottom": 268,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "boton": {
+   "top": 701,
+   "bottom": 753,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "botonVisible": false,
+  "dibujo": null,
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "sin-dibujo-375x667-dia": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 100,
+   "bottom": 124,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 226,
+   "bottom": 278,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "boton": {
+   "top": 622,
+   "bottom": 674,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "botonVisible": false,
+  "dibujo": null,
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "sin-dibujo-375x667-noche": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 100,
+   "bottom": 124,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 226,
+   "bottom": 278,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "boton": {
+   "top": 622,
+   "bottom": 674,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "botonVisible": false,
+  "dibujo": null,
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "sin-dibujo-390x844-dia": {
+  "hoja": {
+   "top": 205,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 639
+  },
+  "titulo": {
+   "top": 238,
+   "bottom": 266,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 368,
+   "bottom": 420,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "boton": {
+   "top": 768,
+   "bottom": 820,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "botonVisible": true,
+  "dibujo": null,
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "sin-dibujo-390x844-noche": {
+  "hoja": {
+   "top": 205,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 639
+  },
+  "titulo": {
+   "top": 238,
+   "bottom": 266,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 368,
+   "bottom": 420,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "boton": {
+   "top": 768,
+   "bottom": 820,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "botonVisible": true,
+  "dibujo": null,
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "sin-dibujo-440x956-dia": {
+  "hoja": {
+   "top": 335,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 621
+  },
+  "titulo": {
+   "top": 368,
+   "bottom": 396,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 1,
+  "campo": {
+   "top": 480,
+   "bottom": 532,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "boton": {
+   "top": 880,
+   "bottom": 932,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "botonVisible": true,
+  "dibujo": null,
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ },
+ "sin-dibujo-440x956-noche": {
+  "hoja": {
+   "top": 335,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 621
+  },
+  "titulo": {
+   "top": 368,
+   "bottom": 396,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 1,
+  "campo": {
+   "top": 480,
+   "bottom": 532,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "boton": {
+   "top": 880,
+   "bottom": 932,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "botonVisible": true,
+  "dibujo": null,
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ },
+ "campos-sin-dibujo-320x568-dia": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 90,
+   "bottom": 114,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 202,
+   "bottom": 254,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "boton": {
+   "top": 636,
+   "bottom": 692,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": null,
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "campos-sin-dibujo-320x568-noche": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 90,
+   "bottom": 114,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 202,
+   "bottom": 254,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "boton": {
+   "top": 636,
+   "bottom": 692,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": null,
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "campos-sin-dibujo-375x667-dia": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 100,
+   "bottom": 124,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 212,
+   "bottom": 264,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "boton": {
+   "top": 646,
+   "bottom": 702,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": null,
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "campos-sin-dibujo-375x667-noche": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 100,
+   "bottom": 124,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 212,
+   "bottom": 264,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "boton": {
+   "top": 646,
+   "bottom": 702,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": null,
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "campos-sin-dibujo-390x844-dia": {
+  "hoja": {
+   "top": 181,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 663
+  },
+  "titulo": {
+   "top": 214,
+   "bottom": 242,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 330,
+   "bottom": 382,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "boton": {
+   "top": 764,
+   "bottom": 820,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": null,
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "campos-sin-dibujo-390x844-noche": {
+  "hoja": {
+   "top": 181,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 663
+  },
+  "titulo": {
+   "top": 214,
+   "bottom": 242,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 330,
+   "bottom": 382,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "boton": {
+   "top": 764,
+   "bottom": 820,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": null,
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "campos-sin-dibujo-440x956-dia": {
+  "hoja": {
+   "top": 293,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 663
+  },
+  "titulo": {
+   "top": 326,
+   "bottom": 354,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 442,
+   "bottom": 494,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "boton": {
+   "top": 876,
+   "bottom": 932,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": null,
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ },
+ "campos-sin-dibujo-440x956-noche": {
+  "hoja": {
+   "top": 293,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 663
+  },
+  "titulo": {
+   "top": 326,
+   "bottom": 354,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 442,
+   "bottom": 494,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "boton": {
+   "top": 876,
+   "bottom": 932,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": null,
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ },
+ "al-lado-320x568-dia": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 90,
+   "bottom": 114,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 214,
+   "bottom": 266,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "boton": {
+   "top": 648,
+   "bottom": 704,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 82,
+   "bottom": 130,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "al-lado-320x568-noche": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 90,
+   "bottom": 114,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 214,
+   "bottom": 266,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "boton": {
+   "top": 648,
+   "bottom": 704,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 82,
+   "bottom": 130,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "al-lado-375x667-dia": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 100,
+   "bottom": 124,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 224,
+   "bottom": 276,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "boton": {
+   "top": 658,
+   "bottom": 714,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 92,
+   "bottom": 140,
+   "left": 287,
+   "right": 351,
+   "w": 64,
+   "h": 48
+  },
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "al-lado-375x667-noche": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 100,
+   "bottom": 124,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 224,
+   "bottom": 276,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "boton": {
+   "top": 658,
+   "bottom": 714,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 92,
+   "bottom": 140,
+   "left": 287,
+   "right": 351,
+   "w": 64,
+   "h": 48
+  },
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "al-lado-390x844-dia": {
+  "hoja": {
+   "top": 171,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 673
+  },
+  "titulo": {
+   "top": 204,
+   "bottom": 232,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 330,
+   "bottom": 382,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "boton": {
+   "top": 764,
+   "bottom": 820,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 198,
+   "bottom": 246,
+   "left": 302,
+   "right": 366,
+   "w": 64,
+   "h": 48
+  },
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "al-lado-390x844-noche": {
+  "hoja": {
+   "top": 171,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 673
+  },
+  "titulo": {
+   "top": 204,
+   "bottom": 232,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 330,
+   "bottom": 382,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "boton": {
+   "top": 764,
+   "bottom": 820,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 198,
+   "bottom": 246,
+   "left": 302,
+   "right": 366,
+   "w": 64,
+   "h": 48
+  },
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "al-lado-440x956-dia": {
+  "hoja": {
+   "top": 283,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 673
+  },
+  "titulo": {
+   "top": 316,
+   "bottom": 344,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 442,
+   "bottom": 494,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "boton": {
+   "top": 876,
+   "bottom": 932,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 310,
+   "bottom": 358,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ },
+ "al-lado-440x956-noche": {
+  "hoja": {
+   "top": 283,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 673
+  },
+  "titulo": {
+   "top": 316,
+   "bottom": 344,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 442,
+   "bottom": 494,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "boton": {
+   "top": 876,
+   "bottom": 932,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 310,
+   "bottom": 358,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ },
+ "arriba-320x568-dia": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 90,
+   "bottom": 114,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 222,
+   "bottom": 274,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "boton": {
+   "top": 656,
+   "bottom": 712,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 84,
+   "bottom": 156,
+   "left": 212,
+   "right": 308,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "arriba-320x568-noche": {
+  "hoja": {
+   "top": 57,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511
+  },
+  "titulo": {
+   "top": 90,
+   "bottom": 114,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 222,
+   "bottom": 274,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 52
+  },
+  "boton": {
+   "top": 656,
+   "bottom": 712,
+   "left": 20,
+   "right": 300,
+   "w": 280,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 84,
+   "bottom": 156,
+   "left": 212,
+   "right": 308,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 568,
+  "desliza": true,
+  "errores": []
+ },
+ "arriba-375x667-dia": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 100,
+   "bottom": 124,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 232,
+   "bottom": 284,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "boton": {
+   "top": 666,
+   "bottom": 722,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 94,
+   "bottom": 166,
+   "left": 263,
+   "right": 359,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "arriba-375x667-noche": {
+  "hoja": {
+   "top": 67,
+   "bottom": 667,
+   "left": 0,
+   "right": 375,
+   "w": 375,
+   "h": 600
+  },
+  "titulo": {
+   "top": 100,
+   "bottom": 124,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 24
+  },
+  "letraTitulo": "17px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 3,
+  "campo": {
+   "top": 232,
+   "bottom": 284,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 52
+  },
+  "boton": {
+   "top": 666,
+   "bottom": 722,
+   "left": 24,
+   "right": 351,
+   "w": 327,
+   "h": 56
+  },
+  "botonVisible": false,
+  "dibujo": {
+   "top": 94,
+   "bottom": 166,
+   "left": 263,
+   "right": 359,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 667,
+  "desliza": true,
+  "errores": []
+ },
+ "arriba-390x844-dia": {
+  "hoja": {
+   "top": 181,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 663
+  },
+  "titulo": {
+   "top": 214,
+   "bottom": 242,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 330,
+   "bottom": 382,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "boton": {
+   "top": 764,
+   "bottom": 820,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 208,
+   "bottom": 280,
+   "left": 278,
+   "right": 374,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "arriba-390x844-noche": {
+  "hoja": {
+   "top": 181,
+   "bottom": 844,
+   "left": 0,
+   "right": 390,
+   "w": 390,
+   "h": 663
+  },
+  "titulo": {
+   "top": 214,
+   "bottom": 242,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 330,
+   "bottom": 382,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 52
+  },
+  "boton": {
+   "top": 764,
+   "bottom": 820,
+   "left": 24,
+   "right": 366,
+   "w": 342,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 208,
+   "bottom": 280,
+   "left": 278,
+   "right": 374,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 844,
+  "desliza": false,
+  "errores": []
+ },
+ "arriba-440x956-dia": {
+  "hoja": {
+   "top": 293,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 663
+  },
+  "titulo": {
+   "top": 326,
+   "bottom": 354,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 442,
+   "bottom": 494,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "boton": {
+   "top": 876,
+   "bottom": 932,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 320,
+   "bottom": 392,
+   "left": 328,
+   "right": 424,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ },
+ "arriba-440x956-noche": {
+  "hoja": {
+   "top": 293,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 663
+  },
+  "titulo": {
+   "top": 326,
+   "bottom": 354,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 28
+  },
+  "letraTitulo": "22px/600",
+  "lineasTitulo": 1,
+  "lineasFrase": 2,
+  "campo": {
+   "top": 442,
+   "bottom": 494,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 52
+  },
+  "boton": {
+   "top": 876,
+   "bottom": 932,
+   "left": 24,
+   "right": 416,
+   "w": 392,
+   "h": 56
+  },
+  "botonVisible": true,
+  "dibujo": {
+   "top": 320,
+   "bottom": 392,
+   "left": 328,
+   "right": 424,
+   "w": 96,
+   "h": 72
+  },
+  "toca": [],
+  "alto": 956,
+  "desliza": false,
+  "errores": []
+ }
+}

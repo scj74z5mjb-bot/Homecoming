@@ -1,0 +1,61 @@
+{
+ "texto": {
+  "p1-editar-360-dia": {
+   "peor": {
+    "t": "Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses.",
+    "ratio": 5.58,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F2E3D8",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "p1-editar-360-noche": {
+   "peor": {
+    "t": "Quitar",
+    "ratio": 5.19,
+    "minimo": 4.5,
+    "texto": "#F47C7C",
+    "fondo": "#272E3D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "p1-sin-deudas-360-dia": {
+   "peor": {
+    "t": "Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses.",
+    "ratio": 5.36,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#E7E0DD",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "p1-sin-deudas-360-noche": {
+   "peor": {
+    "t": "Tarjeta",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "p3-ahorro-360-dia": {
+   "peor": {
+    "t": "Paso 3 de 4 · Ahorro de emergencia",
+    "ratio": 5.74,
+    "minimo": 4.5,
+    "texto": "#DCE3F7",
+    "fondo": "#304DB5",
+    "fs": 12
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

@@ -1,0 +1,1668 @@
+{
+ "7114 light": {
+  "resumen_pestanas": {
+   "tamanos_n": 9,
+   "pesos_n": 6,
+   "radios_n": 7,
+   "colores_n": 5,
+   "fondos_n": 12
+  },
+  "resumen_hojas": {
+   "tamanos_n": 8,
+   "pesos_n": 5,
+   "radios_n": 5,
+   "colores_n": 3,
+   "fondos_n": 5
+  },
+  "pestanas": {
+   "tamanos": {
+    "26.4px": [
+     "today .brand",
+     "debts .brand",
+     "savings .brand",
+     "progress .brand"
+    ],
+    "34.4px": [
+     "today h1",
+     "debts h1",
+     "savings h1",
+     "progress h1"
+    ],
+    "17px": [
+     "today .lead",
+     "today .linea",
+     "today .btn",
+     "debts .lead"
+    ],
+    "14px": [
+     "today .eyebrow",
+     "today .sub",
+     "debts .eyebrow",
+     "debts small"
+    ],
+    "33.6px": [
+     "today .big",
+     "debts .big",
+     "savings .big",
+     "progress .big"
+    ],
+    "22px": [
+     "today .chev",
+     "today .num",
+     "debts .chev",
+     "debts #debtsHh2"
+    ],
+    "16px": [
+     "today .chev"
+    ],
+    "15px": [
+     "savings .pf-seal",
+     "progress .tl-num",
+     "progress b"
+    ],
+    "26px": [
+     "progress .big"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "today .lead",
+     "today .linea",
+     "today .sub",
+     "debts .lead"
+    ],
+    "600": [
+     "today .btn",
+     "today .dl",
+     "today .chev",
+     "debts .money"
+    ],
+    "650": [
+     "today .eyebrow",
+     "debts .eyebrow",
+     "debts .amt",
+     "savings .eyebrow"
+    ],
+    "700": [
+     "today .brand",
+     "today h1",
+     "debts .brand",
+     "debts h1"
+    ],
+    "800": [
+     "savings .pf-seal"
+    ],
+    "900": [
+     "debts strong"
+    ]
+   },
+   "radios": {
+    "12px": [
+     "today .icon",
+     "debts .icon",
+     "savings .icon",
+     "savings .pf-seal"
+    ],
+    "20px": [
+     "today .pila-e",
+     "today .focus-card",
+     "debts #totalCard.card",
+     "debts #planCard.card"
+    ],
+    "13px": [
+     "today .btn",
+     "debts .add",
+     "debts .btn",
+     "savings .add"
+    ],
+    "16px": [
+     "today #hoursCard.cajita",
+     "today #untilCard.cajita",
+     "savings #mnDay.cajita",
+     "savings #mnDays.cajita"
+    ],
+    "14px": [
+     "today .tab",
+     "debts .tab",
+     "savings .tab",
+     "progress .tl-row"
+    ],
+    "píldora/círculo": [
+     "debts .ring-dot",
+     "savings .bar",
+     "progress .bar",
+     "progress i"
+    ],
+    "22px": [
+     "progress #jarHero.jar-hero"
+    ]
+   },
+   "colores": {
+    "rgb(37, 43, 58)": [
+     "today .brand",
+     "today h1",
+     "debts .brand",
+     "debts h1"
+    ],
+    "rgb(48, 77, 181)": [
+     "today .eyebrow",
+     "today .dl",
+     "today .chev",
+     "debts .dl"
+    ],
+    "rgb(83, 89, 106)": [
+     "today .eyebrow",
+     "today .sub",
+     "debts .eyebrow",
+     "debts .money"
+    ],
+    "rgb(246, 241, 231)": [
+     "debts .btn"
+    ],
+    "rgb(40, 95, 85)": [
+     "progress .big",
+     "progress span",
+     "progress .on"
+    ]
+   },
+   "fondos": {
+    "rgb(251, 248, 241)": [
+     "today .icon",
+     "today #hoursCard.cajita",
+     "debts .icon",
+     "debts #totalCard.card"
+    ],
+    "rgb(219, 229, 241)": [
+     "today .pila-e",
+     "today .focus-card",
+     "debts .btn",
+     "debts .tab"
+    ],
+    "rgb(241, 179, 140)": [
+     "today .btn"
+    ],
+    "rgb(246, 241, 231)": [
+     "today .tabs",
+     "debts .row-btn",
+     "savings .cajita",
+     "savings .tabs"
+    ],
+    "rgb(82, 119, 199)": [
+     "debts .ring-dot"
+    ],
+    "rgb(185, 92, 58)": [
+     "debts .ring-dot"
+    ],
+    "rgb(0, 146, 118)": [
+     "debts .ring-dot"
+    ],
+    "rgb(48, 77, 181)": [
+     "debts .btn"
+    ],
+    "rgb(211, 206, 196)": [
+     "savings .bar",
+     "progress .bar"
+    ],
+    "rgb(236, 231, 221)": [
+     "progress #jarHero.jar-hero"
+    ],
+    "rgb(40, 95, 85)": [
+     "progress i"
+    ],
+    "color(srgb 0.898157 0.906784 0.923686)": [
+     "progress .tl-row"
+    ]
+   }
+  },
+  "hojas": {
+   "tamanos": {
+    "22px": [
+     "yapague #sheetTh3",
+     "yapague .num",
+     "deuda .chev"
+    ],
+    "17px": [
+     "yapague .yp-n",
+     "yapague label",
+     "yapague #pOver.hint",
+     "deuda .onb-back"
+    ],
+    "32px": [
+     "yapague span"
+    ],
+    "36px": [
+     "yapague #pTotalinput"
+    ],
+    "14px": [
+     "yapague .eyebrow",
+     "yapague #ypSumsmall",
+     "deuda .rc-edit",
+     "deuda small"
+    ],
+    "16px": [
+     "deuda strong"
+    ],
+    "33.6px": [
+     "deuda .big"
+    ],
+    "15px": [
+     "deuda span",
+     "deuda strong"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "yapague #pOver.hint",
+     "yapague #ypSumsmall",
+     "yapague .hint",
+     "deuda span"
+    ],
+    "550": [
+     "yapague label"
+    ],
+    "600": [
+     "yapague .yp-mt",
+     "yapague .chev",
+     "yapague .btn",
+     "deuda .onb-back"
+    ],
+    "650": [
+     "yapague .yp-n",
+     "yapague .eyebrow",
+     "deuda #fullT.full-t",
+     "deuda .rc-edit"
+    ],
+    "700": [
+     "yapague #sheetTh3",
+     "yapague span",
+     "yapague #pTotalinput",
+     "deuda strong"
+    ]
+   },
+   "radios": {
+    "24px": [
+     "yapague #sheet.sheet"
+    ],
+    "píldora/círculo": [
+     "yapague .sheet-handle",
+     "deuda .rc-edit",
+     "deuda .dc-dot"
+    ],
+    "14px": [
+     "yapague .yp-amt"
+    ],
+    "16px": [
+     "yapague #ypB.cajita",
+     "yapague #ypH.cajita"
+    ],
+    "13px": [
+     "yapague .btn"
+    ]
+   },
+   "colores": {
+    "rgb(37, 43, 58)": [
+     "yapague #sheetTh3",
+     "yapague .yp-n",
+     "yapague label",
+     "deuda #fullT.full-t"
+    ],
+    "rgb(83, 89, 106)": [
+     "yapague span",
+     "yapague .eyebrow",
+     "deuda small"
+    ],
+    "rgb(48, 77, 181)": [
+     "yapague .yp-mt",
+     "yapague .chev",
+     "deuda .onb-back",
+     "deuda .rc-edit"
+    ]
+   },
+   "fondos": {
+    "rgb(251, 248, 241)": [
+     "yapague #sheet.sheet",
+     "yapague .yp-amt",
+     "deuda #sheet.sheet",
+     "deuda #fullBar.full-bar"
+    ],
+    "rgb(157, 159, 173)": [
+     "yapague .sheet-handle"
+    ],
+    "rgb(219, 229, 241)": [
+     "yapague #ypB.cajita",
+     "yapague #ypH.cajita",
+     "deuda .rc-edit"
+    ],
+    "rgb(241, 179, 140)": [
+     "yapague .btn",
+     "deuda i"
+    ],
+    "rgb(82, 119, 199)": [
+     "deuda .dc-dot",
+     "deuda i"
+    ]
+   }
+  }
+ },
+ "corredor light": {
+  "resumen_pestanas": {
+   "tamanos_n": 7,
+   "pesos_n": 4,
+   "radios_n": 3,
+   "colores_n": 7,
+   "fondos_n": 12
+  },
+  "resumen_hojas": {
+   "tamanos_n": 7,
+   "pesos_n": 4,
+   "radios_n": 3,
+   "colores_n": 4,
+   "fondos_n": 5
+  },
+  "pestanas": {
+   "tamanos": {
+    "20px": [
+     "today .brand",
+     "today .chev",
+     "debts .brand",
+     "debts .chev"
+    ],
+    "28px": [
+     "today h1",
+     "today .num",
+     "today span",
+     "debts h1"
+    ],
+    "15px": [
+     "today .lead",
+     "today span",
+     "debts .lead",
+     "debts .money"
+    ],
+    "12px": [
+     "today .eyebrow",
+     "debts .eyebrow",
+     "debts #debtsHh2",
+     "savings .eyebrow"
+    ],
+    "68px": [
+     "today .big",
+     "debts .big",
+     "savings .big",
+     "progress .big"
+    ],
+    "17px": [
+     "today .linea",
+     "today .btn",
+     "today .dl",
+     "debts .money"
+    ],
+    "13px": [
+     "today .sub",
+     "debts small",
+     "savings .sub",
+     "savings small"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "today h1",
+     "today .linea",
+     "today .dl",
+     "debts h1"
+    ],
+    "500": [
+     "today .lead",
+     "debts .lead",
+     "debts .amt",
+     "savings .lead"
+    ],
+    "600": [
+     "today .eyebrow",
+     "today .sub",
+     "debts .eyebrow",
+     "debts #debtsHh2"
+    ],
+    "700": [
+     "today .brand",
+     "today .big",
+     "debts .brand",
+     "debts .big"
+    ]
+   },
+   "radios": {
+    "píldora/círculo": [
+     "today .btn",
+     "today .tabs",
+     "today .tab",
+     "debts .ring-dot"
+    ],
+    "24px": [
+     "today .cr-hoja",
+     "today #hoyCajitas.cajitas",
+     "today .step-row",
+     "debts .cr-hoja"
+    ],
+    "12px": [
+     "today .n",
+     "progress .tl-num"
+    ]
+   },
+   "colores": {
+    "rgb(255, 255, 255)": [
+     "today .brand",
+     "today h1",
+     "debts .brand",
+     "debts h1"
+    ],
+    "rgb(220, 227, 247)": [
+     "today .eyebrow",
+     "debts .eyebrow",
+     "savings .eyebrow",
+     "progress .body"
+    ],
+    "rgb(37, 43, 58)": [
+     "today .btn",
+     "today .num",
+     "today span",
+     "debts .name"
+    ],
+    "rgb(83, 89, 106)": [
+     "today .eyebrow",
+     "today .chev",
+     "debts #debtsHh2",
+     "debts small"
+    ],
+    "rgb(40, 95, 85)": [
+     "today .sub",
+     "progress .on"
+    ],
+    "rgb(48, 77, 181)": [
+     "today .n",
+     "debts .add",
+     "debts .btn",
+     "savings .add"
+    ],
+    "rgb(246, 241, 231)": [
+     "today .tab",
+     "debts .tab",
+     "savings .pf-seal",
+     "savings .tab"
+    ]
+   },
+   "fondos": {
+    "rgb(241, 179, 140)": [
+     "today .btn"
+    ],
+    "rgb(246, 241, 231)": [
+     "today .cr-hoja",
+     "debts .cr-hoja",
+     "savings .cr-hoja",
+     "progress .cr-hoja"
+    ],
+    "rgb(255, 255, 255)": [
+     "today #hoyCajitas.cajitas",
+     "today .step-row",
+     "today #dayTip.card",
+     "debts #debtsBlk.deudas-blk"
+    ],
+    "rgb(219, 229, 241)": [
+     "today .n"
+    ],
+    "rgba(246, 241, 231, 0.72)": [
+     "today .tabs",
+     "debts .tabs",
+     "savings .tabs",
+     "progress .tabs"
+    ],
+    "rgb(48, 77, 181)": [
+     "today .tab",
+     "debts .tab",
+     "savings .pf-seal",
+     "savings .tab"
+    ],
+    "rgb(82, 119, 199)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(185, 92, 58)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(0, 146, 118)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(221, 214, 200)": [
+     "savings .bar",
+     "progress .bar"
+    ],
+    "rgba(255, 255, 255, 0.28)": [
+     "progress .bar"
+    ],
+    "rgb(40, 95, 85)": [
+     "progress i"
+    ]
+   }
+  },
+  "hojas": {
+   "tamanos": {
+    "28px": [
+     "yapague #sheetTh3",
+     "yapague span",
+     "deuda .big"
+    ],
+    "17px": [
+     "yapague .yp-n",
+     "yapague .yp-mt",
+     "yapague .btn",
+     "deuda .onb-back"
+    ],
+    "12px": [
+     "yapague label",
+     "yapague .eyebrow",
+     "deuda strong"
+    ],
+    "68px": [
+     "yapague #pTotalinput"
+    ],
+    "20px": [
+     "yapague .num",
+     "yapague .chev",
+     "deuda .chev"
+    ],
+    "13px": [
+     "yapague #pOver.hint",
+     "yapague #ypSumsmall",
+     "yapague .hint",
+     "deuda .hint"
+    ],
+    "15px": [
+     "deuda .rc-edit",
+     "deuda span",
+     "deuda strong"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "yapague #sheetTh3",
+     "yapague #pOver.hint",
+     "yapague #ypSumsmall",
+     "deuda span"
+    ],
+    "500": [
+     "deuda strong"
+    ],
+    "600": [
+     "yapague label",
+     "yapague .eyebrow",
+     "deuda .onb-back",
+     "deuda #fullT.full-t"
+    ],
+    "700": [
+     "yapague .yp-n",
+     "yapague span",
+     "yapague #pTotalinput",
+     "deuda .big"
+    ]
+   },
+   "radios": {
+    "24px": [
+     "yapague #sheet.sheet",
+     "deuda .dv",
+     "deuda .cr-bloque"
+    ],
+    "píldora/círculo": [
+     "yapague .sheet-handle",
+     "yapague .btn",
+     "deuda .dc-dot",
+     "deuda i"
+    ],
+    "12px": [
+     "yapague .cr-ficha",
+     "yapague .yp-amt"
+    ]
+   },
+   "colores": {
+    "rgb(37, 43, 58)": [
+     "yapague #sheetTh3",
+     "yapague .yp-n",
+     "yapague #pTotalinput",
+     "deuda #fullT.full-t"
+    ],
+    "rgb(83, 89, 106)": [
+     "yapague label",
+     "yapague span",
+     "yapague .eyebrow",
+     "deuda strong"
+    ],
+    "rgb(40, 95, 85)": [
+     "yapague .num"
+    ],
+    "rgb(48, 77, 181)": [
+     "deuda .onb-back",
+     "deuda .rc-edit"
+    ]
+   },
+   "fondos": {
+    "rgb(246, 241, 231)": [
+     "yapague #sheet.sheet",
+     "deuda #sheet.sheet",
+     "deuda #fullBar.full-bar"
+    ],
+    "rgb(221, 214, 200)": [
+     "yapague .sheet-handle"
+    ],
+    "rgb(82, 119, 199)": [
+     "yapague .cr-ficha",
+     "deuda .dc-dot",
+     "deuda i"
+    ],
+    "rgb(255, 255, 255)": [
+     "yapague .yp-amt",
+     "deuda .dv",
+     "deuda .cr-bloque"
+    ],
+    "rgb(241, 179, 140)": [
+     "yapague .btn",
+     "deuda i"
+    ]
+   }
+  }
+ },
+ "corredor dark": {
+  "resumen_pestanas": {
+   "tamanos_n": 7,
+   "pesos_n": 4,
+   "radios_n": 3,
+   "colores_n": 6,
+   "fondos_n": 13
+  },
+  "resumen_hojas": {
+   "tamanos_n": 7,
+   "pesos_n": 4,
+   "radios_n": 3,
+   "colores_n": 5,
+   "fondos_n": 5
+  },
+  "pestanas": {
+   "tamanos": {
+    "20px": [
+     "today .brand",
+     "today .chev",
+     "debts .brand",
+     "debts .chev"
+    ],
+    "28px": [
+     "today h1",
+     "today .num",
+     "today span",
+     "debts h1"
+    ],
+    "15px": [
+     "today .lead",
+     "today span",
+     "debts .lead",
+     "debts .money"
+    ],
+    "12px": [
+     "today .eyebrow",
+     "debts .eyebrow",
+     "debts #debtsHh2",
+     "savings .eyebrow"
+    ],
+    "68px": [
+     "today .big",
+     "debts .big",
+     "savings .big",
+     "progress .big"
+    ],
+    "17px": [
+     "today .linea",
+     "today .btn",
+     "today .dl",
+     "debts .money"
+    ],
+    "13px": [
+     "today .sub",
+     "debts small",
+     "savings .sub",
+     "savings small"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "today h1",
+     "today .linea",
+     "today .dl",
+     "debts h1"
+    ],
+    "500": [
+     "today .lead",
+     "debts .lead",
+     "debts .amt",
+     "savings .lead"
+    ],
+    "600": [
+     "today .eyebrow",
+     "today .sub",
+     "debts .eyebrow",
+     "debts #debtsHh2"
+    ],
+    "700": [
+     "today .brand",
+     "today .big",
+     "debts .brand",
+     "debts .big"
+    ]
+   },
+   "radios": {
+    "píldora/círculo": [
+     "today .btn",
+     "today .tabs",
+     "today .tab",
+     "debts .ring-dot"
+    ],
+    "24px": [
+     "today .cr-hoja",
+     "today #hoyCajitas.cajitas",
+     "today .step-row",
+     "debts .cr-hoja"
+    ],
+    "12px": [
+     "today .n",
+     "progress .tl-num"
+    ]
+   },
+   "colores": {
+    "rgb(246, 241, 231)": [
+     "today .brand",
+     "today h1",
+     "debts .brand",
+     "debts h1"
+    ],
+    "rgb(207, 210, 220)": [
+     "today .eyebrow",
+     "today .chev",
+     "debts .eyebrow",
+     "debts #debtsHh2"
+    ],
+    "rgb(37, 43, 58)": [
+     "today .btn"
+    ],
+    "rgb(168, 212, 200)": [
+     "today .sub",
+     "progress .on"
+    ],
+    "rgb(181, 198, 255)": [
+     "today .n",
+     "debts .add",
+     "debts .btn",
+     "savings .add"
+    ],
+    "rgb(32, 37, 50)": [
+     "today .tab",
+     "debts .tab",
+     "savings .pf-seal",
+     "savings .tab"
+    ]
+   },
+   "fondos": {
+    "rgb(241, 179, 140)": [
+     "today .btn"
+    ],
+    "rgb(32, 37, 50)": [
+     "today .cr-hoja",
+     "debts .cr-hoja",
+     "savings .cr-hoja",
+     "progress .cr-hoja"
+    ],
+    "rgb(39, 46, 61)": [
+     "today #hoyCajitas.cajitas",
+     "today .step-row",
+     "today #dayTip.card",
+     "debts #debtsBlk.deudas-blk"
+    ],
+    "rgb(52, 63, 96)": [
+     "today .n"
+    ],
+    "rgba(32, 37, 50, 0.72)": [
+     "today .tabs",
+     "debts .tabs",
+     "savings .tabs",
+     "progress .tabs"
+    ],
+    "rgb(181, 198, 255)": [
+     "today .tab",
+     "debts .tab",
+     "savings .pf-seal",
+     "savings .tab"
+    ],
+    "rgb(123, 163, 246)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(233, 134, 100)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(33, 191, 160)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(58, 67, 86)": [
+     "savings .bar",
+     "progress .bar"
+    ],
+    "rgba(255, 255, 255, 0.28)": [
+     "progress .bar"
+    ],
+    "rgb(246, 241, 231)": [
+     "progress i"
+    ],
+    "rgb(168, 212, 200)": [
+     "progress i"
+    ]
+   }
+  },
+  "hojas": {
+   "tamanos": {
+    "28px": [
+     "yapague #sheetTh3",
+     "yapague span",
+     "deuda .big"
+    ],
+    "17px": [
+     "yapague .yp-n",
+     "yapague .yp-mt",
+     "yapague .btn",
+     "deuda .onb-back"
+    ],
+    "12px": [
+     "yapague label",
+     "yapague .eyebrow",
+     "deuda strong"
+    ],
+    "68px": [
+     "yapague #pTotalinput"
+    ],
+    "20px": [
+     "yapague .num",
+     "yapague .chev",
+     "deuda .chev"
+    ],
+    "13px": [
+     "yapague #pOver.hint",
+     "yapague #ypSumsmall",
+     "yapague .hint",
+     "deuda .hint"
+    ],
+    "15px": [
+     "deuda .rc-edit",
+     "deuda span",
+     "deuda strong"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "yapague #sheetTh3",
+     "yapague #pOver.hint",
+     "yapague #ypSumsmall",
+     "deuda span"
+    ],
+    "500": [
+     "deuda strong"
+    ],
+    "600": [
+     "yapague label",
+     "yapague .eyebrow",
+     "deuda .onb-back",
+     "deuda #fullT.full-t"
+    ],
+    "700": [
+     "yapague .yp-n",
+     "yapague span",
+     "yapague #pTotalinput",
+     "deuda .big"
+    ]
+   },
+   "radios": {
+    "24px": [
+     "yapague #sheet.sheet",
+     "deuda .dv",
+     "deuda .cr-bloque"
+    ],
+    "píldora/círculo": [
+     "yapague .sheet-handle",
+     "yapague .btn",
+     "deuda .dc-dot",
+     "deuda i"
+    ],
+    "12px": [
+     "yapague .cr-ficha",
+     "yapague .yp-amt"
+    ]
+   },
+   "colores": {
+    "rgb(246, 241, 231)": [
+     "yapague #sheetTh3",
+     "yapague .yp-n",
+     "yapague #pTotalinput",
+     "deuda #fullT.full-t"
+    ],
+    "rgb(207, 210, 220)": [
+     "yapague label",
+     "yapague span",
+     "yapague .eyebrow",
+     "deuda strong"
+    ],
+    "rgb(168, 212, 200)": [
+     "yapague .num"
+    ],
+    "rgb(37, 43, 58)": [
+     "yapague .btn"
+    ],
+    "rgb(181, 198, 255)": [
+     "deuda .onb-back",
+     "deuda .rc-edit"
+    ]
+   },
+   "fondos": {
+    "rgb(32, 37, 50)": [
+     "yapague #sheet.sheet",
+     "deuda #sheet.sheet",
+     "deuda #fullBar.full-bar"
+    ],
+    "rgb(58, 67, 86)": [
+     "yapague .sheet-handle"
+    ],
+    "rgb(123, 163, 246)": [
+     "yapague .cr-ficha",
+     "deuda .dc-dot",
+     "deuda i"
+    ],
+    "rgb(39, 46, 61)": [
+     "yapague .yp-amt",
+     "deuda .dv",
+     "deuda .cr-bloque"
+    ],
+    "rgb(241, 179, 140)": [
+     "yapague .btn",
+     "deuda i"
+    ]
+   }
+  }
+ },
+ "vidrio light": {
+  "resumen_pestanas": {
+   "tamanos_n": 7,
+   "pesos_n": 4,
+   "radios_n": 3,
+   "colores_n": 7,
+   "fondos_n": 13
+  },
+  "resumen_hojas": {
+   "tamanos_n": 7,
+   "pesos_n": 4,
+   "radios_n": 3,
+   "colores_n": 5,
+   "fondos_n": 6
+  },
+  "pestanas": {
+   "tamanos": {
+    "20px": [
+     "today .brand",
+     "today .chev",
+     "debts .brand",
+     "debts .chev"
+    ],
+    "28px": [
+     "today h1",
+     "today .num",
+     "today span",
+     "debts h1"
+    ],
+    "15px": [
+     "today .lead",
+     "today .dl",
+     "debts .lead",
+     "debts .money"
+    ],
+    "12px": [
+     "today .eyebrow",
+     "debts .eyebrow",
+     "debts #debtsHh2",
+     "savings .eyebrow"
+    ],
+    "68px": [
+     "today .big",
+     "debts .big",
+     "savings .big",
+     "progress .big"
+    ],
+    "17px": [
+     "today .linea",
+     "today .btn",
+     "today .n",
+     "debts .money"
+    ],
+    "13px": [
+     "today .sub",
+     "debts small",
+     "savings .sub",
+     "savings small"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "today h1",
+     "today .linea",
+     "today .chev",
+     "debts h1"
+    ],
+    "500": [
+     "today .lead",
+     "debts .lead",
+     "debts .amt",
+     "savings .lead"
+    ],
+    "600": [
+     "today .eyebrow",
+     "today .dl",
+     "debts .eyebrow",
+     "debts #debtsHh2"
+    ],
+    "700": [
+     "today .brand",
+     "today .big",
+     "debts .brand",
+     "debts .big"
+    ]
+   },
+   "radios": {
+    "píldora/círculo": [
+     "today .btn",
+     "today .cr-ico",
+     "debts .ring-dot",
+     "savings .bar"
+    ],
+    "24px": [
+     "today #hoyCajitas.cajitas",
+     "today .step-row",
+     "today #dayTip.card",
+     "debts #debtsBlk.deudas-blk"
+    ],
+    "12px": [
+     "today .n",
+     "progress .tl-num"
+    ]
+   },
+   "colores": {
+    "rgb(255, 255, 255)": [
+     "today .brand",
+     "today h1",
+     "debts .brand",
+     "debts h1"
+    ],
+    "rgb(220, 227, 247)": [
+     "today .eyebrow",
+     "debts .eyebrow",
+     "savings .eyebrow",
+     "progress .body"
+    ],
+    "rgb(37, 43, 58)": [
+     "today .btn",
+     "today .dl",
+     "debts .name",
+     "debts .amt"
+    ],
+    "rgb(83, 89, 106)": [
+     "today .eyebrow",
+     "today .chev",
+     "debts #debtsHh2",
+     "debts small"
+    ],
+    "rgb(40, 95, 85)": [
+     "today .sub",
+     "progress .on"
+    ],
+    "rgb(48, 77, 181)": [
+     "today .n",
+     "debts .add",
+     "debts .btn",
+     "savings .add"
+    ],
+    "rgb(246, 241, 231)": [
+     "today .tab",
+     "debts .tab",
+     "savings .pf-seal",
+     "savings .tab"
+    ]
+   },
+   "fondos": {
+    "rgb(241, 179, 140)": [
+     "today .btn"
+    ],
+    "rgb(251, 248, 243)": [
+     "today .cr-ico",
+     "today .step-row",
+     "debts #planCard.card",
+     "debts #splitCard.card"
+    ],
+    "rgba(255, 255, 255, 0.52)": [
+     "today #hoyCajitas.cajitas",
+     "debts #debtsBlk.deudas-blk",
+     "savings #mnTop.cr-vid",
+     "savings #bgCard.card"
+    ],
+    "rgba(48, 77, 181, 0.1)": [
+     "today .n"
+    ],
+    "rgb(255, 255, 255)": [
+     "today #dayTip.card",
+     "progress i"
+    ],
+    "rgba(246, 241, 231, 0.55)": [
+     "today .tabs",
+     "debts .tabs",
+     "savings .tabs",
+     "progress .tabs"
+    ],
+    "rgb(48, 77, 181)": [
+     "today .tab",
+     "debts .tab",
+     "savings .pf-seal",
+     "savings .tab"
+    ],
+    "rgb(82, 119, 199)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(185, 92, 58)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(0, 146, 118)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(221, 214, 200)": [
+     "savings .bar",
+     "progress .bar"
+    ],
+    "rgba(255, 255, 255, 0.28)": [
+     "progress .bar"
+    ],
+    "rgb(40, 95, 85)": [
+     "progress i"
+    ]
+   }
+  },
+  "hojas": {
+   "tamanos": {
+    "28px": [
+     "yapague #sheetTh3",
+     "yapague span",
+     "deuda .big"
+    ],
+    "17px": [
+     "yapague .yp-n",
+     "yapague .yp-mt",
+     "yapague .btn",
+     "deuda .onb-back"
+    ],
+    "12px": [
+     "yapague label",
+     "yapague .eyebrow",
+     "deuda strong"
+    ],
+    "68px": [
+     "yapague #pTotalinput"
+    ],
+    "20px": [
+     "yapague .num",
+     "yapague .chev",
+     "deuda .chev"
+    ],
+    "13px": [
+     "yapague #pOver.hint",
+     "yapague #ypSumsmall",
+     "yapague .hint",
+     "deuda .hint"
+    ],
+    "15px": [
+     "deuda .rc-edit",
+     "deuda span",
+     "deuda strong"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "yapague #sheetTh3",
+     "yapague #pOver.hint",
+     "yapague #ypSumsmall",
+     "deuda span"
+    ],
+    "500": [
+     "deuda strong"
+    ],
+    "600": [
+     "yapague label",
+     "yapague .eyebrow",
+     "deuda .onb-back",
+     "deuda #fullT.full-t"
+    ],
+    "700": [
+     "yapague .yp-n",
+     "yapague span",
+     "yapague #pTotalinput",
+     "deuda .big"
+    ]
+   },
+   "radios": {
+    "24px": [
+     "yapague #sheet.sheet",
+     "deuda .dv",
+     "deuda .cr-bloque"
+    ],
+    "píldora/círculo": [
+     "yapague .sheet-handle",
+     "yapague .btn",
+     "deuda .dc-dot",
+     "deuda i"
+    ],
+    "12px": [
+     "yapague .cr-ficha",
+     "yapague .yp-amt"
+    ]
+   },
+   "colores": {
+    "rgb(246, 241, 231)": [
+     "yapague #sheetTh3",
+     "yapague .yp-n",
+     "yapague #pTotalinput",
+     "deuda #fullT.full-t"
+    ],
+    "rgb(211, 214, 223)": [
+     "yapague label",
+     "yapague span",
+     "yapague .eyebrow",
+     "deuda strong"
+    ],
+    "rgb(168, 212, 200)": [
+     "yapague .num"
+    ],
+    "rgb(37, 43, 58)": [
+     "yapague .btn"
+    ],
+    "rgb(203, 214, 255)": [
+     "deuda .onb-back",
+     "deuda .rc-edit"
+    ]
+   },
+   "fondos": {
+    "rgba(37, 43, 58, 0.74)": [
+     "yapague #sheet.sheet",
+     "deuda #sheet.sheet"
+    ],
+    "rgba(255, 255, 255, 0.35)": [
+     "yapague .sheet-handle"
+    ],
+    "rgb(82, 119, 199)": [
+     "yapague .cr-ficha",
+     "deuda .dc-dot",
+     "deuda i"
+    ],
+    "rgba(255, 255, 255, 0.08)": [
+     "yapague .yp-amt",
+     "deuda .dv",
+     "deuda .cr-bloque"
+    ],
+    "rgb(241, 179, 140)": [
+     "yapague .btn",
+     "deuda i"
+    ],
+    "rgb(42, 48, 64)": [
+     "deuda #fullBar.full-bar"
+    ]
+   }
+  }
+ },
+ "vidrio dark": {
+  "resumen_pestanas": {
+   "tamanos_n": 7,
+   "pesos_n": 4,
+   "radios_n": 3,
+   "colores_n": 6,
+   "fondos_n": 13
+  },
+  "resumen_hojas": {
+   "tamanos_n": 7,
+   "pesos_n": 4,
+   "radios_n": 3,
+   "colores_n": 5,
+   "fondos_n": 6
+  },
+  "pestanas": {
+   "tamanos": {
+    "20px": [
+     "today .brand",
+     "today .chev",
+     "debts .brand",
+     "debts .chev"
+    ],
+    "28px": [
+     "today h1",
+     "today .num",
+     "today span",
+     "debts h1"
+    ],
+    "15px": [
+     "today .lead",
+     "today .dl",
+     "debts .lead",
+     "debts .money"
+    ],
+    "12px": [
+     "today .eyebrow",
+     "debts .eyebrow",
+     "debts #debtsHh2",
+     "savings .eyebrow"
+    ],
+    "68px": [
+     "today .big",
+     "debts .big",
+     "savings .big",
+     "progress .big"
+    ],
+    "17px": [
+     "today .linea",
+     "today .btn",
+     "today .n",
+     "debts .money"
+    ],
+    "13px": [
+     "today .sub",
+     "debts small",
+     "savings .sub",
+     "savings small"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "today h1",
+     "today .linea",
+     "today .chev",
+     "debts h1"
+    ],
+    "500": [
+     "today .lead",
+     "debts .lead",
+     "debts .amt",
+     "savings .lead"
+    ],
+    "600": [
+     "today .eyebrow",
+     "today .dl",
+     "debts .eyebrow",
+     "debts #debtsHh2"
+    ],
+    "700": [
+     "today .brand",
+     "today .big",
+     "debts .brand",
+     "debts .big"
+    ]
+   },
+   "radios": {
+    "píldora/círculo": [
+     "today .btn",
+     "today .cr-ico",
+     "debts .ring-dot",
+     "savings .bar"
+    ],
+    "24px": [
+     "today #hoyCajitas.cajitas",
+     "today .step-row",
+     "today #dayTip.card",
+     "debts #debtsBlk.deudas-blk"
+    ],
+    "12px": [
+     "today .n",
+     "progress .tl-num"
+    ]
+   },
+   "colores": {
+    "rgb(246, 241, 231)": [
+     "today .brand",
+     "today h1",
+     "debts .brand",
+     "debts h1"
+    ],
+    "rgb(207, 210, 220)": [
+     "today .eyebrow",
+     "today .chev",
+     "debts .eyebrow",
+     "debts #debtsHh2"
+    ],
+    "rgb(37, 43, 58)": [
+     "today .btn"
+    ],
+    "rgb(168, 212, 200)": [
+     "today .sub",
+     "progress .on"
+    ],
+    "rgb(181, 198, 255)": [
+     "today .n",
+     "debts .add",
+     "debts .btn",
+     "savings .add"
+    ],
+    "rgb(32, 37, 50)": [
+     "today .tab",
+     "debts .tab",
+     "savings .pf-seal",
+     "savings .tab"
+    ]
+   },
+   "fondos": {
+    "rgb(241, 179, 140)": [
+     "today .btn"
+    ],
+    "rgb(39, 46, 61)": [
+     "today .cr-ico",
+     "today .step-row",
+     "debts #planCard.card",
+     "debts #splitCard.card"
+    ],
+    "rgba(39, 46, 61, 0.55)": [
+     "today #hoyCajitas.cajitas",
+     "debts #debtsBlk.deudas-blk",
+     "savings #mnTop.cr-vid",
+     "savings #bgCard.card"
+    ],
+    "rgba(181, 198, 255, 0.12)": [
+     "today .n"
+    ],
+    "rgba(26, 30, 41, 0.55)": [
+     "today .tabs",
+     "debts .tabs",
+     "savings .tabs",
+     "progress .tabs"
+    ],
+    "rgb(181, 198, 255)": [
+     "today .tab",
+     "debts .tab",
+     "savings .pf-seal",
+     "savings .tab"
+    ],
+    "rgb(123, 163, 246)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(233, 134, 100)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(33, 191, 160)": [
+     "debts .ring-dot",
+     "debts .cr-barra",
+     "progress .tl-num"
+    ],
+    "rgb(58, 67, 86)": [
+     "savings .bar",
+     "progress .bar"
+    ],
+    "rgba(255, 255, 255, 0.28)": [
+     "progress .bar"
+    ],
+    "rgb(246, 241, 231)": [
+     "progress i"
+    ],
+    "rgb(168, 212, 200)": [
+     "progress i"
+    ]
+   }
+  },
+  "hojas": {
+   "tamanos": {
+    "28px": [
+     "yapague #sheetTh3",
+     "yapague span",
+     "deuda .big"
+    ],
+    "17px": [
+     "yapague .yp-n",
+     "yapague .yp-mt",
+     "yapague .btn",
+     "deuda .onb-back"
+    ],
+    "12px": [
+     "yapague label",
+     "yapague .eyebrow",
+     "deuda strong"
+    ],
+    "68px": [
+     "yapague #pTotalinput"
+    ],
+    "20px": [
+     "yapague .num",
+     "yapague .chev",
+     "deuda .chev"
+    ],
+    "13px": [
+     "yapague #pOver.hint",
+     "yapague #ypSumsmall",
+     "yapague .hint",
+     "deuda .hint"
+    ],
+    "15px": [
+     "deuda .rc-edit",
+     "deuda span",
+     "deuda strong"
+    ]
+   },
+   "pesos": {
+    "400": [
+     "yapague #sheetTh3",
+     "yapague #pOver.hint",
+     "yapague #ypSumsmall",
+     "deuda span"
+    ],
+    "500": [
+     "deuda strong"
+    ],
+    "600": [
+     "yapague label",
+     "yapague .eyebrow",
+     "deuda .onb-back",
+     "deuda #fullT.full-t"
+    ],
+    "700": [
+     "yapague .yp-n",
+     "yapague span",
+     "yapague #pTotalinput",
+     "deuda .big"
+    ]
+   },
+   "radios": {
+    "24px": [
+     "yapague #sheet.sheet",
+     "deuda .dv",
+     "deuda .cr-bloque"
+    ],
+    "píldora/círculo": [
+     "yapague .sheet-handle",
+     "yapague .btn",
+     "deuda .dc-dot",
+     "deuda i"
+    ],
+    "12px": [
+     "yapague .cr-ficha",
+     "yapague .yp-amt"
+    ]
+   },
+   "colores": {
+    "rgb(246, 241, 231)": [
+     "yapague #sheetTh3",
+     "yapague .yp-n",
+     "yapague #pTotalinput",
+     "deuda #fullT.full-t"
+    ],
+    "rgb(211, 214, 223)": [
+     "yapague label",
+     "yapague span",
+     "yapague .eyebrow",
+     "deuda strong"
+    ],
+    "rgb(168, 212, 200)": [
+     "yapague .num"
+    ],
+    "rgb(37, 43, 58)": [
+     "yapague .btn"
+    ],
+    "rgb(203, 214, 255)": [
+     "deuda .onb-back",
+     "deuda .rc-edit"
+    ]
+   },
+   "fondos": {
+    "rgba(22, 26, 36, 0.78)": [
+     "yapague #sheet.sheet",
+     "deuda #sheet.sheet"
+    ],
+    "rgba(255, 255, 255, 0.35)": [
+     "yapague .sheet-handle"
+    ],
+    "rgb(123, 163, 246)": [
+     "yapague .cr-ficha",
+     "deuda .dc-dot",
+     "deuda i"
+    ],
+    "rgba(255, 255, 255, 0.08)": [
+     "yapague .yp-amt",
+     "deuda .dv",
+     "deuda .cr-bloque"
+    ],
+    "rgb(241, 179, 140)": [
+     "yapague .btn",
+     "deuda i"
+    ],
+    "rgb(30, 35, 48)": [
+     "deuda #fullBar.full-bar"
+    ]
+   }
+  }
+ }
+}

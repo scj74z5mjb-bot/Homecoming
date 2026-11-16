@@ -1,0 +1,486 @@
+{
+ "hoy": [
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡435,499",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=1 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡385,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=50000 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=200000 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shPay pago imposible"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Los intereses y las pólizas no pueden se",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(52, 63, 96)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shPay pago imposible"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shExtra de más"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Tarjeta BAC debe ₡620,000. Anotá ₡620,00",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(52, 63, 96)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shExtra de más"
+  }
+ ],
+ "a": [
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡435,499",
+   "visible": true,
+   "color": "rgb(227, 44, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(227, 44, 30)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=1 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡385,500",
+   "visible": true,
+   "color": "rgb(227, 44, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(227, 44, 30)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=50000 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(227, 44, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(227, 44, 30)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=200000 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(227, 44, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(227, 44, 30)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shPay pago imposible"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Los intereses y las pólizas no pueden se",
+   "visible": true,
+   "color": "rgb(227, 44, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(227, 44, 30)",
+   "bw": "0px",
+   "bgBehind": "rgb(52, 63, 96)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shPay pago imposible"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(227, 44, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(227, 44, 30)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shExtra de más"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Tarjeta BAC debe ₡620,000. Anotá ₡620,00",
+   "visible": true,
+   "color": "rgb(227, 44, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(227, 44, 30)",
+   "bw": "0px",
+   "bgBehind": "rgb(52, 63, 96)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shExtra de más"
+  }
+ ],
+ "b": [
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡435,499",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=1 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡385,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=50000 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=200000 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shPay pago imposible"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Los intereses y las pólizas no pueden se",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(52, 63, 96)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shPay pago imposible"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shExtra de más"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Tarjeta BAC debe ₡620,000. Anotá ₡620,00",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(52, 63, 96)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shExtra de más"
+  }
+ ],
+ "c": [
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡435,499",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=1 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡385,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=50000 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "pago=200000 tab:debts"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shPay pago imposible"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Los intereses y las pólizas no pueden se",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(52, 63, 96)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shPay pago imposible"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Faltan ₡235,500",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(39, 46, 61)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shExtra de más"
+  },
+  {
+   "sel": "span.warn",
+   "props": [
+    "color"
+   ],
+   "text": "Tarjeta BAC debe ₡620,000. Anotá ₡620,00",
+   "visible": true,
+   "color": "rgb(240, 138, 130)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "rgb(240, 138, 130)",
+   "bw": "0px",
+   "bgBehind": "rgb(52, 63, 96)",
+   "bgImage": false,
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "vista": "shExtra de más"
+  }
+ ]
+}

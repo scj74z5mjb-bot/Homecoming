@@ -1,0 +1,82 @@
+{
+ "dia-hojadeuda-0": {
+  "saltoMax": 3,
+  "en_y": 52,
+  "division": false
+ },
+ "dia-hojadeuda-300": {
+  "saltoMax": 3,
+  "en_y": 52,
+  "division": false
+ },
+ "dia-yapague-0": {
+  "saltoMax": 0,
+  "en_y": 139,
+  "division": false
+ },
+ "dia-yapague-300": {
+  "saltoMax": 39,
+  "en_y": 14,
+  "division": true
+ },
+ "noche-deudas-0": {
+  "saltoMax": 0,
+  "en_y": 139,
+  "division": false
+ },
+ "noche-deudas-300": {
+  "saltoMax": 3,
+  "en_y": 139,
+  "division": false
+ },
+ "noche-hojadeuda-0": {
+  "saltoMax": 2,
+  "en_y": 55,
+  "division": false
+ },
+ "noche-hojadeuda-300": {
+  "saltoMax": 2,
+  "en_y": 55,
+  "division": false
+ },
+ "noche-hoy-0": {
+  "saltoMax": 0,
+  "en_y": 139,
+  "division": false
+ },
+ "noche-hoy-300": {
+  "saltoMax": 0,
+  "en_y": 139,
+  "division": false
+ },
+ "noche-plata-0": {
+  "saltoMax": 0,
+  "en_y": 139,
+  "division": false
+ },
+ "noche-plata-300": {
+  "saltoMax": 4,
+  "en_y": 133,
+  "division": false
+ },
+ "noche-progreso-0": {
+  "saltoMax": 0,
+  "en_y": 139,
+  "division": false
+ },
+ "noche-progreso-300": {
+  "saltoMax": 3,
+  "en_y": 138,
+  "division": false
+ },
+ "noche-yapague-0": {
+  "saltoMax": 0,
+  "en_y": 139,
+  "division": false
+ },
+ "noche-yapague-300": {
+  "saltoMax": 13,
+  "en_y": 14,
+  "division": true
+ }
+}

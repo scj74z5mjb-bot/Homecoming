@@ -1,0 +1,214 @@
+{
+ "7114 light": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "34.4px",
+   "33.6px",
+   "26.4px",
+   "22px",
+   "17px",
+   "16px",
+   "14px"
+  ],
+  "b_rellenos": 4,
+  "rellenos": [
+   "pila-e e2 rgb(219, 229, 241)",
+   "pila-e e1 rgb(219, 229, 241)",
+   "focus-card pila-top rgb(219, 229, 241)",
+   "btn wide apricot rgb(241, 179, 140)"
+  ],
+  "c_negritaOAcento": 19,
+  "d_acciones": 6,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes ›",
+   "Anotar un pago extra ›",
+   "Tu deuda, en horas de trabajo 1,93",
+   "Hasta tu día de pago ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 33.6,
+  "e_siguiente": 34.4,
+  "e_razon": 0.98
+ },
+ "puerta light": {
+  "a_tamanos": 5,
+  "tamanos": [
+   "48px",
+   "28px",
+   "20px",
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "focus-card pila-top rgb(37, 43, 58)",
+   "btn wide apricot rgb(241, 179, 140)",
+   "dayTip rgb(219, 229, 241)"
+  ],
+  "c_negritaOAcento": 14,
+  "d_acciones": 5,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes ›",
+   "Tu deuda, en horas de trabajo 1,93",
+   "Hasta tu día de pago ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 48,
+  "e_siguiente": 28,
+  "e_razon": 1.71
+ },
+ "puerta dark": {
+  "a_tamanos": 5,
+  "tamanos": [
+   "48px",
+   "28px",
+   "20px",
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 5,
+  "rellenos": [
+   "focus-card pila-top rgb(50, 59, 82)",
+   "btn wide apricot rgb(241, 179, 140)",
+   "pt-lista rgb(39, 46, 61)",
+   "step-row rgb(39, 46, 61)",
+   "dayTip rgb(43, 51, 70)"
+  ],
+  "c_negritaOAcento": 14,
+  "d_acciones": 5,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes ›",
+   "Tu deuda, en horas de trabajo 1,93",
+   "Hasta tu día de pago ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 48,
+  "e_siguiente": 28,
+  "e_razon": 1.71
+ },
+ "corredor light": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "14px",
+   "12px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "btn wide apricot rgb(241, 179, 140)",
+   "BODY rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 11,
+  "d_acciones": 6,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes",
+   "Anotar un pago extra",
+   "TU DEUDA, EN HORAS DE TRABAJO 1,93",
+   "HASTA TU DÍA DE PAGO ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "corredor dark": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "14px",
+   "12px"
+  ],
+  "b_rellenos": 5,
+  "rellenos": [
+   "btn wide apricot rgb(241, 179, 140)",
+   "cr-ico rgb(39, 46, 61)",
+   "cr-ico rgb(39, 46, 61)",
+   "step-row rgb(39, 46, 61)",
+   "BODY rgb(32, 37, 50)"
+  ],
+  "c_negritaOAcento": 11,
+  "d_acciones": 6,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes",
+   "Anotar un pago extra",
+   "TU DEUDA, EN HORAS DE TRABAJO 1,93",
+   "HASTA TU DÍA DE PAGO ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio light": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "14px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "btn wide apricot rgb(241, 179, 140)",
+   "cr-perro rgba(0, 0, 0, 0)",
+   "app rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 10,
+  "d_acciones": 5,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes",
+   "Anotar un pago extra",
+   "TU DEUDA, EN HORAS DE TRABAJO 1,93",
+   "HASTA TU DÍA DE PAGO ₡41,292 hasta"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio dark": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "14px",
+   "12px"
+  ],
+  "b_rellenos": 6,
+  "rellenos": [
+   "btn wide apricot rgb(241, 179, 140)",
+   "cr-perro rgba(0, 0, 0, 0)",
+   "cr-ico rgba(39, 46, 61, 0.55)",
+   "cr-ico rgba(39, 46, 61, 0.55)",
+   "hoyCajitas rgba(39, 46, 61, 0.55)",
+   "app rgb(26, 30, 41)"
+  ],
+  "c_negritaOAcento": 10,
+  "d_acciones": 5,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes",
+   "Anotar un pago extra",
+   "TU DEUDA, EN HORAS DE TRABAJO 1,93",
+   "HASTA TU DÍA DE PAGO ₡41,292 hasta"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ }
+}

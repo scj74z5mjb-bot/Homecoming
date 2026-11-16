@@ -1,0 +1,15 @@
+p1-cuotas-vacio-320-dia pasa
+p1-cuotas-lleno-320-dia pasa
+p1-cuotas-vacio-320-noche pasa
+p1-cuotas-lleno-320-noche pasa
+p1-cuotas-vacio-360-dia pasa
+p1-cuotas-lleno-360-dia pasa
+p1-cuotas-vacio-360-noche pasa
+p1-cuotas-lleno-360-noche pasa
+p1-cuotas-vacio-375-dia pasa
+p1-cuotas-lleno-375-dia pasa
+p1-cuotas-vacio-375-noche pasa
+p1-cuotas-lleno-375-noche pasa
+
+12 de 12 casos pasan
+PASA

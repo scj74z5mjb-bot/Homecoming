@@ -1,0 +1,6285 @@
+{
+ "fallas": [],
+ "res": {
+  "320-dia": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "17px 600"
+   },
+   "base total": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 10,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 10
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 17,
+      "libre": 16,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 15.1,
+      "tinta": {
+       "ancho": 95.5,
+       "alto": 16,
+       "cajaAncho": 96.7,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 29.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 29.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 9.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 9.9
+     }
+    ],
+    "minimo": 9.9,
+    "monto": 17,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 9.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 9.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 19.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 19.6
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 17,
+      "libre": 18.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 17.7,
+      "tinta": {
+       "ancho": 90.5,
+       "alto": 16,
+       "cajaAncho": 91.9,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 27.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27.9
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 9.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 9.1
+     }
+    ],
+    "minimo": 9.1,
+    "monto": 17,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 8.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 8.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 18.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 18.9
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 17,
+      "libre": 18.5,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 17.3,
+      "tinta": {
+       "ancho": 91,
+       "alto": 16,
+       "cajaAncho": 92.2,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 8.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 8.3
+     }
+    ],
+    "minimo": 8.1,
+    "monto": 17,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 10.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 10.9
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 19.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 19.6
+     },
+     {
+      "t": "₡620,000",
+      "letra": 17,
+      "libre": 25.5,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 24.5,
+      "tinta": {
+       "ancho": 76.5,
+       "alto": 16,
+       "cajaAncho": 77.9,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 11.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 11.2
+     }
+    ],
+    "minimo": 10.9,
+    "monto": 17,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 10,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 10
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 17,
+      "libre": 13.6,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 12.4,
+      "tinta": {
+       "ancho": 101,
+       "alto": 16,
+       "cajaAncho": 102.2,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 29.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 29.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 9.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 9.9
+     }
+    ],
+    "minimo": 9.9,
+    "monto": 17,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 9.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 9.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 19.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 19.6
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 17,
+      "libre": 13.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 12.6,
+      "tinta": {
+       "ancho": 101,
+       "alto": 16,
+       "cajaAncho": 102.2,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 27.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27.9
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 9.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 9.1
+     }
+    ],
+    "minimo": 9.1,
+    "monto": 17,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 8.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 8.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 18.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 18.9
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 17,
+      "libre": 13.6,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 12.4,
+      "tinta": {
+       "ancho": 101,
+       "alto": 16,
+       "cajaAncho": 102.2,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 8.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 8.3
+     }
+    ],
+    "minimo": 8.1,
+    "monto": 17,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 10.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 10.9
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 19.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 19.6
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 17,
+      "libre": 13.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 12.6,
+      "tinta": {
+       "ancho": 101,
+       "alto": 16,
+       "cajaAncho": 102.2,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 11.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 11.2
+     }
+    ],
+    "minimo": 10.9,
+    "monto": 17,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 10.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 10.6
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 17,
+      "libre": 9.3,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 8.7,
+      "tinta": {
+       "ancho": 109.5,
+       "alto": 16,
+       "cajaAncho": 110.4,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 28.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 28.4
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 9.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 9.1
+     }
+    ],
+    "minimo": 9.1,
+    "monto": 17,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 9.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 9.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 19.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 19.6
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 17,
+      "libre": 9.3,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 8.7,
+      "tinta": {
+       "ancho": 109.5,
+       "alto": 16,
+       "cajaAncho": 110.4,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 27.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27.9
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 9.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 9.1
+     }
+    ],
+    "minimo": 9.1,
+    "monto": 17,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 8.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 8.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 18.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 18.9
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 17,
+      "libre": 9.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 8.4,
+      "tinta": {
+       "ancho": 109.5,
+       "alto": 16,
+       "cajaAncho": 110.4,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 8.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 8.3
+     }
+    ],
+    "minimo": 8.1,
+    "monto": 17,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 130,
+    "aro": 24,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 11.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 11.3
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 19.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 19.9
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 17,
+      "libre": 9.4,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 8.7,
+      "tinta": {
+       "ancho": 109.5,
+       "alto": 16,
+       "cajaAncho": 110.4,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 10.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 10.9
+     }
+    ],
+    "minimo": 9.4,
+    "monto": 17,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  },
+  "360-dia": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "17px 600"
+   },
+   "base total": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 17.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 17.7
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 20,
+      "libre": 16.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.8,
+      "tinta": {
+       "ancho": 112,
+       "alto": 18.5,
+       "cajaAncho": 113.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 35.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 35.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 15.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15.9
+     }
+    ],
+    "minimo": 15.9,
+    "monto": 20,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 15.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 26.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.5
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 20,
+      "libre": 18.6,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 17.5,
+      "tinta": {
+       "ancho": 106.5,
+       "alto": 18.5,
+       "cajaAncho": 107.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 34.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 15.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15.9
+     }
+    ],
+    "minimo": 15.8,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 15.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15.3
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 26.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.2
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 20,
+      "libre": 18.6,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 17.2,
+      "tinta": {
+       "ancho": 106.5,
+       "alto": 18.5,
+       "cajaAncho": 108.1,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 15.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15.3
+     }
+    ],
+    "minimo": 15.3,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 18,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 18
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 26.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.9
+     },
+     {
+      "t": "₡620,000",
+      "letra": 20,
+      "libre": 26.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 25.6,
+      "tinta": {
+       "ancho": 90,
+       "alto": 18.5,
+       "cajaAncho": 91.3,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 18,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 18
+     }
+    ],
+    "minimo": 18,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 17.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 17.7
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 12.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 35.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 35.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 15.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15.9
+     }
+    ],
+    "minimo": 12.7,
+    "monto": 20,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 15.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 26.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 12.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 34.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 15.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15.9
+     }
+    ],
+    "minimo": 12.7,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 15.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15.7
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 26.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 12.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 15,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 15
+     }
+    ],
+    "minimo": 12.7,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 17.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 17.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 26.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 12.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 18.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 18.3
+     }
+    ],
+    "minimo": 12.7,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 18.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 18.6
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 17,
+      "libre": 17.3,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 16.7,
+      "tinta": {
+       "ancho": 109.5,
+       "alto": 16,
+       "cajaAncho": 110.4,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 36.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 36.4
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 17.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 17.1
+     }
+    ],
+    "minimo": 17.1,
+    "monto": 17,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 17.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 17.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 27.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27.6
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 17,
+      "libre": 17.3,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 16.7,
+      "tinta": {
+       "ancho": 109.5,
+       "alto": 16,
+       "cajaAncho": 110.4,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 35.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 35.9
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 17.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 17.1
+     }
+    ],
+    "minimo": 17.1,
+    "monto": 17,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 16.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 16.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 26.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.9
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 17,
+      "libre": 17.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 16.4,
+      "tinta": {
+       "ancho": 109.5,
+       "alto": 16,
+       "cajaAncho": 110.4,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 16.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 16.3
+     }
+    ],
+    "minimo": 16.1,
+    "monto": 17,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 146,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 19.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 19.3
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 27.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27.9
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 17,
+      "libre": 17.4,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 16.7,
+      "tinta": {
+       "ancho": 109.5,
+       "alto": 16,
+       "cajaAncho": 110.4,
+       "cajaAlto": 21
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 18.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 18.9
+     }
+    ],
+    "minimo": 17.4,
+    "monto": 17,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  },
+  "375-dia": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "17px 600"
+   },
+   "base total": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 25.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 25.2
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 20,
+      "libre": 23.6,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 22.3,
+      "tinta": {
+       "ancho": 112,
+       "alto": 18.5,
+       "cajaAncho": 113.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 42.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 23.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.4
+     }
+    ],
+    "minimo": 23.4,
+    "monto": 20,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 23.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.3
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 20,
+      "libre": 26.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 25,
+      "tinta": {
+       "ancho": 106.5,
+       "alto": 18.5,
+       "cajaAncho": 107.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 42.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 23.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.4
+     }
+    ],
+    "minimo": 23.3,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 22.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 22.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 33.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 33.7
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 20,
+      "libre": 26.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 24.7,
+      "tinta": {
+       "ancho": 106.5,
+       "alto": 18.5,
+       "cajaAncho": 108.1,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 22.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 22.8
+     }
+    ],
+    "minimo": 22.8,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 25.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 25.5
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 34.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.4
+     },
+     {
+      "t": "₡620,000",
+      "letra": 20,
+      "libre": 34.4,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 33.1,
+      "tinta": {
+       "ancho": 90,
+       "alto": 18.5,
+       "cajaAncho": 91.3,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 25.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 25.5
+     }
+    ],
+    "minimo": 25.5,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 25.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 25.2
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 20.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 19.1,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 42.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 23.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.4
+     }
+    ],
+    "minimo": 20.2,
+    "monto": 20,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 23.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.3
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 20.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 19.1,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 42.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 23.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.4
+     }
+    ],
+    "minimo": 20.2,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 23.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.2
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 20.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 19.1,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 22.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 22.5
+     }
+    ],
+    "minimo": 20.2,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 25.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 25.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 20.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 19.1,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 25.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 25.8
+     }
+    ],
+    "minimo": 20.2,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 25.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 25.2
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 15.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.5,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 42.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 23.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.4
+     }
+    ],
+    "minimo": 15.7,
+    "monto": 20,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 23.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.3
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 15.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.5,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 42.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 23.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.4
+     }
+    ],
+    "minimo": 15.7,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 23.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 23.2
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 15.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.5,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 22.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 22.5
+     }
+    ],
+    "minimo": 15.7,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 161,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 25.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 25.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 15.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.5,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 25.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 25.8
+     }
+    ],
+    "minimo": 15.7,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  },
+  "390-dia": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "22px 600"
+   },
+   "base total": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 30,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 28,
+      "libre": 8.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 7.5,
+      "tinta": {
+       "ancho": 155,
+       "alto": 26,
+       "cajaAncho": 156.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 45.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 26.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.2
+     }
+    ],
+    "minimo": 8.9,
+    "monto": 28,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 27,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 38.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 38.3
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 28,
+      "libre": 12.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.3,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.2,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 45,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 26.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.2
+     }
+    ],
+    "minimo": 12.8,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 26.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 38.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 38.3
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 28,
+      "libre": 12.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 26.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 26.8
+     }
+    ],
+    "minimo": 12.8,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 28.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 28.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 38.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 38.3
+     },
+     {
+      "t": "₡620,000",
+      "letra": 28,
+      "libre": 24.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 22.3,
+      "tinta": {
+       "ancho": 124.5,
+       "alto": 26,
+       "cajaAncho": 126.5,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 30,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30
+     }
+    ],
+    "minimo": 24.1,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 32.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 32.7
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 27.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 26.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 50.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 50.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 30.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.9
+     }
+    ],
+    "minimo": 27.7,
+    "monto": 20,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 30.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 41.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 27.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 26.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 49.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 49.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 30.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.9
+     }
+    ],
+    "minimo": 27.7,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 30.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.7
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 41.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 27.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 26.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 30,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30
+     }
+    ],
+    "minimo": 27.7,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 32.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 32.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 41.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 27.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 26.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 33.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 33.3
+     }
+    ],
+    "minimo": 27.7,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 32.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 32.7
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 23.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 22,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 50.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 50.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 30.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.9
+     }
+    ],
+    "minimo": 23.2,
+    "monto": 20,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 30.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 41.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41.5
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 23.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 22,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 49.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 49.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 30.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.9
+     }
+    ],
+    "minimo": 23.2,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 30.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.7
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 41.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41.5
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 23.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 22,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 30,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30
+     }
+    ],
+    "minimo": 23.2,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 176,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 32.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 32.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 41.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41.5
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 23.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 22,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 33.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 33.3
+     }
+    ],
+    "minimo": 23.2,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  },
+  "393-dia": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "22px 600"
+   },
+   "base total": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 31,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 28,
+      "libre": 9.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 8.5,
+      "tinta": {
+       "ancho": 155,
+       "alto": 26,
+       "cajaAncho": 156.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 46.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 27.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27.2
+     }
+    ],
+    "minimo": 9.9,
+    "monto": 28,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 28,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 28
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 39.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 39.3
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 28,
+      "libre": 13.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 12.3,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.2,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 46,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 27.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27.2
+     }
+    ],
+    "minimo": 13.8,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 27.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 39.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 39.3
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 28,
+      "libre": 13.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 12,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 27.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 27.8
+     }
+    ],
+    "minimo": 13.8,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 29.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 29.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 39.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 39.3
+     },
+     {
+      "t": "₡620,000",
+      "letra": 28,
+      "libre": 25.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 23.3,
+      "tinta": {
+       "ancho": 124.5,
+       "alto": 26,
+       "cajaAncho": 126.5,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 31,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31
+     }
+    ],
+    "minimo": 25.1,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 33.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 33.7
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 28.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 27.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 51.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 51.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 31.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31.9
+     }
+    ],
+    "minimo": 28.7,
+    "monto": 20,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 31.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 42.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 28.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 27.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 50.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 50.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 31.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31.9
+     }
+    ],
+    "minimo": 28.7,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 31.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31.7
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 42.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 28.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 27.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 31,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31
+     }
+    ],
+    "minimo": 28.7,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 33.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 33.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 42.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 28.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 27.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 34.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.3
+     }
+    ],
+    "minimo": 28.7,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 33.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 33.7
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 24.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 23,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 51.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 51.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 31.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31.9
+     }
+    ],
+    "minimo": 24.2,
+    "monto": 20,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 31.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 42.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.5
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 24.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 23,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 50.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 50.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 31.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31.9
+     }
+    ],
+    "minimo": 24.2,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 31.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31.7
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 42.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.5
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 24.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 23,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 31,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31
+     }
+    ],
+    "minimo": 24.2,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 178,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 33.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 33.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 42.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.5
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 24.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 23,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 34.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.3
+     }
+    ],
+    "minimo": 24.2,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  },
+  "402-dia": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "22px 600"
+   },
+   "base total": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 28,
+      "libre": 12.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.5,
+      "tinta": {
+       "ancho": 155,
+       "alto": 26,
+       "cajaAncho": 156.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 49.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 49.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 30.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.2
+     }
+    ],
+    "minimo": 12.9,
+    "monto": 28,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 31,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 31
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 42.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.3
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 28,
+      "libre": 16.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 15.3,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.2,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 49,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 49
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 30.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.2
+     }
+    ],
+    "minimo": 16.8,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 30.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 42.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.3
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 28,
+      "libre": 16.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 15,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 30.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 30.8
+     }
+    ],
+    "minimo": 16.8,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 32.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 32.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 42.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.3
+     },
+     {
+      "t": "₡620,000",
+      "letra": 28,
+      "libre": 28.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 26.3,
+      "tinta": {
+       "ancho": 124.5,
+       "alto": 26,
+       "cajaAncho": 126.5,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     }
+    ],
+    "minimo": 28.1,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 36.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 36.7
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 31.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 30.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 54.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 54.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 34.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.9
+     }
+    ],
+    "minimo": 31.7,
+    "monto": 20,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 34.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 45.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 31.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 30.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 53.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 53.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 34.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.9
+     }
+    ],
+    "minimo": 31.7,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 34.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.7
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 45.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 31.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 30.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     }
+    ],
+    "minimo": 31.7,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 36.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 36.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 45.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 20,
+      "libre": 31.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 30.6,
+      "tinta": {
+       "ancho": 118.5,
+       "alto": 18.5,
+       "cajaAncho": 119.8,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 37.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 37.3
+     }
+    ],
+    "minimo": 31.7,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 36.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 36.7
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 27.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 26,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 54.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 54.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 34.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.9
+     }
+    ],
+    "minimo": 27.2,
+    "monto": 20,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 34.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 45.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45.5
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 27.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 26,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 53.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 53.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 34.9,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.9
+     }
+    ],
+    "minimo": 27.2,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 34.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.7
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 45.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45.5
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 27.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 26,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 34,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34
+     }
+    ],
+    "minimo": 27.2,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 184,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 36.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 36.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 45.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45.5
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 27.2,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 26,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 37.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 37.3
+     }
+    ],
+    "minimo": 27.2,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  },
+  "414-dia": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "22px 600"
+   },
+   "base total": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 38.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 38.5
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 28,
+      "libre": 17.4,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 16,
+      "tinta": {
+       "ancho": 155,
+       "alto": 26,
+       "cajaAncho": 156.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 54,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 54
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 34.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.7
+     }
+    ],
+    "minimo": 17.4,
+    "monto": 28,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 35.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 35.5
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 46.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.8
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 28,
+      "libre": 21.3,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 19.8,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.2,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 53.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 53.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 34.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.7
+     }
+    ],
+    "minimo": 21.3,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 35.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 35.3
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 46.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.8
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 28,
+      "libre": 21.3,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 19.5,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 35.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 35.3
+     }
+    ],
+    "minimo": 21.3,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 37.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 37.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 46.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.8
+     },
+     {
+      "t": "₡620,000",
+      "letra": 28,
+      "libre": 32.6,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 30.8,
+      "tinta": {
+       "ancho": 124.5,
+       "alto": 26,
+       "cajaAncho": 126.5,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 38.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 38.5
+     }
+    ],
+    "minimo": 32.6,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 38.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 38.5
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 13.4,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.7,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 54,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 54
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 34.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.7
+     }
+    ],
+    "minimo": 13.4,
+    "monto": 28,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 35.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 35.5
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 46.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.8
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 13.4,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.7,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 53.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 53.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 34.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 34.7
+     }
+    ],
+    "minimo": 13.4,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 35.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 35.3
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 46.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.8
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 13.4,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.7,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 35.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 35.3
+     }
+    ],
+    "minimo": 13.4,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 37.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 37.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 46.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.8
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 13.4,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 11.7,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 38.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 38.5
+     }
+    ],
+    "minimo": 13.4,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 41.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41.2
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 31.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 30.5,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 58.7,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 58.7
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 39.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 39.4
+     }
+    ],
+    "minimo": 31.7,
+    "monto": 20,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 39.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 39.3
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 50,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 50
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 31.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 30.5,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 58.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 58.2
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 39.4,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 39.4
+     }
+    ],
+    "minimo": 31.7,
+    "monto": 20,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 39.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 39.2
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 50,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 50
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 31.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 30.5,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 38.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 38.5
+     }
+    ],
+    "minimo": 31.7,
+    "monto": 20,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 193,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 41.1,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41.1
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 50,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 50
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 20,
+      "libre": 31.7,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 30.5,
+      "tinta": {
+       "ancho": 128,
+       "alto": 18.5,
+       "cajaAncho": 129.4,
+       "cajaAlto": 24
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 41.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41.8
+     }
+    ],
+    "minimo": 31.7,
+    "monto": 20,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  },
+  "430-dia": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "22px 600"
+   },
+   "base total": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 44,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 28,
+      "libre": 22.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 21.5,
+      "tinta": {
+       "ancho": 155,
+       "alto": 26,
+       "cajaAncho": 156.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 59.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 59.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 40.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.2
+     }
+    ],
+    "minimo": 22.9,
+    "monto": 28,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 41,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 52.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 52.3
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 28,
+      "libre": 26.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 25.3,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.2,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 59,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 59
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 40.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.2
+     }
+    ],
+    "minimo": 26.8,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 40.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 52.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 52.3
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 28,
+      "libre": 26.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 25,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 40.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.8
+     }
+    ],
+    "minimo": 26.8,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 42.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 52.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 52.3
+     },
+     {
+      "t": "₡620,000",
+      "letra": 28,
+      "libre": 38.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 36.3,
+      "tinta": {
+       "ancho": 124.5,
+       "alto": 26,
+       "cajaAncho": 126.5,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 44,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44
+     }
+    ],
+    "minimo": 38.1,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 44,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 18.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 17.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 59.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 59.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 40.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.2
+     }
+    ],
+    "minimo": 18.9,
+    "monto": 28,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 41,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 52.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 52.3
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 18.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 17.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 59,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 59
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 40.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.2
+     }
+    ],
+    "minimo": 18.9,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 40.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 52.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 52.3
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 18.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 17.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 40.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.8
+     }
+    ],
+    "minimo": 18.9,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 42.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 52.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 52.3
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 18.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 17.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 44,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44
+     }
+    ],
+    "minimo": 18.9,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 44,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 12,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 10.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 59.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 59.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 40.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.2
+     }
+    ],
+    "minimo": 12,
+    "monto": 28,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 41,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 41
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 52.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 52.3
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 12,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 10.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 59,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 59
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 40.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.2
+     }
+    ],
+    "minimo": 12,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 40.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 52.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 52.3
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 12,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 10.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 40.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 40.8
+     }
+    ],
+    "minimo": 12,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 204,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 42.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 42.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 52.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 52.3
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 12,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 10.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 44,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44
+     }
+    ],
+    "minimo": 12,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  },
+  "440-dia": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "22px 600"
+   },
+   "base total": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 28,
+      "libre": 26.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 25.5,
+      "tinta": {
+       "ancho": 155,
+       "alto": 26,
+       "cajaAncho": 156.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 63.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 26.9,
+    "monto": 28,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 45,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 28,
+      "libre": 30.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 29.3,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.2,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 63,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 30.8,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 28,
+      "libre": 30.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 29,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     }
+    ],
+    "minimo": 30.8,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 46.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡620,000",
+      "letra": 28,
+      "libre": 42.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 40.3,
+      "tinta": {
+       "ancho": 124.5,
+       "alto": 26,
+       "cajaAncho": 126.5,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     }
+    ],
+    "minimo": 42.1,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 22.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 21.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 63.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 22.9,
+    "monto": 28,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 45,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 22.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 21.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 63,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 22.9,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 22.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 21.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     }
+    ],
+    "minimo": 22.9,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 46.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 22.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 21.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     }
+    ],
+    "minimo": 22.9,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 16,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 63.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 16,
+    "monto": 28,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 45,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 16,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 63,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 16,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 16,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     }
+    ],
+    "minimo": 16,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 46.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 16,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     }
+    ],
+    "minimo": 16,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  },
+  "440-noche": {
+   "titulo": {
+    "lineas": 1,
+    "porAlto": 1,
+    "letra": "22px 600"
+   },
+   "base total": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     },
+     {
+      "t": "₡16,220,000",
+      "letra": 28,
+      "libre": 26.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 25.5,
+      "tinta": {
+       "ancho": 155,
+       "alto": 26,
+       "cajaAncho": 156.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 63.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 26.9,
+    "monto": 28,
+    "orden": "Debés en total / ₡16,220,000 / 1,935 h / de trabajo",
+    "sel": -1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo0": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 45,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡9,200,000",
+      "letra": 28,
+      "libre": 30.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 29.3,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.2,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 63,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 30.8,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡9,200,000 / 1,098 h / de trabajo",
+    "sel": 0,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo1": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡6,400,000",
+      "letra": 28,
+      "libre": 30.8,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 29,
+      "tinta": {
+       "ancho": 147.5,
+       "alto": 26,
+       "cajaAncho": 149.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     }
+    ],
+    "minimo": 30.8,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡6,400,000 / 763 h de trabajo",
+    "sel": 1,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "base pedazo2": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 46.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡620,000",
+      "letra": 28,
+      "libre": 42.1,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 40.3,
+      "tinta": {
+       "ancho": 124.5,
+       "alto": 26,
+       "cajaAncho": 126.5,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     }
+    ],
+    "minimo": 42.1,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡620,000 / 74 h de trabajo",
+    "sel": 2,
+    "revision": [
+     0,
+     0,
+     0
+    ]
+   },
+   "₡116,220,000 total": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 22.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 21.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 63.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 22.9,
+    "monto": 28,
+    "orden": "Debés en total / ₡116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡116,220,000 pedazo0": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 45,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 22.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 21.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 63,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 22.9,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡116,220,000 pedazo1": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 22.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 21.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     }
+    ],
+    "minimo": 22.9,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡116,220,000 pedazo2": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 46.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡116,220,000",
+      "letra": 28,
+      "libre": 22.9,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 21.2,
+      "tinta": {
+       "ancho": 163.5,
+       "alto": 26,
+       "cajaAncho": 165.8,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     }
+    ],
+    "minimo": 22.9,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "₡1,116,220,000 total": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "Debés en total",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 16,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,935 h",
+      "letra": 13,
+      "libre": 63.5,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63.5
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 16,
+    "monto": 28,
+    "orden": "Debés en total / ₡1,116,220,000 / 1,935 h / de trabajo",
+    "sel": -1
+   },
+   "₡1,116,220,000 pedazo0": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "57% de lo",
+      "letra": 13,
+      "libre": 45,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 45
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 16,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "1,098 h",
+      "letra": 13,
+      "libre": 63,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 63
+     },
+     {
+      "t": "de trabajo",
+      "letra": 13,
+      "libre": 44.2,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.2
+     }
+    ],
+    "minimo": 16,
+    "monto": 28,
+    "orden": "57% de lo / que debés / ₡1,116,220,000 / 1,098 h / de trabajo",
+    "sel": 0
+   },
+   "₡1,116,220,000 pedazo1": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "39% de lo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 16,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "763 h de trabajo",
+      "letra": 13,
+      "libre": 44.8,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 44.8
+     }
+    ],
+    "minimo": 16,
+    "monto": 28,
+    "orden": "39% de lo / que debés / ₡1,116,220,000 / 763 h de trabajo",
+    "sel": 1
+   },
+   "₡1,116,220,000 pedazo2": {
+    "hueco": 212,
+    "aro": 36,
+    "renglones": [
+     {
+      "t": "4% de lo",
+      "letra": 13,
+      "libre": 46.6,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 46.6
+     },
+     {
+      "t": "que debés",
+      "letra": 13,
+      "libre": 56.3,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 56.3
+     },
+     {
+      "t": "₡1,116,220,000",
+      "letra": 28,
+      "libre": 16,
+      "monto": true,
+      "medida": "tinta",
+      "libreCaja": 14.7,
+      "tinta": {
+       "ancho": 177,
+       "alto": 26,
+       "cajaAncho": 178.9,
+       "cajaAlto": 34
+      }
+     },
+     {
+      "t": "74 h de trabajo",
+      "letra": 13,
+      "libre": 48,
+      "monto": false,
+      "medida": "caja",
+      "libreCaja": 48
+     }
+    ],
+    "minimo": 16,
+    "monto": 28,
+    "orden": "4% de lo / que debés / ₡1,116,220,000 / 74 h de trabajo",
+    "sel": 2
+   },
+   "errores": []
+  }
+ }
+}

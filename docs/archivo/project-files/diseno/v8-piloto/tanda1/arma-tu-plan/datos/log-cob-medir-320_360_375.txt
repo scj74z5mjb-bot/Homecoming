@@ -1,0 +1,51 @@
+p1-cuotas-vacio-320-dia FALLA fila de dos: abajo 670/670/782 alto 52/52/52
+p1-cuotas-lleno-320-dia FALLA fila de dos: abajo 670/670/782 alto 52/52/52
+p1-no-la-se-320-dia pasa
+p1-donde-abierto-320-dia pasa
+p5-otro-camino-320-dia pasa
+p4-otro-camino-atras-320-dia pasa
+p1-cuotas-vacio-320-noche FALLA fila de dos: abajo 670/670/782 alto 52/52/52
+p1-cuotas-lleno-320-noche FALLA fila de dos: abajo 670/670/782 alto 52/52/52
+p1-no-la-se-320-noche pasa
+p1-donde-abierto-320-noche pasa
+p5-otro-camino-320-noche pasa
+p4-otro-camino-atras-320-noche pasa
+p1-cuotas-vacio-360-dia FALLA fila de dos: abajo 648/648/760 alto 52/52/52
+p1-cuotas-lleno-360-dia FALLA fila de dos: abajo 648/648/760 alto 52/52/52
+p1-no-la-se-360-dia pasa
+p1-donde-abierto-360-dia pasa
+p5-otro-camino-360-dia pasa
+p4-otro-camino-atras-360-dia pasa
+p1-cuotas-vacio-360-noche FALLA fila de dos: abajo 648/648/760 alto 52/52/52
+p1-cuotas-lleno-360-noche FALLA fila de dos: abajo 648/648/760 alto 52/52/52
+p1-no-la-se-360-noche pasa
+p1-donde-abierto-360-noche pasa
+p5-otro-camino-360-noche pasa
+p4-otro-camino-atras-360-noche pasa
+p1-cuotas-vacio-375-dia FALLA fila de dos: abajo 648/648/740 alto 52/52/52
+p1-cuotas-lleno-375-dia FALLA fila de dos: abajo 648/648/740 alto 52/52/52
+p1-no-la-se-375-dia pasa
+p1-donde-abierto-375-dia pasa
+p5-otro-camino-375-dia pasa
+p4-otro-camino-atras-375-dia pasa
+p1-cuotas-vacio-375-noche FALLA fila de dos: abajo 648/648/740 alto 52/52/52
+p1-cuotas-lleno-375-noche FALLA fila de dos: abajo 648/648/740 alto 52/52/52
+p1-no-la-se-375-noche pasa
+p1-donde-abierto-375-noche pasa
+p5-otro-camino-375-noche pasa
+p4-otro-camino-atras-375-noche pasa
+
+24 de 36 casos pasan
+FALLA:
+p1-cuotas-vacio-320-dia → fila de dos: abajo 670/670/782 alto 52/52/52
+p1-cuotas-lleno-320-dia → fila de dos: abajo 670/670/782 alto 52/52/52
+p1-cuotas-vacio-320-noche → fila de dos: abajo 670/670/782 alto 52/52/52
+p1-cuotas-lleno-320-noche → fila de dos: abajo 670/670/782 alto 52/52/52
+p1-cuotas-vacio-360-dia → fila de dos: abajo 648/648/760 alto 52/52/52
+p1-cuotas-lleno-360-dia → fila de dos: abajo 648/648/760 alto 52/52/52
+p1-cuotas-vacio-360-noche → fila de dos: abajo 648/648/760 alto 52/52/52
+p1-cuotas-lleno-360-noche → fila de dos: abajo 648/648/760 alto 52/52/52
+p1-cuotas-vacio-375-dia → fila de dos: abajo 648/648/740 alto 52/52/52
+p1-cuotas-lleno-375-dia → fila de dos: abajo 648/648/740 alto 52/52/52
+p1-cuotas-vacio-375-noche → fila de dos: abajo 648/648/740 alto 52/52/52
+p1-cuotas-lleno-375-noche → fila de dos: abajo 648/648/740 alto 52/52/52

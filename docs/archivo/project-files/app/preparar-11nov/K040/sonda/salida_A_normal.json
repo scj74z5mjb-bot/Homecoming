@@ -1,0 +1,482 @@
+{
+ "A_normal": {
+  "31oct_antes": {
+   "num": {
+    "hoy": "2026-10-31",
+    "L": "2026-10-30",
+    "next": "2026-11-30",
+    "debt": 125000,
+    "sumP": 125000,
+    "paid": 0,
+    "pm": 125000,
+    "live": true,
+    "free": 675000,
+    "left": 675000,
+    "G": 0,
+    "Q": null,
+    "pays": [
+     {
+      "d": "v",
+      "date": "2026-10-10",
+      "total": 65000,
+      "mes": null,
+      "extra": false
+     },
+     {
+      "d": "p",
+      "date": "2026-10-10",
+      "total": 60000,
+      "mes": null,
+      "extra": false
+     }
+    ],
+    "bal": [
+     [
+      "Visa",
+      244000
+     ],
+     [
+      "Préstamo",
+      1160000
+     ]
+    ]
+   },
+   "pagos_de_este_mes": [
+    [
+     "Visa",
+     "₡65,000",
+     "pagada",
+     "pagado el 10"
+    ],
+    [
+     "Préstamo",
+     "₡60,000",
+     "pagada",
+     "pagado el 10"
+    ]
+   ],
+   "tarjeta_ya_pagaste": [
+    [
+     "Visa",
+     "2026-11",
+     "5 de noviembre",
+     "₡65,000"
+    ],
+    [
+     "Préstamo",
+     "2026-11",
+     "10 de noviembre",
+     "₡60,000"
+    ]
+   ],
+   "hoy": [
+    "Hola, Ana",
+    "Hoy es sábado 31 de octubre.",
+    "Tu próximo pago",
+    "Todo lo de este mes está pagado",
+    "Ver los 2 pagos del mes",
+    "2 ya pagados",
+    "›",
+    "Anotar un pago extra",
+    "›",
+    "Tu deuda, en horas de trabajo",
+    "202 h",
+    "13 h menos desde que empezaste",
+    "›",
+    "Hasta tu día de pago",
+    "₡675,000",
+    "hasta el 30",
+    "›",
+    "Tus próximos pasos",
+    "2 de 4 listos",
+    "01",
+    "Empezá tu ahorro de emergencia",
+    "Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva.",
+    "›",
+    "Un consejo",
+    "Si alguien te llama y te pide la clave o el código del banco, colgá. Después llamá vos al banco.",
+    "¿Cómo funciona esta pantalla?",
+    "›"
+   ],
+   "tu_plata": [
+    "Tu plata",
+    "Lo que te queda este mes.",
+    "Lo que te queda",
+    "₡675,000",
+    "Por día",
+    "₡21,700",
+    "del mes, parejo",
+    "›",
+    "Hasta tu día de pago",
+    "30 días",
+    "hasta el 30",
+    "›",
+    "Lo básico hasta tu día de pago",
+    "₡400,000",
+    "te quedan de ₡400,000",
+    "Tu mes",
+    "Te llega al mes",
+    "₡1,200,000",
+    "›",
+    "Lo básico",
+    "−₡400,000",
+    "›",
+    "Tus deudas",
+    "Pagadas este mes ✓",
+    "−₡125,000",
+    "›",
+    "Ahorro de emergencia",
+    "Por apartar, lo que puedas",
+    "›",
+    "Lo que te queda",
+    "₡675,000",
+    "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "Gastos del año",
+    "Marchamo, Riteve, clases, regalos de diciembre.",
+    "+ Agregar un gasto del año",
+    "Anotar a mano",
+    "›",
+    "PRO",
+    "Presupuesto por grupo",
+    "›",
+    "¿Cómo funciona esta pantalla?",
+    "›"
+   ]
+  },
+  "pregunta": null,
+  "31oct_despues": {
+   "num": {
+    "hoy": "2026-10-31",
+    "L": "2026-10-30",
+    "next": "2026-11-30",
+    "debt": 150000,
+    "sumP": 150000,
+    "paid": 25000,
+    "pm": 150000,
+    "live": true,
+    "free": 650000,
+    "left": 650000,
+    "G": 0,
+    "Q": null,
+    "pays": [
+     {
+      "d": "v",
+      "date": "2026-10-10",
+      "total": 65000,
+      "mes": null,
+      "extra": false
+     },
+     {
+      "d": "p",
+      "date": "2026-10-10",
+      "total": 60000,
+      "mes": null,
+      "extra": false
+     },
+     {
+      "d": "v",
+      "date": "2026-10-31",
+      "total": 25000,
+      "mes": null,
+      "extra": false
+     }
+    ],
+    "bal": [
+     [
+      "Visa",
+      219000
+     ],
+     [
+      "Préstamo",
+      1160000
+     ]
+    ]
+   },
+   "pagos_de_este_mes": [
+    [
+     "Visa",
+     "₡90,000",
+     "pagada",
+     "pagado el 10"
+    ],
+    [
+     "Préstamo",
+     "₡60,000",
+     "pagada",
+     "pagado el 10"
+    ]
+   ],
+   "tarjeta_ya_pagaste": [
+    [
+     "Visa",
+     "2026-11",
+     "5 de noviembre",
+     "₡65,000"
+    ],
+    [
+     "Préstamo",
+     "2026-11",
+     "10 de noviembre",
+     "₡60,000"
+    ]
+   ],
+   "hoy": [
+    "Hola, Ana",
+    "Hoy es sábado 31 de octubre.",
+    "Tu próximo pago",
+    "Todo lo de este mes está pagado",
+    "Ver los 2 pagos del mes",
+    "2 ya pagados",
+    "›",
+    "Anotar un pago extra",
+    "›",
+    "Tu deuda, en horas de trabajo",
+    "199 h",
+    "17 h menos desde que empezaste",
+    "›",
+    "Hasta tu día de pago",
+    "₡650,000",
+    "hasta el 30",
+    "›",
+    "Tus próximos pasos",
+    "2 de 4 listos",
+    "01",
+    "Empezá tu ahorro de emergencia",
+    "Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva.",
+    "›",
+    "Un consejo",
+    "Si alguien te llama y te pide la clave o el código del banco, colgá. Después llamá vos al banco.",
+    "¿Cómo funciona esta pantalla?",
+    "›"
+   ],
+   "tu_plata": [
+    "Tu plata",
+    "Lo que te queda este mes.",
+    "Lo que te queda",
+    "₡650,000",
+    "Por día",
+    "₡20,900",
+    "del mes, parejo",
+    "›",
+    "Hasta tu día de pago",
+    "30 días",
+    "hasta el 30",
+    "›",
+    "Lo básico hasta tu día de pago",
+    "₡400,000",
+    "te quedan de ₡400,000",
+    "Tu mes",
+    "Te llega al mes",
+    "₡1,200,000",
+    "›",
+    "Lo básico",
+    "−₡400,000",
+    "›",
+    "Tus deudas",
+    "Pagadas este mes ✓",
+    "−₡150,000",
+    "›",
+    "Ahorro de emergencia",
+    "Por apartar, lo que puedas",
+    "›",
+    "Lo que te queda",
+    "₡650,000",
+    "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "Gastos del año",
+    "Marchamo, Riteve, clases, regalos de diciembre.",
+    "+ Agregar un gasto del año",
+    "Anotar a mano",
+    "›",
+    "PRO",
+    "Presupuesto por grupo",
+    "›",
+    "¿Cómo funciona esta pantalla?",
+    "›"
+   ]
+  },
+  "1nov": {
+   "num": {
+    "hoy": "2026-11-01",
+    "L": "2026-10-30",
+    "next": "2026-11-30",
+    "debt": 125000,
+    "sumP": 125000,
+    "paid": 25000,
+    "pm": 0,
+    "live": true,
+    "free": 675000,
+    "left": 675000,
+    "G": 0,
+    "Q": null,
+    "pays": [
+     {
+      "d": "v",
+      "date": "2026-10-10",
+      "total": 65000,
+      "mes": null,
+      "extra": false
+     },
+     {
+      "d": "p",
+      "date": "2026-10-10",
+      "total": 60000,
+      "mes": null,
+      "extra": false
+     },
+     {
+      "d": "v",
+      "date": "2026-10-31",
+      "total": 25000,
+      "mes": null,
+      "extra": false
+     }
+    ],
+    "bal": [
+     [
+      "Visa",
+      219000
+     ],
+     [
+      "Préstamo",
+      1160000
+     ]
+    ]
+   },
+   "pagos_de_este_mes": [
+    [
+     "Visa",
+     "₡65,000",
+     "por pagar",
+     "toca pagar el 5"
+    ],
+    [
+     "Préstamo",
+     "₡60,000",
+     "por pagar",
+     "toca pagar el 10"
+    ]
+   ],
+   "tarjeta_ya_pagaste": [
+    [
+     "Visa",
+     "2026-11",
+     "5 de noviembre",
+     "₡65,000"
+    ],
+    [
+     "Préstamo",
+     "2026-11",
+     "10 de noviembre",
+     "₡60,000"
+    ]
+   ],
+   "hoy": [
+    "Hola, Ana",
+    "Hoy es domingo 1 de noviembre.",
+    "Tu próximo pago",
+    "₡65,000",
+    "Visa",
+    "Toca pagar el 5 de noviembre.",
+    "Ya pagué",
+    "Ver los 2 pagos del mes",
+    "›",
+    "Anotar un pago extra",
+    "›",
+    "Tu deuda, en horas de trabajo",
+    "199 h",
+    "17 h menos desde que empezaste",
+    "›",
+    "Hasta tu día de pago",
+    "₡675,000",
+    "hasta el 30",
+    "›",
+    "Tus próximos pasos",
+    "2 de 4 listos",
+    "01",
+    "Tu aguinaldo",
+    "Decidí antes de que llegue a dónde va cada colón.",
+    "›",
+    "Esto es para vos",
+    "Pedir ayuda no es fracasar. Es parte del camino.",
+    "¿Cómo funciona esta pantalla?",
+    "›"
+   ],
+   "tu_plata": [
+    "Tu plata",
+    "Lo que te queda este mes.",
+    "Lo que te queda",
+    "₡675,000",
+    "Por día",
+    "₡21,700",
+    "del mes, parejo",
+    "›",
+    "Hasta tu día de pago",
+    "29 días",
+    "hasta el 30",
+    "›",
+    "Lo básico hasta tu día de pago",
+    "₡400,000",
+    "te quedan de ₡400,000",
+    "Tu mes",
+    "Te llega al mes",
+    "₡1,200,000",
+    "›",
+    "Lo básico",
+    "−₡400,000",
+    "›",
+    "Tus deudas",
+    "Por pagar",
+    "−₡125,000",
+    "›",
+    "Ahorro de emergencia",
+    "Por apartar, lo que puedas",
+    "›",
+    "Lo que te queda",
+    "₡675,000",
+    "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "Gastos del año",
+    "Marchamo, Riteve, clases, regalos de diciembre.",
+    "+ Agregar un gasto del año",
+    "Anotar a mano",
+    "›",
+    "PRO",
+    "Presupuesto por grupo",
+    "›",
+    "¿Cómo funciona esta pantalla?",
+    "›"
+   ]
+  },
+  "historial_1nov": [
+   "‹ Atrás",
+   "Historial de pagos",
+   "₡150,000",
+   "Pagaste en total",
+   "Bajó la deuda",
+   "₡121,000",
+   "Intereses",
+   "₡29,000",
+   "Horas a casa",
+   "17 h",
+   "Pagos anotados",
+   "3",
+   "Visa",
+   "31 de octubre",
+   "₡25,000",
+   "4 h",
+   "›",
+   "Préstamo",
+   "10 de octubre",
+   "₡60,000",
+   "5 h",
+   "›",
+   "Visa",
+   "10 de octubre",
+   "₡65,000",
+   "8 h",
+   "›",
+   "Deshacer el último pago",
+   "›"
+  ],
+  "errores": []
+ }
+}

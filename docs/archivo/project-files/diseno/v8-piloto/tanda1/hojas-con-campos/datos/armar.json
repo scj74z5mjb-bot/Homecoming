@@ -1,0 +1,624 @@
+{
+ "app-extra-440-dia": {
+  "a_tamanos": 3,
+  "tamanos": [
+   "22px",
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 4,
+  "rellenos": [
+   "",
+   "xB",
+   "xH",
+   "xBtn"
+  ],
+  "c_negritaOAcento": 6,
+  "negritas": [
+   "Anotar un pago extra",
+   "Bajó la deuda",
+   "—",
+   "Horas a casa",
+   "—",
+   "Anotar el pago extra"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Anotar el pago extra"
+  ],
+  "e_cifra": 22,
+  "e_cifraTexto": "Anotar un pago extra",
+  "e_siguiente": 17,
+  "e_siguienteTexto": "Pago extra que ya hiciste. Guardar",
+  "e_razon": 1.29
+ },
+ "app-extra-320-dia": {
+  "a_tamanos": 2,
+  "tamanos": [
+   "22px",
+   "17px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   ""
+  ],
+  "c_negritaOAcento": 1,
+  "negritas": [
+   "Anotar un pago extra"
+  ],
+  "d_acciones": 0,
+  "acciones": [],
+  "e_cifra": 22,
+  "e_cifraTexto": "Anotar un pago extra",
+  "e_siguiente": 17,
+  "e_siguienteTexto": "Pago extra que ya hiciste. Guardar",
+  "e_razon": 1.29
+ },
+ "app-pago-440-dia": {
+  "a_tamanos": 5,
+  "tamanos": [
+   "36px",
+   "32px",
+   "22px",
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "ypB",
+   "ypH",
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 11,
+  "negritas": [
+   "Ya pagué",
+   "Tarjeta",
+   "₡",
+   "140,000",
+   "Bajó la deuda",
+   "₡121,400",
+   "Horas a casa",
+   "15 h",
+   "Cambiar intereses o fecha Interese",
+   "›",
+   "Anotar el pago"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar intereses o fecha Interese",
+   "Anotar el pago"
+  ],
+  "e_cifra": 36,
+  "e_cifraTexto": "140,000",
+  "e_siguiente": 32,
+  "e_siguienteTexto": "₡",
+  "e_razon": 1.13
+ },
+ "app-pago-320-dia": {
+  "a_tamanos": 5,
+  "tamanos": [
+   "36px",
+   "32px",
+   "22px",
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "ypB",
+   "ypH"
+  ],
+  "c_negritaOAcento": 9,
+  "negritas": [
+   "Ya pagué",
+   "Tarjeta",
+   "₡",
+   "140,000",
+   "Bajó la deuda",
+   "₡121,400",
+   "Horas a casa",
+   "15 h",
+   "Cambiar intereses o fecha Interese"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Cambiar intereses o fecha Interese"
+  ],
+  "e_cifra": 36,
+  "e_cifraTexto": "140,000",
+  "e_siguiente": 32,
+  "e_siguienteTexto": "₡",
+  "e_razon": 1.13
+ },
+ "sin-dibujo-extra-440-dia": {
+  "a_tamanos": 3,
+  "tamanos": [
+   "22px",
+   "17px",
+   "13px"
+  ],
+  "b_rellenos": 6,
+  "rellenos": [
+   "xAmt",
+   "xDebt",
+   "xDate",
+   "xB",
+   "xH",
+   "xBtn"
+  ],
+  "c_negritaOAcento": 6,
+  "negritas": [
+   "Anotar un pago extra",
+   "Bajó la deuda",
+   "—",
+   "Horas a casa",
+   "—",
+   "Anotar el pago extra"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Anotar el pago extra"
+  ],
+  "e_cifra": 22,
+  "e_cifraTexto": "Anotar un pago extra",
+  "e_siguiente": 17,
+  "e_siguienteTexto": "Monto",
+  "e_razon": 1.29
+ },
+ "sin-dibujo-extra-320-dia": {
+  "a_tamanos": 3,
+  "tamanos": [
+   "22px",
+   "17px",
+   "13px"
+  ],
+  "b_rellenos": 4,
+  "rellenos": [
+   "xAmt",
+   "xDebt",
+   "xDate",
+   "xB"
+  ],
+  "c_negritaOAcento": 3,
+  "negritas": [
+   "Anotar un pago extra",
+   "Bajó la deuda",
+   "—"
+  ],
+  "d_acciones": 0,
+  "acciones": [],
+  "e_cifra": 22,
+  "e_cifraTexto": "—",
+  "e_siguiente": 17,
+  "e_siguienteTexto": "Anotar un pago extra",
+  "e_razon": 1.29
+ },
+ "sin-dibujo-pago-440-dia": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "22px",
+   "20px",
+   "17px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "cr-ficha",
+   "yp-amt",
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 12,
+  "negritas": [
+   "Ya pagué",
+   "Tarjeta",
+   "TOTAL PAGADO",
+   "₡",
+   "140,000",
+   "BAJÓ LA DEUDA",
+   "₡121,400",
+   "HORAS A CASA",
+   "15 h",
+   "Cambiar intereses o fecha Interese",
+   "›",
+   "Anotar el pago"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar intereses o fecha Interese",
+   "Anotar el pago"
+  ],
+  "e_cifra": 68,
+  "e_cifraTexto": "140,000",
+  "e_siguiente": 28,
+  "e_siguienteTexto": "₡",
+  "e_razon": 2.43
+ },
+ "sin-dibujo-pago-320-dia": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "60px",
+   "28px",
+   "20px",
+   "17px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "cr-ficha",
+   "yp-amt"
+  ],
+  "c_negritaOAcento": 11,
+  "negritas": [
+   "Ya pagué",
+   "Tarjeta",
+   "TOTAL PAGADO",
+   "₡",
+   "140,000",
+   "BAJÓ LA DEUDA",
+   "₡121,400",
+   "HORAS A CASA",
+   "15 h",
+   "Cambiar intereses o fecha Interese",
+   "›"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Cambiar intereses o fecha Interese"
+  ],
+  "e_cifra": 60,
+  "e_cifraTexto": "140,000",
+  "e_siguiente": 28,
+  "e_siguienteTexto": "₡",
+  "e_razon": 2.14
+ },
+ "al-lado-extra-440-dia": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "22px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 5,
+  "rellenos": [
+   "",
+   "xAmt",
+   "xDebt",
+   "xDate",
+   "xBtn"
+  ],
+  "c_negritaOAcento": 9,
+  "negritas": [
+   "Anotar un pago extra",
+   "MONTO",
+   "¿A qué deuda fue?",
+   "Fecha",
+   "BAJÓ LA DEUDA",
+   "—",
+   "HORAS A CASA",
+   "—",
+   "Anotar el pago extra"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Anotar el pago extra"
+  ],
+  "e_cifra": 22,
+  "e_cifraTexto": "Anotar un pago extra",
+  "e_siguiente": 20,
+  "e_siguienteTexto": "—",
+  "e_razon": 1.1
+ },
+ "al-lado-extra-320-dia": {
+  "a_tamanos": 5,
+  "tamanos": [
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 4,
+  "rellenos": [
+   "",
+   "xAmt",
+   "xDebt",
+   "xDate"
+  ],
+  "c_negritaOAcento": 6,
+  "negritas": [
+   "Anotar un pago extra",
+   "MONTO",
+   "¿A qué deuda fue?",
+   "Fecha",
+   "BAJÓ LA DEUDA",
+   "—"
+  ],
+  "d_acciones": 0,
+  "acciones": [],
+  "e_cifra": 20,
+  "e_cifraTexto": "—",
+  "e_siguiente": 17,
+  "e_siguienteTexto": "Anotar un pago extra",
+  "e_razon": 1.18
+ },
+ "al-lado-pago-440-dia": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "22px",
+   "20px",
+   "17px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "cr-ficha",
+   "yp-amt",
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 12,
+  "negritas": [
+   "Ya pagué",
+   "Tarjeta",
+   "TOTAL PAGADO",
+   "₡",
+   "140,000",
+   "BAJÓ LA DEUDA",
+   "₡121,400",
+   "HORAS A CASA",
+   "15 h",
+   "Cambiar intereses o fecha Interese",
+   "›",
+   "Anotar el pago"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar intereses o fecha Interese",
+   "Anotar el pago"
+  ],
+  "e_cifra": 68,
+  "e_cifraTexto": "140,000",
+  "e_siguiente": 28,
+  "e_siguienteTexto": "₡",
+  "e_razon": 2.43
+ },
+ "al-lado-pago-320-dia": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "60px",
+   "28px",
+   "20px",
+   "17px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "cr-ficha",
+   "yp-amt"
+  ],
+  "c_negritaOAcento": 11,
+  "negritas": [
+   "Ya pagué",
+   "Tarjeta",
+   "TOTAL PAGADO",
+   "₡",
+   "140,000",
+   "BAJÓ LA DEUDA",
+   "₡121,400",
+   "HORAS A CASA",
+   "15 h",
+   "Cambiar intereses o fecha Interese",
+   "›"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Cambiar intereses o fecha Interese"
+  ],
+  "e_cifra": 60,
+  "e_cifraTexto": "140,000",
+  "e_siguiente": 28,
+  "e_siguienteTexto": "₡",
+  "e_razon": 2.14
+ },
+ "arriba-extra-440-dia": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "22px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 5,
+  "rellenos": [
+   "",
+   "xAmt",
+   "xDebt",
+   "xDate",
+   "xBtn"
+  ],
+  "c_negritaOAcento": 9,
+  "negritas": [
+   "Anotar un pago extra",
+   "MONTO",
+   "¿A qué deuda fue?",
+   "Fecha",
+   "BAJÓ LA DEUDA",
+   "—",
+   "HORAS A CASA",
+   "—",
+   "Anotar el pago extra"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Anotar el pago extra"
+  ],
+  "e_cifra": 22,
+  "e_cifraTexto": "Anotar un pago extra",
+  "e_siguiente": 20,
+  "e_siguienteTexto": "—",
+  "e_razon": 1.1
+ },
+ "arriba-extra-320-dia": {
+  "a_tamanos": 5,
+  "tamanos": [
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 4,
+  "rellenos": [
+   "",
+   "xAmt",
+   "xDebt",
+   "xDate"
+  ],
+  "c_negritaOAcento": 6,
+  "negritas": [
+   "Anotar un pago extra",
+   "MONTO",
+   "¿A qué deuda fue?",
+   "Fecha",
+   "BAJÓ LA DEUDA",
+   "—"
+  ],
+  "d_acciones": 0,
+  "acciones": [],
+  "e_cifra": 20,
+  "e_cifraTexto": "—",
+  "e_siguiente": 17,
+  "e_siguienteTexto": "Anotar un pago extra",
+  "e_razon": 1.18
+ },
+ "arriba-pago-440-dia": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "22px",
+   "20px",
+   "17px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "cr-ficha",
+   "yp-amt",
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 12,
+  "negritas": [
+   "Ya pagué",
+   "Tarjeta",
+   "TOTAL PAGADO",
+   "₡",
+   "140,000",
+   "BAJÓ LA DEUDA",
+   "₡121,400",
+   "HORAS A CASA",
+   "15 h",
+   "Cambiar intereses o fecha Interese",
+   "›",
+   "Anotar el pago"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar intereses o fecha Interese",
+   "Anotar el pago"
+  ],
+  "e_cifra": 68,
+  "e_cifraTexto": "140,000",
+  "e_siguiente": 28,
+  "e_siguienteTexto": "₡",
+  "e_razon": 2.43
+ },
+ "arriba-pago-320-dia": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "60px",
+   "28px",
+   "20px",
+   "17px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "cr-ficha",
+   "yp-amt"
+  ],
+  "c_negritaOAcento": 11,
+  "negritas": [
+   "Ya pagué",
+   "Tarjeta",
+   "TOTAL PAGADO",
+   "₡",
+   "140,000",
+   "BAJÓ LA DEUDA",
+   "₡121,400",
+   "HORAS A CASA",
+   "15 h",
+   "Cambiar intereses o fecha Interese",
+   "›"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Cambiar intereses o fecha Interese"
+  ],
+  "e_cifra": 60,
+  "e_cifraTexto": "140,000",
+  "e_siguiente": 28,
+  "e_siguienteTexto": "₡",
+  "e_razon": 2.14
+ },
+ "placeholder-app-390-dia": {
+  "color": "rgb(93, 99, 114)",
+  "relleno": [
+   251,
+   248,
+   241
+  ],
+  "ratio": 5.67
+ },
+ "placeholder-app-390-noche": {
+  "color": "rgb(189, 197, 214)",
+  "relleno": [
+   39,
+   46,
+   61
+  ],
+  "ratio": 7.85
+ },
+ "placeholder-al-lado-390-dia": {
+  "color": "rgb(211, 214, 223)",
+  "relleno": [
+   67,
+   67,
+   78
+  ],
+  "ratio": 6.72
+ },
+ "placeholder-al-lado-390-noche": {
+  "color": "rgb(211, 214, 223)",
+  "relleno": [
+   52,
+   52,
+   59
+  ],
+  "ratio": 8.5
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "base-gasto-320-dia-bajada": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 6.1,
+   "minimo": 4.5,
+   "texto": "#CBD6FF",
+   "fondo": "#52484D",
+   "fs": 15,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-gasto-320-dia": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 7.13,
+   "minimo": 4.5,
+   "texto": "#CBD6FF",
+   "fondo": "#443F47",
+   "fs": 15,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-gasto-320-noche-bajada": {
+  "peor": {
+   "t": "Ya lo pagué",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "fs": 17,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-gasto-320-noche": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 10.68,
+   "minimo": 4.5,
+   "texto": "#CBD6FF",
+   "fondo": "#25242C",
+   "fs": 15,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-gasto-440-dia": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 7.13,
+   "minimo": 4.5,
+   "texto": "#CBD6FF",
+   "fondo": "#443F47",
+   "fs": 15,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-gasto-440-noche": {
+  "peor": {
+   "t": "Ya lo pagué",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "fs": 17,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-total-320-dia-bajada": {
+  "peor": {
+   "t": "Tocá una deuda para ver todo de ella.",
+   "ratio": 8.19,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#28355F",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-total-320-dia": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 8.17,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#283560",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-total-320-noche-bajada": {
+  "peor": {
+   "t": "Tocá una deuda para ver todo de ella.",
+   "ratio": 9.67,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#242B40",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-total-320-noche": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 9.95,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#22293D",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-total-440-dia": {
+  "peor": {
+   "t": "Tocá una deuda para ver todo de ella.",
+   "ratio": 8.81,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#273150",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "base-total-440-noche": {
+  "peor": {
+   "t": "Tocá una deuda para ver todo de ella.",
+   "ratio": 10.78,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#1D2333",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ }
+}

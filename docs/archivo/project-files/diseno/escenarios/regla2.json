@@ -1,0 +1,100 @@
+[
+ {
+  "n": 18,
+  "parejo": {
+   "c": 83334,
+   "mas": 5,
+   "masInt": 923867,
+   "cabe": true
+  },
+  "variante": {
+   "c": 83400,
+   "mesesHastaTerminar": 46,
+   "mas": 5
+  }
+ },
+ {
+  "n": 24,
+  "parejo": {
+   "c": 62500,
+   "mas": 5,
+   "masInt": 786405,
+   "cabe": true
+  },
+  "variante": {
+   "c": 62500,
+   "mesesHastaTerminar": 46,
+   "mas": 5
+  }
+ },
+ {
+  "n": 36,
+  "parejo": {
+   "c": 41667,
+   "mas": 4,
+   "masInt": 582978,
+   "cabe": true
+  },
+  "variante": {
+   "c": 41700,
+   "mesesHastaTerminar": 45,
+   "mas": 4
+  }
+ },
+ {
+  "n": 43,
+  "parejo": {
+   "c": 34884,
+   "mas": 4,
+   "masInt": 488454,
+   "cabe": true
+  },
+  "variante": {
+   "c": 34900,
+   "mesesHastaTerminar": 45,
+   "mas": 4
+  }
+ },
+ {
+  "n": 44,
+  "parejo": {
+   "c": 34091,
+   "mas": 0,
+   "masInt": 0,
+   "cabe": true
+  },
+  "variante": {
+   "c": 0,
+   "mesesHastaTerminar": 41,
+   "mas": 0
+  }
+ },
+ {
+  "n": 48,
+  "parejo": {
+   "c": 31250,
+   "mas": 0,
+   "masInt": 0,
+   "cabe": true
+  },
+  "variante": {
+   "c": 0,
+   "mesesHastaTerminar": 41,
+   "mas": 0
+  }
+ },
+ {
+  "n": 60,
+  "parejo": {
+   "c": 25000,
+   "mas": 0,
+   "masInt": 0,
+   "cabe": true
+  },
+  "variante": {
+   "c": 0,
+   "mesesHastaTerminar": 41,
+   "mas": 0
+  }
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "ver": "campos-sin-dibujo",
+ "min": 8,
+ "casos": 16,
+ "filas": [
+  {
+   "hoja": "pago",
+   "a": "input#pInt",
+   "b": "button.btn.wide «Anotar el pago»",
+   "eje": "v",
+   "clase": "encimado",
+   "tipo": "input·fondo",
+   "min": -25,
+   "max": -25,
+   "n": 8,
+   "ejemplo": "abre 440 día"
+  },
+  {
+   "hoja": "pago",
+   "a": "button.btn.wide «Anotar el pago»",
+   "b": "«Intereses incluidos»",
+   "eje": "v",
+   "clase": "encimado",
+   "tipo": "fondo·texto",
+   "min": -13,
+   "max": -13,
+   "n": 8,
+   "ejemplo": "abre 440 día"
+  },
+  {
+   "hoja": "pago",
+   "a": "input#pInt",
+   "b": "«Homecoming nunca mueve plata»",
+   "eje": "v",
+   "clase": "encimado",
+   "tipo": "input·texto",
+   "min": -11,
+   "max": -11,
+   "n": 8,
+   "ejemplo": "abre 440 día"
+  },
+  {
+   "hoja": "pago",
+   "a": "input#pInt",
+   "b": "«Anotar el pago»",
+   "eje": "v",
+   "clase": "encimado",
+   "tipo": "input·texto",
+   "min": -8,
+   "max": -8,
+   "n": 8,
+   "ejemplo": "abre 440 día"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{"capturas":"/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/r10/caps/","plantilla":"/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html","salida":"total-final-vidrio.html",
+"title":"Hoja deuda por deuda","h1":"«Lo que debés, deuda por deuda» con todo lo que elegiste",
+"intro":["La hoja con el brillo suave, el título grande bajo la barra y los tonos claros del anillo. Además lleva cuatro ajustes que salieron al medirla en todos los anchos de iPhone. Las frases son las mismas de la 7.114."],
+"tabla":[["Medida (a 440 px)","7.114","Vidrio, ahora"],
+["Tamaño del total","14 px","28 px"],
+["Total ÷ texto que le sigue","0,82 (el título era más grande)","1,27"],
+["Textos en negrita o en color","11","5"],
+["Tamaños de letra distintos","2","5"],
+["Bloques con relleno","0","2"],
+["Acciones","7","7"]],
+"notas":["Lo que mejora: el total manda y hay menos de la mitad de textos en negrita. Lo que empeora: hay más tamaños de letra (28, 22, 20, 17 y 13). Medido en Chromium. No comprobado en iPhone ni en Safari."],
+"secciones":[
+{"h":"A 440 px, de día","p":"El ancho de tu teléfono. Antes y ahora.","imgs":[["antes-total-440-dia.png","7.114 · como está hoy","a"],["final-total-440-dia.png","Vidrio · con todo lo elegido","d"]]},
+{"h":"A 440 px, de noche","p":"Antes y ahora.","imgs":[["antes-total-440-noche.png","7.114 · de noche","a"],["final-total-440-noche.png","Vidrio · de noche","d"]]},
+{"h":"En teléfonos más angostos","p":"A 390 px el total sigue en 28 px. A 375 px baja a 20 px y el título a 17 px, para que el total siga siendo lo más grande. A 320 px los dos miden 17 px.","imgs":[["final-total-390-dia.png","Vidrio · 390 px","d"],["final-total-375-dia.png","Vidrio · 375 px","d"],["final-total-320-dia.png","Vidrio · 320 px","d"]]},
+{"h":"Al tocar un pedazo del anillo","p":"El centro cambia a esa deuda y su fila se resalta, como hoy. El resalte ahora es un gris claro que deja leer la fila.","imgs":[["final-total-tocado-440-dia.png","Vidrio · pedazo tocado, de día","d"],["final-total-tocado-440-noche.png","Vidrio · pedazo tocado, de noche","d"]]}
+]}

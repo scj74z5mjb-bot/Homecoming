@@ -1,0 +1,105 @@
+{
+ "31oct_antes": {
+  "num": {
+   "left": 675000,
+   "dA": 125000,
+   "dB": 0,
+   "q1p": 275000,
+   "q2p": 400000,
+   "h": 2
+  },
+  "hoja": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡600,000",
+   "Sale",
+   "−₡325,000",
+   "Queda",
+   "₡275,000",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡600,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡400,000"
+  ]
+ },
+ "hoja_si": "Pagos hasta el 29 de noviembre",
+ "anotadas": [
+  [
+   "v",
+   "2026-11"
+  ]
+ ],
+ "31oct_despues": {
+  "num": {
+   "left": 675000,
+   "dA": 125000,
+   "dB": 0,
+   "q1p": 275000,
+   "q2p": 400000,
+   "h": 2
+  },
+  "hoja": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡600,000",
+   "Sale",
+   "−₡325,000",
+   "Queda",
+   "₡275,000",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡600,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡400,000"
+  ]
+ },
+ "1nov": {
+  "num": {
+   "left": 675000,
+   "dA": 125000,
+   "dB": 0,
+   "q1p": 275000,
+   "q2p": 400000,
+   "h": 1
+  },
+  "hoja": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡600,000",
+   "Sale",
+   "−₡325,000",
+   "Queda",
+   "₡275,000",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡600,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡400,000"
+  ]
+ },
+ "1nov_filas": [
+  [
+   "Visa",
+   "₡65,000",
+   true,
+   "pagado el 31"
+  ],
+  [
+   "Préstamo",
+   "₡60,000",
+   false,
+   "toca pagar el 10"
+  ]
+ ],
+ "errores": []
+}

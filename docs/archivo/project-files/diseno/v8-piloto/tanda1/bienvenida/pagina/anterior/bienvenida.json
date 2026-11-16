@@ -1,0 +1,131 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/t1/bv/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "bienvenida-vidrio.html",
+ "title": "Bienvenida en Vidrio",
+ "h1": "La bienvenida y las preguntas, antes y después",
+ "intro": [
+  "A la izquierda, como está hoy. A la derecha, en «Vidrio». Mismas palabras, mismos campos, mismos botones, misma casa.",
+  "Para la primera pantalla hay dos opciones. Las preguntas son iguales en las dos."
+ ],
+ "tabla": [
+  [
+   "",
+   "Hoy",
+   "Vidrio"
+  ],
+  [
+   "Bloques de color en la bienvenida",
+   "4",
+   "2"
+  ],
+  [
+   "«30 h» contra el texto que le sigue",
+   "1,3 veces",
+   "3,4 veces"
+  ],
+  [
+   "Tamaños de letra en la bienvenida",
+   "3",
+   "5"
+  ]
+ ],
+ "notas": [
+  "Medido en 9 anchos de pantalla, de día y de noche: 432 de 432 casos en «Casa sobre la franja índigo» y 36 de 36 en «Casa sobre crema». Comparé textos, campos, botones y dibujos contra la 7.114: no falta nada. El enlace «Ya uso Homecoming en otro teléfono» no sale en la beta; por eso no está en las fotos. Las capturas no llevan las barras del iPhone. No comprobado en iPhone, en Safari, en inglés ni en el visor de claude.ai."
+ ],
+ "secciones": [
+  {
+   "h": "1 · La bienvenida, de día",
+   "p": "En las dos opciones «Empezar» es el único botón de color.",
+   "imgs": [
+    [
+     "1-bienvenida-dia.png",
+     "Antes y las dos opciones de la bienvenida, de día, en un teléfono como el tuyo",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · La bienvenida, de noche",
+   "p": "",
+   "imgs": [
+    [
+     "1-bienvenida-noche.png",
+     "Antes y las dos opciones de la bienvenida, de noche",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "3 · En un teléfono chico",
+   "p": "Hoy la frase «Un plan puede cambiar. Tu valor no.» queda cortada. En «Vidrio» se lee entera.",
+   "imgs": [
+    [
+     "9-chico.png",
+     "Antes y las dos opciones, en un teléfono chico",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · La pregunta del nombre",
+   "p": "La pregunta va arriba, sobre el índigo. El campo y los botones, abajo.",
+   "imgs": [
+    [
+     "3-nombre.png",
+     "Antes y después, la pregunta del nombre",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "5 · «¿Cuánto te llega al mes?»",
+   "p": "",
+   "imgs": [
+    [
+     "5-te-llega.png",
+     "Antes y después, la pregunta de lo que te llega al mes",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "6 · Cuando un dato está mal",
+   "p": "",
+   "imgs": [
+    [
+     "10-error.png",
+     "Antes y después, con el día de pago mal escrito",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "7 · «¿Cómo es tu semana de trabajo?»",
+   "p": "Las cuatro tarjetas pasan a una lista. Son los mismos botones.",
+   "imgs": [
+    [
+     "6-semana.png",
+     "Antes y después, la pregunta de la semana de trabajo",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "8 · Tus horas",
+   "p": "El número manda, como en las pestañas.",
+   "imgs": [
+    [
+     "7-horas.png",
+     "Antes y después, tus horas, de día",
+     "n"
+    ],
+    [
+     "8-horas-noche.png",
+     "Antes y después, tus horas, de noche",
+     "n"
+    ]
+   ]
+  }
+ ]
+}

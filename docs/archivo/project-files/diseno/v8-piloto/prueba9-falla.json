@@ -1,0 +1,402 @@
+{
+ "colores-de-noche~titulo-grande-bajo-la-barra~total-440-dia": {
+  "errores": [],
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ]
+  },
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "encabezado": {
+   "barra": {
+    "visible": true,
+    "top": 0,
+    "alto": 56,
+    "izq": 0,
+    "letra": "16px 400",
+    "alinea": "start"
+   },
+   "tituloBarra": {
+    "visible": false,
+    "top": 0,
+    "alto": 0,
+    "izq": 0,
+    "letra": "17px 600",
+    "alinea": "center"
+   },
+   "tituloHoja": {
+    "visible": true,
+    "top": 64,
+    "alto": 28,
+    "izq": 22,
+    "letra": "22px 600",
+    "alinea": "left"
+   },
+   "total": {
+    "visible": true,
+    "top": 223,
+    "alto": 34,
+    "izq": 142,
+    "letra": "28px 700",
+    "alinea": "start"
+   }
+  },
+  "graficos": [
+   {
+    "que": "pedazo 0",
+    "color": [
+     42,
+     48,
+     70
+    ],
+    "pts": [
+     {
+      "trazo": [
+       282.9159274420751,
+       167.14689487851302
+      ],
+      "afuera": [
+       294.58581720955675,
+       147.3273673156566
+      ],
+      "hueco": [
+       271.2460376745934,
+       186.9664224413695
+      ]
+     },
+     {
+      "trazo": [
+       328.4316485287725,
+       213.84538590155574
+      ],
+      "afuera": [
+       348.5439704333029,
+       202.68767522200562
+      ],
+      "hueco": [
+       308.31932662424214,
+       225.0030965811059
+      ]
+     },
+     {
+      "trazo": [
+       295.85295866094725,
+       372.0934690098206
+      ],
+      "afuera": [
+       309.9224590577358,
+       390.28822535841635
+      ],
+      "hueco": [
+       281.78345826415864,
+       353.89871266122486
+      ]
+     },
+     {
+      "trazo": [
+       235.5926015065378,
+       397.01573386464963
+      ],
+      "afuera": [
+       238.48477759242786,
+       419.83316837180246
+      ],
+      "hueco": [
+       232.70042542064772,
+       374.1982993574969
+      ]
+     }
+    ]
+   },
+   {
+    "que": "pedazo 1",
+    "color": [
+     42,
+     48,
+     70
+    ],
+    "pts": [
+     {
+      "trazo": [
+       131.77166733768343,
+       361.1307139625724
+      ],
+      "afuera": [
+       115.4067346664473,
+       377.2920560685334
+      ],
+      "hueco": [
+       148.13660000891957,
+       344.96937185661136
+      ]
+     },
+     {
+      "trazo": [
+       106.26117254816812,
+       323.3910835058557
+      ],
+      "afuera": [
+       85.16445455307027,
+       332.55233286581284
+      ],
+      "hueco": [
+       127.35789054326597,
+       314.2298341458986
+      ]
+     },
+     {
+      "trazo": [
+       115.97702378110051,
+       206.50762696006112
+      ],
+      "afuera": [
+       96.68243948243367,
+       193.9888803478144
+      ],
+      "hueco": [
+       135.27160807976736,
+       219.02637357230785
+      ]
+     },
+     {
+      "trazo": [
+       147.36850419415538,
+       173.4979312799703
+      ],
+      "afuera": [
+       133.89653319791,
+       154.85641853351316
+      ],
+      "hueco": [
+       160.84047519040075,
+       192.1394440264274
+      ]
+     }
+    ]
+   },
+   {
+    "que": "pedazo 2",
+    "color": [
+     42,
+     48,
+     70
+    ],
+    "pts": [
+     {
+      "trazo": [
+       204.1485158113983,
+       151.01735712297238
+      ],
+      "afuera": [
+       201.2083211635125,
+       128.20606046029792
+      ],
+      "hueco": [
+       207.0887104592841,
+       173.82865378564685
+      ]
+     }
+    ]
+   },
+   {
+    "que": "punto del % 0",
+    "color": [
+     42,
+     48,
+     70
+    ],
+    "pts": [
+     {
+      "trazo": [
+       380.3999938964844,
+       307.29998779296875
+      ],
+      "afuera": [
+       372.3999938964844,
+       307.29998779296875
+      ],
+      "hueco": [
+       380.3999938964844,
+       299.29998779296875
+      ]
+     }
+    ]
+   },
+   {
+    "que": "punto del % 1",
+    "color": [
+     42,
+     48,
+     70
+    ],
+    "pts": [
+     {
+      "trazo": [
+       21.700000762939453,
+       259.6000061035156
+      ],
+      "afuera": [
+       13.700000762939453,
+       259.6000061035156
+      ],
+      "hueco": [
+       21.700000762939453,
+       251.60000610351562
+      ]
+     }
+    ]
+   },
+   {
+    "que": "punto de fila Carro",
+    "color": [
+     42,
+     48,
+     70
+    ],
+    "pts": [
+     {
+      "trazo": [
+       48,
+       526
+      ],
+      "afuera": [
+       38,
+       526
+      ],
+      "hueco": [
+       58,
+       526
+      ]
+     }
+    ]
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "color": [
+     42,
+     48,
+     70
+    ],
+    "pts": [
+     {
+      "trazo": [
+       48,
+       617
+      ],
+      "afuera": [
+       38,
+       617
+      ],
+      "hueco": [
+       58,
+       617
+      ]
+     }
+    ]
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "color": [
+     42,
+     48,
+     70
+    ],
+    "pts": [
+     {
+      "trazo": [
+       48,
+       708
+      ],
+      "afuera": [
+       38,
+       708
+      ],
+      "hueco": [
+       58,
+       708
+      ]
+     }
+    ]
+   }
+  ],
+  "volver": [
+   {
+    "abierta": true,
+    "titulo": "Lo que debés, deuda por deuda",
+    "completa": true
+   },
+   {
+    "tras": "tocar «Carro»",
+    "abierta": true,
+    "titulo": "Carro",
+    "completa": true,
+    "encabezado": {
+     "barra": {
+      "visible": true,
+      "top": 0,
+      "alto": 56,
+      "izq": 0,
+      "letra": "16px 400",
+      "alinea": "start"
+     },
+     "tituloBarra": {
+      "visible": false,
+      "top": 0,
+      "alto": 0,
+      "izq": 0,
+      "letra": "17px 600",
+      "alinea": "center"
+     },
+     "tituloHoja": {
+      "visible": true,
+      "top": 64,
+      "alto": 28,
+      "izq": 22,
+      "letra": "22px 600",
+      "alinea": "left"
+     },
+     "total": null
+    }
+   },
+   {
+    "tras": "‹ Atrás",
+    "abierta": true,
+    "titulo": "Lo que debés, deuda por deuda",
+    "completa": true
+   },
+   {
+    "tras": "‹ Atrás otra vez",
+    "abierta": false,
+    "titulo": null,
+    "completa": null
+   }
+  ]
+ }
+}

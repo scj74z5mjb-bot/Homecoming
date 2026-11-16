@@ -1,0 +1,186 @@
+{
+ "440-dia fila": "Intereses en 2026 | ₡331,949 | ›",
+ "440-dia": {
+  "doc": [
+   440,
+   440
+  ],
+  "sheet": [
+   440,
+   440
+  ],
+  "body": [
+   396,
+   396
+  ],
+  "fuera": [],
+  "texto": "₡331,949 | en intereses este año, de lo que anotaste | Tarjeta | ₡47,705 | Préstamo Popular | ₡195,044 | Carro | ₡89,200 | Lo que te ahorrás con tu plan | ₡2,340,015 | menos en intereses que pagando solo el mínimo | Con tu plan | ₡4,125,247 | Solo el mínimo | ₡6,465,262 | Terminás | Con tu plan | en 3 años y 5 meses | Solo el mínimo | en 5 años y 3 meses | Desde hoy hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.",
+  "alto": [
+   956,
+   956
+  ],
+  "gap": 18,
+  "prev": "intSave"
+ },
+ "440-dia errores": [],
+ "440-noche fila": "Intereses en 2026 | ₡331,949 | ›",
+ "440-noche": {
+  "doc": [
+   440,
+   440
+  ],
+  "sheet": [
+   440,
+   440
+  ],
+  "body": [
+   396,
+   396
+  ],
+  "fuera": [],
+  "texto": "₡331,949 | en intereses este año, de lo que anotaste | Tarjeta | ₡47,705 | Préstamo Popular | ₡195,044 | Carro | ₡89,200 | Lo que te ahorrás con tu plan | ₡2,340,015 | menos en intereses que pagando solo el mínimo | Con tu plan | ₡4,125,247 | Solo el mínimo | ₡6,465,262 | Terminás | Con tu plan | en 3 años y 5 meses | Solo el mínimo | en 5 años y 3 meses | Desde hoy hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.",
+  "alto": [
+   956,
+   956
+  ],
+  "gap": 18,
+  "prev": "intSave"
+ },
+ "440-noche errores": [],
+ "440-en fila": "Interest in 2026 | ₡331,949 | ›",
+ "440-en": {
+  "doc": [
+   440,
+   440
+  ],
+  "sheet": [
+   440,
+   440
+  ],
+  "body": [
+   396,
+   396
+  ],
+  "fuera": [],
+  "texto": "₡331,949 | in interest this year, from what you logged | Tarjeta | ₡47,705 | Préstamo Popular | ₡195,044 | Carro | ₡89,200 | What your plan saves you | ₡2,340,015 | less interest than paying only the minimum | With your plan | ₡4,125,247 | Only the minimum | ₡6,465,262 | You finish | With your plan | in 3 years and 5 months | Only the minimum | in 5 years and 3 months | From today until you finish. “Only the minimum” means paying today’s minimums every month, without moving what frees up to another debt.",
+  "alto": [
+   956,
+   956
+  ],
+  "gap": 18,
+  "prev": "intSave"
+ },
+ "440-en errores": [],
+ "440-no-termina": {
+  "doc": [
+   440,
+   440
+  ],
+  "sheet": [
+   440,
+   440
+  ],
+  "body": [
+   396,
+   396
+  ],
+  "fuera": [],
+  "texto": "₡25,000 | en intereses este año, de lo que anotaste | Tarjeta Davivienda | ₡25,000 | Lo que te ahorrás con tu plan | Con solo el mínimo, Tarjeta Davivienda no termina: los intereses le ganan al pago. | Desde hoy hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.",
+  "alto": [
+   956,
+   956
+  ]
+ },
+ "440-no-termina errores": [],
+ "440-no-terminan-dos": {
+  "doc": [
+   440,
+   440
+  ],
+  "sheet": [
+   440,
+   440
+  ],
+  "body": [
+   396,
+   396
+  ],
+  "fuera": [],
+  "texto": "₡25,000 | en intereses este año, de lo que anotaste | Tarjeta Davivienda | ₡25,000 | Lo que te ahorrás con tu plan | Con solo el mínimo, Tarjeta Davivienda y Tienda El Gallo no terminan: los intereses le ganan a los pagos. | Desde hoy hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.",
+  "alto": [
+   956,
+   956
+  ]
+ },
+ "440-no-terminan-dos errores": [],
+ "440-lo-mismo-sin-pagos": {
+  "doc": [
+   440,
+   440
+  ],
+  "sheet": [
+   440,
+   440
+  ],
+  "body": [
+   396,
+   396
+  ],
+  "fuera": [],
+  "texto": "₡0 | Todavía no anotaste pagos este año. | Lo que te ahorrás con tu plan | Con tu pago de hoy, tu plan paga lo mismo que el mínimo. Si subís el pago, pagás menos intereses. | Con tu plan | ₡181,286 | Solo el mínimo | ₡181,286 | Terminás | Con tu plan | en 2 años y 1 mes | Solo el mínimo | en 2 años y 1 mes | Desde hoy hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.",
+  "alto": [
+   956,
+   956
+  ],
+  "gap": 18.3,
+  "prev": "intSame"
+ },
+ "440-lo-mismo-sin-pagos errores": [],
+ "320-dia fila": "Intereses en 2026 | ₡331,949 | ›",
+ "320-dia": {
+  "doc": [
+   320,
+   320
+  ],
+  "sheet": [
+   320,
+   320
+  ],
+  "body": [
+   276,
+   276
+  ],
+  "fuera": [],
+  "texto": "₡331,949 | en intereses este año, de lo que anotaste | Tarjeta | ₡47,705 | Préstamo Popular | ₡195,044 | Carro | ₡89,200 | Lo que te ahorrás con tu plan | ₡2,340,015 | menos en intereses que pagando solo el mínimo | Con tu plan | ₡4,125,247 | Solo el mínimo | ₡6,465,262 | Terminás | Con tu plan | en 3 años y 5 meses | Solo el mínimo | en 5 años y 3 meses | Desde hoy hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.",
+  "alto": [
+   848,
+   568
+  ],
+  "gap": 18,
+  "prev": "intSave"
+ },
+ "320-dia errores": [],
+ "320-en": {
+  "doc": [
+   320,
+   320
+  ],
+  "sheet": [
+   320,
+   320
+  ],
+  "body": [
+   276,
+   276
+  ],
+  "fuera": [],
+  "texto": "₡331,949 | in interest this year, from what you logged | Tarjeta | ₡47,705 | Préstamo Popular | ₡195,044 | Carro | ₡89,200 | What your plan saves you | ₡2,340,015 | less interest than paying only the minimum | With your plan | ₡4,125,247 | Only the minimum | ₡6,465,262 | You finish | With your plan | in 3 years and 5 months | Only the minimum | in 5 years and 3 months | From today until you finish. “Only the minimum” means paying today’s minimums every month, without moving what frees up to another debt.",
+  "alto": [
+   918,
+   568
+  ],
+  "gap": 18,
+  "prev": "intSave"
+ },
+ "320-en errores": []
+}

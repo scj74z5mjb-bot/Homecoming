@@ -1,0 +1,190 @@
+{
+ "capturas": "/mnt/project-files/diseno/escenarios/",
+ "plantilla": "/mnt/project-files/diseno/escenarios/herramientas/accesos-vidrio.html",
+ "salida": "/mnt/project-files/diseno/escenarios/escenarios-y-si.html",
+ "title": "Escenarios en ¿Y si…?",
+ "h1": "«¿Y si…?» con tus escenarios: dos propuestas",
+ "intro": [
+  "Pediste que cada persona arme su propio «¿Y si…?»: Italia, España, un carro. Esto es solo el diseño. Se construye después de la beta y no entra en la v8.",
+  "Las dos maquetas corren encima de la v8 real, con los datos de ejemplo de la app. Las cifras salen del motor de la app con un solo cambio: el pago a deudas puede cambiar de un mes a otro."
+ ],
+ "tabla": [
+  [
+   "",
+   "Una pregunta más",
+   "La parada en el camino"
+  ],
+  [
+   "Se arma con",
+   "Nombre, monto y fecha",
+   "Nombre, monto y fecha"
+  ],
+  [
+   "La fecha se pone",
+   "Deslizador abajo",
+   "Arrastrando la parada"
+  ],
+  [
+   "La plata sale de",
+   "Tu pago a deudas",
+   "Tu pago a deudas o lo que te queda"
+  ],
+  [
+   "Lo dice en horas",
+   "No",
+   "Sí"
+  ],
+  [
+   "Frases nuevas",
+   "5",
+   "11"
+  ]
+ ],
+ "secciones": [
+  {
+   "h": "«La parada en el camino» (la arriesgada)",
+   "p": "El camino a casa de Deudas, con la fecha a escala: Hoy, la parada de Italia y la casa. Arrastrás el punto de la parada y la casa se corre sola. Arriba, lo que cuesta en horas de trabajo. [[video:arriesgada]]",
+   "imgs": [
+    [
+     "arriesgada-antes-despues.png",
+     "Antes, la hoja «¿Y si…?» de la v8 con «Pongo un pago extra». Después, la misma hoja con «Italia» marcada: arriba «179 h», «₡1,500,000» y «a ₡8,382 la hora de trabajo»; «¿De dónde sale?» con dos botones, «De tu pago a deudas» y «De lo que te queda»; abajo el camino: Hoy, Italia en 18 meses con «Apartá al mes ₡83,334», y la casa con «Terminás todo en unos 45 meses. Son 5 meses más que sin Italia. Más intereses ₡923,867»",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Idea propia de la app: un sueño medido en horas de tu trabajo, en el mismo camino a casa que votaste para Deudas.",
+    "Vos escogés de dónde sale la plata. De tu pago a deudas: tus deudas tardan más. De lo que te queda: el plan no se mueve y baja lo que te queda al mes.",
+    "Si arrastrás Italia debajo de la casa, el plan no se mueve y la casa vuelve a su mes.",
+    "El arrastre empieza solo en el punto y sigue al dedo: un toque no cambia la fecha, y deslizar sobre el texto baja la hoja.",
+    "Con teclado: un deslizador escondido aparece al recibir el foco (comprobado). Con lector de pantalla no se probó.",
+    "En contra: es más larga. A 440 el campo «Monto» queda debajo y hay que deslizar la hoja. Trae 11 frases nuevas. El deslizador de «Deslizar y ver», que votaste, aquí no se ve: lo reemplaza arrastrar la parada."
+   ]
+  },
+  {
+   "h": "«Una pregunta más» (la ordenada)",
+   "p": "Tu escenario es una pregunta más en la lista, y responde como las otras cuatro: «5 meses» en grande, debajo de «Terminás después», y dos filas. La fecha va en un deslizador abajo, como el monto de «Deslizar y ver». [[video:ordenada]]",
+   "imgs": [
+    [
+     "ordenada-antes-despues.png",
+     "Antes, la hoja «¿Y si…?» de la v8. Después, la misma hoja con dos botones nuevos, «Italia» marcado y «+ Agregar el tuyo»; en medio «Terminás después» y «5 meses» en grande, y las filas «Apartá al mes ₡83,334» y «Más intereses ₡923,867»; abajo «Monto 1,500,000» y «¿Para cuándo? en 18 meses» con su deslizador",
+     "n"
+    ]
+   ],
+   "lista": [
+    "«+ Agregar el tuyo» abre tres campos: Nombre, Monto y «¿Para cuándo?». «Guardar» lo deja en la lista.",
+    "Se lee rápido: es la forma que ya conocés.",
+    "En contra: no dice cuándo terminás, solo cuánto después. La plata sale siempre de tu pago a deudas; no se escoge."
+   ]
+  },
+  {
+   "h": "Otros casos",
+   "p": "Cuando no alcanza, cuando la fecha cae muy cerca o después de terminar, desde lo que te queda, y a 320.",
+   "imgs": [
+    [
+     "casos-fecha.png",
+     "«Una pregunta más» en dos casos. Italia en 12 meses: «No alcanza por ₡40,500 al mes», con las filas «Apartá al mes ₡125,000» y «Lo de más ₡84,500». Italia en 48 meses: «El mes en que terminás todo no cambia.» y «Al terminar tus deudas, apartá ₡214,286 al mes durante 7 meses.»",
+     "n"
+    ],
+    [
+     "casos-camino.png",
+     "«La parada en el camino», solo el camino, en dos casos. Italia en 3 meses: la parada queda justo debajo de Hoy y dice «No alcanza por ₡415,500 al mes.»; la casa, «Terminás todo en unos 40 meses.» Italia en 48 meses: la parada queda debajo de la casa; la casa dice «Terminás todo en unos 40 meses. El mes en que terminás todo no cambia.» y la parada «Al terminar tus deudas, apartá ₡214,286 al mes durante 7 meses.»",
+     "n"
+    ],
+    [
+     "casos-queda.png",
+     "«La parada en el camino» con «De lo que te queda» marcado, solo el camino. 36 meses: «No alcanza por ₡375 al mes.» 40 meses: «Apartá al mes ₡37,500» y «Te quedan al mes ₡3,792»; la casa dice «Terminás todo en unos 40 meses. El mes en que terminás todo no cambia.»",
+     "n"
+    ],
+    [
+     "angosta.png",
+     "Las dos a 320 de ancho: la ordenada abajo con la respuesta, el monto y el deslizador; la arriesgada arriba con las preguntas y las horas, y abajo con el camino y el monto",
+     "n"
+    ]
+   ],
+   "lista": []
+  },
+  {
+   "h": "La cuenta, con un ejemplo",
+   "p": "El ejemplo de la app: pagás ₡520,000 al mes a tus deudas y tus pagos mínimos suman ₡435,500. Lo de más son ₡84,500. Hoy terminás todo en unos 40 meses. Italia cuesta ₡1,500,000 y la querés en 18 meses.",
+   "imgs": [],
+   "lista": [
+    "Apartá al mes = monto ÷ meses, hacia arriba: ₡1,500,000 ÷ 18 = ₡83,334.",
+    "De tu pago a deudas: sale de lo de más. Nunca de tus pagos mínimos ni de tu ahorro. Durante 18 meses tus deudas reciben ₡520,000 − ₡83,334 = ₡436,666. Después, ₡520,000 otra vez.",
+    "Resultado: terminás en unos 45 meses en vez de 40. Son 5 meses más y ₡923,867 más de intereses. Las pólizas del carro (₡18,000 al mes) también corren esos 5 meses: ₡90,000 que la pantalla no suma.",
+    "Si no alcanza: Italia en 12 meses pide ₡125,000 al mes. Lo de más es ₡84,500. No alcanza por ₡40,500 al mes.",
+    "Primero tus deudas: si la fecha cae después de terminar, lo que pagabas a deudas queda libre para Italia. Italia en 48 meses: las deudas terminan, y los 7 meses que quedan antes del viaje apartás ₡214,286 al mes. El plan no se mueve.",
+    "Ojo con el salto: en 43 meses dice «4 meses más»; en 44, «no cambia». Es real: con 44 meses quedan 3 meses libres después de terminar, y con ₡500,000 al mes alcanzan para Italia entera. Lo vas a ver al arrastrar.",
+    "De lo que te queda (solo en la arriesgada): el plan no se toca y baja lo que te queda al mes (₡41,292). Italia en 40 meses: apartás ₡37,500 y te quedan ₡3,792. En 36 meses no alcanza por ₡375 al mes. Si la fecha cae después de terminar, el botón ya no cambia nada: la plata sale de lo que pagabas a deudas.",
+    "Las horas: ₡1,500,000 ÷ ₡8,382 la hora = 179 horas. Es la misma cuenta de «Tu deuda en horas de trabajo».",
+    "Esta regla la votás vos. La otra opción, «Parejo siempre», aparta parejo desde hoy aunque la fecha caiga después de terminar: Italia en 48 meses serían ₡31,250 al mes, 4 meses más y ₡431,313 más de intereses. «Primero tus deudas» no atrasa nada, pero al final pide ₡214,286 al mes durante 7 meses.",
+    "Se construye con una referencia independiente y revisión, después de la beta."
+   ]
+  },
+  {
+   "h": "Lo leyeron sin explicación",
+   "p": "Dos lecturas en frío. Las hizo otro agente sin contexto, no una persona: sirve para ver frases confusas, no para medir cómo lo usa la gente.",
+   "imgs": [],
+   "lista": [
+    "Primera lectura (cuatro capturas, diez preguntas): entendió la línea de tiempo, por qué Italia queda debajo de la casa y las 179 horas. Leyó «Lo de más» como «lo demás»: cambié los botones a «De tu pago a deudas» y «De lo que te queda». «No alcanza por ₡375» no decía si era al mes: ahora dice «al mes».",
+    "Segunda lectura: «Por día ₡100» la leyó como ahorrar ₡100 al día, y no le cuadraba con ₡1,500,000. Lo cambié por «Apartá al mes ₡37,500» y «Te quedan al mes ₡3,792». «Terminás 5 meses después» no decía después de qué.",
+    "Tercera lectura, de las frases cambiadas: «Lo que te queda ₡3,792» no decía si era al mes, y «Son 5 meses más que tu plan» no decía qué plan. Quedaron «Te quedan al mes ₡3,792» y «Son 5 meses más que sin Italia». Esta última versión no la volvió a leer nadie.",
+    "Mismo botón, dos resultados: con 18 meses, Italia atrasa las deudas; con 48, Italia va después. No vio que cambió la fecha. La línea de la parada lo dice («Al terminar tus deudas, apartá…»), pero no explica la regla. Es la pregunta de la regla.",
+    "«Más intereses ₡923,867»: no supo si es de más o el total. Es de más. Esa frase ya está hoy en «¿Y si…?» de la v8; no la cambié aquí.",
+    "«Nada se guarda» lo leyó también como «no ahorrás nada», y choca con guardar tu escenario. Va en la pregunta.",
+    "«179 h» debajo de «Italia» por un segundo lo leyó como horas de viaje. La línea de abajo lo aclara.",
+    "Entendió más rápido la ordenada. La arriesgada le dio más contexto: cuándo terminás y si Italia cae antes o después.",
+    "Las tres lecturas dudaron de «Más intereses» (¿de más o en total?). En la tercera, el botón marcado de «¿De dónde sale?» se distinguía poco del otro: es el estilo de botón de la v8."
+   ]
+  },
+  {
+   "h": "Texto nuevo",
+   "p": "Busqué primero en el diccionario. Ya existen y se ven en la app: Nombre, Monto, Apartá al mes, Terminás después, Más intereses, Hoy y Guardar. «Te quedan al mes», «{n} h» y «a {hourly} la hora de trabajo» están en el diccionario, pero la v8 no las muestra hoy. Las dos propuestas usan las cinco primeras frases nuevas de esta lista.",
+   "imgs": [],
+   "lista": [
+    "«+ Agregar el tuyo» / «+ Add your own».",
+    "«¿Para cuándo?» / «By when?».",
+    "«Italia, un carro, la matrícula» / «Italy, a car, school fees», de ejemplo dentro de Nombre. Los ejemplos que pediste (Italia, España, un carro) quedan ahí y en los botones guardados; no hay escenarios ya hechos.",
+    "«Al terminar tus deudas, apartá {amount} al mes durante {n}.» / «When your debts are done, set aside {amount} a month for {n}.»",
+    "«Al terminar tus deudas, apartá {amount} en un solo mes.» / «When your debts are done, set aside {amount} in a single month.» (cuando queda un solo mes libre).",
+    "Solo la arriesgada: «¿De dónde sale?», «De tu pago a deudas», «De lo que te queda».",
+    "Solo la arriesgada: «No alcanza por {amount} al mes.» (pariente de «No alcanza por {amount}», que ya existe), «Son {n} más que sin {name}.» y «Es 1 mes más que sin {name}.»"
+   ]
+  },
+  {
+   "h": "Cuál recomiendo",
+   "p": "«La parada en el camino». Es la arriesgada, y es mi preferida.",
+   "imgs": [],
+   "lista": [
+    "A favor: usa el camino a casa que ya votaste para Deudas y mide el sueño en horas de tu trabajo. Ves si Italia cae antes o después de terminar.",
+    "A favor: muestra que la plata sale de algún lado, de tus deudas o de lo que te queda, y deja escoger.",
+    "En contra: el lector entendió más rápido la ordenada. Es más larga, trae 11 frases nuevas y cambia el deslizador que votaste por arrastrar la parada. El arrastre lo rehice después de la revisión; no se probó con un dedo de verdad en el iPhone.",
+    "Si preferís no arriesgar, «Una pregunta más» se usa igual que lo que ya hay."
+   ]
+  },
+  {
+   "h": "Lo que te pregunto",
+   "p": "Van en tarjetas en el hilo. Acá, para leerlas con las imágenes a la vista.",
+   "lista": [
+    "Cuál propuesta: «La parada en el camino» o «Una pregunta más».",
+    "La regla: «Primero tus deudas» (si la fecha cae después de terminar, el plan no se mueve) o «Parejo siempre» (aparta parejo desde hoy, aunque atrase las deudas).",
+    "«Nada se guarda.»: si guardás tu escenario, esa frase ya no es cierta. Propongo cambiarla solo cuando hay escenarios guardados.",
+    "Carro con préstamo (cuota al mes): ¿después, o en esta misma versión?"
+   ],
+   "imgs": []
+  },
+  {
+   "h": "Lo que falta",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Carro con préstamo (cuota al mes) no está: pide tasa y plazo. Esta versión solo aparta plata antes.",
+    "Los meses: «en 18 meses» y «Terminás todo en unos 40 meses» cuentan meses de calendario, como Tu plan. Italia en 48 meses: las deudas terminan en el mes 41 y apartás 7 meses (42 a 48). Por eso 40 + 7 no da 48. La construcción fija un solo conteo y su prueba.",
+    "«Te quedan al mes» en la parada es un mes cualquiera. «Lo que te queda» en Hoy además resta lo que ya gastaste este mes. En el ejemplo dan lo mismo, ₡41,292. La construcción decide cuál va.",
+    "«Terminás después» y «Más intereses» son frases de hoy en «¿Y si…?» de la v8. Los lectores dudaron de las dos («¿después de qué?», «¿de más o en total?»). No las cambié aquí.",
+    "Prueba: 287 de 287 comprobaciones pasan. Mide el motor, cifras fijas de una referencia independiente (Italia en 12, 18, 43, 44 y 48 meses y «De lo que te queda» en 36 y 40), el punto a escala en los meses 1 a 60, el arrastre, el ancho a 320, 360, 390 y 440, toques de 44 px, 8 px entre cosas, claro y oscuro, y la consola sin errores. Ocho sabotajes rompen una cosa cada uno, y la prueba atrapa a los ocho. Ojo: las cifras en pantalla se comparan con la misma cuenta que las calcula; los errores de cuenta los atrapan las cifras fijas.",
+    "Revisión: dos revisiones independientes. La segunda rehízo todas las cifras con su propio modelo y coinciden. Encontró el arrastre roto (la parada no seguía al dedo en los meses 1 a 8 y 44 a 60) y 11 cosas más; las arreglé y agregué a la prueba lo que se le había escapado. La versión arreglada la comprueba la prueba; nadie la volvió a revisar.",
+    "No comprobado en iPhone, en Safari, en el visor de claude.ai ni con lector de pantalla."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "normal": {
+  "yearNum": "2026",
+  "year": 331949,
+  "y0": 0,
+  "rows": [
+   [
+    "Tarjeta",
+    47705
+   ],
+   [
+    "Préstamo Popular",
+    195044
+   ],
+   [
+    "Carro",
+    89200
+   ]
+  ],
+  "save": 2340015,
+  "planInt": 4125247,
+  "minInt": 6465262,
+  "planMeses": 41,
+  "minMeses": 63,
+  "neverName": null
+ },
+ "sinpagos": {
+  "yearNum": "2026",
+  "year": 331949,
+  "y0": 0,
+  "rows": [
+   [
+    "Tarjeta",
+    47705
+   ],
+   [
+    "Préstamo Popular",
+    195044
+   ],
+   [
+    "Carro",
+    89200
+   ]
+  ],
+  "save": 2340015,
+  "planInt": 4125247,
+  "minInt": 6465262,
+  "planMeses": 41,
+  "minMeses": 63,
+  "neverName": null
+ },
+ "notermina": {
+  "yearNum": "2026",
+  "year": 30000,
+  "y0": 0,
+  "rows": [
+   [
+    "Tarjeta Davivienda",
+    30000
+   ]
+  ],
+  "save": null,
+  "planInt": 202283,
+  "minInt": null,
+  "planMeses": 11,
+  "minMeses": null,
+  "neverName": "Tarjeta Davivienda"
+ }
+}

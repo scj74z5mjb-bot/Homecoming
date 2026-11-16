@@ -1,0 +1,7954 @@
+[
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-14",
+  "L": "2026-10-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-11-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-11-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-14",
+  "L": "2026-10-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-11-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-11-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-23",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-24",
+  "L": "2026-11-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-25",
+  "L": "2026-11-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-23",
+  "L": "2026-10-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-24",
+  "L": "2026-11-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-25",
+  "L": "2026-11-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-27",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-28",
+  "L": "2026-11-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-29",
+  "L": "2026-11-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-27",
+  "L": "2026-10-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-28",
+  "L": "2026-11-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-29",
+  "L": "2026-11-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-29",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-30",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-12-01",
+  "L": "2026-11-30",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-29",
+  "L": "2026-10-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-30",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2026-10-31",
+  "hoy": "2026-12-01",
+  "L": "2026-11-30",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-29",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-30",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-12-01",
+  "L": "2026-11-30",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-10-31",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-01",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-15",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-16",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-29",
+  "L": "2026-10-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-11-30",
+  "L": "2026-11-30",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2026-10-31",
+  "hoy": "2026-12-01",
+  "L": "2026-11-30",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-14",
+  "L": "2027-01-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-02-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-02-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-14",
+  "L": "2027-01-15",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-02-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-02-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 15,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-15",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-23",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-24",
+  "L": "2027-02-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-25",
+  "L": "2027-02-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-23",
+  "L": "2027-01-24",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-24",
+  "L": "2027-02-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-25",
+  "L": "2027-02-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 24,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-24",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-27",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-03-01",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-27",
+  "L": "2027-01-28",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 28,
+  "pago": "2027-01-31",
+  "hoy": "2027-03-01",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-27",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-03-01",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-27",
+  "L": "2027-01-30",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 30,
+  "pago": "2027-01-31",
+  "hoy": "2027-03-01",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 0,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-27",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 300000,
+   "c1": 300000,
+   "c2": 0,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": "Tus deudas Pagadas este mes ✓ −₡300,000 ›",
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 300000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 600000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "V",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-03-01",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 600000,
+   "c1": 300000,
+   "c2": 300000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": "Ya no tenés deudas: te quedan ₡100,000 más cada mes. Te sugiero apartar una parte."
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_esperado_R6a": 600000,
+  "queda_igual_R6a": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-01-31",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 250000,
+   "c1": 0,
+   "c2": 250000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡500,000"
+    ],
+    [
+     "Queda",
+     "₡0"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-01",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-15",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-16",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-27",
+  "L": "2027-01-31",
+  "periodo_cuenta_el_pago": true,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-02-28",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 550000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ },
+ {
+  "k": "K040",
+  "var": "W",
+  "P": 31,
+  "pago": "2027-01-31",
+  "hoy": "2027-03-01",
+  "L": "2027-02-28",
+  "periodo_cuenta_el_pago": false,
+  "app": {
+   "queda": 550000,
+   "c1": 300000,
+   "c2": 250000,
+   "cajita": 300000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "tumes": {
+    "fila": null,
+    "libre": null
+   },
+   "filas1": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡200,000"
+    ],
+    [
+     "Queda",
+     "₡300,000"
+    ]
+   ],
+   "filas2": [
+    [
+     "Entra",
+     "₡500,000"
+    ],
+    [
+     "Sale",
+     "−₡250,000"
+    ],
+    [
+     "Queda",
+     "₡250,000"
+    ]
+   ],
+   "errs": []
+  },
+  "suma_igual_queda": true
+ }
+]

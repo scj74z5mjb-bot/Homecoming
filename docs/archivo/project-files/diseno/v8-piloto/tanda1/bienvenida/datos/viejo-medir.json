@@ -1,0 +1,10066 @@
+{
+ "casos": 96,
+ "fotosTexto": 120,
+ "graficos": 238,
+ "peorTexto": {
+  "caso": "te-llega-aviso-pago-440-noche",
+  "t": "Pagás más de lo que te llega. Si está bi",
+  "ratio": 4.61,
+  "minimo": 4.5,
+  "texto": "#F47C7C",
+  "fondo": "#323548",
+  "fs": 15
+ },
+ "peorGraf": {
+  "caso": "semana-elegida-440-dia",
+  "que": "aro de «20 h 5 días »",
+  "ratio": 4.76,
+  "color": "#53596A",
+  "fondo": "#D9D2E4",
+  "lado": "hueco",
+  "pasa": true
+ },
+ "escalon": {
+  "umbral": 5,
+  "costuras": [
+   "barrio-calle-dia.png|arriba",
+   "barrio-calle-dia.png|abajo",
+   "barrio-calle-dia.png|izquierda",
+   "barrio-calle-noche.png|arriba",
+   "barrio-calle-noche.png|abajo",
+   "barrio-calle-noche.png|izquierda",
+   "barrio-nube-noche-1.png|abajo"
+  ],
+  "peorAntes": {
+   "caso": "bienvenida-normal-440-noche",
+   "pieza": "barrio-nube-noche-1.png",
+   "lado": "abajo",
+   "puntos": 36,
+   "opaco": 0.89,
+   "dif": [
+    2,
+    -2,
+    1
+   ],
+   "max": 2,
+   "afuera": [
+    24,
+    30,
+    42
+   ],
+   "adentro": [
+    26,
+    32,
+    52
+   ]
+  },
+  "peorDespues": {
+   "caso": "0-normal-320-noche",
+   "pieza": "barrio-calle-noche.png",
+   "lado": "abajo",
+   "puntos": 31,
+   "opaco": 1,
+   "dif": [
+    -1,
+    0,
+    8
+   ],
+   "max": 8,
+   "afuera": [
+    45,
+    59,
+    98
+   ],
+   "adentro": [
+    47,
+    59,
+    90
+   ],
+   "costura": true
+  }
+ },
+ "fallas": [
+  "bienvenida-normal-320-noche: escalón [\"barrio-calle-noche.png abajo: afuera 45,59,98 adentro 47,59,90 (mediana -1,0,8, tope 5; 100 % pintado; 31 puntos)\"]",
+  "bienvenida-sin-enlace-320-noche: escalón [\"barrio-calle-noche.png abajo: afuera 45,59,98 adentro 47,59,90 (mediana -1,0,8, tope 5; 100 % pintado; 31 puntos)\"]",
+  "bienvenida-normal-440-noche: escalón [\"barrio-calle-noche.png abajo: afuera 46,58,98 adentro 47,60,89 (mediana -1,-1,8, tope 5; 100 % pintado; 40 puntos)\"]",
+  "bienvenida-sin-enlace-440-noche: escalón [\"barrio-calle-noche.png abajo: afuera 45,59,97 adentro 47,59,90 (mediana -2,-1,7, tope 5; 100 % pintado; 39 puntos)\"]"
+ ],
+ "res": {
+  "320-dia": {
+   "0-normal": {
+    "escalon": [
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "arriba",
+      "puntos": 31,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       -1
+      ],
+      "max": 1,
+      "afuera": [
+       199,
+       225,
+       250
+      ],
+      "adentro": [
+       199,
+       225,
+       250
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "abajo",
+      "puntos": 31,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       199,
+       224,
+       248
+      ],
+      "adentro": [
+       199,
+       224,
+       248
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "arriba",
+      "puntos": 8,
+      "opaco": 0.13,
+      "dif": [
+       1,
+       0,
+       0
+      ],
+      "max": 1,
+      "afuera": [
+       45,
+       86,
+       191
+      ],
+      "adentro": [
+       44,
+       86,
+       191
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "abajo",
+      "puntos": 8,
+      "opaco": 0.25,
+      "dif": [
+       -1,
+       0,
+       -1
+      ],
+      "max": 1,
+      "afuera": [
+       197,
+       224,
+       249
+      ],
+      "adentro": [
+       198,
+       225,
+       254
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "izquierda",
+      "puntos": 6,
+      "opaco": 0.33,
+      "dif": [
+       10,
+       76,
+       122
+      ],
+      "max": 122,
+      "afuera": [
+       253,
+       246,
+       234
+      ],
+      "adentro": [
+       245,
+       167,
+       111
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "derecha",
+      "puntos": 6,
+      "opaco": 0,
+      "dif": [
+       -6,
+       -5,
+       1
+      ],
+      "max": 6,
+      "afuera": [
+       238,
+       173,
+       141
+      ],
+      "adentro": [
+       244,
+       179,
+       132
+      ],
+      "costura": false
+     }
+    ],
+    "escalonCaso": "bienvenida-normal-320-dia",
+    "textos": {
+     "antes": 27,
+     "despues": 27,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 438,
+     "botonAbajo": 494,
+     "pts": {
+      "dentro": [
+       160,
+       441
+      ],
+      "fuera": [
+       160,
+       433
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       48,
+       77,
+       181
+      ],
+      "razon": 4.05
+     }
+    },
+    "primera": {
+     "escenaAlto": 180,
+     "escenaArriba": 68,
+     "tituloArriba": 272,
+     "empezarArriba": 438,
+     "empezarAbajo": 494,
+     "empezarAlaVista": true,
+     "privAbajo": 642,
+     "todoAlaVista": false,
+     "apretado": true,
+     "pegado": false,
+     "alto": 568
+    }
+   },
+   "1-normal": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 412,
+     "botonAbajo": 468,
+     "pts": {
+      "dentro": [
+       160,
+       415
+      ],
+      "fuera": [
+       160,
+       407
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       217,
+       215
+      ],
+      "razon": 1.32
+     }
+    }
+   },
+   "1-enfocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 412,
+     "botonAbajo": 468,
+     "pts": {
+      "dentro": [
+       160,
+       415
+      ],
+      "fuera": [
+       160,
+       407
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       217,
+       215
+      ],
+      "razon": 1.32
+     }
+    }
+   },
+   "1-nombre-largo": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 412,
+     "botonAbajo": 468,
+     "pts": {
+      "dentro": [
+       160,
+       415
+      ],
+      "fuera": [
+       160,
+       407
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       217,
+       215
+      ],
+      "razon": 1.32
+     }
+    }
+   },
+   "2-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 436,
+     "botonAbajo": 492,
+     "pts": {
+      "dentro": [
+       160,
+       439
+      ],
+      "fuera": [
+       160,
+       431
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       217,
+       215
+      ],
+      "razon": 1.32
+     }
+    }
+   },
+   "2-enfocado": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 436,
+     "botonAbajo": 492,
+     "pts": {
+      "dentro": [
+       160,
+       439
+      ],
+      "fuera": [
+       160,
+       431
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       217,
+       215
+      ],
+      "razon": 1.32
+     }
+    }
+   },
+   "2-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       160,
+       467
+      ],
+      "fuera": [
+       160,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       215
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "2-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 436,
+     "botonAbajo": 492,
+     "pts": {
+      "dentro": [
+       160,
+       439
+      ],
+      "fuera": [
+       160,
+       431
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       217,
+       215
+      ],
+      "razon": 1.32
+     }
+    }
+   },
+   "3-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       160,
+       419
+      ],
+      "fuera": [
+       160,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       217,
+       215
+      ],
+      "razon": 1.32
+     }
+    }
+   },
+   "3-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 444,
+     "botonAbajo": 500,
+     "pts": {
+      "dentro": [
+       160,
+       447
+      ],
+      "fuera": [
+       160,
+       439
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       215
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "3-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       160,
+       419
+      ],
+      "fuera": [
+       160,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       217,
+       215
+      ],
+      "razon": 1.32
+     }
+    }
+   },
+   "4-normal": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       160,
+       467
+      ],
+      "fuera": [
+       160,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       227,
+       219,
+       217
+      ],
+      "razon": 1.35
+     }
+    }
+   },
+   "4-enfocado": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       160,
+       467
+      ],
+      "fuera": [
+       160,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       227,
+       219,
+       217
+      ],
+      "razon": 1.35
+     }
+    }
+   },
+   "4-vacio-tocado": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 492,
+     "botonAbajo": 548,
+     "pts": {
+      "dentro": [
+       160,
+       495
+      ],
+      "fuera": [
+       160,
+       487
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       228,
+       221,
+       219
+      ],
+      "razon": 1.37
+     }
+    }
+   },
+   "4-dia-mal": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 492,
+     "botonAbajo": 548,
+     "pts": {
+      "dentro": [
+       160,
+       495
+      ],
+      "fuera": [
+       160,
+       487
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       228,
+       221,
+       219
+      ],
+      "razon": 1.37
+     }
+    }
+   },
+   "4-aviso-pago": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 512,
+     "botonAbajo": 568,
+     "pts": {
+      "dentro": [
+       160,
+       515
+      ],
+      "fuera": [
+       160,
+       507
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       228,
+       223,
+       221
+      ],
+      "razon": 1.39
+     }
+    }
+   },
+   "4-monto-largo": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       160,
+       467
+      ],
+      "fuera": [
+       160,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       227,
+       219,
+       217
+      ],
+      "razon": 1.35
+     }
+    }
+   },
+   "5-normal": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": false,
+     "botonArriba": 710,
+     "botonAbajo": 766,
+     "pts": {
+      "dentro": [
+       160,
+       713
+      ],
+      "fuera": [
+       160,
+       705
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       0,
+       0,
+       0
+      ],
+      "fuera": [
+       0,
+       0,
+       0
+      ],
+      "razon": 1
+     }
+    }
+   },
+   "5-sin-elegir-tocado": {
+    "textos": {
+     "antes": 30,
+     "despues": 30,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 472,
+     "botonAbajo": 528,
+     "pts": {
+      "dentro": [
+       160,
+       475
+      ],
+      "fuera": [
+       160,
+       467
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       232,
+       230,
+       229
+      ],
+      "razon": 1.47
+     }
+    }
+   },
+   "5-otro-numero-mal": {
+    "textos": {
+     "antes": 33,
+     "despues": 33,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 472,
+     "botonAbajo": 528,
+     "pts": {
+      "dentro": [
+       160,
+       475
+      ],
+      "fuera": [
+       160,
+       467
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       240,
+       236,
+       228
+      ],
+      "razon": 1.56
+     }
+    }
+   },
+   "5-elegida": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": false,
+     "botonArriba": 710,
+     "botonAbajo": 766,
+     "pts": {
+      "dentro": [
+       160,
+       713
+      ],
+      "fuera": [
+       160,
+       705
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       0,
+       0,
+       0
+      ],
+      "fuera": [
+       0,
+       0,
+       0
+      ],
+      "razon": 1
+     }
+    }
+   },
+   "6-nombre-y-monto-largos": {
+    "textos": {
+     "antes": 16,
+     "despues": 16,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": false,
+     "botonArriba": 651,
+     "botonAbajo": 707,
+     "pts": {
+      "dentro": [
+       160,
+       654
+      ],
+      "fuera": [
+       160,
+       646
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       0,
+       0,
+       0
+      ],
+      "fuera": [
+       0,
+       0,
+       0
+      ],
+      "razon": 1
+     }
+    }
+   },
+   "0-sin-enlace": {
+    "escalon": [
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "arriba",
+      "puntos": 31,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       -1
+      ],
+      "max": 1,
+      "afuera": [
+       199,
+       225,
+       250
+      ],
+      "adentro": [
+       199,
+       225,
+       250
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "abajo",
+      "puntos": 31,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       199,
+       224,
+       248
+      ],
+      "adentro": [
+       199,
+       224,
+       248
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "arriba",
+      "puntos": 8,
+      "opaco": 0.13,
+      "dif": [
+       1,
+       0,
+       0
+      ],
+      "max": 1,
+      "afuera": [
+       45,
+       86,
+       191
+      ],
+      "adentro": [
+       44,
+       86,
+       191
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "abajo",
+      "puntos": 8,
+      "opaco": 0.25,
+      "dif": [
+       -1,
+       0,
+       -1
+      ],
+      "max": 1,
+      "afuera": [
+       197,
+       224,
+       249
+      ],
+      "adentro": [
+       198,
+       225,
+       254
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "izquierda",
+      "puntos": 6,
+      "opaco": 0.33,
+      "dif": [
+       10,
+       76,
+       122
+      ],
+      "max": 122,
+      "afuera": [
+       253,
+       246,
+       234
+      ],
+      "adentro": [
+       245,
+       167,
+       111
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "derecha",
+      "puntos": 6,
+      "opaco": 0,
+      "dif": [
+       -6,
+       -5,
+       1
+      ],
+      "max": 6,
+      "afuera": [
+       238,
+       173,
+       141
+      ],
+      "adentro": [
+       244,
+       179,
+       132
+      ],
+      "costura": false
+     }
+    ],
+    "escalonCaso": "bienvenida-sin-enlace-320-dia",
+    "textos": {
+     "antes": 25,
+     "despues": 25,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 438,
+     "botonAbajo": 494,
+     "pts": {
+      "dentro": [
+       160,
+       441
+      ],
+      "fuera": [
+       160,
+       433
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       48,
+       77,
+       181
+      ],
+      "razon": 4.05
+     }
+    },
+    "primera": {
+     "escenaAlto": 180,
+     "escenaArriba": 68,
+     "tituloArriba": 272,
+     "empezarArriba": 438,
+     "empezarAbajo": 494,
+     "empezarAlaVista": true,
+     "privAbajo": 598,
+     "todoAlaVista": false,
+     "apretado": true,
+     "pegado": false,
+     "alto": 568
+    }
+   },
+   "6-normal": {
+    "textos": {
+     "antes": 16,
+     "despues": 16,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": false,
+     "botonArriba": 627,
+     "botonAbajo": 683,
+     "pts": {
+      "dentro": [
+       160,
+       630
+      ],
+      "fuera": [
+       160,
+       622
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       0,
+       0,
+       0
+      ],
+      "fuera": [
+       0,
+       0,
+       0
+      ],
+      "razon": 1
+     }
+    }
+   }
+  },
+  "320-noche": {
+   "0-normal": {
+    "escalon": [
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "arriba",
+      "puntos": 31,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       45,
+       58,
+       90
+      ],
+      "adentro": [
+       45,
+       58,
+       90
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "abajo",
+      "puntos": 31,
+      "opaco": 1,
+      "dif": [
+       -1,
+       0,
+       8
+      ],
+      "max": 8,
+      "afuera": [
+       45,
+       59,
+       98
+      ],
+      "adentro": [
+       47,
+       59,
+       90
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "abajo",
+      "puntos": 61,
+      "opaco": 0,
+      "dif": [
+       0,
+       -1,
+       -2
+      ],
+      "max": 2,
+      "afuera": [
+       36,
+       45,
+       78
+      ],
+      "adentro": [
+       41,
+       59,
+       89
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "derecha",
+      "puntos": 33,
+      "opaco": 0,
+      "dif": [
+       -3,
+       -2,
+       -1
+      ],
+      "max": 3,
+      "afuera": [
+       101,
+       127,
+       159
+      ],
+      "adentro": [
+       118,
+       131,
+       152
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "arriba",
+      "puntos": 8,
+      "opaco": 0.13,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       166,
+       117,
+       125
+      ],
+      "adentro": [
+       165,
+       118,
+       125
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "abajo",
+      "puntos": 8,
+      "opaco": 0,
+      "dif": [
+       -19,
+       -7,
+       -4
+      ],
+      "max": 19,
+      "afuera": [
+       168,
+       137,
+       128
+      ],
+      "adentro": [
+       200,
+       147,
+       137
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "izquierda",
+      "puntos": 7,
+      "opaco": 0,
+      "dif": [
+       141,
+       136,
+       93
+      ],
+      "max": 141,
+      "afuera": [
+       182,
+       165,
+       157
+      ],
+      "adentro": [
+       36,
+       24,
+       51
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "derecha",
+      "puntos": 7,
+      "opaco": 0,
+      "dif": [
+       -21,
+       -28,
+       -21
+      ],
+      "max": 28,
+      "afuera": [
+       168,
+       86,
+       74
+      ],
+      "adentro": [
+       156,
+       65,
+       57
+      ],
+      "costura": false
+     }
+    ],
+    "escalonCaso": "bienvenida-normal-320-noche",
+    "textos": {
+     "antes": 28,
+     "despues": 28,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 438,
+     "botonAbajo": 494,
+     "pts": {
+      "dentro": [
+       160,
+       441
+      ],
+      "fuera": [
+       160,
+       433
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       47,
+       60,
+       110
+      ],
+      "razon": 5.81
+     }
+    },
+    "primera": {
+     "escenaAlto": 180,
+     "escenaArriba": 68,
+     "tituloArriba": 272,
+     "empezarArriba": 438,
+     "empezarAbajo": 494,
+     "empezarAlaVista": true,
+     "privAbajo": 642,
+     "todoAlaVista": false,
+     "apretado": true,
+     "pegado": false,
+     "alto": 568
+    }
+   },
+   "1-normal": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 412,
+     "botonAbajo": 468,
+     "pts": {
+      "dentro": [
+       160,
+       415
+      ],
+      "fuera": [
+       160,
+       407
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "1-enfocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 412,
+     "botonAbajo": 468,
+     "pts": {
+      "dentro": [
+       160,
+       415
+      ],
+      "fuera": [
+       160,
+       407
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "1-nombre-largo": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 412,
+     "botonAbajo": 468,
+     "pts": {
+      "dentro": [
+       160,
+       415
+      ],
+      "fuera": [
+       160,
+       407
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "2-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 436,
+     "botonAbajo": 492,
+     "pts": {
+      "dentro": [
+       160,
+       439
+      ],
+      "fuera": [
+       160,
+       431
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "2-enfocado": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 436,
+     "botonAbajo": 492,
+     "pts": {
+      "dentro": [
+       160,
+       439
+      ],
+      "fuera": [
+       160,
+       431
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "2-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       160,
+       467
+      ],
+      "fuera": [
+       160,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       52,
+       55,
+       75
+      ],
+      "razon": 6.1
+     }
+    }
+   },
+   "2-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 436,
+     "botonAbajo": 492,
+     "pts": {
+      "dentro": [
+       160,
+       439
+      ],
+      "fuera": [
+       160,
+       431
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "3-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       160,
+       419
+      ],
+      "fuera": [
+       160,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "3-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 444,
+     "botonAbajo": 500,
+     "pts": {
+      "dentro": [
+       160,
+       447
+      ],
+      "fuera": [
+       160,
+       439
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       52,
+       55,
+       75
+      ],
+      "razon": 6.1
+     }
+    }
+   },
+   "3-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       160,
+       419
+      ],
+      "fuera": [
+       160,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "4-normal": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       160,
+       467
+      ],
+      "fuera": [
+       160,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       72
+      ],
+      "razon": 6.21
+     }
+    }
+   },
+   "4-enfocado": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       160,
+       467
+      ],
+      "fuera": [
+       160,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       72
+      ],
+      "razon": 6.21
+     }
+    }
+   },
+   "4-vacio-tocado": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 492,
+     "botonAbajo": 548,
+     "pts": {
+      "dentro": [
+       160,
+       495
+      ],
+      "fuera": [
+       160,
+       487
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       48,
+       51,
+       70
+      ],
+      "razon": 6.48
+     }
+    }
+   },
+   "4-dia-mal": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 492,
+     "botonAbajo": 548,
+     "pts": {
+      "dentro": [
+       160,
+       495
+      ],
+      "fuera": [
+       160,
+       487
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       48,
+       51,
+       70
+      ],
+      "razon": 6.48
+     }
+    }
+   },
+   "4-aviso-pago": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 512,
+     "botonAbajo": 568,
+     "pts": {
+      "dentro": [
+       160,
+       515
+      ],
+      "fuera": [
+       160,
+       507
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       46,
+       50,
+       69
+      ],
+      "razon": 6.6
+     }
+    }
+   },
+   "4-monto-largo": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       160,
+       467
+      ],
+      "fuera": [
+       160,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       72
+      ],
+      "razon": 6.21
+     }
+    }
+   },
+   "5-normal": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": false,
+     "botonArriba": 710,
+     "botonAbajo": 766,
+     "pts": {
+      "dentro": [
+       160,
+       713
+      ],
+      "fuera": [
+       160,
+       705
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       0,
+       0,
+       0
+      ],
+      "fuera": [
+       0,
+       0,
+       0
+      ],
+      "razon": 1
+     }
+    }
+   },
+   "5-sin-elegir-tocado": {
+    "textos": {
+     "antes": 30,
+     "despues": 30,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 472,
+     "botonAbajo": 528,
+     "pts": {
+      "dentro": [
+       160,
+       475
+      ],
+      "fuera": [
+       160,
+       467
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       34,
+       39,
+       56
+      ],
+      "razon": 7.73
+     }
+    }
+   },
+   "5-otro-numero-mal": {
+    "textos": {
+     "antes": 33,
+     "despues": 33,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 472,
+     "botonAbajo": 528,
+     "pts": {
+      "dentro": [
+       160,
+       475
+      ],
+      "fuera": [
+       160,
+       467
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       25,
+       30,
+       41
+      ],
+      "razon": 8.69
+     }
+    }
+   },
+   "5-elegida": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": false,
+     "botonArriba": 710,
+     "botonAbajo": 766,
+     "pts": {
+      "dentro": [
+       160,
+       713
+      ],
+      "fuera": [
+       160,
+       705
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       0,
+       0,
+       0
+      ],
+      "fuera": [
+       0,
+       0,
+       0
+      ],
+      "razon": 1
+     }
+    }
+   },
+   "6-nombre-y-monto-largos": {
+    "textos": {
+     "antes": 16,
+     "despues": 16,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": false,
+     "botonArriba": 651,
+     "botonAbajo": 707,
+     "pts": {
+      "dentro": [
+       160,
+       654
+      ],
+      "fuera": [
+       160,
+       646
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       0,
+       0,
+       0
+      ],
+      "fuera": [
+       0,
+       0,
+       0
+      ],
+      "razon": 1
+     }
+    }
+   },
+   "0-sin-enlace": {
+    "escalon": [
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "arriba",
+      "puntos": 31,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       45,
+       58,
+       90
+      ],
+      "adentro": [
+       45,
+       58,
+       90
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "abajo",
+      "puntos": 31,
+      "opaco": 1,
+      "dif": [
+       -1,
+       0,
+       8
+      ],
+      "max": 8,
+      "afuera": [
+       45,
+       59,
+       98
+      ],
+      "adentro": [
+       47,
+       59,
+       90
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "abajo",
+      "puntos": 61,
+      "opaco": 0,
+      "dif": [
+       0,
+       -1,
+       -2
+      ],
+      "max": 2,
+      "afuera": [
+       36,
+       45,
+       78
+      ],
+      "adentro": [
+       41,
+       59,
+       89
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "derecha",
+      "puntos": 33,
+      "opaco": 0,
+      "dif": [
+       -3,
+       -2,
+       -1
+      ],
+      "max": 3,
+      "afuera": [
+       101,
+       127,
+       159
+      ],
+      "adentro": [
+       118,
+       131,
+       152
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "arriba",
+      "puntos": 8,
+      "opaco": 0.13,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       166,
+       117,
+       125
+      ],
+      "adentro": [
+       165,
+       118,
+       125
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "abajo",
+      "puntos": 8,
+      "opaco": 0,
+      "dif": [
+       -19,
+       -7,
+       -4
+      ],
+      "max": 19,
+      "afuera": [
+       168,
+       137,
+       128
+      ],
+      "adentro": [
+       200,
+       147,
+       137
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "izquierda",
+      "puntos": 7,
+      "opaco": 0,
+      "dif": [
+       141,
+       136,
+       93
+      ],
+      "max": 141,
+      "afuera": [
+       182,
+       165,
+       157
+      ],
+      "adentro": [
+       36,
+       24,
+       51
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "derecha",
+      "puntos": 7,
+      "opaco": 0,
+      "dif": [
+       -21,
+       -28,
+       -21
+      ],
+      "max": 28,
+      "afuera": [
+       168,
+       86,
+       74
+      ],
+      "adentro": [
+       156,
+       65,
+       57
+      ],
+      "costura": false
+     }
+    ],
+    "escalonCaso": "bienvenida-sin-enlace-320-noche",
+    "textos": {
+     "antes": 26,
+     "despues": 26,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 438,
+     "botonAbajo": 494,
+     "pts": {
+      "dentro": [
+       160,
+       441
+      ],
+      "fuera": [
+       160,
+       433
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       47,
+       60,
+       110
+      ],
+      "razon": 5.81
+     }
+    },
+    "primera": {
+     "escenaAlto": 180,
+     "escenaArriba": 68,
+     "tituloArriba": 272,
+     "empezarArriba": 438,
+     "empezarAbajo": 494,
+     "empezarAlaVista": true,
+     "privAbajo": 598,
+     "todoAlaVista": false,
+     "apretado": true,
+     "pegado": false,
+     "alto": 568
+    }
+   },
+   "6-normal": {
+    "textos": {
+     "antes": 16,
+     "despues": 16,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": false,
+     "botonArriba": 627,
+     "botonAbajo": 683,
+     "pts": {
+      "dentro": [
+       160,
+       630
+      ],
+      "fuera": [
+       160,
+       622
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       0,
+       0,
+       0
+      ],
+      "fuera": [
+       0,
+       0,
+       0
+      ],
+      "razon": 1
+     }
+    }
+   }
+  },
+  "440-dia": {
+   "0-normal": {
+    "escalon": [
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "arriba",
+      "puntos": 40,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       199,
+       225,
+       248
+      ],
+      "adentro": [
+       199,
+       225,
+       250
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "abajo",
+      "puntos": 40,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       198,
+       225,
+       249
+      ],
+      "adentro": [
+       199,
+       224,
+       249
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "izquierda",
+      "puntos": 9,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       1
+      ],
+      "max": 1,
+      "afuera": [
+       199,
+       225,
+       250
+      ],
+      "adentro": [
+       199,
+       225,
+       250
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-nube-dia-1.png",
+      "lado": "arriba",
+      "puntos": 38,
+      "opaco": 0.03,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       165,
+       218,
+       252
+      ],
+      "adentro": [
+       242,
+       242,
+       240
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-1.png",
+      "lado": "abajo",
+      "puntos": 38,
+      "opaco": 0.71,
+      "dif": [
+       2,
+       26,
+       32
+      ],
+      "max": 32,
+      "afuera": [
+       171,
+       216,
+       250
+      ],
+      "adentro": [
+       157,
+       199,
+       224
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-1.png",
+      "lado": "izquierda",
+      "puntos": 13,
+      "opaco": 0.08,
+      "dif": [
+       0,
+       -1,
+       0
+      ],
+      "max": 1,
+      "afuera": [
+       166,
+       217,
+       252
+      ],
+      "adentro": [
+       165,
+       218,
+       252
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-1.png",
+      "lado": "derecha",
+      "puntos": 13,
+      "opaco": 0.08,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       163,
+       217,
+       253
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-4.png",
+      "lado": "arriba",
+      "puntos": 12,
+      "opaco": 0.25,
+      "dif": [
+       -2,
+       -2,
+       -1
+      ],
+      "max": 2,
+      "afuera": [
+       165,
+       218,
+       252
+      ],
+      "adentro": [
+       156,
+       170,
+       194
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-4.png",
+      "lado": "abajo",
+      "puntos": 12,
+      "opaco": 0.33,
+      "dif": [
+       0,
+       0,
+       2
+      ],
+      "max": 2,
+      "afuera": [
+       163,
+       217,
+       251
+      ],
+      "adentro": [
+       163,
+       217,
+       251
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-4.png",
+      "lado": "derecha",
+      "puntos": 7,
+      "opaco": 0.14,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       165,
+       216,
+       251
+      ],
+      "adentro": [
+       165,
+       218,
+       252
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-5.png",
+      "lado": "arriba",
+      "puntos": 34,
+      "opaco": 0.09,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       163,
+       217,
+       251
+      ],
+      "adentro": [
+       250,
+       248,
+       247
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-5.png",
+      "lado": "abajo",
+      "puntos": 34,
+      "opaco": 0.24,
+      "dif": [
+       0,
+       4,
+       5
+      ],
+      "max": 5,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       162,
+       216,
+       252
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-5.png",
+      "lado": "izquierda",
+      "puntos": 6,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       2
+      ],
+      "max": 2,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       163,
+       217,
+       251
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-5.png",
+      "lado": "derecha",
+      "puntos": 6,
+      "opaco": 0.17,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       163,
+       217,
+       251
+      ],
+      "adentro": [
+       163,
+       217,
+       251
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-2.png",
+      "lado": "izquierda",
+      "puntos": 10,
+      "opaco": 0.1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       165,
+       218,
+       252
+      ],
+      "adentro": [
+       165,
+       218,
+       253
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-frente-dia.webp",
+      "lado": "abajo",
+      "puntos": 109,
+      "opaco": 0.17,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       163,
+       217,
+       253
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "arriba",
+      "puntos": 14,
+      "opaco": 0,
+      "dif": [
+       0,
+       2,
+       0
+      ],
+      "max": 2,
+      "afuera": [
+       45,
+       85,
+       188
+      ],
+      "adentro": [
+       44,
+       86,
+       190
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "abajo",
+      "puntos": 14,
+      "opaco": 0.14,
+      "dif": [
+       -39,
+       -50,
+       -44
+      ],
+      "max": 50,
+      "afuera": [
+       29,
+       44,
+       80
+      ],
+      "adentro": [
+       198,
+       225,
+       252
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "izquierda",
+      "puntos": 11,
+      "opaco": 0,
+      "dif": [
+       207,
+       204,
+       170
+      ],
+      "max": 207,
+      "afuera": [
+       255,
+       246,
+       233
+      ],
+      "adentro": [
+       48,
+       34,
+       57
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "derecha",
+      "puntos": 11,
+      "opaco": 0.09,
+      "dif": [
+       1,
+       10,
+       16
+      ],
+      "max": 16,
+      "afuera": [
+       244,
+       176,
+       127
+      ],
+      "adentro": [
+       247,
+       166,
+       111
+      ],
+      "costura": false
+     }
+    ],
+    "escalonCaso": "bienvenida-normal-440-dia",
+    "textos": {
+     "antes": 31,
+     "despues": 31,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 682,
+     "botonAbajo": 738,
+     "pts": {
+      "dentro": [
+       220,
+       685
+      ],
+      "fuera": [
+       220,
+       677
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       48,
+       77,
+       181
+      ],
+      "razon": 4.05
+     }
+    },
+    "primera": {
+     "escenaAlto": 446,
+     "escenaArriba": 68,
+     "tituloArriba": 538,
+     "empezarArriba": 682,
+     "empezarAbajo": 738,
+     "empezarAlaVista": true,
+     "privAbajo": 868,
+     "todoAlaVista": true,
+     "apretado": false,
+     "pegado": false,
+     "alto": 956
+    }
+   },
+   "1-normal": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 396,
+     "botonAbajo": 452,
+     "pts": {
+      "dentro": [
+       220,
+       399
+      ],
+      "fuera": [
+       220,
+       391
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "1-enfocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 396,
+     "botonAbajo": 452,
+     "pts": {
+      "dentro": [
+       220,
+       399
+      ],
+      "fuera": [
+       220,
+       391
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "1-nombre-largo": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 396,
+     "botonAbajo": 452,
+     "pts": {
+      "dentro": [
+       220,
+       399
+      ],
+      "fuera": [
+       220,
+       391
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "2-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 386,
+     "botonAbajo": 442,
+     "pts": {
+      "dentro": [
+       220,
+       389
+      ],
+      "fuera": [
+       220,
+       381
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "2-enfocado": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 386,
+     "botonAbajo": 442,
+     "pts": {
+      "dentro": [
+       220,
+       389
+      ],
+      "fuera": [
+       220,
+       381
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "2-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 414,
+     "botonAbajo": 470,
+     "pts": {
+      "dentro": [
+       220,
+       417
+      ],
+      "fuera": [
+       220,
+       409
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       216
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "2-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 386,
+     "botonAbajo": 442,
+     "pts": {
+      "dentro": [
+       220,
+       389
+      ],
+      "fuera": [
+       220,
+       381
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "3-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 420,
+     "botonAbajo": 476,
+     "pts": {
+      "dentro": [
+       220,
+       423
+      ],
+      "fuera": [
+       220,
+       415
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "3-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 448,
+     "botonAbajo": 504,
+     "pts": {
+      "dentro": [
+       220,
+       451
+      ],
+      "fuera": [
+       220,
+       443
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       216
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "3-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 420,
+     "botonAbajo": 476,
+     "pts": {
+      "dentro": [
+       220,
+       423
+      ],
+      "fuera": [
+       220,
+       415
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       214
+      ],
+      "razon": 1.33
+     }
+    }
+   },
+   "4-normal": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       220,
+       419
+      ],
+      "fuera": [
+       220,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       216
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "4-enfocado": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       220,
+       419
+      ],
+      "fuera": [
+       220,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       216
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "4-vacio-tocado": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 444,
+     "botonAbajo": 500,
+     "pts": {
+      "dentro": [
+       220,
+       447
+      ],
+      "fuera": [
+       220,
+       439
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       227,
+       221,
+       218
+      ],
+      "razon": 1.36
+     }
+    }
+   },
+   "4-dia-mal": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 444,
+     "botonAbajo": 500,
+     "pts": {
+      "dentro": [
+       220,
+       447
+      ],
+      "fuera": [
+       220,
+       439
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       227,
+       221,
+       218
+      ],
+      "razon": 1.36
+     }
+    }
+   },
+   "4-aviso-pago": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       220,
+       467
+      ],
+      "fuera": [
+       220,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       228,
+       222,
+       220
+      ],
+      "razon": 1.38
+     }
+    }
+   },
+   "4-monto-largo": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       220,
+       419
+      ],
+      "fuera": [
+       220,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       216
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "5-normal": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 727,
+     "botonAbajo": 783,
+     "pts": {
+      "dentro": [
+       220,
+       730
+      ],
+      "fuera": [
+       220,
+       722
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       230,
+       229,
+       228
+      ],
+      "razon": 1.46
+     }
+    }
+   },
+   "5-sin-elegir-tocado": {
+    "textos": {
+     "antes": 30,
+     "despues": 30,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 755,
+     "botonAbajo": 811,
+     "pts": {
+      "dentro": [
+       220,
+       758
+      ],
+      "fuera": [
+       220,
+       750
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       231,
+       230,
+       228
+      ],
+      "razon": 1.47
+     }
+    }
+   },
+   "5-otro-numero-mal": {
+    "textos": {
+     "antes": 33,
+     "despues": 33,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 899,
+     "botonAbajo": 955,
+     "pts": {
+      "dentro": [
+       220,
+       902
+      ],
+      "fuera": [
+       220,
+       894
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       238,
+       235,
+       229
+      ],
+      "razon": 1.54
+     }
+    }
+   },
+   "5-elegida": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 727,
+     "botonAbajo": 783,
+     "pts": {
+      "dentro": [
+       220,
+       730
+      ],
+      "fuera": [
+       220,
+       722
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       230,
+       229,
+       228
+      ],
+      "razon": 1.46
+     }
+    }
+   },
+   "6-nombre-y-monto-largos": {
+    "textos": {
+     "antes": 16,
+     "despues": 16,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": true,
+     "botonArriba": 664,
+     "botonAbajo": 720,
+     "pts": {
+      "dentro": [
+       220,
+       667
+      ],
+      "fuera": [
+       220,
+       659
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       219,
+       217
+      ],
+      "razon": 1.34
+     }
+    }
+   },
+   "0-sin-enlace": {
+    "escalon": [
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "arriba",
+      "puntos": 39,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       199,
+       225,
+       250
+      ],
+      "adentro": [
+       199,
+       225,
+       250
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "abajo",
+      "puntos": 39,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       199,
+       224,
+       248
+      ],
+      "adentro": [
+       199,
+       224,
+       249
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-dia.png",
+      "lado": "izquierda",
+      "puntos": 10,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       2
+      ],
+      "max": 2,
+      "afuera": [
+       199,
+       225,
+       250
+      ],
+      "adentro": [
+       73,
+       86,
+       124
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-nube-dia-1.png",
+      "lado": "arriba",
+      "puntos": 41,
+      "opaco": 0.05,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       165,
+       218,
+       252
+      ],
+      "adentro": [
+       176,
+       190,
+       211
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-1.png",
+      "lado": "abajo",
+      "puntos": 41,
+      "opaco": 0.71,
+      "dif": [
+       2,
+       24,
+       31
+      ],
+      "max": 31,
+      "afuera": [
+       141,
+       185,
+       219
+      ],
+      "adentro": [
+       159,
+       208,
+       236
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-1.png",
+      "lado": "izquierda",
+      "puntos": 14,
+      "opaco": 0.07,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       165,
+       218,
+       252
+      ],
+      "adentro": [
+       165,
+       218,
+       255
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-1.png",
+      "lado": "derecha",
+      "puntos": 14,
+      "opaco": 0.07,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       163,
+       217,
+       251
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-4.png",
+      "lado": "arriba",
+      "puntos": 9,
+      "opaco": 0.33,
+      "dif": [
+       0,
+       0,
+       5
+      ],
+      "max": 5,
+      "afuera": [
+       165,
+       218,
+       252
+      ],
+      "adentro": [
+       111,
+       143,
+       181
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-4.png",
+      "lado": "abajo",
+      "puntos": 9,
+      "opaco": 0.22,
+      "dif": [
+       0,
+       3,
+       5
+      ],
+      "max": 5,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       163,
+       217,
+       251
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-4.png",
+      "lado": "derecha",
+      "puntos": 8,
+      "opaco": 0.13,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       165,
+       216,
+       251
+      ],
+      "adentro": [
+       165,
+       217,
+       251
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-5.png",
+      "lado": "arriba",
+      "puntos": 35,
+      "opaco": 0.09,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       165,
+       216,
+       253
+      ],
+      "adentro": [
+       165,
+       216,
+       253
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-5.png",
+      "lado": "abajo",
+      "puntos": 35,
+      "opaco": 0.29,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       163,
+       217,
+       251
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-dia-5.png",
+      "lado": "izquierda",
+      "puntos": 7,
+      "opaco": 0.14,
+      "dif": [
+       0,
+       0,
+       2
+      ],
+      "max": 2,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       163,
+       217,
+       252
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-frente-dia.webp",
+      "lado": "abajo",
+      "puntos": 109,
+      "opaco": 0.14,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       163,
+       217,
+       253
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "arriba",
+      "puntos": 15,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       44,
+       84,
+       187
+      ],
+      "adentro": [
+       44,
+       84,
+       187
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "abajo",
+      "puntos": 15,
+      "opaco": 0.13,
+      "dif": [
+       -41,
+       -51,
+       -46
+      ],
+      "max": 51,
+      "afuera": [
+       7,
+       23,
+       61
+      ],
+      "adentro": [
+       198,
+       225,
+       252
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "izquierda",
+      "puntos": 12,
+      "opaco": 0,
+      "dif": [
+       247,
+       234,
+       181
+      ],
+      "max": 247,
+      "afuera": [
+       255,
+       245,
+       233
+      ],
+      "adentro": [
+       8,
+       12,
+       49
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-dia.png",
+      "lado": "derecha",
+      "puntos": 12,
+      "opaco": 0.08,
+      "dif": [
+       4,
+       10,
+       23
+      ],
+      "max": 23,
+      "afuera": [
+       241,
+       180,
+       147
+      ],
+      "adentro": [
+       232,
+       170,
+       124
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-cola-dia.png",
+      "lado": "arriba",
+      "puntos": 6,
+      "opaco": 0.5,
+      "dif": [
+       -27,
+       -19,
+       -7
+      ],
+      "max": 27,
+      "afuera": [
+       52,
+       43,
+       61
+      ],
+      "adentro": [
+       196,
+       225,
+       252
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-cola-dia.png",
+      "lado": "abajo",
+      "puntos": 6,
+      "opaco": 0.17,
+      "dif": [
+       -1,
+       0,
+       4
+      ],
+      "max": 4,
+      "afuera": [
+       198,
+       227,
+       253
+      ],
+      "adentro": [
+       197,
+       224,
+       249
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-yig-cable2-4.png",
+      "lado": "arriba",
+      "puntos": 6,
+      "opaco": 0.17,
+      "dif": [
+       0,
+       1,
+       2
+      ],
+      "max": 2,
+      "afuera": [
+       163,
+       217,
+       253
+      ],
+      "adentro": [
+       163,
+       217,
+       253
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-yig-cable2-4.png",
+      "lado": "abajo",
+      "puntos": 6,
+      "opaco": 0.33,
+      "dif": [
+       145,
+       182,
+       173
+      ],
+      "max": 182,
+      "afuera": [
+       164,
+       217,
+       253
+      ],
+      "adentro": [
+       23,
+       32,
+       74
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-yig-cable3-2.png",
+      "lado": "arriba",
+      "puntos": 6,
+      "opaco": 0.33,
+      "dif": [
+       17,
+       15,
+       8
+      ],
+      "max": 17,
+      "afuera": [
+       248,
+       240,
+       228
+      ],
+      "adentro": [
+       249,
+       240,
+       231
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-yig-cable3-2.png",
+      "lado": "abajo",
+      "puntos": 6,
+      "opaco": 0.17,
+      "dif": [
+       11,
+       46,
+       53
+      ],
+      "max": 53,
+      "afuera": [
+       162,
+       216,
+       250
+      ],
+      "adentro": [
+       151,
+       170,
+       197
+      ],
+      "costura": false
+     }
+    ],
+    "escalonCaso": "bienvenida-sin-enlace-440-dia",
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 721,
+     "botonAbajo": 777,
+     "pts": {
+      "dentro": [
+       220,
+       724
+      ],
+      "fuera": [
+       220,
+       716
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       48,
+       77,
+       181
+      ],
+      "razon": 4.05
+     }
+    },
+    "primera": {
+     "escenaAlto": 480,
+     "escenaArriba": 68,
+     "tituloArriba": 577,
+     "empezarArriba": 721,
+     "empezarAbajo": 777,
+     "empezarAlaVista": true,
+     "privAbajo": 863,
+     "todoAlaVista": true,
+     "apretado": false,
+     "pegado": false,
+     "alto": 956
+    }
+   },
+   "6-normal": {
+    "textos": {
+     "antes": 16,
+     "despues": 16,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": true,
+     "botonArriba": 640,
+     "botonAbajo": 696,
+     "pts": {
+      "dentro": [
+       220,
+       643
+      ],
+      "fuera": [
+       220,
+       635
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       240,
+       178,
+       139
+      ],
+      "fuera": [
+       226,
+       218,
+       215
+      ],
+      "razon": 1.33
+     }
+    }
+   }
+  },
+  "440-noche": {
+   "0-normal": {
+    "escalon": [
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "arriba",
+      "puntos": 40,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       45,
+       58,
+       90
+      ],
+      "adentro": [
+       45,
+       58,
+       90
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "abajo",
+      "puntos": 40,
+      "opaco": 1,
+      "dif": [
+       -1,
+       -1,
+       8
+      ],
+      "max": 8,
+      "afuera": [
+       46,
+       58,
+       98
+      ],
+      "adentro": [
+       47,
+       60,
+       89
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "izquierda",
+      "puntos": 9,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       45,
+       58,
+       90
+      ],
+      "adentro": [
+       45,
+       58,
+       90
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-nube-noche-1.png",
+      "lado": "arriba",
+      "puntos": 38,
+      "opaco": 0.08,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       53
+      ],
+      "adentro": [
+       208,
+       196,
+       181
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-1.png",
+      "lado": "abajo",
+      "puntos": 38,
+      "opaco": 0.79,
+      "dif": [
+       1,
+       -2,
+       -3
+      ],
+      "max": 3,
+      "afuera": [
+       23,
+       31,
+       48
+      ],
+      "adentro": [
+       24,
+       31,
+       50
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-nube-noche-1.png",
+      "lado": "izquierda",
+      "puntos": 13,
+      "opaco": 0.08,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       25,
+       31,
+       50
+      ],
+      "adentro": [
+       25,
+       31,
+       50
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-1.png",
+      "lado": "derecha",
+      "puntos": 13,
+      "opaco": 0.08,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       51
+      ],
+      "adentro": [
+       26,
+       32,
+       51
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-4.png",
+      "lado": "arriba",
+      "puntos": 12,
+      "opaco": 0.25,
+      "dif": [
+       1,
+       0,
+       0
+      ],
+      "max": 1,
+      "afuera": [
+       23,
+       31,
+       51
+      ],
+      "adentro": [
+       73,
+       67,
+       64
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-4.png",
+      "lado": "abajo",
+      "puntos": 12,
+      "opaco": 0.92,
+      "dif": [
+       -16,
+       -19,
+       -34
+      ],
+      "max": 34,
+      "afuera": [
+       26,
+       32,
+       53
+      ],
+      "adentro": [
+       42,
+       51,
+       84
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-4.png",
+      "lado": "derecha",
+      "puntos": 7,
+      "opaco": 0.14,
+      "dif": [
+       0,
+       -2,
+       0
+      ],
+      "max": 2,
+      "afuera": [
+       25,
+       31,
+       52
+      ],
+      "adentro": [
+       25,
+       33,
+       53
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-5.png",
+      "lado": "arriba",
+      "puntos": 34,
+      "opaco": 0.09,
+      "dif": [
+       0,
+       0,
+       -1
+      ],
+      "max": 1,
+      "afuera": [
+       25,
+       31,
+       52
+      ],
+      "adentro": [
+       248,
+       233,
+       205
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-5.png",
+      "lado": "abajo",
+      "puntos": 34,
+      "opaco": 0.32,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       53
+      ],
+      "adentro": [
+       26,
+       32,
+       53
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-5.png",
+      "lado": "izquierda",
+      "puntos": 6,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       1
+      ],
+      "max": 1,
+      "afuera": [
+       26,
+       32,
+       51
+      ],
+      "adentro": [
+       26,
+       32,
+       52
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-5.png",
+      "lado": "derecha",
+      "puntos": 6,
+      "opaco": 0.17,
+      "dif": [
+       0,
+       0,
+       -2
+      ],
+      "max": 2,
+      "afuera": [
+       25,
+       33,
+       51
+      ],
+      "adentro": [
+       26,
+       32,
+       51
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-2.png",
+      "lado": "izquierda",
+      "puntos": 10,
+      "opaco": 0.1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       25,
+       31,
+       50
+      ],
+      "adentro": [
+       25,
+       32,
+       51
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-frente-noche.webp",
+      "lado": "abajo",
+      "puntos": 109,
+      "opaco": 0.17,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       53
+      ],
+      "adentro": [
+       26,
+       32,
+       53
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "arriba",
+      "puntos": 92,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       53
+      ],
+      "adentro": [
+       26,
+       32,
+       51
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "abajo",
+      "puntos": 92,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       49,
+       58,
+       92
+      ],
+      "adentro": [
+       42,
+       57,
+       92
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "derecha",
+      "puntos": 71,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       102,
+       124,
+       160
+      ],
+      "adentro": [
+       83,
+       84,
+       97
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "arriba",
+      "puntos": 14,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       1
+      ],
+      "max": 1,
+      "afuera": [
+       166,
+       117,
+       125
+      ],
+      "adentro": [
+       165,
+       118,
+       123
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "abajo",
+      "puntos": 14,
+      "opaco": 0,
+      "dif": [
+       -14,
+       -5,
+       -2
+      ],
+      "max": 14,
+      "afuera": [
+       175,
+       135,
+       118
+      ],
+      "adentro": [
+       197,
+       147,
+       136
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "izquierda",
+      "puntos": 12,
+      "opaco": 0,
+      "dif": [
+       1,
+       1,
+       -4
+      ],
+      "max": 4,
+      "afuera": [
+       180,
+       163,
+       155
+      ],
+      "adentro": [
+       183,
+       163,
+       159
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "derecha",
+      "puntos": 12,
+      "opaco": 0.08,
+      "dif": [
+       -71,
+       -59,
+       -49
+      ],
+      "max": 71,
+      "afuera": [
+       88,
+       24,
+       34
+      ],
+      "adentro": [
+       164,
+       83,
+       70
+      ],
+      "costura": false
+     }
+    ],
+    "escalonCaso": "bienvenida-normal-440-noche",
+    "textos": {
+     "antes": 34,
+     "despues": 34,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 682,
+     "botonAbajo": 738,
+     "pts": {
+      "dentro": [
+       220,
+       685
+      ],
+      "fuera": [
+       220,
+       677
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       47,
+       60,
+       110
+      ],
+      "razon": 5.81
+     }
+    },
+    "primera": {
+     "escenaAlto": 446,
+     "escenaArriba": 68,
+     "tituloArriba": 538,
+     "empezarArriba": 682,
+     "empezarAbajo": 738,
+     "empezarAlaVista": true,
+     "privAbajo": 868,
+     "todoAlaVista": true,
+     "apretado": false,
+     "pegado": false,
+     "alto": 956
+    }
+   },
+   "1-normal": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 396,
+     "botonAbajo": 452,
+     "pts": {
+      "dentro": [
+       220,
+       399
+      ],
+      "fuera": [
+       220,
+       391
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "1-enfocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 396,
+     "botonAbajo": 452,
+     "pts": {
+      "dentro": [
+       220,
+       399
+      ],
+      "fuera": [
+       220,
+       391
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "1-nombre-largo": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 396,
+     "botonAbajo": 452,
+     "pts": {
+      "dentro": [
+       220,
+       399
+      ],
+      "fuera": [
+       220,
+       391
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "2-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 386,
+     "botonAbajo": 442,
+     "pts": {
+      "dentro": [
+       220,
+       389
+      ],
+      "fuera": [
+       220,
+       381
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "2-enfocado": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 386,
+     "botonAbajo": 442,
+     "pts": {
+      "dentro": [
+       220,
+       389
+      ],
+      "fuera": [
+       220,
+       381
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "2-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 414,
+     "botonAbajo": 470,
+     "pts": {
+      "dentro": [
+       220,
+       417
+      ],
+      "fuera": [
+       220,
+       409
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       74
+      ],
+      "razon": 6.19
+     }
+    }
+   },
+   "2-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 386,
+     "botonAbajo": 442,
+     "pts": {
+      "dentro": [
+       220,
+       389
+      ],
+      "fuera": [
+       220,
+       381
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "3-normal": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 420,
+     "botonAbajo": 476,
+     "pts": {
+      "dentro": [
+       220,
+       423
+      ],
+      "fuera": [
+       220,
+       415
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "3-vacio-tocado": {
+    "textos": {
+     "antes": 15,
+     "despues": 15,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 448,
+     "botonAbajo": 504,
+     "pts": {
+      "dentro": [
+       220,
+       451
+      ],
+      "fuera": [
+       220,
+       443
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       74
+      ],
+      "razon": 6.19
+     }
+    }
+   },
+   "3-monto-largo": {
+    "textos": {
+     "antes": 14,
+     "despues": 14,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 420,
+     "botonAbajo": 476,
+     "pts": {
+      "dentro": [
+       220,
+       423
+      ],
+      "fuera": [
+       220,
+       415
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       53,
+       56,
+       76
+      ],
+      "razon": 6.01
+     }
+    }
+   },
+   "4-normal": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       220,
+       419
+      ],
+      "fuera": [
+       220,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       74
+      ],
+      "razon": 6.19
+     }
+    }
+   },
+   "4-enfocado": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       220,
+       419
+      ],
+      "fuera": [
+       220,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       74
+      ],
+      "razon": 6.19
+     }
+    }
+   },
+   "4-vacio-tocado": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 444,
+     "botonAbajo": 500,
+     "pts": {
+      "dentro": [
+       220,
+       447
+      ],
+      "fuera": [
+       220,
+       439
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       50,
+       52,
+       71
+      ],
+      "razon": 6.37
+     }
+    }
+   },
+   "4-dia-mal": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 444,
+     "botonAbajo": 500,
+     "pts": {
+      "dentro": [
+       220,
+       447
+      ],
+      "fuera": [
+       220,
+       439
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       50,
+       52,
+       71
+      ],
+      "razon": 6.37
+     }
+    }
+   },
+   "4-aviso-pago": {
+    "textos": {
+     "antes": 18,
+     "despues": 18,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 464,
+     "botonAbajo": 520,
+     "pts": {
+      "dentro": [
+       220,
+       467
+      ],
+      "fuera": [
+       220,
+       459
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       47,
+       51,
+       70
+      ],
+      "razon": 6.5
+     }
+    }
+   },
+   "4-monto-largo": {
+    "textos": {
+     "antes": 17,
+     "despues": 17,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Siguiente",
+     "botonVisible": true,
+     "botonArriba": 416,
+     "botonAbajo": 472,
+     "pts": {
+      "dentro": [
+       220,
+       419
+      ],
+      "fuera": [
+       220,
+       411
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       74
+      ],
+      "razon": 6.19
+     }
+    }
+   },
+   "5-normal": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 727,
+     "botonAbajo": 783,
+     "pts": {
+      "dentro": [
+       220,
+       730
+      ],
+      "fuera": [
+       220,
+       722
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       37,
+       43,
+       60
+      ],
+      "razon": 7.35
+     }
+    }
+   },
+   "5-sin-elegir-tocado": {
+    "textos": {
+     "antes": 30,
+     "despues": 30,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 755,
+     "botonAbajo": 811,
+     "pts": {
+      "dentro": [
+       220,
+       758
+      ],
+      "fuera": [
+       220,
+       750
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       35,
+       40,
+       57
+      ],
+      "razon": 7.63
+     }
+    }
+   },
+   "5-otro-numero-mal": {
+    "textos": {
+     "antes": 33,
+     "despues": 33,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 899,
+     "botonAbajo": 955,
+     "pts": {
+      "dentro": [
+       220,
+       902
+      ],
+      "fuera": [
+       220,
+       894
+      ]
+     },
+     "capas": 1,
+     "scroll": true,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       27,
+       31,
+       44
+      ],
+      "razon": 8.56
+     }
+    }
+   },
+   "5-elegida": {
+    "textos": {
+     "antes": 29,
+     "despues": 29,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Ver mis horas",
+     "botonVisible": true,
+     "botonArriba": 727,
+     "botonAbajo": 783,
+     "pts": {
+      "dentro": [
+       220,
+       730
+      ],
+      "fuera": [
+       220,
+       722
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       37,
+       43,
+       60
+      ],
+      "razon": 7.35
+     }
+    }
+   },
+   "6-nombre-y-monto-largos": {
+    "textos": {
+     "antes": 16,
+     "despues": 16,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": true,
+     "botonArriba": 664,
+     "botonAbajo": 720,
+     "pts": {
+      "dentro": [
+       220,
+       667
+      ],
+      "fuera": [
+       220,
+       659
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       51,
+       54,
+       73
+      ],
+      "razon": 6.2
+     }
+    }
+   },
+   "0-sin-enlace": {
+    "escalon": [
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "arriba",
+      "puntos": 39,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       45,
+       58,
+       90
+      ],
+      "adentro": [
+       45,
+       58,
+       90
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "abajo",
+      "puntos": 39,
+      "opaco": 1,
+      "dif": [
+       -2,
+       -1,
+       7
+      ],
+      "max": 7,
+      "afuera": [
+       45,
+       59,
+       97
+      ],
+      "adentro": [
+       47,
+       59,
+       90
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-calle-noche.png",
+      "lado": "izquierda",
+      "puntos": 10,
+      "opaco": 1,
+      "dif": [
+       0,
+       0,
+       2
+      ],
+      "max": 2,
+      "afuera": [
+       45,
+       58,
+       90
+      ],
+      "adentro": [
+       17,
+       28,
+       62
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-nube-noche-1.png",
+      "lado": "arriba",
+      "puntos": 41,
+      "opaco": 0.07,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       53
+      ],
+      "adentro": [
+       45,
+       52,
+       81
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-1.png",
+      "lado": "abajo",
+      "puntos": 41,
+      "opaco": 0.78,
+      "dif": [
+       2,
+       -1,
+       0
+      ],
+      "max": 2,
+      "afuera": [
+       23,
+       28,
+       38
+      ],
+      "adentro": [
+       25,
+       31,
+       50
+      ],
+      "costura": true
+     },
+     {
+      "pieza": "barrio-nube-noche-1.png",
+      "lado": "izquierda",
+      "puntos": 14,
+      "opaco": 0.07,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       25,
+       31,
+       50
+      ],
+      "adentro": [
+       25,
+       31,
+       50
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-1.png",
+      "lado": "derecha",
+      "puntos": 14,
+      "opaco": 0.07,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       51
+      ],
+      "adentro": [
+       26,
+       32,
+       51
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-4.png",
+      "lado": "arriba",
+      "puntos": 9,
+      "opaco": 0.22,
+      "dif": [
+       -7,
+       -10,
+       -20
+      ],
+      "max": 20,
+      "afuera": [
+       24,
+       30,
+       48
+      ],
+      "adentro": [
+       71,
+       64,
+       68
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-4.png",
+      "lado": "abajo",
+      "puntos": 9,
+      "opaco": 0.89,
+      "dif": [
+       -15,
+       -17,
+       -28
+      ],
+      "max": 28,
+      "afuera": [
+       26,
+       32,
+       51
+      ],
+      "adentro": [
+       45,
+       54,
+       90
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-4.png",
+      "lado": "derecha",
+      "puntos": 7,
+      "opaco": 0.14,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       25,
+       31,
+       52
+      ],
+      "adentro": [
+       25,
+       30,
+       52
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-5.png",
+      "lado": "arriba",
+      "puntos": 35,
+      "opaco": 0.09,
+      "dif": [
+       0,
+       0,
+       -1
+      ],
+      "max": 1,
+      "afuera": [
+       25,
+       31,
+       50
+      ],
+      "adentro": [
+       26,
+       32,
+       53
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-5.png",
+      "lado": "abajo",
+      "puntos": 35,
+      "opaco": 0.31,
+      "dif": [
+       1,
+       -3,
+       -2
+      ],
+      "max": 3,
+      "afuera": [
+       26,
+       32,
+       53
+      ],
+      "adentro": [
+       23,
+       32,
+       52
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-nube-noche-5.png",
+      "lado": "izquierda",
+      "puntos": 7,
+      "opaco": 0.14,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       52
+      ],
+      "adentro": [
+       26,
+       32,
+       52
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-frente-noche.webp",
+      "lado": "abajo",
+      "puntos": 109,
+      "opaco": 0.14,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       53
+      ],
+      "adentro": [
+       26,
+       32,
+       53
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "arriba",
+      "puntos": 95,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       26,
+       32,
+       53
+      ],
+      "adentro": [
+       26,
+       32,
+       53
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "abajo",
+      "puntos": 95,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       49,
+       57,
+       91
+      ],
+      "adentro": [
+       42,
+       58,
+       91
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-luces-noche.webp",
+      "lado": "derecha",
+      "puntos": 76,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       99,
+       125,
+       160
+      ],
+      "adentro": [
+       114,
+       105,
+       119
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "arriba",
+      "puntos": 16,
+      "opaco": 0,
+      "dif": [
+       0,
+       0,
+       0
+      ],
+      "max": 0,
+      "afuera": [
+       166,
+       117,
+       125
+      ],
+      "adentro": [
+       165,
+       118,
+       125
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "abajo",
+      "puntos": 16,
+      "opaco": 0,
+      "dif": [
+       -7,
+       -3,
+       -2
+      ],
+      "max": 7,
+      "afuera": [
+       185,
+       136,
+       119
+      ],
+      "adentro": [
+       200,
+       146,
+       138
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "izquierda",
+      "puntos": 13,
+      "opaco": 0,
+      "dif": [
+       -1,
+       2,
+       0
+      ],
+      "max": 2,
+      "afuera": [
+       182,
+       165,
+       157
+      ],
+      "adentro": [
+       180,
+       161,
+       155
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-perro-noche.png",
+      "lado": "derecha",
+      "puntos": 13,
+      "opaco": 0.08,
+      "dif": [
+       -4,
+       -7,
+       0
+      ],
+      "max": 7,
+      "afuera": [
+       231,
+       137,
+       111
+      ],
+      "adentro": [
+       240,
+       146,
+       122
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-cola-noche.png",
+      "lado": "arriba",
+      "puntos": 6,
+      "opaco": 0.33,
+      "dif": [
+       -31,
+       -17,
+       -11
+      ],
+      "max": 31,
+      "afuera": [
+       20,
+       21,
+       39
+      ],
+      "adentro": [
+       241,
+       161,
+       134
+      ],
+      "costura": false
+     },
+     {
+      "pieza": "barrio-cola-noche.png",
+      "lado": "abajo",
+      "puntos": 6,
+      "opaco": 0.17,
+      "dif": [
+       48,
+       14,
+       9
+      ],
+      "max": 48,
+      "afuera": [
+       217,
+       153,
+       139
+      ],
+      "adentro": [
+       169,
+       139,
+       130
+      ],
+      "costura": false
+     }
+    ],
+    "escalonCaso": "bienvenida-sin-enlace-440-noche",
+    "textos": {
+     "antes": 32,
+     "despues": 32,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Empezar",
+     "botonVisible": true,
+     "botonArriba": 721,
+     "botonAbajo": 777,
+     "pts": {
+      "dentro": [
+       220,
+       724
+      ],
+      "fuera": [
+       220,
+       716
+      ]
+     },
+     "capas": 0,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       241,
+       179,
+       140
+      ],
+      "fuera": [
+       47,
+       60,
+       110
+      ],
+      "razon": 5.81
+     }
+    },
+    "primera": {
+     "escenaAlto": 480,
+     "escenaArriba": 68,
+     "tituloArriba": 577,
+     "empezarArriba": 721,
+     "empezarAbajo": 777,
+     "empezarAlaVista": true,
+     "privAbajo": 863,
+     "todoAlaVista": true,
+     "apretado": false,
+     "pegado": false,
+     "alto": 956
+    }
+   },
+   "6-normal": {
+    "textos": {
+     "antes": 16,
+     "despues": 16,
+     "faltan": [],
+     "sobran": []
+    },
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "tapado": [],
+     "enParte": []
+    },
+    "toque": [],
+    "dato": {
+     "boton": "Entrar",
+     "botonVisible": true,
+     "botonArriba": 640,
+     "botonAbajo": 696,
+     "pts": {
+      "dentro": [
+       220,
+       643
+      ],
+      "fuera": [
+       220,
+       635
+      ]
+     },
+     "capas": 1,
+     "scroll": false,
+     "albaricoque": {
+      "dentro": [
+       235,
+       174,
+       136
+      ],
+      "fuera": [
+       52,
+       56,
+       75
+      ],
+      "razon": 6.03
+     }
+    }
+   }
+  }
+ },
+ "base": {
+  "bienvenida-normal-320-dia": [
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "arriba",
+    "puntos": 31,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     -1
+    ],
+    "max": 1,
+    "afuera": [
+     199,
+     225,
+     250
+    ],
+    "adentro": [
+     199,
+     225,
+     250
+    ]
+   },
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "abajo",
+    "puntos": 31,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     199,
+     224,
+     248
+    ],
+    "adentro": [
+     199,
+     224,
+     248
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "arriba",
+    "puntos": 8,
+    "opaco": 0.13,
+    "dif": [
+     1,
+     0,
+     0
+    ],
+    "max": 1,
+    "afuera": [
+     45,
+     86,
+     191
+    ],
+    "adentro": [
+     44,
+     86,
+     191
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "abajo",
+    "puntos": 8,
+    "opaco": 0.25,
+    "dif": [
+     -1,
+     0,
+     -1
+    ],
+    "max": 1,
+    "afuera": [
+     197,
+     224,
+     249
+    ],
+    "adentro": [
+     198,
+     225,
+     254
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "izquierda",
+    "puntos": 6,
+    "opaco": 0.33,
+    "dif": [
+     10,
+     76,
+     122
+    ],
+    "max": 122,
+    "afuera": [
+     253,
+     246,
+     234
+    ],
+    "adentro": [
+     245,
+     167,
+     111
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "derecha",
+    "puntos": 6,
+    "opaco": 0,
+    "dif": [
+     -6,
+     -5,
+     1
+    ],
+    "max": 6,
+    "afuera": [
+     238,
+     173,
+     141
+    ],
+    "adentro": [
+     244,
+     179,
+     132
+    ]
+   }
+  ],
+  "bienvenida-normal-440-dia": [
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "arriba",
+    "puntos": 41,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     199,
+     225,
+     250
+    ],
+    "adentro": [
+     199,
+     225,
+     250
+    ]
+   },
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "abajo",
+    "puntos": 41,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     199,
+     224,
+     248
+    ],
+    "adentro": [
+     199,
+     224,
+     249
+    ]
+   },
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "izquierda",
+    "puntos": 9,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     199,
+     225,
+     250
+    ],
+    "adentro": [
+     201,
+     227,
+     250
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-1.png",
+    "lado": "arriba",
+    "puntos": 36,
+    "opaco": 0.06,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     165,
+     218,
+     252
+    ],
+    "adentro": [
+     251,
+     248,
+     242
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-1.png",
+    "lado": "abajo",
+    "puntos": 36,
+    "opaco": 0.83,
+    "dif": [
+     3,
+     24,
+     32
+    ],
+    "max": 32,
+    "afuera": [
+     174,
+     213,
+     245
+    ],
+    "adentro": [
+     159,
+     195,
+     220
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-1.png",
+    "lado": "izquierda",
+    "puntos": 12,
+    "opaco": 0.08,
+    "dif": [
+     1,
+     -1,
+     0
+    ],
+    "max": 1,
+    "afuera": [
+     165,
+     217,
+     252
+    ],
+    "adentro": [
+     165,
+     218,
+     253
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-1.png",
+    "lado": "derecha",
+    "puntos": 12,
+    "opaco": 0.08,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     163,
+     217,
+     251
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-4.png",
+    "lado": "arriba",
+    "puntos": 14,
+    "opaco": 0.21,
+    "dif": [
+     -2,
+     -3,
+     3
+    ],
+    "max": 3,
+    "afuera": [
+     169,
+     216,
+     251
+    ],
+    "adentro": [
+     251,
+     248,
+     243
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-4.png",
+    "lado": "abajo",
+    "puntos": 14,
+    "opaco": 0.57,
+    "dif": [
+     1,
+     13,
+     22
+    ],
+    "max": 22,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     168,
+     199,
+     223
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-4.png",
+    "lado": "derecha",
+    "puntos": 7,
+    "opaco": 0.14,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     165,
+     216,
+     251
+    ],
+    "adentro": [
+     165,
+     218,
+     252
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-5.png",
+    "lado": "arriba",
+    "puntos": 33,
+    "opaco": 0.09,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     163,
+     217,
+     251
+    ],
+    "adentro": [
+     234,
+     237,
+     240
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-5.png",
+    "lado": "abajo",
+    "puntos": 33,
+    "opaco": 0.48,
+    "dif": [
+     0,
+     0,
+     1
+    ],
+    "max": 1,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     163,
+     217,
+     253
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-5.png",
+    "lado": "izquierda",
+    "puntos": 6,
+    "opaco": 0.17,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     163,
+     217,
+     253
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-5.png",
+    "lado": "derecha",
+    "puntos": 6,
+    "opaco": 0.17,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     163,
+     217,
+     251
+    ],
+    "adentro": [
+     163,
+     217,
+     251
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-2.png",
+    "lado": "izquierda",
+    "puntos": 10,
+    "opaco": 0.1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     165,
+     218,
+     252
+    ],
+    "adentro": [
+     165,
+     218,
+     255
+    ]
+   },
+   {
+    "pieza": "barrio-frente-dia.webp",
+    "lado": "abajo",
+    "puntos": 110,
+    "opaco": 0.18,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     163,
+     217,
+     251
+    ],
+    "adentro": [
+     163,
+     217,
+     253
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "arriba",
+    "puntos": 13,
+    "opaco": 0,
+    "dif": [
+     -1,
+     0,
+     0
+    ],
+    "max": 1,
+    "afuera": [
+     44,
+     84,
+     187
+    ],
+    "adentro": [
+     44,
+     84,
+     187
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "abajo",
+    "puntos": 13,
+    "opaco": 0.08,
+    "dif": [
+     -58,
+     -67,
+     -64
+    ],
+    "max": 67,
+    "afuera": [
+     8,
+     24,
+     62
+    ],
+    "adentro": [
+     198,
+     225,
+     252
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "izquierda",
+    "puntos": 11,
+    "opaco": 0,
+    "dif": [
+     203,
+     209,
+     174
+    ],
+    "max": 209,
+    "afuera": [
+     255,
+     246,
+     233
+    ],
+    "adentro": [
+     54,
+     33,
+     52
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "derecha",
+    "puntos": 11,
+    "opaco": 0.09,
+    "dif": [
+     -93,
+     -61,
+     -31
+    ],
+    "max": 93,
+    "afuera": [
+     143,
+     103,
+     94
+    ],
+    "adentro": [
+     248,
+     164,
+     105
+    ]
+   }
+  ],
+  "bienvenida-normal-320-noche": [
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "arriba",
+    "puntos": 31,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     45,
+     58,
+     90
+    ],
+    "adentro": [
+     45,
+     58,
+     90
+    ]
+   },
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "abajo",
+    "puntos": 31,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     -1
+    ],
+    "max": 1,
+    "afuera": [
+     46,
+     59,
+     89
+    ],
+    "adentro": [
+     47,
+     59,
+     90
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "abajo",
+    "puntos": 61,
+    "opaco": 0,
+    "dif": [
+     0,
+     -1,
+     -2
+    ],
+    "max": 2,
+    "afuera": [
+     36,
+     45,
+     78
+    ],
+    "adentro": [
+     41,
+     59,
+     89
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "derecha",
+    "puntos": 33,
+    "opaco": 0,
+    "dif": [
+     -3,
+     -2,
+     -1
+    ],
+    "max": 3,
+    "afuera": [
+     101,
+     127,
+     159
+    ],
+    "adentro": [
+     118,
+     131,
+     152
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "arriba",
+    "puntos": 8,
+    "opaco": 0.13,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     166,
+     117,
+     125
+    ],
+    "adentro": [
+     165,
+     118,
+     125
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "abajo",
+    "puntos": 8,
+    "opaco": 0,
+    "dif": [
+     -19,
+     -7,
+     -4
+    ],
+    "max": 19,
+    "afuera": [
+     168,
+     137,
+     128
+    ],
+    "adentro": [
+     200,
+     147,
+     137
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "izquierda",
+    "puntos": 7,
+    "opaco": 0,
+    "dif": [
+     141,
+     136,
+     93
+    ],
+    "max": 141,
+    "afuera": [
+     182,
+     165,
+     157
+    ],
+    "adentro": [
+     36,
+     24,
+     51
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "derecha",
+    "puntos": 7,
+    "opaco": 0,
+    "dif": [
+     -21,
+     -28,
+     -21
+    ],
+    "max": 28,
+    "afuera": [
+     168,
+     86,
+     74
+    ],
+    "adentro": [
+     156,
+     65,
+     57
+    ]
+   }
+  ],
+  "bienvenida-normal-440-noche": [
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "arriba",
+    "puntos": 41,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     45,
+     58,
+     90
+    ],
+    "adentro": [
+     45,
+     58,
+     90
+    ]
+   },
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "abajo",
+    "puntos": 41,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     47,
+     59,
+     90
+    ],
+    "adentro": [
+     47,
+     59,
+     90
+    ]
+   },
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "izquierda",
+    "puntos": 9,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     45,
+     58,
+     90
+    ],
+    "adentro": [
+     47,
+     60,
+     93
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-1.png",
+    "lado": "arriba",
+    "puntos": 36,
+    "opaco": 0.11,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     53
+    ],
+    "adentro": [
+     237,
+     221,
+     195
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-1.png",
+    "lado": "abajo",
+    "puntos": 36,
+    "opaco": 0.89,
+    "dif": [
+     2,
+     -2,
+     1
+    ],
+    "max": 2,
+    "afuera": [
+     24,
+     30,
+     42
+    ],
+    "adentro": [
+     26,
+     32,
+     52
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-1.png",
+    "lado": "izquierda",
+    "puntos": 12,
+    "opaco": 0.08,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     25,
+     31,
+     50
+    ],
+    "adentro": [
+     25,
+     31,
+     50
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-1.png",
+    "lado": "derecha",
+    "puntos": 12,
+    "opaco": 0.08,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     51
+    ],
+    "adentro": [
+     26,
+     32,
+     51
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-4.png",
+    "lado": "arriba",
+    "puntos": 14,
+    "opaco": 0.14,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     27,
+     30,
+     42
+    ],
+    "adentro": [
+     238,
+     222,
+     199
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-4.png",
+    "lado": "abajo",
+    "puntos": 14,
+    "opaco": 1,
+    "dif": [
+     1,
+     -7,
+     -6
+    ],
+    "max": 7,
+    "afuera": [
+     26,
+     32,
+     51
+    ],
+    "adentro": [
+     21,
+     34,
+     49
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-4.png",
+    "lado": "derecha",
+    "puntos": 6,
+    "opaco": 0.17,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     25,
+     31,
+     52
+    ],
+    "adentro": [
+     25,
+     33,
+     53
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-5.png",
+    "lado": "arriba",
+    "puntos": 33,
+    "opaco": 0.09,
+    "dif": [
+     0,
+     0,
+     -1
+    ],
+    "max": 1,
+    "afuera": [
+     25,
+     31,
+     52
+    ],
+    "adentro": [
+     225,
+     211,
+     188
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-5.png",
+    "lado": "abajo",
+    "puntos": 33,
+    "opaco": 0.52,
+    "dif": [
+     2,
+     -1,
+     0
+    ],
+    "max": 2,
+    "afuera": [
+     26,
+     32,
+     53
+    ],
+    "adentro": [
+     24,
+     32,
+     51
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-5.png",
+    "lado": "izquierda",
+    "puntos": 6,
+    "opaco": 0.17,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     51
+    ],
+    "adentro": [
+     26,
+     32,
+     51
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-5.png",
+    "lado": "derecha",
+    "puntos": 6,
+    "opaco": 0.17,
+    "dif": [
+     0,
+     0,
+     -2
+    ],
+    "max": 2,
+    "afuera": [
+     25,
+     33,
+     51
+    ],
+    "adentro": [
+     26,
+     32,
+     51
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-2.png",
+    "lado": "izquierda",
+    "puntos": 9,
+    "opaco": 0.11,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     51
+    ],
+    "adentro": [
+     26,
+     32,
+     51
+    ]
+   },
+   {
+    "pieza": "barrio-frente-noche.webp",
+    "lado": "abajo",
+    "puntos": 110,
+    "opaco": 0.18,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     53
+    ],
+    "adentro": [
+     26,
+     32,
+     51
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "arriba",
+    "puntos": 90,
+    "opaco": 0,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     53
+    ],
+    "adentro": [
+     26,
+     32,
+     53
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "abajo",
+    "puntos": 90,
+    "opaco": 0,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     31,
+     40,
+     73
+    ],
+    "adentro": [
+     43,
+     58,
+     91
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "derecha",
+    "puntos": 67,
+    "opaco": 0,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     99,
+     120,
+     155
+    ],
+    "adentro": [
+     92,
+     94,
+     118
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "arriba",
+    "puntos": 14,
+    "opaco": 0,
+    "dif": [
+     1,
+     0,
+     2
+    ],
+    "max": 2,
+    "afuera": [
+     166,
+     117,
+     125
+    ],
+    "adentro": [
+     165,
+     118,
+     125
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "abajo",
+    "puntos": 14,
+    "opaco": 0,
+    "dif": [
+     -15,
+     -5,
+     -4
+    ],
+    "max": 15,
+    "afuera": [
+     176,
+     135,
+     123
+    ],
+    "adentro": [
+     200,
+     147,
+     139
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "izquierda",
+    "puntos": 11,
+    "opaco": 0,
+    "dif": [
+     4,
+     3,
+     -5
+    ],
+    "max": 5,
+    "afuera": [
+     182,
+     165,
+     157
+    ],
+    "adentro": [
+     178,
+     163,
+     163
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "derecha",
+    "puntos": 11,
+    "opaco": 0.09,
+    "dif": [
+     -100,
+     -84,
+     -67
+    ],
+    "max": 100,
+    "afuera": [
+     104,
+     22,
+     15
+    ],
+    "adentro": [
+     204,
+     111,
+     86
+    ]
+   }
+  ],
+  "bienvenida-sin-enlace-440-dia": [
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "arriba",
+    "puntos": 39,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     199,
+     225,
+     250
+    ],
+    "adentro": [
+     199,
+     225,
+     250
+    ]
+   },
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "abajo",
+    "puntos": 39,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     199,
+     224,
+     248
+    ],
+    "adentro": [
+     199,
+     224,
+     249
+    ]
+   },
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "izquierda",
+    "puntos": 10,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     2
+    ],
+    "max": 2,
+    "afuera": [
+     199,
+     225,
+     250
+    ],
+    "adentro": [
+     73,
+     86,
+     124
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-1.png",
+    "lado": "arriba",
+    "puntos": 41,
+    "opaco": 0.05,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     165,
+     218,
+     252
+    ],
+    "adentro": [
+     176,
+     190,
+     211
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-1.png",
+    "lado": "abajo",
+    "puntos": 41,
+    "opaco": 0.71,
+    "dif": [
+     2,
+     24,
+     31
+    ],
+    "max": 31,
+    "afuera": [
+     141,
+     185,
+     219
+    ],
+    "adentro": [
+     159,
+     208,
+     236
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-1.png",
+    "lado": "izquierda",
+    "puntos": 14,
+    "opaco": 0.07,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     165,
+     218,
+     252
+    ],
+    "adentro": [
+     165,
+     218,
+     255
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-1.png",
+    "lado": "derecha",
+    "puntos": 14,
+    "opaco": 0.07,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     163,
+     217,
+     251
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-4.png",
+    "lado": "arriba",
+    "puntos": 9,
+    "opaco": 0.33,
+    "dif": [
+     0,
+     0,
+     5
+    ],
+    "max": 5,
+    "afuera": [
+     165,
+     218,
+     252
+    ],
+    "adentro": [
+     111,
+     143,
+     181
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-4.png",
+    "lado": "abajo",
+    "puntos": 9,
+    "opaco": 0.22,
+    "dif": [
+     0,
+     3,
+     5
+    ],
+    "max": 5,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     163,
+     217,
+     251
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-4.png",
+    "lado": "derecha",
+    "puntos": 8,
+    "opaco": 0.13,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     165,
+     216,
+     251
+    ],
+    "adentro": [
+     165,
+     217,
+     251
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-5.png",
+    "lado": "arriba",
+    "puntos": 35,
+    "opaco": 0.09,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     165,
+     216,
+     253
+    ],
+    "adentro": [
+     165,
+     216,
+     253
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-5.png",
+    "lado": "abajo",
+    "puntos": 35,
+    "opaco": 0.29,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     163,
+     217,
+     251
+    ]
+   },
+   {
+    "pieza": "barrio-nube-dia-5.png",
+    "lado": "izquierda",
+    "puntos": 7,
+    "opaco": 0.14,
+    "dif": [
+     0,
+     0,
+     2
+    ],
+    "max": 2,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     163,
+     217,
+     252
+    ]
+   },
+   {
+    "pieza": "barrio-frente-dia.webp",
+    "lado": "abajo",
+    "puntos": 109,
+    "opaco": 0.14,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     163,
+     217,
+     253
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "arriba",
+    "puntos": 15,
+    "opaco": 0,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     44,
+     84,
+     187
+    ],
+    "adentro": [
+     44,
+     84,
+     187
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "abajo",
+    "puntos": 15,
+    "opaco": 0.13,
+    "dif": [
+     -41,
+     -51,
+     -46
+    ],
+    "max": 51,
+    "afuera": [
+     7,
+     23,
+     61
+    ],
+    "adentro": [
+     198,
+     225,
+     252
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "izquierda",
+    "puntos": 12,
+    "opaco": 0,
+    "dif": [
+     247,
+     234,
+     181
+    ],
+    "max": 247,
+    "afuera": [
+     255,
+     245,
+     233
+    ],
+    "adentro": [
+     8,
+     12,
+     49
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "derecha",
+    "puntos": 12,
+    "opaco": 0.08,
+    "dif": [
+     4,
+     10,
+     23
+    ],
+    "max": 23,
+    "afuera": [
+     241,
+     180,
+     147
+    ],
+    "adentro": [
+     232,
+     170,
+     124
+    ]
+   },
+   {
+    "pieza": "barrio-cola-dia.png",
+    "lado": "arriba",
+    "puntos": 6,
+    "opaco": 0.5,
+    "dif": [
+     -27,
+     -19,
+     -7
+    ],
+    "max": 27,
+    "afuera": [
+     52,
+     43,
+     61
+    ],
+    "adentro": [
+     196,
+     225,
+     252
+    ]
+   },
+   {
+    "pieza": "barrio-cola-dia.png",
+    "lado": "abajo",
+    "puntos": 6,
+    "opaco": 0.17,
+    "dif": [
+     -1,
+     0,
+     4
+    ],
+    "max": 4,
+    "afuera": [
+     198,
+     227,
+     253
+    ],
+    "adentro": [
+     197,
+     224,
+     249
+    ]
+   },
+   {
+    "pieza": "barrio-yig-cable2-4.png",
+    "lado": "arriba",
+    "puntos": 6,
+    "opaco": 0.17,
+    "dif": [
+     0,
+     1,
+     2
+    ],
+    "max": 2,
+    "afuera": [
+     163,
+     217,
+     253
+    ],
+    "adentro": [
+     163,
+     217,
+     253
+    ]
+   },
+   {
+    "pieza": "barrio-yig-cable2-4.png",
+    "lado": "abajo",
+    "puntos": 6,
+    "opaco": 0.33,
+    "dif": [
+     145,
+     182,
+     173
+    ],
+    "max": 182,
+    "afuera": [
+     164,
+     217,
+     253
+    ],
+    "adentro": [
+     23,
+     32,
+     74
+    ]
+   },
+   {
+    "pieza": "barrio-yig-cable3-2.png",
+    "lado": "arriba",
+    "puntos": 6,
+    "opaco": 0.33,
+    "dif": [
+     17,
+     15,
+     8
+    ],
+    "max": 17,
+    "afuera": [
+     248,
+     240,
+     228
+    ],
+    "adentro": [
+     249,
+     240,
+     231
+    ]
+   },
+   {
+    "pieza": "barrio-yig-cable3-2.png",
+    "lado": "abajo",
+    "puntos": 6,
+    "opaco": 0.17,
+    "dif": [
+     11,
+     46,
+     53
+    ],
+    "max": 53,
+    "afuera": [
+     162,
+     216,
+     250
+    ],
+    "adentro": [
+     151,
+     170,
+     197
+    ]
+   }
+  ],
+  "bienvenida-sin-enlace-440-noche": [
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "arriba",
+    "puntos": 39,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     45,
+     58,
+     90
+    ],
+    "adentro": [
+     45,
+     58,
+     90
+    ]
+   },
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "abajo",
+    "puntos": 39,
+    "opaco": 1,
+    "dif": [
+     -1,
+     0,
+     0
+    ],
+    "max": 1,
+    "afuera": [
+     46,
+     60,
+     90
+    ],
+    "adentro": [
+     47,
+     59,
+     90
+    ]
+   },
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "izquierda",
+    "puntos": 10,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     1
+    ],
+    "max": 1,
+    "afuera": [
+     45,
+     58,
+     90
+    ],
+    "adentro": [
+     17,
+     28,
+     62
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-1.png",
+    "lado": "arriba",
+    "puntos": 41,
+    "opaco": 0.07,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     53
+    ],
+    "adentro": [
+     45,
+     52,
+     81
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-1.png",
+    "lado": "abajo",
+    "puntos": 41,
+    "opaco": 0.78,
+    "dif": [
+     2,
+     -1,
+     0
+    ],
+    "max": 2,
+    "afuera": [
+     23,
+     28,
+     38
+    ],
+    "adentro": [
+     25,
+     31,
+     50
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-1.png",
+    "lado": "izquierda",
+    "puntos": 14,
+    "opaco": 0.07,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     25,
+     31,
+     50
+    ],
+    "adentro": [
+     25,
+     31,
+     50
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-1.png",
+    "lado": "derecha",
+    "puntos": 14,
+    "opaco": 0.07,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     51
+    ],
+    "adentro": [
+     26,
+     32,
+     51
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-4.png",
+    "lado": "arriba",
+    "puntos": 9,
+    "opaco": 0.22,
+    "dif": [
+     -7,
+     -10,
+     -20
+    ],
+    "max": 20,
+    "afuera": [
+     24,
+     30,
+     48
+    ],
+    "adentro": [
+     71,
+     64,
+     68
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-4.png",
+    "lado": "abajo",
+    "puntos": 9,
+    "opaco": 0.89,
+    "dif": [
+     -15,
+     -17,
+     -28
+    ],
+    "max": 28,
+    "afuera": [
+     26,
+     32,
+     51
+    ],
+    "adentro": [
+     45,
+     54,
+     90
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-4.png",
+    "lado": "derecha",
+    "puntos": 7,
+    "opaco": 0.14,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     25,
+     31,
+     52
+    ],
+    "adentro": [
+     25,
+     30,
+     52
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-5.png",
+    "lado": "arriba",
+    "puntos": 35,
+    "opaco": 0.09,
+    "dif": [
+     0,
+     0,
+     -1
+    ],
+    "max": 1,
+    "afuera": [
+     25,
+     31,
+     50
+    ],
+    "adentro": [
+     26,
+     32,
+     53
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-5.png",
+    "lado": "abajo",
+    "puntos": 35,
+    "opaco": 0.31,
+    "dif": [
+     1,
+     -3,
+     -2
+    ],
+    "max": 3,
+    "afuera": [
+     26,
+     32,
+     53
+    ],
+    "adentro": [
+     23,
+     32,
+     52
+    ]
+   },
+   {
+    "pieza": "barrio-nube-noche-5.png",
+    "lado": "izquierda",
+    "puntos": 7,
+    "opaco": 0.14,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     52
+    ],
+    "adentro": [
+     26,
+     32,
+     52
+    ]
+   },
+   {
+    "pieza": "barrio-frente-noche.webp",
+    "lado": "abajo",
+    "puntos": 109,
+    "opaco": 0.14,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     53
+    ],
+    "adentro": [
+     26,
+     32,
+     53
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "arriba",
+    "puntos": 95,
+    "opaco": 0,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     26,
+     32,
+     53
+    ],
+    "adentro": [
+     26,
+     32,
+     53
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "abajo",
+    "puntos": 95,
+    "opaco": 0,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     49,
+     57,
+     91
+    ],
+    "adentro": [
+     42,
+     58,
+     91
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "derecha",
+    "puntos": 76,
+    "opaco": 0,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     99,
+     125,
+     160
+    ],
+    "adentro": [
+     114,
+     105,
+     119
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "arriba",
+    "puntos": 16,
+    "opaco": 0,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     166,
+     117,
+     125
+    ],
+    "adentro": [
+     165,
+     118,
+     125
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "abajo",
+    "puntos": 16,
+    "opaco": 0,
+    "dif": [
+     -7,
+     -3,
+     -2
+    ],
+    "max": 7,
+    "afuera": [
+     185,
+     136,
+     119
+    ],
+    "adentro": [
+     200,
+     146,
+     138
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "izquierda",
+    "puntos": 13,
+    "opaco": 0,
+    "dif": [
+     -1,
+     2,
+     0
+    ],
+    "max": 2,
+    "afuera": [
+     182,
+     165,
+     157
+    ],
+    "adentro": [
+     180,
+     161,
+     155
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "derecha",
+    "puntos": 13,
+    "opaco": 0.08,
+    "dif": [
+     -4,
+     -7,
+     0
+    ],
+    "max": 7,
+    "afuera": [
+     231,
+     137,
+     111
+    ],
+    "adentro": [
+     240,
+     146,
+     122
+    ]
+   },
+   {
+    "pieza": "barrio-cola-noche.png",
+    "lado": "arriba",
+    "puntos": 6,
+    "opaco": 0.33,
+    "dif": [
+     -31,
+     -17,
+     -11
+    ],
+    "max": 31,
+    "afuera": [
+     20,
+     21,
+     39
+    ],
+    "adentro": [
+     241,
+     161,
+     134
+    ]
+   },
+   {
+    "pieza": "barrio-cola-noche.png",
+    "lado": "abajo",
+    "puntos": 6,
+    "opaco": 0.17,
+    "dif": [
+     48,
+     14,
+     9
+    ],
+    "max": 48,
+    "afuera": [
+     217,
+     153,
+     139
+    ],
+    "adentro": [
+     169,
+     139,
+     130
+    ]
+   }
+  ],
+  "bienvenida-sin-enlace-320-dia": [
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "arriba",
+    "puntos": 31,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     -1
+    ],
+    "max": 1,
+    "afuera": [
+     199,
+     225,
+     250
+    ],
+    "adentro": [
+     199,
+     225,
+     250
+    ]
+   },
+   {
+    "pieza": "barrio-calle-dia.png",
+    "lado": "abajo",
+    "puntos": 31,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     199,
+     224,
+     248
+    ],
+    "adentro": [
+     199,
+     224,
+     248
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "arriba",
+    "puntos": 8,
+    "opaco": 0.13,
+    "dif": [
+     1,
+     0,
+     0
+    ],
+    "max": 1,
+    "afuera": [
+     45,
+     86,
+     191
+    ],
+    "adentro": [
+     44,
+     86,
+     191
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "abajo",
+    "puntos": 8,
+    "opaco": 0.25,
+    "dif": [
+     -1,
+     0,
+     -1
+    ],
+    "max": 1,
+    "afuera": [
+     197,
+     224,
+     249
+    ],
+    "adentro": [
+     198,
+     225,
+     254
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "izquierda",
+    "puntos": 6,
+    "opaco": 0.33,
+    "dif": [
+     10,
+     76,
+     122
+    ],
+    "max": 122,
+    "afuera": [
+     253,
+     246,
+     234
+    ],
+    "adentro": [
+     245,
+     167,
+     111
+    ]
+   },
+   {
+    "pieza": "barrio-perro-dia.png",
+    "lado": "derecha",
+    "puntos": 6,
+    "opaco": 0,
+    "dif": [
+     -6,
+     -5,
+     1
+    ],
+    "max": 6,
+    "afuera": [
+     238,
+     173,
+     141
+    ],
+    "adentro": [
+     244,
+     179,
+     132
+    ]
+   }
+  ],
+  "bienvenida-sin-enlace-320-noche": [
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "arriba",
+    "puntos": 31,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     45,
+     58,
+     90
+    ],
+    "adentro": [
+     45,
+     58,
+     90
+    ]
+   },
+   {
+    "pieza": "barrio-calle-noche.png",
+    "lado": "abajo",
+    "puntos": 31,
+    "opaco": 1,
+    "dif": [
+     0,
+     0,
+     -1
+    ],
+    "max": 1,
+    "afuera": [
+     46,
+     59,
+     89
+    ],
+    "adentro": [
+     47,
+     59,
+     90
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "abajo",
+    "puntos": 61,
+    "opaco": 0,
+    "dif": [
+     0,
+     -1,
+     -2
+    ],
+    "max": 2,
+    "afuera": [
+     36,
+     45,
+     78
+    ],
+    "adentro": [
+     41,
+     59,
+     89
+    ]
+   },
+   {
+    "pieza": "barrio-luces-noche.webp",
+    "lado": "derecha",
+    "puntos": 33,
+    "opaco": 0,
+    "dif": [
+     -3,
+     -2,
+     -1
+    ],
+    "max": 3,
+    "afuera": [
+     101,
+     127,
+     159
+    ],
+    "adentro": [
+     118,
+     131,
+     152
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "arriba",
+    "puntos": 8,
+    "opaco": 0.13,
+    "dif": [
+     0,
+     0,
+     0
+    ],
+    "max": 0,
+    "afuera": [
+     166,
+     117,
+     125
+    ],
+    "adentro": [
+     165,
+     118,
+     125
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "abajo",
+    "puntos": 8,
+    "opaco": 0,
+    "dif": [
+     -19,
+     -7,
+     -4
+    ],
+    "max": 19,
+    "afuera": [
+     168,
+     137,
+     128
+    ],
+    "adentro": [
+     200,
+     147,
+     137
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "izquierda",
+    "puntos": 7,
+    "opaco": 0,
+    "dif": [
+     141,
+     136,
+     93
+    ],
+    "max": 141,
+    "afuera": [
+     182,
+     165,
+     157
+    ],
+    "adentro": [
+     36,
+     24,
+     51
+    ]
+   },
+   {
+    "pieza": "barrio-perro-noche.png",
+    "lado": "derecha",
+    "puntos": 7,
+    "opaco": 0,
+    "dif": [
+     -21,
+     -28,
+     -21
+    ],
+    "max": 28,
+    "afuera": [
+     168,
+     86,
+     74
+    ],
+    "adentro": [
+     156,
+     65,
+     57
+    ]
+   }
+  ]
+ }
+}

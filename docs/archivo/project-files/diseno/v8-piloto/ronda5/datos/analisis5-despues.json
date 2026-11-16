@@ -1,0 +1,173 @@
+{
+ "revision": {
+  "hoy-base-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=28",
+    "num=28"
+   ],
+   "errores": []
+  },
+  "deudas-base-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=52",
+    "big=28"
+   ],
+   "errores": []
+  },
+  "plata-base-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ],
+   "errores": []
+  },
+  "progreso-base-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big green=68",
+    "big=28",
+    "big=28"
+   ],
+   "errores": []
+  },
+  "hoy-tight-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=28"
+   ],
+   "errores": []
+  },
+  "deudas-tight-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=58",
+    "big=28"
+   ],
+   "errores": []
+  },
+  "plata-tight-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [
+    "₡43,000 ✕ Podés bajar el ahorro o l"
+   ],
+   "fit": [
+    "big=68",
+    "num=20",
+    "big=28"
+   ],
+   "errores": []
+  },
+  "progreso-tight-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big green=68",
+    "big=28",
+    "big=28"
+   ],
+   "errores": []
+  },
+  "hoy-vacio-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "num=28"
+   ],
+   "errores": []
+  },
+  "deudas-vacio-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ],
+   "errores": []
+  },
+  "plata-vacio-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "num=20"
+   ],
+   "errores": []
+  },
+  "progreso-vacio-320": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big green=68",
+    "big=28"
+   ],
+   "errores": []
+  }
+ },
+ "capas": {
+  "440-light": {
+   "sinHoja": 2,
+   "conYaPague": 3,
+   "cuales": [
+    "hoyCajitas",
+    "tabs",
+    "sheet"
+   ]
+  },
+  "440-dark": {
+   "sinHoja": 2,
+   "conYaPague": 3,
+   "cuales": [
+    "hoyCajitas",
+    "tabs",
+    "sheet"
+   ]
+  },
+  "320-light": {
+   "sinHoja": 2,
+   "conYaPague": 3,
+   "cuales": [
+    "hoyCajitas",
+    "tabs",
+    "sheet"
+   ]
+  },
+  "320-dark": {
+   "sinHoja": 2,
+   "conYaPague": 3,
+   "cuales": [
+    "hoyCajitas",
+    "tabs",
+    "sheet"
+   ]
+  }
+ },
+ "costuras": [
+  "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp5/costura-despues-noche-hojadeuda-0.png",
+  "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp5/costura-despues-noche-hojadeuda-300.png"
+ ]
+}

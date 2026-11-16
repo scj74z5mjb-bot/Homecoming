@@ -1,0 +1,698 @@
+{
+ "440 light es normal progreso": {
+  "doc_sw": 440,
+  "doc_cw": 440,
+  "fila": "Intereses en 2026 | ₡331,949 | ›",
+  "izq": 20,
+  "der": 420,
+  "renglones_rotulo": 1,
+  "tarjeta_a_fila": 18,
+  "fila_a_como": 6
+ },
+ "440 light es normal hoja": {
+  "doc_sw": 440,
+  "doc_cw": 440,
+  "sheet_sw": 440,
+  "sheet_cw": 440,
+  "body_sw": 396,
+  "body_cw": 396,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Tarjeta | ₡47,705",
+    "hueco": 268.7,
+    "alto": 49.5
+   },
+   {
+    "txt": "Préstamo Popular | ₡195,044",
+    "hueco": 170.5,
+    "alto": 48.5
+   },
+   {
+    "txt": "Carro | ₡89,200",
+    "hueco": 279,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | ₡4,125,247",
+    "hueco": 205.4,
+    "alto": 49.5
+   },
+   {
+    "txt": "Solo el mínimo | ₡6,465,262",
+    "hueco": 180.1,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | en 3 años y 5 meses",
+    "hueco": 164,
+    "alto": 22.5
+   },
+   {
+    "txt": "Solo el mínimo | en 5 años y 3 meses",
+    "hueco": 141.7,
+    "alto": 22.5
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡331,949",
+    "ancho_tinta": 149.3,
+    "der": 171.3,
+    "borde": 418
+   },
+   {
+    "txt": "₡2,340,015",
+    "ancho_tinta": 176.4,
+    "der": 198.4,
+    "borde": 418
+   }
+  ],
+  "titulo": {
+   "txt": "Lo que pagaste en intereses",
+   "alto": 21.3,
+   "sw": 282,
+   "cw": 282
+  },
+  "renglones": [],
+  "alto_contenido": 956,
+  "alto_pantalla": 956
+ },
+ "440 light es normal errores": [],
+ "440 dark es normal progreso": {
+  "doc_sw": 440,
+  "doc_cw": 440,
+  "fila": "Intereses en 2026 | ₡331,949 | ›",
+  "izq": 20,
+  "der": 420,
+  "renglones_rotulo": 1,
+  "tarjeta_a_fila": 18,
+  "fila_a_como": 6
+ },
+ "440 dark es normal hoja": {
+  "doc_sw": 440,
+  "doc_cw": 440,
+  "sheet_sw": 440,
+  "sheet_cw": 440,
+  "body_sw": 396,
+  "body_cw": 396,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Tarjeta | ₡47,705",
+    "hueco": 268.7,
+    "alto": 49.5
+   },
+   {
+    "txt": "Préstamo Popular | ₡195,044",
+    "hueco": 170.5,
+    "alto": 48.5
+   },
+   {
+    "txt": "Carro | ₡89,200",
+    "hueco": 279,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | ₡4,125,247",
+    "hueco": 205.4,
+    "alto": 49.5
+   },
+   {
+    "txt": "Solo el mínimo | ₡6,465,262",
+    "hueco": 180.1,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | en 3 años y 5 meses",
+    "hueco": 164,
+    "alto": 22.5
+   },
+   {
+    "txt": "Solo el mínimo | en 5 años y 3 meses",
+    "hueco": 141.7,
+    "alto": 22.5
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡331,949",
+    "ancho_tinta": 149.3,
+    "der": 171.3,
+    "borde": 418
+   },
+   {
+    "txt": "₡2,340,015",
+    "ancho_tinta": 176.4,
+    "der": 198.4,
+    "borde": 418
+   }
+  ],
+  "titulo": {
+   "txt": "Lo que pagaste en intereses",
+   "alto": 21.3,
+   "sw": 282,
+   "cw": 282
+  },
+  "renglones": [],
+  "alto_contenido": 956,
+  "alto_pantalla": 956
+ },
+ "440 dark es normal errores": [],
+ "320 light es normal progreso": {
+  "doc_sw": 320,
+  "doc_cw": 320,
+  "fila": "Intereses en 2026 | ₡331,949 | ›",
+  "izq": 20,
+  "der": 300,
+  "renglones_rotulo": 2,
+  "tarjeta_a_fila": 18,
+  "fila_a_como": 6
+ },
+ "320 light es normal hoja": {
+  "doc_sw": 320,
+  "doc_cw": 320,
+  "sheet_sw": 320,
+  "sheet_cw": 320,
+  "body_sw": 276,
+  "body_cw": 276,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Tarjeta | ₡47,705",
+    "hueco": 148.7,
+    "alto": 49.5
+   },
+   {
+    "txt": "Préstamo Popular | ₡195,044",
+    "hueco": 50.5,
+    "alto": 48.5
+   },
+   {
+    "txt": "Carro | ₡89,200",
+    "hueco": 159,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | ₡4,125,247",
+    "hueco": 85.4,
+    "alto": 49.5
+   },
+   {
+    "txt": "Solo el mínimo | ₡6,465,262",
+    "hueco": 60.1,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | en 3 años y 5 meses",
+    "hueco": 44,
+    "alto": 22.5
+   },
+   {
+    "txt": "Solo el mínimo | en 5 años y 3 meses",
+    "hueco": 21.7,
+    "alto": 22.5
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡331,949",
+    "ancho_tinta": 149.3,
+    "der": 171.3,
+    "borde": 298
+   },
+   {
+    "txt": "₡2,340,015",
+    "ancho_tinta": 176.4,
+    "der": 198.4,
+    "borde": 298
+   }
+  ],
+  "titulo": {
+   "txt": "Lo que pagaste en intereses",
+   "alto": 42.5,
+   "sw": 162,
+   "cw": 162
+  },
+  "renglones": [
+   {
+    "txt": "en intereses este año, de lo que anotaste",
+    "renglones": 2
+   },
+   {
+    "txt": "menos en intereses que pagando solo el mínimo",
+    "renglones": 2
+   }
+  ],
+  "alto_contenido": 836,
+  "alto_pantalla": 568
+ },
+ "320 light es normal errores": [],
+ "320 dark es normal hoja": {
+  "doc_sw": 320,
+  "doc_cw": 320,
+  "sheet_sw": 320,
+  "sheet_cw": 320,
+  "body_sw": 276,
+  "body_cw": 276,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Tarjeta | ₡47,705",
+    "hueco": 148.7,
+    "alto": 49.5
+   },
+   {
+    "txt": "Préstamo Popular | ₡195,044",
+    "hueco": 50.5,
+    "alto": 48.5
+   },
+   {
+    "txt": "Carro | ₡89,200",
+    "hueco": 159,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | ₡4,125,247",
+    "hueco": 85.4,
+    "alto": 49.5
+   },
+   {
+    "txt": "Solo el mínimo | ₡6,465,262",
+    "hueco": 60.1,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | en 3 años y 5 meses",
+    "hueco": 44,
+    "alto": 22.5
+   },
+   {
+    "txt": "Solo el mínimo | en 5 años y 3 meses",
+    "hueco": 21.7,
+    "alto": 22.5
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡331,949",
+    "ancho_tinta": 149.3,
+    "der": 171.3,
+    "borde": 298
+   },
+   {
+    "txt": "₡2,340,015",
+    "ancho_tinta": 176.4,
+    "der": 198.4,
+    "borde": 298
+   }
+  ],
+  "titulo": {
+   "txt": "Lo que pagaste en intereses",
+   "alto": 42.5,
+   "sw": 162,
+   "cw": 162
+  },
+  "renglones": [
+   {
+    "txt": "en intereses este año, de lo que anotaste",
+    "renglones": 2
+   },
+   {
+    "txt": "menos en intereses que pagando solo el mínimo",
+    "renglones": 2
+   }
+  ],
+  "alto_contenido": 836,
+  "alto_pantalla": 568
+ },
+ "320 dark es normal errores": [],
+ "440 light en normal progreso": {
+  "doc_sw": 440,
+  "doc_cw": 440,
+  "fila": "Interest in 2026 | ₡331,949 | ›",
+  "izq": 20,
+  "der": 420,
+  "renglones_rotulo": 1,
+  "tarjeta_a_fila": 18,
+  "fila_a_como": 6
+ },
+ "440 light en normal hoja": {
+  "doc_sw": 440,
+  "doc_cw": 440,
+  "sheet_sw": 440,
+  "sheet_cw": 440,
+  "body_sw": 396,
+  "body_cw": 396,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Tarjeta | ₡47,705",
+    "hueco": 268.7,
+    "alto": 49.5
+   },
+   {
+    "txt": "Préstamo Popular | ₡195,044",
+    "hueco": 170.5,
+    "alto": 48.5
+   },
+   {
+    "txt": "Carro | ₡89,200",
+    "hueco": 279,
+    "alto": 48.5
+   },
+   {
+    "txt": "With your plan | ₡4,125,247",
+    "hueco": 181.3,
+    "alto": 49.5
+   },
+   {
+    "txt": "Only the minimum | ₡6,465,262",
+    "hueco": 152.5,
+    "alto": 48.5
+   },
+   {
+    "txt": "With your plan | in 3 years and 5 months",
+    "hueco": 116.6,
+    "alto": 22.5
+   },
+   {
+    "txt": "Only the minimum | in 5 years and 3 months",
+    "hueco": 91.1,
+    "alto": 22.5
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡331,949",
+    "ancho_tinta": 149.3,
+    "der": 171.3,
+    "borde": 418
+   },
+   {
+    "txt": "₡2,340,015",
+    "ancho_tinta": 176.4,
+    "der": 198.4,
+    "borde": 418
+   }
+  ],
+  "titulo": {
+   "txt": "What you paid in interest",
+   "alto": 21.3,
+   "sw": 288,
+   "cw": 288
+  },
+  "renglones": [],
+  "alto_contenido": 956,
+  "alto_pantalla": 956
+ },
+ "440 light en normal errores": [],
+ "320 light en normal hoja": {
+  "doc_sw": 320,
+  "doc_cw": 320,
+  "sheet_sw": 320,
+  "sheet_cw": 320,
+  "body_sw": 276,
+  "body_cw": 276,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Tarjeta | ₡47,705",
+    "hueco": 148.7,
+    "alto": 49.5
+   },
+   {
+    "txt": "Préstamo Popular | ₡195,044",
+    "hueco": 50.5,
+    "alto": 48.5
+   },
+   {
+    "txt": "Carro | ₡89,200",
+    "hueco": 159,
+    "alto": 48.5
+   },
+   {
+    "txt": "With your plan | ₡4,125,247",
+    "hueco": 61.3,
+    "alto": 49.5
+   },
+   {
+    "txt": "Only the minimum | ₡6,465,262",
+    "hueco": 32.5,
+    "alto": 48.5
+   },
+   {
+    "txt": "With your plan | in 3 years and 5 months",
+    "hueco": 12,
+    "alto": 45
+   },
+   {
+    "txt": "Only the minimum | in 5 years and 3 months",
+    "hueco": 12,
+    "alto": 45
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡331,949",
+    "ancho_tinta": 149.3,
+    "der": 171.3,
+    "borde": 298
+   },
+   {
+    "txt": "₡2,340,015",
+    "ancho_tinta": 176.4,
+    "der": 198.4,
+    "borde": 298
+   }
+  ],
+  "titulo": {
+   "txt": "What you paid in interest",
+   "alto": 42.5,
+   "sw": 168,
+   "cw": 168
+  },
+  "renglones": [
+   {
+    "txt": "in interest this year, from what you logged",
+    "renglones": 2
+   },
+   {
+    "txt": "less interest than paying only the minimum",
+    "renglones": 2
+   },
+   {
+    "txt": "in 3 years and 5 months",
+    "renglones": 2
+   },
+   {
+    "txt": "in 5 years and 3 months",
+    "renglones": 2
+   }
+  ],
+  "alto_contenido": 906,
+  "alto_pantalla": 568
+ },
+ "320 light en normal errores": [],
+ "440 light es notermina hoja": {
+  "doc_sw": 440,
+  "doc_cw": 440,
+  "sheet_sw": 440,
+  "sheet_cw": 440,
+  "body_sw": 396,
+  "body_cw": 396,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Tarjeta Davivienda | ₡30,000",
+    "hueco": 175.1,
+    "alto": 49.5
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡30,000",
+    "ancho_tinta": 129.5,
+    "der": 151.5,
+    "borde": 418
+   }
+  ],
+  "titulo": {
+   "txt": "Lo que pagaste en intereses",
+   "alto": 21.3,
+   "sw": 282,
+   "cw": 282
+  },
+  "renglones": [
+   {
+    "txt": "Con solo el mínimo, Tarjeta Davivienda no termina: los intereses le ganan al pago.",
+    "renglones": 2
+   }
+  ],
+  "alto_contenido": 956,
+  "alto_pantalla": 956
+ },
+ "440 light es notermina errores": [],
+ "440 light es sinpagos hoja": {
+  "doc_sw": 440,
+  "doc_cw": 440,
+  "sheet_sw": 440,
+  "sheet_cw": 440,
+  "body_sw": 396,
+  "body_cw": 396,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Con tu plan | ₡4,125,247",
+    "hueco": 205.4,
+    "alto": 49.5
+   },
+   {
+    "txt": "Solo el mínimo | ₡6,465,262",
+    "hueco": 180.1,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | en 3 años y 5 meses",
+    "hueco": 164,
+    "alto": 22.5
+   },
+   {
+    "txt": "Solo el mínimo | en 5 años y 3 meses",
+    "hueco": 141.7,
+    "alto": 22.5
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡0",
+    "ancho_tinta": 42.9,
+    "der": 64.9,
+    "borde": 418
+   },
+   {
+    "txt": "₡2,340,015",
+    "ancho_tinta": 176.4,
+    "der": 198.4,
+    "borde": 418
+   }
+  ],
+  "titulo": {
+   "txt": "Lo que pagaste en intereses",
+   "alto": 21.3,
+   "sw": 282,
+   "cw": 282
+  },
+  "renglones": [],
+  "alto_contenido": 956,
+  "alto_pantalla": 956
+ },
+ "440 light es sinpagos errores": [],
+ "320 light es notermina hoja": {
+  "doc_sw": 320,
+  "doc_cw": 320,
+  "sheet_sw": 320,
+  "sheet_cw": 320,
+  "body_sw": 276,
+  "body_cw": 276,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Tarjeta Davivienda | ₡30,000",
+    "hueco": 55.1,
+    "alto": 49.5
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡30,000",
+    "ancho_tinta": 129.5,
+    "der": 151.5,
+    "borde": 298
+   }
+  ],
+  "titulo": {
+   "txt": "Lo que pagaste en intereses",
+   "alto": 42.5,
+   "sw": 162,
+   "cw": 162
+  },
+  "renglones": [
+   {
+    "txt": "en intereses este año, de lo que anotaste",
+    "renglones": 2
+   },
+   {
+    "txt": "Con solo el mínimo, Tarjeta Davivienda no termina: los intereses le ganan al pago.",
+    "renglones": 3
+   }
+  ],
+  "alto_contenido": 568,
+  "alto_pantalla": 568
+ },
+ "320 light es notermina errores": [],
+ "320 light es sinpagos hoja": {
+  "doc_sw": 320,
+  "doc_cw": 320,
+  "sheet_sw": 320,
+  "sheet_cw": 320,
+  "body_sw": 276,
+  "body_cw": 276,
+  "problemas": [],
+  "filas": [
+   {
+    "txt": "Con tu plan | ₡4,125,247",
+    "hueco": 85.4,
+    "alto": 49.5
+   },
+   {
+    "txt": "Solo el mínimo | ₡6,465,262",
+    "hueco": 60.1,
+    "alto": 48.5
+   },
+   {
+    "txt": "Con tu plan | en 3 años y 5 meses",
+    "hueco": 44,
+    "alto": 22.5
+   },
+   {
+    "txt": "Solo el mínimo | en 5 años y 3 meses",
+    "hueco": 21.7,
+    "alto": 22.5
+   }
+  ],
+  "grandes": [
+   {
+    "txt": "₡0",
+    "ancho_tinta": 42.9,
+    "der": 64.9,
+    "borde": 298
+   },
+   {
+    "txt": "₡2,340,015",
+    "ancho_tinta": 176.4,
+    "der": 198.4,
+    "borde": 298
+   }
+  ],
+  "titulo": {
+   "txt": "Lo que pagaste en intereses",
+   "alto": 42.5,
+   "sw": 162,
+   "cw": 162
+  },
+  "renglones": [
+   {
+    "txt": "Todavía no anotaste pagos este año.",
+    "renglones": 2
+   },
+   {
+    "txt": "menos en intereses que pagando solo el mínimo",
+    "renglones": 2
+   }
+  ],
+  "alto_contenido": 671,
+  "alto_pantalla": 568
+ },
+ "320 light es sinpagos errores": []
+}

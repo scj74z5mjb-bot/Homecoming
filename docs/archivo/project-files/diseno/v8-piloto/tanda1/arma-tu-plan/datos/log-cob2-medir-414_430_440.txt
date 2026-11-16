@@ -1,0 +1,15 @@
+p1-cuotas-vacio-414-dia pasa
+p1-cuotas-lleno-414-dia pasa
+p1-cuotas-vacio-414-noche pasa
+p1-cuotas-lleno-414-noche pasa
+p1-cuotas-vacio-430-dia pasa
+p1-cuotas-lleno-430-dia pasa
+p1-cuotas-vacio-430-noche pasa
+p1-cuotas-lleno-430-noche pasa
+p1-cuotas-vacio-440-dia pasa
+p1-cuotas-lleno-440-dia pasa
+p1-cuotas-vacio-440-noche pasa
+p1-cuotas-lleno-440-noche pasa
+
+12 de 12 casos pasan
+PASA

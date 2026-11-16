@@ -1,0 +1,371 @@
+{
+ "D1_31oct_antes": {
+  "num": {
+   "L": "2026-10-30",
+   "debt": 125000,
+   "paid": 0,
+   "pm": 0,
+   "left": 675000,
+   "racha": 0,
+   "pays": [],
+   "bal": [
+    [
+     "Visa",
+     300000
+    ],
+    [
+     "Préstamo",
+     1200000
+    ]
+   ]
+  },
+  "filas": [
+   [
+    "Visa",
+    "₡65,000",
+    false,
+    "toca pagar el 5"
+   ],
+   [
+    "Préstamo",
+    "₡60,000",
+    false,
+    "toca pagar el 10"
+   ]
+  ],
+  "tarjeta": null,
+  "hoy": [
+   "Tu próximo pago",
+   "₡65,000",
+   "Visa",
+   "Toca pagar el 5 de octubre.",
+   "Ya pagué",
+   "Ver los 2 pagos del mes",
+   "›",
+   "Anotar un pago extra",
+   "›",
+   "Tu deuda, en horas de trabajo",
+   "216 h",
+   "›",
+   "Hasta tu día de pago",
+   "₡675,000",
+   "hasta el 30",
+   "›"
+  ],
+  "tu_plata": [
+   "Lo que te queda",
+   "₡675,000",
+   "Por día",
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,200,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Por pagar",
+   "−₡125,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡675,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste."
+  ]
+ },
+ "D1_31oct_despues": {
+  "num": {
+   "L": "2026-10-30",
+   "debt": 125000,
+   "paid": 65000,
+   "pm": 65000,
+   "left": 675000,
+   "racha": 0,
+   "pays": [
+    [
+     "v",
+     "2026-10-31",
+     65000,
+     null
+    ]
+   ],
+   "bal": [
+    [
+     "Visa",
+     244000
+    ],
+    [
+     "Préstamo",
+     1200000
+    ]
+   ]
+  },
+  "filas": [
+   [
+    "Visa",
+    "₡65,000",
+    true,
+    "pagado el 31"
+   ],
+   [
+    "Préstamo",
+    "₡60,000",
+    false,
+    "toca pagar el 10"
+   ]
+  ],
+  "tarjeta": null,
+  "hoy": [
+   "Tu próximo pago",
+   "₡60,000",
+   "Préstamo",
+   "Toca pagar el 10 de octubre.",
+   "Ya pagué",
+   "Ver los 2 pagos del mes",
+   "1 ya pagado",
+   "›",
+   "Anotar un pago extra",
+   "›",
+   "Tu deuda, en horas de trabajo",
+   "208 h",
+   "8 h menos desde que empezaste",
+   "›",
+   "Hasta tu día de pago",
+   "₡675,000"
+  ],
+  "tu_plata": [
+   "Lo que te queda",
+   "₡675,000",
+   "Por día",
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,200,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Pagado ✓",
+   "−₡65,000",
+   "›",
+   "Tus deudas",
+   "Por pagar",
+   "−₡60,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas"
+  ]
+ },
+ "D1_1nov": {
+  "num": {
+   "L": "2026-10-30",
+   "debt": 125000,
+   "paid": 65000,
+   "pm": 0,
+   "left": 675000,
+   "racha": 0,
+   "pays": [
+    [
+     "v",
+     "2026-10-31",
+     65000,
+     null
+    ]
+   ],
+   "bal": [
+    [
+     "Visa",
+     244000
+    ],
+    [
+     "Préstamo",
+     1200000
+    ]
+   ]
+  },
+  "filas": [
+   [
+    "Visa",
+    "₡65,000",
+    false,
+    "toca pagar el 5"
+   ],
+   [
+    "Préstamo",
+    "₡60,000",
+    false,
+    "toca pagar el 10"
+   ]
+  ],
+  "tarjeta": [
+   [
+    "Visa",
+    "2026-11",
+    "₡65,000"
+   ],
+   [
+    "Préstamo",
+    "2026-11",
+    "₡60,000"
+   ]
+  ],
+  "hoy": [
+   "Tu próximo pago",
+   "₡65,000",
+   "Visa",
+   "Toca pagar el 5 de noviembre.",
+   "Ya pagué",
+   "Ver los 2 pagos del mes",
+   "›",
+   "Anotar un pago extra",
+   "›",
+   "Tu deuda, en horas de trabajo",
+   "208 h",
+   "8 h menos desde que empezaste",
+   "›",
+   "Hasta tu día de pago",
+   "₡675,000",
+   "hasta el 30"
+  ],
+  "tu_plata": [
+   "Lo que te queda",
+   "₡675,000",
+   "Por día",
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,200,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Por pagar",
+   "−₡125,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡675,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste."
+  ]
+ },
+ "D1_6nov": {
+  "num": {
+   "L": "2026-10-30",
+   "debt": 125000,
+   "paid": 65000,
+   "pm": 0,
+   "left": 675000,
+   "racha": 0,
+   "pays": [
+    [
+     "v",
+     "2026-10-31",
+     65000,
+     null
+    ]
+   ],
+   "bal": [
+    [
+     "Visa",
+     244000
+    ],
+    [
+     "Préstamo",
+     1200000
+    ]
+   ]
+  },
+  "filas": [
+   [
+    "Visa",
+    "₡65,000",
+    false,
+    "toca pagar el 5"
+   ],
+   [
+    "Préstamo",
+    "₡60,000",
+    false,
+    "toca pagar el 10"
+   ]
+  ],
+  "tarjeta": [
+   [
+    "Visa",
+    "2026-11",
+    "₡65,000"
+   ],
+   [
+    "Préstamo",
+    "2026-11",
+    "₡60,000"
+   ]
+  ],
+  "hoy": [
+   "Tu próximo pago",
+   "₡65,000",
+   "Visa",
+   "Toca pagar el 5 de noviembre.",
+   "Ya pagué",
+   "Ver los 2 pagos del mes",
+   "›",
+   "Anotar un pago extra",
+   "›",
+   "Tu deuda, en horas de trabajo",
+   "208 h",
+   "8 h menos desde que empezaste",
+   "›",
+   "Hasta tu día de pago",
+   "₡675,000",
+   "hasta el 30"
+  ],
+  "tu_plata": [
+   "Lo que te queda",
+   "₡675,000",
+   "Por día",
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,200,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Por pagar",
+   "−₡125,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡675,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste."
+  ]
+ },
+ "D1_err": [],
+ "D2_deudas_botones": [
+  "total|Ver deuda por deuda ›",
+  "dhist|Visa mínimo ₡25,000 · 36% · toca pagar el 5 ₡244,0",
+  "dhist|Préstamo cuota ₡60,000 · 20% · toca pagar el 10 ₡1",
+  "edit|+ Agregar una deuda",
+  "budget|Cambiar mi pago",
+  "whatif|¿Y si…?",
+  "wiz-open|Revisar mi plan paso a paso",
+  "dhist|Visa pagado el 10 ₡65,000 ›",
+  "dhist|Préstamo pagado el 10 ₡60,000 ›",
+  "tour|¿Cómo funciona esta pantalla? ›"
+ ],
+ "D2_hoja_deuda": null,
+ "D2_hoy_botones": [
+  "month|Ver los 2 pagos del mes 2 ya pagados ›",
+  "extra|Anotar un pago extra ›",
+  "total|Tu deuda, en horas de trabajo 202 h 13 h menos des",
+  "until|Hasta tu día de pago ₡675,000 hasta el 30 ›",
+  "fund|01 Empezá tu ahorro de emergencia Aunque sea poqui",
+  "tour|¿Cómo funciona esta pantalla? ›"
+ ]
+}

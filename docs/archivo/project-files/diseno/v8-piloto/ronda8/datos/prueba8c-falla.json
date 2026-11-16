@@ -1,0 +1,342 @@
+{
+ "enc-lisa-titulo-en-la-barra-440-dia": {
+  "donde": "barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 1,
+  "letra": "17px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-en-la-barra-440-noche": {
+  "donde": "barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 1,
+  "letra": "17px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-en-la-barra-390-dia": {
+  "donde": "barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 2,
+  "letra": "17px/600",
+  "altoBarra": 60,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=64",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-en-la-barra-390-noche": {
+  "donde": "barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 2,
+  "letra": "17px/600",
+  "altoBarra": 60,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=64",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-en-la-barra-320-dia": {
+  "donde": "barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 2,
+  "letra": "17px/600",
+  "altoBarra": 60,
+  "revision": {
+   "fuera": [],
+   "cortado": [
+    "amt 95>40",
+    "amt 95>40",
+    "amt 80>40"
+   ],
+   "encima": [
+    "₡9,200,000 ✕ ›",
+    "₡6,400,000 ✕ ›",
+    "₡620,000 ✕ ›"
+   ],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [
+    "amt 95>40",
+    "amt 95>40",
+    "amt 80>40"
+   ],
+   "encima": [
+    "₡9,200,000 ✕ ›",
+    "₡6,400,000 ✕ ›",
+    "₡620,000 ✕ ›"
+   ],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-en-la-barra-320-noche": {
+  "donde": "barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 2,
+  "letra": "17px/600",
+  "altoBarra": 60,
+  "revision": {
+   "fuera": [],
+   "cortado": [
+    "amt 95>40",
+    "amt 95>40",
+    "amt 80>40"
+   ],
+   "encima": [
+    "₡9,200,000 ✕ ›",
+    "₡6,400,000 ✕ ›",
+    "₡620,000 ✕ ›"
+   ],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [
+    "amt 95>40",
+    "amt 95>40",
+    "amt 80>40"
+   ],
+   "encima": [
+    "₡9,200,000 ✕ ›",
+    "₡6,400,000 ✕ ›",
+    "₡620,000 ✕ ›"
+   ],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-en-la-barra-historial-390-dia": {
+  "donde": "barra",
+  "texto": "Historial de pagos",
+  "lineas": 1,
+  "letra": "17px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big green=68",
+    "big=28",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-grande-bajo-la-barra-440-dia": {
+  "donde": "bajo la barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 1,
+  "letra": "22px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-grande-bajo-la-barra-440-noche": {
+  "donde": "bajo la barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 1,
+  "letra": "22px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-grande-bajo-la-barra-390-dia": {
+  "donde": "bajo la barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 1,
+  "letra": "22px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=64",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-grande-bajo-la-barra-390-noche": {
+  "donde": "bajo la barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 1,
+  "letra": "22px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=64",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-grande-bajo-la-barra-320-dia": {
+  "donde": "bajo la barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 1,
+  "letra": "17px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [
+    "amt 95>40",
+    "amt 95>40",
+    "amt 80>40"
+   ],
+   "encima": [
+    "₡9,200,000 ✕ ›",
+    "₡6,400,000 ✕ ›",
+    "₡620,000 ✕ ›"
+   ],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [
+    "amt 95>40",
+    "amt 95>40",
+    "amt 80>40"
+   ],
+   "encima": [
+    "₡9,200,000 ✕ ›",
+    "₡6,400,000 ✕ ›",
+    "₡620,000 ✕ ›"
+   ],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-grande-bajo-la-barra-320-noche": {
+  "donde": "bajo la barra",
+  "texto": "Lo que debés, deuda por deuda",
+  "lineas": 1,
+  "letra": "17px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [
+    "amt 95>40",
+    "amt 95>40",
+    "amt 80>40"
+   ],
+   "encima": [
+    "₡9,200,000 ✕ ›",
+    "₡6,400,000 ✕ ›",
+    "₡620,000 ✕ ›"
+   ],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [
+    "amt 95>40",
+    "amt 95>40",
+    "amt 80>40"
+   ],
+   "encima": [
+    "₡9,200,000 ✕ ›",
+    "₡6,400,000 ✕ ›",
+    "₡620,000 ✕ ›"
+   ],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ },
+ "enc-lisa-titulo-grande-bajo-la-barra-historial-390-dia": {
+  "donde": "bajo la barra",
+  "texto": "Historial de pagos",
+  "lineas": 1,
+  "letra": "22px/600",
+  "altoBarra": 56,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big green=68",
+    "big=28",
+    "big=28"
+   ]
+  },
+  "errores": 0
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/t1/atp/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "arma-tu-plan-vidrio.html",
+ "title": "Armá tu plan en Vidrio",
+ "h1": "Armá tu plan, antes y después",
+ "intro": [
+  "A la izquierda, la 7.114. A la derecha, en «Vidrio». Las mismas palabras, los mismos campos, los mismos botones y el mismo orden de pasos.",
+  "Es una sola pregunta: si lo aprobás así o si querés cambiar algo."
+ ],
+ "tabla": [
+  [
+   "Qué cambia",
+   "7.114",
+   "Vidrio"
+  ],
+  [
+   "Botón principal de cada paso",
+   "Índigo",
+   "Albaricoque"
+  ],
+  [
+   "Los demás botones",
+   "Con fondo",
+   "Sin fondo"
+  ],
+  [
+   "Pregunta del paso",
+   "Sobre crema",
+   "Sobre índigo"
+  ],
+  [
+   "Letra de títulos y preguntas",
+   "Con remates",
+   "Sin remates"
+  ],
+  [
+   "Peso de títulos y preguntas",
+   "Negrita",
+   "Normal"
+  ],
+  [
+   "Rótulo del paso, «Tu plan» y «Este mes»",
+   "Minúsculas",
+   "Mayúsculas"
+  ],
+  [
+   "Frases de ayuda",
+   "17 px",
+   "13 px, gris"
+  ],
+  [
+   "Cajas de resultado",
+   "Celeste",
+   "Claro"
+  ],
+  [
+   "Dibujo del inicio",
+   "Sobre el título",
+   "Bajo el título"
+  ],
+  [
+   "Cajita «Tus pagos»",
+   "Sobre la pregunta",
+   "Bajo la pregunta"
+  ],
+  [
+   "Cajas en «Tu plan»",
+   "7",
+   "4"
+  ],
+  [
+   "Textos en negrita o de color en «Tu plan»",
+   "17",
+   "9"
+  ],
+  [
+   "Lo mismo al anotar una deuda",
+   "7",
+   "12"
+  ]
+ ],
+ "notas": [
+  "La tabla trae lo principal. Lo demás se ve en las fotos: el selector «Tipo» en blanco con la opción elegida en celeste, los campos en blanco, rayas entre filas, la deuda que se edita con contorno y «Cambiar» como enlace. La barra de arriba en índigo es la que aprobaste en las pestañas.",
+  "Al anotar una deuda los textos en negrita suben de 7 a 12: los rótulos de los campos pasan a un peso un poco mayor.",
+  "La letra del título de la 7.114 en estas fotos es parecida a la de tu iPhone, no la misma. Las fotos salen de Chromium, que no trae esa letra."
+ ],
+ "secciones": [
+  {
+   "h": "1 · El inicio",
+   "p": "El dibujo se queda. Pasa de estar sobre el título a estar debajo.",
+   "imgs": [
+    [
+     "1-inicio.png",
+     "El inicio de Armá tu plan, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · Anotar una deuda",
+   "p": "El rótulo del paso pasa a mayúsculas, como en las pestañas. Los rótulos de los campos siguen en minúsculas. Las frases de ayuda van más chicas y en gris.",
+   "imgs": [
+    [
+     "2-deuda.png",
+     "Anotar una deuda, antes y después",
+     "n"
+    ],
+    [
+     "20-donde.png",
+     "Con «¿Dónde la encuentro?» abierto, antes y después",
+     "n"
+    ],
+    [
+     "19-no-la-se.png",
+     "Con «No la sé» marcada, antes y después",
+     "n"
+    ],
+    [
+     "18-cuotas.png",
+     "Una compra a cuotas, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "3 · «¿Cuánto más podés pagar cada mes?»",
+   "p": "La cajita «Tus pagos» iba encima de la pregunta. Ahora va debajo.",
+   "imgs": [
+    [
+     "3-pago.png",
+     "El paso del pago al mes, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · El ahorro",
+   "p": "",
+   "imgs": [
+    [
+     "4-ahorro.png",
+     "El paso del ahorro, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "5 · Cómo pagar",
+   "p": "Los dos botones siguen del mismo tamaño. El sugerido lleva el color.",
+   "imgs": [
+    [
+     "5-camino.png",
+     "El paso de cómo pagar, antes y después",
+     "n"
+    ],
+    [
+     "22-cual.png",
+     "La hoja «¿Cuál me conviene?», antes y después",
+     "n"
+    ]
+   ],
+   "nota": "La hoja «¿Cuál me conviene?» sigue subiendo de abajo, como en la 7.114. Es oscura también de día, como las hojas de «Vidrio». En la maqueta sale sin la calculadora: si el dibujo vuelve y dónde, lo decidís en la página de los dibujos."
+  },
+  {
+   "h": "6 · Tu plan",
+   "p": "Tres cajas pasan a filas: «Empezás por», la fecha en que queda en cero y «Ahorro al mes».",
+   "imgs": [
+    [
+     "6-tu-plan.png",
+     "Tu plan, antes y después",
+     "n"
+    ],
+    [
+     "21-otro-camino.png",
+     "Tu plan con el otro camino elegido, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "7 · Cuando un dato está mal",
+   "p": "El aviso sigue en rojo, con las mismas palabras.",
+   "imgs": [
+    [
+     "7-error.png",
+     "Un dato mal escrito, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "8 · Cuando el plan no termina",
+   "p": "En la 7.114 «Usar ₡7,000» y «Siguiente» son índigo los dos. En «Vidrio» hay un solo botón de color por pantalla. En el paso 2 es «Siguiente» y «Usar ₡7,000» va con borde. En «Tu plan» «Usar ₡7,000» es el único botón y lleva el color.",
+   "imgs": [
+    [
+     "8-no-termina.png",
+     "El paso 2 con un plan que no termina, antes y después",
+     "n"
+    ],
+    [
+     "9-plan-no-termina.png",
+     "Tu plan cuando no termina, antes y después",
+     "n"
+    ]
+   ],
+   "nota": "El monto es de prueba."
+  },
+  {
+   "h": "9 · De noche",
+   "p": "",
+   "imgs": [
+    [
+     "10-deuda-noche.png",
+     "Anotar una deuda de noche, antes y después",
+     "n"
+    ],
+    [
+     "12-camino-noche.png",
+     "Cómo pagar de noche, antes y después",
+     "n"
+    ],
+    [
+     "11-tu-plan-noche.png",
+     "Tu plan de noche, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "10 · En un teléfono chico",
+   "p": "A 320 px de ancho.",
+   "imgs": [
+    [
+     "13-chico-deuda.png",
+     "Anotar una deuda a 320 px, antes y después",
+     "n"
+    ],
+    [
+     "14-chico-plan.png",
+     "Tu plan a 320 px, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "11 · Con muchas deudas, al editar y con datos largos",
+   "p": "En la 7.114 la deuda ya anotada se corta con «…» cuando no cabe. En «Vidrio» baja de renglón y se lee entera. El nombre y el monto son de prueba.",
+   "imgs": [
+    [
+     "15-seis.png",
+     "Con seis deudas anotadas, antes y después",
+     "n"
+    ],
+    [
+     "16-editar.png",
+     "Al editar una deuda, antes y después",
+     "n"
+    ],
+    [
+     "17-nombre-largo.png",
+     "Con un nombre y un monto largos, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Cómo se midió y qué falta",
+   "p": "La armó un agente aparte. Las pruebas las escribió ese mismo agente y las vio fallar con un error puesto a propósito. Otro agente recontó los resultados y revisó esta página. Yo armé la página y las fotos.",
+   "imgs": [],
+   "lista": [
+    "31 estados, 9 anchos de pantalla, de día y de noche: pasan 540 de 558 casos.",
+    "Los 18 que no pasan son la hoja «¿Cuál me conviene?»: le falta la calculadora.",
+    "El resplandor bajo la franja es más corto que en las pestañas que aprobaste: 32 px contra 96. El agente lo acortó para que los rótulos de los campos no queden sobre el resplandor. La medida con 96 px no quedó guardada.",
+    "Al elegir el otro camino y volver atrás, el color se queda en el sugerido. La 7.114 hace lo mismo con el índigo. El spec dice «Al revisar, el botón lleno es el tuyo». No lo cambié: se lo paso a quien lleva la app.",
+    "No comprobado en iPhone, en Safari, con el teclado del iPhone, en inglés ni en el visor de claude.ai."
+   ]
+  }
+ ]
+}

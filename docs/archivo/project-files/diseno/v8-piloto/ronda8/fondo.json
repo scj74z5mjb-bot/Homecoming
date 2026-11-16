@@ -1,0 +1,15 @@
+{"capturas":"/mnt/project-files/diseno/v8-piloto/ronda8/capturas/","plantilla":"/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html","salida":"fondo-hoja-vidrio.html",
+"title":"Fondo de las hojas oscuras","h1":"El fondo de las hojas oscuras de «Vidrio»",
+"intro":["El brillo anaranjado de la esquina lo puso la maqueta. De día iba al 30 % de fuerza y de noche al 14 %; por eso de noche casi no se veía. Van cuatro fondos para la misma hoja. El fondo es el mismo para todas las hojas oscuras, así que abajo van también «Ya pagué» y un gasto del año."],
+"tabla":[["Fondo","Colores del anillo de día (mínimo 3)","¿Igual de día y de noche?"],
+["Hoja como está","2,64 a 2,99: no pasa","No"],
+["Hoja lisa","3,08 a 3,56: pasa","Sí"],
+["Luz detrás del dato","2,70 a 2,89: no pasa","Sí"],
+["Brillo suave, igual que de noche","2,97 a 3,15: pasa a medias","Sí"]],
+"notas":["La medida es el contraste de cada pedazo del anillo contra el fondo que tiene detrás. El texto pasa en los cuatro fondos (el más bajo da 5,17 a 1; el mínimo es 4,5). Medido en Chromium a 440 y a 320 px. No comprobado en iPhone ni en Safari."],
+"secciones":[
+{"h":"«Lo que debés, deuda por deuda», de día","p":"Los cuatro fondos en la misma hoja.","imgs":[["fondo-hoja-como-esta-total-440-dia.png","Hoja como está","a"],["fondo-hoja-lisa-total-440-dia.png","Hoja lisa","d"],["fondo-luz-detras-del-dato-total-440-dia.png","Luz detrás del dato","d"],["fondo-brillo-de-noche-tambien-de-dia-total-440-dia.png","Brillo suave, igual que de noche","d"]],"nota":"«Luz detrás del dato» casi no se ve y le baja el contraste al anillo. La armamos para comprobar tu idea de llevar la luz al centro: medida, no funciona en esta hoja."},
+{"h":"La misma hoja de noche","p":"De noche la hoja como está y la hoja lisa casi no se distinguen.","imgs":[["fondo-hoja-como-esta-total-440-noche.png","Hoja como está, de noche","a"],["fondo-hoja-lisa-total-440-noche.png","Hoja lisa, de noche","d"]]},
+{"h":"«Ya pagué», de día","p":"El mismo fondo en la hoja «Ya pagué».","imgs":[["fondo-hoja-como-esta-ya-pague-440-dia.png","Ya pagué · hoja como está","a"],["fondo-hoja-lisa-ya-pague-440-dia.png","Ya pagué · hoja lisa","d"]]},
+{"h":"Un gasto del año, de día","p":"El mismo fondo en la hoja de un gasto del año.","imgs":[["fondo-hoja-como-esta-gasto-440-dia.png","Gasto del año · hoja como está","a"],["fondo-hoja-lisa-gasto-440-dia.png","Gasto del año · hoja lisa","d"]]}
+]}

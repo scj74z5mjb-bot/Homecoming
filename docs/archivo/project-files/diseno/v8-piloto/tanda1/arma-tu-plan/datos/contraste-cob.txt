@@ -1,0 +1,563 @@
+/mnt/attach/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+== texto (peor de cada caso)
+entrada-deudas-con-plan-320-dia                                        1.05 (mín 4.5) «cuota · toca pagar el 15» #53596A/#304DB5 | NO PASAN: «Préstamo Coopenae» 1.92; «Préstamo Coopenae» 1.92; «cuota · toca pagar e» 1.05
+entrada-deudas-con-plan-320-noche                                      1.11 (mín 4.5) «cuota · toca pagar el 15» #CFD2DC/#B5C6FF | NO PASAN: «Préstamo Coopenae» 1.49; «Préstamo Coopenae» 1.49; «cuota · toca pagar e» 1.11
+entrada-deudas-con-plan-360-dia                                        1.05 (mín 4.5) «mínimo ₡20,000 + ₡95,000» #53596A/#304DB5 | NO PASAN: «mínimo ₡20,000 + ₡95» 1.05
+entrada-deudas-con-plan-360-noche                                      1.11 (mín 4.5) «mínimo ₡20,000 + ₡95,000» #CFD2DC/#B5C6FF | NO PASAN: «mínimo ₡20,000 + ₡95» 1.11
+entrada-deudas-con-plan-375-dia                                        1.05 (mín 4.5) «mínimo ₡20,000 + ₡95,000» #53596A/#304DB5 | NO PASAN: «mínimo ₡20,000 + ₡95» 1.05; «Suman ₡260,000, tu p» 1.05; «Suman ₡260,000, tu p» 1.05
+entrada-deudas-con-plan-375-noche                                      1.11 (mín 4.5) «mínimo ₡20,000 + ₡95,000» #CFD2DC/#B5C6FF | NO PASAN: «mínimo ₡20,000 + ₡95» 1.11; «Suman ₡260,000, tu p» 1.11; «Suman ₡260,000, tu p» 1.11
+entrada-deudas-con-plan-390-dia                                        1.05 (mín 4.5) «Suman ₡260,000, tu pago » #53596A/#304DB5 | NO PASAN: «Suman ₡260,000, tu p» 1.05; «Suman ₡260,000, tu p» 1.05; «Suman ₡260,000, tu p» 1.05
+entrada-deudas-con-plan-390-noche                                      1.11 (mín 4.5) «Suman ₡260,000, tu pago » #CFD2DC/#B5C6FF | NO PASAN: «Suman ₡260,000, tu p» 1.11; «Suman ₡260,000, tu p» 1.11; «Suman ₡260,000, tu p» 1.11
+entrada-deudas-con-plan-393-dia                                        1.05 (mín 4.5) «Suman ₡260,000, tu pago » #53596A/#304DB5 | NO PASAN: «Suman ₡260,000, tu p» 1.05; «Suman ₡260,000, tu p» 1.05; «Suman ₡260,000, tu p» 1.05
+entrada-deudas-con-plan-393-noche                                      1.11 (mín 4.5) «Suman ₡260,000, tu pago » #CFD2DC/#B5C6FF | NO PASAN: «Suman ₡260,000, tu p» 1.11; «Suman ₡260,000, tu p» 1.11; «Suman ₡260,000, tu p» 1.11
+entrada-deudas-con-plan-402-dia                                        1.05 (mín 4.5) «Suman ₡260,000, tu pago » #53596A/#304DB5 | NO PASAN: «Suman ₡260,000, tu p» 1.05; «Suman ₡260,000, tu p» 1.05; «Suman ₡260,000, tu p» 1.05
+entrada-deudas-con-plan-402-noche                                      1.11 (mín 4.5) «Suman ₡260,000, tu pago » #CFD2DC/#B5C6FF | NO PASAN: «Suman ₡260,000, tu p» 1.11; «Suman ₡260,000, tu p» 1.11; «Suman ₡260,000, tu p» 1.11
+entrada-deudas-con-plan-414-dia                                        1.05 (mín 4.5) «Suman ₡260,000, tu pago » #53596A/#304DB5 | NO PASAN: «Suman ₡260,000, tu p» 1.05; «Suman ₡260,000, tu p» 1.05
+entrada-deudas-con-plan-414-noche                                      1.11 (mín 4.5) «Suman ₡260,000, tu pago » #CFD2DC/#B5C6FF | NO PASAN: «Suman ₡260,000, tu p» 1.11; «Suman ₡260,000, tu p» 1.11
+entrada-deudas-con-plan-430-dia                                        4.64 (mín 4.5) «Tus deudas» #53596A/#CBD1F3 
+entrada-deudas-con-plan-430-noche                                      6.16 (mín 4.5) «La más pequeña primero» #B5C6FF/#343F60 
+entrada-deudas-con-plan-440-dia                                        4.64 (mín 4.5) «Tus deudas» #53596A/#CBD1F3 
+entrada-deudas-con-plan-440-noche                                      6.16 (mín 4.5) «La más pequeña primero» #B5C6FF/#343F60 
+entrada-hoy-sin-plan-320-dia                                           4.69 (mín 4.5) «Tu deuda, en horas de tr» #53596A/#CCD2F3 
+entrada-hoy-sin-plan-320-noche                                         6.15 (mín 4.5) «02» #B5C6FF/#384054 
+entrada-hoy-sin-plan-360-dia                                           1.05 (mín 4.5) «Un consejo» #53596A/#304DB5 | NO PASAN: «Un consejo» 1.05; «Si pagás solo el mín» 1.92; «Si pagás solo el mín» 1.92
+entrada-hoy-sin-plan-360-noche                                         1.11 (mín 4.5) «Un consejo» #CFD2DC/#B5C6FF | NO PASAN: «Un consejo» 1.11; «Si pagás solo el mín» 1.49; «Si pagás solo el mín» 1.49
+entrada-hoy-sin-plan-375-dia                                           1.92 (mín 4.5) «Si pagás solo el mínimo » #252B3A/#304DB5 | NO PASAN: «Si pagás solo el mín» 1.92; «Si pagás solo el mín» 1.92
+entrada-hoy-sin-plan-375-noche                                         1.49 (mín 4.5) «Si pagás solo el mínimo » #F6F1E7/#B5C6FF | NO PASAN: «Si pagás solo el mín» 1.49; «Si pagás solo el mín» 1.49
+entrada-hoy-sin-plan-390-dia                                           1.92 (mín 4.5) «Si pagás solo el mínimo » #252B3A/#304DB5 | NO PASAN: «Si pagás solo el mín» 1.92
+entrada-hoy-sin-plan-390-noche                                         1.49 (mín 4.5) «Si pagás solo el mínimo » #F6F1E7/#B5C6FF | NO PASAN: «Si pagás solo el mín» 1.49
+entrada-hoy-sin-plan-393-dia                                           1.92 (mín 4.5) «Si pagás solo el mínimo » #252B3A/#304DB5 | NO PASAN: «Si pagás solo el mín» 1.92
+entrada-hoy-sin-plan-393-noche                                         1.49 (mín 4.5) «Si pagás solo el mínimo » #F6F1E7/#B5C6FF | NO PASAN: «Si pagás solo el mín» 1.49
+entrada-hoy-sin-plan-402-dia                                           4.77 (mín 4.5) «Tu deuda, en horas de tr» #53596A/#CED4F3 
+entrada-hoy-sin-plan-402-noche                                         6.15 (mín 4.5) «01» #B5C6FF/#384054 
+entrada-hoy-sin-plan-414-dia                                           4.77 (mín 4.5) «Tu deuda, en horas de tr» #53596A/#CED4F3 
+entrada-hoy-sin-plan-414-noche                                         6.15 (mín 4.5) «01» #B5C6FF/#384054 
+entrada-hoy-sin-plan-430-dia                                           4.77 (mín 4.5) «Tu deuda, en horas de tr» #53596A/#CED4F3 
+entrada-hoy-sin-plan-430-noche                                         6.15 (mín 4.5) «01» #B5C6FF/#384054 
+entrada-hoy-sin-plan-440-dia                                           4.77 (mín 4.5) «Tu deuda, en horas de tr» #53596A/#CED4F3 
+entrada-hoy-sin-plan-440-noche                                         6.15 (mín 4.5) «01» #B5C6FF/#384054 
+p0-inicio-320-dia                                                      5.68 (mín 4.5) «Si salís antes, no se ca» #53596A/#EAE7E5 
+p0-inicio-320-noche                                                    6.98 (mín 4.5) «Armá tu plan» #CFD2DC/#2F3C6E 
+p0-inicio-360-dia                                                      5.50 (mín 4.5) «Si salís antes, no se ca» #53596A/#F3E1D4 
+p0-inicio-360-noche                                                    6.98 (mín 4.5) «Armá tu plan» #CFD2DC/#2F3C6E 
+p0-inicio-375-dia                                                      5.53 (mín 4.5) «Si salís antes, no se ca» #53596A/#F2E2D6 
+p0-inicio-375-noche                                                    6.98 (mín 4.5) «Armá tu plan» #CFD2DC/#2F3C6E 
+p0-inicio-390-dia                                                      5.53 (mín 4.5) «Si salís antes, no se ca» #53596A/#F2E2D6 
+p0-inicio-390-noche                                                    6.98 (mín 4.5) «Armá tu plan» #CFD2DC/#2F3C6E 
+p0-inicio-393-dia                                                      5.53 (mín 4.5) «Si salís antes, no se ca» #53596A/#F2E2D6 
+p0-inicio-393-noche                                                    6.98 (mín 4.5) «Armá tu plan» #CFD2DC/#2F3C6E 
+p0-inicio-402-dia                                                      5.53 (mín 4.5) «Si salís antes, no se ca» #53596A/#F2E2D6 
+p0-inicio-402-noche                                                    6.98 (mín 4.5) «Armá tu plan» #CFD2DC/#2F3C6E 
+p0-inicio-414-dia                                                      5.53 (mín 4.5) «Si salís antes, no se ca» #53596A/#F2E2D6 
+p0-inicio-414-noche                                                    6.98 (mín 4.5) «Armá tu plan» #CFD2DC/#2F3C6E 
+p0-inicio-430-dia                                                      5.53 (mín 4.5) «Si salís antes, no se ca» #53596A/#F2E2D6 
+p0-inicio-430-noche                                                    6.98 (mín 4.5) «Armá tu plan» #CFD2DC/#2F3C6E 
+p0-inicio-440-dia                                                      5.53 (mín 4.5) «Si salís antes, no se ca» #53596A/#F2E2D6 
+p0-inicio-440-noche                                                    6.98 (mín 4.5) «Armá tu plan» #CFD2DC/#2F3C6E 
+p1-cuotas-lleno-320-dia                                                5.38 (mín 4.5) «Anotala solo si no viene» #53596A/#F3DED0 
+p1-cuotas-lleno-320-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-lleno-360-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DD 
+p1-cuotas-lleno-360-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-lleno-375-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DD 
+p1-cuotas-lleno-375-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-lleno-390-dia                                                5.40 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E1DF 
+p1-cuotas-lleno-390-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-lleno-393-dia                                                5.40 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E1DF 
+p1-cuotas-lleno-393-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-lleno-402-dia                                                5.40 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E1DF 
+p1-cuotas-lleno-402-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-lleno-414-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DE 
+p1-cuotas-lleno-414-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-lleno-430-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DE 
+p1-cuotas-lleno-430-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-lleno-440-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DE 
+p1-cuotas-lleno-440-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-vacio-320-dia                                                5.38 (mín 4.5) «Anotala solo si no viene» #53596A/#F3DED0 
+p1-cuotas-vacio-320-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-vacio-360-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DD 
+p1-cuotas-vacio-360-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-vacio-375-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DD 
+p1-cuotas-vacio-375-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-vacio-390-dia                                                5.40 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E1DF 
+p1-cuotas-vacio-390-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-vacio-393-dia                                                5.40 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E1DF 
+p1-cuotas-vacio-393-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-vacio-402-dia                                                5.40 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E1DF 
+p1-cuotas-vacio-402-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-vacio-414-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DE 
+p1-cuotas-vacio-414-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-vacio-430-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DE 
+p1-cuotas-vacio-430-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-cuotas-vacio-440-dia                                                5.36 (mín 4.5) «Pagás lo mismo cada mes » #53596A/#E7E0DE 
+p1-cuotas-vacio-440-noche                                              6.16 (mín 4.5) «Compra a cuotas» #B5C6FF/#343F60 
+p1-donde-abierto-320-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-donde-abierto-320-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-donde-abierto-360-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DD 
+p1-donde-abierto-360-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-donde-abierto-375-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-donde-abierto-375-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-donde-abierto-390-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-donde-abierto-390-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-donde-abierto-393-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-donde-abierto-393-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-donde-abierto-402-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-donde-abierto-402-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-donde-abierto-414-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-donde-abierto-414-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-donde-abierto-430-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-donde-abierto-430-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-donde-abierto-440-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-donde-abierto-440-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-editar-320-dia                                                      5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-editar-320-noche                                                    5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-editar-360-dia                                                      5.58 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E3D8 
+p1-editar-360-noche                                                    5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-editar-375-dia                                                      5.58 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E3D8 
+p1-editar-375-noche                                                    5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-editar-390-dia                                                      5.57 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E3D7 
+p1-editar-390-noche                                                    5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-editar-393-dia                                                      5.57 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E3D7 
+p1-editar-393-noche                                                    5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-editar-402-dia                                                      5.57 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E3D7 
+p1-editar-402-noche                                                    5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-editar-414-dia                                                      5.57 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E3D7 
+p1-editar-414-noche                                                    5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-editar-430-dia                                                      5.53 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E2D6 
+p1-editar-430-noche                                                    5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-editar-440-dia                                                      5.53 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E2D6 
+p1-editar-440-noche                                                    5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-error-ninguna-320-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-error-ninguna-320-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-ninguna-360-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DD 
+p1-error-ninguna-360-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-ninguna-375-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-error-ninguna-375-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-ninguna-390-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-error-ninguna-390-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-ninguna-393-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-error-ninguna-393-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-ninguna-402-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-error-ninguna-402-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-ninguna-414-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-error-ninguna-414-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-ninguna-430-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-error-ninguna-430-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-ninguna-440-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-error-ninguna-440-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-tasa-320-dia                                                  5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-error-tasa-320-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-tasa-360-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DD 
+p1-error-tasa-360-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-tasa-375-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-error-tasa-375-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-tasa-390-dia                                                  5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-error-tasa-390-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-tasa-393-dia                                                  5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-error-tasa-393-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-tasa-402-dia                                                  5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-error-tasa-402-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-tasa-414-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-error-tasa-414-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-tasa-430-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-error-tasa-430-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-error-tasa-440-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-error-tasa-440-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-foco-320-dia                                                        5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-foco-320-noche                                                      6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-foco-360-dia                                                        5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DD 
+p1-foco-360-noche                                                      6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-foco-375-dia                                                        5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-foco-375-noche                                                      6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-foco-390-dia                                                        5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-foco-390-noche                                                      6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-foco-393-dia                                                        5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-foco-393-noche                                                      6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-foco-402-dia                                                        5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-foco-402-noche                                                      6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-foco-414-dia                                                        5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-foco-414-noche                                                      6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-foco-430-dia                                                        5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-foco-430-noche                                                      6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-foco-440-dia                                                        5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-foco-440-noche                                                      6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-no-la-se-320-dia                                                    5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-no-la-se-320-noche                                                  6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-no-la-se-360-dia                                                    5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DD 
+p1-no-la-se-360-noche                                                  6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-no-la-se-375-dia                                                    5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-no-la-se-375-noche                                                  6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-no-la-se-390-dia                                                    5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-no-la-se-390-noche                                                  6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-no-la-se-393-dia                                                    5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-no-la-se-393-noche                                                  6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-no-la-se-402-dia                                                    5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-no-la-se-402-noche                                                  6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-no-la-se-414-dia                                                    5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-no-la-se-414-noche                                                  6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-no-la-se-430-dia                                                    5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-no-la-se-430-noche                                                  6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-no-la-se-440-dia                                                    5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-no-la-se-440-noche                                                  6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-nombre-largo-lista-320-dia                                          5.53 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E2D6 
+p1-nombre-largo-lista-320-noche                                        5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-nombre-largo-lista-360-dia                                          5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D5 
+p1-nombre-largo-lista-360-noche                                        5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-nombre-largo-lista-375-dia                                          5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D5 
+p1-nombre-largo-lista-375-noche                                        5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-nombre-largo-lista-390-dia                                          5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D5 
+p1-nombre-largo-lista-390-noche                                        5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-nombre-largo-lista-393-dia                                          5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D5 
+p1-nombre-largo-lista-393-noche                                        5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-nombre-largo-lista-402-dia                                          5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D5 
+p1-nombre-largo-lista-402-noche                                        5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-nombre-largo-lista-414-dia                                          5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D4 
+p1-nombre-largo-lista-414-noche                                        5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-nombre-largo-lista-430-dia                                          5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D4 
+p1-nombre-largo-lista-430-noche                                        5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-nombre-largo-lista-440-dia                                          5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D4 
+p1-nombre-largo-lista-440-noche                                        5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-prestamo-poliza-320-dia                                             5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-prestamo-poliza-320-noche                                           6.16 (mín 4.5) «Préstamo» #B5C6FF/#343F60 
+p1-prestamo-poliza-360-dia                                             5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DD 
+p1-prestamo-poliza-360-noche                                           6.16 (mín 4.5) «Préstamo» #B5C6FF/#343F60 
+p1-prestamo-poliza-375-dia                                             5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-prestamo-poliza-375-noche                                           6.16 (mín 4.5) «Préstamo» #B5C6FF/#343F60 
+p1-prestamo-poliza-390-dia                                             5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-prestamo-poliza-390-noche                                           6.16 (mín 4.5) «Préstamo» #B5C6FF/#343F60 
+p1-prestamo-poliza-393-dia                                             5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-prestamo-poliza-393-noche                                           6.16 (mín 4.5) «Préstamo» #B5C6FF/#343F60 
+p1-prestamo-poliza-402-dia                                             5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-prestamo-poliza-402-noche                                           6.16 (mín 4.5) «Préstamo» #B5C6FF/#343F60 
+p1-prestamo-poliza-414-dia                                             5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-prestamo-poliza-414-noche                                           6.16 (mín 4.5) «Préstamo» #B5C6FF/#343F60 
+p1-prestamo-poliza-430-dia                                             5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-prestamo-poliza-430-noche                                           6.16 (mín 4.5) «Préstamo» #B5C6FF/#343F60 
+p1-prestamo-poliza-440-dia                                             5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-prestamo-poliza-440-noche                                           6.16 (mín 4.5) «Préstamo» #B5C6FF/#343F60 
+p1-seis-deudas-320-dia                                                 5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-seis-deudas-320-noche                                               5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-seis-deudas-360-dia                                                 5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-seis-deudas-360-noche                                               5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-seis-deudas-375-dia                                                 5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-seis-deudas-375-noche                                               5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-seis-deudas-390-dia                                                 5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-seis-deudas-390-noche                                               5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-seis-deudas-393-dia                                                 5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-seis-deudas-393-noche                                               5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-seis-deudas-402-dia                                                 5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-seis-deudas-402-noche                                               5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-seis-deudas-414-dia                                                 5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-seis-deudas-414-noche                                               5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-seis-deudas-430-dia                                                 5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-seis-deudas-430-noche                                               5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-seis-deudas-440-dia                                                 5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p1-seis-deudas-440-noche                                               5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-sin-deudas-320-dia                                                  5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-sin-deudas-320-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-sin-deudas-360-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DD 
+p1-sin-deudas-360-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-sin-deudas-375-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-sin-deudas-375-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-sin-deudas-390-dia                                                  5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-sin-deudas-390-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-sin-deudas-393-dia                                                  5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-sin-deudas-393-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-sin-deudas-402-dia                                                  5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-sin-deudas-402-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-sin-deudas-414-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-sin-deudas-414-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-sin-deudas-430-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-sin-deudas-430-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-sin-deudas-440-dia                                                  5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-sin-deudas-440-noche                                                6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-tarjeta-larga-320-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-tarjeta-larga-320-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-tarjeta-larga-360-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DD 
+p1-tarjeta-larga-360-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-tarjeta-larga-375-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-tarjeta-larga-375-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-tarjeta-larga-390-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-tarjeta-larga-390-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-tarjeta-larga-393-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-tarjeta-larga-393-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-tarjeta-larga-402-dia                                               5.40 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E1DF 
+p1-tarjeta-larga-402-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-tarjeta-larga-414-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-tarjeta-larga-414-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-tarjeta-larga-430-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-tarjeta-larga-430-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-tarjeta-larga-440-dia                                               5.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#E7E0DE 
+p1-tarjeta-larga-440-noche                                             6.16 (mín 4.5) «Tarjeta» #B5C6FF/#343F60 
+p1-una-deuda-320-dia                                                   5.50 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F3E1D4 
+p1-una-deuda-320-noche                                                 5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-una-deuda-360-dia                                                   5.50 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F3E1D4 
+p1-una-deuda-360-noche                                                 5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-una-deuda-375-dia                                                   5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D5 
+p1-una-deuda-375-noche                                                 5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-una-deuda-390-dia                                                   5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D5 
+p1-una-deuda-390-noche                                                 5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-una-deuda-393-dia                                                   5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D5 
+p1-una-deuda-393-noche                                                 5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-una-deuda-402-dia                                                   5.49 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E1D5 
+p1-una-deuda-402-noche                                                 5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-una-deuda-414-dia                                                   5.48 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F1E1D6 
+p1-una-deuda-414-noche                                                 5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-una-deuda-430-dia                                                   5.46 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F3E0D3 
+p1-una-deuda-430-noche                                                 5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p1-una-deuda-440-dia                                                   5.46 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F3E0D3 
+p1-una-deuda-440-noche                                                 5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p2-foco-320-dia                                                        5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-foco-320-noche                                                      6.96 (mín 4.5) «Nada por ahora» #B5C6FF/#34374B 
+p2-foco-360-dia                                                        5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-foco-360-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-foco-375-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-foco-375-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-foco-390-dia                                                        5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-foco-390-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-foco-393-dia                                                        5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-foco-393-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-foco-402-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-foco-402-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-foco-414-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-foco-414-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-foco-430-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-foco-430-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-foco-440-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-foco-440-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-monto-largo-320-dia                                                 5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-monto-largo-320-noche                                               6.96 (mín 4.5) «Nada por ahora» #B5C6FF/#34374B 
+p2-monto-largo-360-dia                                                 5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-monto-largo-360-noche                                               6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-monto-largo-375-dia                                                 5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-monto-largo-375-noche                                               6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-monto-largo-390-dia                                                 5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-monto-largo-390-noche                                               6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-monto-largo-393-dia                                                 5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-monto-largo-393-noche                                               6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-monto-largo-402-dia                                                 5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-monto-largo-402-noche                                               6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-monto-largo-414-dia                                                 5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-monto-largo-414-noche                                               6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-monto-largo-430-dia                                                 5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-monto-largo-430-noche                                               6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-monto-largo-440-dia                                                 5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-monto-largo-440-noche                                               6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-no-termina-320-dia                                                  5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-no-termina-320-noche                                                6.98 (mín 4.5) «Paso 2 de 4 · Tu pago al» #CFD2DC/#2F3C6E 
+p2-no-termina-360-dia                                                  5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-no-termina-360-noche                                                6.98 (mín 4.5) «Paso 2 de 4 · Tu pago al» #CFD2DC/#2F3C6E 
+p2-no-termina-375-dia                                                  5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-no-termina-375-noche                                                6.98 (mín 4.5) «Paso 2 de 4 · Tu pago al» #CFD2DC/#2F3C6E 
+p2-no-termina-390-dia                                                  5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-no-termina-390-noche                                                6.98 (mín 4.5) «Paso 2 de 4 · Tu pago al» #CFD2DC/#2F3C6E 
+p2-no-termina-393-dia                                                  5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-no-termina-393-noche                                                6.98 (mín 4.5) «Paso 2 de 4 · Tu pago al» #CFD2DC/#2F3C6E 
+p2-no-termina-402-dia                                                  5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-no-termina-402-noche                                                6.98 (mín 4.5) «Paso 2 de 4 · Tu pago al» #CFD2DC/#2F3C6E 
+p2-no-termina-414-dia                                                  5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-no-termina-414-noche                                                6.98 (mín 4.5) «Paso 2 de 4 · Tu pago al» #CFD2DC/#2F3C6E 
+p2-no-termina-430-dia                                                  5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-no-termina-430-noche                                                6.98 (mín 4.5) «Paso 2 de 4 · Tu pago al» #CFD2DC/#2F3C6E 
+p2-no-termina-440-dia                                                  5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-no-termina-440-noche                                                6.98 (mín 4.5) «Paso 2 de 4 · Tu pago al» #CFD2DC/#2F3C6E 
+p2-pago-320-dia                                                        5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-pago-320-noche                                                      6.96 (mín 4.5) «Nada por ahora» #B5C6FF/#34374B 
+p2-pago-360-dia                                                        5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-pago-360-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-pago-375-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-pago-375-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-pago-390-dia                                                        5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-pago-390-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-pago-393-dia                                                        5.74 (mín 4.5) «Paso 2 de 4 · Tu pago al» #DCE3F7/#304DB5 
+p2-pago-393-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-pago-402-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-pago-402-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-pago-414-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-pago-414-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-pago-430-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-pago-430-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p2-pago-440-dia                                                        5.74 (mín 4.5) «Nada por ahora» #304DB5/#F2E0D3 
+p2-pago-440-noche                                                      6.39 (mín 4.5) «Nada por ahora» #B5C6FF/#3E3C4B 
+p3-ahorro-320-dia                                                      5.74 (mín 4.5) «Paso 3 de 4 · Ahorro de » #DCE3F7/#304DB5 
+p3-ahorro-320-noche                                                    6.98 (mín 4.5) «Paso 3 de 4 · Ahorro de » #CFD2DC/#2F3C6E 
+p3-ahorro-360-dia                                                      5.74 (mín 4.5) «Paso 3 de 4 · Ahorro de » #DCE3F7/#304DB5 
+p3-ahorro-360-noche                                                    6.98 (mín 4.5) «Paso 3 de 4 · Ahorro de » #CFD2DC/#2F3C6E 
+p3-ahorro-375-dia                                                      5.74 (mín 4.5) «Paso 3 de 4 · Ahorro de » #DCE3F7/#304DB5 
+p3-ahorro-375-noche                                                    6.98 (mín 4.5) «Paso 3 de 4 · Ahorro de » #CFD2DC/#2F3C6E 
+p3-ahorro-390-dia                                                      5.74 (mín 4.5) «Paso 3 de 4 · Ahorro de » #DCE3F7/#304DB5 
+p3-ahorro-390-noche                                                    6.98 (mín 4.5) «Paso 3 de 4 · Ahorro de » #CFD2DC/#2F3C6E 
+p3-ahorro-393-dia                                                      5.74 (mín 4.5) «Paso 3 de 4 · Ahorro de » #DCE3F7/#304DB5 
+p3-ahorro-393-noche                                                    6.98 (mín 4.5) «Paso 3 de 4 · Ahorro de » #CFD2DC/#2F3C6E 
+p3-ahorro-402-dia                                                      5.74 (mín 4.5) «Paso 3 de 4 · Ahorro de » #DCE3F7/#304DB5 
+p3-ahorro-402-noche                                                    6.98 (mín 4.5) «Paso 3 de 4 · Ahorro de » #CFD2DC/#2F3C6E 
+p3-ahorro-414-dia                                                      5.74 (mín 4.5) «Paso 3 de 4 · Ahorro de » #DCE3F7/#304DB5 
+p3-ahorro-414-noche                                                    6.98 (mín 4.5) «Paso 3 de 4 · Ahorro de » #CFD2DC/#2F3C6E 
+p3-ahorro-430-dia                                                      5.74 (mín 4.5) «Paso 3 de 4 · Ahorro de » #DCE3F7/#304DB5 
+p3-ahorro-430-noche                                                    6.98 (mín 4.5) «Paso 3 de 4 · Ahorro de » #CFD2DC/#2F3C6E 
+p3-ahorro-440-dia                                                      5.74 (mín 4.5) «Paso 3 de 4 · Ahorro de » #DCE3F7/#304DB5 
+p3-ahorro-440-noche                                                    6.98 (mín 4.5) «Paso 3 de 4 · Ahorro de » #CFD2DC/#2F3C6E 
+p4-camino-320-dia                                                      4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-camino-320-noche                                                    6.15 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3F56 
+p4-camino-360-dia                                                      4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-camino-360-noche                                                    6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-camino-375-dia                                                      4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-camino-375-noche                                                    6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-camino-390-dia                                                      4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-camino-390-noche                                                    6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-camino-393-dia                                                      4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-camino-393-noche                                                    6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-camino-402-dia                                                      4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-camino-402-noche                                                    6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-camino-414-dia                                                      4.90 (mín 4.5) «›» #53596A/#EED3C1 
+p4-camino-414-noche                                                    6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-camino-430-dia                                                      4.90 (mín 4.5) «›» #53596A/#EED3C1 
+p4-camino-430-noche                                                    6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-camino-440-dia                                                      4.90 (mín 4.5) «›» #53596A/#EED3C1 
+p4-camino-440-noche                                                    6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-cual-me-conviene-320-dia                                            7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-320-noche                                          7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-360-dia                                            7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-360-noche                                          7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-375-dia                                            7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-375-noche                                          7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-390-dia                                            7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-390-noche                                          7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-393-dia                                            7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-393-noche                                          7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-402-dia                                            7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-402-noche                                          7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-414-dia                                            7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-414-noche                                          7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-430-dia                                            7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-430-noche                                          7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-440-dia                                            7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-cual-me-conviene-440-noche                                          7.79 (mín 4.5) «Entendido» #252B3A/#F1B38C 
+p4-otro-camino-atras-320-dia                                           4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-otro-camino-atras-320-noche                                         6.15 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3F56 
+p4-otro-camino-atras-360-dia                                           4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-otro-camino-atras-360-noche                                         6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-otro-camino-atras-375-dia                                           4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-otro-camino-atras-375-noche                                         6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-otro-camino-atras-390-dia                                           4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-otro-camino-atras-390-noche                                         6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-otro-camino-atras-393-dia                                           4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-otro-camino-atras-393-noche                                         6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-otro-camino-atras-402-dia                                           4.89 (mín 4.5) «›» #53596A/#EDD3C1 
+p4-otro-camino-atras-402-noche                                         6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-otro-camino-atras-414-dia                                           4.90 (mín 4.5) «›» #53596A/#EED3C1 
+p4-otro-camino-atras-414-noche                                         6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-otro-camino-atras-430-dia                                           4.90 (mín 4.5) «›» #53596A/#EED3C1 
+p4-otro-camino-atras-430-noche                                         6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p4-otro-camino-atras-440-dia                                           4.90 (mín 4.5) «›» #53596A/#EED3C1 
+p4-otro-camino-atras-440-noche                                         6.22 (mín 4.5) «Por Tarjeta BCR» #B5C6FF/#3B3E55 
+p5-cambiar-lo-de-mas-320-dia                                           5.40 (mín 4.5) «Empezás por» #53596A/#F1DFD3 
+p5-cambiar-lo-de-mas-320-noche                                         6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-cambiar-lo-de-mas-360-dia                                           5.40 (mín 4.5) «Empezás por» #53596A/#F1DFD3 
+p5-cambiar-lo-de-mas-360-noche                                         6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-cambiar-lo-de-mas-375-dia                                           5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-cambiar-lo-de-mas-375-noche                                         6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-cambiar-lo-de-mas-390-dia                                           5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-cambiar-lo-de-mas-390-noche                                         6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-cambiar-lo-de-mas-393-dia                                           5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-cambiar-lo-de-mas-393-noche                                         6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-cambiar-lo-de-mas-402-dia                                           5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-cambiar-lo-de-mas-402-noche                                         6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-cambiar-lo-de-mas-414-dia                                           5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-cambiar-lo-de-mas-414-noche                                         6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-cambiar-lo-de-mas-430-dia                                           5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-cambiar-lo-de-mas-430-noche                                         6.90 (mín 4.5) «Empezás por» #CFD2DC/#403E4D 
+p5-cambiar-lo-de-mas-440-dia                                           5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-cambiar-lo-de-mas-440-noche                                         6.90 (mín 4.5) «Empezás por» #CFD2DC/#403E4D 
+p5-editar-una-deuda-320-dia                                            5.74 (mín 4.5) «Paso 1 de 4 · Tus deudas» #DCE3F7/#304DB5 
+p5-editar-una-deuda-320-noche                                          5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p5-editar-una-deuda-360-dia                                            5.74 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E7DC 
+p5-editar-una-deuda-360-noche                                          5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p5-editar-una-deuda-375-dia                                            5.70 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E6DB 
+p5-editar-una-deuda-375-noche                                          5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p5-editar-una-deuda-390-dia                                            5.66 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E5DB 
+p5-editar-una-deuda-390-noche                                          5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p5-editar-una-deuda-393-dia                                            5.66 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E5DB 
+p5-editar-una-deuda-393-noche                                          5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p5-editar-una-deuda-402-dia                                            5.66 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E5DB 
+p5-editar-una-deuda-402-noche                                          5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p5-editar-una-deuda-414-dia                                            5.66 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F2E5DA 
+p5-editar-una-deuda-414-noche                                          5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p5-editar-una-deuda-430-dia                                            5.65 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F1E5DB 
+p5-editar-una-deuda-430-noche                                          5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p5-editar-una-deuda-440-dia                                            5.65 (mín 4.5) «Tarjeta: pago mínimo. Pr» #53596A/#F1E5DB 
+p5-editar-una-deuda-440-noche                                          5.19 (mín 4.5) «Quitar» #F47C7C/#272E3D 
+p5-montos-largos-320-dia                                               5.40 (mín 4.5) «Empezás por» #53596A/#F1DFD3 
+p5-montos-largos-320-noche                                             6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-montos-largos-360-dia                                               5.40 (mín 4.5) «Empezás por» #53596A/#F1DFD3 
+p5-montos-largos-360-noche                                             6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-montos-largos-375-dia                                               5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-montos-largos-375-noche                                             6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-montos-largos-390-dia                                               5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-montos-largos-390-noche                                             6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-montos-largos-393-dia                                               5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-montos-largos-393-noche                                             6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-montos-largos-402-dia                                               5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-montos-largos-402-noche                                             6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-montos-largos-414-dia                                               5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-montos-largos-414-noche                                             6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-montos-largos-430-dia                                               5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-montos-largos-430-noche                                             6.90 (mín 4.5) «Empezás por» #CFD2DC/#403E4D 
+p5-montos-largos-440-dia                                               5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-montos-largos-440-noche                                             6.90 (mín 4.5) «Empezás por» #CFD2DC/#403E4D 
+p5-no-termina-320-dia                                                  5.74 (mín 4.5) «Tu plan» #DCE3F7/#304DB5 
+p5-no-termina-320-noche                                                6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-no-termina-360-dia                                                  5.74 (mín 4.5) «Tu plan» #DCE3F7/#304DB5 
+p5-no-termina-360-noche                                                6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-no-termina-375-dia                                                  5.74 (mín 4.5) «Tu plan» #DCE3F7/#304DB5 
+p5-no-termina-375-noche                                                6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-no-termina-390-dia                                                  5.74 (mín 4.5) «Tu plan» #DCE3F7/#304DB5 
+p5-no-termina-390-noche                                                6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-no-termina-393-dia                                                  5.74 (mín 4.5) «Tu plan» #DCE3F7/#304DB5 
+p5-no-termina-393-noche                                                6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-no-termina-402-dia                                                  5.74 (mín 4.5) «Tu plan» #DCE3F7/#304DB5 
+p5-no-termina-402-noche                                                6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-no-termina-414-dia                                                  5.74 (mín 4.5) «Tu plan» #DCE3F7/#304DB5 
+p5-no-termina-414-noche                                                6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-no-termina-430-dia                                                  5.74 (mín 4.5) «Tu plan» #DCE3F7/#304DB5 
+p5-no-termina-430-noche                                                6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-no-termina-440-dia                                                  5.74 (mín 4.5) «Tu plan» #DCE3F7/#304DB5 
+p5-no-termina-440-noche                                                6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-otro-camino-320-dia                                                 5.40 (mín 4.5) «Empezás por» #53596A/#F1DFD3 
+p5-otro-camino-320-noche                                               6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-otro-camino-360-dia                                                 5.40 (mín 4.5) «Empezás por» #53596A/#F1DFD3 
+p5-otro-camino-360-noche                                               6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-otro-camino-375-dia                                                 5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-otro-camino-375-noche                                               6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-otro-camino-390-dia                                                 5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-otro-camino-390-noche                                               6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-otro-camino-393-dia                                                 5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-otro-camino-393-noche                                               6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-otro-camino-402-dia                                                 5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-otro-camino-402-noche                                               6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-otro-camino-414-dia                                                 5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-otro-camino-414-noche                                               6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-otro-camino-430-dia                                                 5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-otro-camino-430-noche                                               6.90 (mín 4.5) «Empezás por» #CFD2DC/#403E4D 
+p5-otro-camino-440-dia                                                 5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-otro-camino-440-noche                                               6.90 (mín 4.5) «Empezás por» #CFD2DC/#403E4D 
+p5-tu-plan-320-dia                                                     5.40 (mín 4.5) «Empezás por» #53596A/#F1DFD3 
+p5-tu-plan-320-noche                                                   6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-tu-plan-360-dia                                                     5.40 (mín 4.5) «Empezás por» #53596A/#F1DFD3 
+p5-tu-plan-360-noche                                                   6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-tu-plan-375-dia                                                     5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-tu-plan-375-noche                                                   6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-tu-plan-390-dia                                                     5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-tu-plan-390-noche                                                   6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-tu-plan-393-dia                                                     5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-tu-plan-393-noche                                                   6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-tu-plan-402-dia                                                     5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-tu-plan-402-noche                                                   6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-tu-plan-414-dia                                                     5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-tu-plan-414-noche                                                   6.98 (mín 4.5) «Tu plan» #CFD2DC/#2F3C6E 
+p5-tu-plan-430-dia                                                     5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-tu-plan-430-noche                                                   6.90 (mín 4.5) «Empezás por» #CFD2DC/#403E4D 
+p5-tu-plan-440-dia                                                     5.35 (mín 4.5) «Empezás por» #53596A/#F0DED2 
+p5-tu-plan-440-noche                                                   6.90 (mín 4.5) «Empezás por» #CFD2DC/#403E4D 
+== colores del anillo y puntos (≥ 3:1)
+== división arriba de noche

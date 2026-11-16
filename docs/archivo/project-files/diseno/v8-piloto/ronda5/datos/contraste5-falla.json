@@ -1,0 +1,82 @@
+{
+ "falla-deudas-440-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "Debés en total",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "debtsBlk"
+  },
+  "bloque1": {
+   "ratio": 4.12,
+   "texto": "Tus deudas",
+   "color": "#53596A",
+   "fondo": "#BAC5F4",
+   "fs": 12,
+   "bloque": "debtsBlk"
+  }
+ },
+ "falla-hoy-440-dia": {
+  "franja": {
+   "ratio": 5.74,
+   "texto": "Tu próximo pago",
+   "color": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "bloque": "hoyCajitas"
+  },
+  "acceso": {
+   "ratio": 4.71,
+   "texto": "Anotar un pago extra",
+   "color": "#252B3A",
+   "fondo": "#8E92BD",
+   "fs": 15,
+   "bloque": "hoyCajitas"
+  },
+  "bloque1": {
+   "ratio": 5.51,
+   "texto": "Tu deuda, en horas de trabajo",
+   "color": "#53596A",
+   "fondo": "#E4E3F0",
+   "fs": 12,
+   "bloque": "hoyCajitas"
+  }
+ },
+ "falla-plata-440-dia": {
+  "franja": {
+   "ratio": 4.48,
+   "texto": "Lo que te queda",
+   "color": "#DCE3F7",
+   "fondo": "#4760BB",
+   "fs": 12,
+   "bloque": "mnTop"
+  },
+  "bloque1": {
+   "ratio": 4.12,
+   "texto": "Por día",
+   "color": "#53596A",
+   "fondo": "#BAC5F4",
+   "fs": 12,
+   "bloque": "mnTop"
+  }
+ },
+ "falla-progreso-440-dia": {
+  "franja": {
+   "ratio": 5.59,
+   "texto": "Cuánto del camino llevás",
+   "color": "#FFFFFF",
+   "fondo": "#4A62BB",
+   "fs": 15,
+   "bloque": "intCard"
+  },
+  "bloque1": {
+   "ratio": 4.12,
+   "texto": "Tus intereses",
+   "color": "#53596A",
+   "fondo": "#B9C5F5",
+   "fs": 12,
+   "bloque": "intCard"
+  }
+ }
+}

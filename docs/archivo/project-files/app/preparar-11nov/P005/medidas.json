@@ -1,0 +1,161 @@
+{
+ "0-hoy-reloj-11nov": {
+  "tarjeta": "56 h horas a casa Faltan 117 h para un mes de trabajo. Cuánto del camino llevás 2% ›",
+  "alto_tarjeta": 222,
+  "alto_pantalla": 1686,
+  "horas_a_casa": 56,
+  "pagos": [
+   {
+    "fecha": "2026-08-15",
+    "total": 165000,
+    "h": 8
+   },
+   {
+    "fecha": "2026-08-20",
+    "total": 215000,
+    "h": 13
+   },
+   {
+    "fecha": "2026-08-05",
+    "total": 140000,
+    "h": 13
+   },
+   {
+    "fecha": "2026-09-15",
+    "total": 165000,
+    "h": 8
+   },
+   {
+    "fecha": "2026-09-05",
+    "total": 140000,
+    "h": 14
+   }
+  ],
+  "mes_calendario": 0,
+  "desde_el_dia_de_pago": 0,
+  "desde": "2026-10-24",
+  "frase": null,
+  "errores": []
+ },
+ "1-hoy": {
+  "tarjeta": "56 h horas a casa Faltan 117 h para un mes de trabajo. Cuánto del camino llevás 2% ›",
+  "alto_tarjeta": 222,
+  "alto_pantalla": 1686,
+  "horas_a_casa": 56,
+  "pagos": [
+   {
+    "fecha": "2026-08-15",
+    "total": 165000,
+    "h": 8
+   },
+   {
+    "fecha": "2026-08-20",
+    "total": 215000,
+    "h": 13
+   },
+   {
+    "fecha": "2026-08-05",
+    "total": 140000,
+    "h": 13
+   },
+   {
+    "fecha": "2026-09-15",
+    "total": 165000,
+    "h": 8
+   },
+   {
+    "fecha": "2026-09-05",
+    "total": 140000,
+    "h": 14
+   }
+  ],
+  "mes_calendario": 22,
+  "desde_el_dia_de_pago": 22,
+  "desde": "2026-08-24",
+  "frase": null,
+  "errores": []
+ },
+ "2-con-frase": {
+  "tarjeta": "56 h horas a casa Este mes bajaste 22 h. Faltan 117 h para un mes de trabajo. Cuánto del camino llevás 2% ›",
+  "alto_tarjeta": 258,
+  "alto_pantalla": 1722,
+  "horas_a_casa": 56,
+  "pagos": [
+   {
+    "fecha": "2026-08-15",
+    "total": 165000,
+    "h": 8
+   },
+   {
+    "fecha": "2026-08-20",
+    "total": 215000,
+    "h": 13
+   },
+   {
+    "fecha": "2026-08-05",
+    "total": 140000,
+    "h": 13
+   },
+   {
+    "fecha": "2026-09-15",
+    "total": 165000,
+    "h": 8
+   },
+   {
+    "fecha": "2026-09-05",
+    "total": 140000,
+    "h": 14
+   }
+  ],
+  "mes_calendario": 22,
+  "desde_el_dia_de_pago": 22,
+  "desde": "2026-08-24",
+  "frase": "Este mes bajaste 22 h.",
+  "errores": [],
+  "historial": [
+   "Préstamo Popular 15 de setiembre ₡165,000 8 h ›",
+   "Tarjeta 5 de setiembre ₡140,000 14 h ›",
+   "Carro 20 de agosto ₡215,000 13 h ›",
+   "Préstamo Popular 15 de agosto ₡165,000 8 h ›",
+   "Tarjeta 5 de agosto ₡140,000 13 h ›"
+  ]
+ },
+ "2-con-frase-reloj-11nov": {
+  "tarjeta": "56 h horas a casa Faltan 117 h para un mes de trabajo. Cuánto del camino llevás 2% ›",
+  "alto_tarjeta": 222,
+  "alto_pantalla": 1686,
+  "horas_a_casa": 56,
+  "pagos": [
+   {
+    "fecha": "2026-08-15",
+    "total": 165000,
+    "h": 8
+   },
+   {
+    "fecha": "2026-08-20",
+    "total": 215000,
+    "h": 13
+   },
+   {
+    "fecha": "2026-08-05",
+    "total": 140000,
+    "h": 13
+   },
+   {
+    "fecha": "2026-09-15",
+    "total": 165000,
+    "h": 8
+   },
+   {
+    "fecha": "2026-09-05",
+    "total": 140000,
+    "h": 14
+   }
+  ],
+  "mes_calendario": 0,
+  "desde_el_dia_de_pago": 0,
+  "desde": "2026-10-24",
+  "frase": null,
+  "errores": []
+ }
+}

@@ -1,0 +1,87 @@
+{
+"capturas": "/mnt/project-files/diseno/v8-piloto/ronda9/capturas/",
+"plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+"salida": "anillo-hoja-vidrio.html",
+"title": "Colores del anillo",
+"h1": "Los colores del anillo sobre la hoja oscura",
+"intro": [
+"La app tiene dos juegos de los mismos 12 colores: uno más oscuro para el papel claro de día y uno más claro para la noche. En «Vidrio» las hojas son oscuras también de día, y ahí la maqueta usa de día el juego oscuro. Por eso los puntos de color de las filas casi no se distinguen. La opción nueva usa el juego claro dentro de las hojas oscuras, también de día. No hay colores nuevos."
+],
+"tabla": [
+[
+"De día, sobre la hoja oscura (mínimo 3)",
+"Colores como están",
+"Colores claros, los de noche"
+],
+[
+"Puntos de las filas",
+"2,15 a 2,56: no pasa ninguno de los 12",
+"3,73 a 4,22: pasan los 12"
+],
+[
+"Pedazos del anillo",
+"2,73 a 3,25: no pasan 8 de los 12",
+"4,74 a 5,37: pasan los 12"
+]
+],
+"notas": [
+"Contraste de cada color contra el fondo más claro que tiene detrás, calculado para los 12 colores. En las capturas hay 3 deudas y se midió en la pantalla: los puntos dan 2,18 a 2,81 como están y 3,77 a 4,72 con los claros; el anillo da 3,01 a 3,21 como está y 5,25 a 5,39 con los claros. Los tres colores del ejemplo pasan justo en el anillo; con otros colores de los 12 no pasaría. De noche no cambia nada. Fondo y encabezado: los que ya elegiste. Medido en Chromium a 440, 390 y 320 px. No comprobado en iPhone ni en Safari.",
+"Aparte: en las capturas de 390 px el monto del centro mide 25,7 px y no 28. Es un arreglo para que no toque el aro; va explicado en el mensaje."
+],
+"secciones": [
+{
+"h": "A 440 px, de día",
+"p": "El ancho de tu teléfono. Mirá los puntos de las filas y el anillo.",
+"imgs": [
+[
+"anillo-colores-de-dia-total-440-dia.png",
+"Colores como están",
+"a"
+],
+[
+"anillo-colores-de-noche-total-440-dia.png",
+"Colores claros, los de noche",
+"d"
+]
+]
+},
+{
+"h": "A 390 px, de día",
+"p": "Un iPhone de tamaño normal.",
+"imgs": [
+[
+"anillo-colores-de-dia-total-390-dia.png",
+"Colores como están · 390",
+"a"
+],
+[
+"anillo-colores-de-noche-total-390-dia.png",
+"Colores claros, los de noche · 390",
+"d"
+]
+]
+},
+{
+"h": "De noche",
+"p": "De noche ya se usan los colores claros. Las dos opciones quedan iguales.",
+"imgs": [
+[
+"anillo-colores-de-noche-total-440-noche.png",
+"De noche · igual en las dos",
+"a"
+]
+]
+},
+{
+"h": "Lo que cuesta",
+"p": "De día, la pestaña Deudas sigue con los colores oscuros sobre el papel crema. Con la opción nueva, la misma deuda se ve en un tono más claro dentro de la hoja oscura. Es el mismo color en sus dos tonos, como ya pasa hoy entre el día y la noche. Lo mismo pasaría en las otras hojas que muestran el color de una deuda; esas no se capturaron.",
+"imgs": [
+[
+"ref-deudas-440-dia.png",
+"Pestaña Deudas, de día · captura anterior",
+"a"
+]
+]
+}
+]
+}

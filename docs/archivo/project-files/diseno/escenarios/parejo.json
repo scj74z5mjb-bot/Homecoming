@@ -1,0 +1,54 @@
+[
+ {
+  "n": 18,
+  "parejoSiempre": {
+   "c": 83334,
+   "mas": 5,
+   "masInt": 923867
+  },
+  "primeroDeudas": {
+   "c": 83334,
+   "mas": 5,
+   "masInt": 923867
+  }
+ },
+ {
+  "n": 43,
+  "parejoSiempre": {
+   "c": 34884,
+   "mas": 4,
+   "masInt": 488454
+  },
+  "primeroDeudas": {
+   "c": 34884,
+   "mas": 4,
+   "masInt": 488454
+  }
+ },
+ {
+  "n": 44,
+  "parejoSiempre": {
+   "c": 34091,
+   "mas": 4,
+   "masInt": 476181
+  },
+  "primeroDeudas": {
+   "c": 500000,
+   "meses": 3,
+   "mas": 0
+  }
+ },
+ {
+  "n": 48,
+  "parejoSiempre": {
+   "c": 31250,
+   "mas": 4,
+   "masInt": 431313
+  },
+  "primeroDeudas": {
+   "c": 214286,
+   "meses": 7,
+   "mas": 0
+  }
+ }
+]

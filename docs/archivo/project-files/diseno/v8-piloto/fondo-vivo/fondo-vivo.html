@@ -1,0 +1,272 @@
+<title>Fondo vivo de Vidrio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<style>
+/* Una sola pantalla de teléfono (Hoy, dirección «Vidrio»): a todo el ancho en el teléfono, columna de 440 px en una
+   pantalla grande. Arriba, una tira callada con los tres interruptores del prototipo. Lo único que se mueve es el fondo. */
+:root{
+  --base:#F6F1E7; --indigo:#304DB5; --indigo-0:rgba(48,77,181,0); --luz:rgba(125,149,216,.22); --ola:rgba(48,77,181,.8);
+  --celeste:rgba(176,196,240,.95); --celeste-0:rgba(176,196,240,0); --calido:rgba(241,179,140,.8); --calido-0:rgba(241,179,140,0);
+  --durazno:rgba(248,220,200,.9); --durazno-0:rgba(248,220,200,0);
+  --vidrio:rgba(255,255,255,.52); --vidrio-liso:#FBF8F3; --vidrio-borde:rgba(255,255,255,.75); --vidrio-sombra:0 8px 30px rgba(37,43,58,.08);
+  --tinta:#252B3A; --apagado:#53596A; --raya:rgba(37,43,58,.12);
+  --sobre-franja:#FFFFFF; --logo:#B5C6FF; --albaricoque:#F1B38C; --sobre-albaricoque:#252B3A;
+  --acento:#304DB5; --verde:#285F55; --ficha:rgba(48,77,181,.10);
+  --pestanas:rgba(246,241,231,.55); --pestanas-liso:#EFE9DD; --pestanas-tinta:#252B3A; --pestana-on:#304DB5; --pestana-on-tinta:#F6F1E7;
+  --lienzo:#E9E6E0; --tira:#1C2130; --tira-tinta:#F6F1E7; --tira-apagado:#B4B9C6; --tira-on:#F6F1E7; --tira-on-tinta:#1C2130; --tira-borde:rgba(255,255,255,.22);
+  --ui:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --num:'Bricolage Grotesque','Plus Jakarta Sans',-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --base:#1A1E29; --indigo:#2F3C6E; --indigo-0:rgba(47,60,110,0); --luz:rgba(181,198,255,.14); --ola:rgba(47,60,110,.85);
+  --celeste:rgba(52,63,96,.85); --celeste-0:rgba(52,63,96,0); --calido:rgba(241,179,140,.38); --calido-0:rgba(241,179,140,0);
+  --durazno:rgba(120,90,80,.35); --durazno-0:rgba(120,90,80,0);
+  --vidrio:rgba(39,46,61,.55); --vidrio-liso:#272E3D; --vidrio-borde:rgba(255,255,255,.09); --vidrio-sombra:0 8px 30px rgba(0,0,0,.25);
+  --tinta:#F6F1E7; --apagado:#CFD2DC; --raya:rgba(255,255,255,.14);
+  --sobre-franja:#F6F1E7; --logo:#B5C6FF; --albaricoque:#F1B38C; --sobre-albaricoque:#252B3A;
+  --acento:#B5C6FF; --verde:#A8D4C8; --ficha:rgba(181,198,255,.12);
+  --pestanas:rgba(26,30,41,.55); --pestanas-liso:#2A3141; --pestanas-tinta:#F6F1E7; --pestana-on:#B5C6FF; --pestana-on-tinta:#202532;
+  --lienzo:#11141B; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --base:#1A1E29; --indigo:#2F3C6E; --indigo-0:rgba(47,60,110,0); --luz:rgba(181,198,255,.14); --ola:rgba(47,60,110,.85);
+  --celeste:rgba(52,63,96,.85); --celeste-0:rgba(52,63,96,0); --calido:rgba(241,179,140,.38); --calido-0:rgba(241,179,140,0);
+  --durazno:rgba(120,90,80,.35); --durazno-0:rgba(120,90,80,0);
+  --vidrio:rgba(39,46,61,.55); --vidrio-liso:#272E3D; --vidrio-borde:rgba(255,255,255,.09); --vidrio-sombra:0 8px 30px rgba(0,0,0,.25);
+  --tinta:#F6F1E7; --apagado:#CFD2DC; --raya:rgba(255,255,255,.14);
+  --sobre-franja:#F6F1E7; --logo:#B5C6FF; --albaricoque:#F1B38C; --sobre-albaricoque:#252B3A;
+  --acento:#B5C6FF; --verde:#A8D4C8; --ficha:rgba(181,198,255,.12);
+  --pestanas:rgba(26,30,41,.55); --pestanas-liso:#2A3141; --pestanas-tinta:#F6F1E7; --pestana-on:#B5C6FF; --pestana-on-tinta:#202532;
+  --lienzo:#11141B; color-scheme:dark }
+/* Los interruptores del prototipo mandan sobre el tema del visor: mismos valores, puestos a mano en la pantalla. */
+.pt[data-modo="dia"]{
+  --base:#F6F1E7; --indigo:#304DB5; --indigo-0:rgba(48,77,181,0); --luz:rgba(125,149,216,.22); --ola:rgba(48,77,181,.8);
+  --celeste:rgba(176,196,240,.95); --celeste-0:rgba(176,196,240,0); --calido:rgba(241,179,140,.8); --calido-0:rgba(241,179,140,0);
+  --durazno:rgba(248,220,200,.9); --durazno-0:rgba(248,220,200,0);
+  --vidrio:rgba(255,255,255,.52); --vidrio-liso:#FBF8F3; --vidrio-borde:rgba(255,255,255,.75); --vidrio-sombra:0 8px 30px rgba(37,43,58,.08);
+  --tinta:#252B3A; --apagado:#53596A; --raya:rgba(37,43,58,.12);
+  --sobre-franja:#FFFFFF; --acento:#304DB5; --verde:#285F55; --ficha:rgba(48,77,181,.10);
+  --pestanas:rgba(246,241,231,.55); --pestanas-liso:#EFE9DD; --pestanas-tinta:#252B3A; --pestana-on:#304DB5; --pestana-on-tinta:#F6F1E7 }
+.pt[data-modo="dia"][data-crema="no"]{
+  --base:#FBFAF8; --vidrio-liso:#FFFFFF; --pestanas:rgba(251,250,248,.55); --pestanas-liso:#EFEEEA; --pestana-on-tinta:#FBFAF8 }
+.pt[data-modo="noche"]{
+  --base:#1A1E29; --indigo:#2F3C6E; --indigo-0:rgba(47,60,110,0); --luz:rgba(181,198,255,.14); --ola:rgba(47,60,110,.85);
+  --celeste:rgba(52,63,96,.85); --celeste-0:rgba(52,63,96,0); --calido:rgba(241,179,140,.38); --calido-0:rgba(241,179,140,0);
+  --durazno:rgba(120,90,80,.35); --durazno-0:rgba(120,90,80,0);
+  --vidrio:rgba(39,46,61,.55); --vidrio-liso:#272E3D; --vidrio-borde:rgba(255,255,255,.09); --vidrio-sombra:0 8px 30px rgba(0,0,0,.25);
+  --tinta:#F6F1E7; --apagado:#CFD2DC; --raya:rgba(255,255,255,.14);
+  --sobre-franja:#F6F1E7; --acento:#B5C6FF; --verde:#A8D4C8; --ficha:rgba(181,198,255,.12);
+  --pestanas:rgba(26,30,41,.55); --pestanas-liso:#2A3141; --pestanas-tinta:#F6F1E7; --pestana-on:#B5C6FF; --pestana-on-tinta:#202532 }
+
+html,body{height:100%}
+body{background:var(--lienzo);color:var(--tinta);font:400 17px/24px var(--ui);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.marco{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+
+/* ---------- tira del prototipo ---------- */
+.tira{background:var(--tira);color:var(--tira-tinta);padding-block:10px 12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:8px}
+.tira p{margin:0;font:400 13px/18px var(--ui);color:var(--tira-apagado)}
+.grupos{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex;border:1px solid var(--tira-borde);border-radius:999px;padding:2px;min-width:0}
+.seg button{appearance:none;border:0;background:transparent;color:var(--tira-apagado);font:600 13px/18px var(--ui);padding:0 12px;min-height:40px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--tira-on);color:var(--tira-on-tinta)}
+.seg button:disabled{opacity:.45;cursor:default}
+.seg button:focus-visible,.pt a:focus-visible{outline:2px solid var(--albaricoque);outline-offset:2px}
+
+/* ---------- la pantalla ---------- */
+.pt{position:relative;flex:1;background:var(--base);color:var(--tinta);overflow:clip;isolation:isolate;display:flex;flex-direction:column}
+.fondo{position:absolute;inset:0 0 auto 0;height:calc(var(--franja-h,527px) + 620px);z-index:0;pointer-events:none;overflow:hidden}
+.fondo i{position:absolute;display:block}
+.m-celeste,.m-calido,.m-durazno,.m-luz,.m-ola1,.m-ola2{will-change:transform}
+/* Manchas que derivan: solo se ven debajo de donde termina el texto de la franja, porque la masa índigo va encima de ellas. */
+.m-celeste{left:-25%;width:130%;top:calc(var(--franja-h,527px) - 180px);height:560px;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--celeste),var(--celeste-0) 100%);animation:deriva-a 17s ease-in-out -5s infinite alternate}
+.m-calido{left:45%;width:95%;top:calc(var(--franja-h,527px) - 120px);height:520px;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--calido),var(--calido-0) 100%);animation:deriva-b 13s ease-in-out -9s infinite alternate}
+.m-durazno{left:-40%;width:90%;top:calc(var(--franja-h,527px) + 40px);height:560px;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--durazno),var(--durazno-0) 100%);animation:deriva-c 19s ease-in-out -2s infinite alternate}
+/* Dos olas del mismo índigo: asoman bajo la franja y hacen que su borde de abajo se mueva. Quedan debajo del texto blanco, nunca detrás. */
+.m-ola1{left:-30%;width:86%;top:calc(var(--franja-h,527px) - 200px);height:270px;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--ola) 0,var(--ola) 20%,var(--indigo-0) 60%);animation:deriva-e 16s ease-in-out -11s infinite alternate}
+.m-ola2{left:48%;width:80%;top:calc(var(--franja-h,527px) - 195px);height:260px;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--ola) 0,var(--ola) 20%,var(--indigo-0) 60%);animation:deriva-f 21s ease-in-out -6s infinite alternate}
+/* La masa: índigo pleno hasta el final del texto de la franja y de ahí se funde. No se mueve: el texto blanco siempre tiene el mismo fondo. */
+.masa{inset:0 0 auto 0;height:calc(var(--franja-h,527px) + 60px);background:linear-gradient(to bottom,var(--indigo) 0,var(--indigo) calc(100% - 132px),var(--indigo-0) 100%)}
+/* Una luz suave dentro del índigo. Su color tiene tope para que el texto de la franja pase contraste en cualquier cuadro. */
+.m-luz{left:-30%;width:110%;top:-140px;height:420px;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--luz),transparent 100%);animation:deriva-d 23s ease-in-out -14s infinite alternate}
+@keyframes deriva-a{from{transform:translate3d(-16%,-30px,0) scale(1)}to{transform:translate3d(22%,44px,0) scale(1.22)}}
+@keyframes deriva-b{from{transform:translate3d(12%,60px,0) scale(1.15)}to{transform:translate3d(-58%,-40px,0) scale(.9)}}
+@keyframes deriva-c{from{transform:translate3d(-10%,40px,0) scale(.92)}to{transform:translate3d(52%,-70px,0) scale(1.24)}}
+@keyframes deriva-d{from{transform:translate3d(-10%,0,0) scale(1)}to{transform:translate3d(62%,50px,0) scale(1.25)}}
+@keyframes deriva-e{from{transform:translate3d(-12%,-14px,0) scale(1)}to{transform:translate3d(74%,18px,0) scale(1.18)}}
+@keyframes deriva-f{from{transform:translate3d(10%,16px,0) scale(1.12)}to{transform:translate3d(-70%,-12px,0) scale(.95)}}
+/* «Quieto» congela el fondo donde va (sin salto); «reducir movimiento» lo deja en su pose de reposo. */
+.pt[data-mov="no"] .fondo i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.fondo i{animation:none!important}}
+
+.cont{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
+.franja{color:var(--sobre-franja);padding-block:10px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.barra{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:8px}
+.marca{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--num);letter-spacing:-.03em}
+.marca i{width:26px;height:30px;position:relative;display:inline-block}
+.marca i::before{content:"";position:absolute;left:0;top:0;width:12px;height:30px;background:var(--logo);border-radius:3px}
+.marca i::after{content:"";position:absolute;left:12px;top:12px;width:12px;height:18px;background:var(--albaricoque);border-radius:3px 3px 8px 3px}
+.ajustes{display:grid;place-items:center;width:44px;height:44px;margin-right:-11px}
+.franja h1{margin:0;font:400 28px/34px var(--ui);letter-spacing:-.02em}
+.fecha{margin:6px 0 32px;font:500 15px/20px var(--ui)}
+.dato{margin:0 0 4px;font:700 68px/72px var(--num);letter-spacing:-.035em;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.rotulo{margin:0;font:600 12px/16px var(--ui);letter-spacing:.08em;text-transform:uppercase}
+.franja .rotulo{text-align:center;margin-bottom:20px}
+.quien{margin:0;text-align:center;font:700 17px/24px var(--ui)}
+.cuando{margin:0 0 20px;text-align:center;font:400 17px/24px var(--ui)}
+.principal{display:grid;place-items:center;min-height:56px;border-radius:999px;background:var(--albaricoque);color:var(--sobre-albaricoque);font:700 17px/24px var(--ui)}
+.enlace{display:block;margin-top:20px;text-align:center;font:500 17px/24px var(--ui)}
+
+.hoja{display:flex;flex-direction:column;gap:24px;padding-block:24px 132px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));margin-top:-24px;flex:1}
+.bloque{background:var(--vidrio-liso);border-radius:24px;padding:4px 20px;box-shadow:inset 0 0 0 1px var(--vidrio-borde),var(--vidrio-sombra)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .bloque.vid{background:var(--vidrio);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
+  .pestanas{background:var(--pestanas)!important;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .bloque.vid{background:var(--vidrio-liso)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .pestanas{background:var(--pestanas-liso)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;align-items:center;padding:16px 0}
+.fila + .fila{border-top:1px solid var(--raya)}
+.fila .rotulo{color:var(--tinta)}
+.fila small{display:block;margin-top:4px;font:400 13px/18px var(--ui);color:var(--apagado)}
+.fila small.verde{color:var(--verde);font-weight:600}
+.fila .num{font:700 28px/32px var(--num);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flecha{font:400 17px/24px var(--ui);color:var(--apagado)}
+.seccion{display:flex;flex-direction:column;gap:12px}
+.seccion > .rotulo{color:var(--tinta)}
+.paso{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:16px;align-items:start;padding:16px 0}
+.paso .n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ficha);font:700 17px/1 var(--num);color:var(--acento)}
+.paso b{display:block;font:600 17px/24px var(--ui)}
+.paso span{display:block;font:400 15px/20px var(--ui);color:var(--apagado)}
+.consejo{padding:20px}
+.consejo .rotulo{margin-bottom:12px}
+.consejo p{margin:0;font:400 17px/24px var(--ui)}
+.sueltas{display:flex;flex-direction:column}
+.suelta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font:400 17px/24px var(--ui)}
+.suelta + .suelta{border-top:1px solid var(--raya)}
+
+/* ---------- pie: lo que pasa bajo las pestañas se desvanece ---------- */
+.pie{position:sticky;bottom:0;z-index:2;height:calc(128px + env(safe-area-inset-bottom,0px));margin-top:calc(-128px - env(safe-area-inset-bottom,0px));pointer-events:none;background:linear-gradient(to top,var(--base) 0,var(--base) calc(36px + env(safe-area-inset-bottom,0px)),transparent 100%)}
+.pestanas{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;margin:calc(-75px - env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;border-radius:999px;background:var(--pestanas-liso);box-shadow:0 6px 24px rgba(20,24,34,.14)}
+.pestana{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 5px;border-radius:999px;font:600 12px/16px var(--ui);color:var(--pestanas-tinta)}
+.pestana svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pestana svg text{fill:currentColor;stroke:none;font:700 7.5px/1 var(--ui)}
+.pestana.on{background:var(--pestana-on);color:var(--pestana-on-tinta);font-weight:700}
+
+@media (min-width:520px){
+  body{padding-block:24px}
+  .marco{border-radius:36px;overflow:clip;box-shadow:0 0 0 3px rgba(128,128,128,.28)}
+}
+@media (max-width:359px){
+  .dato{font-size:56px;line-height:60px}
+  .fila .num{font-size:24px}
+}
+</style>
+
+<div class="marco">
+  <div class="tira">
+    <div class="grupos">
+      <div class="seg" role="group" aria-label="Fondo">
+        <button type="button" id="mov-si" data-k="mov" data-v="si" aria-pressed="true">Se mueve</button>
+        <button type="button" id="mov-no" data-k="mov" data-v="no" aria-pressed="false">Quieto</button>
+      </div>
+      <div class="seg" role="group" aria-label="Crema">
+        <button type="button" id="crema-si" data-k="crema" data-v="si" aria-pressed="true">Con crema</button>
+        <button type="button" id="crema-no" data-k="crema" data-v="no" aria-pressed="false">Sin crema</button>
+      </div>
+      <div class="seg" role="group" aria-label="Modo">
+        <button type="button" id="modo-dia" data-k="modo" data-v="dia" aria-pressed="true">Día</button>
+        <button type="button" id="modo-noche" data-k="modo" data-v="noche" aria-pressed="false">Noche</button>
+      </div>
+    </div>
+    <p id="nota">Prototipo del fondo. Los botones de la pantalla no hacen nada.</p>
+  </div>
+
+  <div class="pt" id="pt" data-mov="si" data-crema="si">
+    <div class="fondo" aria-hidden="true"><i class="m-celeste"></i><i class="m-calido"></i><i class="m-durazno"></i><i class="m-ola1"></i><i class="m-ola2"></i><i class="masa"></i><i class="m-luz"></i></div>
+    <div class="cont">
+      <div class="franja" id="franja">
+        <div class="barra">
+          <div class="marca"><i></i>homecoming</div>
+          <div class="ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+        </div>
+        <h1>Hola</h1>
+        <p class="fecha">Hoy es miércoles 11 de noviembre.</p>
+        <p class="dato">₡140,000</p>
+        <p class="rotulo">Tu próximo pago</p>
+        <p class="quien">Tarjeta</p>
+        <p class="cuando">Toca pagar el 5 de noviembre.</p>
+        <div class="principal">Ya pagué</div>
+        <div class="enlace">Ver los 3 pagos del mes ›</div>
+      </div>
+
+      <div class="hoja">
+        <div class="bloque vid">
+          <div class="fila">
+            <div><p class="rotulo">Tu deuda, en horas de trabajo</p><small class="verde">56 h menos desde que empezaste</small></div>
+            <div class="num">1,935 h</div><div class="flecha" aria-hidden="true">›</div>
+          </div>
+          <div class="fila">
+            <div><p class="rotulo">Hasta tu día de pago</p><small>hasta el 24</small></div>
+            <div class="num">₡41,292</div><div class="flecha" aria-hidden="true">›</div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <p class="rotulo">Tus próximos pasos</p>
+          <div class="bloque vid">
+            <div class="paso">
+              <div class="n">01</div>
+              <div><b>Tu aguinaldo</b><span>Decidí antes de que llegue a dónde va cada colón.</span></div>
+              <div class="flecha" aria-hidden="true">›</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloque consejo">
+          <p class="rotulo">Un consejo</p>
+          <p>Si pagás solo el mínimo de la tarjeta, la deuda baja muy despacio. Cualquier monto de más ayuda.</p>
+        </div>
+
+        <div class="sueltas">
+          <div class="suelta"><span>Anotar un pago extra</span><span class="flecha" aria-hidden="true">›</span></div>
+          <div class="suelta"><span>¿Cómo funciona esta pantalla?</span><span class="flecha" aria-hidden="true">›</span></div>
+        </div>
+      </div>
+
+      <div class="pie" aria-hidden="true"></div>
+      <div class="pestanas">
+        <div class="pestana on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</div>
+        <div class="pestana"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Deudas</div>
+        <div class="pestana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5l-2 3.5h-1z"/><path d="M11.5 6.5h1c3.8 3.4 6 6.5 6 9.4A4.8 4.8 0 0 1 13.7 21h-3.4A4.8 4.8 0 0 1 5.5 15.9c0-2.9 2.2-6 6-9.4z"/><text x="12" y="17.6" text-anchor="middle">¢</text></svg>Tu plata</div>
+        <div class="pestana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progreso</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var pt=document.getElementById('pt'), franja=document.getElementById('franja'), nota=document.getElementById('nota');
+  var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tema=document.documentElement.getAttribute('data-theme');
+  var oscuro=tema?tema==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  var est={mov:quieto?'no':'si',crema:'si',modo:oscuro?'noche':'dia'};
+  function pintar(){
+    pt.setAttribute('data-mov',est.mov); pt.setAttribute('data-crema',est.crema); pt.setAttribute('data-modo',est.modo);
+    var bs=document.querySelectorAll('.seg button');
+    for(var i=0;i<bs.length;i++){var b=bs[i]; b.setAttribute('aria-pressed',String(est[b.getAttribute('data-k')]===b.getAttribute('data-v')));}
+    document.getElementById('crema-si').disabled=document.getElementById('crema-no').disabled=est.modo==='noche';
+  }
+  function medir(){pt.style.setProperty('--franja-h',Math.round(franja.offsetTop+franja.offsetHeight)+'px');}
+  document.querySelector('.grupos').addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button'); if(!b||b.disabled) return;
+    est[b.getAttribute('data-k')]=b.getAttribute('data-v'); pintar();
+  });
+  if(quieto){document.getElementById('mov-si').disabled=true; nota.textContent='Tu teléfono pide reducir el movimiento: el fondo se queda quieto. Los botones de la pantalla no hacen nada.';}
+  pintar(); medir();
+  window.addEventListener('resize',medir);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(medir);
+})();
+</script>

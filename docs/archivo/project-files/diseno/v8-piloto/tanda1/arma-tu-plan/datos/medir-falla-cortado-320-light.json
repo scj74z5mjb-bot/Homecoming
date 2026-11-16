@@ -1,0 +1,32 @@
+{
+ "casos": 1,
+ "pasan": 0,
+ "fallas": [
+  "p1-seis-deudas-320-dia → cortado: SPAN 285>198 ; SPAN 232>198 ; SPAN 262>198 ; SPAN 244>198 ; SPAN 253>198 || encimado: Préstamo Coopenae · ₡2,40 ✕ Quitar ; Tarjeta de tienda · ₡260, ✕ Quitar ; Crédito de la moto · ₡1,3 ✕ Quitar ; Tarjeta Davivienda · ₡420 ✕ Quitar ; Préstamo personal · ₡900, ✕ Quitar"
+ ],
+ "res": {
+  "p1-seis-deudas-320-dia": {
+   "pasa": false,
+   "mal": [
+    "cortado: SPAN 285>198 ; SPAN 232>198 ; SPAN 262>198 ; SPAN 244>198 ; SPAN 253>198",
+    "encimado: Préstamo Coopenae · ₡2,40 ✕ Quitar ; Tarjeta de tienda · ₡260, ✕ Quitar ; Crédito de la moto · ₡1,3 ✕ Quitar ; Tarjeta Davivienda · ₡420 ✕ Quitar ; Préstamo personal · ₡900, ✕ Quitar"
+   ],
+   "textos": {
+    "antes": 59,
+    "despues": 59
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    5,
+    5
+   ]
+  }
+ }
+}

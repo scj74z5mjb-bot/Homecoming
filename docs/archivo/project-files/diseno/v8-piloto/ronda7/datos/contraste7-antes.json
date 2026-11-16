@@ -1,0 +1,165 @@
+{
+ "antes-gasto-320-dia-bajada": {
+  "peor": {
+   "t": "Gasto del año",
+   "ratio": 1.87,
+   "minimo": 4.5,
+   "texto": "#53596A",
+   "fondo": "#838488",
+   "fs": 14,
+   "svg": false
+  },
+  "noPasan": [
+   {
+    "t": "Gasto del año",
+    "ratio": 1.87,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#838488",
+    "fs": 14,
+    "svg": false
+   },
+   {
+    "t": "Marchamo",
+    "ratio": 2.9,
+    "minimo": 3.0,
+    "texto": "#252B3A",
+    "fondo": "#717173",
+    "fs": 22,
+    "svg": false
+   }
+  ]
+ },
+ "antes-gasto-320-dia": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 5.78,
+   "minimo": 4.5,
+   "texto": "#304DB5",
+   "fondo": "#DBE5F1",
+   "fs": 14,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-gasto-320-noche-bajada": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 6.16,
+   "minimo": 4.5,
+   "texto": "#B5C6FF",
+   "fondo": "#343F60",
+   "fs": 14,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-gasto-320-noche": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 6.16,
+   "minimo": 4.5,
+   "texto": "#B5C6FF",
+   "fondo": "#343F60",
+   "fs": 14,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-gasto-440-dia": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 5.78,
+   "minimo": 4.5,
+   "texto": "#304DB5",
+   "fondo": "#DBE5F1",
+   "fs": 14,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-gasto-440-noche": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 6.16,
+   "minimo": 4.5,
+   "texto": "#B5C6FF",
+   "fondo": "#343F60",
+   "fs": 14,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-total-320-dia-bajada": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 6.59,
+   "minimo": 4.5,
+   "texto": "#53596A",
+   "fondo": "#FBF8F1",
+   "fs": 14,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-total-320-dia": {
+  "peor": {
+   "t": "57% de lo que debés · tasa 11.5% al año",
+   "ratio": 6.59,
+   "minimo": 4.5,
+   "texto": "#53596A",
+   "fondo": "#FBF8F1",
+   "fs": 14,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-total-320-noche-bajada": {
+  "peor": {
+   "t": "‹ Atrás",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "fs": 17,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-total-320-noche": {
+  "peor": {
+   "t": "‹ Atrás",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "fs": 17,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-total-440-dia": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 6.59,
+   "minimo": 4.5,
+   "texto": "#53596A",
+   "fondo": "#FBF8F1",
+   "fs": 14,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "antes-total-440-noche": {
+  "peor": {
+   "t": "‹ Atrás",
+   "ratio": 8.08,
+   "minimo": 4.5,
+   "texto": "#B5C6FF",
+   "fondo": "#272E3D",
+   "fs": 17,
+   "svg": false
+  },
+  "noPasan": []
+ }
+}

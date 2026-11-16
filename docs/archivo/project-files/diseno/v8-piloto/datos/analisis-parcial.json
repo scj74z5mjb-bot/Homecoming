@@ -1,0 +1,795 @@
+{
+ "contraste": {},
+ "sinBajar": {
+  "iphone13-47-34 7114": {
+   "limiteVisible": 842,
+   "arribaDesde": 47,
+   "altoUtil": 795,
+   "altoPagina": 1354,
+   "elementos": [
+    {
+     "que": "monto del próximo pago",
+     "arriba": 312,
+     "abajo": 353,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "botón Ya pagué",
+     "arriba": 423,
+     "abajo": 475,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Ver los 3 pagos del mes",
+     "arriba": 485,
+     "abajo": 529,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Anotar un pago extra",
+     "arriba": 584,
+     "abajo": 628,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "horas (cifra)",
+     "arriba": 707,
+     "abajo": 734,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "… h menos desde que empezaste",
+     "arriba": 741,
+     "abajo": 780,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Hasta tu día de pago",
+     "arriba": 642,
+     "abajo": 795,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Tus próximos pasos (título)",
+     "arriba": 836,
+     "abajo": 865,
+     "entero": false,
+     "asoma": true
+    },
+    {
+     "que": "primer paso",
+     "arriba": 877,
+     "abajo": 994,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Un consejo",
+     "arriba": 1035,
+     "abajo": 1186,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "¿Cómo funciona esta pantalla?",
+     "arriba": 1198,
+     "abajo": 1242,
+     "entero": false,
+     "asoma": false
+    }
+   ]
+  },
+  "iphone13-47-34 puerta": {
+   "limiteVisible": 847,
+   "arribaDesde": 47,
+   "altoUtil": 800,
+   "altoPagina": 1293,
+   "elementos": [
+    {
+     "que": "monto del próximo pago",
+     "arriba": 289,
+     "abajo": 341,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "botón Ya pagué",
+     "arriba": 421,
+     "abajo": 473,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Ver los 3 pagos del mes",
+     "arriba": 481,
+     "abajo": 533,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Anotar un pago extra",
+     "arriba": 1049,
+     "abajo": 1105,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "horas (cifra)",
+     "arriba": 583,
+     "abajo": 615,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "… h menos desde que empezaste",
+     "arriba": 617,
+     "abajo": 641,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Hasta tu día de pago",
+     "arriba": 665,
+     "abajo": 735,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Tus próximos pasos (título)",
+     "arriba": 759,
+     "abajo": 785,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "primer paso",
+     "arriba": 797,
+     "abajo": 891,
+     "entero": false,
+     "asoma": true
+    },
+    {
+     "que": "Un consejo",
+     "arriba": 915,
+     "abajo": 1041,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "¿Cómo funciona esta pantalla?",
+     "arriba": 1129,
+     "abajo": 1181,
+     "entero": false,
+     "asoma": false
+    }
+   ]
+  },
+  "iphone13-47-34 corredor": {
+   "limiteVisible": 847,
+   "arribaDesde": 47,
+   "altoUtil": 800,
+   "altoPagina": 1459,
+   "elementos": [
+    {
+     "que": "monto del próximo pago",
+     "arriba": 319,
+     "abajo": 389,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "botón Ya pagué",
+     "arriba": 497,
+     "abajo": 553,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Ver los 3 pagos del mes",
+     "arriba": 561,
+     "abajo": 609,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Anotar un pago extra",
+     "arriba": 1231,
+     "abajo": 1287,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "horas (cifra)",
+     "arriba": 721,
+     "abajo": 751,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "… h menos desde que empezaste",
+     "arriba": 738,
+     "abajo": 756,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Hasta tu día de pago",
+     "arriba": 774,
+     "abajo": 850,
+     "entero": false,
+     "asoma": true
+    },
+    {
+     "que": "Tus próximos pasos (título)",
+     "arriba": 882,
+     "abajo": 898,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "primer paso",
+     "arriba": 910,
+     "abajo": 1016,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Un consejo",
+     "arriba": 1088,
+     "abajo": 1222,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "¿Cómo funciona esta pantalla?",
+     "arriba": 1287,
+     "abajo": 1339,
+     "entero": false,
+     "asoma": false
+    }
+   ]
+  },
+  "iphone13-47-34 vidrio": {
+   "limiteVisible": 847,
+   "arribaDesde": 47,
+   "altoUtil": 800,
+   "altoPagina": 1490,
+   "elementos": [
+    {
+     "que": "monto del próximo pago",
+     "arriba": 319,
+     "abajo": 389,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "botón Ya pagué",
+     "arriba": 497,
+     "abajo": 553,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Ver los 3 pagos del mes",
+     "arriba": 673,
+     "abajo": 773,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Anotar un pago extra",
+     "arriba": 673,
+     "abajo": 773,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "horas (cifra)",
+     "arriba": 834,
+     "abajo": 864,
+     "entero": false,
+     "asoma": true
+    },
+    {
+     "que": "… h menos desde que empezaste",
+     "arriba": 849,
+     "abajo": 885,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Hasta tu día de pago",
+     "arriba": 902,
+     "abajo": 978,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Tus próximos pasos (título)",
+     "arriba": 1010,
+     "abajo": 1026,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "primer paso",
+     "arriba": 1038,
+     "abajo": 1144,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Un consejo",
+     "arriba": 1176,
+     "abajo": 1310,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "¿Cómo funciona esta pantalla?",
+     "arriba": 1318,
+     "abajo": 1370,
+     "entero": false,
+     "asoma": false
+    }
+   ]
+  },
+  "supuesto-62-34 7114": {
+   "limiteVisible": 842,
+   "arribaDesde": 62,
+   "altoUtil": 780,
+   "altoPagina": 1369,
+   "elementos": [
+    {
+     "que": "monto del próximo pago",
+     "arriba": 327,
+     "abajo": 368,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "botón Ya pagué",
+     "arriba": 438,
+     "abajo": 490,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Ver los 3 pagos del mes",
+     "arriba": 500,
+     "abajo": 544,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Anotar un pago extra",
+     "arriba": 599,
+     "abajo": 643,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "horas (cifra)",
+     "arriba": 722,
+     "abajo": 749,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "… h menos desde que empezaste",
+     "arriba": 756,
+     "abajo": 795,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Hasta tu día de pago",
+     "arriba": 657,
+     "abajo": 810,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Tus próximos pasos (título)",
+     "arriba": 851,
+     "abajo": 880,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "primer paso",
+     "arriba": 892,
+     "abajo": 1009,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Un consejo",
+     "arriba": 1050,
+     "abajo": 1201,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "¿Cómo funciona esta pantalla?",
+     "arriba": 1213,
+     "abajo": 1257,
+     "entero": false,
+     "asoma": false
+    }
+   ]
+  },
+  "supuesto-62-34 puerta": {
+   "limiteVisible": 847,
+   "arribaDesde": 62,
+   "altoUtil": 785,
+   "altoPagina": 1308,
+   "elementos": [
+    {
+     "que": "monto del próximo pago",
+     "arriba": 304,
+     "abajo": 356,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "botón Ya pagué",
+     "arriba": 436,
+     "abajo": 488,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Ver los 3 pagos del mes",
+     "arriba": 496,
+     "abajo": 548,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Anotar un pago extra",
+     "arriba": 1064,
+     "abajo": 1120,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "horas (cifra)",
+     "arriba": 598,
+     "abajo": 630,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "… h menos desde que empezaste",
+     "arriba": 632,
+     "abajo": 656,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Hasta tu día de pago",
+     "arriba": 680,
+     "abajo": 750,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Tus próximos pasos (título)",
+     "arriba": 774,
+     "abajo": 800,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "primer paso",
+     "arriba": 812,
+     "abajo": 906,
+     "entero": false,
+     "asoma": true
+    },
+    {
+     "que": "Un consejo",
+     "arriba": 930,
+     "abajo": 1056,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "¿Cómo funciona esta pantalla?",
+     "arriba": 1144,
+     "abajo": 1196,
+     "entero": false,
+     "asoma": false
+    }
+   ]
+  },
+  "supuesto-62-34 corredor": {
+   "limiteVisible": 847,
+   "arribaDesde": 62,
+   "altoUtil": 785,
+   "altoPagina": 1474,
+   "elementos": [
+    {
+     "que": "monto del próximo pago",
+     "arriba": 334,
+     "abajo": 404,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "botón Ya pagué",
+     "arriba": 512,
+     "abajo": 568,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Ver los 3 pagos del mes",
+     "arriba": 576,
+     "abajo": 624,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Anotar un pago extra",
+     "arriba": 1246,
+     "abajo": 1302,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "horas (cifra)",
+     "arriba": 736,
+     "abajo": 766,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "… h menos desde que empezaste",
+     "arriba": 753,
+     "abajo": 771,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Hasta tu día de pago",
+     "arriba": 789,
+     "abajo": 865,
+     "entero": false,
+     "asoma": true
+    },
+    {
+     "que": "Tus próximos pasos (título)",
+     "arriba": 897,
+     "abajo": 913,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "primer paso",
+     "arriba": 925,
+     "abajo": 1031,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Un consejo",
+     "arriba": 1103,
+     "abajo": 1237,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "¿Cómo funciona esta pantalla?",
+     "arriba": 1302,
+     "abajo": 1354,
+     "entero": false,
+     "asoma": false
+    }
+   ]
+  },
+  "supuesto-62-34 vidrio": {
+   "limiteVisible": 847,
+   "arribaDesde": 62,
+   "altoUtil": 785,
+   "altoPagina": 1505,
+   "elementos": [
+    {
+     "que": "monto del próximo pago",
+     "arriba": 334,
+     "abajo": 404,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "botón Ya pagué",
+     "arriba": 512,
+     "abajo": 568,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Ver los 3 pagos del mes",
+     "arriba": 688,
+     "abajo": 788,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "Anotar un pago extra",
+     "arriba": 688,
+     "abajo": 788,
+     "entero": true,
+     "asoma": false
+    },
+    {
+     "que": "horas (cifra)",
+     "arriba": 849,
+     "abajo": 879,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "… h menos desde que empezaste",
+     "arriba": 864,
+     "abajo": 900,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Hasta tu día de pago",
+     "arriba": 917,
+     "abajo": 993,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Tus próximos pasos (título)",
+     "arriba": 1025,
+     "abajo": 1041,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "primer paso",
+     "arriba": 1053,
+     "abajo": 1159,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "Un consejo",
+     "arriba": 1191,
+     "abajo": 1325,
+     "entero": false,
+     "asoma": false
+    },
+    {
+     "que": "¿Cómo funciona esta pantalla?",
+     "arriba": 1333,
+     "abajo": 1385,
+     "entero": false,
+     "asoma": false
+    }
+   ]
+  }
+ },
+ "larga": {
+  "7114 320": {
+   "hoy": {
+    "fontSize": "33.6px",
+    "textoDer": 239,
+    "cajaDer": 277,
+    "ancho": 320,
+    "sale": false
+   },
+   "hoja": {
+    "valor": "16,220,000",
+    "fontSize": "36px",
+    "scroll": 208,
+    "visible": 208,
+    "sale": false
+   },
+   "errores": []
+  },
+  "7114 440": {
+   "hoy": {
+    "fontSize": "33.6px",
+    "textoDer": 239,
+    "cajaDer": 397,
+    "ancho": 440,
+    "sale": false
+   },
+   "hoja": {
+    "valor": "16,220,000",
+    "fontSize": "36px",
+    "scroll": 328,
+    "visible": 328,
+    "sale": false
+   },
+   "errores": []
+  },
+  "puerta 320": {
+   "hoy": {
+    "fontSize": "40px",
+    "textoDer": 279,
+    "cajaDer": 284,
+    "ancho": 320,
+    "sale": false
+   },
+   "hoja": {
+    "valor": "16,220,000",
+    "fontSize": "40px",
+    "scroll": 216,
+    "visible": 216,
+    "sale": false
+   },
+   "errores": []
+  },
+  "puerta 440": {
+   "hoy": {
+    "fontSize": "48px",
+    "textoDer": 335,
+    "cajaDer": 396,
+    "ancho": 440,
+    "sale": false
+   },
+   "hoja": {
+    "valor": "16,220,000",
+    "fontSize": "40px",
+    "scroll": 328,
+    "visible": 328,
+    "sale": false
+   },
+   "errores": []
+  },
+  "corredor 320": {
+   "hoy": {
+    "fontSize": "52px",
+    "textoDer": 301,
+    "cajaDer": 304,
+    "ancho": 320,
+    "sale": false
+   },
+   "hoja": {
+    "valor": "16,220,000",
+    "fontSize": "44px",
+    "scroll": 218,
+    "visible": 218,
+    "sale": false
+   },
+   "errores": []
+  },
+  "corredor 440": {
+   "hoy": {
+    "fontSize": "68px",
+    "textoDer": 402,
+    "cajaDer": 420,
+    "ancho": 440,
+    "sale": false
+   },
+   "hoja": {
+    "valor": "16,220,000",
+    "fontSize": "44px",
+    "scroll": 330,
+    "visible": 330,
+    "sale": false
+   },
+   "errores": []
+  }
+ },
+ "menosTransparencia": {
+  "cdp": true,
+  "coincide": true,
+  "fondoTarjeta": "rgb(251, 248, 243)",
+  "filtro": "none"
+ }
+}

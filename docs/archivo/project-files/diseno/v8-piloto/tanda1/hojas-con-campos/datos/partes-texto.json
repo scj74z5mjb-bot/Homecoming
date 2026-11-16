@@ -1,0 +1,92 @@
+{
+ "aviso de error · día": {
+  "ratio": 4.55,
+  "texto": "Los intereses y las pólizas no pueden se",
+  "caso": "pago-error-390-dia-bajada"
+ },
+ "aviso de error · noche": {
+  "ratio": 5.42,
+  "texto": "Los intereses y las pólizas no pueden se",
+  "caso": "pago-error-360-noche-bajada"
+ },
+ "botón principal · día": {
+  "ratio": 7.79,
+  "texto": "Anotar el pago",
+  "caso": "pago-vacio-440-dia"
+ },
+ "botón principal · noche": {
+  "ratio": 7.79,
+  "texto": "Anotar el pago",
+  "caso": "pago-vacio-440-noche"
+ },
+ "fila que se toca («Cambiar…») · día": {
+  "ratio": 10.58,
+  "texto": "Cambiar intereses o fecha",
+  "caso": "pago-enfocado-320-dia-bajada"
+ },
+ "fila que se toca («Cambiar…») · noche": {
+  "ratio": 12.65,
+  "texto": "Cambiar intereses o fecha",
+  "caso": "pago-nombre-320-noche"
+ },
+ "frase de ayuda / pequeña · día": {
+  "ratio": 4.79,
+  "texto": "Tarjeta debe ₡620,000.",
+  "caso": "extra-uno-mayor-375-dia"
+ },
+ "frase de ayuda / pequeña · noche": {
+  "ratio": 5.82,
+  "texto": "Tarjeta debe ₡620,000.",
+  "caso": "extra-uno-mayor-375-noche"
+ },
+ "otros (montos, nombre) · día": {
+  "ratio": 6.56,
+  "texto": "15 h",
+  "caso": "pago-enfocado-320-dia"
+ },
+ "otros (montos, nombre) · noche": {
+  "ratio": 8.23,
+  "texto": "15 h",
+  "caso": "pago-enfocado-320-noche"
+ },
+ "rótulo de campo · día": {
+  "ratio": 9.14,
+  "texto": "Total pagado",
+  "caso": "pago-error-320-dia"
+ },
+ "rótulo de campo · noche": {
+  "ratio": 11.44,
+  "texto": "Total pagado",
+  "caso": "pago-error-320-noche"
+ },
+ "rótulo de fila (cuenta) · día": {
+  "ratio": 8.36,
+  "texto": "Horas a casa",
+  "caso": "extra-mayor-360-dia"
+ },
+ "rótulo de fila (cuenta) · noche": {
+  "ratio": 9.67,
+  "texto": "Bajó la deuda",
+  "caso": "extra-enfocado-320-noche"
+ },
+ "texto escrito en el campo · día": {
+  "ratio": 7.78,
+  "texto": "campo xDate: 2026-11-11",
+  "caso": "extra-enfocado-320-dia"
+ },
+ "texto escrito en el campo · noche": {
+  "ratio": 8.04,
+  "texto": "campo xDate: 2026-11-11",
+  "caso": "extra-enfocado-320-noche"
+ },
+ "título · día": {
+  "ratio": 7.03,
+  "texto": "Ya pagué",
+  "caso": "pago-abre-375-dia-bajada"
+ },
+ "título · noche": {
+  "ratio": 8.81,
+  "texto": "Ya pagué",
+  "caso": "pago-vacio-375-noche-bajada"
+ }
+}

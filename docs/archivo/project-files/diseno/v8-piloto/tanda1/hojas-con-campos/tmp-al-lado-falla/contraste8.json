@@ -1,0 +1,1534 @@
+{
+ "texto": {
+  "extra-abre-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.85,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2B3143",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 1.99,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#272C3C",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.85,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2B3143",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-abre-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.33,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1B202D",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#181B25",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.49,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161A25",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.33,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1B202D",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-enfocado-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.85,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2B3143",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 1.99,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#272C3C",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.85,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2B3143",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-enfocado-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.33,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1B202D",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#181B25",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.49,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161A25",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.33,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1B202D",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-largo-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.9,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2A2F41",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#252B3D",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 1.98,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#282C3C",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.9,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2A2F41",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-largo-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.41,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#181D2A",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.48,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161A26",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#181B25",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.41,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#181D2A",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-mayor-390-dia-bajada": {
+   "peor": {
+    "t": "¿A dónde va lo que sobra?",
+    "ratio": 1.88,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2A3042",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#252B3D",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#252B3D",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 15
+    },
+    {
+     "t": "¿A dónde va lo que sobra?",
+     "ratio": 1.88,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2A3042",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-mayor-390-dia": {
+   "peor": {
+    "t": "¿A dónde va lo que sobra?",
+    "ratio": 1.85,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2B3143",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#252B3D",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 15
+    },
+    {
+     "t": "¿A dónde va lo que sobra?",
+     "ratio": 1.85,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2B3143",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-mayor-390-noche-bajada": {
+   "peor": {
+    "t": "¿A dónde va lo que sobra?",
+    "ratio": 2.36,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#191F2C",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.49,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#151A25",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.48,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161A26",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#171B25",
+     "fs": 15
+    },
+    {
+     "t": "¿A dónde va lo que sobra?",
+     "ratio": 2.36,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191F2C",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-mayor-390-noche": {
+   "peor": {
+    "t": "¿A dónde va lo que sobra?",
+    "ratio": 2.33,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1A202E",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.49,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#151A25",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#171B25",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.49,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161A25",
+     "fs": 15
+    },
+    {
+     "t": "¿A dónde va lo que sobra?",
+     "ratio": 2.33,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1A202E",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-nombre-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.85,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2B3143",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.85,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2B3143",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-nombre-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.33,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1B202D",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#171B25",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#171B25",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.33,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1B202D",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-seis-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.85,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2B3143",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 1.99,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#272C3C",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.85,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2B3143",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-seis-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.33,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1B202D",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#181B25",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.49,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161A25",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.33,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1B202D",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-uno-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.85,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2B3143",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 1.99,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#272C3C",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.85,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2B3143",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-uno-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.33,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1B202D",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#181B25",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.49,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161A25",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.33,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1B202D",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-uno-mayor-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.88,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2A3042",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 1.99,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#272C3C",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.88,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2A3042",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-uno-mayor-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.38,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#191E2B",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.49,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161A25",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#171B25",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.38,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191E2B",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-vacio-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.85,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2B3143",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 1.99,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#272C3C",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262B3D",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.85,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2B3143",
+     "fs": 15
+    }
+   ]
+  },
+  "extra-vacio-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.33,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1B202D",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Monto",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#181B25",
+     "fs": 12
+    },
+    {
+     "t": "¿A qué deuda fue?",
+     "ratio": 2.49,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161A25",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.33,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1B202D",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-abre-390-dia": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 1.95,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#292D3D",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.95,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#292D3D",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-abre-390-noche": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 2.43,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#191C26",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.43,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191C26",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-enfocado-390-dia-bajada": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.79,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2D3347",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.93,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#292E3F",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 1.88,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2A3042",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.79,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2D3347",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-enfocado-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.76,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2D344C",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.99,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262C3E",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 1.82,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2C3245",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.76,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2D344C",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-enfocado-390-noche-bajada": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.16,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1F2637",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.41,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191D27",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 2.36,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191F2B",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.16,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1F2637",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-enfocado-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.04,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#232A3D",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.47,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161B26",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 2.25,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1C2332",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.04,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#232A3D",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-error-390-dia-bajada": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.79,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2D3347",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.93,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#292E3F",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 1.85,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2C3143",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.79,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2D3347",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-error-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.74,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2D354D",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.99,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262C3E",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 1.79,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2D3348",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.74,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2D354D",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-error-390-noche-bajada": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.16,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1F2637",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.41,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191D27",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 2.3,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1B212F",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.16,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1F2637",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-error-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.01,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#242B40",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.47,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161B26",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 2.16,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1F2637",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.01,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#242B40",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-largo-390-dia": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 1.95,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#292D3D",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.95,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#292D3D",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-largo-390-noche": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 2.43,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#191C26",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.43,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191C26",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-mayor-390-dia": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 1.95,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#292D3D",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.95,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#292D3D",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-mayor-390-noche": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 2.43,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#191C26",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.43,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191C26",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-nombre-390-dia": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 1.95,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#292D3D",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.95,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#292D3D",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-nombre-390-noche": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 2.43,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#191C26",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.43,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191C26",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-prestamo-390-dia-bajada": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.79,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2D3347",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.96,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#282D3E",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 1.85,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2C3143",
+     "fs": 15
+    },
+    {
+     "t": "Pólizas y cargos incluidos",
+     "ratio": 1.91,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2A2F3F",
+     "fs": 15
+    },
+    {
+     "t": "Pólizas y cargos incluidos",
+     "ratio": 1.9,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2A2F40",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.79,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2D3347",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-prestamo-390-dia": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 1.75,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2D354A",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.99,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#262C3E",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 1.8,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2C3346",
+     "fs": 15
+    },
+    {
+     "t": "Pólizas y cargos incluidos",
+     "ratio": 1.9,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2B2F41",
+     "fs": 15
+    },
+    {
+     "t": "Pólizas y cargos incluidos",
+     "ratio": 1.88,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2A3042",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 1.75,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2D354A",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-prestamo-390-noche-bajada": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.16,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#1F2637",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.41,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191D27",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 2.3,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1B212F",
+     "fs": 15
+    },
+    {
+     "t": "Pólizas y cargos incluidos",
+     "ratio": 2.46,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161B27",
+     "fs": 15
+    },
+    {
+     "t": "Pólizas y cargos incluidos",
+     "ratio": 2.42,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#171D28",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.16,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1F2637",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-prestamo-390-noche": {
+   "peor": {
+    "t": "Fecha",
+    "ratio": 2.08,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#21293C",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.47,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#161B26",
+     "fs": 12
+    },
+    {
+     "t": "Intereses incluidos",
+     "ratio": 2.22,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#1D2433",
+     "fs": 15
+    },
+    {
+     "t": "Pólizas y cargos incluidos",
+     "ratio": 2.39,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#181E2A",
+     "fs": 15
+    },
+    {
+     "t": "Pólizas y cargos incluidos",
+     "ratio": 2.36,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191F2B",
+     "fs": 15
+    },
+    {
+     "t": "Fecha",
+     "ratio": 2.08,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#21293C",
+     "fs": 15
+    }
+   ]
+  },
+  "pago-seis-390-dia": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 1.95,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#292D3D",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.95,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#292D3D",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-seis-390-noche": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 2.43,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#191C26",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.43,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191C26",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-uno-390-dia": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 1.95,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#292D3D",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.95,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#292D3D",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-uno-390-noche": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 2.43,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#191C26",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.43,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191C26",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-vacio-390-dia": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 1.95,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#292D3D",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 1.95,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#292D3D",
+     "fs": 12
+    }
+   ]
+  },
+  "pago-vacio-390-noche": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 2.43,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#191C26",
+    "fs": 12
+   },
+   "noPasan": [
+    {
+     "t": "Total pagado",
+     "ratio": 2.43,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#191C26",
+     "fs": 12
+    }
+   ]
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

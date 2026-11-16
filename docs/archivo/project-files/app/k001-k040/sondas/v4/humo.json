@@ -1,0 +1,1125 @@
+{
+ "plan_mathcheck": {
+  "t": 130000,
+  "p": 90000,
+  "c": 40000
+ },
+ "alloc": [
+  130000.0,
+  90000.0,
+  40000.0
+ ],
+ "meta": "t",
+ "casos": [
+  {
+   "P": 30,
+   "hoy": "2026-11-15",
+   "a1": 650000,
+   "pagos": "n",
+   "gastos_var": "g",
+   "gastos": [
+    [
+     380000,
+     "2026-10-30",
+     "casa"
+    ],
+    [
+     70000,
+     "2026-10-30",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-10-28",
+     "otros"
+    ],
+    [
+     200000,
+     "2026-10-29",
+     "comida"
+    ],
+    [
+     100000,
+     "2026-11-18",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-16",
+     "comida"
+    ],
+    [
+     150000,
+     "2026-11-02",
+     "comida"
+    ],
+    [
+     60000,
+     "2026-11-08",
+     "pasajes"
+    ],
+    [
+     120000,
+     "2026-11-12",
+     "otros"
+    ],
+    [
+     30000,
+     "2026-11-01",
+     "gustos"
+    ]
+   ],
+   "pagos_anotados": [],
+   "modelo": {
+    "L": "2026-10-30",
+    "G": 190000,
+    "G1": 190000,
+    "G2": 0,
+    "filas": {
+     "t": 130000,
+     "p": 90000,
+     "c": 40000
+    },
+    "debt": 260000,
+    "dA": 130000,
+    "free": 190000,
+    "queda": 0,
+    "c1": -70000,
+    "c2": 70000,
+    "cajita": -70000
+   },
+   "app": {
+    "queda": 0,
+    "c1": -70000,
+    "c2": 70000,
+    "cajita": -70000,
+    "cajita_sub": "te falta",
+    "no_alcanza": {
+     "hoy": false,
+     "tu_plata": false,
+     "hoja": false
+    },
+    "pasa": true,
+    "tu_mes": "Tu mes Te llega al mes ₡1,300,000 › Lo básico −₡800,000 › Tus deudas Por pagar −₡260,000 › Ahorro de emergencia Por apartar −₡50,000 › Otros −₡190,000 › Lo que te queda ₡0 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 1 al 15 −₡70,000 te falta ›",
+    "errs": []
+   },
+   "suma_igual_queda": true,
+   "queda_igual_modelo": true,
+   "cajas_igual_modelo": true,
+   "cajita_igual_modelo": true,
+   "no_alcanza_falso": false,
+   "no_alcanza_falta": false
+  },
+  {
+   "P": 30,
+   "hoy": "2026-11-15",
+   "a1": 500000,
+   "pagos": "p",
+   "gastos_var": "x",
+   "gastos": [
+    [
+     380000,
+     "2026-10-30",
+     "casa"
+    ],
+    [
+     70000,
+     "2026-10-30",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-10-28",
+     "otros"
+    ],
+    [
+     200000,
+     "2026-10-29",
+     "comida"
+    ],
+    [
+     100000,
+     "2026-11-18",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-16",
+     "comida"
+    ],
+    [
+     300000,
+     "2026-11-02",
+     "comida"
+    ],
+    [
+     60000,
+     "2026-11-08",
+     "pasajes"
+    ],
+    [
+     120000,
+     "2026-11-12",
+     "otros"
+    ],
+    [
+     30000,
+     "2026-11-01",
+     "gustos"
+    ]
+   ],
+   "pagos_anotados": [
+    {
+     "id": "p1",
+     "debt": "p",
+     "date": "2026-11-08",
+     "total": 90000,
+     "interest": 30000,
+     "ins": 0
+    },
+    {
+     "id": "p2",
+     "debt": "t",
+     "date": "2026-11-03",
+     "total": 65000,
+     "interest": 18000,
+     "ins": 0
+    },
+    {
+     "id": "p3",
+     "debt": "c",
+     "date": "2026-11-04",
+     "total": 15000,
+     "interest": 0,
+     "ins": 0
+    },
+    {
+     "id": "p4",
+     "debt": "t",
+     "date": "2026-11-06",
+     "total": 25000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "modelo": {
+    "L": "2026-10-30",
+    "G": 190000,
+    "G1": 190000,
+    "G2": 0,
+    "filas": {
+     "t": 130000,
+     "p": 90000,
+     "c": 40000
+    },
+    "debt": 260000,
+    "dA": 130000,
+    "free": 190000,
+    "queda": 0,
+    "c1": -220000,
+    "c2": 220000,
+    "cajita": -220000
+   },
+   "app": {
+    "queda": 0,
+    "c1": -220000,
+    "c2": 220000,
+    "cajita": -220000,
+    "cajita_sub": "te falta",
+    "no_alcanza": {
+     "hoy": false,
+     "tu_plata": false,
+     "hoja": false
+    },
+    "pasa": true,
+    "tu_mes": "Tu mes Te llega al mes ₡1,300,000 › Lo básico −₡800,000 › Tus deudas Pagado ✓ −₡170,000 › Tus deudas Por pagar −₡90,000 › Ahorro de emergencia Por apartar −₡50,000 › Otros −₡190,000 › Lo que te queda ₡0 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 1 al 15 −₡220,000 te falta ›",
+    "errs": []
+   },
+   "suma_igual_queda": true,
+   "queda_igual_modelo": true,
+   "cajas_igual_modelo": true,
+   "cajita_igual_modelo": true,
+   "no_alcanza_falso": false,
+   "no_alcanza_falta": false
+  },
+  {
+   "P": 30,
+   "hoy": "2026-11-15",
+   "a1": 900000,
+   "pagos": "p",
+   "gastos_var": "g",
+   "gastos": [
+    [
+     380000,
+     "2026-10-30",
+     "casa"
+    ],
+    [
+     70000,
+     "2026-10-30",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-10-28",
+     "otros"
+    ],
+    [
+     200000,
+     "2026-10-29",
+     "comida"
+    ],
+    [
+     100000,
+     "2026-11-18",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-16",
+     "comida"
+    ],
+    [
+     150000,
+     "2026-11-02",
+     "comida"
+    ],
+    [
+     60000,
+     "2026-11-08",
+     "pasajes"
+    ],
+    [
+     120000,
+     "2026-11-12",
+     "otros"
+    ],
+    [
+     30000,
+     "2026-11-01",
+     "gustos"
+    ]
+   ],
+   "pagos_anotados": [
+    {
+     "id": "p1",
+     "debt": "p",
+     "date": "2026-11-08",
+     "total": 90000,
+     "interest": 30000,
+     "ins": 0
+    },
+    {
+     "id": "p2",
+     "debt": "t",
+     "date": "2026-11-03",
+     "total": 65000,
+     "interest": 18000,
+     "ins": 0
+    },
+    {
+     "id": "p3",
+     "debt": "c",
+     "date": "2026-11-04",
+     "total": 15000,
+     "interest": 0,
+     "ins": 0
+    },
+    {
+     "id": "p4",
+     "debt": "t",
+     "date": "2026-11-06",
+     "total": 25000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "modelo": {
+    "L": "2026-10-30",
+    "G": 190000,
+    "G1": 190000,
+    "G2": 0,
+    "filas": {
+     "t": 130000,
+     "p": 90000,
+     "c": 40000
+    },
+    "debt": 260000,
+    "dA": 130000,
+    "free": 190000,
+    "queda": 0,
+    "c1": 180000,
+    "c2": -180000,
+    "cajita": 0
+   },
+   "app": {
+    "queda": 0,
+    "c1": 180000,
+    "c2": -180000,
+    "cajita": 0,
+    "cajita_sub": "te queda",
+    "no_alcanza": {
+     "hoy": false,
+     "tu_plata": false,
+     "hoja": false
+    },
+    "pasa": true,
+    "tu_mes": "Tu mes Te llega al mes ₡1,300,000 › Lo básico −₡800,000 › Tus deudas Pagado ✓ −₡170,000 › Tus deudas Por pagar −₡90,000 › Ahorro de emergencia Por apartar −₡50,000 › Otros −₡190,000 › Lo que te queda ₡0 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 1 al 15 ₡0 te queda ›",
+    "errs": []
+   },
+   "suma_igual_queda": true,
+   "queda_igual_modelo": true,
+   "cajas_igual_modelo": true,
+   "cajita_igual_modelo": true,
+   "no_alcanza_falso": false,
+   "no_alcanza_falta": false
+  },
+  {
+   "P": 30,
+   "hoy": "2026-11-16",
+   "a1": 650000,
+   "pagos": "p",
+   "gastos_var": "x",
+   "gastos": [
+    [
+     380000,
+     "2026-10-30",
+     "casa"
+    ],
+    [
+     70000,
+     "2026-10-30",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-10-28",
+     "otros"
+    ],
+    [
+     200000,
+     "2026-10-29",
+     "comida"
+    ],
+    [
+     100000,
+     "2026-11-19",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-17",
+     "comida"
+    ],
+    [
+     300000,
+     "2026-11-02",
+     "comida"
+    ],
+    [
+     60000,
+     "2026-11-08",
+     "pasajes"
+    ],
+    [
+     120000,
+     "2026-11-12",
+     "otros"
+    ],
+    [
+     30000,
+     "2026-11-01",
+     "gustos"
+    ]
+   ],
+   "pagos_anotados": [
+    {
+     "id": "p1",
+     "debt": "p",
+     "date": "2026-11-08",
+     "total": 90000,
+     "interest": 30000,
+     "ins": 0
+    },
+    {
+     "id": "p2",
+     "debt": "t",
+     "date": "2026-11-03",
+     "total": 65000,
+     "interest": 18000,
+     "ins": 0
+    },
+    {
+     "id": "p3",
+     "debt": "c",
+     "date": "2026-11-04",
+     "total": 15000,
+     "interest": 0,
+     "ins": 0
+    },
+    {
+     "id": "p4",
+     "debt": "t",
+     "date": "2026-11-06",
+     "total": 25000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "modelo": {
+    "L": "2026-10-30",
+    "G": 190000,
+    "G1": 190000,
+    "G2": 0,
+    "filas": {
+     "t": 130000,
+     "p": 90000,
+     "c": 40000
+    },
+    "debt": 260000,
+    "dA": 130000,
+    "free": 190000,
+    "queda": 0,
+    "c1": -70000,
+    "c2": 70000,
+    "cajita": 0
+   },
+   "app": {
+    "queda": 0,
+    "c1": -70000,
+    "c2": 70000,
+    "cajita": 0,
+    "cajita_sub": "te queda",
+    "no_alcanza": {
+     "hoy": false,
+     "tu_plata": false,
+     "hoja": false
+    },
+    "pasa": true,
+    "tu_mes": "Tu mes Te llega al mes ₡1,300,000 › Lo básico −₡800,000 › Tus deudas Pagado ✓ −₡170,000 › Tus deudas Por pagar −₡90,000 › Ahorro de emergencia Por apartar −₡50,000 › Otros −₡190,000 › Lo que te queda ₡0 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes ₡0 te queda ›",
+    "errs": []
+   },
+   "suma_igual_queda": true,
+   "queda_igual_modelo": true,
+   "cajas_igual_modelo": true,
+   "cajita_igual_modelo": true,
+   "no_alcanza_falso": false,
+   "no_alcanza_falta": false
+  },
+  {
+   "P": 30,
+   "hoy": "2026-11-16",
+   "a1": 500000,
+   "pagos": "p",
+   "gastos_var": "g",
+   "gastos": [
+    [
+     380000,
+     "2026-10-30",
+     "casa"
+    ],
+    [
+     70000,
+     "2026-10-30",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-10-28",
+     "otros"
+    ],
+    [
+     200000,
+     "2026-10-29",
+     "comida"
+    ],
+    [
+     100000,
+     "2026-11-19",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-17",
+     "comida"
+    ],
+    [
+     150000,
+     "2026-11-02",
+     "comida"
+    ],
+    [
+     60000,
+     "2026-11-08",
+     "pasajes"
+    ],
+    [
+     120000,
+     "2026-11-12",
+     "otros"
+    ],
+    [
+     30000,
+     "2026-11-01",
+     "gustos"
+    ]
+   ],
+   "pagos_anotados": [
+    {
+     "id": "p1",
+     "debt": "p",
+     "date": "2026-11-08",
+     "total": 90000,
+     "interest": 30000,
+     "ins": 0
+    },
+    {
+     "id": "p2",
+     "debt": "t",
+     "date": "2026-11-03",
+     "total": 65000,
+     "interest": 18000,
+     "ins": 0
+    },
+    {
+     "id": "p3",
+     "debt": "c",
+     "date": "2026-11-04",
+     "total": 15000,
+     "interest": 0,
+     "ins": 0
+    },
+    {
+     "id": "p4",
+     "debt": "t",
+     "date": "2026-11-06",
+     "total": 25000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "modelo": {
+    "L": "2026-10-30",
+    "G": 190000,
+    "G1": 190000,
+    "G2": 0,
+    "filas": {
+     "t": 130000,
+     "p": 90000,
+     "c": 40000
+    },
+    "debt": 260000,
+    "dA": 130000,
+    "free": 190000,
+    "queda": 0,
+    "c1": -220000,
+    "c2": 220000,
+    "cajita": 0
+   },
+   "app": {
+    "queda": 0,
+    "c1": -220000,
+    "c2": 220000,
+    "cajita": 0,
+    "cajita_sub": "te queda",
+    "no_alcanza": {
+     "hoy": false,
+     "tu_plata": false,
+     "hoja": false
+    },
+    "pasa": true,
+    "tu_mes": "Tu mes Te llega al mes ₡1,300,000 › Lo básico −₡800,000 › Tus deudas Pagado ✓ −₡170,000 › Tus deudas Por pagar −₡90,000 › Ahorro de emergencia Por apartar −₡50,000 › Otros −₡190,000 › Lo que te queda ₡0 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes ₡0 te queda ›",
+    "errs": []
+   },
+   "suma_igual_queda": true,
+   "queda_igual_modelo": true,
+   "cajas_igual_modelo": true,
+   "cajita_igual_modelo": true,
+   "no_alcanza_falso": false,
+   "no_alcanza_falta": false
+  },
+  {
+   "P": 30,
+   "hoy": "2026-11-16",
+   "a1": 900000,
+   "pagos": "n",
+   "gastos_var": "x",
+   "gastos": [
+    [
+     380000,
+     "2026-10-30",
+     "casa"
+    ],
+    [
+     70000,
+     "2026-10-30",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-10-28",
+     "otros"
+    ],
+    [
+     200000,
+     "2026-10-29",
+     "comida"
+    ],
+    [
+     100000,
+     "2026-11-19",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-17",
+     "comida"
+    ],
+    [
+     300000,
+     "2026-11-02",
+     "comida"
+    ],
+    [
+     60000,
+     "2026-11-08",
+     "pasajes"
+    ],
+    [
+     120000,
+     "2026-11-12",
+     "otros"
+    ],
+    [
+     30000,
+     "2026-11-01",
+     "gustos"
+    ]
+   ],
+   "pagos_anotados": [],
+   "modelo": {
+    "L": "2026-10-30",
+    "G": 190000,
+    "G1": 190000,
+    "G2": 0,
+    "filas": {
+     "t": 130000,
+     "p": 90000,
+     "c": 40000
+    },
+    "debt": 260000,
+    "dA": 130000,
+    "free": 190000,
+    "queda": 0,
+    "c1": 180000,
+    "c2": -180000,
+    "cajita": 0
+   },
+   "app": {
+    "queda": 0,
+    "c1": 180000,
+    "c2": -180000,
+    "cajita": 0,
+    "cajita_sub": "te queda",
+    "no_alcanza": {
+     "hoy": false,
+     "tu_plata": false,
+     "hoja": false
+    },
+    "pasa": true,
+    "tu_mes": "Tu mes Te llega al mes ₡1,300,000 › Lo básico −₡800,000 › Tus deudas Por pagar −₡260,000 › Ahorro de emergencia Por apartar −₡50,000 › Otros −₡190,000 › Lo que te queda ₡0 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes ₡0 te queda ›",
+    "errs": []
+   },
+   "suma_igual_queda": true,
+   "queda_igual_modelo": true,
+   "cajas_igual_modelo": true,
+   "cajita_igual_modelo": true,
+   "no_alcanza_falso": false,
+   "no_alcanza_falta": false
+  },
+  {
+   "P": 30,
+   "hoy": "2026-11-29",
+   "a1": 650000,
+   "pagos": "p",
+   "gastos_var": "g",
+   "gastos": [
+    [
+     380000,
+     "2026-10-30",
+     "casa"
+    ],
+    [
+     70000,
+     "2026-10-30",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-10-28",
+     "otros"
+    ],
+    [
+     200000,
+     "2026-10-29",
+     "comida"
+    ],
+    [
+     100000,
+     "2026-12-02",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-30",
+     "comida"
+    ],
+    [
+     150000,
+     "2026-11-02",
+     "comida"
+    ],
+    [
+     60000,
+     "2026-11-08",
+     "pasajes"
+    ],
+    [
+     120000,
+     "2026-11-12",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-19",
+     "gustos"
+    ],
+    [
+     30000,
+     "2026-11-01",
+     "gustos"
+    ]
+   ],
+   "pagos_anotados": [
+    {
+     "id": "p1",
+     "debt": "p",
+     "date": "2026-11-08",
+     "total": 90000,
+     "interest": 30000,
+     "ins": 0
+    },
+    {
+     "id": "p2",
+     "debt": "t",
+     "date": "2026-11-03",
+     "total": 65000,
+     "interest": 18000,
+     "ins": 0
+    },
+    {
+     "id": "p3",
+     "debt": "c",
+     "date": "2026-11-04",
+     "total": 15000,
+     "interest": 0,
+     "ins": 0
+    },
+    {
+     "id": "p4",
+     "debt": "t",
+     "date": "2026-11-06",
+     "total": 25000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "modelo": {
+    "L": "2026-10-30",
+    "G": 190000,
+    "G1": 190000,
+    "G2": 0,
+    "filas": {
+     "t": 130000,
+     "p": 90000,
+     "c": 40000
+    },
+    "debt": 260000,
+    "dA": 130000,
+    "free": 190000,
+    "queda": 0,
+    "c1": -70000,
+    "c2": 70000,
+    "cajita": 0
+   },
+   "app": {
+    "queda": 0,
+    "c1": -70000,
+    "c2": 70000,
+    "cajita": 0,
+    "cajita_sub": "te queda",
+    "no_alcanza": {
+     "hoy": false,
+     "tu_plata": false,
+     "hoja": false
+    },
+    "pasa": true,
+    "tu_mes": "Tu mes Te llega al mes ₡1,300,000 › Lo básico −₡800,000 › Tus deudas Pagado ✓ −₡170,000 › Tus deudas Por pagar −₡90,000 › Ahorro de emergencia Por apartar −₡50,000 › Otros −₡190,000 › Lo que te queda ₡0 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes ₡0 te queda ›",
+    "errs": []
+   },
+   "suma_igual_queda": true,
+   "queda_igual_modelo": true,
+   "cajas_igual_modelo": true,
+   "cajita_igual_modelo": true,
+   "no_alcanza_falso": false,
+   "no_alcanza_falta": false
+  },
+  {
+   "P": 30,
+   "hoy": "2026-11-29",
+   "a1": 500000,
+   "pagos": "n",
+   "gastos_var": "x",
+   "gastos": [
+    [
+     380000,
+     "2026-10-30",
+     "casa"
+    ],
+    [
+     70000,
+     "2026-10-30",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-10-28",
+     "otros"
+    ],
+    [
+     200000,
+     "2026-10-29",
+     "comida"
+    ],
+    [
+     100000,
+     "2026-12-02",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-30",
+     "comida"
+    ],
+    [
+     300000,
+     "2026-11-02",
+     "comida"
+    ],
+    [
+     60000,
+     "2026-11-08",
+     "pasajes"
+    ],
+    [
+     120000,
+     "2026-11-12",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-11-19",
+     "familia"
+    ],
+    [
+     30000,
+     "2026-11-01",
+     "gustos"
+    ]
+   ],
+   "pagos_anotados": [],
+   "modelo": {
+    "L": "2026-10-30",
+    "G": 250000,
+    "G1": 190000,
+    "G2": 60000,
+    "filas": {
+     "t": 130000,
+     "p": 90000,
+     "c": 40000
+    },
+    "debt": 260000,
+    "dA": 130000,
+    "free": 190000,
+    "queda": -60000,
+    "c1": -220000,
+    "c2": 160000,
+    "cajita": -60000
+   },
+   "app": {
+    "queda": -60000,
+    "c1": -220000,
+    "c2": 160000,
+    "cajita": -60000,
+    "cajita_sub": "te falta",
+    "no_alcanza": {
+     "hoy": true,
+     "tu_plata": true,
+     "hoja": false
+    },
+    "pasa": false,
+    "tu_mes": "Tu mes Te llega al mes ₡1,300,000 › Lo básico −₡800,000 › Tus deudas Por pagar −₡260,000 › Ahorro de emergencia Por apartar −₡50,000 › Otros y lo que te pasaste −₡250,000 › No alcanza por ₡60,000 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes −₡60,000 te falta ›",
+    "errs": []
+   },
+   "suma_igual_queda": true,
+   "queda_igual_modelo": true,
+   "cajas_igual_modelo": true,
+   "cajita_igual_modelo": true,
+   "no_alcanza_falso": false,
+   "no_alcanza_falta": false
+  },
+  {
+   "P": 30,
+   "hoy": "2026-11-29",
+   "a1": 900000,
+   "pagos": "p",
+   "gastos_var": "g",
+   "gastos": [
+    [
+     380000,
+     "2026-10-30",
+     "casa"
+    ],
+    [
+     70000,
+     "2026-10-30",
+     "otros"
+    ],
+    [
+     90000,
+     "2026-10-28",
+     "otros"
+    ],
+    [
+     200000,
+     "2026-10-29",
+     "comida"
+    ],
+    [
+     100000,
+     "2026-12-02",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-30",
+     "comida"
+    ],
+    [
+     150000,
+     "2026-11-02",
+     "comida"
+    ],
+    [
+     60000,
+     "2026-11-08",
+     "pasajes"
+    ],
+    [
+     120000,
+     "2026-11-12",
+     "otros"
+    ],
+    [
+     50000,
+     "2026-11-19",
+     "gustos"
+    ],
+    [
+     30000,
+     "2026-11-01",
+     "gustos"
+    ]
+   ],
+   "pagos_anotados": [
+    {
+     "id": "p1",
+     "debt": "p",
+     "date": "2026-11-08",
+     "total": 90000,
+     "interest": 30000,
+     "ins": 0
+    },
+    {
+     "id": "p2",
+     "debt": "t",
+     "date": "2026-11-03",
+     "total": 65000,
+     "interest": 18000,
+     "ins": 0
+    },
+    {
+     "id": "p3",
+     "debt": "c",
+     "date": "2026-11-04",
+     "total": 15000,
+     "interest": 0,
+     "ins": 0
+    },
+    {
+     "id": "p4",
+     "debt": "t",
+     "date": "2026-11-06",
+     "total": 25000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "modelo": {
+    "L": "2026-10-30",
+    "G": 190000,
+    "G1": 190000,
+    "G2": 0,
+    "filas": {
+     "t": 130000,
+     "p": 90000,
+     "c": 40000
+    },
+    "debt": 260000,
+    "dA": 130000,
+    "free": 190000,
+    "queda": 0,
+    "c1": 180000,
+    "c2": -180000,
+    "cajita": 0
+   },
+   "app": {
+    "queda": 0,
+    "c1": 180000,
+    "c2": -180000,
+    "cajita": 0,
+    "cajita_sub": "te queda",
+    "no_alcanza": {
+     "hoy": false,
+     "tu_plata": false,
+     "hoja": false
+    },
+    "pasa": true,
+    "tu_mes": "Tu mes Te llega al mes ₡1,300,000 › Lo básico −₡800,000 › Tus deudas Pagado ✓ −₡170,000 › Tus deudas Por pagar −₡90,000 › Ahorro de emergencia Por apartar −₡50,000 › Otros −₡190,000 › Lo que te queda ₡0 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes ₡0 te queda ›",
+    "errs": []
+   },
+   "suma_igual_queda": true,
+   "queda_igual_modelo": true,
+   "cajas_igual_modelo": true,
+   "cajita_igual_modelo": true,
+   "no_alcanza_falso": false,
+   "no_alcanza_falta": false
+  }
+ ]
+}

@@ -1,0 +1,1538 @@
+[
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 24,
+  "hoy": "2026-11-15",
+  "modelo": {
+   "L": "2026-10-24",
+   "N": "2026-11-24",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 24,
+  "hoy": "2026-11-15",
+  "modelo": {
+   "L": "2026-10-24",
+   "N": "2026-11-24",
+   "G": 100000,
+   "G1": 100000,
+   "G2": 0,
+   "queda": 150000,
+   "c1": 75000,
+   "c2": 75000,
+   "cajita": 75000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": false,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 24,
+  "hoy": "2026-11-16",
+  "modelo": {
+   "L": "2026-10-24",
+   "N": "2026-11-24",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 24,
+  "hoy": "2026-11-16",
+  "modelo": {
+   "L": "2026-10-24",
+   "N": "2026-11-24",
+   "G": 100000,
+   "G1": 100000,
+   "G2": 0,
+   "queda": 150000,
+   "c1": 75000,
+   "c2": 75000,
+   "cajita": 150000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 150000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 24,
+  "hoy": "2026-11-23",
+  "modelo": {
+   "L": "2026-10-24",
+   "N": "2026-11-24",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 24,
+  "hoy": "2026-11-23",
+  "modelo": {
+   "L": "2026-10-24",
+   "N": "2026-11-24",
+   "G": 100000,
+   "G1": 100000,
+   "G2": 0,
+   "queda": 150000,
+   "c1": 75000,
+   "c2": 75000,
+   "cajita": 150000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 150000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 24,
+  "hoy": "2026-11-24",
+  "modelo": {
+   "L": "2026-11-24",
+   "N": "2026-12-24",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 25000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Lo que te pasaste",
+    "−₡50,000"
+   ],
+   [
+    "Queda",
+    "₡25,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 24,
+  "hoy": "2026-11-24",
+  "modelo": {
+   "L": "2026-11-24",
+   "N": "2026-12-24",
+   "G": 100000,
+   "G1": 0,
+   "G2": 100000,
+   "queda": 150000,
+   "c1": 175000,
+   "c2": -25000,
+   "cajita": 150000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": -75000,
+   "cajita": 150000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Otros y lo que te pasaste",
+    "−₡150,000"
+   ],
+   [
+    "Queda",
+    "−₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 24,
+  "hoy": "2026-11-25",
+  "modelo": {
+   "L": "2026-11-24",
+   "N": "2026-12-24",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 25000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Lo que te pasaste",
+    "−₡50,000"
+   ],
+   [
+    "Queda",
+    "₡25,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 24,
+  "hoy": "2026-11-25",
+  "modelo": {
+   "L": "2026-11-24",
+   "N": "2026-12-24",
+   "G": 100000,
+   "G1": 0,
+   "G2": 100000,
+   "queda": 150000,
+   "c1": 175000,
+   "c2": -25000,
+   "cajita": 150000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": -75000,
+   "cajita": 150000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Otros y lo que te pasaste",
+    "−₡150,000"
+   ],
+   [
+    "Queda",
+    "−₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 24,
+  "hoy": "2026-11-30",
+  "modelo": {
+   "L": "2026-11-24",
+   "N": "2026-12-24",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 25000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Lo que te pasaste",
+    "−₡50,000"
+   ],
+   [
+    "Queda",
+    "₡25,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 24,
+  "hoy": "2026-11-30",
+  "modelo": {
+   "L": "2026-11-24",
+   "N": "2026-12-24",
+   "G": 100000,
+   "G1": 0,
+   "G2": 100000,
+   "queda": 150000,
+   "c1": 175000,
+   "c2": -25000,
+   "cajita": 150000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": -75000,
+   "cajita": 150000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Otros y lo que te pasaste",
+    "−₡150,000"
+   ],
+   [
+    "Queda",
+    "−₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 30,
+  "hoy": "2026-11-15",
+  "modelo": {
+   "L": "2026-10-30",
+   "N": "2026-11-30",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 30,
+  "hoy": "2026-11-15",
+  "modelo": {
+   "L": "2026-10-30",
+   "N": "2026-11-30",
+   "G": 100000,
+   "G1": 100000,
+   "G2": 0,
+   "queda": 150000,
+   "c1": 75000,
+   "c2": 75000,
+   "cajita": 75000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": false,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "C",
+  "P": 30,
+  "hoy": "2026-11-15",
+  "modelo": {
+   "L": "2026-10-30",
+   "N": "2026-11-30",
+   "G": 400000,
+   "G1": 400000,
+   "G2": 0,
+   "queda": -150000,
+   "c1": -225000,
+   "c2": 75000,
+   "cajita": -225000
+  },
+  "app": {
+   "queda": -150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": true,
+    "tu_plata": true,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": false,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 30,
+  "hoy": "2026-11-16",
+  "modelo": {
+   "L": "2026-10-30",
+   "N": "2026-11-30",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 30,
+  "hoy": "2026-11-16",
+  "modelo": {
+   "L": "2026-10-30",
+   "N": "2026-11-30",
+   "G": 100000,
+   "G1": 100000,
+   "G2": 0,
+   "queda": 150000,
+   "c1": 75000,
+   "c2": 75000,
+   "cajita": 150000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 150000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "C",
+  "P": 30,
+  "hoy": "2026-11-16",
+  "modelo": {
+   "L": "2026-10-30",
+   "N": "2026-11-30",
+   "G": 400000,
+   "G1": 400000,
+   "G2": 0,
+   "queda": -150000,
+   "c1": -225000,
+   "c2": 75000,
+   "cajita": -150000
+  },
+  "app": {
+   "queda": -150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": -150000,
+   "cajita_sub": "te falta",
+   "no_alcanza": {
+    "hoy": true,
+    "tu_plata": true,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 30,
+  "hoy": "2026-11-29",
+  "modelo": {
+   "L": "2026-10-30",
+   "N": "2026-11-30",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 30,
+  "hoy": "2026-11-29",
+  "modelo": {
+   "L": "2026-10-30",
+   "N": "2026-11-30",
+   "G": 100000,
+   "G1": 100000,
+   "G2": 0,
+   "queda": 150000,
+   "c1": 75000,
+   "c2": 75000,
+   "cajita": 150000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 150000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "C",
+  "P": 30,
+  "hoy": "2026-11-29",
+  "modelo": {
+   "L": "2026-10-30",
+   "N": "2026-11-30",
+   "G": 400000,
+   "G1": 400000,
+   "G2": 0,
+   "queda": -150000,
+   "c1": -225000,
+   "c2": 75000,
+   "cajita": -150000
+  },
+  "app": {
+   "queda": -150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": -150000,
+   "cajita_sub": "te falta",
+   "no_alcanza": {
+    "hoy": true,
+    "tu_plata": true,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 30,
+  "hoy": "2026-11-30",
+  "modelo": {
+   "L": "2026-11-30",
+   "N": "2026-12-30",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 250000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 25000,
+   "cajita": 250000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Lo que te pasaste",
+    "−₡50,000"
+   ],
+   [
+    "Queda",
+    "₡25,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 30,
+  "hoy": "2026-11-30",
+  "modelo": {
+   "L": "2026-11-30",
+   "N": "2026-12-30",
+   "G": 100000,
+   "G1": 0,
+   "G2": 100000,
+   "queda": 150000,
+   "c1": 175000,
+   "c2": -25000,
+   "cajita": 150000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": -75000,
+   "cajita": 150000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Otros y lo que te pasaste",
+    "−₡150,000"
+   ],
+   [
+    "Queda",
+    "−₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "C",
+  "P": 30,
+  "hoy": "2026-11-30",
+  "modelo": {
+   "L": "2026-11-30",
+   "N": "2026-12-30",
+   "G": 400000,
+   "G1": 0,
+   "G2": 400000,
+   "queda": -150000,
+   "c1": 175000,
+   "c2": -325000,
+   "cajita": -150000
+  },
+  "app": {
+   "queda": -150000,
+   "c1": 175000,
+   "c2": -325000,
+   "cajita": -150000,
+   "cajita_sub": "te falta",
+   "no_alcanza": {
+    "hoy": true,
+    "tu_plata": true,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "k": "K001",
+  "esc": "A",
+  "P": 30,
+  "hoy": "2026-12-01",
+  "modelo": {
+   "L": "2026-11-30",
+   "N": "2026-12-30",
+   "G": 0,
+   "G1": 0,
+   "G2": 0,
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000
+  },
+  "app": {
+   "queda": 250000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "k": "K001",
+  "esc": "B",
+  "P": 30,
+  "hoy": "2026-12-01",
+  "modelo": {
+   "L": "2026-11-30",
+   "N": "2026-12-30",
+   "G": 100000,
+   "G1": 100000,
+   "G2": 0,
+   "queda": 150000,
+   "c1": 75000,
+   "c2": 75000,
+   "cajita": 75000
+  },
+  "app": {
+   "queda": 150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": false,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ },
+ {
+  "k": "K001",
+  "esc": "C",
+  "P": 30,
+  "hoy": "2026-12-01",
+  "modelo": {
+   "L": "2026-11-30",
+   "N": "2026-12-30",
+   "G": 400000,
+   "G1": 400000,
+   "G2": 0,
+   "queda": -150000,
+   "c1": -225000,
+   "c2": 75000,
+   "cajita": -225000
+  },
+  "app": {
+   "queda": -150000,
+   "c1": 175000,
+   "c2": 75000,
+   "cajita": 175000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": true,
+    "tu_plata": true,
+    "hoja": false
+   },
+   "errs": []
+  },
+  "suma_igual_queda": false,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": false,
+  "cajita_igual_modelo": false,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false,
+  "filas1": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "₡175,000"
+   ]
+  ],
+  "filas2": [
+   [
+    "Entra",
+    "₡425,000"
+   ],
+   [
+    "Sale",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "₡75,000"
+   ]
+  ]
+ }
+]

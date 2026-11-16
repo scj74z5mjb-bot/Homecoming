@@ -1,0 +1,239 @@
+{
+ "volver-antes-gasto": {
+  "pasos": [
+   {
+    "abierta": true,
+    "titulo": "Marchamo",
+    "completa": false,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "tocar fuera de la hoja (arriba)",
+    "abierta": true,
+    "titulo": "Gastos del año",
+    "completa": true,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "abrir Marchamo otra vez",
+    "abierta": true,
+    "titulo": "Marchamo",
+    "completa": false,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "atrás del navegador",
+    "abierta": true,
+    "titulo": "Gastos del año",
+    "completa": true,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "‹ Atrás de «Gastos del año»",
+    "abierta": false,
+    "titulo": null,
+    "completa": null,
+    "pestana": "Tu plata"
+   }
+  ],
+  "errores": []
+ },
+ "err-antes-gasto-440-dia": [],
+ "err-antes-gasto-440-noche": [],
+ "err-antes-gasto-320-dia": [],
+ "err-antes-gasto-320-noche": [],
+ "volver-antes-total": {
+  "pasos": [
+   {
+    "abierta": true,
+    "titulo": "Lo que debés, deuda por deuda",
+    "completa": true,
+    "pestana": "Deudas"
+   },
+   {
+    "tras": "tocar «Carro»",
+    "abierta": true,
+    "titulo": "Carro",
+    "completa": true,
+    "pestana": "Deudas"
+   },
+   {
+    "tras": "‹ Atrás",
+    "abierta": true,
+    "titulo": "Lo que debés, deuda por deuda",
+    "completa": true,
+    "pestana": "Deudas"
+   },
+   {
+    "tras": "‹ Atrás otra vez",
+    "abierta": false,
+    "titulo": null,
+    "completa": null,
+    "pestana": "Deudas"
+   }
+  ],
+  "errores": []
+ },
+ "err-antes-total-440-dia": [],
+ "err-antes-total-440-noche": [],
+ "err-antes-total-320-dia": [],
+ "err-antes-total-320-noche": [],
+ "volver-base-gasto": {
+  "pasos": [
+   {
+    "abierta": true,
+    "titulo": "Marchamo",
+    "completa": false,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "tocar fuera de la hoja (arriba)",
+    "abierta": true,
+    "titulo": "Gastos del año",
+    "completa": true,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "abrir Marchamo otra vez",
+    "abierta": true,
+    "titulo": "Marchamo",
+    "completa": false,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "atrás del navegador",
+    "abierta": true,
+    "titulo": "Gastos del año",
+    "completa": true,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "‹ Atrás de «Gastos del año»",
+    "abierta": false,
+    "titulo": null,
+    "completa": null,
+    "pestana": "Tu plata"
+   }
+  ],
+  "errores": []
+ },
+ "err-base-gasto-440-dia": [],
+ "err-base-gasto-440-noche": [],
+ "err-base-gasto-320-dia": [],
+ "err-base-gasto-320-noche": [],
+ "volver-base-total": {
+  "pasos": [
+   {
+    "abierta": true,
+    "titulo": "Lo que debés, deuda por deuda",
+    "completa": true,
+    "pestana": "Deudas"
+   },
+   {
+    "tras": "tocar «Carro»",
+    "abierta": true,
+    "titulo": "Carro",
+    "completa": true,
+    "pestana": "Deudas"
+   },
+   {
+    "tras": "‹ Atrás",
+    "abierta": true,
+    "titulo": "Lo que debés, deuda por deuda",
+    "completa": true,
+    "pestana": "Deudas"
+   },
+   {
+    "tras": "‹ Atrás otra vez",
+    "abierta": false,
+    "titulo": null,
+    "completa": null,
+    "pestana": "Deudas"
+   }
+  ],
+  "errores": []
+ },
+ "err-base-total-440-dia": [],
+ "err-base-total-440-noche": [],
+ "err-base-total-320-dia": [],
+ "err-base-total-320-noche": [],
+ "volver-despues-gasto": {
+  "pasos": [
+   {
+    "abierta": true,
+    "titulo": "Marchamo",
+    "completa": false,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "tocar fuera de la hoja (arriba)",
+    "abierta": true,
+    "titulo": "Gastos del año",
+    "completa": true,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "abrir Marchamo otra vez",
+    "abierta": true,
+    "titulo": "Marchamo",
+    "completa": false,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "atrás del navegador",
+    "abierta": true,
+    "titulo": "Gastos del año",
+    "completa": true,
+    "pestana": "Tu plata"
+   },
+   {
+    "tras": "‹ Atrás de «Gastos del año»",
+    "abierta": false,
+    "titulo": null,
+    "completa": null,
+    "pestana": "Tu plata"
+   }
+  ],
+  "errores": []
+ },
+ "err-despues-gasto-440-dia": [],
+ "err-despues-gasto-440-noche": [],
+ "err-despues-gasto-320-dia": [],
+ "err-despues-gasto-320-noche": [],
+ "volver-despues-total": {
+  "pasos": [
+   {
+    "abierta": true,
+    "titulo": "Lo que debés, deuda por deuda",
+    "completa": true,
+    "pestana": "Deudas"
+   },
+   {
+    "tras": "tocar «Carro»",
+    "abierta": true,
+    "titulo": "Carro",
+    "completa": true,
+    "pestana": "Deudas"
+   },
+   {
+    "tras": "‹ Atrás",
+    "abierta": true,
+    "titulo": "Lo que debés, deuda por deuda",
+    "completa": true,
+    "pestana": "Deudas"
+   },
+   {
+    "tras": "‹ Atrás otra vez",
+    "abierta": false,
+    "titulo": null,
+    "completa": null,
+    "pestana": "Deudas"
+   }
+  ],
+  "errores": []
+ },
+ "err-despues-total-440-dia": [],
+ "err-despues-total-440-noche": [],
+ "err-despues-total-320-dia": [],
+ "err-despues-total-320-noche": []
+}

@@ -1,0 +1,216 @@
+p1-cuotas-vacio-antes-320-dia {"a":3,"b":2,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-320-dia {"a":3,"b":3,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-320-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-320-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-320-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-320-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-320-dia {"a":5,"b":2,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-320-dia {"a":5,"b":2,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-320-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-320-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-320-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-320-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-320-noche {"a":3,"b":4,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-320-noche {"a":3,"b":5,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-320-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-320-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-320-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-320-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-320-noche {"a":5,"b":3,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-320-noche {"a":5,"b":4,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-320-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-320-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-320-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-320-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-360-dia {"a":3,"b":2,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-360-dia {"a":3,"b":3,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-360-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-360-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-360-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-360-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-360-dia {"a":5,"b":2,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-360-dia {"a":5,"b":2,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-360-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-360-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-360-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-360-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-360-noche {"a":3,"b":4,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-360-noche {"a":3,"b":5,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-360-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-360-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-360-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-360-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-360-noche {"a":5,"b":3,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-360-noche {"a":5,"b":4,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-360-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-360-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-360-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-360-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-375-dia {"a":3,"b":2,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-375-dia {"a":3,"b":3,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-375-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-375-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-375-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-375-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-375-dia {"a":5,"b":2,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-375-dia {"a":5,"b":2,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-375-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-375-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-375-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-375-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-375-noche {"a":3,"b":4,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-375-noche {"a":3,"b":5,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-375-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-375-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-375-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-375-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-375-noche {"a":5,"b":3,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-375-noche {"a":5,"b":4,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-375-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-375-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-375-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-375-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-390-dia {"a":3,"b":2,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-390-dia {"a":3,"b":3,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-390-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-390-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-390-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-390-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-390-dia {"a":5,"b":2,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-390-dia {"a":5,"b":2,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-390-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-390-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-390-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-390-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-390-noche {"a":3,"b":4,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-390-noche {"a":3,"b":5,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-390-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-390-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-390-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-390-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-390-noche {"a":5,"b":3,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-390-noche {"a":5,"b":4,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-390-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-390-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-390-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-390-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-393-dia {"a":3,"b":2,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-393-dia {"a":3,"b":3,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-393-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-393-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-393-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-393-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-393-dia {"a":5,"b":2,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-393-dia {"a":5,"b":2,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-393-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-393-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-393-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-393-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-393-noche {"a":3,"b":4,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-393-noche {"a":3,"b":5,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-393-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-393-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-393-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-393-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-393-noche {"a":5,"b":3,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-393-noche {"a":5,"b":4,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-393-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-393-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-393-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-393-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-402-dia {"a":3,"b":2,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-402-dia {"a":3,"b":3,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-402-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-402-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-402-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-402-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-402-dia {"a":5,"b":2,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-402-dia {"a":5,"b":2,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-402-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-402-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-402-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-402-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-402-noche {"a":3,"b":4,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-402-noche {"a":3,"b":5,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-402-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-402-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-402-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-402-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-402-noche {"a":5,"b":3,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-402-noche {"a":5,"b":4,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-402-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-402-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-402-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-402-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-414-dia {"a":3,"b":2,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-414-dia {"a":3,"b":3,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-414-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-414-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-414-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-414-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-414-dia {"a":5,"b":2,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-414-dia {"a":5,"b":2,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-414-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-414-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-414-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-414-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-414-noche {"a":3,"b":4,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-414-noche {"a":3,"b":5,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-414-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-414-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-414-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-414-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-414-noche {"a":5,"b":3,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-414-noche {"a":5,"b":4,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-414-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-414-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-414-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-414-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-430-dia {"a":3,"b":2,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-430-dia {"a":3,"b":3,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-430-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-430-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-430-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-430-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-430-dia {"a":5,"b":2,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-430-dia {"a":5,"b":2,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-430-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-430-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-430-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-430-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-430-noche {"a":3,"b":4,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-430-noche {"a":3,"b":5,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-430-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-430-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-430-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-430-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-430-noche {"a":5,"b":3,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-430-noche {"a":5,"b":4,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-430-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-430-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-430-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-430-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-440-dia {"a":3,"b":2,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-440-dia {"a":3,"b":3,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-440-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-440-dia {"a":3,"b":2,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-440-dia {"a":5,"b":2,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-440-dia {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-440-dia {"a":5,"b":2,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-440-dia {"a":5,"b":2,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-440-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-440-dia {"a":5,"b":2,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-440-dia {"a":6,"b":1,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-440-dia {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-antes-440-noche {"a":3,"b":4,"c":7,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-cuotas-lleno-antes-440-noche {"a":3,"b":5,"c":9,"d":10,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-no-la-se-antes-440-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p1-donde-abierto-antes-440-noche {"a":3,"b":4,"c":7,"d":13,"e":1.74,"mayor":"29.6 «Deuda 1»","err":0}
+p5-otro-camino-antes-440-noche {"a":5,"b":9,"c":17,"d":6,"e":1.74,"mayor":"29.6 «Así arrancás»","err":0}
+p4-otro-camino-atras-antes-440-noche {"a":4,"b":2,"c":7,"d":4,"e":1.35,"mayor":"29.6 «Te sugiero empezar por Tarjeta de »","err":0}
+p1-cuotas-vacio-despues-440-noche {"a":5,"b":3,"c":11,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-cuotas-lleno-despues-440-noche {"a":5,"b":4,"c":13,"d":10,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-no-la-se-despues-440-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p1-donde-abierto-despues-440-noche {"a":5,"b":3,"c":12,"d":13,"e":1.65,"mayor":"28 «Deuda 1»","err":0}
+p5-otro-camino-despues-440-noche {"a":6,"b":5,"c":9,"d":6,"e":1.4,"mayor":"28 «Así arrancás»","err":0}
+p4-otro-camino-atras-despues-440-noche {"a":5,"b":1,"c":5,"d":4,"e":1.4,"mayor":"28 «Te sugiero empezar por Tarjeta de »","err":0}

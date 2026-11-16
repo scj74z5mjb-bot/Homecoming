@@ -1,0 +1,734 @@
+{
+ "31oct_antes": {
+  "hoy": [
+   "Tu próximo pago",
+   "₡300,000",
+   "Visa"
+  ],
+  "hoy_hasta": [
+   "Hasta tu día de pago",
+   "₡300,000",
+   "hasta el 30"
+  ],
+  "lo_que_te_queda": [
+   "Lo que te queda",
+   "₡300,000"
+  ],
+  "tu_mes": [
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,000,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Por pagar",
+   "−₡300,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡300,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+   "Esta quincena · del 16 al fin de mes",
+   "₡300,000",
+   "te queda"
+  ],
+  "cajita": "Esta quincena · del 16 al fin de mes | ₡300,000 | te queda | ›",
+  "hoja_quincena": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡500,000",
+   "Queda",
+   "₡0",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡300,000"
+  ]
+ },
+ "toques_ya_pague": [
+  true,
+  true
+ ],
+ "guardado": {
+  "pagos": [
+   [
+    "v",
+    "2026-10-31",
+    300000,
+    null,
+    false
+   ]
+  ],
+  "saldo": [
+   [
+    "Visa",
+    0
+   ]
+  ]
+ },
+ "31oct_despues": {
+  "hoy": [
+   "Tu próximo pago",
+   "Todo lo de este mes está pagado",
+   "₡300,000 en total. Nada más que hacer hasta tu día de pago, el 30."
+  ],
+  "hoy_hasta": [
+   "Hasta tu día de pago",
+   "₡300,000",
+   "hasta el 30"
+  ],
+  "lo_que_te_queda": [
+   "Lo que te queda",
+   "₡300,000"
+  ],
+  "tu_mes": [
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,000,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Pagadas este mes ✓",
+   "−₡300,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡300,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+   "Esta quincena · del 16 al fin de mes",
+   "₡300,000",
+   "te queda"
+  ],
+  "cajita": "Esta quincena · del 16 al fin de mes | ₡300,000 | te queda | ›",
+  "hoja_quincena": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡500,000",
+   "Queda",
+   "₡0",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡300,000"
+  ]
+ },
+ "foto6": "6-quincena-31oct.png",
+ "2026-11-02": {
+  "hoy": [
+   "Tu próximo pago",
+   "Todo lo de este mes está pagado",
+   "₡300,000 en total. Nada más que hacer hasta tu día de pago, el 30."
+  ],
+  "hoy_hasta": [
+   "Hasta tu día de pago",
+   "₡300,000",
+   "hasta el 30"
+  ],
+  "lo_que_te_queda": [
+   "Lo que te queda",
+   "₡300,000"
+  ],
+  "tu_mes": [
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,000,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Pagadas este mes ✓",
+   "−₡300,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡300,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+   "Esta quincena · del 1 al 15",
+   "₡300,000",
+   "te queda"
+  ],
+  "cajita": "Esta quincena · del 1 al 15 | ₡300,000 | te queda | ›",
+  "hoja_quincena": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡300,000",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡500,000",
+   "Queda",
+   "₡0"
+  ]
+ },
+ "foto7": "7-quincena-2nov.png",
+ "2026-11-16": {
+  "hoy": [
+   "Tu próximo pago",
+   "Todo lo de este mes está pagado",
+   "₡300,000 en total. Nada más que hacer hasta tu día de pago, el 30."
+  ],
+  "hoy_hasta": [
+   "Hasta tu día de pago",
+   "₡300,000",
+   "hasta el 30"
+  ],
+  "lo_que_te_queda": [
+   "Lo que te queda",
+   "₡300,000"
+  ],
+  "tu_mes": [
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,000,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Pagadas este mes ✓",
+   "−₡300,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡300,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+   "Esta quincena · del 16 al fin de mes",
+   "₡300,000",
+   "te queda"
+  ],
+  "cajita": "Esta quincena · del 16 al fin de mes | ₡300,000 | te queda | ›",
+  "hoja_quincena": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡300,000",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡500,000",
+   "Queda",
+   "₡0"
+  ]
+ },
+ "2026-11-20": {
+  "hoy": [
+   "Tu próximo pago",
+   "Todo lo de este mes está pagado",
+   "₡300,000 en total. Nada más que hacer hasta tu día de pago, el 30."
+  ],
+  "hoy_hasta": [
+   "Hasta tu día de pago",
+   "₡300,000",
+   "hasta el 30"
+  ],
+  "lo_que_te_queda": [
+   "Lo que te queda",
+   "₡300,000"
+  ],
+  "tu_mes": [
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,000,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Pagadas este mes ✓",
+   "−₡300,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡300,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+   "Esta quincena · del 16 al fin de mes",
+   "₡300,000",
+   "te queda"
+  ],
+  "cajita": "Esta quincena · del 16 al fin de mes | ₡300,000 | te queda | ›",
+  "hoja_quincena": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡300,000",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡500,000",
+   "Queda",
+   "₡0"
+  ]
+ },
+ "foto8": "8-pagadas-este-mes-20nov.png",
+ "hoja_de_la_fila_20nov": [
+  "‹ Atrás",
+  "Historial de pagos",
+  "₡300,000",
+  "Pagaste en total",
+  "Bajó la deuda",
+  "₡300,000",
+  "Intereses",
+  "₡0",
+  "Horas a casa",
+  "51 h",
+  "Pagos anotados",
+  "1",
+  "Visa",
+  "31 de octubre",
+  "₡300,000",
+  "51 h",
+  "›",
+  "Deshacer el último pago"
+ ],
+ "2026-11-29": {
+  "hoy": [
+   "Tu próximo pago",
+   "Todo lo de este mes está pagado",
+   "₡300,000 en total. Nada más que hacer hasta tu día de pago, el 30."
+  ],
+  "hoy_hasta": [
+   "Hasta tu día de pago",
+   "₡300,000",
+   "hasta el 30"
+  ],
+  "lo_que_te_queda": [
+   "Lo que te queda",
+   "₡300,000"
+  ],
+  "tu_mes": [
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,000,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Tus deudas",
+   "Pagadas este mes ✓",
+   "−₡300,000",
+   "›",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡300,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+   "Esta quincena · del 16 al fin de mes",
+   "₡300,000",
+   "te queda"
+  ],
+  "cajita": "Esta quincena · del 16 al fin de mes | ₡300,000 | te queda | ›",
+  "hoja_quincena": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡300,000",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡500,000",
+   "Queda",
+   "₡0"
+  ]
+ },
+ "2026-11-30": {
+  "hoy": [
+   "Tu próximo pago",
+   "Todo lo de este mes está pagado",
+   "₡0 en total. Nada más que hacer hasta tu día de pago, el 30."
+  ],
+  "hoy_hasta": [
+   "Hasta tu día de pago",
+   "₡600,000",
+   "hasta el 30"
+  ],
+  "lo_que_te_queda": [
+   "Lo que te queda",
+   "₡600,000"
+  ],
+  "tu_mes": [
+   "Tu mes",
+   "Te llega al mes",
+   "₡1,000,000",
+   "›",
+   "Lo básico",
+   "−₡400,000",
+   "›",
+   "Ya no tenés deudas: te quedan ₡300,000 más cada mes. Te sugiero apartar una parte.",
+   "Ahorro de emergencia",
+   "Por apartar, lo que puedas",
+   "›",
+   "Lo que te queda",
+   "₡600,000",
+   "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+   "Esta quincena · del 16 al fin de mes",
+   "₡600,000",
+   "te queda",
+   "›",
+   "Gastos del año",
+   "Marchamo, Riteve, clases, regalos de diciembre."
+  ],
+  "cajita": "Esta quincena · del 16 al fin de mes | ₡600,000 | te queda | ›",
+  "hoja_quincena": [
+   "Por quincena",
+   "Del 1 al 15",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡300,000",
+   "Del 16 al fin de mes",
+   "Entra",
+   "₡500,000",
+   "Sale",
+   "−₡200,000",
+   "Queda",
+   "₡300,000"
+  ]
+ },
+ "errores_d1": [],
+ "extra_31oct": {
+  "hoja": [
+   "Anotar un pago extra",
+   "Pago extra que ya hiciste. Guardar para lo básico también vale.",
+   "Monto",
+   "¿A qué deuda fue?",
+   "Visa",
+   "Te sugiero Visa: terminás antes.",
+   "Fecha",
+   "Bajó la deuda",
+   "₡25,000",
+   "Horas a casa"
+  ],
+  "toques": [
+   true,
+   true
+  ],
+  "guardado": {
+   "pagos": [
+    [
+     "v",
+     "2026-10-05",
+     25000,
+     false
+    ],
+    [
+     "v",
+     "2026-10-31",
+     25000,
+     true
+    ]
+   ],
+   "saldo": [
+    [
+     "Visa",
+     0
+    ]
+   ]
+  },
+  "2026-10-31": {
+   "hoy": [
+    "Tu próximo pago",
+    "Todo lo de este mes está pagado",
+    "₡0 en total. Nada más que hacer hasta tu día de pago, el 30."
+   ],
+   "hoy_hasta": [
+    "Hasta tu día de pago",
+    "₡800,000",
+    "hasta el 30"
+   ],
+   "lo_que_te_queda": [
+    "Lo que te queda",
+    "₡800,000"
+   ],
+   "tu_mes": [
+    "Tu mes",
+    "Te llega al mes",
+    "₡1,200,000",
+    "›",
+    "Lo básico",
+    "−₡400,000",
+    "›",
+    "Ya no tenés deudas: te quedan ₡25,000 más cada mes. Te sugiero apartar una parte.",
+    "Ahorro de emergencia",
+    "Por apartar, lo que puedas",
+    "›",
+    "Lo que te queda",
+    "₡800,000",
+    "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "Gastos del año",
+    "Marchamo, Riteve, clases, regalos de diciembre.",
+    "+ Agregar un gasto del año",
+    "Anotar a mano",
+    "›",
+    "PRO"
+   ]
+  },
+  "2026-11-02": {
+   "hoy": [
+    "Tu próximo pago",
+    "Todo lo de este mes está pagado",
+    "₡0 en total. Nada más que hacer hasta tu día de pago, el 30."
+   ],
+   "hoy_hasta": [
+    "Hasta tu día de pago",
+    "₡800,000",
+    "hasta el 30"
+   ],
+   "lo_que_te_queda": [
+    "Lo que te queda",
+    "₡800,000"
+   ],
+   "tu_mes": [
+    "Tu mes",
+    "Te llega al mes",
+    "₡1,200,000",
+    "›",
+    "Lo básico",
+    "−₡400,000",
+    "›",
+    "Ya no tenés deudas: te quedan ₡25,000 más cada mes. Te sugiero apartar una parte.",
+    "Ahorro de emergencia",
+    "Por apartar, lo que puedas",
+    "›",
+    "Lo que te queda",
+    "₡800,000",
+    "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "Gastos del año",
+    "Marchamo, Riteve, clases, regalos de diciembre.",
+    "+ Agregar un gasto del año",
+    "Anotar a mano",
+    "›",
+    "PRO"
+   ]
+  },
+  "2026-11-30": {
+   "hoy": [
+    "Tu próximo pago",
+    "Todo lo de este mes está pagado",
+    "₡0 en total. Nada más que hacer hasta tu día de pago, el 30."
+   ],
+   "hoy_hasta": [
+    "Hasta tu día de pago",
+    "₡800,000",
+    "hasta el 30"
+   ],
+   "lo_que_te_queda": [
+    "Lo que te queda",
+    "₡800,000"
+   ],
+   "tu_mes": [
+    "Tu mes",
+    "Te llega al mes",
+    "₡1,200,000",
+    "›",
+    "Lo básico",
+    "−₡400,000",
+    "›",
+    "Ya no tenés deudas: te quedan ₡25,000 más cada mes. Te sugiero apartar una parte.",
+    "Ahorro de emergencia",
+    "Por apartar, lo que puedas",
+    "›",
+    "Lo que te queda",
+    "₡800,000",
+    "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "Gastos del año",
+    "Marchamo, Riteve, clases, regalos de diciembre.",
+    "+ Agregar un gasto del año",
+    "Anotar a mano",
+    "›",
+    "PRO"
+   ]
+  },
+  "errores": []
+ },
+ "ya_pague_31oct": {
+  "nota": "octubre ya está pagado: no hay «Ya pagué» en Hoy; el pago se anota llamando shPay (no es un camino real)",
+  "guardado": {
+   "pagos": [
+    [
+     "v",
+     "2026-10-05",
+     25000,
+     false
+    ],
+    [
+     "v",
+     "2026-10-31",
+     25000,
+     false
+    ]
+   ],
+   "saldo": [
+    [
+     "Visa",
+     0
+    ]
+   ]
+  },
+  "2026-10-31": {
+   "hoy": [
+    "Tu próximo pago",
+    "Todo lo de este mes está pagado",
+    "₡25,000 en total. Nada más que hacer hasta tu día de pago, el 30."
+   ],
+   "hoy_hasta": [
+    "Hasta tu día de pago",
+    "₡775,000",
+    "hasta el 30"
+   ],
+   "lo_que_te_queda": [
+    "Lo que te queda",
+    "₡775,000"
+   ],
+   "tu_mes": [
+    "Tu mes",
+    "Te llega al mes",
+    "₡1,200,000",
+    "›",
+    "Lo básico",
+    "−₡400,000",
+    "›",
+    "Tus deudas",
+    "Pagadas este mes ✓",
+    "−₡25,000",
+    "›",
+    "Ahorro de emergencia",
+    "Por apartar, lo que puedas",
+    "›",
+    "Lo que te queda",
+    "₡775,000",
+    "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "Gastos del año",
+    "Marchamo, Riteve, clases, regalos de diciembre.",
+    "+ Agregar un gasto del año"
+   ]
+  },
+  "2026-11-02": {
+   "hoy": [
+    "Tu próximo pago",
+    "Todo lo de este mes está pagado",
+    "₡25,000 en total. Nada más que hacer hasta tu día de pago, el 30."
+   ],
+   "hoy_hasta": [
+    "Hasta tu día de pago",
+    "₡775,000",
+    "hasta el 30"
+   ],
+   "lo_que_te_queda": [
+    "Lo que te queda",
+    "₡775,000"
+   ],
+   "tu_mes": [
+    "Tu mes",
+    "Te llega al mes",
+    "₡1,200,000",
+    "›",
+    "Lo básico",
+    "−₡400,000",
+    "›",
+    "Tus deudas",
+    "Pagadas este mes ✓",
+    "−₡25,000",
+    "›",
+    "Ahorro de emergencia",
+    "Por apartar, lo que puedas",
+    "›",
+    "Lo que te queda",
+    "₡775,000",
+    "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "Gastos del año",
+    "Marchamo, Riteve, clases, regalos de diciembre.",
+    "+ Agregar un gasto del año"
+   ]
+  },
+  "2026-11-30": {
+   "hoy": [
+    "Tu próximo pago",
+    "Todo lo de este mes está pagado",
+    "₡0 en total. Nada más que hacer hasta tu día de pago, el 30."
+   ],
+   "hoy_hasta": [
+    "Hasta tu día de pago",
+    "₡800,000",
+    "hasta el 30"
+   ],
+   "lo_que_te_queda": [
+    "Lo que te queda",
+    "₡800,000"
+   ],
+   "tu_mes": [
+    "Tu mes",
+    "Te llega al mes",
+    "₡1,200,000",
+    "›",
+    "Lo básico",
+    "−₡400,000",
+    "›",
+    "Ya no tenés deudas: te quedan ₡25,000 más cada mes. Te sugiero apartar una parte.",
+    "Ahorro de emergencia",
+    "Por apartar, lo que puedas",
+    "›",
+    "Lo que te queda",
+    "₡800,000",
+    "El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "Gastos del año",
+    "Marchamo, Riteve, clases, regalos de diciembre.",
+    "+ Agregar un gasto del año",
+    "Anotar a mano",
+    "›",
+    "PRO"
+   ]
+  },
+  "errores": []
+ }
+}

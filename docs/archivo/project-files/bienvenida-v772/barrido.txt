@@ -1,0 +1,11 @@
+393x852 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 3.17, "fila_peor": 20.72}
+402x874 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 2.83, "fila_peor": 16.08}
+430x932 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 1.94, "fila_peor": 9.77}
+375x812 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 2.4, "fila_peor": 13.55}
+414x896 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 2.74, "fila_peor": 14.59}
+360x800 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 3.22, "fila_peor": 17.84}
+412x915 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 7.6, "fila_peor": 43.07}
+390x844 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 7.46, "fila_peor": 40.84}
+440x956 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 1.41, "fila_peor": 6.71}
+440x860 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 6.42, "fila_peor": 42.89}
+390x763 dia mueve BIEN {"giro_carro": 3.896, labio_pasando": {"t": 1.56, "media": 2.07, "fila_peor": 11.73}

@@ -1,0 +1,104 @@
+{
+"capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/r11/lado/",
+"plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+"salida": "gasto-del-ano-vidrio.html",
+"title": "Gasto del año",
+"h1": "La hoja de un gasto del año, antes y después",
+"intro": [
+"A la izquierda, como está hoy. A la derecha, en «Vidrio» con todo lo que ya elegiste. Mismas palabras, mismos campos, mismos botones.",
+"En «Vidrio» las hojas son oscuras también de día, como ya lo elegiste. Por eso el después de día y el de noche se parecen."
+],
+"tabla": [
+[
+"",
+"Hoy",
+"Vidrio"
+],
+[
+"Tamaño del monto",
+"17 px",
+"28 px"
+],
+[
+"Monto contra el título",
+"más chico",
+"más grande"
+],
+[
+"Textos en negrita o en color, en tu teléfono",
+"9",
+"6"
+]
+],
+"notas": [
+"Medido en 9 anchos de pantalla de día y en 2 de noche (440 y 390). Comparé textos, campos, botones y dibujo contra la 7.114 en 16 casos: no falta nada. Las imágenes 3, 4 y 5 son de un teléfono de 390 px de ancho. Las capturas no llevan las barras del iPhone. No comprobado en iPhone, en Safari ni en el visor de claude.ai."
+],
+"secciones": [
+{
+"h": "1 · En tu teléfono, de día",
+"p": "El monto manda. El recibo se queda al lado del nombre.",
+"imgs": [
+[
+"0-gasto-de-dia-440.png",
+"Antes y después, de día, en un teléfono como el tuyo",
+"n"
+]
+]
+},
+{
+"h": "2 · De noche",
+"p": "",
+"imgs": [
+[
+"2-gasto-de-noche.png",
+"Antes y después, de noche",
+"n"
+]
+]
+},
+{
+"h": "3 · Cuando ya lo pagaste",
+"p": "",
+"imgs": [
+[
+"4-gasto-ya-pagado.png",
+"Antes y después, ya pagado",
+"n"
+]
+]
+},
+{
+"h": "4 · Al tocar «Cambiar»",
+"p": "",
+"imgs": [
+[
+"5-gasto-cambiar.png",
+"Antes y después, el formulario",
+"n"
+]
+]
+},
+{
+"h": "5 · Cuando pregunta de cuál mes es el pago",
+"p": "",
+"imgs": [
+[
+"6-gasto-de-cual-mes.png",
+"Antes y después, la pregunta del mes",
+"n"
+]
+]
+},
+{
+"h": "6 · En un teléfono chico",
+"p": "El nombre baja a letra de 17 para que el monto siga siendo lo más grande.",
+"imgs": [
+[
+"3-gasto-pantalla-chica.png",
+"Antes y después, en un teléfono chico",
+"n"
+]
+]
+}
+]
+}

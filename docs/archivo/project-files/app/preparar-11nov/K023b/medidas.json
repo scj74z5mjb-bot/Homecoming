@@ -1,0 +1,1178 @@
+{
+ "3-hoy-dia": {
+  "filas": [
+   {
+    "ok": false,
+    "nombre": "Te llega al mes",
+    "chica": "",
+    "monto": "₡900,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": null,
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33
+   },
+   {
+    "ok": false,
+    "nombre": "Lo básico",
+    "chica": "",
+    "monto": "−₡400,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": null,
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33
+   },
+   {
+    "ok": true,
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡20,000",
+    "c_monto": [
+     40,
+     95,
+     85
+    ],
+    "c_nombre": [
+     40,
+     95,
+     85
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 6.93,
+    "contraste_nombre": 6.93,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": false,
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡55,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": true,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Apartado ✓",
+    "monto": "−₡10,000",
+    "c_monto": [
+     40,
+     95,
+     85
+    ],
+    "c_nombre": [
+     40,
+     95,
+     85
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 6.93,
+    "contraste_nombre": 6.93,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": false,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar",
+    "monto": "−₡10,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": false,
+    "nombre": "Gastos del año",
+    "chica": "",
+    "monto": "−₡17,500",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": null,
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33
+   },
+   {
+    "total": "Lo que te queda₡387,500›"
+   }
+  ],
+  "errores": []
+ },
+ "3-hoy-noche": {
+  "filas": [
+   {
+    "ok": false,
+    "nombre": "Te llega al mes",
+    "chica": "",
+    "monto": "₡900,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": null,
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08
+   },
+   {
+    "ok": false,
+    "nombre": "Lo básico",
+    "chica": "",
+    "monto": "−₡400,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": null,
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08
+   },
+   {
+    "ok": true,
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡20,000",
+    "c_monto": [
+     168,
+     212,
+     200
+    ],
+    "c_nombre": [
+     168,
+     212,
+     200
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 8.36,
+    "contraste_nombre": 8.36,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": false,
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡55,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": true,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Apartado ✓",
+    "monto": "−₡10,000",
+    "c_monto": [
+     168,
+     212,
+     200
+    ],
+    "c_nombre": [
+     168,
+     212,
+     200
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 8.36,
+    "contraste_nombre": 8.36,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": false,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar",
+    "monto": "−₡10,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": false,
+    "nombre": "Gastos del año",
+    "chica": "",
+    "monto": "−₡17,500",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": null,
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08
+   },
+   {
+    "total": "Lo que te queda₡387,500›"
+   }
+  ],
+  "errores": []
+ },
+ "4-monto-normal-dia": {
+  "filas": [
+   {
+    "ok": false,
+    "nombre": "Te llega al mes",
+    "chica": "",
+    "monto": "₡900,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": null,
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33
+   },
+   {
+    "ok": false,
+    "nombre": "Lo básico",
+    "chica": "",
+    "monto": "−₡400,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": null,
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33
+   },
+   {
+    "ok": true,
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡20,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     40,
+     95,
+     85
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 6.93,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": false,
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡55,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": true,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Apartado ✓",
+    "monto": "−₡10,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     40,
+     95,
+     85
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 6.93,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": false,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar",
+    "monto": "−₡10,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": false,
+    "nombre": "Gastos del año",
+    "chica": "",
+    "monto": "−₡17,500",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": null,
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33
+   },
+   {
+    "total": "Lo que te queda₡387,500›"
+   }
+  ],
+  "errores": []
+ },
+ "4-monto-normal-noche": {
+  "filas": [
+   {
+    "ok": false,
+    "nombre": "Te llega al mes",
+    "chica": "",
+    "monto": "₡900,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": null,
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08
+   },
+   {
+    "ok": false,
+    "nombre": "Lo básico",
+    "chica": "",
+    "monto": "−₡400,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": null,
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08
+   },
+   {
+    "ok": true,
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡20,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     168,
+     212,
+     200
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 8.36,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": false,
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡55,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": true,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Apartado ✓",
+    "monto": "−₡10,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     168,
+     212,
+     200
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 8.36,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": false,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar",
+    "monto": "−₡10,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": false,
+    "nombre": "Gastos del año",
+    "chica": "",
+    "monto": "−₡17,500",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": null,
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08
+   },
+   {
+    "total": "Lo que te queda₡387,500›"
+   }
+  ],
+  "errores": []
+ },
+ "5-sin-menos-dia": {
+  "filas": [
+   {
+    "ok": false,
+    "nombre": "Te llega al mes",
+    "chica": "",
+    "monto": "₡900,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": null,
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33
+   },
+   {
+    "ok": false,
+    "nombre": "Lo básico",
+    "chica": "",
+    "monto": "−₡400,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": null,
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33
+   },
+   {
+    "ok": true,
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "₡20,000",
+    "c_monto": [
+     40,
+     95,
+     85
+    ],
+    "c_nombre": [
+     40,
+     95,
+     85
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 6.93,
+    "contraste_nombre": 6.93,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": false,
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡55,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": true,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Apartado ✓",
+    "monto": "₡10,000",
+    "c_monto": [
+     40,
+     95,
+     85
+    ],
+    "c_nombre": [
+     40,
+     95,
+     85
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 6.93,
+    "contraste_nombre": 6.93,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": false,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar",
+    "monto": "−₡10,000",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": [
+     83,
+     89,
+     106
+    ],
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33,
+    "contraste_chica": 6.59
+   },
+   {
+    "ok": false,
+    "nombre": "Gastos del año",
+    "chica": "",
+    "monto": "−₡17,500",
+    "c_monto": [
+     37,
+     43,
+     58
+    ],
+    "c_nombre": [
+     37,
+     43,
+     58
+    ],
+    "c_chica": null,
+    "fondo": [
+     251,
+     248,
+     241
+    ],
+    "contraste_monto": 13.33,
+    "contraste_nombre": 13.33
+   },
+   {
+    "total": "Lo que te queda₡387,500›"
+   }
+  ],
+  "errores": []
+ },
+ "5-sin-menos-noche": {
+  "filas": [
+   {
+    "ok": false,
+    "nombre": "Te llega al mes",
+    "chica": "",
+    "monto": "₡900,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": null,
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08
+   },
+   {
+    "ok": false,
+    "nombre": "Lo básico",
+    "chica": "",
+    "monto": "−₡400,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": null,
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08
+   },
+   {
+    "ok": true,
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "₡20,000",
+    "c_monto": [
+     168,
+     212,
+     200
+    ],
+    "c_nombre": [
+     168,
+     212,
+     200
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 8.36,
+    "contraste_nombre": 8.36,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": false,
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡55,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": true,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Apartado ✓",
+    "monto": "₡10,000",
+    "c_monto": [
+     168,
+     212,
+     200
+    ],
+    "c_nombre": [
+     168,
+     212,
+     200
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 8.36,
+    "contraste_nombre": 8.36,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": false,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar",
+    "monto": "−₡10,000",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": [
+     207,
+     210,
+     220
+    ],
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08,
+    "contraste_chica": 9.0
+   },
+   {
+    "ok": false,
+    "nombre": "Gastos del año",
+    "chica": "",
+    "monto": "−₡17,500",
+    "c_monto": [
+     246,
+     241,
+     231
+    ],
+    "c_nombre": [
+     246,
+     241,
+     231
+    ],
+    "c_chica": null,
+    "fondo": [
+     39,
+     46,
+     61
+    ],
+    "contraste_monto": 12.08,
+    "contraste_nombre": 12.08
+   },
+   {
+    "total": "Lo que te queda₡387,500›"
+   }
+  ],
+  "errores": []
+ }
+}

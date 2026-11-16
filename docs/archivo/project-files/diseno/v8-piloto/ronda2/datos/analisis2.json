@@ -1,0 +1,219 @@
+{
+ "capas": {
+  "hoy": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "hoyCajitas",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "hoyCajitas",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "hoyCajitas",
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "deudas": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "debtsBlk",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "debtsBlk",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "tabs"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "tabs"
+     ]
+    },
+    {
+     "y": 1912,
+     "capas": [
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "plata": {
+   "max": 3,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "mnTop",
+      "bgCard",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "mnTop",
+      "bgCard",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "tabs"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "progreso": {
+   "max": 3,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "intCard",
+      "tuLista",
+      "tabs"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "intCard",
+      "tuLista",
+      "tabs"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "tuLista",
+      "tabs"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "tuLista",
+      "tabs"
+     ]
+    }
+   ]
+  },
+  "yapague": {
+   "max": 3,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "hoyCajitas",
+      "tabs",
+      "sheet"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "hoyCajitas",
+      "tabs",
+      "sheet"
+     ]
+    }
+   ]
+  },
+  "hojadeuda": {
+   "max": 2,
+   "porPos": [
+    {
+     "y": 0,
+     "capas": [
+      "debtsBlk",
+      "sheet"
+     ]
+    },
+    {
+     "y": 478,
+     "capas": [
+      "debtsBlk",
+      "sheet"
+     ]
+    },
+    {
+     "y": 956,
+     "capas": [
+      "sheet"
+     ]
+    },
+    {
+     "y": 1434,
+     "capas": [
+      "sheet"
+     ]
+    },
+    {
+     "y": 1912,
+     "capas": [
+      "sheet"
+     ]
+    }
+   ]
+  }
+ },
+ "menosTransparencia": {
+  "hoy": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "deudas": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "plata": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "progreso": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "yapague": {
+   "coincide": true,
+   "capasConFiltro": []
+  },
+  "hojadeuda": {
+   "coincide": true,
+   "capasConFiltro": []
+  }
+ }
+}

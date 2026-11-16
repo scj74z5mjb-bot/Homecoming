@@ -1,0 +1,212 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/t1/bv2/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "bienvenida-vidrio.html",
+ "title": "Bienvenida en Vidrio",
+ "h1": "La bienvenida y las preguntas, antes y después",
+ "intro": [
+  "A la izquierda, la 7.114. A la derecha, en «Vidrio». Las mismas palabras, los mismos campos, los mismos botones, la misma casa.",
+  "Hay dos preguntas para vos y un visto bueno del resto: dónde va la casa en la primera pantalla y si el reloj de arena se queda."
+ ],
+ "tabla": [
+  [
+   "Qué cambia",
+   "7.114",
+   "Vidrio"
+  ],
+  [
+   "«Empezar», «Siguiente», «Entrar»",
+   "Índigo",
+   "Albaricoque"
+  ],
+  [
+   "«Ver con datos de ejemplo», «Saltar», «No sé»",
+   "Con caja",
+   "Sin caja"
+  ],
+  [
+   "Barra de arriba y pregunta",
+   "Sobre crema",
+   "Sobre índigo"
+  ],
+  [
+   "Letra de títulos y preguntas",
+   "Con remates",
+   "Sin remates"
+  ],
+  [
+   "«Paso 1 de 4»",
+   "Minúsculas",
+   "Mayúsculas"
+  ],
+  [
+   "Campos",
+   "Sueltos",
+   "En un bloque"
+  ],
+  [
+   "Semana de trabajo",
+   "Tarjetas",
+   "Lista"
+  ],
+  [
+   "«30 h»",
+   "34 px",
+   "68 px"
+  ],
+  [
+   "«Tu deuda en horas de tu vida»",
+   "Arriba",
+   "Abajo, mayúsculas"
+  ]
+ ],
+ "notas": [
+  "La tabla trae lo principal. Lo demás se ve en las fotos: la promesa «Un plan puede cambiar. Tu valor no.» en negrita, los montos en negrita, «Día de pago» más angosto y la nota de «Tus horas» más chica y gris.",
+  "La letra del título de la 7.114 en estas fotos es parecida a la de tu iPhone, no la misma. Las fotos salen de Chromium, que no trae esa letra."
+ ],
+ "secciones": [
+  {
+   "h": "1 · La bienvenida, de día",
+   "p": "«Empezar» queda como el único botón de color.",
+   "imgs": [
+    [
+     "1-bienvenida.png",
+     "La bienvenida de día: la 7.114 y «Casa sobre la franja índigo»",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · Las dos opciones de la casa",
+   "p": "Recomiendo «Casa sobre la franja índigo». La barra, la casa y el texto forman un solo bloque, como en las pestañas que aprobaste. En «Casa sobre crema» el índigo queda solo en la barra. De noche, «crema» es el fondo oscuro.",
+   "imgs": [
+    [
+     "2-bienvenida-crema.png",
+     "Las dos opciones de día: «Casa sobre la franja índigo» y «Casa sobre crema»",
+     "n"
+    ],
+    [
+     "3-noche.png",
+     "La bienvenida de noche: la 7.114 y «Casa sobre la franja índigo»",
+     "n"
+    ],
+    [
+     "4-noche-crema.png",
+     "Las dos opciones de noche",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "3 · En un teléfono chico",
+   "p": "En la 7.114 la frase «Un plan puede cambiar. Tu valor no.» queda cortada. En «Vidrio» se lee entera. «Empezar» se ve sin bajar. La línea de privacidad queda debajo: hay que deslizar para leerla. Medido en Chromium, sin las barras de Safari.",
+   "imgs": [
+    [
+     "5-chico.png",
+     "La bienvenida a 320 px: la 7.114 y «Casa sobre la franja índigo»",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · El nombre",
+   "p": "La pregunta va arriba, sobre el índigo. El campo va en un bloque. Los botones, abajo.",
+   "imgs": [
+    [
+     "6-nombre.png",
+     "La pregunta del nombre, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "5 · «¿Cuánto debés en total?» y «¿Cuánto pagás al mes a tus deudas?»",
+   "p": "",
+   "imgs": [
+    [
+     "7-debes.png",
+     "«¿Cuánto debés en total?», antes y después",
+     "n"
+    ],
+    [
+     "8-pagas.png",
+     "«¿Cuánto pagás al mes a tus deudas?», antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "6 · «¿Cuánto te llega al mes?»",
+   "p": "El aviso de un dato mal escrito sigue en rojo, con las mismas palabras.",
+   "imgs": [
+    [
+     "9-te-llega.png",
+     "«¿Cuánto te llega al mes?», antes y después",
+     "n"
+    ],
+    [
+     "10-error.png",
+     "Con el día de pago mal escrito, antes y después",
+     "n"
+    ],
+    [
+     "15-chico-pregunta.png",
+     "La misma pregunta a 320 px, antes y después",
+     "n"
+    ]
+   ],
+   "nota": "De día, «Siguiente» en albaricoque va sobre crema por primera vez. En las pestañas que aprobaste va siempre sobre índigo. Su borde se separa poco del fondo (1,32 a 1). El texto del botón se lee bien (9 a 1 o más)."
+  },
+  {
+   "h": "7 · «¿Cómo es tu semana de trabajo?»",
+   "p": "Las cuatro tarjetas y «Otro número» pasan a una lista. Son los mismos botones y hacen lo mismo.",
+   "imgs": [
+    [
+     "11-semana.png",
+     "La pregunta de la semana de trabajo, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "8 · El reloj de arena",
+   "p": "Recomiendo «Sin el reloj de arena». Las opciones suben unos 100 px en tu teléfono y la pantalla queda con una sola cosa que mirar. Vos pediste menos dibujos. El dibujo no explica nada que la pregunta no diga.",
+   "imgs": [
+    [
+     "12-reloj.png",
+     "La pregunta de la semana «Con el reloj de arena» y «Sin el reloj de arena»",
+     "n"
+    ]
+   ],
+   "nota": "El 10 de noviembre aprobaste quitar los dibujos de Tu plata y Progreso. El spec dice que siguen en la bienvenida. Por eso te lo pregunto y no lo quito."
+  },
+  {
+   "h": "9 · Tus horas",
+   "p": "El número es lo más grande de la pantalla, como el dato de cada pestaña. La puerta se queda.",
+   "imgs": [
+    [
+     "13-horas.png",
+     "Tus horas de día, antes y después",
+     "n"
+    ],
+    [
+     "14-horas-noche.png",
+     "Tus horas de noche, antes y después",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Cómo se midió y qué falta",
+   "p": "Lo armó y lo probó un agente aparte. Yo armé esta página y las fotos. Otro agente revisó la página antes de mandártela.",
+   "imgs": [],
+   "lista": [
+    "Probado en 9 anchos de pantalla, de día y de noche: 432 de 432 casos en «Casa sobre la franja índigo» y 36 de 36 en «Casa sobre crema».",
+    "La prueba compara textos, campos, botones y dibujos contra la 7.114. No falta ninguno.",
+    "«Sin el reloj de arena» lo probé yo solo en dos anchos (440 y 320), de día. Si lo elegís, pasa por la prueba completa.",
+    "El enlace «Ya uso Homecoming en otro teléfono» no sale en la beta. Por eso no está en las fotos.",
+    "No comprobado en iPhone, en Safari, en inglés, con la app instalada, con «reducir movimiento», con «menos transparencia» ni en el visor de claude.ai."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "varios": {
+  "b2-12 salario 650 y luego 650000": {
+   "antes": [
+    "plan",
+    "ess",
+    "pay1",
+    "fund0",
+    "fund1",
+    "fund2",
+    "h8",
+    "h40"
+   ],
+   "con_650": [
+    "h173",
+    "h346",
+    "h519",
+    "h1038",
+    "h2076"
+   ],
+   "corregido_siguen": [
+    "h173",
+    "h346",
+    "h519",
+    "h1038",
+    "h2076"
+   ],
+   "salary": 650000
+  },
+  "b2-12 lo básico 800 y luego 800000": {
+   "con_800": [
+    "fund3"
+   ],
+   "corregido_siguen": [
+    "fund3"
+   ],
+   "fund": 1800000
+  },
+  "b2-13 mínimo 700000 con saldo 620000": {
+   "avisos": [],
+   "guardado": [
+    620000,
+    700000,
+    1018600,
+    1018600
+   ],
+   "deudas": [
+    "Tarjeta",
+    "mínimo ₡700,000 · 36% · toca pagar el 5",
+    "₡620,000",
+    "Tarjeta",
+    "₡638,600"
+   ],
+   "hoy": [
+    "Tu próximo pago",
+    "₡638,600",
+    "Tarjeta",
+    "Toca pagar el 5 de noviembre.",
+    "Ya pagué",
+    "Ver los 3 pagos del mes"
+   ],
+   "pagos_mes": [
+    "‹ Atrás",
+    "Pagos de este mes",
+    "Por pagar",
+    "₡1,018,600",
+    "Pagaste ₡0",
+    "Tarjeta",
+    "›",
+    "toca pagar el 5",
+    "₡638,600",
+    "Por pagar",
+    "Préstamo Popular",
+    "›",
+    "toca pagar el 15",
+    "₡165,000"
+   ]
+  },
+  "b2-14 mínimo 555000 por error y corregido a 55500": {
+   "[pago al mes, mínimos] antes": [
+    520000,
+    435500
+   ],
+   "con el error": [
+    935000,
+    935000
+   ],
+   "corregido": [
+    935000,
+    435500
+   ],
+   "avisos": []
+  },
+  "b2-15 Ya pagué con fecha 2020-01-01": {
+   "campo_visible": true,
+   "campo": {
+    "min": "",
+    "max": "2026-11-11",
+    "value": "2020-01-01"
+   },
+   "guardado": [
+    "2020-01-01",
+    60000,
+    false
+   ],
+   "avisos": []
+  },
+  "b2-15 Ya pagué con fecha 1999-12-31": {
+   "campo_visible": true,
+   "campo": {
+    "min": "",
+    "max": "2026-11-11",
+    "value": "1999-12-31"
+   },
+   "guardado": [
+    "1999-12-31",
+    60000,
+    false
+   ],
+   "avisos": []
+  },
+  "b2-15 Ya pagué con fecha 2026-12-25": {
+   "campo_visible": true,
+   "campo": {
+    "min": "",
+    "max": "2026-11-11",
+    "value": "2026-12-25"
+   },
+   "guardado": [
+    "2026-11-11",
+    60000,
+    false
+   ],
+   "avisos": []
+  },
+  "b2-15 pago extra con fecha 2020-01-01": {
+   "campo_visible": true,
+   "campo": {
+    "min": "",
+    "max": "2026-11-11",
+    "value": "2020-01-01"
+   },
+   "guardado": [
+    "2020-01-01",
+    60000,
+    true
+   ],
+   "avisos": []
+  },
+  "b2-15 pago extra con fecha 1999-12-31": {
+   "campo_visible": true,
+   "campo": {
+    "min": "",
+    "max": "2026-11-11",
+    "value": "1999-12-31"
+   },
+   "guardado": [
+    "1999-12-31",
+    60000,
+    true
+   ],
+   "avisos": []
+  },
+  "b2-15 pago extra con fecha 2026-12-25": {
+   "campo_visible": true,
+   "campo": {
+    "min": "",
+    "max": "2026-11-11",
+    "value": "2026-12-25"
+   },
+   "guardado": [
+    "2026-11-11",
+    60000,
+    true
+   ],
+   "avisos": []
+  },
+  "b2-11 nombre de 60 letras": {
+   "campo_largo": 40,
+   "maxlength": [
+    [
+     "dName",
+     40
+    ],
+    [
+     "yName",
+     null
+    ],
+    [
+     "wName",
+     null
+    ],
+    [
+     "sName",
+     null
+    ]
+   ],
+   "yName": 40
+  },
+  "errores": []
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "filas": [
+  {
+   "ancho": 440,
+   "pestana": "Hoy",
+   "corredor": 548,
+   "vidrio": 548,
+   "dif": 0,
+   "cumple": true,
+   "bloque": "hoyCajitas",
+   "conAccesos": 620,
+   "ronda2": 648
+  },
+  {
+   "ancho": 440,
+   "pestana": "Deudas",
+   "corredor": 444,
+   "vidrio": 444,
+   "dif": 0,
+   "cumple": true,
+   "bloque": "debtsBlk",
+   "conAccesos": null,
+   "ronda2": 472
+  },
+  {
+   "ancho": 440,
+   "pestana": "Tu plata",
+   "corredor": 364,
+   "vidrio": 364,
+   "dif": 0,
+   "cumple": true,
+   "bloque": "mnTop",
+   "conAccesos": null,
+   "ronda2": 392
+  },
+  {
+   "ancho": 440,
+   "pestana": "Progreso",
+   "corredor": 420,
+   "vidrio": 420,
+   "dif": 0,
+   "cumple": true,
+   "bloque": "intCard",
+   "conAccesos": null,
+   "ronda2": 448
+  },
+  {
+   "ancho": 320,
+   "pestana": "Hoy",
+   "corredor": 526,
+   "vidrio": 526,
+   "dif": 0,
+   "cumple": true,
+   "bloque": "hoyCajitas",
+   "conAccesos": 598,
+   "ronda2": 630
+  },
+  {
+   "ancho": 320,
+   "pestana": "Deudas",
+   "corredor": 426,
+   "vidrio": 426,
+   "dif": 0,
+   "cumple": true,
+   "bloque": "debtsBlk",
+   "conAccesos": null,
+   "ronda2": 458
+  },
+  {
+   "ancho": 320,
+   "pestana": "Tu plata",
+   "corredor": 342,
+   "vidrio": 342,
+   "dif": 0,
+   "cumple": true,
+   "bloque": "mnTop",
+   "conAccesos": null,
+   "ronda2": 374
+  },
+  {
+   "ancho": 320,
+   "pestana": "Progreso",
+   "corredor": 416,
+   "vidrio": 416,
+   "dif": 0,
+   "cumple": true,
+   "bloque": "intCard",
+   "conAccesos": null,
+   "ronda2": 448
+  }
+ ],
+ "crudo": {
+  "440 Hoy corredor": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 548,
+   "finFranja": 548
+  },
+  "440 Hoy vidrio": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 548,
+   "finFranja": 548
+  },
+  "440 Hoy vidrio con accesos": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 620,
+   "finFranja": 492
+  },
+  "440 Hoy vidrio de la ronda 2": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 648,
+   "finFranja": 520
+  },
+  "440 Deudas corredor": {
+   "primerBloque": "debtsBlk",
+   "arriba": 444,
+   "finFranja": 444
+  },
+  "440 Deudas vidrio": {
+   "primerBloque": "debtsBlk",
+   "arriba": 444,
+   "finFranja": 444
+  },
+  "440 Deudas vidrio de la ronda 2": {
+   "primerBloque": "debtsBlk",
+   "arriba": 472,
+   "finFranja": 472
+  },
+  "440 Tu plata corredor": {
+   "primerBloque": "mnTop",
+   "arriba": 364,
+   "finFranja": 364
+  },
+  "440 Tu plata vidrio": {
+   "primerBloque": "mnTop",
+   "arriba": 364,
+   "finFranja": 364
+  },
+  "440 Tu plata vidrio de la ronda 2": {
+   "primerBloque": "mnTop",
+   "arriba": 392,
+   "finFranja": 392
+  },
+  "440 Progreso corredor": {
+   "primerBloque": "intCard",
+   "arriba": 420,
+   "finFranja": 420
+  },
+  "440 Progreso vidrio": {
+   "primerBloque": "intCard",
+   "arriba": 420,
+   "finFranja": 420
+  },
+  "440 Progreso vidrio de la ronda 2": {
+   "primerBloque": "intCard",
+   "arriba": 448,
+   "finFranja": 448
+  },
+  "320 Hoy corredor": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 526,
+   "finFranja": 530
+  },
+  "320 Hoy vidrio": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 526,
+   "finFranja": 530
+  },
+  "320 Hoy vidrio con accesos": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 598,
+   "finFranja": 474
+  },
+  "320 Hoy vidrio de la ronda 2": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 630,
+   "finFranja": 502
+  },
+  "320 Deudas corredor": {
+   "primerBloque": "debtsBlk",
+   "arriba": 426,
+   "finFranja": 430
+  },
+  "320 Deudas vidrio": {
+   "primerBloque": "debtsBlk",
+   "arriba": 426,
+   "finFranja": 430
+  },
+  "320 Deudas vidrio de la ronda 2": {
+   "primerBloque": "debtsBlk",
+   "arriba": 458,
+   "finFranja": 458
+  },
+  "320 Tu plata corredor": {
+   "primerBloque": "mnTop",
+   "arriba": 342,
+   "finFranja": 346
+  },
+  "320 Tu plata vidrio": {
+   "primerBloque": "mnTop",
+   "arriba": 342,
+   "finFranja": 346
+  },
+  "320 Tu plata vidrio de la ronda 2": {
+   "primerBloque": "mnTop",
+   "arriba": 374,
+   "finFranja": 374
+  },
+  "320 Progreso corredor": {
+   "primerBloque": "intCard",
+   "arriba": 416,
+   "finFranja": 420
+  },
+  "320 Progreso vidrio": {
+   "primerBloque": "intCard",
+   "arriba": 416,
+   "finFranja": 420
+  },
+  "320 Progreso vidrio de la ronda 2": {
+   "primerBloque": "intCard",
+   "arriba": 448,
+   "finFranja": 448
+  }
+ }
+}

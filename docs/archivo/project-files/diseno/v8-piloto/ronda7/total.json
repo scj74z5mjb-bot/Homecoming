@@ -1,0 +1,16 @@
+{"capturas":"/mnt/project-files/diseno/v8-piloto/ronda7/capturas/","plantilla":"/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html","salida":"total-vidrio.html",
+"title":"Deuda por deuda en Vidrio","h1":"La hoja «Lo que debés, deuda por deuda»",
+"intro":["Es la hoja que abre «Ver deuda por deuda». Primero como está en la 7.114 y debajo en «Vidrio». Ninguna frase ni cifra cambia."],
+"tabla":[["Medida","7.114","Vidrio"],
+["Tamaño del total, en px","14","28"],
+["El total contra el texto que le sigue","0,82","1,65"],
+["Textos en negrita o de color","11","5"],
+["Tamaños de letra","2","4"],
+["Bloques con relleno","0","2"],
+["Acciones","7","7"]],
+"notas":["En la 7.114 el total era más chico que el título de la hoja. Ahora es lo más grande de la hoja. Cada porcentaje sale dos veces, antes y ahora: al lado del anillo y en la fila. Medido en Chromium a 440 y a 320 px. No comprobado en iPhone ni en Safari."],
+"secciones":[
+{"h":"De día","p":"En «Vidrio» las hojas son oscuras también de día. El total pasa de 14 a 28 px y las tres deudas van en un bloque.","imgs":[["antes-total-440-dia.png","Deuda por deuda · 7.114","a"],["despues-total-440-dia.png","Deuda por deuda · Vidrio","d"]],"nota":"De día el anillo usa los colores de día sobre la hoja oscura. Se distinguen, pero los colores de noche se ven más claros sobre ese fondo. Los colores del anillo se están decidiendo aparte."},
+{"h":"De noche","p":"La misma hoja en modo de noche.","imgs":[["antes-total-440-noche.png","Deuda por deuda de noche · 7.114","a"],["despues-total-440-noche.png","Deuda por deuda de noche · Vidrio","d"]]},
+{"h":"En una pantalla de 320 px","p":"El total baja a 17 px para caber en el hueco del anillo. Abajo, la misma hoja bajada.","imgs":[["despues-total-320-dia.png","Deuda por deuda a 320 px · Vidrio","d"],["despues-total-320-dia-bajada.png","A 320 px, bajada · Vidrio","d"]]}
+]}

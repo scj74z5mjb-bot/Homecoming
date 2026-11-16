@@ -1,0 +1,356 @@
+{
+ "paleta": {
+  "W/X/Y (anillo) · dia": {
+   "ring-1": {
+    "tarjeta": 6.94,
+    "riel": 4.69,
+    "hoja": 6.94
+   },
+   "ring-2": {
+    "tarjeta": 3.13,
+    "riel": 2.12,
+    "hoja": 3.13
+   },
+   "ring-3": {
+    "tarjeta": 3.34,
+    "riel": 2.26,
+    "hoja": 3.34
+   },
+   "ring-4": {
+    "tarjeta": 5.01,
+    "riel": 3.39,
+    "hoja": 5.01
+   },
+   "ring-5": {
+    "tarjeta": 3.08,
+    "riel": 2.08,
+    "hoja": 3.08
+   },
+   "ring-6": {
+    "tarjeta": 3.92,
+    "riel": 2.65,
+    "hoja": 3.92
+   }
+  },
+  "Z (grupos sin Violeta) · dia": {
+   "g-dorado": {
+    "tarjeta": 3.78,
+    "riel": 2.55,
+    "hoja": 3.78
+   },
+   "g-verde": {
+    "tarjeta": 4.96,
+    "riel": 3.36,
+    "hoja": 4.96
+   },
+   "g-celeste": {
+    "tarjeta": 3.23,
+    "riel": 2.19,
+    "hoja": 3.23
+   },
+   "g-rosado": {
+    "tarjeta": 3.53,
+    "riel": 2.39,
+    "hoja": 3.53
+   }
+  },
+  "Violeta (fuera de Z) · dia": {
+   "g-violeta": {
+    "tarjeta": 3.96,
+    "riel": 2.68,
+    "hoja": 3.96
+   }
+  },
+  "riel contra tarjeta · dia": 1.48,
+  "W/X/Y (anillo) · noche": {
+   "ring-1": {
+    "tarjeta": 3.18,
+    "riel": 2.01,
+    "hoja": 3.18
+   },
+   "ring-2": {
+    "tarjeta": 3.86,
+    "riel": 2.45,
+    "hoja": 3.86
+   },
+   "ring-3": {
+    "tarjeta": 3.8,
+    "riel": 2.41,
+    "hoja": 3.8
+   },
+   "ring-4": {
+    "tarjeta": 3.23,
+    "riel": 2.05,
+    "hoja": 3.23
+   },
+   "ring-5": {
+    "tarjeta": 4.25,
+    "riel": 2.69,
+    "hoja": 4.25
+   },
+   "ring-6": {
+    "tarjeta": 3.52,
+    "riel": 2.24,
+    "hoja": 3.52
+   }
+  },
+  "Z (grupos sin Violeta) · noche": {
+   "g-dorado": {
+    "tarjeta": 3.84,
+    "riel": 2.43,
+    "hoja": 3.84
+   },
+   "g-verde": {
+    "tarjeta": 3.09,
+    "riel": 1.96,
+    "hoja": 3.09
+   },
+   "g-celeste": {
+    "tarjeta": 3.97,
+    "riel": 2.52,
+    "hoja": 3.97
+   },
+   "g-rosado": {
+    "tarjeta": 4.07,
+    "riel": 2.58,
+    "hoja": 4.07
+   }
+  },
+  "Violeta (fuera de Z) · noche": {
+   "g-violeta": {
+    "tarjeta": 2.76,
+    "riel": 1.75,
+    "hoja": 2.76
+   }
+  },
+  "riel contra tarjeta · noche": 1.58
+ },
+ "barras": {
+  "W · dia": [
+   {
+    "id": "d1",
+    "relleno/tarjeta": 5.01,
+    "relleno/riel": 3.39,
+    "hueco": "rgb(251, 248, 241) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d2",
+    "relleno/tarjeta": 3.13,
+    "relleno/riel": 2.12,
+    "hueco": "rgb(251, 248, 241) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d3",
+    "relleno/tarjeta": 6.94,
+    "relleno/riel": 4.69,
+    "hueco": "rgb(251, 248, 241) 3px 0px 0px 0px"
+   },
+   {
+    "errores": []
+   }
+  ],
+  "X · dia": [
+   {
+    "id": "d1",
+    "relleno/tarjeta": 6.94,
+    "relleno/riel": 4.69,
+    "hueco": "none"
+   },
+   {
+    "id": "d2",
+    "relleno/tarjeta": 6.94,
+    "relleno/riel": 4.69,
+    "hueco": "none"
+   },
+   {
+    "id": "d3",
+    "relleno/tarjeta": 6.94,
+    "relleno/riel": 4.69,
+    "hueco": "none"
+   },
+   {
+    "errores": []
+   }
+  ],
+  "Y · dia": [
+   {
+    "id": "d1",
+    "relleno/tarjeta": 3.34,
+    "relleno/riel": 2.26,
+    "hueco": "rgb(251, 248, 241) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d2",
+    "relleno/tarjeta": 3.13,
+    "relleno/riel": 2.12,
+    "hueco": "rgb(251, 248, 241) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d3",
+    "relleno/tarjeta": 6.94,
+    "relleno/riel": 4.69,
+    "hueco": "rgb(251, 248, 241) 3px 0px 0px 0px"
+   },
+   {
+    "errores": []
+   }
+  ],
+  "Z · dia": [
+   {
+    "id": "d1",
+    "relleno/tarjeta": 3.53,
+    "relleno/riel": 2.39,
+    "hueco": "rgb(251, 248, 241) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d2",
+    "relleno/tarjeta": 4.96,
+    "relleno/riel": 3.36,
+    "hueco": "rgb(251, 248, 241) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d3",
+    "relleno/tarjeta": 3.23,
+    "relleno/riel": 2.19,
+    "hueco": "rgb(251, 248, 241) 3px 0px 0px 0px"
+   },
+   {
+    "errores": []
+   }
+  ],
+  "W · noche": [
+   {
+    "id": "d1",
+    "relleno/tarjeta": 3.23,
+    "relleno/riel": 2.05,
+    "hueco": "rgb(39, 46, 61) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d2",
+    "relleno/tarjeta": 3.86,
+    "relleno/riel": 2.45,
+    "hueco": "rgb(39, 46, 61) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d3",
+    "relleno/tarjeta": 3.18,
+    "relleno/riel": 2.01,
+    "hueco": "rgb(39, 46, 61) 3px 0px 0px 0px"
+   },
+   {
+    "errores": []
+   }
+  ],
+  "X · noche": [
+   {
+    "id": "d1",
+    "relleno/tarjeta": 8.08,
+    "relleno/riel": 5.13,
+    "hueco": "none"
+   },
+   {
+    "id": "d2",
+    "relleno/tarjeta": 8.08,
+    "relleno/riel": 5.13,
+    "hueco": "none"
+   },
+   {
+    "id": "d3",
+    "relleno/tarjeta": 8.08,
+    "relleno/riel": 5.13,
+    "hueco": "none"
+   },
+   {
+    "errores": []
+   }
+  ],
+  "Y · noche": [
+   {
+    "id": "d1",
+    "relleno/tarjeta": 3.8,
+    "relleno/riel": 2.41,
+    "hueco": "rgb(39, 46, 61) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d2",
+    "relleno/tarjeta": 3.86,
+    "relleno/riel": 2.45,
+    "hueco": "rgb(39, 46, 61) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d3",
+    "relleno/tarjeta": 3.18,
+    "relleno/riel": 2.01,
+    "hueco": "rgb(39, 46, 61) 3px 0px 0px 0px"
+   },
+   {
+    "errores": []
+   }
+  ],
+  "Z · noche": [
+   {
+    "id": "d1",
+    "relleno/tarjeta": 4.07,
+    "relleno/riel": 2.58,
+    "hueco": "rgb(39, 46, 61) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d2",
+    "relleno/tarjeta": 3.09,
+    "relleno/riel": 1.96,
+    "hueco": "rgb(39, 46, 61) 3px 0px 0px 0px"
+   },
+   {
+    "id": "d3",
+    "relleno/tarjeta": 3.97,
+    "relleno/riel": 2.52,
+    "hueco": "rgb(39, 46, 61) 3px 0px 0px 0px"
+   },
+   {
+    "errores": []
+   }
+  ]
+ },
+ "cifras": {
+  "W · dia": {
+   "deudas": "iguales (19 cifras)",
+   "anillo": "iguales (12 cifras)",
+   "progreso": "iguales (5 cifras)"
+  },
+  "X · dia": {
+   "deudas": "iguales (19 cifras)",
+   "anillo": "iguales (12 cifras)",
+   "progreso": "iguales (5 cifras)"
+  },
+  "Y · dia": {
+   "deudas": "iguales (19 cifras)",
+   "anillo": "iguales (12 cifras)",
+   "progreso": "iguales (5 cifras)"
+  },
+  "Z · dia": {
+   "deudas": "iguales (19 cifras)",
+   "anillo": "iguales (12 cifras)",
+   "progreso": "iguales (5 cifras)"
+  },
+  "W · noche": {
+   "deudas": "iguales (19 cifras)",
+   "anillo": "iguales (12 cifras)",
+   "progreso": "iguales (5 cifras)"
+  },
+  "X · noche": {
+   "deudas": "iguales (19 cifras)",
+   "anillo": "iguales (12 cifras)",
+   "progreso": "iguales (5 cifras)"
+  },
+  "Y · noche": {
+   "deudas": "iguales (19 cifras)",
+   "anillo": "iguales (12 cifras)",
+   "progreso": "iguales (5 cifras)"
+  },
+  "Z · noche": {
+   "deudas": "iguales (19 cifras)",
+   "anillo": "iguales (12 cifras)",
+   "progreso": "iguales (5 cifras)"
+  }
+ }
+}

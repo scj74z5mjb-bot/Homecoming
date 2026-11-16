@@ -1,0 +1,490 @@
+{
+ "texto": {
+  "bienvenida-normal-320-dia-abajo": {
+   "peor": {
+    "t": "Ver con datos de ejemplo",
+    "ratio": 5.92,
+    "minimo": 4.5,
+    "texto": "#304DB5",
+    "fondo": "#E9E6E4",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-320-dia": {
+   "peor": {
+    "t": "Ya uso Homecoming en otro teléfono",
+    "ratio": 6.14,
+    "minimo": 4.5,
+    "texto": "#304DB5",
+    "fondo": "#F3E9DF",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-320-noche-abajo": {
+   "peor": {
+    "t": "Ver con datos de ejemplo",
+    "ratio": 7.44,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2E3346",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-320-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-360-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.12,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6EFE4",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-360-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-375-dia-abajo": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.03,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F0EEE9",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-375-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 5.98,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F5ECE2",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-375-noche-abajo": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-375-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-390-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-390-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-393-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-393-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-402-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-402-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-414-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-414-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-430-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-430-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-440-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-normal-440-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-320-dia-abajo": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 5.95,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#ECEDEB",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-320-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 5.83,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F3E9DF",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-320-noche-abajo": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-320-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-360-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.12,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6EFE4",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-360-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-375-dia-abajo": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.03,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F0EEE9",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-375-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.07,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F1EFE8",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-375-noche-abajo": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-375-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-390-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-390-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-393-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-393-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-402-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-402-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-414-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-414-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-430-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-430-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-440-dia": {
+   "peor": {
+    "t": "No necesitás cuenta. Tus datos financier",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "bienvenida-sin-enlace-440-noche": {
+   "peor": {
+    "t": "Empezar",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

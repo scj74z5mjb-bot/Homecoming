@@ -1,0 +1,1381 @@
+{
+ "que_es": "spec 6bf (v7.106): números de referencia de pruebas/v7106intereses_ref.py; montos *_c en céntimos, el resto en colones que se muestran",
+ "hoy": "2026-11-06",
+ "casos": [
+  {
+   "caso": "ejemplo",
+   "que_es": "Datos de ejemplo de la app (tres deudas, pagos de agosto y septiembre)",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "d1",
+      "name": "Tarjeta",
+      "type": "card",
+      "balance": 620000,
+      "apr": 36,
+      "min": 55500,
+      "due": 5,
+      "ins": 0
+     },
+     {
+      "id": "d2",
+      "name": "Préstamo Popular",
+      "type": "loan",
+      "balance": 6400000,
+      "apr": 18,
+      "min": 165000,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "d3",
+      "name": "Carro",
+      "type": "loan",
+      "balance": 9200000,
+      "apr": 11.5,
+      "min": 215000,
+      "due": 20,
+      "ins": 18000
+     }
+    ],
+    "budget": 520000,
+    "method": "snowball",
+    "payments": [
+     {
+      "id": "p1",
+      "debt": "d2",
+      "date": "2026-08-15",
+      "total": 165000,
+      "interest": 98024,
+      "ins": 0
+     },
+     {
+      "id": "p2",
+      "debt": "d3",
+      "date": "2026-08-20",
+      "total": 215000,
+      "interest": 89200,
+      "ins": 18000
+     },
+     {
+      "id": "p3",
+      "debt": "d1",
+      "date": "2026-08-05",
+      "total": 140000,
+      "interest": 25569,
+      "ins": 0
+     },
+     {
+      "id": "p4",
+      "debt": "d2",
+      "date": "2026-09-15",
+      "total": 165000,
+      "interest": 97020,
+      "ins": 0
+     },
+     {
+      "id": "p6",
+      "debt": "d1",
+      "date": "2026-09-05",
+      "total": 140000,
+      "interest": 22136,
+      "ins": 0
+     }
+    ]
+   },
+   "salida": {
+    "anio": {
+     "total": 331949,
+     "sin_pagos_este_anio": false,
+     "pagos_este_anio": 5,
+     "filas": [
+      {
+       "debt": "d1",
+       "name": "Tarjeta",
+       "quitada": false,
+       "muestra": 47705
+      },
+      {
+       "debt": "d2",
+       "name": "Préstamo Popular",
+       "quitada": false,
+       "muestra": 195044
+      },
+      {
+       "debt": "d3",
+       "name": "Carro",
+       "quitada": false,
+       "muestra": 89200
+      }
+     ],
+     "polizas_fuera_c": 1800000,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 41,
+      "intereses_c": 412524668,
+      "intereses": 4125247,
+      "intereses_despues_de_este_mes_c": 392248001
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 63,
+      "intereses_c": 646526229,
+      "intereses": 6465262,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Tarjeta",
+        "pago_al_mes": 55500,
+        "meses": 14,
+        "intereses_c": 14651463
+       },
+       {
+        "name": "Préstamo Popular",
+        "pago_al_mes": 165000,
+        "meses": 59,
+        "intereses_c": 326227981
+       },
+       {
+        "name": "Carro",
+        "pago_al_mes": 215000,
+        "meses": 63,
+        "intereses_c": 305646785
+       }
+      ]
+     },
+     "suma_minimos": 435500,
+     "ahorro": 2340015,
+     "caso": "ahorro",
+     "frase_mismo": false,
+     "meses_antes": 22
+    }
+   }
+  },
+  {
+   "caso": "una_tarjeta",
+   "que_es": "Una tarjeta; pagos de este año y uno de diciembre de 2025 que no cuenta",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "t1",
+      "name": "Tarjeta BCR",
+      "type": "card",
+      "balance": 450000,
+      "apr": 36,
+      "min": 22500,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 60000,
+    "method": "snowball",
+    "payments": [
+     {
+      "id": "a1",
+      "debt": "t1",
+      "date": "2025-12-10",
+      "total": 30000,
+      "interest": 14500,
+      "ins": 0
+     },
+     {
+      "id": "a2",
+      "debt": "t1",
+      "date": "2026-01-10",
+      "total": 30000,
+      "interest": 14000,
+      "ins": 0
+     },
+     {
+      "id": "a3",
+      "debt": "t1",
+      "date": "2026-06-10",
+      "total": 30000,
+      "interest": 12500,
+      "ins": 0
+     },
+     {
+      "id": "a4",
+      "debt": "t1",
+      "date": "2026-10-10",
+      "total": 30000,
+      "interest": 11000,
+      "ins": 0
+     }
+    ]
+   },
+   "salida": {
+    "anio": {
+     "total": 37500,
+     "sin_pagos_este_anio": false,
+     "pagos_este_anio": 3,
+     "filas": [
+      {
+       "debt": "t1",
+       "name": "Tarjeta BCR",
+       "quitada": false,
+       "muestra": 37500
+      }
+     ],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 1,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 9,
+      "intereses_c": 6760157,
+      "intereses": 67602,
+      "intereses_despues_de_este_mes_c": 5410157
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 31,
+      "intereses_c": 24747590,
+      "intereses": 247476,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Tarjeta BCR",
+        "pago_al_mes": 22500,
+        "meses": 31,
+        "intereses_c": 24747590
+       }
+      ]
+     },
+     "suma_minimos": 22500,
+     "ahorro": 179874,
+     "caso": "ahorro",
+     "frase_mismo": false,
+     "meses_antes": 22
+    }
+   }
+  },
+  {
+   "caso": "prestamo_poliza",
+   "que_es": "Préstamo con póliza y una tarjeta; las pólizas no cuentan como intereses",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "l1",
+      "name": "Préstamo BN",
+      "type": "loan",
+      "balance": 3000000,
+      "apr": 16,
+      "min": 95000,
+      "due": 15,
+      "ins": 12000
+     },
+     {
+      "id": "t1",
+      "name": "Tarjeta",
+      "type": "card",
+      "balance": 280000,
+      "apr": 42,
+      "min": 18000,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 150000,
+    "method": "avalanche",
+    "payments": [
+     {
+      "id": "b1",
+      "debt": "l1",
+      "date": "2026-09-15",
+      "total": 95000,
+      "interest": 40500,
+      "ins": 12000
+     },
+     {
+      "id": "b2",
+      "debt": "l1",
+      "date": "2026-10-15",
+      "total": 95000,
+      "interest": 40100,
+      "ins": 12000
+     },
+     {
+      "id": "b3",
+      "debt": "t1",
+      "date": "2026-10-03",
+      "total": 18000,
+      "interest": 9800,
+      "ins": 0
+     }
+    ]
+   },
+   "salida": {
+    "anio": {
+     "total": 90400,
+     "sin_pagos_este_anio": false,
+     "pagos_este_anio": 3,
+     "filas": [
+      {
+       "debt": "l1",
+       "name": "Préstamo BN",
+       "quitada": false,
+       "muestra": 80600
+      },
+      {
+       "debt": "t1",
+       "name": "Tarjeta",
+       "quitada": false,
+       "muestra": 9800
+      }
+     ],
+     "polizas_fuera_c": 2400000,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 29,
+      "intereses_c": 72084861,
+      "intereses": 720849,
+      "intereses_despues_de_este_mes_c": 67104861
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 50,
+      "intereses_c": 125259331,
+      "intereses": 1252593,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Préstamo BN",
+        "pago_al_mes": 95000,
+        "meses": 50,
+        "intereses_c": 112116869
+       },
+       {
+        "name": "Tarjeta",
+        "pago_al_mes": 18000,
+        "meses": 23,
+        "intereses_c": 13142462
+       }
+      ]
+     },
+     "suma_minimos": 113000,
+     "ahorro": 531744,
+     "caso": "ahorro",
+     "frase_mismo": false,
+     "meses_antes": 21
+    }
+   }
+  },
+  {
+   "caso": "cuotas",
+   "que_es": "Compra a cuotas (sin intereses) y una tarjeta; un «Me cayó plata extra» con ₡0 de intereses",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "c1",
+      "name": "Cuotas tele",
+      "type": "cuotas",
+      "balance": 180000,
+      "apr": 0,
+      "min": 30000,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "t1",
+      "name": "Tarjeta",
+      "type": "card",
+      "balance": 350000,
+      "apr": 30,
+      "min": 20000,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 70000,
+    "method": "snowball",
+    "payments": [
+     {
+      "id": "e1",
+      "debt": "c1",
+      "date": "2026-10-01",
+      "total": 30000,
+      "interest": 0,
+      "ins": 0
+     },
+     {
+      "id": "e2",
+      "debt": "t1",
+      "date": "2026-10-05",
+      "total": 20000,
+      "interest": 9000,
+      "ins": 0
+     },
+     {
+      "id": "e3",
+      "debt": "t1",
+      "date": "2026-10-20",
+      "total": 50000,
+      "interest": 0,
+      "ins": 0,
+      "extra": true
+     }
+    ]
+   },
+   "salida": {
+    "anio": {
+     "total": 9000,
+     "sin_pagos_este_anio": false,
+     "pagos_este_anio": 3,
+     "filas": [
+      {
+       "debt": "t1",
+       "name": "Tarjeta",
+       "quitada": false,
+       "muestra": 9000
+      }
+     ],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 9,
+      "intereses_c": 4665254,
+      "intereses": 46653,
+      "intereses_despues_de_este_mes_c": 3790254
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 24,
+      "intereses_c": 11607337,
+      "intereses": 116073,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Cuotas tele",
+        "pago_al_mes": 30000,
+        "meses": 6,
+        "intereses_c": 0
+       },
+       {
+        "name": "Tarjeta",
+        "pago_al_mes": 20000,
+        "meses": 24,
+        "intereses_c": 11607337
+       }
+      ]
+     },
+     "suma_minimos": 50000,
+     "ahorro": 69420,
+     "caso": "ahorro",
+     "frase_mismo": false,
+     "meses_antes": 15
+    }
+   }
+  },
+  {
+   "caso": "minimo_no_termina",
+   "que_es": "Una tarjeta cuyo mínimo (₡25,000) no cubre los intereses (₡30,000): tu plan termina, solo el mínimo no",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "t1",
+      "name": "Tarjeta Davivienda",
+      "type": "card",
+      "balance": 1000000,
+      "apr": 36,
+      "min": 25000,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "t2",
+      "name": "Tienda",
+      "type": "card",
+      "balance": 90000,
+      "apr": 40,
+      "min": 8000,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 120000,
+    "method": "avalanche",
+    "payments": [
+     {
+      "id": "f1",
+      "debt": "t1",
+      "date": "2026-10-08",
+      "total": 25000,
+      "interest": 30000,
+      "ins": 0
+     }
+    ]
+   },
+   "salida": {
+    "anio": {
+     "total": 25000,
+     "sin_pagos_este_anio": false,
+     "pagos_este_anio": 1,
+     "filas": [
+      {
+       "debt": "t1",
+       "name": "Tarjeta Davivienda",
+       "quitada": false,
+       "muestra": 25000
+      }
+     ],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 11,
+      "intereses_c": 20228261,
+      "intereses": 202283
+     },
+     "minimo": {
+      "termina": false,
+      "meses": null,
+      "intereses_c": null,
+      "intereses": null,
+      "no_termina": [
+       "Tarjeta Davivienda"
+      ],
+      "filas": [
+       {
+        "name": "Tarjeta Davivienda",
+        "pago_al_mes": 25000,
+        "meses": null,
+        "intereses_c": 3000000
+       },
+       {
+        "name": "Tienda",
+        "pago_al_mes": 8000,
+        "meses": 15,
+        "intereses_c": 2469983
+       }
+      ]
+     },
+     "suma_minimos": 33000,
+     "caso": "minimo_no_termina",
+     "ahorro": null
+    }
+   }
+  },
+  {
+   "caso": "mismo_que_minimo",
+   "que_es": "Una deuda y el pago igual a su mínimo: el ahorro es ₡0; pagos solo de 2025: este año ₡0",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "l1",
+      "name": "Préstamo",
+      "type": "loan",
+      "balance": 800000,
+      "apr": 20,
+      "min": 40000,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 40000,
+    "method": "snowball",
+    "payments": [
+     {
+      "id": "g1",
+      "debt": "l1",
+      "date": "2025-11-20",
+      "total": 40000,
+      "interest": 14200,
+      "ins": 0
+     },
+     {
+      "id": "g2",
+      "debt": "l1",
+      "date": "2025-12-20",
+      "total": 40000,
+      "interest": 13900,
+      "ins": 0
+     }
+    ]
+   },
+   "salida": {
+    "anio": {
+     "total": 0,
+     "sin_pagos_este_anio": true,
+     "pagos_este_anio": 0,
+     "filas": [],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 2,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 25,
+      "intereses_c": 18128553,
+      "intereses": 181286,
+      "intereses_despues_de_este_mes_c": 16795220
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 25,
+      "intereses_c": 18128553,
+      "intereses": 181286,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Préstamo",
+        "pago_al_mes": 40000,
+        "meses": 25,
+        "intereses_c": 18128553
+       }
+      ]
+     },
+     "suma_minimos": 40000,
+     "ahorro": 0,
+     "caso": "mismo",
+     "frase_mismo": true,
+     "meses_antes": 0
+    }
+   }
+  },
+  {
+   "caso": "centimos_quitada",
+   "que_es": "Céntimos en todo; pagos de una deuda quitada que cuentan; uno de 2025 y uno con fecha después de hoy que no cuentan",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "t1",
+      "name": "Tarjeta",
+      "type": "card",
+      "balance": 125300.75,
+      "apr": 33.33,
+      "min": 12500.45,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "l1",
+      "name": "Préstamo coop",
+      "type": "loan",
+      "balance": 1500000.5,
+      "apr": 14.25,
+      "min": 52000.6,
+      "due": 15,
+      "ins": 3500.25
+     }
+    ],
+    "budget": 80000.35,
+    "method": "snowball",
+    "payments": [
+     {
+      "id": "h1",
+      "debt": "t1",
+      "date": "2026-09-05",
+      "total": 12500.45,
+      "interest": 700.2,
+      "ins": 0
+     },
+     {
+      "id": "h2",
+      "debt": "t1",
+      "date": "2026-10-05",
+      "total": 12500.45,
+      "interest": 700.2,
+      "ins": 0
+     },
+     {
+      "id": "h3",
+      "debt": "l1",
+      "date": "2026-10-12",
+      "total": 52000.6,
+      "interest": 2000.4,
+      "ins": 3500.25
+     },
+     {
+      "id": "h4",
+      "debt": "dx",
+      "date": "2026-02-02",
+      "total": 15000,
+      "interest": 0.3,
+      "ins": 0,
+      "name": "Tarjeta vieja"
+     },
+     {
+      "id": "h5",
+      "debt": "dx",
+      "date": "2025-11-02",
+      "total": 15000,
+      "interest": 5000,
+      "ins": 0,
+      "name": "Tarjeta vieja"
+     },
+     {
+      "id": "h6",
+      "debt": "l1",
+      "date": "2026-12-12",
+      "total": 52000.6,
+      "interest": 1999.6,
+      "ins": 3500.25
+     }
+    ]
+   },
+   "salida": {
+    "anio": {
+     "total": 3400,
+     "sin_pagos_este_anio": false,
+     "pagos_este_anio": 4,
+     "filas": [
+      {
+       "debt": "t1",
+       "name": "Tarjeta",
+       "quitada": false,
+       "muestra": 1400
+      },
+      {
+       "debt": "l1",
+       "name": "Préstamo coop",
+       "quitada": false,
+       "muestra": 2000
+      }
+     ],
+     "polizas_fuera_c": 350025,
+     "pagos_de_otros_anios": 1,
+     "intereses_con_fecha_despues_de_hoy": 1999
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 25,
+      "intereses_c": 26669276,
+      "intereses": 266693,
+      "intereses_despues_de_este_mes_c": 24540002
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 39,
+      "intereses_c": 40409837,
+      "intereses": 404098,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Tarjeta",
+        "pago_al_mes": 12500.45,
+        "meses": 12,
+        "intereses_c": 2359635
+       },
+       {
+        "name": "Préstamo coop",
+        "pago_al_mes": 52000.6,
+        "meses": 39,
+        "intereses_c": 38050202
+       }
+      ]
+     },
+     "suma_minimos": 64502,
+     "ahorro": 137405,
+     "caso": "ahorro",
+     "frase_mismo": false,
+     "meses_antes": 14
+    }
+   }
+  },
+  {
+   "caso": "pago_bajo_minimos",
+   "que_es": "El pago al mes no cubre los mínimos: no hay comparación (ya hay su aviso)",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "t1",
+      "name": "Tarjeta BCR",
+      "type": "card",
+      "balance": 450000,
+      "apr": 36,
+      "min": 22500,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 20000,
+    "method": "snowball",
+    "payments": []
+   },
+   "salida": {
+    "anio": {
+     "total": 0,
+     "sin_pagos_este_anio": true,
+     "pagos_este_anio": 0,
+     "filas": [],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": false,
+      "corto": true,
+      "meses": null,
+      "intereses_c": null,
+      "intereses": null
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 31,
+      "intereses_c": 24747590,
+      "intereses": 247476,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Tarjeta BCR",
+        "pago_al_mes": 22500,
+        "meses": 31,
+        "intereses_c": 24747590
+       }
+      ]
+     },
+     "suma_minimos": 22500,
+     "caso": "sin_comparacion_plan",
+     "ahorro": null
+    }
+   }
+  },
+  {
+   "caso": "dos_deudas_minimos",
+   "que_es": "Dos deudas y el pago igual a la suma de los mínimos: solo tu plan pasa lo de la que termina a la otra",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "t1",
+      "name": "Tarjeta",
+      "type": "card",
+      "balance": 60000,
+      "apr": 36,
+      "min": 15000,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "l1",
+      "name": "Préstamo",
+      "type": "loan",
+      "balance": 900000,
+      "apr": 18,
+      "min": 30000,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 45000,
+    "method": "snowball",
+    "payments": []
+   },
+   "salida": {
+    "anio": {
+     "total": 0,
+     "sin_pagos_este_anio": true,
+     "pagos_este_anio": 0,
+     "filas": [],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 26,
+      "intereses_c": 20918091,
+      "intereses": 209181,
+      "intereses_despues_de_este_mes_c": 19388091
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 41,
+      "intereses_c": 30956785,
+      "intereses": 309568,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Tarjeta",
+        "pago_al_mes": 15000,
+        "meses": 5,
+        "intereses_c": 491940
+       },
+       {
+        "name": "Préstamo",
+        "pago_al_mes": 30000,
+        "meses": 41,
+        "intereses_c": 30464845
+       }
+      ]
+     },
+     "suma_minimos": 45000,
+     "ahorro": 100387,
+     "caso": "ahorro",
+     "frase_mismo": false,
+     "meses_antes": 15
+    }
+   }
+  },
+  {
+   "caso": "minimo_centimos",
+   "que_es": "A1: mínimo de ₡25,000.01 y un préstamo al 0 % de turno; pago = los mínimos que muestra la app (₡26,001): ahorro ≥ 0",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "l1",
+      "name": "Préstamo mamá",
+      "type": "loan",
+      "balance": 50000,
+      "apr": 0,
+      "min": 1000,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "t1",
+      "name": "Tarjeta",
+      "type": "card",
+      "balance": 500000,
+      "apr": 45,
+      "min": 25000.01,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 26001,
+    "method": "snowball",
+    "payments": []
+   },
+   "salida": {
+    "anio": {
+     "total": 0,
+     "sin_pagos_este_anio": true,
+     "pagos_este_anio": 0,
+     "filas": [],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 39,
+      "intereses_c": 44152165,
+      "intereses": 441522,
+      "intereses_despues_de_este_mes_c": 42277165
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 50,
+      "intereses_c": 44152165,
+      "intereses": 441522,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Préstamo mamá",
+        "pago_al_mes": 1000,
+        "meses": 50,
+        "intereses_c": 0
+       },
+       {
+        "name": "Tarjeta",
+        "pago_al_mes": 25000.01,
+        "meses": 38,
+        "intereses_c": 44152165
+       }
+      ]
+     },
+     "suma_minimos": 26001,
+     "ahorro": 0,
+     "caso": "mismo",
+     "frase_mismo": true,
+     "meses_antes": 11
+    }
+   }
+  },
+  {
+   "caso": "tres_pagos_centimos",
+   "que_es": "B3: tres pagos de ₡1,000.50 con ₡10.50 de interés: ₡33, lo mismo que el historial (no ₡32)",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "t1",
+      "name": "Tarjeta",
+      "type": "card",
+      "balance": 30000,
+      "apr": 24,
+      "min": 1000.5,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 1001,
+    "method": "snowball",
+    "payments": [
+     {
+      "id": "k1",
+      "debt": "t1",
+      "date": "2026-08-02",
+      "total": 1000.5,
+      "interest": 10.5,
+      "ins": 0
+     },
+     {
+      "id": "k2",
+      "debt": "t1",
+      "date": "2026-09-02",
+      "total": 1000.5,
+      "interest": 10.5,
+      "ins": 0
+     },
+     {
+      "id": "k3",
+      "debt": "t1",
+      "date": "2026-10-02",
+      "total": 1000.5,
+      "interest": 10.5,
+      "ins": 0
+     }
+    ]
+   },
+   "salida": {
+    "anio": {
+     "total": 33,
+     "sin_pagos_este_anio": false,
+     "pagos_este_anio": 3,
+     "filas": [
+      {
+       "debt": "t1",
+       "name": "Tarjeta",
+       "quitada": false,
+       "muestra": 33
+      }
+     ],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 47,
+      "intereses_c": 1624335,
+      "intereses": 16243,
+      "intereses_despues_de_este_mes_c": 1564335
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 47,
+      "intereses_c": 1625824,
+      "intereses": 16258,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Tarjeta",
+        "pago_al_mes": 1000.5,
+        "meses": 47,
+        "intereses_c": 1625824
+       }
+      ]
+     },
+     "suma_minimos": 1001,
+     "ahorro": 15,
+     "caso": "ahorro",
+     "frase_mismo": false,
+     "meses_antes": 0
+    }
+   }
+  },
+  {
+   "caso": "b2bis_termina_este_mes",
+   "que_es": "B2-bis: tu plan termina este mes (tarjeta ₡8,000 al 36 % y préstamo ₡20,000 al 0 %, pago ₡60,000): sin la frase",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "t",
+      "name": "Tarjeta",
+      "type": "card",
+      "balance": 8000,
+      "apr": 36,
+      "min": 10000,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "a",
+      "name": "Préstamo mamá",
+      "type": "loan",
+      "balance": 20000,
+      "apr": 0,
+      "min": 5000,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 60000,
+    "method": "snowball",
+    "payments": []
+   },
+   "salida": {
+    "anio": {
+     "total": 0,
+     "sin_pagos_este_anio": true,
+     "pagos_este_anio": 0,
+     "filas": [],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 1,
+      "intereses_c": 24000,
+      "intereses": 240,
+      "intereses_despues_de_este_mes_c": 0
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 4,
+      "intereses_c": 24000,
+      "intereses": 240,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Tarjeta",
+        "pago_al_mes": 10000,
+        "meses": 1,
+        "intereses_c": 24000
+       },
+       {
+        "name": "Préstamo mamá",
+        "pago_al_mes": 5000,
+        "meses": 4,
+        "intereses_c": 0
+       }
+      ]
+     },
+     "suma_minimos": 13240,
+     "ahorro": 0,
+     "caso": "mismo",
+     "frase_mismo": false,
+     "meses_antes": 3
+    }
+   }
+  },
+  {
+   "caso": "b2bis_cero_despues",
+   "que_es": "B2-bis: intereses solo este mes y lo demás al 0 % (tarjeta ₡8,000, préstamo ₡200,000 al 0 %, pago ₡15,000): sin la frase",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "t",
+      "name": "Tarjeta",
+      "type": "card",
+      "balance": 8000,
+      "apr": 36,
+      "min": 10000,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "a",
+      "name": "Préstamo mamá",
+      "type": "loan",
+      "balance": 200000,
+      "apr": 0,
+      "min": 5000,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 15000,
+    "method": "snowball",
+    "payments": []
+   },
+   "salida": {
+    "anio": {
+     "total": 0,
+     "sin_pagos_este_anio": true,
+     "pagos_este_anio": 0,
+     "filas": [],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 14,
+      "intereses_c": 24000,
+      "intereses": 240,
+      "intereses_despues_de_este_mes_c": 0
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 40,
+      "intereses_c": 24000,
+      "intereses": 240,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Tarjeta",
+        "pago_al_mes": 10000,
+        "meses": 1,
+        "intereses_c": 24000
+       },
+       {
+        "name": "Préstamo mamá",
+        "pago_al_mes": 5000,
+        "meses": 40,
+        "intereses_c": 0
+       }
+      ]
+     },
+     "suma_minimos": 13240,
+     "ahorro": 0,
+     "caso": "mismo",
+     "frase_mismo": false,
+     "meses_antes": 26
+    }
+   }
+  },
+  {
+   "caso": "solo_cuotas",
+   "que_es": "B2: solo compras a cuotas: tu plan y el mínimo ₡0, sin la frase de «lo mismo»; pagos este año sin intereses: ₡0 con pagos",
+   "hoy": "2026-11-06",
+   "entrada": {
+    "debts": [
+     {
+      "id": "c1",
+      "name": "Cuotas tele",
+      "type": "cuotas",
+      "balance": 180000,
+      "apr": 0,
+      "min": 30000,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "c2",
+      "name": "Cuotas cel",
+      "type": "cuotas",
+      "balance": 60000,
+      "apr": 0,
+      "min": 10000,
+      "due": 15,
+      "ins": 0
+     }
+    ],
+    "budget": 80000,
+    "method": "snowball",
+    "payments": [
+     {
+      "id": "j1",
+      "debt": "c1",
+      "date": "2026-10-01",
+      "total": 30000,
+      "interest": 0,
+      "ins": 0
+     }
+    ]
+   },
+   "salida": {
+    "anio": {
+     "total": 0,
+     "sin_pagos_este_anio": false,
+     "pagos_este_anio": 1,
+     "filas": [],
+     "polizas_fuera_c": 0,
+     "pagos_de_otros_anios": 0,
+     "intereses_con_fecha_despues_de_hoy": 0
+    },
+    "comparacion": {
+     "plan": {
+      "ok": true,
+      "corto": false,
+      "meses": 6,
+      "intereses_c": 0,
+      "intereses": 0,
+      "intereses_despues_de_este_mes_c": 0
+     },
+     "minimo": {
+      "termina": true,
+      "meses": 6,
+      "intereses_c": 0,
+      "intereses": 0,
+      "no_termina": [],
+      "filas": [
+       {
+        "name": "Cuotas tele",
+        "pago_al_mes": 30000,
+        "meses": 6,
+        "intereses_c": 0
+       },
+       {
+        "name": "Cuotas cel",
+        "pago_al_mes": 10000,
+        "meses": 6,
+        "intereses_c": 0
+       }
+      ]
+     },
+     "suma_minimos": 40000,
+     "ahorro": 0,
+     "caso": "mismo",
+     "frase_mismo": false,
+     "meses_antes": 0
+    }
+   }
+  }
+ ],
+ "resumen": {
+  "mutante": null,
+  "azar": {
+   "casos": 400,
+   "con_ahorro": 309,
+   "minimo_no_termina": 86,
+   "sin_comparacion": 5,
+   "minimo_menor_que_plan": 0,
+   "independencia_mal": 0
+  },
+  "fallas": []
+ }
+}

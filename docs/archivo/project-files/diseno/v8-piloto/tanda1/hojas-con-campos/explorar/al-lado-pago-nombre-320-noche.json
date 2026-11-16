@@ -1,0 +1,37 @@
+{
+ "clase": "sheet open",
+ "n": "",
+ "alto": [
+  648,
+  511,
+  56.8125
+ ],
+ "bg": "rgba(22, 26, 36, 0.96)",
+ "out": [
+  "h3#sheetT | 20 | 90 | 280 | 24 | 17px/600 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Ya pagué",
+  "p.yp-n | 20 | 118 | 280 | 48 | 17px/700 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Tarjeta del Banco Nacional Oro",
+  "label | 20 | 182 | 280 | 16 | 12px/600 | rgb(211, 214, 223) | rgba(0, 0, 0, 0) | rgb(211, 214, 223) 0px | Total pagado",
+  "div.yp-amt | 20 | 206 | 280 | 94 | 16px/400 | rgb(246, 241, 231) | rgba(255, 255, 255, 0.08) | rgb(203, 214, 255) 1px | ",
+  "span | 37 | 239 | 18 | 28 | 28px/700 | rgb(211, 214, 223) | rgba(0, 0, 0, 0) | rgb(211, 214, 223) 0px | ₡",
+  "input#pTotal | 63 | 207 | 220 | 92 | 60px/700 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | ",
+  "div#ypCajitas.cajitas | 20 | 320 | 280 | 116 | 16px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgba(255, 255, 255, 0.16) rgb(246, 241, 231) rgb(246, 241, 231) 2px 0px 0px | ",
+  "div#ypB.cajita | 20 | 326 | 280 | 55 | 16px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) rgb(246, 241, 231) rgba(255, 255, 255, 0.16) 0px 0px 1px | ",
+  "span.eyebrow | 20 | 345 | 105 | 16 | 12px/600 | rgb(211, 214, 223) | rgba(0, 0, 0, 0) | rgb(211, 214, 223) 0px | Bajó la deuda",
+  "span.num | 212 | 340 | 88 | 26 | 20px/700 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | ₡121,400",
+  "div#ypH.cajita | 20 | 381 | 280 | 55 | 16px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) rgb(246, 241, 231) rgba(255, 255, 255, 0.16) 0px 0px 1px | ",
+  "span.eyebrow | 20 | 400 | 101 | 16 | 12px/600 | rgb(211, 214, 223) | rgba(0, 0, 0, 0) | rgb(211, 214, 223) 0px | Horas a casa",
+  "span.num | 260 | 395 | 40 | 26 | 20px/700 | rgb(168, 212, 200) | rgba(0, 0, 0, 0) | rgb(168, 212, 200) 0px | 15 h",
+  "p#pOver.hint.yp-line | 20 | 444 | 280 | 36 | 13px/400 | rgb(211, 214, 223) | rgba(0, 0, 0, 0) | rgb(211, 214, 223) 0px | Lo que pagás por encima de los intereses",
+  "span.yp-mt | 20 | 505 | 250 | 61 | 17px/600 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Cambiar intereses o fecha",
+  "small#ypSum | 20 | 530 | 250 | 36 | 13px/400 | rgb(211, 214, 223) | rgba(0, 0, 0, 0) | rgb(211, 214, 223) 0px | Intereses ₡18,600 · 11 de noviembre de 2",
+  "span.chev | 280 | 523 | 20 | 24 | 20px/600 | rgb(211, 214, 223) | rgba(0, 0, 0, 0) | rgb(211, 214, 223) 0px | ›",
+  "label | 20 | 598 | 280 | 20 | 15px/600 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Intereses incluidos",
+  "input#pInt | 20 | 626 | 280 | 52 | 17px/400 | rgb(246, 241, 231) | rgba(255, 255, 255, 0.08) | rgba(255, 255, 255, 0.42) 1px | ",
+  "p#pHint.hint | 20 | 684 | 280 | 36 | 13px/400 | rgb(211, 214, 223) | rgba(0, 0, 0, 0) | rgb(211, 214, 223) 0px | Calculado con tu tasa (36%). Si tu estad",
+  "label | 20 | 740 | 280 | 20 | 15px/600 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | Fecha",
+  "input#pDate | 20 | 768 | 280 | 52 | 17px/400 | rgb(246, 241, 231) | rgba(255, 255, 255, 0.08) | rgba(255, 255, 255, 0.42) 1px | ",
+  "div.btnrow | 20 | 595 | 280 | 56 | 16px/400 | rgb(246, 241, 231) | rgba(0, 0, 0, 0) | rgb(246, 241, 231) 0px | ",
+  "button.btn.wide.apricot | 20 | 595 | 280 | 56 | 17px/700 | rgb(37, 43, 58) | rgb(241, 179, 140) | rgb(37, 43, 58) 0px | Anotar el pago",
+  "p.hint.yp-note | 20 | 663 | 280 | 18 | 13px/400 | rgb(211, 214, 223) | rgba(0, 0, 0, 0) | rgb(211, 214, 223) 0px | Homecoming nunca mueve plata, solo anota"
+ ]
+}

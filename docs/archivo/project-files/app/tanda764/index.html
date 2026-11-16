@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es-CR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanda v7.64 y v7.65</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Una columna de preguntas, cada una con su foto y sus letras; abajo, una barra fija con «Copiar mis respuestas». Mismo formato que la tanda única (17 oct). Colores de la interfaz de Homecoming. */
+:root{
+  --bg:#F6F1E7; --card:#FBF8F1; --text:#252B3A; --muted:#53596A; --hair:#D3CEC4;
+  --accent:#304DB5; --accent-soft:#DBE5F1; --apricot:#F1B38C; --on-apricot:#252B3A; --on-cta:#F6F1E7;
+  --shot:#E9E3D6;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --ui:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#202532; --card:#272E3D; --text:#F6F1E7; --muted:#CFD2DC; --hair:#424C60;
+  --accent:#B5C6FF; --accent-soft:#343F60; --apricot:#F1B38C; --on-apricot:#252B3A; --on-cta:#202B52; --shot:#1A1F2A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#202532; --card:#272E3D; --text:#F6F1E7; --muted:#CFD2DC; --hair:#424C60;
+  --accent:#B5C6FF; --accent-soft:#343F60; --apricot:#F1B38C; --on-apricot:#252B3A; --on-cta:#202B52; --shot:#1A1F2A; color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body.lb-on{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--ui);-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 260px}
+header h1{font:700 2rem/1.15 var(--serif);margin:0 0 10px;text-wrap:balance}
+header p{margin:0 0 8px;max-width:62ch}
+.meta{color:var(--muted);font-size:.875rem}
+.rule{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border-radius:14px;padding:12px 14px;margin:16px 0 8px;font-size:.9375rem}
+.rule b{white-space:nowrap}
+h2{font:700 1.35rem/1.2 var(--serif);margin:36px 0 4px}
+h2+p{margin:0 0 14px;color:var(--muted);font-size:.9375rem}
+.qs{display:grid;gap:18px}
+.q{background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:16px;display:grid;gap:12px;min-width:0}
+.q-top{display:flex;gap:12px;align-items:baseline}
+.q-n{font:700 1rem/1 var(--serif);color:var(--accent);min-width:2.2em;font-variant-numeric:tabular-nums}
+.q h3{margin:0;font:650 1.0625rem/1.35 var(--ui);text-wrap:balance;min-width:0;overflow-wrap:anywhere}
+.code{display:block;margin-top:2px;font:500 .8125rem/1.3 var(--ui);color:var(--muted)}
+.ctx{margin:0;color:var(--muted);font-size:.9375rem;max-width:65ch}
+.shots{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+@media (min-width:600px){.shots{grid-template-columns:repeat(auto-fit,minmax(180px,220px))}}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:440/956;border-radius:10px;background:var(--shot)}
+figcaption{font-size:.8125rem;color:var(--muted);margin-top:4px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border:1px solid var(--hair);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.let{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:1.5px solid var(--accent);color:var(--accent);font-variant-numeric:tabular-nums}
+.opt-t{min-width:0;overflow-wrap:anywhere}
+.opt-t b{display:block;font-weight:650}
+.opt-t>span{display:block;font-size:.9375rem;color:var(--muted)}
+.rec{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--apricot);color:var(--on-apricot);border-radius:6px;padding:1px 6px;vertical-align:1px}
+.why{margin:0;font-size:.9375rem}
+.why b{font-weight:650}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt:has(input:checked) .let{background:var(--accent);color:var(--on-cta)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.know{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:65ch}
+.ctx.x{color:var(--text)}
+.txts{display:grid;gap:4px;min-width:0}
+.txts h4{margin:8px 0 2px;font:650 .875rem/1.3 var(--ui);color:var(--muted)}
+.txts ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.txts li{border-left:3px solid var(--hair);padding-left:10px;min-width:0;overflow-wrap:anywhere}
+.txts .en{display:block;color:var(--muted);font-size:.875rem}
+.foot{margin:16px 0 0;color:var(--muted);font-size:.875rem;max-width:65ch}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--hair);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar-in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar output{flex:1 1 100%;min-width:0;font-variant-numeric:tabular-nums;font-size:.875rem;overflow-wrap:anywhere}
+.bar .btn{flex:1 1 0;min-width:0;padding:0 10px;font-size:.9375rem}
+.btn{min-height:44px;border-radius:12px;padding:0 16px;font:650 1rem/1.15 var(--ui);cursor:pointer;border:1.5px solid var(--accent)}
+.btn-p{background:var(--accent);color:var(--on-cta)}
+.btn-s{background:transparent;color:var(--accent)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#copiado{display:block;width:100%;font-size:.875rem;color:var(--muted)}
+textarea#txt{width:100%;font:15px/1.4 var(--ui);border:1px solid var(--hair);border-radius:10px;padding:8px;background:var(--bg);color:var(--text)}
+figure img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:40;overscroll-behavior:contain;background:color-mix(in srgb,var(--bg) 94%,transparent);overflow:auto;padding:calc(56px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
+.lb img{display:block;height:auto;margin:0 auto 12px;border-radius:8px;width:min(100%,440px)}
+.lb button{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:no-preference){.opt{transition:background-color .15s,border-color .15s}}
+</style>
+<body>
+<div class="wrap">
+<header>
+  <h1>Tanda de la v7.64 y la v7.65</h1>
+  <p>Son las decisiones que frenan la v7.64, «Pantallas» (de la 1 a la 9), y la v7.65, «Textos» (de la 10 a la 14). Van juntas porque pediste una sola tanda (14 oct). Cada una trae una foto por opción y una recomendada. Tocá una letra en cada pregunta y al final «Copiar mis respuestas». Pegalo en el chat donde te llegó esta página. Tocá una foto para verla en grande.</p>
+  <p class="meta">17 oct · 14 preguntas. Si querés lo recomendado en todo, escribí «todo lo recomendado».</p>
+  <p class="meta">No comprobado en un iPhone ni en el visor de claude.ai.</p>
+  <div class="rule"><b>Tu regla:</b><span>si una pregunta pasa 24 horas sin respuesta, va la recomendada y se te avisa (14 oct, 6:21 p. m.). Salvo la 7 y la 9: se apartan de algo que ya aprobaste, así que sin tu letra queda lo aprobado (el deslizar se queda y la moneda va en la página, como la aj-2 de N).</span></div>
+</header>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto en grande"><button class="btn btn-p" id="lbx" type="button">Cerrar</button><div id="lbs"></div></div>
+
+<section aria-labelledby="h-hoy">
+  <h2 id="h-hoy">Hoy</h2>
+  <p>La Hoy nueva es H2: la tarjeta del pago con la ventana, la fila de plata extra y cuatro cajitas.</p>
+  <div class="qs" id="q-hoy"></div>
+</section>
+
+<section aria-labelledby="h-otras">
+  <h2 id="h-otras">Las otras pantallas</h2>
+  <p>«Pagos de este mes», Deudas, Tu plata y Ajustes.</p>
+  <div class="qs" id="q-otras"></div>
+</section>
+
+<section aria-labelledby="h-765">
+  <h2 id="h-765">Para la v7.65 (Textos)</h2>
+  <p>Lo que frena la v7.65. Es otra versión: estas respuestas no cambian nada de la v7.64.</p>
+  <div class="qs" id="q-765"></div>
+  <p class="foot">Nota: el tope de la tasa «No la sé» (36,48% en colones) se actualiza en enero de 2027 (T10). Tu pedido de «pensemos en como se lo explicamos a la gente» sigue abierto. Hoy no hay que elegir nada.</p>
+</section>
+
+<section aria-labelledby="h-saber">
+  <h2 id="h-saber">Para que sepás (no hay que elegir)</h2>
+  <ul class="know" id="saber"></ul>
+</section>
+</div>
+
+<div class="bar" role="region" aria-label="Tus respuestas">
+  <div class="bar-in">
+    <output id="out" aria-live="polite">Todavía no elegiste ninguna.</output>
+    <button class="btn btn-s" id="rec" type="button">Poner las recomendadas</button>
+    <button class="btn btn-p" id="copy" type="button">Copiar mis respuestas</button>
+    <span id="copiado" hidden></span>
+    <textarea id="txt" rows="2" readonly hidden aria-label="Tus respuestas para copiar"></textarea>
+  </div>
+</div>
+
+<script>
+/* Cada pregunta: n (se renumera), k (código del plan), t, c (qué cambia), x (líneas aparte), img [[src, pie, [más fotos]]], l (lista de textos), o [[letra, título, detalle, recomendada]], w (por qué la recomendada). */
+const HOY = [
+ {k:'PM2 · C13', t:'¿Qué dice la fila de plata extra en Hoy?',
+  c:'Es la fila debajo de la tarjeta del pago; abre la hoja del pago extra. Hoy la app dice «Anotar un pago extra»: lo aprobaste el 6 oct (D10). La maqueta H2, que elegiste el 7 oct, dice «¿Te cayó plata extra?» porque se armó sobre la v7.57, antes de D10. En la foto A mirá solo la fila: el resto es la Hoy de hoy, que cambia igual en la v7.64.',
+  img:[['img/p1-A.jpg','A: la app de hoy (v7.63)'],['img/p1-B.jpg','B: maqueta Q (H2)']],
+  o:[['A','«Anotar un pago extra»','No cambia nada: es lo de hoy.',1],
+     ['B','«¿Te cayó plata extra?»','Como en H2. Cambia la frase en español y en inglés.']],
+  w:'ya lo aprobaste el 6 oct; H2 decidió dónde va la fila, no qué dice.'},
+ {k:'PM3 · C14', t:'¿Qué rótulo lleva la cajita de lo que te queda?',
+  c:'Es la segunda de las cuatro cajitas. Hoy la app dice «Hasta tu día de pago» (D3, 6 oct). La maqueta dice «Hasta que te paguen», por la misma razón que la 1: es de antes de D3. Mirá solo el rótulo.',
+  img:[['img/p2-A.jpg','A: la app de hoy (v7.63), en la tarjeta de hoy'],['img/p2-B.jpg','B: maqueta Q (H2)']],
+  o:[['A','«Hasta tu día de pago»','No cambia: es lo de hoy.',1],
+     ['B','«Hasta que te paguen»','Como la maqueta. Cambia el rótulo en español y en inglés.']],
+  w:'ya lo decidiste el 6 oct (D3).'},
+ {k:'PM4 · W10', t:'¿Qué avisos de las horas vuelven a Hoy, y dónde?',
+  c:'Con H2 la tarjeta de horas pasa a ser una cajita y se pierden tres líneas: lo que vale tu hora («a ₡4,335 la hora de trabajo»), las compras a cuotas que no entran en las horas y la tasa que supuso la app. El 10 oct dijiste «a»: alguno o todos vuelven. Si no sabías la tasa («No la sé»), Hoy ya muestra el paso «Revisá una tasa»; el aviso de las fotos es el del 20 % que supone la bienvenida, que no tiene paso. Ninguna opción trae texto nuevo. Ejemplo: «Compras a cuotas».',
+  img:[['img/p3-A.jpg','A: copia de la maqueta Q con el cambio a mano'],['img/p3-B.jpg','B: copia de la maqueta Q con el cambio a mano'],['img/p3-C.jpg','C: copia de la maqueta Q con el cambio a mano']],
+  o:[['A','La hora en la cajita; tasa y cuotas debajo','«a ₡4,335 la hora de trabajo» va de línea chica en la cajita de horas. La tasa supuesta y las cuotas, en gris debajo de las cajitas, solo cuando aplican.',1],
+     ['B','Solo la tasa supuesta','Una línea debajo de las cajitas. La hora y las cuotas no vuelven.'],
+     ['C','Los tres en una tarjeta','Debajo de las cajitas, como la tarjeta de horas de hoy pero sin el número grande. Ocupa más.']],
+  w:'los tres explican el número de horas; la hora cabe en la cajita y los otros dos solo salen cuando aplican.'},
+ {k:'PM5 · W11', t:'Ahorro en ₡0: ¿dónde va la frase «Todavía no tenés ahorro de emergencia…»?',
+  c:'La frase la elegiste el 10 oct (W11 «b»): «Todavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta.» Falta dónde va. La maqueta Q ya hace la A.',
+  img:[['img/p4-A.jpg','A: maqueta Q, con la hoja abierta al tocar la cajita'],['img/p4-B.jpg','B: copia de la maqueta Q con el cambio a mano']],
+  o:[['A','Al abrir la cajita','La cajita dice solo ₡0. Tocarla abre «Entradas y salidas», que dice la frase.',1],
+     ['B','Dentro de la cajita','La cajita crece a cinco renglones a 440 px y la de al lado queda con espacio vacío.']],
+  w:'las cuatro cajitas quedan parejas y la frase se lee entera donde hay lugar.'},
+ {k:'C16 · U3', t:'¿Dónde va la tarjeta «Ponela en tu inicio» (o la de la copia) en la Hoy nueva?',
+  c:'Las tarjetas de la v7.62 (una a la vez; «Ahora no» la esconde un tiempo) no tienen lugar en H2. Con A la tarjeta entra en la primera pantalla de tu teléfono (440 × 956, medido en Chromium; la foto está bajada para que se vea junto al pago); con B y C hay que bajar. «Esto es para vos» es el consejo que rota.',
+  img:[['img/p5-A.jpg','A: maqueta Q y la tarjeta de la v7.62, puestas a mano; la pantalla está bajada hasta la tarjeta del pago'],['img/p5-B.jpg','B: maqueta Q y la tarjeta de la v7.62, puestas a mano; pantalla bajada'],['img/p5-C.jpg','C: maqueta Q y la tarjeta de la v7.62, puestas a mano; pantalla bajada']],
+  o:[['A','Debajo del pago','Orden: pago · tarjeta · plata extra · cajitas · próximos pasos · consejo · «¿Cómo funciona…?». Como en la v7.62.',1],
+     ['B','Debajo de las cajitas','Orden: pago · plata extra · cajitas · tarjeta · próximos pasos · consejo · «¿Cómo funciona…?».'],
+     ['C','Al final','Orden: pago · plata extra · cajitas · próximos pasos · consejo · tarjeta · «¿Cómo funciona…?».']],
+  w:'es para no perder tus datos, y es la única que se ve sin bajar en tu teléfono.'}
+];
+const OTRAS = [
+ {k:'PM7 · C20', t:'«Pagos de este mes»: ¿qué dice una deuda que pagaste a medias?',
+  c:'Desde la v7.59, si pagás menos de lo del mes, la deuda queda pendiente por lo que falta (tu P6 «a», 6 oct). La lista nueva (5c) solo tiene «Por pagar» y «Pagado ✓». En la foto, el Préstamo Popular pedía ₡165,000 y pagaste ₡100,000: el monto de la fila ya es lo que falta, como hoy.',
+  img:[['img/p6-A.jpg','A: copia de la maqueta Q con el cambio a mano'],['img/p6-B.jpg','B: copia de la maqueta Q con el cambio a mano']],
+  o:[['A','«Faltan ₡65,000»','Texto nuevo: «Faltan ₡65,000» / «₡65,000 to go» (inglés propuesto, el mismo de 13b). Se ve que ya pagaste una parte; el monto se repite a la derecha.',1],
+     ['B','«Por pagar», como las demás','Sin texto nuevo. No se ve que ya pagaste una parte.']],
+  w:'va con tu P6 «a»: la deuda sigue pendiente por lo que falta, y la fila lo dice.'},
+ {k:'PM11 · C30', t:'Deudas en lista: ¿se queda deslizar una fila para «Ya pagué»?',
+  c:'En la lista de Deudas, deslizar una fila a la izquierda muestra «Ya pagué». Viene de la maqueta E2 y lo aprobaste en bloque con lo demás de Deudas en M (LENGUAJE 25), no como punto aparte. Solo existe en la maqueta: no está en el spec ni se probó contra el gesto de atrás del iPhone, que también es deslizar. Sin el gesto, «Ya pagué» queda en Hoy, solo para el próximo pago, y en «Pagos de este mes», donde primero elegís la fila y después tocás «Ya pagué».',
+  x:['Ojo: recomiendo quitar algo que aprobaste en bloque, y el plan (C30) proponía dejarlo y probarlo en el iPhone.'],
+  img:[['img/p7-A.jpg','A: maqueta Q, con la primera fila deslizada'],['img/p7-B.jpg','B: maqueta Q, la misma lista sin deslizar']],
+  o:[['A','Se queda','Antes de la v7.64 se prueba en tu iPhone que no choque con el gesto de atrás.'],
+     ['B','Se quita','La lista queda como en la foto B. Nada que probar.',1]],
+  w:'un gesto escondido solo lo usa quien sabe que existe, y cualquier deuda se sigue anotando desde «Pagos de este mes».'},
+ {k:'C31 · 7c', t:'¿Cuándo sale «Tu aguinaldo» de Tu plata?',
+  c:'El 9 oct elegiste que el aguinaldo pase a la hoja «Lo que te llega al mes» (7c), y el 12 oct elegiste la hoja nueva con cajitas (H1 «A»). El plan saca la tarjeta en la v7.64, pero la hoja nueva llega en la v7.66. El paso «Tu aguinaldo» de Hoy (de noviembre al 20 de diciembre) abre donde esté.',
+  img:[['img/p8-A.jpg','A: la app de hoy (v7.63)'],['img/p8-B.jpg','B: la app de hoy con la tarjeta pasada a mano a la hoja de hoy']],
+  o:[['A','Se queda hasta la v7.66','En la v7.64 la tarjeta sigue en Tu plata. Se mueve una sola vez, a la hoja nueva.',1],
+     ['B','Sale ya en la v7.64','Pasa a la hoja de hoy, con el diseño viejo, y en la v7.66 se rehace con la hoja nueva.']],
+  w:'un solo cambio para quien la usa, y nada se construye dos veces.'},
+ {k:'P24 · C26', t:'¿Qué forma toma Ajustes en la v7.64?',
+  c:'Con la aj-2 se va «Más ›»: sus filas pasan a Ajustes y «Borrar todo» va al final de la hoja nueva «Archivos» («Files»). «Contanos» se ve en las fotos A y B, pero no sale hasta la v7.74. «Tu respaldo» sigue escondida en la beta. Tocá una foto para verla de noche y ver las hojas.',
+  x:['Texto nuevo en A y B, en Datos de ejemplo: «…antes tocá «Descargar respaldo» en «Archivos», y con «Restaurar un respaldo» volvés a lo tuyo.»',
+     'Falta su inglés. Propuesta: «…first tap "Download backup" in "Files", and "Restore a backup" brings yours back.»'],
+  img:[['img/p9-A.jpg','A: maqueta de Diseño sobre la v7.63 (17 oct), sin la barra de arriba de la app (68 px); «Contanos» se ve pero no sale hasta la v7.74',['img/p9-A-noche.jpg','img/p9-A-archivos.jpg','img/p9-A-moneda.jpg']],['img/p9-B.jpg','B: maqueta de Diseño sobre la v7.63 (17 oct), sin la barra de arriba (68 px): por eso cabe «Contanos», que se ve aquí pero no sale hasta la v7.74',['img/p9-B-noche.jpg']],['img/p9-C.jpg','C: la app de hoy (v7.63), captura de Diseño, sin la barra de arriba (68 px)',['img/p9-C-mas.jpg']]],
+  o:[['A','aj-2, con «Moneda ›» como fila','Ajustes cabe en una pantalla a 440. Se aparta de la aj-2 de N que elegiste el 8 oct (LENGUAJE 29): ahí la moneda iba en la página.',1],
+     ['B','aj-2, con la moneda en la página','Como la N: los cinco símbolos a la vista. Ajustes baja 68 px a 440.'],
+     ['C','Como hoy, con la hoja «Más»','No cambia nada ni trae texto nuevo.']],
+  w:'Ajustes cabe en una pantalla, y la moneda se elige con una fila, igual que idioma y tema.'}
+];
+const V765 = [
+ {k:'C19 · PM6', t:'«Ya pagué»: ¿la frase dice también «comisiones y cargos»?',
+  c:'Es la frase que elegiste el 10 oct (F3, W4 «c»). Dice que lo que pagás por encima de los intereses baja tu deuda, y con póliza o comisión no es cierto. En la foto, el Carro: pagás ₡215,000, con ₡88,167 de intereses y ₡18,000 de póliza; baja ₡108,833, no ₡126,833. En las fotos la frase va debajo de las cajitas, como propone el plan; hoy la Q casi no la muestra.',
+  img:[['img/p10-A.jpg','A: copia de la maqueta Q con la frase puesta a mano'],['img/p10-B.jpg','B: copia de la maqueta Q con la frase puesta a mano']],
+  o:[['A','«…intereses, comisiones y cargos…»','Texto nuevo: «Lo que pagás por encima de los intereses, comisiones y cargos baja tu deuda y trae horas a casa.» / «What you pay above interest, fees and charges lowers your debt and brings hours home.»',1],
+     ['B','«…por encima de los intereses…», como está','Sin texto nuevo. Falla con póliza o comisión, como en la foto.']],
+  w:'es tu misma frase, pero cierta también con póliza o comisión.'},
+ {k:'PM10 · C29', t:'En inglés, ¿cómo se dice «Lo de más, a tus deudas»?',
+  c:'Es el campo de la hoja «Cuánto pago al mes» (O6c). La página de O ya te mostró el inglés «Extra, toward your debts», y las notas de O lo dan por aprobado con O6c (O/NOTAS l.186). Pero choca con el spec 6l F: en inglés lo de más es «on top», nunca «extra». Hoy la app dice «On top, a month». La pregunta es si confirmás el de la página.',
+  img:[['img/p11-A.jpg','A: maqueta Q en inglés con el rótulo cambiado a mano. La coma de «84,500» también va a mano: la maqueta no la pone, la app sí'],['img/p11-B.jpg','B: maqueta Q en inglés. La coma de «84,500» va a mano: la maqueta no la pone, la app sí']],
+  o:[['A','«On top, toward your debts»','Sigue la regla de 6l F.',1],
+     ['B','«Extra, toward your debts»','Confirma el de la página de O. Choca con 6l F.']],
+  w:'no dice «extra», como pide 6l F, y sigue el «On top» de hoy.'},
+ {k:'PM13 · barras', t:'Deudas: ¿qué alto tiene la barra de cada tarjeta del carrusel?',
+  c:'LENGUAJE 23 sube a 18 px tres barras: camino, ahorro y álbum. La del carrusel de Deudas no entró y sigue en 4 px. Para las barras del mes (10b, 9 oct) pediste «menos px» y «12 px para empezar, con los colores del carrusel de Deudas». No hay recomendación escrita: la de abajo es mía.',
+  img:[['img/p12-A.jpg','A: maqueta Q, bajada hasta «Tus deudas»'],['img/p12-B.jpg','B: copia de la maqueta Q con la barra a 18 px, a mano'],['img/p12-C.jpg','C: copia de la maqueta Q con la barra a 12 px, a mano']],
+  o:[['A','4 px, como la maqueta','Una barrita fina.'],
+     ['B','18 px, como camino, ahorro y álbum','Del alto de las tres de LENGUAJE 23.'],
+     ['C','12 px, como las barras del mes','Del alto que pediste para las barras de 10b, que llevan los colores del carrusel.',1]],
+  w:'es lo que pediste para las barras ligadas al carrusel («menos px», 12 px): las dos se ven iguales.'},
+ {k:'PM13 · O1a', t:'A 320 px, ¿«faltan ₡600,000 · ago 2027» va en una línea o en dos?',
+  c:'Es la cajita «Siguiente paso» del ahorro, en Tu plata. Hay dos respuestas tuyas del 9 oct. En la ventanita (LENGUAJE l.102) dijiste «con una línea, «faltan ₡600,000 · ago 2027»»: va con la A. Después, la pregunta O1 te dijo que con dos cajitas y letra de 14 px no cabía en una línea, y elegiste O1a: «Dos renglones, sin punto. Como está ahora.» (en el libro, fila O1). «Como está ahora» era la maqueta O de ese momento: a 320, una línea con «·»; de 360 a 414, dos renglones (notas de O, l.98). O sea, una línea cuando cabe y dos cuando no: eso es la A, y junta tus dos respuestas. En la Q, a 320 todo va en columna, y por eso ahí cabe con «·».',
+  img:[['img/p13-A.jpg','A: maqueta Q tal cual, a 320 px (ahí cabe, así que va en una línea; a 440, dos renglones)',['img/p13-440.jpg']],['img/p13-B.jpg','B: copia de la maqueta Q a 320 px, con el cambio a mano',['img/p13-440.jpg']]],
+  o:[['A','En una línea con «·» cuando cabe; en dos cuando no','Tu ventanita y tu O1a juntas. Es lo que hace la Q.',1],
+     ['B','Siempre en dos renglones, sin «·»','Igual en todos los anchos. A 320 la cajita queda un renglón más alta.']],
+  w:'junta tus dos respuestas del 9 oct: una línea si cabe (ventanita) y dos si no (O1a).'},
+ {k:'PM12', t:'¿Aprobás estos textos tal cual?',
+  c:'Son textos de las maquetas O y Q que nunca aprobaste uno por uno. Ya están aprobados y no van aquí: cuatro textos de la hoja «Por día», con su inglés (O10 «A», 13 oct); los dos consejos de Tu plata con «por día»; los meses de 13b y los dos del lector de pantalla (W13 «a», 10 oct); y «Si ni así alcanza, hablá con quien te prestó…», que ya está en la app. El inglés de todos lo revisa Marco una vez, al final (T004): aquí se aprueba el español, y el inglés va para que lo veas.',
+  x:['Duda aparte: «Por día» y «del mes, parejo». Las notas de O (l.187–188) los dan por aprobados con S1b; el plan del 12 oct (5c) los da sin aprobar. Las fuentes chocan, así que van en la lista, marcados.'],
+  img:[],
+  l:[['Deudas',[['Ver todas en lista','See all as a list'],['Ver de a una','See one at a time'],['{pct}% pagado (por ejemplo, «28% pagado»)','{pct}% paid']]],
+     ['«Pagos de este mes»',[['Por pagar','To pay'],['Pagadas {n} de {m}','Paid {n} of {m}']]],
+     ['Progreso, debajo de cada sticker (13b)',[['faltan {amount}','{amount} to go'],['falta 1 pago · faltan {n} pagos','1 payment to go · {n} payments to go'],['falta 1 h · faltan {n} h','1 h to go · {n} h to go']]],
+     ['Progreso, el tarrito (12b)',[['Faltan {n} h para {name}.','{n} h to go for {name}.'],['Falta 1 h para {name}.','1 h to go for {name}.']]],
+     ['Tu plata, las dos cajitas de arriba',[['Por día (las fuentes chocan: ver arriba)','Per day'],['del mes, parejo (las fuentes chocan: ver arriba)','of the month, evenly'],['{n} días · 1 día','{n} days · 1 day'],['hasta el {payday}','until the {payday}']]],
+     ['Tu plata',[['Siguiente paso ›','Next step ›'],['Qué podés mover ›','What you can move ›'],['Bajar el ahorro al mes','Lower monthly savings'],['Bajar lo de más','Lower what you add on top'],['Revisar lo básico','Review your essentials']]]],
+  o:[['A','Apruebo todos','Incluidos «Por día» y «del mes, parejo».',1],
+     ['B','Los reviso uno por uno','Te armo otra página, un texto por fila, con su foto.']],
+  w:'son rótulos cortos que ya viste en las maquetas O y Q; si uno no te gusta, decime cuál.'}
+];
+const SABER = [
+ 'No están porque ya las contestaste: PM1 «a» (el rediseño entra antes de la beta) y PM14 «a» (Tu plan opción 1, 12 oct). Las dos están en el libro de decisiones, fila PM.',
+ 'PM15 es tu O10 «A»: el cuarto sticker de Progreso asoma 10 px; si en el iPhone no se nota, el espacio baja a 8 px (la B de esa tarjeta: con la B cada sticker crece unos 3 px).',
+ 'El arte de la bienvenida no se pregunta aquí. CIELO-TEL lo contestaste el 17 oct («Cielo si cabe»). BARRIO y Q-BARRIO esperan que veas la maqueta de bienvenidas de Diseño.',
+ 'De PM6, C18 ya lo contestaste con PF6 (12 oct, «Se llenan solas»). Lo que queda abierto es C19: es la pregunta 10.',
+ 'PM9, el salario escolar, salió de la beta el 14 oct («todo lo recomendado»).',
+ 'La dona de «Lo que debés, deuda por deuda» (W41) no es pregunta: antes de tocarla se mide en tu iPhone (el % en los pedazos chicos y la animación).',
+ 'Las fotos salen de Chromium a 440 × 956, con datos de ejemplo y la fecha fija en el 17 oct. Cada pie dice de dónde sale: la app de hoy (v7.63, que todavía no está en tu teléfono), la maqueta Q de Diseño, una captura de Diseño o una copia con el cambio a mano. La app no se tocó. Se escondieron el aviso de logro y la pastilla «Más abajo» para que no tapen. Las de la 13 se ven a 320 px, centradas en el cuadro. No comprobado en un iPhone ni en el visor de claude.ai.'
+];
+const KEY = 'tanda-v764-17oct';
+let sel = {};
+try { sel = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { sel = {}; }
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function card(q){
+  const imgs = q.img.map(([s,c,x]) => `<figure><img src="${s}" alt="${esc(c)}" loading="lazy" tabindex="0"${x?` data-extra="${x.join('|')}"`:''}><figcaption>${esc(c)}${x?' · tocá para ver '+(x.length>1?'más':'otra'):''}</figcaption></figure>`).join('');
+  const opts = q.o.map(([l,t,c,r]) => `<label class="opt"><input type="radio" name="q${q.n}" id="q${q.n}${l}" value="${l}"${sel[q.n]===l?' checked':''}><span class="let" aria-hidden="true">${l}</span><span class="opt-t"><b>${esc(t)}${r?'<span class="rec">recomendada</span>':''}</b><span>${esc(c)}</span></span></label>`).join('');
+  const r = q.o.find(o => o[3]);
+  return `<article class="q" id="p${q.n}"><div class="q-top"><span class="q-n">${q.n}</span><h3 id="t${q.n}">${esc(q.t)}<span class="code">${esc(q.k)}</span></h3></div><p class="ctx">${esc(q.c)}</p>${(q.x||[]).map(x => `<p class="ctx x">${esc(x)}</p>`).join('')}${imgs ? `<div class="shots">${imgs}</div>` : ''}${q.l ? `<div class="txts">${q.l.map(([g,L]) => `<h4>${esc(g)}</h4><ul>${L.map(([es,en]) => `<li>${esc(es)}<span class="en">${esc(en)}</span></li>`).join('')}</ul>`).join('')}</div>` : ''}<fieldset aria-labelledby="t${q.n}"><legend>${esc(q.t)}</legend>${opts}</fieldset>${r?`<p class="why"><b>Recomendada, ${r[0]}:</b> ${esc(q.w)}</p>`:''}</article>`;
+}
+const ALL = HOY.concat(OTRAS, V765);
+ALL.forEach((q, i) => { q.n = String(i + 1); });
+document.getElementById('q-hoy').innerHTML = HOY.map(card).join('');
+document.getElementById('q-otras').innerHTML = OTRAS.map(card).join('');
+document.getElementById('q-765').innerHTML = V765.map(card).join('');
+document.getElementById('saber').innerHTML = SABER.map(s => `<li>${esc(s)}</li>`).join('');
+function texto(){
+  const hechas = ALL.filter(q => sel[q.n]).map(q => q.n + sel[q.n]);
+  const faltan = ALL.filter(q => !sel[q.n]).map(q => q.n);
+  return {hechas, faltan, linea: 'Tanda v7.64: ' + (hechas.length ? hechas.join(' ') : '(ninguna)') + (faltan.length ? ' · faltan ' + faltan.join(', ') : '')};
+}
+function pinta(){
+  const t = texto();
+  document.getElementById('out').textContent = t.hechas.length ? t.linea : 'Todavía no elegiste ninguna.';
+  try { localStorage.setItem(KEY, JSON.stringify(sel)); } catch (e) {}
+}
+document.addEventListener('change', e => { const m = /^q(\d+)$/.exec(e.target.name || ''); if (m) { sel[m[1]] = e.target.value; pinta(); } });
+document.getElementById('rec').addEventListener('click', () => {
+  ALL.forEach(q => { const r = q.o.find(o => o[3]); if (r && !sel[q.n]) { sel[q.n] = r[0]; const i = document.getElementById('q'+q.n+r[0]); if (i) i.checked = true; } });
+  pinta();
+});
+document.getElementById('copy').addEventListener('click', () => {
+  const l = texto().linea, msg = document.getElementById('copiado'), ta = document.getElementById('txt');
+  const fallo = () => { ta.hidden = false; ta.value = l; ta.focus(); ta.select(); msg.hidden = false; msg.textContent = 'No se pudo copiar solo. Está seleccionado aquí abajo: copialo a mano.'; };
+  try {
+    navigator.clipboard.writeText(l).then(() => { msg.hidden = false; msg.textContent = 'Copiado. Pegalo en el chat.'; ta.hidden = true; }, fallo);
+  } catch (e) { fallo(); }
+});
+pinta();
+const lb = document.getElementById('lb'), lbs = document.getElementById('lbs');
+let lbFrom = null;
+document.addEventListener('click', e => {
+  const im = e.target.closest('figure img');
+  if (im) lbOpen(im);
+});
+function lbOpen(im){ lbFrom = im; const L = [im.getAttribute('src')].concat(im.dataset.extra ? im.dataset.extra.split('|') : []); lbs.innerHTML = L.map((s, i) => `<img src="${s}" alt="${i ? 'Otra foto de la misma opción' : esc(im.alt)}">`).join(''); lb.hidden = false; document.body.classList.add('lb-on'); lb.scrollTop = 0; document.getElementById('lbx').focus(); }
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('figure img')) { e.preventDefault(); lbOpen(e.target); } });
+function lbClose(){ lb.hidden = true; document.body.classList.remove('lb-on'); lbs.innerHTML = ''; if (lbFrom) lbFrom.focus(); }
+document.getElementById('lbx').addEventListener('click', lbClose);
+lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+document.addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') lbClose(); if (e.key === 'Tab') { e.preventDefault(); document.getElementById('lbx').focus(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+ "caja": {
+  "x": 0,
+  "y": 752,
+  "width": 390,
+  "height": 82
+ },
+ "antes": {
+  "#xBtn": [
+   23,
+   770,
+   344,
+   52
+  ]
+ },
+ "despues": {
+  "#xBtn": [
+   24,
+   764,
+   342,
+   56
+  ]
+ },
+ "version": "al-lado",
+ "tema": "dia",
+ "estado": "abre"
+}

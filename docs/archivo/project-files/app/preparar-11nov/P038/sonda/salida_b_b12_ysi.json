@@ -1,0 +1,212 @@
+{
+ "b12": {
+  "bienvenida «0,01»": {
+   "campo": "0.01",
+   "paso_despues": 3,
+   "debt": 0.01,
+   "avisos": []
+  },
+  "bienvenida «0.4»": {
+   "campo": "0.4",
+   "paso_despues": 3,
+   "debt": 0.4,
+   "avisos": []
+  },
+  "bienvenida «0»": {
+   "campo": "0",
+   "paso_despues": 2,
+   "debt": 0,
+   "avisos": [
+    "onbErr: Poné un monto mayor que cero."
+   ]
+  },
+  "Ya pagué «0,01»": {
+   "campo": "0.01",
+   "antes": {
+    "n": 5,
+    "e": 8
+   },
+   "despues": {
+    "n": 6,
+    "e": 8,
+    "ult": {
+     "id": "e4lf2k8",
+     "debt": "d1",
+     "date": "2026-11-11",
+     "total": 0.01,
+     "interest": 0,
+     "ins": 0,
+     "gave": []
+    },
+    "bal": 619999.99
+   },
+   "avisos": [],
+   "hoja": []
+  },
+  "Ya pagué «0.01»": {
+   "campo": "0.01",
+   "antes": {
+    "n": 6,
+    "e": 8
+   },
+   "despues": {
+    "n": 7,
+    "e": 9,
+    "ult": {
+     "id": "w7z0dx2",
+     "debt": "d1",
+     "date": "2026-11-11",
+     "total": 0.01,
+     "interest": 0,
+     "ins": 0,
+     "gave": [
+      "s_double"
+     ]
+    },
+    "bal": 619999.98
+   },
+   "avisos": [],
+   "hoja": []
+  },
+  "Ya pagué «0.4»": {
+   "campo": "0.4",
+   "antes": {
+    "n": 7,
+    "e": 9
+   },
+   "despues": {
+    "n": 8,
+    "e": 9,
+    "ult": {
+     "id": "aazyb62",
+     "debt": "d1",
+     "date": "2026-11-11",
+     "total": 0.4,
+     "interest": 0,
+     "ins": 0,
+     "gave": []
+    },
+    "bal": 619999.58
+   },
+   "avisos": [],
+   "hoja": []
+  },
+  "pago extra «0,01»": {
+   "campo": "0.01",
+   "antes": {
+    "n": 8,
+    "e": 9
+   },
+   "despues": {
+    "n": 9,
+    "e": 10,
+    "ult": {
+     "id": "a54eyek",
+     "debt": "d1",
+     "date": "2026-11-11",
+     "total": 0.01,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "extra1"
+     ]
+    }
+   },
+   "avisos": []
+  },
+  "pago extra «0.4»": {
+   "campo": "0.4",
+   "antes": {
+    "n": 9,
+    "e": 10
+   },
+   "despues": {
+    "n": 10,
+    "e": 10,
+    "ult": {
+     "id": "xvk7cmf",
+     "debt": "d1",
+     "date": "2026-11-11",
+     "total": 0.4,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": []
+    }
+   },
+   "avisos": []
+  },
+  "errores": []
+ },
+ "ysi": {
+  "extra «»": {
+   "campo": "",
+   "resultado": "Va a Tarjeta. El mes en que terminás todo no cambia."
+  },
+  "extra «abc»": {
+   "campo": "",
+   "resultado": "Va a Tarjeta. El mes en que terminás todo no cambia."
+  },
+  "extra «0»": {
+   "campo": "0",
+   "resultado": "Va a Tarjeta. El mes en que terminás todo no cambia."
+  },
+  "extra «300000»": {
+   "campo": "300,000",
+   "resultado": "Va a Tarjeta. Terminás antes 1 mes Menos intereses ₡245,411"
+  },
+  "raise «»": {
+   "campo": "",
+   "resultado": "Más al mes ₡0 Va al plan ₡0 Para vos ₡0 El mes en que terminás todo no cambia."
+  },
+  "raise «abc»": {
+   "campo": "abc",
+   "resultado": "Más al mes ₡0 Va al plan ₡0 Para vos ₡0 El mes en que terminás todo no cambia."
+  },
+  "raise «0»": {
+   "campo": "0",
+   "resultado": "Más al mes ₡0 Va al plan ₡0 Para vos ₡0 El mes en que terminás todo no cambia."
+  },
+  "raise «150»": {
+   "campo": "150",
+   "resultado": "Más al mes ₡2,175,000 Va al plan ₡1,087,500 Para vos ₡1,087,500 Terminás antes 30 meses"
+  },
+  "raise «1000»": {
+   "campo": "1000",
+   "resultado": "Más al mes ₡14,500,000 Va al plan ₡7,250,000 Para vos ₡7,250,000 Terminás antes 38 meses"
+  },
+  "raise «12,5»": {
+   "campo": "12,5",
+   "resultado": "Más al mes ₡181,250 Va al plan ₡90,625 Para vos ₡90,625 Terminás antes 8 meses"
+  },
+  "raise «10»": {
+   "campo": "10",
+   "resultado": "Más al mes ₡145,000 Va al plan ₡72,500 Para vos ₡72,500 Terminás antes 6 meses"
+  },
+  "surprise «»": {
+   "campo": "",
+   "resultado": "Tu ahorro lo cubre entero. El plan no se mueve. Te quedan ₡1,800,000 Alcanzan para 2.2 meses de lo básico"
+  },
+  "surprise «abc»": {
+   "campo": "",
+   "resultado": "Tu ahorro lo cubre entero. El plan no se mueve. Te quedan ₡1,800,000 Alcanzan para 2.2 meses de lo básico"
+  },
+  "surprise «99999999999»": {
+   "campo": "99,999,999,999",
+   "resultado": "Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago."
+  },
+  "surprise «450000»": {
+   "campo": "450,000",
+   "resultado": "Tu ahorro lo cubre entero. El plan no se mueve. Te quedan ₡1,350,000 Alcanzan para 1.6 meses de lo básico"
+  },
+  "plan_hoy": {
+   "ok": true,
+   "months": 41,
+   "fund": 1800000,
+   "budget": 520000,
+   "mins": 435500
+  },
+  "errores": []
+ }
+}

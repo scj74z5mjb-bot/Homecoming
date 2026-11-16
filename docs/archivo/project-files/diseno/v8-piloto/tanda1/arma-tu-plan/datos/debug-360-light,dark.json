@@ -1,0 +1,127 @@
+{
+ "casos": 6,
+ "pasan": 6,
+ "fallas": [],
+ "res": {
+  "p1-sin-deudas-360-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 33,
+    "despues": 33
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-editar-360-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 46,
+    "despues": 46
+   },
+   "alturas": {
+    "52": 6
+   },
+   "albaricoque": [
+    "wiz-add «Guardar cambios»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p3-ahorro-360-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 10,
+    "despues": 10
+   },
+   "alturas": {
+    "52": 1
+   },
+   "albaricoque": [
+    "wiz-next «Siguiente»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-sin-deudas-360-noche": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 33,
+    "despues": 33
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-editar-360-noche": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 46,
+    "despues": 46
+   },
+   "alturas": {
+    "52": 6
+   },
+   "albaricoque": [
+    "wiz-add «Guardar cambios»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p3-ahorro-360-noche": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 10,
+    "despues": 10
+   },
+   "alturas": {
+    "52": 1
+   },
+   "albaricoque": [
+    "wiz-next «Siguiente»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

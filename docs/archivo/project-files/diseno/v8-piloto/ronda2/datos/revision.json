@@ -1,0 +1,1143 @@
+{
+ "puerta-hoy-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-yapague-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28",
+   "pTotal=40"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-vacio-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-tight-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-yapague-tight-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28",
+   "pTotal=40"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-yapague-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28",
+   "pTotal=40"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-vacio-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-yapague-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28",
+   "pTotal=40"
+  ],
+  "errores": []
+ },
+ "puerta-yapague-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28",
+   "pTotal=40"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-vacio-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-tight-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-yapague-tight-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28",
+   "pTotal=40"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-base-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-yapague-base-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28",
+   "pTotal=40"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-vacio-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-hoy-tight-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-yapague-tight-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28",
+   "pTotal=40"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-yapague-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28",
+   "pTotal=68"
+  ],
+  "errores": []
+ },
+ "corredor-yapague-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28",
+   "pTotal=68"
+  ],
+  "errores": []
+ },
+ "7114-hoy-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-yapague-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-hoy-vacio-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-hoy-tight-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-yapague-tight-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-hoy-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "corredor-hoy-vacio-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-tight-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-yapague-tight-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "pTotal=68"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-yapague-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28",
+   "pTotal=60"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-vacio-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-yapague-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "pTotal=44"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-vacio-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-tight-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-yapague-tight-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "pTotal=44"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-base-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-yapague-base-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28",
+   "pTotal=44"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-vacio-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-tight-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "corredor-yapague-tight-320-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "pTotal=44"
+  ],
+  "errores": []
+ },
+ "puerta-fondo-hoy-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "puerta-fondo-hoy-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=48",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hoy-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hoy-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hoy-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-yapague-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28",
+   "pTotal=68"
+  ],
+  "errores": []
+ },
+ "vidrio-yapague-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28",
+   "pTotal=68"
+  ],
+  "errores": []
+ },
+ "corredor-deudas-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-deudas-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "7114-deudas-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-plata-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-progreso-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "corredor-plata-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "corredor-progreso-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-deudas-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-plata-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrio-progreso-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "sincrema-hoy-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "sincrema-deudas-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-hoy-base-440-noche-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hoy-base-440-noche-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hoy-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hoy-tight-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hoy-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hoy-vacio-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hoy-vacio-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=28"
+  ],
+  "errores": []
+ },
+ "sincrema-hoy-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "7114-deudas-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-plata-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-progreso-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "7114-hojadeuda-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [],
+  "errores": []
+ },
+ "corredor-deudas-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-deudas-base-440-noche-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-deudas-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=52",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-plata-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "corredor-plata-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "corredor-plata-base-440-noche-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "corredor-plata-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "corredor-progreso-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-progreso-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-progreso-base-440-noche-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-progreso-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-hojadeuda-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-hojadeuda-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "corredor-hojadeuda-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=52",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-deudas-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-deudas-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-deudas-base-440-noche-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-deudas-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=52",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-plata-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrio-plata-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrio-plata-base-440-noche-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrio-plata-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrio-progreso-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-progreso-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-progreso-base-440-noche-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-progreso-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hojadeuda-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-hojadeuda-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-yapague-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28",
+   "pTotal=60"
+  ],
+  "errores": []
+ },
+ "vidrio-hojadeuda-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=52",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrio-yapague-tight-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "pTotal=68"
+  ],
+  "errores": []
+ },
+ "sincrema-deudas-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ }
+}

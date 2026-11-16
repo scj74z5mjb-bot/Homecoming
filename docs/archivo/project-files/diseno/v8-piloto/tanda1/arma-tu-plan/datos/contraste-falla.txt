@@ -1,0 +1,7 @@
+== texto (peor de cada caso)
+p1-foco-390-dia                                                        1.36 (mín 4.5) «Tarjeta: pago mínimo. Pr» #C9C3B6/#E8E1DF | NO PASAN: «Tipo» 3.33; «Tarjeta: pago mínimo» 1.36; «Tarjeta: pago mínimo» 1.36; «Aparece como «saldo » 1.48; «El mínimo que te pid» 1.56; «Ya anoté todas» 4.05
+p1-seis-deudas-390-dia                                                 1.03 (mín 4.5) «El mínimo que te piden e» #C9C3B6/#F1B38C | NO PASAN: «Ya anotaste:» 1.66; «Tocá una para editar» 1.36; «Tarjeta» 2.31; «Préstamo» 4.44; «Compra a cuotas» 4.44; «Tarjeta: pago mínimo» 1.54; «Tarjeta: pago mínimo» 1.55; «Aparece como «saldo » 1.56; «No la sé» 4.44; «Pago mínimo del mes» 4.44; «Día que toca pagar» 4.44; «El mínimo que te pid» 1.03
+p2-pago-390-dia                                                        4.05 (mín 4.5) «Nada por ahora» #304DB5/#F1B38C | NO PASAN: «Va a una sola deuda » 4.19; «Va a una sola deuda » 4.19; «Nada por ahora» 4.05
+p5-tu-plan-390-dia                                                     1.56 (mín 4.5) «Podés cambiarlo en Deuda» #C9C3B6/#F6F1E7 | NO PASAN: «mínimo» 1.66; «cuota» 1.66; «mínimo ₡20,000 + ₡95» 1.66; «Podés cambiarlo en D» 1.56
+== colores del anillo y puntos (≥ 3:1)
+== división arriba de noche

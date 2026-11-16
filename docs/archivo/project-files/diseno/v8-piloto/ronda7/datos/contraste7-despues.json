@@ -1,0 +1,146 @@
+{
+ "despues-gasto-320-dia-bajada": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 5.17,
+   "minimo": 4.5,
+   "texto": "#CBD6FF",
+   "fondo": "#5B5358",
+   "fs": 15,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-gasto-320-dia": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 6.13,
+   "minimo": 4.5,
+   "texto": "#CBD6FF",
+   "fondo": "#4C4952",
+   "fs": 15,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-gasto-320-noche-bajada": {
+  "peor": {
+   "t": "Ya lo pagué",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "fs": 17,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-gasto-320-noche": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 8.74,
+   "minimo": 4.5,
+   "texto": "#CBD6FF",
+   "fondo": "#32333A",
+   "fs": 15,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-gasto-440-dia": {
+  "peor": {
+   "t": "Cambiar",
+   "ratio": 5.77,
+   "minimo": 4.5,
+   "texto": "#CBD6FF",
+   "fondo": "#504D54",
+   "fs": 15,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-gasto-440-noche": {
+  "peor": {
+   "t": "Ya lo pagué",
+   "ratio": 7.79,
+   "minimo": 4.5,
+   "texto": "#252B3A",
+   "fondo": "#F1B38C",
+   "fs": 17,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-total-320-dia-bajada": {
+  "peor": {
+   "t": "›",
+   "ratio": 6.19,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#484855",
+   "fs": 20,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-total-320-dia": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 6.56,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#38446A",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-total-320-noche-bajada": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 8.13,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#323749",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-total-320-noche": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 7.99,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#33384B",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-total-440-dia": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 7.07,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#37405A",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ },
+ "despues-total-440-noche": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 8.79,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#2D3241",
+   "fs": 13,
+   "svg": false
+  },
+  "noPasan": []
+ }
+}

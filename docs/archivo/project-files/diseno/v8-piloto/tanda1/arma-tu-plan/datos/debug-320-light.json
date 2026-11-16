@@ -1,0 +1,509 @@
+{
+ "casos": 25,
+ "pasan": 22,
+ "fallas": [
+  "entrada-hoy-sin-plan-320-dia → faltan: txt: › ; toca: tour | ¿cómo funciona esta pantalla? › || sobran: toca: tour | ¿cómo funciona esta pantalla?",
+  "p4-cual-me-conviene-320-dia → faltan: dibujo: img | 87495-15fvd3r",
+  "entrada-deudas-con-plan-320-dia → faltan: txt: › ; toca: tour | ¿cómo funciona esta pantalla? › || sobran: toca: tour | ¿cómo funciona esta pantalla?"
+ ],
+ "res": {
+  "entrada-hoy-sin-plan-320-dia": {
+   "pasa": false,
+   "mal": [
+    "faltan: txt: › ; toca: tour | ¿cómo funciona esta pantalla? ›",
+    "sobran: toca: tour | ¿cómo funciona esta pantalla?"
+   ],
+   "textos": {
+    "antes": 29,
+    "despues": 28
+   },
+   "alturas": {},
+   "albaricoque": [],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p0-inicio-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 10,
+    "despues": 10
+   },
+   "alturas": {},
+   "albaricoque": [
+    "wiz-next «Empezar»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-sin-deudas-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 33,
+    "despues": 33
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-error-ninguna-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 34,
+    "despues": 34
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-error-tasa-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 34,
+    "despues": 34
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-foco-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 33,
+    "despues": 33
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": {
+    "borde": "rgb(48, 77, 181)",
+    "fondo": "#F6F1E7",
+    "ratio": 6.54
+   },
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-tarjeta-larga-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 33,
+    "despues": 33
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-prestamo-poliza-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 36,
+    "despues": 36
+   },
+   "alturas": {
+    "52": 6
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-una-deuda-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 39,
+    "despues": 39
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-seis-deudas-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 59,
+    "despues": 59
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-nombre-largo-lista-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 39,
+    "despues": 39
+   },
+   "alturas": {
+    "52": 5
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-editar-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 46,
+    "despues": 46
+   },
+   "alturas": {
+    "52": 6
+   },
+   "albaricoque": [
+    "wiz-add «Guardar cambios»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p2-pago-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 15,
+    "despues": 15
+   },
+   "alturas": {
+    "52": 1
+   },
+   "albaricoque": [
+    "wiz-next «Siguiente»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p2-foco-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 15,
+    "despues": 15
+   },
+   "alturas": {
+    "52": 1
+   },
+   "albaricoque": [
+    "wiz-next «Siguiente»"
+   ],
+   "foco": {
+    "borde": "rgb(48, 77, 181)",
+    "fondo": "#F6F1E7",
+    "ratio": 6.54
+   },
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p2-no-termina-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 16,
+    "despues": 16
+   },
+   "alturas": {
+    "52": 1
+   },
+   "albaricoque": [
+    "wiz-next «Siguiente»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    1,
+    0
+   ]
+  },
+  "p2-monto-largo-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 15,
+    "despues": 15
+   },
+   "alturas": {
+    "52": 1
+   },
+   "albaricoque": [
+    "wiz-next «Siguiente»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p3-ahorro-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 10,
+    "despues": 10
+   },
+   "alturas": {
+    "52": 1
+   },
+   "albaricoque": [
+    "wiz-next «Siguiente»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p4-camino-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 12,
+    "despues": 12
+   },
+   "alturas": {},
+   "albaricoque": [
+    "wiz-choose «Por Tarjeta de tienda»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p4-cual-me-conviene-320-dia": {
+   "pasa": false,
+   "mal": [
+    "faltan: dibujo: img | 87495-15fvd3r"
+   ],
+   "textos": {
+    "antes": 10,
+    "despues": 9
+   },
+   "alturas": {},
+   "albaricoque": [
+    "close «Entendido»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p5-tu-plan-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 42,
+    "despues": 42
+   },
+   "alturas": {},
+   "albaricoque": [
+    "wiz-finish «Empezar mi plan»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p5-cambiar-lo-de-mas-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 40,
+    "despues": 40
+   },
+   "alturas": {},
+   "albaricoque": [
+    "wiz-finish «Empezar mi plan»"
+   ],
+   "foco": {
+    "borde": "rgb(48, 77, 181)",
+    "fondo": "#F6F1E7",
+    "ratio": 6.54
+   },
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p5-montos-largos-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 31,
+    "despues": 31
+   },
+   "alturas": {},
+   "albaricoque": [
+    "wiz-finish «Empezar mi plan»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p5-no-termina-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 7,
+    "despues": 7
+   },
+   "alturas": {},
+   "albaricoque": [
+    "wiz-use-need «Usar ₡7,000»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p5-editar-una-deuda-320-dia": {
+   "pasa": true,
+   "mal": [],
+   "textos": {
+    "antes": 50,
+    "despues": 50
+   },
+   "alturas": {
+    "52": 6
+   },
+   "albaricoque": [
+    "wiz-add «Guardar cambios»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "entrada-deudas-con-plan-320-dia": {
+   "pasa": false,
+   "mal": [
+    "faltan: txt: › ; toca: tour | ¿cómo funciona esta pantalla? ›",
+    "sobran: toca: tour | ¿cómo funciona esta pantalla?"
+   ],
+   "textos": {
+    "antes": 81,
+    "despues": 80
+   },
+   "alturas": {},
+   "albaricoque": [],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/t1/atp/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "arma-tu-plan-vidrio.html",
+ "title": "Armá tu plan en Vidrio",
+ "h1": "Armá tu plan, antes y después",
+ "intro": [
+  "A la izquierda, como está hoy. A la derecha, en «Vidrio». Mismas palabras, mismos campos, mismos botones y mismo orden de pasos.",
+  "Lo que cambia: la pregunta va sobre la franja índigo, hay un solo botón de color por paso y «Tu plan» tiene menos cajas."
+ ],
+ "tabla": [
+  ["En «Tu plan»", "Hoy", "Vidrio"],
+  ["Cajas", "7", "4"],
+  ["Textos en negrita o de color", "17", "9"]
+ ],
+ "notas": [],
+ "secciones": [
+  {"h": "1 · El inicio", "p": "El dibujo se queda.", "imgs": [["1-inicio.png", "El inicio de Armá tu plan, antes y después", "n"]]},
+  {"h": "2 · Anotar una deuda", "p": "El rótulo del paso pasa a mayúsculas, como en las pestañas.", "imgs": [["2-deuda.png", "El paso de anotar una deuda, antes y después", "n"]]},
+  {"h": "3 · «¿Cuánto más podés pagar cada mes?»", "p": "Una cosa cambia de lugar: la cajita «Tus pagos» iba encima de la pregunta y ahora va debajo.", "imgs": [["3-pago.png", "El paso del pago al mes, antes y después", "n"]]},
+  {"h": "4 · El ahorro", "p": "", "imgs": [["4-ahorro.png", "El paso del ahorro de emergencia, antes y después", "n"]]},
+  {"h": "5 · Cómo pagar", "p": "Los dos botones siguen del mismo tamaño. El sugerido va en color.", "imgs": [["5-camino.png", "El paso de cómo pagar, antes y después", "n"]]},
+  {"h": "6 · Tu plan", "p": "", "imgs": [["6-tu-plan.png", "Tu plan, antes y después", "n"]]},
+  {"h": "7 · Cuando un dato está mal", "p": "", "imgs": [["7-error.png", "Anotar una deuda con un dato que falta, antes y después", "n"]]},
+  {"h": "8 · Cuando el plan no termina", "p": "", "imgs": [["8-no-termina.png", "El paso del pago cuando el plan no termina, antes y después", "n"], ["9-plan-no-termina.png", "Tu plan cuando no termina, antes y después", "n"]]},
+  {"h": "9 · De noche", "p": "", "imgs": [["10-deuda-noche.png", "Anotar una deuda de noche, antes y después", "n"], ["12-camino-noche.png", "Cómo pagar de noche, antes y después", "n"], ["11-tu-plan-noche.png", "Tu plan de noche, antes y después", "n"]]},
+  {"h": "10 · En un teléfono chico", "p": "", "imgs": [["13-chico-deuda.png", "Anotar una deuda en un teléfono chico, antes y después", "n"], ["14-chico-plan.png", "Tu plan en un teléfono chico, antes y después", "n"]]},
+  {"h": "11 · Con muchas deudas, al editar y con un nombre largo", "p": "Hoy un nombre largo se corta con «…». En «Vidrio» baja de renglón y se lee entero.", "imgs": [["15-seis.png", "Anotar una deuda con seis deudas ya anotadas, antes y después", "n"], ["16-editar.png", "Editar una deuda, antes y después", "n"], ["17-nombre-largo.png", "Una deuda con un nombre largo, antes y después", "n"]],
+   "nota": "Medido en 25 estados, 9 anchos de pantalla, de día y de noche: pasan 432 de 450 casos. Los 18 que no pasan son la hoja «¿Cuál me conviene?»: le falta su dibujo, y eso se decide en la página de los dibujos. El resplandor bajo la franja es más corto que en las pestañas (32 px contra 96) para que los rótulos se lean. La maqueta la armó un agente de Opus; la revisé yo y después otro agente aparte. No comprobado en iPhone, en Safari, con el teclado del iPhone, en inglés ni en el visor de claude.ai."}
+ ]
+}

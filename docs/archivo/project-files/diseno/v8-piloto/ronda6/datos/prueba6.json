@@ -1,0 +1,2110 @@
+{
+ "a": {
+  "antes-hoy-440-dia": {
+   "tt": "today",
+   "tourTab": "today",
+   "tourI": 0,
+   "pasos": 4,
+   "tarjeta": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q",
+   "errores": []
+  },
+  "antes-hoy-440-noche": {
+   "tt": "today",
+   "tourTab": "today",
+   "tourI": 0,
+   "pasos": 4,
+   "tarjeta": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q",
+   "errores": []
+  },
+  "antes-deudas-440-dia": {
+   "tt": "debts",
+   "tourTab": "debts",
+   "tourI": 0,
+   "pasos": 3,
+   "tarjeta": "1 de 3 Tu plan Cuánto pagás al mes, si seguís así. Saltar Siguiente",
+   "errores": []
+  },
+  "antes-deudas-440-noche": {
+   "tt": "debts",
+   "tourTab": "debts",
+   "tourI": 0,
+   "pasos": 3,
+   "tarjeta": "1 de 3 Tu plan Cuánto pagás al mes, si seguís así. Saltar Siguiente",
+   "errores": []
+  },
+  "antes-plata-440-dia": {
+   "tt": "savings",
+   "tourTab": "savings",
+   "tourI": 0,
+   "pasos": 2,
+   "tarjeta": "1 de 2 Lo que te queda Es lo que te queda del mes para lo que no está ",
+   "errores": []
+  },
+  "antes-plata-440-noche": {
+   "tt": "savings",
+   "tourTab": "savings",
+   "tourI": 0,
+   "pasos": 2,
+   "tarjeta": "1 de 2 Lo que te queda Es lo que te queda del mes para lo que no está ",
+   "errores": []
+  },
+  "antes-progreso-440-dia": {
+   "tt": "progress",
+   "tourTab": "progress",
+   "tourI": 0,
+   "pasos": 5,
+   "tarjeta": "1 de 5 Tus horas Las horas que traés de vuelta a casa. Cada logro trae",
+   "errores": []
+  },
+  "antes-progreso-440-noche": {
+   "tt": "progress",
+   "tourTab": "progress",
+   "tourI": 0,
+   "pasos": 5,
+   "tarjeta": "1 de 5 Tus horas Las horas que traés de vuelta a casa. Cada logro trae",
+   "errores": []
+  },
+  "despues-hoy-440-dia": {
+   "tt": "today",
+   "tourTab": "today",
+   "tourI": 0,
+   "pasos": 4,
+   "tarjeta": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q",
+   "errores": []
+  },
+  "despues-hoy-440-noche": {
+   "tt": "today",
+   "tourTab": "today",
+   "tourI": 0,
+   "pasos": 4,
+   "tarjeta": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q",
+   "errores": []
+  },
+  "despues-deudas-440-dia": {
+   "tt": "debts",
+   "tourTab": "debts",
+   "tourI": 0,
+   "pasos": 3,
+   "tarjeta": "1 de 3 Tu plan Cuánto pagás al mes, si seguís así. Saltar Siguiente",
+   "errores": []
+  },
+  "despues-deudas-440-noche": {
+   "tt": "debts",
+   "tourTab": "debts",
+   "tourI": 0,
+   "pasos": 3,
+   "tarjeta": "1 de 3 Tu plan Cuánto pagás al mes, si seguís así. Saltar Siguiente",
+   "errores": []
+  },
+  "despues-plata-440-dia": {
+   "tt": "savings",
+   "tourTab": "savings",
+   "tourI": 0,
+   "pasos": 2,
+   "tarjeta": "1 de 2 Lo que te queda Es lo que te queda del mes para lo que no está ",
+   "errores": []
+  },
+  "despues-plata-440-noche": {
+   "tt": "savings",
+   "tourTab": "savings",
+   "tourI": 0,
+   "pasos": 2,
+   "tarjeta": "1 de 2 Lo que te queda Es lo que te queda del mes para lo que no está ",
+   "errores": []
+  },
+  "despues-progreso-440-dia": {
+   "tt": "progress",
+   "tourTab": "progress",
+   "tourI": 0,
+   "pasos": 5,
+   "tarjeta": "1 de 5 Tus horas Las horas que traés de vuelta a casa. Cada logro trae",
+   "errores": []
+  },
+  "despues-progreso-440-noche": {
+   "tt": "progress",
+   "tourTab": "progress",
+   "tourI": 0,
+   "pasos": 5,
+   "tarjeta": "1 de 5 Tus horas Las horas que traés de vuelta a casa. Cada logro trae",
+   "errores": []
+  }
+ },
+ "b": {
+  "antes-hoy-440-dia": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla? ›",
+   "tt": "today"
+  },
+  "antes-hoy-440-noche": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla? ›",
+   "tt": "today"
+  },
+  "antes-deudas-440-dia": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla? ›",
+   "tt": "debts"
+  },
+  "antes-deudas-440-noche": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla? ›",
+   "tt": "debts"
+  },
+  "antes-plata-440-dia": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla? ›",
+   "tt": "savings"
+  },
+  "antes-plata-440-noche": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla? ›",
+   "tt": "savings"
+  },
+  "antes-progreso-440-dia": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla? ›",
+   "tt": "progress"
+  },
+  "antes-progreso-440-noche": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla? ›",
+   "tt": "progress"
+  },
+  "despues-hoy-440-dia": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla?",
+   "tt": "today"
+  },
+  "despues-hoy-440-noche": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla?",
+   "tt": "today"
+  },
+  "despues-deudas-440-dia": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla?",
+   "tt": "debts"
+  },
+  "despues-deudas-440-noche": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla?",
+   "tt": "debts"
+  },
+  "despues-plata-440-dia": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla?",
+   "tt": "savings"
+  },
+  "despues-plata-440-noche": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla?",
+   "tt": "savings"
+  },
+  "despues-progreso-440-dia": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla?",
+   "tt": "progress"
+  },
+  "despues-progreso-440-noche": {
+   "cuantos": 1,
+   "snap": "- button \"¿Cómo funciona esta pantalla?\"",
+   "nombre": "¿Cómo funciona esta pantalla?",
+   "tt": "progress"
+  }
+ },
+ "c": {
+  "despues-hoy-440-dia": {
+   "q": {
+    "x": 324,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 368,
+    "visible": true
+   },
+   "gear": {
+    "x": 376,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 420,
+    "visible": true
+   },
+   "brand": {
+    "x": 20,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 177.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 146.9,
+   "colorQ": "rgb(255, 255, 255)",
+   "colorGear": "rgb(255, 255, 255)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-hoy-440-noche": {
+   "q": {
+    "x": 324,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 368,
+    "visible": true
+   },
+   "gear": {
+    "x": 376,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 420,
+    "visible": true
+   },
+   "brand": {
+    "x": 20,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 177.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 146.9,
+   "colorQ": "rgb(246, 241, 231)",
+   "colorGear": "rgb(246, 241, 231)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-hoy-320-dia": {
+   "q": {
+    "x": 208,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 252,
+    "visible": true
+   },
+   "gear": {
+    "x": 260,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 304,
+    "visible": true
+   },
+   "brand": {
+    "x": 16,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 173.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 34.9,
+   "colorQ": "rgb(255, 255, 255)",
+   "colorGear": "rgb(255, 255, 255)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-deudas-440-dia": {
+   "q": {
+    "x": 324,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 368,
+    "visible": true
+   },
+   "gear": {
+    "x": 376,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 420,
+    "visible": true
+   },
+   "brand": {
+    "x": 20,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 177.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 146.9,
+   "colorQ": "rgb(255, 255, 255)",
+   "colorGear": "rgb(255, 255, 255)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-deudas-440-noche": {
+   "q": {
+    "x": 324,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 368,
+    "visible": true
+   },
+   "gear": {
+    "x": 376,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 420,
+    "visible": true
+   },
+   "brand": {
+    "x": 20,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 177.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 146.9,
+   "colorQ": "rgb(246, 241, 231)",
+   "colorGear": "rgb(246, 241, 231)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-deudas-320-dia": {
+   "q": {
+    "x": 208,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 252,
+    "visible": true
+   },
+   "gear": {
+    "x": 260,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 304,
+    "visible": true
+   },
+   "brand": {
+    "x": 16,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 173.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 34.9,
+   "colorQ": "rgb(255, 255, 255)",
+   "colorGear": "rgb(255, 255, 255)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-plata-440-dia": {
+   "q": {
+    "x": 324,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 368,
+    "visible": true
+   },
+   "gear": {
+    "x": 376,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 420,
+    "visible": true
+   },
+   "brand": {
+    "x": 20,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 177.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 146.9,
+   "colorQ": "rgb(255, 255, 255)",
+   "colorGear": "rgb(255, 255, 255)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-plata-440-noche": {
+   "q": {
+    "x": 324,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 368,
+    "visible": true
+   },
+   "gear": {
+    "x": 376,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 420,
+    "visible": true
+   },
+   "brand": {
+    "x": 20,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 177.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 146.9,
+   "colorQ": "rgb(246, 241, 231)",
+   "colorGear": "rgb(246, 241, 231)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-plata-320-dia": {
+   "q": {
+    "x": 208,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 252,
+    "visible": true
+   },
+   "gear": {
+    "x": 260,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 304,
+    "visible": true
+   },
+   "brand": {
+    "x": 16,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 173.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 34.9,
+   "colorQ": "rgb(255, 255, 255)",
+   "colorGear": "rgb(255, 255, 255)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-progreso-440-dia": {
+   "q": {
+    "x": 324,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 368,
+    "visible": true
+   },
+   "gear": {
+    "x": 376,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 420,
+    "visible": true
+   },
+   "brand": {
+    "x": 20,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 177.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 146.9,
+   "colorQ": "rgb(255, 255, 255)",
+   "colorGear": "rgb(255, 255, 255)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-progreso-440-noche": {
+   "q": {
+    "x": 324,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 368,
+    "visible": true
+   },
+   "gear": {
+    "x": 376,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 420,
+    "visible": true
+   },
+   "brand": {
+    "x": 20,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 177.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 146.9,
+   "colorQ": "rgb(246, 241, 231)",
+   "colorGear": "rgb(246, 241, 231)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  },
+  "despues-progreso-320-dia": {
+   "q": {
+    "x": 208,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 252,
+    "visible": true
+   },
+   "gear": {
+    "x": 260,
+    "y": 12,
+    "w": 44,
+    "h": 44,
+    "r": 304,
+    "visible": true
+   },
+   "brand": {
+    "x": 16,
+    "y": 12,
+    "w": 157.1,
+    "h": 44,
+    "r": 173.1,
+    "visible": true
+   },
+   "brandCortado": false,
+   "separacion": 8,
+   "brandAlQ": 34.9,
+   "colorQ": "rgb(255, 255, 255)",
+   "colorGear": "rgb(255, 255, 255)",
+   "trazoQ": "1.7",
+   "trazoGear": "1.7",
+   "tamQ": 22,
+   "tamGear": 22,
+   "botonesAyuda": 1,
+   "enLaPagina": 0
+  }
+ },
+ "d": [
+  {
+   "k": "despues-hoy-440-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-hoy-440-dia.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-hoy-440-noche",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-hoy-440-noche.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(246, 241, 231)"
+  },
+  {
+   "k": "despues-hoy-320-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-hoy-320-dia.png",
+   "w": 320,
+   "svgQ": [
+    208,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    271,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-deudas-440-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-deudas-440-dia.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-deudas-440-noche",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-deudas-440-noche.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(246, 241, 231)"
+  },
+  {
+   "k": "despues-deudas-320-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-deudas-320-dia.png",
+   "w": 320,
+   "svgQ": [
+    208,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    271,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-plata-440-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-plata-440-dia.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-plata-440-noche",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-plata-440-noche.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(246, 241, 231)"
+  },
+  {
+   "k": "despues-plata-320-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-plata-320-dia.png",
+   "w": 320,
+   "svgQ": [
+    208,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    271,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-progreso-440-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-progreso-440-dia.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-progreso-440-noche",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-progreso-440-noche.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(246, 241, 231)"
+  },
+  {
+   "k": "despues-progreso-320-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-progreso-320-dia.png",
+   "w": 320,
+   "svgQ": [
+    208,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    271,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-hoy-440-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-hoy-440-dia.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-hoy-440-noche",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-hoy-440-noche.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(246, 241, 231)"
+  },
+  {
+   "k": "despues-hoy-320-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-hoy-320-dia.png",
+   "w": 320,
+   "svgQ": [
+    208,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    271,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-deudas-440-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-deudas-440-dia.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-deudas-440-noche",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-deudas-440-noche.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(246, 241, 231)"
+  },
+  {
+   "k": "despues-deudas-320-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-deudas-320-dia.png",
+   "w": 320,
+   "svgQ": [
+    208,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    271,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-plata-440-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-plata-440-dia.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-plata-440-noche",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-plata-440-noche.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(246, 241, 231)"
+  },
+  {
+   "k": "despues-plata-320-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-plata-320-dia.png",
+   "w": 320,
+   "svgQ": [
+    208,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    271,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-progreso-440-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-progreso-440-dia.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-progreso-440-noche",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-progreso-440-noche.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(246, 241, 231)"
+  },
+  {
+   "k": "despues-progreso-320-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-progreso-320-dia.png",
+   "w": 320,
+   "svgQ": [
+    208,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    271,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-hoy-440-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-hoy-440-dia.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "k": "despues-hoy-440-noche",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-hoy-440-noche.png",
+   "w": 440,
+   "svgQ": [
+    324,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    387,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(246, 241, 231)"
+  },
+  {
+   "k": "despues-hoy-320-dia",
+   "f": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/tmp6/fondo-despues-hoy-320-dia.png",
+   "w": 320,
+   "svgQ": [
+    208,
+    23,
+    22,
+    22
+   ],
+   "svgGear": [
+    271,
+    23,
+    22,
+    22
+   ],
+   "color": "rgb(255, 255, 255)"
+  }
+ ],
+ "e": {
+  "antes-hoy": {
+   "alto": 1244,
+   "ultimo": "door how «¿Cómo funciona esta pantalla?\n»",
+   "ultimoAbajo": 1124,
+   "finalVacio": 120,
+   "ultimosHijos": [
+    "dayTip arriba=0px abajo=0px",
+    "door how arriba=0px abajo=0px"
+   ]
+  },
+  "antes-deudas": {
+   "alto": 1888,
+   "ultimo": "door how «¿Cómo funciona esta pantalla?\n»",
+   "ultimoAbajo": 1768,
+   "finalVacio": 120,
+   "ultimosHijos": [
+    "splitCard arriba=0px abajo=0px",
+    "door how arriba=0px abajo=0px"
+   ]
+  },
+  "antes-plata": {
+   "alto": 1688,
+   "ultimo": "door how «¿Cómo funciona esta pantalla?\n»",
+   "ultimoAbajo": 1568,
+   "finalVacio": 120,
+   "ultimosHijos": [
+    "doors pf-doors arriba=0px abajo=0px",
+    "door how arriba=1px abajo=0px"
+   ]
+  },
+  "antes-progreso": {
+   "alto": 1654,
+   "ultimo": "door how «¿Cómo funciona esta pantalla?\n»",
+   "ultimoAbajo": 1534,
+   "finalVacio": 120,
+   "ultimosHijos": [
+    "paysRow arriba=0px abajo=0px",
+    "door how arriba=1px abajo=0px"
+   ]
+  },
+  "despues-hoy": {
+   "alto": 1176,
+   "ultimo": "dayTip «UN CONSEJO\n\nSi pagás solo el m»",
+   "ultimoAbajo": 1056,
+   "finalVacio": 120,
+   "ultimosHijos": [
+    "stepsCard arriba=0px abajo=0px",
+    "dayTip arriba=0px abajo=0px"
+   ]
+  },
+  "despues-deudas": {
+   "alto": 1820,
+   "ultimo": "splitCard «CUÁNTO VA A CADA DEUDA ESTE ME»",
+   "ultimoAbajo": 1700,
+   "finalVacio": 120,
+   "ultimosHijos": [
+    "planCard arriba=0px abajo=0px",
+    "splitCard arriba=0px abajo=0px"
+   ]
+  },
+  "despues-plata": {
+   "alto": 1635,
+   "ultimo": "doors pf-doors «Anotar a mano\n›\nPRO\nPresupuest»",
+   "ultimoAbajo": 1515,
+   "finalVacio": 120,
+   "ultimosHijos": [
+    "yearlyCard arriba=0px abajo=0px",
+    "doors pf-doors arriba=0px abajo=0px"
+   ]
+  },
+  "despues-progreso": {
+   "alto": 1601,
+   "ultimo": "paysRow «Historial de pagos\n5\n›»",
+   "ultimoAbajo": 1481,
+   "finalVacio": 120,
+   "ultimosHijos": [
+    "stkCard arriba=0px abajo=0px",
+    "paysRow arriba=0px abajo=0px"
+   ]
+  }
+ },
+ "f": {
+  "hoja Ya pagué": {
+   "q": true,
+   "qVisible": false,
+   "engranaje": true,
+   "tema": false,
+   "idioma": false,
+   "botonesAyuda": 1,
+   "barraVisible": true,
+   "body": "",
+   "errores": [],
+   "antesDelModo": true
+  },
+  "hoja de una deuda": {
+   "q": true,
+   "qVisible": false,
+   "engranaje": true,
+   "tema": false,
+   "idioma": false,
+   "botonesAyuda": 1,
+   "barraVisible": true,
+   "body": "scr-full",
+   "errores": [],
+   "antesDelModo": true
+  },
+  "Ajustes": {
+   "q": false,
+   "qVisible": false,
+   "engranaje": false,
+   "tema": false,
+   "idioma": false,
+   "botonesAyuda": 0,
+   "barraVisible": true,
+   "body": "set-mode",
+   "errores": [],
+   "antesDelModo": true,
+   "filaAjustesRecorrido": "",
+   "alVolver": {
+    "q": true,
+    "qVisible": true,
+    "engranaje": true,
+    "tema": false,
+    "idioma": false,
+    "botonesAyuda": 1,
+    "barraVisible": true,
+    "body": ""
+   }
+  },
+  "Armá tu plan": {
+   "q": false,
+   "qVisible": false,
+   "engranaje": false,
+   "tema": true,
+   "idioma": false,
+   "botonesAyuda": 0,
+   "barraVisible": true,
+   "body": "onb-mode",
+   "errores": [],
+   "antesDelModo": true,
+   "alVolver": {
+    "q": true,
+    "qVisible": true,
+    "engranaje": true,
+    "tema": false,
+    "idioma": false,
+    "botonesAyuda": 1,
+    "barraVisible": true,
+    "body": ""
+   }
+  },
+  "bienvenida": {
+   "q": false,
+   "qVisible": false,
+   "engranaje": false,
+   "tema": true,
+   "idioma": true,
+   "botonesAyuda": 0,
+   "barraVisible": true,
+   "body": "onb-mode onb-first onb-barrio",
+   "errores": []
+  }
+ },
+ "g": {
+  "hoy-440": {
+   "pasos": [
+    {
+     "tourI": 0,
+     "q": [
+      324,
+      12,
+      368,
+      56
+     ],
+     "hueco": [
+      31,
+      555,
+      409,
+      655
+     ],
+     "tarjeta": [
+      14,
+      308,
+      426,
+      545
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": "tourB0",
+     "capa": true
+    },
+    {
+     "tourI": 1,
+     "q": [
+      324,
+      12,
+      368,
+      56
+     ],
+     "hueco": [
+      11,
+      155,
+      429,
+      409
+     ],
+     "tarjeta": [
+      14,
+      419,
+      426,
+      631
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": "tourB0",
+     "capa": true
+    },
+    {
+     "tourI": 2,
+     "q": [
+      324,
+      12,
+      368,
+      56
+     ],
+     "hueco": [
+      31,
+      637,
+      409,
+      731
+     ],
+     "tarjeta": [
+      14,
+      390,
+      426,
+      627
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": "tourB0",
+     "capa": true
+    },
+    {
+     "tourI": 3,
+     "q": [
+      324,
+      12,
+      368,
+      56
+     ],
+     "hueco": [
+      113,
+      878,
+      227,
+      947
+     ],
+     "tarjeta": [
+      14,
+      631,
+      426,
+      868
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": "tourB0",
+     "capa": true
+    },
+    {
+     "termino": -1,
+     "botonesAyuda": 1,
+     "q": true
+    }
+   ],
+   "errores": []
+  },
+  "hoy-320": {
+   "pasos": [
+    {
+     "tourI": 0,
+     "q": [
+      208,
+      -520,
+      252,
+      -476
+     ],
+     "hueco": [
+      23,
+      5,
+      297,
+      139
+     ],
+     "tarjeta": [
+      14,
+      149,
+      306,
+      462
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 1,
+     "q": [
+      208,
+      -120,
+      252,
+      -76
+     ],
+     "hueco": [
+      7,
+      5,
+      313,
+      259
+     ],
+     "tarjeta": [
+      14,
+      269,
+      306,
+      421
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 2,
+     "q": [
+      208,
+      -636,
+      252,
+      -592
+     ],
+     "hueco": [
+      23,
+      5,
+      297,
+      106
+     ],
+     "tarjeta": [
+      14,
+      116,
+      306,
+      378
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 3,
+     "q": [
+      208,
+      -636,
+      252,
+      -592
+     ],
+     "hueco": [
+      79,
+      494,
+      167,
+      563
+     ],
+     "tarjeta": [
+      14,
+      196,
+      306,
+      484
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "termino": -1,
+     "botonesAyuda": 1,
+     "q": true
+    }
+   ],
+   "errores": []
+  },
+  "deudas-440": {
+   "pasos": [
+    {
+     "tourI": 0,
+     "q": [
+      324,
+      -785,
+      368,
+      -741
+     ],
+     "hueco": [
+      31,
+      -1,
+      409,
+      285
+     ],
+     "tarjeta": [
+      14,
+      295,
+      426,
+      507
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 1,
+     "q": [
+      324,
+      -785,
+      368,
+      -741
+     ],
+     "hueco": [
+      31,
+      285,
+      409,
+      347
+     ],
+     "tarjeta": [
+      14,
+      357,
+      426,
+      594
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 2,
+     "q": [
+      324,
+      -402,
+      368,
+      -358
+     ],
+     "hueco": [
+      31,
+      5,
+      409,
+      295
+     ],
+     "tarjeta": [
+      14,
+      305,
+      426,
+      542
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "termino": -1,
+     "botonesAyuda": 1,
+     "q": true
+    }
+   ],
+   "errores": []
+  },
+  "deudas-320": {
+   "pasos": [
+    {
+     "tourI": 0,
+     "q": [
+      208,
+      -825,
+      252,
+      -781
+     ],
+     "hueco": [
+      23,
+      5,
+      297,
+      313
+     ],
+     "tarjeta": [
+      14,
+      323,
+      306,
+      475
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 1,
+     "q": [
+      208,
+      -825,
+      252,
+      -781
+     ],
+     "hueco": [
+      23,
+      313,
+      297,
+      375
+     ],
+     "tarjeta": [
+      14,
+      15,
+      306,
+      303
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 2,
+     "q": [
+      208,
+      -388,
+      252,
+      -344
+     ],
+     "hueco": [
+      23,
+      5,
+      297,
+      240
+     ],
+     "tarjeta": [
+      14,
+      250,
+      306,
+      425
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "termino": -1,
+     "botonesAyuda": 1,
+     "q": true
+    }
+   ],
+   "errores": []
+  },
+  "plata-440": {
+   "pasos": [
+    {
+     "tourI": 0,
+     "q": [
+      324,
+      12,
+      368,
+      56
+     ],
+     "hueco": [
+      11,
+      295,
+      429,
+      465
+     ],
+     "tarjeta": [
+      14,
+      475,
+      426,
+      763
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": "tourB0",
+     "capa": true
+    },
+    {
+     "tourI": 1,
+     "q": [
+      324,
+      -604,
+      368,
+      -560
+     ],
+     "hueco": [
+      11,
+      5,
+      429,
+      501
+     ],
+     "tarjeta": [
+      14,
+      511,
+      426,
+      748
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "termino": -1,
+     "botonesAyuda": 1,
+     "q": true
+    }
+   ],
+   "errores": []
+  },
+  "plata-320": {
+   "pasos": [
+    {
+     "tourI": 0,
+     "q": [
+      208,
+      -260,
+      252,
+      -216
+     ],
+     "hueco": [
+      7,
+      5,
+      313,
+      186
+     ],
+     "tarjeta": [
+      14,
+      196,
+      306,
+      443
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 1,
+     "q": [
+      208,
+      -593,
+      252,
+      -549
+     ],
+     "hueco": [
+      7,
+      5,
+      313,
+      239
+     ],
+     "tarjeta": [
+      14,
+      249,
+      306,
+      401
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "termino": -1,
+     "botonesAyuda": 1,
+     "q": true
+    }
+   ],
+   "errores": []
+  },
+  "progreso-440": {
+   "pasos": [
+    {
+     "tourI": 0,
+     "q": [
+      324,
+      12,
+      368,
+      56
+     ],
+     "hueco": [
+      11,
+      129,
+      429,
+      337
+     ],
+     "tarjeta": [
+      14,
+      347,
+      426,
+      584
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": "tourB0",
+     "capa": true
+    },
+    {
+     "tourI": 1,
+     "q": [
+      324,
+      12,
+      368,
+      56
+     ],
+     "hueco": [
+      11,
+      351,
+      429,
+      603
+     ],
+     "tarjeta": [
+      14,
+      613,
+      426,
+      850
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": "tourB0",
+     "capa": true
+    },
+    {
+     "tourI": 2,
+     "q": [
+      324,
+      -584,
+      368,
+      -540
+     ],
+     "hueco": [
+      11,
+      5,
+      429,
+      327
+     ],
+     "tarjeta": [
+      14,
+      337,
+      426,
+      574
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 3,
+     "q": [
+      324,
+      -584,
+      368,
+      -540
+     ],
+     "hueco": [
+      9,
+      319,
+      431,
+      599
+     ],
+     "tarjeta": [
+      14,
+      609,
+      426,
+      872
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 4,
+     "q": [
+      324,
+      -584,
+      368,
+      -540
+     ],
+     "hueco": [
+      11,
+      771,
+      429,
+      841
+     ],
+     "tarjeta": [
+      14,
+      524,
+      426,
+      761
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "termino": -1,
+     "botonesAyuda": 1,
+     "q": true
+    }
+   ],
+   "errores": []
+  },
+  "progreso-320": {
+   "pasos": [
+    {
+     "tourI": 0,
+     "q": [
+      208,
+      -112,
+      252,
+      -68
+     ],
+     "hueco": [
+      7,
+      5,
+      313,
+      213
+     ],
+     "tarjeta": [
+      14,
+      223,
+      306,
+      486
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 1,
+     "q": [
+      208,
+      -112,
+      252,
+      -68
+     ],
+     "hueco": [
+      7,
+      227,
+      313,
+      503
+     ],
+     "tarjeta": [
+      14,
+      42,
+      306,
+      217
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 2,
+     "q": [
+      208,
+      -604,
+      252,
+      -560
+     ],
+     "hueco": [
+      7,
+      5,
+      313,
+      310
+     ],
+     "tarjeta": [
+      14,
+      320,
+      306,
+      495
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 3,
+     "q": [
+      208,
+      -960,
+      252,
+      -916
+     ],
+     "hueco": [
+      1,
+      5,
+      319,
+      279
+     ],
+     "tarjeta": [
+      14,
+      289,
+      306,
+      488
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "tourI": 4,
+     "q": [
+      208,
+      -1113,
+      252,
+      -1069
+     ],
+     "hueco": [
+      7,
+      342,
+      313,
+      412
+     ],
+     "tarjeta": [
+      14,
+      95,
+      306,
+      332
+     ],
+     "qEnHueco": false,
+     "qBajoTarjeta": false,
+     "loQueHayEncimaDelQ": null,
+     "capa": true
+    },
+    {
+     "termino": -1,
+     "botonesAyuda": 1,
+     "q": true
+    }
+   ],
+   "errores": []
+  }
+ }
+}

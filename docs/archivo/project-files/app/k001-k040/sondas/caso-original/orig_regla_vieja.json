@@ -1,0 +1,95 @@
+{
+ "app": "/tmp/claude-0/k001k040/mut/app",
+ "pro_con_grupos": {
+  "mc": "Lo que te queda ₡250,000",
+  "big": "₡250,000",
+  "cajita": "Esta quincena · del 16 al fin de mes ₡250,000 te queda ›",
+  "c1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "c2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡650,000"
+   ],
+   [
+    "Lo que te pasaste",
+    "−₡190,000"
+   ],
+   [
+    "Queda",
+    "−₡190,000"
+   ]
+  ],
+  "hoja": "Por quincena Del 1 al 15 Entra ₡650,000 Sale −₡400,000 Queda ₡250,000 Del 16 al fin de mes Entra ₡650,000 Sale −₡650,000 Lo que te pasaste −₡190,000 Queda −₡190,000 Pasá ₡190,000 de la otra quincena.",
+  "pp_move_en_hoja": true,
+  "pf_q_short_en_hoja": false,
+  "no_alcanza_en_hoy": false,
+  "no_alcanza_en_tu_plata": false,
+  "q1_queda": 250000,
+  "q2_queda": -190000,
+  "lo_que_te_queda": 250000,
+  "errs": []
+ },
+ "pro_apagado": {
+  "mc": "Lo que te queda ₡250,000",
+  "big": "₡250,000",
+  "cajita": "Esta quincena · del 16 al fin de mes ₡250,000 te queda ›",
+  "c1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "c2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡650,000"
+   ],
+   [
+    "Lo que te pasaste",
+    "−₡190,000"
+   ],
+   [
+    "Queda",
+    "−₡190,000"
+   ]
+  ],
+  "hoja": "Por quincena Del 1 al 15 Entra ₡650,000 Sale −₡400,000 Queda ₡250,000 Del 16 al fin de mes Entra ₡650,000 Sale −₡650,000 Lo que te pasaste −₡190,000 Queda −₡190,000 Pasá ₡190,000 de la otra quincena.",
+  "pp_move_en_hoja": true,
+  "pf_q_short_en_hoja": false,
+  "no_alcanza_en_hoy": false,
+  "no_alcanza_en_tu_plata": false,
+  "q1_queda": 250000,
+  "q2_queda": -190000,
+  "lo_que_te_queda": 250000,
+  "errs": []
+ }
+}

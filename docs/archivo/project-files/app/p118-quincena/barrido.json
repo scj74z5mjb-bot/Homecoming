@@ -1,0 +1,10 @@
+{
+ "casos": 200,
+ "sin_quincena": 0,
+ "mal_A_igual_mes": [],
+ "mal_hoy_pantalla": [],
+ "mal_h1_no_pasa_mes": [],
+ "errores": [],
+ "control_regla_de_hoy_distinta_del_mes_desde_16": 70,
+ "control_te_falta_con_mes_alcanza_desde_16": 25
+}

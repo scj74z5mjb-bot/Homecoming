@@ -1,0 +1,406 @@
+/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/v8p/contraste.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  reg=im.crop((x0,y0,x1,y1)); px=list(reg.getdata())
+== corredor-dark-deudas
+  #CFD2DC sobre #343F60   6.86:1  (mín 4.5, [12] px) OK  Debés en total
+  #F6F1E7 sobre #3E496C   7.86:1  (mín 3.0, [28] px) OK  Deudas
+  #B5C6FF sobre #272E3D   8.08:1  (mín 4.5, [17] px) OK  + Agregar una deuda | Cambiar mi pago | ¿Y si…?
+  #F6F1E7 sobre #3B4668   8.25:1  (mín 4.5, [15] px) OK  Todo lo que estás pagando, en un solo lu
+  #F6F1E7 sobre #374263   8.79:1  (mín 3.0, [68] px) OK  ₡16,220,000
+  #CFD2DC sobre #272E3D   9.00:1  (mín 4.5, [12, 13, 15, 20] px) OK  Tus deudas | mínimo ₡55,500 · 36% · toca pagar el 5 | ›
+  #F6F1E7 sobre #343F60   9.21:1  (mín 4.5, [17] px) OK  En 3 deudas. | Ver deuda por deuda
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 4.5, [15, 17, 28] px) OK  Tarjeta | ₡620,000 | Préstamo Popular
+  #F6F1E7 sobre #202532  13.60:1  (mín 4.5, [17] px) OK  ¿Cómo funciona esta pantalla?
+== corredor-dark-hojadeuda
+  #B5C6FF sobre #272E3D   8.08:1  (mín 4.5, [15] px) OK  Cambiar
+  #CFD2DC sobre #272E3D   9.00:1  (mín 4.5, [12, 13] px) OK  Sus datos | Pagaste en total | Bajó ₡117,864 · intereses ₡22,136
+  #B5C6FF sobre #202532   9.10:1  (mín 4.5, [17] px) OK  ‹ Atrás
+  #CFD2DC sobre #202532  10.13:1  (mín 4.5, [12] px) OK  Historial de pagos
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 4.5, [15, 17, 28] px) OK  Saldo | ₡620,000 | Tasa al año
+  #F6F1E7 sobre #202532  13.60:1  (mín 4.5, [17] px) OK  Tarjeta
+== corredor-dark-hoy
+  #B5C6FF sobre #343F60   6.16:1  (mín 4.5, [17] px) OK  01
+  #CFD2DC sobre #354061   6.76:1  (mín 4.5, [12] px) OK  Tu próximo pago
+  #F6F1E7 sobre #3F4A6D   7.74:1  (mín 3.0, [28] px) OK  Hola
+  #252B3A sobre #F1B38C   7.79:1  (mín 4.5, [17] px) OK  Ya pagué
+  #F6F1E7 sobre #3D486A   7.99:1  (mín 4.5, [15] px) OK  Hoy es miércoles 11 de noviembre.
+  #A8D4C8 sobre #272E3D   8.36:1  (mín 4.5, [13] px) OK  56 h menos desde que empezaste
+  #F6F1E7 sobre #394466   8.51:1  (mín 3.0, [68] px) OK  ₡140,000
+  #CFD2DC sobre #272E3D   9.00:1  (mín 4.5, [12, 13, 15, 20] px) OK  Tu deuda, en horas de trabajo | Hasta tu día de pago | hasta el 24
+  #F6F1E7 sobre #343F60   9.21:1  (mín 4.5, [17] px) OK  TarjetaToca pagar el 5 de noviembre. | Ver los 3 pagos del mes
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 4.5, [17, 28] px) OK  h | 1,935 | ₡41,292
+  #F6F1E7 sobre #202532  13.60:1  (mín 4.5, [12, 17] px) OK  Tus próximos pasos | Anotar un pago extra | ¿Cómo funciona esta pantalla?
+== corredor-dark-plata
+  #CFD2DC sobre #343F60   6.86:1  (mín 4.5, [12] px) OK  Lo que te queda
+  #F6F1E7 sobre #3D486B   7.98:1  (mín 3.0, [28] px) OK  Tu plata
+  #B5C6FF sobre #272E3D   8.08:1  (mín 4.5, [17] px) OK  + Agregar un gasto del año
+  #F6F1E7 sobre #394566   8.41:1  (mín 4.5, [15] px) OK  Lo que te queda este mes.
+  #CFD2DC sobre #272E3D   9.00:1  (mín 4.5, [12, 13, 15, 20] px) OK  Por día | del mes, parejo | Hasta tu día de pago
+  #F6F1E7 sobre #354061   9.07:1  (mín 3.0, [68] px) OK  ₡41,292
+  #202532 sobre #B5C6FF   9.10:1  (mín 4.5, [12] px) OK  PRO
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 4.5, [17, 20, 28] px) OK  ₡1,300 | 13 días | ₡800,000
+  #F6F1E7 sobre #202532  13.60:1  (mín 4.5, [17] px) OK  Anotar a mano | Presupuesto por grupo | ¿Cómo funciona esta pantalla?
+== corredor-dark-progreso
+  #202532 sobre #E98664   5.87:1  (mín 3.0, [20] px) OK  2
+  #202532 sobre #7BA3F6   6.13:1  (mín 3.0, [20] px) OK  1
+  #202532 sobre #21BFA0   6.58:1  (mín 3.0, [20] px) OK  3
+  #CFD2DC sobre #343F60   6.86:1  (mín 4.5, [12] px) OK  horas a casa
+  #F6F1E7 sobre #3E496C   7.86:1  (mín 3.0, [28] px) OK  Progreso
+  #B5C6FF sobre #272E3D   8.08:1  (mín 4.5, [17] px) OK  Agregué | Usé
+  #A8D4C8 sobre #272E3D   8.36:1  (mín 4.5, [12] px) OK  1 mes | 2 meses
+  #F6F1E7 sobre #384365   8.64:1  (mín 3.0, [68] px) OK  56
+  #F6F1E7 sobre #364162   8.93:1  (mín 3.0, [68] px) OK  h
+  #CFD2DC sobre #272E3D   9.00:1  (mín 4.5, [12, 15] px) OK  Tus intereses | pagaste este año | Tu lista
+  #F6F1E7 sobre #343F60   9.21:1  (mín 4.5, [15, 17] px) OK  Faltan 117 h para un mes de trabajo. | Cuánto del camino llevás | 2%
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 4.5, [15, 17, 20, 28] px) OK  ₡331,949 | Con tu plan te ahorrás | ₡2,340,015
+  #F6F1E7 sobre #202532  13.60:1  (mín 4.5, [17] px) OK  Tus logros | 8 de 26 | Historial de pagos
+== corredor-dark-yapague
+  #252B3A sobre #F1B38C   7.79:1  (mín 4.5, [17] px) OK  Anotar el pago
+  #A8D4C8 sobre #202532   9.41:1  (mín 3.0, [20] px) OK  15 h
+  #CFD2DC sobre #202532  10.13:1  (mín 4.5, [12, 13] px) OK  Total pagado | Bajó la deuda | Horas a casa
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 3.0, [68] px) OK  140,000
+  #F6F1E7 sobre #202532  13.60:1  (mín 4.5, [17, 20, 28] px) OK  Ya pagué | Tarjeta | ₡121,400
+== corredor-light-deudas
+  #FFFFFF sobre #4A64BE   5.44:1  (mín 3.0, [28] px) OK  Deudas
+  #DCE3F7 sobre #304DB5   5.74:1  (mín 4.5, [12] px) OK  Debés en total
+  #FFFFFF sobre #425DBB   5.97:1  (mín 4.5, [15] px) OK  Todo lo que estás pagando, en un solo lu
+  #53596A sobre #FFFFFF   6.99:1  (mín 4.5, [12, 13, 15, 20] px) OK  Tus deudas | mínimo ₡55,500 · 36% · toca pagar el 5 | ›
+  #FFFFFF sobre #324FB6   7.17:1  (mín 3.0, [68] px) OK  ₡16,220,000
+  #FFFFFF sobre #304DB5   7.36:1  (mín 4.5, [17] px) OK  En 3 deudas. | Ver deuda por deuda
+  #304DB5 sobre #FFFFFF   7.36:1  (mín 4.5, [17] px) OK  + Agregar una deuda | Cambiar mi pago | ¿Y si…?
+  #252B3A sobre #F6F1E7  12.56:1  (mín 4.5, [17] px) OK  ¿Cómo funciona esta pantalla?
+  #252B3A sobre #FFFFFF  14.14:1  (mín 4.5, [15, 17, 28] px) OK  Tarjeta | ₡620,000 | Préstamo Popular
+== corredor-light-hojadeuda
+  #53596A sobre #F6F1E7   6.21:1  (mín 4.5, [12] px) OK  Historial de pagos
+  #304DB5 sobre #F6F1E7   6.54:1  (mín 4.5, [17] px) OK  ‹ Atrás
+  #53596A sobre #FFFFFF   6.99:1  (mín 4.5, [12, 13] px) OK  Sus datos | Pagaste en total | Bajó ₡117,864 · intereses ₡22,136
+  #304DB5 sobre #FFFFFF   7.36:1  (mín 4.5, [15] px) OK  Cambiar
+  #252B3A sobre #F6F1E7  12.56:1  (mín 4.5, [17] px) OK  Tarjeta
+  #252B3A sobre #FFFFFF  14.14:1  (mín 4.5, [15, 17, 28] px) OK  Saldo | ₡620,000 | Tasa al año
+== corredor-light-hoy
+  #FFFFFF sobre #4B65BF   5.37:1  (mín 3.0, [28] px) OK  Hola
+  #DCE3F7 sobre #324FB6   5.59:1  (mín 4.5, [12] px) OK  Tu próximo pago
+  #FFFFFF sobre #4661BD   5.67:1  (mín 4.5, [15] px) OK  Hoy es miércoles 11 de noviembre.
+  #304DB5 sobre #DBE5F1   5.78:1  (mín 4.5, [17] px) OK  01
+  #FFFFFF sobre #3B57B9   6.46:1  (mín 3.0, [68] px) OK  ₡140,000
+  #53596A sobre #FFFFFF   6.99:1  (mín 4.5, [12, 13, 15, 20] px) OK  Tu deuda, en horas de trabajo | Hasta tu día de pago | hasta el 24
+  #285F55 sobre #FFFFFF   7.35:1  (mín 4.5, [13] px) OK  56 h menos desde que empezaste
+  #FFFFFF sobre #304DB5   7.36:1  (mín 4.5, [17] px) OK  TarjetaToca pagar el 5 de noviembre. | Ver los 3 pagos del mes
+  #252B3A sobre #F1B38C   7.79:1  (mín 4.5, [17] px) OK  Ya pagué
+  #252B3A sobre #F6F1E7  12.56:1  (mín 4.5, [12, 17] px) OK  Tus próximos pasos | Anotar un pago extra | ¿Cómo funciona esta pantalla?
+  #252B3A sobre #FFFFFF  14.14:1  (mín 4.5, [17, 28] px) OK  h | 1,935 | ₡41,292
+== corredor-light-plata
+  #FFFFFF sobre #4761BD   5.66:1  (mín 3.0, [28] px) OK  Tu plata
+  #DCE3F7 sobre #304DB5   5.74:1  (mín 4.5, [12] px) OK  Lo que te queda
+  #FFFFFF sobre #3E59BA   6.28:1  (mín 4.5, [15] px) OK  Lo que te queda este mes.
+  #F6F1E7 sobre #304DB5   6.54:1  (mín 4.5, [12] px) OK  PRO
+  #53596A sobre #FFFFFF   6.99:1  (mín 4.5, [12, 13, 15, 20] px) OK  Por día | del mes, parejo | Hasta tu día de pago
+  #FFFFFF sobre #304DB5   7.36:1  (mín 3.0, [68] px) OK  ₡41,292
+  #304DB5 sobre #FFFFFF   7.36:1  (mín 4.5, [17] px) OK  + Agregar un gasto del año
+  #252B3A sobre #F6F1E7  12.56:1  (mín 4.5, [17] px) OK  Anotar a mano | Presupuesto por grupo | ¿Cómo funciona esta pantalla?
+  #252B3A sobre #FFFFFF  14.14:1  (mín 4.5, [17, 20, 28] px) OK  ₡1,300 | 13 días | ₡800,000
+== corredor-light-progreso
+  #FFFFFF sobre #009276   3.91:1  (mín 3.0, [20] px) OK  3
+  #FFFFFF sobre #5277C7   4.35:1  (mín 3.0, [20] px) OK  1
+  #FFFFFF sobre #B95C3A   4.51:1  (mín 3.0, [20] px) OK  2
+  #FFFFFF sobre #4963BE   5.51:1  (mín 3.0, [28] px) OK  Progreso
+  #DCE3F7 sobre #304DB5   5.74:1  (mín 4.5, [12] px) OK  horas a casa
+  #FFFFFF sobre #3955B8   6.63:1  (mín 3.0, [68] px) OK  56
+  #53596A sobre #FFFFFF   6.99:1  (mín 4.5, [12, 15] px) OK  Tus intereses | pagaste este año | Tu lista
+  #FFFFFF sobre #3450B6   7.07:1  (mín 3.0, [68] px) OK  h
+  #285F55 sobre #FFFFFF   7.35:1  (mín 4.5, [12] px) OK  1 mes | 2 meses
+  #FFFFFF sobre #304DB5   7.36:1  (mín 4.5, [15, 17] px) OK  Faltan 117 h para un mes de trabajo. | Cuánto del camino llevás | 2%
+  #304DB5 sobre #FFFFFF   7.36:1  (mín 4.5, [17] px) OK  Agregué | Usé
+  #252B3A sobre #F6F1E7  12.56:1  (mín 4.5, [17] px) OK  Tus logros | 8 de 26 | Historial de pagos
+  #252B3A sobre #FFFFFF  14.14:1  (mín 4.5, [15, 17, 20, 28] px) OK  ₡331,949 | Con tu plan te ahorrás | ₡2,340,015
+== corredor-light-yapague
+  #53596A sobre #F6F1E7   6.21:1  (mín 4.5, [12, 13] px) OK  Total pagado | Bajó la deuda | Horas a casa
+  #285F55 sobre #F6F1E7   6.53:1  (mín 3.0, [20] px) OK  15 h
+  #252B3A sobre #F1B38C   7.79:1  (mín 4.5, [17] px) OK  Anotar el pago
+  #252B3A sobre #F6F1E7  12.56:1  (mín 4.5, [17, 20, 28] px) OK  Ya pagué | Tarjeta | ₡121,400
+  #252B3A sobre #FFFFFF  14.14:1  (mín 3.0, [68] px) OK  140,000
+== sincrema-light-deudas
+  #FFFFFF sobre #4A64BE   5.44:1  (mín 3.0, [28] px) OK  Deudas
+  #575E6E sobre #F1F0EC   5.70:1  (mín 4.5, [12, 13, 15, 20] px) OK  Tus deudas | mínimo ₡55,500 · 36% · toca pagar el 5 | ›
+  #DCE3F7 sobre #304DB5   5.74:1  (mín 4.5, [12] px) OK  Debés en total
+  #FFFFFF sobre #425DBB   5.97:1  (mín 4.5, [15] px) OK  Todo lo que estás pagando, en un solo lu
+  #304DB5 sobre #F1F0EC   6.45:1  (mín 4.5, [17] px) OK  + Agregar una deuda | Cambiar mi pago | ¿Y si…?
+  #FFFFFF sobre #324FB6   7.17:1  (mín 3.0, [68] px) OK  ₡16,220,000
+  #FFFFFF sobre #304DB5   7.36:1  (mín 4.5, [17] px) OK  En 3 deudas. | Ver deuda por deuda
+  #252B3A sobre #F1F0EC  12.40:1  (mín 4.5, [15, 17, 28] px) OK  Tarjeta | ₡620,000 | Préstamo Popular
+  #252B3A sobre #FBFAF8  13.55:1  (mín 4.5, [17] px) OK  ¿Cómo funciona esta pantalla?
+== sincrema-light-hoy
+  #FFFFFF sobre #4B65BF   5.37:1  (mín 3.0, [28] px) OK  Hola
+  #DCE3F7 sobre #324FB6   5.59:1  (mín 4.5, [12] px) OK  Tu próximo pago
+  #FFFFFF sobre #4661BD   5.67:1  (mín 4.5, [15] px) OK  Hoy es miércoles 11 de noviembre.
+  #575E6E sobre #F1F0EC   5.70:1  (mín 4.5, [12, 13, 15, 20] px) OK  Tu deuda, en horas de trabajo | Hasta tu día de pago | hasta el 24
+  #304DB5 sobre #DBE5F1   5.78:1  (mín 4.5, [17] px) OK  01
+  #285F55 sobre #F1F0EC   6.44:1  (mín 4.5, [13] px) OK  56 h menos desde que empezaste
+  #FFFFFF sobre #3B57B9   6.46:1  (mín 3.0, [68] px) OK  ₡140,000
+  #FFFFFF sobre #304DB5   7.36:1  (mín 4.5, [17] px) OK  TarjetaToca pagar el 5 de noviembre. | Ver los 3 pagos del mes
+  #252B3A sobre #F1B38C   7.79:1  (mín 4.5, [17] px) OK  Ya pagué
+  #252B3A sobre #F1F0EC  12.40:1  (mín 4.5, [17, 28] px) OK  h | 1,935 | ₡41,292
+  #252B3A sobre #FBFAF8  13.55:1  (mín 4.5, [12, 17] px) OK  Tus próximos pasos | Anotar un pago extra | ¿Cómo funciona esta pantalla?
+== vidrio-dark-deudas
+  #CFD2DC sobre #2F3C6E   6.98:1  (mín 4.5, [12] px) OK  Debés en total
+  #B5C6FF sobre #303244   7.50:1  (mín 4.5, [17] px) OK  + Agregar una deuda
+  #CFD2DC sobre #353645   7.88:1  (mín 4.5, [20] px) OK  ›
+  #CFD2DC sobre #343644   7.91:1  (mín 4.5, [20] px) OK  ›
+  #CFD2DC sobre #32354A   7.97:1  (mín 4.5, [13] px) OK  cuota ₡165,000 · 18% · toca pagar el 15
+  #B5C6FF sobre #272E3D   8.08:1  (mín 4.5, [17] px) OK  Cambiar mi pago | ¿Y si…? | Revisar mi plan paso a paso
+  #CFD2DC sobre #313447   8.12:1  (mín 4.5, [13] px) OK  cuota ₡215,000 · 11.5% · toca pagar el 2
+  #CFD2DC sobre #2F344A   8.13:1  (mín 4.5, [13] px) OK  mínimo ₡55,500 · 36% · toca pagar el 5
+  #CFD2DC sobre #2D344A   8.17:1  (mín 4.5, [13] px) OK  mínimo ₡55,500 · 36% · toca pagar el 5
+  #CFD2DC sobre #2C3248   8.39:1  (mín 4.5, [12] px) OK  Tus deudas
+  #CFD2DC sobre #2F3243   8.39:1  (mín 4.5, [20] px) OK  ›
+  #CFD2DC sobre #272E3D   9.00:1  (mín 4.5, [12, 13, 15] px) OK  Tu plan | al mes, a tus deudas | Cuánto va a cada deuda este mes
+  #F6F1E7 sobre #2F3C6E   9.36:1  (mín 4.5, [15, 17, 28, 68] px) OK  Deudas | Todo lo que estás pagando, en un solo lu | ₡16,220,000
+  #F6F1E7 sobre #343646  10.59:1  (mín 4.5, [17] px) OK  ₡6,400,000
+  #F6F1E7 sobre #31354A  10.73:1  (mín 4.5, [17] px) OK  Préstamo Popular
+  #F6F1E7 sobre #333545  10.75:1  (mín 4.5, [17] px) OK  ₡620,000
+  #F6F1E7 sobre #323448  10.84:1  (mín 4.5, [17] px) OK  Carro
+  #F6F1E7 sobre #2D3349  11.10:1  (mín 4.5, [17] px) OK  Tarjeta
+  #F6F1E7 sobre #2F3244  11.23:1  (mín 4.5, [17] px) OK  ₡9,200,000
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 4.5, [15, 17, 28] px) OK  ₡520,000 | Tus pagos | ₡435,500
+  #F6F1E7 sobre #1A1E29  14.79:1  (mín 4.5, [17] px) OK  ¿Cómo funciona esta pantalla?
+== vidrio-dark-hojadeuda
+  #CBD6FF sobre #3A3944   7.90:1  (mín 4.5, [15] px) OK  Cambiar
+  #D3D6DF sobre #323849   8.04:1  (mín 4.5, [13] px) OK  Bajó ₡114,431 · intereses ₡25,569
+  #D3D6DF sobre #2F3646   8.32:1  (mín 4.5, [13] px) OK  Bajó ₡117,864 · intereses ₡22,136
+  #D3D6DF sobre #272D3B   9.48:1  (mín 4.5, [12] px) OK  Sus datos
+  #D3D6DF sobre #282C36   9.61:1  (mín 4.5, [13] px) OK  13 h
+  #D3D6DF sobre #272C37   9.63:1  (mín 4.5, [13] px) OK  Pagaste en total
+  #D3D6DF sobre #272C35   9.65:1  (mín 4.5, [13] px) OK  14 h
+  #F6F1E7 sobre #313748  10.54:1  (mín 4.5, [17] px) OK  5 de agosto de 2026
+  #F6F1E7 sobre #353642  10.61:1  (mín 4.5, [17] px) OK  ₡620,000
+  #CBD6FF sobre #1E2330  10.91:1  (mín 4.5, [17] px) OK  ‹ Atrás
+  #F6F1E7 sobre #2E3444  11.03:1  (mín 4.5, [17] px) OK  5 de setiembre de 2026
+  #F6F1E7 sobre #2E3342  11.18:1  (mín 4.5, [17] px) OK  Pagos anotados
+  #F6F1E7 sobre #30323F  11.28:1  (mín 4.5, [17] px) OK  36%
+  #F6F1E7 sobre #2D303E  11.63:1  (mín 4.5, [17] px) OK  Horas a casa
+  #F6F1E7 sobre #2B303D  11.71:1  (mín 4.5, [17] px) OK  ₡55,500
+  #F6F1E7 sobre #2A2F3A  11.91:1  (mín 4.5, [15] px) OK  Intereses
+  #D3D6DF sobre #161A28  11.92:1  (mín 4.5, [12] px) OK  Historial de pagos
+  #F6F1E7 sobre #282E39  12.11:1  (mín 4.5, [17] px) OK  ₡140,000
+  #F6F1E7 sobre #292D38  12.22:1  (mín 4.5, [17] px) OK  ₡140,000
+  #F6F1E7 sobre #272D3B  12.23:1  (mín 4.5, [17] px) OK  Saldo | Tasa al año | Pago mínimo
+  #F6F1E7 sobre #282D38  12.25:1  (mín 4.5, [15] px) OK  Bajó la deuda
+  #F6F1E7 sobre #292C36  12.37:1  (mín 4.5, [15] px) OK  ₡232,295 | ₡47,705
+  #F6F1E7 sobre #282C36  12.41:1  (mín 4.5, [17] px) OK  27 h | 2
+  #F6F1E7 sobre #272C37  12.42:1  (mín 3.0, [28] px) OK  ₡280,000
+  #F6F1E7 sobre #1E2330  13.94:1  (mín 4.5, [17] px) OK  Tarjeta
+== vidrio-dark-hoy
+  #B5C6FF sobre #384054   6.15:1  (mín 4.5, [17] px) OK  01
+  #CFD2DC sobre #2F3C6E   6.98:1  (mín 4.5, [12] px) OK  Tu próximo pago
+  #A8D4C8 sobre #32354A   7.41:1  (mín 4.5, [13] px) OK  56 h menos desde que empezaste
+  #252B3A sobre #F1B38C   7.79:1  (mín 4.5, [17] px) OK  Ya pagué
+  #CFD2DC sobre #31354B   7.98:1  (mín 4.5, [12] px) OK  Tu deuda, en horas de trabajo
+  #CFD2DC sobre #31354A   8.00:1  (mín 4.5, [12] px) OK  Tu deuda, en horas de trabajo
+  #CFD2DC sobre #323547   8.01:1  (mín 4.5, [12] px) OK  Hasta tu día de pago
+  #CFD2DC sobre #323447   8.09:1  (mín 4.5, [13] px) OK  hasta el 24
+  #CFD2DC sobre #272E3D   9.00:1  (mín 4.5, [12, 15, 20] px) OK  Decidí antes de que llegue a dónde va ca | › | Un consejo
+  #F6F1E7 sobre #3E3E4E   9.31:1  (mín 4.5, [15] px) OK  Anotar un pago extra
+  #F6F1E7 sobre #2F3C6E   9.36:1  (mín 4.5, [15, 17, 28, 68] px) OK  Hola | Hoy es miércoles 11 de noviembre. | ₡140,000
+  #F6F1E7 sobre #3D3C4A   9.60:1  (mín 4.5, [15] px) OK  Anotar un pago extra
+  #F6F1E7 sobre #383C52   9.63:1  (mín 4.5, [15] px) OK  Ver los 3 pagos del mes
+  #F6F1E7 sobre #373A4E   9.93:1  (mín 4.5, [15] px) OK  Ver los 3 pagos del mes
+  #F6F1E7 sobre #3C3946  10.00:1  (mín 4.5, [12] px) OK  Tus próximos pasos
+  #F6F1E7 sobre #343646  10.59:1  (mín 3.0, [28] px) OK  h
+  #F6F1E7 sobre #323547  10.75:1  (mín 3.0, [28] px) OK  1,935
+  #F6F1E7 sobre #303345  11.07:1  (mín 3.0, [28] px) OK  ₡41,292
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 4.5, [17] px) OK  Tu aguinaldo | Si pagás solo el mínimo de la tarjeta, l
+  #F6F1E7 sobre #1A1E29  14.79:1  (mín 4.5, [17] px) OK  ¿Cómo funciona esta pantalla?
+== vidrio-dark-plata
+  #CFD2DC sobre #2F3C6E   6.98:1  (mín 4.5, [12] px) OK  Lo que te queda
+  #CFD2DC sobre #2F354A   8.04:1  (mín 4.5, [13] px) OK  hasta el 24
+  #CFD2DC sobre #323448   8.08:1  (mín 4.5, [12] px) OK  Lo básico hasta tu día de pago
+  #B5C6FF sobre #272E3D   8.08:1  (mín 4.5, [17] px) OK  + Agregar un gasto del año
+  #CFD2DC sobre #323447   8.09:1  (mín 4.5, [15] px) OK  te quedan de ₡800,000
+  #CFD2DC sobre #2D344C   8.15:1  (mín 4.5, [12] px) OK  Hasta tu día de pago
+  #CFD2DC sobre #2D3248   8.37:1  (mín 4.5, [13] px) OK  del mes, parejo
+  #CFD2DC sobre #2C3248   8.39:1  (mín 4.5, [12] px) OK  Por día
+  #CFD2DC sobre #272E3D   9.00:1  (mín 4.5, [12, 13, 15, 20] px) OK  Tu mes | › | Por pagar
+  #202532 sobre #B5C6FF   9.10:1  (mín 4.5, [12] px) OK  PRO
+  #F6F1E7 sobre #2F3C6E   9.36:1  (mín 3.0, [15, 28, 68] px) OK  Tu plata | Lo que te queda este mes. | ₡41,292
+  #F6F1E7 sobre #343546  10.70:1  (mín 3.0, [20] px) OK  13 días
+  #F6F1E7 sobre #323548  10.73:1  (mín 3.0, [28] px) OK  ₡800,000
+  #F6F1E7 sobre #303345  11.07:1  (mín 3.0, [20] px) OK  ₡1,300
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 4.5, [17, 20] px) OK  Te llega al mes | ₡1,450,000 | Lo básico
+  #F6F1E7 sobre #1A1E29  14.79:1  (mín 4.5, [17] px) OK  Anotar a mano | Presupuesto por grupo | ¿Cómo funciona esta pantalla?
+== vidrio-dark-progreso
+  #202532 sobre #E98664   5.87:1  (mín 3.0, [20] px) OK  2
+  #202532 sobre #7BA3F6   6.13:1  (mín 3.0, [20] px) OK  1
+  #202532 sobre #21BFA0   6.58:1  (mín 3.0, [20] px) OK  3
+  #CFD2DC sobre #2F3C6E   6.98:1  (mín 4.5, [12] px) OK  horas a casa
+  #B5C6FF sobre #272E3D   8.08:1  (mín 4.5, [17] px) OK  Agregué | Usé
+  #CFD2DC sobre #323346   8.19:1  (mín 4.5, [12] px) OK  Tu lista
+  #CFD2DC sobre #2F3349   8.22:1  (mín 4.5, [15] px) OK  pagaste este año
+  #A8D4C8 sobre #272E3D   8.36:1  (mín 4.5, [12] px) OK  1 mes | 2 meses
+  #CFD2DC sobre #2E3246   8.37:1  (mín 4.5, [12] px) OK  La próxima
+  #CFD2DC sobre #2C3248   8.39:1  (mín 4.5, [12] px) OK  Tus intereses
+  #CFD2DC sobre #282F44   8.80:1  (mín 4.5, [15] px) OK  mar. 2027
+  #CFD2DC sobre #272E3D   9.00:1  (mín 4.5, [12, 15] px) OK  Ahorro de emergencia | 2.2 meses de lo básico | 3 meses
+  #CFD2DC sobre #222B40   9.35:1  (mín 4.5, [15] px) OK  mar. 2029
+  #F6F1E7 sobre #2F3C6E   9.36:1  (mín 4.5, [15, 17, 28, 68] px) OK  Progreso | h | 56
+  #CFD2DC sobre #21293C   9.61:1  (mín 4.5, [15] px) OK  mar. 2030
+  #F6F1E7 sobre #353645  10.57:1  (mín 4.5, [17] px) OK  ₡2,340,015
+  #F6F1E7 sobre #323549  10.71:1  (mín 4.5, [17] px) OK  Ver tus intereses
+  #F6F1E7 sobre #2D354C  10.81:1  (mín 4.5, [17] px) OK  Con tu plan te ahorrás
+  #F6F1E7 sobre #2D3349  11.10:1  (mín 3.0, [28] px) OK  ₡331,949
+  #F6F1E7 sobre #2D3146  11.38:1  (mín 3.0, [20] px) OK  Tarjeta
+  #F6F1E7 sobre #2D3144  11.41:1  (mín 4.5, [15] px) OK  en 4 meses
+  #F6F1E7 sobre #2A2F42  11.78:1  (mín 4.5, [17] px) OK  Préstamo Popular
+  #F6F1E7 sobre #2A2F41  11.80:1  (mín 4.5, [15] px) OK  en 2 años y 4 meses
+  #F6F1E7 sobre #272E3D  12.08:1  (mín 4.5, [17, 28] px) OK  ₡1,800,000 | Siguiente paso | faltan ₡600,000
+  #F6F1E7 sobre #272D3E  12.18:1  (mín 4.5, [17] px) OK  Carro
+  #F6F1E7 sobre #272C3D  12.32:1  (mín 4.5, [15] px) OK  en 3 años y 4 meses
+  #F6F1E7 sobre #1A1E29  14.79:1  (mín 4.5, [17] px) OK  Tus logros | 8 de 26 | Historial de pagos
+== vidrio-dark-yapague
+  #252B3A sobre #F1B38C   7.79:1  (mín 4.5, [17] px) OK  Anotar el pago
+  #D3D6DF sobre #1F2537  10.49:1  (mín 4.5, [13] px) OK  Intereses ₡18,600 · 11 de noviembre de 2
+  #A8D4C8 sobre #181B26  10.56:1  (mín 3.0, [20] px) OK  15 h
+  #D3D6DF sobre #1D2232  10.89:1  (mín 4.5, [13] px) OK  Lo que pagás por encima de los intereses
+  #D3D6DF sobre #1B2030  11.15:1  (mín 4.5, [13] px) OK  Lo que pagás por encima de los intereses
+  #D3D6DF sobre #1A1F2E  11.30:1  (mín 4.5, [13] px) OK  Homecoming nunca mueve plata, solo anota
+  #D3D6DF sobre #1A1F2D  11.31:1  (mín 4.5, [12] px) OK  Horas a casa
+  #D3D6DF sobre #191D29  11.57:1  (mín 4.5, [12] px) OK  Bajó la deuda
+  #D3D6DF sobre #171C2A  11.69:1  (mín 4.5, [12] px) OK  Total pagado
+  #F6F1E7 sobre #272C39  12.39:1  (mín 3.0, [68] px) OK  140,000
+  #F6F1E7 sobre #1E2435  13.73:1  (mín 4.5, [17] px) OK  Cambiar intereses o fecha
+  #F6F1E7 sobre #23222A  13.99:1  (mín 3.0, [28] px) OK  Ya pagué
+  #F6F1E7 sobre #22222B  14.01:1  (mín 4.5, [17] px) OK  Tarjeta
+  #F6F1E7 sobre #181C26  15.13:1  (mín 3.0, [20] px) OK  ₡121,400
+== vidrio-light-deudas
+  #DCE3F7 sobre #304DB5   5.74:1  (mín 4.5, [12] px) OK  Debés en total
+  #53596A sobre #FCE7DA   5.85:1  (mín 4.5, [20] px) OK  ›
+  #53596A sobre #FCE7D9   5.85:1  (mín 4.5, [20] px) OK  ›
+  #53596A sobre #FBEBE1   6.01:1  (mín 4.5, [20] px) OK  ›
+  #53596A sobre #F7EDE7   6.06:1  (mín 4.5, [13] px) OK  mínimo ₡55,500 · 36% · toca pagar el 5
+  #53596A sobre #F6EDE8   6.06:1  (mín 4.5, [13] px) OK  cuota ₡165,000 · 18% · toca pagar el 15
+  #53596A sobre #F3EFEF   6.12:1  (mín 4.5, [12] px) OK  Tus deudas
+  #53596A sobre #F5F0ED   6.18:1  (mín 4.5, [13] px) OK  cuota ₡215,000 · 11.5% · toca pagar el 2
+  #53596A sobre #FBEFE8   6.19:1  (mín 4.5, [13] px) OK  cuota ₡165,000 · 18% · toca pagar el 15
+  #53596A sobre #FDEFE6   6.21:1  (mín 4.5, [13] px) OK  cuota ₡215,000 · 11.5% · toca pagar el 2
+  #53596A sobre #F9F0EB   6.22:1  (mín 4.5, [13] px) OK  mínimo ₡55,500 · 36% · toca pagar el 5
+  #304DB5 sobre #FDF0E7   6.58:1  (mín 4.5, [17] px) OK  + Agregar una deuda
+  #53596A sobre #FBF8F3   6.60:1  (mín 4.5, [12, 13, 15] px) OK  Tu plan | al mes, a tus deudas | Cuánto va a cada deuda este mes
+  #304DB5 sobre #FBF8F3   6.94:1  (mín 4.5, [17] px) OK  Cambiar mi pago | ¿Y si…? | Revisar mi plan paso a paso
+  #FFFFFF sobre #304DB5   7.36:1  (mín 4.5, [15, 17, 28, 68] px) OK  Deudas | Todo lo que estás pagando, en un solo lu | ₡16,220,000
+  #252B3A sobre #FCE8DC  11.93:1  (mín 4.5, [17] px) OK  ₡620,000 | ₡6,400,000
+  #252B3A sobre #FAECE3  12.23:1  (mín 4.5, [17] px) OK  ₡9,200,000
+  #252B3A sobre #F4EFED  12.40:1  (mín 4.5, [17] px) OK  Préstamo Popular
+  #252B3A sobre #F5F0E6  12.45:1  (mín 4.5, [17] px) OK  ¿Cómo funciona esta pantalla?
+  #252B3A sobre #FCEFE7  12.55:1  (mín 4.5, [17] px) OK  Carro
+  #252B3A sobre #F6F1EF  12.62:1  (mín 4.5, [17] px) OK  Tarjeta
+  #252B3A sobre #FBF8F3  13.35:1  (mín 4.5, [15, 17, 28] px) OK  ₡520,000 | Tus pagos | ₡435,500
+== vidrio-light-hojadeuda
+  #CBD6FF sobre #595666   4.95:1  (mín 4.5, [15] px) OK  Cambiar
+  #D3D6DF sobre #495374   5.21:1  (mín 4.5, [13] px) OK  Bajó ₡114,431 · intereses ₡25,569
+  #D3D6DF sobre #4A526D   5.32:1  (mín 4.5, [13] px) OK  Bajó ₡117,864 · intereses ₡22,136
+  #D3D6DF sobre #4B515C   5.49:1  (mín 4.5, [13] px) OK  13 h
+  #D3D6DF sobre #4B505C   5.56:1  (mín 4.5, [13] px) OK  Pagaste en total
+  #D3D6DF sobre #4B505B   5.56:1  (mín 4.5, [13] px) OK  14 h
+  #F6F1E7 sobre #495272   6.83:1  (mín 4.5, [17] px) OK  5 de agosto de 2026
+  #F6F1E7 sobre #4A526C   6.87:1  (mín 4.5, [17] px) OK  5 de setiembre de 2026
+  #F6F1E7 sobre #4B5268   6.89:1  (mín 4.5, [17] px) OK  Pagos anotados
+  #F6F1E7 sobre #4B5263   6.94:1  (mín 4.5, [17] px) OK  Horas a casa
+  #F6F1E7 sobre #4B515F   7.06:1  (mín 4.5, [15, 17] px) OK  Intereses | ₡140,000
+  #F6F1E7 sobre #4C505D   7.14:1  (mín 4.5, [17] px) OK  ₡140,000
+  #F6F1E7 sobre #4B505C   7.17:1  (mín 4.5, [15] px) OK  Bajó la deuda
+  #F6F1E7 sobre #4A505C   7.19:1  (mín 3.0, [28] px) OK  ₡280,000
+  #F6F1E7 sobre #4E4E62   7.20:1  (mín 4.5, [17] px) OK  ₡620,000
+  #F6F1E7 sobre #4C4F5A   7.25:1  (mín 4.5, [15, 17] px) OK  ₡232,295 | 2
+  #F6F1E7 sobre #4C4F59   7.26:1  (mín 4.5, [15, 17] px) OK  ₡47,705 | 27 h
+  #D3D6DF sobre #343E5A   7.29:1  (mín 4.5, [12] px) OK  Sus datos
+  #D3D6DF sobre #353C4E   7.58:1  (mín 4.5, [12] px) OK  Historial de pagos
+  #F6F1E7 sobre #454960   7.85:1  (mín 4.5, [17] px) OK  36%
+  #F6F1E7 sobre #3A425C   8.83:1  (mín 4.5, [17] px) OK  ₡55,500
+  #F6F1E7 sobre #37405A   9.13:1  (mín 4.5, [17] px) OK  Color | Azul
+  #CBD6FF sobre #2A3040   9.15:1  (mín 4.5, [17] px) OK  ‹ Atrás
+  #F6F1E7 sobre #343E5A   9.41:1  (mín 4.5, [17] px) OK  5
+  #F6F1E7 sobre #333E5A   9.43:1  (mín 4.5, [17] px) OK  Saldo | Tasa al año | Pago mínimo
+  #F6F1E7 sobre #2A3040  11.69:1  (mín 4.5, [17] px) OK  Tarjeta
+== vidrio-light-hoy
+  #DCE3F7 sobre #304DB5   5.74:1  (mín 4.5, [12] px) OK  Tu próximo pago
+  #304DB5 sobre #E6E6EC   5.92:1  (mín 4.5, [17] px) OK  01
+  #53596A sobre #F4EFED   6.13:1  (mín 4.5, [12] px) OK  Tu deuda, en horas de trabajo
+  #53596A sobre #F5F0EE   6.18:1  (mín 4.5, [12] px) OK  Hasta tu día de pago
+  #53596A sobre #FBEFE8   6.19:1  (mín 4.5, [12] px) OK  Tu deuda, en horas de trabajo
+  #53596A sobre #FDEFE6   6.21:1  (mín 4.5, [13] px) OK  hasta el 24
+  #285F55 sobre #F6EEEA   6.42:1  (mín 4.5, [13] px) OK  56 h menos desde que empezaste
+  #53596A sobre #FBF8F3   6.60:1  (mín 4.5, [15, 20] px) OK  Decidí antes de que llegue a dónde va ca | ›
+  #53596A sobre #FFFFFF   6.99:1  (mín 4.5, [12] px) OK  Un consejo
+  #FFFFFF sobre #304DB5   7.36:1  (mín 4.5, [15, 17, 28, 68] px) OK  Hola | Hoy es miércoles 11 de noviembre. | ₡140,000
+  #252B3A sobre #F1B38C   7.79:1  (mín 4.5, [17] px) OK  Ya pagué
+  #252B3A sobre #EAD6C9  10.07:1  (mín 4.5, [15] px) OK  Anotar un pago extra
+  #252B3A sobre #EAD7CC  10.16:1  (mín 4.5, [15] px) OK  Anotar un pago extra
+  #252B3A sobre #E5E1E0  10.89:1  (mín 4.5, [15] px) OK  Ver los 3 pagos del mes
+  #252B3A sobre #E6E2E1  10.99:1  (mín 4.5, [15] px) OK  Ver los 3 pagos del mes
+  #252B3A sobre #F3E0D2  11.04:1  (mín 4.5, [12] px) OK  Tus próximos pasos
+  #252B3A sobre #FCE8DB  11.92:1  (mín 3.0, [28] px) OK  h
+  #252B3A sobre #FBE9DE  11.99:1  (mín 3.0, [28] px) OK  1,935
+  #252B3A sobre #FBEBE1  12.17:1  (mín 3.0, [28] px) OK  ₡41,292
+  #252B3A sobre #F5F0E6  12.45:1  (mín 4.5, [17] px) OK  ¿Cómo funciona esta pantalla?
+  #252B3A sobre #FBF8F3  13.35:1  (mín 4.5, [17] px) OK  Tu aguinaldo
+  #252B3A sobre #FFFFFF  14.14:1  (mín 4.5, [17] px) OK  Si pagás solo el mínimo de la tarjeta, l
+== vidrio-light-plata
+  #DCE3F7 sobre #304DB5   5.74:1  (mín 4.5, [12] px) OK  Lo que te queda
+  #53596A sobre #F5EEEA   6.09:1  (mín 4.5, [12] px) OK  Lo básico hasta tu día de pago
+  #53596A sobre #F3EFEF   6.12:1  (mín 4.5, [12] px) OK  Por día
+  #53596A sobre #F4F0EF   6.18:1  (mín 4.5, [12] px) OK  Hasta tu día de pago
+  #53596A sobre #F5F0EE   6.18:1  (mín 4.5, [15] px) OK  te quedan de ₡800,000
+  #53596A sobre #F8F0EC   6.21:1  (mín 4.5, [13] px) OK  hasta el 24
+  #53596A sobre #F5F1F0   6.23:1  (mín 4.5, [13] px) OK  del mes, parejo
+  #F6F1E7 sobre #304DB5   6.54:1  (mín 4.5, [12] px) OK  PRO
+  #53596A sobre #FBF8F3   6.60:1  (mín 4.5, [12, 13, 15, 20] px) OK  Tu mes | › | Por pagar
+  #304DB5 sobre #FBF8F3   6.94:1  (mín 4.5, [17] px) OK  + Agregar un gasto del año
+  #FFFFFF sobre #304DB5   7.36:1  (mín 3.0, [15, 28, 68] px) OK  Tu plata | Lo que te queda este mes. | ₡41,292
+  #252B3A sobre #FCE8DB  11.92:1  (mín 3.0, [20] px) OK  13 días
+  #252B3A sobre #F8EAE1  12.02:1  (mín 3.0, [20] px) OK  ₡1,300
+  #252B3A sobre #F5F0E6  12.45:1  (mín 4.5, [17] px) OK  Anotar a mano
+  #252B3A sobre #F6F0EE  12.53:1  (mín 3.0, [28] px) OK  ₡800,000
+  #252B3A sobre #F6F1E7  12.56:1  (mín 4.5, [17] px) OK  Presupuesto por grupo | ¿Cómo funciona esta pantalla?
+  #252B3A sobre #FBF8F3  13.35:1  (mín 4.5, [17, 20] px) OK  Te llega al mes | ₡1,450,000 | Lo básico
+== vidrio-light-progreso
+  #FFFFFF sobre #009276   3.91:1  (mín 3.0, [20] px) OK  3
+  #FFFFFF sobre #5277C7   4.35:1  (mín 3.0, [20] px) OK  1
+  #FFFFFF sobre #B95C3A   4.51:1  (mín 3.0, [20] px) OK  2
+  #DCE3F7 sobre #304DB5   5.74:1  (mín 4.5, [12] px) OK  horas a casa
+  #53596A sobre #F3EFEF   6.12:1  (mín 4.5, [12] px) OK  Tus intereses
+  #53596A sobre #FCEFE7   6.20:1  (mín 4.5, [12] px) OK  Tu lista
+  #53596A sobre #F4F1F0   6.22:1  (mín 4.5, [15] px) OK  pagaste este año
+  #53596A sobre #F9F1EC   6.26:1  (mín 4.5, [12] px) OK  La próxima
+  #53596A sobre #F5F4F3   6.36:1  (mín 4.5, [15] px) OK  mar. 2027
+  #53596A sobre #F6F6F4   6.46:1  (mín 4.5, [15] px) OK  mar. 2029
+  #53596A sobre #F9F7F3   6.53:1  (mín 4.5, [15] px) OK  mar. 2030
+  #53596A sobre #FBF8F3   6.60:1  (mín 4.5, [12, 15] px) OK  Ahorro de emergencia | 2.2 meses de lo básico | 3 meses
+  #285F55 sobre #FBF8F3   6.94:1  (mín 4.5, [12] px) OK  1 mes | 2 meses
+  #304DB5 sobre #FBF8F3   6.94:1  (mín 4.5, [17] px) OK  Agregué | Usé
+  #FFFFFF sobre #304DB5   7.36:1  (mín 4.5, [15, 17, 28, 68] px) OK  Progreso | h | 56
+  #252B3A sobre #FCE7DB  11.84:1  (mín 4.5, [17] px) OK  ₡2,340,015
+  #252B3A sobre #F4EFED  12.40:1  (mín 4.5, [17] px) OK  Con tu plan te ahorrás
+  #252B3A sobre #F5F0E6  12.45:1  (mín 4.5, [17] px) OK  8 de 26
+  #252B3A sobre #F5F0EE  12.51:1  (mín 4.5, [17] px) OK  Ver tus intereses
+  #252B3A sobre #F6F1E7  12.56:1  (mín 4.5, [17] px) OK  Tus logros | Historial de pagos | 5
+  #252B3A sobre #F6F1EE  12.61:1  (mín 3.0, [28] px) OK  ₡331,949
+  #252B3A sobre #FAF1EA  12.68:1  (mín 3.0, [20] px) OK  Tarjeta
+  #252B3A sobre #FBF1EA  12.71:1  (mín 4.5, [15] px) OK  en 4 meses
+  #252B3A sobre #FBF2EB  12.79:1  (mín 4.5, [17] px) OK  Préstamo Popular
+  #252B3A sobre #F9F3EE  12.85:1  (mín 4.5, [15] px) OK  en 2 años y 4 meses
+  #252B3A sobre #FBF3ED  12.89:1  (mín 4.5, [17] px) OK  Carro
+  #252B3A sobre #FBF4EE  12.98:1  (mín 4.5, [15] px) OK  en 3 años y 4 meses
+  #252B3A sobre #FBF8F3  13.35:1  (mín 4.5, [17, 28] px) OK  ₡1,800,000 | Siguiente paso | faltan ₡600,000
+== vidrio-light-yapague
+  #A8D4C8 sobre #3E3F4A   6.41:1  (mín 3.0, [20] px) OK  15 h
+  #D3D6DF sobre #3A4361   6.71:1  (mín 4.5, [13] px) OK  Intereses ₡18,600 · 11 de noviembre de 2
+  #D3D6DF sobre #3C435B   6.74:1  (mín 4.5, [13] px) OK  Lo que pagás por encima de los intereses
+  #D3D6DF sobre #3B4359   6.78:1  (mín 4.5, [13] px) OK  Lo que pagás por encima de los intereses
+  #D3D6DF sobre #3C4256   6.86:1  (mín 4.5, [12] px) OK  Horas a casa
+  #D3D6DF sobre #3C4252   6.91:1  (mín 4.5, [13] px) OK  Homecoming nunca mueve plata, solo anota
+  #D3D6DF sobre #3B4050   7.10:1  (mín 4.5, [12] px) OK  Bajó la deuda
+  #F6F1E7 sobre #484D5A   7.51:1  (mín 3.0, [68] px) OK  140,000
+  #252B3A sobre #F1B38C   7.79:1  (mín 4.5, [17] px) OK  Anotar el pago
+  #D3D6DF sobre #2A334D   8.61:1  (mín 4.5, [12] px) OK  Total pagado
+  #F6F1E7 sobre #3B4360   8.65:1  (mín 4.5, [17] px) OK  Cambiar intereses o fecha
+  #F6F1E7 sobre #3C3E4A   9.42:1  (mín 3.0, [20] px) OK  ₡121,400
+  #F6F1E7 sobre #343545  10.71:1  (mín 3.0, [28] px) OK  Ya pagué
+  #F6F1E7 sobre #323446  10.88:1  (mín 4.5, [17] px) OK  Tarjeta

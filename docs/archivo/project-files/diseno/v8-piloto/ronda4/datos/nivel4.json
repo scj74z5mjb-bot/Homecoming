@@ -1,0 +1,238 @@
+{
+ "filas": [
+  {
+   "ancho": 440,
+   "pestana": "Hoy",
+   "corredor": null,
+   "vidrio": 548,
+   "conAccesosHoy": 620,
+   "bloqueSin": "hoyCajitas",
+   "conAccesosPestanas": 620,
+   "bloqueCon": "hoyCajitas",
+   "difR4": 0,
+   "finFranjaSin": 492,
+   "finFranjaCon": 492,
+   "ronda2": null
+  },
+  {
+   "ancho": 440,
+   "pestana": "Deudas",
+   "corredor": null,
+   "vidrio": 444,
+   "conAccesosHoy": 444,
+   "bloqueSin": "debtsBlk",
+   "conAccesosPestanas": 516,
+   "bloqueCon": "debtsBlk",
+   "difR4": 72,
+   "finFranjaSin": 444,
+   "finFranjaCon": 388,
+   "ronda2": null
+  },
+  {
+   "ancho": 440,
+   "pestana": "Tu plata",
+   "corredor": null,
+   "vidrio": 364,
+   "conAccesosHoy": 364,
+   "bloqueSin": "mnTop",
+   "conAccesosPestanas": 498,
+   "bloqueCon": "mnTop",
+   "difR4": 134,
+   "finFranjaSin": 364,
+   "finFranjaCon": 364,
+   "ronda2": null
+  },
+  {
+   "ancho": 440,
+   "pestana": "Progreso",
+   "corredor": null,
+   "vidrio": 420,
+   "conAccesosHoy": 420,
+   "bloqueSin": "intCard",
+   "conAccesosPestanas": 548,
+   "bloqueCon": "intCard",
+   "difR4": 128,
+   "finFranjaSin": 420,
+   "finFranjaCon": 420,
+   "ronda2": null
+  },
+  {
+   "ancho": 320,
+   "pestana": "Hoy",
+   "corredor": null,
+   "vidrio": 526,
+   "conAccesosHoy": 598,
+   "bloqueSin": "hoyCajitas",
+   "conAccesosPestanas": 598,
+   "bloqueCon": "hoyCajitas",
+   "difR4": 0,
+   "finFranjaSin": 474,
+   "finFranjaCon": 474,
+   "ronda2": null
+  },
+  {
+   "ancho": 320,
+   "pestana": "Deudas",
+   "corredor": null,
+   "vidrio": 426,
+   "conAccesosHoy": 426,
+   "bloqueSin": "debtsBlk",
+   "conAccesosPestanas": 498,
+   "bloqueCon": "debtsBlk",
+   "difR4": 72,
+   "finFranjaSin": 430,
+   "finFranjaCon": 374,
+   "ronda2": null
+  },
+  {
+   "ancho": 320,
+   "pestana": "Tu plata",
+   "corredor": null,
+   "vidrio": 342,
+   "conAccesosHoy": 342,
+   "bloqueSin": "mnTop",
+   "conAccesosPestanas": 476,
+   "bloqueCon": "mnTop",
+   "difR4": 134,
+   "finFranjaSin": 346,
+   "finFranjaCon": 346,
+   "ronda2": null
+  },
+  {
+   "ancho": 320,
+   "pestana": "Progreso",
+   "corredor": null,
+   "vidrio": 416,
+   "conAccesosHoy": 416,
+   "bloqueSin": "intCard",
+   "conAccesosPestanas": 544,
+   "bloqueCon": "intCard",
+   "difR4": 128,
+   "finFranjaSin": 420,
+   "finFranjaCon": 420,
+   "ronda2": null
+  }
+ ],
+ "crudo": {
+  "440 Hoy vidrio": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 548,
+   "finFranja": 548
+  },
+  "440 Hoy vidrio con accesos": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 620,
+   "finFranja": 492
+  },
+  "440 Hoy vidrio con accesos en las pestañas": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 620,
+   "finFranja": 492
+  },
+  "440 Deudas vidrio": {
+   "primerBloque": "debtsBlk",
+   "arriba": 444,
+   "finFranja": 444
+  },
+  "440 Deudas vidrio con accesos": {
+   "primerBloque": "debtsBlk",
+   "arriba": 444,
+   "finFranja": 444
+  },
+  "440 Deudas vidrio con accesos en las pestañas": {
+   "primerBloque": "debtsBlk",
+   "arriba": 516,
+   "finFranja": 388
+  },
+  "440 Tu plata vidrio": {
+   "primerBloque": "mnTop",
+   "arriba": 364,
+   "finFranja": 364
+  },
+  "440 Tu plata vidrio con accesos": {
+   "primerBloque": "mnTop",
+   "arriba": 364,
+   "finFranja": 364
+  },
+  "440 Tu plata vidrio con accesos en las pestañas": {
+   "primerBloque": "mnTop",
+   "arriba": 498,
+   "finFranja": 364
+  },
+  "440 Progreso vidrio": {
+   "primerBloque": "intCard",
+   "arriba": 420,
+   "finFranja": 420
+  },
+  "440 Progreso vidrio con accesos": {
+   "primerBloque": "intCard",
+   "arriba": 420,
+   "finFranja": 420
+  },
+  "440 Progreso vidrio con accesos en las pestañas": {
+   "primerBloque": "intCard",
+   "arriba": 548,
+   "finFranja": 420
+  },
+  "320 Hoy vidrio": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 526,
+   "finFranja": 530
+  },
+  "320 Hoy vidrio con accesos": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 598,
+   "finFranja": 474
+  },
+  "320 Hoy vidrio con accesos en las pestañas": {
+   "primerBloque": "hoyCajitas",
+   "arriba": 598,
+   "finFranja": 474
+  },
+  "320 Deudas vidrio": {
+   "primerBloque": "debtsBlk",
+   "arriba": 426,
+   "finFranja": 430
+  },
+  "320 Deudas vidrio con accesos": {
+   "primerBloque": "debtsBlk",
+   "arriba": 426,
+   "finFranja": 430
+  },
+  "320 Deudas vidrio con accesos en las pestañas": {
+   "primerBloque": "debtsBlk",
+   "arriba": 498,
+   "finFranja": 374
+  },
+  "320 Tu plata vidrio": {
+   "primerBloque": "mnTop",
+   "arriba": 342,
+   "finFranja": 346
+  },
+  "320 Tu plata vidrio con accesos": {
+   "primerBloque": "mnTop",
+   "arriba": 342,
+   "finFranja": 346
+  },
+  "320 Tu plata vidrio con accesos en las pestañas": {
+   "primerBloque": "mnTop",
+   "arriba": 476,
+   "finFranja": 346
+  },
+  "320 Progreso vidrio": {
+   "primerBloque": "intCard",
+   "arriba": 416,
+   "finFranja": 420
+  },
+  "320 Progreso vidrio con accesos": {
+   "primerBloque": "intCard",
+   "arriba": 416,
+   "finFranja": 420
+  },
+  "320 Progreso vidrio con accesos en las pestañas": {
+   "primerBloque": "intCard",
+   "arriba": 544,
+   "finFranja": 420
+  }
+ }
+}

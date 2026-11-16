@@ -1,0 +1,330 @@
+{
+ "clic": [
+  {
+   "tab": "debts",
+   "sel": "[data-action=total]",
+   "sin": {
+    "cuantos": 1,
+    "enFila": 0,
+    "texto": "Ver deuda por deuda ›",
+    "aria": null,
+    "snap": "- button \"Ver deuda por deuda\"",
+    "abre": {
+     "hoja": "57% 39% ₡16,220,000 Debés en total 1,935 h de trabajo Carro es más de la mitad de lo que d",
+     "h1": "Deudas",
+     "tab": "debts"
+    },
+    "err": []
+   },
+   "con": {
+    "cuantos": 1,
+    "enFila": 1,
+    "texto": "Ver deuda por deuda",
+    "aria": null,
+    "snap": "- button \"Ver deuda por deuda\"",
+    "abre": {
+     "hoja": "57% 39% ₡16,220,000 Debés en total 1,935 h de trabajo Carro es más de la mitad de lo que d",
+     "h1": "Deudas",
+     "tab": "debts"
+    },
+    "err": []
+   },
+   "igual": true
+  },
+  {
+   "tab": "debts",
+   "sel": "button.add[data-action=edit][data-id=\"\"]",
+   "sin": {
+    "cuantos": 1,
+    "enFila": 0,
+    "texto": "+ Agregar una deuda",
+    "aria": null,
+    "snap": "- button \"+ Agregar una deuda\"",
+    "abre": {
+     "hoja": "Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago mínimo al mes ",
+     "h1": "Deudas",
+     "tab": "debts"
+    },
+    "err": []
+   },
+   "con": {
+    "cuantos": 1,
+    "enFila": 1,
+    "texto": "+ Agregar una deuda",
+    "aria": null,
+    "snap": "- button \"+ Agregar una deuda\"",
+    "abre": {
+     "hoja": "Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago mínimo al mes ",
+     "h1": "Deudas",
+     "tab": "debts"
+    },
+    "err": []
+   },
+   "igual": true
+  },
+  {
+   "tab": "savings",
+   "sel": "[data-action=pf-hand]",
+   "sin": {
+    "cuantos": 1,
+    "enFila": 0,
+    "texto": "Anotar a mano ›",
+    "aria": null,
+    "snap": "- button \"Anotar a mano\"",
+    "abre": {
+     "hoja": "Anotar a mano ¿Cuánto gastaste? Grupo Casa Comida Pasajes o gasolina Familia y salud Gusti",
+     "h1": "Tu plata",
+     "tab": "savings"
+    },
+    "err": []
+   },
+   "con": {
+    "cuantos": 1,
+    "enFila": 1,
+    "texto": "Anotar a mano",
+    "aria": null,
+    "snap": "- button \"Anotar a mano\"",
+    "abre": {
+     "hoja": "Anotar a mano ¿Cuánto gastaste? Grupo Casa Comida Pasajes o gasolina Familia y salud Gusti",
+     "h1": "Tu plata",
+     "tab": "savings"
+    },
+    "err": []
+   },
+   "igual": true
+  },
+  {
+   "tab": "savings",
+   "sel": "button.add[data-action=yearly]",
+   "sin": {
+    "cuantos": 1,
+    "enFila": 0,
+    "texto": "+ Agregar un gasto del año",
+    "aria": null,
+    "snap": "- button \"+ Agregar un gasto del año\"",
+    "abre": {
+     "hoja": "Gasto del año Nombre Monto Mes en que se paga enero febrero marzo abril mayo junio julio a",
+     "h1": "Tu plata",
+     "tab": "savings"
+    },
+    "err": []
+   },
+   "con": {
+    "cuantos": 1,
+    "enFila": 1,
+    "texto": "+ Agregar un gasto del año",
+    "aria": null,
+    "snap": "- button \"+ Agregar un gasto del año\"",
+    "abre": {
+     "hoja": "Gasto del año Nombre Monto Mes en que se paga enero febrero marzo abril mayo junio julio a",
+     "h1": "Tu plata",
+     "tab": "savings"
+    },
+    "err": []
+   },
+   "igual": true
+  },
+  {
+   "tab": "progress",
+   "sel": "[data-action=album]",
+   "sin": {
+    "cuantos": 1,
+    "enFila": 0,
+    "texto": "Tus logros 8 de 26 ›",
+    "aria": null,
+    "snap": "- button \"Tus logros 8 de 26\"",
+    "abre": {
+     "hoja": "8 de 26 Cada logro te pega un sticker. Los pendientes muestran cuánto falta. Para arrancar",
+     "h1": "Progreso",
+     "tab": "progress"
+    },
+    "err": []
+   },
+   "con": {
+    "cuantos": 1,
+    "enFila": 1,
+    "texto": "Tus logros 8 de 26",
+    "aria": null,
+    "snap": "- button \"Tus logros 8 de 26\"",
+    "abre": {
+     "hoja": "8 de 26 Cada logro te pega un sticker. Los pendientes muestran cuánto falta. Para arrancar",
+     "h1": "Progreso",
+     "tab": "progress"
+    },
+    "err": []
+   },
+   "igual": true
+  },
+  {
+   "tab": "progress",
+   "sel": "[data-action=pays]",
+   "sin": {
+    "cuantos": 1,
+    "enFila": 0,
+    "texto": "Historial de pagos 5 ›",
+    "aria": null,
+    "snap": "- button \"Historial de pagos 5\"",
+    "abre": {
+     "hoja": "₡825,000 Pagaste en total Bajó la deuda ₡475,051 Intereses y pólizas ₡349,949 Horas a casa",
+     "h1": "Progreso",
+     "tab": "progress"
+    },
+    "err": []
+   },
+   "con": {
+    "cuantos": 1,
+    "enFila": 1,
+    "texto": "Historial de pagos 5",
+    "aria": null,
+    "snap": "- button \"Historial de pagos 5\"",
+    "abre": {
+     "hoja": "₡825,000 Pagaste en total Bajó la deuda ₡475,051 Intereses y pólizas ₡349,949 Horas a casa",
+     "h1": "Progreso",
+     "tab": "progress"
+    },
+    "err": []
+   },
+   "igual": true
+  }
+ ],
+ "fila": {
+  "440 debts": [
+   {
+    "texto": "Ver | deuda | por | deuda",
+    "lineasEtiqueta": 2,
+    "centroBoton": 143,
+    "centroIcono": 143,
+    "centroTexto": 143,
+    "val": null,
+    "alto": 104,
+    "arriba": 388
+   },
+   {
+    "texto": "+ | Agregar | una | deuda",
+    "lineasEtiqueta": 1,
+    "centroBoton": 297,
+    "centroIcono": 297,
+    "centroTexto": 295,
+    "val": null,
+    "alto": 104,
+    "arriba": 388
+   }
+  ],
+  "440 debts err": [],
+  "440 savings": [
+   {
+    "texto": "Anotar | a | mano",
+    "lineasEtiqueta": 1,
+    "centroBoton": 143,
+    "centroIcono": 143,
+    "centroTexto": 143,
+    "val": null,
+    "alto": 110,
+    "arriba": 364
+   },
+   {
+    "texto": "+ | Agregar | un | gasto | del | año",
+    "lineasEtiqueta": 2,
+    "centroBoton": 297,
+    "centroIcono": 297,
+    "centroTexto": 295,
+    "val": null,
+    "alto": 110,
+    "arriba": 364
+   }
+  ],
+  "440 savings err": [],
+  "440 progress": [
+   {
+    "texto": "Tus | logros | 8 | de | 26",
+    "lineasEtiqueta": 1,
+    "centroBoton": 143,
+    "centroIcono": 143,
+    "centroTexto": 143,
+    "val": "8 de 26 en 86",
+    "alto": 104,
+    "arriba": 420
+   },
+   {
+    "texto": "Historial | de | pagos | 5",
+    "lineasEtiqueta": 1,
+    "centroBoton": 297,
+    "centroIcono": 297,
+    "centroTexto": 297,
+    "val": "5 en 86",
+    "alto": 104,
+    "arriba": 420
+   }
+  ],
+  "440 progress err": [],
+  "320 debts": [
+   {
+    "texto": "Ver | deuda | por | deuda",
+    "lineasEtiqueta": 2,
+    "centroBoton": 86,
+    "centroIcono": 86,
+    "centroTexto": 86,
+    "val": null,
+    "alto": 104,
+    "arriba": 370
+   },
+   {
+    "texto": "+ | Agregar | una | deuda",
+    "lineasEtiqueta": 1,
+    "centroBoton": 234,
+    "centroIcono": 234,
+    "centroTexto": 232,
+    "val": null,
+    "alto": 104,
+    "arriba": 370
+   }
+  ],
+  "320 debts err": [],
+  "320 savings": [
+   {
+    "texto": "Anotar | a | mano",
+    "lineasEtiqueta": 1,
+    "centroBoton": 86,
+    "centroIcono": 86,
+    "centroTexto": 86,
+    "val": null,
+    "alto": 110,
+    "arriba": 342
+   },
+   {
+    "texto": "+ | Agregar | un | gasto | del | año",
+    "lineasEtiqueta": 2,
+    "centroBoton": 234,
+    "centroIcono": 234,
+    "centroTexto": 232,
+    "val": null,
+    "alto": 110,
+    "arriba": 342
+   }
+  ],
+  "320 savings err": [],
+  "320 progress": [
+   {
+    "texto": "Tus | logros | 8 | de | 26",
+    "lineasEtiqueta": 1,
+    "centroBoton": 86,
+    "centroIcono": 86,
+    "centroTexto": 86,
+    "val": "8 de 26 en 86",
+    "alto": 104,
+    "arriba": 416
+   },
+   {
+    "texto": "Historial | de | pagos | 5",
+    "lineasEtiqueta": 1,
+    "centroBoton": 234,
+    "centroIcono": 234,
+    "centroTexto": 234,
+    "val": "5 en 86",
+    "alto": 104,
+    "arriba": 416
+   }
+  ],
+  "320 progress err": []
+ }
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "P": 30,
+  "hoy": "2026-11-30",
+  "arriba": 150000,
+  "frase_pasa_25000": true,
+  "cola_hoja": ",000 Del 16 al fin de mes Entra ₡425,000 Sale −₡350,000 Otros −₡100,000 Queda −₡25,000 Pasá ₡25,000 de la otra quincena.",
+  "errs": []
+ },
+ {
+  "P": 31,
+  "hoy": "2026-11-30",
+  "arriba": 150000,
+  "frase_pasa_25000": true,
+  "cola_hoja": ",000 Del 16 al fin de mes Entra ₡425,000 Sale −₡350,000 Otros −₡100,000 Queda −₡25,000 Pasá ₡25,000 de la otra quincena.",
+  "errs": []
+ },
+ {
+  "P": 30,
+  "hoy": "2027-02-28",
+  "arriba": 150000,
+  "frase_pasa_25000": true,
+  "cola_hoja": ",000 Del 16 al fin de mes Entra ₡425,000 Sale −₡350,000 Otros −₡100,000 Queda −₡25,000 Pasá ₡25,000 de la otra quincena.",
+  "errs": []
+ },
+ {
+  "P": 31,
+  "hoy": "2027-02-28",
+  "arriba": 150000,
+  "frase_pasa_25000": true,
+  "cola_hoja": ",000 Del 16 al fin de mes Entra ₡425,000 Sale −₡350,000 Otros −₡100,000 Queda −₡25,000 Pasá ₡25,000 de la otra quincena.",
+  "errs": []
+ },
+ {
+  "P": 30,
+  "hoy": "2028-02-29",
+  "arriba": 150000,
+  "frase_pasa_25000": true,
+  "cola_hoja": ",000 Del 16 al fin de mes Entra ₡425,000 Sale −₡350,000 Otros −₡100,000 Queda −₡25,000 Pasá ₡25,000 de la otra quincena.",
+  "errs": []
+ },
+ {
+  "P": 31,
+  "hoy": "2028-02-29",
+  "arriba": 150000,
+  "frase_pasa_25000": true,
+  "cola_hoja": ",000 Del 16 al fin de mes Entra ₡425,000 Sale −₡350,000 Otros −₡100,000 Queda −₡25,000 Pasá ₡25,000 de la otra quincena.",
+  "errs": []
+ }
+]

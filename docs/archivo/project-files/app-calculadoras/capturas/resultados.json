@@ -1,0 +1,273 @@
+[
+ {
+  "n": 1,
+  "url": "https://www.bancopopular.fi.cr/calculadora-de-credito-en-colones/",
+  "producto_elegido": "Personal",
+  "lista_de_productos": [
+   "Vivienda",
+   "Personal",
+   "Vehículo Nuevo (0km) Tasa Fija todo el plazo",
+   "Vivienda Tasa Fija por un plazo",
+   "Vehículo Nuevo 0km Tasa Referenciada",
+   "Micro Préstamo",
+   "Personal Hipotecario"
+  ],
+  "otros_campos_llenados": {
+   "Moneda del Crédito": "Colones",
+   "Tipo de Ingreso": "Asalariado (la página lo exige; el pedido no lo indicaba, lo elegí yo)"
+  },
+  "monto_metido": "1 000 000,00",
+  "plazo_meses": "12",
+  "tasa_mostrada": "17,00 (campo «Tasa (% anual)», solo lectura; la página la fija según el producto)",
+  "cuota": "₡ 96 859,45 (con céntimos; es 'Cuota sin Seguros' y coincide con la cifra grande del recuadro)",
+  "cuota_incluye_seguros": "No: 'Cuota sin Seguros'. La fila 'Cuota total desde' sí suma los seguros mostrados",
+  "seguros_aparte": {
+   "Seguro de Desempleo": "₡ 3 990,55",
+   "Seguro de Vida": "₡ 642,43"
+  },
+  "monto_del_credito": "₡ 1 062 000,00",
+  "otros_numeros": {
+   "Cuota destacada (recuadro naranja)": "₡ 96 859,45",
+   "Seguro de Desempleo": "₡ 3 990,55",
+   "Seguro de Vida": "₡ 642,43",
+   "Cuota total desde": "₡ 101 492,43"
+  },
+  "notas_de_la_pagina": [
+   "El Seguro de Desempleo es opcional según las condiciones del crédito.",
+   "El monto del crédito incluye el monto solicitado mas gastos de formalización aproximados."
+  ],
+  "nota_formato": "los textos conservan el espacio duro (U+00A0) que usa la página como separador de miles",
+  "fecha_hora_utc": "2026-10-14T18:41:39.216504Z",
+  "resultado": "ok"
+ },
+ {
+  "n": 2,
+  "url": "https://www.bancopopular.fi.cr/calculadora-de-credito-en-colones/",
+  "producto_elegido": "Personal",
+  "lista_de_productos": [
+   "Vivienda",
+   "Personal",
+   "Vehículo Nuevo (0km) Tasa Fija todo el plazo",
+   "Vivienda Tasa Fija por un plazo",
+   "Vehículo Nuevo 0km Tasa Referenciada",
+   "Micro Préstamo",
+   "Personal Hipotecario"
+  ],
+  "otros_campos_llenados": {
+   "Moneda del Crédito": "Colones",
+   "Tipo de Ingreso": "Asalariado (la página lo exige; el pedido no lo indicaba, lo elegí yo)"
+  },
+  "monto_metido": "1 000 000,00",
+  "plazo_meses": "60",
+  "tasa_mostrada": "17,00 (campo «Tasa (% anual)», solo lectura; la página la fija según el producto)",
+  "cuota": "₡ 26 393,44 (con céntimos; es 'Cuota sin Seguros' y coincide con la cifra grande del recuadro)",
+  "cuota_incluye_seguros": "No: 'Cuota sin Seguros'. La fila 'Cuota total desde' sí suma los seguros mostrados",
+  "seguros_aparte": {
+   "Seguro de Desempleo": "₡ 1 106,52",
+   "Seguro de Vida": "₡ 642,43"
+  },
+  "monto_del_credito": "₡ 1 062 000,00",
+  "otros_numeros": {
+   "Cuota destacada (recuadro naranja)": "₡ 26 393,44",
+   "Seguro de Desempleo": "₡ 1 106,52",
+   "Seguro de Vida": "₡ 642,43",
+   "Cuota total desde": "₡ 28 142,39"
+  },
+  "notas_de_la_pagina": [
+   "El Seguro de Desempleo es opcional según las condiciones del crédito.",
+   "El monto del crédito incluye el monto solicitado mas gastos de formalización aproximados."
+  ],
+  "nota_formato": "los textos conservan el espacio duro (U+00A0) que usa la página como separador de miles",
+  "fecha_hora_utc": "2026-10-14T18:42:05.204751Z",
+  "resultado": "ok"
+ },
+ {
+  "n": 3,
+  "url": "https://www.bancopopular.fi.cr/calculadora-de-credito-en-colones/",
+  "producto_elegido": "Personal",
+  "lista_de_productos": [
+   "Vivienda",
+   "Personal",
+   "Vehículo Nuevo (0km) Tasa Fija todo el plazo",
+   "Vivienda Tasa Fija por un plazo",
+   "Vehículo Nuevo 0km Tasa Referenciada",
+   "Micro Préstamo",
+   "Personal Hipotecario"
+  ],
+  "otros_campos_llenados": {
+   "Moneda del Crédito": "Colones",
+   "Tipo de Ingreso": "Asalariado (la página lo exige; el pedido no lo indicaba, lo elegí yo)"
+  },
+  "monto_metido": "5 000 000,00",
+  "plazo_meses": "84",
+  "tasa_mostrada": "17,00 (campo «Tasa (% anual)», solo lectura; la página la fija según el producto)",
+  "cuota": "₡ 108 514,12 (con céntimos; es 'Cuota sin Seguros' y coincide con la cifra grande del recuadro)",
+  "cuota_incluye_seguros": "No: 'Cuota sin Seguros'. La fila 'Cuota total desde' sí suma los seguros mostrados",
+  "seguros_aparte": {
+   "Seguro de Desempleo": "₡ 4 572,72",
+   "Seguro de Vida": "₡ 3 212,13"
+  },
+  "monto_del_credito": "₡ 5 310 000,00",
+  "otros_numeros": {
+   "Cuota destacada (recuadro naranja)": "₡ 108 514,12",
+   "Seguro de Desempleo": "₡ 4 572,72",
+   "Seguro de Vida": "₡ 3 212,13",
+   "Cuota total desde": "₡ 116 298,97"
+  },
+  "notas_de_la_pagina": [
+   "El Seguro de Desempleo es opcional según las condiciones del crédito.",
+   "El monto del crédito incluye el monto solicitado mas gastos de formalización aproximados."
+  ],
+  "nota_formato": "los textos conservan el espacio duro (U+00A0) que usa la página como separador de miles",
+  "fecha_hora_utc": "2026-10-14T18:42:20.114008Z",
+  "resultado": "ok"
+ },
+ {
+  "n": 4,
+  "url": "https://www.bancopopular.fi.cr/calculadora-de-credito-en-colones/",
+  "producto_elegido": "Micro Préstamo",
+  "lista_de_productos": [
+   "Vivienda",
+   "Personal",
+   "Vehículo Nuevo (0km) Tasa Fija todo el plazo",
+   "Vivienda Tasa Fija por un plazo",
+   "Vehículo Nuevo 0km Tasa Referenciada",
+   "Micro Préstamo",
+   "Personal Hipotecario"
+  ],
+  "otros_campos_llenados": {
+   "Moneda del Crédito": "Colones",
+   "Tipo de Ingreso": "Asalariado (la página lo exige; el pedido no lo indicaba, lo elegí yo)"
+  },
+  "monto_metido": "500 000,00",
+  "plazo_meses": "24",
+  "tasa_mostrada": "27,00 (campo «Tasa (% anual)», solo lectura; la página la fija según el producto)",
+  "cuota": "₡ 28 875,90 (con céntimos; es 'Cuota sin Seguros' y coincide con la cifra grande del recuadro)",
+  "cuota_incluye_seguros": "No: 'Cuota sin Seguros'. La fila 'Cuota total desde' sí suma los seguros mostrados",
+  "seguros_aparte": {
+   "Seguro de Desempleo": "₡ 0,00",
+   "Seguro de Vida": "₡ 321,21"
+  },
+  "monto_del_credito": "₡ 531 000,00",
+  "otros_numeros": {
+   "Cuota destacada (recuadro naranja)": "₡ 28 875,90",
+   "Seguro de Desempleo": "₡ 0,00",
+   "Seguro de Vida": "₡ 321,21",
+   "Cuota total desde": "₡ 29 197,11"
+  },
+  "notas_de_la_pagina": [
+   "Crédito personal para ingresos menores de ¢500 000 mensuales"
+  ],
+  "nota_formato": "los textos conservan el espacio duro (U+00A0) que usa la página como separador de miles",
+  "fecha_hora_utc": "2026-10-14T18:42:34.936324Z",
+  "resultado": "ok"
+ },
+ {
+  "n": 5,
+  "url": "https://www.bancopopular.fi.cr/calculadora-de-credito-en-colones/",
+  "producto_elegido": "Vivienda",
+  "lista_de_productos": [
+   "Vivienda",
+   "Personal",
+   "Vehículo Nuevo (0km) Tasa Fija todo el plazo",
+   "Vivienda Tasa Fija por un plazo",
+   "Vehículo Nuevo 0km Tasa Referenciada",
+   "Micro Préstamo",
+   "Personal Hipotecario"
+  ],
+  "otros_campos_llenados": {
+   "Moneda del Crédito": "Colones",
+   "Tipo de Ingreso": "Asalariado (la página lo exige; el pedido no lo indicaba, lo elegí yo)"
+  },
+  "monto_metido": "50 000 000,00",
+  "plazo_meses": "240",
+  "tasa_mostrada": "7,50 (campo «Tasa (% anual)», solo lectura; la página la fija según el producto)",
+  "cuota": "₡ 430 992,36 (con céntimos; es 'Cuota sin Seguros' y coincide con la cifra grande del recuadro)",
+  "cuota_incluye_seguros": "No: 'Cuota sin Seguros'. La fila 'Cuota total desde' sí suma los seguros mostrados",
+  "seguros_aparte": {
+   "Seguro de Vida": "₡ 32 363,22"
+  },
+  "monto_del_credito": "₡ 53 500 000,00",
+  "otros_numeros": {
+   "Cuota destacada (recuadro naranja)": "₡ 430 992,36",
+   "Seguro de Vida": "₡ 32 363,22",
+   "Cuota total desde": "₡ 463 355,58"
+  },
+  "notas_de_la_pagina": [
+   "No incluye el seguro de vivienda, ni de desempleo"
+  ],
+  "nota_formato": "los textos conservan el espacio duro (U+00A0) que usa la página como separador de miles",
+  "fecha_hora_utc": "2026-10-14T18:42:53.432462Z",
+  "resultado": "ok"
+ },
+ {
+  "n": 6,
+  "url": "https://www.bancopopular.fi.cr/calculadora-credito-dolares/",
+  "producto_elegido": "(la página no tiene selector de producto)",
+  "monto_metido": "10000",
+  "plazo_meses": "60",
+  "tasa_mostrada": "24 (la escribí yo en el campo «Tasa»; la página no propone ninguna)",
+  "cuota": "$287.68 (rótulo 'Resultado:'; con céntimos)",
+  "cuota_incluye_seguros": "no se sabe: la página solo muestra 'Resultado:' sin desglose ni aviso",
+  "seguros_aparte": null,
+  "monto_del_credito": null,
+  "otros_numeros": {
+   "Resultado": "$287.68"
+  },
+  "notas_de_la_pagina": [
+   "IMPORTANTE: Antes de realizar el cálculo, consulte las tasas de interés."
+  ],
+  "fecha_hora_utc": "2026-10-14T18:43:59.258175+00:00",
+  "resultado": "ok"
+ },
+ {
+  "n": 7,
+  "url": "https://www.bancopopular.fi.cr/calculadora-credito-dolares/",
+  "producto_elegido": "(la página no tiene selector de producto)",
+  "monto_metido": "3000",
+  "plazo_meses": "18",
+  "tasa_mostrada": "28 (la escribí yo en el campo «Tasa»; la página no propone ninguna)",
+  "cuota": "$206.02 (rótulo 'Resultado:'; con céntimos)",
+  "cuota_incluye_seguros": "no se sabe: la página solo muestra 'Resultado:' sin desglose ni aviso",
+  "seguros_aparte": null,
+  "monto_del_credito": null,
+  "otros_numeros": {
+   "Resultado": "$206.02"
+  },
+  "notas_de_la_pagina": [
+   "IMPORTANTE: Antes de realizar el cálculo, consulte las tasas de interés."
+  ],
+  "fecha_hora_utc": "2026-10-14T18:44:09.226716+00:00",
+  "resultado": "ok"
+ },
+ {
+  "n": 8,
+  "url": "https://www.bancobcr.com/wps/portal/bcr/bancobcr/app/calculadora/",
+  "producto_elegido": null,
+  "monto_metido": null,
+  "plazo_meses": null,
+  "tasa_mostrada": null,
+  "cuota": null,
+  "cuota_incluye_seguros": null,
+  "seguros_aparte": null,
+  "monto_del_credito": null,
+  "otros_numeros": null,
+  "fecha_hora_utc": "2026-10-14T18:44Z (aprox.)",
+  "resultado": "ERROR: no se pudo abrir la calculadora. La página redirige a un control anti-bots (Radware, https://validate.perfdrive.com/...) y Chromium dice net::ERR_TUNNEL_CONNECTION_FAILED; el proxy del entorno responde 403 al CONNECT a validate.perfdrive.com:443. No intenté esquivar el control. caso-8-error.png es la pantalla de error, no la calculadora."
+ },
+ {
+  "n": 9,
+  "url": "https://www.bncr.fi.cr/personas/financiamiento/calculadora-de-credito/calculadora-gastos-personales",
+  "producto_elegido": null,
+  "monto_metido": null,
+  "plazo_meses": null,
+  "tasa_mostrada": null,
+  "cuota": null,
+  "cuota_incluye_seguros": null,
+  "seguros_aparte": null,
+  "monto_del_credito": null,
+  "otros_numeros": null,
+  "fecha_hora_utc": "2026-10-14T18:44Z (aprox.)",
+  "resultado": "ERROR: no abrió. Chromium normal: net::ERR_HTTP2_PROTOCOL_ERROR; reintento con --disable-http2: net::ERR_EMPTY_RESPONSE (el servidor corta la conexión). caso-9-error.png es la pantalla de error, no la calculadora."
+ }
+]

@@ -1,0 +1,6432 @@
+{
+ "_estado": {
+  "v": "homecoming-v7.114 (app/sw.js de 42f013d2; el «v7.66» de antes lo sacaba mal la sonda de un comentario del código)",
+  "salary": 1450000,
+  "ess": 800000,
+  "budget": 520000,
+  "mins": 435500,
+  "debts": [
+   [
+    "d1",
+    "Tarjeta",
+    "card",
+    620000,
+    55500,
+    36,
+    5
+   ],
+   [
+    "d2",
+    "Préstamo Popular",
+    "loan",
+    6400000,
+    165000,
+    18,
+    15
+   ],
+   [
+    "d3",
+    "Carro",
+    "loan",
+    9200000,
+    215000,
+    11.5,
+    20
+   ]
+  ],
+  "fund": 1800000,
+  "hours": 173,
+  "payday": 24
+ },
+ "salario (sSal)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 1450000,
+   "guardado": 1450000,
+   "tras_recargar": 1450000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 1450000,
+   "guardado": 1450000,
+   "tras_recargar": 1450000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 1450000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 1450000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": 1450000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": 1450000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 1450000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 1450000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": 1450000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": 1450000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 1450000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 1450000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 1450000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 1450000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 1450000,
+   "guardado": 1450000,
+   "tras_recargar": 1450000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 1450000,
+   "guardado": 1450000,
+   "tras_recargar": 1450000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": 1450000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": 1450000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": 1450000,
+   "guardado": 1000000,
+   "tras_recargar": 1000000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": 1450000,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": 1450000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": 1450000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 1450000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 1450000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 1450000,
+   "guardado": 1450000,
+   "tras_recargar": 1450000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 1450000,
+   "guardado": 1450000,
+   "tras_recargar": 1450000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 1450000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 1450000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "5",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5",
+   "antes": 1450000,
+   "guardado": 5,
+   "tras_recargar": 5,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "5",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5",
+   "antes": 1450000,
+   "guardado": 5,
+   "tras_recargar": 5,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "999999999999999",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "999,999,999,999,999",
+   "antes": 1450000,
+   "guardado": 999999999999999,
+   "tras_recargar": 999999999999999,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "999999999999999",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "999,999,999,999,999",
+   "antes": 1450000,
+   "guardado": 999999999999999,
+   "tras_recargar": 999999999999999,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "aguinaldo (sAgui)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 0,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 0,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 0,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 0,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": 0,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": 0,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 0,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 0,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": 0,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": 0,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 0,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 0,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 0,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 0,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 0,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 0,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": 0,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": 0,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": 0,
+   "guardado": 1000000,
+   "tras_recargar": 1000000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": 0,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": 0,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": 0,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 0,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 0,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 0,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 0,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "lo básico Ajustes (sEss)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 800000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 800000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": 800000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": 800000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 800000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 800000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": 800000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": 800000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 800000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 800000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 800000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 800000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": 800000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": 800000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": 800000,
+   "guardado": 1000000,
+   "tras_recargar": 1000000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": 800000,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": 800000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": 800000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 800000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 800000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "lo básico hoja (eEss)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 800000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 800000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": 800000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": 800000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 800000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 800000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": 800000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": 800000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 800000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 800000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 800000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 800000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": 800000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": 800000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": 800000,
+   "guardado": 1000000,
+   "tras_recargar": 1000000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": 800000,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": 800000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": 800000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 800000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 800000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Tres meses de ahorro"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 800000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "ahorro al mes (sFund)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 60000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 60000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 60000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 60000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": 60000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": 60000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 60000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 60000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": 60000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": 60000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 60000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 60000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 60000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 60000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 60000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 60000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": 60000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": 60000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": 60000,
+   "guardado": 1000000,
+   "tras_recargar": 1000000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": 60000,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": 60000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": 60000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 60000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 60000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 60000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 60000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "lo de más (bAmt)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 84500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 84500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 84500,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 84500,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": 84500,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": 84500,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 84500,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 84500,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": 84500,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": 84500,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 84500,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 84500,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 84500,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 84500,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 84500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 84500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": 84500,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": 84500,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": 84500,
+   "guardado": 1000000,
+   "tras_recargar": 1000000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": 84500,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": 84500,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": 84500,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 84500,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 84500,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 84500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 84500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "gasto del año (yAmt)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    650
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    650
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    650
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    650
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    12
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    12
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    12
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    12
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    5000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    5000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    5000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    5000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    19
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    19
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    19
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    19
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    325000325000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    325000325000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    325000325000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    325000325000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    150000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    150000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    150000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    150000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    11
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    11
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    11
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    11
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    1000000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    1000000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    1000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    1000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    20
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    20
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    20
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    20
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    150000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    150000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    150000
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    150000
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": [
+    210000,
+    14500,
+    120000
+   ],
+   "guardado": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "tras_recargar": [
+    210000,
+    14500,
+    120000,
+    0
+   ],
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "saldo deuda (dBal)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 620000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Una deuda menos"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 620000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Una deuda menos"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 620000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 620000,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": 620000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": 620000,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 620000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 620000,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": 620000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": 620000,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 620000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 620000,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 620000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 620000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 620000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Una deuda menos"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 620000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Una deuda menos"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": 620000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": 620000,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": 620000,
+   "guardado": 1000000,
+   "tras_recargar": 1000000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": 620000,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": 620000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": 620000,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 620000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 620000,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 620000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Una deuda menos"
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 620000,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [
+    "Logro nuevo: Una deuda menos"
+   ],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "mínimo deuda (dMin)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 55500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 55500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 55500,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 55500,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": 55500,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": 55500,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 55500,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 55500,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": 55500,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": 55500,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 55500,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 55500,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 55500,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 55500,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 55500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 55500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": 55500,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": 55500,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": 55500,
+   "guardado": 1000000,
+   "tras_recargar": 1000000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": 55500,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": 55500,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": 55500,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 55500,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 55500,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 55500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 55500,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "tasa deuda (dApr)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650 mil",
+   "antes": 36,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650 mil",
+   "antes": 36,
+   "guardado": 650,
+   "tras_recargar": 650,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12abc",
+   "antes": 36,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12abc",
+   "antes": 36,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "-5000",
+   "antes": 36,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "-5000",
+   "antes": 36,
+   "guardado": 5000,
+   "tras_recargar": 5000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1e9",
+   "antes": 36,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1e9",
+   "antes": 36,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325000+325000",
+   "antes": 36,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325000+325000",
+   "antes": 36,
+   "guardado": 325000325000,
+   "tras_recargar": 325000325000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "¢150.000",
+   "antes": 36,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "¢150.000",
+   "antes": 36,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "１２３",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "１２３",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "=1+1",
+   "antes": 36,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "=1+1",
+   "antes": 36,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1'000.000",
+   "antes": 36,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1'000.000",
+   "antes": 36,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "$20",
+   "antes": 36,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "$20",
+   "antes": 36,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150.000 colones",
+   "antes": 36,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150.000 colones",
+   "antes": 36,
+   "guardado": 150000,
+   "tras_recargar": 150000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "diecinueve",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "diecinueve",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "diecinueve",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "diecinueve",
+   "antes": 36,
+   "guardado": 0,
+   "tras_recargar": 0,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150",
+   "antes": 36,
+   "guardado": 150,
+   "tras_recargar": 150,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150",
+   "antes": 36,
+   "guardado": 150,
+   "tras_recargar": 150,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1000",
+   "antes": 36,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1000",
+   "antes": 36,
+   "guardado": 1000,
+   "tras_recargar": 1000,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "36,48",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "36,48",
+   "antes": 36,
+   "guardado": 36.48,
+   "tras_recargar": 36.48,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "36,48",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "36,48",
+   "antes": 36,
+   "guardado": 36.48,
+   "tras_recargar": 36.48,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "-5",
+   "antes": 36,
+   "guardado": 5,
+   "tras_recargar": 5,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "-5",
+   "antes": 36,
+   "guardado": 5,
+   "tras_recargar": 5,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "día deuda (dDue)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650 mil",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650 mil",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12abc",
+   "antes": 5,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12abc",
+   "antes": 5,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "-5000",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "-5000",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1e9",
+   "antes": 5,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1e9",
+   "antes": 5,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325000+325000",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325000+325000",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "¢150.000",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "¢150.000",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "１２３",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "１２３",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "=1+1",
+   "antes": 5,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "=1+1",
+   "antes": 5,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1'000.000",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1'000.000",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "$20",
+   "antes": 5,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "$20",
+   "antes": 5,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150.000 colones",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150.000 colones",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "0",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "0",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "0",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "0",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "32",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "32",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "32",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "32",
+   "antes": 5,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 5,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "Ya pagué (pTotal)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": [],
+   "guardado": [
+    [
+     650,
+     650
+    ]
+   ],
+   "tras_recargar": [
+    [
+     650,
+     650
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": [],
+   "guardado": [
+    [
+     650,
+     650
+    ]
+   ],
+   "tras_recargar": [
+    [
+     650,
+     650
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": [],
+   "guardado": [
+    [
+     12,
+     12
+    ]
+   ],
+   "tras_recargar": [
+    [
+     12,
+     12
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": [],
+   "guardado": [
+    [
+     12,
+     12
+    ]
+   ],
+   "tras_recargar": [
+    [
+     12,
+     12
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": [],
+   "guardado": [
+    [
+     5000,
+     5000
+    ]
+   ],
+   "tras_recargar": [
+    [
+     5000,
+     5000
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": [],
+   "guardado": [
+    [
+     5000,
+     5000
+    ]
+   ],
+   "tras_recargar": [
+    [
+     5000,
+     5000
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": [],
+   "guardado": [
+    [
+     19,
+     19
+    ]
+   ],
+   "tras_recargar": [
+    [
+     19,
+     19
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": [],
+   "guardado": [
+    [
+     19,
+     19
+    ]
+   ],
+   "tras_recargar": [
+    [
+     19,
+     19
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": [],
+   "guardado": [
+    [
+     325000325000,
+     324999705000
+    ]
+   ],
+   "tras_recargar": [
+    [
+     325000325000,
+     324999705000
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 74 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": [],
+   "guardado": [
+    [
+     325000325000,
+     324999705000
+    ]
+   ],
+   "tras_recargar": [
+    [
+     325000325000,
+     324999705000
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 74 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [],
+   "guardado": [
+    [
+     150000,
+     18600
+    ]
+   ],
+   "tras_recargar": [
+    [
+     150000,
+     18600
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 16 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [],
+   "guardado": [
+    [
+     150000,
+     18600
+    ]
+   ],
+   "tras_recargar": [
+    [
+     150000,
+     18600
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 16 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": [],
+   "guardado": [
+    [
+     11,
+     11
+    ]
+   ],
+   "tras_recargar": [
+    [
+     11,
+     11
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": [],
+   "guardado": [
+    [
+     11,
+     11
+    ]
+   ],
+   "tras_recargar": [
+    [
+     11,
+     11
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": [],
+   "guardado": [
+    [
+     1000000,
+     380000
+    ]
+   ],
+   "tras_recargar": [
+    [
+     1000000,
+     380000
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 74 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": [],
+   "guardado": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "tras_recargar": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": [],
+   "guardado": [
+    [
+     20,
+     20
+    ]
+   ],
+   "tras_recargar": [
+    [
+     20,
+     20
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": [],
+   "guardado": [
+    [
+     20,
+     20
+    ]
+   ],
+   "tras_recargar": [
+    [
+     20,
+     20
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [],
+   "guardado": [
+    [
+     150000,
+     18600
+    ]
+   ],
+   "tras_recargar": [
+    [
+     150000,
+     18600
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 16 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [],
+   "guardado": [
+    [
+     150000,
+     18600
+    ]
+   ],
+   "tras_recargar": [
+    [
+     150000,
+     18600
+    ]
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 16 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "pago extra (xAmt)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": [],
+   "guardado": [
+    650
+   ],
+   "tras_recargar": [
+    650
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": [],
+   "guardado": [
+    650
+   ],
+   "tras_recargar": [
+    650
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": [],
+   "guardado": [
+    12
+   ],
+   "tras_recargar": [
+    12
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": [],
+   "guardado": [
+    12
+   ],
+   "tras_recargar": [
+    12
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": [],
+   "guardado": [
+    5000
+   ],
+   "tras_recargar": [
+    5000
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 1 hora a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": [],
+   "guardado": [
+    5000
+   ],
+   "tras_recargar": [
+    5000
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 1 hora a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": [],
+   "guardado": [
+    19
+   ],
+   "tras_recargar": [
+    19
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": [],
+   "guardado": [
+    19
+   ],
+   "tras_recargar": [
+    19
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [
+    "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [
+    "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [],
+   "guardado": [
+    150000
+   ],
+   "tras_recargar": [
+    150000
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 18 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [],
+   "guardado": [
+    150000
+   ],
+   "tras_recargar": [
+    150000
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 18 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": [],
+   "guardado": [
+    11
+   ],
+   "tras_recargar": [
+    11
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": [],
+   "guardado": [
+    11
+   ],
+   "tras_recargar": [
+    11
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": [],
+   "guardado": [
+    620000,
+    380000
+   ],
+   "tras_recargar": [
+    620000,
+    380000
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado en 2 deudas. 119 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": [],
+   "guardado": [
+    1000
+   ],
+   "tras_recargar": [
+    1000
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": [],
+   "guardado": [
+    20
+   ],
+   "tras_recargar": [
+    20
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": [],
+   "guardado": [
+    20
+   ],
+   "tras_recargar": [
+    20
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 0 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [],
+   "guardado": [
+    150000
+   ],
+   "tras_recargar": [
+    150000
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 18 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": [],
+   "guardado": [
+    150000
+   ],
+   "tras_recargar": [
+    150000
+   ],
+   "hoja_sigue": false,
+   "avisos": [
+    "Pago anotado. 18 horas a casa."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": [],
+   "guardado": [],
+   "tras_recargar": [],
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "ahorro agregué (fAmt)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 1800000,
+   "guardado": 1800000,
+   "tras_recargar": 1800000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 1800000,
+   "guardado": 1800000,
+   "tras_recargar": 1800000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650",
+   "antes": 1800000,
+   "guardado": 1800650,
+   "tras_recargar": 1800650,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,650."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650",
+   "antes": 1800000,
+   "guardado": 1800650,
+   "tras_recargar": 1800650,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,650."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12",
+   "antes": 1800000,
+   "guardado": 1800012,
+   "tras_recargar": 1800012,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,012."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12",
+   "antes": 1800000,
+   "guardado": 1800012,
+   "tras_recargar": 1800012,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,012."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 1800000,
+   "guardado": 1805000,
+   "tras_recargar": 1805000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,805,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "5,000",
+   "antes": 1800000,
+   "guardado": 1805000,
+   "tras_recargar": 1805000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,805,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "19",
+   "antes": 1800000,
+   "guardado": 1800019,
+   "tras_recargar": 1800019,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,019."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "19",
+   "antes": 1800000,
+   "guardado": 1800019,
+   "tras_recargar": 1800019,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,019."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 1800000,
+   "guardado": 325002125000,
+   "tras_recargar": 325002125000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡325,002,125,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325,000,325,000",
+   "antes": 1800000,
+   "guardado": 325002125000,
+   "tras_recargar": 325002125000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡325,002,125,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 1800000,
+   "guardado": 1950000,
+   "tras_recargar": 1950000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,950,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 1800000,
+   "guardado": 1950000,
+   "tras_recargar": 1950000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,950,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 1800000,
+   "guardado": 1800000,
+   "tras_recargar": 1800000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 1800000,
+   "guardado": 1800000,
+   "tras_recargar": 1800000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "11",
+   "antes": 1800000,
+   "guardado": 1800011,
+   "tras_recargar": 1800011,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,011."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "11",
+   "antes": 1800000,
+   "guardado": 1800011,
+   "tras_recargar": 1800011,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,011."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1,000,000",
+   "antes": 1800000,
+   "guardado": 2800000,
+   "tras_recargar": 2800000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡2,800,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1,000.00",
+   "antes": 1800000,
+   "guardado": 1801000,
+   "tras_recargar": 1801000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,801,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "20",
+   "antes": 1800000,
+   "guardado": 1800020,
+   "tras_recargar": 1800020,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,020."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "20",
+   "antes": 1800000,
+   "guardado": 1800020,
+   "tras_recargar": 1800020,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,800,020."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 1800000,
+   "guardado": 1950000,
+   "tras_recargar": 1950000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,950,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150,000",
+   "antes": 1800000,
+   "guardado": 1950000,
+   "tras_recargar": 1950000,
+   "hoja_sigue": false,
+   "avisos": [
+    "Ahorro actualizado: ₡1,950,000."
+   ],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 1800000,
+   "guardado": 1800000,
+   "tras_recargar": 1800000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 1800000,
+   "guardado": 1800000,
+   "tras_recargar": 1800000,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "horas semana (sHrs)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650 mil",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650 mil",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12abc",
+   "antes": 173,
+   "guardado": 52,
+   "tras_recargar": 52,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12abc",
+   "antes": 173,
+   "guardado": 52,
+   "tras_recargar": 52,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "-5000",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "-5000",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1e9",
+   "antes": 173,
+   "guardado": 82,
+   "tras_recargar": 82,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1e9",
+   "antes": 173,
+   "guardado": 82,
+   "tras_recargar": 82,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325000+325000",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325000+325000",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "¢150.000",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "¢150.000",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "１２３",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "１２３",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "=1+1",
+   "antes": 173,
+   "guardado": 48,
+   "tras_recargar": 48,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "=1+1",
+   "antes": 173,
+   "guardado": 48,
+   "tras_recargar": 48,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1'000.000",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1'000.000",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "$20",
+   "antes": 173,
+   "guardado": 87,
+   "tras_recargar": 87,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "$20",
+   "antes": 173,
+   "guardado": 87,
+   "tras_recargar": 87,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150.000 colones",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150.000 colones",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "0",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "0",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "0",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "0",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "200",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "200",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "200",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "200",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "744",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "744",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "744",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "744",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": true,
+   "avisos": [],
+   "sacude": true,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 173,
+   "guardado": 173,
+   "tras_recargar": 173,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "día de pago (sPay)": [
+  {
+   "escribi": "abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "abc",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "650 mil",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "650 mil",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "650 mil",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "12abc",
+   "antes": 24,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "12abc",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "12abc",
+   "antes": 24,
+   "guardado": 12,
+   "tras_recargar": 12,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "-5000",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "-5000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "-5000",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1e9",
+   "antes": 24,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e9",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1e9",
+   "antes": 24,
+   "guardado": 19,
+   "tras_recargar": 19,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "325000+325000",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "325000+325000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "325000+325000",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "¢150.000",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "¢150.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "¢150.000",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "１２３",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "１２３",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "１２３",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "=1+1",
+   "antes": 24,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "=1+1",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "=1+1",
+   "antes": 24,
+   "guardado": 11,
+   "tras_recargar": 11,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1'000.000",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1'000.000",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1'000.000",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "$20",
+   "antes": 24,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "$20",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "$20",
+   "antes": 24,
+   "guardado": 20,
+   "tras_recargar": 20,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "150.000 colones",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "150.000 colones",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "150.000 colones",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "a",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "a",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "a",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "a",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "0",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "0",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "0",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "0",
+   "antes": 24,
+   "guardado": 1,
+   "tras_recargar": 1,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "32",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "32",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "32",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "32",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "15 y 30",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "15 y 30",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "15 y 30",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "15 y 30",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e400",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "1e400",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "1e400",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "1e400",
+   "antes": 24,
+   "guardado": 31,
+   "tras_recargar": 31,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "15,5",
+   "modo": "tecleado",
+   "se_ve_en_el_campo": "15,5",
+   "antes": 24,
+   "guardado": 16,
+   "tras_recargar": 16,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  },
+  {
+   "escribi": "15,5",
+   "modo": "pegado",
+   "se_ve_en_el_campo": "15,5",
+   "antes": 24,
+   "guardado": 16,
+   "tras_recargar": 16,
+   "hoja_sigue": false,
+   "avisos": [],
+   "sacude": false,
+   "feo": []
+  }
+ ],
+ "_errores": []
+}

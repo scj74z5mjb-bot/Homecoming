@@ -1,0 +1,159 @@
+entrada-hoy-sin-plan-390-dia pasa
+p0-inicio-390-dia pasa
+p1-sin-deudas-390-dia pasa
+p1-error-ninguna-390-dia pasa
+p1-error-tasa-390-dia pasa
+p1-foco-390-dia pasa
+p1-tarjeta-larga-390-dia pasa
+p1-prestamo-poliza-390-dia pasa
+p1-una-deuda-390-dia pasa
+p1-seis-deudas-390-dia pasa
+p1-nombre-largo-lista-390-dia pasa
+p1-editar-390-dia pasa
+p2-pago-390-dia pasa
+p2-foco-390-dia pasa
+p2-no-termina-390-dia pasa
+p2-monto-largo-390-dia pasa
+p3-ahorro-390-dia pasa
+p4-camino-390-dia pasa
+p4-cual-me-conviene-390-dia FALLA faltan: dibujo: img | 87495-15fvd3r
+p5-tu-plan-390-dia pasa
+p5-cambiar-lo-de-mas-390-dia pasa
+p5-montos-largos-390-dia pasa
+p5-no-termina-390-dia pasa
+p5-editar-una-deuda-390-dia pasa
+entrada-deudas-con-plan-390-dia pasa
+entrada-hoy-sin-plan-390-noche pasa
+p0-inicio-390-noche pasa
+p1-sin-deudas-390-noche pasa
+p1-error-ninguna-390-noche pasa
+p1-error-tasa-390-noche pasa
+p1-foco-390-noche pasa
+p1-tarjeta-larga-390-noche pasa
+p1-prestamo-poliza-390-noche pasa
+p1-una-deuda-390-noche pasa
+p1-seis-deudas-390-noche pasa
+p1-nombre-largo-lista-390-noche pasa
+p1-editar-390-noche pasa
+p2-pago-390-noche pasa
+p2-foco-390-noche pasa
+p2-no-termina-390-noche pasa
+p2-monto-largo-390-noche pasa
+p3-ahorro-390-noche pasa
+p4-camino-390-noche pasa
+p4-cual-me-conviene-390-noche FALLA faltan: dibujo: img | 91071-1vltkew
+p5-tu-plan-390-noche pasa
+p5-cambiar-lo-de-mas-390-noche pasa
+p5-montos-largos-390-noche pasa
+p5-no-termina-390-noche pasa
+p5-editar-una-deuda-390-noche pasa
+entrada-deudas-con-plan-390-noche pasa
+entrada-hoy-sin-plan-393-dia pasa
+p0-inicio-393-dia pasa
+p1-sin-deudas-393-dia pasa
+p1-error-ninguna-393-dia pasa
+p1-error-tasa-393-dia pasa
+p1-foco-393-dia pasa
+p1-tarjeta-larga-393-dia pasa
+p1-prestamo-poliza-393-dia pasa
+p1-una-deuda-393-dia pasa
+p1-seis-deudas-393-dia pasa
+p1-nombre-largo-lista-393-dia pasa
+p1-editar-393-dia pasa
+p2-pago-393-dia pasa
+p2-foco-393-dia pasa
+p2-no-termina-393-dia pasa
+p2-monto-largo-393-dia pasa
+p3-ahorro-393-dia pasa
+p4-camino-393-dia pasa
+p4-cual-me-conviene-393-dia FALLA faltan: dibujo: img | 87495-15fvd3r
+p5-tu-plan-393-dia pasa
+p5-cambiar-lo-de-mas-393-dia pasa
+p5-montos-largos-393-dia pasa
+p5-no-termina-393-dia pasa
+p5-editar-una-deuda-393-dia pasa
+entrada-deudas-con-plan-393-dia pasa
+entrada-hoy-sin-plan-393-noche pasa
+p0-inicio-393-noche pasa
+p1-sin-deudas-393-noche pasa
+p1-error-ninguna-393-noche pasa
+p1-error-tasa-393-noche pasa
+p1-foco-393-noche pasa
+p1-tarjeta-larga-393-noche pasa
+p1-prestamo-poliza-393-noche pasa
+p1-una-deuda-393-noche pasa
+p1-seis-deudas-393-noche pasa
+p1-nombre-largo-lista-393-noche pasa
+p1-editar-393-noche pasa
+p2-pago-393-noche pasa
+p2-foco-393-noche pasa
+p2-no-termina-393-noche pasa
+p2-monto-largo-393-noche pasa
+p3-ahorro-393-noche pasa
+p4-camino-393-noche pasa
+p4-cual-me-conviene-393-noche FALLA faltan: dibujo: img | 91071-1vltkew
+p5-tu-plan-393-noche pasa
+p5-cambiar-lo-de-mas-393-noche pasa
+p5-montos-largos-393-noche pasa
+p5-no-termina-393-noche pasa
+p5-editar-una-deuda-393-noche pasa
+entrada-deudas-con-plan-393-noche pasa
+entrada-hoy-sin-plan-402-dia pasa
+p0-inicio-402-dia pasa
+p1-sin-deudas-402-dia pasa
+p1-error-ninguna-402-dia pasa
+p1-error-tasa-402-dia pasa
+p1-foco-402-dia pasa
+p1-tarjeta-larga-402-dia pasa
+p1-prestamo-poliza-402-dia pasa
+p1-una-deuda-402-dia pasa
+p1-seis-deudas-402-dia pasa
+p1-nombre-largo-lista-402-dia pasa
+p1-editar-402-dia pasa
+p2-pago-402-dia pasa
+p2-foco-402-dia pasa
+p2-no-termina-402-dia pasa
+p2-monto-largo-402-dia pasa
+p3-ahorro-402-dia pasa
+p4-camino-402-dia pasa
+p4-cual-me-conviene-402-dia FALLA faltan: dibujo: img | 87495-15fvd3r
+p5-tu-plan-402-dia pasa
+p5-cambiar-lo-de-mas-402-dia pasa
+p5-montos-largos-402-dia pasa
+p5-no-termina-402-dia pasa
+p5-editar-una-deuda-402-dia pasa
+entrada-deudas-con-plan-402-dia pasa
+entrada-hoy-sin-plan-402-noche pasa
+p0-inicio-402-noche pasa
+p1-sin-deudas-402-noche pasa
+p1-error-ninguna-402-noche pasa
+p1-error-tasa-402-noche pasa
+p1-foco-402-noche pasa
+p1-tarjeta-larga-402-noche pasa
+p1-prestamo-poliza-402-noche pasa
+p1-una-deuda-402-noche pasa
+p1-seis-deudas-402-noche pasa
+p1-nombre-largo-lista-402-noche pasa
+p1-editar-402-noche pasa
+p2-pago-402-noche pasa
+p2-foco-402-noche pasa
+p2-no-termina-402-noche pasa
+p2-monto-largo-402-noche pasa
+p3-ahorro-402-noche pasa
+p4-camino-402-noche pasa
+p4-cual-me-conviene-402-noche FALLA faltan: dibujo: img | 91071-1vltkew
+p5-tu-plan-402-noche pasa
+p5-cambiar-lo-de-mas-402-noche pasa
+p5-montos-largos-402-noche pasa
+p5-no-termina-402-noche pasa
+p5-editar-una-deuda-402-noche pasa
+entrada-deudas-con-plan-402-noche pasa
+
+144 de 150 casos pasan
+FALLA:
+p4-cual-me-conviene-390-dia → faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-390-noche → faltan: dibujo: img | 91071-1vltkew
+p4-cual-me-conviene-393-dia → faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-393-noche → faltan: dibujo: img | 91071-1vltkew
+p4-cual-me-conviene-402-dia → faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-402-noche → faltan: dibujo: img | 91071-1vltkew

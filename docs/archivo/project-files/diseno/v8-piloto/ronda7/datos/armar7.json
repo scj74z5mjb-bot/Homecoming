@@ -1,0 +1,1326 @@
+{
+ "antes-gasto-440-dia": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "22px",
+   "17px",
+   "16px",
+   "14px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "",
+   "rc-edit",
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 9,
+  "negritas": [
+   "Gasto del año",
+   "Marchamo",
+   "Sus datos",
+   "Cambiar",
+   "₡210,000",
+   "Diciembre",
+   "Cada año",
+   "₡17,500",
+   "Ya lo pagué"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "e_cifra": 22,
+  "e_cifraTexto": "Marchamo",
+  "e_siguiente": 17,
+  "e_razon": 1.29,
+  "repetidos": {},
+  "textos": [
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "capas": [],
+  "altoHoja": 532,
+  "altoVista": 532,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": []
+  },
+  "errores": []
+ },
+ "antes-gasto-440-noche": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "22px",
+   "17px",
+   "16px",
+   "14px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "",
+   "rc-edit",
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 9,
+  "negritas": [
+   "Gasto del año",
+   "Marchamo",
+   "Sus datos",
+   "Cambiar",
+   "₡210,000",
+   "Diciembre",
+   "Cada año",
+   "₡17,500",
+   "Ya lo pagué"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "e_cifra": 22,
+  "e_cifraTexto": "Marchamo",
+  "e_siguiente": 17,
+  "e_razon": 1.29,
+  "repetidos": {},
+  "textos": [
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "capas": [],
+  "altoHoja": 532,
+  "altoVista": 532,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": []
+  },
+  "errores": []
+ },
+ "antes-gasto-320-dia": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "22px",
+   "17px",
+   "16px",
+   "14px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "",
+   "rc-edit"
+  ],
+  "c_negritaOAcento": 8,
+  "negritas": [
+   "Gasto del año",
+   "Marchamo",
+   "Sus datos",
+   "Cambiar",
+   "₡210,000",
+   "Diciembre",
+   "Cada año",
+   "₡17,500"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Cambiar"
+  ],
+  "e_cifra": 22,
+  "e_cifraTexto": "Marchamo",
+  "e_siguiente": 17,
+  "e_razon": 1.29,
+  "repetidos": {},
+  "textos": [
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "capas": [],
+  "altoHoja": 584,
+  "altoVista": 510,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": []
+  },
+  "errores": [],
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": []
+  }
+ },
+ "antes-total-440-dia": {
+  "a_tamanos": 2,
+  "tamanos": [
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 0,
+  "rellenos": [],
+  "c_negritaOAcento": 11,
+  "negritas": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "₡9,200,000",
+   "₡6,400,000",
+   "₡620,000"
+  ],
+  "d_acciones": 7,
+  "acciones": [
+   "‹ Atrás",
+   "circle",
+   "circle",
+   "circle",
+   "Carro 57% de lo que debés · tasa 1",
+   "Préstamo Popular 39% de lo que deb",
+   "Tarjeta 4% de lo que debés · tasa "
+  ],
+  "e_cifra": 17,
+  "e_cifraTexto": "‹ Atrás",
+  "e_siguiente": 14,
+  "e_razon": 1.21,
+  "repetidos": {},
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "capas": [],
+  "altoHoja": 956,
+  "altoVista": 956,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": []
+  },
+  "errores": []
+ },
+ "antes-total-440-noche": {
+  "a_tamanos": 2,
+  "tamanos": [
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "fullBar"
+  ],
+  "c_negritaOAcento": 11,
+  "negritas": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "₡9,200,000",
+   "₡6,400,000",
+   "₡620,000"
+  ],
+  "d_acciones": 7,
+  "acciones": [
+   "‹ Atrás",
+   "circle",
+   "circle",
+   "circle",
+   "Carro 57% de lo que debés · tasa 1",
+   "Préstamo Popular 39% de lo que deb",
+   "Tarjeta 4% de lo que debés · tasa "
+  ],
+  "e_cifra": 17,
+  "e_cifraTexto": "‹ Atrás",
+  "e_siguiente": 14,
+  "e_razon": 1.21,
+  "repetidos": {},
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "capas": [],
+  "altoHoja": 956,
+  "altoVista": 956,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": []
+  },
+  "errores": []
+ },
+ "antes-total-320-dia": {
+  "a_tamanos": 2,
+  "tamanos": [
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 0,
+  "rellenos": [],
+  "c_negritaOAcento": 9,
+  "negritas": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "₡9,200,000"
+  ],
+  "d_acciones": 6,
+  "acciones": [
+   "‹ Atrás",
+   "circle",
+   "circle",
+   "circle",
+   "Carro 57% de lo que debés · tasa 1",
+   "Préstamo Popular 39% de lo que deb"
+  ],
+  "e_cifra": 17,
+  "e_cifraTexto": "‹ Atrás",
+  "e_siguiente": 14,
+  "e_razon": 1.21,
+  "repetidos": {},
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "capas": [],
+  "altoHoja": 880,
+  "altoVista": 568,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": []
+  },
+  "errores": [],
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": []
+  }
+ },
+ "base-gasto-440-dia": {
+  "a_tamanos": 5,
+  "tamanos": [
+   "28px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 4,
+  "negritas": [
+   "Gasto del año",
+   "SUS DATOS",
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "e_cifra": 28,
+  "e_cifraTexto": "Marchamo",
+  "e_siguiente": 17,
+  "e_razon": 1.65,
+  "repetidos": {},
+  "textos": [
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "capas": [
+   "sheet"
+  ],
+  "altoHoja": 560,
+  "altoVista": 560,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "errores": []
+ },
+ "base-gasto-440-noche": {
+  "a_tamanos": 5,
+  "tamanos": [
+   "28px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 4,
+  "negritas": [
+   "Gasto del año",
+   "SUS DATOS",
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "e_cifra": 28,
+  "e_cifraTexto": "Marchamo",
+  "e_siguiente": 17,
+  "e_razon": 1.65,
+  "repetidos": {},
+  "textos": [
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "capas": [
+   "sheet"
+  ],
+  "altoHoja": 560,
+  "altoVista": 560,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "errores": []
+ },
+ "base-gasto-320-dia": {
+  "a_tamanos": 5,
+  "tamanos": [
+   "28px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 4,
+  "negritas": [
+   "Gasto del año",
+   "SUS DATOS",
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "e_cifra": 28,
+  "e_cifraTexto": "Marchamo",
+  "e_siguiente": 17,
+  "e_razon": 1.65,
+  "repetidos": {},
+  "textos": [
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "capas": [
+   "sheet"
+  ],
+  "altoHoja": 587,
+  "altoVista": 511,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "errores": [],
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  }
+ },
+ "base-total-440-dia": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "20px",
+   "17px",
+   "14px",
+   "13px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "fullBar"
+  ],
+  "c_negritaOAcento": 11,
+  "negritas": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "₡9,200,000",
+   "₡6,400,000",
+   "₡620,000"
+  ],
+  "d_acciones": 7,
+  "acciones": [
+   "‹ Atrás",
+   "circle",
+   "circle",
+   "circle",
+   "Carro 57% de lo que debés · tasa 1",
+   "Préstamo Popular 39% de lo que deb",
+   "Tarjeta 4% de lo que debés · tasa "
+  ],
+  "e_cifra": 20,
+  "e_cifraTexto": "›",
+  "e_siguiente": 17,
+  "e_razon": 1.18,
+  "repetidos": {},
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "capas": [
+   "debtsBlk"
+  ],
+  "altoHoja": 956,
+  "altoVista": 956,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ]
+  },
+  "errores": []
+ },
+ "base-total-440-noche": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "20px",
+   "17px",
+   "14px",
+   "13px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "fullBar"
+  ],
+  "c_negritaOAcento": 11,
+  "negritas": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "₡9,200,000",
+   "₡6,400,000",
+   "₡620,000"
+  ],
+  "d_acciones": 7,
+  "acciones": [
+   "‹ Atrás",
+   "circle",
+   "circle",
+   "circle",
+   "Carro 57% de lo que debés · tasa 1",
+   "Préstamo Popular 39% de lo que deb",
+   "Tarjeta 4% de lo que debés · tasa "
+  ],
+  "e_cifra": 20,
+  "e_cifraTexto": "›",
+  "e_siguiente": 17,
+  "e_razon": 1.18,
+  "repetidos": {},
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "capas": [
+   "debtsBlk"
+  ],
+  "altoHoja": 956,
+  "altoVista": 956,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ]
+  },
+  "errores": []
+ },
+ "base-total-320-dia": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "20px",
+   "17px",
+   "14px",
+   "13px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "fullBar"
+  ],
+  "c_negritaOAcento": 10,
+  "negritas": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "₡9,200,000",
+   "₡6,400,000"
+  ],
+  "d_acciones": 6,
+  "acciones": [
+   "‹ Atrás",
+   "circle",
+   "circle",
+   "circle",
+   "Carro 57% de lo que debés · tasa 1",
+   "Préstamo Popular 39% de lo que deb"
+  ],
+  "e_cifra": 20,
+  "e_cifraTexto": "›",
+  "e_siguiente": 17,
+  "e_razon": 1.18,
+  "repetidos": {},
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "capas": [
+   "debtsBlk"
+  ],
+  "altoHoja": 792,
+  "altoVista": 568,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "errores": [],
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  }
+ },
+ "despues-gasto-440-dia": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "28px",
+   "17px",
+   "15px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "",
+   "cr-bloque cr-yv",
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 5,
+  "negritas": [
+   "GASTO DEL AÑO",
+   "SUS DATOS",
+   "Cambiar",
+   "₡210,000",
+   "Ya lo pagué"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "e_cifra": 28,
+  "e_cifraTexto": "Marchamo",
+  "e_siguiente": 17,
+  "e_razon": 1.65,
+  "repetidos": {},
+  "textos": [
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "capas": [
+   "sheet"
+  ],
+  "altoHoja": 578,
+  "altoVista": 578,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "errores": []
+ },
+ "despues-gasto-440-noche": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "28px",
+   "17px",
+   "15px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "",
+   "cr-bloque cr-yv",
+   "btn wide apricot"
+  ],
+  "c_negritaOAcento": 5,
+  "negritas": [
+   "GASTO DEL AÑO",
+   "SUS DATOS",
+   "Cambiar",
+   "₡210,000",
+   "Ya lo pagué"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cambiar",
+   "Ya lo pagué"
+  ],
+  "e_cifra": 28,
+  "e_cifraTexto": "Marchamo",
+  "e_siguiente": 17,
+  "e_razon": 1.65,
+  "repetidos": {},
+  "textos": [
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "capas": [
+   "sheet"
+  ],
+  "altoHoja": 578,
+  "altoVista": 578,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "errores": []
+ },
+ "despues-gasto-320-dia": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "28px",
+   "17px",
+   "15px",
+   "12px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "",
+   "cr-bloque cr-yv"
+  ],
+  "c_negritaOAcento": 4,
+  "negritas": [
+   "GASTO DEL AÑO",
+   "SUS DATOS",
+   "Cambiar",
+   "₡210,000"
+  ],
+  "d_acciones": 1,
+  "acciones": [
+   "Cambiar"
+  ],
+  "e_cifra": 28,
+  "e_cifraTexto": "Marchamo",
+  "e_siguiente": 17,
+  "e_razon": 1.65,
+  "repetidos": {},
+  "textos": [
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "capas": [
+   "sheet"
+  ],
+  "altoHoja": 598,
+  "altoVista": 511,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "errores": [],
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  }
+ },
+ "despues-total-440-dia": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "28px",
+   "20px",
+   "17px",
+   "13px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "fullBar",
+   "ring-rows"
+  ],
+  "c_negritaOAcento": 5,
+  "negritas": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000"
+  ],
+  "d_acciones": 7,
+  "acciones": [
+   "‹ Atrás",
+   "circle",
+   "circle",
+   "circle",
+   "Carro 57% de lo que debés · tasa 1",
+   "Préstamo Popular 39% de lo que deb",
+   "Tarjeta 4% de lo que debés · tasa "
+  ],
+  "e_cifra": 28,
+  "e_cifraTexto": "₡16,220,000",
+  "e_siguiente": 20,
+  "e_razon": 1.4,
+  "repetidos": {},
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "capas": [
+   "debtsBlk"
+  ],
+  "altoHoja": 956,
+  "altoVista": 956,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ]
+  },
+  "errores": []
+ },
+ "despues-total-440-noche": {
+  "a_tamanos": 4,
+  "tamanos": [
+   "28px",
+   "20px",
+   "17px",
+   "13px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "fullBar",
+   "ring-rows"
+  ],
+  "c_negritaOAcento": 5,
+  "negritas": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000"
+  ],
+  "d_acciones": 7,
+  "acciones": [
+   "‹ Atrás",
+   "circle",
+   "circle",
+   "circle",
+   "Carro 57% de lo que debés · tasa 1",
+   "Préstamo Popular 39% de lo que deb",
+   "Tarjeta 4% de lo que debés · tasa "
+  ],
+  "e_cifra": 28,
+  "e_cifraTexto": "₡16,220,000",
+  "e_siguiente": 20,
+  "e_razon": 1.4,
+  "repetidos": {},
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "capas": [
+   "debtsBlk"
+  ],
+  "altoHoja": 956,
+  "altoVista": 956,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "big=28"
+   ]
+  },
+  "errores": []
+ },
+ "despues-total-320-dia": {
+  "a_tamanos": 3,
+  "tamanos": [
+   "20px",
+   "17px",
+   "13px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "fullBar",
+   "ring-rows"
+  ],
+  "c_negritaOAcento": 5,
+  "negritas": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000"
+  ],
+  "d_acciones": 6,
+  "acciones": [
+   "‹ Atrás",
+   "circle",
+   "circle",
+   "circle",
+   "Carro 57% de lo que debés · tasa 1",
+   "Préstamo Popular 39% de lo que deb"
+  ],
+  "e_cifra": 20,
+  "e_cifraTexto": "›",
+  "e_siguiente": 17,
+  "e_razon": 1.18,
+  "repetidos": {},
+  "textos": [
+   "‹ Atrás",
+   "Lo que debés, deuda por deuda",
+   "57%",
+   "39%",
+   "₡16,220,000",
+   "Debés en total",
+   "1,935 h",
+   "de trabajo",
+   "Carro es más de la mitad de lo que debés.",
+   "Carro",
+   "57% de lo que debés · tasa 11.5% al año",
+   "₡9,200,000",
+   "›",
+   "Préstamo Popular",
+   "39% de lo que debés · tasa 18% al año",
+   "₡6,400,000",
+   "›",
+   "Tarjeta",
+   "4% de lo que debés · tasa 36% al año",
+   "₡620,000",
+   "›",
+   "Tocá una deuda para ver todo de ella."
+  ],
+  "capas": [
+   "debtsBlk"
+  ],
+  "altoHoja": 796,
+  "altoVista": 568,
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  },
+  "errores": [],
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=52",
+    "big=28"
+   ]
+  }
+ }
+}

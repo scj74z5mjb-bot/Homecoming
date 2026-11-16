@@ -1,0 +1,422 @@
+{
+ "vidrioaccpest-progreso-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-progreso-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-deudas-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-deudas-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-deudas-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-deudas-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=52",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-deudas-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-deudas-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-deudas-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-deudas-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=52",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-plata-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioacc-plata-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioacc-plata-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioacc-plata-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-plata-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-plata-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-plata-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-plata-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=20",
+   "num=20",
+   "big=28",
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioacc-progreso-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-progreso-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-progreso-base-440-dia-entera": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-progreso-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-progreso-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-progreso-base-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-hoy-base-440-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-hoy-base-440-noche": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "num=28",
+   "num=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-deudas-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=58",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-plata-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [
+   "₡43,000 ✕ Podés bajar el ahorro o l"
+  ],
+  "fit": [
+   "big=68",
+   "num=20",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-progreso-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-deudas-vacio-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-plata-vacio-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioaccpest-progreso-vacio-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-deudas-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=58",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-plata-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [
+   "₡43,000 ✕ Podés bajar el ahorro o l"
+  ],
+  "fit": [
+   "big=68",
+   "num=20",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-progreso-tight-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-deudas-vacio-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big=68",
+   "big=28"
+  ],
+  "errores": []
+ },
+ "vidrioacc-plata-vacio-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "num=20"
+  ],
+  "errores": []
+ },
+ "vidrioacc-progreso-vacio-320-dia": {
+  "fuera": [],
+  "cortado": [],
+  "encima": [],
+  "fit": [
+   "big green=68",
+   "big=28"
+  ],
+  "errores": []
+ }
+}

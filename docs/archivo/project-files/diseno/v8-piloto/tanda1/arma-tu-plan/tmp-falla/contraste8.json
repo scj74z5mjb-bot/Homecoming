@@ -1,0 +1,254 @@
+{
+ "texto": {
+  "p1-foco-390-dia": {
+   "peor": {
+    "t": "Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses.",
+    "ratio": 1.36,
+    "minimo": 4.5,
+    "texto": "#C9C3B6",
+    "fondo": "#E8E1DF",
+    "fs": 13
+   },
+   "noPasan": [
+    {
+     "t": "Tipo",
+     "ratio": 3.33,
+     "minimo": 4.5,
+     "texto": "#252B3A",
+     "fondo": "#6577C0",
+     "fs": 15
+    },
+    {
+     "t": "Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses.",
+     "ratio": 1.36,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#E7E1DF",
+     "fs": 13
+    },
+    {
+     "t": "Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses.",
+     "ratio": 1.36,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#E8E1DF",
+     "fs": 13
+    },
+    {
+     "t": "Aparece como «saldo actual» o «saldo total».",
+     "ratio": 1.48,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#ECECEA",
+     "fs": 13
+    },
+    {
+     "t": "El mínimo que te piden este mes.",
+     "ratio": 1.56,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#F6F1E7",
+     "fs": 13
+    },
+    {
+     "t": "Ya anoté todas",
+     "ratio": 4.05,
+     "minimo": 4.5,
+     "texto": "#304DB5",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "p1-seis-deudas-390-dia": {
+   "peor": {
+    "t": "El mínimo que te piden este mes.",
+    "ratio": 1.03,
+    "minimo": 4.5,
+    "texto": "#C9C3B6",
+    "fondo": "#F1B38C",
+    "fs": 13
+   },
+   "noPasan": [
+    {
+     "t": "Ya anotaste:",
+     "ratio": 1.66,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#FBF8F3",
+     "fs": 13
+    },
+    {
+     "t": "Tocá una para editarla.",
+     "ratio": 1.36,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#ECE1D8",
+     "fs": 13
+    },
+    {
+     "t": "Tarjeta",
+     "ratio": 2.31,
+     "minimo": 4.5,
+     "texto": "#304DB5",
+     "fondo": "#8D909B",
+     "fs": 15
+    },
+    {
+     "t": "Préstamo",
+     "ratio": 4.44,
+     "minimo": 4.5,
+     "texto": "#252B3A",
+     "fondo": "#8D909B",
+     "fs": 15
+    },
+    {
+     "t": "Compra a cuotas",
+     "ratio": 4.44,
+     "minimo": 4.5,
+     "texto": "#252B3A",
+     "fondo": "#8D909B",
+     "fs": 15
+    },
+    {
+     "t": "Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses.",
+     "ratio": 1.54,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#F6EFE4",
+     "fs": 13
+    },
+    {
+     "t": "Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses.",
+     "ratio": 1.55,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#F6F0E5",
+     "fs": 13
+    },
+    {
+     "t": "Aparece como «saldo actual» o «saldo total».",
+     "ratio": 1.56,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#F6F1E7",
+     "fs": 13
+    },
+    {
+     "t": "No la sé",
+     "ratio": 4.44,
+     "minimo": 4.5,
+     "texto": "#252B3A",
+     "fondo": "#8D909B",
+     "fs": 17
+    },
+    {
+     "t": "Pago mínimo del mes",
+     "ratio": 4.44,
+     "minimo": 4.5,
+     "texto": "#252B3A",
+     "fondo": "#8D909B",
+     "fs": 15
+    },
+    {
+     "t": "Día que toca pagar",
+     "ratio": 4.44,
+     "minimo": 4.5,
+     "texto": "#252B3A",
+     "fondo": "#8D909B",
+     "fs": 15
+    },
+    {
+     "t": "El mínimo que te piden este mes.",
+     "ratio": 1.03,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#F1B38C",
+     "fs": 13
+    }
+   ]
+  },
+  "p2-pago-390-dia": {
+   "peor": {
+    "t": "Nada por ahora",
+    "ratio": 4.05,
+    "minimo": 4.5,
+    "texto": "#304DB5",
+    "fondo": "#F1B38C",
+    "fs": 15
+   },
+   "noPasan": [
+    {
+     "t": "Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0.",
+     "ratio": 4.19,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#304DB5",
+     "fs": 15
+    },
+    {
+     "t": "Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0.",
+     "ratio": 4.19,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#304DB5",
+     "fs": 15
+    },
+    {
+     "t": "Nada por ahora",
+     "ratio": 4.05,
+     "minimo": 4.5,
+     "texto": "#304DB5",
+     "fondo": "#F1B38C",
+     "fs": 15
+    }
+   ]
+  },
+  "p5-tu-plan-390-dia": {
+   "peor": {
+    "t": "Podés cambiarlo en Deudas.",
+    "ratio": 1.56,
+    "minimo": 4.5,
+    "texto": "#C9C3B6",
+    "fondo": "#F6F1E7",
+    "fs": 13
+   },
+   "noPasan": [
+    {
+     "t": "mínimo",
+     "ratio": 1.66,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#FBF8F3",
+     "fs": 13
+    },
+    {
+     "t": "cuota",
+     "ratio": 1.66,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#FBF8F3",
+     "fs": 13
+    },
+    {
+     "t": "mínimo ₡20,000 + ₡95,000",
+     "ratio": 1.66,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#FBF8F3",
+     "fs": 13
+    },
+    {
+     "t": "Podés cambiarlo en Deudas.",
+     "ratio": 1.56,
+     "minimo": 4.5,
+     "texto": "#C9C3B6",
+     "fondo": "#F6F1E7",
+     "fs": 13
+    }
+   ]
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

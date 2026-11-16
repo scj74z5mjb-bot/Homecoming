@@ -1,0 +1,27 @@
+{
+ "caja": {
+  "x": 0,
+  "y": 616,
+  "width": 390,
+  "height": 151
+ },
+ "antes": {
+  "#xCajitas": [
+   23,
+   668,
+   344,
+   87
+  ]
+ },
+ "despues": {
+  "#xCajitas": [
+   24,
+   628,
+   342,
+   116
+  ]
+ },
+ "version": "al-lado",
+ "tema": "dia",
+ "estado": "largo"
+}

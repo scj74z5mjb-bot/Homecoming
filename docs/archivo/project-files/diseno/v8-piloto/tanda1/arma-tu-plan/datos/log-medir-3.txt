@@ -1,0 +1,159 @@
+entrada-hoy-sin-plan-414-dia pasa
+p0-inicio-414-dia pasa
+p1-sin-deudas-414-dia pasa
+p1-error-ninguna-414-dia pasa
+p1-error-tasa-414-dia pasa
+p1-foco-414-dia pasa
+p1-tarjeta-larga-414-dia pasa
+p1-prestamo-poliza-414-dia pasa
+p1-una-deuda-414-dia pasa
+p1-seis-deudas-414-dia pasa
+p1-nombre-largo-lista-414-dia pasa
+p1-editar-414-dia pasa
+p2-pago-414-dia pasa
+p2-foco-414-dia pasa
+p2-no-termina-414-dia pasa
+p2-monto-largo-414-dia pasa
+p3-ahorro-414-dia pasa
+p4-camino-414-dia pasa
+p4-cual-me-conviene-414-dia FALLA faltan: dibujo: img | 87495-15fvd3r
+p5-tu-plan-414-dia pasa
+p5-cambiar-lo-de-mas-414-dia pasa
+p5-montos-largos-414-dia pasa
+p5-no-termina-414-dia pasa
+p5-editar-una-deuda-414-dia pasa
+entrada-deudas-con-plan-414-dia pasa
+entrada-hoy-sin-plan-414-noche pasa
+p0-inicio-414-noche pasa
+p1-sin-deudas-414-noche pasa
+p1-error-ninguna-414-noche pasa
+p1-error-tasa-414-noche pasa
+p1-foco-414-noche pasa
+p1-tarjeta-larga-414-noche pasa
+p1-prestamo-poliza-414-noche pasa
+p1-una-deuda-414-noche pasa
+p1-seis-deudas-414-noche pasa
+p1-nombre-largo-lista-414-noche pasa
+p1-editar-414-noche pasa
+p2-pago-414-noche pasa
+p2-foco-414-noche pasa
+p2-no-termina-414-noche pasa
+p2-monto-largo-414-noche pasa
+p3-ahorro-414-noche pasa
+p4-camino-414-noche pasa
+p4-cual-me-conviene-414-noche FALLA faltan: dibujo: img | 91071-1vltkew
+p5-tu-plan-414-noche pasa
+p5-cambiar-lo-de-mas-414-noche pasa
+p5-montos-largos-414-noche pasa
+p5-no-termina-414-noche pasa
+p5-editar-una-deuda-414-noche pasa
+entrada-deudas-con-plan-414-noche pasa
+entrada-hoy-sin-plan-430-dia pasa
+p0-inicio-430-dia pasa
+p1-sin-deudas-430-dia pasa
+p1-error-ninguna-430-dia pasa
+p1-error-tasa-430-dia pasa
+p1-foco-430-dia pasa
+p1-tarjeta-larga-430-dia pasa
+p1-prestamo-poliza-430-dia pasa
+p1-una-deuda-430-dia pasa
+p1-seis-deudas-430-dia pasa
+p1-nombre-largo-lista-430-dia pasa
+p1-editar-430-dia pasa
+p2-pago-430-dia pasa
+p2-foco-430-dia pasa
+p2-no-termina-430-dia pasa
+p2-monto-largo-430-dia pasa
+p3-ahorro-430-dia pasa
+p4-camino-430-dia pasa
+p4-cual-me-conviene-430-dia FALLA faltan: dibujo: img | 87495-15fvd3r
+p5-tu-plan-430-dia pasa
+p5-cambiar-lo-de-mas-430-dia pasa
+p5-montos-largos-430-dia pasa
+p5-no-termina-430-dia pasa
+p5-editar-una-deuda-430-dia pasa
+entrada-deudas-con-plan-430-dia pasa
+entrada-hoy-sin-plan-430-noche pasa
+p0-inicio-430-noche pasa
+p1-sin-deudas-430-noche pasa
+p1-error-ninguna-430-noche pasa
+p1-error-tasa-430-noche pasa
+p1-foco-430-noche pasa
+p1-tarjeta-larga-430-noche pasa
+p1-prestamo-poliza-430-noche pasa
+p1-una-deuda-430-noche pasa
+p1-seis-deudas-430-noche pasa
+p1-nombre-largo-lista-430-noche pasa
+p1-editar-430-noche pasa
+p2-pago-430-noche pasa
+p2-foco-430-noche pasa
+p2-no-termina-430-noche pasa
+p2-monto-largo-430-noche pasa
+p3-ahorro-430-noche pasa
+p4-camino-430-noche pasa
+p4-cual-me-conviene-430-noche FALLA faltan: dibujo: img | 91071-1vltkew
+p5-tu-plan-430-noche pasa
+p5-cambiar-lo-de-mas-430-noche pasa
+p5-montos-largos-430-noche pasa
+p5-no-termina-430-noche pasa
+p5-editar-una-deuda-430-noche pasa
+entrada-deudas-con-plan-430-noche pasa
+entrada-hoy-sin-plan-440-dia pasa
+p0-inicio-440-dia pasa
+p1-sin-deudas-440-dia pasa
+p1-error-ninguna-440-dia pasa
+p1-error-tasa-440-dia pasa
+p1-foco-440-dia pasa
+p1-tarjeta-larga-440-dia pasa
+p1-prestamo-poliza-440-dia pasa
+p1-una-deuda-440-dia pasa
+p1-seis-deudas-440-dia pasa
+p1-nombre-largo-lista-440-dia pasa
+p1-editar-440-dia pasa
+p2-pago-440-dia pasa
+p2-foco-440-dia pasa
+p2-no-termina-440-dia pasa
+p2-monto-largo-440-dia pasa
+p3-ahorro-440-dia pasa
+p4-camino-440-dia pasa
+p4-cual-me-conviene-440-dia FALLA faltan: dibujo: img | 87495-15fvd3r
+p5-tu-plan-440-dia pasa
+p5-cambiar-lo-de-mas-440-dia pasa
+p5-montos-largos-440-dia pasa
+p5-no-termina-440-dia pasa
+p5-editar-una-deuda-440-dia pasa
+entrada-deudas-con-plan-440-dia pasa
+entrada-hoy-sin-plan-440-noche pasa
+p0-inicio-440-noche pasa
+p1-sin-deudas-440-noche pasa
+p1-error-ninguna-440-noche pasa
+p1-error-tasa-440-noche pasa
+p1-foco-440-noche pasa
+p1-tarjeta-larga-440-noche pasa
+p1-prestamo-poliza-440-noche pasa
+p1-una-deuda-440-noche pasa
+p1-seis-deudas-440-noche pasa
+p1-nombre-largo-lista-440-noche pasa
+p1-editar-440-noche pasa
+p2-pago-440-noche pasa
+p2-foco-440-noche pasa
+p2-no-termina-440-noche pasa
+p2-monto-largo-440-noche pasa
+p3-ahorro-440-noche pasa
+p4-camino-440-noche pasa
+p4-cual-me-conviene-440-noche FALLA faltan: dibujo: img | 91071-1vltkew
+p5-tu-plan-440-noche pasa
+p5-cambiar-lo-de-mas-440-noche pasa
+p5-montos-largos-440-noche pasa
+p5-no-termina-440-noche pasa
+p5-editar-una-deuda-440-noche pasa
+entrada-deudas-con-plan-440-noche pasa
+
+144 de 150 casos pasan
+FALLA:
+p4-cual-me-conviene-414-dia → faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-414-noche → faltan: dibujo: img | 91071-1vltkew
+p4-cual-me-conviene-430-dia → faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-430-noche → faltan: dibujo: img | 91071-1vltkew
+p4-cual-me-conviene-440-dia → faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-440-noche → faltan: dibujo: img | 91071-1vltkew

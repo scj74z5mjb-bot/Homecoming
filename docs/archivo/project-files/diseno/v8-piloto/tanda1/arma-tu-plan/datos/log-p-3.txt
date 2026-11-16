@@ -1,0 +1,15 @@
+p4-cual-me-conviene-414-dia FALLA faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-414-noche FALLA faltan: dibujo: img | 91071-1vltkew
+p4-cual-me-conviene-430-dia FALLA faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-430-noche FALLA faltan: dibujo: img | 91071-1vltkew
+p4-cual-me-conviene-440-dia FALLA faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-440-noche FALLA faltan: dibujo: img | 91071-1vltkew
+
+0 de 6 casos pasan
+FALLA:
+p4-cual-me-conviene-414-dia → faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-414-noche → faltan: dibujo: img | 91071-1vltkew
+p4-cual-me-conviene-430-dia → faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-430-noche → faltan: dibujo: img | 91071-1vltkew
+p4-cual-me-conviene-440-dia → faltan: dibujo: img | 87495-15fvd3r
+p4-cual-me-conviene-440-noche → faltan: dibujo: img | 91071-1vltkew

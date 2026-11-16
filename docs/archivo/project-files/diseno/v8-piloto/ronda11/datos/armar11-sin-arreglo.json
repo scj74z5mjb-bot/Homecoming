@@ -1,0 +1,651 @@
+{
+ "440-dia": {
+  "geo": {
+   "titulo": {
+    "x": 24,
+    "y": 431,
+    "ancho": 392,
+    "alto": 34,
+    "letra": "28px 400"
+   },
+   "monto": {
+    "x": 44,
+    "y": 565,
+    "ancho": 123,
+    "alto": 32,
+    "letra": "28px 700"
+   },
+   "dibujo": {
+    "x": 328,
+    "y": 405,
+    "ancho": 96,
+    "alto": 72,
+    "letra": "16px 400"
+   },
+   "boton": {
+    "x": 24,
+    "y": 876,
+    "ancho": 392,
+    "alto": 56,
+    "letra": "17px 700"
+   },
+   "rotulo": {
+    "x": 24,
+    "y": 411,
+    "ancho": 392,
+    "alto": 16,
+    "letra": "12px 600"
+   },
+   "pantalla": [
+    440,
+    956
+   ]
+  },
+  "chequeos": {
+   "titulo": 28,
+   "monto": 28,
+   "razon": 1,
+   "lineasTitulo": 1,
+   "dibujo": {
+    "caja": [
+     328,
+     405,
+     96,
+     72
+    ],
+    "visible": true,
+    "dentro": true,
+    "toca": [],
+    "aireConTitulo": 167
+   },
+   "hint": 1
+  },
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "textos": [
+   "‹ Atrás",
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "hoja": {
+   "top": 378,
+   "bottom": 956,
+   "sel": "sheet"
+  },
+  "competencia": {
+   "a_tamanos": 4,
+   "tamanos": [
+    "28px",
+    "17px",
+    "15px",
+    "12px"
+   ],
+   "b_rellenos": 3,
+   "rellenos": [
+    "",
+    "cr-bloque cr-yv",
+    "btn wide apricot"
+   ],
+   "c_negritaOAcento": 5,
+   "negritas": [
+    "GASTO DEL AÑO",
+    "SUS DATOS",
+    "Cambiar",
+    "₡210,000",
+    "Ya lo pagué"
+   ],
+   "d_acciones": 2,
+   "acciones": [
+    "Cambiar",
+    "Ya lo pagué"
+   ],
+   "e_cifra": 28,
+   "e_mayores": [
+    "Marchamo",
+    "₡210,000"
+   ],
+   "e_siguiente": 17,
+   "e_siguienteTexto": "Mes",
+   "e_razon": 1.65
+  },
+  "errores": []
+ },
+ "390-dia": {
+  "geo": {
+   "titulo": {
+    "x": 24,
+    "y": 319,
+    "ancho": 342,
+    "alto": 34,
+    "letra": "28px 400"
+   },
+   "monto": {
+    "x": 44,
+    "y": 453,
+    "ancho": 123,
+    "alto": 32,
+    "letra": "28px 700"
+   },
+   "dibujo": {
+    "x": 278,
+    "y": 293,
+    "ancho": 96,
+    "alto": 72,
+    "letra": "16px 400"
+   },
+   "boton": {
+    "x": 24,
+    "y": 764,
+    "ancho": 342,
+    "alto": 56,
+    "letra": "17px 700"
+   },
+   "rotulo": {
+    "x": 24,
+    "y": 299,
+    "ancho": 342,
+    "alto": 16,
+    "letra": "12px 600"
+   },
+   "pantalla": [
+    390,
+    844
+   ]
+  },
+  "chequeos": {
+   "titulo": 28,
+   "monto": 28,
+   "razon": 1,
+   "lineasTitulo": 1,
+   "dibujo": {
+    "caja": [
+     278,
+     293,
+     96,
+     72
+    ],
+    "visible": true,
+    "dentro": true,
+    "toca": [],
+    "aireConTitulo": 117
+   },
+   "hint": 1
+  },
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "textos": [
+   "‹ Atrás",
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "hoja": {
+   "top": 266,
+   "bottom": 844,
+   "sel": "sheet"
+  },
+  "errores": []
+ },
+ "375-dia": {
+  "geo": {
+   "titulo": {
+    "x": 24,
+    "y": 267,
+    "ancho": 327,
+    "alto": 34,
+    "letra": "28px 400"
+   },
+   "monto": {
+    "x": 44,
+    "y": 421,
+    "ancho": 123,
+    "alto": 32,
+    "letra": "28px 700"
+   },
+   "dibujo": {
+    "x": 263,
+    "y": 241,
+    "ancho": 96,
+    "alto": 72,
+    "letra": "16px 400"
+   },
+   "boton": {
+    "x": 24,
+    "y": 732,
+    "ancho": 327,
+    "alto": 56,
+    "letra": "17px 700"
+   },
+   "rotulo": {
+    "x": 24,
+    "y": 247,
+    "ancho": 327,
+    "alto": 16,
+    "letra": "12px 600"
+   },
+   "pantalla": [
+    375,
+    812
+   ]
+  },
+  "chequeos": {
+   "titulo": 28,
+   "monto": 28,
+   "razon": 1,
+   "lineasTitulo": 1,
+   "dibujo": {
+    "caja": [
+     263,
+     241,
+     96,
+     72
+    ],
+    "visible": true,
+    "dentro": true,
+    "toca": [],
+    "aireConTitulo": 102
+   },
+   "hint": 2
+  },
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "textos": [
+   "‹ Atrás",
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "hoja": {
+   "top": 214,
+   "bottom": 812,
+   "sel": "sheet"
+  },
+  "errores": []
+ },
+ "320-dia": {
+  "geo": {
+   "titulo": {
+    "x": 20,
+    "y": 110,
+    "ancho": 280,
+    "alto": 34,
+    "letra": "28px 400"
+   },
+   "monto": {
+    "x": 40,
+    "y": 264,
+    "ancho": 123,
+    "alto": 32,
+    "letra": "28px 700"
+   },
+   "dibujo": {
+    "x": 212,
+    "y": 84,
+    "ancho": 96,
+    "alto": 72,
+    "letra": "16px 400"
+   },
+   "boton": {
+    "x": 20,
+    "y": 575,
+    "ancho": 280,
+    "alto": 56,
+    "letra": "17px 700"
+   },
+   "rotulo": {
+    "x": 20,
+    "y": 90,
+    "ancho": 280,
+    "alto": 16,
+    "letra": "12px 600"
+   },
+   "pantalla": [
+    320,
+    568
+   ]
+  },
+  "chequeos": {
+   "titulo": 28,
+   "monto": 28,
+   "razon": 1,
+   "lineasTitulo": 1,
+   "dibujo": {
+    "caja": [
+     212,
+     84,
+     96,
+     72
+    ],
+    "visible": true,
+    "dentro": true,
+    "toca": [],
+    "aireConTitulo": 55
+   },
+   "hint": 2
+  },
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "textos": [
+   "‹ Atrás",
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "hoja": {
+   "top": 56.8125,
+   "bottom": 568,
+   "sel": "sheet"
+  },
+  "revisionBajada": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "errores": []
+ },
+ "440-noche": {
+  "geo": {
+   "titulo": {
+    "x": 24,
+    "y": 431,
+    "ancho": 392,
+    "alto": 34,
+    "letra": "28px 400"
+   },
+   "monto": {
+    "x": 44,
+    "y": 565,
+    "ancho": 123,
+    "alto": 32,
+    "letra": "28px 700"
+   },
+   "dibujo": {
+    "x": 328,
+    "y": 405,
+    "ancho": 96,
+    "alto": 72,
+    "letra": "16px 400"
+   },
+   "boton": {
+    "x": 24,
+    "y": 876,
+    "ancho": 392,
+    "alto": 56,
+    "letra": "17px 700"
+   },
+   "rotulo": {
+    "x": 24,
+    "y": 411,
+    "ancho": 392,
+    "alto": 16,
+    "letra": "12px 600"
+   },
+   "pantalla": [
+    440,
+    956
+   ]
+  },
+  "chequeos": {
+   "titulo": 28,
+   "monto": 28,
+   "razon": 1,
+   "lineasTitulo": 1,
+   "dibujo": {
+    "caja": [
+     328,
+     405,
+     96,
+     72
+    ],
+    "visible": true,
+    "dentro": true,
+    "toca": [],
+    "aireConTitulo": 167
+   },
+   "hint": 1
+  },
+  "revision": {
+   "fuera": [],
+   "cortado": [],
+   "encima": [],
+   "fit": [
+    "big=68",
+    "num=20",
+    "num=20",
+    "big=28",
+    "num=20"
+   ]
+  },
+  "textos": [
+   "‹ Atrás",
+   "Gasto del año",
+   "Marchamo",
+   "Se paga en diciembre: falta 1 mes.",
+   "Sus datos",
+   "Cambiar",
+   "Monto",
+   "₡210,000",
+   "Mes",
+   "Diciembre",
+   "¿Cada cuánto?",
+   "Cada año",
+   "Apartá al mes",
+   "₡17,500",
+   "Si empezás hoy de cero: ₡105,000 al mes durante 2 meses, hasta diciembre.",
+   "Ya lo pagué"
+  ],
+  "hoja": {
+   "top": 378,
+   "bottom": 956,
+   "sel": "sheet"
+  },
+  "competencia": {
+   "a_tamanos": 4,
+   "tamanos": [
+    "28px",
+    "17px",
+    "15px",
+    "12px"
+   ],
+   "b_rellenos": 3,
+   "rellenos": [
+    "",
+    "cr-bloque cr-yv",
+    "btn wide apricot"
+   ],
+   "c_negritaOAcento": 5,
+   "negritas": [
+    "GASTO DEL AÑO",
+    "SUS DATOS",
+    "Cambiar",
+    "₡210,000",
+    "Ya lo pagué"
+   ],
+   "d_acciones": 2,
+   "acciones": [
+    "Cambiar",
+    "Ya lo pagué"
+   ],
+   "e_cifra": 28,
+   "e_mayores": [
+    "Marchamo",
+    "₡210,000"
+   ],
+   "e_siguiente": 17,
+   "e_siguienteTexto": "Mes",
+   "e_razon": 1.65
+  },
+  "errores": []
+ },
+ "contraste": {
+  "320-dia-bajada": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.43,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#484651",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "320-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.93,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#40424E",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "375-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.91,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#41424E",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "390-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.8,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#42434F",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "440-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.78,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#43434F",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "440-noche": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  }
+ },
+ "fallas": [
+  "440-dia: el monto (28) no es más grande que el título (28)",
+  "390-dia: el monto (28) no es más grande que el título (28)",
+  "375-dia: el monto (28) no es más grande que el título (28)",
+  "320-dia: el monto (28) no es más grande que el título (28)",
+  "440-noche: el monto (28) no es más grande que el título (28)"
+ ]
+}

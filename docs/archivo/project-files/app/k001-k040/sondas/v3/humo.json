@@ -1,0 +1,1157 @@
+[
+ {
+  "P": 30,
+  "hoy": "2026-11-15",
+  "a1": 650000,
+  "deudas": "D1",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-10-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-10-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-10-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-10-29",
+    "comida"
+   ],
+   [
+    150000,
+    "2026-11-02",
+    "comida"
+   ],
+   [
+    60000,
+    "2026-11-08",
+    "pasajes"
+   ],
+   [
+    120000,
+    "2026-11-12",
+    "otros"
+   ],
+   [
+    30000,
+    "2026-11-01",
+    "gustos"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-10-30",
+   "G": 190000,
+   "G1": 190000,
+   "G2": 0,
+   "debt": 200000,
+   "dA": 150000,
+   "free": 250000,
+   "queda": 60000,
+   "q1": 100000,
+   "q2": 150000,
+   "c1": -90000,
+   "c2": 150000,
+   "cajita": -90000
+  },
+  "app": {
+   "queda": 60000,
+   "c1": -90000,
+   "c2": 150000,
+   "cajita": -90000,
+   "cajita_sub": "te falta",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-15",
+  "a1": 500000,
+  "deudas": "D2",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-10-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-10-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-10-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-10-29",
+    "comida"
+   ],
+   [
+    150000,
+    "2026-11-02",
+    "comida"
+   ],
+   [
+    60000,
+    "2026-11-08",
+    "pasajes"
+   ],
+   [
+    120000,
+    "2026-11-12",
+    "otros"
+   ],
+   [
+    30000,
+    "2026-11-01",
+    "gustos"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-10-30",
+   "G": 190000,
+   "G1": 190000,
+   "G2": 0,
+   "debt": 240000,
+   "dA": 190000,
+   "free": 210000,
+   "queda": 20000,
+   "q1": -90000,
+   "q2": 300000,
+   "c1": -280000,
+   "c2": 300000,
+   "cajita": -280000
+  },
+  "app": {
+   "queda": 20000,
+   "c1": -280000,
+   "c2": 300000,
+   "cajita": -280000,
+   "cajita_sub": "te falta",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-15",
+  "a1": 900000,
+  "deudas": "D1",
+  "gastos_var": "x",
+  "gastos": [
+   [
+    380000,
+    "2026-10-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-10-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-10-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-10-29",
+    "comida"
+   ],
+   [
+    300000,
+    "2026-11-02",
+    "comida"
+   ],
+   [
+    60000,
+    "2026-11-08",
+    "pasajes"
+   ],
+   [
+    120000,
+    "2026-11-12",
+    "otros"
+   ],
+   [
+    30000,
+    "2026-11-01",
+    "gustos"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-10-30",
+   "G": 190000,
+   "G1": 190000,
+   "G2": 0,
+   "debt": 200000,
+   "dA": 150000,
+   "free": 250000,
+   "queda": 60000,
+   "q1": 350000,
+   "q2": -100000,
+   "c1": 160000,
+   "c2": -100000,
+   "cajita": 60000
+  },
+  "app": {
+   "queda": 60000,
+   "c1": 160000,
+   "c2": -100000,
+   "cajita": 60000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-16",
+  "a1": 650000,
+  "deudas": "D2",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-10-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-10-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-10-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-10-29",
+    "comida"
+   ],
+   [
+    150000,
+    "2026-11-02",
+    "comida"
+   ],
+   [
+    60000,
+    "2026-11-08",
+    "pasajes"
+   ],
+   [
+    120000,
+    "2026-11-12",
+    "otros"
+   ],
+   [
+    30000,
+    "2026-11-01",
+    "gustos"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-10-30",
+   "G": 190000,
+   "G1": 190000,
+   "G2": 0,
+   "debt": 240000,
+   "dA": 190000,
+   "free": 210000,
+   "queda": 20000,
+   "q1": 60000,
+   "q2": 150000,
+   "c1": -130000,
+   "c2": 150000,
+   "cajita": 20000
+  },
+  "app": {
+   "queda": 20000,
+   "c1": -130000,
+   "c2": 150000,
+   "cajita": 20000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-16",
+  "a1": 500000,
+  "deudas": "D1",
+  "gastos_var": "x",
+  "gastos": [
+   [
+    380000,
+    "2026-10-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-10-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-10-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-10-29",
+    "comida"
+   ],
+   [
+    300000,
+    "2026-11-02",
+    "comida"
+   ],
+   [
+    60000,
+    "2026-11-08",
+    "pasajes"
+   ],
+   [
+    120000,
+    "2026-11-12",
+    "otros"
+   ],
+   [
+    30000,
+    "2026-11-01",
+    "gustos"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-10-30",
+   "G": 190000,
+   "G1": 190000,
+   "G2": 0,
+   "debt": 200000,
+   "dA": 150000,
+   "free": 250000,
+   "queda": 60000,
+   "q1": -50000,
+   "q2": 300000,
+   "c1": -240000,
+   "c2": 300000,
+   "cajita": 60000
+  },
+  "app": {
+   "queda": 60000,
+   "c1": -240000,
+   "c2": 300000,
+   "cajita": 60000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-16",
+  "a1": 900000,
+  "deudas": "D2",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-10-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-10-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-10-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-10-29",
+    "comida"
+   ],
+   [
+    150000,
+    "2026-11-02",
+    "comida"
+   ],
+   [
+    60000,
+    "2026-11-08",
+    "pasajes"
+   ],
+   [
+    120000,
+    "2026-11-12",
+    "otros"
+   ],
+   [
+    30000,
+    "2026-11-01",
+    "gustos"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-10-30",
+   "G": 190000,
+   "G1": 190000,
+   "G2": 0,
+   "debt": 240000,
+   "dA": 190000,
+   "free": 210000,
+   "queda": 20000,
+   "q1": 310000,
+   "q2": -100000,
+   "c1": 120000,
+   "c2": -100000,
+   "cajita": 20000
+  },
+  "app": {
+   "queda": 20000,
+   "c1": 120000,
+   "c2": -100000,
+   "cajita": 20000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-29",
+  "a1": 650000,
+  "deudas": "D1",
+  "gastos_var": "x",
+  "gastos": [
+   [
+    380000,
+    "2026-10-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-10-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-10-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-10-29",
+    "comida"
+   ],
+   [
+    300000,
+    "2026-11-02",
+    "comida"
+   ],
+   [
+    60000,
+    "2026-11-08",
+    "pasajes"
+   ],
+   [
+    120000,
+    "2026-11-12",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-11-19",
+    "familia"
+   ],
+   [
+    30000,
+    "2026-11-01",
+    "gustos"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-10-30",
+   "G": 250000,
+   "G1": 190000,
+   "G2": 60000,
+   "debt": 200000,
+   "dA": 150000,
+   "free": 250000,
+   "queda": 0,
+   "q1": 100000,
+   "q2": 150000,
+   "c1": -90000,
+   "c2": 90000,
+   "cajita": 0
+  },
+  "app": {
+   "queda": 0,
+   "c1": -90000,
+   "c2": 90000,
+   "cajita": 0,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-29",
+  "a1": 500000,
+  "deudas": "D2",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-10-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-10-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-10-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-10-29",
+    "comida"
+   ],
+   [
+    150000,
+    "2026-11-02",
+    "comida"
+   ],
+   [
+    60000,
+    "2026-11-08",
+    "pasajes"
+   ],
+   [
+    120000,
+    "2026-11-12",
+    "otros"
+   ],
+   [
+    50000,
+    "2026-11-19",
+    "gustos"
+   ],
+   [
+    30000,
+    "2026-11-01",
+    "gustos"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-10-30",
+   "G": 190000,
+   "G1": 190000,
+   "G2": 0,
+   "debt": 240000,
+   "dA": 190000,
+   "free": 210000,
+   "queda": 20000,
+   "q1": -90000,
+   "q2": 300000,
+   "c1": -280000,
+   "c2": 300000,
+   "cajita": 20000
+  },
+  "app": {
+   "queda": 20000,
+   "c1": -280000,
+   "c2": 300000,
+   "cajita": 20000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-29",
+  "a1": 900000,
+  "deudas": "D1",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-10-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-10-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-10-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-10-29",
+    "comida"
+   ],
+   [
+    150000,
+    "2026-11-02",
+    "comida"
+   ],
+   [
+    60000,
+    "2026-11-08",
+    "pasajes"
+   ],
+   [
+    120000,
+    "2026-11-12",
+    "otros"
+   ],
+   [
+    50000,
+    "2026-11-19",
+    "gustos"
+   ],
+   [
+    30000,
+    "2026-11-01",
+    "gustos"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-10-30",
+   "G": 190000,
+   "G1": 190000,
+   "G2": 0,
+   "debt": 200000,
+   "dA": 150000,
+   "free": 250000,
+   "queda": 60000,
+   "q1": 350000,
+   "q2": -100000,
+   "c1": 160000,
+   "c2": -100000,
+   "cajita": 60000
+  },
+  "app": {
+   "queda": 60000,
+   "c1": 160000,
+   "c2": -100000,
+   "cajita": 60000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-30",
+  "a1": 650000,
+  "deudas": "D2",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-11-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-11-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-11-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-11-29",
+    "comida"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-11-30",
+   "G": 70000,
+   "G1": 0,
+   "G2": 70000,
+   "debt": 240000,
+   "dA": 190000,
+   "free": 210000,
+   "queda": 140000,
+   "q1": 60000,
+   "q2": 150000,
+   "c1": 60000,
+   "c2": 80000,
+   "cajita": 140000
+  },
+  "app": {
+   "queda": 140000,
+   "c1": 60000,
+   "c2": 80000,
+   "cajita": 140000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": false,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-30",
+  "a1": 500000,
+  "deudas": "D1",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-11-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-11-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-11-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-11-29",
+    "comida"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-11-30",
+   "G": 70000,
+   "G1": 0,
+   "G2": 70000,
+   "debt": 200000,
+   "dA": 150000,
+   "free": 250000,
+   "queda": 180000,
+   "q1": -50000,
+   "q2": 300000,
+   "c1": -50000,
+   "c2": 230000,
+   "cajita": 180000
+  },
+  "app": {
+   "queda": 180000,
+   "c1": -50000,
+   "c2": 230000,
+   "cajita": 180000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-11-30",
+  "a1": 900000,
+  "deudas": "D2",
+  "gastos_var": "x",
+  "gastos": [
+   [
+    380000,
+    "2026-11-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-11-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-11-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-11-29",
+    "comida"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-11-30",
+   "G": 70000,
+   "G1": 0,
+   "G2": 70000,
+   "debt": 240000,
+   "dA": 190000,
+   "free": 210000,
+   "queda": 140000,
+   "q1": 310000,
+   "q2": -100000,
+   "c1": 310000,
+   "c2": -170000,
+   "cajita": 140000
+  },
+  "app": {
+   "queda": 140000,
+   "c1": 310000,
+   "c2": -170000,
+   "cajita": 140000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-12-01",
+  "a1": 650000,
+  "deudas": "D1",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-11-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-11-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-11-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-11-29",
+    "comida"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-11-30",
+   "G": 70000,
+   "G1": 70000,
+   "G2": 0,
+   "debt": 200000,
+   "dA": 150000,
+   "free": 250000,
+   "queda": 180000,
+   "q1": 100000,
+   "q2": 150000,
+   "c1": 30000,
+   "c2": 150000,
+   "cajita": 30000
+  },
+  "app": {
+   "queda": 180000,
+   "c1": 30000,
+   "c2": 150000,
+   "cajita": 30000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": false,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-12-01",
+  "a1": 500000,
+  "deudas": "D2",
+  "gastos_var": "x",
+  "gastos": [
+   [
+    380000,
+    "2026-11-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-11-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-11-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-11-29",
+    "comida"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-11-30",
+   "G": 70000,
+   "G1": 70000,
+   "G2": 0,
+   "debt": 240000,
+   "dA": 190000,
+   "free": 210000,
+   "queda": 140000,
+   "q1": -90000,
+   "q2": 300000,
+   "c1": -160000,
+   "c2": 300000,
+   "cajita": -160000
+  },
+  "app": {
+   "queda": 140000,
+   "c1": -160000,
+   "c2": 300000,
+   "cajita": -160000,
+   "cajita_sub": "te falta",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ },
+ {
+  "P": 30,
+  "hoy": "2026-12-01",
+  "a1": 900000,
+  "deudas": "D1",
+  "gastos_var": "g",
+  "gastos": [
+   [
+    380000,
+    "2026-11-30",
+    "casa"
+   ],
+   [
+    70000,
+    "2026-11-30",
+    "otros"
+   ],
+   [
+    90000,
+    "2026-11-28",
+    "otros"
+   ],
+   [
+    200000,
+    "2026-11-29",
+    "comida"
+   ]
+  ],
+  "modelo": {
+   "L": "2026-11-30",
+   "G": 70000,
+   "G1": 70000,
+   "G2": 0,
+   "debt": 200000,
+   "dA": 150000,
+   "free": 250000,
+   "queda": 180000,
+   "q1": 350000,
+   "q2": -100000,
+   "c1": 280000,
+   "c2": -100000,
+   "cajita": 180000
+  },
+  "app": {
+   "queda": 180000,
+   "c1": 280000,
+   "c2": -100000,
+   "cajita": 180000,
+   "cajita_sub": "te queda",
+   "no_alcanza": {
+    "hoy": false,
+    "tu_plata": false,
+    "hoja": false
+   },
+   "pasa": true,
+   "errs": []
+  },
+  "suma_igual_queda": true,
+  "queda_igual_modelo": true,
+  "cajas_igual_modelo": true,
+  "cajita_igual_modelo": true,
+  "no_alcanza_falso": false,
+  "no_alcanza_falta": false
+ }
+]

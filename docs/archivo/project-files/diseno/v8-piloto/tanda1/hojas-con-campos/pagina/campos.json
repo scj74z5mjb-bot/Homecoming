@@ -1,0 +1,213 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/t1/hcp/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "hojas-con-campos-v8.html",
+ "title": "Hojas con campos v8",
+ "h1": "Las hojas con campos, antes y después",
+ "intro": [
+  "Son dos hojas: «Anotar un pago extra» y «Ya pagué». A la izquierda, la 7.114. A la derecha, en «Vidrio». Mismas palabras, mismos campos, mismo orden.",
+  "«Anotar un pago extra» va sin el dibujo, como votaste («Sin dibujo en ninguna hoja»).",
+  "Si las aprobás, la misma regla va a las demás hojas con campos. La regla está escrita al final, en seis líneas."
+ ],
+ "tabla": [
+  [
+   "Qué cambia",
+   "7.114",
+   "Vidrio"
+  ],
+  [
+   "Botón que guarda",
+   "Dos colores",
+   "Albaricoque"
+  ],
+  [
+   "«Bajó la deuda» y «Horas a casa»",
+   "2 cajas",
+   "2 filas"
+  ],
+  [
+   "Monto que escribís en el pago extra",
+   "17 px",
+   "28 px"
+  ],
+  [
+   "Rótulo del monto",
+   "«Monto»",
+   "Mayúsculas"
+  ],
+  [
+   "Ayuda bajo un campo",
+   "17 px",
+   "13 px, gris"
+  ],
+  [
+   "Avisos y sugerencias con tus cifras",
+   "17 px",
+   "15 px"
+  ],
+  [
+   "Aviso de error",
+   "Letra roja",
+   "Borde rojo"
+  ]
+ ],
+ "notas": [
+  "Botón que guarda: en la 7.114 es índigo en una hoja y albaricoque en la otra. Aviso de error: en «Vidrio» va en letra clara en negrita y el rojo queda en el borde del campo.",
+  "La frase bajo el título queda en 15 px. «Lo que pagás por encima de los intereses…» no cambia de tamaño.",
+  "En «Ya pagué», al lado del nombre de la deuda va su color.",
+  "En cada «antes» el título sale con otra letra que en tu iPhone: el navegador de las fotos no trae la letra de la app."
+ ],
+ "secciones": [
+  {
+   "h": "Arreglo · El cuadrito de color ya no pega con el título",
+   "p": "Lo viste vos el 12 de noviembre. En «Ya pagué» había 4 px entre el título y el cuadrito de color. Ahora hay 12 px, en los 9 anchos de teléfono, de día y de noche.",
+   "imgs": [
+    [
+     "0-espacio.png",
+     "«Ya pagué», arriba de la hoja. Antes, 4 px entre el título y el cuadrito de color. Después, 12 px.",
+     "n"
+    ],
+    [
+     "0-espacio-noche.png",
+     "Lo mismo de noche. Antes, 4 px. Después, 12 px.",
+     "n"
+    ]
+   ],
+   "nota": "Las demás imágenes de «Ya pagué» en esta página son de antes de este arreglo: ahí el cuadrito todavía sale pegado. Solo cambia ese espacio."
+  },
+  {
+   "h": "1 · «Anotar un pago extra»",
+   "p": "",
+   "imgs": [
+    [
+     "1-extra.png",
+     "Anotar un pago extra: antes (7.114) y después (Vidrio)",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · Con un monto mayor que la deuda",
+   "p": "La sugerencia de a dónde va lo que sobra queda en 15 px, porque lleva tus cifras.",
+   "imgs": [
+    [
+     "2-extra-mayor.png",
+     "Anotar un pago extra con un monto mayor que la deuda: antes (7.114) y después (Vidrio)",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "3 · «Ya pagué»",
+   "p": "",
+   "imgs": [
+    [
+     "3-pago.png",
+     "Ya pagué: antes (7.114) y después (Vidrio)",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · «Ya pagué», con intereses y fecha abiertos",
+   "p": "La segunda imagen es un préstamo: lleva la fila de dos campos.",
+   "imgs": [
+    [
+     "4-pago-cambiar.png",
+     "Ya pagué con «Cambiar intereses o fecha» abierto: antes (7.114) y después (Vidrio)",
+     "n"
+    ],
+    [
+     "6-pago-prestamo.png",
+     "Ya pagué de un préstamo, con dos campos en una fila: antes (7.114) y después (Vidrio)",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "5 · Cuando un dato está mal",
+   "p": "El rojo claro sobre la hoja oscura no llegaba al contraste mínimo en una esquina (4,27 a 1). Por eso el aviso va en letra clara y el rojo queda en el borde del campo.",
+   "imgs": [
+    [
+     "5-pago-error.png",
+     "Ya pagué con un error: antes (7.114) y después (Vidrio)",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "6 · De noche",
+   "p": "",
+   "imgs": [
+    [
+     "8-extra-noche.png",
+     "Anotar un pago extra de noche: antes (7.114) y después (Vidrio)",
+     "n"
+    ],
+    [
+     "9-pago-noche.png",
+     "Ya pagué de noche: antes (7.114) y después (Vidrio)",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "7 · En un teléfono chico",
+   "p": "A 320 px de ancho. En «Anotar un pago extra» el botón que guarda no se ve sin deslizar, antes y después (en la 7.114 queda a 833 px de arriba; en «Vidrio», a 692).",
+   "imgs": [
+    [
+     "10-extra-chico.png",
+     "Anotar un pago extra a 320 px: antes (7.114) y después (Vidrio)",
+     "n"
+    ],
+    [
+     "11-pago-chico.png",
+     "Ya pagué a 320 px: antes (7.114) y después (Vidrio)",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "8 · Con un monto largo y un nombre largo",
+   "p": "El monto de la primera imagen es de prueba. En «Vidrio» baja de tamaño para caber.",
+   "imgs": [
+    [
+     "12-pago-largo.png",
+     "Ya pagué con un monto muy largo: antes (7.114) y después (Vidrio)",
+     "n"
+    ],
+    [
+     "13-extra-nombre.png",
+     "Anotar un pago extra con un nombre de deuda largo: antes (7.114) y después (Vidrio)",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "La regla, para las demás hojas con campos",
+   "p": "Si elegís «Sí, así», estas seis líneas son la regla. Cada hoja se mide con ella antes de construirse; si alguna no calza, te la muestro.",
+   "imgs": [],
+   "lista": [
+    "Campos y menús: 52 px de alto, de borde a borde. Su rótulo va arriba, en 15 px en negrita.",
+    "El monto que escribís es lo más grande de la hoja: 28 px en negrita, con su rótulo en mayúsculas. En «Ya pagué» sigue en 68 px.",
+    "Bajo un campo: la ayuda fija en 13 px gris; lo que la app calcula con tus cifras en 15 px.",
+    "Error: aviso en letra clara en negrita y el borde del campo en rojo.",
+    "Lo que da la cuenta («Bajó la deuda», «Horas a casa») va en filas, no en cajas.",
+    "Un solo botón albaricoque, el que guarda. Sin dibujo. Nada cambia de lugar y no hay textos nuevos."
+   ]
+  },
+  {
+   "h": "Cómo se midió y qué falta",
+   "p": "La maqueta y su prueba las escribió un agente aparte. Yo corrí la prueba completa: 342 casos (9 anchos, de día y de noche, 19 estados).",
+   "imgs": [],
+   "lista": [
+    "Con el dibujo al lado del título: 342 de 342.",
+    "Sin dibujo, como votaste: en los 342 casos pasa todo menos una cosa. Falta el dibujo en los 162 casos de «Anotar un pago extra». Es la pérdida que aprobaste.",
+    "La prueba se vio fallar a propósito hoy: 226 fallas a 390 px con un archivo que rompe cosas.",
+    "La foto del nombre largo usa un nombre sin marca. La corrida grande usó otro de casi el mismo largo. Repetí ese estado con el nombre nuevo: en los 36 casos pasa todo menos el dibujo que falta.",
+    "«Préstamo Popular» viene de los datos de ejemplo de la app 7.114, no de la maqueta. Quitarlo va con tu pedido de quitar marcas.",
+    "No comprobado: iPhone, Safari, inglés, con el teclado del teléfono abierto, ni el visor de claude.ai."
+   ]
+  }
+ ]
+}

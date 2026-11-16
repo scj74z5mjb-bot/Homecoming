@@ -1,0 +1,38 @@
+{
+ "lenta (1,6 Mbps, 150 ms; como Lighthouse \"Slow 4G\") | antes": {
+  "respEnd": 21020.0,
+  "dcl": 21305.0,
+  "load": 21307.0,
+  "fcp": 304,
+  "transfer": 4172850,
+  "decoded": 6006800,
+  "corridas": 3
+ },
+ "lenta (1,6 Mbps, 150 ms; como Lighthouse \"Slow 4G\") | despues": {
+  "respEnd": 15036.0,
+  "dcl": 15251,
+  "load": 15253.0,
+  "fcp": 296,
+  "transfer": 2977022,
+  "decoded": 4402472,
+  "corridas": 3
+ },
+ "buena (9 Mbps, 40 ms) | antes": {
+  "respEnd": 3767.0,
+  "dcl": 4056.0,
+  "load": 4060.0,
+  "fcp": 88,
+  "transfer": 4172850,
+  "decoded": 6006800,
+  "corridas": 3
+ },
+ "buena (9 Mbps, 40 ms) | despues": {
+  "respEnd": 2702.0,
+  "dcl": 2918.0,
+  "load": 2922.0,
+  "fcp": 88,
+  "transfer": 2977022,
+  "decoded": 4402472,
+  "corridas": 3
+ }
+}

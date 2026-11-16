@@ -1,0 +1,1378 @@
+[
+ {
+  "seed": 5000,
+  "guion": [
+   "bienvenida: debo 15725, pago 906, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Préstamo 1 (loan) saldo 12665, tasa 24, pago 992.66",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar saldo de Préstamo 1: 12665 → 25973",
+   "  paso 1: cambiar saldo de Préstamo 1: 25973 → 9866",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: dice total $1,331, filas [('Faltan de anotar', 338), ('Préstamo 1', 993)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 1092, tasa 0, pago 182, 6 cuotas",
+   "Corregir Compra 2: cuotas que faltan 7 (saldo 1092 → 1274)",
+   "Ya pagué: 795 (intereses 71) a 2zw2v7u",
+   "Ya pagué: 595 (intereses 0) a 1cgn94o",
+   "Deshacer el último pago",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 93",
+   "  paso 4: snowball",
+   "  paso 5: tocar Compra 2 y poner 8 cuotas; «Volver a tu plan»",
+   "  paso 5: dice total $1,522, filas [('Compra 2', 182), ('Faltan de anotar', 254), ('Préstamo 1', 291)]; «Empezar mi plan»",
+   "Quitar Préstamo 1",
+   "Ya pagué: 112.89 (intereses 0) a 1cgn94o"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5001,
+  "guion": [
+   "bienvenida: debo 1904000, pago 120000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 765000, tasa 24, pago 79000",
+   "Corregir saldo de Tarjeta 1 en su hoja: 765000 → 1247000",
+   "Ya pagué: 267800 (intereses 0) a «Faltan de anotar»",
+   "Deshacer el último pago",
+   "+ Agregar deuda en Deudas: Préstamo 2 (loan) saldo 1044000, tasa 29.0, pago 109000",
+   "Corregir saldo de Préstamo 2 en su hoja: 1044000 → 911000",
+   "+ Agregar deuda en Deudas: Tarjeta 3 (card) saldo 692000, tasa 8.0, pago 79700",
+   "Armá tu plan: abrir",
+   "  paso 1: quitar Préstamo 2",
+   "  paso 2: lo de más 0",
+   "  paso 4: avalanche",
+   "  paso 5: tocar Tarjeta 3 y cambiar el saldo 692000 → 1332000; «Volver a tu plan»",
+   "  paso 5: dice total ₡158,700, filas [('Tarjeta 1', 79000), ('Tarjeta 3', 79700)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 0 (sin tocar)",
+   "  paso 4: avalanche",
+   "  paso 5: dice total ₡158,700, filas [('Tarjeta 1', 79000), ('Tarjeta 3', 79700)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5002,
+  "guion": [
+   "bienvenida: debo 804200, pago 12000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 231000, tasa 0, pago 33000, 7 cuotas",
+   "Ya pagué: 195000 (intereses 0) a vwir6y4",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 1000",
+   "  paso 5: dice total ₡42,553, filas [('Compra 1', 195000), ('Faltan de anotar', 9553)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 216000, tasa 0, pago 36000, 6 cuotas",
+   "Me cayó plata extra: 20000 a vwir6y4"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5003,
+  "guion": [
+   "bienvenida: debo 15074.26, pago 710, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 8996, tasa 0, pago 692, 13 cuotas",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 5: dice total $979, filas [('Compra 1', 692), ('Faltan de anotar', 287)]; «Empezar mi plan»",
+   "Corregir Compra 1: cuotas que faltan 17 (saldo 8996 → 11764)",
+   "Corregir Compra 1: cuotas que faltan 18 (saldo 11764 → 12456)",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 1102.5, tasa 0, pago 157.5, 7 cuotas",
+   "Revisar mi plan: abrir",
+   "  paso 1: quitar Compra 2",
+   "  paso 2: lo de más 45",
+   "  paso 5: dice total $861, filas [('Compra 1', 692), ('Faltan de anotar', 169)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5004,
+  "guion": [
+   "bienvenida: debo 862000, pago 23000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 98000, tasa 9.6, pago 8700",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: dice total ₡29,085, filas [('Faltan de anotar', 20385), ('Tarjeta 1', 8700)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 136400, tasa 0, pago 68200, 2 cuotas",
+   "+ Agregar deuda en Deudas: Compra 3 (cuotas) saldo 605000, tasa 0, pago 55000, 11 cuotas",
+   "Me cayó plata extra: 605000 a 0xm336d",
+   "Ya pagué: 23000 (intereses 0) a ruf5yg9",
+   "Deshacer el último pago",
+   "Corregir Compra 3: cuotas que faltan 1 (saldo 0 → 55000)"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5005,
+  "guion": [
+   "bienvenida: debo 1385, pago 60.69, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 418.14, tasa 0, pago 42.9",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Compra 2 (cuotas) saldo 588, tasa 0, pago 49, 12 cuotas",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: dice total $109, filas [('Compra 2', 49), ('Faltan de anotar', 17), ('Tarjeta 1', 43)]; «Empezar mi plan»",
+   "Cambiarle el nombre a «Faltan de anotar» (pasa a ser tuya)",
+   "Ya pagué: 106 (intereses 0) a cgh7kkz"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5006,
+  "guion": [
+   "bienvenida: debo 15159, pago 409, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 8963, tasa 0, pago 464",
+   "+ Agregar deuda en Deudas: Préstamo 2 (loan) saldo 1368.31, tasa 0, pago 54",
+   "Quitar Préstamo 2",
+   "+ Agregar deuda en Deudas: Compra 3 (cuotas) saldo 8349, tasa 0, pago 759, 11 cuotas",
+   "Ya pagué: 3721.85 (intereses 0) a 9ewk0qh",
+   "Deshacer el último pago",
+   "Armá tu plan: abrir",
+   "  paso 1: quitar Tarjeta 1",
+   "  paso 2: no se pregunta (solo compras a cuotas); lo de más 17",
+   "  paso 5: tocar Compra 3 y poner 14 cuotas; «Volver a tu plan»",
+   "  paso 5: dice total $776, filas [('Compra 3', 759)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5007,
+  "guion": [
+   "bienvenida: debo 11733, pago 808, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 7711, tasa 0, pago 284.98",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 6214.52, tasa 24, pago 611.12",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Tarjeta 3 (card) saldo 11136, tasa 24, pago 808.93",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 73.86",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 73.86 → 1382.47",
+   "  paso 5: dice total $3,088, filas [('Tarjeta 1', 285), ('Tarjeta 2', 1994), ('Tarjeta 3', 809)]; «Empezar mi plan»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 7711 → 7516",
+   "Ya pagué: 1769.75 (intereses 0) a 6e3rwxd",
+   "Ya pagué: 4185 (intereses 614.18) a f5m5nrp",
+   "Corregir saldo de Tarjeta 1 en su hoja: 3945.18 → 1163",
+   "Ya pagué: 699 (intereses 0) a l8ky2zw",
+   "Ya pagué: 9235 (intereses 1979) a 6e3rwxd",
+   "Ya pagué: 529 (intereses 0) a f5m5nrp",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 1: 634 → 1306.19",
+   "  paso 1: quitar Tarjeta 2",
+   "  paso 2: lo de más 0",
+   "  paso 4: avalanche",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 327",
+   "  paso 5: dice total $1,421, filas [('Tarjeta 1', 4714), ('Tarjeta 3', 11005)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5008,
+  "guion": [
+   "bienvenida: debo 3392.2, pago 269, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 3111, tasa 0, pago 183, 17 cuotas",
+   "Corregir Compra 1: cuotas que faltan 18 (saldo 3111 → 3294)",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 902, tasa 0, pago 50.65",
+   "Ya pagué: 278.19 (intereses 0) a sq7y03h",
+   "Corregir Compra 1: cuotas que faltan 15 (saldo 3015.81 → 2745)",
+   "Ya pagué: 141 (intereses 10) a r1zv1sx",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 114.58",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 114.58 → 7.15",
+   "  paso 5: dice total $241, filas [('Compra 1', 278), ('Tarjeta 2', 141)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Tarjeta 3 (card) saldo 4992, tasa 21.44, pago 306",
+   "Revisar mi plan: abrir",
+   "  paso 1: quitar Tarjeta 2",
+   "  paso 1: agregar Préstamo 4 (loan) saldo 3129.09, tasa 0, pago 332.79",
+   "  paso 2: lo de más 0",
+   "  paso 4: avalanche",
+   "  paso 5: tocar Préstamo 4 y cambiar el saldo 3129.09 → 4336; «Volver a tu plan»",
+   "  paso 5: dice total $822, filas [('Compra 1', 278), ('Préstamo 4', 333), ('Tarjeta 3', 306)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5009,
+  "guion": [
+   "bienvenida: debo 978000, pago 58000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Préstamo 1 (loan) saldo 791000, tasa 18.04, pago 90000",
+   "Me cayó plata extra: 103000 a «Faltan de anotar»",
+   "Me cayó plata extra: 122000 a vec4ce1",
+   "Corregir saldo de Préstamo 1 en su hoja: 669000 → 191000",
+   "Corregir saldo de Préstamo 1 en su hoja: 191000 → 61000",
+   "Corregir saldo de Préstamo 1 en su hoja: 61000 → 143500",
+   "Me cayó plata extra: 77000 a vec4ce1",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar saldo de Préstamo 1: 66500 → 77200",
+   "  paso 1: agregar Préstamo 2 (loan) saldo 310000, tasa 24, pago 15000",
+   "  paso 1: agregar Tarjeta 3 (card) saldo 820000, tasa 23.4, pago 44000",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 12500",
+   "  paso 5: dice total ₡149,861, filas [('Préstamo 1', 78361), ('Préstamo 2', 27500), ('Tarjeta 3', 44000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5010,
+  "guion": [
+   "bienvenida: debo 75200, pago 5300, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 39000, tasa 24, pago 2000",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 1: 39000 → 46000",
+   "  paso 1: agregar Préstamo 2 (loan) saldo 24000, tasa 24, pago 1000",
+   "  paso 2: lo de más 2000",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 2000 → 0",
+   "  paso 5: dice total ₡3,366, filas [('Faltan de anotar', 366), ('Préstamo 2', 1000), ('Tarjeta 1', 2000)]; «Empezar mi plan»",
+   "Ya pagué: 21000 (intereses 0) a cugcfye",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 0 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 600",
+   "  paso 5: dice total ₡3,966, filas [('Faltan de anotar', 366), ('Préstamo 2', 21000), ('Tarjeta 1', 2000)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Tarjeta 3 (card) saldo 33000, tasa 24, pago 2000",
+   "Ya pagué: 1000 (intereses 0) a cugcfye",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: dice total ₡5,000, filas [('Préstamo 2', 22000), ('Tarjeta 1', 2000), ('Tarjeta 3', 2000)]; «Empezar mi plan»",
+   "Quitar Tarjeta 3",
+   "Corregir saldo de Tarjeta 1 en su hoja: 46000 → 123300",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 3000",
+   "  paso 4: snowball",
+   "  paso 5: tocar Préstamo 2 y cambiar el saldo 2000 → 2000; «Volver a tu plan»",
+   "  paso 5: dice total ₡6,000, filas [('Préstamo 2', 22000), ('Tarjeta 1', 2000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5011,
+  "guion": [
+   "bienvenida: debo 1989000, pago 42000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 355000, tasa 0, pago 29000",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 82000",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 82000 → 1200",
+   "  paso 5: dice total ₡64,704, filas [('Faltan de anotar', 34504), ('Tarjeta 1', 30200)]; «Empezar mi plan»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 355000 → 519400",
+   "Corregir saldo de Tarjeta 1 en su hoja: 519400 → 282000",
+   "Me cayó plata extra: 356000 a «Faltan de anotar»",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 150000, tasa 24, pago 4000",
+   "Ya pagué: 547000 (intereses 19000) a «Faltan de anotar»",
+   "Ya pagué: 296000 (intereses 67000) a «Faltan de anotar»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5012,
+  "guion": [
+   "bienvenida: debo 16368, pago 1077, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 3877, tasa 24.5, pago 125",
+   "Me cayó plata extra: 2988 a fwisyc9",
+   "Corregir saldo de Tarjeta 1 en su hoja: 889 → 522",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 6345.36, tasa 0, pago 793.17, 8 cuotas",
+   "Ya pagué: 816 (intereses 0) a leoa96j",
+   "Ya pagué: 992 (intereses 0) a leoa96j",
+   "Quitar Tarjeta 1",
+   "Deshacer el último pago",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 1362",
+   "  paso 5: tocar Compra 2 y poner 10 cuotas; «Volver a tu plan»",
+   "  paso 5: dice total $2,461, filas [('Compra 2', 816), ('Faltan de anotar', 1668)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 1: agregar Préstamo 3 (loan) saldo 3318.34, tasa 26.7, pago 82",
+   "  paso 2: lo de más 1362 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: dice total $2,325, filas [('Compra 2', 816), ('Faltan de anotar', 87), ('Préstamo 3', 1445)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5013,
+  "guion": [
+   "bienvenida: debo 2371000, pago 132000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 1391000, tasa 0, pago 107000, 13 cuotas",
+   "Corregir Compra 1: cuotas que faltan 11 (saldo 1391000 → 1177000)",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Préstamo 2 (loan) saldo 216000, tasa 24, pago 20500",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 40000",
+   "  paso 5: dice total ₡221,948, filas [('Compra 1', 107000), ('Faltan de anotar', 54448), ('Préstamo 2', 60500)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Préstamo 3 (loan) saldo 1736400, tasa 24, pago 148800",
+   "Corregir saldo de Préstamo 2 en su hoja: 216000 → 343000",
+   "Ya pagué: 374000 (intereses 0) a 0owt3mj",
+   "Me cayó plata extra: 803000 a 0owt3mj",
+   "Corregir Compra 1: cuotas que faltan 1 (saldo 0 → 107000)"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5014,
+  "guion": [
+   "bienvenida: debo 7783.96, pago 463, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 5547.92, tasa 0, pago 396.28, 14 cuotas",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Préstamo 2 (loan) saldo 1649, tasa 24, pago 56",
+   "  paso 1: cambiar saldo de Préstamo 2: 1649 → 3517",
+   "  paso 1: quitar Préstamo 2",
+   "  paso 2: lo de más 0",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 150",
+   "  paso 5: dice total $680, filas [('Compra 1', 396), ('Faltan de anotar', 284)]; «Empezar mi plan»",
+   "Ya pagué: 864.78 (intereses 0) a «Faltan de anotar»",
+   "Me cayó plata extra: 5547.92 a 85fog9w",
+   "Revisar mi plan: abrir",
+   "  paso 1: agregar Tarjeta 3 (card) saldo 5698, tasa 24, pago 266.3",
+   "  paso 2: lo de más 169",
+   "  paso 5: dice total $436, filas [('Tarjeta 3', 267)]; «Empezar mi plan»",
+   "Ya pagué: 1082 (intereses 196.02) a 8zrs563",
+   "Corregir Compra 1: cuotas que faltan 1 (saldo 0 → 396.28)",
+   "Ya pagué: 5606 (intereses 0) a 8zrs563",
+   "Ya pagué: 194 (intereses 0) a 85fog9w",
+   "Revisar mi plan: abrir",
+   "  paso 1: agregar Tarjeta 4 (card) saldo 6976, tasa 15.82, pago 539",
+   "  paso 2: lo de más 135",
+   "  paso 5: dice total $877, filas [('Compra 1', 203), ('Tarjeta 3', 6688), ('Tarjeta 4', 539)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5015,
+  "guion": [
+   "bienvenida: debo 2537000, pago 57000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 3178000, tasa 26.5, pago 204600",
+   "Corregir saldo de Tarjeta 1 en su hoja: 3178000 → 2077000",
+   "  (vuelve «Faltan de anotar» con 460000; aviso: ['Volvió «Faltan de anotar»: ₡460,000.'])",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 153000, tasa 26.3, pago 13000",
+   "Ya pagué: 230000 (intereses 0) a brf84ca",
+   "Me cayó plata extra: 138000 a 4mp90ps",
+   "Quitar «Faltan de anotar»",
+   "+ Agregar deuda en Deudas: Compra 3 (cuotas) saldo 715000, tasa 0, pago 65000, 11 cuotas",
+   "Armá tu plan: abrir",
+   "  paso 1: quitar Tarjeta 2",
+   "  paso 2: lo de más 15300",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 15300 → 11000",
+   "  paso 5: dice total ₡280,600, filas [('Compra 3', 65000), ('Tarjeta 1', 230000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5016,
+  "guion": [
+   "bienvenida: debo 1895000, pago 69800, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 2556000, tasa 0, pago 142000, 18 cuotas",
+   "+ Agregar deuda en Deudas: Préstamo 2 (loan) saldo 207000, tasa 22.7, pago 20700",
+   "+ Agregar deuda en Deudas: Préstamo 3 (loan) saldo 1309000, tasa 24, pago 44000",
+   "Me cayó plata extra: 2556000 a 8shk6wn",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: dice total ₡64,700, filas [('Préstamo 2', 20700), ('Préstamo 3', 44000)]; «Empezar mi plan»",
+   "Ya pagué: 244000 (intereses 0) a uspgacb",
+   "Corregir Compra 1: cuotas que faltan 5 (saldo 0 → 710000)",
+   "Revisar mi plan: abrir",
+   "  paso 1: quitar Compra 1",
+   "  paso 2: lo de más 0",
+   "  paso 5: tocar Préstamo 3 y cambiar el saldo 1309000 → 728000; «Volver a tu plan»",
+   "  paso 5: dice total ₡44,000, filas [('Préstamo 2', 244000), ('Préstamo 3', 44000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5017,
+  "guion": [
+   "bienvenida: debo 2711000, pago 138800, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 414000, tasa 24, pago 41000",
+   "Corregir saldo de Tarjeta 1 en su hoja: 414000 → 255000",
+   "Me cayó plata extra: 180000 a x4hd0il",
+   "Ya pagué: 14300 (intereses 0) a x4hd0il",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Tarjeta 2 (card) saldo 635000, tasa 0, pago 63000",
+   "  paso 2: lo de más 134000",
+   "  paso 4: snowball",
+   "  paso 5: tocar Tarjeta 2 y cambiar el saldo 635000 → 1055000; «Volver a tu plan»",
+   "  paso 5: dice total ₡309,730, filas [('Faltan de anotar', 71730), ('Tarjeta 1', 62200), ('Tarjeta 2', 161500)]; «Empezar mi plan»",
+   "Quitar Tarjeta 2",
+   "Corregir saldo de Tarjeta 1 en su hoja: 60700 → 0",
+   "Me cayó plata extra: 445000 a «Faltan de anotar»",
+   "Deshacer el último pago"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5018,
+  "guion": [
+   "bienvenida: debo 4025, pago 365, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 2673.43, tasa 14.4, pago 289",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 203.47, tasa 24, pago 17.85",
+   "+ Agregar deuda en Deudas: Compra 3 (cuotas) saldo 750, tasa 0, pago 50, 15 cuotas",
+   "Ya pagué: 458 (intereses 0) a «Faltan de anotar»",
+   "Ya pagué: 470.42 (intereses 0) a sr0r96m",
+   "Armá tu plan: abrir",
+   "  paso 1: quitar Tarjeta 2",
+   "  paso 2: lo de más 0",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 327.82",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 327.82 → 3.99",
+   "  paso 5: dice total $343, filas [('Compra 3', 50), ('Tarjeta 1', 470)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5019,
+  "guion": [
+   "bienvenida: debo 656, pago 31, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 231, tasa 0, pago 19",
+   "Corregir saldo de Tarjeta 1 en su hoja: 231 → 0",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 272, tasa 0, pago 34, 8 cuotas",
+   "Corregir saldo de Tarjeta 1 en su hoja: 0 → 1",
+   "Corregir saldo de Tarjeta 1 en su hoja: 1 → 2",
+   "Corregir saldo de Tarjeta 1 en su hoja: 2 → 1.86",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Préstamo 3 (loan) saldo 212, tasa 24, pago 24.77",
+   "  paso 2: lo de más 10.34",
+   "  paso 4: snowball",
+   "  paso 5: tocar Préstamo 3 y cambiar el saldo 212 → 141; «Volver a tu plan»",
+   "  paso 5: dice total $83, filas [('Compra 2', 34), ('Faltan de anotar', 11), ('Préstamo 3', 36), ('Tarjeta 1', 2)]; «Empezar mi plan»",
+   "Ya pagué: 1 (intereses 0) a mtwn7vj",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 1: 0.86 → 1.79",
+   "  paso 2: lo de más 3",
+   "  paso 4: snowball",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 1.79 → 5; «Volver a tu plan»",
+   "  paso 5: dice total $79, filas [('Compra 2', 34), ('Faltan de anotar', 11), ('Préstamo 3', 28), ('Tarjeta 1', 5)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5020,
+  "guion": [
+   "bienvenida: debo 1786000, pago 129600, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 579400, tasa 30.6, pago 53000",
+   "Corregir saldo de Tarjeta 1 en su hoja: 579400 → 1516000",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 5000",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 5000 → 2000",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 2000 → 3000",
+   "  paso 5: dice total ₡75,592, filas [('Faltan de anotar', 19592), ('Tarjeta 1', 56000)]; «Empezar mi plan»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 1516000 → 471000",
+   "Ya pagué: 33000 (intereses 300) a ftjbila",
+   "Revisar mi plan: abrir",
+   "  paso 1: agregar Compra 2 (cuotas) saldo 1360000, tasa 0, pago 85000, 16 cuotas",
+   "  paso 2: lo de más 0 (sin tocar)",
+   "  paso 5: dice total ₡138,000, filas [('Compra 2', 85000), ('Tarjeta 1', 20000)]; «Empezar mi plan»",
+   "Quitar Tarjeta 1",
+   "Revisar mi plan: abrir",
+   "  paso 1: agregar Tarjeta 3 (card) saldo 2094000, tasa 34.0, pago 42800",
+   "  paso 1: cambiar Compra 2: 15 cuotas",
+   "  paso 2: lo de más 0",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 126100",
+   "  paso 5: dice total ₡253,900, filas [('Compra 2', 85000), ('Tarjeta 3', 135900)]; «Empezar mi plan»",
+   "Ya pagué: 96500 (intereses 0) a dj4vo0a",
+   "Corregir saldo de Tarjeta 3 en su hoja: 2094000 → 1242000",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar Compra 2: 12 cuotas",
+   "  paso 2: lo de más 108000",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 108000 → 3000",
+   "  paso 5: dice total ₡130,800, filas [('Compra 2', 96500), ('Tarjeta 3', 42800)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5021,
+  "guion": [
+   "bienvenida: debo 2896000, pago 246000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 839000, tasa 0, pago 50000",
+   "Ya pagué: 45000 (intereses 0) a 8l2eqpj",
+   "+ Agregar deuda en Deudas: Préstamo 2 (loan) saldo 1652000, tasa 22.3, pago 79000",
+   "Armá tu plan: abrir",
+   "  paso 1: quitar Préstamo 2",
+   "  paso 1: agregar Compra 3 (cuotas) saldo 2211000, tasa 0, pago 201000, 11 cuotas",
+   "  paso 1: cambiar Compra 3: 10 cuotas",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 243000",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 794000 → 555000; «Volver a tu plan»",
+   "  paso 5: dice total ₡518,294, filas [('Compra 3', 201000), ('Faltan de anotar', 24294), ('Tarjeta 1', 248000)]; «Empezar mi plan»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 555000 → 1266000",
+   "Me cayó plata extra: 301000 a 8l2eqpj",
+   "Ya pagué: 857000 (intereses 0) a fpg43hu",
+   "Ya pagué: 119400 (intereses 0) a fpg43hu",
+   "Ya pagué: 99000 (intereses 0) a fpg43hu"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5022,
+  "guion": [
+   "bienvenida: debo 2930000, pago 211000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Préstamo 1 (loan) saldo 1788000, tasa 0, pago 71000",
+   "Corregir saldo de Préstamo 1 en su hoja: 1788000 → 1833000",
+   "Ya pagué: 50000 (intereses 0) a «Faltan de anotar»",
+   "Ya pagué: 199900 (intereses 0) a «Faltan de anotar»",
+   "Corregir saldo de Préstamo 1 en su hoja: 1833000 → 1209000",
+   "Ya pagué: 237000 (intereses 10600) a «Faltan de anotar»",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Préstamo 2 (loan) saldo 2898000, tasa 20.36, pago 120000",
+   "  paso 1: cambiar saldo de Préstamo 1: 1209000 → 452000",
+   "  paso 1: quitar Préstamo 1",
+   "  paso 2: lo de más 5000",
+   "  paso 5: tocar Préstamo 2 y cambiar el saldo 2898000 → 4330000; «Volver a tu plan»",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 5000 → 85000",
+   "  paso 5: dice total ₡205,000, filas [('Préstamo 2', 120000)]; «Empezar mi plan»",
+   "Corregir saldo de Préstamo 2 en su hoja: 4330000 → 6806000"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5023,
+  "guion": [
+   "bienvenida: debo 1501900, pago 135000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Préstamo 1 (loan) saldo 1564000, tasa 21.04, pago 157000",
+   "Ya pagué: 790000 (intereses 0) a wtoq9jn",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar saldo de Préstamo 1: 774000 → 325000",
+   "  paso 1: cambiar saldo de Préstamo 1: 325000 → 660000",
+   "  paso 2: lo de más 0",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 34000",
+   "  paso 5: dice total ₡191,000, filas [('Préstamo 1', 790000)]; «Empezar mi plan»",
+   "Corregir saldo de Préstamo 1 en su hoja: 660000 → 769000"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5024,
+  "guion": [
+   "bienvenida: debo 1300000, pago 53000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 1377000, tasa 18.6, pago 51000",
+   "Corregir saldo de Tarjeta 1 en su hoja: 1377000 → 3441000",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 114000, tasa 0, pago 19000, 6 cuotas",
+   "Ya pagué: 3635000 (intereses 0) a 5z4ewbc",
+   "Armá tu plan: abrir",
+   "  paso 2: no se pregunta (solo compras a cuotas); lo de más 53000",
+   "  paso 5: dice total ₡72,000, filas [('Compra 2', 19000), ('Tarjeta 1', 3635000)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Tarjeta 3 (card) saldo 595000, tasa 16.48, pago 35000",
+   "Ya pagué: 56000 (intereses 0) a ojbnpur",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 3: 595000 → 1112000",
+   "  paso 1: cambiar saldo de Tarjeta 1: 0 → 1000",
+   "  paso 2: lo de más 53000 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: tocar Compra 2 y poner 6 cuotas; «Volver a tu plan»",
+   "  paso 5: dice total ₡108,016, filas [('Compra 2', 56000), ('Tarjeta 1', 3635000), ('Tarjeta 3', 38016)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5025,
+  "guion": [
+   "bienvenida: debo 1407000, pago 65000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 475400, tasa 24, pago 27000",
+   "Corregir saldo de Tarjeta 1 en su hoja: 475400 → 284000",
+   "Corregir saldo de Tarjeta 1 en su hoja: 284000 → 297000",
+   "Me cayó plata extra: 1110000 a «Faltan de anotar»",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Préstamo 2 (loan) saldo 368000, tasa 34.0, pago 29000",
+   "  paso 1: cambiar saldo de Tarjeta 1: 297000 → 249000",
+   "  paso 2: lo de más 2000",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 2000 → 1000",
+   "  paso 5: dice total ₡57,000, filas [('Préstamo 2', 29000), ('Tarjeta 1', 28000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5026,
+  "guion": [
+   "bienvenida: debo 592000, pago 52800, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 280000, tasa 0, pago 20000, 14 cuotas",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 87000, tasa 0, pago 3000",
+   "Corregir saldo de Tarjeta 2 en su hoja: 87000 → 0",
+   "+ Agregar deuda en Deudas: Préstamo 3 (loan) saldo 192000, tasa 31.5, pago 20000",
+   "Quitar Compra 1",
+   "Ya pagué: 162000 (intereses 0) a xa7o23l",
+   "Ya pagué: 1000 (intereses 0) a xa7o23l",
+   "Corregir saldo de Tarjeta 2 en su hoja: 0 → 1000",
+   "Ya pagué: 1000 (intereses 200) a 56jaifm",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Compra 4 (cuotas) saldo 182000, tasa 0, pago 14000, 13 cuotas",
+   "  paso 1: cambiar saldo de Tarjeta 2: 200 → 1000",
+   "  paso 2: lo de más 14000",
+   "  paso 4: snowball",
+   "  paso 5: tocar Tarjeta 2 y cambiar el saldo 1000 → 1500; «Volver a tu plan»",
+   "  paso 5: dice total ₡68,738, filas [('Compra 4', 14000), ('Faltan de anotar', 19238), ('Préstamo 3', 163000), ('Tarjeta 2', 1500)]; «Empezar mi plan»"
+  ],
+  "diffs": [
+   {
+    "kind": "paso5_filas",
+    "paso": 15,
+    "donde": "paso5",
+    "app": [
+     [
+      "Préstamo 3",
+      "₡163,000",
+      "BUTTON"
+     ],
+     [
+      "Tarjeta 2",
+      "₡1,000",
+      "BUTTON"
+     ],
+     [
+      "Faltan de anotar",
+      "₡19,283",
+      "DIV"
+     ],
+     [
+      "Compra 4",
+      "₡14,000",
+      "BUTTON"
+     ]
+    ],
+    "modelo": [
+     [
+      "Compra 4",
+      14000
+     ],
+     [
+      "Faltan de anotar",
+      19283
+     ],
+     [
+      "Préstamo 3",
+      163000
+     ],
+     [
+      "Tarjeta 2",
+      800
+     ]
+    ],
+    "budget": 68283,
+    "method": "snowball",
+    "W": [
+     {
+      "id": "647zvmj",
+      "name": "Faltan de anotar",
+      "type": "loan",
+      "onb": true,
+      "balance": 216200.0,
+      "apr": 20,
+      "min": 19283,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "56jaifm",
+      "name": "Tarjeta 2",
+      "type": "card",
+      "balance": 1000,
+      "apr": 0,
+      "min": 3000,
+      "due": 13,
+      "ins": 0,
+      "onb": false
+     },
+     {
+      "id": "xa7o23l",
+      "name": "Préstamo 3",
+      "type": "loan",
+      "balance": 29000.0,
+      "apr": 31.5,
+      "min": 20000,
+      "due": 8,
+      "ins": 0,
+      "onb": false
+     },
+     {
+      "id": "9or9tf1",
+      "name": "Compra 4",
+      "type": "cuotas",
+      "balance": 182000,
+      "apr": 0,
+      "min": 14000,
+      "due": 19,
+      "ins": 0,
+      "onb": false
+     }
+    ]
+   },
+   {
+    "kind": "paso5_este_mes",
+    "paso": 15,
+    "donde": "paso5",
+    "app": [
+     "Este mes pagás ₡198,283, porque ya anotaste pagos distintos a tu plan:"
+    ],
+    "modelo": 198083
+   },
+   {
+    "kind": "paso5_filas",
+    "paso": 16,
+    "donde": "paso5_cambio",
+    "app": [
+     [
+      "Préstamo 3",
+      "₡163,000",
+      "BUTTON"
+     ],
+     [
+      "Tarjeta 2",
+      "₡1,500",
+      "BUTTON"
+     ],
+     [
+      "Faltan de anotar",
+      "₡19,238",
+      "DIV"
+     ],
+     [
+      "Compra 4",
+      "₡14,000",
+      "BUTTON"
+     ]
+    ],
+    "modelo": [
+     [
+      "Compra 4",
+      14000
+     ],
+     [
+      "Faltan de anotar",
+      19238
+     ],
+     [
+      "Préstamo 3",
+      163000
+     ],
+     [
+      "Tarjeta 2",
+      1300
+     ]
+    ],
+    "budget": 68738.0,
+    "method": "snowball",
+    "W": [
+     {
+      "id": "647zvmj",
+      "name": "Faltan de anotar",
+      "type": "loan",
+      "onb": true,
+      "balance": 215700.0,
+      "apr": 20,
+      "min": 19238,
+      "due": 15,
+      "ins": 0
+     },
+     {
+      "id": "56jaifm",
+      "name": "Tarjeta 2",
+      "type": "card",
+      "balance": 1500,
+      "apr": 0,
+      "min": 3000,
+      "due": 13,
+      "ins": 0,
+      "onb": false
+     },
+     {
+      "id": "xa7o23l",
+      "name": "Préstamo 3",
+      "type": "loan",
+      "balance": 29000.0,
+      "apr": 31.5,
+      "min": 20000,
+      "due": 8,
+      "ins": 0,
+      "onb": false
+     },
+     {
+      "id": "9or9tf1",
+      "name": "Compra 4",
+      "type": "cuotas",
+      "balance": 182000,
+      "apr": 0,
+      "min": 14000,
+      "due": 19,
+      "ins": 0,
+      "onb": false
+     }
+    ]
+   },
+   {
+    "kind": "paso5_este_mes",
+    "paso": 16,
+    "donde": "paso5_cambio",
+    "app": [
+     "Este mes pagás ₡198,738, porque ya anotaste pagos distintos a tu plan:"
+    ],
+    "modelo": 198538
+   }
+  ],
+  "flags": []
+ },
+ {
+  "seed": 5027,
+  "guion": [
+   "bienvenida: debo 6041, pago 294, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 5622.48, tasa 0, pago 468.54, 12 cuotas",
+   "Corregir Compra 1: cuotas que faltan 11 (saldo 5622.48 → 5153.94)",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar Compra 1: 14 cuotas",
+   "  paso 1: cambiar Compra 1: 13 cuotas",
+   "  paso 2: no se pregunta (solo compras a cuotas); lo de más 0",
+   "  paso 5: tocar Compra 1 y poner 12 cuotas; «Volver a tu plan»",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 15",
+   "  paso 5: dice total $505, filas [('Compra 1', 469), ('Faltan de anotar', 36)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 1: agregar Tarjeta 2 (card) saldo 1973, tasa 21.56, pago 112",
+   "  paso 2: lo de más 26",
+   "  paso 5: tocar Compra 1 y poner 10 cuotas; «Volver a tu plan»",
+   "  paso 5: dice total $607, filas [('Compra 1', 469), ('Tarjeta 2', 138)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5028,
+  "guion": [
+   "bienvenida: debo 1148000, pago 114400, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 84600, tasa 0, pago 42300, 2 cuotas",
+   "Me cayó plata extra: 689000 a «Faltan de anotar»",
+   "Corregir Compra 1: cuotas que faltan 1 (saldo 84600 → 42300)",
+   "Corregir Compra 1: cuotas que faltan 1 (saldo 42300 → 42300)",
+   "Ya pagué: 2000 (intereses 0) a 5q8uh1a",
+   "Ya pagué: 56000 (intereses 16100) a «Faltan de anotar»",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar Compra 1: 1 cuotas",
+   "  paso 2: lo de más 0",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 126000",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 126000 → 31000",
+   "  paso 5: dice total ₡174,154, filas [('Compra 1', 40300), ('Faltan de anotar', 75854)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5029,
+  "guion": [
+   "bienvenida: debo 9625, pago 325, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 9422, tasa 0, pago 884.05",
+   "Me cayó plata extra: 623 a vo91s8i",
+   "Corregir saldo de Tarjeta 1 en su hoja: 8799 → 0",
+   "Ya pagué: 212 (intereses 2.09) a «Faltan de anotar»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 0 → 2",
+   "Me cayó plata extra: 2 a vo91s8i",
+   "Corregir saldo de Tarjeta 1 en su hoja: 0 → 1",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Compra 2 (cuotas) saldo 4795, tasa 0, pago 685, 7 cuotas",
+   "  paso 1: cambiar Compra 2: 6 cuotas",
+   "  paso 1: cambiar Compra 2: 5 cuotas",
+   "  paso 2: lo de más 42",
+   "  paso 4: snowball",
+   "  paso 5: tocar Compra 2 y poner 8 cuotas; «Volver a tu plan»",
+   "  paso 5: dice total $843, filas [('Compra 2', 685), ('Faltan de anotar', 212), ('Tarjeta 1', 1)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5030,
+  "guion": [
+   "bienvenida: debo 2633000, pago 227000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 150100, tasa 0, pago 150100, 1 cuotas",
+   "Corregir Compra 1: cuotas que faltan 3 (saldo 150100 → 450300)",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 126000, tasa 0, pago 63000, 2 cuotas",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 5: tocar Compra 2 y poner 3 cuotas; «Volver a tu plan»",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 12000",
+   "  paso 5: dice total ₡396,984, filas [('Compra 1', 150100), ('Compra 2', 63000), ('Faltan de anotar', 183884)]; «Empezar mi plan»",
+   "Ya pagué: 45000 (intereses 0) a ep9vb3j",
+   "Revisar mi plan: abrir",
+   "  paso 1: agregar Tarjeta 3 (card) saldo 1578200, tasa 0, pago 123000",
+   "  paso 1: cambiar Compra 1: 2 cuotas",
+   "  paso 1: cambiar Compra 1: 1 cuotas",
+   "  paso 2: lo de más 12000 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: tocar Compra 2 y poner 5 cuotas; «Volver a tu plan»",
+   "  paso 5: dice total ₡395,060, filas [('Compra 1', 150100), ('Compra 2', 18000), ('Faltan de anotar', 46960), ('Tarjeta 3', 135000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5031,
+  "guion": [
+   "bienvenida: debo 208000, pago 7500, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 34000, tasa 6.8, pago 3000",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 160000, tasa 0, pago 10000, 16 cuotas",
+   "Ya pagué: 16000 (intereses 4400) a «Faltan de anotar»",
+   "Ya pagué: 6000 (intereses 0) a vb0wkvz",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Compra 3 (cuotas) saldo 30000, tasa 0, pago 6000, 5 cuotas",
+   "  paso 2: lo de más 0",
+   "  paso 5: dice total ₡19,000, filas [('Compra 2', 10000), ('Compra 3', 6000), ('Tarjeta 1', 6000)]; «Empezar mi plan»",
+   "Quitar Compra 3",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 3000",
+   "  paso 5: dice total ₡16,000, filas [('Compra 2', 10000), ('Tarjeta 1', 6000)]; «Empezar mi plan»",
+   "Ya pagué: 11000 (intereses 3000) a vb0wkvz",
+   "Ya pagué: 3000 (intereses 0) a vb0wkvz",
+   "Corregir saldo de Tarjeta 1 en su hoja: 17000 → 15000"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5032,
+  "guion": [
+   "bienvenida: debo 8282, pago 349, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 3222, tasa 0, pago 235",
+   "Me cayó plata extra: 1266 a z3bz4xt",
+   "Ya pagué: 631 (intereses 0) a «Faltan de anotar»",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 5784, tasa 7.3, pago 492",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Tarjeta 3 (card) saldo 6070, tasa 18.24, pago 602.72",
+   "  paso 1: quitar Tarjeta 2",
+   "  paso 1: quitar Tarjeta 1",
+   "  paso 2: lo de más 301",
+   "  paso 5: dice total $904, filas [('Tarjeta 3', 603)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5033,
+  "guion": [
+   "bienvenida: debo 2133700, pago 145000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 1322000, tasa 24.2, pago 138000",
+   "Me cayó plata extra: 169000 a «Faltan de anotar»",
+   "Ya pagué: 72000 (intereses 19000) a «Faltan de anotar»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 1322000 → 0",
+   "Me cayó plata extra: 97000 a «Faltan de anotar»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 0 → 1000",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 1: 1000 → 1000",
+   "  paso 1: cambiar saldo de Tarjeta 1: 1000 → 1000",
+   "  paso 1: agregar Compra 2 (cuotas) saldo 660000, tasa 0, pago 55000, 12 cuotas",
+   "  paso 2: lo de más 155000",
+   "  paso 4: snowball",
+   "  paso 5: tocar Compra 2 y poner 15 cuotas; «Volver a tu plan»",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 1000 → 1000; «Volver a tu plan»",
+   "  paso 5: dice total ₡290,021, filas [('Compra 2', 55000), ('Faltan de anotar', 162001), ('Tarjeta 1', 1020)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 1: quitar Compra 2",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 1000 → 2000; «Volver a tu plan»",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 2000 → 4000; «Volver a tu plan»",
+   "  paso 5: dice total ₡148,761, filas [('Faltan de anotar', 72680), ('Tarjeta 1', 4081)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5034,
+  "guion": [
+   "bienvenida: debo 2281000, pago 123000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 1488000, tasa 24, pago 74000",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Préstamo 2 (loan) saldo 123000, tasa 0, pago 12200",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: dice total ₡122,329, filas [('Faltan de anotar', 36129), ('Préstamo 2', 12200), ('Tarjeta 1', 74000)]; «Empezar mi plan»",
+   "Ya pagué: 18000 (intereses 0) a dsj3tfh",
+   "Corregir saldo de Préstamo 2 en su hoja: 105000 → 112000",
+   "Deshacer el último pago",
+   "Cambiarle el nombre a «Faltan de anotar» (pasa a ser tuya)",
+   "Corregir saldo de Préstamo 2 en su hoja: 130000 → 81000",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Préstamo 2: 81000 → 34000",
+   "  paso 2: lo de más 378 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: tocar Préstamo 2 y cambiar el saldo 34000 → 29000; «Volver a tu plan»",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 378 → 93000",
+   "  paso 5: dice total ₡214,951, filas [('Mi deuda vieja', 111951), ('Préstamo 2', 29000), ('Tarjeta 1', 74000)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Préstamo 2: 29000 → 12000",
+   "  paso 2: lo de más 95000",
+   "  paso 4: snowball",
+   "  paso 5: dice total ₡216,751, filas [('Mi deuda vieja', 130751), ('Préstamo 2', 12000), ('Tarjeta 1', 74000)]; «Empezar mi plan»",
+   "Me cayó plata extra: 12000 a dsj3tfh"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5035,
+  "guion": [
+   "bienvenida: debo 557, pago 46.6, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 306, tasa 0, pago 34, 9 cuotas",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar Compra 1: 12 cuotas",
+   "  paso 2: lo de más 0",
+   "  paso 5: tocar Compra 1 y poner 10 cuotas; «Volver a tu plan»",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 10.44",
+   "  paso 5: dice total $63, filas [('Compra 1', 34), ('Faltan de anotar', 29)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 73, tasa 0, pago 10",
+   "Corregir Compra 1: cuotas que faltan 12 (saldo 340 → 408)",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 2: 73 → 86",
+   "  paso 1: cambiar Compra 1: 15 cuotas",
+   "  paso 2: lo de más 0",
+   "  paso 5: tocar Compra 1 y poner 18 cuotas; «Volver a tu plan»",
+   "  paso 5: dice total $44, filas [('Compra 1', 34), ('Tarjeta 2', 10)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Préstamo 3 (loan) saldo 92, tasa 24, pago 10",
+   "Me cayó plata extra: 490 a 93vzs8j"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5036,
+  "guion": [
+   "bienvenida: debo 425000, pago 40600, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Préstamo 1 (loan) saldo 282000, tasa 12.4, pago 30000",
+   "+ Agregar deuda en Deudas: Préstamo 2 (loan) saldo 134700, tasa 26.74, pago 7000",
+   "Ya pagué: 35000 (intereses 9000) a 5zi8sf1",
+   "Deshacer el último pago",
+   "Corregir saldo de Préstamo 2 en su hoja: 134700 → 357000",
+   "Corregir saldo de Préstamo 2 en su hoja: 357000 → 954000",
+   "Quitar Préstamo 1",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0 no alcanza; toca «Usar 15000»",
+   "  paso 5: dice total ₡22,000, filas [('Préstamo 2', 22000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5037,
+  "guion": [
+   "bienvenida: debo 2547000, pago 160000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 798000, tasa 0, pago 114000, 7 cuotas",
+   "Ya pagué: 586000 (intereses 0) a omgoky8",
+   "Ya pagué: 219700 (intereses 32000) a «Faltan de anotar»",
+   "Corregir Compra 1: cuotas que faltan 4 (saldo 212000 → 456000)",
+   "Quitar «Faltan de anotar»",
+   "Corregir Compra 1: cuotas que faltan 2 (saldo 456000 → 228000)",
+   "Deshacer el último pago",
+   "Ya pagué: 105000 (intereses 0) a omgoky8",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar Compra 1: 1 cuotas",
+   "  paso 2: no se pregunta (solo compras a cuotas); lo de más 109870",
+   "  paso 5: dice total ₡223,870, filas [('Compra 1', 691000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5038,
+  "guion": [
+   "bienvenida: debo 2167000, pago 142000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 1205000, tasa 23.8, pago 139000",
+   "Corregir saldo de Tarjeta 1 en su hoja: 1205000 → 786000",
+   "Ya pagué: 205700 (intereses 0) a «Faltan de anotar»",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 196000",
+   "  paso 5: dice total ₡420,093, filas [('Faltan de anotar', 205700), ('Tarjeta 1', 335000)]; «Empezar mi plan»",
+   "Me cayó plata extra: 384000 a tymdmq2",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 402000 → 316000; «Volver a tu plan»",
+   "  paso 5: dice total ₡230,319, filas [('Faltan de anotar', 205700), ('Tarjeta 1', 139000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5039,
+  "guion": [
+   "bienvenida: debo 15264.26, pago 627, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 19338, tasa 30.34, pago 1141.95",
+   "+ Agregar deuda en Deudas: Compra 2 (cuotas) saldo 14130, tasa 0, pago 942, 15 cuotas",
+   "Corregir Compra 2: cuotas que faltan 13 (saldo 14130 → 12246)",
+   "Me cayó plata extra: 760.56 a rb3llot",
+   "+ Agregar deuda en Deudas: Compra 3 (cuotas) saldo 1368, tasa 0, pago 171, 8 cuotas",
+   "Ya pagué: 371 (intereses 0) a j0bt7p8",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 1759.33",
+   "  paso 5: dice total $4,014, filas [('Compra 2', 942), ('Compra 3', 371), ('Tarjeta 1', 2901)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5040,
+  "guion": [
+   "bienvenida: debo 2775000, pago 141000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 143000, tasa 32.38, pago 7500",
+   "Corregir saldo de Tarjeta 1 en su hoja: 143000 → 159000",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 159000 → 194000; «Volver a tu plan»",
+   "  paso 5: dice total ₡138,643, filas [('Faltan de anotar', 131143), ('Tarjeta 1', 7500)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 1: 194000 → 238500",
+   "  paso 2: lo de más 0 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 238500 → 261900; «Volver a tu plan»",
+   "  paso 5: dice total ₡135,193, filas [('Faltan de anotar', 127693), ('Tarjeta 1', 7500)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5041,
+  "guion": [
+   "bienvenida: debo 1627000, pago 80000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 1760000, tasa 24, pago 141000",
+   "Ya pagué: 374000 (intereses 93000) a 8yltyud",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 28000",
+   "  paso 5: dice total ₡169,000, filas [('Tarjeta 1', 374000)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 196000",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 196000 → 2000",
+   "  paso 5: dice total ₡143,000, filas [('Tarjeta 1', 374000)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 9000",
+   "  paso 5: dice total ₡150,000, filas [('Tarjeta 1', 374000)]; «Empezar mi plan»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 1479000 → 435000",
+   "  (vuelve «Faltan de anotar» con 911000; aviso: ['Volvió «Faltan de anotar»: ₡911,000.'])"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5042,
+  "guion": [
+   "bienvenida: debo 18982, pago 509, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 1394.4, tasa 0, pago 199.2, 7 cuotas",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Préstamo 2 (loan) saldo 13255, tasa 24, pago 1188.97",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: tocar Préstamo 2 y cambiar el saldo 13255 → 22338; «Volver a tu plan»",
+   "  paso 5: dice total $1,389, filas [('Compra 1', 199), ('Préstamo 2', 1190)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 56.2",
+   "  paso 5: tocar Compra 1 y poner 6 cuotas; «Volver a tu plan»",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 56.2 → 23.77",
+   "  paso 5: dice total $1,413, filas [('Compra 1', 199), ('Préstamo 2', 1214)]; «Empezar mi plan»",
+   "Ya pagué: 468.82 (intereses 0) a u32syzx",
+   "+ Agregar deuda en Deudas: Tarjeta 3 (card) saldo 2407.06, tasa 24, pago 200",
+   "Ya pagué: 26141 (intereses 3649) a u32syzx",
+   "Ya pagué: 84 (intereses 0) a vqw2f1o",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Préstamo 2: 0 → 1",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: dice total $402, filas [('Compra 1', 116), ('Préstamo 2', 26610), ('Tarjeta 3', 200)]; «Empezar mi plan»",
+   "Quitar Préstamo 2",
+   "+ Agregar deuda en Deudas: Tarjeta 4 (card) saldo 4952, tasa 32.03, pago 307",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 4: 4952 → 2055",
+   "  paso 2: lo de más 2 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 2 → 582.37",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 582.37 → 159",
+   "  paso 5: dice total $866, filas [('Compra 1', 116), ('Tarjeta 3', 200), ('Tarjeta 4', 307)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5043,
+  "guion": [
+   "bienvenida: debo 2912000, pago 65000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 2274000, tasa 24, pago 108000",
+   "Corregir saldo de Tarjeta 1 en su hoja: 2274000 → 1340000",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 21000",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 21000 → 2000",
+   "  paso 5: dice total ₡145,089, filas [('Faltan de anotar', 35089), ('Tarjeta 1', 110000)]; «Empezar mi plan»",
+   "Ya pagué: 428000 (intereses 0) a t0kktja",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 1675300, tasa 22.76, pago 107000",
+   "Corregir saldo de Tarjeta 2 en su hoja: 1675300 → 1080700",
+   "  (vuelve «Faltan de anotar» con 491300; aviso: ['Volvió «Faltan de anotar»: ₡491,300.'])",
+   "Ya pagué: 88000 (intereses 0) a «Faltan de anotar»",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 1684 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 1684 → 1000",
+   "  paso 5: dice total ₡225,283, filas [('Faltan de anotar', 88000), ('Tarjeta 1', 428000), ('Tarjeta 2', 108000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5044,
+  "guion": [
+   "bienvenida: debo 16410, pago 702, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 10387, tasa 30.6, pago 1200.21",
+   "Ya pagué: 3694.35 (intereses 0) a «Faltan de anotar»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 10387 → 27922",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Tarjeta 2 (card) saldo 12158, tasa 13.1, pago 268.08",
+   "  paso 2: lo de más 187",
+   "  paso 4: snowball",
+   "  paso 5: dice total $1,657, filas [('Tarjeta 1', 1201), ('Tarjeta 2', 269)]; «Empezar mi plan»",
+   "Corregir saldo de Tarjeta 2 en su hoja: 12158 → 9885",
+   "Corregir saldo de Tarjeta 1 en su hoja: 27922 → 0",
+   "  (vuelve «Faltan de anotar» con 2830.65; aviso: ['Volvió «Faltan de anotar»: $2,831.'])",
+   "Ya pagué: 997.28 (intereses 0) a «Faltan de anotar»",
+   "Revisar mi plan: abrir",
+   "  paso 1: quitar Tarjeta 1",
+   "  paso 2: lo de más 1278 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 1278 → 14.91",
+   "  paso 5: dice total $394, filas [('Faltan de anotar', 4692), ('Tarjeta 2', 284)]; «Empezar mi plan»",
+   "Corregir saldo de Tarjeta 2 en su hoja: 9885 → 15561",
+   "Ya pagué: 2375.99 (intereses 367) a iv85qnt"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5045,
+  "guion": [
+   "bienvenida: debo 15727, pago 835, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 1712, tasa 16.47, pago 50.92",
+   "Corregir saldo de Tarjeta 1 en su hoja: 1712 → 498",
+   "Ya pagué: 204 (intereses 0) a wllztls",
+   "+ Agregar deuda en Deudas: Préstamo 2 (loan) saldo 12503, tasa 15.04, pago 1190",
+   "Corregir saldo de Préstamo 2 en su hoja: 12503 → 19431",
+   "Ya pagué: 43.32 (intereses 0) a wllztls",
+   "Quitar Tarjeta 1",
+   "Armá tu plan: abrir",
+   "  paso 1: cambiar saldo de Préstamo 2: 19431 → 7234",
+   "  paso 1: cambiar saldo de Préstamo 2: 7234 → 5273",
+   "  paso 1: agregar Tarjeta 3 (card) saldo 13141, tasa 30.69, pago 741",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 235",
+   "  paso 5: tocar Tarjeta 3 y cambiar el saldo 13141 → 22848; «Volver a tu plan»",
+   "  paso 5: dice total $2,166, filas [('Préstamo 2', 1190), ('Tarjeta 3', 741)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5046,
+  "guion": [
+   "bienvenida: debo 17756, pago 619, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 5259, tasa 0, pago 591",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: dice total $1,027, filas [('Faltan de anotar', 436), ('Tarjeta 1', 591)]; «Empezar mi plan»",
+   "Ya pagué: 4610 (intereses 280) a mxafua6",
+   "Corregir saldo de Tarjeta 1 en su hoja: 929 → 828",
+   "Cambiarle el nombre a «Faltan de anotar» (pasa a ser tuya)",
+   "Corregir saldo de Tarjeta 1 en su hoja: 828 → 738",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 1: 738 → 921",
+   "  paso 2: lo de más 0 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: dice total $1,031, filas [('Mi deuda vieja', 439), ('Tarjeta 1', 4610)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Préstamo 2 (loan) saldo 10071.11, tasa 0, pago 1071",
+   "Ya pagué: 415 (intereses 0) a mxafua6"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5047,
+  "guion": [
+   "bienvenida: debo 2706000, pago 125900, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Préstamo 1 (loan) saldo 518000, tasa 24, pago 52500",
+   "Corregir saldo de Préstamo 1 en su hoja: 518000 → 1302000",
+   "Ya pagué: 250000 (intereses 0) a o1ywteu",
+   "Ya pagué: 85500 (intereses 0) a «Faltan de anotar»",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Compra 2 (cuotas) saldo 3276000, tasa 0, pago 182000, 18 cuotas",
+   "  paso 2: lo de más 0",
+   "  paso 5: tocar Préstamo 1 y cambiar el saldo 1052000 → 776000; «Volver a tu plan»",
+   "  paso 5: tocar Préstamo 1 y cambiar el saldo 776000 → 799000; «Volver a tu plan»",
+   "  paso 5: dice total ₡234,500, filas [('Compra 2', 182000), ('Préstamo 1', 250000)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5048,
+  "guion": [
+   "bienvenida: debo 1834500, pago 124000, salario 2500000, moneda ₡",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 420000, tasa 0, pago 140000, 3 cuotas",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 600000, tasa 38.0, pago 45000",
+   "Corregir Compra 1: cuotas que faltan 5 (saldo 420000 → 700000)",
+   "Armá tu plan: abrir",
+   "  paso 1: quitar Compra 1",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: tocar Tarjeta 2 y cambiar el saldo 600000 → 1127000; «Volver a tu plan»",
+   "  paso 5: dice total ₡92,822, filas [('Faltan de anotar', 47822), ('Tarjeta 2', 45000)]; «Empezar mi plan»",
+   "+ Agregar deuda en Deudas: Préstamo 3 (loan) saldo 1097000, tasa 0, pago 31100",
+   "Corregir saldo de Tarjeta 2 en su hoja: 1127000 → 2749000",
+   "Me cayó plata extra: 887000 a pv8ovme",
+   "Revisar mi plan: abrir",
+   "  paso 1: quitar Tarjeta 2",
+   "  paso 2: lo de más 11000",
+   "  paso 5: dice total ₡42,100, filas [('Préstamo 3', 42100)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 15000",
+   "  paso 5: tocar Préstamo 3 y cambiar el saldo 1097000 → 1535000; «Volver a tu plan»",
+   "  paso 5: dice total ₡46,100, filas [('Préstamo 3', 46100)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ },
+ {
+  "seed": 5049,
+  "guion": [
+   "bienvenida: debo 8486.58, pago 233, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 2376.9, tasa 0, pago 132.05, 18 cuotas",
+   "+ Agregar deuda en Deudas: Tarjeta 2 (card) saldo 3312, tasa 0, pago 106",
+   "+ Agregar deuda en Deudas: Compra 3 (cuotas) saldo 4932, tasa 0, pago 274, 18 cuotas",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 0 → 204",
+   "  paso 5: tocar Compra 3 y poner 17 cuotas; «Volver a tu plan»",
+   "  paso 5: dice total $717, filas [('Compra 1', 132), ('Compra 3', 274), ('Tarjeta 2', 311)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ }
+]

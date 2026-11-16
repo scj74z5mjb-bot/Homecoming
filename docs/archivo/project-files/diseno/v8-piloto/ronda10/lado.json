@@ -1,0 +1,9 @@
+{"capturas":"/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/r10/lado/","plantilla":"/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html","salida":"ajustes-lado-a-lado.html",
+"title":"Ajustes lado a lado","h1":"Los ajustes de la hoja, lado a lado",
+"intro":["Son tres cambios. En cada imagen, a la izquierda va el antes y a la derecha el después."],
+"secciones":[
+{"h":"1 · El centro del anillo, en tu teléfono","p":"Antes el monto iba arriba. Ahora «Debés en total» va arriba y el monto en el medio, donde el hueco es más ancho. Mismas palabras.","imgs":[["2-orden.png","Antes, el monto arriba. Después, el monto al medio","n"]]},
+{"h":"El mismo cambio en un iPhone de tamaño normal","p":"Aquí se ve por qué: antes el monto tocaba el aro. Ahora cabe.","imgs":[["3-tamano.png","Antes, el monto toca el aro. Después, cabe","n"]]},
+{"h":"2 · El título en teléfonos chicos","p":"En un teléfono de 375 px el monto solo cabe en letra de 20. El título de 22 que aprobaste quedaba más grande que el monto. Ahí lo bajé a 17. En tu teléfono no cambia.","imgs":[["1-titulo.png","Antes, título de 22. Después, título de 17","n"]]},
+{"h":"3 · La fila que se resalta al tocar un pedazo","p":"De día la fila resaltada no se leía. Ahora sí.","imgs":[["4-fila.png","Antes, la fila no se lee. Después, se lee","n"]]}
+]}

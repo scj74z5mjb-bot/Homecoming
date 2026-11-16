@@ -1,0 +1,83 @@
+{
+ "320": {
+  "escala": 1,
+  "hueco": 130,
+  "monto": 97,
+  "letra": "17px",
+  "libreIzq": 17,
+  "libreDer": 17,
+  "texto": "₡16,220,000"
+ },
+ "360": {
+  "escala": 1,
+  "hueco": 146,
+  "monto": 115,
+  "letra": "20.3571px",
+  "libreIzq": 15,
+  "libreDer": 15,
+  "texto": "₡16,220,000"
+ },
+ "375": {
+  "escala": 1,
+  "hueco": 161,
+  "monto": 130,
+  "letra": "23.0357px",
+  "libreIzq": 16,
+  "libreDer": 15,
+  "texto": "₡16,220,000"
+ },
+ "390": {
+  "escala": 1,
+  "hueco": 176,
+  "monto": 144,
+  "letra": "25.7143px",
+  "libreIzq": 16,
+  "libreDer": 16,
+  "texto": "₡16,220,000"
+ },
+ "393": {
+  "escala": 1,
+  "hueco": 178,
+  "monto": 147,
+  "letra": "26.25px",
+  "libreIzq": 15,
+  "libreDer": 15,
+  "texto": "₡16,220,000"
+ },
+ "402": {
+  "escala": 1,
+  "hueco": 184,
+  "monto": 156,
+  "letra": "27.8571px",
+  "libreIzq": 14,
+  "libreDer": 14,
+  "texto": "₡16,220,000"
+ },
+ "414": {
+  "escala": 1,
+  "hueco": 193,
+  "monto": 157,
+  "letra": "28px",
+  "libreIzq": 18,
+  "libreDer": 18,
+  "texto": "₡16,220,000"
+ },
+ "430": {
+  "escala": 1,
+  "hueco": 204,
+  "monto": 157,
+  "letra": "28px",
+  "libreIzq": 24,
+  "libreDer": 23,
+  "texto": "₡16,220,000"
+ },
+ "440": {
+  "escala": 1,
+  "hueco": 212,
+  "monto": 157,
+  "letra": "28px",
+  "libreIzq": 28,
+  "libreDer": 27,
+  "texto": "₡16,220,000"
+ }
+}

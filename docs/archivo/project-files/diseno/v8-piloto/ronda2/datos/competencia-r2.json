@@ -1,0 +1,850 @@
+{
+ "7114 light today": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "34.4px",
+   "33.6px",
+   "26.4px",
+   "22px",
+   "17px",
+   "16px",
+   "14px"
+  ],
+  "b_rellenos": 4,
+  "rellenos": [
+   "pila-e e2 rgb(219, 229, 241)",
+   "pila-e e1 rgb(219, 229, 241)",
+   "focus-card pila-top rgb(219, 229, 241)",
+   "btn wide apricot rgb(241, 179, 140)"
+  ],
+  "c_negritaOAcento": 19,
+  "negritas": [
+   "homecoming 700",
+   "Hola 700",
+   "Tu próximo pago 650",
+   "₡140,000 700",
+   "Ya pagué 600",
+   "Ver los 3 pagos del mes 600",
+   "› 600",
+   "Anotar un pago extra 600",
+   "› 600",
+   "Tu deuda, en horas de trabajo 650",
+   "1,935 h 700",
+   "1,935 700",
+   "› 400",
+   "Hasta tu día de pago 650",
+   "₡41,292 700",
+   "› 400",
+   "Tus próximos pasos 700",
+   "01 650",
+   "Tu aguinaldo 600"
+  ],
+  "d_acciones": 6,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes ›",
+   "Anotar un pago extra ›",
+   "Tu deuda, en horas de trabajo 1,93",
+   "Hasta tu día de pago ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 33.6,
+  "e_siguiente": 34.4,
+  "e_razon": 0.98
+ },
+ "7114 light debts": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "34.4px",
+   "33.6px",
+   "26.4px",
+   "22px",
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 0,
+  "rellenos": [],
+  "c_negritaOAcento": 14,
+  "negritas": [
+   "homecoming 700",
+   "Deudas 700",
+   "Debés en total 650",
+   "₡16,220,000 700",
+   "En 3 deudas. 600",
+   "Ver deuda por deuda 600",
+   "› 600",
+   "Tus deudas 700",
+   "₡620,000 650",
+   "₡6,400,000 650",
+   "₡9,200,000 650",
+   "+ Agregar una deuda 600",
+   "Tu plan 650",
+   "₡520,000 700"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "Ver deuda por deuda ›",
+   "Tarjeta mínimo ₡55,500 · 36% · toc",
+   "Préstamo Popular cuota ₡165,000 · ",
+   "Carro cuota ₡215,000 · 11.5% · toc",
+   "+ Agregar una deuda"
+  ],
+  "e_cifra": 33.6,
+  "e_siguiente": 34.4,
+  "e_razon": 0.98
+ },
+ "7114 light savings": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "34.4px",
+   "33.6px",
+   "26.4px",
+   "22px",
+   "17px",
+   "14px"
+  ],
+  "b_rellenos": 0,
+  "rellenos": [],
+  "c_negritaOAcento": 17,
+  "negritas": [
+   "homecoming 700",
+   "Tu plata 700",
+   "Lo que te queda 650",
+   "₡41,292 700",
+   "Por día 650",
+   "₡1,300 700",
+   "› 400",
+   "Hasta tu día de pago 650",
+   "13 días 700",
+   "› 400",
+   "Lo básico hasta tu día de pago 650",
+   "₡800,000 700",
+   "te quedan de ₡800,000 600",
+   "Tu mes 650",
+   "₡1,450,000 650",
+   "−₡800,000 650",
+   "−₡520,000 650"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "Por día ₡1,300 del mes, parejo ›",
+   "Hasta tu día de pago 13 días hasta",
+   "Te llega al mes ₡1,450,000 ›",
+   "Lo básico −₡800,000 ›",
+   "Tus deudas Por pagar −₡520,000 ›"
+  ],
+  "e_cifra": 33.6,
+  "e_siguiente": 34.4,
+  "e_razon": 0.98
+ },
+ "7114 light progress": {
+  "a_tamanos": 8,
+  "tamanos": [
+   "34.4px",
+   "33.6px",
+   "26.4px",
+   "26px",
+   "22px",
+   "17px",
+   "15px",
+   "14px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "tl-row tl-next color(srgb 0.898157 0.906784 0.923686)"
+  ],
+  "c_negritaOAcento": 20,
+  "negritas": [
+   "homecoming 700",
+   "Progreso 700",
+   "56 h 700",
+   "56 700",
+   "Cuánto del camino llevás 600",
+   "2% 600",
+   "› 600",
+   "Tus intereses 650",
+   "₡331,949 700",
+   "Con tu plan te ahorrás 600",
+   "₡2,340,015 650",
+   "Ver tus intereses 600",
+   "› 600",
+   "Tu lista 650",
+   "1 700",
+   "La próxima 700",
+   "Tarjeta 700",
+   "en 4 meses 700",
+   "2 700",
+   "en 2 años y 4 meses 700"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cuánto del camino llevás 2% ›",
+   "Ver tus intereses ›"
+  ],
+  "e_cifra": 33.6,
+  "e_siguiente": 34.4,
+  "e_razon": 0.98
+ },
+ "corredor light today": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "btn wide apricot rgb(241, 179, 140)",
+   "n rgb(219, 229, 241)",
+   "BODY rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 13,
+  "negritas": [
+   "homecoming 700",
+   "TU PRÓXIMO PAGO 600",
+   "₡140,000 700",
+   "Ya pagué 700",
+   "TU DEUDA, EN HORAS DE TRABAJO 600",
+   "1,935 h 700",
+   "1,935 700",
+   "56 h menos desde que empezaste 600",
+   "HASTA TU DÍA DE PAGO 600",
+   "₡41,292 700",
+   "TUS PRÓXIMOS PASOS 600",
+   "01 700",
+   "Tu aguinaldo 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes ›",
+   "TU DEUDA, EN HORAS DE TRABAJO 1,93",
+   "HASTA TU DÍA DE PAGO ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "corredor light debts": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "BODY rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 6,
+  "negritas": [
+   "homecoming 700",
+   "DEBÉS EN TOTAL 600",
+   "₡16,220,000 700",
+   "TUS DEUDAS 600",
+   "+ Agregar una deuda 600",
+   "TU PLAN 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "Ver deuda por deuda ›",
+   "Tarjeta mínimo ₡55,500 · 36% · toc",
+   "Préstamo Popular cuota ₡165,000 · ",
+   "Carro cuota ₡215,000 · 11.5% · toc",
+   "+ Agregar una deuda"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "corredor light savings": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "BODY rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 10,
+  "negritas": [
+   "homecoming 700",
+   "LO QUE TE QUEDA 600",
+   "₡41,292 700",
+   "POR DÍA 600",
+   "₡1,300 700",
+   "HASTA TU DÍA DE PAGO 600",
+   "13 días 700",
+   "LO BÁSICO HASTA TU DÍA DE PAGO 600",
+   "₡800,000 700",
+   "TU MES 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "POR DÍA ₡1,300 del mes, parejo ›",
+   "HASTA TU DÍA DE PAGO 13 días hasta",
+   "Te llega al mes ₡1,450,000 ›",
+   "Lo básico −₡800,000 ›",
+   "Tus deudas Por pagar −₡520,000 ›"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "corredor light progress": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "tl-num rgb(82, 119, 199)",
+   "tl-num rgb(185, 92, 58)",
+   "BODY rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 12,
+  "negritas": [
+   "homecoming 700",
+   "56 h 700",
+   "56 700",
+   "HORAS A CASA 600",
+   "TUS INTERESES 600",
+   "₡331,949 700",
+   "TU LISTA 600",
+   "1 700",
+   "LA PRÓXIMA 600",
+   "Tarjeta 700",
+   "en 4 meses 600",
+   "2 700"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cuánto del camino llevás 2% ›",
+   "Ver tus intereses ›"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "corredor dark today": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 5,
+  "rellenos": [
+   "btn wide apricot rgb(241, 179, 140)",
+   "hoyCajitas rgb(39, 46, 61)",
+   "step-row rgb(39, 46, 61)",
+   "n rgb(52, 63, 96)",
+   "BODY rgb(32, 37, 50)"
+  ],
+  "c_negritaOAcento": 13,
+  "negritas": [
+   "homecoming 700",
+   "TU PRÓXIMO PAGO 600",
+   "₡140,000 700",
+   "Ya pagué 700",
+   "TU DEUDA, EN HORAS DE TRABAJO 600",
+   "1,935 h 700",
+   "1,935 700",
+   "56 h menos desde que empezaste 600",
+   "HASTA TU DÍA DE PAGO 600",
+   "₡41,292 700",
+   "TUS PRÓXIMOS PASOS 600",
+   "01 700",
+   "Tu aguinaldo 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes ›",
+   "TU DEUDA, EN HORAS DE TRABAJO 1,93",
+   "HASTA TU DÍA DE PAGO ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "corredor dark debts": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "debtsBlk rgb(39, 46, 61)",
+   "planCard rgb(39, 46, 61)",
+   "BODY rgb(32, 37, 50)"
+  ],
+  "c_negritaOAcento": 6,
+  "negritas": [
+   "homecoming 700",
+   "DEBÉS EN TOTAL 600",
+   "₡16,220,000 700",
+   "TUS DEUDAS 600",
+   "+ Agregar una deuda 600",
+   "TU PLAN 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "Ver deuda por deuda ›",
+   "Tarjeta mínimo ₡55,500 · 36% · toc",
+   "Préstamo Popular cuota ₡165,000 · ",
+   "Carro cuota ₡215,000 · 11.5% · toc",
+   "+ Agregar una deuda"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "corredor dark savings": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 4,
+  "rellenos": [
+   "mnTop rgb(39, 46, 61)",
+   "bgCard rgb(39, 46, 61)",
+   "payOrder rgb(39, 46, 61)",
+   "BODY rgb(32, 37, 50)"
+  ],
+  "c_negritaOAcento": 10,
+  "negritas": [
+   "homecoming 700",
+   "LO QUE TE QUEDA 600",
+   "₡41,292 700",
+   "POR DÍA 600",
+   "₡1,300 700",
+   "HASTA TU DÍA DE PAGO 600",
+   "13 días 700",
+   "LO BÁSICO HASTA TU DÍA DE PAGO 600",
+   "₡800,000 700",
+   "TU MES 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "POR DÍA ₡1,300 del mes, parejo ›",
+   "HASTA TU DÍA DE PAGO 13 días hasta",
+   "Te llega al mes ₡1,450,000 ›",
+   "Lo básico −₡800,000 ›",
+   "Tus deudas Por pagar −₡520,000 ›"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "corredor dark progress": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "12px"
+  ],
+  "b_rellenos": 5,
+  "rellenos": [
+   "intCard rgb(39, 46, 61)",
+   "tuLista rgb(39, 46, 61)",
+   "tl-num rgb(123, 163, 246)",
+   "tl-num rgb(233, 134, 100)",
+   "BODY rgb(32, 37, 50)"
+  ],
+  "c_negritaOAcento": 12,
+  "negritas": [
+   "homecoming 700",
+   "56 h 700",
+   "56 700",
+   "HORAS A CASA 600",
+   "TUS INTERESES 600",
+   "₡331,949 700",
+   "TU LISTA 600",
+   "1 700",
+   "LA PRÓXIMA 600",
+   "Tarjeta 700",
+   "en 4 meses 600",
+   "2 700"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cuánto del camino llevás 2% ›",
+   "Ver tus intereses ›"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio light today": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 2,
+  "rellenos": [
+   "btn wide apricot rgb(241, 179, 140)",
+   "app rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 13,
+  "negritas": [
+   "homecoming 700",
+   "TU PRÓXIMO PAGO 600",
+   "₡140,000 700",
+   "Ya pagué 700",
+   "Ver los 3 pagos del mes 600",
+   "Anotar un pago extra 600",
+   "TU DEUDA, EN HORAS DE TRABAJO 600",
+   "1,935 h 700",
+   "1,935 700",
+   "56 h menos desde que empezaste 600",
+   "HASTA TU DÍA DE PAGO 600",
+   "₡41,292 700",
+   "TUS PRÓXIMOS PASOS 600"
+  ],
+  "d_acciones": 6,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes",
+   "Anotar un pago extra",
+   "TU DEUDA, EN HORAS DE TRABAJO 1,93",
+   "HASTA TU DÍA DE PAGO ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio light debts": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "app rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 5,
+  "negritas": [
+   "homecoming 700",
+   "DEBÉS EN TOTAL 600",
+   "₡16,220,000 700",
+   "TUS DEUDAS 600",
+   "+ Agregar una deuda 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "Ver deuda por deuda ›",
+   "Tarjeta mínimo ₡55,500 · 36% · toc",
+   "Préstamo Popular cuota ₡165,000 · ",
+   "Carro cuota ₡215,000 · 11.5% · toc",
+   "+ Agregar una deuda"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio light savings": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 1,
+  "rellenos": [
+   "app rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 10,
+  "negritas": [
+   "homecoming 700",
+   "LO QUE TE QUEDA 600",
+   "₡41,292 700",
+   "POR DÍA 600",
+   "₡1,300 700",
+   "HASTA TU DÍA DE PAGO 600",
+   "13 días 700",
+   "LO BÁSICO HASTA TU DÍA DE PAGO 600",
+   "₡800,000 700",
+   "TU MES 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "POR DÍA ₡1,300 del mes, parejo ›",
+   "HASTA TU DÍA DE PAGO 13 días hasta",
+   "Te llega al mes ₡1,450,000 ›",
+   "Lo básico −₡800,000 ›",
+   "Tus deudas Por pagar −₡520,000 ›"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio light progress": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "tl-num rgb(82, 119, 199)",
+   "tl-num rgb(185, 92, 58)",
+   "app rgb(246, 241, 231)"
+  ],
+  "c_negritaOAcento": 12,
+  "negritas": [
+   "homecoming 700",
+   "56 h 700",
+   "56 700",
+   "HORAS A CASA 600",
+   "TUS INTERESES 600",
+   "₡331,949 700",
+   "TU LISTA 600",
+   "1 700",
+   "LA PRÓXIMA 600",
+   "Tarjeta 700",
+   "en 4 meses 600",
+   "2 700"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cuánto del camino llevás 2% ›",
+   "Ver tus intereses ›"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio dark today": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 6,
+  "rellenos": [
+   "btn wide apricot rgb(241, 179, 140)",
+   "cr-ico rgb(39, 46, 61)",
+   "cr-ico rgb(39, 46, 61)",
+   "hoyCajitas rgba(39, 46, 61, 0.55)",
+   "step-row rgb(39, 46, 61)",
+   "app rgb(26, 30, 41)"
+  ],
+  "c_negritaOAcento": 13,
+  "negritas": [
+   "homecoming 700",
+   "TU PRÓXIMO PAGO 600",
+   "₡140,000 700",
+   "Ya pagué 700",
+   "Ver los 3 pagos del mes 600",
+   "Anotar un pago extra 600",
+   "TU DEUDA, EN HORAS DE TRABAJO 600",
+   "1,935 h 700",
+   "1,935 700",
+   "56 h menos desde que empezaste 600",
+   "HASTA TU DÍA DE PAGO 600",
+   "₡41,292 700",
+   "TUS PRÓXIMOS PASOS 600"
+  ],
+  "d_acciones": 6,
+  "acciones": [
+   "Ya pagué",
+   "Ver los 3 pagos del mes",
+   "Anotar un pago extra",
+   "TU DEUDA, EN HORAS DE TRABAJO 1,93",
+   "HASTA TU DÍA DE PAGO ₡41,292 hasta",
+   "01 Tu aguinaldo Decidí antes de qu"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio dark debts": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 3,
+  "rellenos": [
+   "debtsBlk rgba(39, 46, 61, 0.55)",
+   "planCard rgb(39, 46, 61)",
+   "app rgb(26, 30, 41)"
+  ],
+  "c_negritaOAcento": 5,
+  "negritas": [
+   "homecoming 700",
+   "DEBÉS EN TOTAL 600",
+   "₡16,220,000 700",
+   "TUS DEUDAS 600",
+   "+ Agregar una deuda 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "Ver deuda por deuda ›",
+   "Tarjeta mínimo ₡55,500 · 36% · toc",
+   "Préstamo Popular cuota ₡165,000 · ",
+   "Carro cuota ₡215,000 · 11.5% · toc",
+   "+ Agregar una deuda"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio dark savings": {
+  "a_tamanos": 7,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "13px",
+   "12px"
+  ],
+  "b_rellenos": 4,
+  "rellenos": [
+   "mnTop rgba(39, 46, 61, 0.55)",
+   "bgCard rgba(39, 46, 61, 0.55)",
+   "payOrder rgb(39, 46, 61)",
+   "app rgb(26, 30, 41)"
+  ],
+  "c_negritaOAcento": 10,
+  "negritas": [
+   "homecoming 700",
+   "LO QUE TE QUEDA 600",
+   "₡41,292 700",
+   "POR DÍA 600",
+   "₡1,300 700",
+   "HASTA TU DÍA DE PAGO 600",
+   "13 días 700",
+   "LO BÁSICO HASTA TU DÍA DE PAGO 600",
+   "₡800,000 700",
+   "TU MES 600"
+  ],
+  "d_acciones": 5,
+  "acciones": [
+   "POR DÍA ₡1,300 del mes, parejo ›",
+   "HASTA TU DÍA DE PAGO 13 días hasta",
+   "Te llega al mes ₡1,450,000 ›",
+   "Lo básico −₡800,000 ›",
+   "Tus deudas Por pagar −₡520,000 ›"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ },
+ "vidrio dark progress": {
+  "a_tamanos": 6,
+  "tamanos": [
+   "68px",
+   "28px",
+   "20px",
+   "17px",
+   "15px",
+   "12px"
+  ],
+  "b_rellenos": 5,
+  "rellenos": [
+   "intCard rgba(39, 46, 61, 0.55)",
+   "tuLista rgba(39, 46, 61, 0.55)",
+   "tl-num rgb(123, 163, 246)",
+   "tl-num rgb(233, 134, 100)",
+   "app rgb(26, 30, 41)"
+  ],
+  "c_negritaOAcento": 12,
+  "negritas": [
+   "homecoming 700",
+   "56 h 700",
+   "56 700",
+   "HORAS A CASA 600",
+   "TUS INTERESES 600",
+   "₡331,949 700",
+   "TU LISTA 600",
+   "1 700",
+   "LA PRÓXIMA 600",
+   "Tarjeta 700",
+   "en 4 meses 600",
+   "2 700"
+  ],
+  "d_acciones": 2,
+  "acciones": [
+   "Cuánto del camino llevás 2% ›",
+   "Ver tus intereses ›"
+  ],
+  "e_cifra": 68,
+  "e_siguiente": 28,
+  "e_razon": 2.43
+ }
+}
