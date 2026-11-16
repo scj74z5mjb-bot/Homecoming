@@ -5696,7 +5696,14 @@ Antes, en iPhone con Safari sin instalar, «Ponela en tu inicio» le ganaba siem
 - **El error:** el paso `st_rate_t` de «Tus próximos pasos» toma la primera deuda con «No la sé» (`aprUnknown`) aunque esté en ₡0. Comprobado con los datos de ejemplo: la Tarjeta en ₡0 con «No la sé» → el paso dice «Tarjeta usa 36.48%, el máximo legal, porque no sabías la tasa. Con la real, tu plan es más exacto.». Una deuda pagada no cambia el plan.
 - **Arreglo (error, sin texto ni cifra nueva):** el paso toma la primera deuda con «No la sé» **y saldo** (`balance` > 0.005), en el orden de la lista. Si no hay ninguna, el paso no sale. Mismos textos y mismo toque (abre esa deuda en el campo de la tasa).
 - **Ejemplo:** Tarjeta en ₡0 con «No la sé» y Préstamo con saldo y «No la sé» → el paso nombra el Préstamo. Solo la Tarjeta en ₡0 → sin paso. La Tarjeta con saldo → como antes.
-- Capa `v8/js/55-tasa-paso.js`; prueba `pruebas/v8/tasapaso.cjs` (`MUTANTE=1` falla). El otro error de esa revisión (escribir 36.48 en la hoja no quita «No la sé») espera la tarjeta de Wil del 16 nov.
+- Capa `v8/js/55-tasa-paso.js`; prueba `pruebas/v8/tasapaso.cjs` (`MUTANTE=1` falla). El otro error de esa revisión está en 6v8.27.
+
+### 6v8.27 · Una tasa real igual al máximo legal quita «No la sé» (16 nov; Wil 22:40:21Z, tarjeta «Como en Armá tu plan», cmsg_0133ZathTTJuAGqCPyYETvPGLu1DM2dXMNVADAATptEb5A)
+- **El error:** en la hoja de una deuda con «No la sé», el campo de la tasa traía el máximo legal escrito (36.48). Si la persona escribía 36.48 como su tasa real, la app no lo tomaba como cambio y la deuda seguía en «No la sé»: el paso «Revisá una tasa» no se iba nunca. Comprobado en la app (16 nov).
+- **Arreglo, como en Armá tu plan:** con «No la sé», la tasa de la hoja sale **vacía**. Cualquier tasa que la persona escriba, aunque sea 36.48 (o 30.11 en dólares), se guarda como su tasa real (`aprUnknown` y `aprAssumed` en false). Vacía sigue siendo «No la sé» (6v8.14). Abrir y guardar sin tocar no cambia nada. Las compras a cuotas no tienen tasa. Sin texto nuevo; ninguna cifra cambia.
+- **Ejemplo:** Tarjeta con «No la sé» (36.48 guardado) → la hoja abre con la tasa vacía; escribir 36.48 y «Guardar» → tasa 36.48 real, sin «(el máximo legal)» y sin el paso «Revisá una tasa»; escribir 24 → 24 real; guardar sin tocar → sigue «No la sé».
+- La deuda de la bienvenida con el 20 % supuesto no cambia aquí (su campo trae 20; la tarjeta solo habló de «No la sé»).
+- Capa `v8/js/56-tasa-real.js`; prueba `pruebas/v8/tasareal.cjs` (`MUTANTE=1` falla).
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
