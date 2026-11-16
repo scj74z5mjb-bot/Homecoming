@@ -212,6 +212,8 @@ async def sosiego(P, sel, ms=40, tope=12):
 
 async def vaciar(P, sel):
     """Selecciona todo y borra con la tecla Borrar (como lo haría una persona)."""
+    if await P.ev("(q)=>{const e=document.querySelector(q);return e&&e.tagName}", sel) == 'SELECT':   # v8 · spec 6v8.23: la lista del día se vacía con su fila vacía
+        await P.ev("(q)=>{const e=document.querySelector(q);if([...e.options].some(o=>o.value===''))e.value=''}", sel); return
     await P.ev("(q)=>{const e=document.querySelector(q);e.focus();e.select()}", sel)
     await P.pg.keyboard.press('Backspace'); await sosiego(P, sel)
 
@@ -219,7 +221,8 @@ async def vaciar(P, sel):
 async def teclear(P, sel, texto, vaciando=True, ms=40):
     """Escribe `texto` tecla por tecla (como en el teléfono). Devuelve el valor del campo después de cada tecla."""
     if await P.pg.evaluate("(s)=>{const e=document.querySelector(s);return e?e.tagName:null}", sel) == 'SELECT':   # v8 · spec 6v8.23: el día del mes es una lista
-        await P.pg.select_option(sel, texto); return [await P.pg.input_value(sel)]
+        if await P.pg.evaluate("([s,v])=>[...document.querySelector(s).options].some(o=>o.value===v)", [sel, texto]): await P.pg.select_option(sel, texto)   # un día que no está en la lista no entra (como en el teléfono)
+        return [await P.pg.input_value(sel)]
     if vaciando: await vaciar(P, sel)
     else: await enfocar(P, sel)
     vistos = []
@@ -349,6 +352,9 @@ async def barrido_monto(P, o, et, nombre, sel, esperado_inicial=None):
 
 
 async def barrido_fuera(P, o, et, nombre, sel, texto, modo_hoy):
+    if await P.pg.evaluate("(s)=>{const e=document.querySelector(s);return e?e.tagName:null}", sel) == 'SELECT':   # v8 · spec 6v8.23: el día es una lista; escribir «1234» ya no aplica (viejo por regla)
+        o.eq(f'{et} · {nombre} (fuera de M) · v8: lista del 1 al 31', await P.pg.evaluate("(s)=>[...document.querySelector(s).options].filter(x=>/^([1-9]|[12][0-9]|3[01])$/.test(x.value)).length", sel), 31)
+        return
     vistos = await teclear(P, sel, texto)
     o.eq(f'{et} · {nombre} (fuera de M) · se queda como se escribe', '|'.join(vistos), '|'.join(texto[:i + 1] for i in range(len(texto))))
     o.eq(f'{et} · {nombre} (fuera de M) · inputmode como hoy', await modo(P, sel), modo_hoy)

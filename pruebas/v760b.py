@@ -203,7 +203,8 @@ async def teclear_aqui(P, sel, texto, ms=40):
 async def teclear(P, sel, texto, vaciando=True, ms=40):
     """Como v760test.py: vacía (o deja el campo como está) y escribe `texto` tecla por tecla."""
     if await P.pg.evaluate("(s)=>{const e=document.querySelector(s);return e?e.tagName:null}", sel) == 'SELECT':   # v8 · spec 6v8.23: el día del mes es una lista
-        await P.pg.select_option(sel, texto); return [await P.pg.input_value(sel)]
+        if await P.pg.evaluate("([s,v])=>[...document.querySelector(s).options].some(o=>o.value===v)", [sel, texto]): await P.pg.select_option(sel, texto)   # un día que no está en la lista no entra (como en el teléfono)
+        return [await P.pg.input_value(sel)]
     if vaciando: await vaciar(P, sel)
     else: await enfocar(P, sel)
     return await teclear_aqui(P, sel, texto, ms)

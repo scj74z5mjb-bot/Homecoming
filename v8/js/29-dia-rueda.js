@@ -20,6 +20,8 @@
     s.innerHTML = html;
     const foco = document.activeElement === i;
     i.replaceWith(s); if (foco) s.focus({ preventScroll: true });
+    // openSheet guarda el campo y le da el foco a los 300 ms («Cambiar» al campo exacto): el campo viejo se lo pasa a la lista
+    i.focus = o => s.focus(o); i.scrollIntoView = o => s.scrollIntoView(o);
   }
   function todas() { if (!window.__v8Rueda) return; for (const id in LUGARES) rueda(id, LUGARES[id]); }
   window.__v8RuedaPoner = todas;
