@@ -33,7 +33,7 @@ v7.115 (puesta al día el 12 nov): la app dice APP_V 7.115 y el caché es homeco
     los que aquí se leen; no se permite nada.
 v7.116 (puesta al día el 14 nov): APP_V 7.116 y caché homecoming-v7.116 (regla 3 de CLAUDE.md, commit 09759673). Lo que la v7.116 puede tener distinto
   está en v7116/permitido7116.py, cada permiso con su sección del spec: los parches de la referencia de 6bx.2 (nombres de los ejemplos), 6bz.2 («pagado el …»
-  en las filas), 6bu.8 (la fila con dueMin), 6bw.4 («Pagadas ✓»), 6bu.9 (wz_budget_all en el paso 2), 6bu.21 a 6bu.23 (¿Y si…?) y 6bx.4 (Ajustes no abre en
+  en las filas), 6bu.8 (la fila con dueMin), 6bw.4 («Pagadas ✓»), 6bu.9 (wz_budget_all en el paso 2), 6bu.17 (menos de ₡1 no se anota), 6bu.21 a 6bu.23 (¿Y si…?), 6bv.2 («Lo de más va a» con more0) y 6bx.4 (Ajustes no abre en
   la bienvenida); `achWait` en lo guardado (6bx.5 c); y las claves nuevas o cambiadas del diccionario (6bu.11, 6cc.3, 6bw.4) con el texto del spec.
   IGUAL116_SIN=parche deja uno fuera (la prueba tiene que fallar).
   Cualquier otra versión (APP_V fuera de VERSIONES) hace fallar la prueba. FALLAS=archivo guarda TODOS los estados distintos (la salida trae solo 8).
@@ -89,7 +89,7 @@ async def main():
     vs = I.git('show', I.REF + ':app/index.html').decode('utf-8')
     assert vs.count(S_VIEJO_68) == 1 and vs.count(I13.H_VIEJO) == 1, 'la referencia no tiene el paso del aguinaldo como se esperaba'
     v68 = vs.replace(S_VIEJO_68, I13.S_SPEC).replace(I13.H_VIEJO, I13.H_SPEC)   # spec 6bn.8 b
-    v68 = Q.parchear(v68)   # v7.116 · spec 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.21 a 6bu.23 y 6bx.4 (v7116/permitido7116.py)
+    v68 = Q.parchear(v68)   # v7.116 · spec 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.17, 6bu.21 a 6bu.23, 6bv.2 y 6bx.4 (v7116/permitido7116.py)
     viejo = P.parchear_ref(v68).encode('utf-8')   # spec 6bq.5b 1 y 2, 6bq.2
     viejo_sin6bq = v68.encode('utf-8')   # el control: sin los parches de 6bq
     rng = random.Random(I.SEMILLA)
