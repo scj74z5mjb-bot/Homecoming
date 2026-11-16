@@ -34,7 +34,9 @@ Casos: <estado>_<lugar> (27). Las claves:
                                      falla con 09759673 en H1, H2 y h12).
   ok_control_si_avisa_es_este_mes    si salió el aviso, lo de arriba se cumple (pasa con la v7.115, que no avisa).
   ok_control_si_avisa_cada_fila_queda_en_cero_116Q57   si salió el aviso, toda fila no quitada de «Cuánto va» queda en cero (clears), está
-                                     pagada o no tiene saldo (116-Q57, commit edeccd52).
+                                     pagada o no tiene saldo (116-Q57, commit edeccd52). Las filas se leen en la pantalla (#splitCard,
+                                     «con esto queda en cero» o «pagado el …»); con una sola deuda con saldo (h2, h2c, u57) esa tarjeta no
+                                     sale y se sigue con monthPayments, el mismo dato del código (info: fuente_filas).
   ok_control_menos_1_sin_aviso       con lo guardado − ₡1 en el mismo lugar no sale el aviso.
   ok_aviso_sale                      con ₡5,000,000 de más sale el aviso (6bu.9; falla con la v7.115).
   ok_monto_minimo                    con lo guardado − ₡1, Tu plan ya no dice «Terminás todo este mes.» o alguna fila ya no queda en cero
@@ -103,9 +105,6 @@ def estados():
     }
 
 
-FILAS = "()=>monthPayments().filter(x=>!x.d.gone).map(x=>({n:x.d.name,saldo:x.d.balance,amount:x.amount,clears:!!x.clears,paid:!!x.paid}))"
-
-
 async def terminar(pg):
     for _ in range(8):
         st = await pg.evaluate("()=>wiz&&wiz.step")
@@ -153,8 +152,11 @@ async def poner(pg, lugar, mas):
 
 
 async def leer(pg):
-    d = {'budget': await pg.evaluate("()=>S.budget"), 'wiz_abierto': await pg.evaluate("()=>!!wiz"), 'filas': await pg.evaluate(FILAS)}
+    d = {'budget': await pg.evaluate("()=>S.budget"), 'wiz_abierto': await pg.evaluate("()=>!!wiz")}
     await C.ir(pg, 'debts')
+    # 116-Q57: las filas de «Cuánto va a cada deuda» se leen en la pantalla (#splitCard). Con una sola deuda con saldo (h2, h2c, u57) esa
+    # tarjeta no sale y se sigue con monthPayments (C.filas_cuanto_va lo dice en 'fuente_filas').
+    d['filas_en_cero'], d['filas'], d['fuente_filas'] = await C.filas_cuanto_va(pg)
     v = C.norm(await pg.evaluate("()=>document.getElementById('view').innerText"))
     d['tu_plan_este_mes'] = TU_PLAN in v
     i = v.find('Terminás todo'); d['tu_plan'] = v[i:i + 60] if i >= 0 else None
@@ -162,7 +164,6 @@ async def leer(pg):
     w = C.norm(await pg.evaluate("()=>{const w=document.querySelector('.wiz');return w?w.innerText:''}"))
     d['paso5_este_mes'] = PASO5 in w
     i = w.find('Terminás'); d['paso5'] = w[i:i + 60] if i >= 0 else None
-    d['filas_en_cero'] = bool(d['filas']) and all(f['clears'] or f['paid'] or not (f['saldo'] > .005) for f in d['filas'])
     return d
 
 

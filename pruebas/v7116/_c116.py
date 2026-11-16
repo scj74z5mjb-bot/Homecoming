@@ -8,7 +8,8 @@ solo en la prueba de paridad). Lo esperado sale del spec y de cuentas escritas e
 App que se prueba: APPDIR=carpeta (o el primer argumento); sin nada, ../../app. La v7.115 congelada (para los controles «igual que la
 v7.115» y la prueba diferencial): la carpeta app/ del commit V115_REV (a6787f8f, igual a f6078d4d en app/), sacada con `git archive`;
 V115=<carpeta> para usar otra. Cada caso imprime un JSON con sus ok_*; los ok_control_* tienen que pasar con la v7.115 y con la v7.116, los
-demás ok_* son lo nuevo (fallan con la v7.115). SOLO=caso1,caso2 elige casos. Al final, assert.
+demás ok_* son lo nuevo (fallan con la v7.115). SOLO=caso1,caso2 elige casos (un nombre que no existe sale con
+error 2, sin correr nada). Al final, assert.
 
 Reloj fijo (pg.clock.install: la fecha es la que pide cada caso y los temporizadores corren). Solo Chromium; no comprobado en iPhone.
 """
@@ -289,6 +290,39 @@ async def llenar(pg, sel, texto):
     await pg.fill(sel, texto); await esperar(pg, 80)
 
 
+# ---------------------------------------------------------------- «Cuánto va a cada deuda este mes» (116-Q57), leído en la pantalla
+# Cada fila de #splitCard (Deudas) dice abajo del nombre «con esto queda en cero» (plan_split_zero), «pagado el …» (paid_on, paid_on_m) o lo que
+# se paga. Se lee eso, no monthPayments(): el código decide el aviso con monthPayments (endsNow), y leerlo con el mismo predicado no puede fallar
+# por su cuenta.
+SPLIT_JS = """()=>{const c=document.getElementById('splitCard');if(!c)return null;const ds=S.debts;
+  return [...c.querySelectorAll('.wz-row')].map(b=>{const s=b.querySelector('span'),h=b.querySelector('small'),id=b.getAttribute('data-id'),d=ds.find(x=>x.id===id);
+    return {id,nombre:s&&s.firstChild?String(s.firstChild.textContent).trim():'',nota:h?(h.innerText||h.textContent||''):'',
+            monto:(b.querySelector('strong')||{}).innerText||'',quitada:!d,saldo:d?d.balance:null}})}"""
+SPLIT_CERO = {'es': 'con esto queda en cero', 'en': 'this pays it off'}
+SPLIT_PAGADO = {'es': 'pagado el ', 'en': 'paid on '}
+MP_JS = "()=>monthPayments().filter(x=>!x.d.gone).map(x=>({n:x.d.name,saldo:x.d.balance,amount:x.amount,clears:!!x.clears,paid:!!x.paid}))"
+
+
+async def filas_cuanto_va(pg, lang='es'):
+    """116-Q57: ¿cada fila no quitada de «Cuánto va a cada deuda este mes» queda en cero, está pagada o no tiene saldo? La página tiene que
+    estar en Deudas con el plan dibujado. Devuelve (en_cero, filas, fuente).
+    fuente 'pantalla': las filas de #splitCard (la nota de cada fila; el saldo, de S.debts por data-id).
+    fuente 'monthPayments': la tarjeta no sale (con una sola deuda con saldo, o sin plan que termine). Ahí no hay filas en la pantalla que leer y
+    se sigue con monthPayments() (clears, paid, saldo), que es el mismo dato con el que el código decide: en ese caso la comprobación de las
+    filas no es independiente del código; «Terminás todo este mes.» sí se lee en la pantalla."""
+    filas = await pg.evaluate(SPLIT_JS)
+    if filas is not None:
+        for f in filas:
+            n = norm(f['nota'])
+            f['en_cero'] = SPLIT_CERO[lang] in n or n.lower().startswith(SPLIT_PAGADO[lang]) or not ((f['saldo'] or 0) > .005)
+        vivas = [f for f in filas if not f['quitada']]
+        return bool(vivas) and all(f['en_cero'] for f in vivas), filas, 'pantalla'
+    mp = await pg.evaluate(MP_JS)
+    con_saldo = await pg.evaluate("()=>S.debts.filter(d=>d.balance>.005).length")
+    fuente = 'monthPayments' if con_saldo <= 1 else 'monthPayments (sin la tarjeta con %d deudas con saldo)' % con_saldo
+    return bool(mp) and all(r['clears'] or r['paid'] or not (r['saldo'] > .005) for r in mp), mp, fuente
+
+
 # ---------------------------------------------------------------- el corredor
 def ok(R, k, cond, info=None):
     R['ok_' + k] = bool(cond)
@@ -307,6 +341,11 @@ def malos_de(R):
 
 
 async def _correr(casos, quien):
+    desconocidos = [x for x in SOLO if x not in dict(casos)]
+    if desconocidos:   # un SOLO mal escrito no corre nada: es falla (salida 2), no «casos: {}» con código 0
+        print(json.dumps({'prueba': quien, 'app': APPDIR, 'error': 'SOLO con casos que no existen: ' + ', '.join(desconocidos),
+                          'casos_que_hay': [n for n, _ in casos]}, ensure_ascii=False, indent=1))
+        raise SystemExit(2)
     fallan, res = [], {}
     sem = asyncio.Semaphore(1)
     async with async_playwright() as p:

@@ -71,7 +71,10 @@ KEY = 'homecoming.v7.proto'
 COPIA = KEY + '.danado'
 COPIA2 = KEY + '.danado2'
 NOMBRES = ['Tarjeta verde', 'Préstamo de la moto']   # el plan sembrado; ninguno está en sample()
-EJEMPLO = ['Préstamo Popular', 'Carro']              # nombres que solo trae sample()
+# Los recordatorios del ejemplo: las líneas SUMMARY que el calendario escribe para las deudas de sample(). Se leen de la app al empezar
+# (cargar_ejemplo: sample() y DEMO_EN para los nombres, I18N rem_title para la frase), en español y en inglés, y se comparan línea por línea
+# (no por pedazos: «Tarjeta» está dentro de «Tarjeta verde»). Antes era una lista escrita a mano con un nombre que sample() ya no trae.
+EJEMPLO = {'nombres': [], 'summary': set()}
 ESPERA_MS = 10000   # «varios segundos después de abrir»: se adelanta el reloj de Playwright (dispara los setTimeout de ese lapso)
 
 # 116-Q53: el aviso de 6cc.3 (texto bad_data; botones restore_btn y close, que ya existen).
@@ -188,6 +191,37 @@ BLOQUEO = """(() => {const K=%s; const P=Storage.prototype, o=P.setItem;
    return o.call(this,k,v);};})();"""
 
 
+def _ics_esc(s):
+    return s.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,')
+
+
+async def cargar_ejemplo(b):
+    """Lee de la app los nombres de las deudas de sample() (en español y, con DEMO_EN, en inglés) y la frase rem_title de cada idioma; arma
+    las líneas SUMMARY que el calendario escribiría para el ejemplo. Falla si no hay ninguna o si un nombre del plan sembrado es del ejemplo."""
+    ctx = await b.new_context(service_workers='block', timezone_id='America/Costa_Rica', locale='es-CR')
+    pg = await ctx.new_page()
+    await pg.clock.install(time=RELOJ)
+    base = base_de(APPDIR)
+    await pg.goto(base + '/manifest.webmanifest', timeout=90000)
+    await pg.evaluate("()=>localStorage.clear()")
+    await pg.goto(base + '/index.html', wait_until='domcontentloaded', timeout=90000)
+    await pg.wait_for_function("()=>typeof sample==='function'&&typeof I18N==='object'", timeout=90000)
+    r = await pg.evaluate("""()=>{const es=sample().debts.map(d=>d.name),en=es.map(n=>typeof DEMO_EN==='object'&&DEMO_EN[n]||n);
+      return {es,en,tit:{es:I18N.es.rem_title,en:I18N.en.rem_title}}}""")
+    await ctx.close()
+    EJEMPLO['nombres'] = sorted(set(r['es'] + r['en']))
+    EJEMPLO['summary'] = {'SUMMARY:' + _ics_esc(r['tit'][l].replace('{name}', n)) for l in ('es', 'en') for n in r[l]}
+    assert EJEMPLO['summary'], 'sample() sin deudas: el detector del ejemplo no tendría con qué comparar'
+    assert not set(NOMBRES) & set(EJEMPLO['nombres']), 'un nombre del plan sembrado está en sample()'
+    return EJEMPLO
+
+
+def ejemplo_en(cuerpo):
+    """Las líneas SUMMARY del .ics subido que son recordatorios de una deuda del ejemplo (línea entera, con los renglones doblados unidos)."""
+    lineas = (cuerpo or '').replace('\r\n ', '').split('\r\n')
+    return [l[len('SUMMARY:'):] for l in lineas if l in EJEMPLO['summary']]
+
+
 class Pag:
     def __init__(s, cerrar_aviso=True):
         s.ctx = s.pg = None
@@ -211,7 +245,7 @@ class Pag:
             q = route.request
             cuerpo = q.post_data or ''
             s.cal.append({'m': q.method, 'resumen': [l for l in cuerpo.split('\r\n') if l.startswith('SUMMARY:')][:6],
-                          'ejemplo': [n for n in EJEMPLO if n in cuerpo]})
+                          'ejemplo': ejemplo_en(cuerpo)})
             await route.fulfill(status=200, body='')
         await s.ctx.route('**/api/cal/**', cal)
         s.pg = await s.ctx.new_page()
@@ -1216,6 +1250,8 @@ async def main():
     try:
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path=CHROME)
+            await cargar_ejemplo(b)
+            print(json.dumps({'ejemplo_de_la_app': EJEMPLO['nombres'], 'summary': sorted(EJEMPLO['summary'])}, ensure_ascii=False))
             for nombre, fn in CASOS:
                 if SOLO and nombre not in SOLO:
                     continue
