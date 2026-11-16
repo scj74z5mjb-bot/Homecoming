@@ -7470,6 +7470,24 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   }
   function todas() { if (!window.__v8Rueda) return; for (const id in LUGARES) rueda(id, LUGARES[id]); }
   window.__v8RuedaPoner = todas;
+  /* keepView (cambiar el tema, el tema automático) guarda solo los <input> de #view: sin esto, el día elegido en la
+     bienvenida o en Armá tu plan se perdía al redibujar. shTyped («¿Salir sin guardar?») mira solo input y textarea. */
+  if (typeof keepView === 'function') {
+    const kv = keepView;
+    keepView = function (go) {
+      const sel = {}; document.querySelectorAll('#view select.v8-rueda[id]').forEach(x => { sel[x.id] = x.value; });
+      return kv.call(this, function () { const r = go.apply(this, arguments); todas(); for (const id in sel) { const el = document.getElementById(id); if (el && el.tagName === 'SELECT' && window.__v8Rueda) el.value = sel[id]; } return r; });
+    };
+  }
+  if (typeof shTyped === 'function') {
+    const st = shTyped;
+    shTyped = function () {
+      const o = st.apply(this, arguments); if (!window.__v8Rueda) return o;
+      const b = document.getElementById('sheetBody');
+      if (b) b.querySelectorAll('select.v8-rueda[id]').forEach(x => { const d = [...x.options].find(z => z.defaultSelected); const dv = d ? d.value : (x.options[0] ? x.options[0].value : ''); if (x.value !== dv) o[x.id] = [dv, x.value]; });
+      return o;
+    };
+  }
   const mirar = () => { new MutationObserver(todas).observe(document.body, { childList: true, subtree: true }); todas(); };
   (window.__v8runs = window.__v8runs || []).push(todas);   // 06-render-al-momento.js lo corre al terminar render()
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mirar); else mirar();

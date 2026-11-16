@@ -64,6 +64,16 @@ const INFO = id => { const e = document.getElementById(id); if (!e) return null;
       const bt = await p.$('#view [data-action=wiz-next]:visible, #view [data-action=wiz-new]:visible, #view [data-action=wiz-add-open]:visible'); if (!bt) break; await bt.click(); await p.waitForTimeout(400); }
     d = await p.evaluate(INFO, 'wDue');
     ver(`${k} Armá tu plan: #wDue es una lista con fila vacía, dentro de la pantalla`, d && d.tag === 'SELECT' && d.vacia && d.n === 32 && dentro(d), d);
+    // 5. redibujar (cambiar el tema pasa por keepView) no pierde el día elegido
+    if (d && d.tag === 'SELECT') await p.selectOption('#wDue', '30');
+    r = await p.evaluate(() => { keepView(() => { applyTheme(); render(true); }); const e = document.getElementById('wDue'); return e ? e.tagName + ':' + e.value : null; });
+    ver(`${k} Armá tu plan: al redibujar sigue el 30`, r === 'SELECT:30', r);
+    // 6. «¿Salir sin guardar?»: cambiar el día en la hoja cuenta como cambio (shTyped)
+    await p.evaluate(() => { wizClose && wizClose(); }).catch(() => {});
+    await p.evaluate(() => shSetField('pay')); await p.waitForTimeout(400);
+    r = await p.evaluate(() => { const a = Object.keys(shTyped()); const e = document.getElementById('sPay'); if (e && e.tagName === 'SELECT') { e.value = e.value === '7' ? '8' : '7'; } return [a, Object.keys(shTyped())]; });
+    ver(`${k} Ajustes: sin tocar no hay cambio; con otro día, sí (sPay)`, r[0].indexOf('sPay') < 0 && r[1].indexOf('sPay') >= 0, r);
+    await p.evaluate(() => closeSheet(true)); await p.waitForTimeout(200);
     ver(`${k} sin errores`, !err.length, err.slice(0, 2));
     await c.close();
   }
