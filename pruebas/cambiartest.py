@@ -154,7 +154,7 @@ async def bienvenida(pg, deuda='1000000'):
     if await pg.locator('#onbName').count():   # 6l N: vuelve la pantalla del nombre; «Saltar» (la versión sin ella sigue pasando)
         await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
     for v in (deuda, '180000', '950000'):   # 22 (6l O y P): con 3 500 000, lo anotado en estos casos (3 250 000) deja «Faltan de anotar» (250 000) y sale como fila fija en el paso 5; estos casos son de L, no de K, y esperan solo las dos deudas: van con 1 000 000. c21 va con 3 500 000 (revisión de v7.55, indep 2)
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
+        await pg.fill('#onbIn', v); await pg.select_option('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.evaluate(V8_ENTRAR)
@@ -171,12 +171,12 @@ async def anotar(pg, d):
     if ty == 'cuotas':
         await pg.fill('#wMin', str(d['min']))
         await pg.fill('#wLeft', str(d['left']))
-        await pg.fill('#wDue', str(d.get('due', 10)))
+        await pg.select_option('#wDue', str(d.get('due', 10)))
     else:
         await pg.fill('#wBal', str(d['bal']))
         await pg.fill('#wApr', str(d['apr']))
         await pg.fill('#wMin', str(d['min']))
-        await pg.fill('#wDue', str(d.get('due', 10)))
+        await pg.select_option('#wDue', str(d.get('due', 10)))
     await pg.click('#view [data-action=wiz-add]')
     await pg.wait_for_timeout(300)
 
@@ -574,7 +574,7 @@ async def c11_si_aparece_la_eleccion_de_camino_se_pasa_por_el_4(b):
         await pg.fill('#wBal', '250000')
         await pg.fill('#wApr', '30')
         await pg.fill('#wMin', '20000')
-        await pg.fill('#wDue', '12')
+        await pg.select_option('#wDue', '12')
         await pg.click('#view [data-action=wiz-add]')
         await P.quieta(600)
         info['paso_tras_guardar'] = await P.paso()
@@ -606,7 +606,7 @@ async def c12_si_desaparece_la_eleccion_de_camino(b):
         await pg.click('#wType [data-v=cuotas]')
         await pg.fill('#wMin', '30000')
         await pg.fill('#wLeft', '10')
-        await pg.fill('#wDue', '20')
+        await pg.select_option('#wDue', '20')
         await pg.click('#view [data-action=wiz-add]')
         await P.quieta(600)
         info['paso_tras_guardar'] = await P.paso()

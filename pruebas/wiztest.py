@@ -35,17 +35,17 @@ async def main():
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(200)   # nothing entered -> error
       if W==390: R['empty_list_rejected']=await pg.evaluate("document.getElementById('wErr').textContent")
       # debt 1: card
-      await pg.fill('#wName','Tarjeta BCR'); await pg.fill('#wBal','850000'); await pg.fill('#wMin','60000'); await pg.fill('#wDue','8')
+      await pg.fill('#wName','Tarjeta BCR'); await pg.fill('#wBal','850000'); await pg.fill('#wMin','60000'); await pg.select_option('#wDue','8')
       await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
       if W==390: R['missing_rate_rejected']=await pg.evaluate("document.getElementById('wErr').textContent")
       await pg.fill('#wApr','38'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(300)
       # debt 2: loan with insurance
       await pg.click('#wType [data-v=loan]'); await pg.wait_for_timeout(100)
       if W==390: R['loan_shows_ins']=await pg.evaluate("document.getElementById('wInsWrap').style.display!=='none'&&document.getElementById('wMinL').textContent")
-      await pg.fill('#wName','Préstamo Coopenae'); await pg.fill('#wBal','2400000'); await pg.fill('#wApr','19'); await pg.fill('#wMin','85000'); await pg.fill('#wDue','15'); await pg.fill('#wIns','6000')
+      await pg.fill('#wName','Préstamo Coopenae'); await pg.fill('#wBal','2400000'); await pg.fill('#wApr','19'); await pg.fill('#wMin','85000'); await pg.select_option('#wDue','15'); await pg.fill('#wIns','6000')
       await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(300)
       # debt 3: card, rate unknown, entered and finished with "Ya anoté todas"
-      await pg.fill('#wName','Tarjeta de tienda'); await pg.fill('#wBal','260000'); await pg.check('#wUnk'); await pg.fill('#wMin','20000'); await pg.fill('#wDue','22')
+      await pg.fill('#wName','Tarjeta de tienda'); await pg.fill('#wBal','260000'); await pg.check('#wUnk'); await pg.fill('#wMin','20000'); await pg.select_option('#wDue','22')
       await shot('4-wiz-deuda'); await chk('wiz1')
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
       wz=await pg.evaluate("wiz.debts.map(d=>[d.name,d.type,d.balance,d.apr,d.aprUnknown,d.min,d.due,d.ins])")

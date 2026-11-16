@@ -42,7 +42,7 @@ async def main():
       ctx,pg,errs=await nueva(); await bienvenida(pg)
       await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
       for nm,bal in (('Todas mis deudas','620000'),('  All my debts  ','300000')):
-        await pg.fill('#wName',nm); await pg.fill('#wBal',bal); await pg.fill('#wApr','30'); await pg.fill('#wMin','40000'); await pg.fill('#wDue','10')
+        await pg.fill('#wName',nm); await pg.fill('#wBal',bal); await pg.fill('#wApr','30'); await pg.fill('#wMin','40000'); await pg.select_option('#wDue','10')
         await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
       await hasta_final(pg)
       primero=await pg.evaluate("S.debts.map(d=>d.name)")
@@ -54,7 +54,7 @@ async def main():
       # control: la deuda de la bienvenida se sigue reemplazando
       ctx2,pg2,e2=await nueva(); await bienvenida(pg2)
       await pg2.evaluate("wizOpen()"); await pg2.wait_for_timeout(250); await pg2.click('[data-action=wiz-next]'); await pg2.wait_for_timeout(250)
-      await pg2.fill('#wName','Tarjeta BCR'); await pg2.fill('#wBal','850000'); await pg2.fill('#wApr','38'); await pg2.fill('#wMin','60000'); await pg2.fill('#wDue','8')
+      await pg2.fill('#wName','Tarjeta BCR'); await pg2.fill('#wBal','850000'); await pg2.fill('#wApr','38'); await pg2.fill('#wMin','60000'); await pg2.select_option('#wDue','8')
       await pg2.click('[data-action=wiz-add]'); await pg2.wait_for_timeout(250); await hasta_final(pg2)
       R['a1_control']=await pg2.evaluate("S.debts.map(d=>d.name)")
       assert R['a1_control']==['Tarjeta BCR'],R['a1_control']
@@ -175,7 +175,7 @@ async def main():
       await pg.evaluate("shDebt('d1','dName')"); await pg.wait_for_timeout(300); await pg.evaluate(pone,['dName',malo]); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(300)
       await pg.evaluate("shYearly(S.yearly[0].id)"); await pg.wait_for_timeout(300); await pg.evaluate(pone,['yName',malo]); await pg.click('[data-action=yearly-save]'); await pg.wait_for_timeout(300)
       await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
-      await pg.evaluate(pone,['wName',malo]); await pg.fill('#wBal','300000'); await pg.fill('#wApr','30'); await pg.fill('#wMin','20000'); await pg.fill('#wDue','9')
+      await pg.evaluate(pone,['wName',malo]); await pg.fill('#wBal','300000'); await pg.fill('#wApr','30'); await pg.fill('#wMin','20000'); await pg.select_option('#wDue','9')
       await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250); await hasta_final(pg)
       g=await pg.evaluate(r"""()=>{const bad=/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/;
         return {nombre:S.name,deudas:S.debts.map(d=>d.name),anual:S.yearly[0].name,
@@ -240,7 +240,7 @@ async def main():
       ctx,pg,errs=await nueva(); await bienvenida(pg)
       await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
       for nm,bal in (('Tarjeta A','300000'),('Tarjeta B','200000')):
-        await pg.fill('#wName',nm); await pg.fill('#wBal',bal); await pg.fill('#wApr','30'); await pg.fill('#wMin','20000'); await pg.fill('#wDue','10')
+        await pg.fill('#wName',nm); await pg.fill('#wBal',bal); await pg.fill('#wApr','30'); await pg.fill('#wMin','20000'); await pg.select_option('#wDue','10')
         await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
       await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(250)
       await pg.fill('#wBudget','5.000.000'); await pg.dispatch_event('#wBudget','input')
@@ -284,7 +284,7 @@ async def main():
     # a14 · el día de pago con decimales se redondea igual en todas partes (R8-05)
     if quiero('a14'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
-      await pg.evaluate("shSettings('sPay')"); await pg.wait_for_timeout(300); await pg.fill('#sPay','15,5'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300)
+      await pg.evaluate("shSettings('sPay')"); await pg.wait_for_timeout(300); await pg.select_option('#sPay','15,5'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300)
       R['a14']=await pg.evaluate("[S.payday,paydays().next.getDate(),/DTSTART:\\d{6}16T080000/.test(remindersICS()||'')]")
       assert R['a14'][0]==16 and R['a14'][1]==16 and R['a14'][2],R['a14']
       allerr+=errs; await ctx.close()

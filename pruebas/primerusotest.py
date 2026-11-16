@@ -52,7 +52,7 @@ async def main():
             return {lang:S.lang,pill:p.textContent,visible:getComputedStyle(p).display!=='none'&&q.width>0,alto:Math.round(q.height),dentro:q.right<=innerWidth&&q.left>=0,brand_no_toca:br.right<=th.left-4,gear_oculto:getComputedStyle(g).display==='none',ancho:document.documentElement.scrollWidth<=innerWidth,letra:parseFloat(getComputedStyle(p).fontSize)}})()""")); pant[-1]['desliza_termina']=fin
           if paso<5:
             if paso>1: await pg.fill('#onbIn',['','','3500000','180000','950000'][paso])
-            if paso==4: await pg.fill('#onbDay','15')   # v7.114 · spec 6bo.8 a: la pregunta de lo que te llega pide el día de pago
+            if paso==4: await pg.select_option('#onbDay','15')   # v7.114 · spec 6bo.8 a: la pregunta de lo que te llega pide el día de pago
             await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
         ok=all(x['lang']=='es' and x['pill']=='English' and x['visible'] and x['alto']>=44 and x['dentro'] and x['brand_no_toca'] and x['gear_oculto'] and x['ancho'] and x['letra']>=14 and x['desliza_termina'] for x in pant)
         R[f'idioma_{W}']=ok
@@ -89,7 +89,7 @@ async def main():
         ctx,pg,errs=await nueva(320,568)
         await pg.evaluate(f"S.lang='{lang}';onbData.debt=3500000;onbData.pay=180000;onbStep=4;render()"); await pg.wait_for_timeout(300)
         R[f'q3_{lang}']=await pg.evaluate("([w,bad])=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes(w)&&!new RegExp(bad,'i').test(v)&&!!n&&n.getBoundingClientRect().top>=i.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(n).fontSize)>=(document.documentElement.classList.contains('mq-corredor')?13:14)}",[want,bad])  # v8 (spec 6v8.1 fila 16): la nota es la ayuda fija de la familia, 13/18; contraste medido 5,9:1 de día y 8,0:1 de noche en el peor píxel
-        await pg.fill('#onbIn','100000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
+        await pg.fill('#onbIn','100000'); await pg.select_option('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
         R[f'q3_aviso_{lang}']=await pg.evaluate("(w)=>{const e=document.getElementById('onbErr'),n=document.querySelector('.onb-note3');return e.textContent.startsWith(w)&&e.getBoundingClientRect().top>=n.getBoundingClientRect().bottom&&onbStep===4}",warn)
         await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(400)
         R[f'q3_segundo_toque_{lang}']=await pg.evaluate("onbStep===5")
@@ -97,7 +97,7 @@ async def main():
       # cambiar de idioma con el aviso a la vista: el siguiente «Ver mis horas» lo muestra otra vez, en el idioma nuevo, y el otro sigue (ronda 1, M2)
       ctx,pg,errs=await nueva(320,568)
       await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbStep=4;render()"); await pg.wait_for_timeout(300)
-      await pg.fill('#onbIn','100000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
+      await pg.fill('#onbIn','100000'); await pg.select_option('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
       antes=await pg.evaluate("document.getElementById('onbErr').textContent")
       await pg.click('#langPill'); await pg.wait_for_timeout(300)
       await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)

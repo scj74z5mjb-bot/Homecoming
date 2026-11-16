@@ -104,7 +104,7 @@ async def bienvenida(pg, debt='100000', pay='50000', sal='900000'):
     if await pg.locator('#onbName').count():   # spec 6l N (3 oct): vuelve la pantalla del nombre; se salta con «Saltar» (la versión sin ella sigue pasando)
         await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in (debt, pay, sal):
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.select_option('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.evaluate(V8_ENTRAR); await esperar(pg, 500)
@@ -122,7 +122,7 @@ async def agregar_deuda(pg, name, bal, minimo, apr='30', due='10', tipo='card'):
     await ir(pg, 'debts')
     await pg.click('#view [data-action=edit]'); await esperar(pg, 500)
     await pg.click(f'#dType [data-v={tipo}]')
-    await pg.fill('#dName', name); await pg.fill('#dBal', bal); await pg.fill('#dApr', apr); await pg.fill('#dMin', minimo); await pg.fill('#dDue', due)
+    await pg.fill('#dName', name); await pg.fill('#dBal', bal); await pg.fill('#dApr', apr); await pg.fill('#dMin', minimo); await pg.select_option('#dDue', due)
     await pg.click('[data-action=debt-save]'); await esperar(pg, 650)
 
 
@@ -495,7 +495,7 @@ async def c6(nueva):
     await ir(pg, 'debts')
     await pg.click('#view [data-action=edit]'); await esperar(pg, 500)
     await pg.click('#dType [data-v=loan]')
-    await pg.fill('#dName', 'Desborde'); await pg.fill('#dBal', '9' * 307); await pg.fill('#dApr', '20'); await pg.fill('#dMin', '10000'); await pg.fill('#dDue', '10')
+    await pg.fill('#dName', 'Desborde'); await pg.fill('#dBal', '9' * 307); await pg.fill('#dApr', '20'); await pg.fill('#dMin', '10000'); await pg.select_option('#dDue', '10')
     await pg.click('[data-action=debt-save]'); await esperar(pg, 650)
     e = await estado(pg)
     guardada = any(d['name'] == 'Desborde' for d in e['S']['debts'])
@@ -526,7 +526,7 @@ async def c7(nueva):
     await ir(B, 'debts'); await B.click('#view [data-action=wiz-open]'); await esperar(B, 500)
     await B.click('.wiz [data-action=wiz-next]'); await esperar(B, 400)                       # del paso 0 al paso 1 (deudas)
     async def anotar(pg, name, bal, minimo, apr, due):
-        await pg.fill('#wName', name); await pg.fill('#wBal', bal); await pg.fill('#wApr', apr); await pg.fill('#wMin', minimo); await pg.fill('#wDue', due)
+        await pg.fill('#wName', name); await pg.fill('#wBal', bal); await pg.fill('#wApr', apr); await pg.fill('#wMin', minimo); await pg.select_option('#wDue', due)
         await pg.click('[data-action=wiz-add]'); await esperar(pg, 450)
     await anotar(B, 'Tarjeta A', '50000', '10000', '30', '5')
     R['B_deudas_en_el_asistente_1'] = await B.evaluate("wiz?wiz.debts.map(d=>d.name):null")
@@ -619,7 +619,7 @@ async def c10(nueva):
     await ir(pg, 'debts')
     await pg.click('#view [data-action=edit]'); await esperar(pg, 500)
     await pg.click('#dType [data-v=cuotas]'); await esperar(pg, 200)
-    await pg.fill('#dName', 'Celular'); await pg.fill('#dMin', '20000'); await pg.fill('#dLeft', '5'); await pg.fill('#dDue', '5')
+    await pg.fill('#dName', 'Celular'); await pg.fill('#dMin', '20000'); await pg.fill('#dLeft', '5'); await pg.select_option('#dDue', '5')
     await pg.click('[data-action=debt-save]'); await esperar(pg, 700)
     e = await estado(pg)
     R['S'] = [[d['name'], d['type'], d['balance'], d.get('onb')] for d in e['S']['debts']]
@@ -823,7 +823,7 @@ async def k5(nueva):
     await pg.click('#view [data-action=dhist]'); await esperar(pg, 500)
     await pg.click('#sheet [data-action=edit]'); await esperar(pg, 500)
     await pg.click('#dType [data-v=cuotas]'); await esperar(pg, 200)
-    await pg.fill('#dMin', '10000'); await pg.fill('#dLeft', '5'); await pg.fill('#dDue', '5')
+    await pg.fill('#dMin', '10000'); await pg.fill('#dLeft', '5'); await pg.select_option('#dDue', '5')
     await pg.click('[data-action=debt-save]'); await esperar(pg, 700)
     await cerrar_hoja(pg)
     e = await estado(pg)

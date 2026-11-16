@@ -318,7 +318,7 @@ async def n06(nueva):
     if R['hay_pantalla_nombre']:
         await pg.fill('#onbName', ''); await pg.click('[data-action=onb-skip]'); await esperar(pg, 400)
     for v in ('100000', '20000', '900000'):
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.select_option('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.evaluate(V8_ENTRAR); await esperar(pg, 500)
@@ -347,7 +347,7 @@ async def n06(nueva):
     await pg.keyboard.type('Z', delay=5); await esperar(pg, 100)
     R['deuda_41'] = await pg.evaluate("[document.getElementById('dName').value.length, __sh.n]")
     R['ok_deuda_40_y_sacude_en_la_41'] = R['deuda_40'] == [40, 0] and R['deuda_41'][0] == 40 and R['deuda_41'][1] >= 1
-    await pg.fill('#dName', 'T' * 60); await pg.fill('#dBal', '40000'); await pg.fill('#dApr', '30'); await pg.fill('#dMin', '5000'); await pg.fill('#dDue', '10')
+    await pg.fill('#dName', 'T' * 60); await pg.fill('#dBal', '40000'); await pg.fill('#dApr', '30'); await pg.fill('#dMin', '5000'); await pg.select_option('#dDue', '10')
     await pg.click('[data-action=debt-save]'); await esperar(pg, 650); await cerrar_hoja(pg)
     nombres_g = [d['name'] for d in (await estado(pg))['S']['debts']]
     R['deudas_guardadas'] = [len(n) for n in nombres_g]
@@ -361,7 +361,7 @@ async def n06(nueva):
     await pg.keyboard.type('Z', delay=5); await esperar(pg, 100)
     R['wiz_41'] = await pg.evaluate("[document.getElementById('wName').value.length, __sh.n]")
     R['ok_wiz_40_y_sacude_en_la_41'] = R['wiz_40'] == [40, 0] and R['wiz_41'][0] == 40 and R['wiz_41'][1] >= 1
-    await pg.fill('#wName', 'V' * 60); await pg.fill('#wBal', '30000'); await pg.fill('#wApr', '25'); await pg.fill('#wMin', '3000'); await pg.fill('#wDue', '8')
+    await pg.fill('#wName', 'V' * 60); await pg.fill('#wBal', '30000'); await pg.fill('#wApr', '25'); await pg.fill('#wMin', '3000'); await pg.select_option('#wDue', '8')
     await pg.click('#view [data-action=wiz-add]'); await esperar(pg, 450)
     wd = await pg.evaluate("wiz.debts.map(d=>d.name.length)")
     R['wiz_guardadas'] = wd
@@ -409,7 +409,7 @@ async def n07(nueva):
     else:
         R['ok_nombre_corta_30'] = False; R['ok_nombre_sin_sacudida'] = False
     for v in ('100000', '20000', '900000'):
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.select_option('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.evaluate(V8_ENTRAR); await esperar(pg, 500)
@@ -531,7 +531,7 @@ async def n09(nueva):
         await pg.click('#onbName'); await pg.keyboard.insert_text(raro)      # como pegar o elegir un emoji del teclado
         await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 400)
         for v in ('100000', '20000', '900000'):
-            await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
+            await pg.fill('#onbIn', v); await pg.select_option('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
         await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
         R['revelacion'] = await pg.evaluate("document.querySelector('.onb-reveal').textContent.replace(/\\s+/g,' ')")
         R['ok_revelacion_con_el_nombre_como_texto'] = (raro + ', tu saldo es información') in R['revelacion']

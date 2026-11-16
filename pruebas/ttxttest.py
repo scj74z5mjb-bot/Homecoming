@@ -138,7 +138,7 @@ async def bienvenida(pg, debt='100000', pay='20000', sal='900000'):
     if await pg.locator('#onbName').count():
         await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in (debt, pay, sal):
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.select_option('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.evaluate(V8_ENTRAR); await esperar(pg, 500)
@@ -175,7 +175,7 @@ async def agregar_deuda(pg, name, bal, minimo, apr='30', due='10', tipo='card'):
     await ir(pg, 'debts')
     await pg.click('#view [data-action=edit]'); await esperar(pg, 500)
     await pg.click(f'#dType [data-v={tipo}]')
-    await pg.fill('#dName', name); await pg.fill('#dBal', bal); await pg.fill('#dApr', apr); await pg.fill('#dMin', minimo); await pg.fill('#dDue', due)
+    await pg.fill('#dName', name); await pg.fill('#dBal', bal); await pg.fill('#dApr', apr); await pg.fill('#dMin', minimo); await pg.select_option('#dDue', due)
     await pg.click('[data-action=debt-save]'); await esperar(pg, 650)
 
 
@@ -717,7 +717,7 @@ async def q1b(nueva):
     await ir(pg, 'debts'); await pg.click('#view [data-action=wiz-open]'); await esperar(pg, 500)
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
     await pg.click('#wType [data-v=card]')
-    await pg.fill('#wName', 'Tarjeta'); await pg.fill('#wBal', '80000'); await pg.fill('#wApr', '10'); await pg.fill('#wMin', '5000'); await pg.fill('#wDue', '10')
+    await pg.fill('#wName', 'Tarjeta'); await pg.fill('#wBal', '80000'); await pg.fill('#wApr', '10'); await pg.fill('#wMin', '5000'); await pg.select_option('#wDue', '10')
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
     await pg.fill('#wBudget', '10000'); await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)   # paso 2 → 3
     if await pg.locator('#wFund').count():

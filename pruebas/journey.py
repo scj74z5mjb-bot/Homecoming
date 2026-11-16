@@ -42,10 +42,10 @@ async def main():
     await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
     R['typed_value_kept']=await pg.evaluate("document.getElementById('onbIn').value")=='535,656'
     await pg.click('#onbIn'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','64646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
-    await pg.fill('#onbIn','4646'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
+    await pg.fill('#onbIn','4646'); await pg.select_option('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
     R['pay_gt_salary_warned']=await pg.evaluate("document.getElementById('onbErr').textContent")
     await toggle('onb-step3',1)
-    await pg.fill('#onbIn','950000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(400)
+    await pg.fill('#onbIn','950000'); await pg.select_option('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(400)
     # v7.66 · spec 6o.3 b (U6): después de lo que te llega, la pregunta de horas (Paso 4 de 4); lo marcado se queda al cambiar el tema
     R['hours_step']=await pg.evaluate("onbStep===5&&document.querySelectorAll('[data-action=onb-hw]').length===4")
     await pg.click('[data-action=onb-hw][data-h="40"]'); await pg.wait_for_timeout(200); await toggle('onb-hours',1)
@@ -61,11 +61,11 @@ async def main():
     # --- wizard, each step, with theme toggles in the middle
     await pg.evaluate("tab='debts';render()"); await pg.click('#wizBanner [data-action=wiz-open]'); await pg.wait_for_timeout(250); await toggle('wiz0',1)
     await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
-    await pg.click('#wType [data-v=loan]'); await pg.fill('#wName','Préstamo'); await pg.fill('#wBal','400000'); await pg.check('#wUnk'); await pg.fill('#wMin','30000'); await pg.fill('#wDue','30'); await pg.fill('#wIns','2000')
+    await pg.click('#wType [data-v=loan]'); await pg.fill('#wName','Préstamo'); await pg.fill('#wBal','400000'); await pg.check('#wUnk'); await pg.fill('#wMin','30000'); await pg.select_option('#wDue','30'); await pg.fill('#wIns','2000')
     await toggle('wiz1-filled',1)
     R['wiz_form_kept']=await pg.evaluate("[document.getElementById('wName').value,document.getElementById('wBal').value,document.getElementById('wUnk').checked,document.getElementById('wApr').disabled,(document.querySelector('#wType .on')||{}).dataset.v,document.getElementById('wIns').value]")
     await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
-    await pg.fill('#wName','Tarjeta'); await pg.fill('#wBal','150000'); await pg.fill('#wApr','40'); await pg.fill('#wMin','15000'); await pg.fill('#wDue','5')
+    await pg.fill('#wName','Tarjeta'); await pg.fill('#wBal','150000'); await pg.fill('#wApr','40'); await pg.fill('#wMin','15000'); await pg.select_option('#wDue','5')
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wBudget','90000'); await toggle('wiz2',1)
     R['wiz_budget_kept']=await pg.evaluate("document.getElementById('wBudget').value")
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wFund','10000'); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
