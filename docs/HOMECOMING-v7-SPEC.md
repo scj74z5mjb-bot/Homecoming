@@ -5656,17 +5656,24 @@ Antes, en iPhone con Safari sin instalar, «Ponela en tu inicio» le ganaba siem
 - Prueba: `pruebas/v8/rueda.cjs`, 234 de 234 (9 anchos, día y noche; desde el 16 nov también: redibujar con keepView no pierde el día de Armá tu plan, y cambiar el día en Ajustes cuenta para «¿Salir sin guardar?»): la lista en los cuatro lugares, del 1 al 31, con fila vacía solo en la bienvenida sin día, la hoja de una deuda y Armá tu plan; guardar sin tocar no cambia; elegir un día guarda ese número, igual que con el campo de antes; dentro de la pantalla y del alto del campo de al lado. `MUTANTE=1` (sin la capa) da 126 de 234. El 31 en un mes de 30 no se toca: se guarda el mismo número y el motor es el de antes.
 
 ### 6v8.24 · Dos avisos en «Tu plan»: póliza mayor que la cuota y más de 1200 meses (16 nov; revisión de la referencia de Kimi, huecos 2 y 3; Wil, por la directora 08:06Z, «si me parece»)
-- **TEXTOS PROVISIONALES.** Los escribió el constructor solo para que el aviso exista y se pueda probar. Diseño escribe los finales y Wil los aprueba. No sube a beta con estos textos sin ese sí. En el código van con `data-provisional="1"` y las claves empiezan con `prov_`.
+- **Textos (16 nov, tarjetas de Wil; los pasó Diseño):** aviso 1, «Con el porqué» (20:44:23Z); aviso 2, «Según el caso» (20:44:20Z). Las claves ya no empiezan con `prov_`: `plan_poliza`, `plan_tope` y `plan_tope_min`.
+  - **El español es final.**
+  - **El inglés de los dos avisos espera el sí de Wil.** Está construido así, pero en inglés la línea lleva `data-provisional="1"` (lo que se ve no está aprobado) y no sube a beta sin ese sí. En español la línea va sin `data-provisional`.
 - **Sin matemática nueva** (congelada hasta la beta, P142): el aviso solo lee lo que ya calcula la app (`plan()`, `monthCost()`, `mins()`, los datos de cada deuda). Ninguna cifra cambia.
 - **Dónde:** en Deudas, dentro de «Tu plan» (`#planHead`), debajo de la frase del pago. Una línea por aviso. Hoy ya dice «Tu pago no cubre los intereses» y lleva a «Tu plan»; las otras pantallas no cambian.
-- **Aviso 1 · póliza mayor que la cuota** (`prov_poliza`). Sale por cada préstamo con saldo cuya póliza es más que su cuota (`ins > min`), solo cuando el plan no termina (el pago no cubre intereses y pólizas, o `plan().ok` es falso). Con la póliza igual a la cuota no sale; con un pago que sí termina, tampoco.
-  - ES: «La póliza de {name} ({ins}) es más que su cuota ({min}). Revisá esos dos datos.»
-  - EN: «The insurance on {name} ({ins}) is more than its installment ({min}). Check those two amounts.»
+- **Aviso 1 · póliza mayor que la cuota** (`plan_poliza`). Sale por cada préstamo con saldo cuya póliza es más que su cuota (`ins > min`), solo cuando el plan no termina (el pago no cubre intereses y pólizas, o `plan().ok` es falso). Con la póliza igual a la cuota no sale; con un pago que sí termina, tampoco.
+  - ES: «En {name}, la póliza ({ins}) es más que la cuota ({min}). La póliza viene dentro de la cuota. Revisá esos dos datos.»
+  - EN (espera el sí de Wil): «On {name}, the insurance ({ins}) is more than the installment ({min}). Insurance is included in the installment. Check those two amounts.»
   - Cómo llega ese dato: desde 6v8.25 (6bu.16) Armá tu plan y la hoja de la deuda NO lo dejan guardar: no guardan y avisan con `ins_bad`. Llega de un archivo, de otro teléfono o de datos viejos, que no se tocan. Por eso este aviso se queda.
-- **Aviso 2 · más de 1200 meses** (`prov_tope`). Sale cuando hay deudas con saldo, el pago cubre los mínimos y es más que intereses y pólizas, y aun así `plan().ok` es falso: es el tope de 1200 meses del motor. Con 1200 meses justos no sale.
-  - ES: «Con este pago, tu plan tarda más de 100 años. Si pagás más, termina antes.»
-  - EN: «With this payment, your plan takes more than 100 years. If you pay more, it ends sooner.»
-- Capa `v8/js/30-avisos-plan.js`. Prueba `pruebas/v8/avisos-plan.cjs` (escrita antes de la capa; con la app sin la capa falla): los dos avisos, sus controles (póliza igual a la cuota, pago que termina, 1200 y 1201 meses), el nombre con HTML que se lee tal cual, español e inglés.
+- **Aviso 2 · más de 1200 meses** (`plan_tope` o `plan_tope_min`). Sale cuando hay deudas con saldo, el pago cubre los mínimos y es más que intereses y pólizas, y aun así `plan().ok` es falso: es el tope de 1200 meses del motor. Con 1200 meses justos no sale. El texto depende del caso (Wil 20:44:20Z, «Según el caso»). Son dos frases completas en el diccionario; ninguna se arma por pedazos.
+  - **Sin lo de más** (la frase de arriba es `plan_budget_min`, que ya dice «Si algún mes podés pagar más, vas a terminar antes.»: pago − mínimos = 0 y no son solo compras a cuotas), `plan_tope_min`:
+    - ES: «Con este pago, tu plan tarda más de 100 años.»
+    - EN (espera el sí de Wil): «With this payment, your plan takes more than 100 years.»
+  - **Con lo de más** (o cualquier otra frase de arriba), `plan_tope`:
+    - ES: «Con este pago, tu plan tarda más de 100 años. Si pagás más, termina antes.»
+    - EN (espera el sí de Wil): «With this payment, your plan takes more than 100 years. If you pay more, it ends sooner.»
+  - Ejemplo con cifras: préstamo de ₡1,000,000 al 0 % con cuota ₡100. Pago ₡100 (₡0 de más) → «Con este pago, tu plan tarda más de 100 años.» Préstamo de ₡2,000,000 al 0 %, cuota ₡100, pago ₡150 (₡50 de más, 13,334 meses) → la frase con «Si pagás más, termina antes.»
+- Capa `v8/js/30-avisos-plan.js`. Prueba `pruebas/v8/avisos-plan.cjs` (escrita antes de la capa; con la app sin la capa falla): los dos avisos, sus controles (póliza igual a la cuota, pago que termina, 1200 y 1201 meses), el nombre con HTML que se lee tal cual, español e inglés. Desde el 16 nov (20:44Z) también los dos casos del aviso 2: sin lo de más, la frase corta y la de arriba con «Si algún mes podés pagar más»; con lo de más, la larga y sin esa frase arriba; los textos de 6v8.24 con las claves nuevas; en español sin `data-provisional` y en inglés con él.
 
 ### 6v8.25 · La póliza tiene que ser menos que la cuota: no se guarda y avisa (16 nov; Wil 19:31:58Z, «A. No guardar y avisar»; trae 6bu.16)
 - **Qué cambió:** el 16 nov a las 14:05Z (K108, «Si dele») esta sección era un aviso gris provisional (`prov_recorte`) que decía que la póliza se iba a bajar a la cuota. Wil decidió en una tarjeta a las 19:31:58Z «A. No guardar y avisar», que es la regla 6bu.16 de la App (13 nov; rama `proto/v7116`, 3b191c7a). Se quitan el aviso gris, la clave `prov_recorte` y los dos recortes.
