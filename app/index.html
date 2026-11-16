@@ -3769,7 +3769,11 @@ const wizNeedHtml=(n,f)=>n>0||f?`<p class="brk-note">${t('wz2_need',{need:money(
 function owedAll(f,hi,ds,i1){if(!(hi>0)||!f(Math.ceil(hi)))return null;let g=0;for(let j=0;j<ds.length;j++){const d=ds[j];if(!(d.balance>.005))continue;const ty=debtType(d);if(ty==='cuotas'){if(d.balance>(d.min||0)+.005)return null;g+=cents(d.balance);continue;}
     g+=(ty==='loan'?(+d.ins||0):0)+cents(d.balance+Math.max(cents(d.balance*(+d.apr||0)/1200),i1?(+i1[j]||0):0));}
   g=Math.ceil(cents(g)-1e-9);if(g>0&&g<=Math.ceil(hi)&&f(g)&&!f(g-1))return g;let lo=0,H=Math.ceil(hi);if(f(lo))return 0;while(H-lo>1){const m=Math.floor((lo+H)/2);if(f(m))H=m;else lo=m;}return H;}
-const wizOwed=v=>{const W=wizAll(),m=wizMins(W),mt=wiz.method||S.method||'snowball';return owedAll(X=>simulate(W,X,mt).months===1,m+v,W);};
+/* v7.116 · spec 116-Q56 (K104, K105) · con qué se comprueba «lo que se debe»: el mismo cálculo que dice «Terminás» en Tu plan y en el paso 5 (planEndQ con simulate y monthPayments de ese pago al mes),
+   así cuentan lo ya pagado este mes (6l S, 8e.5) y lo pagado este mes a deudas quitadas, que sale del mes 1 (8d.1). Verdadero si con X «Terminás» dice «este mes» (calN 0). La búsqueda (owedAll) no cambia.
+   116-Q57 · además, cada fila no quitada de «Cuánto va a cada deuda» queda en cero (clears), está pagada o no tiene saldo: con céntimos o con un interés anotado mayor que el pago «Terminás» puede decir «este mes» sin eso, y para el aviso manda lo más estricto */
+function endsNow(ds,X,mt,opt){const R=simulate(ds,X,mt);if(!R.ok)return false;const mp=monthPayments(ds,X,mt,opt),e=planEndQ(ds,X,mt,R,mp,opt);return calN(e.m,e.sh)===0&&mp.every(f=>f.d.gone||f.clears||f.paid||!(f.d.balance>.005));}
+const wizOwed=v=>{const W=wizAll(),m=wizMins(W),mt=wiz.method||S.method||'snowball',o={to:wizTo()};return owedAll(X=>endsNow(W,X,mt,o),m+v,W);}; /* 116-Q56 · como el paso 5 (e5) y la línea del paso 2 (eq): con {to:wizTo()} */
 /* lo de más que se guarda: si la persona cambió el campo y con eso paga todo de una vez, solo lo que se debe menos los mínimos */
 const wizTrim=(v,id)=>{if(!chg(id))return v;const m=wizMins(),X=wizOwed(v);return X!=null&&m+v>=X?Math.max(0,cents(X-m)):v;};
 function wizBudgetPreview(){const we=$('wErr');if(we)we.innerHTML='';const raw=String($('wBudget').value||'').trim(),v=Math.max(0,num('wBudget')),W=wizAll(),m=wizMins(W),mt=wiz.method||'snowball',M=money(m);let x='';
@@ -4608,7 +4612,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'method':S.method=b.dataset.m;save();render(true);break;
     case 'budget':shBudget();break;
     case 'move':shMove();break; /* v7.65 · spec 6n.7 */
-    case 'budget-save':if(bigMes('bAmt')){failAt('bAmt',t('num_big'));break;} /* v7.116 · 6bu.4 (116-Q15) · lo de más que se escribió */{const v=Math.max(0,num('bAmt')),m=mins(),B=monthBase(S.debts),I=recInt(S.debts),X=chg('bAmt')?owedAll(x=>simulate(B,x,S.method,{int1:I}).months===1,m+v,B,I):null,all=X!=null&&m+v>=X; /* v7.116 · 6bu.9 (116-Q13, 116-Q38) · con los saldos de inicio de mes y el interés ya anotado (8e.5) */
+    case 'budget-save':if(bigMes('bAmt')){failAt('bAmt',t('num_big'));break;} /* v7.116 · 6bu.4 (116-Q15) · lo de más que se escribió */{const v=Math.max(0,num('bAmt')),m=mins(),B=monthBase(S.debts),I=recInt(S.debts),X=chg('bAmt')?owedAll(x=>endsNow(S.debts,x,S.method),m+v,B,I):null, /* 116-Q56 · se comprueba con el «Terminás» de Tu plan; B e I solo dan la primera suma que se prueba */all=X!=null&&m+v>=X; /* v7.116 · 6bu.9 (116-Q13, 116-Q38) · con los saldos de inicio de mes y el interés ya anotado (8e.5) */
       S.budget=all?Math.max(m,X):m+v;save();closeSheet();render(true);if(all)toast(t('wz_budget_all'));}break;
     case 'whatif':shWhatIf(b.dataset.k||'extra');break;
     case 'fund':shFund(b.dataset.k);break;
