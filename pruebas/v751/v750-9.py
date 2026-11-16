@@ -44,7 +44,7 @@ async def main():
       await bienvenida(pg)
       await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
       for nm,bal in (('Todas mis deudas','620000'),('Tarjeta','300000')):
-        await pg.fill('#wName',nm); await pg.fill('#wBal',bal); await pg.fill('#wApr','30'); await pg.fill('#wMin','20000'); await pg.fill('#wDue','10')
+        await pg.fill('#wName',nm); await pg.fill('#wBal',bal); await pg.fill('#wApr','30'); await pg.fill('#wMin','20000'); await pg.select_option('#wDue','10')
         await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
       await hasta_final(pg)
       return await pg.evaluate("(()=>{const x=JSON.parse(JSON.stringify(S));x.debts.forEach(d=>delete d.onb);return x;})()")
@@ -107,7 +107,7 @@ async def main():
       toast=await restaurar(pg,F)
       al=await pg.evaluate("[needsPlan(),S.debts.map(d=>[d.name,isOnbDebt(d)])]")
       await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
-      await pg.fill('#wName','Tarjeta BCR'); await pg.fill('#wBal','950000'); await pg.fill('#wApr','38'); await pg.fill('#wMin','60000'); await pg.fill('#wDue','8')   # 22 (6l O y P): 950 000 alcanza los 900 000 de la bienvenida; con menos, «Faltan de anotar» se queda al terminar
+      await pg.fill('#wName','Tarjeta BCR'); await pg.fill('#wBal','950000'); await pg.fill('#wApr','38'); await pg.fill('#wMin','60000'); await pg.select_option('#wDue','8')   # 22 (6l O y P): 950 000 alcanza los 900 000 de la bienvenida; con menos, «Faltan de anotar» se queda al terminar
       await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250); await hasta_final(pg)
       tras=await pg.evaluate(deudas)
       R['a_control']={'toast':toast,'al_restaurar':al,'tras_terminar':tras}

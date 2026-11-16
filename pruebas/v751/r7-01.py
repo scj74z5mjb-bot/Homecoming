@@ -50,7 +50,7 @@ async def main():
     if quiero('c2'):
       ctx,pg,errs=await nueva(); await paso1(pg)
       await pg.click('#wType [data-v=loan]'); await pg.fill('#wName','Préstamo Coope'); await pg.fill('#wBal','2000000'); await pg.check('#wUnk')
-      await pg.fill('#wMin','90000'); await pg.fill('#wDue','20'); await pg.fill('#wIns','20000'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(300)
+      await pg.fill('#wMin','90000'); await pg.select_option('#wDue','20'); await pg.fill('#wIns','20000'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(300)
       i=await pg.evaluate("wiz.debts.length-1"); orig=await pg.evaluate(f"{DEBT}(wiz.debts[{i}])"); tope=await pg.evaluate("capRate()")
       await editar(pg,i); antes=await pg.evaluate(FORM)
       await recargar(pg); despues=await pg.evaluate(FORM)

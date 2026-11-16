@@ -50,7 +50,7 @@ async def main():
       R['b2_atras']=await pg.evaluate("({step:onbStep,campo:document.getElementById('onbIn').value})")
       assert R['b2_atras']=={'step':3,'campo':'60,000'},R['b2_atras']
       await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
-      await pg.fill('#onbIn','950000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
+      await pg.fill('#onbIn','950000'); await pg.select_option('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
       await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(500)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» son 40 h (173 al mes), las horas de antes
       R['b2_final']=await pg.evaluate("({step:onbStep,horas:+document.getElementById('revealNum').dataset.roll,nombre:document.querySelector('.onb-reveal').textContent.includes('Ana')})")
       assert R['b2_final']=={'step':6,'horas':round(500000/(950000/173)),'nombre':True},R['b2_final']   # spec 6l N: el nombre se pregunta otra vez en la bienvenida
