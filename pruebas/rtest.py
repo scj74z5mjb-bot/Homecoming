@@ -512,10 +512,10 @@ async def r04(nueva):
     R['hoja'] = {'abierta': hj['abierta'], 'h3': hj['h3'], 'texto': hj['texto'][:120]}
     # v7.66 · spec 6o.2 (Wilmer 20 oct, «2A»): la hoja abre con tres cajitas y «Cambiar»; «Cambiar» abre los campos: el ingreso (#sSal) primero, el día y el aguinaldo
     # (antes de la v7.66: dos campos, #sSal y #agui, a la vista al abrir)
-    R['cajitas'] = await pg.evaluate("!!document.querySelector('#sheetBody #ingRows')&&!document.querySelector('#sheetBody input')")   # v7.101 · spec 6ba.9 1 d: la hoja abre con filas (#ingRows), ya no con cajitas (#ingCajitas); sigue sin campos hasta «Cambiar»
+    R['cajitas'] = await pg.evaluate("!!document.querySelector('#sheetBody #ingRows')&&!document.querySelector('#sheetBody input,#sheetBody select')")   # v7.101 · spec 6ba.9 1 d: la hoja abre con filas (#ingRows), ya no con cajitas (#ingCajitas); sigue sin campos hasta «Cambiar»
     if abrio and R['cajitas']:
         await tocar(pg, "document.querySelector('#sheetBody [data-action=ing-edit]')", 'cambiar')
-    R['campos'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody input')].filter(i=>i.type!=='hidden').map(i=>i.id)")
+    R['campos'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody input,#sheetBody select')].filter(i=>i.type!=='hidden').map(i=>i.id)")
     R['ok_abre_la_hoja_del_ingreso'] = abrio and hj['abierta'] and 'Lo que te llega al mes' in hj['texto'] and R['cajitas'] and R['campos'] == ['sSal', 'sQ1', 'sPay', 'sAgui']   # spec 6ad.1 y 6ad.3 (v7.87): la quincena es gratis y la hoja pregunta «¿Cada cuánto te pagan?» a todos: sQ1 va entre sSal y sPay
     R['ok_encima_de_tu_plata'] = abrio and await pg.evaluate("__rt.pestana()") == 'savings'
     if R['ok_abre_la_hoja_del_ingreso']:

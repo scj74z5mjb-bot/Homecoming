@@ -122,7 +122,7 @@ async def agregar_deuda(pg, name, bal, minimo, apr='30', due='10', tipo='card'):
     await ir(pg, 'debts')
     await pg.click('#view [data-action=edit]'); await esperar(pg, 500)
     await pg.click(f'#dType [data-v={tipo}]')
-    await pg.fill('#dName', name); await pg.fill('#dBal', bal); await pg.fill('#dApr', apr); await pg.fill('#dMin', minimo); await pg.select_option('#dDue', due)
+    await pg.fill('#dName', name); await pg.fill('#dBal', bal); await pg.fill('#dApr', apr); await pg.fill('#dMin', minimo); await (pg.select_option('#dDue', due) if await pg.evaluate("document.getElementById('dDue').tagName") == 'SELECT' else pg.fill('#dDue', due))   # v8 · 6v8.23: lista; en una versión vieja, campo
     await pg.click('[data-action=debt-save]'); await esperar(pg, 650)
 
 

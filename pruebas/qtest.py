@@ -132,7 +132,7 @@ async def wiz_con(pg, deudas, mas=None):
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
     for i, (n, bal, mn) in enumerate(deudas):
         await pg.click('#wType [data-v=card]')
-        await pg.fill('#wName', n); await pg.fill('#wBal', bal); await pg.fill('#wApr', '30'); await pg.fill('#wMin', mn); await pg.select_option('#wDue', '10')
+        await pg.fill('#wName', n); await pg.fill('#wBal', bal); await pg.fill('#wApr', '30'); await pg.fill('#wMin', mn); await dia_wdue(pg, '10')
         await pg.click('.wiz [data-action=wiz-add]' if i < len(deudas) - 1 else '.wiz [data-action=wiz-next]'); await esperar(pg, 450)
     if mas is not None:
         await pg.fill('#wBudget', mas)
@@ -488,7 +488,7 @@ async def wiz_paso2(pg, deudas):
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
     for i, (n, bal, apr, mn) in enumerate(deudas):
         await pg.click('#wType [data-v=card]')
-        await pg.fill('#wName', n); await pg.fill('#wBal', bal); await pg.fill('#wApr', apr); await pg.fill('#wMin', mn); await pg.select_option('#wDue', '10')
+        await pg.fill('#wName', n); await pg.fill('#wBal', bal); await pg.fill('#wApr', apr); await pg.fill('#wMin', mn); await dia_wdue(pg, '10')
         await pg.click('.wiz [data-action=wiz-add]' if i < len(deudas) - 1 else '.wiz [data-action=wiz-next]'); await esperar(pg, 450)
 
 
@@ -612,7 +612,7 @@ async def q21(nueva):
     await ir(pg, 'debts'); await pg.click('#view [data-action=wiz-open]'); await esperar(pg, 500)
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
     await pg.click('#wType [data-v=card]')
-    await pg.fill('#wName', 'Card'); await pg.fill('#wBal', '10000'); await pg.fill('#wApr', '30'); await pg.fill('#wMin', '200'); await pg.select_option('#wDue', '10')
+    await pg.fill('#wName', 'Card'); await pg.fill('#wBal', '10000'); await pg.fill('#wApr', '30'); await pg.fill('#wMin', '200'); await dia_wdue(pg, '10')
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 500)
     R['f'] = await frase_need(pg)
@@ -634,9 +634,15 @@ async def wz_abrir(pg):
         await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
 
 
+async def dia_wdue(pg, valor):
+    """v8 · spec 6v8.23: el día es una lista; en una versión vieja (q38 abre a74c4c9) sigue siendo un campo."""
+    if await pg.evaluate("document.getElementById('wDue').tagName") == 'SELECT': await pg.select_option('#wDue', str(valor))
+    else: await pg.fill('#wDue', str(valor))
+
+
 async def wz_deuda(pg, name, bal, apr, mn, due, tipo='card'):
     await pg.click(f'#wType [data-v={tipo}]'); await esperar(pg, 120)
-    await pg.fill('#wName', name); await pg.fill('#wBal', str(bal)); await pg.fill('#wApr', str(apr)); await pg.fill('#wMin', str(mn)); await pg.select_option('#wDue', str(due))
+    await pg.fill('#wName', name); await pg.fill('#wBal', str(bal)); await pg.fill('#wApr', str(apr)); await pg.fill('#wMin', str(mn)); await dia_wdue(pg, str(due))
     await pg.click('.wiz [data-action=wiz-add]'); await esperar(pg, 400)
 
 
@@ -794,7 +800,7 @@ async def q26(nueva):
     ctx, pg, errs = await nueva(); R = {}
     await bienvenida(pg, '100000', '20000', '900000')
     await wz_abrir(pg)
-    await pg.click('#wType [data-v=card]'); await pg.fill('#wName', 'Tarjeta'); await pg.fill('#wBal', '30000'); await pg.fill('#wApr', '30'); await pg.fill('#wMin', '5000'); await pg.select_option('#wDue', '10')
+    await pg.click('#wType [data-v=card]'); await pg.fill('#wName', 'Tarjeta'); await pg.fill('#wBal', '30000'); await pg.fill('#wApr', '30'); await pg.fill('#wMin', '5000'); await dia_wdue(pg, '10')
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)   # lo de más vacío
     for _ in range(4):
@@ -1213,7 +1219,7 @@ async def wiz_tarjeta_cara(pg, saldo='1000000', apr='36', minimo='20000'):
     """Guion de trabajo-revisor/mio.py m3 y trabajo-w12: bienvenida 100 000 / 20 000 / 900 000; Armá tu plan con una tarjeta y «Listo» con el formulario lleno."""
     await bienvenida(pg, '100000', '20000', '900000')
     await wz_abrir(pg)
-    await pg.click('#wType [data-v=card]'); await pg.fill('#wName', 'Tarjeta cara'); await pg.fill('#wBal', saldo); await pg.fill('#wApr', apr); await pg.fill('#wMin', minimo); await pg.select_option('#wDue', '10')
+    await pg.click('#wType [data-v=card]'); await pg.fill('#wName', 'Tarjeta cara'); await pg.fill('#wBal', saldo); await pg.fill('#wApr', apr); await pg.fill('#wMin', minimo); await dia_wdue(pg, '10')
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
 
 
