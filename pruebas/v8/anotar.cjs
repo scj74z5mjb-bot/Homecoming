@@ -5,7 +5,8 @@
 //     la píldora de la pestaña elegida: el rótulo a 8 px o más de su borde a cada lado, la píldora a 4 px o más del borde de la barra y a 8 px
 //     o más de la tinta del vecino (dibujo o rótulo); la página no se hace más ancha que la pantalla.
 //  B. Lo que sale de la vista: el acceso «Anotar un pago extra» de Hoy (ni el texto) y «Anotar a mano» de Tu plata; siguen en la página.
-//     En Hoy queda un solo acceso redondo, centrado. «Agregué» y «Usé» de Progreso se ven.
+//     En Hoy no queda ningún acceso redondo a la vista: desde la fila 38 (16 nov, «Hoy ordenado») «Ver los N pagos del mes» es la primera
+//     fila del bloque de las horas (antes: un solo acceso redondo, centrado). «Agregué» y «Usé» de Progreso se ven.
 //  C. La hoja «¿Qué querés anotar?» desde cada pestaña: las mismas filas desde las cuatro (se calculan con los datos), en orden, con los
 //     nombres de la fila 26 (an_yearly, an_hand, sh_fund_add, sh_fund_use; diccionario ES y EN exacto), línea chica solo bajo «Ya pagué»
 //     (el nombre de la deuda que sigue, la misma de la tarjeta de Hoy); filas de 44 px o más, dentro de la pantalla.
@@ -55,7 +56,7 @@ const VISTA = () => { const vis = e => !!e && e.getClientRects().length > 0 && g
   const doors = A ? [...A.querySelectorAll('.door')].filter(vis) : []; const V = document.getElementById('view').getBoundingClientRect();
   const d0 = doors[0] && doors[0].getBoundingClientRect();
   return { tab, extraEnPagina: !!ex, extraVisible: vis(ex), extraTexto: document.getElementById('view').innerText.includes(t('extra_door')),
-    handEnPagina: !!ph, handVisible: vis(ph), accesos: doors.length, centro: d0 ? Math.abs((d0.left + d0.right) / 2 - (V.left + V.right) / 2) : null,
+    handEnPagina: !!ph, handVisible: vis(ph), accesos: doors.length, mesFila: vis(document.querySelector('#view #hoyCajitas > [data-action=month]')), centro: d0 ? Math.abs((d0.left + d0.right) / 2 - (V.left + V.right) / 2) : null,
     fund: [...document.querySelectorAll('#view [data-action=fund]')].filter(vis).length,
     rayaHuerfana: (() => { const n = ph && ph.nextElementSibling; return !!(ph && !ph.previousElementSibling && n && vis(n) && parseFloat(getComputedStyle(n).borderTopWidth) > 0); })() }; };
 const HOJA = () => { const sh = document.querySelector('#sheet.open');
@@ -90,7 +91,7 @@ const ORDEN = ['pay', 'extra', 'yearly', 'hand', 'ess', 'add', 'use'];
       casos++; const V = await pg.evaluate(VISTA);
       if (V.extraVisible || V.extraTexto) fallas.push(`${k}: «Anotar un pago extra» se ve`);
       if (V.handVisible) fallas.push(`${k}: «Anotar a mano» se ve`);
-      if (p === 'today') { if (!V.extraEnPagina) fallas.push(`${k}: el acceso «Anotar un pago extra» ya no está en la página`); if (V.accesos !== 1) fallas.push(`${k}: ${V.accesos} accesos redondos`); else if (V.centro > 1) fallas.push(`${k}: el acceso queda a ${V.centro.toFixed(1)} px del centro`); }
+      if (p === 'today') { if (!V.extraEnPagina) fallas.push(`${k}: el acceso «Anotar un pago extra» ya no está en la página`); if (V.accesos !== 0) fallas.push(`${k}: ${V.accesos} accesos redondos (fila 38: ninguno)`); if (!V.mesFila) fallas.push(`${k}: «Ver los N pagos del mes» no es la primera fila del bloque de las horas (fila 38)`); }
       if (p === 'savings' && !V.handEnPagina) fallas.push(`${k}: «Anotar a mano» ya no está en la página`);
       if (p === 'savings' && V.rayaHuerfana) fallas.push(`${k}: la primera fila visible después de «Anotar a mano» lleva raya arriba (6v8.8 diferencia 10)`);
       if (p === 'progress' && V.fund < 2) fallas.push(`${k}: «Agregué» y «Usé» no se ven`);
