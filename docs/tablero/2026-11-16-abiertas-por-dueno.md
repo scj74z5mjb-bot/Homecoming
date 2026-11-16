@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (16 nov 2026, 21:35Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 54 filas abiertas o en curso.
+Total: 59 filas abiertas o en curso.
 
 
 ## App (28)
@@ -35,7 +35,7 @@ Total: 54 filas abiertas o en curso.
 - P141: Arreglar recorrido nuevo y seguridad
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (9)
+## Diseño (10)
 
 - P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
 - P127: Rediseño completo para la v8 (Financy)
@@ -45,9 +45,10 @@ Total: 54 filas abiertas o en curso.
 - P139: Términos y condiciones
 - P145: Tres «Anotar» en Tu plata
 - P146: Centrar el botón del ahorro en cero
+- P159: Tasa que no se sabe: tarjeta arriba, después a próximos pasos
 - P147: Rediseñar la pantalla del PRO
 
-## App · constructor v8 (7)
+## App · constructor v8 (11)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -55,6 +56,10 @@ Total: 54 filas abiertas o en curso.
 - P151: Aviso: póliza mayor que la cuota
 - P154: Tu plata: quitar el «Anotar lo básico» repetido
 - P155: Progreso: «Anotar lo básico» como fila del ahorro
+- P156: Hoy ordenado: los pagos del mes en el bloque de las horas
+- P157: «Tocaba pagar el {date}.» con el día pasado
+- P158: «Hasta tu día de pago» abre Tu plata arriba
+- K112: «Revisá una tasa»: dos errores posibles
 - P152: Aviso: plan de más de 1200 meses
 
 ## App + Revisión (1)
