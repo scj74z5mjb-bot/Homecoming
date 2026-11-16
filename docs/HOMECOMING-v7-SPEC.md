@@ -5655,6 +5655,19 @@ Antes, en iPhone con Safari sin instalar, «Ponela en tu inicio» le ganaba siem
 - Lo que se guarda no cambia: un número del 1 al 31, o nada en las deudas. Sin texto nuevo; ninguna cifra cambia.
 - Prueba: `pruebas/v8/rueda.cjs`, 234 de 234 (9 anchos, día y noche; desde el 16 nov también: redibujar con keepView no pierde el día de Armá tu plan, y cambiar el día en Ajustes cuenta para «¿Salir sin guardar?»): la lista en los cuatro lugares, del 1 al 31, con fila vacía solo en la bienvenida sin día, la hoja de una deuda y Armá tu plan; guardar sin tocar no cambia; elegir un día guarda ese número, igual que con el campo de antes; dentro de la pantalla y del alto del campo de al lado. `MUTANTE=1` (sin la capa) da 126 de 234. El 31 en un mes de 30 no se toca: se guarda el mismo número y el motor es el de antes.
 
+### 6v8.24 · Dos avisos en «Tu plan»: póliza mayor que la cuota y más de 1200 meses (16 nov; revisión de la referencia de Kimi, huecos 2 y 3; Wil, por la directora 08:06Z, «si me parece»)
+- **TEXTOS PROVISIONALES.** Los escribió el constructor solo para que el aviso exista y se pueda probar. Diseño escribe los finales y Wil los aprueba. No sube a beta con estos textos sin ese sí. En el código van con `data-provisional="1"` y las claves empiezan con `prov_`.
+- **Sin matemática nueva** (congelada hasta la beta, P142): el aviso solo lee lo que ya calcula la app (`plan()`, `monthCost()`, `mins()`, los datos de cada deuda). Ninguna cifra cambia.
+- **Dónde:** en Deudas, dentro de «Tu plan» (`#planHead`), debajo de la frase del pago. Una línea por aviso. Hoy ya dice «Tu pago no cubre los intereses» y lleva a «Tu plan»; las otras pantallas no cambian.
+- **Aviso 1 · póliza mayor que la cuota** (`prov_poliza`). Sale por cada préstamo con saldo cuya póliza es más que su cuota (`ins > min`), solo cuando el plan no termina (el pago no cubre intereses y pólizas, o `plan().ok` es falso). Con la póliza igual a la cuota no sale; con un pago que sí termina, tampoco.
+  - ES: «La póliza de {name} ({ins}) es más que su cuota ({min}). Revisá esos dos datos.»
+  - EN: «The insurance on {name} ({ins}) is more than its installment ({min}). Check those two amounts.»
+  - Cómo llega ese dato: Armá tu plan y la hoja de la deuda NO lo dejan guardar; las dos recortan la póliza a la cuota sin decir nada (`wizRead`: `d.ins=Math.min(d.ins,d.min)`; `debtSave`: `Math.min(o.min, …)`). Llega de un archivo, de otro teléfono o de datos viejos. Que el recorte de los formularios avise queda para Wil.
+- **Aviso 2 · más de 1200 meses** (`prov_tope`). Sale cuando hay deudas con saldo, el pago cubre los mínimos y es más que intereses y pólizas, y aun así `plan().ok` es falso: es el tope de 1200 meses del motor. Con 1200 meses justos no sale.
+  - ES: «Con este pago, tu plan tarda más de 100 años. Si pagás más, termina antes.»
+  - EN: «With this payment, your plan takes more than 100 years. If you pay more, it ends sooner.»
+- Capa `v8/js/30-avisos-plan.js`. Prueba `pruebas/v8/avisos-plan.cjs` (escrita antes de la capa; con la app sin la capa falla): los dos avisos, sus controles (póliza igual a la cuota, pago que termina, 1200 y 1201 meses), el nombre con HTML que se lee tal cual, español e inglés.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
