@@ -18,7 +18,9 @@ Casos (SOLO=caso):
                 con varias), bola de nieve y avalancha, y a veces un pago ya anotado este mes (con interés anotado a veces mayor que el pago).
                 Puesta al día el 16 nov, spec 116-Q56 y 116-Q57 (6bu.9, commit edeccd52): «lo que se debe» es el monto entero más chico X con el
                 que, en la pantalla, Tu plan dice «Terminás todo este mes.» (el mismo cálculo de «Terminás») Y cada fila no quitada de «Cuánto va a
-                cada deuda este mes» queda en cero, está pagada o no tiene saldo (monthPayments: clears, paid, saldo). Se llama «cumple» (f).
+                cada deuda este mes» queda en cero, está pagada o no tiene saldo. Se llama «cumple» (f). Las filas se leen en la pantalla
+                (#splitCard: «con esto queda en cero» o «pagado el …»; 16 nov, tanda t2); con una sola deuda con saldo la tarjeta no sale
+                y se sigue con monthPayments (clears, paid, saldo), el mismo dato del código: ahí las filas no se comprueban por su cuenta.
                 Cómo se mide, sin buscar con el motor: con S.budget = mínimos + ₡40,000,000 se mira si cumple. En TODOS los escenarios, con
                 ₡40,000,000 de más en el paso 2 (S.budget = mínimos + lo de más que deja wiz) y en «Cuánto pago al mes» (S.budget guardado):
                 · si con mínimos + ₡40,000,000 no cumple: no avisa y no recorta;
@@ -280,19 +282,18 @@ def entero(x):
 
 
 TU_PLAN_AHORA = 'Terminás todo este mes.'   # plan_end_now
-FILAS_JS = "()=>monthPayments().filter(x=>!x.d.gone).map(x=>({clears:!!x.clears,paid:!!x.paid,saldo:x.d.balance}))"
 
 
 async def cumple(pg, x):
     """116-Q56 y 116-Q57, en la pantalla: con S.budget = x (sin guardar), Tu plan dice «Terminás todo este mes.» y cada fila no quitada de «Cuánto
-    va» queda en cero, está pagada o no tiene saldo. Devuelve (cumple, tu_plan_este_mes, filas_en_cero)."""
+    va» queda en cero, está pagada o no tiene saldo, leído en la pantalla. Devuelve (cumple, tu_plan_este_mes, filas_en_cero, de_dónde_las_filas)."""
     await pg.evaluate("(x)=>{try{closeSheet(true)}catch(e){};wiz=null;S.budget=x;render(true)}", x)
     await C.ir(pg, 'debts')
     v = C.norm(await pg.evaluate("()=>document.getElementById('view').innerText"))
-    filas = await pg.evaluate(FILAS_JS)
     a = TU_PLAN_AHORA in v
-    f = all(r['clears'] or r['paid'] or not (r['saldo'] > .005) for r in filas)
-    return a and f, a, f
+    # las filas, en la pantalla (#splitCard); con una sola deuda con saldo la tarjeta no sale y se sigue con monthPayments (C.filas_cuanto_va)
+    f, _, fuente = await C.filas_cuanto_va(pg)
+    return a and f, a, f, fuente
 
 
 async def revisar(pg, e, aviso, B, M, caso):
@@ -303,7 +304,7 @@ async def revisar(pg, e, aviso, B, M, caso):
     caso['cumple_con_40M'] = hay
     if not hay:
         return (not aviso) and abs(B - H) < .005
-    cb = await cumple(pg, B); cm = await cumple(pg, B - 1) if B - 1 >= M - .005 else (False, None, None)
+    cb = await cumple(pg, B); cm = await cumple(pg, B - 1) if B - 1 >= M - .005 else (False, None, None, None)
     caso['con_B'] = cb; caso['con_B_menos_1'] = cm
     return aviso and entero(B) and cb[0] and not cm[0]
 
