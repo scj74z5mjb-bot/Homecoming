@@ -159,7 +159,7 @@ python v7116/bu_topes.py          # v7.116 6bu.4: topes por moneda, atrás no gu
 python v7116/bu_salario.py        # v7.116 6bu.6: sal_range en la hoja, la bienvenida y el ejemplo (usa assert, reloj fijo; SOLO=caso)
 python v7116/bu_minimo.py         # v7.116 6bu.7: corregir el mínimo devuelve el pago, budUp, dos teléfonos (usa assert, reloj fijo; SOLO=caso)
 python v7116/bu_fila.py           # v7.116 6bu.8: la fila de Deudas dice lo mismo que Tu plan; .ics, cuotas y céntimos como antes (usa assert, reloj fijo; SOLO=caso)
-python v7116/bu_todo.py           # v7.116 6bu.9: lo de más que paga todo, contra un modelo propio y simulate, 400 escenarios (N=), cuotas, sin tocar (usa assert, reloj fijo; SOLO=caso)
+python v7116/bu_todo.py           # v7.116 6bu.9 con 116-Q56 y Q57: lo de más que paga todo; t15 con las cifras del spec; t16, 400 escenarios (N=), mide en la pantalla (desde 163d5d48) que con lo guardado Tu plan dice «Terminás todo este mes.» y cada fila de «Cuánto va» queda en cero, y con ₡1 menos no (el modelo propio contra simulate queda solo como control); cuotas, sin tocar (usa assert, reloj fijo; SOLO=caso)
 python v7116/bu_paridad.py        # v7.116 6bu.11: las 13 claves nuevas en ES y EN, viejas iguales, «{apr}%» (usa assert; SOLO=caso)
 python v7116/bu_ysi.py            # v7.116 6bu.21-23: ¿Y si…? vacío, 0, pegar, decimales, fuera de rango, nunca, 320 px (usa assert, reloj fijo; SOLO=caso)
 python v7116/bu_dia.py            # v7.116 6bu.19: día de pago y día de la deuda de 1 a 31 en Ajustes, ingreso, deuda, plan y bienvenida (usa assert, reloj fijo; SOLO=caso)
