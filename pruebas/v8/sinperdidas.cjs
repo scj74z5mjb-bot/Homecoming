@@ -378,7 +378,8 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
           const hojaN = shv.length ? shv[shv.length - 1] : (l7.abierto.hoja ? '?' : 'pantalla:' + tab);
           const H = informe.hojas[hojaN] = informe.hojas[hojaN] || { rutas: 0, conPerdida: 0 }; H.rutas++;
           const P = { ruta: nombre, hoja: hojaN };
-          if (faltaToque) P.toqueQueFalta = faltaToque;
+          if (faltaToque && faltaToque.a === 'fb-off') P.permitido = ['⟨fb-off⟩ «' + faltaToque.txt + '»  → 6v8.22 («Contanos» sin «Quitar esta línea»: la línea va siempre)'];   // solo ese toque; cualquier otro sigue siendo pérdida
+          else if (faltaToque) P.toqueQueFalta = faltaToque;
           else {
             if (l7.donde !== l8.donde) P.seAbre = `v7 ${l7.donde} · v8 ${l8.donde}`;
             const ft = comparar(l7.T, l8.T); const todo8 = cuenta(l8.todo);
@@ -434,6 +435,21 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
             // 6v8.8 diferencia 1: la ventana del recorrido de Tu plata va de borde a borde (0 a W); las piezas de los costados quedan fuera de la pantalla porque no hay costado que tapar
             if (ruta.some(p => p.a === 'tour')) quita('controles', x => /^div\|\|tourB[23]\|data-action=tour-nudge\|  \[recortado\]$/.test(x.replace(/ ×\d+$/, '')), '6v8.8 diferencia 1 (ventana de borde a borde)');
             if (hojaN === 'shMore') { quita('textos', x => MAS_A_AJUSTES.test(sinCtx(x).trim()), 'fila 24 (en los grupos de Ajustes)'); quita('movidos', x => MAS_A_AJUSTES.test(sinCtx(x).trim()), 'fila 24 (en los grupos de Ajustes)'); quita('controles', x => MAS_CONTROLES.test(x), 'fila 24 (en los grupos de Ajustes)'); }
+            // 6v8.22: «Contanos» sin «Quitar esta línea» (la línea técnica va siempre en el mensaje). Solo en su hoja y solo ese texto y ese toque
+            if (hojaN === 'shFb') { quita('textos', x => /^(Quitar esta línea|Remove this line)  ⟨fb-off⟩$/.test(x.replace(/ ×\d+$/, '')), '6v8.22 («Contanos» sin «Quitar esta línea»)');
+              quita('controles', x => /\|data-action=fb-off\|/.test(x), '6v8.22 («Contanos» sin «Quitar esta línea»)'); }
+            // 6v8.23: el día del mes pasa de campo de texto a lista nativa (rueda del iPhone). Vale solo si la v8 tiene, en esa misma pantalla, la lista con el mismo id
+            { const sel8 = new Set(l8.C.filter(k => /^select\|/.test(k)).map(k => k.split('|')[2]));
+              quita('controles', x => { const m = x.match(/^input\|text\|(sPay|onbDay|wDue|dDue)\|/); return !!m && sel8.has(m[1]); }, '6v8.23 (el día con la lista nativa, mismo id)'); }
+            // 6v8.11 b: el precio del PRO en español con punto («US$4.99»); vale solo si la v8 muestra la frase nueva exacta
+            { const PV = 'US$4,99 al mes o US$29,99 al año. En la beta es gratis.', PN = 'US$4.99 al mes o US$29.99 al año. En la beta es gratis.', hayN = l8.T.some(u => sinNbsp(sinCtx(u)) === PN);
+              quita('cifras', x => hayN && sinNbsp(sinCtx(x.replace(/ ×\d+$/, ''))) === PV, '6v8.11 b (precio del PRO con punto)');
+              quita('cifrasNuevas', x => l7.T.some(u => sinNbsp(sinCtx(u)) === PV) && sinNbsp(x.replace(/ ×\d+$/, '')) === PN, '6v8.11 b (precio del PRO con punto)'); }
+            // 6v8.23: en Ajustes la lista del día no tiene fila vacía, así que «vaciar y Guardar» no la deja en blanco (la v7 guardaba el día 1).
+            // Solo en esa ruta (día de pago vaciado y guardado) y solo la cajita «Hasta tu día de pago» («N días», «hasta el N»)
+            if (/^vacío\+/.test(ult) && ruta.some(p => p.a === 'set-f' && /d[ií]a de pago|payday/i.test(p.txt || ''))) {
+              const dia = x => /^(\d+ d[ií]as?|hasta el \d+|\d+ days?|until the \d+(st|nd|rd|th)?)$/.test(sinNbsp(sinCtx(x.replace(/  \[[^\]]*\]$/, '').replace(/ ×\d+$/, ''))));
+              quita('cifras', dia, '6v8.23 (la lista del día no se deja vacía)'); quita('cifrasNuevas', dia, '6v8.23 (la lista del día no se deja vacía)'); }
             if (!perm.length) delete P.permitido;
           }
           if (l8 && l8.__estilo) P.estilo = l8.__estilo;
