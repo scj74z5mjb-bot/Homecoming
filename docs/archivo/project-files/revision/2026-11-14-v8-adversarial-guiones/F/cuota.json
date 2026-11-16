@@ -1,0 +1,112 @@
+{
+ "tope": {
+  "error": "QuotaExceededError",
+  "ascii": 5242880,
+  "colon": 5242880
+ },
+ "peso": {
+  "base": 2847,
+  "base16bit": true,
+  "porPago": 89,
+  "porDeuda": 116.8,
+  "porGasto": 101.723,
+  "pagoEjemplo": "{\"id\":\"p1\",\"debt\":\"d2\",\"date\":\"2026-08-15\",\"total\":165000,\"interest\":98024,\"ins\":0}"
+ },
+ "cabe": {
+  "pagosChromium": 58876,
+  "pagosWebKit": 29422,
+  "gastosWebKit": 25742,
+  "añosA5PagosPorMesWebKit": 490
+ },
+ "lleno": [
+  {
+   "a": "pago",
+   "relleno": 5241270,
+   "avisos": [
+    "No se pudo guardar en este teléfono."
+   ],
+   "discoIgualAntes": true,
+   "jsonSeLee": true,
+   "memoriaDistintaDeDisco": true,
+   "deudasEnPantalla": 3,
+   "pagosEnPantalla": 6,
+   "fondoEnPantalla": 1800000,
+   "planDone": true,
+   "trasRecargar": {
+    "deudas": 3,
+    "pagos": 5,
+    "fondo": 1800000,
+    "planDone": true,
+    "aviso": ""
+   }
+  },
+  {
+   "a": "deuda",
+   "relleno": 5241270,
+   "avisos": [
+    "No se pudo guardar en este teléfono."
+   ],
+   "discoIgualAntes": true,
+   "jsonSeLee": true,
+   "memoriaDistintaDeDisco": true,
+   "deudasEnPantalla": 4,
+   "pagosEnPantalla": 5,
+   "fondoEnPantalla": 1800000,
+   "planDone": true,
+   "trasRecargar": {
+    "deudas": 3,
+    "pagos": 5,
+    "fondo": 1800000,
+    "planDone": true,
+    "aviso": ""
+   }
+  },
+  {
+   "a": "agregue",
+   "relleno": 5241270,
+   "avisos": [
+    "No se pudo guardar en este teléfono."
+   ],
+   "discoIgualAntes": true,
+   "jsonSeLee": true,
+   "memoriaDistintaDeDisco": true,
+   "deudasEnPantalla": 3,
+   "pagosEnPantalla": 5,
+   "fondoEnPantalla": 1804321,
+   "planDone": true,
+   "trasRecargar": {
+    "deudas": 3,
+    "pagos": 5,
+    "fondo": 1800000,
+    "planDone": true,
+    "aviso": ""
+   }
+  },
+  {
+   "a": "plan",
+   "relleno": 5241270,
+   "avisos": [
+    "No se pudo guardar en este teléfono."
+   ],
+   "discoIgualAntes": true,
+   "jsonSeLee": true,
+   "memoriaDistintaDeDisco": true,
+   "deudasEnPantalla": 3,
+   "pagosEnPantalla": 5,
+   "fondoEnPantalla": 1800000,
+   "planDone": true,
+   "trasRecargar": {
+    "deudas": 3,
+    "pagos": 5,
+    "fondo": 1800000,
+    "planDone": true,
+    "aviso": ""
+   }
+  }
+ ],
+ "liberar": {
+  "fondo": 1808642,
+  "entradas": 6
+ },
+ "err": []
+}

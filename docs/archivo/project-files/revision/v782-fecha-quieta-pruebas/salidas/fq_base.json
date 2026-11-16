@@ -1,0 +1,13309 @@
+{
+ "app": "app",
+ "ejemplo_bola": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "hechas": [],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      620000
+     ],
+     [
+      "d2",
+      6400000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      4,
+      1,
+      4
+     ],
+     [
+      "d2",
+      28,
+      0,
+      27
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 41
+    },
+    "hechas": [
+     "d1"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6400000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 3 meses ene. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d1",
+     "T": 140000,
+     "interes": 18600,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      4,
+      1,
+      4
+     ],
+     [
+      "d2",
+      28,
+      1,
+      28
+     ],
+     [
+      "d3",
+      40,
+      0,
+      39
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 40
+    },
+    "hechas": [
+     "d1",
+     "d2"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6331000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 3 meses ene. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d2",
+     "T": 165000,
+     "interes": 96000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      4,
+      1,
+      4
+     ],
+     [
+      "d2",
+      28,
+      1,
+      28
+     ],
+     [
+      "d3",
+      40,
+      1,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 40
+    },
+    "hechas": [
+     "d1",
+     "d2",
+     "d3"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6331000
+     ],
+     [
+      "d3",
+      9091167
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d3",
+     "T": 215000,
+     "interes": 88167,
+     "ins": 18000
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "ejemplo_avalancha": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "hechas": [],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      620000
+     ],
+     [
+      "d2",
+      6400000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      4,
+      1,
+      4
+     ],
+     [
+      "d2",
+      28,
+      0,
+      27
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 41
+    },
+    "hechas": [
+     "d1"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6400000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 3 meses ene. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d1",
+     "T": 140000,
+     "interes": 18600,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      4,
+      1,
+      4
+     ],
+     [
+      "d2",
+      28,
+      1,
+      28
+     ],
+     [
+      "d3",
+      40,
+      0,
+      39
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 40
+    },
+    "hechas": [
+     "d1",
+     "d2"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6331000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 3 meses ene. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d2",
+     "T": 165000,
+     "interes": 96000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      4,
+      1,
+      4
+     ],
+     [
+      "d2",
+      28,
+      1,
+      28
+     ],
+     [
+      "d3",
+      40,
+      1,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 40
+    },
+    "hechas": [
+     "d1",
+     "d2",
+     "d3"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6331000
+     ],
+     [
+      "d3",
+      9091167
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d3",
+     "T": 215000,
+     "interes": 88167,
+     "ins": 18000
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "cuotas_primero_avalancha": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      8,
+      0,
+      7
+     ],
+     [
+      "b",
+      13,
+      0,
+      12
+     ],
+     [
+      "t",
+      4,
+      0,
+      3
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 8,
+     "b": 13,
+     "t": 4
+    },
+    "hechas": [],
+    "termina": {
+     "m": 13,
+     "sh": 0,
+     "q": true,
+     "txt": "oct. 2027"
+    },
+    "quieto": {
+     "a": 8,
+     "b": 13,
+     "t": 4
+    },
+    "paso5": {
+     "id": "t",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      300000
+     ],
+     [
+      "b",
+      500000
+     ],
+     [
+      "t",
+      60000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 7 meses may. 2027",
+     "2 Préstamo B en 1 año oct. 2027",
+     "3 Tele en 3 meses ene. 2027"
+    ],
+    "visto_hoy": "Se va primero may. 2027 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tele queda en cero en enero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      7,
+      0,
+      6
+     ],
+     [
+      "b",
+      12,
+      0,
+      11
+     ],
+     [
+      "t",
+      3,
+      1,
+      3
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 7,
+     "b": 12,
+     "t": 3
+    },
+    "hechas": [
+     "t"
+    ],
+    "termina": {
+     "m": 13,
+     "sh": 0,
+     "q": true,
+     "txt": "oct. 2027"
+    },
+    "quieto": {
+     "a": 8,
+     "b": 13,
+     "t": 4
+    },
+    "paso5": {
+     "id": "t",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      300000
+     ],
+     [
+      "b",
+      500000
+     ],
+     [
+      "t",
+      45000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 6 meses abr. 2027",
+     "2 Préstamo B en 11 meses set. 2027",
+     "3 Tele en 3 meses ene. 2027"
+    ],
+    "visto_hoy": "Se va primero abr. 2027 Tarjeta A ›",
+    "paso": {
+     "id": "t",
+     "T": 15000,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tele queda en cero en enero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      7,
+      1,
+      7
+     ],
+     [
+      "b",
+      12,
+      0,
+      11
+     ],
+     [
+      "t",
+      3,
+      1,
+      3
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 7,
+     "b": 12,
+     "t": 3
+    },
+    "hechas": [
+     "a",
+     "t"
+    ],
+    "termina": {
+     "m": 13,
+     "sh": 0,
+     "q": true,
+     "txt": "oct. 2027"
+    },
+    "quieto": {
+     "a": 8,
+     "b": 13,
+     "t": 4
+    },
+    "paso5": {
+     "id": "t",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      269000
+     ],
+     [
+      "b",
+      500000
+     ],
+     [
+      "t",
+      45000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 7 meses may. 2027",
+     "2 Préstamo B en 11 meses set. 2027",
+     "3 Tele en 3 meses ene. 2027"
+    ],
+    "visto_hoy": "Se va primero may. 2027 Tarjeta A ›",
+    "paso": {
+     "id": "a",
+     "T": 40000,
+     "interes": 9000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tele queda en cero en enero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "empate_bola": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "x",
+      3,
+      0,
+      2
+     ],
+     [
+      "y",
+      3,
+      0,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 3,
+     "y": 3
+    },
+    "hechas": [],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      90000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo X en 2 meses dic. 2026",
+     "2 Préstamo Y en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo X ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "y",
+      2,
+      1,
+      2
+     ],
+     [
+      "x",
+      3,
+      0,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 3,
+     "y": 2
+    },
+    "hechas": [
+     "y"
+    ],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      50000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo Y en 2 meses dic. 2026",
+     "2 Préstamo X en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo Y ›",
+    "paso": {
+     "id": "y",
+     "T": 40000,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "empate_bola_exacto": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "x",
+      3,
+      0,
+      2
+     ],
+     [
+      "y",
+      3,
+      0,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 3,
+     "y": 3
+    },
+    "hechas": [],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      90000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo X en 2 meses dic. 2026",
+     "2 Préstamo Y en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo X ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "x",
+      3,
+      0,
+      2
+     ],
+     [
+      "y",
+      2,
+      1,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 3,
+     "y": 2
+    },
+    "hechas": [
+     "y"
+    ],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      60000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo X en 2 meses dic. 2026",
+     "2 Préstamo Y en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo X ›",
+    "paso": {
+     "id": "y",
+     "T": 30000,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "quitada": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      0,
+      2
+     ],
+     [
+      "b",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 6
+    },
+    "hechas": [],
+    "termina": {
+     "m": 7,
+     "sh": 0,
+     "q": true,
+     "txt": "abr. 2027"
+    },
+    "quieto": {
+     "a": 4,
+     "b": 7
+    },
+    "paso5": {
+     "id": "a",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 2 meses dic. 2026",
+     "2 Préstamo B en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en enero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      1,
+      3
+     ],
+     [
+      "b",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 6
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 7,
+     "sh": 0,
+     "q": true,
+     "txt": "abr. 2027"
+    },
+    "quieto": {
+     "a": 4,
+     "b": 7
+    },
+    "paso5": {
+     "id": "a",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      196000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 3 meses ene. 2027",
+     "2 Préstamo B en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tarjeta A ›",
+    "paso": {
+     "id": "a",
+     "T": 10000,
+     "interes": 6000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en enero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "cubierto_sin_q": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      1,
+      3
+     ],
+     [
+      "t",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "t": 6
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": false,
+     "txt": "mar. 2027"
+    },
+    "quieto": null,
+    "paso5": {
+     "id": "a",
+     "m": 4,
+     "q": false
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "t",
+      60000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 3 meses ene. 2027",
+     "2 Tele en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en enero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      1,
+      3
+     ],
+     [
+      "t",
+      5,
+      1,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "t": 5
+    },
+    "hechas": [
+     "a",
+     "t"
+    ],
+    "termina": {
+     "m": 5,
+     "sh": 1,
+     "q": false,
+     "txt": "mar. 2027"
+    },
+    "quieto": null,
+    "paso5": {
+     "id": "a",
+     "m": 4,
+     "q": false
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "t",
+      50000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 3 meses ene. 2027",
+     "2 Tele en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tarjeta A ›",
+    "paso": {
+     "id": "t",
+     "T": 10000,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en enero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "cero_este_mes": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      1,
+      0,
+      0
+     ],
+     [
+      "b",
+      8,
+      0,
+      7
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 1,
+     "b": 8
+    },
+    "hechas": [],
+    "termina": {
+     "m": 8,
+     "sh": 0,
+     "q": true,
+     "txt": "may. 2027"
+    },
+    "quieto": {
+     "a": 1,
+     "b": 8
+    },
+    "paso5": {
+     "id": "a",
+     "m": 1,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      30000
+     ],
+     [
+      "b",
+      400000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A este mes oct. 2026",
+     "2 Préstamo B en 7 meses may. 2027"
+    ],
+    "visto_hoy": "Se va primero oct. 2026 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en octubre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "b",
+      8,
+      0,
+      7
+     ]
+    ],
+    "tachadas": [
+     "a"
+    ],
+    "plan_hoy": {
+     "a": 1,
+     "b": 8
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 8,
+     "sh": 0,
+     "q": true,
+     "txt": "may. 2027"
+    },
+    "quieto": {
+     "a": 1,
+     "b": 8
+    },
+    "paso5": {
+     "id": "b",
+     "m": 8,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      0
+     ],
+     [
+      "b",
+      400000
+     ]
+    ],
+    "visto_lista": [
+     "2 LA PRÓXIMA Préstamo B en 7 meses may. 2027"
+    ],
+    "visto_hoy": "Se va primero may. 2027 Préstamo B ›",
+    "paso": {
+     "id": "a",
+     "T": 30900,
+     "interes": 900,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": null
+    }
+   }
+  ],
+  "errores": []
+ },
+ "a_medias": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      0,
+      2
+     ],
+     [
+      "b",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 6
+    },
+    "hechas": [],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": true,
+     "txt": "mar. 2027"
+    },
+    "quieto": {
+     "a": 3,
+     "b": 6
+    },
+    "paso5": {
+     "id": "a",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 2 meses dic. 2026",
+     "2 Préstamo B en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      0,
+      2
+     ],
+     [
+      "b",
+      5,
+      0,
+      4
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 5
+    },
+    "hechas": [],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": true,
+     "txt": "mar. 2027"
+    },
+    "quieto": {
+     "a": 3,
+     "b": 6
+    },
+    "paso5": {
+     "id": "a",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      163500
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 2 meses dic. 2026",
+     "2 Préstamo B en 4 meses feb. 2027"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Tarjeta A ›",
+    "paso": {
+     "id": "a",
+     "T": 42500,
+     "interes": 6000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      2,
+      1,
+      2
+     ],
+     [
+      "b",
+      5,
+      0,
+      4
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 2,
+     "b": 5
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": true,
+     "txt": "mar. 2027"
+    },
+    "quieto": {
+     "a": 3,
+     "b": 6
+    },
+    "paso5": {
+     "id": "a",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      121000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 2 meses dic. 2026",
+     "2 Préstamo B en 4 meses feb. 2027"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Tarjeta A ›",
+    "paso": {
+     "id": "a",
+     "T": 42500,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en diciembre de 2026"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "de_mas": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      0,
+      2
+     ],
+     [
+      "b",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 6
+    },
+    "hechas": [],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": true,
+     "txt": "mar. 2027"
+    },
+    "quieto": {
+     "a": 3,
+     "b": 6
+    },
+    "paso5": {
+     "id": "a",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 2 meses dic. 2026",
+     "2 Préstamo B en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      1,
+      1,
+      1
+     ],
+     [
+      "b",
+      4,
+      0,
+      3
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 1,
+     "b": 4
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 5,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2027"
+    },
+    "quieto": {
+     "a": 2,
+     "b": 5
+    },
+    "paso5": {
+     "id": "a",
+     "m": 2,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      71000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 1 mes nov. 2026",
+     "2 Préstamo B en 3 meses ene. 2027"
+    ],
+    "visto_hoy": "Se va primero nov. 2026 Tarjeta A ›",
+    "paso": {
+     "id": "a",
+     "T": 135000,
+     "interes": 6000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en noviembre de 2026"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "azar": {
+  "n": 595,
+  "q": 595,
+  "viejo": 0,
+  "no_ok": 5,
+  "falta_en_E": [],
+  "ultima_vs_termina": [
+   {
+    "q": true,
+    "ultima": 7,
+    "termina": 8,
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       238975,
+       30,
+       12000,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       709200,
+       24,
+       147500,
+       0
+      ],
+      [
+       "d2",
+       "card",
+       10000,
+       36,
+       2000,
+       0
+      ],
+      [
+       "d3",
+       "loan",
+       184410,
+       12,
+       5200,
+       0
+      ]
+     ],
+     "budget": 176700,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       6000,
+       5975,
+       0,
+       0
+      ],
+      [
+       "d1",
+       193500,
+       17700,
+       0,
+       0
+      ],
+      [
+       "d3",
+       3450,
+       1860,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "ultima": 12,
+    "termina": 13,
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       1953,
+       52,
+       2000,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       659000,
+       18,
+       27500,
+       19000
+      ],
+      [
+       "d2",
+       "loan",
+       0,
+       8,
+       38800,
+       0
+      ],
+      [
+       "d3",
+       "card",
+       50472,
+       36,
+       2000,
+       0
+      ]
+     ],
+     "budget": 89300,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d0",
+       21000,
+       953,
+       0,
+       0
+      ],
+      [
+       "d2",
+       468100,
+       3100,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "ultima": 2,
+    "termina": 3,
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       23400,
+       24,
+       4200,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       22000,
+       36,
+       2000,
+       0
+      ],
+      [
+       "d2",
+       "cuotas",
+       35000,
+       0,
+       35000,
+       0
+      ]
+     ],
+     "budget": 43200,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d0",
+       2100,
+       500,
+       0,
+       0
+      ],
+      [
+       "d2",
+       35000,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "ultima": 12,
+    "termina": 13,
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       0,
+       30,
+       2000,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       62000,
+       24,
+       2000,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       12500,
+       0,
+       3000,
+       0
+      ]
+     ],
+     "budget": 7000,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d0",
+       23575,
+       575,
+       0,
+       1
+      ],
+      [
+       "d2",
+       1500,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "ultima": 43,
+    "termina": 44,
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       31134,
+       24,
+       3000,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       19816,
+       24,
+       3000,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       214083,
+       8,
+       9800,
+       0
+      ],
+      [
+       "d3",
+       "card",
+       726000,
+       36,
+       21800,
+       0
+      ]
+     ],
+     "budget": 39600,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d2",
+       23800,
+       1575,
+       0,
+       0
+      ],
+      [
+       "d3",
+       10900,
+       10900,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "ultima": 9,
+    "termina": 8,
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       698891,
+       30,
+       21200,
+       0
+      ],
+      [
+       "d1",
+       "cuotas",
+       128000,
+       0,
+       32000,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       54681,
+       18,
+       4600,
+       0
+      ],
+      [
+       "d3",
+       "card",
+       27000,
+       24,
+       2000,
+       0
+      ]
+     ],
+     "budget": 139800,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       24759,
+       17650,
+       0,
+       0
+      ],
+      [
+       "d1",
+       32000,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  ],
+  "primera_vs_paso5_mes": [
+   {
+    "q": true,
+    "lista": [
+     "d2",
+     8
+    ],
+    "paso5": [
+     "d1",
+     3
+    ],
+    "lista_toda": [
+     [
+      "d2",
+      8
+     ],
+     [
+      "d1",
+      3
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "cuotas",
+       0,
+       0,
+       24000,
+       0
+      ],
+      [
+       "d1",
+       "cuotas",
+       39000,
+       0,
+       32000,
+       0
+      ],
+      [
+       "d2",
+       "card",
+       565738,
+       45,
+       49400,
+       0
+      ]
+     ],
+     "budget": 105400,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       24000,
+       0,
+       0,
+       0
+      ],
+      [
+       "d1",
+       57000,
+       0,
+       0,
+       0
+      ],
+      [
+       "d2",
+       74400,
+       23138,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d1",
+     12
+    ],
+    "paso5": [
+     "d2",
+     5
+    ],
+    "lista_toda": [
+     [
+      "d1",
+      12
+     ],
+     [
+      "d2",
+      5
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       0,
+       30,
+       2000,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       62000,
+       24,
+       2000,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       12500,
+       0,
+       3000,
+       0
+      ]
+     ],
+     "budget": 7000,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d0",
+       23575,
+       575,
+       0,
+       1
+      ],
+      [
+       "d2",
+       1500,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d1",
+     33
+    ],
+    "paso5": [
+     "d0",
+     3
+    ],
+    "lista_toda": [
+     [
+      "d1",
+      33
+     ],
+     [
+      "d0",
+      3
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "cuotas",
+       12000,
+       0,
+       4000,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       280381,
+       24,
+       8400,
+       0
+      ]
+     ],
+     "budget": 12400,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d1",
+       4200,
+       4200,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d0",
+     3
+    ],
+    "paso5": [
+     "d1",
+     1
+    ],
+    "lista_toda": [
+     [
+      "d0",
+      3
+     ],
+     [
+      "d2",
+      2
+     ],
+     [
+      "d1",
+      1
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       132000,
+       24,
+       4000,
+       0
+      ],
+      [
+       "d1",
+       "cuotas",
+       17500,
+       0,
+       35000,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       4590,
+       18,
+       3000,
+       0
+      ]
+     ],
+     "budget": 72000,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d1",
+       17500,
+       0,
+       0,
+       0
+      ],
+      [
+       "d2",
+       1500,
+       90,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d0",
+     6
+    ],
+    "paso5": [
+     "d1",
+     3
+    ],
+    "lista_toda": [
+     [
+      "d0",
+      6
+     ],
+     [
+      "d3",
+      5
+     ],
+     [
+      "d1",
+      3
+     ],
+     [
+      "d2",
+      5
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       275225,
+       30,
+       24400,
+       0
+      ],
+      [
+       "d1",
+       "cuotas",
+       28000,
+       0,
+       14000,
+       0
+      ],
+      [
+       "d2",
+       "cuotas",
+       135000,
+       0,
+       30000,
+       0
+      ],
+      [
+       "d3",
+       "loan",
+       14000,
+       0,
+       3000,
+       0
+      ]
+     ],
+     "budget": 101400,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "zz",
+       17000,
+       0,
+       0,
+       0
+      ],
+      [
+       "d0",
+       37400,
+       7625,
+       0,
+       0
+      ],
+      [
+       "d1",
+       14000,
+       0,
+       0,
+       0
+      ],
+      [
+       "d2",
+       15000,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d1",
+     21
+    ],
+    "paso5": [
+     "d2",
+     13
+    ],
+    "lista_toda": [
+     [
+      "d1",
+      21
+     ],
+     [
+      "d0",
+      15
+     ],
+     [
+      "d2",
+      13
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       135100,
+       18,
+       13300,
+       2000
+      ],
+      [
+       "d1",
+       "card",
+       799925,
+       30,
+       24300,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       573163,
+       8,
+       53700,
+       1000
+      ]
+     ],
+     "budget": 96300,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d0",
+       29300,
+       2400,
+       2000,
+       0
+      ],
+      [
+       "d1",
+       29300,
+       20225,
+       0,
+       0
+      ],
+      [
+       "d2",
+       76700,
+       4297,
+       1000,
+       0
+      ]
+     ]
+    }
+   }
+  ],
+  "primera_vs_paso5_empate": [
+   {
+    "q": true,
+    "lista": [
+     "d1",
+     2
+    ],
+    "paso5": [
+     "d2",
+     2
+    ],
+    "lista_toda": [
+     [
+      "d1",
+      2
+     ],
+     [
+      "d0",
+      2
+     ],
+     [
+      "d2",
+      2
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       23400,
+       24,
+       4200,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       22000,
+       36,
+       2000,
+       0
+      ],
+      [
+       "d2",
+       "cuotas",
+       35000,
+       0,
+       35000,
+       0
+      ]
+     ],
+     "budget": 43200,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d0",
+       2100,
+       500,
+       0,
+       0
+      ],
+      [
+       "d2",
+       35000,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d0",
+     2
+    ],
+    "paso5": [
+     "d1",
+     2
+    ],
+    "lista_toda": [
+     [
+      "d0",
+      2
+     ],
+     [
+      "d1",
+      2
+     ],
+     [
+      "d2",
+      3
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       6377,
+       18,
+       3000,
+       14000
+      ],
+      [
+       "d1",
+       "cuotas",
+       23000,
+       0,
+       23000,
+       0
+      ],
+      [
+       "d2",
+       "cuotas",
+       48000,
+       0,
+       16000,
+       0
+      ]
+     ],
+     "budget": 56000,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "zz",
+       119000,
+       0,
+       0,
+       0
+      ],
+      [
+       "d1",
+       23000,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d2",
+     1
+    ],
+    "paso5": [
+     "d0",
+     1
+    ],
+    "lista_toda": [
+     [
+      "d2",
+      1
+     ],
+     [
+      "d3",
+      14
+     ],
+     [
+      "d1",
+      14
+     ],
+     [
+      "d0",
+      1
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "cuotas",
+       3000,
+       0,
+       3000,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       841000,
+       30,
+       67300,
+       0
+      ],
+      [
+       "d2",
+       "card",
+       24000,
+       52,
+       2000,
+       0
+      ],
+      [
+       "d3",
+       "loan",
+       634980,
+       24,
+       27000,
+       0
+      ]
+     ],
+     "budget": 129300,
+     "method": "snowball",
+     "pagos": [
+      [
+       "zz",
+       98000,
+       0,
+       0,
+       0
+      ],
+      [
+       "d3",
+       27000,
+       12980,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d1",
+     2
+    ],
+    "paso5": [
+     "d2",
+     2
+    ],
+    "lista_toda": [
+     [
+      "d1",
+      2
+     ],
+     [
+      "d0",
+      6
+     ],
+     [
+      "d3",
+      9
+     ],
+     [
+      "d2",
+      2
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       435620,
+       8,
+       19500,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       92000,
+       36,
+       2800,
+       0
+      ],
+      [
+       "d2",
+       "cuotas",
+       62000,
+       0,
+       31000,
+       0
+      ],
+      [
+       "d3",
+       "card",
+       546038,
+       45,
+       27700,
+       0
+      ]
+     ],
+     "budget": 161000,
+     "method": "snowball",
+     "pagos": [
+      [
+       "zz",
+       107000,
+       0,
+       0,
+       0
+      ],
+      [
+       "d0",
+       35500,
+       3120,
+       0,
+       0
+      ],
+      [
+       "d3",
+       27700,
+       20738,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d1",
+     2
+    ],
+    "paso5": [
+     "d0",
+     2
+    ],
+    "lista_toda": [
+     [
+      "d1",
+      2
+     ],
+     [
+      "d0",
+      2
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "cuotas",
+       40000,
+       0,
+       20000,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       145729,
+       36,
+       11700,
+       0
+      ]
+     ],
+     "budget": 111700,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "zz",
+       83000,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "q": true,
+    "lista": [
+     "d3",
+     6
+    ],
+    "paso5": [
+     "d1",
+     6
+    ],
+    "lista_toda": [
+     [
+      "d3",
+      6
+     ],
+     [
+      "d2",
+      7
+     ],
+     [
+      "d0",
+      11
+     ],
+     [
+      "d1",
+      6
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       678200,
+       0,
+       20800,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       705800,
+       0,
+       141200,
+       0
+      ],
+      [
+       "d2",
+       "card",
+       299000,
+       36,
+       15000,
+       0
+      ],
+      [
+       "d3",
+       "card",
+       27560,
+       24,
+       2000,
+       0
+      ]
+     ],
+     "budget": 179000,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       71800,
+       0,
+       0,
+       0
+      ],
+      [
+       "d1",
+       141200,
+       0,
+       0,
+       0
+      ],
+      [
+       "d3",
+       1000,
+       560,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  ],
+  "salto": [
+   {
+    "pagada": "d3",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d3",
+      1
+     ],
+     [
+      "d1",
+      5
+     ],
+     [
+      "d0",
+      8
+     ]
+    ],
+    "despues": [
+     [
+      "d3",
+      2
+     ],
+     [
+      "d1",
+      5
+     ],
+     [
+      "d0",
+      8
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       256120,
+       24,
+       14800,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       208930,
+       36,
+       22500,
+       0
+      ],
+      [
+       "d2",
+       "card",
+       0,
+       30,
+       42200,
+       0
+      ],
+      [
+       "d3",
+       "loan",
+       11691,
+       0,
+       3000,
+       0
+      ]
+     ],
+     "budget": 84500,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       45800,
+       5920,
+       0,
+       0
+      ],
+      [
+       "d1",
+       80500,
+       8430,
+       0,
+       0
+      ],
+      [
+       "d2",
+       540175,
+       13175,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d1",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d0",
+      1
+     ],
+     [
+      "d1",
+      10
+     ],
+     [
+      "d2",
+      18
+     ]
+    ],
+    "despues": [
+     [
+      "d0",
+      1
+     ],
+     [
+      "d1",
+      11
+     ],
+     [
+      "d2",
+      18
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       11635,
+       0,
+       3000,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       172000,
+       30,
+       8600,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       325700,
+       0,
+       10300,
+       0
+      ]
+     ],
+     "budget": 31900,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       6500,
+       0,
+       0,
+       0
+      ],
+      [
+       "d2",
+       44300,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d0",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d0",
+      1
+     ],
+     [
+      "d1",
+      10
+     ],
+     [
+      "d2",
+      18
+     ]
+    ],
+    "despues": [
+     [
+      "d0",
+      2
+     ],
+     [
+      "d1",
+      10
+     ],
+     [
+      "d2",
+      18
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       11635,
+       0,
+       3000,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       172000,
+       30,
+       8600,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       325700,
+       0,
+       10300,
+       0
+      ]
+     ],
+     "budget": 31900,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       6500,
+       0,
+       0,
+       0
+      ],
+      [
+       "d2",
+       44300,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d0",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d1",
+      1
+     ],
+     [
+      "d0",
+      4
+     ]
+    ],
+    "despues": [
+     [
+      "d1",
+      1
+     ],
+     [
+      "d0",
+      5
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       335000,
+       18,
+       14000,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       36000,
+       24,
+       3000,
+       0
+      ]
+     ],
+     "budget": 97000,
+     "method": "snowball",
+     "pagos": []
+    }
+   },
+   {
+    "pagada": "d0",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d2",
+      1
+     ],
+     [
+      "d3",
+      6
+     ],
+     [
+      "d0",
+      7
+     ],
+     [
+      "d1",
+      7
+     ]
+    ],
+    "despues": [
+     [
+      "d2",
+      1
+     ],
+     [
+      "d3",
+      6
+     ],
+     [
+      "d0",
+      8
+     ],
+     [
+      "d1",
+      7
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       238975,
+       30,
+       12000,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       709200,
+       24,
+       147500,
+       0
+      ],
+      [
+       "d2",
+       "card",
+       10000,
+       36,
+       2000,
+       0
+      ],
+      [
+       "d3",
+       "loan",
+       184410,
+       12,
+       5200,
+       0
+      ]
+     ],
+     "budget": 176700,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       6000,
+       5975,
+       0,
+       0
+      ],
+      [
+       "d1",
+       193500,
+       17700,
+       0,
+       0
+      ],
+      [
+       "d3",
+       3450,
+       1860,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d3",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d2",
+      1
+     ],
+     [
+      "d3",
+      6
+     ],
+     [
+      "d0",
+      7
+     ],
+     [
+      "d1",
+      7
+     ]
+    ],
+    "despues": [
+     [
+      "d2",
+      1
+     ],
+     [
+      "d3",
+      7
+     ],
+     [
+      "d0",
+      7
+     ],
+     [
+      "d1",
+      7
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       238975,
+       30,
+       12000,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       709200,
+       24,
+       147500,
+       0
+      ],
+      [
+       "d2",
+       "card",
+       10000,
+       36,
+       2000,
+       0
+      ],
+      [
+       "d3",
+       "loan",
+       184410,
+       12,
+       5200,
+       0
+      ]
+     ],
+     "budget": 176700,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       6000,
+       5975,
+       0,
+       0
+      ],
+      [
+       "d1",
+       193500,
+       17700,
+       0,
+       0
+      ],
+      [
+       "d3",
+       3450,
+       1860,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d1",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d0",
+      2
+     ],
+     [
+      "d3",
+      1
+     ],
+     [
+      "d1",
+      12
+     ]
+    ],
+    "despues": [
+     [
+      "d0",
+      2
+     ],
+     [
+      "d3",
+      1
+     ],
+     [
+      "d1",
+      13
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       1953,
+       52,
+       2000,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       659000,
+       18,
+       27500,
+       19000
+      ],
+      [
+       "d2",
+       "loan",
+       0,
+       8,
+       38800,
+       0
+      ],
+      [
+       "d3",
+       "card",
+       50472,
+       36,
+       2000,
+       0
+      ]
+     ],
+     "budget": 89300,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d0",
+       21000,
+       953,
+       0,
+       0
+      ],
+      [
+       "d2",
+       468100,
+       3100,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d3",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d0",
+      2
+     ],
+     [
+      "d3",
+      1
+     ],
+     [
+      "d1",
+      12
+     ]
+    ],
+    "despues": [
+     [
+      "d0",
+      2
+     ],
+     [
+      "d3",
+      2
+     ],
+     [
+      "d1",
+      12
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       1953,
+       52,
+       2000,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       659000,
+       18,
+       27500,
+       19000
+      ],
+      [
+       "d2",
+       "loan",
+       0,
+       8,
+       38800,
+       0
+      ],
+      [
+       "d3",
+       "card",
+       50472,
+       36,
+       2000,
+       0
+      ]
+     ],
+     "budget": 89300,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d0",
+       21000,
+       953,
+       0,
+       0
+      ],
+      [
+       "d2",
+       468100,
+       3100,
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  ],
+  "salto_n": 506,
+  "pagos_probados": 827,
+  "errores": [],
+  "orden_mal": [
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      0,
+      0,
+      24000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      39000,
+      0,
+      32000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      565738,
+      45,
+      49400,
+      0
+     ]
+    ],
+    "budget": 105400,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      24000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      57000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      74400,
+      23138,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      1953,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      659000,
+      18,
+      27500,
+      19000
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      8,
+      38800,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      50472,
+      36,
+      2000,
+      0
+     ]
+    ],
+    "budget": 89300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      21000,
+      953,
+      0,
+      0
+     ],
+     [
+      "d2",
+      468100,
+      3100,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      0,
+      30,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      62000,
+      24,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      12500,
+      0,
+      3000,
+      0
+     ]
+    ],
+    "budget": 7000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      23575,
+      575,
+      0,
+      1
+     ],
+     [
+      "d2",
+      1500,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      12000,
+      0,
+      4000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      280381,
+      24,
+      8400,
+      0
+     ]
+    ],
+    "budget": 12400,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      4200,
+      4200,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      132000,
+      24,
+      4000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      17500,
+      0,
+      35000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      4590,
+      18,
+      3000,
+      0
+     ]
+    ],
+    "budget": 72000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      17500,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      1500,
+      90,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      698891,
+      30,
+      21200,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      128000,
+      0,
+      32000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      54681,
+      18,
+      4600,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      27000,
+      24,
+      2000,
+      0
+     ]
+    ],
+    "budget": 139800,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      24759,
+      17650,
+      0,
+      0
+     ],
+     [
+      "d1",
+      32000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      275225,
+      30,
+      24400,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      28000,
+      0,
+      14000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      135000,
+      0,
+      30000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      14000,
+      0,
+      3000,
+      0
+     ]
+    ],
+    "budget": 101400,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      17000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      37400,
+      7625,
+      0,
+      0
+     ],
+     [
+      "d1",
+      14000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      15000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      135100,
+      18,
+      13300,
+      2000
+     ],
+     [
+      "d1",
+      "card",
+      799925,
+      30,
+      24300,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      573163,
+      8,
+      53700,
+      1000
+     ]
+    ],
+    "budget": 96300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      29300,
+      2400,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      29300,
+      20225,
+      0,
+      0
+     ],
+     [
+      "d2",
+      76700,
+      4297,
+      1000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      126500,
+      0,
+      23000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      14500,
+      0,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      249000,
+      36,
+      7500,
+      0
+     ]
+    ],
+    "budget": 43500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      11500,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      1500,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      802000,
+      52,
+      64200,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      163000,
+      0,
+      27200,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      7000,
+      0,
+      7000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      13000,
+      0,
+      3000,
+      0
+     ]
+    ],
+    "budget": 101400,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d3",
+      3000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      66000,
+      0,
+      33000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      798870,
+      12,
+      22300,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      127000,
+      24,
+      10200,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      391027,
+      8,
+      11800,
+      0
+     ]
+    ],
+    "budget": 77300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      33000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      11150,
+      8020,
+      0,
+      0
+     ],
+     [
+      "d3",
+      35800,
+      2827,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      300000,
+      30,
+      15000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      60000,
+      0,
+      15000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      643900,
+      12,
+      59200,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      31000,
+      0,
+      31000,
+      0
+     ]
+    ],
+    "budget": 120200,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      7500,
+      7500,
+      0,
+      0
+     ],
+     [
+      "d1",
+      15000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      73200,
+      7100,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      499480,
+      18,
+      21400,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      429316,
+      18,
+      35800,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      31000,
+      0,
+      31000,
+      0
+     ]
+    ],
+    "budget": 98200,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      21400,
+      7698,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      851969,
+      36,
+      68200,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      3000,
+      0,
+      6000,
+      0
+     ]
+    ],
+    "budget": 76200,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      61000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      3000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      3000,
+      0,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      841000,
+      30,
+      67300,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      24000,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      634980,
+      24,
+      27000,
+      0
+     ]
+    ],
+    "budget": 129300,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      98000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      27000,
+      12980,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      208000,
+      0,
+      26000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      0,
+      0,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      399000,
+      45,
+      31900,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      561000,
+      52,
+      16800,
+      0
+     ]
+    ],
+    "budget": 87700,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      109000,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      170930,
+      12,
+      52200,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      34000,
+      0,
+      34000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      0,
+      0,
+      22000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      162000,
+      0,
+      36000,
+      0
+     ]
+    ],
+    "budget": 224200,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      145200,
+      3130,
+      0,
+      0
+     ],
+     [
+      "d1",
+      34000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      44000,
+      0,
+      0,
+      1
+     ],
+     [
+      "d3",
+      18000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      6000,
+      0,
+      4000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      602485,
+      18,
+      25800,
+      0
+     ]
+    ],
+    "budget": 31800,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      38000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      2000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      25800,
+      9285,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      19000,
+      0,
+      19000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      60000,
+      30,
+      3000,
+      0
+     ]
+    ],
+    "budget": 24000,
+    "method": "snowball",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      435620,
+      8,
+      19500,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      92000,
+      36,
+      2800,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      62000,
+      0,
+      31000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      546038,
+      45,
+      27700,
+      0
+     ]
+    ],
+    "budget": 161000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      107000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      35500,
+      3120,
+      0,
+      0
+     ],
+     [
+      "d3",
+      27700,
+      20738,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      48000,
+      0,
+      24000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      157000,
+      52,
+      4700,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      104500,
+      0,
+      19000,
+      0
+     ]
+    ],
+    "budget": 49700,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d2",
+      9500,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      7000,
+      0,
+      7000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      0,
+      36,
+      54600,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      359913,
+      45,
+      30300,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      0,
+      0,
+      3000,
+      16000
+     ]
+    ],
+    "budget": 110900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      7000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      703490,
+      20490,
+      0,
+      1
+     ],
+     [
+      "d2",
+      33300,
+      14213,
+      0,
+      0
+     ],
+     [
+      "d3",
+      63000,
+      33000,
+      16000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      553861,
+      30,
+      27700,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      32000,
+      0,
+      16000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      119000,
+      0,
+      33000,
+      0
+     ]
+    ],
+    "budget": 76700,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d2",
+      79000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      4540,
+      8,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      241577,
+      12,
+      20100,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      0,
+      36,
+      9800,
+      0
+     ]
+    ],
+    "budget": 62900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      1500,
+      40,
+      0,
+      0
+     ],
+     [
+      "d2",
+      335780,
+      9780,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      75000,
+      30,
+      2300,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      91320,
+      18,
+      3600,
+      0
+     ]
+    ],
+    "budget": 5900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      38600,
+      1920,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      658000,
+      45,
+      19700,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      241259,
+      18,
+      21600,
+      0
+     ]
+    ],
+    "budget": 41300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      21600,
+      3885,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      0,
+      24,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      76500,
+      0,
+      17000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      54000,
+      0,
+      27000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      482000,
+      36,
+      24100,
+      0
+     ]
+    ],
+    "budget": 80100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      18360,
+      360,
+      0,
+      1
+     ],
+     [
+      "d1",
+      8500,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      27000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      180000,
+      0,
+      36000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      7590,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      24,
+      3000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      159000,
+      36,
+      12700,
+      0
+     ]
+    ],
+    "budget": 63700,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      7860,
+      450,
+      0,
+      0
+     ],
+     [
+      "d2",
+      7140,
+      140,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      819070,
+      24,
+      24600,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      201000,
+      0,
+      31000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      154000,
+      52,
+      7700,
+      0
+     ]
+    ],
+    "budget": 73300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      115000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      78000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      3850,
+      3850,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      23000,
+      0,
+      23000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      44610,
+      36,
+      3800,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      49085,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      284000,
+      24,
+      14200,
+      0
+     ]
+    ],
+    "budget": 43000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      31000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      3800,
+      1410,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      3649,
+      18,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      38000,
+      0,
+      19000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      76000,
+      0,
+      19000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      70000,
+      0,
+      35000,
+      0
+     ]
+    ],
+    "budget": 76000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      3000,
+      98,
+      0,
+      0
+     ],
+     [
+      "d1",
+      19000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      19000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      36000,
+      0,
+      12000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      818373,
+      8,
+      23200,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      111211,
+      36,
+      3300,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      48000,
+      0,
+      16000,
+      0
+     ]
+    ],
+    "budget": 54500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      12000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      23200,
+      5573,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      80000,
+      0,
+      40000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      502087,
+      52,
+      51200,
+      0
+     ]
+    ],
+    "budget": 171200,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      40000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      166200,
+      27756,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      678200,
+      0,
+      20800,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      705800,
+      0,
+      141200,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      299000,
+      36,
+      15000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      27560,
+      24,
+      2000,
+      0
+     ]
+    ],
+    "budget": 179000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      71800,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      141200,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      1000,
+      560,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      300550,
+      30,
+      25400,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      8000,
+      0,
+      10000,
+      0
+     ]
+    ],
+    "budget": 35400,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      25400,
+      7950,
+      0,
+      0
+     ],
+     [
+      "d1",
+      22000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      496000,
+      52,
+      39700,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      868910,
+      18,
+      36400,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      16000,
+      0,
+      8000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      236340,
+      24,
+      46200,
+      12000
+     ]
+    ],
+    "budget": 142300,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      19850,
+      19850,
+      0,
+      0
+     ],
+     [
+      "d1",
+      18200,
+      13110,
+      0,
+      0
+     ],
+     [
+      "d3",
+      58200,
+      5540,
+      12000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      5500,
+      0,
+      11000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      19000,
+      0,
+      19000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      18,
+      7100,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      244881,
+      18,
+      21900,
+      0
+     ]
+    ],
+    "budget": 61000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      5500,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      19000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      172550,
+      2550,
+      0,
+      1
+     ],
+     [
+      "d3",
+      21900,
+      3943,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      460000,
+      36,
+      23000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      132000,
+      0,
+      22000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      0,
+      45,
+      9600,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      762160,
+      12,
+      21600,
+      0
+     ]
+    ],
+    "budget": 76200,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d2",
+      198163,
+      7163,
+      0,
+      1
+     ],
+     [
+      "d3",
+      21600,
+      7760,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      0,
+      0,
+      27000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      0,
+      0,
+      16000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      347000,
+      18,
+      14500,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      9120,
+      12,
+      3000,
+      0
+     ]
+    ],
+    "budget": 60500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      83000,
+      56000,
+      0,
+      0
+     ],
+     [
+      "d1",
+      16000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      3000,
+      120,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      94000,
+      18,
+      7800,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      788967,
+      45,
+      42400,
+      0
+     ]
+    ],
+    "budget": 60200,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      90400,
+      31784,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      40000,
+      0,
+      20000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      0,
+      45,
+      17600,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      17525,
+      45,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      250000,
+      18,
+      6900,
+      0
+     ]
+    ],
+    "budget": 46500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      105000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      20000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      227796,
+      8234,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      80000,
+      0,
+      40000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      228000,
+      52,
+      18200,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      187908,
+      30,
+      5600,
+      0
+     ]
+    ],
+    "budget": 93800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      92000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      51000,
+      0,
+      17000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      568400,
+      36,
+      29000,
+      0
+     ]
+    ],
+    "budget": 46000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      17000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      29000,
+      17400,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      640000,
+      36,
+      32000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      76314,
+      45,
+      2300,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      104000,
+      0,
+      13000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      187500,
+      0,
+      37500,
+      0
+     ]
+    ],
+    "budget": 164800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      12000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      16000,
+      16000,
+      0,
+      0
+     ],
+     [
+      "d3",
+      37500,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      181639,
+      24,
+      9100,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      485415,
+      18,
+      86800,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      12,
+      3000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      40000,
+      0,
+      10000,
+      0
+     ]
+    ],
+    "budget": 110900,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      43400,
+      7815,
+      0,
+      0
+     ],
+     [
+      "d2",
+      46192,
+      458,
+      0,
+      1
+     ],
+     [
+      "d3",
+      10000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      33000,
+      45,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      238140,
+      52,
+      19800,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      695700,
+      0,
+      135300,
+      19000
+     ]
+    ],
+    "budget": 176100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      19800,
+      10713,
+      0,
+      0
+     ],
+     [
+      "d2",
+      135300,
+      0,
+      19000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      320750,
+      36,
+      26000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      18000,
+      0,
+      9000,
+      0
+     ]
+    ],
+    "budget": 37000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      14000,
+      9750,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      265558,
+      18,
+      48800,
+      17000
+     ],
+     [
+      "d1",
+      "card",
+      212000,
+      36,
+      17000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      13358,
+      8,
+      3000,
+      0
+     ]
+    ],
+    "budget": 115800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      48800,
+      4394,
+      17000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      24000,
+      0,
+      12000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      0,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      98185,
+      45,
+      3100,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      0,
+      36,
+      5100,
+      0
+     ]
+    ],
+    "budget": 32200,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      12000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      7304,
+      304,
+      0,
+      1
+     ],
+     [
+      "d2",
+      7796,
+      3831,
+      0,
+      0
+     ],
+     [
+      "d3",
+      175100,
+      5100,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      4000,
+      0,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      761340,
+      24,
+      31800,
+      0
+     ]
+    ],
+    "budget": 34800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      3000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      15900,
+      15240,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      507000,
+      24,
+      14100,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      27000,
+      0,
+      9000,
+      0
+     ]
+    ],
+    "budget": 25100,
+    "method": "snowball",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      21870,
+      30,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      0,
+      12,
+      14800,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      29000,
+      8,
+      4800,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      218000,
+      45,
+      10900,
+      0
+     ]
+    ],
+    "budget": 32500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      2000,
+      582,
+      0,
+      0
+     ],
+     [
+      "d1",
+      178770,
+      1770,
+      0,
+      1
+     ],
+     [
+      "d3",
+      5450,
+      5450,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      717410,
+      24,
+      59800,
+      19000
+     ],
+     [
+      "d1",
+      "loan",
+      105295,
+      18,
+      18800,
+      0
+     ]
+    ],
+    "budget": 97600,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      9400,
+      1695,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      58000,
+      36,
+      2900,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      704500,
+      45,
+      35200,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      128000,
+      0,
+      32000,
+      0
+     ]
+    ],
+    "budget": 70100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      17600,
+      17600,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      480807,
+      36,
+      38500,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      39703,
+      18,
+      3000,
+      0
+     ]
+    ],
+    "budget": 41500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      1500,
+      609,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      556000,
+      36,
+      16700,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      12000,
+      0,
+      12000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      58880,
+      24,
+      3400,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      14000,
+      0,
+      14000,
+      0
+     ]
+    ],
+    "budget": 56100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      12000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      57400,
+      2280,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      70000,
+      0,
+      14000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      130000,
+      0,
+      26000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      159402,
+      36,
+      16500,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      0,
+      36,
+      2000,
+      0
+     ]
+    ],
+    "budget": 138500,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      30000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      14000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      52778,
+      6180,
+      0,
+      0
+     ],
+     [
+      "d3",
+      15722,
+      458,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      7770,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      128000,
+      0,
+      32000,
+      0
+     ]
+    ],
+    "budget": 34000,
+    "method": "avalanche",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      24000,
+      0,
+      24000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      46905,
+      52,
+      3800,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      68000,
+      0,
+      17000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      442000,
+      36,
+      35400,
+      0
+     ]
+    ],
+    "budget": 90200,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      71000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      17000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      425825,
+      30,
+      26300,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      203000,
+      0,
+      29000,
+      0
+     ]
+    ],
+    "budget": 85300,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      112300,
+      13125,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      264000,
+      52,
+      21100,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      670210,
+      36,
+      54200,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      31286,
+      12,
+      6200,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      629600,
+      0,
+      27400,
+      0
+     ]
+    ],
+    "budget": 108900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      10550,
+      10550,
+      0,
+      0
+     ],
+     [
+      "d1",
+      27100,
+      20310,
+      0,
+      0
+     ],
+     [
+      "d2",
+      6200,
+      371,
+      0,
+      0
+     ],
+     [
+      "d3",
+      27400,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      13000,
+      24,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      10690,
+      36,
+      2500,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      125000,
+      36,
+      3800,
+      0
+     ]
+    ],
+    "budget": 38300,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      21240,
+      930,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      0,
+      0,
+      28000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      416000,
+      52,
+      20800,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      0,
+      7400,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      754142,
+      12,
+      125700,
+      0
+     ]
+    ],
+    "budget": 181900,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      252000,
+      0,
+      0,
+      1
+     ],
+     [
+      "d2",
+      176612,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      543000,
+      36,
+      27200,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      255000,
+      0,
+      30000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      15000,
+      18,
+      3000,
+      8000
+     ],
+     [
+      "d3",
+      "card",
+      394000,
+      24,
+      11800,
+      0
+     ]
+    ],
+    "budget": 80000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      62000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      15000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      35180,
+      12,
+      3200,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      538570,
+      36,
+      47100,
+      0
+     ]
+    ],
+    "budget": 50300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      3200,
+      380,
+      0,
+      0
+     ],
+     [
+      "d1",
+      68100,
+      17670,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      0,
+      36,
+      22800,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      333000,
+      36,
+      16700,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      3560,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      136000,
+      0,
+      34000,
+      0
+     ]
+    ],
+    "budget": 75500,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      469680,
+      13680,
+      0,
+      1
+     ],
+     [
+      "d1",
+      8350,
+      8350,
+      0,
+      0
+     ],
+     [
+      "d2",
+      34000,
+      1560,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      116000,
+      0,
+      29000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      54000,
+      0,
+      27000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      435650,
+      12,
+      14600,
+      0
+     ]
+    ],
+    "budget": 150600,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d2",
+      94600,
+      5250,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      255004,
+      0,
+      7100,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      24000,
+      0,
+      6000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      0,
+      30,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      19540,
+      52,
+      2000,
+      0
+     ]
+    ],
+    "budget": 27100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      6000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      7175,
+      175,
+      0,
+      0
+     ],
+     [
+      "d3",
+      3413,
+      953,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      744900,
+      30,
+      24500,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      180000,
+      0,
+      36000,
+      0
+     ]
+    ],
+    "budget": 90500,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      91500,
+      20400,
+      0,
+      0
+     ],
+     [
+      "d1",
+      36000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      12000,
+      0,
+      12000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      684065,
+      24,
+      57000,
+      5000
+     ]
+    ],
+    "budget": 74000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      50000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      0,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      45000,
+      0,
+      15000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      884000,
+      45,
+      26500,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      0,
+      12,
+      7800,
+      0
+     ]
+    ],
+    "budget": 251300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      14420,
+      420,
+      0,
+      1
+     ],
+     [
+      "d3",
+      93930,
+      930,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      177310,
+      36,
+      10400,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      0,
+      0,
+      32000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      58000,
+      0,
+      29000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      109000,
+      12,
+      4500,
+      15000
+     ]
+    ],
+    "budget": 90900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      35900,
+      6210,
+      0,
+      0
+     ],
+     [
+      "d1",
+      64000,
+      0,
+      0,
+      1
+     ],
+     [
+      "d3",
+      15000,
+      0,
+      15000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      131000,
+      52,
+      6600,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      9000,
+      18,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      878970,
+      36,
+      26400,
+      0
+     ]
+    ],
+    "budget": 116000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d2",
+      26400,
+      26370,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      660535,
+      18,
+      59100,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      0,
+      30,
+      17500,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      7000,
+      0,
+      7000,
+      0
+     ]
+    ],
+    "budget": 93600,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      59100,
+      10635,
+      0,
+      0
+     ],
+     [
+      "d1",
+      224418,
+      5474,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      11500,
+      0,
+      23000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      289481,
+      24,
+      24100,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      148000,
+      18,
+      24700,
+      14000
+     ]
+    ],
+    "budget": 285800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      11500,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      128000,
+      0,
+      32000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      213000,
+      36,
+      17000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      141000,
+      36,
+      7100,
+      0
+     ]
+    ],
+    "budget": 58100,
+    "method": "avalanche",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      650712,
+      18,
+      58200,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      13000,
+      0,
+      13000,
+      0
+     ]
+    ],
+    "budget": 71200,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      58200,
+      10477,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      33000,
+      0,
+      30000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      214900,
+      30,
+      6500,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      194000,
+      45,
+      5800,
+      0
+     ]
+    ],
+    "budget": 122300,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      87000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      6500,
+      5400,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      0,
+      8,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      181000,
+      0,
+      7500,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      52500,
+      0,
+      35000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      846000,
+      52,
+      25400,
+      0
+     ]
+    ],
+    "budget": 80900,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      57000,
+      33193,
+      0,
+      0
+     ],
+     [
+      "d2",
+      17500,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      25400,
+      25400,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      347450,
+      12,
+      31300,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      16500,
+      0,
+      33000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      12,
+      3300,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      227180,
+      24,
+      6600,
+      0
+     ]
+    ],
+    "budget": 84200,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      31300,
+      3750,
+      0,
+      0
+     ],
+     [
+      "d1",
+      16500,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      120190,
+      1190,
+      0,
+      1
+     ],
+     [
+      "d3",
+      16600,
+      4780,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      154000,
+      0,
+      8000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      314371,
+      24,
+      29800,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      550535,
+      18,
+      108200,
+      0
+     ]
+    ],
+    "budget": 176000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      38000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      65800,
+      7454,
+      0,
+      0
+     ],
+     [
+      "d2",
+      108200,
+      9735,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      609298,
+      24,
+      30500,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      745000,
+      52,
+      22400,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      36390,
+      12,
+      3000,
+      3000
+     ],
+     [
+      "d3",
+      "card",
+      159877,
+      52,
+      8100,
+      0
+     ]
+    ],
+    "budget": 67000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d2",
+      6000,
+      390,
+      3000,
+      0
+     ],
+     [
+      "d3",
+      8100,
+      6977,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      36425,
+      45,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      8200,
+      24,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      10000,
+      45,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      575000,
+      52,
+      46000,
+      0
+     ]
+    ],
+    "budget": 53000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      3000,
+      1425,
+      0,
+      0
+     ],
+     [
+      "d1",
+      2000,
+      200,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      37000,
+      18,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      742320,
+      24,
+      21000,
+      6000
+     ],
+     [
+      "d2",
+      "cuotas",
+      69000,
+      0,
+      23000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      0,
+      45,
+      2000,
+      0
+     ]
+    ],
+    "budget": 135000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      36344,
+      15150,
+      6000,
+      0
+     ],
+     [
+      "d3",
+      36313,
+      1313,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      880000,
+      8,
+      146700,
+      12000
+     ],
+     [
+      "d1",
+      "card",
+      770280,
+      36,
+      39300,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      288000,
+      30,
+      14400,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      530480,
+      24,
+      29200,
+      0
+     ]
+    ],
+    "budget": 241600,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      39300,
+      23580,
+      0,
+      0
+     ],
+     [
+      "d3",
+      65200,
+      11680,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      612329,
+      45,
+      30600,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      18000,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      340514,
+      18,
+      10300,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      455560,
+      12,
+      87700,
+      12000
+     ]
+    ],
+    "budget": 172600,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d2",
+      35520,
+      5557,
+      0,
+      0
+     ],
+     [
+      "d3",
+      87700,
+      5260,
+      12000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      488000,
+      18,
+      40700,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      69030,
+      36,
+      2100,
+      0
+     ]
+    ],
+    "budget": 44800,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      4100,
+      2130,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      514000,
+      52,
+      15400,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      47920,
+      36,
+      2400,
+      0
+     ]
+    ],
+    "budget": 27800,
+    "method": "avalanche",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      170680,
+      52,
+      5900,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      0,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      690000,
+      18,
+      115000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      120000,
+      0,
+      40000,
+      0
+     ]
+    ],
+    "budget": 192900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      35900,
+      8580,
+      0,
+      0
+     ],
+     [
+      "d1",
+      26000,
+      2000,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      9090,
+      36,
+      2200,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      672000,
+      8,
+      28000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      520000,
+      45,
+      15600,
+      0
+     ]
+    ],
+    "budget": 55800,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      35200,
+      1290,
+      0,
+      0
+     ],
+     [
+      "d2",
+      7800,
+      7800,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      129000,
+      12,
+      5400,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      234993,
+      0,
+      6500,
+      9000
+     ],
+     [
+      "d2",
+      "cuotas",
+      20000,
+      0,
+      10000,
+      0
+     ]
+    ],
+    "budget": 40900,
+    "method": "snowball",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      0,
+      0,
+      16000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      14000,
+      0,
+      7000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      803000,
+      30,
+      24100,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      190000,
+      24,
+      5700,
+      0
+     ]
+    ],
+    "budget": 62800,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      48000,
+      0,
+      0,
+      1
+     ],
+     [
+      "d1",
+      7000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      249000,
+      30,
+      19900,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      280000,
+      0,
+      23300,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      475738,
+      36,
+      23800,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      814466,
+      45,
+      70600,
+      0
+     ]
+    ],
+    "budget": 167600,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d3",
+      100600,
+      33075,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      33000,
+      0,
+      18000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      32840,
+      12,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      888000,
+      36,
+      44400,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      39635,
+      45,
+      15500,
+      0
+     ]
+    ],
+    "budget": 280900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      54000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      39000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      1500,
+      340,
+      0,
+      0
+     ],
+     [
+      "d3",
+      161500,
+      7270,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      196000,
+      24,
+      9800,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      204000,
+      24,
+      34000,
+      10000
+     ],
+     [
+      "d2",
+      "loan",
+      636857,
+      8,
+      26900,
+      0
+     ]
+    ],
+    "budget": 160700,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      94000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      13450,
+      4307,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      112000,
+      0,
+      28000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      261460,
+      18,
+      11000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      500000,
+      24,
+      15000,
+      0
+     ]
+    ],
+    "budget": 56000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      28000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      6500,
+      3960,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      630490,
+      36,
+      33700,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      12000,
+      0,
+      12000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      719000,
+      24,
+      119800,
+      0
+     ]
+    ],
+    "budget": 175500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      62700,
+      20190,
+      0,
+      0
+     ],
+     [
+      "d1",
+      12000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      36000,
+      45,
+      2900,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      235000,
+      52,
+      7100,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      44000,
+      0,
+      11000,
+      0
+     ]
+    ],
+    "budget": 51000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      32000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      11000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      398584,
+      18,
+      53500,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      0,
+      0,
+      35000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      3000,
+      0,
+      3000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      147000,
+      0,
+      21000,
+      0
+     ]
+    ],
+    "budget": 312500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      253500,
+      9637,
+      0,
+      0
+     ],
+     [
+      "d1",
+      35000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      3000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      11000,
+      0,
+      11000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      302626,
+      45,
+      24200,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      469000,
+      52,
+      14100,
+      0
+     ]
+    ],
+    "budget": 49300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      108000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      40000,
+      24,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      314025,
+      24,
+      13100,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      201460,
+      24,
+      5600,
+      0
+     ]
+    ],
+    "budget": 20700,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      74000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      6550,
+      6286,
+      0,
+      0
+     ],
+     [
+      "d2",
+      5600,
+      4060,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      37000,
+      8,
+      6200,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      5175,
+      30,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      18,
+      32600,
+      4000
+     ],
+     [
+      "d3",
+      "card",
+      231000,
+      36,
+      6900,
+      0
+     ]
+    ],
+    "budget": 61700,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      2000,
+      175,
+      0,
+      0
+     ],
+     [
+      "d2",
+      400865,
+      5865,
+      4000,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      122000,
+      24,
+      5100,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      71000,
+      0,
+      27000,
+      0
+     ]
+    ],
+    "budget": 42100,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      37000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      91950,
+      12,
+      4000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      752612,
+      18,
+      125400,
+      0
+     ]
+    ],
+    "budget": 129400,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      4000,
+      950,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      35575,
+      24,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      255987,
+      45,
+      7700,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      339399,
+      24,
+      56600,
+      20000
+     ]
+    ],
+    "budget": 87300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      24000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      3000,
+      756,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      36000,
+      0,
+      36000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      90000,
+      0,
+      20000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      794000,
+      52,
+      39700,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      673176,
+      52,
+      53900,
+      0
+     ]
+    ],
+    "budget": 159600,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      116000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      10000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      19850,
+      19850,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      5000,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      6240,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      33330,
+      24,
+      2700,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      108000,
+      0,
+      36000,
+      0
+     ]
+    ],
+    "budget": 44700,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      2000,
+      240,
+      0,
+      0
+     ],
+     [
+      "d2",
+      1350,
+      680,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      36000,
+      24,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      9000,
+      0,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      31900,
+      30,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      18000,
+      0,
+      12000,
+      0
+     ]
+    ],
+    "budget": 20000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d2",
+      5000,
+      900,
+      0,
+      0
+     ],
+     [
+      "d3",
+      6000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      0,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      34000,
+      0,
+      17000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      690000,
+      24,
+      57500,
+      0
+     ]
+    ],
+    "budget": 276500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      86898,
+      53449,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      64238,
+      45,
+      9000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      692000,
+      36,
+      34600,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      48000,
+      0,
+      16000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      0,
+      36,
+      17300,
+      0
+     ]
+    ],
+    "budget": 76900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      53000,
+      4238,
+      0,
+      0
+     ],
+     [
+      "d2",
+      16000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      595340,
+      17340,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      20000,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      514300,
+      0,
+      14700,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      54000,
+      0,
+      27000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      205833,
+      8,
+      40800,
+      0
+     ]
+    ],
+    "budget": 94500,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      109000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      14700,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      27000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      40800,
+      1633,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      67000,
+      45,
+      3400,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      492000,
+      0,
+      20500,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      184000,
+      0,
+      23000,
+      0
+     ]
+    ],
+    "budget": 56900,
+    "method": "avalanche",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      582000,
+      18,
+      16200,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      266000,
+      0,
+      38000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      24363,
+      18,
+      3200,
+      10000
+     ],
+     [
+      "d3",
+      "cuotas",
+      45000,
+      0,
+      9000,
+      0
+     ]
+    ],
+    "budget": 156400,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d2",
+      24363,
+      572,
+      10000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      125000,
+      0,
+      25000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      232940,
+      18,
+      6600,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      10119,
+      24,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      0,
+      24,
+      11000,
+      0
+     ]
+    ],
+    "budget": 46600,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      7000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      6600,
+      3540,
+      0,
+      0
+     ],
+     [
+      "d3",
+      270300,
+      5300,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      479121,
+      24,
+      142900,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      185407,
+      18,
+      7700,
+      19000
+     ],
+     [
+      "d2",
+      "loan",
+      2075,
+      18,
+      3000,
+      0
+     ]
+    ],
+    "budget": 372600,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      395600,
+      17151,
+      0,
+      0
+     ],
+     [
+      "d1",
+      19000,
+      0,
+      19000,
+      0
+     ],
+     [
+      "d2",
+      3000,
+      75,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      11000,
+      0,
+      11000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      44000,
+      0,
+      8000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      287251,
+      8,
+      15900,
+      0
+     ]
+    ],
+    "budget": 114900,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      4000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      95900,
+      2537,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      88000,
+      12,
+      3700,
+      4000
+     ],
+     [
+      "d1",
+      "loan",
+      10000,
+      12,
+      3000,
+      11000
+     ],
+     [
+      "d2",
+      "cuotas",
+      57000,
+      0,
+      19000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      559857,
+      52,
+      17100,
+      0
+     ]
+    ],
+    "budget": 67800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      11000,
+      0,
+      11000,
+      0
+     ],
+     [
+      "d3",
+      33800,
+      24657,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      126199,
+      18,
+      3600,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      185285,
+      18,
+      33100,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      745020,
+      36,
+      24100,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      154000,
+      0,
+      28000,
+      0
+     ]
+    ],
+    "budget": 88800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      3600,
+      1918,
+      0,
+      0
+     ],
+     [
+      "d1",
+      16550,
+      2983,
+      0,
+      0
+     ],
+     [
+      "d2",
+      83100,
+      24120,
+      0,
+      0
+     ],
+     [
+      "d3",
+      14000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      764254,
+      52,
+      22900,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      354625,
+      18,
+      34600,
+      12000
+     ]
+    ],
+    "budget": 79500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      108000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      78600,
+      6225,
+      12000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      0,
+      18,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      616000,
+      45,
+      30800,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      3400,
+      24,
+      2000,
+      0
+     ]
+    ],
+    "budget": 65800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      19000,
+      14000,
+      0,
+      0
+     ],
+     [
+      "d2",
+      17000,
+      400,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      338460,
+      24,
+      68800,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      34700,
+      24,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      285130,
+      36,
+      14600,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      260340,
+      24,
+      22200,
+      0
+     ]
+    ],
+    "budget": 107600,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      82800,
+      8260,
+      0,
+      0
+     ],
+     [
+      "d1",
+      1000,
+      700,
+      0,
+      0
+     ],
+     [
+      "d2",
+      14600,
+      8730,
+      0,
+      0
+     ],
+     [
+      "d3",
+      22200,
+      5540,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      198369,
+      36,
+      10600,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      656703,
+      52,
+      21800,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      35000,
+      0,
+      7000,
+      0
+     ]
+    ],
+    "budget": 119400,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      20600,
+      6378,
+      0,
+      0
+     ],
+     [
+      "d1",
+      101800,
+      31503,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      36350,
+      30,
+      3400,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      230410,
+      12,
+      23400,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      388646,
+      8,
+      83300,
+      0
+     ]
+    ],
+    "budget": 120100,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      6700,
+      1050,
+      0,
+      0
+     ],
+     [
+      "d1",
+      53400,
+      2810,
+      0,
+      0
+     ],
+     [
+      "d2",
+      114300,
+      3331,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      99180,
+      45,
+      5000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      423264,
+      24,
+      23100,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      149000,
+      0,
+      30000,
+      0
+     ]
+    ],
+    "budget": 88100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      97000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      2500,
+      2500,
+      0,
+      0
+     ],
+     [
+      "d1",
+      48100,
+      9242,
+      0,
+      0
+     ],
+     [
+      "d2",
+      61000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      0,
+      18,
+      5300,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      45000,
+      0,
+      15000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      0,
+      36,
+      3900,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      479000,
+      30,
+      24000,
+      0
+     ]
+    ],
+    "budget": 50200,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      191981,
+      2838,
+      0,
+      1
+     ],
+     [
+      "d2",
+      133858,
+      3899,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      438820,
+      24,
+      105200,
+      20000
+     ],
+     [
+      "d1",
+      "cuotas",
+      0,
+      0,
+      6000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      38000,
+      0,
+      38000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      0,
+      0,
+      12600,
+      20000
+     ]
+    ],
+    "budget": 401800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      113000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      224800,
+      12620,
+      20000,
+      0
+     ],
+     [
+      "d1",
+      42000,
+      0,
+      0,
+      1
+     ],
+     [
+      "d2",
+      38000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      322000,
+      0,
+      20000,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      646565,
+      18,
+      107800,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      723946,
+      18,
+      20100,
+      15000
+     ],
+     [
+      "d2",
+      "loan",
+      65150,
+      0,
+      5700,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      14298,
+      8,
+      3000,
+      8000
+     ]
+    ],
+    "budget": 239600,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      20100,
+      5100,
+      15000,
+      0
+     ],
+     [
+      "d2",
+      2850,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      21000,
+      30,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      19000,
+      0,
+      19000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      281784,
+      12,
+      11700,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      84000,
+      8,
+      3000,
+      0
+     ]
+    ],
+    "budget": 235700,
+    "method": "avalanche",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      536780,
+      24,
+      104800,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      384460,
+      36,
+      30800,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      241000,
+      45,
+      19300,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      0,
+      52,
+      2000,
+      0
+     ]
+    ],
+    "budget": 156900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      104800,
+      12580,
+      0,
+      0
+     ],
+     [
+      "d3",
+      19824,
+      824,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      81000,
+      0,
+      27000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      246595,
+      18,
+      48800,
+      16000
+     ]
+    ],
+    "budget": 93800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      27000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      66800,
+      4395,
+      16000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      0,
+      18,
+      8000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      117000,
+      24,
+      3300,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      4000,
+      0,
+      4000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      8314,
+      36,
+      2000,
+      0
+     ]
+    ],
+    "budget": 27300,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      195895,
+      2895,
+      0,
+      1
+     ],
+     [
+      "d2",
+      4000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      12000,
+      592,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      234420,
+      24,
+      21800,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      161000,
+      0,
+      23000,
+      0
+     ]
+    ],
+    "budget": 54800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      31800,
+      5220,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      718505,
+      18,
+      141200,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      234842,
+      52,
+      19500,
+      0
+     ]
+    ],
+    "budget": 160700,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      141200,
+      12705,
+      0,
+      0
+     ],
+     [
+      "d1",
+      19500,
+      10564,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      197867,
+      8,
+      8500,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      0,
+      12,
+      3200,
+      13000
+     ],
+     [
+      "d2",
+      "cuotas",
+      27000,
+      0,
+      23000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      681504,
+      18,
+      58900,
+      0
+     ]
+    ],
+    "budget": 116600,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      8500,
+      1367,
+      0,
+      0
+     ],
+     [
+      "d1",
+      129849,
+      1157,
+      13000,
+      1
+     ],
+     [
+      "d2",
+      65000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      36050,
+      10604,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      40000,
+      0,
+      8000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      6360,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      323000,
+      24,
+      9000,
+      0
+     ]
+    ],
+    "budget": 29000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      6000,
+      360,
+      0,
+      0
+     ],
+     [
+      "d2",
+      4500,
+      4500,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      84000,
+      0,
+      21000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      114000,
+      52,
+      9100,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      7100,
+      12,
+      3000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      294000,
+      36,
+      14700,
+      0
+     ]
+    ],
+    "budget": 47800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d2",
+      3000,
+      100,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      413590,
+      18,
+      17300,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      70975,
+      30,
+      3600,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      19017,
+      24,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      7186,
+      24,
+      3000,
+      0
+     ]
+    ],
+    "budget": 25900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      86000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      8650,
+      6240,
+      0,
+      0
+     ],
+     [
+      "d1",
+      1800,
+      1775,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      215790,
+      36,
+      6700,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      235000,
+      18,
+      19600,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      40242,
+      18,
+      3000,
+      11000
+     ],
+     [
+      "d3",
+      "loan",
+      99815,
+      12,
+      4200,
+      12000
+     ]
+    ],
+    "budget": 56500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      13900,
+      6690,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      351308,
+      36,
+      12400,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      476000,
+      0,
+      39700,
+      18000
+     ],
+     [
+      "d2",
+      "cuotas",
+      91000,
+      0,
+      13000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      60000,
+      0,
+      30000,
+      0
+     ]
+    ],
+    "budget": 123100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      75400,
+      12428,
+      0,
+      0
+     ],
+     [
+      "d2",
+      13000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      146600,
+      0,
+      6400,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      671000,
+      24,
+      53700,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      133000,
+      18,
+      3700,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      82385,
+      18,
+      4100,
+      0
+     ]
+    ],
+    "budget": 67900,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      6400,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      18100,
+      1485,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      504000,
+      45,
+      15100,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      42000,
+      0,
+      14000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      608040,
+      12,
+      54500,
+      2000
+     ],
+     [
+      "d3",
+      "loan",
+      247180,
+      12,
+      11600,
+      0
+     ]
+    ],
+    "budget": 107200,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      43000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      54500,
+      6540,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      33600,
+      2780,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      23000,
+      0,
+      23000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      481000,
+      24,
+      20000,
+      0
+     ]
+    ],
+    "budget": 73000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      23000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      14000,
+      18,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      138658,
+      45,
+      15800,
+      0
+     ]
+    ],
+    "budget": 28800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      65800,
+      7390,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      17470,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      156000,
+      0,
+      26000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      16000,
+      0,
+      8000,
+      0
+     ]
+    ],
+    "budget": 38000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      65000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      35110,
+      36,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      252185,
+      8,
+      42000,
+      0
+     ]
+    ],
+    "budget": 45000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      3000,
+      1110,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      40000,
+      0,
+      40000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      833966,
+      30,
+      25100,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      53000,
+      52,
+      4200,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      34000,
+      0,
+      17000,
+      0
+     ]
+    ],
+    "budget": 86300,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d1",
+      25100,
+      20953,
+      0,
+      0
+     ],
+     [
+      "d2",
+      2100,
+      2100,
+      0,
+      0
+     ],
+     [
+      "d3",
+      17000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      0,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      35925,
+      30,
+      2000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      140000,
+      0,
+      35000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      773835,
+      45,
+      23200,
+      0
+     ]
+    ],
+    "budget": 62200,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      87000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      16480,
+      480,
+      0,
+      1
+     ],
+     [
+      "d1",
+      2000,
+      925,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      3000,
+      0,
+      5000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      181890,
+      24,
+      5500,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      706695,
+      18,
+      138800,
+      0
+     ]
+    ],
+    "budget": 151300,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      12000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      3750,
+      3640,
+      0,
+      0
+     ],
+     [
+      "d2",
+      138800,
+      12495,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      163760,
+      12,
+      46000,
+      17000
+     ],
+     [
+      "d1",
+      "loan",
+      509700,
+      12,
+      45800,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      168000,
+      0,
+      7000,
+      19000
+     ],
+     [
+      "d3",
+      "cuotas",
+      19000,
+      0,
+      39000,
+      0
+     ]
+    ],
+    "budget": 175800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      132000,
+      2760,
+      17000,
+      0
+     ],
+     [
+      "d1",
+      45800,
+      5500,
+      0,
+      0
+     ],
+     [
+      "d3",
+      59000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      120000,
+      0,
+      40000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      573000,
+      0,
+      47800,
+      13000
+     ],
+     [
+      "d2",
+      "cuotas",
+      94500,
+      0,
+      27000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      162000,
+      18,
+      6800,
+      5000
+     ]
+    ],
+    "budget": 149600,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d2",
+      13500,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      63000,
+      24,
+      5000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      788300,
+      0,
+      71700,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      251000,
+      0,
+      8000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      34000,
+      0,
+      17000,
+      0
+     ]
+    ],
+    "budget": 101700,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      88000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      71700,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      38000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      392880,
+      36,
+      34900,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      36000,
+      18,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      76000,
+      0,
+      6300,
+      11000
+     ]
+    ],
+    "budget": 55200,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      56200,
+      13080,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      26510,
+      18,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      462760,
+      12,
+      12900,
+      5000
+     ],
+     [
+      "d2",
+      "cuotas",
+      32000,
+      0,
+      16000,
+      0
+     ]
+    ],
+    "budget": 36900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      8000,
+      510,
+      0,
+      0
+     ],
+     [
+      "d1",
+      12900,
+      4660,
+      5000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      71000,
+      0,
+      29000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      291682,
+      18,
+      12200,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      0,
+      3000,
+      8000
+     ],
+     [
+      "d3",
+      "loan",
+      142105,
+      18,
+      4100,
+      6000
+     ]
+    ],
+    "budget": 62300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      74000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      59000,
+      43000,
+      8000,
+      0
+     ],
+     [
+      "d3",
+      13100,
+      2205,
+      6000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      23000,
+      0,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      547000,
+      30,
+      43800,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      18000,
+      0,
+      9000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      0,
+      0,
+      2000,
+      0
+     ]
+    ],
+    "budget": 87800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      87000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      9000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      2000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      26330,
+      12,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      464000,
+      30,
+      13900,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      18,
+      3000,
+      0
+     ]
+    ],
+    "budget": 29900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      3000,
+      290,
+      0,
+      0
+     ],
+     [
+      "d2",
+      35000,
+      10373,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      470000,
+      45,
+      14100,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      315560,
+      24,
+      8800,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      212050,
+      18,
+      41700,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      271232,
+      12,
+      22600,
+      0
+     ]
+    ],
+    "budget": 167200,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      8800,
+      6360,
+      0,
+      0
+     ],
+     [
+      "d2",
+      41700,
+      3750,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      30000,
+      0,
+      10000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      788000,
+      8,
+      21900,
+      0
+     ]
+    ],
+    "budget": 61900,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      88000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      849320,
+      24,
+      23800,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      90000,
+      0,
+      15000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      229000,
+      36,
+      11500,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      71469,
+      0,
+      3500,
+      10000
+     ]
+    ],
+    "budget": 73800,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      23800,
+      17120,
+      0,
+      0
+     ],
+     [
+      "d3",
+      23500,
+      0,
+      10000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      156485,
+      18,
+      10800,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      37500,
+      0,
+      15000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      554967,
+      8,
+      116700,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      25000,
+      0,
+      3000,
+      2000
+     ]
+    ],
+    "budget": 347500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      106400,
+      3885,
+      0,
+      0
+     ],
+     [
+      "d1",
+      7500,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      149700,
+      4667,
+      0,
+      0
+     ],
+     [
+      "d3",
+      3000,
+      0,
+      2000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      150255,
+      18,
+      6000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      62000,
+      0,
+      31000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      0,
+      18,
+      3000,
+      3000
+     ],
+     [
+      "d3",
+      "loan",
+      112000,
+      18,
+      3100,
+      18000
+     ]
+    ],
+    "budget": 264100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      70000,
+      3255,
+      0,
+      0
+     ],
+     [
+      "d2",
+      31420,
+      420,
+      3000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      7000,
+      0,
+      7000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      30000,
+      18,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      385000,
+      24,
+      10700,
+      9000
+     ],
+     [
+      "d3",
+      "card",
+      16118,
+      45,
+      2000,
+      0
+     ]
+    ],
+    "budget": 33700,
+    "method": "avalanche",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      51000,
+      0,
+      32000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      109940,
+      24,
+      9400,
+      0
+     ]
+    ],
+    "budget": 41400,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      45000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      9400,
+      2340,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      182000,
+      18,
+      30300,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      103000,
+      18,
+      17200,
+      7000
+     ],
+     [
+      "d2",
+      "cuotas",
+      2000,
+      0,
+      4000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      0,
+      45,
+      2000,
+      0
+     ]
+    ],
+    "budget": 70500,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      35000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      2000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      37350,
+      1350,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      0,
+      18,
+      3000,
+      7000
+     ],
+     [
+      "d1",
+      "loan",
+      345606,
+      0,
+      57600,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      36233,
+      18,
+      6000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      566000,
+      36,
+      28300,
+      0
+     ]
+    ],
+    "budget": 101900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      36435,
+      435,
+      7000,
+      1
+     ],
+     [
+      "d3",
+      15650,
+      15650,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      12000,
+      0,
+      27000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      6000,
+      18,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      0,
+      24,
+      26200,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      357888,
+      30,
+      28600,
+      0
+     ]
+    ],
+    "budget": 114800,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      73000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      69000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      334355,
+      6556,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      202954,
+      24,
+      6100,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      291595,
+      45,
+      8700,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      631800,
+      24,
+      31800,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      21550,
+      36,
+      2000,
+      0
+     ]
+    ],
+    "budget": 48600,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      8700,
+      8700,
+      0,
+      0
+     ],
+     [
+      "d2",
+      15900,
+      12700,
+      0,
+      0
+     ],
+     [
+      "d3",
+      2000,
+      686,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      32000,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      685000,
+      18,
+      57100,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      17000,
+      0,
+      14000,
+      0
+     ]
+    ],
+    "budget": 73100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      82000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      25000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      64000,
+      0,
+      32000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      166000,
+      45,
+      5000,
+      0
+     ]
+    ],
+    "budget": 37000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      32000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      5000,
+      5000,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      9000,
+      0,
+      6000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      0,
+      12,
+      5000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      239120,
+      36,
+      12200,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      161000,
+      18,
+      4500,
+      0
+     ]
+    ],
+    "budget": 27700,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      3000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      47000,
+      17000,
+      0,
+      0
+     ],
+     [
+      "d2",
+      12200,
+      7320,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      0,
+      18,
+      3700,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      12920,
+      24,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      22250,
+      12,
+      3000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      5000,
+      0,
+      5000,
+      0
+     ]
+    ],
+    "budget": 94700,
+    "method": "snowball",
+    "pagos": [
+     [
+      "zz",
+      66000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d0",
+      44660,
+      660,
+      0,
+      1
+     ],
+     [
+      "d1",
+      8500,
+      420,
+      0,
+      0
+     ],
+     [
+      "d2",
+      3000,
+      250,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      138500,
+      0,
+      14500,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      190000,
+      0,
+      38000,
+      0
+     ]
+    ],
+    "budget": 54500,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      35500,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      38000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      219000,
+      24,
+      36500,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      539228,
+      30,
+      16200,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      803680,
+      36,
+      67700,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      0,
+      18,
+      3000,
+      7000
+     ]
+    ],
+    "budget": 160400,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      98000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      67700,
+      25380,
+      0,
+      0
+     ],
+     [
+      "d3",
+      14105,
+      105,
+      7000,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      565723,
+      18,
+      127200,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      6000,
+      0,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      5162,
+      24,
+      3000,
+      0
+     ]
+    ],
+    "budget": 213200,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      208875,
+      11447,
+      0,
+      0
+     ],
+     [
+      "d1",
+      3000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      5163,
+      202,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      172000,
+      30,
+      5200,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      735000,
+      24,
+      58800,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      88000,
+      0,
+      22000,
+      0
+     ]
+    ],
+    "budget": 96000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d2",
+      22000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      262000,
+      18,
+      7300,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      245000,
+      0,
+      35000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      99000,
+      0,
+      33000,
+      0
+     ]
+    ],
+    "budget": 75300,
+    "method": "snowball",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      135000,
+      12,
+      22500,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      251640,
+      24,
+      8500,
+      2000
+     ],
+     [
+      "d2",
+      "loan",
+      33000,
+      0,
+      3000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      48488,
+      52,
+      5600,
+      0
+     ]
+    ],
+    "budget": 241600,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      96000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      63500,
+      6140,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      145600,
+      8061,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      35000,
+      18,
+      5800,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      183535,
+      12,
+      16500,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      1217,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      52000,
+      0,
+      13000,
+      0
+     ]
+    ],
+    "budget": 39300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      16500,
+      1981,
+      0,
+      0
+     ],
+     [
+      "d2",
+      4000,
+      217,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      0,
+      36,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      28000,
+      24,
+      3000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      179000,
+      36,
+      9000,
+      0
+     ]
+    ],
+    "budget": 16000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      51000,
+      29000,
+      0,
+      0
+     ],
+     [
+      "d2",
+      4500,
+      4500,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      166644,
+      45,
+      16700,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      12000,
+      0,
+      6000,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      682000,
+      0,
+      28400,
+      3000
+     ]
+    ],
+    "budget": 134100,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      49850,
+      7825,
+      0,
+      0
+     ],
+     [
+      "d1",
+      6000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      28000,
+      0,
+      14000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      200000,
+      0,
+      40000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      133000,
+      0,
+      19000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      0,
+      24,
+      3000,
+      0
+     ]
+    ],
+    "budget": 76000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      40000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      6120,
+      120,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      35193,
+      12,
+      3000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      0,
+      45,
+      17700,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      471800,
+      24,
+      14900,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      40000,
+      8,
+      6700,
+      10000
+     ]
+    ],
+    "budget": 52300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "zz",
+      77000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d1",
+      229288,
+      8288,
+      0,
+      1
+     ],
+     [
+      "d2",
+      73900,
+      10700,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      335227,
+      30,
+      32700,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      40500,
+      0,
+      27000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      12000,
+      52,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "loan",
+      4000,
+      0,
+      3000,
+      0
+     ]
+    ],
+    "budget": 64700,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      83700,
+      10218,
+      0,
+      0
+     ],
+     [
+      "d1",
+      13500,
+      0,
+      0,
+      0
+     ],
+     [
+      "d3",
+      3000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      400700,
+      30,
+      33900,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      32000,
+      0,
+      32000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      0,
+      0,
+      34000,
+      0
+     ]
+    ],
+    "budget": 99900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      33900,
+      10600,
+      0,
+      0
+     ],
+     [
+      "d1",
+      32000,
+      0,
+      0,
+      0
+     ],
+     [
+      "d2",
+      34000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      23000,
+      0,
+      23000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      143204,
+      36,
+      4300,
+      0
+     ]
+    ],
+    "budget": 29300,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      3150,
+      3150,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      399775,
+      30,
+      33800,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      883000,
+      24,
+      24500,
+      0
+     ],
+     [
+      "d2",
+      "loan",
+      107830,
+      18,
+      3000,
+      4000
+     ],
+     [
+      "d3",
+      "card",
+      66960,
+      36,
+      2200,
+      0
+     ]
+    ],
+    "budget": 69500,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      33800,
+      10575,
+      0,
+      0
+     ],
+     [
+      "d3",
+      7200,
+      2160,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      32360,
+      24,
+      2600,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      678000,
+      0,
+      29000,
+      10000
+     ],
+     [
+      "d2",
+      "card",
+      78437,
+      52,
+      4400,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      52000,
+      0,
+      16000,
+      0
+     ]
+    ],
+    "budget": 62000,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      1300,
+      660,
+      0,
+      0
+     ],
+     [
+      "d1",
+      29000,
+      0,
+      10000,
+      0
+     ],
+     [
+      "d2",
+      14400,
+      3856,
+      0,
+      0
+     ],
+     [
+      "d3",
+      28000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      196000,
+      12,
+      16300,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      92000,
+      0,
+      23000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      0,
+      30,
+      2000,
+      0
+     ],
+     [
+      "d3",
+      "card",
+      755803,
+      36,
+      37800,
+      0
+     ]
+    ],
+    "budget": 159100,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d2",
+      37138,
+      906,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "loan",
+      415605,
+      18,
+      35600,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      156100,
+      0,
+      8900,
+      12000
+     ]
+    ],
+    "budget": 58500,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      17800,
+      6405,
+      0,
+      0
+     ],
+     [
+      "d1",
+      69900,
+      0,
+      12000,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      109000,
+      36,
+      5500,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      72000,
+      0,
+      24000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      17713,
+      45,
+      2000,
+      0
+     ]
+    ],
+    "budget": 31500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d2",
+      2000,
+      713,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      193610,
+      52,
+      16100,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      268187,
+      8,
+      24800,
+      0
+     ]
+    ],
+    "budget": 40900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      16100,
+      8710,
+      0,
+      0
+     ],
+     [
+      "d1",
+      31800,
+      1987,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      44000,
+      0,
+      22000,
+      0
+     ],
+     [
+      "d1",
+      "loan",
+      12000,
+      18,
+      3000,
+      12000
+     ]
+    ],
+    "budget": 37000,
+    "method": "avalanche",
+    "pagos": []
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      742913,
+      45,
+      23900,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      28000,
+      0,
+      28000,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      23000,
+      0,
+      23000,
+      0
+     ],
+     [
+      "d3",
+      "cuotas",
+      20000,
+      0,
+      4000,
+      0
+     ]
+    ],
+    "budget": 108900,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d0",
+      81900,
+      29813,
+      0,
+      0
+     ],
+     [
+      "d3",
+      4000,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      13563,
+      45,
+      2000,
+      0
+     ],
+     [
+      "d1",
+      "cuotas",
+      38000,
+      0,
+      38000,
+      0
+     ],
+     [
+      "d2",
+      "card",
+      78097,
+      24,
+      4000,
+      0
+     ]
+    ],
+    "budget": 44000,
+    "method": "snowball",
+    "pagos": [
+     [
+      "d0",
+      2000,
+      563,
+      0,
+      0
+     ],
+     [
+      "d2",
+      4000,
+      1610,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "card",
+      217734,
+      24,
+      17400,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      0,
+      30,
+      56300,
+      0
+     ],
+     [
+      "d2",
+      "cuotas",
+      37000,
+      0,
+      37000,
+      0
+     ]
+    ],
+    "budget": 112700,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      721600,
+      17600,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "debts": [
+     [
+      "d0",
+      "cuotas",
+      84000,
+      0,
+      28000,
+      0
+     ],
+     [
+      "d1",
+      "card",
+      663157,
+      36,
+      21500,
+      0
+     ]
+    ],
+    "budget": 51500,
+    "method": "avalanche",
+    "pagos": [
+     [
+      "d1",
+      76500,
+      21543,
+      0,
+      0
+     ]
+    ]
+   }
+  ],
+  "misma_deuda_otro_mes_n": 100,
+  "salto_qq": 506,
+  "mes_n": 141,
+  "ultima_vs_termina_n": 188,
+  "empate_n": 11,
+  "errores_consola": []
+ }
+}

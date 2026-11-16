@@ -1,0 +1,1584 @@
+{
+ "caso": "t70-r01",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_list": {
+  "app": 7,
+  "modelo": 7
+ },
+ "ok_list": true,
+ "ok_cuales": true,
+ "info_cuales": {
+  "a0": false,
+  "a_neg": false,
+  "a_dec": false,
+  "a_1e12": false,
+  "a_max": true,
+  "a_txt": false,
+  "a_bool": false,
+  "a_float_entero": true,
+  "d_30feb": false,
+  "d_corta": false,
+  "d_num": false,
+  "k_raro": false,
+  "k_none": false,
+  "src_raro": false,
+  "src_buzon": true,
+  "id_vacio": false,
+  "id_41": false,
+  "id_40": true,
+  "m_num": false,
+  "m_none": true,
+  "g_malo": true
+ },
+ "ok_casos": true,
+ "ok_control_buenos": true,
+ "ok_suma": true,
+ "info_archivo": {
+  "on": true,
+  "g": [
+   {
+    "id": "g1",
+    "d": "2026-10-20",
+    "a": 6450,
+    "k": "com",
+    "g": "b",
+    "m": "SODA",
+    "src": "pegado"
+   },
+   {
+    "id": "g9",
+    "d": "2026-10-20",
+    "a": 6450,
+    "k": "gus",
+    "g": "q",
+    "m": "ÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑ",
+    "src": "pegado"
+   }
+  ],
+  "q": {
+   "on": true,
+   "a": 0
+  }
+ },
+ "ok_archivo": true,
+ "ok_archivo_roto": true,
+ "info_add": {
+  "x": {
+   "id": "gmvgvd340h7e1b",
+   "d": "2026-10-20",
+   "a": 6450,
+   "k": "com",
+   "g": "b",
+   "m": "SODA",
+   "src": "pegado"
+  },
+  "y": {
+   "id": "gmvgvd340l2lhq",
+   "d": "2026-10-20",
+   "a": 3000,
+   "k": "",
+   "g": "q",
+   "m": "",
+   "src": "mano"
+  },
+  "z": {
+   "id": "gmvgvd340fcaes",
+   "d": "2026-10-20",
+   "a": 10,
+   "k": "gus",
+   "g": "q",
+   "m": "X",
+   "src": "pegado"
+  },
+  "ok": [
+   true,
+   true,
+   true
+  ],
+  "n": 3,
+  "on": false,
+  "hoy": "2026-10-20"
+ },
+ "ok_add": true,
+ "info_azar": {
+  "vistos": 300,
+  "buenos": 201,
+  "malos": []
+ },
+ "ok_azar": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-r02",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "ok_hay": true,
+ "info_fijos": [],
+ "ok_fijos": true,
+ "info_comercio": [],
+ "ok_comercio": true,
+ "info_ultimo": [
+  "gus",
+  "",
+  "",
+  ""
+ ],
+ "ok_ultimo": true,
+ "info_azar": {
+  "vistos": 400,
+  "con_monto": 237,
+  "malos": [],
+  "n_malos": 0
+ },
+ "ok_azar": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-r05",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_borde_L-1": {
+  "B": 0,
+  "Q": 0,
+  "G": 0,
+  "ess": 800000
+ },
+ "ok_borde_L-1_G": true,
+ "info_borde_L": {
+  "B": 0,
+  "Q": 10000,
+  "G": 10000,
+  "ess": 800000
+ },
+ "ok_borde_L_G": true,
+ "info_hoy": {
+  "B": 0,
+  "Q": 10000,
+  "G": 10000,
+  "ess": 800000
+ },
+ "ok_hoy_G": true,
+ "info_manana": {
+  "B": 0,
+  "Q": 0,
+  "G": 0,
+  "ess": 800000
+ },
+ "ok_manana_G": true,
+ "info_basico_menor": {
+  "B": 799999,
+  "Q": 0,
+  "G": 0,
+  "ess": 800000
+ },
+ "ok_basico_menor_G": true,
+ "info_basico_igual": {
+  "B": 800000,
+  "Q": 0,
+  "G": 0,
+  "ess": 800000
+ },
+ "ok_basico_igual_G": true,
+ "info_basico_mayor": {
+  "B": 835000,
+  "Q": 0,
+  "G": 35000,
+  "ess": 800000
+ },
+ "ok_basico_mayor_G": true,
+ "info_mezcla": {
+  "B": 450000,
+  "Q": 35000,
+  "G": 35000,
+  "ess": 800000
+ },
+ "ok_mezcla_G": true,
+ "info_g_no_calza": {
+  "B": 0,
+  "Q": 5000,
+  "G": 5000,
+  "ess": 800000
+ },
+ "ok_g_no_calza_G": true,
+ "info_dp31_nov": {
+  "B": 0,
+  "Q": 3000,
+  "G": 3000,
+  "ess": 800000
+ },
+ "ok_dp31_nov_G": true,
+ "info_dp31_feb": {
+  "B": 0,
+  "Q": 3000,
+  "G": 3000,
+  "ess": 800000
+ },
+ "ok_dp31_feb_G": true,
+ "info_hoy_dia_pago": {
+  "B": 0,
+  "Q": 3000,
+  "G": 3000,
+  "ess": 800000
+ },
+ "ok_hoy_dia_pago_G": true,
+ "info_azar": {
+  "vistos": 150,
+  "malos": []
+ },
+ "ok_azar": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-r07",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_ejemplo_20": {
+  "k": "week",
+  "n": 430000,
+  "per": 61500,
+  "r": 615000,
+  "G": 35000,
+  "d": 10,
+  "free": 650000
+ },
+ "ok_ejemplo_20": true,
+ "info_ejemplo_25": {
+  "k": "until",
+  "n": 615000,
+  "r": 615000,
+  "G": 35000,
+  "d": 5,
+  "free": 650000
+ },
+ "ok_ejemplo_25": true,
+ "info_d1": {
+  "k": "until",
+  "n": 615000,
+  "r": 615000,
+  "G": 35000,
+  "d": 1,
+  "free": 650000
+ },
+ "ok_d1": true,
+ "info_d6": {
+  "k": "until",
+  "n": 615000,
+  "r": 615000,
+  "G": 35000,
+  "d": 6,
+  "free": 650000
+ },
+ "ok_d6": true,
+ "info_d7": {
+  "k": "week",
+  "n": 614000,
+  "per": 87857,
+  "r": 615000,
+  "G": 35000,
+  "d": 7,
+  "free": 650000
+ },
+ "ok_d7": true,
+ "info_d8": {
+  "k": "week",
+  "n": 538000,
+  "per": 76875,
+  "r": 615000,
+  "G": 35000,
+  "d": 8,
+  "free": 650000
+ },
+ "ok_d8": true,
+ "info_hoy_dia_pago": {
+  "k": "week",
+  "n": 146000,
+  "per": 20967,
+  "r": 650000,
+  "G": 0,
+  "d": 31,
+  "free": 650000
+ },
+ "ok_hoy_dia_pago": true,
+ "info_r0": {
+  "k": "week",
+  "n": 0,
+  "per": 0,
+  "r": 0,
+  "G": 35000,
+  "d": 10,
+  "free": 35000
+ },
+ "ok_r0": true,
+ "info_G_mayor": {
+  "k": "short",
+  "n": 5000,
+  "r": -5000,
+  "G": 35000,
+  "d": 10,
+  "free": 30000
+ },
+ "ok_G_mayor": true,
+ "info_r2859": {
+  "k": "week",
+  "n": 0,
+  "per": 142,
+  "r": 2859,
+  "G": 0,
+  "d": 20,
+  "free": 2859
+ },
+ "ok_r2859": true,
+ "info_r2860": {
+  "k": "week",
+  "n": 1000,
+  "per": 143,
+  "r": 2860,
+  "G": 0,
+  "d": 20,
+  "free": 2860
+ },
+ "ok_r2860": true,
+ "info_pd999": {
+  "k": "week",
+  "n": 6000,
+  "per": 999,
+  "r": 9990,
+  "G": 0,
+  "d": 10,
+  "free": 9990
+ },
+ "ok_pd999": true,
+ "info_pd1000": {
+  "k": "week",
+  "n": 7000,
+  "per": 1000,
+  "r": 10000,
+  "G": 0,
+  "d": 10,
+  "free": 10000
+ },
+ "ok_pd1000": true,
+ "info_free0": null,
+ "ok_free0": true,
+ "info_ess0": null,
+ "ok_ess0": true,
+ "info_dolares": {
+  "k": "week",
+  "n": 4305,
+  "per": 615,
+  "r": 6150,
+  "G": 350,
+  "d": 10,
+  "free": 6500
+ },
+ "ok_dolares": true,
+ "info_azar": {
+  "vistos": 150,
+  "malos": []
+ },
+ "ok_azar": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-r08",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_martes": [
+  8000,
+  1
+ ],
+ "ok_martes": true,
+ "info_lunes": [
+  5000,
+  1
+ ],
+ "ok_lunes": true,
+ "info_domingo": [
+  8000,
+  1
+ ],
+ "ok_domingo": true,
+ "info_dia_de_pago": [
+  8000,
+  0
+ ],
+ "ok_dia_de_pago": true,
+ "info_fin_de_mes": [
+  7000,
+  2
+ ],
+ "ok_fin_de_mes": true,
+ "info_manana": [
+  0,
+  0
+ ],
+ "ok_manana": true,
+ "info_rotos": [
+  1,
+  1
+ ],
+ "ok_rotos": true,
+ "info_solo_gustitos": [
+  10000,
+  0
+ ],
+ "ok_solo_gustitos": true,
+ "info_azar": {
+  "vistos": 150,
+  "malos": []
+ },
+ "ok_azar": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-r09",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_sin_gastos": [
+  0,
+  0,
+  null,
+  0,
+  null
+ ],
+ "ok_sin_gastos": true,
+ "info_basico_mitad": [
+  0.5,
+  0,
+  null,
+  0,
+  null
+ ],
+ "ok_basico_mitad": true,
+ "info_basico_lleno": [
+  1,
+  0,
+  null,
+  0.16666666666666666,
+  [
+   "spent",
+   100000
+  ]
+ ],
+ "ok_basico_lleno": true,
+ "info_deuda_medio": [
+  0,
+  0.5,
+  null,
+  0,
+  null
+ ],
+ "ok_deuda_medio": true,
+ "info_deuda_de_mas": [
+  0,
+  1,
+  null,
+  0,
+  null
+ ],
+ "ok_deuda_de_mas": true,
+ "info_total_igual": [
+  0,
+  0,
+  null,
+  1,
+  [
+   "spent",
+   600000
+  ]
+ ],
+ "ok_total_igual": true,
+ "info_total_mas": [
+  0,
+  0,
+  null,
+  1,
+  [
+   "short",
+   1
+  ]
+ ],
+ "ok_total_mas": true,
+ "info_ahorro": [
+  0,
+  null,
+  0.5,
+  0,
+  null
+ ],
+ "ok_ahorro": true,
+ "info_ahorro_lleno": [
+  0,
+  null,
+  1,
+  0,
+  null
+ ],
+ "ok_ahorro_lleno": true,
+ "info_free0": [
+  0,
+  null,
+  null,
+  null,
+  null
+ ],
+ "ok_free0": true,
+ "info_azar": {
+  "vistos": 150,
+  "malos": []
+ },
+ "ok_azar": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-r10",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_con_tarjeta": [
+  50000,
+  500000
+ ],
+ "ok_con_tarjeta": true,
+ "info_cubierta": [
+  50000,
+  500000
+ ],
+ "ok_cubierta": true,
+ "info_sin_tarjeta": [
+  -200000,
+  500000
+ ],
+ "ok_sin_tarjeta": true,
+ "info_a_centimos": [
+  100001,
+  449999
+ ],
+ "ok_a_centimos": true,
+ "info_a0": null,
+ "ok_a0": true,
+ "info_a_inc": null,
+ "ok_a_inc": true,
+ "info_a_mas": null,
+ "ok_a_mas": true,
+ "info_a_texto": null,
+ "ok_a_texto": true,
+ "info_q_off": null,
+ "ok_q_off": true,
+ "info_pro_off": null,
+ "ok_pro_off": true,
+ "info_inc0": null,
+ "ok_inc0": true,
+ "info_azar": {
+  "vistos": 150,
+  "malos": []
+ },
+ "ok_azar": true,
+ "info_S1": {
+  "antes": {
+   "q": [
+    50000,
+    500000
+   ],
+   "free": 550000
+  },
+  "despues": {
+   "q": [
+    50000,
+    500000
+   ],
+   "free": 550000
+  },
+  "pagos": 1
+ },
+ "ok_S1": true,
+ "info_S3": {
+  "antes": {
+   "q": [
+    70000,
+    480000
+   ],
+   "free": 550000
+  },
+  "despues": {
+   "q": [
+    70000,
+    480000
+   ],
+   "free": 550000
+  },
+  "pagos": 2
+ },
+ "ok_S3": true,
+ "info_S4": {
+  "antes": {
+   "q": [
+    50000,
+    500000
+   ],
+   "free": 550000
+  },
+  "despues": {
+   "q": [
+    20000,
+    500000
+   ],
+   "free": 520000
+  },
+  "pagos": 1
+ },
+ "ok_S4": true,
+ "info_S5": {
+  "antes": {
+   "q": [
+    70000,
+    480000
+   ],
+   "free": 550000
+  },
+  "despues": {
+   "q": [
+    60000,
+    480000
+   ],
+   "free": 540000
+  },
+  "pagos": 2
+ },
+ "ok_S5": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-r10b",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_n2_20": [
+  2,
+  0,
+  -100000,
+  100000,
+  null
+ ],
+ "ok_n2_20": true,
+ "info_n2_10_450": [
+  1,
+  450000,
+  50000,
+  null,
+  null
+ ],
+ "ok_n2_10_450": true,
+ "info_n2_10_520": [
+  1,
+  520000,
+  -20000,
+  null,
+  20000
+ ],
+ "ok_n2_10_520": true,
+ "info_p3_1": [
+  1,
+  150000,
+  -50000,
+  50000,
+  null
+ ],
+ "ok_p3_1": true,
+ "info_p3_2": [
+  1,
+  152500,
+  -52500,
+  52500,
+  null
+ ],
+ "ok_p3_2": true,
+ "info_dia15": [
+  1,
+  150000,
+  -50000,
+  50000,
+  null
+ ],
+ "ok_dia15": true,
+ "info_dia16": [
+  2,
+  0,
+  300000,
+  null,
+  null
+ ],
+ "ok_dia16": true,
+ "info_dia16_gasto": [
+  2,
+  350000,
+  -50000,
+  null,
+  50000
+ ],
+ "ok_dia16_gasto": true,
+ "info_comida_mitad": [
+  2,
+  0,
+  299999,
+  null,
+  null
+ ],
+ "ok_comida_mitad": true,
+ "info_comida_mas": [
+  2,
+  1,
+  299998,
+  null,
+  null
+ ],
+ "ok_comida_mas": true,
+ "info_desde_1_con_L5": [
+  1,
+  150000,
+  -50000,
+  50000,
+  null
+ ],
+ "ok_desde_1_con_L5": true,
+ "info_n2_20_gasto": [
+  2,
+  1000,
+  -101000,
+  100000,
+  null
+ ],
+ "ok_n2_20_gasto": true,
+ "info_futuro": [
+  1,
+  0,
+  100000,
+  null,
+  null
+ ],
+ "ok_futuro": true,
+ "info_azar": {
+  "vistos": 150,
+  "malos": []
+ },
+ "ok_azar": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-r12",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "ok_hay": true,
+ "info_30": {
+  "G": 7000,
+  "box": [
+   "week",
+   450000,
+   10
+  ],
+  "dates": [
+   "2026-10-03",
+   "2026-10-10",
+   "2026-10-18"
+  ],
+  "pd": 30
+ },
+ "ok_30": true,
+ "info_15": {
+  "G": 4000,
+  "box": [
+   "week",
+   173000,
+   26
+  ],
+  "dates": [
+   "2026-10-03",
+   "2026-10-10",
+   "2026-10-18"
+  ],
+  "pd": 15
+ },
+ "ok_15": true,
+ "info_5": {
+  "G": 6000,
+  "box": [
+   "week",
+   281000,
+   16
+  ],
+  "dates": [
+   "2026-10-03",
+   "2026-10-10",
+   "2026-10-18"
+  ],
+  "pd": 5
+ },
+ "ok_5": true,
+ "info_20": {
+  "G": 0,
+  "box": [
+   "week",
+   146000,
+   31
+  ],
+  "dates": [
+   "2026-10-03",
+   "2026-10-10",
+   "2026-10-18"
+  ],
+  "pd": 20
+ },
+ "ok_20": true,
+ "info_31": {
+  "G": 7000,
+  "box": [
+   "week",
+   409000,
+   11
+  ],
+  "dates": [
+   "2026-10-03",
+   "2026-10-10",
+   "2026-10-18"
+  ],
+  "pd": 31
+ },
+ "ok_31": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-r14",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "ok_hay": true,
+ "info_demo_on": {
+  "on": true,
+  "g": [],
+  "q": {
+   "on": false,
+   "a": 0
+  }
+ },
+ "ok_demo_on": true,
+ "info_demo_off": [
+  "sin",
+  false,
+  0
+ ],
+ "ok_demo_off": true,
+ "info_demo_sin": [
+  "sin",
+  false
+ ],
+ "ok_demo_sin": true,
+ "ok_firma": true,
+ "ok_h8_pregunta": true,
+ "ok_h8_sin_gastos": true,
+ "info_igual": [
+  true,
+  true
+ ],
+ "ok_igual": true,
+ "info_borrar": [
+  false,
+  0,
+  "sin"
+ ],
+ "ok_borrar": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-p6",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_es": {
+  "mas": {
+   "B": "—",
+   "H": "—",
+   "over": "",
+   "warn": "Zapatos debe ₡100,000. Anotá ₡100,000 aquí y los otros ₡50,000 en otra deuda.",
+   "hint": "Sin intereses: todo lo que pagás baja la deuda."
+  },
+  "justo": {
+   "B": "₡100,000",
+   "H": "11 h",
+   "over": "Sin intereses: todo lo que pagás baja la deuda.",
+   "warn": "",
+   "hint": "Sin intereses: todo lo que pagás baja la deuda."
+  },
+  "casi": {
+   "B": "₡100,000",
+   "H": "11 h",
+   "over": "Sin intereses: todo lo que pagás baja la deuda.",
+   "warn": "",
+   "hint": "Sin intereses: todo lo que pagás baja la deuda."
+  },
+  "prestamo": {
+   "B": "₡100,000",
+   "H": "11 h",
+   "over": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+   "warn": "",
+   "hint": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  }
+ },
+ "ok_es_mas": true,
+ "ok_es_justo": true,
+ "ok_es_casi": true,
+ "ok_es_prestamo": true,
+ "errores_es": [],
+ "info_en": {
+  "mas": {
+   "B": "—",
+   "H": "—",
+   "over": "",
+   "warn": "Zapatos owes ₡100,000. Log ₡100,000 here and the other ₡50,000 on another debt.",
+   "hint": "No interest: everything you pay lowers the debt."
+  },
+  "justo": {
+   "B": "₡100,000",
+   "H": "11 h",
+   "over": "No interest: everything you pay lowers the debt.",
+   "warn": "",
+   "hint": "No interest: everything you pay lowers the debt."
+  },
+  "casi": {
+   "B": "₡100,000",
+   "H": "11 h",
+   "over": "No interest: everything you pay lowers the debt.",
+   "warn": "",
+   "hint": "No interest: everything you pay lowers the debt."
+  },
+  "prestamo": {
+   "B": "₡100,000",
+   "H": "11 h",
+   "over": "What you pay above the interest lowers your debt and brings hours home.",
+   "warn": "",
+   "hint": "What you pay above the interest lowers your debt and brings hours home."
+  }
+ },
+ "ok_en_mas": true,
+ "ok_en_justo": true,
+ "ok_en_casi": true,
+ "ok_en_prestamo": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-p8",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_spec": {
+  "f1": {
+   "done": true,
+   "prog": [
+    1,
+    1,
+    "m"
+   ],
+   "miss": ""
+  },
+  "f2": {
+   "done": true,
+   "prog": [
+    2,
+    2,
+    "m"
+   ],
+   "miss": ""
+  },
+  "f3": {
+   "done": true,
+   "prog": [
+    3,
+    3,
+    "m"
+   ],
+   "miss": ""
+  },
+  "sav": {
+   "key": "goal_done",
+   "line": "Ya tenés 3 meses cubiertos. La siguiente meta son 6.",
+   "done": true
+  },
+  "m1": "₡1"
+ },
+ "ok_spec_sticker": true,
+ "ok_spec_tira": true,
+ "ok_spec_siguiente": true,
+ "info_1": {
+  "si": {
+   "done": true,
+   "prog": [
+    1,
+    1,
+    "m"
+   ],
+   "miss": ""
+  },
+  "no": {
+   "done": false,
+   "prog": [
+    0.9999994063543826,
+    1,
+    "m"
+   ],
+   "miss": "faltan ₡1"
+  }
+ },
+ "ok_1_si": true,
+ "ok_1_no": true,
+ "info_2": {
+  "si": {
+   "done": true,
+   "prog": [
+    2,
+    2,
+    "m"
+   ],
+   "miss": ""
+  },
+  "no": {
+   "done": false,
+   "prog": [
+    1.9999994063543827,
+    2,
+    "m"
+   ],
+   "miss": "faltan ₡1"
+  }
+ },
+ "ok_2_si": true,
+ "ok_2_no": true,
+ "info_3": {
+  "si": {
+   "done": true,
+   "prog": [
+    3,
+    3,
+    "m"
+   ],
+   "miss": ""
+  },
+  "no": {
+   "done": false,
+   "prog": [
+    2.9999994063543824,
+    3,
+    "m"
+   ],
+   "miss": "faltan ₡1"
+  }
+ },
+ "ok_3_si": true,
+ "ok_3_no": true,
+ "ok_siguiente_no": true,
+ "info_hoja": "Tres meses: listo\n₡30,322\n\nYa tenés 3 meses cubiertos. La siguiente meta son 6.",
+ "ok_hoja": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-c01",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "ok_es320_hay": true,
+ "info_es320_cajitas": [
+  "Hasta el 24 ₡697,000 con lo anotado ›",
+  "Hasta tu día de pago 4 días ›"
+ ],
+ "ok_es320_caja": true,
+ "ok_es320_dias_sin_hasta": true,
+ "ok_es320_simetria": true,
+ "ok_es320_pegar": true,
+ "info_es320_barras": {
+  "ess": {
+   "w": 62.5,
+   "c": "--c:var(--ring-1)"
+  },
+  "month": {
+   "w": 0,
+   "c": "--c:var(--ring-2)"
+  },
+  "tabfundCard": {
+   "w": 50,
+   "c": "--c:var(--ring-3)"
+  },
+  "tot": {
+   "w": 5.8,
+   "c": "--c:var(--ring-4)"
+  }
+ },
+ "ok_es320_barras": true,
+ "ok_es320_linea_total": true,
+ "ok_es320_semana": true,
+ "info_es320_quin": {
+  "app": [
+   "Primera ₡300,000 queda ›",
+   "Segunda ₡397,000 queda ›"
+  ],
+  "frase": null,
+  "modelo": [
+   300000,
+   397000,
+   null,
+   null
+  ]
+ },
+ "ok_es320_quin": true,
+ "ok_es320_filas": true,
+ "ok_es320_recorrido": true,
+ "ok_es320_sin_desborde": true,
+ "info_es320_apagado": {
+  "cajitas": [
+   "Por día ₡24,600 del mes, parejo ›",
+   "Hasta tu día de pago 4 días hasta el 24 ›"
+  ],
+  "doors": [
+   "PRO Anotá lo que gastás ›"
+  ],
+  "seal": [
+   44,
+   44
+  ]
+ },
+ "ok_es320_apagado": true,
+ "info_es320_r13": [
+  "Presupuesto PRO Activo ›"
+ ],
+ "ok_es320_r13": true,
+ "ok_es390_hay": true,
+ "info_es390_cajitas": [
+  "Hasta el 24 ₡697,000 con lo anotado ›",
+  "Hasta tu día de pago 4 días ›"
+ ],
+ "ok_es390_caja": true,
+ "ok_es390_dias_sin_hasta": true,
+ "ok_es390_simetria": true,
+ "ok_es390_pegar": true,
+ "info_es390_barras": {
+  "ess": {
+   "w": 62.5,
+   "c": "--c:var(--ring-1)"
+  },
+  "month": {
+   "w": 0,
+   "c": "--c:var(--ring-2)"
+  },
+  "tabfundCard": {
+   "w": 50,
+   "c": "--c:var(--ring-3)"
+  },
+  "tot": {
+   "w": 5.8,
+   "c": "--c:var(--ring-4)"
+  }
+ },
+ "ok_es390_barras": true,
+ "ok_es390_linea_total": true,
+ "ok_es390_semana": true,
+ "info_es390_quin": {
+  "app": [
+   "Primera ₡300,000 queda ›",
+   "Segunda ₡397,000 queda ›"
+  ],
+  "frase": null,
+  "modelo": [
+   300000,
+   397000,
+   null,
+   null
+  ]
+ },
+ "ok_es390_quin": true,
+ "ok_es390_filas": true,
+ "ok_es390_recorrido": true,
+ "ok_es390_sin_desborde": true,
+ "info_es390_apagado": {
+  "cajitas": [
+   "Por día ₡24,600 del mes, parejo ›",
+   "Hasta tu día de pago 4 días hasta el 24 ›"
+  ],
+  "doors": [
+   "PRO Anotá lo que gastás ›"
+  ],
+  "seal": [
+   44,
+   44
+  ]
+ },
+ "ok_es390_apagado": true,
+ "info_es390_r13": [
+  "Presupuesto PRO Activo ›"
+ ],
+ "ok_es390_r13": true,
+ "ok_en320_hay": true,
+ "info_en320_cajitas": [
+  "Until the 24th ₡697,000 with what you logged ›",
+  "Until payday 4 days ›"
+ ],
+ "ok_en320_caja": true,
+ "ok_en320_dias_sin_hasta": true,
+ "ok_en320_simetria": true,
+ "ok_en320_pegar": true,
+ "info_en320_barras": {
+  "ess": {
+   "w": 62.5,
+   "c": "--c:var(--ring-1)"
+  },
+  "month": {
+   "w": 0,
+   "c": "--c:var(--ring-2)"
+  },
+  "tabfundCard": {
+   "w": 50,
+   "c": "--c:var(--ring-3)"
+  },
+  "tot": {
+   "w": 5.8,
+   "c": "--c:var(--ring-4)"
+  }
+ },
+ "ok_en320_barras": true,
+ "ok_en320_linea_total": true,
+ "ok_en320_semana": true,
+ "info_en320_quin": {
+  "app": [
+   "First ₡300,000 left ›",
+   "Second ₡397,000 left ›"
+  ],
+  "frase": null,
+  "modelo": [
+   300000,
+   397000,
+   null,
+   null
+  ]
+ },
+ "ok_en320_quin": true,
+ "ok_en320_filas": true,
+ "ok_en320_recorrido": true,
+ "ok_en320_sin_desborde": true,
+ "info_en320_apagado": {
+  "cajitas": [
+   "Per day ₡24,600 of the month, evenly ›",
+   "Until payday 4 days until the 24th ›"
+  ],
+  "doors": [
+   "PRO Log what you spend ›"
+  ],
+  "seal": [
+   44,
+   44
+  ]
+ },
+ "ok_en320_apagado": true,
+ "info_en320_r13": [
+  "PRO budget On ›"
+ ],
+ "ok_en320_r13": true,
+ "ok_en390_hay": true,
+ "info_en390_cajitas": [
+  "Until the 24th ₡697,000 with what you logged ›",
+  "Until payday 4 days ›"
+ ],
+ "ok_en390_caja": true,
+ "ok_en390_dias_sin_hasta": true,
+ "ok_en390_simetria": true,
+ "ok_en390_pegar": true,
+ "info_en390_barras": {
+  "ess": {
+   "w": 62.5,
+   "c": "--c:var(--ring-1)"
+  },
+  "month": {
+   "w": 0,
+   "c": "--c:var(--ring-2)"
+  },
+  "tabfundCard": {
+   "w": 50,
+   "c": "--c:var(--ring-3)"
+  },
+  "tot": {
+   "w": 5.8,
+   "c": "--c:var(--ring-4)"
+  }
+ },
+ "ok_en390_barras": true,
+ "ok_en390_linea_total": true,
+ "ok_en390_semana": true,
+ "info_en390_quin": {
+  "app": [
+   "First ₡300,000 left ›",
+   "Second ₡397,000 left ›"
+  ],
+  "frase": null,
+  "modelo": [
+   300000,
+   397000,
+   null,
+   null
+  ]
+ },
+ "ok_en390_quin": true,
+ "ok_en390_filas": true,
+ "ok_en390_recorrido": true,
+ "ok_en390_sin_desborde": true,
+ "info_en390_apagado": {
+  "cajitas": [
+   "Per day ₡24,600 of the month, evenly ›",
+   "Until payday 4 days until the 24th ›"
+  ],
+  "doors": [
+   "PRO Log what you spend ›"
+  ],
+  "seal": [
+   44,
+   44
+  ]
+ },
+ "ok_en390_apagado": true,
+ "info_en390_r13": [
+  "PRO budget On ›"
+ ],
+ "ok_en390_r13": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-c02",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_pegar": {
+  "h3": "SODA <IMG SRC=X ONERROR=\"WINDOW.__X=1\">",
+  "txt": "SODA <IMG SRC=X ONERROR=\"WINDOW.__X=1\"> ₡6,450 20 de octubre GRUPO Comida Pasajes o gasolina Recibos Gustitos Ya cuenta. Quitar Listo",
+  "on": [
+   "gus"
+  ],
+  "hint": "Ya cuenta.",
+  "last": {
+   "id": "gmvgvd4tiaeqbi",
+   "d": "2026-10-20",
+   "a": 6450,
+   "k": "gus",
+   "g": "q",
+   "m": "SODA <IMG SRC=X ONERROR=\"WINDOW.__X=1\">",
+   "src": "pegado"
+  }
+ },
+ "ok_pegar": true,
+ "ok_esc": true,
+ "ok_desmarcar": true,
+ "ok_comida": true,
+ "ok_quitar_pregunta": true,
+ "ok_quitar_no": true,
+ "ok_quitar_si": true,
+ "ok_sin_monto": true,
+ "ok_p5": true,
+ "ok_p5_anota": true,
+ "ok_mano": true,
+ "info_semana": [
+  "gmvgvdc66ft1tq",
+  "gmvgvdaigirstk",
+  "gz"
+ ],
+ "ok_semana": true,
+ "ok_semana_toca": true,
+ "ok_dolares": true,
+ "ok_dolares_040": true,
+ "ok_dolares_375": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-c03",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_pro": [
+  [
+   "Activar el PRO",
+   167,
+   52,
+   "btn soft"
+  ],
+  [
+   "Ahora no",
+   167,
+   52,
+   "btn soft"
+  ]
+ ],
+ "ok_pro_hoja": true,
+ "ok_prende": true,
+ "ok_dice_apagar": true,
+ "ok_lo_basico": true,
+ "ok_pregunta": true,
+ "info_no_guarda": [],
+ "ok_no_guarda": true,
+ "info_guarda": [
+  "Cada mes ₡1,000,000",
+  "Día de pago 30",
+  "Del 1 al 15 ₡700,000",
+  "Aguinaldo — llega en diciembre"
+ ],
+ "ok_guarda": true,
+ "ok_una_vez": true,
+ "info_semana": {
+  "hoja": [
+   "Lo gastado −₡35,000",
+   "Te queda hoy ₡565,000",
+   "Por día ₡28,250 entre 20 días",
+   "Redondeado ₡197,000"
+  ],
+  "box": [
+   197000,
+   28250,
+   565000,
+   35000,
+   20
+  ]
+ },
+ "ok_semana": true,
+ "info_quin": {
+  "hoja": [
+   [
+    700000,
+    -200000,
+    -35000,
+    465000
+   ],
+   [
+    300000,
+    -200000,
+    100000
+   ]
+  ],
+  "cajitas": [
+   465000,
+   100000
+  ]
+ },
+ "ok_quin": true,
+ "ok_apaga_guarda": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t70-c04",
+ "app": "SP/x8c7d/app",
+ "letra": "la del contenedor",
+ "info_es320_": {
+  "day": "Por día ₡20,600 del mes, parejo ›",
+  "rows": [
+   "Te llega al mes ₡1,450,000 ›",
+   "Lo básico −₡800,000 ›",
+   "Tus deudas Por pagar −₡30,000 ›",
+   "Ahorro de emergencia Por apartar, lo que puedas ›"
+  ],
+  "fundAmt": "",
+  "fundSub": "Por apartar, lo que puedas",
+  "yearly": "GASTOS DEL AÑO Marchamo, Riteve, clases, regalos de diciembre. + Agregar un gasto del año",
+  "toca": []
+ },
+ "ok_es320_4a": true,
+ "ok_es320_1a": true,
+ "ok_es320_5a": true,
+ "ok_es320_7a": true,
+ "ok_es320_13a": true,
+ "ok_es320_23a": true,
+ "ok_es320_23a_recorrido": true,
+ "ok_es320_chev": true,
+ "ok_es320_1a_hoja": true,
+ "ok_es320_23a_b": true,
+ "info_es390_": {
+  "day": "Por día ₡20,600 del mes, parejo ›",
+  "rows": [
+   "Te llega al mes ₡1,450,000 ›",
+   "Lo básico −₡800,000 ›",
+   "Tus deudas Por pagar −₡30,000 ›",
+   "Ahorro de emergencia Por apartar, lo que puedas ›"
+  ],
+  "fundAmt": "",
+  "fundSub": "Por apartar, lo que puedas",
+  "yearly": "GASTOS DEL AÑO Marchamo, Riteve, clases, regalos de diciembre. + Agregar un gasto del año",
+  "toca": []
+ },
+ "ok_es390_4a": true,
+ "ok_es390_1a": true,
+ "ok_es390_5a": true,
+ "ok_es390_7a": true,
+ "ok_es390_13a": true,
+ "ok_es390_23a": true,
+ "ok_es390_23a_recorrido": true,
+ "ok_es390_chev": true,
+ "ok_es390_1a_hoja": true,
+ "ok_es390_23a_b": true,
+ "info_en320_": {
+  "day": "Per day ₡20,600 of the month, evenly ›",
+  "rows": [
+   "Monthly income ₡1,450,000 ›",
+   "Essentials −₡800,000 ›",
+   "Your debts To pay −₡30,000 ›",
+   "Emergency savings To set aside, what you can ›"
+  ],
+  "fundAmt": "",
+  "fundSub": "To set aside, what you can",
+  "yearly": "YEARLY COSTS Car tax, inspection, school start, December gifts. + Add a yearly cost",
+  "toca": []
+ },
+ "ok_en320_4a": true,
+ "ok_en320_1a": true,
+ "ok_en320_5a": true,
+ "ok_en320_7a": true,
+ "ok_en320_13a": true,
+ "ok_en320_23a": true,
+ "ok_en320_23a_recorrido": true,
+ "ok_en320_chev": true,
+ "ok_en320_1a_hoja": true,
+ "ok_en320_23a_b": true,
+ "info_en390_": {
+  "day": "Per day ₡20,600 of the month, evenly ›",
+  "rows": [
+   "Monthly income ₡1,450,000 ›",
+   "Essentials −₡800,000 ›",
+   "Your debts To pay −₡30,000 ›",
+   "Emergency savings To set aside, what you can ›"
+  ],
+  "fundAmt": "",
+  "fundSub": "To set aside, what you can",
+  "yearly": "YEARLY COSTS Car tax, inspection, school start, December gifts. + Add a yearly cost",
+  "toca": []
+ },
+ "ok_en390_4a": true,
+ "ok_en390_1a": true,
+ "ok_en390_5a": true,
+ "ok_en390_7a": true,
+ "ok_en390_13a": true,
+ "ok_en390_23a": true,
+ "ok_en390_23a_recorrido": true,
+ "ok_en390_chev": true,
+ "ok_en390_1a_hoja": true,
+ "ok_en390_23a_b": true,
+ "info_22a": "5 de diciembre de 2026",
+ "ok_22a": true,
+ "info_24a": [
+  "A tu ahorro ₡0",
+  "Para vos ₡100,000"
+ ],
+ "ok_24a": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{"resumen": "v770test", "fallan": []}
+
+real	1m58.918s
+user	0m13.189s
+sys	0m4.282s

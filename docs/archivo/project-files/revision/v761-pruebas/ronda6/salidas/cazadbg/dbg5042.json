@@ -1,0 +1,252 @@
+[
+ {
+  "seed": 5042,
+  "guion": [
+   "bienvenida: debo 18982, pago 509, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Compra 1 (cuotas) saldo 1394.4, tasa 0, pago 199.2, 7 cuotas",
+   "Armá tu plan: abrir",
+   "  paso 1: agregar Préstamo 2 (loan) saldo 13255, tasa 24, pago 1188.97",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: tocar Préstamo 2 y cambiar el saldo 13255 → 22338; «Volver a tu plan»",
+   "  paso 5: dice total $1,389, filas [('Compra 1', 199), ('Préstamo 2', 1190)]; «Empezar mi plan»",
+   "Revisar mi plan: abrir",
+   "  paso 2: lo de más 56.2",
+   "  paso 5: tocar Compra 1 y poner 6 cuotas; «Volver a tu plan»",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 56.2 → 23.77",
+   "  paso 5: dice total $1,413, filas [('Compra 1', 199), ('Préstamo 2', 1214)]; «Empezar mi plan»",
+   "Ya pagué: 468.82 (intereses 0) a u7og7ev",
+   "+ Agregar deuda en Deudas: Tarjeta 3 (card) saldo 2407.06, tasa 24, pago 200",
+   "Ya pagué: 26141 (intereses 3649) a u7og7ev",
+   "Ya pagué: 84 (intereses 0) a qermja6",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Préstamo 2: 0 → 1",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: dice total $402, filas [('Compra 1', 116), ('Préstamo 2', 26610), ('Tarjeta 3', 200)]; «Empezar mi plan»",
+   "Quitar Préstamo 2",
+   "+ Agregar deuda en Deudas: Tarjeta 4 (card) saldo 4952, tasa 32.03, pago 307",
+   "Revisar mi plan: abrir",
+   "  paso 1: cambiar saldo de Tarjeta 4: 4952 → 2055",
+   "  paso 2: lo de más 2 (sin tocar)",
+   "  paso 4: snowball",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 2 → 582.37",
+   "  paso 5: «Cambiar» lo de más ahí mismo: 582.37 → 159",
+   "  paso 5: dice total $866, filas [('Compra 1', 116), ('Tarjeta 3', 200), ('Tarjeta 4', 307)]; «Empezar mi plan»"
+  ],
+  "diffs": [
+   {
+    "kind": "paso5_fecha",
+    "paso": 29,
+    "donde": "paso5_cambio",
+    "app": [
+     [
+      "Terminás",
+      "mar. 2027",
+      "en 6 meses"
+     ]
+    ],
+    "modelo": [
+     "abr. 2027",
+     "en 7 meses"
+    ],
+    "W": [
+     {
+      "id": "qermja6",
+      "name": "Compra 1",
+      "type": "cuotas",
+      "balance": 1111.2,
+      "apr": 0,
+      "min": 199.2,
+      "due": 4,
+      "ins": 0,
+      "onb": false
+     },
+     {
+      "id": "g9n6uxw",
+      "name": "Tarjeta 3",
+      "type": "card",
+      "balance": 2407.06,
+      "apr": 24,
+      "min": 200,
+      "due": 14,
+      "ins": 0,
+      "onb": false
+     },
+     {
+      "id": "wi0dzf1",
+      "name": "Tarjeta 4",
+      "type": "card",
+      "balance": 2055,
+      "apr": 32.03,
+      "min": 307,
+      "due": 11,
+      "ins": 0,
+      "onb": false
+     }
+    ],
+    "budget": 1289.37,
+    "method": "snowball",
+    "pays": [
+     {
+      "debt": "u7og7ev",
+      "total": 468.82,
+      "interest": 0,
+      "ins": 0,
+      "extra": false,
+      "date": "2026-10-16",
+      "id": "xoi468u"
+     },
+     {
+      "debt": "u7og7ev",
+      "total": 26141,
+      "interest": 4271.82,
+      "ins": 0,
+      "extra": false,
+      "date": "2026-10-16",
+      "id": "5s39ba5"
+     },
+     {
+      "debt": "qermja6",
+      "total": 84,
+      "interest": 0,
+      "ins": 0,
+      "extra": false,
+      "date": "2026-10-16",
+      "id": "57qrq9x"
+     }
+    ],
+    "S": {
+     "debts": [
+      {
+       "id": "qermja6",
+       "onb": false,
+       "name": "Compra 1",
+       "type": "cuotas",
+       "balance": 1111.2,
+       "apr": 0,
+       "min": 199.2,
+       "due": 4,
+       "ins": 0,
+       "b0": 1195.2,
+       "aprUnknown": false
+      },
+      {
+       "id": "g9n6uxw",
+       "onb": false,
+       "name": "Tarjeta 3",
+       "type": "card",
+       "balance": 2407.06,
+       "apr": 24,
+       "min": 200,
+       "due": 14,
+       "ins": 0,
+       "b0": 2407.06
+      },
+      {
+       "id": "wi0dzf1",
+       "onb": false,
+       "name": "Tarjeta 4",
+       "type": "card",
+       "balance": 4952,
+       "apr": 32.03,
+       "min": 307,
+       "due": 11,
+       "ins": 0,
+       "b0": 4952
+      }
+     ],
+     "payments": [
+      {
+       "id": "xoi468u",
+       "debt": "u7og7ev",
+       "date": "2026-10-16",
+       "total": 468.82,
+       "interest": 0,
+       "ins": 0,
+       "gave": [
+        "pay1",
+        "h8"
+       ],
+       "name": "Préstamo 2"
+      },
+      {
+       "id": "5s39ba5",
+       "debt": "u7og7ev",
+       "date": "2026-10-16",
+       "total": 26141,
+       "interest": 4271.82,
+       "ins": 0,
+       "gave": [
+        "h40",
+        "h173",
+        "h346",
+        "h519",
+        "debt1",
+        "s_double"
+       ],
+       "name": "Préstamo 2"
+      },
+      {
+       "id": "57qrq9x",
+       "debt": "qermja6",
+       "date": "2026-10-16",
+       "total": 84,
+       "interest": 0,
+       "ins": 0,
+       "gave": []
+      }
+     ],
+     "budget": 709,
+     "method": "snowball",
+     "cur": "$"
+    },
+    "wizd": {
+     "debts": [
+      {
+       "id": "qermja6",
+       "onb": false,
+       "name": "Compra 1",
+       "type": "cuotas",
+       "balance": 1111.2,
+       "apr": 0,
+       "min": 199.2,
+       "due": 4,
+       "ins": 0,
+       "b0": 1195.2,
+       "aprUnknown": false
+      },
+      {
+       "id": "g9n6uxw",
+       "onb": false,
+       "name": "Tarjeta 3",
+       "type": "card",
+       "balance": 2407.06,
+       "apr": 24,
+       "min": 200,
+       "due": 14,
+       "ins": 0,
+       "b0": 2407.06
+      },
+      {
+       "id": "wi0dzf1",
+       "onb": false,
+       "name": "Tarjeta 4",
+       "type": "card",
+       "balance": 2055,
+       "apr": 32.03,
+       "min": 307,
+       "due": 11,
+       "ins": 0,
+       "b0": 2055,
+       "aprUnknown": false
+      }
+     ],
+     "budget": 1289.37,
+     "method": "snowball"
+    }
+   }
+  ],
+  "flags": []
+ }
+]

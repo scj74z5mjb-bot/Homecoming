@@ -1,0 +1,32 @@
+{
+ "app_v7109h": {
+  "res": [
+   {
+    "js": {
+     "pide": 701,
+     "B": "Bajó la deuda ₡700",
+     "H": "Horas a casa 0 h",
+     "sum": "Intereses ₡0 · 10 de octubre de 2026",
+     "over": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+     "warn": ""
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7109": {
+  "res": [
+   {
+    "js": {
+     "pide": 701,
+     "B": "Bajó la deuda ₡700",
+     "H": "Horas a casa 0 h",
+     "sum": "Intereses ₡0 · 10 de octubre de 2026",
+     "over": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+     "warn": ""
+    }
+   }
+  ],
+  "errs": []
+ }
+}

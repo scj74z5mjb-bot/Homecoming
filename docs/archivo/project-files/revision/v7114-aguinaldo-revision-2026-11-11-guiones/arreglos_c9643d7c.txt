@@ -1,0 +1,21 @@
+== atu_48424533
+{"resumen": "a_tu_ahorro v7.114", "fallan": ["colones", "dolares", "en"]}
+##RC=1 ##T=19s
+== atu_113
+{"resumen": "a_tu_ahorro v7.114", "fallan": ["colones", "dolares", "en"]}
+##RC=1 ##T=17s
+== atu_c96
+{"resumen": "a_tu_ahorro v7.114", "fallan": []}
+##RC=0 ##T=19s
+== c33v2_m2b
+{"resumen": "c33_centimos v7.114", "fallan": ["h6_sinfila"]}
+##RC=1 ##T=233s
+== c33v2_c96
+{"resumen": "c33_centimos v7.114", "fallan": []}
+##RC=0 ##T=234s
+== r2-08 SOLO, c96_113
+"corridas":1,"pasaron":0,"fallaron":["R2-08"
+##RC=1
+== r2-08 SOLO, c96
+"corridas":1,"pasaron":1,"fallaron":[]}
+##RC=0

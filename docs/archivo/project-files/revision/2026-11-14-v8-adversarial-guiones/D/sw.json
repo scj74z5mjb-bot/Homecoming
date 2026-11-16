@@ -1,0 +1,429 @@
+{
+ "R": [
+  {
+   "paso": "1 primera visita (v1)",
+   "pag": {
+    "app": true,
+    "v2": false,
+    "titulo": "Homecoming",
+    "texto": "homecoming English Tu ritmo. Tu plan. Entendé tu deuda, pla",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2": {
+     "n": 65,
+     "index": {
+      "largo": 13413315,
+      "v2": false,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   }
+  },
+  {
+   "paso": "2 servidor apagado, recargar",
+   "pag": {
+    "app": true,
+    "v2": false,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2": {
+     "n": 65,
+     "index": {
+      "largo": 13413315,
+      "v2": false,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 2904,
+   "ok": true
+  },
+  {
+   "paso": "3a servidor con v2, 1.ª recarga",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 4636,
+   "ok": true
+  },
+  {
+   "paso": "3b 4 s después (¿se recargó solo con controllerchange?)",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   }
+  },
+  {
+   "paso": "3c 2.ª recarga",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 3588,
+   "ok": true
+  },
+  {
+   "paso": "3d v2 sin servidor",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 2845,
+   "ok": true
+  },
+  {
+   "paso": "4 modo 500: recargar con servidor",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 4949,
+   "ok": true
+  },
+  {
+   "paso": "4 modo 500: después, sin servidor",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 3808,
+   "ok": true
+  },
+  {
+   "paso": "4 modo 404: recargar con servidor",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 4873,
+   "ok": true
+  },
+  {
+   "paso": "4 modo 404: después, sin servidor",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 3846,
+   "ok": true
+  },
+  {
+   "paso": "4 modo corta: recargar con servidor",
+   "pag": {
+    "app": false,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 6710439,
+      "v2": true,
+      "cierra": false,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 4693,
+   "ok": true
+  },
+  {
+   "paso": "4 modo corta: después, sin servidor",
+   "pag": {
+    "app": false,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 6710439,
+      "v2": true,
+      "cierra": false,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 3623,
+   "ok": true
+  },
+  {
+   "paso": "4 modo cortaconexion: recargar con servidor",
+   "pag": {
+    "app": false,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 24518,
+   "ok": "page.reload: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for navigation "
+  },
+  {
+   "paso": "4 modo cortaconexion: después, sin servidor",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 3888,
+   "ok": true
+  },
+  {
+   "paso": "4 modo portal: recargar con servidor",
+   "pag": {
+    "app": false,
+    "v2": false,
+    "titulo": "Wi-Fi gratis",
+    "texto": "Acepte los terminos para navegar",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 83,
+      "v2": false,
+      "cierra": false,
+      "portal": true,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 4529,
+   "ok": true
+  },
+  {
+   "paso": "4 modo portal: después, sin servidor",
+   "pag": {
+    "app": false,
+    "v2": false,
+    "titulo": "Wi-Fi gratis",
+    "texto": "Acepte los terminos para navegar",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 83,
+      "v2": false,
+      "cierra": false,
+      "portal": true,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "ms": 3515,
+   "ok": true
+  },
+  {
+   "paso": "9 /api/",
+   "pag": {
+    "app": true,
+    "v2": true,
+    "titulo": "Homecoming",
+    "texto": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado",
+    "ctl": true
+   },
+   "cache": {
+    "homecoming-v8.0-vista2-D2": {
+     "n": 65,
+     "index": {
+      "largo": 13413351,
+      "v2": true,
+      "cierra": true,
+      "portal": false,
+      "status": 200
+     },
+     "api": 0
+    }
+   },
+   "conServidor": [
+    1,
+    2
+   ],
+   "sinServidor": "falló (bien): Failed to fetch"
+  }
+ ],
+ "errores": []
+}

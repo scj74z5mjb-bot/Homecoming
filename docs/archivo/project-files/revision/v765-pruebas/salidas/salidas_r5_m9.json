@@ -1,0 +1,254 @@
+{
+ "estados": 41,
+ "corridas": 372,
+ "iguales": 363,
+ "por_rama": {
+  "extra:goes": 38,
+  "extra:spill_1": 34,
+  "extra:all": 50,
+  "raise:raise": 46,
+  "surprise:until_need_ess": 8,
+  "surprise:parte": 30,
+  "job:until_need_ess": 13,
+  "extra:paid_1": 31,
+  "extra:cuo": 10,
+  "surprise:cubre": 9,
+  "job:job": 11,
+  "extra:spill_n": 8,
+  "job:wi_job_zero": 6,
+  "extra:paid_n": 12,
+  "extra:wi_short": 33,
+  "raise:wi_short": 12,
+  "surprise:wi_short": 12,
+  "extra:wi_no_plan": 6,
+  "raise:wi_no_plan": 2,
+  "surprise:wi_no_plan": 1
+ },
+ "difs": [
+  {
+   "n": 2,
+   "k": "job",
+   "v": 0,
+   "f": [
+    [
+     "job",
+     "7.6 meses",
+     "8.3 meses"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "k": "job",
+   "v": 0,
+   "f": [
+    [
+     "job",
+     "1.3 meses",
+     "1.7 meses"
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "k": "job",
+   "v": 0,
+   "f": [
+    [
+     "job",
+     "4.1 meses",
+     "6.3 meses"
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "k": "job",
+   "v": 0,
+   "f": [
+    [
+     "job",
+     "7.8 meses",
+     "8.3 meses"
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "k": "job",
+   "v": 0,
+   "f": [
+    [
+     "job",
+     "6.3 months",
+     "20.2 months"
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "k": "job",
+   "v": 0,
+   "f": [
+    [
+     "job",
+     "5.8 months",
+     "6.3 months"
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "k": "job",
+   "v": 0,
+   "f": [
+    [
+     "job",
+     "1.5 meses",
+     "2 meses"
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "k": "job",
+   "v": 0,
+   "f": [
+    [
+     "job",
+     "5.8 months",
+     "6.3 months"
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "k": "job",
+   "v": 0,
+   "f": [
+    [
+     "job",
+     "2.8 months",
+     "3 months"
+    ]
+   ]
+  }
+ ],
+ "propia_ok": 87,
+ "propia_mal": [
+  [
+   "job",
+   2,
+   7.6,
+   26000,
+   26000,
+   {
+    "rama": "job",
+    "alcanza": "8.3 meses",
+    "sub": "lo básico y tus pagos",
+    "ncaj": 1
+   }
+  ],
+  [
+   "job",
+   4,
+   1.3,
+   137560,
+   137560,
+   {
+    "rama": "job",
+    "alcanza": "1.7 meses",
+    "sub": "lo básico y tus pagos",
+    "ncaj": 1
+   }
+  ],
+  [
+   "job",
+   9,
+   4.1,
+   62451,
+   62451,
+   {
+    "rama": "job",
+    "alcanza": "6.3 meses",
+    "sub": "lo básico y tus pagos",
+    "ncaj": 1
+   }
+  ],
+  [
+   "job",
+   13,
+   7.8,
+   16484,
+   16484,
+   {
+    "rama": "job",
+    "alcanza": "8.3 meses",
+    "sub": "lo básico y tus pagos",
+    "ncaj": 1
+   }
+  ],
+  [
+   "job",
+   20,
+   6.3,
+   272523,
+   272523,
+   {
+    "rama": "job",
+    "alcanza": "20.2 months",
+    "sub": "essentials and your payments",
+    "ncaj": 1
+   }
+  ],
+  [
+   "job",
+   23,
+   5.8,
+   102,
+   102,
+   {
+    "rama": "job",
+    "alcanza": "6.3 months",
+    "sub": "essentials and your payments",
+    "ncaj": 1
+   }
+  ],
+  [
+   "job",
+   25,
+   1.5,
+   119363,
+   119363,
+   {
+    "rama": "job",
+    "alcanza": "2 meses",
+    "sub": "lo básico y tus pagos",
+    "ncaj": 1
+   }
+  ],
+  [
+   "job",
+   29,
+   2.8,
+   10881,
+   10881,
+   {
+    "rama": "job",
+    "alcanza": "3 months",
+    "sub": "essentials and your payments",
+    "ncaj": 1
+   }
+  ]
+ ],
+ "propia_sin": 1,
+ "oculto_int_0": 10,
+ "oculto_int_cuo": 34,
+ "meses_uno": 22,
+ "mas_int": 1,
+ "errores_consola": [
+  "v765: console: Failed to load resource: net::ERR_FILE_NOT_FOUND"
+ ],
+ "n_difs": 9,
+ "n_propia_mal": 8
+}

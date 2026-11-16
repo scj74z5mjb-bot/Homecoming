@@ -1,0 +1,127 @@
+{
+ "app": "app",
+ "empate_bola_fila": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "x",
+      3,
+      0,
+      2
+     ],
+     [
+      "y",
+      3,
+      0,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 3,
+     "y": 3
+    },
+    "hechas": [],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      65000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo X en 2 meses dic. 2026",
+     "2 Préstamo Y en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo X ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "y",
+      3,
+      0,
+      2
+     ],
+     [
+      "x",
+      3,
+      0,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 2,
+     "y": 2
+    },
+    "hechas": [
+     "y"
+    ],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      35000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo Y en 2 meses dic. 2026",
+     "2 Préstamo X en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo Y ›",
+    "paso": {
+     "id": "y",
+     "T": 30000,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   }
+  ],
+  "errores": []
+ }
+}

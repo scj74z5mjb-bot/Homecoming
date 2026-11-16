@@ -1,0 +1,521 @@
+[
+ {
+  "area": "6by (N4, F3): completar el pago de una deuda N2 ya no adelanta «Terminás». Rama nueva de monthEnd en la v7.116 (09759673), contra la v7.115 y contra una copia de la v7.116 sin la rama (mut/m0_revert).",
+  "leido": [
+   "Spec 6by entera (l. 5620–5818): 6by.1, 6by.2 (La regla 5666–5676, Qué no cambia 5707–5712, Lo que sí cambia 5714, Lo que no resuelve 5716), 6by.3 (116-Q36 y 116-Q37, 5724–5730) y 6by.4",
+   "116-Q39, 116-Q41 y 116-Q44 (l. 6578–6583)",
+   "8e.1 B (l. 1410–1420, con la nota de la v7.116 en 1412), F3 (l. 1296), 8e.4, 8e.5 H4 (1426), 8e.6 H5, 8e.9 H8 (1444), la nota N4 tachada (1455)",
+   "6bo.7 reglas 1 a 9 (l. 7378–7420), regla 1 del interés por moneda (1568), 6bn.2 «el umbral vale 1 en las dos monedas» (7554), 6t.7 punto 6 (3608)",
+   "Código en app116.html: monthEnd (3584–3589), planEndQ (3593–3596), f5Base, monthBase, xcOf, insLeft (3392), payInt y estInterest (3393–3398), principalOf y redOf (1943–1944), advP, balAdv, monthRegular (2061–2063), monthPayments (2099–2117), payAsk y payRec (3410–3416), simulate (1977–2006), minVsPlan (3562–3570), moreTo, more0 y targetDebt (2072–2076), wiNeed (4159), ceroFix (2145) y load (1898), debtSave (4132)",
+   "Quién usa planEndQ y monthEnd: Tu plan 2386, Tu lista 2790, minVsPlan 3563, Armá tu plan 3776, 3875 y 3897, ¿Y si…? 4189, moreTo 2072",
+   "Pruebas: pruebas/v7116/n4_f3.py entera (incluido su modelo fin_mes1); rev761/modelo.py (fin_mes1_b, terminas_b); ronda3/extras_azar.py entera (ronda4 y ronda5 solo cambian el texto del assert); la excepción N2 de F4 en ronda2–5/quitadas_azar.py; v7114/p006/t08_dia_del_adelanto.py (solo el encabezado y el estado)"
+  ],
+  "hallazgos": [
+   {
+    "id": "6by-1",
+    "titulo": "Ninguna prueba de 6by cubre una N2 pagada con un adelanto (balAdv): el mutante que usa d.balance sobrevive",
+    "tipo": "prueba débil",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "6by.2, l. 5714: «Donde esta sección dice «saldo de hoy», el código usa el saldo con los adelantos (balAdv), como pide la regla 9.» y 6bo.7 regla 9, l. 7420: «El día del adelanto no se mueve «Terminás»…». 6by.4 no pide ningún caso con adelanto.",
+    "ejemplo": "14 oct, bola de nieve, ₡30,000 al mes. Banco Azul ₡50,000 al 24 %, mínimo ₡5,000, «Ya pagué» ₡12,000. Tarjeta Roja ₡616,500 al 36 %, mínimo ₡18,000, «Ya pagué» ₡18,000 (todo interés, N2). Después «¿Ya pagaste?» de noviembre: ₡60,000 (interés ₡18,495, mes 2026-11). v7.116: «Terminás» 38 → 38 (bien) y F.bal ₡616,995. El mutante m3 (`return cents(d.balance+pi+pf)`): 38 → 34 el mismo día del adelanto y F.bal ₡575,490. Aun así pasa 10 de 10 casos de n4_f3.py. La app está bien; falta el caso en la prueba. t08 de v7114/p006 no lo cubre: por lectura, sus pagos de octubre son de ₡500,000 y tienen capital, así que la rama N2 no se activa (no lo corrí con m3).",
+    "reproduccion": "cd <revisor>/v116/wf/6by; APP=116 python3 sondas_a.py s13_adelanto_n2 da m 38/38/38; APP=mut/m3_saldo_sin_adelantos python3 sondas_a.py s13_adelanto_n2 da 38/38/34 (salida en a3_m3_saldo_sin_adelantos.jsonl). n4_f3 con APPDIR=mut/m3_saldo_sin_adelantos: 10 de 10 PASA (n4_m3_saldo_sin_adelantos.log).",
+    "confianza": "alta"
+   },
+   {
+    "id": "6by-2",
+    "titulo": "En dólares (y en otra moneda que no sea ₡) completar una fila N2 todavía adelanta «Terminás»: el umbral de 116-Q37 vale $1",
+    "tipo": "el spec no lo dice",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "116-Q37, l. 5730: «Umbral de ₡1. Lo que no se cubrió cuenta solo desde ₡1. Así, los céntimos del redondeo de la hoja no mueven nada.» y 6by.2, l. 5676. Pero la regla 1 del interés (l. 1568) dice que fuera de colones la hoja guarda el interés al céntimo, así que no hay redondeo que esconder. F3, l. 1296: anotar un pago normal no mueve la fecha. El código compara pi+pf contra 1 en cualquier moneda. La única guía es 6bn.2 (l. 7554), que fija el umbral de DEUDA_EN_CERO en 1 en las dos monedas.",
+    "ejemplo": "Moneda $, 14 oct, bola de nieve, $60 al mes. Tarjeta Roja $963 al 30 % (interés $24.08), mínimo $23.88: la fila pide $24. Banco Azul $300 al 24 %, mínimo $15, pagado con «Ya pagué». Se paga la fila de Tarjeta Roja con lo que trae la hoja: $24, todo interés, y quedan $0.08 sin cubrir. Antes de pagar, Deudas dice «Terminás todo en unos 30 meses» (m 31, F.bal $963.08). Después dice «29 meses» (m 30, F.bal $963). Pasa igual en la v7.115: no es regresión de la v7.116, pero 6by no lo arregla fuera de colones. En una rejilla de 540 estados se mueve en 6 en dólares y en 0 con la misma rejilla en colones (×500). Pregunta para App: ¿el umbral es 1 unidad de la moneda o ₡1? Los dólares como función salieron de la beta (l. 2197), pero el selector de moneda sigue en Ajustes.",
+    "reproduccion": "cd …/wf/6by; APP=116 python3 dolar_hoja.py y APP=115 python3 dolar_hoja.py: los dos dan antes m 31 «30 meses», después m 30 «29 meses». CUR='$' APP=116 python3 dolares.py da se_mueve 6 de 540, y lo mismo con APP=115. CUR='₡' K=500 APP=116 python3 dolares.py da 0 de 540.",
+    "confianza": "alta"
+   },
+   {
+    "id": "6by-3",
+    "titulo": "El modelo propio de n4_f3.py (fin_mes1) cuenta la plata extra en la base, contra F1 y contra modelo.py",
+    "tipo": "nota",
+    "severidad": "nota",
+    "regla_spec": "6by.2, l. 5668: pi es «el de su base F1 en céntimos, menos el ya anotado». 8e.5 (l. 1426) y 8e.9 (l. 1444): «La base del mes (F1) no cuenta la plata extra». En cambio, el docstring de fin_mes1 dice «saldo de hoy + todo el capital anotado este mes, normal y extra».",
+    "ejemplo": "Préstamo Rojo ₡607,000 al 36 %, cuota ₡18,000, póliza ₡1,500. «Ya pagué» ₡18,000 con la hoja (₡16,500 de interés, ₡1,500 de póliza, capital ₡0) y después «Me cayó plata extra» ₡100,000. La app da F.bal ₡507,000, igual que rev761/modelo.py: el interés de F1 es ₡15,210, menor que los ₡16,500 anotados, así que pi = 0. n4_f3.fin_mes1 da ₡508,710. Hoy ningún caso de n4_f3 llega aquí: c8_cero_n2_extra deja el saldo en ₡0. Si se agrega un caso de «N2 pagada más plata extra a la misma deuda», la prueba fallaría con una app correcta.",
+    "reproduccion": "cd …/wf/6by; python3 oraculo.py da app_F_bal 507000, rev761_modelo_fin 507000 y n4_f3_fin_mes1 508710.0.",
+    "confianza": "alta"
+   },
+   {
+    "id": "6by-4",
+    "titulo": "El ejemplo de more0 en «Qué no cambia» de 6by.2 trae una cifra mal: con «₡1,000 de interés» no sale «Tarjeta A»",
+    "tipo": "nota",
+    "severidad": "nota",
+    "regla_spec": "6by.2, l. 5709: «tarjeta B ₡601,000 al 24 % (mínimo ₡9,000, pago de ₡9,000 con ₡1,000 de interés), ₡40,000 a una deuda quitada, ₡60,000 al mes, bola de nieve: la v7.115 dice «Tarjeta A … 28 meses» y la v7.116 «Tarjeta B … 30 meses».»",
+    "ejemplo": "Escrito tal cual (interés ₡1,000, capital ₡8,000): la v7.115 dice «Lo de más va a Tarjeta B. Terminás todo en unos 29 meses.» y la v7.116 «Tarjeta B … 30 meses». Con ₡1,000 de capital (₡8,000 de interés) sale exactamente lo del spec: la v7.115 «Tarjeta A … 28 meses» y la v7.116 «Tarjeta B … 30 meses». En la v7.116, Tu plan, targetDebt, ¿Y si…? («Va a Tarjeta B») y el paso 5 nombran la misma deuda. La app cuadra; lo que hay que corregir es el texto del spec.",
+    "reproduccion": "cd …/wf/6by; python3 foto.py more0_AB (foto.log) y python3 foto.py more0_AB_cap1000 (foto2.log). Las cifras por versión están en foto_more0_AB*.json.",
+    "confianza": "alta"
+   },
+   {
+    "id": "6by-5",
+    "titulo": "Para contarle a Wilmer: con N2 y more0, el 3 nov la fecha se mueve 2 meses y «Lo de más va a» cambia de deuda",
+    "tipo": "nota",
+    "severidad": "nota",
+    "regla_spec": "116-Q41 (3), l. 6580: «La excepción N2 de F4 puede adelantar más de un mes.» 116-Q44, l. 6583: «Se le cuenta a Wilmer con el ejemplo».",
+    "ejemplo": "Es el caso corregido de 6by-4: Tarjeta A ₡600,000 al 36 % paga ₡15,000, todo interés; Tarjeta B ₡601,000 al 24 % paga ₡9,000 con ₡1,000 de capital; ₡40,000 a una quitada; ₡60,000 al mes. En la v7.116, el 14 oct da m 31 (abr. 2029) y «Lo de más va a Tarjeta B». El 3 nov da m 28 (feb. 2029) y «Tarjeta A». En la v7.115 el salto salía el 14 oct, al pagar la fila de A (F3). Está dentro de la regla de 116-Q44, así que no es error. Pero es un ejemplo más fuerte que el de la semilla 29: son dos meses y cambia la deuda nombrada.",
+    "reproduccion": "cd …/wf/6by; python3 nov_ab.py da: v116 14 oct m 31 [Tarjeta B]; v116 3 nov m 28 [Tarjeta A]; v115 14 oct m 29 [Tarjeta A]; v115 3 nov m 28 [Tarjeta A].",
+    "confianza": "alta"
+   },
+   {
+    "id": "6by-6",
+    "titulo": "La póliza que falta (pf) va al saldo pero no a fee: no se ve en ninguna pantalla",
+    "tipo": "nota",
+    "severidad": "nota",
+    "regla_spec": "6by.2, l. 5670: «Esa parte también suma al interés del mes 1 (int e ii)»; sobre fee no dice nada. 8e.1 B, l. 1416: «Los intereses del mes 1 son los ya anotados más los que faltan; las pólizas, igual.»",
+    "ejemplo": "nopf_poliza (Préstamo Rojo ₡607,000, póliza escrita ₡0): F.bal ₡608,710 (incluye pf ₡1,500) y F.fee 0. Es coherente con la rama de la fila con algo que falta: ahí fee suma min(pf, a), que con a = 0 da 0. F.fee solo se lee en simulate (l. 1990) y R.fees no se lee en ningún lado (grep: fees solo aparece en las líneas 1982–2006). No cambia ninguna cifra visible.",
+    "reproduccion": "grep -noE '[A-Za-z0-9_]*\\.fees?\\b' app116.html da solo 1990:F.fee. En sondas_a.py s1b_extra_despues_nopf se ve F_fee 0 con F_bal 608710.",
+    "confianza": "alta"
+   },
+   {
+    "id": "6by-7",
+    "titulo": "La guarda «saldo de hoy > ₡0.005» reabre por un rato una deuda de ₡0.50 cambiada a mano (DEUDA_EN_CERO dice que está terminada)",
+    "tipo": "nota",
+    "severidad": "nota",
+    "regla_spec": "6by.2, l. 5675: «el saldo de hoy es mayor que ₡0.005: una deuda pagada a cero no se reabre». 6t.7 punto 6 (l. 3608, DEUDA_EN_CERO = 1): con menos de ₡1 y pagos de este mes, la deuda está terminada. La app sigue al pie de la letra a 6by.2.",
+    "ejemplo": "Préstamo Rojo ₡607,000, «Ya pagué» ₡18,000 con interés ₡18,000 y póliza escrita ₡0. Después, con «Cambiar», el saldo pasa a ₡0.50 (debtSave). Antes de recargar, la v7.116 da F.bal ₡1,500.50 (la v7.115 da ₡0.50); «Terminás» da m 5 en las dos. Al recargar, ceroFix la deja en ₡0 y las dos dan m 4. Solo dura hasta recargar y pide escribir el saldo a mano.",
+    "reproduccion": "cd …/wf/6by; APP=116 python3 cero.py da tras_cambiar_050 F_bal [1500.5, …], m 5 y tras_recargar F_bal [0, …], m 4. APP=115 da F_bal [0.5, …] y m 5.",
+    "confianza": "media"
+   }
+  ],
+  "comprobado_bien": [
+   "n4_f3.py en la v7.116, los 11 casos sin el barrido: 11 de 11 PASA y sin errores de consola (SOLO=caso14,…,c10_nada_anotado APPDIR=tree/app V115=v115/app; base116.log).",
+   "La rama nueva cumple 6by.2 punto por punto. Lo medí con las hojas de la app en 13 escenarios (sondas_a.py; a116.jsonl, a2_116.jsonl). Se activa solo con la fila pagada, capital ₡0 en los pagos normales del mes (Σ principalOf de monthRegular), saldo con adelantos > ₡0.005 y pi+pf ≥ 1; pi sale de F1 en céntimos menos lo anotado y pf de insLeft. Por escenario: 8e.5, interés anotado mayor que el de F1 después de plata extra (s1: pi 0, ₡507,000); el mismo con la póliza escrita ₡0 (s1b: ₡508,500 = ₡507,000 + pf ₡1,500); plata extra antes del pago (s5: deja de ser N2, ₡505,710); céntimos en el saldo (s2: ₡616,500.37 → ₡616,995.38); tres pagos normales de ₡6,000 (s4b: «Terminás» 38/38/38/38 y ₡616,995); pago menor que la póliza (s7: la hoja no lo anota, y al completar la fila ₡608,710); compra a cuotas al 0 % (s3: nunca se activa); «Sí, era todo» en un préstamo con póliza (s10: ₡704,500 = ₡700,000 + ₡4,500, contra ₡700,000 en la v7.115); con «No» (s10b: ₡692,500 y 51 sin cambio); adelanto (s13: 38 sin moverse). Donde modelo.py de rev761 aplica (sin all:1 y sin mes), la app da lo mismo cifra por cifra.",
+   "F3 con N2 en la v7.116: en s1, s1b, s2, s4b, s7, s10b, caso14, t2_entero y nopf, anotar con la hoja no cambia «Terminás». En s10 («Sí, era todo») pasa de 51 a 52 en la v7.115 y en la v7.116: es «Sí, se corre» (6by.2).",
+   "(b) Comparé lo visible en la v7.116 contra la misma v7.116 sin la rama 6by (mut/m0_revert), en 5 estados armados con las hojas (sie_todo, caso14, t2_entero, more0_AB, more0_AB_cap1000; foto.py). Cambian solo «Terminás» en Tu plan, las fechas de Progreso, ¿Y si…? (meses y «Menos intereses»), el paso 5 (fecha, meses, «queda en cero») y R.interest y payoff. Con more0 cambian además «Lo de más va a», targetDebt, ¿Y si…? «Va a» y «pasan a». No cambian Hoy, Tu plata, las filas de «Cuánto va», monthParts ni wiNeed (H5). Todo eso está en 6by.2 «Lo que sí cambia» y «Qué no cambia», o en 8e.1 B «Dónde» (los meses e intereses de ¿Y si…?). En los 5 estados, los números de función de la v7.115 son iguales a los de m0_revert.",
+   "ii solo lo usa minVsPlan (l. 3568). Con una N2 activada el mínimo no cubre el interés, así que «solo el mínimo» nunca termina y minVsPlan devuelve {never}: lo vi en 5 de 5 estados. El cambio de ii no se ve ahí. «Tus intereses» cambia por R.interest, como dice el spec.",
+   "Tabla de 6by.2, cifra por cifra (extras_azar semilla 1, SOLO=2,39). Caso 2: intereses ₡72,622.43 → ₡74,607.02, mes 1 ₡599,000 → ₡600,708.60, ¿Y si…? ₡36,676 → ₡38,661. Caso 39: ₡174,113.22 → ₡174,474.62, ₡225,000 → ₡225,125, ₡76,252 → ₡76,614. Las fechas no cambian (ext1_app.log contra ext1_m0_revert.log).",
+   "Caso 14 de 6by.1: la v7.116 da ago. 2034 → ago. 2034 → jul. 2034 con la excepción N2 de F4 y sin fallas. Con la rama quitada da F3 2034-08 → 2034-07.",
+   "(d) Semilla 29, caso 8 de 116-Q44 (Banco Azul es un préstamo de ₡244,000 al 36.48 %, mínimo ₡7,000, póliza ₡1,500). La v7.116 da F.bal ₡245,917.60, fechas 2029-06 → 2029-06 → 2029-07, y la excepción vale porque coincide con modelo.terminas_b para noviembre. La v7.115 da 2029-07 desde el 14 oct y falla contra el modelo (34 contra 33): el salto estaba en F3 y 6by lo pasó a F4, como dice 116-Q44 (ext29_*.log).",
+   "(c) Leí el código de la excepción en extras_azar (rondas 3 a 5) y en quitadas_azar (rondas 2 a 5). Pide una N2 (mínimo < interés + póliza) con pagos normales del mes sin capital, y que la fecha del 3 nov sea igual a la del modelo para noviembre. Octubre queda amarrado por el modelo (punto 1, o Tu plan en quitadas_azar) y por F3. Un error tiene que pasar por esos tres controles para esconderse. Los mutantes m2 y m5 lo muestran: la excepción se concedió en noviembre, pero el caso falló igual por F3 o por el modelo de octubre."
+  ],
+  "mutantes": [
+   {
+    "descripcion": "m0_revert: se quita la rama 6by (`if(x&&x.paid)return b0;`, como la v7.115)",
+    "prueba": "n4_f3.py, 10 casos sin barrido y sin c10; extras_azar ronda3 semilla 1 SOLO=2,14,39",
+    "murio": true,
+    "detalle": "n4_f3: fallan 4 de 10 (caso14, t2_entero, nopf_poliza y sie_todo; los 6 controles pasan, como debe ser). extras_azar: falla el caso 14 por F3 (2034-08 → 2034-07). Los casos 2 y 39 pasan en extras_azar porque ahí solo cambian intereses, y el barrido de n4_f3 los compara aparte."
+   },
+   {
+    "descripcion": "m1_sin_pi_en_saldo (adelanta): `return cents(b0+pf)`; el interés que falta suma a int pero no al saldo",
+    "prueba": "n4_f3.py, 10 casos; extras_azar semilla 1 SOLO=2,14,39 y semilla 29 SOLO=8",
+    "murio": true,
+    "detalle": "n4_f3: fallan 4 de 10 (caso14: «Terminás» 95 → 94; t2: 38 → 37; nopf y sie_todo por el final del mes 1). extras_azar: F3 en el caso 14; en la semilla 29, caso 8, la app da 34 y el modelo 33."
+   },
+   {
+    "descripcion": "m2_pi_sin_restar (atrasa): pi = interés entero de F1, sin restar lo anotado",
+    "prueba": "n4_f3.py, 10 casos; extras_azar semilla 1 SOLO=2,14,39 y semilla 29 SOLO=8",
+    "murio": true,
+    "detalle": "n4_f3: fallan 5 de 10 (además c9b_centimos_n2). extras_azar: F3 en el caso 14 (2034-08 → 2035-11) y el modelo en el 39 (45 contra 44). En el 14 y el 39 la excepción de F4 se concedió, pero el caso falló igual por F3 o por el modelo de octubre."
+   },
+   {
+    "descripcion": "m3_saldo_sin_adelantos: `return cents(d.balance+pi+pf)` en vez de balAdv",
+    "prueba": "n4_f3.py, 10 casos",
+    "murio": false,
+    "detalle": "Pasan 10 de 10. En la app mueve «Terminás» de 38 a 34 el día de un adelanto a una N2 pagada (sondas_a.py s13_adelanto_n2). Ver hallazgo 6by-1."
+   },
+   {
+    "descripcion": "m4_ii_sin_pi: en la rama nueva, ii[i]=rec (sin pi); int y el saldo quedan bien",
+    "prueba": "n4_f3.py, 10 casos",
+    "murio": true,
+    "detalle": "Fallan 4 de 10, solo por ok_*_interes_de_la_deuda_igual_al_modelo (con_modelo compara F.ii). En pantalla casi no se ve: minVsPlan da {never} con N2."
+   },
+   {
+    "descripcion": "m5_cortar_dos_ramas: la otra salida de 116-Q36 (rama pagada como la v7.115, y en la rama con algo que falta el saldo nunca sube). Cumple F3 y F4 a la vez, pero rompe 8e.1 B",
+    "prueba": "n4_f3.py SOLO=caso14,t2_entero,nopf_poliza,sie_todo; extras_azar semilla 1 SOLO=2,14,39 y semilla 29 SOLO=8",
+    "murio": true,
+    "detalle": "n4_f3: 4 de 4 fallan (por ejemplo ok_pre_antes_95_meses). extras_azar: no hay falla de F3 ni de F4, pero el modelo lo atrapa (caso 14: 94 contra 95; semilla 29, caso 8: 34 contra 33). El ancla al modelo funciona aunque F3 y F4 se cumplan."
+   }
+  ],
+  "dudas": [
+   "Moneda distinta de ₡ (6by-2): no sé si App quiere el umbral en 1 unidad (como DEUDA_EN_CERO, 6bn.2) o en ₡1. Con 1 unidad, F3 sigue rota en dólares igual que en la v7.115.",
+   "No corrí el barrido completo de n4_f3 (59 casos en cada versión, unos 10 minutos cada uno) porque lo corre otro. Corrí solo los casos 2, 14 y 39 de la semilla 1 y el 8 de la semilla 29, en la v7.116, la v7.115 y los mutantes.",
+   "No corrí t08_dia_del_adelanto.py con m3: digo que no lo cubre por lectura (sus pagos de octubre tienen capital).",
+   "modelo.py de rev761 no maneja «Sí, era todo» (all:1) ni el campo mes, así que en s10 y s13 la diferencia con la app es del modelo, no de la app. Para esos dos comparé con una cuenta escrita desde 6by.2 (mio en sondas_a.py), que da lo mismo que la app.",
+   "Todo es en Chromium con reloj fijo. No comprobado en iPhone."
+  ]
+ },
+ {
+  "area": "6bv.2 (K064): con more0, «Lo de más va a» nombra desde la lista del mes 2 (moreTo con h.slice(1)); las cuatro pantallas de 8e.3 H3",
+  "leido": [
+   "spec 6bv entera (l. 6219–6273): 6bv.1 a 6bv.4",
+   "spec 8e.3 H3 (l. 1422), 8e.1 B (l. 1409–1421), 8e.5 H4 (l. 1424–1430, «cuenta para el piso de 8d.1»), 8e.7 H6, 8d.1 (l. 1398, el piso)",
+   "spec 6bh.3 K064 (l. 7840–7848: c «con el interés ya anotado, 8e.5»)",
+   "spec 116-Q41 (l. 6580), 116-Q50 (l. 6589), 6by.2 donde habla de «Lo de más va a» (l. 5709, 5714)",
+   "app.diff completo de las funciones del área: en esta área solo cambia el bucle de moreTo (l. 2072); more0, targetDebt, bud1, f5Base, m5/tg5, wiOrder, extraTarget y la lista de Tu plan quedan iguales",
+   "código v7.116: simulate (l. 1977, el piso con liveMins y firstLess), monthSplit, liveName, moreTo, more0, targetDebt, d1State, goneOf/goneSum, bud1, monthPayments, monthEnd (con 6by.2), f5Base, planEndQ, wiOrder, wiNeed, extraTarget, moreNobody, shWhatIf (rama extra), paso 5 (m5, tg5, wizTarget), Tu plan (l. 2384), dueMin/cDue",
+   "pruebas: v7116/k064_nombres.py y _c116.py, rev761/ronda5/quitadas_azar.py (generar) y modelo.py (more0_b y su nota sobre el interés anotado)"
+  ],
+  "hallazgos": [
+   {
+    "id": "6bv2-1",
+    "titulo": "k064_nombres.py no prueba la regla con un pago de la bienvenida (modos cubierto, repartir y preguntar de D1)",
+    "tipo": "prueba débil",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "6bv.2 (l. 6238): «Cuando `more0` es verdadero, el mes 1 queda en los mínimos de la base por lo de las deudas quitadas. Entonces «Lo de más va a» no mira la lista del mes 1». En modo cubierto moreTo va por otro camino (first: null, sin monthEnd; 8e.1 B l. ~1418: «Donde F2 usa el arreglo de antes (D1 «covered» …) … «Lo de más va a» también»). Con un pago de la bienvenida sin asignar, g ≥ pago del mes, así que more0 es verdadero siempre que el pago pase los mínimos.",
+    "ejemplo": "Tarjeta Roja, tarjeta, ₡300,000 al 36 %, mínimo ₡15,000.45; Banco Azul, préstamo, ₡500,000 al 24 %, cuota ₡20,000; Casa Gris, tarjeta, ₡20,000 al 30 %, mínimo ₡5,000. Pago de la bienvenida de ₡60,000 el 3 oct a la deuda de la bienvenida, ya quitada. ₡55,000 al mes, bola de nieve, 14 oct 2026. Modo «covered», more0 verdadero. La v7.116 dice «Lo de más va a Casa Gris y Tarjeta Roja.» (la lista del mes 2); la v7.115 decía «Lo de más va a Casa Gris.». Un mutante que no aplica la regla cuando hay pago de la bienvenida vuelve a «Casa Gris.» y pasa toda la prueba. En 300 estados «cerca del final» hay 46 en esos modos con more0 (22 cubierto, 18 repartir, 6 preguntar), y la lista cambia en 18. Los 240 estados del barrido tienen 0 pagos de la bienvenida, y la referencia REF_H3 devuelve null cuando planEndQ no tiene q, así que no puede juzgar el modo cubierto. La app parece seguir el spec, pero ninguna referencia aparte lo comprueba.",
+    "reproduccion": "Mutante <revisor>/v116/wf/6bv2/mut_d1/index.html (more0(E,budget,g)&&!(D.mode==='covered'||D.att.length||D.P>0)?h.slice(1):h). Comando: cd tree/pruebas && APPDIR=…/wf/6bv2/mut_d1 SOLO=frase_46,frase_114,frase_92,sin_more0,barrido CHROME=… V115=… python3 v7116/k064_nombres.py → …/wf/6bv2/k064_mut_d1.txt: frase ×3 con la frase bien, sin_more0 PASA, barrido «ok_h3_en_todos_los_estados_con_more0»: true (163 con more0). Lo único que falla es el control de git, que falla igual con la app (6bv2-4). Lo que se ve: python3 …/wf/6bv2/sonda.py casos_d1.json sal_d1.json …/mut_d1=mut_d1 → «Lo de más va a Casa Gris.»; con la app (sal_mano.json, E5_cubierto) → «… Casa Gris y Tarjeta Roja.»",
+    "confianza": "alta"
+   },
+   {
+    "id": "6bv2-2",
+    "titulo": "Con more0 y nadie que reciba lo de más desde el mes 2, Tu plan quita la frase pero las otras tres pantallas siguen nombrando una deuda",
+    "tipo": "el spec no lo dice",
+    "severidad": "nota",
+    "regla_spec": "8e.3 H3 (l. 1422): «las cuatro nombran la de F6 («Lo de más va a»)». 6bv.2 (l. 6238): «toma la primera lista con alguna deuda desde el mes 2». El spec no dice qué pasa si desde el mes 2 ninguna lista tiene una deuda (el plan termina en el mes 1 o 2 con los mínimos). 6bv.2 (l. 6241) dice que no cambia «ningún otro texto».",
+    "ejemplo": "E2: Tarjeta Roja, tarjeta, ₡8,000 al 24 %, mínimo ₡5,000.45; Banco Azul, préstamo, ₡9,000 al 24 %, cuota ₡6,000; ₡30,000 pagados el 3 oct a una deuda quitada; ₡35,000 al mes, bola de nieve. more0 verdadero; hits = [[Tarjeta Roja] (₡0.55 de K064), []]. La v7.116 dice en Tu plan «Pagás ₡35,000 al mes: ₡23,999 más que tus pagos. Eso de más va a una sola deuda a la vez. Terminás todo en 1 mes.», sin «Lo de más va a». targetDebt, «Empezás por», ¿Y si…? («Va a Tarjeta Roja.») y «Me cayó plata extra» siguen nombrando Tarjeta Roja. La v7.115 decía además «Lo de más va a Tarjeta Roja.». Lo de la v7.116 no es falso: Tarjeta Roja nunca recibe más que céntimos. Pero las cuatro ya no nombran lo mismo, y «Eso de más va a una sola deuda a la vez.» queda sin decir a cuál. Medido: 7 de 222 estados con more0 «cerca del final» (f7_55, 74, 80, 124, 171, 179, 293); 0 de 320 con more0 en quitadas_azar, semillas 1 a 4. Pregunta para App: ¿se queda así, o se documenta en 6bv.2?",
+    "reproduccion": "…/wf/6bv2/casos_tarjeta.json; python3 …/wf/6bv2/tarjeta.py casos_tarjeta.json <tree/app>=v116 <v115/app>=v115 → …/wf/6bv2/tarjeta.txt (también E1b: termina en el mes 1, igual). Conteo: python3 lote.py casos_fin.json lote_fin_v116.json <tree/app> (y v115) → «v116 sin frase y v115 con frase: 7».",
+    "confianza": "alta"
+   },
+   {
+    "id": "6bv2-3",
+    "titulo": "more0 no cuenta el interés ya anotado (8e.5) que sube el piso de 8d.1: con el mes 1 en el piso, los céntimos de K064 todavía deciden la lista",
+    "tipo": "el spec no lo dice",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "Título de 6bv.2 (l. 6236): «Los céntimos que K064 redondea hacia arriba no cuentan como lo de más al nombrar». H3 (l. 1422): «deja el mes 1 en ₡0 de más (el pago del mes 1 de 8d.1 queda en los mínimos de la base)». 8e.5 (l. 1427): «Lo que se cobra con esta regla también cuenta para el piso de 8d.1». 6bh.3 (l. 7842): c se cuenta «con el interés ya anotado, 8e.5». En cambio 6bv.1 (l. 6228) dice que bud1 es «la suma de los mínimos ya redondeados (dueMin)», y more0 usa dueMin sin el interés anotado. modelo.py (more0_b) eligió esa lectura y anota que, con el interés anotado, 13 de 240 estados cambian de lado.",
+    "ejemplo": "E4d: Tarjeta Roja, tarjeta, saldo hoy ₡4,000 al 36 %, mínimo ₡15,000; pagó ₡15,000 el 5 oct (₡9,000 de interés) y ₡290,000 de plata extra el 8 oct. Banco Azul, préstamo, ₡400,000 al 24 %, cuota ₡20,000.45. Casa Gris, tarjeta, ₡30,000 al 30 %, mínimo ₡10,000. ₡30,000 pagados el 3 oct a una deuda quitada; ₡72,000 al mes, bola de nieve. La app da m = 34,121, mínimos con el interés anotado = 43,001 y bud1 = 42,000, así que more0 es falso. Pero el motor paga en el mes 1 el piso de ₡43,001, y lo de más son solo los ₡0.55 de K064, que van a Casa Gris. hits = [[Casa Gris], [Casa Gris, Banco Azul]]. Tu plan dice «Lo de más va a Casa Gris.». Con la cuota de Banco Azul en ₡20,000 (E4e) dice «Lo de más va a Casa Gris y Banco Azul.»: ₡0.45 cambian la frase, que es el síntoma de 6bv.1. La primera deuda es la misma en las cuatro pantallas. Viene de antes: la v7.115 da lo mismo. Al azar casi no pasa: 11 de 780 estados caen en ese hueco, y en 0 cambia el nombre. Es de la familia de 116-Q50, aunque no es el mismo caso (aquí el mes 1 no tiene nada de más).",
+    "reproduccion": "…/wf/6bv2/casos_e4.py → casos_e4.json; python3 …/wf/6bv2/sonda.py casos_e4.json sal_e4.json <tree/app>=v116 <v115/app>=v115 → …/wf/6bv2/sal_e4.json (E4d_int1_centimos, E4e_int1_sin_centimos y el control E4f_sin_extra, con more0 verdadero). Conteo al azar: lote.py sobre casos_barrido.json, casos_s34.json y casos_fin.json, campo more0L.",
+    "confianza": "media"
+   },
+   {
+    "id": "6bv2-4",
+    "titulo": "frase_46/114/92 fallan fuera de un repositorio git (control c1423d0d), aunque la app esté bien",
+    "tipo": "nota",
+    "severidad": "nota",
+    "regla_spec": "6bv.4 punto 1 (l. 6263): «con `c1423d0d` los nombres coinciden».",
+    "ejemplo": "En el árbol de revisión (git archive, sin .git), carpeta_pre() hace `git -C RAIZ archive c1423d0d` y falla. El resultado es «ok_control_c1423d0d_se_pudo_sacar_con_git: false», y frase_46, frase_114 y frase_92 salen FALLA con la v7.116. Lo comprobé aparte, sacando c1423d0d del repo (solo lectura): los nombres coinciden con la v7.116 en 3 de 3 (s1_46 «Tarjeta Roja, Casa Gris y Banco Azul», s1_114 «Casa Gris y Banco Azul», s2_92 «Banco Azul y Moto Verde»).",
+    "reproduccion": "…/wf/6bv2/k064_app.txt (falla solo ese control). Comprobación aparte: git -C /home/user/Homecoming archive c1423d0d app/… → …/wf/6bv2/pre/app; python3 lote.py casos_k3.json lote_k3_pre.json pre/app",
+    "confianza": "alta"
+   }
+  ],
+  "comprobado_bien": [
+   "(a) Las cuatro nombran la misma primera deuda con more0, contra una referencia de H3 sin moreTo (el final del mes 1 de planEndQ, después simulate, la primera lista con liveName): barrido de k064_nombres en 163 de 163 estados con more0 (semillas 1 y 2; corrido con mut_d1, que en esos 240 estados es igual a la app porque ninguno tiene pago de la bienvenida). Con lote_ref.py: 157 de 157 (semillas 3 y 4) y 200 de 200 «cerca del final» con planEndQ.q. Las excepciones son las de 6bv2-1 (22 cubiertos, sin referencia) y 6bv2-2.",
+   "Pantallas por la interfaz en 25 estados: Tu plan, targetDebt, «Me cayó plata extra» (shExtra), «Empezás por» del paso 5 y ¿Y si…? con ₡1,000 (sonda.py; sal_mano.json, sal_q50.json, sal_e4.json, sal_e2r.json). Sin errores de consola en la v7.116.",
+   "(b) Por lectura del código: con more0, b − g ≤ m ≤ liveMins, así que el pot del mes 1 es liveMins. La lista del mes 1 solo trae los céntimos de K064 (menos de ₡1 por deuda); si b < liveMins, simulate da short y moreTo da [] en las dos versiones. Saltar h[0] nunca deja fuera a una deuda que recibe plata de verdad.",
+   "(b) E1 (el plan termina en el mes 1, h de un solo elemento vacío): igual en v7.115 y v7.116, sin frase. E3 (los céntimos terminan Tarjeta Roja en el mes 1): la v7.116 nombra Banco Azul en las cuatro. La v7.115 se contradecía: Tu plan decía «Tarjeta Roja y Banco Azul», targetDebt y el paso 5 Tarjeta Roja, y ¿Y si…? y «Me cayó plata extra» Banco Azul. La v7.116 arregla eso.",
+   "(c) more0 compara enteros (round(budget), dueMin y g redondeado por deuda); las tolerancias de .005 no cambian nada. Coincide con 6bv.2 cuando no hay interés anotado mayor que el de la base. El hueco con ese interés es 6bv2-3.",
+   "(d) k064_nombres.py con la v7.116: las tres frases dicen lo de 6bv.3 (3 de 3) y la v7.115 dice la otra columna (3 de 3). sin_more0 PASA; igual_46, igual_114 e igual_92 PASA; rondas_2a5 deja 46 y 114 en verde en las rondas 2 a 5 (4 de 4).",
+   "(e) Sin more0 la app no cambia: 0 de 238 estados (77 + 83 + 78) cambian moreTo, targetDebt o extraTarget entre v7.115 y v7.116. Los tres casos de 116-Q50 (s2_33, s23_63, s29_16) se ven igual en las dos versiones en Tu plan, targetDebt, la sugerida, «Empezás por» y ¿Y si…?.",
+   "Cifras de 6bv.3 / 116-Q41: entre la v7.116 y la v7.115 cambian 12 listas (s1: 32, 40, 46, 113, 114; s2: 6, 10, 23, 54, 86, 92, 114) y 2 primeras deudas (s2_10, s2_23). Entre la v7.116 y c1423d0d difieren 9 (s1: 32, 40, 113; s2: 6, 10, 23, 54, 86, 114). Las listas son las mismas que da el spec.",
+   "Más allá del barrido: semillas 3 y 4, 5 listas cambian y 1 primera deuda (s3_46), todas con la referencia de H3. «Cerca del final»: 69 listas y 28 primeras cambian; en todos los estados con q la referencia le da la razón a la v7.116."
+  ],
+  "mutantes": [
+   {
+    "descripcion": "mut_noslice: moreTo sin el slice(1), como la v7.115 (for(const L of h))",
+    "prueba": "k064_nombres.py SOLO=frase_46,frase_114,frase_92,sin_more0 y SOLO=rondas_2a5",
+    "murio": true,
+    "detalle": "Mueren las tres frases: Tu plan da la frase de la v7.115. En rondas_2a5, 46 y 114 salen rojos en las 4 rondas, con «Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Casa Gris', 'Banco Azul']». sin_more0 pasa, como debe. Salidas: …/wf/6bv2/k064_mut_noslice.txt y k064_rondas_mut.txt."
+   },
+   {
+    "descripcion": "mut_siempre: moreTo salta la lista del mes 1 siempre (h.slice(1) sin more0)",
+    "prueba": "k064_nombres.py SOLO=frase_46,sin_more0",
+    "murio": true,
+    "detalle": "Muere sin_more0: Tu plan ya no nombra «Tarjeta Chica y Préstamo Grande». frase_46 pasa, como debe. Salida: …/wf/6bv2/k064_mut_siempre.txt."
+   },
+   {
+    "descripcion": "mut_target: targetDebt sin la rama de more0 (no toma moreTo[0])",
+    "prueba": "k064_nombres.py SOLO=barrido,igual_46",
+    "murio": true,
+    "detalle": "Muere el barrido en 3 de 163 estados con more0 (s2_10, s2_23, s2_34): targetDebt, la sugerida de «Me cayó plata extra» y ¿Y si…? nombran la primera del mes 1 y H3 pide la del mes 2. igual_46 no lo ve. Salida: …/wf/6bv2/k064_mut_target.txt."
+   },
+   {
+    "descripcion": "mut_d1: la regla no se aplica cuando hay pago de la bienvenida (D.mode covered, att o P > 0)",
+    "prueba": "k064_nombres.py SOLO=frase_46,frase_114,frase_92,sin_more0,barrido",
+    "murio": false,
+    "detalle": "Sobrevive. Las tres frases dicen lo de la v7.116 (solo falla el control de git, que falla igual con la app), sin_more0 PASA y barrido PASA (163 con more0, h3 en todos). Cambia lo que se ve en E5 cubierto: «Lo de más va a Casa Gris.» en vez de «Casa Gris y Tarjeta Roja.». Ver 6bv2-1. Salida: …/wf/6bv2/k064_mut_d1.txt y sal_d1.json."
+   }
+  ],
+  "dudas": [
+   "6bv.3 (l. 6254, corregido por 116-Q41) dice «En 239 estados de las semillas 1 y 2, 162 tienen more0». k064_barrido.json tiene 240 estados y la página cuenta 163 con more0, igual que la prueba. Las listas de 9 y de 12 sí coinciden exactas. No sé qué estado dejó fuera la Revisión.",
+   "En modo cubierto, la lista del mes 2 sale del mes 1 propio del motor desde la base (first: null), no del plan de «Terminás», que ahí es el arreglo de antes con los saldos de hoy. Por la letra de 8e.1 B («Lo de más va a» también sigue igual) parece bien, pero no tengo referencia aparte para esos 22 estados.",
+   "En el lote sin interfaz (780 estados) el paso 5 no se midió. Lo di por igual a moreTo(...)[0] leyendo m5 (moreTo(W).find(no onb)). Por la interfaz se midió en 25 estados, todos bien.",
+   "6bv.4 punto 4, segunda parte («los demás rojos siguen siendo los del modelo, 12, 18, 45 y 56, con el mismo mensaje»): ni la prueba ni yo lo comprobamos. Esos casos ya no salen rojos el 14 nov y la prueba los guarda solo como info.",
+   "Corrido solo en Chromium (chromium-1243), con la letra del contenedor. No comprobado en iPhone.",
+   "No corrí nombres.py, centimos_azar.py ni mathcheck.py (6bv.4 punto 5): los corre otro."
+  ]
+ },
+ {
+  "area": "6bw (K040): el pago del mes pasado pesa en «Del 1 al 15», y el rótulo «Pagadas ✓»",
+  "leido": [
+   "spec 6bw entera (líneas 6059–6218): 6bw.1, 6bw.2, 6bw.3 (prev, w, dA, tabla, cuadrícula, estados de la Revisión, «no cambia»), 6bw.4, 6bw.5 (116-Q28, 116-Q29, 116-Q30), 6bw.6",
+   "spec N6 (líneas 3052–3056): el peso de cada fila; sin deudas con saldo, paidTotal; las quitadas «en el día de su fila»",
+   "spec 6l R línea 984 (cada parte redondeada como money()), línea 1568 (colones con Math.round)",
+   "spec 6bh.2 (líneas 7830–7834): pagos de este mes con fecha futura cuentan en paid",
+   "spec 6t.5 (líneas 3576–3584) y 6ak.1 (4770): solo tocan filas con deudas con saldo, donde prev = 0",
+   "spec 6y.2 (4053) y DEUDA_EN_CERO: ceroFix deja en 0 los saldos de menos de ₡1 al cargar",
+   "app116.html: proQuin (2514–2522), el bloque «let w=0,prev=0» (2516–2518), monthParts (2126–2131, p.live y paid), monthPayments (2099–2125: paid, paidTotal, part, amount, goneRows), d1State y toOf (2088–2094), goneOf, inMes (2058), advP, monthRegular (2061–2063), paydays (2434–2435), dueThisMonth (3919), payRec/payCommit (3415–3420: pre nunca lleva mes), cleanPays (mes solo = mesNext(date), sin pre ni extra), ceroFix (2145), debtsDone y la fila «Tus deudas» (2714–2726), I18N mn_o_debts_done (1257 y 1678)",
+   "app.diff completo de la zona (hunk @@ -2489 y los del diccionario)",
+   "pruebas/v7116/k040_quincena.py, ref_k040.py y _c116.py"
+  ],
+  "hallazgos": [
+   {
+    "id": "6bw-1",
+    "titulo": "La resta de w casi no se prueba: dos mutantes sobreviven a k040_quincena.py",
+    "tipo": "prueba débil",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "6bw.3, línea 6111: «El cambio es que deja fuera los pagos que ya entraron en prev. Se resta pago por pago, no fila por fila: de cada fila se resta el total de sus pagos que están en prev. Así ningún pago se cuenta dos veces.»",
+    "ejemplo": "La app está bien; la prueba no la protege. Solo el control 8 usa la resta. (1) Mutante NOMES (resta también pagos del mes pasado sin «mes» de la misma deuda): Visa vence el 5, ₡200,000 el 31 oct (la de octubre) y ₡100,000 el 3 nov (la deja en ₡0), día de pago 30, hoy 5 nov. La app da Queda ₡0 / ₡300,000, igual que 6bw.3. El mutante da ₡200,000 / ₡100,000, lo mismo que la v7.115. (2) Mutante GONE (no resta en la fila de una deuda quitada): día de pago 10. A una deuda ya quitada le adelantaste ₡150,000 el 12 oct para noviembre, y al Préstamo (vence el 20) le pagaste ₡100,000 el 3 nov; hoy 5 nov. La app da ₡150,000 / ₡200,000, igual que 6bw.3. El mutante da ₡50,000 / ₡300,000: cuenta dos veces el adelanto. Ninguno de los 46 estados de ref_k040 tiene un pago a una deuda quitada ni uno de la bienvenida. Hay 0 pares (estado, día) con un pago del mes pasado sin «mes» y una fila de este mes de la misma deuda. Agregar esos dos estados es barato.",
+    "reproduccion": "<revisor>/v116/wf/6bw/nomes.py → «v116 dA 300000 dB 0 Queda1 0 Queda2 300000 / NOMES dA 100000 dB 200000 Queda1 200000 Queda2 100000». gone_mut2.py (misma carpeta) → «v116 Queda1 150000 Queda2 200000 / GONE Queda1 50000 Queda2 300000». Con APPDIR=…/wf/6bw/mut/NOMES y …/mut/GONE, k040_quincena.py con SOLO=k040_caso,k040_saltos,k040_tabla y con SOLO=k040_dos,control_7_extra,control_8_adelanto: 6 de 6 casos PASA con cada mutante (salidas k040b_*.out, k040c_NOMES.out y k040_GONE.out en la misma carpeta). k040_grilla, k040_rotulo, control_5 y control_6 no los pueden ver: la cuadrícula tiene un solo pago, control_5 compara solo donde prev = 0 o sin la hoja, y control_6 tiene deudas vivas.",
+    "confianza": "alta"
+   },
+   {
+    "id": "6bw-2",
+    "titulo": "Céntimos: ₡1 del redondeo cae en «Del 16 al fin de mes» y sale «Pasá ₡1»",
+    "tipo": "el spec no lo dice",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "6bw.3, línea 6111: w es «cada una con lo pagado de esa fila redondeado al colón (paidTotal, como hoy)»; línea 6114: «dA = mín(debt, redondeo(w + prev)) y dB = debt − dA»",
+    "ejemplo": "Visa (vence el 20): ₡100,000.30 el 31 oct, que va en prev. Préstamo (vence el 5): ₡50,000.30 el 3 nov. Ahorro ₡300,000, día de pago 30, hoy 5 nov. Por 6bw.3 los dos pagos pesan en la primera. debt = redondeo(150,000.60) = ₡150,001; dA = redondeo(50,000 + 100,000.30) = ₡150,000; dB = ₡1. La hoja dice «Del 16 al fin de mes» Sale −₡500,001 · Queda −₡1 y «Pasá ₡1 de la otra quincena.». La app sigue la fórmula al pie de la letra. No es nuevo: la v7.115 da el mismo «Pasá ₡1» con dos filas de noviembre de ₡0.30 cada una (vencen el 5 y el 10). Quitarlo es una fórmula nueva (matemática congelada): pregunta para después de la beta.",
+    "reproduccion": "<revisor>/v116/wf/6bw/pasa1.py → «v116 debt 150001 dA 150000 dB 1 … c2: Entra ₡500,000, Sale −₡500,001, Queda −₡1, pasa: Pasá ₡1 de la otra quincena.». pasa1_v115.py → «v115 dA 150000 dB 1 … Queda2 -1 Pasá 1»",
+    "confianza": "alta"
+   },
+   {
+    "id": "6bw-3",
+    "titulo": "Un adelanto con fecha anterior a L pesa en w aunque no es del período, y empuja otro pago a la primera quincena",
+    "tipo": "el spec no lo dice",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "N6, línea 3054: «Sin deudas con saldo, cada fila pesa lo pagado (paidTotal)»; 6bw.3, línea 6106: prev solo toma pagos «del último día de pago L en adelante» (mutante M5, línea 6145). Para w el spec no dice nada sobre L.",
+    "ejemplo": "Día de pago 30. Visa (vence el 5): ₡100,000 el 29 oct como adelanto de noviembre. Préstamo (vence el 20): ₡200,000 el 31 oct y ₡100,000 el 8 nov. Hoy 10 nov. debt = ₡300,000 (el pago del 29 oct es de antes de L y «Lo que te queda» no lo cuenta). La v7.116 da w = ₡100,000 (la fila de noviembre de la Visa), prev = ₡200,000 y dA = mín(300,000, 300,000): Queda ₡0 / ₡300,000. Así el pago del 8 nov, que vence el 20, termina en la primera. La v7.115 daba ₡200,000 / ₡100,000. Si w dejara fuera lo de antes de L, daría ₡100,000 / ₡200,000. La app cumple el texto. La pregunta para Wil o App es si w también respeta L. Ya pasaba en la v7.115.",
+    "reproduccion": "<revisor>/v116/wf/6bw/b_casos.py (salida en b_casos.json), caso «adelanto antes de L + oct31 pres», 2026-11-10: app [dA 300000, dB 0, q1' 0, q2' 300000], v115 [100000, 200000, 200000, 100000], modelo 6bw.3 [300000, 0, 0, 300000]",
+    "confianza": "media"
+   },
+   {
+    "id": "6bw-4",
+    "titulo": "El día de la fila de una deuda quitada sale del primer pago guardado: con un adelanto del mes pasado primero, el reparto cambia según el orden",
+    "tipo": "el spec no lo dice",
+    "severidad": "nota",
+    "regla_spec": "N6, línea 3054: «en una deuda quitada … lo pagado (paidTotal), en el día de su fila»",
+    "ejemplo": "La deuda «Vieja», ya quitada, tiene ₡150,000 el 31 oct como adelanto de noviembre y ₡50,000 el 3 nov. Préstamo (vence el 20): ₡100,000 el 8 nov. Hoy 10 nov, día de pago 30. En el orden natural (el adelanto se guardó primero) la fila toma el día 31, que en noviembre es el 30. El pago del 3 nov va a la segunda: Queda ₡150,000 / ₡150,000. Con los pagos guardados al revés, el día es 3: ₡100,000 / ₡200,000. Ningún pago se cuenta dos veces. Ya dependía del orden en la v7.115: ₡300,000 / ₡0 contra ₡100,000 / ₡200,000. No lo introduce 6bw.",
+    "reproduccion": "<revisor>/v116/wf/6bw/b_casos.py, casos «quitada adel+nov (adel primero)» y «(nov primero)», 2026-11-10 (b_casos.json)",
+    "confianza": "media"
+   },
+   {
+    "id": "6bw-5",
+    "titulo": "ref_k040.py redondea con round de Python (mitad a par) y deja fuera los pagos de este mes con fecha futura",
+    "tipo": "nota",
+    "severidad": "nota",
+    "regla_spec": "6l R, línea 984: «cada una redondeada como money()» (Math.round: las mitades suben, línea 1568); 6bh.2, línea 7831: paid cuenta «pagos con fecha del mes de hoy, aunque sea después de hoy»",
+    "ejemplo": "Visa (vence el 20): ₡100,000.50 el 31 oct. Préstamo (vence el 5): ₡50,000.50 el 3 nov. Hoy 5 nov. La app da dA ₡150,001 y dB ₡0; ref_k040 da ₡150,000 y ₡1, porque round(50000.5) en Python da 50000. Con un pago del 3 nov y hoy 2 nov, ref_k040 da debt ₡100,000 y la app ₡150,000. Hoy no afecta a la prueba: ningún estado de los 46 tiene .50 ni pagos con fecha futura del mes. Afectaría si alguien agrega uno.",
+    "reproduccion": "<revisor>/v116/wf/6bw/ref_vs_app.py → «estados 28 iguales 25», con 3 distintos: «centimos .50 dos filas» ref (150001,150000,1) y app [150001,0]; dos con pago de fecha futura del mes",
+    "confianza": "alta"
+   }
+  ],
+  "comprobado_bien": [
+   "(a) prev arma lo que dice 6bw.3 (línea 2516). Toma pagos sin «extra», con fecha ≥ localISO(paydays().last) y < día 1 de este mes, sin filtro por mes, y los suma enteros en dA. Es el mismo since que paid de monthParts, así que prev ⊆ paid. p.live sale de monthParts (S.debts.some(balance > .005)), y eso es «deudas con saldo». Con deudas con saldo, pv = [], prev = 0 y la resta de w da 0.",
+   "(a) y (b): la app da el mismo dA y dB que mi modelo independiente de 6bw.3 (modelo6bw.py, escrito desde el texto) en 34 de 34 pares de b_casos.py y en 160 de 160 estados al azar de azar.py (62 con prev > 0). Hay adelantos en la misma fila y en otra, pagos de la bienvenida con «to», deudas quitadas, tres deudas, «extra», céntimos, fin de año (31 dic → 2 ene), día de pago 31 (30 nov, 28 feb), día de pago 15 (el 15 oct entra, el 14 no), pagos con fecha futura del mes y pagos a medias. En ninguno un pago cuenta dos veces.",
+   "(c) en los 194 pares: dA + dB = debt (194 de 194), dA y dB nunca negativos, todo entero, y q1 + q2 = freeCash() (el invariante de N6), 194 de 194. Con céntimos, el tope mín(debt, ·) absorbe la diferencia del redondeo por fila; el único efecto visible es el ₡1 de 6bw-2.",
+   "(d) donde 6bw.3 dice «no cambia», proQuin() entero, monthParts(), freeCash() y leftNow() de la v7.116 dan igual que en la v7.115 en 150 de 150 pares (d_igual.py): 60 con un Préstamo vivo y pagos del 29–31 oct o adelantos, 40 con L de este mes (el día de pago y después), 30 solo con pagos de noviembre y 20 del día del pago.",
+   "El caso de 6bw.2 en la app: el 31 oct da ₡0 / ₡300,000, del 1 al 16 nov ₡0 / ₡300,000 (la v7.115 daba ₡300,000 / ₡0) y el 30 nov ₡300,000 / ₡300,000. «Lo que te queda» da ₡300,000 hasta el 29 nov y ₡600,000 el 30. Coincide con la tabla de las líneas 6121–6128 (smoke.py).",
+   "El rótulo: mn_o_debts_done es «Pagadas ✓» (línea 1257) y «Paid ✓» (línea 1678), en una sola clave. debtsDone (línea 2714) no cambió: el diff no lo toca. En la app ya no aparece «Pagadas este mes ✓» ni «Paid this month ✓». k040_rotulo pasa con la app real y falla con el mutante del rótulo viejo.",
+   "Con la app real pasan k040_dos, control_7_extra, control_8_adelanto y k040_rotulo de k040_quincena.py.",
+   "La rama D1.att de rowOf no se alcanza con datos limpios. Un pago de la bienvenida (pre) nunca lleva «mes»: payCommit hace if(M&&!rec.pre) y cleanPays lo borra. Por eso un pago de prev (fecha < día 1) no puede ser att (inMes de este mes). No tiene efecto.",
+   "El cambio de paréntesis en la rama de deudas vivas de w (líneas 2517–2518) no cambia la precedencia: es la misma expresión de la v7.115 menos una resta, que da 0 con deudas vivas."
+  ],
+  "mutantes": [
+   {
+    "descripcion": "WD: w sin restar los pagos que ya están en prev (se quita «-pv.reduce(...)»)",
+    "prueba": "k040_quincena.py con SOLO=k040_dos,control_7_extra,control_8_adelanto",
+    "murio": true,
+    "detalle": "Falla ok_control_adelanto_en_fila_vence5_10nov_200000_y_100000 (control 8). k040_dos y control 7 pasan. Salida: wf/6bw/k040_WD.out"
+   },
+   {
+    "descripcion": "M6: prev cuenta los «extra» (sin !q.extra)",
+    "prueba": "k040_quincena.py con SOLO=k040_dos,control_7_extra,control_8_adelanto",
+    "murio": true,
+    "detalle": "Falla ok_control_extra_10nov_300000_y_100000 (control 7). Salida: wf/6bw/k040_M6.out"
+   },
+   {
+    "descripcion": "M2: prev con filtro por mes (&&!inMes(q,ym))",
+    "prueba": "k040_quincena.py con SOLO=k040_dos,control_7_extra,control_8_adelanto",
+    "murio": true,
+    "detalle": "Fallan ok_2nov_0_y_300000 y ok_2nov_como_el_modelo (k040_dos). Salida: wf/6bw/k040_M2.out"
+   },
+   {
+    "descripcion": "M1: prev también con deudas con saldo (sin «p.live?[]:»)",
+    "prueba": "k040_quincena.py con SOLO=control_6_vivas",
+    "murio": true,
+    "detalle": "65 de 98 estados vivos distintos de la v7.115. ok_control_vivo_2nov_300000_y_250000 falla: el mutante da ₡250,000 / ₡300,000 (m1.py). Salida: wf/6bw/k040_M1.out"
+   },
+   {
+    "descripcion": "ROT: el rótulo viejo «Pagadas este mes ✓» en español",
+    "prueba": "k040_quincena.py con SOLO=k040_rotulo",
+    "murio": true,
+    "detalle": "Fallan ok_es_20nov_sin_deudas_con_saldo_Pagadas_✓ y ok_es_vivas_todas_pagadas_Pagadas_✓_menos_25000. Salida: wf/6bw/rot_ROT.out"
+   },
+   {
+    "descripcion": "NOMES: w resta los pagos de prev de la fila de su deuda aunque no sean de este mes (sin inMes(q,ym))",
+    "prueba": "k040_quincena.py con SOLO=k040_caso,k040_saltos,k040_tabla y SOLO=k040_dos,control_7_extra,control_8_adelanto",
+    "murio": false,
+    "detalle": "6 de 6 casos PASA. Los otros cuatro no lo pueden ver por construcción. En un estado real (Visa ₡200,000 el 31 oct y ₡100,000 el 3 nov) cambia ₡0 / ₡300,000 a ₡200,000 / ₡100,000 (nomes.py). Ver 6bw-1."
+   },
+   {
+    "descripcion": "GONE: w no resta en la fila de una deuda quitada (rowOf(q)===x.d.id&&!x.d.gone)",
+    "prueba": "k040_quincena.py con SOLO=k040_dos,control_7_extra,control_8_adelanto y SOLO=k040_caso,k040_saltos,k040_tabla",
+    "murio": false,
+    "detalle": "6 de 6 casos PASA. Ningún estado de la prueba tiene una deuda quitada (0 de 46). En un estado real cambia ₡150,000 / ₡200,000 a ₡50,000 / ₡300,000 (gone_mut2.py). Ver 6bw-1."
+   }
+  ],
+  "dudas": [
+   "No corrí k040_grilla, k040_caso, k040_saltos, k040_tabla, control_5 ni control_6 con la app real: los corre otro. Sí corrí con la app real k040_dos, control_7, control_8 y k040_rotulo, y los mutantes contra los casos que tocan.",
+   "Casi todo lo medí llamando a proQuin(), monthParts() y freeCash() después de load() en la página, con el reloj fijo a las 10:00 de Costa Rica. La pantalla (la hoja y «Pasá…») la leí solo en pasa1.py. El diff no toca el paso de proQuin a la pantalla.",
+   "6bw-3 y 6bw-4 son preguntas, no errores. La app cumple el texto de N6 y de 6bw.3, y las dos cosas ya pasaban en la v7.115. No sé si App o Wil quieren que w también respete L, ni qué día debe tomar la fila de una deuda quitada cuando su primer pago es un adelanto.",
+   "Los estados con un adelanto anterior a L, o con pagos fuera de orden en una deuda quitada, salen de «¿Ya pagaste?», de otro teléfono o de un archivo. No medí qué tan seguido pasan con personas reales.",
+   "No comprobado en iPhone.",
+   "Todo lo que escribí está en <revisor>/v116/wf/6bw/: h.py (el arnés), modelo6bw.py, b_casos.py, d_igual.py, azar.py (con sus .json), nomes.py, gone_mut.py, gone_mut2.py, m1.py, pasa1.py, pasa1_v115.py, ref_vs_app.py, hacer_mutantes.py, mut/ (los mutantes) y las salidas *.out."
+  ]
+ },
+ {
+  "area": "6bu: lo que entra en los campos (topes, salario, mínimo corregido, fila de Deudas, lo de más que paga todo, ₡1, fechas, ¿Y si…?), con foco en el cálculo de 6bu.9",
+  "leido": [
+   "Spec 6bu entera (l. 6273-6960): 6bu.1 a 6bu.23, 6bu.13 (116-Q1 a 116-Q55; sobre todo Q12, Q13, Q16, Q25 y Q38) y 6bu.15 (casos, controles y mutantes)",
+   "Spec 8d.1 (l. 1397-1398: deudas quitadas, el mes 1 con el pago menos lo pagado a ellas), 8e.5/H4 (l. 1427) y l. 2691 (cajitas de Me entra más)",
+   "app116.html: simulate (l. 1977), owedAll, wizOwed y wizTrim (3765-3773), wizBudgetPreview (3774-3780), wizNext pasos 2 y 3 (3728-3731), wizRet, wizBack y wizFinish (3735-3743), wizMore5 (4473), budget-save (4610-4611)",
+   "budUpRule, okBudUp y debtBudNote (4116-4131), debtSave (4132-4147), wizRead (3643-3644), onbNext (2229)",
+   "num, numS, numK, numBad y amtOne (3338-3351, 3657); TOPES, topes, chg, numT, bigMes, bigSal, salOut y salBad (3488-3496); ingSave y setSave (4274-4286)",
+   "planLo, okStart y dateEarly (3424-3428); payConfirm (3401-3404), extraConfirm (3455-3457), fund-save (4616)",
+   "¿Y si…?: run de shWhatIf (4174-4206) y wiPct (4211); fixSnap, fixAfter y achForget (4050-4063)",
+   "monthBase, monthEnd, f5Base, planEndQ (3580-3596), d1State, goneSum, bud1, monthPayments, monthSplit; dueMin, cDue, minUp, mins (1938-1941), cuoMonthly (2355); filas de Deudas y cuoRow en app.diff",
+   "Pruebas: pruebas/v7116/bu_todo.py entera, _c116.py, _campos.py, y los encabezados de bu_fila.py, bu_topes.py y bu_salario.py"
+  ],
+  "hallazgos": [
+   {
+    "id": "H1",
+    "titulo": "Armá tu plan con un pago normal este mes: el recorte de 6bu.9 guarda un pago que no termina este mes, y el paso 5 dice «Terminás dic. 2026» después del aviso «pagás todas tus deudas de una vez»",
+    "tipo": "el spec no lo dice",
+    "severidad": "arreglar antes de subir",
+    "regla_spec": "6bu.9, l. 6477: «los saldos que usa el plan de este mes (los de inicio de mes de 6l S, como monthPayments …; en Armá tu plan, los de wizAll())». 116-Q38, l. 6575: «En Armá tu plan, lo que se debe sale de simulate(wizAll())». Choca con l. 6482 («Se guarda solo lo que se debe») y con el texto de wz_budget_all, l. 6509 («Con ese monto pagás todas tus deudas de una vez»). La app sigue la letra. El problema está en el spec: wizAll() usa los saldos de hoy, y «Terminás» y «Cuánto va» usan los de inicio de mes.",
+    "ejemplo": "Reloj: 13 nov 2026. Tarjeta Roja: saldo hoy ₡392,000 al 36%, mínimo ₡20,000, con un pago normal de ₡20,000 el 3 nov (₡12,000 de intereses). Préstamo del banco: ₡720,000 al 24%, póliza ₡5,000, cuota ₡36,000. En el paso 2 se escriben ₡5,000,000 de más. En la v7.116, wBudgetR dice «Con ese monto pagás todas tus deudas de una vez.» y lo de más queda en ₡1,087,160 (pago ₡1,143,160, sacado de los saldos de hoy). El paso 5 dice «Al mes ₡1,143,160 … Terminás dic. 2026 en 1 mes». Al terminar, Tu plan dice «en 1 mes (diciembre de 2026)», y en «Cuánto va» el Préstamo lleva ₡731,160 y no queda en cero. El plan de este mes pide ₡1,151,400: faltan ₡8,240 (₡8,000 de capital ya pagado más ₡240 de diferencia de interés). En la v7.115 guardaba ₡5,056,000 y decía «Terminás nov. 2026, este mes». El recorte hace que el plan dure un mes más que lo que la persona escribió, y el aviso queda falso. La prueba bu_todo t16 no lo ve porque solo mira simulate(wizAll()), como pide 116-Q38. Pregunta para App: ¿lo que se debe en Armá tu plan sale de monthBase(wizAll()) con int1 y lo de las deudas quitadas (el mismo plan que «Terminás»)?",
+    "reproduccion": "<revisor>/v116/wf/6bu/e2_quitada.py (caso W). Comando: cd a esa carpeta; env -u N -u TOPE CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python e2_quitada.py. Salida en e2_salida.json. v116.W_wiz_pago_este_mes: wBudgetR con el aviso; paso5_terminas «Terminás dic. 2026 en 1 mes»; despues.budget 1143160; filas Préstamo amount 731160 clears false. v115: budget 5056000, «Terminás nov. 2026 este mes».",
+    "confianza": "alta"
+   },
+   {
+    "id": "H2",
+    "titulo": "«Cuánto pago al mes» con una deuda quitada que tuvo un pago este mes (8d.1): el recorte no cuenta ese pago, y el toast dice que pagás todo mientras Tu plan dice «en 1 mes»",
+    "tipo": "el spec no lo dice",
+    "severidad": "arreglar antes de subir",
+    "regla_spec": "6bu.9, l. 6477: «el monto más chico con el que simulate deja todas las deudas en cero en el mes 1, con el camino elegido y los saldos que usa el plan de este mes (… como monthPayments, con el interés ya anotado de 8e.5)». 8d.1, l. 1398: «en el plan de la fecha (F1, F2) … el mes 1 tiene ese pago menos eso». 116-Q38 nombra solo «los saldos de monthPayments». budget-save llama simulate(monthBase, x, método, {int1}) sin firstLess. Hay dos lecturas: por la letra, solo saldos e interés; por «el plan de este mes, como monthPayments», que resta lo pagado a las quitadas.",
+    "ejemplo": "13 nov 2026. Solo queda Préstamo Verde, ₡100,000 al 24%, cuota ₡10,000. El 3 nov se pagaron ₡50,000 a «Tarjeta Vieja», que ya se quitó. Pago al mes ₡60,000. En «Cuánto pago al mes» se escriben ₡5,000,000 de más. En la v7.116 sale el toast «Con ese monto pagás todas tus deudas de una vez.» y S.budget queda en ₡102,000. Pero Deudas dice «Terminás todo en 1 mes» (diciembre de 2026) y en «Cuánto va» el Préstamo Verde lleva ₡52,000, sin quedar en cero (bud1 = 102,000 − 50,000). En la v7.115 S.budget quedaba en ₡5,010,000, con «Terminás todo este mes» y la fila en ₡102,000 que lo deja en cero. Con 8d.1, lo que se debe sería ₡152,000.",
+    "reproduccion": "<revisor>/v116/wf/6bu/e2_quitada.py (caso Q), mismo comando. En e2_salida.json, v116.Q_bAmt_quitada: toasts [wz_budget_all], despues.budget 102000, termina «en 1 mes (diciembre de 2026)», sim_sin_firstLess 1, sim_con_firstLess 2, fila Préstamo Verde 52000 clears false. v115: budget 5010000, «este mes».",
+    "confianza": "alta"
+   },
+   {
+    "id": "H3",
+    "titulo": "6bu.9 se contradice: «redondear una sola vez; si simulate no lo confirma, no hay lo que se debe» contra 116-Q12 «manda simulate». Con deudas en su último mes, simulate pide el redondeo por deuda",
+    "tipo": "el spec no lo dice",
+    "severidad": "nota",
+    "regla_spec": "6bu.9, l. 6478: «se redondea una sola vez … (Redondear cada deuda y después sumar puede dar ₡1 o ₡2 de más.) Después se comprueba con simulate: con ese monto termina en el mes 1; si no, no hay lo que se debe». 116-Q12, l. 6553: «Si una cuenta no coincide con simulate, manda simulate». owedAll hace la segunda: si el atajo g no se confirma, busca con simulate.",
+    "ejemplo": "Tres tarjetas de ₡1,000.30 al 0% con mínimo ₡5,000 cada una. La suma exacta es ₡3,000.90, así que g = ₡3,001. Pero simulate(3001) da short: liveMins = 3 × dueMin = ₡3,003. owedAll da ₡3,003. Con ₡10,000 de más en el paso 2, la app dice wz_budget_all y deja lo de más en 0. Con la lectura literal de l. 6478 no habría aviso ni recorte. La frase de que el redondeo por deuda «da de más» no es cierta en este caso, porque el motor cobra cada mínimo hacia arriba. Lo razonable es lo que hace la app; falta corregir el texto.",
+    "reproduccion": "<revisor>/v116/wf/6bu/e7_tope_y_redondeo.py → e7_tope_y_redondeo_salida.json. E8_redondeo: 3001_short true, 3003_months 1, owedAll 3003, wiz_more 0, wBudgetR con wz_budget_all.",
+    "confianza": "alta"
+   },
+   {
+    "id": "H4",
+    "titulo": "bu_todo no prueba la búsqueda de owedAll: el mutante «sin búsqueda» (la lectura literal de l. 6478) pasa",
+    "tipo": "prueba débil",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "116-Q12, l. 6553 («manda simulate») y 6bu.15, punto 16 (l. 6651).",
+    "ejemplo": "En los escenarios de t16_azar todas las deudas tienen mínimo menor que el saldo, y las pólizas van solo en préstamos. Por eso el atajo g siempre coincide con simulate y la búsqueda nunca corre. Si owedAll devuelve null cuando g no se confirma, ninguna prueba falla. El caso de H3 (deudas en su último mes) y una póliza en una tarjeta que llega de un archivo quedan sin prueba.",
+    "reproduccion": "Mutante m3_sin_busqueda en <revisor>/v116/wf/6bu/mut/ (lo hace hacer_mutantes.py). Se corrió bu_todo con SOLO=t16_azar,t15_bAmt,t15_centimos y N=40: los 3 casos pasan (mut_m3_sin_busqueda.txt).",
+    "confianza": "alta"
+   },
+   {
+    "id": "H5",
+    "titulo": "Los mutantes de 6bu.15 sobre el atajo g (sin interés, sin póliza, redondeo por deuda) son equivalentes: la búsqueda con simulate los tapa",
+    "tipo": "nota",
+    "severidad": "nota",
+    "regla_spec": "6bu.15, l. 6667: «lo que se debe sin el interés del mes o sin la póliza (falla el 15 o el 16); lo que se debe redondeado por deuda (falla el 15, céntimos)»",
+    "ejemplo": "Se quitó el interés anotado del atajo g (i1?(+i1[j]||0):0 pasa a 0). Con g mal, f(g) da falso, owedAll busca con simulate y llega al mismo monto. Ninguna prueba puede ver ese mutante, porque el resultado no cambia. Los mutantes que sí cambian la cifra van en la función f: sin int1 en budget-save, o con los saldos de hoy en vez de monthBase. Esos sí mueren (ver mutantes). Conviene apuntar en el spec que estos mutantes van en la llamada a simulate, no en g.",
+    "reproduccion": "Mutante m1_g_sin_i1 con bu_todo, SOLO=t16_azar,t15_bAmt,t15_centimos y N=40: los 3 pasan (mut_m1_g_sin_i1.txt).",
+    "confianza": "alta"
+   },
+   {
+    "id": "H6",
+    "titulo": "400 nueves pegados en la bienvenida (pasos 2, 3 y 4) y en el saldo del paso 1 dicen «Poné un monto mayor que cero.» o «Falta cuánto debés.», no num_big ni sal_range",
+    "tipo": "error contra el spec",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "6bu.4, l. 6383: «Desde un céntimo más no se guarda nada … sale num_big». 6bu.6, l. 6414: el salario fuera de rango da sal_range. El orden de l. 6372 pone primero «vacío, cero», pero un número de 400 cifras no es cero. onbNext y wizRead leen con num(), que da 0 desde 309 cifras; numT (que da infinito) se usa solo en las hojas.",
+    "ejemplo": "Se pegan 400 nueves en onbIn (pasos 2, 3 y 4) y «Siguiente» dice «Poné un monto mayor que cero.». En wBal el aviso es «Falta cuánto debés.». En sSal y dBal sí sale sal_range o num_big. No se guarda nada, así que ninguna cifra cambia; solo el aviso es el equivocado. La v7.115 hacía lo mismo.",
+    "reproduccion": "<revisor>/v116/wf/6bu/e3_fila_y_mas.py → e3_salida.json, bloque nueves: onb_paso2, onb_paso3 y onb_paso4 dan ob_err; wiz_wBal da «Falta cuánto debés.», en v116 y en v115. e9_bordes.py: numT del mismo texto es Infinity y bigMes, bigSal y salBad dan true.",
+    "confianza": "media"
+   },
+   {
+    "id": "H7",
+    "titulo": "Con ₡60,000,000 de más en el paso 2, la línea del resultado sigue diciendo «Con ese monto pagás todas tus deudas de una vez» al lado de num_big",
+    "tipo": "error contra el spec",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "6bu.9, l. 6489: «Con el tope: más de ₡50,000,000 de más da num_big (6bu.4), antes que este aviso».",
+    "ejemplo": "Es el ejemplo de dos deudas de 6bu.9. Al escribir ₡60,000,000, wBudgetR ya dice wz_budget_all y «¿Escribiste el total?». Al tocar «Siguiente», wErr dice «Ese monto es demasiado grande. Revisalo.» y wBudgetR sigue con el aviso de pagar todo. El paso no avanza y no se guarda nada. Los dos avisos salen a la vez, y uno contradice al otro. wizBudgetPreview no mira bigMes.",
+    "reproduccion": "e7_tope_y_redondeo.py → E7_tope: wBudgetR_al_escribir y wBudgetR_despues con wz_budget_all, wErr con num_big, paso 2.",
+    "confianza": "media"
+   },
+   {
+    "id": "H8",
+    "titulo": "Después del recorte, cambiar una deuda en Armá tu plan deja lo de más recortado: el plan ya no paga todo y no sale ningún aviso",
+    "tipo": "el spec no lo dice",
+    "severidad": "puede esperar a la v8",
+    "regla_spec": "6bu.9, l. 6482 («lo de más = lo que se debe − mínimos. El campo, al volver al paso 2, dice ese número») y l. 6484 («Campo sin tocar: no avisa ni recorta»). El spec no dice qué pasa si después del recorte cambian los saldos.",
+    "ejemplo": "Ejemplo de dos deudas: con ₡5,000,000 de más, lo de más queda en ₡1,095,400 y el paso 5 dice «Terminás nov. 2026, este mes». Desde el paso 5 se toca «Cambiar» en el Préstamo, se pone saldo ₡1,720,000 y se guarda. El paso 5 dice ahora «Al mes ₡1,151,400 … Terminás dic. 2026 en 1 mes»; lo que se debe pasa a ₡2,171,400. Al terminar, S.budget es ₡1,151,400 y el plan dura 2 meses. En la v7.115 quedaban ₡5,056,000 y terminaba este mes. Las cifras siguen la regla. Pregunta para App: ¿basta así, o se guarda lo que escribió la persona hasta terminar el plan?",
+    "reproduccion": "<revisor>/v116/wf/6bu/e4_recorte_y_cambio.py → e4_recorte_y_cambio_salida.json (v116: paso5_despues_de_cambiar «Terminás dic. 2026 en 1 mes», al_terminar budget 1151400 y months 2; v115: 5056000 y months 1).",
+    "confianza": "alta"
+   },
+   {
+    "id": "H9",
+    "titulo": "Me entra más: en pantalla, «Va al plan» + «Para vos» no da «Más al mes» (₡1 de diferencia)",
+    "tipo": "nota",
+    "severidad": "nota",
+    "regla_spec": "6bu.22, l. 6916 y 6922: «la cuenta usa todos [los decimales], y money redondea lo que se muestra, como hoy»; tabla: «12,125» → ₡175,812.50 «mostrado con money» y ₡87,906.25 cada uno. El spec no pide que sumen; l. 2691 tampoco.",
+    "ejemplo": "Salario ₡1,450,000 con «12,125»: Más al mes ₡175,813, Va al plan ₡87,906 y Para vos ₡87,906, que suman ₡175,812. Ya pasaba en la v7.115 con montos impares: salario ₡1,000,010 con «10» da ₡100,001, ₡50,001 y ₡50,001, que suman ₡100,002. No es nuevo, pero ahora sale también con porcentajes de tres decimales. Si Wilmer quiere que cuadre, alcanza con redondear una mitad y que la otra sea lo que falta (como C15 del aguinaldo).",
+    "reproduccion": "e3_fila_y_mas.py → e3_salida.json, bloque raise: v116 «Más al mes ₡175,813 Va al plan ₡87,906 Para vos ₡87,906»; v116 y v115 «Más al mes ₡100,001 Va al plan ₡50,001 Para vos ₡50,001».",
+    "confianza": "alta"
+   }
+  ],
+  "comprobado_bien": [
+   "(a) Monotonía: en 150 de 150 escenarios al azar «termina en el mes 1» es monótono en X. Cada escenario: 1 a 5 deudas, bola de nieve y avalancha, pólizas (también en tarjetas y con póliza ≥ cuota), cuotas en su última cuota y con varias, int1 mayor, xc, saldos en 0 y céntimos; 601 puntos barridos alrededor del borde más 400 al azar en [0, hi]. Cero violaciones. owedAll dio monto en 122 escenarios (en 74 lo confirmó el atajo g, en 48 la búsqueda) y null en 28. Como es monótono, la búsqueda binaria da lo mismo que una lineal. También sale del motor: con X ≥ mínimos, el mes 1 cobra pólizas y mínimos completos y reparte el resto con avaro; el orden no importa cuando alcanza para todo. Script e1_monotono.py, salida e1_salida.json",
+   "(b) Con céntimos: wizMins y mins() suman dueMin, que siempre es entero; lo que se debe también lo es. Entonces lo de más = X − m es entero y S.budget = X exacto. Las pruebas t15 dan ₡1,151,400 y ₡604,252 (bu_todo t15_bAmt y t15_centimos pasan en la v7.116)",
+   "6bu.7: budUpRule sigue la tabla de 6bu.7 en 7 de 7 renglones (los 6 del spec más uno con ₡21,500,000, que cuenta ₡6,090,000 por el préstamo). Cada pago y cada budUp coincide; también el null del punto 3 y que b0 no se pisa. Script budup_tabla.js (node, con el código copiado de la app)",
+   "(c) 6bu.8: la fila de Deudas, mins() («Tus pagos») y cuoMonthly salen de la misma dueMin sin i1. Con póliza (₡5,000 al 20%, póliza ₡2,000, cuota ₡60,000): la fila, Tus pagos y «Cuánto va» dicen ₡7,084; la v7.115 decía ₡60,000. Con interés anotado mayor (pagó ₡500 de solo intereses), la fila dice ₡5,084 y «Cuánto va» ₡5,500 (₡500 pagados y ₡5,000 por pagar). Es el caso aceptado de l. 6472 (pago a medias, regla de monthPayments). cuoRow con minUp y el .ics, como dice l. 6469-6470. Fuente: e3_salida.json",
+   "(d) Topes: 24 de 24 bordes por moneda dan lo que pide 6bu.4 y 6bu.6 (₡, $, MX$ y «¥» con la tabla de ₡). El tope exacto pasa y un céntimo más frena; el salario va de 10,000 a 50,000,000 (20 y 100,000 en $; 400 y 2,000,000 en MX$). 400 nueves dan numT Infinity y trancan los tres topes. «1e21», «-0» e «Infinity» dan numBad true (no entran al pegar). money(-0) da ₡0. okFile acepta solo monedas de 1 a 5 caracteres y no las que están en {}, así que topes() nunca cae en una clave del prototipo. Script e9_bordes.py, salida e9_salida.txt",
+   "6bu.9, campo sin tocar: wizTrim, wizBudgetPreview y budget-save miran chg(). wMore5 empieza vacío y solo guarda con cifras escritas. budget-save usa monthBase con int1, como pide 116-Q38",
+   "6bu.16, 6bu.17 y 6bu.18 (lectura del código): la póliza ≥ cuota se revisa si cambió la póliza o la cuota. La excepción de menos de ₡1 está en payConfirm (capital igual al saldo) y en extraConfirm. planLo usa el 1 del mes de startAt; sin startAt, el 1 del mes del pago más viejo, nunca antes de hace 12 meses ni después del mes de hoy. El min de pDate toma el más tardío entre el adelanto y planLo. Todo coincide con l. 6729-6747",
+   "6bu.21 a 6bu.23 (lectura del código): el orden es wi_short, num_bad, wi_amt_hint (v < 1) y wi_raise_hint. wiPct acepta un separador como decimal entre 1 y 100 y quita espacios y el % final. wi_surprise_never sale solo con P.ok y simulate con oneTime en ok falso; si no, wi_no_plan",
+   "Mutantes que mueren: m2 (budget-save sin int1) muere en bu_todo t16_azar con N=40, 4 de 30 escenarios de bAmt mal. m4 (budget-save con los saldos de hoy en vez de monthBase) muere con 14 de 30 mal. t15_bAmt no mata a ninguno de los dos: no tiene pagos este mes",
+   "bu_todo sin cambios (SOLO=t16_azar,t15_bAmt y N=80) pasa en la v7.116: 60 escenarios con monto, 20 sin monto, 41 con un pago este mes y 65 por bAmt (base_bu_todo.txt)"
+  ],
+  "mutantes": [
+   {
+    "descripcion": "m1_g_sin_i1: el atajo g de owedAll sin el interés ya anotado (i1?(+i1[j]||0):0 pasa a 0)",
+    "prueba": "pruebas/v7116/bu_todo.py, SOLO=t16_azar,t15_bAmt,t15_centimos, N=40",
+    "murio": false,
+    "detalle": "Pasan los 3. Es equivalente: si g no se confirma, owedAll busca con simulate (que sí usa int1) y llega al mismo monto. Salida en mut_m1_g_sin_i1.txt (H5)."
+   },
+   {
+    "descripcion": "m2_bamt_sin_int1: en budget-save, simulate(B,x,S.method) sin {int1:I}",
+    "prueba": "pruebas/v7116/bu_todo.py, SOLO=t16_azar,t15_bAmt,t15_centimos, N=40",
+    "murio": true,
+    "detalle": "t16_azar falla en ok_azar_bAmt_como_simulate_monthBase, 4 de 30 escenarios de bAmt mal. Ejemplo i=0: la app guarda ₡8,735,906 y lo que se debe con int1 es ₡8,737,140. t15_bAmt pasa (sin pagos este mes). Salida en mut_m2_bamt_sin_int1.txt."
+   },
+   {
+    "descripcion": "m4_bamt_con_saldos_de_hoy: en budget-save, B=S.debts en vez de monthBase(S.debts)",
+    "prueba": "pruebas/v7116/bu_todo.py, SOLO=t16_azar,t15_bAmt,t15_centimos, N=40",
+    "murio": true,
+    "detalle": "t16_azar falla con 14 de 30 escenarios de bAmt mal; t15_bAmt pasa. Salida en mut_m4_bamt_con_saldos_de_hoy.txt."
+   },
+   {
+    "descripcion": "m3_sin_busqueda: owedAll devuelve null cuando el atajo g no se confirma (la lectura literal de 6bu.9, l. 6478)",
+    "prueba": "pruebas/v7116/bu_todo.py, SOLO=t16_azar,t15_bAmt,t15_centimos, N=40",
+    "murio": false,
+    "detalle": "Pasan los 3. En los escenarios de la prueba, g siempre coincide con simulate y la búsqueda nunca corre (H4). Salida en mut_m3_sin_busqueda.txt. Las copias de los mutantes están en <revisor>/v116/wf/6bu/mut/ (hacer_mutantes.py, correr_mutantes.sh)."
+   }
+  ],
+  "dudas": [
+   "No probé el modo «cubierto» de d1State (un pago de antes del plan a la deuda de la bienvenida) con «Cuánto pago al mes». Ahí monthPayments solo cobra mínimos este mes, y el recorte de 6bu.9 podría avisar «pagás todas» sin que el plan termine este mes, como en H2. Sin reproducción.",
+   "En 6bu.8, «Tu plan» puede ser el recibo «Tus pagos» o «Cuánto va a cada deuda». Leí lo segundo como cubierto por la excepción del pago a medias (l. 6472). Si quiere decir otra cosa, el caso con interés anotado (₡5,084 contra ₡5,500) habría que verlo de nuevo.",
+   "H1 y H2: la app sigue la letra de 116-Q38. Los marco «arreglar antes de subir» porque el aviso nuevo de la v7.116 dice algo falso, y el pago guardado termina un mes después que lo que la persona escribió (la v7.115 terminaba este mes). Arreglarlo cambia qué plan se usa para lo que se debe, y eso lo decide App con el spec.",
+   "No corrí bu_minimo, bu_fila, bu_topes, bu_salario, bu_uno, bu_fechas ni bu_ysi completas (las corre otro). Solo leí sus encabezados y el código.",
+   "No comprobado en iPhone."
+  ]
+ }
+]

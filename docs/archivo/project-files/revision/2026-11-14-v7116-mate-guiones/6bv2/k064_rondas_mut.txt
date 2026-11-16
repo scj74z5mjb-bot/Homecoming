@@ -1,0 +1,116 @@
+{
+ "caso": "rondas_2a5",
+ "app": "<revisor>/v116/wf/6bv2/mut_noslice",
+ "info_ronda2_rojos": [
+  46,
+  114
+ ],
+ "info_ronda2_mensajes": {
+  "46": [
+   "Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Casa Gris', 'Banco Azul']"
+  ],
+  "114": [
+   "Tu plan «Lo de más va a Casa Gris» y el modelo ['Casa Gris', 'Banco Azul']"
+  ]
+ },
+ "ok_ronda2_46_y_114_en_verde": false,
+ "info_ronda2_46_y_114_en_verde": [
+  46,
+  114
+ ],
+ "info_ronda2_otros_rojos_del_modelo_el_13_nov": [
+  12,
+  18,
+  45,
+  56
+ ],
+ "info_ronda3_rojos": [
+  46,
+  114
+ ],
+ "info_ronda3_mensajes": {
+  "46": [
+   "Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Casa Gris', 'Banco Azul']"
+  ],
+  "114": [
+   "Tu plan «Lo de más va a Casa Gris» y el modelo ['Casa Gris', 'Banco Azul']"
+  ]
+ },
+ "ok_ronda3_46_y_114_en_verde": false,
+ "info_ronda3_46_y_114_en_verde": [
+  46,
+  114
+ ],
+ "info_ronda3_otros_rojos_del_modelo_el_13_nov": [
+  45,
+  56
+ ],
+ "info_ronda4_rojos": [
+  46,
+  114
+ ],
+ "info_ronda4_mensajes": {
+  "46": [
+   "Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Casa Gris', 'Banco Azul']"
+  ],
+  "114": [
+   "Tu plan «Lo de más va a Casa Gris» y el modelo ['Casa Gris', 'Banco Azul']"
+  ]
+ },
+ "ok_ronda4_46_y_114_en_verde": false,
+ "info_ronda4_46_y_114_en_verde": [
+  46,
+  114
+ ],
+ "info_ronda4_otros_rojos_del_modelo_el_13_nov": [
+  56
+ ],
+ "info_ronda5_rojos": [
+  46,
+  114
+ ],
+ "info_ronda5_mensajes": {
+  "46": [
+   "Tu plan «Lo de más va a Tarjeta Roja» y el modelo ['Tarjeta Roja', 'Casa Gris', 'Banco Azul']"
+  ],
+  "114": [
+   "Tu plan «Lo de más va a Casa Gris» y el modelo ['Casa Gris', 'Banco Azul']"
+  ]
+ },
+ "ok_ronda5_46_y_114_en_verde": false,
+ "info_ronda5_46_y_114_en_verde": [
+  46,
+  114
+ ],
+ "info_ronda5_otros_rojos_del_modelo_el_13_nov": [],
+ "_resultado": "FALLA: ok_ronda2_46_y_114_en_verde, ok_ronda3_46_y_114_en_verde, ok_ronda4_46_y_114_en_verde, ok_ronda5_46_y_114_en_verde",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 4
+}
+{
+ "prueba": "v7116/k064_nombres.py (K064, spec 6bv)",
+ "app": "<revisor>/v116/wf/6bv2/mut_noslice",
+ "casos": {
+  "rondas_2a5": "FALLA: ok_ronda2_46_y_114_en_verde, ok_ronda3_46_y_114_en_verde, ok_ronda4_46_y_114_en_verde, ok_ronda5_46_y_114_en_verde"
+ }
+}
+Traceback (most recent call last):
+  File "<revisor>/v116/tree/pruebas/v7116/k064_nombres.py", line 328, in <module>
+    C.correr(CASOS, 'v7116/k064_nombres.py (K064, spec 6bv)')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<revisor>/v116/tree/pruebas/v7116/_c116.py", line 338, in correr
+    asyncio.run(_correr(casos, quien))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<revisor>/v116/tree/pruebas/v7116/_c116.py", line 334, in _correr
+    assert not fallan, quien + ' falla en: ' + ', '.join(fallan)
+           ^^^^^^^^^^
+AssertionError: v7116/k064_nombres.py (K064, spec 6bv) falla en: rondas_2a5

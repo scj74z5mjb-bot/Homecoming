@@ -1,0 +1,53 @@
+{
+ "n": 1800,
+ "seg": 86,
+ "errores110": [],
+ "errores111": [],
+ "f": {
+  "v110 fila «Intereses en …» = v111 tarjeta": [
+   1800,
+   0
+  ],
+  "hoja: total": [
+   1800,
+   0
+  ],
+  "hoja: filas por deuda": [
+   1800,
+   0
+  ],
+  "hoja: ahorro": [
+   1800,
+   0
+  ],
+  "hoja: int_same": [
+   1800,
+   0
+  ],
+  "hoja: int_never (sale o no)": [
+   1800,
+   0
+  ],
+  "hoja: números de comparación (las dos filas)": [
+   1800,
+   0
+  ],
+  "hoja: «Terminás» de la v7.110 = int_end de «Con tu plan»": [
+   1095,
+   0
+  ],
+  "hoja: línea de tasa supuesta (sale o no)": [
+   1800,
+   0
+  ],
+  "funciones: yearInt y minVsPlan": [
+   1800,
+   0
+  ],
+  "v111 cargada otra vez = medida de tarjeta.py": [
+   1800,
+   0
+  ]
+ },
+ "ejemplos": {}
+}

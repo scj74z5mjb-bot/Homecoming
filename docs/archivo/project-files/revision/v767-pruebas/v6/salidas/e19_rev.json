@@ -1,0 +1,825 @@
+{
+ "oraculo": {
+  "oct_15": 55500,
+  "30_oct": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 871500,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ]
+   ]
+  },
+  "1_nov_antes": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     false,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 871500,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ]
+   ]
+  },
+  "nov_1": 55500,
+  "2_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "hoja_hoy_sin_tocar": {
+  "oct_15": 55500,
+  "hoja_nov": {
+   "al_abrir": 0,
+   "baja_al_abrir": "₡55,500",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "30_oct_despues": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "1_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "jul. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "2_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "jul. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "hoja_hoy_escribe": {
+  "oct_15": 55500,
+  "hoja_nov": {
+   "al_abrir": 0,
+   "baja_al_abrir": "₡55,500",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+   "despues_de_escribir": 0,
+   "baja_despues": "₡55,500",
+   "linea_despues": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "30_oct_despues": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "1_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "jul. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "2_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "jul. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "hoja_abre_sin_tocar": {
+  "oct_15": 55500,
+  "hoja_nov": {
+   "al_abrir": 26145,
+   "baja_al_abrir": "₡29,355",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "30_oct_despues": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "1_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "2_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "hoja_abre_escribe": {
+  "oct_15": 55500,
+  "hoja_nov": {
+   "al_abrir": 26145,
+   "baja_al_abrir": "₡29,355",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+   "despues_de_escribir": 0,
+   "baja_despues": "₡55,500",
+   "linea_despues": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "30_oct_despues": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "1_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "jul. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "2_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "jul. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "hoja_abre_upd_sin_tocar": {
+  "oct_15": 55500,
+  "hoja_nov": {
+   "al_abrir": 26145,
+   "baja_al_abrir": "₡29,355",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "30_oct_despues": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "1_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "2_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "hoja_abre_upd_escribe": {
+  "oct_15": 55500,
+  "hoja_nov": {
+   "al_abrir": 26145,
+   "baja_al_abrir": "₡29,355",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+   "despues_de_escribir": 0,
+   "baja_despues": "₡55,500",
+   "linea_despues": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "30_oct_despues": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "1_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "jul. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "2_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "jul. 2028",
+   "saldo": 816000,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     0,
+     0
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "hoja_todo_sin_tocar": {
+  "oct_15": 55500,
+  "hoja_nov": {
+   "al_abrir": 26145,
+   "baja_al_abrir": "₡29,355",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "30_oct_despues": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "1_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "2_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "hoja_todo_escribe": {
+  "oct_15": 55500,
+  "hoja_nov": {
+   "al_abrir": 26145,
+   "baja_al_abrir": "₡29,355",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+   "despues_de_escribir": 26145,
+   "baja_despues": "₡29,355",
+   "linea_despues": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "30_oct_despues": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "1_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "2_nov": {
+   "filas": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "terminas": "ago. 2028",
+   "saldo": 842145,
+   "pagos": [
+    [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "hoja_hoy_20000": {
+  "hoja_nov": {
+   "al_abrir": 0,
+   "baja_al_abrir": "₡20,000",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+   "despues_de_escribir": 0,
+   "baja_despues": "₡20,000",
+   "linea_despues": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "errores": []
+ },
+ "hoja_abre_20000": {
+  "hoja_nov": {
+   "al_abrir": 20000,
+   "baja_al_abrir": "₡0",
+   "linea_al_abrir": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+   "despues_de_escribir": 0,
+   "baja_despues": "₡20,000",
+   "linea_despues": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa."
+  },
+  "errores": []
+ },
+ "hoja_abre_upd_20000": {
+  "hoja_nov": {
+   "al_abrir": 20000,
+   "baja_al_abrir": "₡0",
+   "linea_al_abrir": "Este pago no alcanza para los intereses del mes (unos ₡26,145). Si no pagás más este mes, la deuda sube.",
+   "despues_de_escribir": 0,
+   "baja_despues": "₡20,000",
+   "linea_despues": "Este pago no alcanza para los intereses del mes (unos ₡26,145). Si no pagás más este mes, la deuda sube."
+  },
+  "errores": []
+ },
+ "hoja_todo_20000": {
+  "hoja_nov": {
+   "al_abrir": 20000,
+   "baja_al_abrir": "₡0",
+   "linea_al_abrir": "Este pago no alcanza para los intereses del mes (unos ₡26,145). Si no pagás más este mes, la deuda sube.",
+   "despues_de_escribir": 20000,
+   "baja_despues": "₡0",
+   "linea_despues": "Este pago no alcanza para los intereses del mes (unos ₡26,145). Si no pagás más este mes, la deuda sube."
+  },
+  "errores": []
+ }
+}

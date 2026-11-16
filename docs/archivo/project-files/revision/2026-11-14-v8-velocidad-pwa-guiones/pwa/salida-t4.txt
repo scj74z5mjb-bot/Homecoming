@@ -1,0 +1,162 @@
+{
+ "sin_respuesta_10s": {
+  "corridas": [
+   {
+    "t": 3328,
+    "marca": "A",
+    "pedidos_raiz": [
+     "0 condicional 0B"
+    ]
+   },
+   {
+    "t": 3385,
+    "marca": "A",
+    "pedidos_raiz": [
+     "0 condicional 0B"
+    ]
+   },
+   {
+    "t": 3317,
+    "marca": "A",
+    "pedidos_raiz": []
+   }
+  ],
+  "mediana_ms": 3328,
+  "sin_dibujar_en_25s": 0
+ },
+ "baja_lento_misma_version": {
+  "corridas": [
+   {
+    "t": 461,
+    "marca": "A",
+    "pedidos_raiz": [
+     "304 condicional 0B"
+    ]
+   },
+   {
+    "t": 550,
+    "marca": "A",
+    "pedidos_raiz": [
+     "304 condicional 0B"
+    ]
+   },
+   {
+    "t": 435,
+    "marca": "A",
+    "pedidos_raiz": [
+     "304 condicional 0B"
+    ]
+   }
+  ],
+  "mediana_ms": 461,
+  "sin_dibujar_en_25s": 0
+ },
+ "baja_lento_version_nueva": {
+  "corridas": [
+   {
+    "t": "más de 25 s",
+    "marca": "C",
+    "pedidos_raiz": [
+     "200 condicional 9326687B"
+    ]
+   },
+   {
+    "t": "más de 25 s",
+    "marca": "C",
+    "pedidos_raiz": [
+     "200 condicional 9326687B"
+    ]
+   },
+   {
+    "t": "más de 25 s",
+    "marca": "C",
+    "pedidos_raiz": [
+     "200 condicional 9326687B"
+    ]
+   }
+  ],
+  "mediana_ms": null,
+  "sin_dibujar_en_25s": 3
+ },
+ "se_cuelga_version_nueva": {
+  "corridas": [
+   {
+    "t": "más de 25 s",
+    "marca": "C",
+    "pedidos_raiz": [
+     "200 condicional 9326687B"
+    ]
+   },
+   {
+    "t": "más de 25 s",
+    "marca": "C",
+    "pedidos_raiz": [
+     "200 condicional 9326687B"
+    ]
+   },
+   {
+    "t": "más de 25 s",
+    "marca": "C",
+    "pedidos_raiz": [
+     "200 condicional 9326687B"
+    ]
+   }
+  ],
+  "mediana_ms": null,
+  "sin_dibujar_en_25s": 3
+ },
+ "baja_lento_sin_cache_http": {
+  "corridas": [
+   {
+    "t": "más de 25 s",
+    "marca": "A",
+    "pedidos_raiz": [
+     "200 9326687B"
+    ]
+   },
+   {
+    "t": "más de 25 s",
+    "marca": "A",
+    "pedidos_raiz": [
+     "200 9326687B"
+    ]
+   },
+   {
+    "t": "más de 25 s",
+    "marca": "A",
+    "pedidos_raiz": [
+     "200 9326687B"
+    ]
+   }
+  ],
+  "mediana_ms": null,
+  "sin_dibujar_en_25s": 3
+ },
+ "control_red_normal": {
+  "corridas": [
+   {
+    "t": 440,
+    "marca": "A",
+    "pedidos_raiz": [
+     "304 condicional 0B"
+    ]
+   },
+   {
+    "t": 533,
+    "marca": "A",
+    "pedidos_raiz": [
+     "304 condicional 0B"
+    ]
+   },
+   {
+    "t": 450,
+    "marca": "A",
+    "pedidos_raiz": [
+     "304 condicional 0B"
+    ]
+   }
+  ],
+  "mediana_ms": 450,
+  "sin_dibujar_en_25s": 0
+ }
+}

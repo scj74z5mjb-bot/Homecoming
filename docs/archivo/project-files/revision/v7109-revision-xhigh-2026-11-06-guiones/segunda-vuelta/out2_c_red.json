@@ -1,0 +1,78 @@
+{
+ "app_v7109h": {
+  "res": [
+   {
+    "pay": {
+     "prop": 5073,
+     "total": 5073,
+     "int": null,
+     "ins": null,
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "q",
+      "date": "2026-10-10",
+      "total": 5073,
+      "interest": 0,
+      "ins": 0,
+      "red": 0.62,
+      "gave": [
+       "pay1",
+       "debt1"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "prog": "Progreso 0 h horas a casa Faltan 8 h para una jornada completa. Cuánto del camino llevás 2% › Tu lista Ya se fue 1 de 2 2 La próxima Tarjeta en 11 meses set. 2027 Tachadas ✓ Celular Ahorro de emergencia ₡0 Todavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta. 1 mes 2 meses 3 meses Agregué Usé Siguiente paso ₡92,308 faltan ₡92,308 › ¿Querés ahorrar? Acá te ayudo › Tus logros 4 de 26 › Historial de pagos Celular 10 de octubre ₡5,073 0 h › Deshacer el último pago › ¿Cómo funciona esta pantalla? ›",
+     "way": "Cuánto del camino llevás ₡5,073 pagados de ₡205,073 · 2% pagado Semanas con pagos 1 Pagos anotados 1 Solo cuenta lo que baja tu saldo, sin intereses ni pólizas.",
+     "pays": "‹ Atrás Historial de pagos ₡5,073 Pagaste en total Bajó la deuda ₡5,073 Intereses ₡0 Horas a casa 0 h Pagos anotados 1 Celular 10 de octubre ₡5,073 0 h ›",
+     "hist": "‹ Atrás Celular Esta deuda ya está en cero. Sus datos Cambiar Saldo ₡0 Cuota al mes ₡5,072 Cuotas que faltan 0 Día que toca pagar 20 Historial de pagos ₡5,073 Pagaste en total Bajó la deuda ₡5,073 Intereses ₡0 Horas a casa 0 h Pagos anotados 1 10 de octubre de 2026 Bajó ₡5,073 · intereses ₡0 ₡5,073 0 h",
+     "csv": "\"Fecha\",\"Deuda\",\"Total pagado\",\"Intereses incluidos\",\"Pólizas y cargos incluidos\",\"Capital\",\"h\"\n\"2026-10-10\",\"Celular\",\"5073\",\"0\",\"0\",\"5073\",\"0\""
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7109": {
+  "res": [
+   {
+    "pay": {
+     "prop": 5073,
+     "total": 5073,
+     "int": null,
+     "ins": null,
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "q",
+      "date": "2026-10-10",
+      "total": 5073,
+      "interest": 0,
+      "ins": 0,
+      "red": 0.62,
+      "gave": [
+       "pay1",
+       "debt1"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "prog": "Progreso 0 h horas a casa Faltan 8 h para una jornada completa. Cuánto del camino llevás 2% › Tu lista Ya se fue 1 de 2 2 La próxima Tarjeta en 11 meses set. 2027 Tachadas ✓ Celular Ahorro de emergencia ₡0 Todavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta. 1 mes 2 meses 3 meses Agregué Usé Siguiente paso ₡92,308 faltan ₡92,308 › ¿Querés ahorrar? Acá te ayudo › Tus logros 4 de 26 › Historial de pagos Celular 10 de octubre ₡5,073 0 h › Deshacer el último pago › ¿Cómo funciona esta pantalla? ›",
+     "way": "Cuánto del camino llevás ₡5,072 pagados de ₡205,072 · 2% pagado Semanas con pagos 1 Pagos anotados 1 Solo cuenta lo que baja tu saldo, sin intereses ni pólizas.",
+     "pays": "‹ Atrás Historial de pagos ₡5,073 Pagaste en total Bajó la deuda ₡5,073 Intereses ₡0 Horas a casa 0 h Pagos anotados 1 Celular 10 de octubre ₡5,073 0 h ›",
+     "hist": "‹ Atrás Celular Esta deuda ya está en cero. Sus datos Cambiar Saldo ₡0 Cuota al mes ₡5,072 Cuotas que faltan 0 Día que toca pagar 20 Historial de pagos ₡5,073 Pagaste en total Bajó la deuda ₡5,073 Intereses ₡0 Horas a casa 0 h Pagos anotados 1 10 de octubre de 2026 Bajó ₡5,073 · intereses ₡0 ₡5,073 0 h",
+     "csv": "\"Fecha\",\"Deuda\",\"Total pagado\",\"Intereses incluidos\",\"Pólizas y cargos incluidos\",\"Capital\",\"h\"\n\"2026-10-10\",\"Celular\",\"5073\",\"0\",\"0\",\"5073\",\"0\""
+    }
+   }
+  ],
+  "errs": []
+ }
+}

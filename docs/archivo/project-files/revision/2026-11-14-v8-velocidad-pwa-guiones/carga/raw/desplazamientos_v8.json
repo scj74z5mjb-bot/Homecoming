@@ -1,0 +1,47 @@
+{
+ "archivo": "/home/user/Homecoming/app/index.html",
+ "brotliTotal_q5": 8755389,
+ "marcas": {
+  "<body>": {
+   "linea": 2302,
+   "byte": 394757,
+   "pct": 2.9,
+   "brotliAntes": 121724
+  },
+  "<script>": {
+   "linea": 2322,
+   "byte": 398358,
+   "pct": 3,
+   "brotliAntes": 122744
+  },
+   "linea": 2341,
+   "byte": 415977,
+   "pct": 3.1,
+   "brotliAntes": 126077
+  },
+  "fin WEBP": {
+   "linea": 2342,
+   "byte": 11552533,
+   "pct": 86,
+   "brotliAntes": 7926956
+  },
+  "__V8_FLOTA_ARTE": {
+   "linea": 6524,
+   "byte": 12427078,
+   "pct": 92.6,
+   "brotliAntes": 8200561
+  },
+  "</script>": {
+   "linea": 7084,
+   "byte": 13426560,
+   "pct": 100,
+   "brotliAntes": 8755368
+  },
+  "fin": {
+   "linea": 7087,
+   "byte": 13426586,
+   "pct": 100,
+   "brotliAntes": 8755389
+  }
+ }
+}

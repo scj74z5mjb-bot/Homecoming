@@ -1,0 +1,1808 @@
+{
+ "C1_E1": {
+  "m1": {
+   "30_oct_antes": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     23,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      871500
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "adelantado": {
+    "hoja_intereses": 26145,
+    "guardado": [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ],
+    "saldo": 842145
+   },
+   "30_oct_despues": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     23,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     22,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 2,
+    "botones_ya_pague": []
+   },
+   "errores": []
+  },
+  "sin_o_despues": {
+   "30_oct_antes": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     23,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      871500
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "adelantado": {
+    "hoja_intereses": 26145,
+    "guardado": [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ],
+    "saldo": 842145
+   },
+   "30_oct_despues": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     23,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     22,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 2,
+    "botones_ya_pague": []
+   },
+   "errores": []
+  },
+  "sin_fin_de_mes": {
+   "30_oct_antes": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     23,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      871500
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "adelantado": {
+    "hoja_intereses": 26145,
+    "guardado": [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ],
+    "saldo": 842145
+   },
+   "30_oct_despues": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     22,
+     "jul. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     22,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 2,
+    "botones_ya_pague": []
+   },
+   "errores": []
+  },
+  "v764": {
+   "30_oct_antes": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     23,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      871500
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "adelantado": {
+    "hoja_intereses": 26145,
+    "guardado": [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ],
+    "saldo": 842145
+   },
+   "30_oct_despues": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     22,
+     "jul. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     22,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 2,
+    "botones_ya_pague": []
+   },
+   "errores": []
+  },
+  "oraculo_anotado_el_1_nov": {
+   "pago": {
+    "hoja": [
+     55500,
+     26145,
+     "2026-11-01"
+    ],
+    "guardado": [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ],
+    "saldo": 842145
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     22,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 2,
+    "botones_ya_pague": []
+   },
+   "errores": []
+  }
+ },
+ "C2_E1_base_de_payInt": {
+  "a_medias_30000": {
+   "adelantado": {
+    "hoja_intereses": 26145,
+    "guardado": [
+     "2026-11-01",
+     30000,
+     10000,
+     0
+    ],
+    "saldo": 851500
+   },
+   "3_nov": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      25500,
+      false,
+      30000
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     22,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      851500
+     ]
+    ],
+    "racha": 2,
+    "botones_ya_pague": [
+     [
+      "t1",
+      "25500"
+     ]
+    ]
+   },
+   "hoja_ya_pague_3_nov": [
+    25500,
+    16145,
+    null
+   ],
+   "errores": []
+  },
+  "entero_55500": {
+   "adelantado": {
+    "hoja_intereses": 26145,
+    "guardado": [
+     "2026-11-01",
+     55500,
+     10000,
+     0
+    ],
+    "saldo": 826000
+   },
+   "3_nov": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     22,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      826000
+     ]
+    ],
+    "racha": 2,
+    "botones_ya_pague": []
+   },
+   "hoja_ya_pague_3_nov": null,
+   "errores": []
+  }
+ },
+ "C3_E3_si_y_despues_octubre": {
+  "Préstamo → Visa": {
+   "30_oct": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      60000
+     ],
+     [
+      "Préstamo",
+      781000
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "si": [
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      35000,
+      15620,
+      0
+     ],
+     "saldo": 761620
+    },
+    {
+     "hoja_intereses": 2000,
+     "guardado": [
+      "2026-11-01",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    }
+   ],
+   "30_oct_despues_de_si": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      17567
+     ],
+     [
+      "Préstamo",
+      62433
+     ]
+    ],
+    "terminas": [
+     12,
+     "sept. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "visa_de_octubre_el_31": {
+    "hoja": [
+     45000,
+     2000,
+     "2026-10-31"
+    ],
+    "guardado": [
+     "2026-10-31",
+     45000,
+     28000,
+     0
+    ],
+    "saldo": 0
+   },
+   "31_oct": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Préstamo",
+      80000
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Préstamo",
+      80000
+     ]
+    ],
+    "terminas": [
+     12,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 2,
+    "botones_ya_pague": []
+   },
+   "errores": []
+  },
+  "Visa → Préstamo": {
+   "30_oct": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      60000
+     ],
+     [
+      "Préstamo",
+      781000
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "si": [
+    {
+     "hoja_intereses": 2000,
+     "guardado": [
+      "2026-11-01",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      35000,
+      15620,
+      0
+     ],
+     "saldo": 761620
+    }
+   ],
+   "30_oct_despues_de_si": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      17567
+     ],
+     [
+      "Préstamo",
+      62433
+     ]
+    ],
+    "terminas": [
+     12,
+     "sept. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "visa_de_octubre_el_31": {
+    "hoja": [
+     45000,
+     2000,
+     "2026-10-31"
+    ],
+    "guardado": [
+     "2026-10-31",
+     45000,
+     28000,
+     0
+    ],
+    "saldo": 0
+   },
+   "31_oct": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Préstamo",
+      80000
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Préstamo",
+      80000
+     ]
+    ],
+    "terminas": [
+     12,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 2,
+    "botones_ya_pague": []
+   },
+   "errores": []
+  },
+  "m1_todas_Préstamo → Visa": {
+   "30_oct": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      60000
+     ],
+     [
+      "Préstamo",
+      781000
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "si": [
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      35000,
+      15620,
+      0
+     ],
+     "saldo": 761620
+    },
+    {
+     "hoja_intereses": 2000,
+     "guardado": [
+      "2026-11-01",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    }
+   ],
+   "30_oct_despues_de_si": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      17567
+     ],
+     [
+      "Préstamo",
+      62433
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "errores": []
+  },
+  "m1_todas_E1_30_oct": {
+   "30_oct_despues": {
+    "filas": [
+     [
+      "Tarjeta BAC",
+      55500,
+      true,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Tarjeta BAC",
+      55500
+     ]
+    ],
+    "terminas": [
+     23,
+     "ago. 2028"
+    ],
+    "saldos": [
+     [
+      "Tarjeta BAC",
+      842145
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": []
+   },
+   "errores": []
+  },
+  "mutacion_sin_o_despues_Préstamo → Visa": {
+   "30_oct": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      60000
+     ],
+     [
+      "Préstamo",
+      781000
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "si": [
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      35000,
+      15620,
+      0
+     ],
+     "saldo": 761620
+    },
+    {
+     "hoja_intereses": 2000,
+     "guardado": [
+      "2026-11-01",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    }
+   ],
+   "30_oct_despues_de_si": {
+    "filas": [
+     [
+      "Préstamo",
+      27433,
+      false,
+      35000
+     ],
+     [
+      "Visa",
+      17567,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      17567
+     ],
+     [
+      "Préstamo",
+      62433
+     ]
+    ],
+    "terminas": [
+     12,
+     "sept. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "p1",
+      "27433"
+     ]
+    ]
+   },
+   "errores": []
+  },
+  "3D_si_sin_anotar_octubre": {
+   "P1_30_oct": {
+    "Visa": 17567,
+    "Préstamo": 62433
+   },
+   "si": [
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    },
+    {
+     "hoja_intereses": 2000,
+     "guardado": [
+      "2026-11-01",
+      17567,
+      2000,
+      0
+     ],
+     "saldo": 44433
+    }
+   ],
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      27433,
+      false,
+      17567
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "terminas": [
+     12,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      44433
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "27433"
+     ]
+    ]
+   },
+   "errores": []
+  }
+ },
+ "C4_dia15_pregunta3B": {
+  "prestamo_primero": {
+   "15_oct": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      60000
+     ],
+     [
+      "Préstamo",
+      781000
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "pasos": [
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      35000,
+      15620,
+      0
+     ],
+     "saldo": 761620
+    },
+    {
+     "hoja": [
+      45000,
+      2000,
+      "2026-10-15"
+     ],
+     "guardado": [
+      "2026-10-15",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    }
+   ],
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      27433,
+      false,
+      35000
+     ],
+     [
+      "Visa",
+      17567,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      17567
+     ],
+     [
+      "Préstamo",
+      62433
+     ]
+    ],
+    "terminas": [
+     12,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": [
+     [
+      "p1",
+      "27433"
+     ]
+    ]
+   },
+   "errores": []
+  },
+  "visa_primero_monto_de_antes": {
+   "15_oct": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      60000
+     ],
+     [
+      "Préstamo",
+      781000
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "pasos": [
+    {
+     "hoja": [
+      45000,
+      2000,
+      "2026-10-15"
+     ],
+     "guardado": [
+      "2026-10-15",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      35000,
+      15620,
+      0
+     ],
+     "saldo": 761620
+    }
+   ],
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      27433,
+      false,
+      35000
+     ],
+     [
+      "Visa",
+      17567,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      17567
+     ],
+     [
+      "Préstamo",
+      62433
+     ]
+    ],
+    "terminas": [
+     12,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": [
+     [
+      "p1",
+      "27433"
+     ]
+    ]
+   },
+   "errores": []
+  },
+  "visa_primero_monto_recalculado": {
+   "15_oct": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "terminas": [
+     13,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      60000
+     ],
+     [
+      "Préstamo",
+      781000
+     ]
+    ],
+    "racha": 0,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "45000"
+     ]
+    ]
+   },
+   "pasos": [
+    {
+     "hoja": [
+      45000,
+      2000,
+      "2026-10-15"
+     ],
+     "guardado": [
+      "2026-10-15",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    }
+   ],
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      17567,
+      false,
+      0
+     ]
+    ],
+    "P2": [
+     [
+      "Visa",
+      17567
+     ],
+     [
+      "Préstamo",
+      62433
+     ]
+    ],
+    "terminas": [
+     12,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "racha": 1,
+    "botones_ya_pague": [
+     [
+      "v1",
+      "17567"
+     ]
+    ]
+   },
+   "errores": []
+  }
+ },
+ "C5_K3": {
+  "int1_E3_visa_anotada": {
+   "bien": [
+    [
+     "Visa",
+     17567
+    ],
+    [
+     "Préstamo",
+     62433
+    ]
+   ],
+   "mutacion_recInt_de_octubre": [
+    [
+     "Visa",
+     19000
+    ],
+    [
+     "Préstamo",
+     61000
+    ]
+   ],
+   "recInt": [
+    2000,
+    16000
+   ],
+   "saldos": [
+    17000,
+    781000
+   ]
+  },
+  "d_min_E3": [
+   [
+    "Visa",
+    10000
+   ],
+   [
+    "Préstamo",
+    35000
+   ]
+  ],
+  "xc_plata_extra_de_octubre": {
+   "saldos_hoy": [
+    [
+     "Tienda A",
+     20600
+    ],
+    [
+     "Tienda B",
+     31600
+    ]
+   ],
+   "filas_octubre": [
+    [
+     "Tienda A",
+     10000,
+     true
+    ],
+    [
+     "Tienda B",
+     50000,
+     true
+    ]
+   ],
+   "bien": [
+    [
+     "Tienda A",
+     21012
+    ],
+    [
+     "Tienda B",
+     32232
+    ]
+   ],
+   "mutacion_xc_de_octubre": [
+    [
+     "Tienda A",
+     21012
+    ],
+    [
+     "Tienda B",
+     32232
+    ]
+   ],
+   "xc": [
+    70000,
+    0
+   ]
+  },
+  "errores": [],
+  "xc_caso_2": {
+   "saldos_hoy": [
+    [
+     "Tienda A",
+     52000
+    ],
+    [
+     "Tienda B",
+     41000
+    ]
+   ],
+   "filas_octubre": [
+    [
+     "Tienda A",
+     50000,
+     true
+    ],
+    [
+     "Tienda B",
+     10000,
+     true
+    ]
+   ],
+   "bien": [
+    [
+     "Tienda A",
+     18180
+    ],
+    [
+     "Tienda B",
+     41820
+    ]
+   ],
+   "mutacion_xc_de_octubre": [
+    [
+     "Tienda A",
+     50000
+    ],
+    [
+     "Tienda B",
+     10000
+    ]
+   ],
+   "xc": [
+    0,
+    70000
+   ]
+  },
+  "errores_2": []
+ }
+}

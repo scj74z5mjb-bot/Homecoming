@@ -1,0 +1,240 @@
+[
+ {
+  "caso": "Ya pagué (pila de Hoy)",
+  "modo": "dblclick",
+  "d": {
+   "pagos": 2,
+   "fl": 0
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": [
+   "pagos +2 (esperado +1)"
+  ]
+ },
+ {
+  "caso": "Ya pagué (pila de Hoy)",
+  "modo": "tap2",
+  "d": {
+   "pagos": 1,
+   "fl": 0
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Ya pagué (pila de Hoy)",
+  "modo": "tap2lento",
+  "d": {
+   "pagos": 1,
+   "fl": 0
+  },
+  "hoja": "Lo que te llega al mes",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Ya pagué (pila de Hoy)",
+  "modo": "click2",
+  "d": {
+   "pagos": 2,
+   "fl": 0
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": [
+   "pagos +2 (esperado +1)"
+  ]
+ },
+ {
+  "caso": "Ya pagué con monto a medias → ¿Pagaste todo? «Sí»",
+  "modo": "dblclick",
+  "d": {
+   "pagos": 1,
+   "fl": 0
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Ya pagué con monto a medias → ¿Pagaste todo? «Sí»",
+  "modo": "tap2",
+  "d": {
+   "pagos": 1,
+   "fl": 0
+  },
+  "hoja": "Lo que te llega al mes",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Ya pagué con monto a medias → ¿Pagaste todo? «Sí»",
+  "modo": "tap2lento",
+  "d": {
+   "pagos": 1,
+   "fl": 0
+  },
+  "hoja": "Lo que te llega al mes",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Ya pagué con monto a medias → ¿Pagaste todo? «Sí»",
+  "modo": "click2",
+  "d": {
+   "pagos": 1,
+   "fl": 0
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Pago extra",
+  "modo": "dblclick",
+  "d": {
+   "pagos": 2,
+   "fl": 0
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": [
+   "pagos +2 (esperado +1)",
+   "errores: Transition was skipped. New ViewTransition started"
+  ]
+ },
+ {
+  "caso": "Pago extra",
+  "modo": "tap2",
+  "d": {
+   "pagos": 1,
+   "fl": 0
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Pago extra",
+  "modo": "tap2lento",
+  "d": {
+   "pagos": 1,
+   "fl": 0
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Pago extra",
+  "modo": "click2",
+  "d": {
+   "pagos": 2,
+   "fl": 0
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": [
+   "pagos +2 (esperado +1)",
+   "errores: Transition was skipped. New ViewTransition started"
+  ]
+ },
+ {
+  "caso": "Agregué al ahorro",
+  "modo": "dblclick",
+  "d": {
+   "pagos": 0,
+   "fl": 2
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": [
+   "fl +2 (esperado +1)"
+  ]
+ },
+ {
+  "caso": "Agregué al ahorro",
+  "modo": "tap2",
+  "d": {
+   "pagos": 0,
+   "fl": 1
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Agregué al ahorro",
+  "modo": "tap2lento",
+  "d": {
+   "pagos": 0,
+   "fl": 1
+  },
+  "hoja": "¿Qué querés anotar?",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Agregué al ahorro",
+  "modo": "click2",
+  "d": {
+   "pagos": 0,
+   "fl": 2
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": [
+   "fl +2 (esperado +1)"
+  ]
+ },
+ {
+  "caso": "Usé del ahorro",
+  "modo": "dblclick",
+  "d": {
+   "pagos": 0,
+   "fl": 2
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": [
+   "fl +2 (esperado +1)"
+  ]
+ },
+ {
+  "caso": "Usé del ahorro",
+  "modo": "tap2",
+  "d": {
+   "pagos": 0,
+   "fl": 1
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Usé del ahorro",
+  "modo": "tap2lento",
+  "d": {
+   "pagos": 0,
+   "fl": 1
+  },
+  "hoja": "¿Qué querés anotar?",
+  "conf": false,
+  "mal": []
+ },
+ {
+  "caso": "Usé del ahorro",
+  "modo": "click2",
+  "d": {
+   "pagos": 0,
+   "fl": 2
+  },
+  "hoja": "",
+  "conf": false,
+  "mal": [
+   "fl +2 (esperado +1)"
+  ]
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "estados": 1500,
+ "con_diferencias": [],
+ "errores_consola": [],
+ "c6_pagos": 130,
+ "c6_movio": [
+  {
+   "i": 528,
+   "q1": [
+    389742,
+    389741
+   ],
+   "fila": {
+    "due": 15,
+    "gone": false,
+    "plan": 62575,
+    "paidTotal": 0,
+    "part": 0,
+    "paid": false,
+    "amount": 62575,
+    "id": "d1"
+   }
+  },
+  {
+   "i": 528,
+   "q2": [
+    -112425,
+    -112424
+   ],
+   "fila": {
+    "due": 15,
+    "gone": false,
+    "plan": 62575,
+    "paidTotal": 0,
+    "part": 0,
+    "paid": false,
+    "amount": 62575,
+    "id": "d1"
+   }
+  }
+ ],
+ "c6_modelo_dif": [],
+ "cuentas": {
+  "week": 851,
+  "box": 576,
+  "quin": 236,
+  "box_until": 75,
+  "Gh>0": 104,
+  "box_week": 405,
+  "pasa": 102,
+  "box_short": 96,
+  "no_alcanza": 16
+ },
+ "n_con_diferencias": 0
+}

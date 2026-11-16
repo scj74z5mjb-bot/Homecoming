@@ -1,0 +1,1095 @@
+{
+ "json_roto": {
+  "abre": true,
+  "pantalla": {
+   "onb": true,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming English Tu ritmo. Tu plan. Entendé tu deuda, planeá según tu vida y mirá tu pro"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 900,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "no se pudo: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - wa",
+  "guardadoTrasToque": 900,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": "no aplica (bienvenida)",
+  "alRecargar": {
+   "onb": true,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "clave_vacia": {
+  "abre": true,
+  "pantalla": {
+   "onb": true,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming English Tu ritmo. Tu plan. Entendé tu deuda, planeá según tu vida y mirá tu pro"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 0,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "no se pudo: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - wa",
+  "guardadoTrasToque": 0,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": "no aplica (bienvenida)",
+  "alRecargar": {
+   "onb": true,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "texto_null": {
+  "abre": true,
+  "pantalla": {
+   "error": "Cannot read properties of null (reading 'onboarded')"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of null (reading 'pro')"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - w",
+  "guardadoTrasToque": 4,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": {
+   "today": "SIN PESTAÑA",
+   "debts": "SIN PESTAÑA",
+   "savings": "SIN PESTAÑA",
+   "progress": "SIN PESTAÑA"
+  },
+  "alRecargar": {
+   "error": "Cannot read properties of null (reading 'onboarded')"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of null (reading 'onboarded')",
+   "pageerror: Cannot read properties of null (reading 'pro')"
+  ]
+ },
+ "arreglo": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - w",
+  "guardadoTrasToque": 2,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": {
+   "today": "SIN PESTAÑA",
+   "debts": "SIN PESTAÑA",
+   "savings": "SIN PESTAÑA",
+   "progress": "SIN PESTAÑA"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'th_light')",
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ]
+ },
+ "numero": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 1,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - w",
+  "guardadoTrasToque": 1,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": {
+   "today": "SIN PESTAÑA",
+   "debts": "SIN PESTAÑA",
+   "savings": "SIN PESTAÑA",
+   "progress": "SIN PESTAÑA"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'th_light')",
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ]
+ },
+ "verdadero": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - w",
+  "guardadoTrasToque": 4,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": {
+   "today": "SIN PESTAÑA",
+   "debts": "SIN PESTAÑA",
+   "savings": "SIN PESTAÑA",
+   "progress": "SIN PESTAÑA"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'th_light')",
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ]
+ },
+ "comillas": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 6,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - w",
+  "guardadoTrasToque": 6,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": {
+   "today": "SIN PESTAÑA",
+   "debts": "SIN PESTAÑA",
+   "savings": "SIN PESTAÑA",
+   "progress": "SIN PESTAÑA"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'th_light')",
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ]
+ },
+ "parcial_solo_deudas": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 368,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - w",
+  "guardadoTrasToque": 368,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": {
+   "today": "SIN PESTAÑA",
+   "debts": "SIN PESTAÑA",
+   "savings": "SIN PESTAÑA",
+   "progress": "SIN PESTAÑA"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'th_light')",
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ]
+ },
+ "parcial_sin_fondo": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming Hoy Deudas ¢ Tu plata Progreso"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2749,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'monthly')"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - w",
+  "guardadoTrasToque": 2749,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'monthly')",
+   "pageerror: Cannot read properties of undefined (reading 'monthly')",
+   "pageerror: Cannot read properties of undefined (reading 'balance')"
+  ]
+ },
+ "parcial_sin_pagos": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming Hoy Deudas ¢ Tu plata Progreso"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2552,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'filter')"
+  ],
+  "toque": "ok",
+  "guardadoTrasToque": 2552,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'length')",
+   "pageerror: Cannot read properties of undefined (reading 'length')",
+   "pageerror: Cannot read properties of undefined (reading 'filter')"
+  ]
+ },
+ "parcial_sin_salario": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2972,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2972,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "parcial_sin_yearly": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming Hoy Deudas ¢ Tu plata Progreso"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2799,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'reduce')"
+  ],
+  "toque": "ok",
+  "guardadoTrasToque": 2799,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'reduce')",
+   "pageerror: Cannot read properties of undefined (reading 'reduce')",
+   "pageerror: Cannot read properties of undefined (reading 'reduce')"
+  ]
+ },
+ "debts_objeto": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming Hoy Deudas ¢ Tu plata Progreso"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2760,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: debts.map is not a function"
+  ],
+  "toque": "ok",
+  "guardadoTrasToque": 2760,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: S.debts.some is not a function",
+   "pageerror: S.debts.some is not a function",
+   "pageerror: debts.map is not a function"
+  ]
+ },
+ "payments_null": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming Hoy Deudas ¢ Tu plata Progreso"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2568,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of null (reading 'filter')"
+  ],
+  "toque": "ok",
+  "guardadoTrasToque": 2568,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of null (reading 'length')",
+   "pageerror: Cannot read properties of null (reading 'length')",
+   "pageerror: Cannot read properties of null (reading 'filter')"
+  ]
+ },
+ "salario_texto": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2990,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2990,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "balance_texto": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2991,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2991,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "apr_ausente": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2980,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2980,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "deuda_null": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2994,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of null (reading 'onb')"
+  ],
+  "toque": "ok",
+  "guardadoTrasToque": 2994,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "SIN PESTAÑA",
+   "debts": "SIN PESTAÑA",
+   "savings": "SIN PESTAÑA",
+   "progress": "SIN PESTAÑA"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of null (reading 'id')",
+   "pageerror: Cannot read properties of null (reading 'id')",
+   "pageerror: Cannot read properties of null (reading 'onb')"
+  ]
+ },
+ "pago_null": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming Hoy Deudas ¢ Tu plata Progreso"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2994,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of null (reading 'pre')"
+  ],
+  "toque": "ok",
+  "guardadoTrasToque": 2994,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of null (reading 'pre')",
+   "pageerror: Cannot read properties of null (reading 'pre')",
+   "pageerror: Cannot read properties of null (reading 'pre')"
+  ]
+ },
+ "fecha_rota": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2989,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2989,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "lang_xx": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2989,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - w",
+  "guardadoTrasToque": 2989,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": {
+   "today": "SIN PESTAÑA",
+   "debts": "SIN PESTAÑA",
+   "savings": "SIN PESTAÑA",
+   "progress": "SIN PESTAÑA"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'th_light')",
+   "pageerror: Cannot read properties of undefined (reading 'tab_today')"
+  ]
+ },
+ "theme_neon": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2989,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2989,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "fund_texto": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 2760,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2760,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "v716_guardado": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": true,
+  "guardadoAlAbrir": 1314,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 1314,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "Logro nuevo: Tu plan armado",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "v787_guardado": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": true,
+  "guardadoAlAbrir": 6032,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 6032,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "Logro nuevo: Tu plan armado",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "wiz_roto_obj": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": true,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4003,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: wiz.debts is not iterable"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - wa",
+  "guardadoTrasToque": 4003,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": "no aplica (arma)",
+  "alRecargar": {
+   "onb": false,
+   "wiz": true,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: wiz.debts is not iterable"
+  ]
+ },
+ "wiz_texto": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": true,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4003,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: wiz.debts is not iterable"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - wa",
+  "guardadoTrasToque": 4003,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": "no aplica (arma)",
+  "alRecargar": {
+   "onb": false,
+   "wiz": true,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: wiz.debts is not iterable"
+  ]
+ },
+ "wiz_paso99": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": true,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ‹ Atrás TU PLAN Así arrancás Tus deudas ya están en cero: no hay plan que armar"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4003,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "no se pudo: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - wa",
+  "guardadoTrasToque": 4003,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": "no aplica (arma)",
+  "alRecargar": {
+   "onb": false,
+   "wiz": true,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "wiz_sin_debts": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": true,
+   "tab": "today",
+   "vistaVacia": true,
+   "cuerpo": "homecoming"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4003,
+  "rarezas": "",
+  "errAlAbrir": [
+   "pageerror: Cannot read properties of undefined (reading 'length')"
+  ],
+  "toque": "no se pudo: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - wa",
+  "guardadoTrasToque": 4003,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": "no aplica (arma)",
+  "alRecargar": {
+   "onb": false,
+   "wiz": true,
+   "tab": "today"
+  },
+  "errAlRecargar": [
+   "pageerror: Cannot read properties of undefined (reading 'length')"
+  ]
+ },
+ "wiz_json_roto": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4003,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2989,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "onb_roto": {
+  "abre": true,
+  "pantalla": {
+   "onb": true,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming English ‹ Atrás PASO 1 DE 4 ¿Cuánto debés en total? Tarjetas, préstamos, todo j"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 0,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "no se pudo: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - wa",
+  "guardadoTrasToque": 0,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": "no aplica (bienvenida)",
+  "alRecargar": {
+   "onb": true,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "onb_paso_raro": {
+  "abre": true,
+  "pantalla": {
+   "onb": true,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming English Tu ritmo. Tu plan. Entendé tu deuda, planeá según tu vida y mirá tu pro"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 0,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "no se pudo: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - wa",
+  "guardadoTrasToque": 0,
+  "tocoPisoLoDeAntes": false,
+  "aviso": "",
+  "pestanas": "no aplica (bienvenida)",
+  "alRecargar": {
+   "onb": true,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "cal_roto": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4003,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2989,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "sync_roto": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4003,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2989,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ },
+ "fb_enorme": {
+  "abre": true,
+  "pantalla": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today",
+   "vistaVacia": false,
+   "cuerpo": "homecoming ¿Cómo funciona esta pantalla? Hola Hoy es sábado 14 de noviembre. TU PRÓXIMO PA"
+  },
+  "cambiadoAlAbrir": false,
+  "guardadoAlAbrir": 4003,
+  "rarezas": "",
+  "errAlAbrir": [],
+  "toque": "ok",
+  "guardadoTrasToque": 2989,
+  "tocoPisoLoDeAntes": true,
+  "aviso": "",
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "alRecargar": {
+   "onb": false,
+   "wiz": false,
+   "tab": "today"
+  },
+  "errAlRecargar": []
+ }
+}

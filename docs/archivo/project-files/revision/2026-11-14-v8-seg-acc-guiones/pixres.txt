@@ -1,0 +1,4 @@
+(3.0, 4.5, 'light cuotas debts 0', 'section.card>div.btnrow>button.btn', 'Cambiar mi pago', 17, 600, False, False)
+(4.01, 4.5, 'dark cuotas debts 0', 'section.card>div.btnrow>button.btn', 'Cambiar mi pago', 17, 600, False, False)
+(4.38, 4.5, 'light bienvenida', 'div.bz-calle>div.bz-texto>button.btn', 'Ver con datos de ejemplo', 16, 600, False, False)
+total 3 únicos 3

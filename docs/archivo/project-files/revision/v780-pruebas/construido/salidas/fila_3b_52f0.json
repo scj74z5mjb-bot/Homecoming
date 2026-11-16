@@ -1,0 +1,102 @@
+{
+ "los_dos_es": {
+  "G": 40000,
+  "O": 30000,
+  "exceso": 10000,
+  "Sg": 410000,
+  "M": 400000,
+  "fila": "Otros y lo que te pasaste−₡40,000›",
+  "total": "Lo que te queda₡322,500›",
+  "errores": []
+ },
+ "los_dos_en": {
+  "G": 40000,
+  "O": 30000,
+  "exceso": 10000,
+  "Sg": 410000,
+  "M": 400000,
+  "fila": "Other and what you went over−₡40,000›",
+  "total": "What you have left₡322,500›",
+  "errores": []
+ },
+ "solo_otros_es": {
+  "G": 30000,
+  "O": 30000,
+  "exceso": 0,
+  "Sg": 260000,
+  "M": 400000,
+  "fila": "Otros−₡30,000›",
+  "total": "Lo que te queda₡332,500›",
+  "errores": []
+ },
+ "solo_otros_en": {
+  "G": 30000,
+  "O": 30000,
+  "exceso": 0,
+  "Sg": 260000,
+  "M": 400000,
+  "fila": "Other−₡30,000›",
+  "total": "What you have left₡332,500›",
+  "errores": []
+ },
+ "solo_te_pasaste_es": {
+  "G": 10000,
+  "O": 0,
+  "exceso": 10000,
+  "Sg": 410000,
+  "M": 400000,
+  "fila": "Lo que te pasaste−₡10,000›",
+  "total": "Lo que te queda₡352,500›",
+  "errores": []
+ },
+ "solo_te_pasaste_en": {
+  "G": 10000,
+  "O": 0,
+  "exceso": 10000,
+  "Sg": 410000,
+  "M": 400000,
+  "fila": "What you went over−₡10,000›",
+  "total": "What you have left₡352,500›",
+  "errores": []
+ },
+ "justo_sin_otros_es": {
+  "G": 0,
+  "O": 0,
+  "exceso": 0,
+  "Sg": 400000,
+  "M": 400000,
+  "fila": null,
+  "total": "Lo que te queda₡362,500›",
+  "errores": []
+ },
+ "justo_sin_otros_en": {
+  "G": 0,
+  "O": 0,
+  "exceso": 0,
+  "Sg": 400000,
+  "M": 400000,
+  "fila": null,
+  "total": "What you have left₡362,500›",
+  "errores": []
+ },
+ "justo_con_otros_es": {
+  "G": 5000,
+  "O": 5000,
+  "exceso": 0,
+  "Sg": 400000,
+  "M": 400000,
+  "fila": "Otros−₡5,000›",
+  "total": "Lo que te queda₡357,500›",
+  "errores": []
+ },
+ "justo_con_otros_en": {
+  "G": 5000,
+  "O": 5000,
+  "exceso": 0,
+  "Sg": 400000,
+  "M": 400000,
+  "fila": "Other−₡5,000›",
+  "total": "What you have left₡357,500›",
+  "errores": []
+ }
+}

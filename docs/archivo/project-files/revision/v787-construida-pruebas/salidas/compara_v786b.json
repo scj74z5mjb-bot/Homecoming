@@ -1,0 +1,1266 @@
+{
+ "app": "v786b",
+ "errores_consola": [],
+ "n_errores_consola": 0,
+ "cuenta": {
+  "casos": 300,
+  "variante_normal": 248,
+  "sin_grupos_validos": 146,
+  "con_quincena_y_tarjeta_prendido": 99,
+  "variante_nopro": 34,
+  "sinpro_nopro_S.pro_despues_no": 34,
+  "sinpro_nopro_S.pro_antes_no": 34,
+  "grupos_validos_con_pro": 102,
+  "variante_promin": 18,
+  "sinpro_promin_S.pro_despues_sí": 18,
+  "sinpro_promin_S.pro_antes_sí": 18
+ },
+ "prendido_vs_apagado": {
+  "Q": [
+   119,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 0,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": {
+      "h": 1,
+      "q1": 216150,
+      "q2": 243700,
+      "Gh": 0,
+      "qh": 216150,
+      "qhp": 216150,
+      "q1p": 216150,
+      "q2p": 243700,
+      "move": null,
+      "short": null
+     }
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": {
+      "h": 1,
+      "q1": 1799212,
+      "q2": 161738,
+      "Gh": 0,
+      "qh": 1799212,
+      "qhp": 1799212,
+      "q1p": 1799212,
+      "q2p": 161738,
+      "move": null,
+      "short": null
+     }
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": {
+      "h": 1,
+      "q1": -54729,
+      "q2": 1146179,
+      "Gh": 0,
+      "qh": -54729,
+      "qhp": -54729,
+      "q1p": -54729,
+      "q2p": 1146179,
+      "move": 54729,
+      "short": null
+     }
+    }
+   ]
+  ],
+  "hoja": [
+   119,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 0,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": {
+      "b1": [
+       [
+        "Entra",
+        "₡240,000"
+       ],
+       [
+        "Sale",
+        "−₡23,850"
+       ],
+       [
+        "Lo gastadodesde el 1",
+        "₡0"
+       ],
+       [
+        "Queda",
+        "₡216,150"
+       ]
+      ],
+      "b2": [
+       [
+        "Entra",
+        "₡360,000"
+       ],
+       [
+        "Sale",
+        "−₡116,300"
+       ],
+       [
+        "Queda",
+        "₡243,700"
+       ]
+      ]
+     }
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": {
+      "b1": [
+       [
+        "Entra",
+        "₡1,999,212"
+       ],
+       [
+        "Sale",
+        "−₡200,000"
+       ],
+       [
+        "Lo gastadodesde el 1",
+        "₡0"
+       ],
+       [
+        "Queda",
+        "₡1,799,212"
+       ]
+      ],
+      "b2": [
+       [
+        "Entra",
+        "₡500,788"
+       ],
+       [
+        "Sale",
+        "−₡339,050"
+       ],
+       [
+        "Queda",
+        "₡161,738"
+       ]
+      ]
+     }
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": {
+      "b1": [
+       [
+        "Entra",
+        "₡78,821"
+       ],
+       [
+        "Sale",
+        "−₡133,550"
+       ],
+       [
+        "Lo gastadodesde el 1",
+        "₡0"
+       ],
+       [
+        "Queda",
+        "−₡54,729"
+       ]
+      ],
+      "b2": [
+       [
+        "Entra",
+        "₡1,221,179"
+       ],
+       [
+        "Sale",
+        "−₡75,000"
+       ],
+       [
+        "Queda",
+        "₡1,146,179"
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "pant.q1": [
+   99,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "₡1,799,212"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "−₡54,729"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 5,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "−₡160,000"
+    }
+   ]
+  ],
+  "pant.q2": [
+   99,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "₡161,738"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "₡1,146,179"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 5,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "−₡40,000"
+    }
+   ]
+  ],
+  "pant.mano": [
+   167,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "ok_con_pro": false,
+     "apagado": false,
+     "prendido": true
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 2,
+     "ok_con_pro": false,
+     "apagado": false,
+     "prendido": true
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "ok_con_pro": false,
+     "apagado": false,
+     "prendido": true
+    }
+   ]
+  ],
+  "pant.qFrase": [
+   17,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "Pasá ₡54,729 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "Pasá ₡375,124 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "Pasá ₡10,084 de la otra quincena."
+    }
+   ]
+  ],
+  "left": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 41,
+     "ok_con_pro": true,
+     "apagado": -387700,
+     "prendido": -423700
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 45,
+     "ok_con_pro": true,
+     "apagado": 2215750,
+     "prendido": 1825750
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 52,
+     "ok_con_pro": true,
+     "apagado": 1905600,
+     "prendido": 1760600
+    }
+   ]
+  ],
+  "G": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 41,
+     "ok_con_pro": true,
+     "apagado": 0,
+     "prendido": 36000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 45,
+     "ok_con_pro": true,
+     "apagado": 0,
+     "prendido": 390000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 52,
+     "ok_con_pro": true,
+     "apagado": 0,
+     "prendido": 145000
+    }
+   ]
+  ],
+  "pant.grande": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 41,
+     "ok_con_pro": true,
+     "apagado": "₡387,700",
+     "prendido": "₡423,700"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 45,
+     "ok_con_pro": true,
+     "apagado": "₡2,215,750",
+     "prendido": "₡1,825,750"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 52,
+     "ok_con_pro": true,
+     "apagado": "₡1,905,600",
+     "prendido": "₡1,760,600"
+    }
+   ]
+  ],
+  "pant.total": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 41,
+     "ok_con_pro": true,
+     "apagado": "₡387,700",
+     "prendido": "₡423,700"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 45,
+     "ok_con_pro": true,
+     "apagado": "₡2,215,750",
+     "prendido": "₡1,825,750"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 52,
+     "ok_con_pro": true,
+     "apagado": "₡1,905,600",
+     "prendido": "₡1,760,600"
+    }
+   ]
+  ],
+  "pant.filaG": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 41,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "−₡36,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 45,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "−₡390,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 52,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "−₡145,000"
+    }
+   ]
+  ],
+  "pant.filaGNombre": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 41,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "Otros"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 45,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "Lo que te pasaste"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 52,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "Lo que te pasaste"
+    }
+   ]
+  ],
+  "pant.hoy": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 41,
+     "ok_con_pro": true,
+     "apagado": "No alcanza por ₡387,700",
+     "prendido": "No alcanza por ₡423,700"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 45,
+     "ok_con_pro": true,
+     "apagado": "₡2,215,750",
+     "prendido": "₡1,825,750"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 52,
+     "ok_con_pro": true,
+     "apagado": "₡1,905,600",
+     "prendido": "₡1,760,600"
+    }
+   ]
+  ],
+  "dia": [
+   15,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 45,
+     "ok_con_pro": true,
+     "apagado": 73800,
+     "prendido": 60800
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 52,
+     "ok_con_pro": true,
+     "apagado": 63500,
+     "prendido": 58600
+    },
+    {
+     "reloj": "2026-10-15",
+     "k": 32,
+     "ok_con_pro": true,
+     "apagado": 5000,
+     "prendido": 0
+    }
+   ]
+  ],
+  "pant.dia": [
+   15,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 45,
+     "ok_con_pro": true,
+     "apagado": "₡73,800",
+     "prendido": "₡60,800"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 52,
+     "ok_con_pro": true,
+     "apagado": "₡63,500",
+     "prendido": "₡58,600"
+    },
+    {
+     "reloj": "2026-10-15",
+     "k": 32,
+     "ok_con_pro": true,
+     "apagado": "₡5,000",
+     "prendido": null
+    }
+   ]
+  ],
+  "pant.eb": [
+   2,
+   [
+    {
+     "reloj": "2026-10-15",
+     "k": 32,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    },
+    {
+     "reloj": "2026-10-24",
+     "k": 53,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    }
+   ]
+  ],
+  "pant.totNombre": [
+   2,
+   [
+    {
+     "reloj": "2026-10-15",
+     "k": 32,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    },
+    {
+     "reloj": "2026-10-24",
+     "k": 53,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    }
+   ]
+  ]
+ },
+ "contra_el_modelo": {
+  "card_apagado": [
+   300,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 0,
+     "app": null,
+     "modelo": false
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": true
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 2,
+     "app": null,
+     "modelo": true
+    }
+   ]
+  ],
+  "quin_existe_apagado": [
+   119,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 0,
+     "app": false,
+     "modelo": true
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": false,
+     "modelo": true
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "app": false,
+     "modelo": true
+    }
+   ]
+  ],
+  "card_prendido": [
+   248,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 0,
+     "app": null,
+     "modelo": false
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": true
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 2,
+     "app": null,
+     "modelo": true
+    }
+   ]
+  ],
+  "G_apagado": [
+   53,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": 0,
+     "modelo": 212
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": 0,
+     "modelo": 48000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": 0,
+     "modelo": 163000
+    }
+   ]
+  ],
+  "left_apagado": [
+   53,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": 1960950,
+     "modelo": 1960738
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": 347450,
+     "modelo": 299450
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": 475000,
+     "modelo": 312000
+    }
+   ]
+  ],
+  "mano_apagado": [
+   203,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": false,
+     "modelo": true
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 2,
+     "app": false,
+     "modelo": true
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "app": false,
+     "modelo": true
+    }
+   ]
+  ],
+  "filaG_apagado": [
+   53,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": "−₡212"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": null,
+     "modelo": "−₡48,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": null,
+     "modelo": "−₡163,000"
+    }
+   ]
+  ],
+  "filaGNombre_apagado": [
+   53,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": "Otros"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": null,
+     "modelo": "Otros"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": null,
+     "modelo": "Otros"
+    }
+   ]
+  ],
+  "tarjetaNumero_apagado": [
+   203,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": "₡400,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 2,
+     "app": null,
+     "modelo": "₡800,001"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "app": null,
+     "modelo": "₡149,827"
+    }
+   ]
+  ],
+  "loQueAnotaste_apagado": [
+   81,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": "₡212"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "app": null,
+     "modelo": "₡173"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": null,
+     "modelo": "₡85,753"
+    }
+   ]
+  ],
+  "G_prendido": [
+   29,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": 0,
+     "modelo": 212
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": 0,
+     "modelo": 48000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": 0,
+     "modelo": 163000
+    }
+   ]
+  ],
+  "left_prendido": [
+   29,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": 1960950,
+     "modelo": 1960738
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": 347450,
+     "modelo": 299450
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": 475000,
+     "modelo": 312000
+    }
+   ]
+  ],
+  "Gh_prendido": [
+   30,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": 0,
+     "modelo": 212
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": 0,
+     "modelo": 48000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 14,
+     "app": 53000,
+     "modelo": 0
+    }
+   ]
+  ],
+  "qhp_prendido": [
+   30,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": 1799212,
+     "modelo": 1799000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": 131000,
+     "modelo": 83000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 14,
+     "app": 424112,
+     "modelo": 477112
+    }
+   ]
+  ],
+  "q1p_prendido": [
+   13,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": 1799212,
+     "modelo": 1799000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": 131000,
+     "modelo": 83000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 14,
+     "app": 424112,
+     "modelo": 477112
+    }
+   ]
+  ],
+  "filaG_prendido": [
+   29,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": "−₡212"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": null,
+     "modelo": "−₡48,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": null,
+     "modelo": "−₡163,000"
+    }
+   ]
+  ],
+  "filaGNombre_prendido": [
+   29,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": "Otros"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": null,
+     "modelo": "Otros"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": null,
+     "modelo": "Otros"
+    }
+   ]
+  ],
+  "cajita1_prendido": [
+   13,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": "₡1,799,212",
+     "modelo": "₡1,799,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": "₡131,000",
+     "modelo": "₡83,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 14,
+     "app": "₡424,112",
+     "modelo": "₡477,112"
+    }
+   ]
+  ],
+  "tarjetaNumero_prendido": [
+   65,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": "₡400,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 2,
+     "app": null,
+     "modelo": "₡800,001"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "app": null,
+     "modelo": "₡149,827"
+    }
+   ]
+  ],
+  "loQueAnotaste_prendido": [
+   44,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": null,
+     "modelo": "₡212"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "app": null,
+     "modelo": "₡173"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": null,
+     "modelo": "₡85,753"
+    }
+   ]
+  ],
+  "hojaFilaG_prendido": [
+   30,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": [],
+     "modelo": [
+      [
+       "Otros",
+       "−₡212"
+      ]
+     ]
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": [],
+     "modelo": [
+      [
+       "Otros",
+       "−₡48,000"
+      ]
+     ]
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": [],
+     "modelo": [
+      [
+       "Otros",
+       "−₡163,000"
+      ]
+     ]
+    }
+   ]
+  ],
+  "hojaQueda_prendido": [
+   30,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "app": [
+      "₡1,799,212"
+     ],
+     "modelo": [
+      "₡1,799,000"
+     ]
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 10,
+     "app": [
+      "₡131,000"
+     ],
+     "modelo": [
+      "₡83,000"
+     ]
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 14,
+     "app": [
+      "₡424,112"
+     ],
+     "modelo": [
+      "₡477,112"
+     ]
+    }
+   ]
+  ],
+  "move_prendido": [
+   2,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 21,
+     "app": 375124,
+     "modelo": 538124
+    },
+    {
+     "reloj": "2026-10-15",
+     "k": 41,
+     "app": 106000,
+     "modelo": 31000
+    }
+   ]
+  ],
+  "q2p_prendido": [
+   17,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 21,
+     "app": 1413000,
+     "modelo": 1077000
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": -297950,
+     "modelo": -637950
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 36,
+     "app": 72464,
+     "modelo": 3464
+    }
+   ]
+  ],
+  "cajita2_prendido": [
+   17,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 21,
+     "app": "₡1,413,000",
+     "modelo": "₡1,077,000"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": "−₡297,950",
+     "modelo": "−₡637,950"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 36,
+     "app": "₡72,464",
+     "modelo": "₡3,464"
+    }
+   ]
+  ],
+  "short_prendido": [
+   2,
+   [
+    {
+     "reloj": "2026-10-31",
+     "k": 5,
+     "app": null,
+     "modelo": 280001
+    },
+    {
+     "reloj": "2026-10-31",
+     "k": 10,
+     "app": null,
+     "modelo": 41000
+    }
+   ]
+  ]
+ },
+ "quincena_no_cuadra": [
+  12,
+  [
+   {
+    "lado": "prendido",
+    "reloj": "2026-10-02",
+    "k": 14,
+    "left": 803800,
+    "suma": 750800
+   },
+   {
+    "lado": "prendido",
+    "reloj": "2026-10-02",
+    "k": 43,
+    "left": 483950,
+    "suma": 440950
+   },
+   {
+    "lado": "prendido",
+    "reloj": "2026-10-02",
+    "k": 52,
+    "left": 1760600,
+    "suma": 1905600
+   },
+   {
+    "lado": "prendido",
+    "reloj": "2026-10-15",
+    "k": 22,
+    "left": 390000,
+    "suma": 389000
+   },
+   {
+    "lado": "prendido",
+    "reloj": "2026-10-15",
+    "k": 27,
+    "left": -251201,
+    "suma": -309754
+   }
+  ]
+ ],
+ "sin_S.pro": {
+  "sin_pregunta_quincena": [
+   52,
+   [
+    [
+     "2026-10-02",
+     6,
+     {
+      "ask": false,
+      "dirty": false
+     }
+    ],
+    [
+     "2026-10-02",
+     11,
+     {
+      "ask": false,
+      "dirty": false
+     }
+    ],
+    [
+     "2026-10-02",
+     20,
+     {
+      "ask": false,
+      "dirty": false
+     }
+    ]
+   ]
+  ]
+ }
+}

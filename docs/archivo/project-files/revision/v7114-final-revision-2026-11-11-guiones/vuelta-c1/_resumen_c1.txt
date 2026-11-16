@@ -1,0 +1,6 @@
+t22 RC=0 104s
+ak RC=0 230s
+v7109test RC=0 605s
+igual_color RC=0 896s
+igual7113 RC=0 1602s
+p006test RC=1 4182s

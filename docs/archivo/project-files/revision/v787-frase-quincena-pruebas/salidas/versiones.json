@@ -1,0 +1,90 @@
+{
+ "cuenta": {
+  "casos_h1": 200,
+  "casos_h2": 360,
+  "lados_con_cambio_h2": 26
+ },
+ "campos_que_cambian": {
+  "h2": {
+   "Q.move": 20,
+   "Q.short": 16,
+   "pant.qFrase": 26
+  }
+ },
+ "ejemplos": {
+  "h2": [
+   {
+    "reloj": "2026-10-16",
+    "k": 15,
+    "lado": "off",
+    "Q.move": [
+     null,
+     26550
+    ],
+    "Q.short": [
+     26550,
+     null
+    ],
+    "pant.qFrase": [
+     "Esta quincena no alcanza por ₡26,550.",
+     "Pasá ₡26,550 de la otra quincena."
+    ]
+   },
+   {
+    "reloj": "2026-10-16",
+    "k": 15,
+    "lado": "on",
+    "Q.move": [
+     null,
+     26550
+    ],
+    "Q.short": [
+     26550,
+     null
+    ],
+    "pant.qFrase": [
+     "Esta quincena no alcanza por ₡26,550.",
+     "Pasá ₡26,550 de la otra quincena."
+    ]
+   },
+   {
+    "reloj": "2026-10-16",
+    "k": 29,
+    "lado": "off",
+    "Q.move": [
+     null,
+     153850
+    ],
+    "Q.short": [
+     153850,
+     null
+    ],
+    "pant.qFrase": [
+     "Esta quincena no alcanza por ₡153,850.",
+     "Pasá ₡153,850 de la otra quincena."
+    ]
+   },
+   {
+    "reloj": "2026-10-16",
+    "k": 29,
+    "lado": "on",
+    "Q.move": [
+     null,
+     153850
+    ],
+    "Q.short": [
+     153850,
+     null
+    ],
+    "pant.qFrase": [
+     "Esta quincena no alcanza por ₡153,850.",
+     "Pasá ₡153,850 de la otra quincena."
+    ]
+   }
+  ]
+ },
+ "errores_consola": [
+  0,
+  0
+ ]
+}

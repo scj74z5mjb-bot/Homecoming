@@ -1,0 +1,154 @@
+[
+ {
+  "id": "F_v7113_meses",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/meses.py"
+  ],
+  "env": {
+   "APPDIR": "{APP}"
+  },
+  "tope": 3600
+ },
+ {
+  "id": "F_v7113_igual7112",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/igual7112.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7113_pctdown",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/pctdown.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7113_camino",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/camino.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7703_t15_terminas",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7703/t15-terminas.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7112_por_que_paso4",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7112/por_que_paso4.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7111_a1_solo_minimo",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7111/a1_solo_minimo.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v765_t65_p25g",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v765/t65-p25g.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7113_k001_quincena",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/k001_quincena.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7113_k025_por_dia",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/k025_por_dia.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7113_k040_pagadas",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/k040_pagadas.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7113_quincena16",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/quincena16.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7113_super",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/super.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7106test",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7106test.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "F_v7109test",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7109test.py"
+  ],
+  "env": {},
+  "tope": 3600
+ }
+]

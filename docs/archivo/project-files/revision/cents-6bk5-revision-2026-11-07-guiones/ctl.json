@@ -1,0 +1,136 @@
+[
+{
+"id": "n_mc",
+"base": "t",
+"cmd": [
+"python3",
+"mathcheck.py"
+],
+"env": {}
+},
+{
+"id": "v_mc",
+"base": "<trabajo>/k36/t112",
+"cmd": [
+"python3",
+"mathcheck.py"
+],
+"env": {}
+},
+{
+"id": "n_inv",
+"base": "t",
+"cmd": [
+"python3",
+"invariantes.py"
+],
+"env": {}
+},
+{
+"id": "v_inv",
+"base": "<trabajo>/k36/t112",
+"cmd": [
+"python3",
+"invariantes.py"
+],
+"env": {}
+},
+{
+"id": "n_v4",
+"base": "t",
+"cmd": [
+"python3",
+"v751/v750-4.py"
+],
+"env": {}
+},
+{
+"id": "v_v4",
+"base": "<trabajo>/k36/t112",
+"cmd": [
+"python3",
+"v751/v750-4.py"
+],
+"env": {}
+},
+{
+"id": "n_v5",
+"base": "t",
+"cmd": [
+"python3",
+"v751/v750-5.py"
+],
+"env": {}
+},
+{
+"id": "v_v5",
+"base": "<trabajo>/k36/t112",
+"cmd": [
+"python3",
+"v751/v750-5.py"
+],
+"env": {}
+},
+{
+"id": "n_campos",
+"base": "t",
+"cmd": [
+"python3",
+"campostest.py"
+],
+"env": {}
+},
+{
+"id": "v_campos",
+"base": "<trabajo>/k36/t112",
+"cmd": [
+"python3",
+"campostest.py"
+],
+"env": {}
+},
+{
+"id": "n_r01",
+"base": "t",
+"cmd": [
+"python3",
+"v770test.py"
+],
+"env": {
+"SOLO": "t70-r01"
+}
+},
+{
+"id": "v_r01",
+"base": "<trabajo>/k36/t112",
+"cmd": [
+"python3",
+"v770test.py"
+],
+"env": {
+"SOLO": "t70-r01"
+}
+},
+{
+"id": "n_q46",
+"base": "t",
+"cmd": [
+"python3",
+"qtest.py"
+],
+"env": {
+"SOLO": "q46"
+}
+},
+{
+"id": "v_q46",
+"base": "<trabajo>/k36/t112",
+"cmd": [
+"python3",
+"qtest.py"
+],
+"env": {
+"SOLO": "q46"
+}
+}
+]

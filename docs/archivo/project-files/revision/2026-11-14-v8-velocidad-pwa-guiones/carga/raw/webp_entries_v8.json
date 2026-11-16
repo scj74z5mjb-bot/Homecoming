@@ -1,0 +1,654 @@
+{
+"deudas": {
+"size": 991346,
+"sub": [
+"day",
+"night"
+]
+},
+"wallet": {
+"size": 815050,
+"sub": [
+"day",
+"night"
+]
+},
+"house": {
+"size": 310694,
+"sub": [
+"day",
+"night"
+]
+},
+"houseBase": {
+"size": 280298,
+"sub": [
+"day",
+"night"
+]
+},
+"lamp": {
+"size": 264882,
+"sub": [
+"day",
+"night"
+]
+},
+"umbrella": {
+"size": 238558,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_l2": {
+"size": 236306,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"tendedero": {
+"size": 214174,
+"sub": [
+"day",
+"night"
+]
+},
+"door": {
+"size": 197086,
+"sub": [
+"day",
+"night"
+]
+},
+"wings": {
+"size": 193858,
+"sub": [
+"day",
+"night"
+]
+},
+"wallet_mini": {
+"size": 187862,
+"sub": [
+"day",
+"night"
+]
+},
+"hourglass": {
+"size": 182342,
+"sub": [
+"day",
+"night"
+]
+},
+"key": {
+"size": 179078,
+"sub": [
+"day",
+"night"
+]
+},
+"calc": {
+"size": 178566,
+"sub": [
+"day",
+"night"
+]
+},
+"jarF": {
+"size": 177602,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_j": {
+"size": 175018,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"receipt": {
+"size": 171278,
+"sub": [
+"day",
+"night"
+]
+},
+"piggy": {
+"size": 171118,
+"sub": [
+"day",
+"night"
+]
+},
+"cards": {
+"size": 169906,
+"sub": [
+"day",
+"night"
+]
+},
+"calendar": {
+"size": 168674,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_p7": {
+"size": 167166,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"coins_move": {
+"size": 163698,
+"sub": [
+"day",
+"night"
+]
+},
+"sunrise": {
+"size": 160158,
+"sub": [
+"day",
+"night"
+]
+},
+"chair": {
+"size": 156566,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_p9": {
+"size": 155238,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"envelope": {
+"size": 152342,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_c7": {
+"size": 143806,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_t9b": {
+"size": 143066,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_t10": {
+"size": 142974,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_c4": {
+"size": 141298,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"jarL7": {
+"size": 140950,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_p3": {
+"size": 139666,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"jarL6": {
+"size": 138602,
+"sub": [
+"day",
+"night"
+]
+},
+"jarL5": {
+"size": 135614,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_t3": {
+"size": 134982,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_c5": {
+"size": 133530,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_t12": {
+"size": 129446,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_cuotas": {
+"size": 127838,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_c3": {
+"size": 127098,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"mug": {
+"size": 126922,
+"sub": [
+"day",
+"night"
+]
+},
+"jarL4": {
+"size": 125450,
+"sub": [
+"day",
+"night"
+]
+},
+"domino": {
+"size": 124922,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_p8": {
+"size": 119934,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"jarL3": {
+"size": 117818,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_t8": {
+"size": 115934,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_t7": {
+"size": 115574,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_c8": {
+"size": 113638,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_p4": {
+"size": 111270,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_c9": {
+"size": 107330,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_t5": {
+"size": 104742,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_p2": {
+"size": 101186,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"jarL2": {
+"size": 100326,
+"sub": [
+"day",
+"night"
+]
+},
+"jarL1": {
+"size": 95258,
+"sub": [
+"day",
+"night"
+]
+},
+"pila_t6": {
+"size": 93338,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_c6": {
+"size": 86166,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_k2": {
+"size": 85622,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_t11": {
+"size": 77226,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"pila_c2": {
+"size": 68610,
+"sub": [
+"cut",
+"day",
+"night"
+]
+},
+"jarE": {
+"size": 60186,
+"sub": [
+"day",
+"night"
+]
+},
+"stk_ontime6": {
+"size": 34375,
+"sub": [
+"day"
+]
+},
+"house_bush": {
+"size": 34126,
+"sub": [
+"day",
+"night"
+]
+},
+"clock": {
+"size": 29838,
+"sub": [
+"day",
+"night"
+]
+},
+"scale": {
+"size": 29082,
+"sub": [
+"day",
+"night"
+]
+},
+"stk_ontime3": {
+"size": 28159,
+"sub": [
+"day"
+]
+},
+"stk_plan": {
+"size": 27479,
+"sub": [
+"day"
+]
+},
+"stk_ontime12": {
+"size": 27127,
+"sub": [
+"day"
+]
+},
+"jarLid": {
+"size": 26782,
+"sub": [
+"day",
+"night"
+]
+},
+"stk_ontime2": {
+"size": 26551,
+"sub": [
+"day"
+]
+},
+"stk_h1038": {
+"size": 26335,
+"sub": [
+"day"
+]
+},
+"stk_pay1": {
+"size": 26183,
+"sub": [
+"day"
+]
+},
+"stk_debtall": {
+"size": 26159,
+"sub": [
+"day"
+]
+},
+"stk_fund3": {
+"size": 26007,
+"sub": [
+"day"
+]
+},
+"stk_h40": {
+"size": 25219,
+"sub": [
+"day"
+]
+},
+"stk_h8": {
+"size": 25159,
+"sub": [
+"day"
+]
+},
+"stk_h346": {
+"size": 25159,
+"sub": [
+"day"
+]
+},
+"stk_h519": {
+"size": 25115,
+"sub": [
+"day"
+]
+},
+"stk_ess": {
+"size": 25079,
+"sub": [
+"day"
+]
+},
+"stk_ontime1": {
+"size": 24979,
+"sub": [
+"day"
+]
+},
+"stk_s_dec": {
+"size": 24547,
+"sub": [
+"day"
+]
+},
+"stk_h2076": {
+"size": 24091,
+"sub": [
+"day"
+]
+},
+"stk_h173": {
+"size": 24023,
+"sub": [
+"day"
+]
+},
+"stk_extra5": {
+"size": 23623,
+"sub": [
+"day"
+]
+},
+"stk_debt1": {
+"size": 23375,
+"sub": [
+"day"
+]
+},
+"stk_fund2": {
+"size": 23119,
+"sub": [
+"day"
+]
+},
+"house_agave": {
+"size": 22734,
+"sub": [
+"day",
+"night"
+]
+},
+"stk_s_double": {
+"size": 22607,
+"sub": [
+"day"
+]
+},
+"house_chair": {
+"size": 22478,
+"sub": [
+"day",
+"night"
+]
+},
+"stk_s_early": {
+"size": 22347,
+"sub": [
+"day"
+]
+},
+"stk_extra1": {
+"size": 21371,
+"sub": [
+"day"
+]
+},
+"stk_fund0": {
+"size": 21023,
+"sub": [
+"day"
+]
+},
+"stk_fund1": {
+"size": 19827,
+"sub": [
+"day"
+]
+},
+"plant": {
+"size": 18798,
+"sub": [
+"day",
+"night"
+]
+},
+"coin": {
+"size": 10334,
+"sub": [
+"day",
+"night"
+]
+}
+}

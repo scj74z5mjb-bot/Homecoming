@@ -1,0 +1,92 @@
+{
+ "app_v7109h": {
+  "res": [
+   {
+    "pay": {
+     "prop": 67090,
+     "total": 67089.25,
+     "int": "20,000",
+     "ins": "11,408.45",
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "L",
+      "date": "2026-10-06",
+      "total": 67089.25,
+      "interest": 20000,
+      "ins": 11408.45,
+      "gave": [
+       "pay1"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "focus": "Tu próximo pago ₡1 Préstamo Toca pagar el 5 de octubre. Ya pagué Ver los 2 pagos del mes ›",
+     "tm": "Tu mes Te llega al mes ₡900,000 › Lo básico −₡400,000 › Tus deudas Pagado ✓ −₡67,089 › Tus deudas Por pagar −₡32,911 › Ahorro de emergencia Por apartar, lo que puedas › Lo que te queda ₡400,000 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 1 al 15 ₡132,910 te queda ›"
+    }
+   },
+   {
+    "js": {
+     "focus": "Tu próximo pago ₡1 Préstamo Toca pagar el 5 de octubre. Ya pagué Ver los 2 pagos del mes ›",
+     "tm": "Tu mes Te llega al mes ₡900,000 › Lo básico −₡400,000 › Tus deudas Pagado ✓ −₡67,089 › Tus deudas Por pagar −₡32,911 › Ahorro de emergencia Por apartar, lo que puedas › Lo que te queda ₡400,000 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes ₡267,090 te queda ›"
+    }
+   },
+   {
+    "js": {
+     "focus": "Tu próximo pago ₡1 Préstamo Toca pagar el 5 de octubre. Ya pagué Ver los 2 pagos del mes ›",
+     "tm": "Tu mes Te llega al mes ₡900,000 › Lo básico −₡400,000 › Tus deudas Pagado ✓ −₡67,089 › Tus deudas Por pagar −₡32,911 › Ahorro de emergencia Por apartar, lo que puedas › Lo que te queda ₡400,000 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes ₡267,090 te queda ›"
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7107": {
+  "res": [
+   {
+    "pay": {
+     "prop": 67089,
+     "total": 67089.25,
+     "int": "20,000",
+     "ins": "11,408.45",
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "L",
+      "date": "2026-10-06",
+      "total": 67089.25,
+      "interest": 20000,
+      "ins": 11408.45,
+      "gave": [
+       "pay1"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "focus": "Tu próximo pago ₡32,911 Tarjeta Toca pagar el 20 de octubre. Ya pagué Ver los 2 pagos del mes 1 ya pagado ›",
+     "tm": "Tu mes Te llega al mes ₡900,000 › Lo básico −₡400,000 › Tus deudas Pagado ✓ −₡67,089 › Tus deudas Por pagar −₡32,911 › Ahorro de emergencia Por apartar, lo que puedas › Lo que te queda ₡400,000 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 1 al 15 ₡132,911 te queda ›"
+    }
+   },
+   {
+    "js": {
+     "focus": "Tu próximo pago ₡32,911 Tarjeta Toca pagar el 20 de octubre. Ya pagué Ver los 2 pagos del mes 1 ya pagado ›",
+     "tm": "Tu mes Te llega al mes ₡900,000 › Lo básico −₡400,000 › Tus deudas Pagado ✓ −₡67,089 › Tus deudas Por pagar −₡32,911 › Ahorro de emergencia Por apartar, lo que puedas › Lo que te queda ₡400,000 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes ₡267,089 te queda ›"
+    }
+   },
+   {
+    "js": {
+     "focus": "Tu próximo pago ₡32,911 Tarjeta Toca pagar el 20 de octubre. Ya pagué Ver los 2 pagos del mes 1 ya pagado ›",
+     "tm": "Tu mes Te llega al mes ₡900,000 › Lo básico −₡400,000 › Tus deudas Pagado ✓ −₡67,089 › Tus deudas Por pagar −₡32,911 › Ahorro de emergencia Por apartar, lo que puedas › Lo que te queda ₡400,000 El ✓ aparece solo cuando anotás el pago o lo que apartaste. Esta quincena · del 16 al fin de mes ₡267,089 te queda ›"
+    }
+   }
+  ],
+  "errs": []
+ }
+}

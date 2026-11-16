@@ -1,0 +1,112 @@
+{
+ "app": "/tmp/claude-0/-home-user-Homecoming/27ec25e9-7de7-542c-8e3c-eefe86739ecf/scratchpad/app-bp/app",
+ "origen": "argumento",
+ "reloj": "2026-10-21T14:09:00-06:00",
+ "pagos": [
+  {
+   "id": "p3",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-08-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 19000,
+   "app_regla": 25920,
+   "app_ya_pague": 25920,
+   "py_regla": 25920,
+   "py_cuadra": 25569,
+   "py_ya_pague": 25920,
+   "ok": false
+  },
+  {
+   "id": "p6",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-09-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 17000,
+   "app_regla": 22290,
+   "app_ya_pague": 22498,
+   "py_regla": 22290,
+   "py_cuadra": 22136,
+   "py_ya_pague": 22498,
+   "ok": false
+  },
+  {
+   "id": "p1",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-08-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 96000,
+   "app_regla": 98085,
+   "app_ya_pague": 98085,
+   "py_regla": 98085,
+   "py_cuadra": 98024,
+   "py_ya_pague": 98085,
+   "ok": false
+  },
+  {
+   "id": "p4",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-09-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 95000,
+   "app_regla": 97050,
+   "app_ya_pague": 97081,
+   "py_regla": 97050,
+   "py_cuadra": 97020,
+   "py_ya_pague": 97081,
+   "ok": false
+  },
+  {
+   "id": "p2",
+   "deuda": "Carro",
+   "fecha": "2026-08-20",
+   "total": 215000,
+   "poliza": 18000,
+   "guardado": 88000,
+   "app_regla": 89211,
+   "app_ya_pague": 89211,
+   "py_regla": 89211,
+   "py_cuadra": 89200,
+   "py_ya_pague": 89211,
+   "ok": false
+  }
+ ],
+ "saldos_fin_ya_pague": {
+  "d1": 632418,
+  "d2": 6404166,
+  "d3": 9201211
+ },
+ "saldos_hoy": {
+  "d1": 620000,
+  "d2": 6400000,
+  "d3": 9200000
+ },
+ "saldos_fin_python": {
+  "d1": 632418,
+  "d2": 6404166,
+  "d3": 9201211
+ },
+ "guardado_es_sample": true,
+ "errores_consola": [],
+ "pagos_que_no_cuadran": [
+  "p3",
+  "p6",
+  "p1",
+  "p4",
+  "p2"
+ ],
+ "resultado": "FALLA",
+ "fallas": [
+  "p3 (Tarjeta BAC, 2026-08-05): guardado 19000, app 25920 / «Ya pagué» 25920, Python 25920 / cuadra 25569",
+  "p6 (Tarjeta BAC, 2026-09-05): guardado 17000, app 22290 / «Ya pagué» 22498, Python 22290 / cuadra 22136",
+  "p1 (Préstamo Popular, 2026-08-15): guardado 96000, app 98085 / «Ya pagué» 98085, Python 98085 / cuadra 98024",
+  "p4 (Préstamo Popular, 2026-09-15): guardado 95000, app 97050 / «Ya pagué» 97081, Python 97050 / cuadra 97020",
+  "p2 (Carro, 2026-08-20): guardado 88000, app 89211 / «Ya pagué» 89211, Python 89211 / cuadra 89200",
+  "d1: «Ya pagué» hacia adelante termina en 632418, el saldo de hoy es 620000",
+  "d2: «Ya pagué» hacia adelante termina en 6404166, el saldo de hoy es 6400000",
+  "d3: «Ya pagué» hacia adelante termina en 9201211, el saldo de hoy es 9200000"
+ ]
+}

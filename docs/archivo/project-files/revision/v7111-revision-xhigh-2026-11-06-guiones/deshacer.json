@@ -1,0 +1,3067 @@
+[
+ {
+  "caso": "tres pagos, deshacer uno",
+  "ver": 110,
+  "pagos": [
+   {
+    "id": "dA",
+    "ok": true,
+    "total": 27500
+   },
+   {
+    "id": "dB",
+    "ok": true,
+    "total": 45000
+   },
+   {
+    "id": "dC",
+    "ok": true,
+    "total": 10000
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 127000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 770200,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 20000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "49app2l",
+     "tnxcr11",
+     "9hlw910"
+    ],
+    "earned": [
+     "ess",
+     "h8",
+     "ontime1",
+     "pay1",
+     "plan",
+     "s_double"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": null,
+    "paysCard": [
+     "9hlw910",
+     "tnxcr11",
+     "49app2l"
+    ],
+    "undoInView": true,
+    "stk": "6 de 26",
+    "int": null,
+    "hrs": "12 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": false
+   }
+  },
+  "pasos": [
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "49app2l",
+       "tnxcr11"
+      ],
+      "earned": [
+       "ess",
+       "h8",
+       "pay1",
+       "plan",
+       "s_double"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [
+       "tnxcr11",
+       "49app2l"
+      ],
+      "undoInView": true,
+      "stk": "5 de 26",
+      "int": null,
+      "hrs": "10 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "¡Se llenó! Ganaste: Una jornada completa.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡10,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "49app2l",
+       "tnxcr11"
+      ],
+      "earned": [
+       "ess",
+       "h8",
+       "pay1",
+       "plan",
+       "s_double"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [
+       "tnxcr11",
+       "49app2l"
+      ],
+      "undoInView": true,
+      "stk": "5 de 26",
+      "int": null,
+      "hrs": "10 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "¡Se llenó! Ganaste: Una jornada completa.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "tres pagos, deshacer uno",
+  "ver": 111,
+  "pagos": [
+   {
+    "id": "dA",
+    "ok": true,
+    "total": 27500
+   },
+   {
+    "id": "dB",
+    "ok": true,
+    "total": 45000
+   },
+   {
+    "id": "dC",
+    "ok": true,
+    "total": 10000
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 127000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 770200,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 20000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "hzlov2t",
+     "89ndqq8",
+     "hudvn19"
+    ],
+    "earned": [
+     "ess",
+     "h8",
+     "ontime1",
+     "pay1",
+     "plan",
+     "s_double"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": "3",
+    "paysCard": [],
+    "undoInView": false,
+    "stk": "6 de 26",
+    "int": "₡16,500",
+    "hrs": "12 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": true
+   }
+  },
+  "pasos": [
+   [
+    "hoja abierta",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 20000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "hzlov2t",
+       "89ndqq8",
+       "hudvn19"
+      ],
+      "earned": [
+       "ess",
+       "h8",
+       "ontime1",
+       "pay1",
+       "plan",
+       "s_double"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "hudvn19",
+       "89ndqq8",
+       "hzlov2t"
+      ],
+      "hero": "₡82,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "3",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "6 de 26",
+      "int": "₡16,500",
+      "hrs": "12 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Pago anotado. 2 horas a casa.",
+      "ach": false
+     }
+    }
+   ],
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "hzlov2t",
+       "89ndqq8"
+      ],
+      "earned": [
+       "ess",
+       "h8",
+       "pay1",
+       "plan",
+       "s_double"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "hudvn19",
+       "89ndqq8",
+       "hzlov2t"
+      ],
+      "hero": "₡82,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "2",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "5 de 26",
+      "int": "₡16,500",
+      "hrs": "10 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡10,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "hzlov2t",
+       "89ndqq8"
+      ],
+      "earned": [
+       "ess",
+       "h8",
+       "pay1",
+       "plan",
+       "s_double"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "2",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "5 de 26",
+      "int": "₡16,500",
+      "hrs": "10 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "tres pagos, deshacer dos seguidos",
+  "ver": 110,
+  "pagos": [
+   {
+    "id": "dA",
+    "ok": true,
+    "total": 27500
+   },
+   {
+    "id": "dB",
+    "ok": true,
+    "total": 45000
+   },
+   {
+    "id": "dC",
+    "ok": true,
+    "total": 10000
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 127000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 770200,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 20000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "6d739za",
+     "6iz759p",
+     "hl91xun"
+    ],
+    "earned": [
+     "ess",
+     "h8",
+     "ontime1",
+     "pay1",
+     "plan",
+     "s_double"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": null,
+    "paysCard": [
+     "hl91xun",
+     "6iz759p",
+     "6d739za"
+    ],
+    "undoInView": true,
+    "stk": "6 de 26",
+    "int": null,
+    "hrs": "12 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": false
+   }
+  },
+  "pasos": [
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "6d739za",
+       "6iz759p"
+      ],
+      "earned": [
+       "ess",
+       "h8",
+       "pay1",
+       "plan",
+       "s_double"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [
+       "6iz759p",
+       "6d739za"
+      ],
+      "undoInView": true,
+      "stk": "5 de 26",
+      "int": null,
+      "hrs": "10 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "¡Se llenó! Ganaste: Una jornada completa.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡10,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de deshacer 2",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "6d739za"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [
+       "6d739za"
+      ],
+      "undoInView": true,
+      "stk": "3 de 26",
+      "int": null,
+      "hrs": "4 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡45,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "6d739za"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [
+       "6d739za"
+      ],
+      "undoInView": true,
+      "stk": "3 de 26",
+      "int": null,
+      "hrs": "4 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "tres pagos, deshacer dos seguidos",
+  "ver": 111,
+  "pagos": [
+   {
+    "id": "dA",
+    "ok": true,
+    "total": 27500
+   },
+   {
+    "id": "dB",
+    "ok": true,
+    "total": 45000
+   },
+   {
+    "id": "dC",
+    "ok": true,
+    "total": 10000
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 127000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 770200,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 20000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "g7a69j0",
+     "c4p8fra",
+     "6qtpr3x"
+    ],
+    "earned": [
+     "ess",
+     "h8",
+     "ontime1",
+     "pay1",
+     "plan",
+     "s_double"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": "3",
+    "paysCard": [],
+    "undoInView": false,
+    "stk": "6 de 26",
+    "int": "₡16,500",
+    "hrs": "12 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": true
+   }
+  },
+  "pasos": [
+   [
+    "hoja abierta",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 20000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "g7a69j0",
+       "c4p8fra",
+       "6qtpr3x"
+      ],
+      "earned": [
+       "ess",
+       "h8",
+       "ontime1",
+       "pay1",
+       "plan",
+       "s_double"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "6qtpr3x",
+       "c4p8fra",
+       "g7a69j0"
+      ],
+      "hero": "₡82,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "3",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "6 de 26",
+      "int": "₡16,500",
+      "hrs": "12 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Pago anotado. 2 horas a casa.",
+      "ach": false
+     }
+    }
+   ],
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "g7a69j0",
+       "c4p8fra"
+      ],
+      "earned": [
+       "ess",
+       "h8",
+       "pay1",
+       "plan",
+       "s_double"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "6qtpr3x",
+       "c4p8fra",
+       "g7a69j0"
+      ],
+      "hero": "₡82,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "2",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "5 de 26",
+      "int": "₡16,500",
+      "hrs": "10 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡10,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de deshacer 2",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "g7a69j0"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "6qtpr3x",
+       "c4p8fra",
+       "g7a69j0"
+      ],
+      "hero": "₡82,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "1",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "3 de 26",
+      "int": "₡4,500",
+      "hrs": "4 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡45,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "g7a69j0"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "1",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "3 de 26",
+      "int": "₡4,500",
+      "hrs": "4 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "un solo pago (el primero, con sticker)",
+  "ver": 110,
+  "pagos": [
+   {
+    "id": "dA",
+    "ok": true,
+    "total": 27500
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 127000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 800000,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 30000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "spglgqu"
+    ],
+    "earned": [
+     "ess",
+     "pay1",
+     "plan"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": null,
+    "paysCard": [
+     "spglgqu"
+    ],
+    "undoInView": true,
+    "stk": "3 de 26",
+    "int": null,
+    "hrs": "4 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": false
+   }
+  },
+  "pasos": [
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": null,
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡27,500? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": null,
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "un solo pago (el primero, con sticker)",
+  "ver": 111,
+  "pagos": [
+   {
+    "id": "dA",
+    "ok": true,
+    "total": 27500
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 127000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 800000,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 30000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "iqb99vp"
+    ],
+    "earned": [
+     "ess",
+     "pay1",
+     "plan"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": "1",
+    "paysCard": [],
+    "undoInView": false,
+    "stk": "3 de 26",
+    "int": "₡4,500",
+    "hrs": "4 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": true
+   }
+  },
+  "pasos": [
+   [
+    "hoja abierta",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "iqb99vp"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "iqb99vp"
+      ],
+      "hero": "₡27,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "1",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "3 de 26",
+      "int": "₡4,500",
+      "hrs": "4 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Pago anotado. 4 horas a casa.",
+      "ach": false
+     }
+    }
+   ],
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "iqb99vp"
+      ],
+      "hero": "₡27,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": "₡0",
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡27,500? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": "₡0",
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "un solo pago, deshacer dos veces",
+  "ver": 110,
+  "pagos": [
+   {
+    "id": "dA",
+    "ok": true,
+    "total": 27500
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 127000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 800000,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 30000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "kln5t3u"
+    ],
+    "earned": [
+     "ess",
+     "pay1",
+     "plan"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": null,
+    "paysCard": [
+     "kln5t3u"
+    ],
+    "undoInView": true,
+    "stk": "3 de 26",
+    "int": null,
+    "hrs": "4 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": false
+   }
+  },
+  "pasos": [
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": null,
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡27,500? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "sin botón (2)",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": null,
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": null,
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "un solo pago, deshacer dos veces",
+  "ver": 111,
+  "pagos": [
+   {
+    "id": "dA",
+    "ok": true,
+    "total": 27500
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 127000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 800000,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 30000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "90hj5jy"
+    ],
+    "earned": [
+     "ess",
+     "pay1",
+     "plan"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": "1",
+    "paysCard": [],
+    "undoInView": false,
+    "stk": "3 de 26",
+    "int": "₡4,500",
+    "hrs": "4 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": true
+   }
+  },
+  "pasos": [
+   [
+    "hoja abierta",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 127000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "90hj5jy"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "90hj5jy"
+      ],
+      "hero": "₡27,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "1",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "3 de 26",
+      "int": "₡4,500",
+      "hrs": "4 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Pago anotado. 4 horas a casa.",
+      "ach": false
+     }
+    }
+   ],
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "90hj5jy"
+      ],
+      "hero": "₡27,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": "₡0",
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡27,500? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de deshacer 2",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "90hj5jy"
+      ],
+      "hero": "₡27,500",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": "₡0",
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": ""
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": "₡0",
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "pago repartido (grp) al final",
+  "ver": 110,
+  "pagos": [
+   {
+    "id": "dB",
+    "ok": true,
+    "total": 45000
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 130000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 770200,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 20000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "bir9ojc",
+     "gx1",
+     "gx2"
+    ],
+    "earned": [
+     "ess",
+     "extra1",
+     "h8",
+     "pay1",
+     "plan",
+     "s_double"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": null,
+    "paysCard": [
+     "gx2",
+     "gx1",
+     "bir9ojc"
+    ],
+    "undoInView": true,
+    "stk": "6 de 26",
+    "int": null,
+    "hrs": "11 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": false
+   }
+  },
+  "pasos": [
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "bir9ojc"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [
+       "bir9ojc"
+      ],
+      "undoInView": true,
+      "stk": "3 de 26",
+      "int": null,
+      "hrs": "5 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "¡Se llenó! Ganaste: Una jornada completa.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡30,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "bir9ojc"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [
+       "bir9ojc"
+      ],
+      "undoInView": true,
+      "stk": "3 de 26",
+      "int": null,
+      "hrs": "5 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "¡Se llenó! Ganaste: Una jornada completa.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "pago repartido (grp) al final",
+  "ver": 111,
+  "pagos": [
+   {
+    "id": "dB",
+    "ok": true,
+    "total": 45000
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 130000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 770200,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 20000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "pe0ux3d",
+     "gx1",
+     "gx2"
+    ],
+    "earned": [
+     "ess",
+     "extra1",
+     "h8",
+     "pay1",
+     "plan",
+     "s_double"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": "3",
+    "paysCard": [],
+    "undoInView": false,
+    "stk": "6 de 26",
+    "int": "₡12,000",
+    "hrs": "11 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": true
+   }
+  },
+  "pasos": [
+   [
+    "hoja abierta",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 130000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 20000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "pe0ux3d",
+       "gx1",
+       "gx2"
+      ],
+      "earned": [
+       "ess",
+       "extra1",
+       "h8",
+       "pay1",
+       "plan",
+       "s_double"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "gx2",
+       "gx1",
+       "pe0ux3d"
+      ],
+      "hero": "₡75,000",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "3",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "6 de 26",
+      "int": "₡12,000",
+      "hrs": "11 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Pago anotado. 5 horas a casa.",
+      "ach": false
+     }
+    }
+   ],
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "pe0ux3d"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "gx2",
+       "gx1",
+       "pe0ux3d"
+      ],
+      "hero": "₡75,000",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "1",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "3 de 26",
+      "int": "₡12,000",
+      "hrs": "5 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡30,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 770200,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "pe0ux3d"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "1",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "3 de 26",
+      "int": "₡12,000",
+      "hrs": "5 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "el pago que termina Cuotas C",
+  "ver": 110,
+  "pagos": [
+   {
+    "id": "dC",
+    "ok": true,
+    "total": 10000
+   },
+   {
+    "id": "dC",
+    "ok": null,
+    "total": null
+   },
+   {
+    "id": "dC",
+    "ok": null,
+    "total": null
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 150000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 800000,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 20000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "u6n6n5r"
+    ],
+    "earned": [
+     "ess",
+     "pay1",
+     "plan"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": null,
+    "paysCard": [
+     "u6n6n5r"
+    ],
+    "undoInView": true,
+    "stk": "3 de 26",
+    "int": null,
+    "hrs": "1 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": false
+   }
+  },
+  "pasos": [
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": null,
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡10,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": null,
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ },
+ {
+  "caso": "el pago que termina Cuotas C",
+  "ver": 111,
+  "pagos": [
+   {
+    "id": "dC",
+    "ok": true,
+    "total": 10000
+   },
+   {
+    "id": "dC",
+    "ok": null,
+    "total": null
+   },
+   {
+    "id": "dC",
+    "ok": null,
+    "total": null
+   }
+  ],
+  "antes": {
+   "S": {
+    "debts": [
+     {
+      "id": "dA",
+      "name": "Tarjeta A",
+      "bal": 150000.5,
+      "onb": false
+     },
+     {
+      "id": "dB",
+      "name": "Préstamo B",
+      "bal": 800000,
+      "onb": false
+     },
+     {
+      "id": "dC",
+      "name": "Cuotas C",
+      "bal": 20000,
+      "onb": false
+     }
+    ],
+    "pays": [
+     "x1v71c1"
+    ],
+    "earned": [
+     "ess",
+     "pay1",
+     "plan"
+    ],
+    "onbGone": null
+   },
+   "sheet": {
+    "open": false,
+    "k": null,
+    "h3": "",
+    "rows": [],
+    "hero": null,
+    "undo": false,
+    "stack": 0
+   },
+   "confirm": false,
+   "view": {
+    "tab": "progress",
+    "paysRow": "1",
+    "paysCard": [],
+    "undoInView": false,
+    "stk": "3 de 26",
+    "int": "₡0",
+    "hrs": "1 h"
+   },
+   "toast": {
+    "on": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "ach": true
+   }
+  },
+  "pasos": [
+   [
+    "hoja abierta",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 20000,
+        "onb": false
+       }
+      ],
+      "pays": [
+       "x1v71c1"
+      ],
+      "earned": [
+       "ess",
+       "pay1",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "x1v71c1"
+      ],
+      "hero": "₡10,000",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": "1",
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "3 de 26",
+      "int": "₡0",
+      "hrs": "1 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Pago anotado. 1 hora a casa.",
+      "ach": false
+     }
+    }
+   ],
+   [
+    "después de deshacer 1",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": true,
+      "k": "pays",
+      "h3": "Historial de pagos",
+      "rows": [
+       "x1v71c1"
+      ],
+      "hero": "₡10,000",
+      "undo": true,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": "₡0",
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     },
+     "pregunta": "¿Deshacer el último pago de ₡10,000? El saldo vuelve a como estaba."
+    }
+   ],
+   [
+    "después de cerrar",
+    {
+     "S": {
+      "debts": [
+       {
+        "id": "dA",
+        "name": "Tarjeta A",
+        "bal": 150000.5,
+        "onb": false
+       },
+       {
+        "id": "dB",
+        "name": "Préstamo B",
+        "bal": 800000,
+        "onb": false
+       },
+       {
+        "id": "dC",
+        "name": "Cuotas C",
+        "bal": 30000,
+        "onb": false
+       }
+      ],
+      "pays": [],
+      "earned": [
+       "ess",
+       "plan"
+      ],
+      "onbGone": null
+     },
+     "sheet": {
+      "open": false,
+      "k": null,
+      "h3": "",
+      "rows": [],
+      "hero": null,
+      "undo": false,
+      "stack": 0
+     },
+     "confirm": false,
+     "view": {
+      "tab": "progress",
+      "paysRow": null,
+      "paysCard": [],
+      "undoInView": false,
+      "stk": "2 de 26",
+      "int": "₡0",
+      "hrs": "0 h"
+     },
+     "toast": {
+      "on": true,
+      "txt": "Último pago deshecho.",
+      "ach": false
+     }
+    }
+   ]
+  ],
+  "errores": []
+ }
+]

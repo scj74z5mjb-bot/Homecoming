@@ -1,0 +1,122 @@
+[
+ {
+  "k": 31,
+  "lang": "es",
+  "met": "avalanche",
+  "bud": 19000,
+  "modos": [
+   "medias"
+  ],
+  "quitada": false,
+  "q": false,
+  "n2": true,
+  "N": Infinity,
+  "modelo": null,
+  "fechas": [
+   "?",
+   "?",
+   "?"
+  ],
+  "ysi": "Con tu pago de ahora el plan no termina. Primero hay que subir el pago.",
+  "fallas": [
+   "«Terminás» no es un número (hoy, al pagar, 3 nov): inf, inf, inf"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 649000,
+     "apr": 36,
+     "min": 19000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 19000,
+   "met": "avalanche",
+   "modos": [
+    "medias"
+   ],
+   "xs": [
+    30000
+   ],
+   "gone": [],
+   "monto": 1000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 19000,
+   "method": "avalanche",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 649000,
+     "apr": 36,
+     "min": 19000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "47zk8y1",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 9500,
+     "interest": 9500,
+     "ins": 0,
+     "gave": [
+      "pay1",
+      "ontime1"
+     ]
+    },
+    {
+     "id": "jrsuv2r",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 9500,
+     "interest": 9500,
+     "ins": 0,
+     "gave": [
+      "s_double"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "ontime1"
+   ]
+  }
+ }
+]

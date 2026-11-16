@@ -1,0 +1,9 @@
+false 3B, sin marca (null), sin «o no hay marca»: null < next
+false 3B, sin marca (undefined): undefined < next
+false 3B, marca rota «x»: 'x' < next
+true  3B, marca vacía: '' < next
+true  3B, marca de la forma de 3A '2026-11': '2026-11' < next
+false 3A, sin marca: mes > null
+false 3A, marca rota «x»: mes > 'x'
+false 3A, marca de la forma de 3B '2026-11-30': mes > '2026-11-30'
+true  3A, marca de la forma de 3B '2026-10-30': mes > '2026-10-30'

@@ -1,0 +1,8 @@
+Mutantes de la segunda parte (cada uno: app/index.html con una línea cambiada; se corren con MANO=1 dif6bn9.py y ref9.py)
+Sobre 2cad764c (mano2_M*.jsonl) y sobre 71b0bb94 (mano_M*_71b.jsonl, M1 a M4):
+M1  Math.round(rest*7/10),aguiNeed(tg)):0                      ->  Math.round(rest*7/10)):0                 (sin «restando»)
+M2  pasa=pick&&S.aguiSobra==='fund'?Math.min(sobra,falta):0    ->  pasa=pick&&S.aguiSobra==='fund'?sobra:0  (sin el tope de 3 meses)
+M3  pasa=pick&&S.aguiSobra==='fund'?Math.min(sobra,falta):0    ->  pasa=pick?Math.min(sobra,falta):0        (lo que sobra al ahorro sin elegir)
+M4  pick=sobra>0&&falta>0                                        ->  pick=sobra>0                            (sale con el ahorro lleno)
+M5  const sobra=Math.round(rest*7/10)-toDebt,                    ->  const sobra=tg?Math.round(rest*7/10)-toDebt:0,   (sin deudas no sale; regla de 71b0bb94; solo 2cad)
+Lectura: SPEC=71b python3 ref9.py mano_M1_71b.jsonl   |   python3 ref9.py mano2_M1.jsonl

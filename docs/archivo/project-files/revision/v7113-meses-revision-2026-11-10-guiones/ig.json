@@ -1,0 +1,143 @@
+[
+{
+"id": "w_ig",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {},
+"tope": 5000
+},
+{
+"id": "w_ig20",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20"
+},
+"tope": 3000
+},
+{
+"id": "w_m3_sinmax",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20",
+"IGUAL7112_HTML": "{APP}/index.html"
+},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return m-1+sh;}"
+},
+"tope": 3000
+},
+{
+"id": "w_m3_label",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20",
+"IGUAL7112_HTML": "{APP}/index.html"
+},
+"mut": {
+"antes": "const n=calN(m,sh);return t(n===0?'wz_in_now':n===1?'wz_in_one':'wz_in',{n,",
+"despues": "const n=m;return t(n===0?'wz_in_now':n===1?'wz_in_one':'wz_in',{n,"
+},
+"tope": 3000
+},
+{
+"id": "w_m3_p4",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20",
+"IGUAL7112_HTML": "{APP}/index.html"
+},
+"mut": {
+"antes": "(n=>n===0?t('tl_now'):t('tl_in',{time:wiMo(n)}))(calN(p))",
+"despues": "(n=>n===0?t('tl_now'):t('tl_in',{time:wiMo(n)}))(p)"
+},
+"tope": 3000
+},
+{
+"id": "w_m3_p5",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20",
+"IGUAL7112_HTML": "{APP}/index.html"
+},
+"mut": {
+"antes": "(n=>n<2?tlIn(n):t('wz5_k_end_in',{n}))(calN(e5.m,e5.sh))",
+"despues": "(n=>n<2?tlIn(n):t('wz5_k_end_in',{n}))(e5.m)"
+},
+"tope": 3000
+},
+{
+"id": "w_m3_mB",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20",
+"IGUAL7112_HTML": "{APP}/index.html"
+},
+"mut": {
+"antes": "mB:calN(M) /*",
+"despues": "mB:M /*"
+},
+"tope": 3000
+},
+{
+"id": "w_m3_deudas",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20",
+"IGUAL7112_HTML": "{APP}/index.html"
+},
+"mut": {
+"antes": "(calN(Q.m,Q.sh)))(planEndQ(S.debts",
+"despues": "(Q.m))(planEndQ(S.debts"
+},
+"tope": 3000
+},
+{
+"id": "w_m3_same",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20",
+"IGUAL7112_HTML": "{APP}/index.html"
+},
+"mut": {
+"antes": "V.save===0&&V.mA>0&&V.later",
+"despues": "V.save===0&&V.mA>1&&V.later"
+},
+"tope": 3000
+}
+]

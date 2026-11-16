@@ -1,0 +1,191 @@
+[
+{
+"id": "m3_sinmax",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20"
+},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return m-1+sh;}"
+}
+},
+{
+"id": "m3_label",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20"
+},
+"mut": {
+"antes": "const n=calN(m,sh);return t(n===0?'wz_in_now':n===1?'wz_in_one':'wz_in',{n,",
+"despues": "const n=m;return t(n===0?'wz_in_now':n===1?'wz_in_one':'wz_in',{n,"
+}
+},
+{
+"id": "m3_p4",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20"
+},
+"mut": {
+"antes": "(n=>n===0?t('tl_now'):t('tl_in',{time:wiMo(n)}))(calN(p))",
+"despues": "(n=>n===0?t('tl_now'):t('tl_in',{time:wiMo(n)}))(p)"
+}
+},
+{
+"id": "m3_p5",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20"
+},
+"mut": {
+"antes": "(n=>n<2?tlIn(n):t('wz5_k_end_in',{n}))(calN(e5.m,e5.sh))",
+"despues": "(n=>n<2?tlIn(n):t('wz5_k_end_in',{n}))(e5.m)"
+}
+},
+{
+"id": "m3_mB",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20"
+},
+"mut": {
+"antes": "mB:calN(M) /*",
+"despues": "mB:M /*"
+}
+},
+{
+"id": "m3_deudas",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20"
+},
+"mut": {
+"antes": "(calN(Q.m,Q.sh)))(planEndQ(S.debts",
+"despues": "(Q.m))(planEndQ(S.debts"
+}
+},
+{
+"id": "m3_same",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {
+"IGUAL7112_N": "20"
+},
+"mut": {
+"antes": "V.save===0&&V.mA>0&&V.later",
+"despues": "V.save===0&&V.mA>1&&V.later"
+}
+},
+{
+"id": "m1_rev_c10",
+"base": "n",
+"cmd": [
+"python3",
+"v780test.py"
+],
+"env": {
+"SOLO": "c10"
+},
+"mut": {
+"antes": ":leftNow(); /* v7.113 · spec 6bl.1",
+"despues": ":Q.q2p+Math.min(0,Q.q1p); /* v7.113 · spec 6bl.1"
+}
+},
+{
+"id": "m1_rev_g787",
+"base": "n",
+"cmd": [
+"python3",
+"v787/gratis.py"
+],
+"env": {
+"SOLO": "g05,g11"
+},
+"mut": {
+"antes": ":leftNow(); /* v7.113 · spec 6bl.1",
+"despues": ":Q.q2p+Math.min(0,Q.q1p); /* v7.113 · spec 6bl.1"
+}
+},
+{
+"id": "m2_rev_k10",
+"base": "n",
+"cmd": [
+"python3",
+"k063test.py"
+],
+"env": {
+"SOLO": "k10-camino"
+},
+"mut": {
+"antes": "function wayPct(){const start=startingDebt();if(!(start>0))return 0;if(!S.debts.some(d=>d.balance>.005))return 100;return Math.min(99,pctDown(principalPaid(),start));}",
+"despues": "function wayPct(){const paid=principalPaid(),start=startingDebt();return start>0?paid/start*100:0;}"
+}
+},
+{
+"id": "m2_rev_q20",
+"base": "n",
+"cmd": [
+"python3",
+"v764/q20.py"
+],
+"env": {},
+"mut": {
+"antes": "function wayPct(){const start=startingDebt();if(!(start>0))return 0;if(!S.debts.some(d=>d.balance>.005))return 100;return Math.min(99,pctDown(principalPaid(),start));}",
+"despues": "function wayPct(){const paid=principalPaid(),start=startingDebt();return start>0?paid/start*100:0;}"
+}
+},
+{
+"id": "mc4_sinround",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"mut": {
+"antes": "const P=Math.round(p*100),T=Math.round(tt*100);",
+"despues": "const P=p*100,T=tt*100;"
+}
+},
+{
+"id": "mq5_cero",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/quincena16.py"
+],
+"env": {},
+"mut": {
+"antes": "pfSigned(v),t(v<0?'pf_q_falta':'pf_q_queda')",
+"despues": "pfSigned(v),t(v<=0?'pf_q_falta':'pf_q_queda')"
+}
+}
+]

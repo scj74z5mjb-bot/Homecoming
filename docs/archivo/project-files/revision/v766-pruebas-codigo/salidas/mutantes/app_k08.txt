@@ -1,0 +1,64 @@
+{
+ "caso": "t66-u6aj",
+ "app": "…/r766/mut/k08",
+ "letra": "la del contenedor",
+ "ok_12_fila_39": true,
+ "info_12_fila": "39",
+ "ok_12_sin_tocar_170": true,
+ "ok_12_48_208": true,
+ "ok_12_vacio_173": true,
+ "ok_12_abc_173": true,
+ "ok_12_113_no_guarda": false,
+ "ok_12_113_sacude_y_sigue": false,
+ "ok_12_0,4_no_guarda": false,
+ "ok_12_0,4_sacude_y_sigue": true,
+ "errores_12": [],
+ "ok_c31_1000": true,
+ "info_c31_1000": [
+  "231",
+  1000
+ ],
+ "errores_c31_1000": [],
+ "ok_c31_2": true,
+ "info_c31_2": [
+  "0",
+  2
+ ],
+ "errores_c31_2": [],
+ "ok_c31_0": true,
+ "info_c31_0": [
+  "—",
+  0
+ ],
+ "errores_c31_0": [],
+ "ok_c31_-1": true,
+ "info_c31_-1": [
+  "—",
+  -1
+ ],
+ "errores_c31_-1": [],
+ "ok_c31_abc": true,
+ "info_c31_abc": [
+  "—",
+  "abc"
+ ],
+ "errores_c31_abc": [],
+ "ok_c31_None": true,
+ "info_c31_None": [
+  "—",
+  null
+ ],
+ "errores_c31_None": [],
+ "ok_c31_modelo": true,
+ "info_c30_sin_salario": "Tu deuda, en horas de trabajo — ›",
+ "ok_c30_sin_salario_raya": true,
+ "errores_c30_sin_salario": [],
+ "info_c30_horas_0": "Tu deuda, en horas de trabajo — ›",
+ "ok_c30_horas_0_raya": true,
+ "errores_c30_horas_0": [],
+ "info_c30_control": "Tu deuda, en horas de trabajo 58 h ›",
+ "ok_control_c30_numero": true,
+ "errores_c30_control": [],
+ "_resultado": "FALLA: ok_12_113_no_guarda, ok_12_113_sacude_y_sigue, ok_12_0,4_no_guarda"
+}
+{"resumen": "v766test", "fallan": ["t66-u6aj"]}

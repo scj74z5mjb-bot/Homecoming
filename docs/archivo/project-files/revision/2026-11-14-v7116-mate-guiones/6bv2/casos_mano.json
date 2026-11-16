@@ -1,0 +1,727 @@
+{
+ "E1_termina_mes1": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 25000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 3000.3,
+    "apr": 24,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 4000,
+    "apr": 30,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "gq",
+    "debt": "q0",
+    "date": "2026-10-03",
+    "total": 20000,
+    "interest": 0,
+    "ins": 0,
+    "name": "Quitada 1",
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E2_termina_mes2_minimos": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 35000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 8000,
+    "apr": 24,
+    "min": 5000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 9000,
+    "apr": 24,
+    "min": 6000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "gq",
+    "debt": "q0",
+    "date": "2026-10-03",
+    "total": 30000,
+    "interest": 0,
+    "ins": 0,
+    "name": "Quitada 1",
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E3_centimos_terminan": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 60000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 5000.3,
+    "apr": 0,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 300000,
+    "apr": 24,
+    "min": 15000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 400000,
+    "apr": 30,
+    "min": 20000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "gq",
+    "debt": "q0",
+    "date": "2026-10-03",
+    "total": 40000,
+    "interest": 0,
+    "ins": 0,
+    "name": "Quitada 1",
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E4_int1_centimos": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 72000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 4000,
+    "apr": 36,
+    "min": 15000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 400000,
+    "apr": 24,
+    "min": 20000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 200000,
+    "apr": 30,
+    "min": 10000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "p1",
+    "debt": "a",
+    "date": "2026-10-05",
+    "total": 15000,
+    "interest": 9000,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p2",
+    "debt": "a",
+    "date": "2026-10-08",
+    "total": 290000,
+    "interest": 0,
+    "ins": 0,
+    "extra": true
+   },
+   {
+    "id": "gq",
+    "debt": "q0",
+    "date": "2026-10-03",
+    "total": 30000,
+    "interest": 0,
+    "ins": 0,
+    "name": "Quitada 1",
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E4b_int1_sin_centimos": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 72000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 4000,
+    "apr": 36,
+    "min": 15000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 400000,
+    "apr": 24,
+    "min": 20000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 200000,
+    "apr": 30,
+    "min": 10000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "p1",
+    "debt": "a",
+    "date": "2026-10-05",
+    "total": 15000,
+    "interest": 9000,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p2",
+    "debt": "a",
+    "date": "2026-10-08",
+    "total": 290000,
+    "interest": 0,
+    "ins": 0,
+    "extra": true
+   },
+   {
+    "id": "gq",
+    "debt": "q0",
+    "date": "2026-10-03",
+    "total": 30000,
+    "interest": 0,
+    "ins": 0,
+    "name": "Quitada 1",
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E4c_int1_short": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 44000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 4000,
+    "apr": 36,
+    "min": 15000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 400000,
+    "apr": 24,
+    "min": 20000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 200000,
+    "apr": 30,
+    "min": 10000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "p1",
+    "debt": "a",
+    "date": "2026-10-05",
+    "total": 15000,
+    "interest": 9000,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p2",
+    "debt": "a",
+    "date": "2026-10-08",
+    "total": 290000,
+    "interest": 0,
+    "ins": 0,
+    "extra": true
+   },
+   {
+    "id": "gq",
+    "debt": "q0",
+    "date": "2026-10-03",
+    "total": 30000,
+    "interest": 0,
+    "ins": 0,
+    "name": "Quitada 1",
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E5_cubierto": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 55000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 300000,
+    "apr": 36,
+    "min": 15000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 500000,
+    "apr": 24,
+    "min": 20000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 20000,
+    "apr": 30,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "pp",
+    "debt": "onb0",
+    "date": "2026-10-03",
+    "total": 60000,
+    "interest": 0,
+    "ins": 0,
+    "pre": 1,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E5b_share": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 55000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 300000,
+    "apr": 36,
+    "min": 15000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 500000,
+    "apr": 24,
+    "min": 20000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 20000,
+    "apr": 30,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "pp",
+    "debt": "onb0",
+    "date": "2026-10-03",
+    "total": 14999,
+    "interest": 0,
+    "ins": 0,
+    "pre": 1,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E5c_ask": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 55000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 300000,
+    "apr": 36,
+    "min": 15000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 500000,
+    "apr": 24,
+    "min": 20000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 20000,
+    "apr": 30,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "pp",
+    "debt": "onb0",
+    "date": "2026-10-03",
+    "total": 20000,
+    "interest": 0,
+    "ins": 0,
+    "pre": 1,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ }
+}

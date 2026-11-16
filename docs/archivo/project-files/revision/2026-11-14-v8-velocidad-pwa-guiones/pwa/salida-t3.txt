@@ -1,0 +1,243 @@
+{
+ "caches": {
+  "homecoming-v8.0-vista2": 65
+ },
+ "servidor_caido": {
+  "marca": {
+   "marca": "A",
+   "appv": "8.0-vista2"
+  },
+  "vista": {
+   "view": "Hola\n\nHoy es sábado 14 de noviembre.\n\nTU PRÓXIMO PAGO\n₡140,000\n\nTarjeta\nToca pag",
+   "onb": false
+  },
+  "tab_today": {
+   "tab": "today",
+   "txt": 452,
+   "imgsRotas": []
+  },
+  "tab_debts": {
+   "tab": "debts",
+   "txt": 519,
+   "imgsRotas": []
+  },
+  "tab_savings": {
+   "tab": "savings",
+   "txt": 629,
+   "imgsRotas": []
+  },
+  "tab_progress": {
+   "tab": "progress",
+   "txt": 635,
+   "imgsRotas": []
+  },
+  "hoja_mes": {
+   "abierta": true,
+   "h3": "Pagos de este mes",
+   "imgsRotas": []
+  },
+  "hoja_pagar": {
+   "abierta": true,
+   "h3": "Ya pagué",
+   "imgsRotas": []
+  },
+  "hoja_extra": {
+   "abierta": true,
+   "h3": "Anotar un pago extra",
+   "imgsRotas": []
+  },
+  "hoja_deuda": {
+   "abierta": true,
+   "h3": "Deuda",
+   "imgsRotas": []
+  },
+  "hoja_yque": {
+   "abierta": true,
+   "h3": "¿Y si…?",
+   "imgsRotas": []
+  },
+  "hoja_ahorro": {
+   "abierta": true,
+   "h3": "Agregué a mi ahorro",
+   "imgsRotas": []
+  },
+  "hoja_ajustes": {
+   "abierta": false,
+   "imgsRotas": []
+  },
+  "hoja_album": {
+   "abierta": true,
+   "h3": "Tu álbum",
+   "imgsRotas": []
+  },
+  "hoja_sticker": {
+   "abierta": true,
+   "h3": "Tu plan armado",
+   "imgsRotas": []
+  },
+  "hoja_calendario": {
+   "abierta": true,
+   "h3": "Tus pagos en el calendario",
+   "imgsRotas": []
+  },
+  "hoja_contanos": {
+   "abierta": true,
+   "h3": "Contanos",
+   "imgsRotas": []
+  },
+  "hoja_instalar_iphone": {
+   "abierta": true,
+   "h3": "Ponela en tu inicio",
+   "imgsRotas": []
+  },
+  "stk_grande": "falla: Failed to fetch",
+  "api_cal": "falla: Failed to fetch"
+ },
+ "nav_guia.html": {
+  "status": 200,
+  "fromSW": true,
+  "titulo": "Homecoming · guía para probar"
+ },
+ "nav_encuesta.html": {
+  "status": 200,
+  "fromSW": true,
+  "titulo": "Homecoming · Encuesta"
+ },
+ "nav_index.html": {
+  "status": 200,
+  "fromSW": true,
+  "titulo": "Homecoming"
+ },
+ "nav_?x=1": {
+  "status": 200,
+  "fromSW": true,
+  "titulo": "Homecoming"
+ },
+ "nav_no-existe.html": {
+  "status": 200,
+  "fromSW": true,
+  "titulo": "Homecoming"
+ },
+ "intentos_de_red_sin_internet": [
+  "/",
+  "/",
+  "/",
+  "/",
+  "/",
+  "/",
+  "/",
+  "/sw.js",
+  "/stk/stk-01.webp",
+  "/stk/stk-01.webp",
+  "/api/cal/x",
+  "/guia.html",
+  "/encuesta.html",
+  "/index.html",
+  "/?x=1",
+  "/no-existe.html"
+ ],
+ "offline_navegador": {
+  "marca": {
+   "marca": "A",
+   "appv": "8.0-vista2"
+  },
+  "vista": {
+   "view": "Hola\n\nHoy es sábado 14 de noviembre.\n\nTU PRÓXIMO PAGO\n₡140,000\n\nTarjeta\nToca pag",
+   "onb": false
+  },
+  "tab_today": {
+   "tab": "today",
+   "txt": 452,
+   "imgsRotas": []
+  },
+  "tab_debts": {
+   "tab": "debts",
+   "txt": 519,
+   "imgsRotas": []
+  },
+  "tab_savings": {
+   "tab": "savings",
+   "txt": 629,
+   "imgsRotas": []
+  },
+  "tab_progress": {
+   "tab": "progress",
+   "txt": 635,
+   "imgsRotas": []
+  },
+  "hoja_mes": {
+   "abierta": true,
+   "h3": "Pagos de este mes",
+   "imgsRotas": []
+  },
+  "hoja_pagar": {
+   "abierta": true,
+   "h3": "Ya pagué",
+   "imgsRotas": []
+  },
+  "hoja_extra": {
+   "abierta": true,
+   "h3": "Anotar un pago extra",
+   "imgsRotas": []
+  },
+  "hoja_deuda": {
+   "abierta": true,
+   "h3": "Deuda",
+   "imgsRotas": []
+  },
+  "hoja_yque": {
+   "abierta": true,
+   "h3": "¿Y si…?",
+   "imgsRotas": []
+  },
+  "hoja_ahorro": {
+   "abierta": true,
+   "h3": "Agregué a mi ahorro",
+   "imgsRotas": []
+  },
+  "hoja_ajustes": {
+   "abierta": false,
+   "imgsRotas": []
+  },
+  "hoja_album": {
+   "abierta": true,
+   "h3": "Tu álbum",
+   "imgsRotas": []
+  },
+  "hoja_sticker": {
+   "abierta": true,
+   "h3": "Tu plan armado",
+   "imgsRotas": []
+  },
+  "hoja_calendario": {
+   "abierta": true,
+   "h3": "Tus pagos en el calendario",
+   "imgsRotas": []
+  },
+  "hoja_contanos": {
+   "abierta": true,
+   "h3": "Contanos",
+   "imgsRotas": []
+  },
+  "hoja_instalar_iphone": {
+   "abierta": true,
+   "h3": "Ponela en tu inicio",
+   "imgsRotas": []
+  },
+  "stk_grande": "falla: Failed to fetch",
+  "api_cal": "falla: Failed to fetch"
+ },
+ "requestfailed_offline": [
+  "/stk/stk-01.webp net::ERR_FAILED",
+  "/stk/stk-01.webp net::ERR_FAILED",
+  "/api/cal/x net::ERR_INTERNET_DISCONNECTED"
+ ],
+ "consola": [
+  "[t3] console: Failed to load resource: net::ERR_FAILED",
+  "[t3] console: Failed to load resource: net::ERR_FAILED",
+  "[t3] console: Failed to load resource: net::ERR_EMPTY_RESPONSE",
+  "[t3] console: Failed to load resource: net::ERR_FAILED",
+  "[t3] console: Failed to load resource: net::ERR_FAILED",
+  "[t3] console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+ ]
+}

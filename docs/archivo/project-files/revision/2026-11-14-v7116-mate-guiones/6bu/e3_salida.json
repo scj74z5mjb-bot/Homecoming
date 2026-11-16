@@ -1,0 +1,134 @@
+{
+ "v116": {
+  "filas": {
+   "i1_mayor": {
+    "fila_deudas": "mínimo ₡5,084 · 20% · toca pagar el 20",
+    "dueMin": 5084,
+    "minUp": 60000,
+    "mins": 85084,
+    "cuanto_va": {
+     "amount": 5000,
+     "part": 500,
+     "paid": false
+    },
+    "cuoGroup": null,
+    "errores": []
+   },
+   "poliza": {
+    "fila_deudas": "cuota ₡7,084 · 20% · toca pagar el 20",
+    "dueMin": 7084,
+    "minUp": 60000,
+    "mins": 87084,
+    "cuanto_va": {
+     "amount": 7084,
+     "part": 0,
+     "paid": false
+    },
+    "cuoGroup": null,
+    "errores": []
+   },
+   "cuotas": {
+    "fila_deudas": "con esto queda en cero · toca pagar el 20",
+    "dueMin": 3000,
+    "minUp": 5000,
+    "mins": 93000,
+    "cuanto_va": {
+     "amount": 3000,
+     "part": 0,
+     "paid": false
+    },
+    "cuoGroup": "Tus cuotas · ₡13,000 al mes\nLa próxima termina en noviembre\n›",
+    "errores": []
+   }
+  },
+  "raise": {
+   "1450000_12,125": "Más al mes ₡175,813 Va al plan ₡87,906 Para vos ₡87,906 Terminás antes 5 meses",
+   "1000010_10": "Más al mes ₡100,001 Va al plan ₡50,001 Para vos ₡50,001 Terminás antes 4 meses",
+   "1450000_12,5": "Más al mes ₡181,250 Va al plan ₡90,625 Para vos ₡90,625 Terminás antes 5 meses"
+  },
+  "nueves": {
+   "onb_paso2": {
+    "onbErr": "Poné un monto mayor que cero.",
+    "campo_largo": 533
+   },
+   "onb_paso3": {
+    "onbErr": "Poné un monto mayor que cero.",
+    "campo_largo": 533
+   },
+   "onb_paso4": {
+    "onbErr": "Poné un monto mayor que cero.",
+    "campo_largo": 533
+   },
+   "wiz_wBal": {
+    "wErr": "Falta cuánto debés.",
+    "campo_largo": 533
+   }
+  }
+ },
+ "v115": {
+  "filas": {
+   "i1_mayor": {
+    "fila_deudas": "mínimo ₡60,000 · 20% · toca pagar el 20",
+    "dueMin": 5084,
+    "minUp": 60000,
+    "mins": 85084,
+    "cuanto_va": {
+     "amount": 5000,
+     "part": 500,
+     "paid": false
+    },
+    "cuoGroup": null,
+    "errores": []
+   },
+   "poliza": {
+    "fila_deudas": "cuota ₡60,000 · 20% · toca pagar el 20",
+    "dueMin": 7084,
+    "minUp": 60000,
+    "mins": 87084,
+    "cuanto_va": {
+     "amount": 7084,
+     "part": 0,
+     "paid": false
+    },
+    "cuoGroup": null,
+    "errores": []
+   },
+   "cuotas": {
+    "fila_deudas": "con esto queda en cero · toca pagar el 20",
+    "dueMin": 3000,
+    "minUp": 5000,
+    "mins": 93000,
+    "cuanto_va": {
+     "amount": 3000,
+     "part": 0,
+     "paid": false
+    },
+    "cuoGroup": "Tus cuotas · ₡13,000 al mes\nLa próxima termina en noviembre\n›",
+    "errores": []
+   }
+  },
+  "raise": {
+   "1450000_12,125": "Más al mes ₡175,812,500 Va al plan ₡87,906,250 Para vos ₡87,906,250 Terminás antes 7 meses",
+   "1000010_10": "Más al mes ₡100,001 Va al plan ₡50,001 Para vos ₡50,001 Terminás antes 4 meses",
+   "1450000_12,5": "Más al mes ₡181,250 Va al plan ₡90,625 Para vos ₡90,625 Terminás antes 5 meses"
+  },
+  "nueves": {
+   "onb_paso2": {
+    "onbErr": "Poné un monto mayor que cero.",
+    "campo_largo": 533
+   },
+   "onb_paso3": {
+    "onbErr": "Poné un monto mayor que cero.",
+    "campo_largo": 533
+   },
+   "onb_paso4": {
+    "onbErr": "Poné un monto mayor que cero.",
+    "campo_largo": 533
+   },
+   "wiz_wBal": {
+    "wErr": "Falta cuánto debés.",
+    "campo_largo": 533
+   }
+  }
+ }
+}

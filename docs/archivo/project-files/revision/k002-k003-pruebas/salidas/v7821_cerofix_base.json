@@ -1,0 +1,98 @@
+{
+ "0.40": {
+  "saldo_a": 0.4,
+  "cero": "(sin cero)",
+  "okShared_shared": true,
+  "okFile_estado": true,
+  "debt1": false,
+  "earned": [],
+  "liveName_a": false,
+  "guardado_cero": "(sin cero)",
+  "tras_deshacer": {
+   "saldo_a": 10000.4,
+   "pagos": 0,
+   "debt1": false,
+   "earned": []
+  },
+  "errores": [
+   "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+ },
+ "0.004": {
+  "saldo_a": 0.004,
+  "cero": "(sin cero)",
+  "okShared_shared": true,
+  "okFile_estado": true,
+  "debt1": false,
+  "earned": [],
+  "liveName_a": false,
+  "guardado_cero": "(sin cero)",
+  "tras_deshacer": {
+   "saldo_a": 10000,
+   "pagos": 0,
+   "debt1": false,
+   "earned": []
+  },
+  "errores": []
+ },
+ "1e-12 (resto de float)": {
+  "saldo_a": 1e-12,
+  "cero": "(sin cero)",
+  "okShared_shared": true,
+  "okFile_estado": true,
+  "debt1": false,
+  "earned": [],
+  "liveName_a": false,
+  "guardado_cero": "(sin cero)",
+  "tras_deshacer": {
+   "saldo_a": 10000,
+   "pagos": 0,
+   "debt1": false,
+   "earned": []
+  },
+  "errores": []
+ },
+ "0.40 solo extra": {
+  "saldo_a": 0.4,
+  "cero": "(sin cero)",
+  "okShared_shared": true,
+  "okFile_estado": true,
+  "debt1": false,
+  "earned": [],
+  "liveName_a": true,
+  "guardado_cero": "(sin cero)",
+  "tras_deshacer": {
+   "saldo_a": 10000.4,
+   "pagos": 0,
+   "debt1": false,
+   "earned": []
+  },
+  "errores": []
+ },
+ "$0.60": {
+  "saldo_a": 0.6,
+  "cero": "(sin cero)",
+  "okShared_shared": true,
+  "okFile_estado": true,
+  "debt1": false,
+  "earned": [],
+  "liveName_a": false,
+  "guardado_cero": "(sin cero)",
+  "tras_deshacer": {
+   "saldo_a": 10000.6,
+   "pagos": 0,
+   "debt1": false,
+   "earned": []
+  },
+  "errores": []
+ },
+ "restaurar_040": {
+  "saldo_a": 0.4,
+  "debt1": false
+ },
+ "restaurar_040_tras_abrir": {
+  "saldo_a": 0.4,
+  "cero": null
+ },
+ "restaurar_errores": []
+}

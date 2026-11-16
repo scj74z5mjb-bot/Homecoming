@@ -1,0 +1,239 @@
+[
+ {
+  "k": 69,
+  "met": "snowball",
+  "bud": 43002,
+  "modos": [
+   "solo_extra",
+   "extra_antes",
+   "justo"
+  ],
+  "quitada": true,
+  "n2": false,
+  "monto": 300000,
+  "ysi": "Con ₡218,570, Banco Azul queda pagada. Los otros ₡81,430 van a Moto Verde. Terminás 15 meses antes y pagás ₡354,276 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extr",
+  "variante": "spill",
+  "leido": true,
+  "partes": {
+   "d1": 218570,
+   "d2": 81430
+  },
+  "dm": 15,
+  "di": 354276,
+  "need86": {
+   "d1": 218570,
+   "d2": 372679
+  },
+  "m0": 41,
+  "m1": 26,
+  "N0": 41,
+  "N1": 26,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   598132.31,
+   243856.14
+  ],
+  "int_modelo": [
+   "598131.51",
+   "243856.15"
+  ],
+  "di_modelo": 354275,
+  "di_app_despues": 354276,
+  "fallas": [
+   "8e.2: dice ₡354,276 menos y el modelo da ₡354,275"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 559000,
+     "apr": 24,
+     "min": 17000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 249000,
+     "apr": 36,
+     "min": 7000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 384000,
+     "apr": 24,
+     "min": 19000.45,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 43002,
+   "met": "snowball",
+   "modos": [
+    "solo_extra",
+    "extra_antes",
+    "justo"
+   ],
+   "xs": [
+    30000,
+    30000,
+    30000
+   ],
+   "gone": [
+    {
+     "id": "g0",
+     "debt": "q0",
+     "name": "Quitada",
+     "date": "2026-10-04",
+     "total": 200000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 43002,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 529000,
+     "apr": 24,
+     "min": 17000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 218570,
+     "apr": 36,
+     "min": 7000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 372679,
+     "apr": 24,
+     "min": 19000.45,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "g0",
+     "debt": "q0",
+     "name": "Quitada",
+     "date": "2026-10-04",
+     "total": 200000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "vfsxce2",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "extra1",
+      "h40"
+     ]
+    },
+    {
+     "id": "ty93gop",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 7000,
+     "interest": 6570,
+     "ins": 0,
+     "gave": [
+      "s_double"
+     ]
+    },
+    {
+     "id": "1w57m3m",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 19001,
+     "interest": 7680,
+     "ins": 0,
+     "gave": []
+    },
+    {
+     "id": "icnl64r",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": []
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "h8",
+    "s_early",
+    "extra1",
+    "h40",
+    "s_double"
+   ]
+  }
+ }
+]

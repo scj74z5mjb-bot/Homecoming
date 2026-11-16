@@ -1,0 +1,775 @@
+{
+ "app": "base",
+ "errores_consola": [],
+ "n_errores_consola": 0,
+ "cuenta": {
+  "casos": 840,
+  "variante_normal": 694,
+  "sin_grupos_validos": 419,
+  "con_quincena_y_tarjeta_apagado": 288,
+  "con_quincena_y_tarjeta_prendido": 288,
+  "variante_nopro": 97,
+  "sinpro_nopro_S.pro_despues_sí": 97,
+  "sinpro_nopro_S.pro_antes_no": 97,
+  "grupos_validos_con_pro": 275,
+  "variante_promin": 49,
+  "sinpro_promin_S.pro_despues_sí": 49,
+  "sinpro_promin_S.pro_antes_sí": 49
+ },
+ "prendido_vs_apagado": {},
+ "contra_el_modelo": {
+  "G1_apagado": [
+   288,
+   [
+    {
+     "reloj": "2026-10-01",
+     "k": 1,
+     "app": null,
+     "modelo": 212
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 4,
+     "app": null,
+     "modelo": 0
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 5,
+     "app": null,
+     "modelo": 0
+    }
+   ]
+  ],
+  "G2_apagado": [
+   288,
+   [
+    {
+     "reloj": "2026-10-01",
+     "k": 1,
+     "app": null,
+     "modelo": 0
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 4,
+     "app": null,
+     "modelo": 0
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 5,
+     "app": null,
+     "modelo": 0
+    }
+   ]
+  ],
+  "O1_apagado": [
+   288,
+   [
+    {
+     "reloj": "2026-10-01",
+     "k": 1,
+     "app": null,
+     "modelo": 212
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 4,
+     "app": null,
+     "modelo": 0
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 5,
+     "app": null,
+     "modelo": 0
+    }
+   ]
+  ],
+  "G1_prendido": [
+   288,
+   [
+    {
+     "reloj": "2026-10-01",
+     "k": 1,
+     "app": null,
+     "modelo": 212
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 4,
+     "app": null,
+     "modelo": 0
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 5,
+     "app": null,
+     "modelo": 0
+    }
+   ]
+  ],
+  "G2_prendido": [
+   288,
+   [
+    {
+     "reloj": "2026-10-01",
+     "k": 1,
+     "app": null,
+     "modelo": 0
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 4,
+     "app": null,
+     "modelo": 0
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 5,
+     "app": null,
+     "modelo": 0
+    }
+   ]
+  ],
+  "O1_prendido": [
+   288,
+   [
+    {
+     "reloj": "2026-10-01",
+     "k": 1,
+     "app": null,
+     "modelo": 212
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 4,
+     "app": null,
+     "modelo": 0
+    },
+    {
+     "reloj": "2026-10-01",
+     "k": 5,
+     "app": null,
+     "modelo": 0
+    }
+   ]
+  ],
+  "q1p_apagado": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": -107293,
+     "modelo": -115293
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": 201474,
+     "modelo": -136526
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": 250000,
+     "modelo": -122000
+    }
+   ]
+  ],
+  "q2p_apagado": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": 264943,
+     "modelo": 272943
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": 239526,
+     "modelo": 577526
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": -153850,
+     "modelo": 218150
+    }
+   ]
+  ],
+  "move_apagado": [
+   10,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": 107293,
+     "modelo": 115293
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": null,
+     "modelo": 136526
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": 153850,
+     "modelo": 122000
+    }
+   ]
+  ],
+  "fraseEnPantalla_apagado": [
+   10,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": "Pasá ₡107,293 de la otra quincena.",
+     "modelo": "Pasá ₡115,293 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": null,
+     "modelo": "Pasá ₡136,526 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": "Pasá ₡153,850 de la otra quincena.",
+     "modelo": "Pasá ₡122,000 de la otra quincena."
+    }
+   ]
+  ],
+  "cajita1_apagado": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": "−₡107,293",
+     "modelo": "−₡115,293"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": "₡201,474",
+     "modelo": "−₡136,526"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": "₡250,000",
+     "modelo": "−₡122,000"
+    }
+   ]
+  ],
+  "cajita2_apagado": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": "₡264,943",
+     "modelo": "₡272,943"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": "₡239,526",
+     "modelo": "₡577,526"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": "−₡153,850",
+     "modelo": "₡218,150"
+    }
+   ]
+  ],
+  "hojaFilaG_q1_apagado": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": [],
+     "modelo": [
+      [
+       "Otros",
+       "−₡8,000"
+      ]
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": [],
+     "modelo": [
+      [
+       "Otros",
+       "−₡338,000"
+      ]
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": [],
+     "modelo": [
+      [
+       "Otros",
+       "−₡372,000"
+      ]
+     ]
+    }
+   ]
+  ],
+  "hojaQueda_q1_apagado": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": [
+      "−₡107,293"
+     ],
+     "modelo": [
+      "−₡115,293"
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": [
+      "₡201,474"
+     ],
+     "modelo": [
+      "−₡136,526"
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": [
+      "₡250,000"
+     ],
+     "modelo": [
+      "−₡122,000"
+     ]
+    }
+   ]
+  ],
+  "hojaFilaG_q2_apagado": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": [
+      [
+       "Otros",
+       "−₡8,000"
+      ]
+     ],
+     "modelo": []
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": [
+      [
+       "Otros",
+       "−₡338,000"
+      ]
+     ],
+     "modelo": []
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": [
+      [
+       "Otros",
+       "−₡372,000"
+      ]
+     ],
+     "modelo": []
+    }
+   ]
+  ],
+  "hojaQueda_q2_apagado": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": [
+      "₡264,943"
+     ],
+     "modelo": [
+      "₡272,943"
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": [
+      "₡239,526"
+     ],
+     "modelo": [
+      "₡577,526"
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": [
+      "−₡153,850"
+     ],
+     "modelo": [
+      "₡218,150"
+     ]
+    }
+   ]
+  ],
+  "q1p_prendido": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": -107293,
+     "modelo": -115293
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": 201474,
+     "modelo": -136526
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": 250000,
+     "modelo": -122000
+    }
+   ]
+  ],
+  "q2p_prendido": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": 264943,
+     "modelo": 272943
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": 239526,
+     "modelo": 577526
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": -153850,
+     "modelo": 218150
+    }
+   ]
+  ],
+  "move_prendido": [
+   10,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": 107293,
+     "modelo": 115293
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": null,
+     "modelo": 136526
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": 153850,
+     "modelo": 122000
+    }
+   ]
+  ],
+  "fraseEnPantalla_prendido": [
+   10,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": "Pasá ₡107,293 de la otra quincena.",
+     "modelo": "Pasá ₡115,293 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": null,
+     "modelo": "Pasá ₡136,526 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": "Pasá ₡153,850 de la otra quincena.",
+     "modelo": "Pasá ₡122,000 de la otra quincena."
+    }
+   ]
+  ],
+  "cajita1_prendido": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": "−₡107,293",
+     "modelo": "−₡115,293"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": "₡201,474",
+     "modelo": "−₡136,526"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": "₡250,000",
+     "modelo": "−₡122,000"
+    }
+   ]
+  ],
+  "cajita2_prendido": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": "₡264,943",
+     "modelo": "₡272,943"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": "₡239,526",
+     "modelo": "₡577,526"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": "−₡153,850",
+     "modelo": "₡218,150"
+    }
+   ]
+  ],
+  "hojaFilaG_q1_prendido": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": [],
+     "modelo": [
+      [
+       "Otros",
+       "−₡8,000"
+      ]
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": [],
+     "modelo": [
+      [
+       "Otros",
+       "−₡338,000"
+      ]
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": [],
+     "modelo": [
+      [
+       "Otros",
+       "−₡372,000"
+      ]
+     ]
+    }
+   ]
+  ],
+  "hojaQueda_q1_prendido": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": [
+      "−₡107,293"
+     ],
+     "modelo": [
+      "−₡115,293"
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": [
+      "₡201,474"
+     ],
+     "modelo": [
+      "−₡136,526"
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": [
+      "₡250,000"
+     ],
+     "modelo": [
+      "−₡122,000"
+     ]
+    }
+   ]
+  ],
+  "hojaFilaG_q2_prendido": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": [
+      [
+       "Otros",
+       "−₡8,000"
+      ]
+     ],
+     "modelo": []
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": [
+      [
+       "Otros",
+       "−₡338,000"
+      ]
+     ],
+     "modelo": []
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": [
+      [
+       "Otros",
+       "−₡372,000"
+      ]
+     ],
+     "modelo": []
+    }
+   ]
+  ],
+  "hojaQueda_q2_prendido": [
+   33,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 6,
+     "app": [
+      "₡264,943"
+     ],
+     "modelo": [
+      "₡272,943"
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "app": [
+      "₡239,526"
+     ],
+     "modelo": [
+      "₡577,526"
+     ]
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": [
+      "−₡153,850"
+     ],
+     "modelo": [
+      "₡218,150"
+     ]
+    }
+   ]
+  ]
+ },
+ "quincena_no_cuadra": [
+  0,
+  []
+ ],
+ "invariantes_nota_E": {
+  "L_despues_del_15_y_G1_no_cero": [
+   144,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "L": "2026-10-16",
+     "G1": null
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "L": "2026-10-16",
+     "G1": null
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 20,
+     "L": "2026-10-16",
+     "G1": null
+    }
+   ]
+  ]
+ },
+ "cobertura_nota_E": {
+  "h2": 378,
+  "h2_G1_mayor_0": 66,
+  "hoja_q1_bg_other": 56,
+  "h2_G2_mayor_0": 76,
+  "h2_L_despues_del_15_ventana_vacia": 144,
+  "h2_ventana_vacia_con_G": 32,
+  "hoja_q2_bg_other": 64,
+  "h2_L_el_15_ventana_de_un_dia": 52,
+  "h2_G1_con_gastos_del_mes_pasado": 16,
+  "h2_pago_24_G1_con_gastos_del_mes_pasado": 10,
+  "h2_G1_y_G2_mayor_0": 18,
+  "hoja_q1_bg_more_row": 4,
+  "hoja_q1_bg_over_row": 6,
+  "hoja_q2_bg_over_row": 8,
+  "hoja_q2_bg_more_row": 4
+ },
+ "sin_S.pro": {}
+}

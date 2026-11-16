@@ -1,0 +1,4 @@
+m2_bamt_sin_int1 exit=1
+m4_bamt_con_saldos_de_hoy exit=1
+m1_g_sin_i1 exit=0
+m3_sin_busqueda exit=0

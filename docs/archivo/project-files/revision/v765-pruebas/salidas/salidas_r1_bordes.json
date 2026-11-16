@@ -1,0 +1,124 @@
+{
+ "cuotas_mayor": {
+  "v764": {
+   "antes": {
+    "B": null,
+    "H": null,
+    "warn": null,
+    "over": null,
+    "sum": null,
+    "prev": "Zapatos debe ₡100,000.",
+    "i": null
+   },
+   "al_anotar": {
+    "saved": false,
+    "rec": null,
+    "saldo": 100000,
+    "warn": null,
+    "prev": "Zapatos debe ₡100,000."
+   }
+  },
+  "v765": {
+   "antes": {
+    "B": "₡100,000",
+    "H": "26 h",
+    "warn": "Zapatos debe ₡100,000.",
+    "over": "Sin intereses: todo lo que pagás baja la deuda.",
+    "sum": "Fecha: 20 de octubre de 2026",
+    "prev": null,
+    "i": null
+   },
+   "al_anotar": {
+    "saved": false,
+    "rec": null,
+    "saldo": 100000,
+    "warn": "Zapatos debe ₡100,000.",
+    "prev": null
+   }
+  }
+ },
+ "tarjeta_mayor": {
+  "v764": {
+   "antes": {
+    "B": null,
+    "H": null,
+    "warn": null,
+    "over": null,
+    "sum": null,
+    "prev": "Bajan ₡17,000 de Tarjeta. Eso son 4 horas a casa.",
+    "i": "510"
+   },
+   "al_anotar": {
+    "saved": true,
+    "rec": {
+     "total": 45000,
+     "interest": 28000,
+     "ins": 0
+    },
+    "saldo": 0,
+    "warn": null,
+    "prev": "Bajan ₡17,000 de Tarjeta. Eso son 4 horas a casa."
+   }
+  },
+  "v765": {
+   "antes": {
+    "B": "₡17,000",
+    "H": "4 h",
+    "warn": "",
+    "over": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+    "sum": "Intereses ₡510 · 20 de octubre de 2026",
+    "prev": null,
+    "i": "510"
+   },
+   "al_anotar": {
+    "saved": true,
+    "rec": {
+     "total": 45000,
+     "interest": 28000,
+     "ins": 0
+    },
+    "saldo": 0,
+    "warn": "",
+    "prev": null
+   }
+  }
+ },
+ "total_cero": {
+  "v764": {
+   "antes": {
+    "B": null,
+    "H": null,
+    "warn": null,
+    "over": null,
+    "sum": null,
+    "prev": "Bajan ₡0 de Tarjeta. Eso son 0 horas a casa.",
+    "i": "0"
+   },
+   "al_anotar": {
+    "saved": false,
+    "rec": null,
+    "saldo": 170000,
+    "warn": null,
+    "prev": "Bajan ₡0 de Tarjeta. Eso son 0 horas a casa."
+   }
+  },
+  "v765": {
+   "antes": {
+    "B": "₡0",
+    "H": "0 h",
+    "warn": "",
+    "over": "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+    "sum": "Intereses ₡0 · 20 de octubre de 2026",
+    "prev": null,
+    "i": "0"
+   },
+   "al_anotar": {
+    "saved": false,
+    "rec": null,
+    "saldo": 170000,
+    "warn": "",
+    "prev": null
+   }
+  }
+ }
+}

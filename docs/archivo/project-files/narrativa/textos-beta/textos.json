@@ -1,0 +1,68 @@
+{
+  "fecha": "2026-11-14",
+  "grupos": [
+    {
+      "id": "wa",
+      "titulo": "WhatsApp, persona por persona",
+      "para": "Lo mandás vos, a alguien que conocés.",
+      "opciones": [
+        {
+          "id": "WA-1",
+          "nombre": "Primero preguntás",
+          "recomendada": true,
+          "porque": "El enlace solo le llega a quien dijo que sí, y ya sabe que entra a un grupo. Así sabés cuántas personas van a probar.",
+          "texto": "Hola, [nombre]. Estoy haciendo una app para ordenar las deudas y ahorrar. Se llama Homecoming.\nTe dice cuántas horas de tu vida se llevan tus deudas y te ayuda a armar un plan para pagarlas.\nEs gratis. Sin conectar tu banco, sin cuenta, en colones.\n¿Me ayudás a probarla unos días? Somos un grupito de WhatsApp. Si te apunta, te paso el enlace."
+        },
+        {
+          "id": "WA-2",
+          "nombre": "Con el enlace de una vez",
+          "recomendada": false,
+          "porque": "Es la que calza con quien te escribió por el post: ya dijo que sí. También sirve con gente que ya sabe del proyecto.",
+          "texto": "Hola, [nombre]. Te paso la app que estoy haciendo: Homecoming.\nTe dice cuántas horas de tu vida se llevan tus deudas y te ayuda a armar un plan para pagarlas.\nEs gratis. Sin conectar tu banco, sin cuenta, en colones. Tus números se quedan en tu teléfono.\nSi tenés iPhone, abrila en Safari: [enlace]\nUsala unos días y contame qué no se entiende. Nunca te voy a pedir claves, códigos ni un SINPE."
+        }
+      ]
+    },
+    {
+      "id": "rd",
+      "titulo": "Redes, texto corto",
+      "para": "Facebook, Instagram o tu estado de WhatsApp. Sin enlace: quien te escriba recibe WA-2.",
+      "opciones": [
+        {
+          "id": "RD-1",
+          "nombre": "Con la pregunta de las horas",
+          "recomendada": true,
+          "porque": "Abre con la pregunta que ya aprobaste para los reels. Es lo que más distingue a Homecoming.",
+          "texto": "¿Cuántas horas de tu vida se llevan tus deudas?\nEstoy terminando Homecoming, una app que te lo dice y te ayuda a armar un plan para pagarlas.\nSe puede ahorrar, pagar menos intereses y vivir mejor.\nEs gratis. Sin conectar tu banco, sin cuenta, en colones.\nBusco unas pocas personas que la prueben antes de que salga. ¿Te apunta? Escribime."
+        },
+        {
+          "id": "RD-2",
+          "nombre": "Sin saber de finanzas",
+          "recomendada": false,
+          "porque": "Más corta. Le habla a quien cree que esto no es para su caso.",
+          "texto": "No tenés que saber de finanzas para ordenar tus deudas.\nAnotás lo que debés y Homecoming te sugiere por cuál deuda empezar.\nEs gratis. Sin conectar tu banco, sin cuenta, en colones.\nBusco unas pocas personas que la prueben antes de que salga. ¿Te apunta? Escribime."
+        }
+      ]
+    },
+    {
+      "id": "gr",
+      "titulo": "Bienvenida al grupo de testers",
+      "para": "El primer mensaje del grupo de WhatsApp.",
+      "opciones": [
+        {
+          "id": "GR-2",
+          "nombre": "Solo lo necesario",
+          "recomendada": true,
+          "porque": "Poco texto y dice lo necesario. La frase del PRO queda para cuando el PRO esté listo.",
+          "texto": "Hola. Gracias por ayudarme a probar Homecoming.\nAbrí este enlace (en iPhone, en Safari): [enlace]\nLa guía corta está aquí: [enlace de la guía]\nUsala unos días. Si algo no se entiende, mandalo desde Ajustes → Contanos.\nCapturas, solo a mí por privado. En el grupo todos ven todo.\nNunca te voy a pedir claves, códigos ni un SINPE.\nEs gratis. En la beta no se cobra nada."
+        },
+        {
+          "id": "GR-1",
+          "nombre": "Con la frase del PRO",
+          "recomendada": false,
+          "porque": "Lleva tu frase del PRO. Es más larga y deja escrito un compromiso de lo que va a hacer la parte pagada.",
+          "texto": "Hola. Gracias por ayudarme a probar Homecoming.\n1. Abrí este enlace: [enlace]. En iPhone, en Safari.\n2. Seguí la guía corta: [enlace de la guía]\n3. Usala unos días con tus números de verdad.\nSi algo no se entiende o un número no te cuadra, mandalo desde Ajustes → Contanos.\nCapturas, solo a mí por privado. En el grupo todos ven todo.\nNunca te voy a pedir claves, códigos ni un SINPE.\nEs gratis. Más adelante va a haber una parte pagada. La idea es esta: ya sabés tus números; si pagás, te podemos acompañar y corregir para que no pierdas el rumbo a casa y puedas traer tus horas y tu dinero de vuelta. En la beta no se cobra nada."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+ "casos": 2962,
+ "sobre": 537,
+ "sobre_sin_extra": 0,
+ "sobre_por_extra": 537,
+ "a_sugerida": 919,
+ "sobre_sugerida": 23,
+ "ej": [
+  {
+   "k": 12,
+   "met": "snowball",
+   "B": 298000,
+   "s0": 298000,
+   "s1": 391525,
+   "otras": true,
+   "extra_a": "Casa Gris",
+   "X": 212000,
+   "meta": "Visa Roja",
+   "deudas": [
+    [
+     "Visa Roja",
+     0,
+     30
+    ],
+    [
+     "Banco Azul",
+     0,
+     18
+    ],
+    [
+     "Moto Verde",
+     440475,
+     0
+    ],
+    [
+     "Casa Gris",
+     466000,
+     0
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     105575,
+     0,
+     true
+    ],
+    [
+     "Banco Azul",
+     60900,
+     0,
+     true
+    ],
+    [
+     "Moto Verde",
+     110525,
+     0,
+     true
+    ],
+    [
+     "Casa Gris",
+     93525,
+     21000,
+     false
+    ]
+   ]
+  },
+  {
+   "k": 14,
+   "met": "snowball",
+   "B": 34000,
+   "s0": 34000,
+   "s1": 39000,
+   "otras": false,
+   "extra_a": "Visa Roja",
+   "X": 331000,
+   "meta": "Banco Azul",
+   "deudas": [
+    [
+     "Visa Roja",
+     153000,
+     36
+    ],
+    [
+     "Banco Azul",
+     457045,
+     36.48
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     20000,
+     0,
+     false
+    ],
+    [
+     "Banco Azul",
+     19000,
+     0,
+     true
+    ]
+   ]
+  },
+  {
+   "k": 18,
+   "met": "snowball",
+   "B": 68000,
+   "s0": 68000,
+   "s1": 88000,
+   "otras": true,
+   "extra_a": "Banco Azul",
+   "X": 382000,
+   "meta": "Casa Gris",
+   "deudas": [
+    [
+     "Visa Roja",
+     461600,
+     30
+    ],
+    [
+     "Banco Azul",
+     37550,
+     30
+    ],
+    [
+     "Moto Verde",
+     411000,
+     36.48
+    ],
+    [
+     "Casa Gris",
+     272790,
+     36
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     14000,
+     0,
+     true
+    ],
+    [
+     "Banco Azul",
+     20000,
+     13000,
+     false
+    ],
+    [
+     "Moto Verde",
+     12000,
+     0,
+     true
+    ],
+    [
+     "Casa Gris",
+     29000,
+     0,
+     true
+    ]
+   ]
+  },
+  {
+   "k": 21,
+   "met": "snowball",
+   "B": 76000,
+   "s0": 76000,
+   "s1": 96000,
+   "otras": true,
+   "extra_a": "Moto Verde",
+   "X": 320000,
+   "meta": "Banco Azul",
+   "deudas": [
+    [
+     "Visa Roja",
+     637000,
+     30
+    ],
+    [
+     "Banco Azul",
+     141050,
+     30
+    ],
+    [
+     "Moto Verde",
+     101420,
+     18
+    ],
+    [
+     "Casa Gris",
+     636860,
+     24
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     19000,
+     0,
+     true
+    ],
+    [
+     "Banco Azul",
+     25000,
+     0,
+     true
+    ],
+    [
+     "Moto Verde",
+     20000,
+     13000,
+     false
+    ],
+    [
+     "Casa Gris",
+     19000,
+     0,
+     true
+    ]
+   ]
+  },
+  {
+   "k": 31,
+   "met": "snowball",
+   "B": 296000,
+   "s0": 296000,
+   "s1": 546000,
+   "otras": false,
+   "extra_a": "Banco Azul",
+   "X": 91000,
+   "meta": "Visa Roja",
+   "deudas": [
+    [
+     "Visa Roja",
+     198580,
+     12
+    ],
+    [
+     "Banco Azul",
+     442000,
+     18
+    ],
+    [
+     "Moto Verde",
+     539000,
+     36.48
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     264000,
+     0,
+     true
+    ],
+    [
+     "Banco Azul",
+     266000,
+     0,
+     false
+    ],
+    [
+     "Moto Verde",
+     16000,
+     0,
+     false
+    ]
+   ]
+  },
+  {
+   "k": 34,
+   "met": "snowball",
+   "B": 159000,
+   "s0": 159000,
+   "s1": 279000,
+   "otras": true,
+   "extra_a": "Banco Azul",
+   "X": 70000,
+   "meta": "Visa Roja",
+   "deudas": [
+    [
+     "Visa Roja",
+     499435,
+     18
+    ],
+    [
+     "Banco Azul",
+     579000,
+     0
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     139000,
+     0,
+     true
+    ],
+    [
+     "Banco Azul",
+     120000,
+     20000,
+     false
+    ]
+   ]
+  }
+ ],
+ "ej_av": [
+  {
+   "k": 53,
+   "met": "avalanche",
+   "B": 68000,
+   "s0": 68000,
+   "s1": 88000,
+   "otras": true,
+   "sug": false,
+   "extra_a": "Casa Gris",
+   "X": 257000,
+   "bal_antes": 502000,
+   "meta": "Visa Roja",
+   "deudas": [
+    [
+     "Visa Roja",
+     403890,
+     36.48,
+     13000
+    ],
+    [
+     "Banco Azul",
+     150000,
+     0,
+     5000
+    ],
+    [
+     "Moto Verde",
+     504140,
+     12,
+     15000
+    ],
+    [
+     "Casa Gris",
+     245000,
+     36.48,
+     15000
+    ]
+   ],
+   "filas0": [
+    [
+     "Visa Roja",
+     33000
+    ],
+    [
+     "Banco Azul",
+     5000
+    ],
+    [
+     "Moto Verde",
+     15000
+    ],
+    [
+     "Casa Gris",
+     15000
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     33000,
+     0,
+     true
+    ],
+    [
+     "Banco Azul",
+     5000,
+     0,
+     true
+    ],
+    [
+     "Moto Verde",
+     15000,
+     0,
+     true
+    ],
+    [
+     "Casa Gris",
+     20000,
+     15000,
+     false
+    ]
+   ]
+  },
+  {
+   "k": 143,
+   "met": "avalanche",
+   "B": 119000,
+   "s0": 119000,
+   "s1": 179000,
+   "otras": false,
+   "sug": false,
+   "extra_a": "Banco Azul",
+   "X": 165000,
+   "bal_antes": 474000,
+   "meta": "Casa Gris",
+   "deudas": [
+    [
+     "Visa Roja",
+     453000,
+     24,
+     14000
+    ],
+    [
+     "Banco Azul",
+     309000,
+     30,
+     14000
+    ],
+    [
+     "Moto Verde",
+     557000,
+     18,
+     17000
+    ],
+    [
+     "Casa Gris",
+     406725,
+     30,
+     14000
+    ]
+   ],
+   "filas0": [
+    [
+     "Visa Roja",
+     14000
+    ],
+    [
+     "Banco Azul",
+     14000
+    ],
+    [
+     "Moto Verde",
+     17000
+    ],
+    [
+     "Casa Gris",
+     74000
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     14000,
+     0,
+     false
+    ],
+    [
+     "Banco Azul",
+     74000,
+     0,
+     false
+    ],
+    [
+     "Moto Verde",
+     17000,
+     0,
+     false
+    ],
+    [
+     "Casa Gris",
+     74000,
+     0,
+     true
+    ]
+   ]
+  },
+  {
+   "k": 406,
+   "met": "avalanche",
+   "B": 81000,
+   "s0": 81000,
+   "s1": 141000,
+   "otras": true,
+   "sug": false,
+   "extra_a": "Visa Roja",
+   "X": 282000,
+   "bal_antes": 400000,
+   "meta": "Banco Azul",
+   "deudas": [
+    [
+     "Visa Roja",
+     118000,
+     36,
+     12000
+    ],
+    [
+     "Banco Azul",
+     227640,
+     36,
+     9000
+    ]
+   ],
+   "filas0": [
+    [
+     "Visa Roja",
+     12000
+    ],
+    [
+     "Banco Azul",
+     69000
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     60000,
+     12000,
+     false
+    ],
+    [
+     "Banco Azul",
+     69000,
+     0,
+     true
+    ]
+   ]
+  }
+ ],
+ "ej_sug": [
+  {
+   "k": 75,
+   "met": "snowball",
+   "B": 140000,
+   "s0": 140000,
+   "s1": 166025,
+   "otras": true,
+   "sug": true,
+   "extra_a": "Moto Verde",
+   "X": 20000,
+   "bal_antes": 46025,
+   "meta": "Visa Roja",
+   "deudas": [
+    [
+     "Visa Roja",
+     0,
+     30,
+     5000
+    ],
+    [
+     "Banco Azul",
+     318440,
+     24,
+     10000
+    ],
+    [
+     "Moto Verde",
+     26025,
+     0,
+     5000
+    ]
+   ],
+   "filas0": [
+    [
+     "Visa Roja",
+     83025
+    ],
+    [
+     "Banco Azul",
+     10000
+    ],
+    [
+     "Moto Verde",
+     46975
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     83025,
+     0,
+     true
+    ],
+    [
+     "Banco Azul",
+     10000,
+     0,
+     true
+    ],
+    [
+     "Moto Verde",
+     26025,
+     46975,
+     false
+    ]
+   ]
+  },
+  {
+   "k": 79,
+   "met": "snowball",
+   "B": 293000,
+   "s0": 293000,
+   "s1": 312420,
+   "otras": true,
+   "sug": true,
+   "extra_a": "Visa Roja",
+   "X": 380000,
+   "bal_antes": 399420,
+   "meta": "Casa Gris",
+   "deudas": [
+    [
+     "Visa Roja",
+     19420,
+     12,
+     14000
+    ],
+    [
+     "Banco Azul",
+     0,
+     36,
+     5000
+    ],
+    [
+     "Moto Verde",
+     617787,
+     36.48,
+     19000
+    ],
+    [
+     "Casa Gris",
+     0,
+     0,
+     5000
+    ]
+   ],
+   "filas0": [
+    [
+     "Visa Roja",
+     77300
+    ],
+    [
+     "Banco Azul",
+     92700
+    ],
+    [
+     "Moto Verde",
+     19000
+    ],
+    [
+     "Casa Gris",
+     104000
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     19420,
+     77300,
+     false
+    ],
+    [
+     "Banco Azul",
+     92700,
+     0,
+     true
+    ],
+    [
+     "Moto Verde",
+     19000,
+     0,
+     true
+    ],
+    [
+     "Casa Gris",
+     104000,
+     0,
+     true
+    ]
+   ]
+  },
+  {
+   "k": 93,
+   "met": "snowball",
+   "B": 288000,
+   "s0": 288000,
+   "s1": 323495,
+   "otras": true,
+   "sug": true,
+   "extra_a": "Visa Roja",
+   "X": 145000,
+   "bal_antes": 180495,
+   "meta": "Casa Gris",
+   "deudas": [
+    [
+     "Visa Roja",
+     35495,
+     12,
+     7000
+    ],
+    [
+     "Banco Azul",
+     325580,
+     24,
+     10000
+    ],
+    [
+     "Moto Verde",
+     513900,
+     30,
+     15000
+    ],
+    [
+     "Casa Gris",
+     0,
+     30,
+     6000
+    ]
+   ],
+   "filas0": [
+    [
+     "Visa Roja",
+     48775
+    ],
+    [
+     "Banco Azul",
+     10000
+    ],
+    [
+     "Moto Verde",
+     15000
+    ],
+    [
+     "Casa Gris",
+     214225
+    ]
+   ],
+   "filas": [
+    [
+     "Visa Roja",
+     35495,
+     48775,
+     false
+    ],
+    [
+     "Banco Azul",
+     10000,
+     0,
+     true
+    ],
+    [
+     "Moto Verde",
+     15000,
+     0,
+     true
+    ],
+    [
+     "Casa Gris",
+     214225,
+     0,
+     true
+    ]
+   ]
+  }
+ ],
+ "por_metodo": {
+  "snowball": [
+   2073,
+   510
+  ],
+  "avalanche": [
+   889,
+   27
+  ]
+ },
+ "errs": []
+}

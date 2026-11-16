@@ -1,0 +1,67 @@
+{
+ "inicio": {
+  "debts": [
+   "Préstamo de la cooperativa",
+   "Tarjeta principal",
+   "Préstamo familiar",
+   "Préstamo personal"
+  ],
+  "payments": 18,
+  "theme": "auto",
+  "onboarded": true
+ },
+ "trasA": {
+  "debts": [
+   "Préstamo de la cooperativa",
+   "Tarjeta principal",
+   "Préstamo familiar",
+   "Préstamo personal",
+   "Préstamo de A"
+  ],
+  "payments": 18,
+  "theme": "auto",
+  "onboarded": true
+ },
+ "BveLaDeudaDeA": false,
+ "avisosB": [],
+ "trasB": {
+  "debts": [
+   "Préstamo de la cooperativa",
+   "Tarjeta principal",
+   "Préstamo familiar",
+   "Préstamo personal"
+  ],
+  "payments": 19,
+  "theme": "auto",
+  "onboarded": true
+ },
+ "Arecargada": {
+  "debts": [
+   "Préstamo de la cooperativa",
+   "Tarjeta principal",
+   "Préstamo familiar",
+   "Préstamo personal"
+  ],
+  "payments": 19
+ },
+ "seperdioLaDeudaDeA": true,
+ "trasBorrarEnA": null,
+ "trasTemaEnB": {
+  "debts": [
+   "Préstamo de la cooperativa",
+   "Tarjeta principal",
+   "Préstamo familiar",
+   "Préstamo personal"
+  ],
+  "payments": 19,
+  "theme": "dark",
+  "onboarded": true
+ },
+ "Arecargada2": {
+  "onboarded": true,
+  "debts": 4,
+  "payments": 19
+ },
+ "volvieronLosDatosBorrados": true,
+ "errores": []
+}

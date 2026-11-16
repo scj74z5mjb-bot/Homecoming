@@ -1,0 +1,38 @@
+{
+ "n0_sin_pago": {
+  "deudas": "Terminás todo este mes.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡15,000 Ver deuda por deuda › Tus deudas Tarjeta ₡15,000 toca pagar el 10 0% pagado + Agregar una deuda Tu plan ₡20,000 al mes, a tus deudas Tu mínimo ₡15,450 Lo de más ₡4,550 Al mes, en total ₡20,000 Pagás ₡20,000 al mes: ₡4,550 más que tu mínimo. Eso de más baja tu deuda más rápido. Terminás todo este mes. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso ¿Cómo funciona esta pantalla? ›",
+  "tulista": "Tu lista 1 La próxima Tarjeta este mes nov. 2026",
+  "intereses": "‹ Atrás Tus intereses ₡0 Todavía no anotaste pagos este año. Con tu plan terminás este mes ₡450 Solo el mínimo terminás este mes ₡450 Desde el 1 de noviembre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tu mínimo ₡15,450 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Baja tu deuda más rápido. Si ahora no podés, poné 0. Monto (₡) Nada por ahora Con eso pagás menos intereses, aunque terminás casi en la misma fecha. Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Tarjeta Es la más pequeña y la que cobra más intereses. Se empieza por ella de cualquier forma. Por Tarjeta ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡20,000 1 deuda Terminás nov. 2026 este mes Empezás por Tarjeta Tu mínimo ₡15,450 Lo de más Cambiar ₡4,550 Este mes pagás ₡15,450: Tarjeta con esto queda en cero ₡15,450 › Podés cambiarlo en Deudas. Empezar mi plan"
+ },
+ "n1_sin_pago": {
+  "deudas": "Terminás todo en 1 mes.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡35,000 Ver deuda por deuda › Tus deudas Tarjeta ₡35,000 toca pagar el 10 0% pagado + Agregar una deuda Tu plan ₡20,000 al mes, a tus deudas Tu mínimo ₡20,000 Lo de más ₡0 Al mes, en total ₡20,000 Pagás ₡20,000 al mes: justo lo necesario. Si algún mes podés pagar más, vas a terminar antes. Terminás todo en 1 mes. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso ¿Cómo funciona esta pantalla? ›",
+  "tulista": "Tu lista 1 La próxima Tarjeta en 1 mes dic. 2026",
+  "intereses": "‹ Atrás Tus intereses ₡0 Todavía no anotaste pagos este año. Hoy pagás lo mismo que con solo el mínimo. Subí el pago y ahorrás. Con tu plan terminás en 1 mes ₡1,532 Solo el mínimo terminás en 1 mes ₡1,532 Desde el 1 de noviembre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tu mínimo ₡20,000 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Baja tu deuda más rápido. Si ahora no podés, poné 0. Monto (₡) Nada por ahora Pagando ₡20,000 al mes, terminás en 1 mes (diciembre de 2026). Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Tarjeta Es la más pequeña y la que cobra más intereses. Se empieza por ella de cualquier forma. Por Tarjeta ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡20,000 1 deuda Terminás dic. 2026 en 1 mes Empezás por Tarjeta Tu mínimo ₡20,000 Lo de más Cambiar ₡0 Este mes Tarjeta mínimo ₡20,000 › Podés cambiarlo en Deudas. Empezar mi plan"
+ },
+ "n1_pagada": {
+  "deudas": "Terminás todo en 1 mes.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡15,000 Ver deuda por deuda › Tus deudas Tarjeta ₡15,000 toca pagar el 10 55% pagado + Agregar una deuda Tu plan ₡20,000 al mes, a tus deudas Tu mínimo ₡15,450 Lo de más ₡4,550 Al mes, en total ₡20,000 Pagás ₡20,000 al mes: ₡4,550 más que tu mínimo. Eso de más baja tu deuda más rápido. Terminás todo en 1 mes. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso ¿Cómo funciona esta pantalla? ›",
+  "tulista": "Tu lista 1 La próxima Tarjeta en 1 mes dic. 2026",
+  "intereses": "‹ Atrás Tus intereses ₡1,000 en intereses este año, de lo que anotaste Tarjeta ₡1,000 Hoy pagás lo mismo que con solo el mínimo. Subí el pago y ahorrás. Con tu plan terminás en 1 mes ₡1,450 Solo el mínimo terminás en 1 mes ₡1,450 Desde el 1 de noviembre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tu mínimo ₡15,450 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Baja tu deuda más rápido. Si ahora no podés, poné 0. Monto (₡) Nada por ahora Con eso pagás menos intereses, aunque terminás casi en la misma fecha. Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Tarjeta Es la más pequeña y la que cobra más intereses. Se empieza por ella de cualquier forma. Por Tarjeta ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡20,000 1 deuda Terminás dic. 2026 en 1 mes Empezás por Tarjeta Tu mínimo ₡15,450 Lo de más Cambiar ₡4,550 Este mes Tarjeta pagado el 10 ₡20,000 › Podés cambiarlo en Deudas. Empezar mi plan"
+ },
+ "n0_en": {
+  "deudas": "Everything is paid this month.",
+  "deudas_todo": "Debts Everything you are paying back, in one place. You owe in total ₡15,000 See debt by debt › Your debts Card ₡15,000 due on the 10th 0% paid + Add a debt Your plan ₡20,000 a month, to your debts Your minimum payment ₡15,450 On top ₡4,550 Each month, in total ₡20,000 You pay ₡20,000 a month: ₡4,550 more than your minimum payment. What you add on top pays your debt down faster. Everything is paid this month. Change my payment What if…? Review my plan step by step How does this screen work? ›",
+  "tulista": "Your list 1 Next up Card this month Nov 2026",
+  "intereses": "‹ Back Your interest ₡0 You haven't logged any payments this year yet. With your plan you finish this month ₡450 Only the minimum you finish this month ₡450 From November 1 until you finish. Only the minimum: each debt pays today's minimum, nothing more.",
+  "p2": "‹ Back Step 2 of 4 · Your monthly payment Your minimum payment ₡15,450 a month, already counted How much more can you pay each month? It pays your debt down faster. If you can't right now, enter 0. Amount (₡) Nothing for now With that you pay less interest, though you finish around the same date. Next",
+  "p4": "‹ Back Step 4 of 4 · How to pay Your plan starts with Card It is the smallest and the one that charges the most interest. You start with it either way. Start with Card Which is best for me? ›",
+  "p5": "‹ Back Your plan This is how you start Each month ₡20,000 1 debt You finish Nov 2026 this month You start with Card Your minimum payment ₡15,450 On top Change ₡4,550 This month you pay ₡15,450: Card this pays it off ₡15,450 › You can change it in Debts. Start my plan"
+ }
+}

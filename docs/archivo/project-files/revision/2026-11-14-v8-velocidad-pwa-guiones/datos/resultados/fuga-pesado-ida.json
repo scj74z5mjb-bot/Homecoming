@@ -1,0 +1,105 @@
+{
+ "set": "pesado",
+ "N": 10,
+ "loadavg": "0.59 1.21 2.32 1/136 24608",
+ "casos": {
+  "pestañas (4 cambios)": {
+   "antes": {
+    "nodes": 468,
+    "listeners": 92,
+    "enDocumento": 295
+   },
+   "despues": {
+    "nodes": 468,
+    "listeners": 105,
+    "enDocumento": 295
+   },
+   "nodosPorVez": 0,
+   "oyentesPorVez": 1.3
+  },
+  "Historial de pagos": {
+   "antes": {
+    "nodes": 1116,
+    "listeners": 105,
+    "enDocumento": 640
+   },
+   "despues": {
+    "nodes": 7295,
+    "listeners": 105,
+    "enDocumento": 550
+   },
+   "nodosPorVez": 618,
+   "oyentesPorVez": 0
+  },
+  "Tus logros": {
+   "antes": {
+    "nodes": 1116,
+    "listeners": 105,
+    "enDocumento": 640
+   },
+   "despues": {
+    "nodes": 7295,
+    "listeners": 105,
+    "enDocumento": 550
+   },
+   "nodosPorVez": 618,
+   "oyentesPorVez": 0
+  },
+  "Lo que anotaste": {
+   "antes": {
+    "nodes": 408,
+    "listeners": 105,
+    "enDocumento": 251
+   },
+   "despues": {
+    "nodes": 2476,
+    "listeners": 105,
+    "enDocumento": 251
+   },
+   "nodosPorVez": 207,
+   "oyentesPorVez": 0
+  },
+  "¿Y si pago más?": {
+   "antes": {
+    "nodes": 2539,
+    "listeners": 106,
+    "enDocumento": 1363
+   },
+   "despues": {
+    "nodes": 23604,
+    "listeners": 115,
+    "enDocumento": 1363
+   },
+   "nodosPorVez": 2107,
+   "oyentesPorVez": 0.9
+  },
+  "historial de una deuda": {
+   "antes": {
+    "nodes": 2539,
+    "listeners": 106,
+    "enDocumento": 1363
+   },
+   "despues": {
+    "nodes": 23624,
+    "listeners": 115,
+    "enDocumento": 1363
+   },
+   "nodosPorVez": 2109,
+   "oyentesPorVez": 0.9
+  },
+  "Anotar (barra)": {
+   "antes": {
+    "nodes": 468,
+    "listeners": 105,
+    "enDocumento": 295
+   },
+   "despues": {
+    "nodes": 561,
+    "listeners": 105,
+    "enDocumento": 295
+   },
+   "nodosPorVez": 9,
+   "oyentesPorVez": 0
+  }
+ }
+}

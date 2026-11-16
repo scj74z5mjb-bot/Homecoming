@@ -1,0 +1,233 @@
+[
+ {
+  "caso": "t70-c04",
+  "app": "…/c05/xb8f651e/app",
+  "letra": "la del contenedor",
+  "info_es320_": {
+   "day": "Por día ₡20,600 del mes, parejo ›",
+   "rows": [
+    "Te llega al mes ₡1,450,000 ›",
+    "Lo básico −₡800,000 ›",
+    "Tus deudas Por pagar −₡30,000 ›",
+    "Ahorro de emergencia Por apartar, lo que puedas ›"
+   ],
+   "fundAmt": "",
+   "fundSub": "Por apartar, lo que puedas",
+   "yearly": "GASTOS DEL AÑO Marchamo, Riteve, clases, regalos de diciembre. + Agregar un gasto del año",
+   "toca": []
+  },
+  "ok_es320_4a": true,
+  "ok_es320_1a": true,
+  "ok_es320_5a": true,
+  "ok_es320_7a": true,
+  "ok_es320_13a": true,
+  "ok_es320_23a": true,
+  "ok_es320_23a_recorrido": true,
+  "ok_es320_chev": true,
+  "info_es320_25b": {
+   "tuplata": [],
+   "hoy": []
+  },
+  "ok_es320_25b": true,
+  "ok_es320_1a_hoja": true,
+  "ok_es320_23a_b": true,
+  "info_es390_": {
+   "day": "Por día ₡20,600 del mes, parejo ›",
+   "rows": [
+    "Te llega al mes ₡1,450,000 ›",
+    "Lo básico −₡800,000 ›",
+    "Tus deudas Por pagar −₡30,000 ›",
+    "Ahorro de emergencia Por apartar, lo que puedas ›"
+   ],
+   "fundAmt": "",
+   "fundSub": "Por apartar, lo que puedas",
+   "yearly": "GASTOS DEL AÑO Marchamo, Riteve, clases, regalos de diciembre. + Agregar un gasto del año",
+   "toca": []
+  },
+  "ok_es390_4a": true,
+  "ok_es390_1a": true,
+  "ok_es390_5a": true,
+  "ok_es390_7a": true,
+  "ok_es390_13a": true,
+  "ok_es390_23a": true,
+  "ok_es390_23a_recorrido": true,
+  "ok_es390_chev": true,
+  "info_es390_25b": {
+   "tuplata": [
+    [
+     {
+      "t": "Por día",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 442
+     },
+     {
+      "t": "Hasta tu día de pago",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 442
+     }
+    ]
+   ],
+   "hoy": [
+    [
+     {
+      "t": "Tu deuda, en horas de trabajo",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 672
+     },
+     {
+      "t": "Hasta tu día de pago",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 672
+     }
+    ],
+    [
+     {
+      "t": "Ahorro de emergencia",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 811
+     },
+     {
+      "t": "Cuánto del camino llevás",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 811
+     }
+    ]
+   ]
+  },
+  "ok_es390_25b": true,
+  "ok_control_es390_25b_hay_dos_renglones": true,
+  "ok_es390_1a_hoja": true,
+  "ok_es390_23a_b": true,
+  "info_en320_": {
+   "day": "Per day ₡20,600 of the month, evenly ›",
+   "rows": [
+    "Monthly income ₡1,450,000 ›",
+    "Essentials −₡800,000 ›",
+    "Your debts To pay −₡30,000 ›",
+    "Emergency savings To set aside, what you can ›"
+   ],
+   "fundAmt": "",
+   "fundSub": "To set aside, what you can",
+   "yearly": "YEARLY COSTS Car tax, inspection, school start, December gifts. + Add a yearly cost",
+   "toca": []
+  },
+  "ok_en320_4a": true,
+  "ok_en320_1a": true,
+  "ok_en320_5a": true,
+  "ok_en320_7a": true,
+  "ok_en320_13a": true,
+  "ok_en320_23a": true,
+  "ok_en320_23a_recorrido": true,
+  "ok_en320_chev": true,
+  "info_en320_25b": {
+   "tuplata": [],
+   "hoy": []
+  },
+  "ok_en320_25b": true,
+  "ok_en320_1a_hoja": true,
+  "ok_en320_23a_b": true,
+  "info_en390_": {
+   "day": "Per day ₡20,600 of the month, evenly ›",
+   "rows": [
+    "Monthly income ₡1,450,000 ›",
+    "Essentials −₡800,000 ›",
+    "Your debts To pay −₡30,000 ›",
+    "Emergency savings To set aside, what you can ›"
+   ],
+   "fundAmt": "",
+   "fundSub": "To set aside, what you can",
+   "yearly": "YEARLY COSTS Car tax, inspection, school start, December gifts. + Add a yearly cost",
+   "toca": []
+  },
+  "ok_en390_4a": true,
+  "ok_en390_1a": true,
+  "ok_en390_5a": true,
+  "ok_en390_7a": true,
+  "ok_en390_13a": true,
+  "ok_en390_23a": true,
+  "ok_en390_23a_recorrido": true,
+  "ok_en390_chev": true,
+  "info_en390_25b": {
+   "tuplata": [
+    [
+     {
+      "t": "Per day",
+      "n": 1,
+      "esp": true,
+      "gap": 10,
+      "numTop": 421
+     },
+     {
+      "t": "Until payday",
+      "n": 1,
+      "esp": true,
+      "gap": 10,
+      "numTop": 421
+     }
+    ]
+   ],
+   "hoy": [
+    [
+     {
+      "t": "Your debt, in hours of work",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 672
+     },
+     {
+      "t": "Until payday",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 672
+     }
+    ],
+    [
+     {
+      "t": "Emergency savings",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 811
+     },
+     {
+      "t": "How far you have come",
+      "n": 2,
+      "esp": true,
+      "gap": 10,
+      "numTop": 811
+     }
+    ]
+   ]
+  },
+  "ok_en390_25b": true,
+  "ok_en390_1a_hoja": true,
+  "ok_en390_23a_b": true,
+  "info_22a": "5 de diciembre de 2026",
+  "ok_22a": true,
+  "info_24a": [
+   "A tu ahorro ₡0",
+   "Para vos ₡100,000"
+  ],
+  "ok_24a": true,
+  "errores": [],
+  "_resultado": "PASA"
+ },
+ {
+  "resumen": "v770test",
+  "fallan": []
+ }
+]

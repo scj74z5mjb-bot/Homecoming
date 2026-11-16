@@ -1,0 +1,4 @@
+[{"id":"T_chica_113","base":"wt","cmd":["python3","tourtest.py"],"env":{"SOLO":"chica"},"tope":3000},
+ {"id":"T_chica_112","base":"b112","cmd":["python3","tourtest.py"],"env":{"SOLO":"chica"},"tope":3000},
+ {"id":"T_girar_113","base":"wt","cmd":["python3","tourtest.py"],"env":{"SOLO":"girar"},"tope":3000},
+ {"id":"T_girar_112","base":"b112","cmd":["python3","tourtest.py"],"env":{"SOLO":"girar"},"tope":3000}]

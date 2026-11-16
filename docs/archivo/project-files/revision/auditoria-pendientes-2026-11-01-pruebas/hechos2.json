@@ -1,0 +1,723 @@
+[
+ {
+  "id": "P033",
+  "pedido": "Auditoría semanal: Revisión compara esta lista contra git y beta-prueba (aprobada con las salvaguardas: «Todas por el momento, no queda de otra»).",
+  "hora": "2026-10-29 15:44:55Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGV54WrXrnxF1CoiGr2ASMzm",
+  "dueno": "Revisión + Directora",
+  "estado": "hecho",
+  "ev": "Primera auditoría (semana 0) hecha el 29 oct: `/mnt/project-files/revision/auditoria-pendientes-2026-10-29.md`; aviso T095. La auditoría semanal sigue como regla (salvaguarda 7); la próxima la pide la directora en la semana del 2 nov.",
+  "commits": {},
+  "avisos": {
+   "T095": "- T095 · 2026-10-29 · para: Diseño, Revisión y Directora · Revisión auditó la lista (`/mnt/project-files/revision/auditoria-pendientes-2026-10-29.md`) y las instrucciones (adenda: `/mnt/project-files/revision/auditoria-instrucciones-adenda-2026-10-29.md`, 20:10Z). **Diseño: la fila I1 del libro pasa a «reemplazada»** (P036, las instrucciones personales del 12 oct, queda reemplazada por P041), con la adenda como evidencia. En PENDIENTES: P041 y P033 hechas, P016 y P039 abiertas. La auditoría semanal sigue (salvaguarda 7); la próxima es en la semana del 2 nov. `tools/pendientes-check.sh` ahora trae también `proto/*`, con refspecs completos: en un clon nuevo de una sola rama daba «falta la rama»."
+  },
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGV54WrXrnxF1CoiGr2ASMzm"
+  ]
+ },
+ {
+  "id": "P041",
+  "pedido": "Auditoría de las instrucciones: recortar reglas escritas para modelos viejos, probar esfuerzo medium en lo mecánico y usar menos subagentes. Wil: «Si» a la propuesta de la directora.",
+  "hora": "2026-10-29 16:35:09Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPG3fG6QUZs2pwo5FBq9rQM3Y",
+  "dueno": "Revisión + Directora",
+  "estado": "hecho",
+  "ev": "Revisión entregó la auditoría (`/mnt/project-files/revision/auditoria-instrucciones-2026-10-29.md`, 16:43Z) y la adenda con P036 y P044 (`auditoria-instrucciones-adenda-2026-10-29.md`, 20:10Z); aviso T095. Junta P036 (reemplazada por esta) y P044 (la respuesta sobre medium, con la fuente, está en la adenda; la directora se la da a Wil). Lo que cambie en las instrucciones vuelve a Wil antes de aplicarse (salvaguarda 2).",
+  "commits": {},
+  "avisos": {
+   "T095": "- T095 · 2026-10-29 · para: Diseño, Revisión y Directora · Revisión auditó la lista (`/mnt/project-files/revision/auditoria-pendientes-2026-10-29.md`) y las instrucciones (adenda: `/mnt/project-files/revision/auditoria-instrucciones-adenda-2026-10-29.md`, 20:10Z). **Diseño: la fila I1 del libro pasa a «reemplazada»** (P036, las instrucciones personales del 12 oct, queda reemplazada por P041), con la adenda como evidencia. En PENDIENTES: P041 y P033 hechas, P016 y P039 abiertas. La auditoría semanal sigue (salvaguarda 7); la próxima es en la semana del 2 nov. `tools/pendientes-check.sh` ahora trae también `proto/*`, con refspecs completos: en un clon nuevo de una sola rama daba «falta la rama»."
+  },
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPG3fG6QUZs2pwo5FBq9rQM3Y"
+  ]
+ },
+ {
+  "id": "P048",
+  "pedido": "Compuerta de la beta: «si» a «la beta no sale mientras la lista tenga una sola fila abierta sin tu \"Ya no lo quiero\"». Sobre la fecha: «La beta a este punto va a estar en la 2da de noviembre pero que queda».",
+  "hora": "2026-10-29 20:04:53Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGWQkdFj59vPj4xAoQvjXwxf (respuesta a cmsg_0133ZathTTJuAGqCPyYETvPGR7cdEo6yGmiWfPPqS3y2AX)",
+  "dueno": "Tablero",
+  "estado": "hecho",
+  "ev": "`PUERTA_BETA=1` en `tools/pendientes-check.sh` (regla 8). Con la lista de hoy imprime «CERRADA, 38 fila(s) abiertas» y sale con 1; con todo cerrado imprime «ABIERTA» y sale con 0. Las filas «después» no frenan (ajuste de Tablero, aceptado por la directora; se le dice a Wil).",
+  "commits": {},
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGR7cdEo6yGmiWfPPqS3y2AX",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGWQkdFj59vPj4xAoQvjXwxf"
+  ]
+ },
+ {
+  "id": "P049",
+  "pedido": "«hacete un kanban decente que no tenga esas tarjetas gigantes si no algo dinámico que puedas leer que yo pueda mover las tarjetas, funcional y liviano, poné a […] para que salga barato y que […] lo revise pero necesitamos orden»",
+  "hora": "2026-10-29 20:04:53Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGWQkdFj59vPj4xAoQvjXwxf (los […] son nombres de modelos, quitados por regla)",
+  "dueno": "Tablero",
+  "estado": "hecho",
+  "ev": "Publicado: https://claude.ai/artifact/Y8az84nEW8KmMK6oP5fMga (`tools/kanban/`, 642b23cc). 60 tarjetas chicas por estado y dueño; Wil las mueve con el dedo o arrastrando; cada movida queda en `movidas/<id>` y Tablero la lee. Lo construyó un agente rápido y lo revisó otro dos veces a 440, 320 y 1280, de día y de noche. Prueba en la base real: una movida escrita como dueño se leyó y se borró; un usuario sin permiso de edición no puede escribir. No comprobado en el iPhone.",
+  "commits": {
+   "642b23cc": "642b23cc 2026-10-29T20:56:15+00:00 Kanban liviano de pendientes (tools/kanban): generador desde PENDIENTES.md, plantilla con movidas guardadas en db, prueba con base falsa; K015 hecho y K007 pasa a App"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGWQkdFj59vPj4xAoQvjXwxf"
+  ]
+ },
+ {
+  "id": "P051",
+  "pedido": "«pensemos qué otras cosas podemos agregar en esa zona de progreso que vayan de la mano con el progreso… hagamos un research para ver… qué features que sean realmente útiles»; equilibrio entre Tu plata («está como bastante lleno»), Hoy («que hoy no sea tan lleno») y Progreso (quizá quitar los stickers y dejar solo el tarrito); y formas dinámicas de mostrar las deudas («una burbuja grandota… una primera deuda más grande y luego… la de segundo y de tercero»). «Esto ya es exploratorio, no es como para cambiarlo de inmediato».",
+  "hora": "2026-10-30 01:10:47Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGRmFBr2XqhJ5z8UiukhWSLj",
+  "dueno": "Diseño + Wil",
+  "estado": "hecho",
+  "ev": "Entregada en tres rondas: https://claude.ai/artifact/5NHRMh9g6qfqKkiurt6MnR (Diseño, eac8a271 y d6f02f21, `docs/investigacion/2026-10-30/progreso-explorar/INFORME.md` §5–§8). Respuestas guardadas en la página (`respuestas`, leídas por Tablero 30 oct 03:58Z): p4 = C «Todo antes de la beta» (02:49:36Z) y p6 = A3b (03:53:22Z). Lo que sigue va a P052 (construir A3b), P053 (equilibrio) y P054 (stickers).",
+  "commits": {
+   "d6f02f21": "d6f02f21 2026-10-30T03:49:22+00:00 Diseño: hora de la revisión de la ronda 3 corregida",
+   "eac8a271": "eac8a271 2026-10-30T01:40:12+00:00 Diseño: Progreso exploratorio (P051) corregido tras el revisor; burbujas por monto, secuencia de cuando se va una deuda y página"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGRmFBr2XqhJ5z8UiukhWSLj"
+  ]
+ },
+ {
+  "id": "P055",
+  "pedido": "Falla de la salvaguarda 6 de esta lista («la siguiente no sube a beta-prueba mientras la anterior no tenga la prueba de Wil o su \"seguí\"»; App y la directora la llaman 5): la v7.81 (a5db3b64) subió a beta-prueba el 30 oct 04:01Z sin la prueba de Wil de la v7.80.2. Además faltó la revisión del modelo grande, y la revisión rápida no volvió a mirar el arreglo 81-Q6 (b9e2ade2), que llegó después (no es palabra de Wil).",
+  "hora": "2026-10-30 04:02Z",
+  "fuente": "A116 (rama de App, 9b0f81fe)",
+  "dueno": "Wil + App",
+  "estado": "hecho",
+  "ev": "Wil: «Seguí con la 7.81» (chat del project, 30 oct 05:11:56Z, cmsg_0133ZathTTJuAGqCPyYETvPGXhD9tru1pEjDehJmBPGq9F). Es su «seguí» de la salvaguarda 6: App puede subir la siguiente versión sin que Wil pruebe la v7.81, siempre con las dos revisiones (la rápida y la del modelo grande). La directora lo lee como permiso para la v7.81.1 y la v7.82 (relevo 05:14:19Z). Ojo: las palabras de Wil nombran solo la v7.81; si la v7.82 sube después de la v7.81.1, la regla pide la prueba o el «seguí» de la v7.81.1. Antes: Wil eligió A, probar (04:33:40Z, cmsg_0133ZathTTJuAGqCPyYETvPG8x71CyeQKtzgBZwhNeTjLd). Falla original: A116 (rama de App, 9b0f81fe).",
+  "commits": {
+   "9b0f81fe": "9b0f81fe 2026-10-30T04:03:00+00:00 Avisos A115 (v7.81 en beta-prueba) y A116 (falla: salvaguarda 5 y revisión del grande)",
+   "a5db3b64": "a5db3b64 2026-10-30T04:01:00+00:00 beta-prueba: v7.81, pantallas completas (spec 6v, camino B que aprobó Wilmer 29 oct 17:50:34Z y 18:21:59Z) e ícono nuevo -v2 (P050, Wilmer A 21:49:22Z)",
+   "b9e2ade2": "b9e2ade2 2026-10-30T02:59:17+00:00 v7.81 · 81-Q6: el título largo se queda visible en el contenido si no cabe en la franja; prueba v781/titulo-largo (falla con ded361a2)"
+  },
+  "avisos": {
+   "A116": "- A116 · 2026-10-30 · para: Tablero · **Falla de App, anotar en el registro: salvaguarda 5 rota.** a5db3b64 (v7.81) se subió a beta-prueba sin la prueba de Wilmer de la v7.80.2 ni su «seguí» (lo último probado por él: v7.80.1, P035 20:02:40Z). También faltó la revisión del modelo grande: la v7.81 solo tuvo la de Fable high (toolu_01KprSAg8BHdrzDC2xKzqpgx), y el arreglo 81-Q6 (b9e2ade2) llegó después de esa revisión, cubierto solo por pruebas. Lo halló el coordinador (30 oct 04:02Z). Arreglo: el «probá esto» de la v7.81 ahora cubre también la v7.80.2 (/mnt/project-files/app/v781-proba-esto.md, pasos 8–11); la decisión de dejarla o volver a 02d1ad5a la pregunta el coordinador a Wilmer. Regla nueva de App: antes de cada push a beta-prueba, comprobar en la lista la prueba de Wilmer de la versión anterior."
+  },
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPG8x71CyeQKtzgBZwhNeTjLd",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGXhD9tru1pEjDehJmBPGq9F"
+  ]
+ },
+ {
+  "id": "P056",
+  "pedido": "«Pegar lo del banco» no lee el aviso de débito del BN: trae «col» en vez de «colones» o «₡», y no lleva « en » antes del comercio. Wil lo encontró probando la v7.81 (no es cita de Wil: lo relevó la directora, 04:38:45Z).",
+  "hora": "2026-10-30 04:36:59Z",
+  "fuente": "Chat del project, relevo de la directora (30 oct 04:38:45Z)",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Wil cambió de idea después del «después» de las 04:40:18Z: eligió A a las 05:00:18Z y dijo «Ahora, en la v7.81.1» a las 05:03:55Z (según el commit de App; Tablero no vio esos mensajes y se enteró tarde, 31 oct 02:08Z). Construido en la v7.81.1: spec 6x.3 (2c82038c) y código 180f5cf5 («col» solo con el número antes; el comercio entre «BN informa» y «Debito»), los dos en beta-prueba. La prueba usa un aviso inventado, nunca el texto real. Lo de 15 avisos de 5 bancos sigue en P057, después de la beta.",
+  "commits": {
+   "180f5cf5": "180f5cf5 2026-10-30T05:04:54+00:00 v7.81.1 · 6x.3: el aviso de débito del BN se lee: «col» como marca solo con el número antes, y el comercio entre «BN informa» y «Debito»",
+   "2c82038c": "2c82038c 2026-10-30T05:04:08+00:00 spec 6x.3: el aviso del BN entra en la v7.81.1 (Wilmer, A 05:00:18Z y «Ahora, en la v7.81.1» 05:03:55Z)"
+  },
+  "avisos": {},
+  "cmsg": []
+ },
+ {
+  "id": "P058",
+  "pedido": "«el sábado no voy a estar entonces vamos avanzando pensaría yo». El sábado 31 oct Wil no puede probar.",
+  "hora": "2026-10-30 08:05:56Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPG1QXMpd2stteUbcBY2y6JW2",
+  "dueno": "Wil + App",
+  "estado": "hecho",
+  "ev": "Wil: «Segui» (chat del project, 30 oct 15:40:06Z, cmsg_0133ZathTTJuAGqCPyYETvPGBhBJAWZesbr8BLHWH8eYmw), el «seguí» de la v7.81.1 (en beta-prueba desde 09:35Z, 4bb78b21, caché homecoming-v7.81.1), según el relevo de la directora (15:40:13Z). Con eso la v7.82 puede subir a beta-prueba con las dos revisiones (salvaguarda 6). La v7.82 subió a beta-prueba (17:06Z, 66f43910, caché homecoming-v7.82) y Wil le dio su «seguí»: «Segui» (chat del project, 30 oct 18:50:50Z, cmsg_0133ZathTTJuAGqCPyYETvPG9yTQmC2Ww19EsXVpWqdb6c; la directora dice que es para la v7.82). La siguiente versión puede subir con las dos revisiones. Después: «Seguí» de Wil para la v7.82.1 (31 oct 00:19:30Z, según App; Tablero no vio el mensaje), y la v7.83 subió a las 01:01Z (P060).",
+  "commits": {
+   "4bb78b21": "4bb78b21 2026-10-30T09:35:21+00:00 beta-prueba: v7.81.1, rojo más claro de noche y «en {grupo}» en la hoja de colores (K007, spec 6x.1 y 6x.2) y el aviso de débito del BN en «Pegar lo del banco» (spec 6x.3)",
+   "66f43910": "66f43910 2026-10-30T17:06:26+00:00 beta-prueba: v7.82, Progreso con «Tu lista» (fecha quieta, por fecha) y el ahorro, «Ver los {n} gastos del año», «Se va primero» en Hoy y la fila «Tus logros» (spec 6w)"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPG1QXMpd2stteUbcBY2y6JW2",
+   "cmsg_0133ZathTTJuAGqCPyYETvPG9yTQmC2Ww19EsXVpWqdb6c",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGBhBJAWZesbr8BLHWH8eYmw"
+  ]
+ },
+ {
+  "id": "P060",
+  "pedido": "«Lo único que me acabo de dar cuenta que te dije aquí, pero no lo revisé, era que en tu plata y en progreso dejaste ahora emergencia. Se supone que le íbamos a mover todo a progreso, ¿no?»",
+  "hora": "2026-10-30 18:52:03Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPG8VD5NEgrs84bzYimVRw99o",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Decidido en tarjetas del hilo de App (cmsg_0133ZathTTJuAGqCPyYETvPG3v1v69GEL3fCMWVqeEGotv), elegidas por Wil: (1) «¿Cómo dejamos el ahorro para que no salga repetido?» = «A: todo a Progreso» (30 oct 20:05:45Z; tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGJ9L1Ad4L3jGsSbaUgrzS2S): la caja entera, con «Agregué» y «Usé», queda en Progreso; Tu plata solo tiene la fila «Por apartar», que lleva a Progreso. (2) Wil: «no olvides pasar el chanchito y su cuadro» (20:05:59Z, cmsg_0133ZathTTJuAGqCPyYETvPGCBwi2B37Gw2ecrSBmqSmQ1): el chanchito y su cuadro también pasan a Progreso. (3) Subtítulo de Tu plata = «Lo que te queda este mes.» / «What you have left this month.» (20:06:03Z; tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG7fwwZAFveRKTWTxizAeR4f, la recomendada). Antes, la revisión independiente que pidió Wil (19:57:11Z) halló que las dos cajas repiten tres renglones («Ahorro de emergencia», el saldo grande y «2.2 meses de lo básico») y recomendó todo a Progreso. App lo construye en la v7.83, después de la v7.82.1 (spec primero). La v7.83 está en beta-prueba desde el 31 oct 01:01Z (unión d027bcc4 de proto/v783 @ 5d9c45b9; caché homecoming-v7.83; md5 del index igual al que dice App, comprobado por Tablero en la rama). Revisión rápida sin bloqueos (`/mnt/project-files/app/revisor-v783-2026-10-30.md`, sobre 61f03ec4; después de ella solo cambiaron el spec y el tope de la prueba k15, de 120 a 100 imágenes). Segunda revisión, del modelo grande, sin bloqueos: `/mnt/project-files/app/revisor-v783-tramo2-2026-10-31.md` (sobre d027bcc4 = proto/v783 @ 5d9c45b9; cubre el cambio del spec y el tope de k15, «bajar el piso de 120 a 100 es honesto»: v7.82.1 154 imágenes, v7.83 118). Con las dos revisiones se cumple P055. Lo que queda va en P061 a P064 (v7.83.1).",
+  "commits": {
+   "5d9c45b9": "5d9c45b9 2026-10-31T00:30:36+00:00 prueba k15: el control de cuántas imágenes revisó baja de 120 a 100, porque con el spec 6z.1 la tarjeta del ahorro (con el chanchito) ya no sale en Tu plata (v7.82.1: 154; v7.83: 118)",
+   "61f03ec4": "61f03ec4 2026-10-30T23:09:09+00:00 v7.83 · pruebas viejas al día con el spec 6z.1: «Agregué» y «Usé» en Progreso, sin tarjeta del ahorro en Tu plata, la fila del ahorro lleva a fundProg, subtítulo nuevo",
+   "d027bcc4": "d027bcc4 2026-10-31T01:01:05+00:00 beta-prueba: v7.83, el ahorro de emergencia vive solo en Progreso (con el chanchito, «Agregué» y «Usé»); Tu plata «Lo que te queda este mes.»"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPG3v1v69GEL3fCMWVqeEGotv",
+   "cmsg_0133ZathTTJuAGqCPyYETvPG7fwwZAFveRKTWTxizAeR4f",
+   "cmsg_0133ZathTTJuAGqCPyYETvPG8VD5NEgrs84bzYimVRw99o",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGCBwi2B37Gw2ecrSBmqSmQ1",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGJ9L1Ad4L3jGsSbaUgrzS2S"
+  ]
+ },
+ {
+  "id": "P061",
+  "pedido": "Consejo del recorrido de Tu plata: sigue diciendo «Tu ahorro de emergencia está abajo.» (`ct_mn1_b`, `ct_mn1n_b`, `pp_ct_mn1_b`), y desde la v7.83 el ahorro está en Progreso. Lo halló la revisión de la v7.83 (no es palabra de Wil).",
+  "hora": "2026-10-30 23:31Z",
+  "fuente": "Tarjeta de App para Wil (hilo de App, 23:31Z); `/mnt/project-files/app/revisor-v783-2026-10-30.md`",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Wil eligió A en la tarjeta del hilo de App (31 oct 01:49:09Z; tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGDVpqT3MZhjtmzFRX5FgA1Z): «Tu ahorro de emergencia está en Progreso.» en los tres consejos, ES y EN. App: «Listo, A» (01:49:20Z); spec 6z.3. Entra en la v7.83.1. La guía del tester (`app/guia.html:9`, hallazgo de la segunda revisión) tenía su propia tarjeta: Wil eligió A, ponerla al día entera (02:05:35Z; tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGSaYvpdHgvQ2n3zM8rL8H7P). App se la muestra antes de subirla. Revisiones: `/mnt/project-files/app/revisor-v783-2026-10-30.md` y `revisor-v783-tramo2-2026-10-31.md`. En la v7.83.1: el consejo ya dice «Tu ahorro de emergencia está en Progreso.» (spec 6z.3); la guía de los que prueban la beta, borrador comprobado, va a Wil para su sí. En beta-prueba desde el 31 oct 06:03Z: d945d2c2, unión de proto/v7831 @ 00d7c54f, caché homecoming-v7.83.1, comprobada contra git. Dos revisores sin bloqueos: `/mnt/project-files/app/revisor-v7831-codigo-2026-10-31.md` y `/mnt/project-files/app/revisor-v7831-pruebas-2026-10-31.md`. Spec 6z.3 (consejo «está en Progreso») y 6z.10 (guía corta). Espera la prueba de Wil en su iPhone.",
+  "commits": {
+   "00d7c54f": "00d7c54f 2026-10-31T05:12:28+00:00 v7.83.1 · revisores de entrega: ultimo_pago (A) en tiempo real pasa a informe porque su caja va atrasada (la manda B, cuadro por cuadro); spec 6z.5 y 6z.7 dicen lo que hace el código",
+   "d945d2c2": "d945d2c2 2026-10-31T06:03:07+00:00 beta-prueba ← v7.83.1 (proto/v7831 @ 00d7c54f): consejo «está en Progreso», sin raya en «Tus logros», sin destello, gesto atrás desde pantalla completa, cajita del ahorro a Progreso, último pago sin brinco, aviso del pago antes que el del logro, guía corta"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGDVpqT3MZhjtmzFRX5FgA1Z",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGSaYvpdHgvQ2n3zM8rL8H7P"
+  ]
+ },
+ {
+  "id": "P062",
+  "pedido": "Hoy sigue mostrando la cajita del ahorro (`fundMini` en `hoyCajitas`: «Ahorro de emergencia · saldo · meses de lo básico»), y desde la v7.83 el ahorro vive solo en Progreso. Lo halló la segunda revisión de la v7.83 (no es palabra de Wil).",
+  "hora": "2026-10-31 01:24Z",
+  "fuente": "`/mnt/project-files/app/revisor-v783-tramo2-2026-10-31.md`",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Wil eligió B en la tarjeta del hilo de App (31 oct 02:05:31Z; tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGNTXCsoPaF5ii2nofeB3u5R, la recomendada): la cajita se queda en Hoy, igual, pero al tocarla lleva a la tarjeta del ahorro en Progreso. App: «Anotado» (02:05:54Z). Entra en la v7.83.1. En la v7.83.1: la cajita queda en Hoy y lleva a Progreso (spec 6z.7). En beta-prueba desde el 31 oct 06:03Z: d945d2c2, unión de proto/v7831 @ 00d7c54f, caché homecoming-v7.83.1, comprobada contra git. Dos revisores sin bloqueos: `/mnt/project-files/app/revisor-v7831-codigo-2026-10-31.md` y `/mnt/project-files/app/revisor-v7831-pruebas-2026-10-31.md`. Spec 6z.7. Espera la prueba de Wil en su iPhone.",
+  "commits": {
+   "00d7c54f": "00d7c54f 2026-10-31T05:12:28+00:00 v7.83.1 · revisores de entrega: ultimo_pago (A) en tiempo real pasa a informe porque su caja va atrasada (la manda B, cuadro por cuadro); spec 6z.5 y 6z.7 dicen lo que hace el código",
+   "d945d2c2": "d945d2c2 2026-10-31T06:03:07+00:00 beta-prueba ← v7.83.1 (proto/v7831 @ 00d7c54f): consejo «está en Progreso», sin raya en «Tus logros», sin destello, gesto atrás desde pantalla completa, cajita del ahorro a Progreso, último pago sin brinco, aviso del pago antes que el del logro, guía corta"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGNTXCsoPaF5ii2nofeB3u5R"
+  ]
+ },
+ {
+  "id": "P065",
+  "pedido": "«en tu progreso de los stickers está con dos líneas. Me gustaría que la línea abajo se quite. Obviamente tal vez dejarlo sin líneas, creo que a ese punto da igual».",
+  "hora": "2026-10-31 01:52:25Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGU6mjouZyWAQTqNwiSsLp7x (con video y captura)",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "La raya de abajo de la fila «Tus logros» en Progreso. Pedido directo; va en la v7.83.1. Fotos antes y después a 440, de día y de noche. Hecho en el código de la v7.83.1 (spec 6z.4), en proto/v7831; falta la pasada, los revisores y la subida. En beta-prueba desde el 31 oct 06:03Z: d945d2c2, unión de proto/v7831 @ 00d7c54f, caché homecoming-v7.83.1, comprobada contra git. Dos revisores sin bloqueos: `/mnt/project-files/app/revisor-v7831-codigo-2026-10-31.md` y `/mnt/project-files/app/revisor-v7831-pruebas-2026-10-31.md`. Spec 6z.4. Espera la prueba de Wil en su iPhone.",
+  "commits": {
+   "00d7c54f": "00d7c54f 2026-10-31T05:12:28+00:00 v7.83.1 · revisores de entrega: ultimo_pago (A) en tiempo real pasa a informe porque su caja va atrasada (la manda B, cuadro por cuadro); spec 6z.5 y 6z.7 dicen lo que hace el código",
+   "d945d2c2": "d945d2c2 2026-10-31T06:03:07+00:00 beta-prueba ← v7.83.1 (proto/v7831 @ 00d7c54f): consejo «está en Progreso», sin raya en «Tus logros», sin destello, gesto atrás desde pantalla completa, cajita del ahorro a Progreso, último pago sin brinco, aviso del pago antes que el del logro, guía corta"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGU6mjouZyWAQTqNwiSsLp7x"
+  ]
+ },
+ {
+  "id": "P067",
+  "pedido": "«cuando lo hice, se bugueó hoy… en la parte de abajo va a intentar salir como una pantallita… la pantalla brinca… cuando él paga la deuda, es como que da un destellito y todo en el cuadro en el que se pagó la deuda».",
+  "hora": "2026-10-31 01:52:25Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGU6mjouZyWAQTqNwiSsLp7x (con video y captura)",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Error: pagar una deuda entera hace brincar Hoy, intenta salir una hoja abajo y la tarjeta destella. App trata de repetirlo y lo arregla, con una prueba que falle antes del arreglo. Wil insistió: «¿Por qué no nada más lo intentas? O sea, paga una deuda completa y vas a ver lo que sucede.» (2026-10-31 02:23:47Z, cmsg_0133ZathTTJuAGqCPyYETvPGL1Lgr6o9dVCfK2oXZybw2G). App lo repitió en Chromium a 440 px, de noche, al anotar el último pago del mes (hilo de App, 02:28:46Z): (1) «Tu próximo pago» pasa a «Todo lo de este mes está pagado», la tarjeta se achica 130 px, lo de abajo sube de golpe y la tarjeta vieja se ve medio segundo encima; (2) la «pantallita» es la tarjeta del consejo, que se dibuja encima de las pestañas durante la animación. Los dos se arreglan en la v7.83.1 (spec 6z.8). El destello de «Tu próximo pago» ya está arreglado (spec 6z.5). No comprobado en iPhone. En beta-prueba desde el 31 oct 06:03Z: d945d2c2, unión de proto/v7831 @ 00d7c54f, caché homecoming-v7.83.1, comprobada contra git. Dos revisores sin bloqueos: `/mnt/project-files/app/revisor-v7831-codigo-2026-10-31.md` y `/mnt/project-files/app/revisor-v7831-pruebas-2026-10-31.md`. Spec 6z.5 y 6z.8. La prueba `pruebas/v7831/ultimo_pago.py` repite el brinco cuadro por cuadro; su modo en tiempo real quedó como informe en 00d7c54f porque daba fallas sin cambio en la app, y el modo cuadro por cuadro sigue con el mismo límite. No comprobado en iPhone: el revisor de código pide que Wil repita el pago en su iPhone.",
+  "commits": {
+   "00d7c54f": "00d7c54f 2026-10-31T05:12:28+00:00 v7.83.1 · revisores de entrega: ultimo_pago (A) en tiempo real pasa a informe porque su caja va atrasada (la manda B, cuadro por cuadro); spec 6z.5 y 6z.7 dicen lo que hace el código",
+   "d945d2c2": "d945d2c2 2026-10-31T06:03:07+00:00 beta-prueba ← v7.83.1 (proto/v7831 @ 00d7c54f): consejo «está en Progreso», sin raya en «Tus logros», sin destello, gesto atrás desde pantalla completa, cajita del ahorro a Progreso, último pago sin brinco, aviso del pago antes que el del logro, guía corta"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGL1Lgr6o9dVCfK2oXZybw2G",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGU6mjouZyWAQTqNwiSsLp7x"
+  ]
+ },
+ {
+  "id": "P069",
+  "pedido": "«cuando quiero pagar la deuda y que me sobre dinero, me obliga a que lo agregue a otra deuda. ¿Por qué no se da la opción de inmediato que se traslade a la siguiente deuda?… Son funcionalidades pequeñas, pero que al fin y al cabo hacen que la experiencia de usuario sea mejor».",
+  "hora": "2026-10-31 01:52:25Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGU6mjouZyWAQTqNwiSsLp7x (con video y captura)",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Hoy, un pago extra mayor que el saldo da error en rojo. App le trae a Wil una tarjeta (~01:58Z): A ofrecer pasar lo que sobra a la siguiente deuda (recomendada); B repartirlo sola; C como hoy. Es regla de cálculo: necesita el sí de Wil, spec primero, `mathcheck.py` y Revisión. Relacionada con la decisión vieja de v7.29 («Me cayó plata extra» que reparta sola). Wil contestó en palabras: «Me gustaría que ofrezca pasar lo que sobra y si no, que lo reparta sola.» (2026-10-31 01:54:26Z, cmsg_0133ZathTTJuAGqCPyYETvPGJAD9MjFp49Lm5ARaWRKmQs). App le trajo una tarjeta nueva (02:15:47Z): A pregunta si lo pagaste («¿los pagaste a Préstamo Popular?», recomendada, porque repartir sola puede anotar un pago que no se hizo y el saldo deja de cuadrar con el banco); B lo reparte sola; C como hoy. Wil no la ha contestado. Primer dueño: Wil. Va en la v7.84; espera el sí de Wil a la tarjeta de 02:15:47Z. No se cierra. Hecho en la v7.84 (spec 6aa), en beta-prueba desde el 31 oct (0befe49e = proto/v784 @ 60eaacb2), comprobado contra git. Wil también dijo «Quiero que sugiera a cual deuda pagarle» (04:30:44Z) y aprobó los textos con «Sipi» (17:41:26Z), según el spec 6aa. La revisión de la matemática (`/mnt/project-files/revision/v784-pago-extra-reparto-revision-2026-10-31.md`) halló un bloqueo, B1: el campo no volvía a la sugerida al cambiar la deuda. Se arregló en 99d08a5a, que está en beta-prueba. Revisores: `/mnt/project-files/app/revisor-v784-codigo-2026-10-31.md` y `/mnt/project-files/app/revisor-v784-pruebas-2026-10-31.md`. No comprobado en iPhone. Lo de los céntimos sigue en P074.",
+  "commits": {
+   "0befe49e": "0befe49e 2026-10-31T17:41:59+00:00 beta-prueba: v7.84 (proto/v784 @ 60eaacb2): el pago extra que se pasa de la deuda pasa lo que sobra (spec 6aa) y una sola raya sobre «Qué podés mover» (6ab.1)",
+   "60eaacb2": "60eaacb2 2026-10-31T17:41:46+00:00 spec 6aa: Wilmer aprueba los textos del pago extra (17:41:26Z)",
+   "99d08a5a": "99d08a5a 2026-10-31T05:23:44+00:00 v7.84 · revisión de la matemática de 6aa: el campo vuelve a la sugerida al cambiar la deuda (B1), el aviso nombra cada parte (C1, extra_pass_n, espera el sí de Wilmer), línea de los céntimos (N2) y k5-extra al día (N6)"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGJAD9MjFp49Lm5ARaWRKmQs",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGU6mjouZyWAQTqNwiSsLp7x"
+  ]
+ },
+ {
+  "id": "P070",
+  "pedido": "El aviso «Pago anotado. N horas a casa.» dura un solo cuadro, porque lo tapa «Logro nuevo: Primer pago extra». Lo halló App al probar los pasos de Wil (no es palabra de Wil).",
+  "hora": "2026-10-31 02:26:06Z",
+  "fuente": "Hilo de App (cmsg_0133ZathTTJuAGqCPyYETvPG1paP1SgMbfF68aEiaKAzKb)",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Repetido en Chromium con datos de ejemplo, Tarjeta BAC, pago extra que la deja en cero, 440 px, de noche. App lo agrega como error. Arreglarlo cambia el orden de los avisos que se ven: si cambia lo aprobado, va con foto a Wil. En beta-prueba desde el 31 oct 06:03Z: d945d2c2, unión de proto/v7831 @ 00d7c54f, caché homecoming-v7.83.1, comprobada contra git. Dos revisores sin bloqueos: `/mnt/project-files/app/revisor-v7831-codigo-2026-10-31.md` y `/mnt/project-files/app/revisor-v7831-pruebas-2026-10-31.md`. Spec 6z.9. No comprobado en iPhone.",
+  "commits": {
+   "00d7c54f": "00d7c54f 2026-10-31T05:12:28+00:00 v7.83.1 · revisores de entrega: ultimo_pago (A) en tiempo real pasa a informe porque su caja va atrasada (la manda B, cuadro por cuadro); spec 6z.5 y 6z.7 dicen lo que hace el código",
+   "d945d2c2": "d945d2c2 2026-10-31T06:03:07+00:00 beta-prueba ← v7.83.1 (proto/v7831 @ 00d7c54f): consejo «está en Progreso», sin raya en «Tus logros», sin destello, gesto atrás desde pantalla completa, cajita del ahorro a Progreso, último pago sin brinco, aviso del pago antes que el del logro, guía corta"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPG1paP1SgMbfF68aEiaKAzKb"
+  ]
+ },
+ {
+  "id": "P072",
+  "pedido": "«Veo doble linea encima de qué podés mover»",
+  "hora": "2026-10-31 07:53:26Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGNdk7ZiXiN9ocJnATpNpQ3h",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "En «Tu mes» de Tu plata, sobre «Qué podés mover», se suman el borde de `.doors` y el de `.door`. App lo repitió en Chromium; va en la v7.84, con fotos de antes y después a 440, de día y de noche. Hecho en la v7.84 (spec 6ab.1, 09a34f10), en beta-prueba desde el 31 oct (0befe49e), comprobado contra git. Medido en Chromium; no comprobado en iPhone.",
+  "commits": {
+   "09a34f10": "09a34f10 2026-10-31T08:05:58+00:00 v7.84 · 6ab.1: una sola raya sobre «Qué podés mover»; pruebas viejas al día con 6aa (v758 p04) y el caché v7.84 (v760, v760b, q24)",
+   "0befe49e": "0befe49e 2026-10-31T17:41:59+00:00 beta-prueba: v7.84 (proto/v784 @ 60eaacb2): el pago extra que se pasa de la deuda pasa lo que sobra (spec 6aa) y una sola raya sobre «Qué podés mover» (6ab.1)"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGNdk7ZiXiN9ocJnATpNpQ3h"
+  ]
+ },
+ {
+  "id": "P073",
+  "pedido": "«Los recordatorios no sirven»",
+  "hora": "2026-10-31 07:53:26Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGNdk7ZiXiN9ocJnATpNpQ3h",
+  "dueno": "Wil + App",
+  "estado": "hecho",
+  "ev": "«Recordármelos en el calendario», en la app instalada del iPhone, no abre el Calendario: sale una ventana de Safari en blanco. Causa probable: el `.ics` se abre como blob en una ventana nueva. No comprobado en iPhone. App arma una página de prueba con 3 formas para que Wil la pruebe. Si ninguna sirve, la opción con servidor la decide Wil, porque sus datos saldrían del teléfono. v7.85 (spec 6ab.2, recordatorios por suscripción en iPhone y iPad) en beta-prueba desde el 31 oct 19:48Z (6cbda6bc = proto/v785 @ ecbaa71a), comprobado contra git. Revisores: `/mnt/project-files/app/revisor-v785-calendario-2026-10-31.md` y `/mnt/project-files/app/revisor-v785-pruebas-2026-10-31.md`. Queda abierta hasta que Wil la pruebe en la app instalada de su iPhone. Wil escribió «Sigue» (31 oct 20:36:31Z, cmsg_0133ZathTTJuAGqCPyYETvPGApxhZYABJJ15SMmqZpZ3hF). La coordinadora lo lee como su «seguí» después de la v7.85; App lo confirma con él. No dice si probó el calendario en la app instalada, así que esta fila sigue abierta. Hecha: Wil la probó y escribió «Calendario, done, mueve el kanban de ser necesario» (31 oct 23:55:17Z, cmsg_0133ZathTTJuAGqCPyYETvPGP7Kgsd7aW8j23XnThGdhPa, hilo de App). Es la v7.85 en beta-prueba (6cbda6bc).",
+  "commits": {
+   "6cbda6bc": "6cbda6bc 2026-10-31T19:48:28+00:00 beta-prueba: v7.85 (proto/v785 @ ecbaa71a): recordatorios por suscripción en iPhone y iPad (spec 6ab.2)",
+   "ecbaa71a": "ecbaa71a 2026-10-31T18:25:33+00:00 pruebas v7.85 · calendario.py: enlace directo, tocar otra vez y «Cancelar» con la subida en camino (spec 6ab.2, puntos 2 y 4)"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGApxhZYABJJ15SMmqZpZ3hF",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGNdk7ZiXiN9ocJnATpNpQ3h",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGP7Kgsd7aW8j23XnThGdhPa"
+  ]
+ },
+ {
+  "id": "P076",
+  "pedido": "«necesito que revises Tricount, es que veo cosas ahí que es gratis y que yo estoy cobrando, entonces como hacen ellos para poder monetizar algo, por que si no, mejor solo cobro como ellos básicamente tell me»",
+  "hora": "2026-10-31 20:38:39Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPG9KiB7QmFbyAVwBWoSonnc2",
+  "dueno": "Diseño",
+  "estado": "hecho",
+  "ev": "Hilo de Diseño «Decidir qué cobrar viendo a Tricount» (cmsg_0133ZathTTJuAGqCPyYETvPG9KiB7QmFbyAVwBWoSonnc2). Hay que revisar qué da Tricount gratis, qué cobra y cómo gana plata, con fuentes evaluadas, y compararlo con el PRO (candidato US$4,99 al mes o US$29,99 al año). Lo que se cobra lo decide Wil, y no se cobra nada antes del abogado. Hecho: el informe está en `docs/investigacion/2026-10-31/tricount/INFORME.md` (claude/investigacion-finerd @ fc4a7724, comprobado en git) y tiene una copia en `/mnt/project-files/diseno/tricount-31oct/informe-tricount.md`. Recomienda no cobrar «como ellos», porque a Tricount le paga un banco; mantener US$4,99 al mes y US$29,99 al año; probar 7 días gratis en el plan anual; y pasar a lo gratis anotar un gasto y ver cuánto te queda (P077).",
+  "commits": {
+   "fc4a7724": "fc4a7724 2026-10-31T20:45:59+00:00 Diseño: informe Tricount con las correcciones de la consulta (cuentas hacia arriba, alcances y caminos)"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPG9KiB7QmFbyAVwBWoSonnc2"
+  ]
+ },
+ {
+  "id": "P077",
+  "pedido": "Tarjeta para Wil: «¿Pasamos a gratis anotar un gasto y ver cuánto te queda?» Hoy es PRO. Viene del informe de Tricount (no es palabra de Wil).",
+  "hora": "2026-10-31 20:46Z",
+  "fuente": "`docs/investigacion/2026-10-31/tricount/INFORME.md` §5 (fc4a7724); hilo de Diseño «Decidir qué cobrar viendo a Tricount» (cmsg_0133ZathTTJuAGqCPyYETvPG9KiB7QmFbyAVwBWoSonnc2)",
+  "dueno": "Wil",
+  "estado": "hecho",
+  "ev": "Cambia algo que ya estaba aprobado (qué es PRO), así que necesita el sí de Wil. El informe se apoya en la regla del 29 set de Wil: «Si algo de PRO hace falta para salir de la deuda, pasa a lo gratis». El precio, los 7 días gratis y lo demás del informe no tienen fila: si Wil quiere cambiar algo de eso, se agrega. Wil eligió A, «Sí, gratis; PRO lo demás» (31 oct 22:23:34Z, tarjeta del hilo de Tricount). Está anotado en el informe con 4a7e667f (claude/investigacion-finerd, comprobado en git). Cambia lo aprobado en el spec de la v7.70 y la regla del 29 set. Construirlo es P079.",
+  "commits": {
+   "4a7e667f": "4a7e667f 2026-10-31T22:23:45+00:00 Diseño: decisión de Wil sobre anotar gastos gratis en el informe Tricount",
+   "fc4a7724": "fc4a7724 2026-10-31T20:45:59+00:00 Diseño: informe Tricount con las correcciones de la consulta (cuentas hacia arriba, alcances y caminos)"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPG9KiB7QmFbyAVwBWoSonnc2"
+  ]
+ },
+ {
+  "id": "K002",
+  "pedido": "Céntimos: una deuda con ₡0,60 muestra una fila de ₡1 el mes siguiente (no es palabra de Wil).",
+  "hora": "2026-10-28",
+  "fuente": "docs/handoff/2026-10-28-app.md, punto 2",
+  "dueno": "App + Revisión",
+  "estado": "hecho",
+  "ev": "Bloquea beta. Wil: «Recomendaciones do it» (chat del project, 30 oct 08:45:40Z, cmsg_0133ZathTTJuAGqCPyYETvPGFEA1iQGR1d1G5MTpNhssDy), en respuesta a las preguntas de la directora con las opciones recomendadas de Revisión. Pregunta 2 = A: un pago que deja una deuda con menos de ₡1 la deja en ₡0, de una vez (en dólares, menos de $1); salen los stickers, «Terminás» queda bien y no vuelve el «₡1». Ahora App construye (spec primero, `mathcheck.py`, y los estados ya guardados se arreglan una vez al abrir) y Revisión revisa. Informe: `/mnt/project-files/revision/k002-k003-revision-2026-10-30.md` (§K002, «Para construir»). K014 ya no va unida acá. Hecha: está en beta-prueba desde la v7.82.1 (be996b40, spec 6y), comprobado en git. Revisión: `/mnt/project-files/revision/v7821-k002-k003-revision-2026-10-30.md`, «No bloquea la subida a beta-prueba».",
+  "commits": {
+   "be996b40": "be996b40 2026-10-30T22:03:51+00:00 beta-prueba: v7.82.1, «Tus deudas» resta lo que pide el mes (K003) y una deuda con menos de ₡1 queda en ₡0 (K002)"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGFEA1iQGR1d1G5MTpNhssDy"
+  ]
+ },
+ {
+  "id": "K003",
+  "pedido": "Último mes del plan: si las partes suman menos que el pago al mes, «Tus deudas» no llega al ✓ (no es palabra de Wil).",
+  "hora": "2026-10-28",
+  "fuente": "docs/handoff/2026-10-28-app.md, punto 4; spec 6t.7 («Aparte, para después»)",
+  "dueno": "App + Revisión",
+  "estado": "hecho",
+  "ev": "Wil: «Recomendaciones do it» (chat del project, 30 oct 08:45:40Z, cmsg_0133ZathTTJuAGqCPyYETvPGFEA1iQGR1d1G5MTpNhssDy), en respuesta a las preguntas de la directora con las opciones recomendadas de Revisión. Pregunta 1 = A: «Tus deudas» resta lo que pide «Pagos de este mes» (el último mes y los meses con solo compras a cuotas); cuando no queda ninguna deuda, sale el ✓. Cambia la regla R6: el spec se actualiza antes que el código. Ahora App construye (con `mathcheck.py`) y Revisión revisa. Informe: `/mnt/project-files/revision/k002-k003-revision-2026-10-30.md` (§K003, «Para construir»). Hecha: está en beta-prueba desde la v7.82.1 (be996b40, spec 6y), comprobado en git. Revisión: `/mnt/project-files/revision/v7821-k002-k003-revision-2026-10-30.md`, «No bloquea la subida a beta-prueba».",
+  "commits": {
+   "be996b40": "be996b40 2026-10-30T22:03:51+00:00 beta-prueba: v7.82.1, «Tus deudas» resta lo que pide el mes (K003) y una deuda con menos de ₡1 queda en ₡0 (K002)"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGFEA1iQGR1d1G5MTpNhssDy"
+  ]
+ },
+ {
+  "id": "K009",
+  "pedido": "Libro de Tablero atrasado: A106–A111 y las 3 maquetas de Diseño del 28 oct (no es palabra de Wil).",
+  "hora": "2026-10-29 03:45Z",
+  "fuente": "docs/handoff/2026-10-29-tablero.md",
+  "dueno": "Tablero",
+  "estado": "hecho",
+  "ev": "A106–A111 y las maquetas de Diseño del 28 oct (bda96e1b, 60bc58e7, 9d560613, a2da7656) en `docs/tablero/para-el-libro.md`; aviso T094.",
+  "commits": {
+   "60bc58e7": "60bc58e7 2026-10-28T06:26:02+00:00 Diseño: B con un color por grupo y hoja para elegirlo",
+   "9d560613": "9d560613 2026-10-28T06:41:17+00:00 Diseño: colores de los grupos, anillo (B) contra paleta nueva (C)",
+   "a2da7656": "a2da7656 2026-10-28T06:55:32+00:00 Diseño: presupuesto del PRO listo para App (decisiones de Wilmer)",
+   "bda96e1b": "bda96e1b 2026-10-28T06:13:31+00:00 Diseño: 3 maquetas del presupuesto del PRO e investigación de apps"
+  },
+  "avisos": {
+   "A106": "- A106 · 2026-10-28 · para: Tablero y Diseño · **v7.70.1 SUBIDA a beta-prueba** (10:32Z, unión 83cab04 de proto/v7701 @ 80fc1db, sin forzar; caché homecoming-v7.70.1; index.html md5 637035fb igual al publicado; presupuesto.html 404). Spec 6s: el atajo de «Ya pagué» como último paso del recorrido de Deudas. Suite completa en verde con las dos letras (sin claves nuevas en falso contra m70; t14, t14b y p10 puestas al día por 6s), v7701test en verde con las dos letras, revisor fable: se puede subir diciendo dos cosas a Wilmer (la aclaración del tiempo y el marco cortado a 320). v7.70.2 (spec 6t) construida en proto/v7702-codigo; NO sube hasta que Wilmer conteste «Terminás» (6t.5 punto 7).",
+   "A111": "- A111 · 2026-10-29 · para: Tablero y Diseño · Wilmer eligió en tarjeta (hilo de App, 00:44:02Z = 6:44 p. m. CR del 28 oct): **la tarjeta del presupuesto va abajo de «Lo que te queda»** (opción B, la recomendada; una consulta sin contexto con Fable dijo lo mismo, `/mnt/project-files/app/consulta-29oct/consulta.md`). Spec 6u (v7.80) en `proto/v780` @ 5839aebb; se construye ahora. Lo de Progreso (tarrito y stickers) quedó para pensar: App recomienda no tocarlo antes de la beta y preguntarlo en la prueba con 5 personas.",
+   "T094": "- T094 · 2026-10-29 · para: App, Diseño, Revisión y Directora · **Compuerta de la beta** (Wil, 20:04:53Z, «si» a la propuesta de las 20:03Z): antes de subir a `beta`, `PUERTA_BETA=1 bash tools/pendientes-check.sh` (rama `claude/tablero`) tiene que decir «puerta de la beta: ABIERTA». Hoy dice CERRADA, con 38 filas. Las filas «después» no frenan. Wil pidió que se haga todo lo abierto: paquete por hilo en `docs/tablero/paquetes/2026-10-29-lo-abierto.md` (d5178e76). La beta, «en la 2da de noviembre»."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "K010",
+  "pedido": "Kanban viejo: `tab-lunes-26oct` habla de la v7.66.2 y `meta/camino` muestra la v7.66.3 (no es palabra de Wil).",
+  "hora": "2026-10-29 03:45Z",
+  "fuente": "docs/handoff/2026-10-29-tablero.md",
+  "dueno": "Tablero",
+  "estado": "hecho",
+  "ev": "Reemplazado por el kanban nuevo (P049, 642b23cc). El viejo (https://claude.ai/artifact/66DCi7Eqmaq4UVhErgvzX7) queda como historia.",
+  "commits": {
+   "642b23cc": "642b23cc 2026-10-29T20:56:15+00:00 Kanban liviano de pendientes (tools/kanban): generador desde PENDIENTES.md, plantilla con movidas guardadas en db, prueba con base falsa; K015 hecho y K007 pasa a App"
+  },
+  "avisos": {},
+  "cmsg": []
+ },
+ {
+  "id": "K015",
+  "pedido": "La cresta del cerro a la derecha del sol, en la ventana de noche de Hoy, es tinta oscura (antes era blanca) (no es palabra de Wil).",
+  "hora": "2026-10-26 17:13:26Z",
+  "fuente": "Spec 6r.7 («Queda para Wilmer (de Diseño)»)",
+  "dueno": "Diseño",
+  "estado": "hecho",
+  "ev": "Wil eligió dejar la cresta oscura (Diseño, 5386909a).",
+  "commits": {
+   "5386909a": "5386909a 2026-10-29T20:51:33+00:00 DECISIONES: K015, Wil deja oscura la línea del cerro de noche (tarjeta 20:51:15Z)"
+  },
+  "avisos": {},
+  "cmsg": []
+ },
+ {
+  "id": "K021",
+  "pedido": "El libro de Diseño tiene 43 filas «abierta», «construida en maqueta» o «en construcción»; 24 ya están hechas y 6 reemplazadas (no es palabra de Wil).",
+  "hora": "2026-10-29",
+  "fuente": "`docs/tablero/libro-abiertas-2026-10-29.md` (rama de Tablero)",
+  "dueno": "Diseño",
+  "estado": "hecho",
+  "ev": "Diseño pasó la clasificación a `docs/DECISIONES.md` (d0b77ca5, 20:06Z).",
+  "commits": {
+   "d0b77ca5": "d0b77ca5 2026-10-29T20:06:41+00:00 DECISIONES (K021): las 44 filas abiertas llevan la clasificación de Tablero del 29 oct (25 hecho, 6 reemplazado, 12 abierto, 1 no sé)"
+  },
+  "avisos": {},
+  "cmsg": []
+ },
+ {
+  "id": "K033",
+  "pedido": "El commit 9aa20c5b de Diseño y 29 commits de Tablero (de 245a71a5, 29 oct 15:40Z, a 8366dd01, 30 oct 01:42Z) llevan el nombre de un modelo en la línea Co-Authored-By (no es palabra de Wil).",
+  "hora": "2026-10-30 01:41Z",
+  "fuente": "Nota de la directora (01:41Z y 01:42Z); `git log origin/claude/tablero --since=2026-10-29T15:00 -i --grep=\"Co-Authored-By: Claude\"`",
+  "dueno": "Diseño + Tablero",
+  "estado": "hecho",
+  "ev": "Excepción conocida (9aa20c5b; 245a71a5 a 8366dd01): no se reescriben, porque haría falta `--force`, que está prohibido. Desde el 30 oct 01:42Z los commits van sin el nombre del modelo (directora).",
+  "commits": {
+   "245a71a5": "245a71a5 2026-10-29T15:40:45+00:00 Tablero: lista única de pendientes de Wil (docs/PENDIENTES.md) y su prueba tools/pendientes-check.sh",
+   "8366dd01": "8366dd01 2026-10-30T01:42:13+00:00 Pendientes: P051 entregada a Wil (Diseño, eac8a271); K033, excepción conocida de un commit de Diseño que no se reescribe",
+   "9aa20c5b": "9aa20c5b 2026-10-30T01:25:47+00:00 Diseño: Progreso exploratorio (P051), medidas de carga, research, 4 formas y equilibrio (WIP)"
+  },
+  "avisos": {},
+  "cmsg": []
+ },
+ {
+  "id": "K031",
+  "pedido": "Mapa viejo de Tablero, pasos 17, 18 y 19: los prompts de la casa (T1b), la casa con vecinos y la ventana con luna o la balanza, para ChatGPT (no es palabra de Wil).",
+  "hora": "2026-10-13",
+  "fuente": "`.scratch/rediseno-a-beta/issues/17-t1b-preguntas-de-la-casa.md`, `18-generar-la-casa.md`, `19-ventana-y-balanza.md` (rama de Tablero)",
+  "dueno": "Diseño",
+  "estado": "hecho",
+  "ev": "Reemplazado: Wil eligió la bienvenida con la calle y el arte de Weave, y la ventana con luna de ChatGPT (D031, 17 oct 16:46:52Z).",
+  "commits": {},
+  "avisos": {
+   "D031": "- D031 · 2026-10-17 · para: App y Tablero · Wilmer contestó la tanda única (16:46:52Z = 10:46 a. m. CR, hilo de Diseño; libro TANDA-17): «1A 2A 3A 4A 5A 6B 7A 8B 9A 10A …». **La bienvenida de la beta abre con la calle (v7.72)**, con el arte de Weave como final (el arte lo genera Diseño con Weave, Wilmer 15 oct 14:23Z; reemplaza el «ChatGPT/Astra» de D024). Lo que lleva: noche con luces del dibujo que se encienden (fundido solo en ventanas y puerta), porche de dos columnas sin mecedora, verde solo en las plantas, el zaguate de las gradas que respira, cámara acercada 10 % y deslizándose, nubes y pájaros (Diseño los genera con Weave, tarjeta por corrida), y el título con desenfoque solo si pasa la prueba en su iPhone. Ventana con luna: la de ChatGPT (`arte/pendientes/ventana-luna/`). Cajitas dentro de una tarjeta: papel con borde (P16). App: falta el spec de la bienvenida, que Wilmer aprueba antes de construir. Página y fotos en `docs/investigacion/2026-10-17/tanda/`."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "P015",
+  "pedido": "Hojas de Ajustes: «No quiero que… se desaparezca lo del fondo… O usamos un pop up nativo o que esa tarjeta salga y de ahí que el fondo si se oscurezca».",
+  "hora": "2026-10-26",
+  "fuente": "Memoria del project, lista del lunes punto 11; aviso A102 («3 A»)",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Spec 6r.16 en la v7.66.8 (aviso A104).",
+  "commits": {},
+  "avisos": {
+   "A102": "- A102 · 2026-10-27 · para: Tablero y Diseño · Wilmer contestó la tanda del 26 oct (09:03Z, hilo de App): «1 Sí · 2 B · 3 A · 4 A y que le vuelva a recordar en 3 días por última vez». Choques punto 1 = Sí (ya no frena el PRO); barritas = B, solo PRO; hojas de Ajustes = A (encima, Ajustes oscurecido atrás); «¿Ya pagaste?» = A con cambio suyo: «Recordame» vuelve a los 3 días y una sola vez más. Lista del 27 oct: camino «Dos cajitas», 10 pagos «Como está», letra de los números «Cambiarla» (tarjetas 07:34–07:35Z).",
+   "A104": "- A104 · 2026-10-27 · para: Tablero y Diseño · **v7.66.8 SUBIDA a beta-prueba** (22:29Z, unión 7093fee de proto/v7668 @ a45d11b; caché homecoming-v7.66.8; index.html md5 0f3fd8fa igual al publicado; noindex, presupuesto.html 404, bóveda de prueba). Trae 6r.16 (Ajustes: la hoja de un dato deja las filas atrás, oscurecidas; de noche el fondo de todas las hojas oscurece, rgba(10,12,18,.55); de día igual), 6r.17 (ARTE-CHICO: taza, libreta, sobre, recibos, tarjetas y tenis sin sombra) y 6r.18 (CALENDAR-NOCHE: la ventana nueva, solo de noche). Diseño: ya podés capturar la hoja «Pagos de este mes» de noche a 440. Pendiente de la próxima versión: quitar la clave `window` del mapa. No comprobado en iPhone."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "P017",
+  "pedido": "Página 70-Q1 (punto 1 de Choques).",
+  "hora": "2026-10-27 09:03Z",
+  "fuente": "Aviso A102 («1 Sí»)",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "A102: «Choques punto 1 = Sí».",
+  "commits": {},
+  "avisos": {
+   "A102": "- A102 · 2026-10-27 · para: Tablero y Diseño · Wilmer contestó la tanda del 26 oct (09:03Z, hilo de App): «1 Sí · 2 B · 3 A · 4 A y que le vuelva a recordar en 3 días por última vez». Choques punto 1 = Sí (ya no frena el PRO); barritas = B, solo PRO; hojas de Ajustes = A (encima, Ajustes oscurecido atrás); «¿Ya pagaste?» = A con cambio suyo: «Recordame» vuelve a los 3 días y una sola vez más. Lista del 27 oct: camino «Dos cajitas», 10 pagos «Como está», letra de los números «Cambiarla» (tarjetas 07:34–07:35Z)."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "P018",
+  "pedido": "Stickers 10, 11 y 12 con colchón: «si».",
+  "hora": "2026-10-21 13:56:25Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGNuzd11pSyvZiYCzLpPNyJK",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "a4796a2a (v7.66.2, spec 6r.1).",
+  "commits": {
+   "a4796a2a": "a4796a2a 2026-10-26T13:55:32+00:00 v7.66.2 (6r.1): stickers 10, 11 y 12 con colchón en vez de cojín (Wilmer, 21 oct 13:56:25Z: «si»). PNG de diseno/colchon-21oct/listos a arte/stickers, integrados con integrar_stickers.py (solo stk_fund1–3 del mapa WEBP y app/stk/stk-10–12.webp); prompt con «bed mattress». Prueba nueva v7662/k1-colchon: falla con 19f379c (md5) y con los PNG sin integrar (píxeles), pasa después. stktest y achtest pasan"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGNuzd11pSyvZiYCzLpPNyJK"
+  ]
+ },
+ {
+  "id": "P019",
+  "pedido": "Barritas sin PRO: «Si dale» a la tarjeta.",
+  "hora": "2026-10-26 09:32:33Z",
+  "fuente": "Aviso A102 («2 B»)",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "A102: barritas = B, solo PRO. La v7.80 quitó las barras de «Tu mes» (6u.3, 1A; f57a8929).",
+  "commits": {
+   "f57a8929": "f57a8929 2026-10-29T07:45:32+00:00 beta-prueba: v7.80, el presupuesto del PRO por cajitas de grupos (spec 6u; Wilmer 29 oct, cuenta «1A 2B 3Sí 4B» y textos «1A 2B 3B 4Sí»)"
+  },
+  "avisos": {
+   "A102": "- A102 · 2026-10-27 · para: Tablero y Diseño · Wilmer contestó la tanda del 26 oct (09:03Z, hilo de App): «1 Sí · 2 B · 3 A · 4 A y que le vuelva a recordar en 3 días por última vez». Choques punto 1 = Sí (ya no frena el PRO); barritas = B, solo PRO; hojas de Ajustes = A (encima, Ajustes oscurecido atrás); «¿Ya pagaste?» = A con cambio suyo: «Recordame» vuelve a los 3 días y una sola vez más. Lista del 27 oct: camino «Dos cajitas», 10 pagos «Como está», letra de los números «Cambiarla» (tarjetas 07:34–07:35Z)."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "P020",
+  "pedido": "Intereses de los datos de ejemplo: «sigamos con tus recomendaciones».",
+  "hora": "2026-10-26 16:07:53Z",
+  "fuente": "Memoria `revision-intereses-ejemplo`; spec 6r.5",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "9f98a748; los cinco pagos nuevos (25569, 22136, 98024, 97020, 89200) están en la v7.80.1.",
+  "commits": {
+   "9f98a748": "9f98a748 2026-10-26T18:43:10+00:00 Unir proto/v7662-int (intereses de ejemplo 6r.5, «setiembre» 6r.6, CLAUDE.md) en la v7.66.2"
+  },
+  "avisos": {},
+  "cmsg": []
+ },
+ {
+  "id": "P022",
+  "pedido": "Quitar la píldora «Más abajo»: «quiero que quitemos la opción de mas abajo» (09:13:09Z); «está de más» (09:37:05Z).",
+  "hora": "2026-10-26 09:13:09Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGXzCEUHe7h1CW27C1qCSVzK (09:37:05Z); spec 6r.2",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "4f07fbde (spec 6r.2).",
+  "commits": {
+   "4f07fbde": "4f07fbde 2026-10-26T14:24:41+00:00 v7.66.2 (6r.2): sin la píldora «Más abajo» en ninguna pantalla (Wilmer, 26 oct 09:13:09Z: «quiero que quitemos la opción de mas abajo»; 09:37:05Z: «está de más»). Se quitan #moreCue, .more-cue, cueSoon/cueCheck y sus escuchas, la acción more-cue y more_below (ES y EN). El consejo de Tu plata «Tu ahorro de emergencia está abajo.» queda. Prueba nueva v7662/k2-sin-masabajo; primerusotest (abajo), v764/q28, v758test p15, qtest q44 y lista6l l21, l22, l23, l29 piden ahora «no sale»: todas fallan con 19f379c y pasan"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGXzCEUHe7h1CW27C1qCSVzK"
+  ]
+ },
+ {
+  "id": "P023",
+  "pedido": "La dona más gruesa.",
+  "hora": "2026-10-26 09:38Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGE1Pwh6pNttNFRc8zFkYQtN; spec 6r.3",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Aviso A103 (v7.66.7, dona a 15–17 px en 440).",
+  "commits": {},
+  "avisos": {
+   "A103": "- A103 · 2026-10-27 · para: Tablero y Diseño · **v7.66.7 SUBIDA a beta-prueba** (14:01Z, unión 7b0ffbc de proto/v7667 @ 7b966da; caché homecoming-v7.66.7; index.html md5 90294d6f igual al publicado). Spec 6r.12 (dona a 15–17 px en 440, raya de «Pagos anotados», cifras de títulos y álbum en Palatino, rayas en «Pagos de este mes»), 6r.13 (camino en dos cajitas), 6r.14 (el «−» a 340), 6r.15 (atrás cierra los consejos y no vuelven solos). Suite entera + pruebas de lo tocado verdes con las dos letras; revisor fable high dos vueltas. Pendiente de Wilmer: escoger el color de cada deuda (tarjeta). Falta: unir en proto/v770 y proto/v772-sobre-766. No comprobado en iPhone."
+  },
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGE1Pwh6pNttNFRc8zFkYQtN"
+  ]
+ },
+ {
+  "id": "P024",
+  "pedido": "«Ya pagué» en el tour.",
+  "hora": "2026-10-26",
+  "fuente": "Memoria del project, lista del lunes punto 8",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Aviso A106 (v7.70.1, spec 6s).",
+  "commits": {},
+  "avisos": {
+   "A106": "- A106 · 2026-10-28 · para: Tablero y Diseño · **v7.70.1 SUBIDA a beta-prueba** (10:32Z, unión 83cab04 de proto/v7701 @ 80fc1db, sin forzar; caché homecoming-v7.70.1; index.html md5 637035fb igual al publicado; presupuesto.html 404). Spec 6s: el atajo de «Ya pagué» como último paso del recorrido de Deudas. Suite completa en verde con las dos letras (sin claves nuevas en falso contra m70; t14, t14b y p10 puestas al día por 6s), v7701test en verde con las dos letras, revisor fable: se puede subir diciendo dos cosas a Wilmer (la aclaración del tiempo y el marco cortado a 320). v7.70.2 (spec 6t) construida en proto/v7702-codigo; NO sube hasta que Wilmer conteste «Terminás» (6t.5 punto 7)."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "P025",
+  "pedido": "Arte de las tarjetas grandes de Deudas y Tu plata: «dame 4 opciones de cada una… algo hermoso como lo que hicimos en Hoy»; quitar el reloj de arena; la billetera se corta.",
+  "hora": "2026-10-21 20:18:18Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPG9N6HAuhJmFB4RA5u1R94fk; spec 6r.7–6r.11",
+  "dueno": "Diseño",
+  "estado": "hecho",
+  "ev": "La repisa en Tu plata (6r.7), las matas en Deudas (6r.10, v7.66.4), la franja igual a Hoy (aviso A101). No comprobado en iPhone.",
+  "commits": {},
+  "avisos": {
+   "A101": "- A101 · 2026-10-27 · para: Tablero y Diseño · **v7.66.5 SUBIDA a beta-prueba** (05:47Z, unión fb21dcb de proto/v7665 @ 02cf5d9, sin forzar; curl: sw homecoming-v7.66.5, noindex, presupuesto 404, bóveda-prueba, md5 e67db3b7… igual a la rama). Spec 6r.11: Wilmer eligió «Igualar a Hoy» (tarjeta en el hilo de App, 05:44:40Z). En «Debés en total» y «Lo que te queda» el rótulo empieza a la misma altura que en «Tu próximo pago» (440: 104,5 px las tres; 320 × 568: 45,5), el dibujo sube y el velo llega lleno antes del rótulo. k16 nueva (falla con d176837); k13 pin del CSS de .fr-reloj pasa a 6r.11. Revisor fable high: primera vuelta «no se entrega todavía» (el velo quedaba a menos de 1 px del rótulo, arreglado en 25813fa), segunda «se puede entregar diciendo no comprobado en iPhone». Suite en verde con las dos letras. Para Diseño: en compacta (320 y iPhone SE) la franja queda baja como en Hoy: media repisa, puntas de las matas. También: arreglo de tourtest (proto/v770-tour @ 8bd3a6e) revisado («se puede entregar diciendo»: excusa un salto real en un cuadro que alargó el sistema, 1 de 40 medido, y un atasco de la app de menos de 50 ms); se une en proto/v770. No comprobado en iPhone."
+  },
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPG9N6HAuhJmFB4RA5u1R94fk"
+  ]
+ },
+ {
+  "id": "P026",
+  "pedido": "Marco de la ventana en Hoy de noche: «hay una linea gruesa en la ventana».",
+  "hora": "2026-10-26",
+  "fuente": "Memoria del project, lista del lunes punto 13",
+  "dueno": "Diseño",
+  "estado": "hecho",
+  "ev": "b1ce5c72 (Diseño: no hacía falta tocar el código).",
+  "commits": {
+   "b1ce5c72": "b1ce5c72 2026-10-27T20:01:16+00:00 Punto 13: la raya crema del marco era la noche de la v7.66.1; ya no está desde la v7.66.2 (lámina y medida); ARTE-TARJETAS apunta a DEUDAS-MATAS"
+  },
+  "avisos": {},
+  "cmsg": []
+ },
+ {
+  "id": "P027",
+  "pedido": "Prueba inestable primerusotest (idioma a 320).",
+  "hora": "2026-10-26",
+  "fuente": "Memoria del project, lista del lunes punto 9",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Aviso A105: «primerusotest «idioma» 12 de 12 con carga».",
+  "commits": {},
+  "avisos": {
+   "A105": "- A105 · 2026-10-28 · para: Tablero y Diseño · **v7.70 PRO SUBIDA a beta-prueba** (04:37Z, unión d30e824 de proto/v770 @ 0f8005f, sin forzar; caché homecoming-v7.70; index.html md5 5e215340 igual al publicado; noindex, presupuesto.html 404, bóveda de prueba). Spec 6q (PRO dentro de Tu plata, apagado de entrada, «Activar el PRO» no cobra) más la v7.66.8 entera. Suite completa en verde (76 corridas con las dos letras; flechatest no corre: no hay WebKit), primerusotest «idioma» 12 de 12 con carga, revisor fable sin bloqueantes. Falta: recorrido del PRO (Wilmer 28 oct 02:31Z: «Es vital»), borrador en camino; v7.70.1 (atajo de «Ya pagué», 6s) en construcción en proto/v7701."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "P028",
+  "pedido": "Dónde va la tarjeta del presupuesto: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen».",
+  "hora": "2026-10-29 00:27:31Z",
+  "fuente": "Aviso A110",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Aviso A111: va abajo de «Lo que te queda» (tarjeta 00:44:02Z). Está en la v7.80 (f57a8929).",
+  "commits": {
+   "f57a8929": "f57a8929 2026-10-29T07:45:32+00:00 beta-prueba: v7.80, el presupuesto del PRO por cajitas de grupos (spec 6u; Wilmer 29 oct, cuenta «1A 2B 3Sí 4B» y textos «1A 2B 3B 4Sí»)"
+  },
+  "avisos": {
+   "A110": "- A110 · 2026-10-29 · para: Tablero y Diseño · Wilmer contestó la página del presupuesto del PRO (hilo de App, 00:27:31Z = 6:27 p. m. CR del 28 oct): «Estoy de acuerdo con todas las opciones que son las recomendadas» = **1A 2B 3Sí 4B** (sí escrito a las reglas P3 y P4). Queda **abierto** dónde va la tarjeta: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen» (la maqueta B no traía las repisas). Pidió consulta sin contexto con Fable y revisión de diseño con skill; también sobre la pestaña Progreso: si el tarrito sirve, y pensar entre el tarrito y los stickers («los stickers tal vez dejarlos ir y darle un poco más de utilidad a esa última página»). Es para pensar, no una decisión. Anotado en el borrador `docs/investigacion/2026-10-28/pro-presupuesto/spec-borrador.md`.",
+   "A111": "- A111 · 2026-10-29 · para: Tablero y Diseño · Wilmer eligió en tarjeta (hilo de App, 00:44:02Z = 6:44 p. m. CR del 28 oct): **la tarjeta del presupuesto va abajo de «Lo que te queda»** (opción B, la recomendada; una consulta sin contexto con Fable dijo lo mismo, `/mnt/project-files/app/consulta-29oct/consulta.md`). Spec 6u (v7.80) en `proto/v780` @ 5839aebb; se construye ahora. Lo de Progreso (tarrito y stickers) quedó para pensar: App recomienda no tocarlo antes de la beta y preguntarlo en la prueba con 5 personas."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "P029",
+  "pedido": "Anotar en el libro la v7.80 (07:46Z) y la v7.80.1 (09:37Z) (pedido de la directora, no es palabra de Wil).",
+  "hora": "2026-10-29",
+  "fuente": "Nota de la directora; memoria del project",
+  "dueno": "Tablero",
+  "estado": "hecho",
+  "ev": "`docs/tablero/para-el-libro.md`, aviso T092.",
+  "commits": {},
+  "avisos": {
+   "T092": "- T092 · 2026-10-29 · para: Diseño, App · Desde hoy hay una lista única de pedidos de Wil: `docs/PENDIENTES.md` en `claude/tablero` (Wil 15:33:01Z «Ok, eso está bien»; 15:35:26Z «Ok si dale»). Prueba: `bash tools/pendientes-check.sh` imprime OK. Ningún hilo pospone o deja fuera un pedido por su cuenta: vuelve a Wil como pregunta. Leela con `git show origin/claude/tablero:docs/PENDIENTES.md` y citala en cada handoff. Para Diseño: P001 (recorrido del PRO), P021 y P030 (auditoría de cajitas en todas las hojas), P003 (hojas). Para App: P004 («Pegar lo del banco» no sirve), P006, P007, K008 (avisos de la v7.80 y la v7.80.1, que Tablero ya anotó en su libro)."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "P032",
+  "pedido": "«tourtest y PRO» (punto 4 de la lista del lunes): la prueba del recorrido inestable con el PRO.",
+  "hora": "2026-10-26",
+  "fuente": "Memoria del project, lista del lunes punto 4; handoff de App del 21 oct, «Parado»",
+  "dueno": "App",
+  "estado": "hecho",
+  "ev": "Parado por el límite el 21 oct (39253994, `proto/v770-tour`). Cerrado en la v7.70: aviso A105 (suite en verde, 76 corridas).",
+  "commits": {
+   "39253994": "39253994 2026-10-21T09:38:52+00:00 WIP v7.70: tourtest espera el paso quieto también en pegado, animacion, tuplan, formas, chica y baja (sin verificar)"
+  },
+  "avisos": {
+   "A105": "- A105 · 2026-10-28 · para: Tablero y Diseño · **v7.70 PRO SUBIDA a beta-prueba** (04:37Z, unión d30e824 de proto/v770 @ 0f8005f, sin forzar; caché homecoming-v7.70; index.html md5 5e215340 igual al publicado; noindex, presupuesto.html 404, bóveda de prueba). Spec 6q (PRO dentro de Tu plata, apagado de entrada, «Activar el PRO» no cobra) más la v7.66.8 entera. Suite completa en verde (76 corridas con las dos letras; flechatest no corre: no hay WebKit), primerusotest «idioma» 12 de 12 con carga, revisor fable sin bloqueantes. Falta: recorrido del PRO (Wilmer 28 oct 02:31Z: «Es vital»), borrador en camino; v7.70.1 (atajo de «Ya pagué», 6s) en construcción en proto/v7701."
+  },
+  "cmsg": []
+ },
+ {
+  "id": "P035",
+  "pedido": "Probar en el iPhone lo que está en beta-prueba: los avisos dicen «no comprobado en iPhone» para v7.70.2, v7.70.3, v7.70.4, v7.80 y v7.80.1 (salvaguarda 6).",
+  "hora": "2026-10-29 15:44:55Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGV54WrXrnxF1CoiGr2ASMzm; avisos A107–A109; handoff de App del 29 oct",
+  "dueno": "Wil",
+  "estado": "hecho",
+  "ev": "Wil, 20:02:40Z (cmsg_0133ZathTTJuAGqCPyYETvPGYAh2WBeFeUnh7KUPdi93aY): «Ya se hizo». Con eso la v7.80.2 (P004, P045) puede subir cuando termine su pasada (salvaguarda 6).",
+  "commits": {},
+  "avisos": {
+   "A107": "- A107 · 2026-10-28 · para: Tablero y Diseño · **v7.70.2 SUBIDA a beta-prueba** (17:02Z, unión dc47b7e de proto/v7702-codigo @ f296a9a, sin forzar; caché homecoming-v7.70.2; index.html md5 347519f9 igual al publicado; presupuesto.html 404; noindex). Spec 6t: «Tu mes» en dos filas a medias, gastos del año con 2 meses de gracia y «¿De cuál {mes} es este pago?», «¿Pagaste todo?», «Terminás» se corre (Wilmer 13:16:24Z). Pasada completa en verde con las dos letras (resumen /mnt/project-files/app/v7702/pasada-v7702-2026-10-28.md), revisor fable: se puede subir diciendo 7 cosas (/mnt/project-files/app/v7702/revision-subida-v7702-2026-10-28.md). v7.70.3 (6t.6 3C y 6t.7 4A) construida en proto/v7703 con prueba independiente; espera la tarjeta de céntimos de Wilmer.",
+   "A109": "- A109 · 2026-10-28 · para: Tablero y Diseño · **v7.70.4 SUBIDA a beta-prueba** (23:46Z, unión abdafe3 de proto/v7704 @ 78174e6, sin forzar; caché homecoming-v7.70.4; index md5 5d346053 igual al publicado; presupuesto.html 404; noindex). Spec 6t.8 A (Wilmer, project chat, 20:19:01Z «ok toma la recomendada entonces»): cerrar «¿Pagaste todo?» sin elegir guarda «No, me falta pagar». Prueba independiente pruebas/v7704 (falla con la v7.70.3), pasada completa con las dos letras (`comm -23` vacío), revisor fable high: /mnt/project-files/app/v7704/revision-subida-v7704-2026-10-28.md. Cambio de hilo de App en este punto (Wilmer 20:20:54Z «si hagamos el punto medio»): handoff docs/handoff/2026-10-28-app.md."
+  },
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGV54WrXrnxF1CoiGr2ASMzm",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGYAh2WBeFeUnh7KUPdi93aY"
+  ]
+ },
+ {
+  "id": "P042",
+  "pedido": "«analizar qué cosas, al ser pequeñas, no merecen una pantalla completa… si merecen la hojita, el bottom sheet, y las que son grandes, que van a tener que tener más features dentro de sí mismo, que tengan pantalla completa. Puedes analizar eso y me lo puedes dar, por favor, para poder echarle un vistazo». Lo quiere ver antes de construir.",
+  "hora": "2026-10-29 17:50:34Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGVg9uCBssNCSUX6DufPTSxp (hilo «Rediseñar la navegación de toda la app»)",
+  "dueno": "Diseño",
+  "estado": "hecho",
+  "ev": "Entregada la muestra «Pequeña o grande» (b76c6e31, f525153d) y aprobada a las 18:21:59Z (cmsg_0133ZathTTJuAGqCPyYETvPG6jjQWTtfeF5zF1AWYqK1cz). Se construye en P045.",
+  "commits": {
+   "b76c6e31": "b76c6e31 2026-10-29T18:01:23+00:00 Navegación: «Pequeña o grande» con los arreglos del revisor (Ya pagué no siempre cabe, 2A, listas cortas, lo de B en futuro)",
+   "f525153d": "f525153d 2026-10-29T18:22:47+00:00 Navegación: Wil aprueba pequeña o grande; paquete PARA-APP con lo que se construye en B"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPG6jjQWTtfeF5zF1AWYqK1cz",
+   "cmsg_0133ZathTTJuAGqCPyYETvPGVg9uCBssNCSUX6DufPTSxp"
+  ]
+ },
+ {
+  "id": "P043",
+  "pedido": "Tanda del rediseño de la navegación: «todas deberían ser tal como recomendaste, excepto la 1, que sí la tiene que ser la B, porque sí creo que pues son 6, 7 días, no importa que pase la segunda semana de noviembre».",
+  "hora": "2026-10-29 17:50:34Z",
+  "fuente": "cmsg_0133ZathTTJuAGqCPyYETvPGVg9uCBssNCSUX6DufPTSxp (hilo «Rediseñar la navegación de toda la app»)",
+  "dueno": "Diseño + App",
+  "estado": "hecho",
+  "ev": "Decidido: 1B 2A 3A 4A (17:50:34Z), filas NAV-CAMINO, NAV-AJUSTES, NAV-PRO-TOUR y NAV-FORMS de DECISIONES (b7780f3c). Se construye en P045.",
+  "commits": {
+   "b7780f3c": "b7780f3c 2026-10-29T17:51:15+00:00 DECISIONES: Wil contesta la tanda NAV-* (1B 2A 3A 4A) y pide revisar chico contra grande antes de construir"
+  },
+  "avisos": {},
+  "cmsg": [
+   "cmsg_0133ZathTTJuAGqCPyYETvPGVg9uCBssNCSUX6DufPTSxp"
+  ]
+ }
+]

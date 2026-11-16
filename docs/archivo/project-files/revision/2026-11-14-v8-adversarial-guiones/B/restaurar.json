@@ -1,0 +1,3278 @@
+{
+ "raros/apr_999_min_0": {
+  "bytes": 2990,
+  "ms": 827,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2958
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/apr_abc": {
+  "bytes": 2996,
+  "ms": 39,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/apr_ausente": {
+  "bytes": 2984,
+  "ms": 48,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/apr_null": {
+  "bytes": 2995,
+  "ms": 847,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2963
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/arreglo": {
+  "bytes": 2,
+  "ms": 50,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/balance_1e15": {
+  "bytes": 3003,
+  "ms": 826,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2971
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/balance_1e999": {
+  "bytes": 2992,
+  "ms": 43,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/balance_negativo": {
+  "bytes": 2992,
+  "ms": 38,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/binario": {
+  "bytes": 4096,
+  "ms": 46,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/cero_bytes": {
+  "bytes": 0,
+  "ms": 44,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/clave_50MB": {
+  "bytes": 52431806,
+  "ms": 1364,
+  "confirm": "sí",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/clave_6M_R1": {
+  "bytes": 6003006,
+  "ms": 869,
+  "confirm": "sí",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/color_99": {
+  "bytes": 2994,
+  "ms": 808,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/constructor_prototype": {
+  "bytes": 3069,
+  "ms": 823,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3037
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/cuotas_sin_n": {
+  "bytes": 2994,
+  "ms": 826,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2962
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/cur_btc": {
+  "bytes": 2993,
+  "ms": 822,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2963
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/cur_html": {
+  "bytes": 2993,
+  "ms": 39,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/debts_objeto": {
+  "bytes": 2763,
+  "ms": 52,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/dias_fuera": {
+  "bytes": 2996,
+  "ms": 924,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/diez_mil_deudas": {
+  "bytes": 1091009,
+  "ms": 1266,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 10000,
+   "payments": 0,
+   "bytes": 1090978
+  },
+  "enPantalla": {
+   "debts": 10000,
+   "payments": 0,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 10000,
+   "payments": 0,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/fecha_31feb_todos": {
+  "bytes": 2993,
+  "ms": 814,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2972
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/fecha_99999": {
+  "bytes": 2994,
+  "ms": 816,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2972
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/fecha_barras": {
+  "bytes": 2988,
+  "ms": 796,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2966
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/fecha_ceros": {
+  "bytes": 2993,
+  "ms": 808,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2971
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/fecha_futura": {
+  "bytes": 2993,
+  "ms": 807,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2971
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/fecha_mes13": {
+  "bytes": 2993,
+  "ms": 861,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/fecha_vacia": {
+  "bytes": 2983,
+  "ms": 787,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/id_constructor": {
+  "bytes": 3020,
+  "ms": 41,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/id_proto": {
+  "bytes": 3000,
+  "ms": 44,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/ids_repetidos": {
+  "bytes": 2993,
+  "ms": 821,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/json_invalido": {
+  "bytes": 19,
+  "ms": 38,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/lang_EN": {
+  "bytes": 2993,
+  "ms": 38,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/lang_xx": {
+  "bytes": 2993,
+  "ms": 43,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/method_loco": {
+  "bytes": 2989,
+  "ms": 813,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2957
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/monto_texto": {
+  "bytes": 2992,
+  "ms": 44,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/nombre_31": {
+  "bytes": 3037,
+  "ms": 804,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3001
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/nombre_5M": {
+  "bytes": 5002986,
+  "ms": 846,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2994
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/null": {
+  "bytes": 4,
+  "ms": 43,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/numero": {
+  "bytes": 2,
+  "ms": 43,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/onboarded_false": {
+  "bytes": 2994,
+  "ms": 887,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2962
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": false,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": false,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": true,
+  "pestanas": {
+   "today": "SIN PESTAÑA",
+   "debts": "SIN PESTAÑA",
+   "savings": "SIN PESTAÑA",
+   "progress": "SIN PESTAÑA"
+  },
+  "errores": []
+ },
+ "raros/onboarded_texto": {
+  "bytes": 2993,
+  "ms": 47,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/pago_total_1e999": {
+  "bytes": 2992,
+  "ms": 824,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2956
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/pagos_huerfanos": {
+  "bytes": 3008,
+  "ms": 822,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2976
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/payments_objeto": {
+  "bytes": 2570,
+  "ms": 42,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/proto_arriba": {
+  "bytes": 3038,
+  "ms": 50,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/proto_desconocida": {
+  "bytes": 3033,
+  "ms": 803,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3001
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/proto_deuda": {
+  "bytes": 3023,
+  "ms": 39,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/proto_dismissed": {
+  "bytes": 3037,
+  "ms": 39,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/proto_nudge": {
+  "bytes": 3023,
+  "ms": 825,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/proto_pro": {
+  "bytes": 3041,
+  "ms": 797,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/proto_start": {
+  "bytes": 3033,
+  "ms": 799,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3001
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/salario_1e308": {
+  "bytes": 2991,
+  "ms": 806,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2960
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/salario_negativo": {
+  "bytes": 2988,
+  "ms": 51,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/sin_deudas": {
+  "bytes": 2230,
+  "ms": 811,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 0,
+   "payments": 0,
+   "bytes": 2199
+  },
+  "enPantalla": {
+   "debts": 0,
+   "payments": 0,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 0,
+   "payments": 0,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/start_roto": {
+  "bytes": 3048,
+  "ms": 823,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3015
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/texto": {
+  "bytes": 6,
+  "ms": 41,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/theme_neon": {
+  "bytes": 2993,
+  "ms": 44,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/type_html": {
+  "bytes": 2996,
+  "ms": 61,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/utf16le_bom": {
+  "bytes": 5980,
+  "ms": 802,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/utf8_bom": {
+  "bytes": 2996,
+  "ms": 833,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/vacio_objeto": {
+  "bytes": 2,
+  "ms": 49,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/version_futura": {
+  "bytes": 3074,
+  "ms": 822,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3042
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/xss_desconocida": {
+  "bytes": 3067,
+  "ms": 804,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3035
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/xss_deudas": {
+  "bytes": 3031,
+  "ms": 806,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3000
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/xss_fundlog": {
+  "bytes": 3133,
+  "ms": 824,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3101
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/xss_nombre": {
+  "bytes": 3021,
+  "ms": 836,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2989
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/xss_onbGone": {
+  "bytes": 3110,
+  "ms": 810,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3078
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/xss_pagos": {
+  "bytes": 3168,
+  "ms": 827,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3136
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/xss_pro": {
+  "bytes": 3185,
+  "ms": 816,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3021
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/xss_todos": {
+  "bytes": 3405,
+  "ms": 58,
+  "confirm": "no",
+  "aviso": "Ese archivo no es un respaldo de Homecoming.",
+  "loDeAntesIntacto": true,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5394
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/xss_yearly": {
+  "bytes": 3034,
+  "ms": 831,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3002
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "raros/yearly_paid_roto": {
+  "bytes": 3053,
+  "ms": 819,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 3021
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "old_1d030a22__init": {
+  "bytes": 2290,
+  "ms": 885,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 1489
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "old_1d030a22_cards": {
+  "bytes": 6932,
+  "ms": 830,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5380
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "old_1d030a22_cuotas": {
+  "bytes": 7823,
+  "ms": 800,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 5,
+   "payments": 22,
+   "bytes": 6032
+  },
+  "enPantalla": {
+   "debts": 5,
+   "payments": 22,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 5,
+   "payments": 22,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "old_1d030a22_house": {
+  "bytes": 7710,
+  "ms": 829,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 5,
+   "payments": 19,
+   "bytes": 6014
+  },
+  "enPantalla": {
+   "debts": 5,
+   "payments": 19,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 5,
+   "payments": 19,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "old_ccc7fa15__init": {
+  "bytes": 1912,
+  "ms": 799,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 1298
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "old_ce8aa8bc__init": {
+  "bytes": 2290,
+  "ms": 824,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 1489
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "old_ce8aa8bc_cards": {
+  "bytes": 6932,
+  "ms": 822,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5380
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "old_ce8aa8bc_cuotas": {
+  "bytes": 7823,
+  "ms": 824,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 5,
+   "payments": 22,
+   "bytes": 6032
+  },
+  "enPantalla": {
+   "debts": 5,
+   "payments": 22,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 5,
+   "payments": 22,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "old_ce8aa8bc_house": {
+  "bytes": 7710,
+  "ms": 816,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 5,
+   "payments": 19,
+   "bytes": 6014
+  },
+  "enPantalla": {
+   "debts": 5,
+   "payments": 19,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 5,
+   "payments": 19,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "v8_base": {
+  "bytes": 4007,
+  "ms": 828,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 3,
+   "payments": 5,
+   "bytes": 2961
+  },
+  "enPantalla": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 3,
+   "payments": 5,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "v8_cards": {
+  "bytes": 7219,
+  "ms": 805,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 4,
+   "payments": 18,
+   "bytes": 5414
+  },
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ },
+ "v8_cuotas": {
+  "bytes": 8144,
+  "ms": 806,
+  "confirm": "sí",
+  "aviso": "Respaldo restaurado.",
+  "loDeAntesIntacto": false,
+  "guardadoDespues": {
+   "debts": 5,
+   "payments": 22,
+   "bytes": 6066
+  },
+  "enPantalla": {
+   "debts": 5,
+   "payments": 22,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "xss": 0,
+  "inyectado": 0,
+  "polluted": null,
+  "polluted2": false,
+  "rarezasAlRestaurar": "",
+  "alRecargar": {
+   "debts": 5,
+   "payments": 22,
+   "onboarded": true,
+   "lang": "es",
+   "theme": "auto"
+  },
+  "bienvenida": false,
+  "pestanas": {
+   "today": "ok",
+   "debts": "ok",
+   "savings": "ok",
+   "progress": "ok"
+  },
+  "errores": []
+ }
+}

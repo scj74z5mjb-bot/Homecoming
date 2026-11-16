@@ -1,0 +1,100 @@
+[
+ {
+  "k": 879,
+  "lang": "en",
+  "met": "snowball",
+  "bud": 96001,
+  "extra": 79000,
+  "cero_hoy": true,
+  "tuplan": "They add up to ₡253,675: more than your monthly payment (₡96,001). It is what you already paid this month plus the payments still due, which have to be paid anyway. Change my payment What if…? Review my plan step by step",
+  "va": [
+   "Moto Verde"
+  ],
+  "modelo": [
+   "Moto Verde"
+  ],
+  "hits1": [
+   "Banco Azul",
+   "Moto Verde",
+   "Visa Roja"
+  ],
+  "N": 6,
+  "p5": {
+   "start": "Moto Verde",
+   "endh": "in 6 months"
+  },
+  "ysi": "That money goes to Visa Roja. You pay ₡194 less in interest. The month you finish everything stays the same.",
+  "fallas": [
+   "¿Y si…? nombra primero «Visa Roja» y el modelo ['Moto Verde']: «That money goes to Visa Roja. You pay ₡194 less in interest. The month you finish everything stays the same.»"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 392000,
+     "apr": 36,
+     "min": 12000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 30,
+     "min": 19000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 25000.0,
+     "apr": 0,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 191675,
+     "interest": 4675.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 25000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-09-20",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 96001,
+   "met": "snowball",
+   "monto": 1000
+  }
+ }
+]

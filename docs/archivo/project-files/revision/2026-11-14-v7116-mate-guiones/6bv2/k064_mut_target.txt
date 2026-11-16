@@ -1,0 +1,584 @@
+{
+ "caso": "igual_46",
+ "app": "<revisor>/v116/wf/6bv2/mut_target",
+ "ok_control_hoy_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_plan_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_paso5_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_ysi_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_paso_5_llega": true,
+ "ok_control_target_la_misma_deuda": true,
+ "ok_control_empezas_la_misma_deuda": true,
+ "ok_control_extra_sugiere_la_misma_deuda": true,
+ "errores": [],
+ "errores_v115": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "caso": "barrido",
+ "app": "<revisor>/v116/wf/6bv2/mut_target",
+ "info_estados": 240,
+ "info_con_more0": 163,
+ "info_sin_ysi": [
+  "s1_105",
+  "s1_115",
+  "s1_50",
+  "s2_13",
+  "s2_99"
+ ],
+ "info_h3_por_estado": {
+  "s1_1": [
+   "Banco Azul"
+  ],
+  "s1_10": [
+   "Banco Azul"
+  ],
+  "s1_100": [
+   "Banco Azul"
+  ],
+  "s1_102": [
+   "Banco Azul"
+  ],
+  "s1_103": [
+   "Banco Azul"
+  ],
+  "s1_105": [],
+  "s1_106": [
+   "Tarjeta Roja"
+  ],
+  "s1_107": [
+   "Moto Verde"
+  ],
+  "s1_109": [
+   "Tarjeta Roja"
+  ],
+  "s1_113": [
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "s1_114": [
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "s1_115": [],
+  "s1_116": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "s1_117": [
+   "Tarjeta Roja"
+  ],
+  "s1_118": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "s1_119": [
+   "Tarjeta Roja"
+  ],
+  "s1_12": [
+   "Tarjeta Roja"
+  ],
+  "s1_13": [
+   "Tarjeta Roja"
+  ],
+  "s1_14": [
+   "Tarjeta Roja"
+  ],
+  "s1_15": [
+   "Moto Verde"
+  ],
+  "s1_16": [
+   "Moto Verde"
+  ],
+  "s1_19": [
+   "Tarjeta Roja"
+  ],
+  "s1_2": [
+   "Banco Azul"
+  ],
+  "s1_20": [
+   "Banco Azul"
+  ],
+  "s1_21": [
+   "Tarjeta Roja"
+  ],
+  "s1_24": [
+   "Banco Azul"
+  ],
+  "s1_25": [
+   "Tarjeta Roja"
+  ],
+  "s1_26": [
+   "Banco Azul"
+  ],
+  "s1_28": [
+   "Banco Azul"
+  ],
+  "s1_3": [
+   "Banco Azul"
+  ],
+  "s1_30": [
+   "Tarjeta Roja"
+  ],
+  "s1_31": [
+   "Moto Verde"
+  ],
+  "s1_32": [
+   "Moto Verde",
+   "Tarjeta Roja"
+  ],
+  "s1_33": [
+   "Tarjeta Roja"
+  ],
+  "s1_34": [
+   "Banco Azul"
+  ],
+  "s1_37": [
+   "Casa Gris"
+  ],
+  "s1_4": [
+   "Banco Azul"
+  ],
+  "s1_40": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "s1_42": [
+   "Tarjeta Roja"
+  ],
+  "s1_44": [
+   "Casa Gris"
+  ],
+  "s1_46": [
+   "Tarjeta Roja",
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "s1_48": [
+   "Banco Azul"
+  ],
+  "s1_49": [
+   "Tarjeta Roja"
+  ],
+  "s1_50": [],
+  "s1_51": [
+   "Banco Azul"
+  ],
+  "s1_52": [
+   "Banco Azul"
+  ],
+  "s1_54": [
+   "Tarjeta Roja"
+  ],
+  "s1_57": [
+   "Tarjeta Roja"
+  ],
+  "s1_58": [
+   "Moto Verde"
+  ],
+  "s1_59": [
+   "Casa Gris"
+  ],
+  "s1_60": [
+   "Moto Verde"
+  ],
+  "s1_61": [
+   "Banco Azul"
+  ],
+  "s1_63": [
+   "Moto Verde"
+  ],
+  "s1_65": [
+   "Banco Azul"
+  ],
+  "s1_67": [
+   "Banco Azul"
+  ],
+  "s1_68": [
+   "Banco Azul"
+  ],
+  "s1_7": [
+   "Tarjeta Roja"
+  ],
+  "s1_71": [
+   "Moto Verde"
+  ],
+  "s1_73": [
+   "Tarjeta Roja"
+  ],
+  "s1_74": [
+   "Moto Verde"
+  ],
+  "s1_75": [
+   "Banco Azul"
+  ],
+  "s1_79": [
+   "Moto Verde"
+  ],
+  "s1_8": [
+   "Tarjeta Roja"
+  ],
+  "s1_81": [
+   "Moto Verde"
+  ],
+  "s1_83": [
+   "Tarjeta Roja"
+  ],
+  "s1_84": [
+   "Tarjeta Roja"
+  ],
+  "s1_86": [
+   "Banco Azul"
+  ],
+  "s1_87": [
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "s1_88": [
+   "Banco Azul"
+  ],
+  "s1_89": [
+   "Tarjeta Roja"
+  ],
+  "s1_9": [
+   "Moto Verde"
+  ],
+  "s1_91": [
+   "Banco Azul"
+  ],
+  "s1_95": [
+   "Banco Azul"
+  ],
+  "s1_96": [
+   "Tarjeta Roja"
+  ],
+  "s1_97": [
+   "Banco Azul"
+  ],
+  "s1_98": [
+   "Banco Azul"
+  ],
+  "s1_99": [
+   "Tarjeta Roja"
+  ],
+  "s2_0": [
+   "Banco Azul"
+  ],
+  "s2_1": [
+   "Tarjeta Roja"
+  ],
+  "s2_10": [
+   "Banco Azul"
+  ],
+  "s2_102": [
+   "Moto Verde"
+  ],
+  "s2_103": [
+   "Banco Azul"
+  ],
+  "s2_105": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "s2_106": [
+   "Banco Azul"
+  ],
+  "s2_108": [
+   "Tarjeta Roja"
+  ],
+  "s2_11": [
+   "Banco Azul",
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "s2_112": [
+   "Casa Gris"
+  ],
+  "s2_113": [
+   "Tarjeta Roja"
+  ],
+  "s2_114": [
+   "Banco Azul",
+   "Moto Verde",
+   "Casa Gris"
+  ],
+  "s2_115": [
+   "Tarjeta Roja"
+  ],
+  "s2_116": [
+   "Tarjeta Roja"
+  ],
+  "s2_117": [
+   "Tarjeta Roja"
+  ],
+  "s2_12": [
+   "Moto Verde"
+  ],
+  "s2_13": [],
+  "s2_14": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "s2_15": [
+   "Banco Azul"
+  ],
+  "s2_18": [
+   "Tarjeta Roja"
+  ],
+  "s2_2": [
+   "Banco Azul"
+  ],
+  "s2_20": [
+   "Tarjeta Roja"
+  ],
+  "s2_22": [
+   "Moto Verde"
+  ],
+  "s2_23": [
+   "Tarjeta Roja"
+  ],
+  "s2_25": [
+   "Casa Gris"
+  ],
+  "s2_26": [
+   "Banco Azul"
+  ],
+  "s2_27": [
+   "Banco Azul"
+  ],
+  "s2_28": [
+   "Tarjeta Roja"
+  ],
+  "s2_30": [
+   "Banco Azul"
+  ],
+  "s2_31": [
+   "Banco Azul"
+  ],
+  "s2_32": [
+   "Tarjeta Roja"
+  ],
+  "s2_34": [
+   "Moto Verde"
+  ],
+  "s2_37": [
+   "Tarjeta Roja"
+  ],
+  "s2_38": [
+   "Banco Azul"
+  ],
+  "s2_39": [
+   "Tarjeta Roja"
+  ],
+  "s2_4": [
+   "Tarjeta Roja"
+  ],
+  "s2_43": [
+   "Banco Azul"
+  ],
+  "s2_44": [
+   "Moto Verde"
+  ],
+  "s2_45": [
+   "Banco Azul"
+  ],
+  "s2_46": [
+   "Banco Azul"
+  ],
+  "s2_47": [
+   "Tarjeta Roja"
+  ],
+  "s2_48": [
+   "Tarjeta Roja"
+  ],
+  "s2_5": [
+   "Tarjeta Roja"
+  ],
+  "s2_51": [
+   "Moto Verde"
+  ],
+  "s2_52": [
+   "Moto Verde"
+  ],
+  "s2_53": [
+   "Banco Azul"
+  ],
+  "s2_54": [
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "s2_55": [
+   "Tarjeta Roja"
+  ],
+  "s2_57": [
+   "Banco Azul"
+  ],
+  "s2_58": [
+   "Moto Verde",
+   "Tarjeta Roja"
+  ],
+  "s2_59": [
+   "Tarjeta Roja"
+  ],
+  "s2_6": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "s2_61": [
+   "Casa Gris"
+  ],
+  "s2_62": [
+   "Tarjeta Roja"
+  ],
+  "s2_65": [
+   "Tarjeta Roja"
+  ],
+  "s2_66": [
+   "Moto Verde"
+  ],
+  "s2_67": [
+   "Banco Azul"
+  ],
+  "s2_69": [
+   "Banco Azul"
+  ],
+  "s2_70": [
+   "Banco Azul"
+  ],
+  "s2_72": [
+   "Banco Azul"
+  ],
+  "s2_73": [
+   "Tarjeta Roja"
+  ],
+  "s2_74": [
+   "Casa Gris"
+  ],
+  "s2_75": [
+   "Banco Azul"
+  ],
+  "s2_76": [
+   "Tarjeta Roja"
+  ],
+  "s2_77": [
+   "Tarjeta Roja"
+  ],
+  "s2_78": [
+   "Tarjeta Roja"
+  ],
+  "s2_79": [
+   "Casa Gris"
+  ],
+  "s2_8": [
+   "Banco Azul"
+  ],
+  "s2_80": [
+   "Moto Verde"
+  ],
+  "s2_82": [
+   "Banco Azul"
+  ],
+  "s2_83": [
+   "Banco Azul"
+  ],
+  "s2_84": [
+   "Tarjeta Roja"
+  ],
+  "s2_85": [
+   "Banco Azul"
+  ],
+  "s2_86": [
+   "Tarjeta Roja",
+   "Banco Azul"
+  ],
+  "s2_89": [
+   "Moto Verde"
+  ],
+  "s2_9": [
+   "Tarjeta Roja"
+  ],
+  "s2_90": [
+   "Banco Azul"
+  ],
+  "s2_91": [
+   "Banco Azul"
+  ],
+  "s2_92": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "s2_93": [
+   "Banco Azul"
+  ],
+  "s2_94": [
+   "Tarjeta Roja"
+  ],
+  "s2_95": [
+   "Banco Azul"
+  ],
+  "s2_96": [
+   "Banco Azul"
+  ],
+  "s2_97": [
+   "Tarjeta Roja"
+  ],
+  "s2_98": [
+   "Moto Verde"
+  ],
+  "s2_99": []
+ },
+ "ok_control_el_barrido_tiene_more0_en_los_estados_de_la_revision": true,
+ "ok_h3_en_todos_los_estados_con_more0": false,
+ "info_h3_en_todos_los_estados_con_more0": {
+  "s2_10": [
+   "targetDebt Tarjeta Roja y H3 Banco Azul",
+   "«Me cayó plata extra» sugiere Tarjeta Roja y H3 Banco Azul",
+   "¿Y si…? nombra primero Tarjeta Roja y H3 Banco Azul",
+   "las pantallas nombran primeras distintas: ['Banco Azul', 'Tarjeta Roja']"
+  ],
+  "s2_23": [
+   "targetDebt Moto Verde y H3 Tarjeta Roja",
+   "«Me cayó plata extra» sugiere Moto Verde y H3 Tarjeta Roja",
+   "¿Y si…? nombra primero Moto Verde y H3 Tarjeta Roja",
+   "las pantallas nombran primeras distintas: ['Moto Verde', 'Tarjeta Roja']"
+  ],
+  "s2_34": [
+   "targetDebt Banco Azul y H3 Moto Verde",
+   "«Me cayó plata extra» sugiere Banco Azul y H3 Moto Verde",
+   "¿Y si…? nombra primero Banco Azul y H3 Moto Verde",
+   "las pantallas nombran primeras distintas: ['Banco Azul', 'Moto Verde']"
+  ]
+ },
+ "_resultado": "FALLA: ok_h3_en_todos_los_estados_con_more0",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 1
+}
+{
+ "prueba": "v7116/k064_nombres.py (K064, spec 6bv)",
+ "app": "<revisor>/v116/wf/6bv2/mut_target",
+ "casos": {
+  "igual_46": "PASA",
+  "barrido": "FALLA: ok_h3_en_todos_los_estados_con_more0"
+ }
+}
+Traceback (most recent call last):
+  File "<revisor>/v116/tree/pruebas/v7116/k064_nombres.py", line 328, in <module>
+    C.correr(CASOS, 'v7116/k064_nombres.py (K064, spec 6bv)')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<revisor>/v116/tree/pruebas/v7116/_c116.py", line 338, in correr
+    asyncio.run(_correr(casos, quien))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<revisor>/v116/tree/pruebas/v7116/_c116.py", line 334, in _correr
+    assert not fallan, quien + ' falla en: ' + ', '.join(fallan)
+           ^^^^^^^^^^
+AssertionError: v7116/k064_nombres.py (K064, spec 6bv) falla en: barrido

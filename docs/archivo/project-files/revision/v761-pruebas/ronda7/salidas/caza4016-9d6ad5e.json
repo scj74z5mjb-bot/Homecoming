@@ -1,0 +1,30 @@
+[
+ {
+  "seed": 4016,
+  "guion": [
+   "bienvenida: debo 3485.65, pago 305, salario 6000, moneda $",
+   "+ Agregar deuda en Deudas: Tarjeta 1 (card) saldo 1297, tasa 0, pago 144",
+   "Me cayó plata extra: 273 a vxd5un9",
+   "Armá tu plan: abrir",
+   "  paso 2: lo de más 0",
+   "  paso 4: snowball",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 1024 → 1612; «Volver a tu plan»",
+   "  paso 5: tocar Tarjeta 1 y cambiar el saldo 1612 → 626.37; «Volver a tu plan»",
+   "  paso 5: dice total $371, filas [('Faltan de anotar', 226), ('Tarjeta 1', 145)]; «Empezar mi plan»",
+   "Ya pagué: 736 (intereses 64) a «Faltan de anotar»",
+   "Corregir saldo de Tarjeta 1 en su hoja: 626.37 → 172",
+   "Corregir saldo de Tarjeta 1 en su hoja: 172 → 206",
+   "+ Agregar deuda en Deudas: Préstamo 2 (loan) saldo 606, tasa 14.8, pago 66",
+   "Deshacer el último pago",
+   "Revisar mi plan: abrir",
+   "  paso 1: agregar Tarjeta 3 (card) saldo 1890, tasa 21.11, pago 150",
+   "  paso 1: cambiar saldo de Préstamo 2: 606 → 248",
+   "  paso 2: lo de más 223",
+   "  paso 4: snowball",
+   "  paso 5: tocar Préstamo 2 y cambiar el saldo 248 → 190.6; «Volver a tu plan»",
+   "  paso 5: dice total $665, filas [('Faltan de anotar', 81), ('Préstamo 2', 193), ('Tarjeta 1', 206), ('Tarjeta 3', 185)]; «Empezar mi plan»"
+  ],
+  "diffs": [],
+  "flags": []
+ }
+]

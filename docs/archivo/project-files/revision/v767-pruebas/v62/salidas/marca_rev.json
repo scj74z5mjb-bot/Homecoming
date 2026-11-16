@@ -1,0 +1,479 @@
+{
+ "S1_s2_estricta": {
+  "antes": {
+   "payday": 15,
+   "diaOk": true,
+   "tiene": true,
+   "budget": 520000,
+   "SY": false,
+   "ver": null,
+   "msg": ""
+  },
+  "error_al_unir": "",
+  "despues": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520000,
+   "SY": true,
+   "ver": 1,
+   "msg": ""
+  },
+  "errores": [
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ 6fbb9e1c393a62b02d965247a029db20",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+  ]
+ },
+ "S1_s2_normaliza": {
+  "antes": {
+   "payday": 15,
+   "diaOk": true,
+   "tiene": true,
+   "budget": 520000,
+   "SY": false,
+   "ver": null,
+   "msg": ""
+  },
+  "error_al_unir": "",
+  "despues": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520000,
+   "SY": true,
+   "ver": 1,
+   "msg": ""
+  },
+  "errores": [
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ df3f70b58111a909e6ae86a5d5e9d388",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+  ]
+ },
+ "S2_una_respuesta": {
+  "N_al_unir": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520000,
+   "SY": true,
+   "ver": 1,
+   "msg": ""
+  },
+  "N_despues_del_si_en_A": {
+   "payday": 30,
+   "diaOk": true,
+   "tiene": true,
+   "budget": 520000,
+   "SY": true,
+   "ver": 2,
+   "msg": ""
+  },
+  "errores": [
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ dad6fa20a63b1cae7feada16a34c7e18",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+  ]
+ },
+ "S3_con_un_telefono_viejo": {
+  "N_al_unir": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520000,
+   "SY": true,
+   "ver": 1,
+   "msg": ""
+  },
+  "N_despues_del_si": {
+   "payday": 30,
+   "diaOk": true,
+   "tiene": true,
+   "budget": 520000,
+   "SY": true,
+   "ver": 2,
+   "msg": ""
+  },
+  "N_despues_del_cambio_1_en_el_viejo": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520001,
+   "SY": true,
+   "ver": 3,
+   "msg": ""
+  },
+  "N_despues_del_cambio_2_en_el_viejo": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520002,
+   "SY": true,
+   "ver": 4,
+   "msg": ""
+  },
+  "N_despues_del_cambio_3_en_el_viejo": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520003,
+   "SY": true,
+   "ver": 5,
+   "msg": ""
+  },
+  "errores": [
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ 7ad8a7bc5e30c7060655804910390203",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+  ]
+ },
+ "S4_s2_estricta": {
+  "error_al_unir": "No encontramos datos con esa clave. Revisala letra por letra.",
+  "N_despues_de_unir": {
+   "payday": 15,
+   "diaOk": true,
+   "tiene": true,
+   "budget": 520000,
+   "SY": false,
+   "ver": null,
+   "msg": ""
+  },
+  "N2_unido": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520000,
+   "SY": true,
+   "ver": 1,
+   "msg": ""
+  },
+  "N2_despues_del_v2": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520000,
+   "SY": true,
+   "ver": 1,
+   "msg": "err"
+  },
+  "N2_recibio_el_presupuesto_nuevo": false,
+  "L2_recibio_lo_basico_nuevo": 800000,
+  "errores": [
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ 6b8c5e4af4260717ef5aa93a29cd1f99",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ a8e930ed74d215337da2ff503fbc8d87",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+  ]
+ },
+ "S4_s2_normaliza": {
+  "error_al_unir": "",
+  "N_despues_de_unir": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520000,
+   "SY": true,
+   "ver": 1,
+   "msg": ""
+  },
+  "N2_unido": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520000,
+   "SY": true,
+   "ver": 1,
+   "msg": ""
+  },
+  "N2_despues_del_v2": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520005,
+   "SY": true,
+   "ver": 3,
+   "msg": ""
+  },
+  "N2_recibio_el_presupuesto_nuevo": true,
+  "L2_recibio_lo_basico_nuevo": 800007,
+  "errores": [
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ c4d619a2d36da2c466502f6db16fda2b",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ 8e50e349f5d0863d900162fe082311b9",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+  ]
+ },
+ "S5_s2_estricta": {
+  "sin_marca": {
+   "toast": "Respaldo restaurado.",
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "true": {
+   "toast": "Respaldo restaurado.",
+   "payday": 30,
+   "diaOk": true,
+   "tiene": true,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "v2": {
+   "toast": "Ese archivo no es un respaldo de Homecoming.",
+   "payday": 15,
+   "diaOk": true,
+   "tiene": true,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "false": {
+   "toast": "Ese archivo no es un respaldo de Homecoming.",
+   "payday": 15,
+   "diaOk": true,
+   "tiene": true,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  }
+ },
+ "S5_s2_normaliza": {
+  "sin_marca": {
+   "toast": "Respaldo restaurado.",
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "true": {
+   "toast": "Respaldo restaurado.",
+   "payday": 30,
+   "diaOk": true,
+   "tiene": true,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "v2": {
+   "toast": "Respaldo restaurado.",
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "false": {
+   "toast": "Respaldo restaurado.",
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  }
+ },
+ "S6_codigo_s2_normaliza": {
+  "codigo_de_10": true,
+  "error_al_unir": "",
+  "despues": {
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "budget": 520000,
+   "SY": true,
+   "ver": 1,
+   "msg": ""
+  },
+  "errores": [
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ 2af2b400666bc6a592f234a0320b40d2",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+  ]
+ },
+ "S6a_marca_fuera_de_S_clave": {
+  "error_al_unir": "",
+  "payday": 30,
+  "marca_afuera": "1",
+  "errores": [
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ fed7721cba2d59621f407e35e7746363",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+  ]
+ },
+ "S6b_respaldo_con_marca_s2_estricta": {
+  "clave": {
+   "error_al_unir": "",
+   "despues": {
+    "payday": 30,
+    "diaOk": true,
+    "tiene": true,
+    "budget": 520000,
+    "SY": true,
+    "ver": 1,
+    "msg": ""
+   },
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ 3ab32963be2d98081398c89952cc3783",
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "codigo": {
+   "error_al_unir": "",
+   "despues": {
+    "payday": 30,
+    "diaOk": true,
+    "tiene": true,
+    "budget": 520000,
+    "SY": true,
+    "ver": 1,
+    "msg": ""
+   },
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ 62235f8397c663a177200bccac04db70",
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  }
+ },
+ "S6b_respaldo_con_marca_s2_normaliza": {
+  "clave": {
+   "error_al_unir": "",
+   "despues": {
+    "payday": 30,
+    "diaOk": true,
+    "tiene": true,
+    "budget": 520000,
+    "SY": true,
+    "ver": 1,
+    "msg": ""
+   },
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ e5185e3358335028cd794a25932543e6",
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "codigo": {
+   "error_al_unir": "",
+   "despues": {
+    "payday": 30,
+    "diaOk": true,
+    "tiene": true,
+    "budget": 520000,
+    "SY": true,
+    "ver": 1,
+    "msg": ""
+   },
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ 8c1ed8d148d9493bb2f8e36a751a41af",
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  }
+ },
+ "S6_mutante_fuera_sh": {
+  "a_archivo": {
+   "toast": "Respaldo restaurado.",
+   "payday": 30,
+   "diaOk": null,
+   "tiene": false,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "b_clave": {
+   "error_al_unir": "",
+   "despues": {
+    "payday": 30,
+    "diaOk": true,
+    "tiene": true,
+    "budget": 520000,
+    "SY": true,
+    "ver": 1,
+    "msg": ""
+   },
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ 74440dac0eb175787cf867322acb1503",
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "b_codigo": {
+   "codigo_de_10": true,
+   "error_al_unir": "",
+   "despues": {
+    "payday": 30,
+    "diaOk": true,
+    "tiene": true,
+    "budget": 520000,
+    "SY": true,
+    "ver": 1,
+    "msg": ""
+   },
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ 3bad05231e2e7d53a099e7732a91143f",
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  }
+ },
+ "S6_mutante_s2_muestra": {
+  "a_archivo": {
+   "toast": "Respaldo restaurado.",
+   "payday": 30,
+   "diaOk": true,
+   "tiene": true,
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "b_clave": {
+   "error_al_unir": "",
+   "despues": {
+    "payday": 30,
+    "diaOk": null,
+    "tiene": false,
+    "budget": 520000,
+    "SY": true,
+    "ver": 1,
+    "msg": ""
+   },
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ d1cebcb6c6e52105d17e854cc59f79be",
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  },
+  "b_codigo": {
+   "codigo_de_10": true,
+   "error_al_unir": "",
+   "despues": {
+    "payday": 30,
+    "diaOk": null,
+    "tiene": false,
+    "budget": 520000,
+    "SY": true,
+    "ver": 1,
+    "msg": ""
+   },
+   "errores": [
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ f460299ee5d71cfcb2acec6063800076",
+    "Failed to load resource: net::ERR_FILE_NOT_FOUND @ icon-192.png"
+   ]
+  }
+ }
+}

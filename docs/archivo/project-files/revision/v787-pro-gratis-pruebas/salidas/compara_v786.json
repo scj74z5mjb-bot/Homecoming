@@ -1,0 +1,650 @@
+{
+ "app": "v786",
+ "errores_consola": [],
+ "cuenta": {
+  "casos": 200,
+  "sin_grupos_validos": 117,
+  "grupos_validos_con_pro": 83
+ },
+ "prendido_vs_apagado": {
+  "Q": [
+   89,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 0,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": {
+      "h": 1,
+      "q1": 417710,
+      "q2": 312940,
+      "eh": 0,
+      "Bh": 103000,
+      "Qh": 0,
+      "Gh": 0,
+      "qh": 417710,
+      "qhp": 417710,
+      "q1p": 417710,
+      "q2p": 312940,
+      "move": null,
+      "short": null,
+      "I": "2026-10-01"
+     }
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": {
+      "h": 1,
+      "q1": 800000,
+      "q2": 1258050,
+      "eh": 200000,
+      "Bh": 0,
+      "Qh": 0,
+      "Gh": 0,
+      "qh": 800000,
+      "qhp": 800000,
+      "q1p": 800000,
+      "q2p": 1258050,
+      "move": null,
+      "short": null,
+      "I": "2026-10-01"
+     }
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 2,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": {
+      "h": 1,
+      "q1": -84500,
+      "q2": 24999,
+      "eh": 400000,
+      "Bh": 0,
+      "Qh": 0,
+      "Gh": 0,
+      "qh": -84500,
+      "qhp": -84500,
+      "q1p": -84500,
+      "q2p": 24999,
+      "move": null,
+      "short": null,
+      "I": "2026-10-01"
+     }
+    }
+   ]
+  ],
+  "pant.q1": [
+   72,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "₡800,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 2,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "−₡84,500"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "₡299,200"
+    }
+   ]
+  ],
+  "pant.q2": [
+   72,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 1,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "₡1,258,050"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 2,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "₡24,999"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 4,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "₡551,350"
+    }
+   ]
+  ],
+  "left": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 5,
+     "ok_con_pro": true,
+     "apagado": -256000,
+     "prendido": -296000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": true,
+     "apagado": 1081900,
+     "prendido": 526900
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": 100000,
+     "prendido": -356000
+    }
+   ]
+  ],
+  "G": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 5,
+     "ok_con_pro": true,
+     "apagado": 0,
+     "prendido": 40000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": true,
+     "apagado": 0,
+     "prendido": 555000
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": 0,
+     "prendido": 456000
+    }
+   ]
+  ],
+  "pant.grande": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 5,
+     "ok_con_pro": true,
+     "apagado": "₡256,000",
+     "prendido": "₡296,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": true,
+     "apagado": "₡1,081,900",
+     "prendido": "₡526,900"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": "₡100,000",
+     "prendido": "₡356,000"
+    }
+   ]
+  ],
+  "pant.total": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 5,
+     "ok_con_pro": true,
+     "apagado": "₡256,000",
+     "prendido": "₡296,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": true,
+     "apagado": "₡1,081,900",
+     "prendido": "₡526,900"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": "₡100,000",
+     "prendido": "₡356,000"
+    }
+   ]
+  ],
+  "pant.filaG": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 5,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "−₡40,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "−₡555,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "−₡456,000"
+    }
+   ]
+  ],
+  "pant.filaGNombre": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 5,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "Otros"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "Lo que te pasaste"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "Otros"
+    }
+   ]
+  ],
+  "pant.hoy": [
+   24,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 5,
+     "ok_con_pro": true,
+     "apagado": "No alcanza por ₡256,000",
+     "prendido": "No alcanza por ₡296,000"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": true,
+     "apagado": "₡1,081,900",
+     "prendido": "₡526,900"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": "₡100,000",
+     "prendido": "No alcanza por ₡356,000"
+    }
+   ]
+  ],
+  "pant.qFrase": [
+   14,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 9,
+     "ok_con_pro": false,
+     "apagado": null,
+     "prendido": "Pasá ₡70,598 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 39,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "Pasá ₡90,200 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-15",
+     "k": 17,
+     "ok_con_pro": true,
+     "apagado": null,
+     "prendido": "Pasá ₡100,100 de la otra quincena."
+    }
+   ]
+  ],
+  "dia": [
+   14,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": true,
+     "apagado": 36000,
+     "prendido": 17500
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": 3300,
+     "prendido": 0
+    },
+    {
+     "reloj": "2026-10-15",
+     "k": 22,
+     "ok_con_pro": true,
+     "apagado": 25000,
+     "prendido": 3400
+    }
+   ]
+  ],
+  "pant.dia": [
+   14,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 26,
+     "ok_con_pro": true,
+     "apagado": "₡36,000",
+     "prendido": "₡17,500"
+    },
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": "₡3,300",
+     "prendido": null
+    },
+    {
+     "reloj": "2026-10-15",
+     "k": 22,
+     "ok_con_pro": true,
+     "apagado": "₡25,000",
+     "prendido": "₡3,400"
+    }
+   ]
+  ],
+  "pant.eb": [
+   4,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 34,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    }
+   ]
+  ],
+  "pant.totNombre": [
+   4,
+   [
+    {
+     "reloj": "2026-10-02",
+     "k": 31,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 22,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 34,
+     "ok_con_pro": true,
+     "apagado": "Lo que te queda",
+     "prendido": "No alcanza por"
+    }
+   ]
+  ]
+ },
+ "contra_el_modelo": {
+  "quin_existe_apagado": [
+   89,
+   [
+    [
+     "2026-10-02",
+     0,
+     false,
+     true
+    ],
+    [
+     "2026-10-02",
+     1,
+     false,
+     true
+    ],
+    [
+     "2026-10-02",
+     2,
+     false,
+     true
+    ]
+   ]
+  ],
+  "G_apagado": [
+   37,
+   [
+    [
+     "2026-10-02",
+     5,
+     0,
+     40000
+    ],
+    [
+     "2026-10-02",
+     9,
+     0,
+     24000
+    ],
+    [
+     "2026-10-02",
+     10,
+     0,
+     495000
+    ]
+   ]
+  ],
+  "left_apagado": [
+   37,
+   [
+    [
+     "2026-10-02",
+     5,
+     -256000,
+     -296000
+    ],
+    [
+     "2026-10-02",
+     9,
+     40000,
+     16000
+    ],
+    [
+     "2026-10-02",
+     10,
+     293700,
+     -201300
+    ]
+   ]
+  ],
+  "filaG_apagado": [
+   37,
+   [
+    [
+     "2026-10-02",
+     5,
+     null,
+     40000
+    ],
+    [
+     "2026-10-02",
+     9,
+     null,
+     24000
+    ],
+    [
+     "2026-10-02",
+     10,
+     null,
+     495000
+    ]
+   ]
+  ],
+  "G_prendido": [
+   13,
+   [
+    [
+     "2026-10-02",
+     9,
+     0,
+     24000
+    ],
+    [
+     "2026-10-02",
+     10,
+     0,
+     495000
+    ],
+    [
+     "2026-10-15",
+     10,
+     0,
+     3000
+    ]
+   ]
+  ],
+  "left_prendido": [
+   13,
+   [
+    [
+     "2026-10-02",
+     9,
+     40000,
+     16000
+    ],
+    [
+     "2026-10-02",
+     10,
+     293700,
+     -201300
+    ],
+    [
+     "2026-10-15",
+     10,
+     -253400,
+     -256400
+    ]
+   ]
+  ],
+  "filaG_prendido": [
+   13,
+   [
+    [
+     "2026-10-02",
+     9,
+     null,
+     24000
+    ],
+    [
+     "2026-10-02",
+     10,
+     null,
+     495000
+    ],
+    [
+     "2026-10-15",
+     10,
+     null,
+     3000
+    ]
+   ]
+  ],
+  "Gh_prendido": [
+   6,
+   [
+    [
+     "2026-10-15",
+     19,
+     0,
+     496
+    ],
+    [
+     "2026-10-15",
+     32,
+     0,
+     265000
+    ],
+    [
+     "2026-10-24",
+     0,
+     0,
+     438000
+    ]
+   ]
+  ],
+  "qhp_prendido": [
+   6,
+   [
+    [
+     "2026-10-15",
+     19
+    ],
+    [
+     "2026-10-15",
+     32
+    ],
+    [
+     "2026-10-24",
+     0
+    ]
+   ]
+  ]
+ },
+ "quincena_no_cuadra": {}
+}

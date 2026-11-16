@@ -1,0 +1,210 @@
+{
+ "colones": {
+  "v765": {
+   "balance": 30321.12,
+   "ess": 10107.04,
+   "log": [
+    10107.04,
+    10107.04,
+    10107.04
+   ],
+   "fm": 2.9999999999999996,
+   "fund3": {
+    "ok": false,
+    "earned": false,
+    "album": "2.9 de 3 meses"
+   },
+   "savNext": {
+    "done": true,
+    "key": "goal_done",
+    "amt": 30322,
+    "line": "",
+    "sub": null
+   },
+   "tira_fund3": "homecomingNo. 12Tres meses de ahorro2.9 de 3 meses",
+   "cajita": "Tres meses: listo₡30,322›",
+   "errores": []
+  },
+  "v7651": {
+   "balance": 30321.12,
+   "ess": 10107.04,
+   "log": [
+    10107.04,
+    10107.04,
+    10107.04
+   ],
+   "fm": 2.9999999999999996,
+   "fund3": {
+    "ok": false,
+    "earned": false,
+    "album": "2.9 de 3 meses"
+   },
+   "savNext": {
+    "done": true,
+    "key": "goal_done",
+    "amt": 30322,
+    "line": "",
+    "sub": ""
+   },
+   "tira_fund3": "homecomingNo. 12Tres meses de ahorrofaltan ₡1",
+   "cajita": "Tres meses: listo₡30,322›",
+   "errores": []
+  }
+ },
+ "dolares": {
+  "v765": {
+   "balance": 1050.3,
+   "ess": 350.1,
+   "log": [
+    350.1,
+    350.1,
+    350.1
+   ],
+   "fm": 2.9999999999999996,
+   "fund3": {
+    "ok": false,
+    "earned": false,
+    "album": "2.9 de 3 meses"
+   },
+   "savNext": {
+    "done": true,
+    "key": "goal_done",
+    "amt": 1051,
+    "line": "",
+    "sub": null
+   },
+   "tira_fund3": "homecomingNo. 12Tres meses de ahorro2.9 de 3 meses",
+   "cajita": "Tres meses: listo$1,051›",
+   "errores": []
+  },
+  "v7651": {
+   "balance": 1050.3,
+   "ess": 350.1,
+   "log": [
+    350.1,
+    350.1,
+    350.1
+   ],
+   "fm": 2.9999999999999996,
+   "fund3": {
+    "ok": false,
+    "earned": false,
+    "album": "2.9 de 3 meses"
+   },
+   "savNext": {
+    "done": true,
+    "key": "goal_done",
+    "amt": 1051,
+    "line": "",
+    "sub": ""
+   },
+   "tira_fund3": "homecomingNo. 12Tres meses de ahorrofaltan $1",
+   "cajita": "Tres meses: listo$1,051›",
+   "errores": []
+  }
+ },
+ "dolares_999": {
+  "v765": {
+   "balance": 2999.97,
+   "ess": 999.99,
+   "log": [
+    999.99,
+    999.99,
+    999.99
+   ],
+   "fm": 2.9999999999999996,
+   "fund3": {
+    "ok": false,
+    "earned": false,
+    "album": "2.9 de 3 meses"
+   },
+   "savNext": {
+    "done": true,
+    "key": "goal_done",
+    "amt": 3000,
+    "line": "",
+    "sub": null
+   },
+   "tira_fund3": "homecomingNo. 12Tres meses de ahorro2.9 de 3 meses",
+   "cajita": "Tres meses: listo$3,000›",
+   "errores": []
+  },
+  "v7651": {
+   "balance": 2999.97,
+   "ess": 999.99,
+   "log": [
+    999.99,
+    999.99,
+    999.99
+   ],
+   "fm": 2.9999999999999996,
+   "fund3": {
+    "ok": false,
+    "earned": false,
+    "album": "2.9 de 3 meses"
+   },
+   "savNext": {
+    "done": true,
+    "key": "goal_done",
+    "amt": 3000,
+    "line": "",
+    "sub": ""
+   },
+   "tira_fund3": "homecomingNo. 12Tres meses de ahorrofaltan $1",
+   "cajita": "Tres meses: listo$3,000›",
+   "errores": []
+  }
+ },
+ "control_colones_entero": {
+  "v765": {
+   "balance": 900000,
+   "ess": 300000,
+   "log": [
+    300000,
+    300000,
+    300000
+   ],
+   "fm": 3,
+   "fund3": {
+    "ok": true,
+    "earned": true,
+    "album": "3 de 3 meses"
+   },
+   "savNext": {
+    "done": true,
+    "key": "goal_done",
+    "amt": 900000,
+    "line": "Ya tenés 3 meses cubiertos. La siguiente meta son 6.",
+    "sub": null
+   },
+   "tira_fund3": "Tres meses de ahorroYa lo tenés",
+   "cajita": "Tres meses: listo₡900,000›",
+   "errores": []
+  },
+  "v7651": {
+   "balance": 900000,
+   "ess": 300000,
+   "log": [
+    300000,
+    300000,
+    300000
+   ],
+   "fm": 3,
+   "fund3": {
+    "ok": true,
+    "earned": true,
+    "album": "3 de 3 meses"
+   },
+   "savNext": {
+    "done": true,
+    "key": "goal_done",
+    "amt": 900000,
+    "line": "Ya tenés 3 meses cubiertos. La siguiente meta son 6.",
+    "sub": ""
+   },
+   "tira_fund3": "Tres meses de ahorroYa lo tenés",
+   "cajita": "Tres meses: listo₡900,000›",
+   "errores": []
+  }
+ }
+}

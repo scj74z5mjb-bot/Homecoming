@@ -1,0 +1,177 @@
+[
+ {
+  "caso": "p1000",
+  "ok": true,
+  "saveMs": 2,
+  "letras": 84450,
+  "deudas": 3,
+  "pagos": 1005,
+  "gastos": 0,
+  "abrirMs": 417,
+  "trasAbrir": {
+   "deudas": 3,
+   "pagos": 1005,
+   "gastos": 0
+  },
+  "tabs": {
+   "today": 149,
+   "debts": 114,
+   "savings": 122,
+   "progress": 103
+  },
+  "historialMs": 432,
+  "historial": {
+   "filas": 1005,
+   "texto": "‹ AtrásHistorial de pagosHistorial de pagos₡1,849,500Pagaste en totalBajó la deuda₡1,499,551Intereses y pólizas₡349,949Horas a casa178 hPagos anotados1005Présta",
+   "html": 272748
+  },
+  "hojaPagoMs": 52,
+  "pagoGuardaMs": 67,
+  "restaurar": {
+   "okFile": true,
+   "ms": 3,
+   "bytes": 84640
+  },
+  "err": []
+ },
+ {
+  "caso": "p10000",
+  "ok": true,
+  "saveMs": 16,
+  "letras": 831450,
+  "deudas": 3,
+  "pagos": 10005,
+  "gastos": 0,
+  "abrirMs": 432,
+  "trasAbrir": {
+   "deudas": 3,
+   "pagos": 10005,
+   "gastos": 0
+  },
+  "tabs": {
+   "today": 142,
+   "debts": 140,
+   "savings": 145,
+   "progress": 143
+  },
+  "historialMs": 1323,
+  "historial": {
+   "filas": 10005,
+   "texto": "‹ AtrásHistorial de pagosHistorial de pagos₡11,070,000Pagaste en totalBajó la deuda₡10,720,051Intereses y pólizas₡349,949Horas a casa1,279 hPagos anotados10005P",
+   "html": 2705967
+  },
+  "hojaPagoMs": 57,
+  "pagoGuardaMs": 140,
+  "restaurar": {
+   "okFile": true,
+   "ms": 8,
+   "bytes": 831673
+  },
+  "err": []
+ },
+ {
+  "caso": "d200",
+  "ok": true,
+  "saveMs": 2,
+  "letras": 23663,
+  "deudas": 203,
+  "pagos": 5,
+  "gastos": 0,
+  "abrirMs": 567,
+  "trasAbrir": {
+   "deudas": 203,
+   "pagos": 5,
+   "gastos": 0
+  },
+  "tabs": {
+   "today": 134,
+   "debts": 305,
+   "savings": 126,
+   "progress": 94
+  },
+  "historialMs": 254,
+  "historial": {
+   "filas": 5,
+   "texto": "‹ AtrásHistorial de pagosHistorial de pagos₡825,000Pagaste en totalBajó la deuda₡475,051Intereses y pólizas₡349,949Horas a casa56 hPagos anotados5Préstamo Popul",
+   "html": 2457
+  },
+  "hojaPagoMs": 51,
+  "pagoGuardaMs": 67,
+  "restaurar": {
+   "okFile": true,
+   "ms": 2,
+   "bytes": 23827
+  },
+  "err": []
+ },
+ {
+  "caso": "g5000",
+  "ok": true,
+  "saveMs": 9,
+  "letras": 468442,
+  "deudas": 3,
+  "pagos": 5,
+  "gastos": 5000,
+  "abrirMs": 436,
+  "trasAbrir": {
+   "deudas": 3,
+   "pagos": 5,
+   "gastos": 5000
+  },
+  "tabs": {
+   "today": 145,
+   "debts": 109,
+   "savings": 98,
+   "progress": 105
+  },
+  "historialMs": 253,
+  "historial": {
+   "filas": 5,
+   "texto": "‹ AtrásHistorial de pagosHistorial de pagos₡825,000Pagaste en totalBajó la deuda₡475,051Intereses y pólizas₡349,949Horas a casa56 hPagos anotados5Préstamo Popul",
+   "html": 2457
+  },
+  "hojaPagoMs": 49,
+  "pagoGuardaMs": 67,
+  "restaurar": {
+   "okFile": true,
+   "ms": 5,
+   "bytes": 468607
+  },
+  "err": []
+ },
+ {
+  "caso": "todo",
+  "ok": true,
+  "saveMs": 26,
+  "letras": 1344755,
+  "deudas": 203,
+  "pagos": 10005,
+  "gastos": 5000,
+  "abrirMs": 1155,
+  "trasAbrir": {
+   "deudas": 203,
+   "pagos": 10005,
+   "gastos": 5000
+  },
+  "tabs": {
+   "today": 904,
+   "debts": 614,
+   "savings": 1868,
+   "progress": 1234
+  },
+  "historialMs": 1508,
+  "historial": {
+   "filas": 10005,
+   "texto": "‹ AtrásHistorial de pagosHistorial de pagos₡11,070,000Pagaste en totalBajó la deuda₡10,720,051Intereses y pólizas₡349,949Horas a casa1,279 hPagos anotados10005P",
+   "html": 2721336
+  },
+  "hojaPagoMs": 66,
+  "pagoGuardaMs": 647,
+  "restaurar": {
+   "okFile": true,
+   "ms": 17,
+   "bytes": 1344977
+  },
+  "err": []
+ }
+]

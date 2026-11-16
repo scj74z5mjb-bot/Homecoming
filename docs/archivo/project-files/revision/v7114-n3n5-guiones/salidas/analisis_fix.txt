@@ -1,0 +1,48 @@
+== NUEVA /tmp/claude-0/-home-user/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/out_fix.jsonl: 8496 estados
+  faltan                       84
+  termina                      0
+  linea_igual_termina          0
+  tu_lista_igual_termina       0
+  archivo_meses                84
+  archivo_montos               169
+  suscripcion_meses            84
+  suscripcion_sin_monto        0
+  suscripcion_avisos           35
+  uid_unicos                   0
+  uid_y_dia                    0
+  archivo_en_orden             0
+  ultimo_aviso_igual_termina   0
+  hoy_ultima_cuota             0
+  cerrado_con_la_tienda        0
+  spec_N_igual_verdad          84
+  spec_montos_igual_verdad     169
+  app_N_igual_verdad           0
+  app_archivo_igual_verdad     0
+  excepcion                    0
+== BASE /tmp/claude-0/-home-user/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/out_nueva.jsonl: 8496 estados
+  faltan                       0
+  termina                      0
+  linea_igual_termina          0
+  tu_lista_igual_termina       0
+  archivo_meses                0
+  archivo_montos               105
+  suscripcion_meses            0
+  suscripcion_sin_monto        0
+  suscripcion_avisos           0
+  uid_unicos                   0
+  uid_y_dia                    0
+  archivo_en_orden             0
+  ultimo_aviso_igual_termina   0
+  hoy_ultima_cuota             0
+  cerrado_con_la_tienda        0
+  spec_N_igual_verdad          84
+  spec_montos_igual_verdad     169
+  app_N_igual_verdad           84
+  app_archivo_igual_verdad     120
+  excepcion                    0
+  ! archivo_montos: 64 estados bien en la base y mal en la nueva, p. ej. ['2026-11-11|c20000|k2|x15000|p0-|p115000|d1', '2026-11-11|c20000|k2|x15000|p0-|p119999|d1', '2026-11-11|c20000|k2|x15000|p0-|p15000|d1']
+  ! faltan: 84 estados bien en la base y mal en la nueva, p. ej. ['2026-11-11|c20000|k2|x15000|p0-|p115000|d1', '2026-11-11|c20000|k2|x15000|p0-|p115000|d15', '2026-11-11|c20000|k2|x15000|p0-|p115000|d31']
+  ! archivo_meses: 84 estados bien en la base y mal en la nueva, p. ej. ['2026-11-11|c20000|k2|x15000|p0-|p115000|d1', '2026-11-11|c20000|k2|x15000|p0-|p115000|d15', '2026-11-11|c20000|k2|x15000|p0-|p115000|d31']
+  ! suscripcion_meses: 84 estados bien en la base y mal en la nueva, p. ej. ['2026-11-11|c20000|k2|x15000|p0-|p115000|d1', '2026-11-11|c20000|k2|x15000|p0-|p115000|d15', '2026-11-11|c20000|k2|x15000|p0-|p115000|d31']
+  ! suscripcion_avisos: 35 estados bien en la base y mal en la nueva, p. ej. ['2026-11-11|c20000|k2|x15000|p0-|p115000|d1', '2026-11-11|c20000|k2|x15000|p0-|p119999|d1', '2026-11-11|c20000|k2|x15000|p0-|p15000|d1']
+  6bs.3 punto 6 (byte por byte, sin adelanto ni mes a medias): 156 estados, 0 distintos []

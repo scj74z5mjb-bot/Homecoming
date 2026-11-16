@@ -1,0 +1,114 @@
+{
+ "f2b_A_pagada": {
+  "deudas": "Lo de más va a Chica. Terminás todo en unos 8 meses.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡350,000 En 2 deudas. Ver deuda por deuda › Tus deudas Tarjeta ₡300,000 toca pagar el 10 7% pagado Chica ₡50,000 toca pagar el 25 0% pagado Ver todas en lista › + Agregar una deuda Tu plan ₡50,000 al mes, a tus deudas Tus pagos ₡32,000 Lo de más ₡18,000 Al mes, en total ₡50,000 Pagás ₡50,000 al mes: ₡18,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Chica. Terminás todo en unos 8 meses. Cuál va primero La más pequeña primero La más cara primero Si pagás primero la más cara, pagás ₡2,686 menos de intereses en total. ¿Por qué este orden? › Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Cuánto va a cada deuda este mes Tarjeta pagado el 10 ₡30,000 › Vieja pagado el 12 ₡60,000 › Suman ₡90,000: más que tu pago del mes (₡50,000). Es lo que ya pagaste este mes más los pagos que faltan, que se ",
+  "tulista": "Tu lista 1 La próxima Chica en 3 meses feb. 2027 2 Tarjeta en 8 meses jul. 2027",
+  "intereses": "‹ Atrás Tus intereses ₡6,000 en intereses este año, de lo que anotaste Tarjeta ₡6,000 Con tu plan te ahorrás en intereses ₡16,039 Con tu plan terminás en 8 meses ₡29,895 Solo el mínimo terminás en 2 años y 4 meses ₡45,934 Desde el 1 de noviembre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tus pagos ₡32,000 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0. Monto (₡) Nada por ahora Con eso terminás unos 5 meses antes que pagando solo ₡32,000 al mes. Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Chica Es la más pequeña: la ves en cero en 2 meses. La más cara te ahorraría ₡2,686 de intereses, menos de una semana de tu trabajo. Por Chica Por Tarjeta ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡50,000 2 deudas Terminás jul. 2027 en 8 meses Empezás por Chica Tus pagos ₡32,000 Lo de más Cambiar ₡18,000 Este mes pagás ₡90,000: Tarjeta pagado el 10 ₡30,000 › Vieja pagado el 12 ₡60,000 Chica queda en cero en febrero de 2027 ₡20,000 pasan a Tarjeta Podés cambiarlo en Deudas. Empezar mi plan",
+  "diag": {
+   "solo": [
+    [
+     "Tarjeta",
+     12,
+     true
+    ],
+    [
+     "Chica",
+     29,
+     true
+    ]
+   ],
+   "mvp": {
+    "mA": 8,
+    "mB": 28
+   },
+   "d1": "covered"
+  }
+ },
+ "f2b_B_pagada": {
+  "deudas": "Lo de más va a Chica. Terminás todo en unos 8 meses.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡350,000 En 2 deudas. Ver deuda por deuda › Tus deudas Tarjeta ₡300,000 toca pagar el 25 0% pagado Chica ₡50,000 toca pagar el 10 2% pagado Ver todas en lista › + Agregar una deuda Tu plan ₡50,000 al mes, a tus deudas Tus pagos ₡32,000 Lo de más ₡18,000 Al mes, en total ₡50,000 Pagás ₡50,000 al mes: ₡18,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Chica. Terminás todo en unos 8 meses. Cuál va primero La más pequeña primero La más cara primero Si pagás primero la más cara, pagás ₡2,686 menos de intereses en total. ¿Por qué este orden? › Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Cuánto va a cada deuda este mes Chica pagado el 10 ₡2,000 › Vieja pagado el 12 ₡60,000 › Suman ₡62,000: más que tu pago del mes (₡50,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pag",
+  "tulista": "Tu lista 1 La próxima Chica en 3 meses feb. 2027 2 Tarjeta en 8 meses jul. 2027",
+  "intereses": "‹ Atrás Tus intereses ₡500 en intereses este año, de lo que anotaste Chica ₡500 Con tu plan te ahorrás en intereses ₡16,039 Con tu plan terminás en 8 meses ₡29,895 Solo el mínimo terminás en 2 años y 4 meses ₡45,934 Desde el 1 de noviembre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tus pagos ₡32,000 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0. Monto (₡) Nada por ahora Con eso terminás unos 5 meses antes que pagando solo ₡32,000 al mes. Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Chica Es la más pequeña: la ves en cero en 2 meses. La más cara te ahorraría ₡2,686 de intereses, menos de una semana de tu trabajo. Por Chica Por Tarjeta ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡50,000 2 deudas Terminás jul. 2027 en 8 meses Empezás por Chica Tus pagos ₡32,000 Lo de más Cambiar ₡18,000 Este mes pagás ₡62,000: Chica pagado el 10 ₡2,000 › Vieja pagado el 12 ₡60,000 Chica queda en cero en febrero de 2027 ₡20,000 pasan a Tarjeta Podés cambiarlo en Deudas. Empezar mi plan",
+  "diag": {
+   "solo": [
+    [
+     "Tarjeta",
+     12,
+     true
+    ],
+    [
+     "Chica",
+     29,
+     true
+    ]
+   ],
+   "mvp": {
+    "mA": 8,
+    "mB": 28
+   },
+   "d1": "covered"
+  }
+ },
+ "f1_viejo": {
+  "deudas": "Lo de más va a Tarjeta. Terminás todo en unos 38 meses.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡1,041,500 En 2 deudas. Ver deuda por deuda › Tus deudas Tarjeta ₡241,500 toca pagar el 10 3% pagado Préstamo ₡800,000 toca pagar el 25 0% pagado Ver todas en lista › + Agregar una deuda Tu plan ₡45,000 al mes, a tus deudas Tus pagos ₡40,000 Lo de más ₡5,000 Al mes, en total ₡45,000 Pagás ₡45,000 al mes: ₡5,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Tarjeta. Terminás todo en unos 38 meses. Cuál va primero La más pequeña primero La más cara primero Si pagás primero la más cara, pagás ₡49,699 menos de intereses en total. ¿Por qué este orden? › Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Cuánto va a cada deuda este mes Tarjeta pagado el 10 ₡10,000 › Vieja pagado el 12 ₡50,000 › Suman ₡60,000: más que tu pago del mes (₡45,000). Es lo que ya pagaste este mes más los pagos que faltan,",
+  "tulista": "Tu lista 1 La próxima Tarjeta en 1 año y 6 meses may. 2028 2 Préstamo en 3 años y 2 meses ene. 2030",
+  "intereses": "‹ Atrás Tus intereses ₡2,500 en intereses este año, de lo que anotaste Tarjeta ₡2,500 Con tu plan te ahorrás en intereses ₡229,049 Con tu plan terminás en 3 años y 2 meses ₡640,822 Solo el mínimo terminás en 4 años y 6 meses ₡869,871 Desde el 1 de noviembre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tus pagos ₡40,000 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0. Monto (₡) Nada por ahora Con eso terminás unos 8 meses antes que pagando solo ₡40,000 al mes. Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Tarjeta Es la más pequeña: la ves en cero en 17 meses. La más cara te ahorraría ₡49,699 de intereses, menos de una semana de tu trabajo. Por Tarjeta Por Préstamo ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡45,000 2 deudas Terminás ene. 2030 en 38 meses Empezás por Tarjeta Tus pagos ₡40,000 Lo de más Cambiar ₡5,000 Este mes pagás ₡60,000: Tarjeta pagado el 10 ₡10,000 › Vieja pagado el 12 ₡50,000 Tarjeta queda en cero en mayo de 2028 ₡15,000 pasan a Préstamo Podés cambiarlo en Deudas. Empezar mi plan",
+  "diag": {
+   "solo": [
+    [
+     "Tarjeta",
+     28,
+     true
+    ],
+    [
+     "Préstamo",
+     55,
+     true
+    ]
+   ],
+   "mvp": {
+    "mA": 38,
+    "mB": 54
+   },
+   "d1": "covered"
+  }
+ },
+ "f1_medias": {
+  "deudas": "Lo de más va a Tarjeta. Terminás todo en unos 37 meses.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡1,046,500 En 2 deudas. Ver deuda por deuda › Tus deudas Tarjeta ₡246,500 toca pagar el 10 1% pagado Préstamo ₡800,000 toca pagar el 25 0% pagado Ver todas en lista › + Agregar una deuda Tu plan ₡45,000 al mes, a tus deudas Tus pagos ₡40,000 Lo de más ₡5,000 Al mes, en total ₡45,000 Pagás ₡45,000 al mes: ₡5,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Tarjeta. Terminás todo en unos 37 meses. Cuál va primero La más pequeña primero La más cara primero Si pagás primero la más cara, pagás ₡51,971 menos de intereses en total. ¿Por qué este orden? › Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Cuánto va a cada deuda este mes Tarjeta mínimo · toca pagar el 10 ₡10,000 › Préstamo cuota · toca pagar el 25 ₡30,000 › Suman ₡45,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver l",
+  "tulista": "Tu lista 1 La próxima Tarjeta en 1 año y 6 meses may. 2028 2 Préstamo en 3 años y 1 mes dic. 2029",
+  "intereses": "‹ Atrás Tus intereses ₡2,500 en intereses este año, de lo que anotaste Tarjeta ₡2,500 Con tu plan te ahorrás en intereses ₡222,952 Con tu plan terminás en 3 años y 1 mes ₡649,419 Solo el mínimo terminás en 4 años y 6 meses ₡872,371 Desde el 1 de noviembre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tus pagos ₡40,000 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0. Monto (₡) Nada por ahora Con eso terminás unos 8 meses antes que pagando solo ₡40,000 al mes. Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Tarjeta Es la más pequeña: la ves en cero en 18 meses. La más cara te ahorraría ₡51,971 de intereses, menos de una semana de tu trabajo. Por Tarjeta Por Préstamo ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡45,000 2 deudas Terminás dic. 2029 en 37 meses Empezás por Tarjeta Tus pagos ₡40,000 Lo de más Cambiar ₡5,000 Este mes Tarjeta mínimo ₡10,000 › Préstamo cuota ₡30,000 › Tarjeta queda en cero en mayo de 2028 ₡15,000 pasan a Préstamo Podés cambiarlo en Deudas. Empezar mi plan",
+  "diag": {
+   "solo": [
+    [
+     "Tarjeta",
+     29,
+     false
+    ],
+    [
+     "Préstamo",
+     55,
+     false
+    ]
+   ],
+   "mvp": {
+    "mA": 37,
+    "mB": 54
+   },
+   "d1": "none"
+  }
+ }
+}

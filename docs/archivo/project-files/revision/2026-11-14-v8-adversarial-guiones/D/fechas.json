@@ -1,0 +1,1045 @@
+[
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2026-10-31T10:00",
+  "demo": "base",
+  "hoy": "2026-10-31",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20261105",
+    "20261115",
+    "20261120",
+    "20261124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2026-10-31T10:00",
+  "demo": "cuotas",
+  "hoy": "2026-10-31",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2026-10-05",
+   "Refri pagado 2026-10-05",
+   "Tarjeta Credix pagado 2026-10-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 5,
+   "primeras": [
+    "20261115",
+    "20261105",
+    "20261105",
+    "20261120",
+    "20261130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2026-11-30T10:00",
+  "demo": "base",
+  "hoy": "2026-11-30",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20261205",
+    "20261215",
+    "20261220",
+    "20261224"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2026-11-30T10:00",
+  "demo": "cuotas",
+  "hoy": "2026-11-30",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2026-11-05",
+   "Refri pagado 2026-11-05",
+   "Tarjeta Credix pagado 2026-11-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 5,
+   "primeras": [
+    "20261215",
+    "20261205",
+    "20261205",
+    "20261220",
+    "20261130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2026-12-31T23:30",
+  "demo": "base",
+  "hoy": "2026-12-31",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20270105",
+    "20270115",
+    "20270120",
+    "20270124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2026-12-31T23:30",
+  "demo": "cuotas",
+  "hoy": "2026-12-31",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2026-12-05",
+   "Refri pagado 2026-12-05",
+   "Tarjeta Credix pagado 2026-12-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 5,
+   "primeras": [
+    "20270115",
+    "20270105",
+    "20270105",
+    "20270120",
+    "20270130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2027-01-01T00:30",
+  "demo": "base",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20270105",
+    "20270115",
+    "20270120",
+    "20270124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2027-01-01T00:30",
+  "demo": "cuotas",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo toca el 5 (₡40000)",
+   "Refri toca el 5 (₡35000)",
+   "Tarjeta Credix toca el 15 (₡80000)",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20270115",
+    "20270105",
+    "20270105",
+    "20270128",
+    "20270120",
+    "20270130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2028-02-29T10:00",
+  "demo": "base",
+  "hoy": "2028-02-29",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20280305",
+    "20280315",
+    "20280320",
+    "20280324"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2028-02-29T10:00",
+  "demo": "cuotas",
+  "hoy": "2028-02-29",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2028-02-05",
+   "Refri pagado 2028-02-05",
+   "Tarjeta Credix pagado 2028-02-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 5,
+   "primeras": [
+    "20280315",
+    "20280305",
+    "20280305",
+    "20280320",
+    "20280229"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2027-02-28T10:00",
+  "demo": "base",
+  "hoy": "2027-02-28",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20270305",
+    "20270315",
+    "20270320",
+    "20270324"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2027-02-28T10:00",
+  "demo": "cuotas",
+  "hoy": "2027-02-28",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2027-02-05",
+   "Refri pagado 2027-02-05",
+   "Tarjeta Credix pagado 2027-02-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20270315",
+    "20270305",
+    "20270305",
+    "20270228",
+    "20270320",
+    "20270228"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2026-11-24T08:00",
+  "demo": "base",
+  "hoy": "2026-11-24",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20261205",
+    "20261215",
+    "20261220",
+    "20261124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "America/Costa_Rica",
+  "f": "2026-11-24T08:00",
+  "demo": "cuotas",
+  "hoy": "2026-11-24",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2026-11-05",
+   "Refri pagado 2026-11-05",
+   "Tarjeta Credix pagado 2026-11-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20261215",
+    "20261205",
+    "20261205",
+    "20261128",
+    "20261220",
+    "20261130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2026-10-31T10:00",
+  "demo": "base",
+  "hoy": "2026-10-31",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20261105",
+    "20261115",
+    "20261120",
+    "20261124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2026-10-31T10:00",
+  "demo": "cuotas",
+  "hoy": "2026-10-31",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2026-10-05",
+   "Refri pagado 2026-10-05",
+   "Tarjeta Credix pagado 2026-10-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 5,
+   "primeras": [
+    "20261115",
+    "20261105",
+    "20261105",
+    "20261120",
+    "20261130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2026-11-30T10:00",
+  "demo": "base",
+  "hoy": "2026-11-30",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20261205",
+    "20261215",
+    "20261220",
+    "20261224"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2026-11-30T10:00",
+  "demo": "cuotas",
+  "hoy": "2026-11-30",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2026-11-05",
+   "Refri pagado 2026-11-05",
+   "Tarjeta Credix pagado 2026-11-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 5,
+   "primeras": [
+    "20261215",
+    "20261205",
+    "20261205",
+    "20261220",
+    "20261130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2026-12-31T23:30",
+  "demo": "base",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20270105",
+    "20270115",
+    "20270120",
+    "20270124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2026-12-31T23:30",
+  "demo": "cuotas",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo toca el 5 (₡40000)",
+   "Refri toca el 5 (₡35000)",
+   "Tarjeta Credix toca el 15 (₡80000)",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20270115",
+    "20270105",
+    "20270105",
+    "20270128",
+    "20270120",
+    "20270130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2027-01-01T00:30",
+  "demo": "base",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20270105",
+    "20270115",
+    "20270120",
+    "20270124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2027-01-01T00:30",
+  "demo": "cuotas",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo toca el 5 (₡40000)",
+   "Refri toca el 5 (₡35000)",
+   "Tarjeta Credix toca el 15 (₡80000)",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20270115",
+    "20270105",
+    "20270105",
+    "20270128",
+    "20270120",
+    "20270130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2028-02-29T10:00",
+  "demo": "base",
+  "hoy": "2028-02-29",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20280305",
+    "20280315",
+    "20280320",
+    "20280324"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2028-02-29T10:00",
+  "demo": "cuotas",
+  "hoy": "2028-02-29",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2028-02-05",
+   "Refri pagado 2028-02-05",
+   "Tarjeta Credix pagado 2028-02-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 5,
+   "primeras": [
+    "20280315",
+    "20280305",
+    "20280305",
+    "20280320",
+    "20280229"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2027-02-28T10:00",
+  "demo": "base",
+  "hoy": "2027-02-28",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20270305",
+    "20270315",
+    "20270320",
+    "20270324"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2027-02-28T10:00",
+  "demo": "cuotas",
+  "hoy": "2027-02-28",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2027-02-05",
+   "Refri pagado 2027-02-05",
+   "Tarjeta Credix pagado 2027-02-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20270315",
+    "20270305",
+    "20270305",
+    "20270228",
+    "20270320",
+    "20270228"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2026-11-24T08:00",
+  "demo": "base",
+  "hoy": "2026-11-24",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20261205",
+    "20261215",
+    "20261220",
+    "20261124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "UTC",
+  "f": "2026-11-24T08:00",
+  "demo": "cuotas",
+  "hoy": "2026-11-24",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2026-11-05",
+   "Refri pagado 2026-11-05",
+   "Tarjeta Credix pagado 2026-11-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20261215",
+    "20261205",
+    "20261205",
+    "20261128",
+    "20261220",
+    "20261130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2026-10-31T10:00",
+  "demo": "base",
+  "hoy": "2026-11-01",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20261105",
+    "20261115",
+    "20261120",
+    "20261124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2026-10-31T10:00",
+  "demo": "cuotas",
+  "hoy": "2026-11-01",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo toca el 5 (₡40000)",
+   "Refri toca el 5 (₡35000)",
+   "Tarjeta Credix toca el 15 (₡80000)",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20261115",
+    "20261105",
+    "20261105",
+    "20261128",
+    "20261120",
+    "20261130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2026-11-30T10:00",
+  "demo": "base",
+  "hoy": "2026-12-01",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20261205",
+    "20261215",
+    "20261220",
+    "20261224"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2026-11-30T10:00",
+  "demo": "cuotas",
+  "hoy": "2026-12-01",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo toca el 5 (₡40000)",
+   "Refri toca el 5 (₡35000)",
+   "Tarjeta Credix toca el 15 (₡80000)",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20261215",
+    "20261205",
+    "20261205",
+    "20261228",
+    "20261220",
+    "20261230"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2026-12-31T23:30",
+  "demo": "base",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20270105",
+    "20270115",
+    "20270120",
+    "20270124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2026-12-31T23:30",
+  "demo": "cuotas",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo toca el 5 (₡40000)",
+   "Refri toca el 5 (₡35000)",
+   "Tarjeta Credix toca el 15 (₡80000)",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20270115",
+    "20270105",
+    "20270105",
+    "20270128",
+    "20270120",
+    "20270130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2027-01-01T00:30",
+  "demo": "base",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20270105",
+    "20270115",
+    "20270120",
+    "20270124"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2027-01-01T00:30",
+  "demo": "cuotas",
+  "hoy": "2027-01-01",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo toca el 5 (₡40000)",
+   "Refri toca el 5 (₡35000)",
+   "Tarjeta Credix toca el 15 (₡80000)",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20270115",
+    "20270105",
+    "20270105",
+    "20270128",
+    "20270120",
+    "20270130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2028-02-29T10:00",
+  "demo": "base",
+  "hoy": "2028-03-01",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20280305",
+    "20280315",
+    "20280320",
+    "20280324"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2028-02-29T10:00",
+  "demo": "cuotas",
+  "hoy": "2028-03-01",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo toca el 5 (₡40000)",
+   "Refri toca el 5 (₡35000)",
+   "Tarjeta Credix toca el 15 (₡80000)",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20280315",
+    "20280305",
+    "20280305",
+    "20280328",
+    "20280320",
+    "20280330"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2027-02-28T10:00",
+  "demo": "base",
+  "hoy": "2027-03-01",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20270305",
+    "20270315",
+    "20270320",
+    "20270324"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2027-02-28T10:00",
+  "demo": "cuotas",
+  "hoy": "2027-03-01",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo toca el 5 (₡40000)",
+   "Refri toca el 5 (₡35000)",
+   "Tarjeta Credix toca el 15 (₡80000)",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20270315",
+    "20270305",
+    "20270305",
+    "20270328",
+    "20270320",
+    "20270330"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2026-11-24T08:00",
+  "demo": "base",
+  "hoy": "2026-11-25",
+  "malo": [],
+  "filas": [
+   "Tarjeta toca el 5 (₡140000)",
+   "Préstamo Popular toca el 15 (₡165000)",
+   "Carro toca el 20 (₡215000)"
+  ],
+  "ics": {
+   "n": 4,
+   "primeras": [
+    "20261205",
+    "20261215",
+    "20261220",
+    "20261224"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ },
+ {
+  "zona": "Pacific/Kiritimati",
+  "f": "2026-11-24T08:00",
+  "demo": "cuotas",
+  "hoy": "2026-11-25",
+  "malo": [],
+  "filas": [
+   "Celular en Gollo pagado 2026-11-05",
+   "Refri pagado 2026-11-05",
+   "Tarjeta Credix pagado 2026-11-15",
+   "Lentes toca el 20 (₡25000)",
+   "Zapatos toca el 28 (₡15000)"
+  ],
+  "ics": {
+   "n": 6,
+   "primeras": [
+    "20261215",
+    "20261205",
+    "20261205",
+    "20261128",
+    "20261220",
+    "20261130"
+   ],
+   "raras": [],
+   "antesDeHoy": []
+  }
+ }
+]

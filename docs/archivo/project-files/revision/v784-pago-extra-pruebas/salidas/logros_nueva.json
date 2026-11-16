@@ -1,0 +1,1336 @@
+{
+ "app": "app",
+ "casos": {
+  "L1": {
+   "antes": {
+    "saldos": {
+     "a": 50000,
+     "b": 30000,
+     "c": 20000
+    },
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "pagos": 0,
+    "orden": [
+     "c",
+     "b",
+     "a"
+    ],
+    "grps": [],
+    "respaldo_ok": true,
+    "respaldo_grps": []
+   },
+   "monto": 55000,
+   "anotar": {
+    "elegida": "c",
+    "opciones": [
+     "b",
+     "a"
+    ],
+    "aviso": "Préstamo C debe ₡20,000. Te sugiero pasar los otros ₡35,000 a Tarjeta B.",
+    "boton": "Anotar y pasar lo que sobra",
+    "pagos": [
+     {
+      "debt": "c",
+      "total": 20000,
+      "grp": "0my4inblt809xb",
+      "cero": null,
+      "gave": null,
+      "date": "2026-10-02"
+     },
+     {
+      "debt": "b",
+      "total": 30000,
+      "grp": "0my4inblt809xb",
+      "cero": null,
+      "gave": null,
+      "date": "2026-10-02"
+     },
+     {
+      "debt": "a",
+      "total": 5000,
+      "grp": "0my4inblt809xb",
+      "cero": null,
+      "gave": [
+       "pay1",
+       "extra1",
+       "h8",
+       "debt1"
+      ],
+      "date": "2026-10-02"
+     }
+    ],
+    "nuevos_logros": [
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "xc": 1,
+    "toasts": [
+     "Pago anotado en 3 deudas. 10 horas a casa."
+    ],
+    "saldos": {
+     "a": 45000,
+     "b": 0,
+     "c": 0
+    },
+    "historial": 0
+   },
+   "despues": {
+    "saldos": {
+     "a": 45000,
+     "b": 0,
+     "c": 0
+    },
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "xc": 1,
+    "pagos": 3,
+    "orden": [
+     "a"
+    ],
+    "grps": [
+     "0my4inblt809xb",
+     "0my4inblt809xb",
+     "0my4inblt809xb"
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "0my4inblt809xb",
+     "0my4inblt809xb",
+     "0my4inblt809xb"
+    ]
+   },
+   "no": {
+    "pregunta": "¿Deshacer el último pago de ₡55,000? El saldo vuelve a como estaba.",
+    "quitados": 0,
+    "logros_quitados": [],
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "xc": 1,
+    "toasts": [],
+    "saldos": {
+     "a": 45000,
+     "b": 0,
+     "c": 0
+    },
+    "pagos": [
+     "64hfmmz",
+     "7jphgtl",
+     "l058l6h"
+    ]
+   },
+   "si": {
+    "pregunta": "¿Deshacer el último pago de ₡55,000? El saldo vuelve a como estaba.",
+    "quitados": 3,
+    "logros_quitados": [
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "toasts": [
+     "Último pago deshecho."
+    ],
+    "saldos": {
+     "a": 50000,
+     "b": 30000,
+     "c": 20000
+    },
+    "pagos": []
+   },
+   "final": {
+    "saldos": {
+     "a": 50000,
+     "b": 30000,
+     "c": 20000
+    },
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "pagos": 0,
+    "orden": [
+     "c",
+     "b",
+     "a"
+    ],
+    "grps": [],
+    "respaldo_ok": true,
+    "respaldo_grps": []
+   },
+   "errores": []
+  },
+  "L2": {
+   "antes": {
+    "saldos": {
+     "a": 50000,
+     "b": 30000,
+     "c": 20000
+    },
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "pagos": 0,
+    "orden": [
+     "c",
+     "b",
+     "a"
+    ],
+    "grps": [],
+    "respaldo_ok": true,
+    "respaldo_grps": []
+   },
+   "anotar1": {
+    "elegida": "c",
+    "opciones": [
+     "b",
+     "a"
+    ],
+    "aviso": "Préstamo C debe ₡20,000. Te sugiero pasar los otros ₡1,400 a Tarjeta B.",
+    "boton": "Anotar y pasar lo que sobra",
+    "pagos": [
+     {
+      "debt": "c",
+      "total": 20000,
+      "grp": "rrbpzoocba7noi",
+      "cero": null,
+      "gave": null,
+      "date": "2026-10-02"
+     },
+     {
+      "debt": "b",
+      "total": 1400,
+      "grp": "rrbpzoocba7noi",
+      "cero": null,
+      "gave": [
+       "pay1",
+       "extra1",
+       "debt1"
+      ],
+      "date": "2026-10-02"
+     }
+    ],
+    "nuevos_logros": [
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "xc": 1,
+    "toasts": [
+     "Pago anotado en 2 deudas. 4 horas a casa."
+    ],
+    "saldos": {
+     "a": 50000,
+     "b": 28600,
+     "c": 0
+    },
+    "historial": 0
+   },
+   "anotar2": {
+    "elegida": "a",
+    "opciones": [
+     "b"
+    ],
+    "aviso": "",
+    "boton": "Anotar el pago extra",
+    "pagos": [
+     {
+      "debt": "a",
+      "total": 1000,
+      "grp": null,
+      "cero": null,
+      "gave": [
+       "s_double"
+      ],
+      "date": "2026-10-02"
+     }
+    ],
+    "nuevos_logros": [
+     "s_double"
+    ],
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1",
+     "s_double"
+    ],
+    "xc": 2,
+    "toasts": [
+     "Pago anotado. 0 horas a casa."
+    ],
+    "saldos": {
+     "a": 49000,
+     "b": 28600,
+     "c": 0
+    },
+    "historial": 0
+   },
+   "despues": {
+    "saldos": {
+     "a": 49000,
+     "b": 28600,
+     "c": 0
+    },
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1",
+     "s_double"
+    ],
+    "xc": 2,
+    "pagos": 3,
+    "orden": [
+     "b",
+     "a"
+    ],
+    "grps": [
+     "rrbpzoocba7noi",
+     "rrbpzoocba7noi",
+     null
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "rrbpzoocba7noi",
+     "rrbpzoocba7noi",
+     null
+    ]
+   },
+   "si": {
+    "pregunta": "¿Deshacer el último pago de ₡1,000? El saldo vuelve a como estaba.",
+    "quitados": 1,
+    "logros_quitados": [
+     "s_double"
+    ],
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "xc": 1,
+    "toasts": [
+     "Último pago deshecho."
+    ],
+    "saldos": {
+     "a": 50000,
+     "b": 28600,
+     "c": 0
+    },
+    "pagos": [
+     "fup36i5",
+     "tpn7bjr"
+    ]
+   },
+   "final": {
+    "saldos": {
+     "a": 50000,
+     "b": 28600,
+     "c": 0
+    },
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "xc": 1,
+    "pagos": 2,
+    "orden": [
+     "b",
+     "a"
+    ],
+    "grps": [
+     "rrbpzoocba7noi",
+     "rrbpzoocba7noi"
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "rrbpzoocba7noi",
+     "rrbpzoocba7noi"
+    ]
+   },
+   "errores": []
+  },
+  "L3": {
+   "antes": {
+    "saldos": {
+     "s0": 1000,
+     "s1": 1000,
+     "s2": 1000,
+     "s3": 1000,
+     "s4": 1000,
+     "s5": 1000,
+     "g": 500000
+    },
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "pagos": 0,
+    "orden": [
+     "s0",
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5",
+     "g"
+    ],
+    "grps": [],
+    "respaldo_ok": true,
+    "respaldo_grps": []
+   },
+   "pasos": [
+    {
+     "elegida": "s0",
+     "opciones": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "g"
+     ],
+     "aviso": "Chica 0 debe ₡1,000. Te sugiero pasar los otros ₡100 a Chica 1.",
+     "boton": "Anotar y pasar lo que sobra",
+     "pagos": [
+      {
+       "debt": "s0",
+       "total": 1000,
+       "grp": "pira9jm27udtkx",
+       "cero": null,
+       "gave": null,
+       "date": "2026-09-10"
+      },
+      {
+       "debt": "s1",
+       "total": 100,
+       "grp": "pira9jm27udtkx",
+       "cero": null,
+       "gave": [
+        "pay1",
+        "extra1",
+        "debt1"
+       ],
+       "date": "2026-09-10"
+      }
+     ],
+     "nuevos_logros": [
+      "pay1",
+      "extra1",
+      "debt1"
+     ],
+     "earned": [
+      "plan",
+      "ess",
+      "pay1",
+      "extra1",
+      "debt1"
+     ],
+     "xc": 1,
+     "toasts": [
+      "Pago anotado en 2 deudas. 0 horas a casa."
+     ],
+     "saldos": {
+      "s0": 0,
+      "s1": 900,
+      "s2": 1000,
+      "s3": 1000,
+      "s4": 1000,
+      "s5": 1000,
+      "g": 500000
+     },
+     "historial": 0,
+     "xc_leido": 1
+    },
+    {
+     "elegida": "s1",
+     "opciones": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "g"
+     ],
+     "aviso": "Chica 1 debe ₡900. Te sugiero pasar los otros ₡100 a Chica 2.",
+     "boton": "Anotar y pasar lo que sobra",
+     "pagos": [
+      {
+       "debt": "s1",
+       "total": 900,
+       "grp": "hqjmwmm7cb1gvr",
+       "cero": null,
+       "gave": null,
+       "date": "2026-09-12"
+      },
+      {
+       "debt": "s2",
+       "total": 100,
+       "grp": "hqjmwmm7cb1gvr",
+       "cero": null,
+       "gave": [],
+       "date": "2026-09-12"
+      }
+     ],
+     "nuevos_logros": [],
+     "earned": [
+      "plan",
+      "ess",
+      "pay1",
+      "extra1",
+      "debt1"
+     ],
+     "xc": 2,
+     "toasts": [
+      "Pago anotado en 2 deudas. 0 horas a casa."
+     ],
+     "saldos": {
+      "s0": 0,
+      "s1": 0,
+      "s2": 900,
+      "s3": 1000,
+      "s4": 1000,
+      "s5": 1000,
+      "g": 500000
+     },
+     "historial": 0,
+     "xc_leido": 2
+    },
+    {
+     "elegida": "s2",
+     "opciones": [
+      "s3",
+      "s4",
+      "s5",
+      "g"
+     ],
+     "aviso": "Chica 2 debe ₡900. Te sugiero pasar los otros ₡100 a Chica 3.",
+     "boton": "Anotar y pasar lo que sobra",
+     "pagos": [
+      {
+       "debt": "s2",
+       "total": 900,
+       "grp": "g6tc2cdgy3eb4x",
+       "cero": null,
+       "gave": null,
+       "date": "2026-09-14"
+      },
+      {
+       "debt": "s3",
+       "total": 100,
+       "grp": "g6tc2cdgy3eb4x",
+       "cero": null,
+       "gave": [],
+       "date": "2026-09-14"
+      }
+     ],
+     "nuevos_logros": [],
+     "earned": [
+      "plan",
+      "ess",
+      "pay1",
+      "extra1",
+      "debt1"
+     ],
+     "xc": 3,
+     "toasts": [
+      "Pago anotado en 2 deudas. 0 horas a casa."
+     ],
+     "saldos": {
+      "s0": 0,
+      "s1": 0,
+      "s2": 0,
+      "s3": 900,
+      "s4": 1000,
+      "s5": 1000,
+      "g": 500000
+     },
+     "historial": 0,
+     "xc_leido": 3
+    },
+    {
+     "elegida": "s3",
+     "opciones": [
+      "s4",
+      "s5",
+      "g"
+     ],
+     "aviso": "Chica 3 debe ₡900. Te sugiero pasar los otros ₡100 a Chica 4.",
+     "boton": "Anotar y pasar lo que sobra",
+     "pagos": [
+      {
+       "debt": "s3",
+       "total": 900,
+       "grp": "r2phc675i8s96e",
+       "cero": null,
+       "gave": null,
+       "date": "2026-09-16"
+      },
+      {
+       "debt": "s4",
+       "total": 100,
+       "grp": "r2phc675i8s96e",
+       "cero": null,
+       "gave": [],
+       "date": "2026-09-16"
+      }
+     ],
+     "nuevos_logros": [],
+     "earned": [
+      "plan",
+      "ess",
+      "pay1",
+      "extra1",
+      "debt1"
+     ],
+     "xc": 4,
+     "toasts": [
+      "Pago anotado en 2 deudas. 0 horas a casa."
+     ],
+     "saldos": {
+      "s0": 0,
+      "s1": 0,
+      "s2": 0,
+      "s3": 0,
+      "s4": 900,
+      "s5": 1000,
+      "g": 500000
+     },
+     "historial": 0,
+     "xc_leido": 4
+    },
+    {
+     "elegida": "s4",
+     "opciones": [
+      "s5",
+      "g"
+     ],
+     "aviso": "Chica 4 debe ₡900. Te sugiero pasar los otros ₡100 a Chica 5.",
+     "boton": "Anotar y pasar lo que sobra",
+     "pagos": [
+      {
+       "debt": "s4",
+       "total": 900,
+       "grp": "tidk6ux5vbwrv5",
+       "cero": null,
+       "gave": null,
+       "date": "2026-09-18"
+      },
+      {
+       "debt": "s5",
+       "total": 100,
+       "grp": "tidk6ux5vbwrv5",
+       "cero": null,
+       "gave": [
+        "extra5"
+       ],
+       "date": "2026-09-18"
+      }
+     ],
+     "nuevos_logros": [
+      "extra5"
+     ],
+     "earned": [
+      "plan",
+      "ess",
+      "pay1",
+      "extra1",
+      "debt1",
+      "extra5"
+     ],
+     "xc": 5,
+     "toasts": [
+      "Pago anotado en 2 deudas. 0 horas a casa."
+     ],
+     "saldos": {
+      "s0": 0,
+      "s1": 0,
+      "s2": 0,
+      "s3": 0,
+      "s4": 0,
+      "s5": 900,
+      "g": 500000
+     },
+     "historial": 0,
+     "xc_leido": 5
+    }
+   ],
+   "despues": {
+    "saldos": {
+     "s0": 0,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 0,
+     "s5": 900,
+     "g": 500000
+    },
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1",
+     "extra5"
+    ],
+    "xc": 5,
+    "pagos": 10,
+    "orden": [
+     "s5",
+     "g"
+    ],
+    "grps": [
+     "pira9jm27udtkx",
+     "pira9jm27udtkx",
+     "hqjmwmm7cb1gvr",
+     "hqjmwmm7cb1gvr",
+     "g6tc2cdgy3eb4x",
+     "g6tc2cdgy3eb4x",
+     "r2phc675i8s96e",
+     "r2phc675i8s96e",
+     "tidk6ux5vbwrv5",
+     "tidk6ux5vbwrv5"
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "pira9jm27udtkx",
+     "pira9jm27udtkx",
+     "hqjmwmm7cb1gvr",
+     "hqjmwmm7cb1gvr",
+     "g6tc2cdgy3eb4x",
+     "g6tc2cdgy3eb4x",
+     "r2phc675i8s96e",
+     "r2phc675i8s96e",
+     "tidk6ux5vbwrv5",
+     "tidk6ux5vbwrv5"
+    ]
+   },
+   "si": {
+    "pregunta": "¿Deshacer el último pago de ₡1,000? El saldo vuelve a como estaba.",
+    "quitados": 2,
+    "logros_quitados": [
+     "extra5"
+    ],
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "xc": 4,
+    "toasts": [
+     "Último pago deshecho."
+    ],
+    "saldos": {
+     "s0": 0,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 900,
+     "s5": 1000,
+     "g": 500000
+    },
+    "pagos": [
+     "1i8ct5x",
+     "tz1etp8",
+     "bdbhxne",
+     "m95yvrw",
+     "mifuz7i",
+     "iz31cvi",
+     "35jnd17",
+     "o80wsbp"
+    ]
+   },
+   "final": {
+    "saldos": {
+     "s0": 0,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 900,
+     "s5": 1000,
+     "g": 500000
+    },
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "xc": 4,
+    "pagos": 8,
+    "orden": [
+     "s4",
+     "s5",
+     "g"
+    ],
+    "grps": [
+     "pira9jm27udtkx",
+     "pira9jm27udtkx",
+     "hqjmwmm7cb1gvr",
+     "hqjmwmm7cb1gvr",
+     "g6tc2cdgy3eb4x",
+     "g6tc2cdgy3eb4x",
+     "r2phc675i8s96e",
+     "r2phc675i8s96e"
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "pira9jm27udtkx",
+     "pira9jm27udtkx",
+     "hqjmwmm7cb1gvr",
+     "hqjmwmm7cb1gvr",
+     "g6tc2cdgy3eb4x",
+     "g6tc2cdgy3eb4x",
+     "r2phc675i8s96e",
+     "r2phc675i8s96e"
+    ]
+   },
+   "errores": []
+  },
+  "L4": {
+   "antes": {
+    "saldos": {
+     "a": 50000,
+     "b": 30000,
+     "c": 20000
+    },
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "pagos": 0,
+    "orden": [
+     "c",
+     "b",
+     "a"
+    ],
+    "grps": [],
+    "respaldo_ok": true,
+    "respaldo_grps": []
+   },
+   "anotar": {
+    "elegida": "c",
+    "opciones": [
+     "b",
+     "a"
+    ],
+    "aviso": "Préstamo C debe ₡20,000. Te sugiero pasar los otros ₡1,400 a Tarjeta B.",
+    "boton": "Anotar y pasar lo que sobra",
+    "pagos": [
+     {
+      "debt": "c",
+      "total": 20000,
+      "grp": "viylt3hvf6m3gl",
+      "cero": null,
+      "gave": null,
+      "date": "2026-10-02"
+     },
+     {
+      "debt": "b",
+      "total": 1400,
+      "grp": "viylt3hvf6m3gl",
+      "cero": null,
+      "gave": [
+       "pay1",
+       "extra1",
+       "debt1"
+      ],
+      "date": "2026-10-02"
+     }
+    ],
+    "nuevos_logros": [
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "xc": 1,
+    "toasts": [
+     "Pago anotado en 2 deudas. 4 horas a casa."
+    ],
+    "saldos": {
+     "a": 50000,
+     "b": 28600,
+     "c": 0
+    },
+    "historial": 0
+   },
+   "despues": {
+    "saldos": {
+     "a": 50000,
+     "b": 28600,
+     "c": 0
+    },
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "xc": 1,
+    "pagos": 2,
+    "orden": [
+     "b",
+     "a"
+    ],
+    "grps": [
+     "viylt3hvf6m3gl",
+     "viylt3hvf6m3gl"
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "viylt3hvf6m3gl",
+     "viylt3hvf6m3gl"
+    ]
+   },
+   "recargado": {
+    "saldos": {
+     "a": 50000,
+     "b": 28600,
+     "c": 0
+    },
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "xc": 1,
+    "pagos": 2,
+    "orden": [
+     "b",
+     "a"
+    ],
+    "grps": [
+     "viylt3hvf6m3gl",
+     "viylt3hvf6m3gl"
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "viylt3hvf6m3gl",
+     "viylt3hvf6m3gl"
+    ]
+   },
+   "si": {
+    "pregunta": "¿Deshacer el último pago de ₡21,400? El saldo vuelve a como estaba.",
+    "quitados": 2,
+    "logros_quitados": [
+     "pay1",
+     "extra1",
+     "debt1"
+    ],
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "toasts": [
+     "Último pago deshecho."
+    ],
+    "saldos": {
+     "a": 50000,
+     "b": 30000,
+     "c": 20000
+    },
+    "pagos": []
+   },
+   "final": {
+    "saldos": {
+     "a": 50000,
+     "b": 30000,
+     "c": 20000
+    },
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "pagos": 0,
+    "orden": [
+     "c",
+     "b",
+     "a"
+    ],
+    "grps": [],
+    "respaldo_ok": true,
+    "respaldo_grps": []
+   },
+   "errores": []
+  },
+  "L5": {
+   "antes": {
+    "saldos": {
+     "r": 138600,
+     "o": 261400
+    },
+    "earned": [
+     "ess"
+    ],
+    "xc": 0,
+    "pagos": 0,
+    "orden": [
+     "r",
+     "o"
+    ],
+    "grps": [],
+    "respaldo_ok": true,
+    "respaldo_grps": []
+   },
+   "anotar": {
+    "elegida": "r",
+    "opciones": [
+     "o"
+    ],
+    "aviso": "Tarjeta BAC debe ₡138,600. Te sugiero pasar los otros ₡1,400 a Faltan de anotar.",
+    "boton": "Anotar y pasar lo que sobra",
+    "pagos": [
+     {
+      "debt": "r",
+      "total": 138600,
+      "grp": "2bmxzrku2skb00",
+      "cero": null,
+      "gave": null,
+      "date": "2026-10-02"
+     },
+     {
+      "debt": "o",
+      "total": 1400,
+      "grp": "2bmxzrku2skb00",
+      "cero": null,
+      "gave": [
+       "pay1",
+       "extra1",
+       "h8",
+       "debt1"
+      ],
+      "date": "2026-10-02"
+     }
+    ],
+    "nuevos_logros": [
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "earned": [
+     "ess",
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "xc": 1,
+    "toasts": [
+     "Pago anotado en 2 deudas. 26 horas a casa."
+    ],
+    "saldos": {
+     "r": 0,
+     "o": 260000
+    },
+    "historial": 0
+   },
+   "despues": {
+    "saldos": {
+     "r": 0,
+     "o": 260000
+    },
+    "earned": [
+     "ess",
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "xc": 1,
+    "pagos": 2,
+    "orden": [
+     "o"
+    ],
+    "grps": [
+     "2bmxzrku2skb00",
+     "2bmxzrku2skb00"
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "2bmxzrku2skb00",
+     "2bmxzrku2skb00"
+    ]
+   },
+   "errores": []
+  },
+  "L6": {
+   "antes": {
+    "saldos": {
+     "u": 100.4,
+     "v": 50
+    },
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "pagos": 0,
+    "orden": [
+     "v",
+     "u"
+    ],
+    "grps": [],
+    "respaldo_ok": true,
+    "respaldo_grps": []
+   },
+   "anotar": {
+    "elegida": "u",
+    "opciones": [
+     "v"
+    ],
+    "aviso": "Visa debe $100. Te sugiero pasar los otros $1 a Master.",
+    "boton": "Anotar y pasar lo que sobra",
+    "pagos": [
+     {
+      "debt": "u",
+      "total": 100.4,
+      "grp": "6kej5ssaue3t3y",
+      "cero": null,
+      "gave": null,
+      "date": "2026-10-02"
+     },
+     {
+      "debt": "v",
+      "total": 0.6,
+      "grp": "6kej5ssaue3t3y",
+      "cero": null,
+      "gave": [
+       "pay1",
+       "extra1",
+       "h8",
+       "debt1"
+      ],
+      "date": "2026-10-02"
+     }
+    ],
+    "nuevos_logros": [
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "xc": 1,
+    "toasts": [
+     "Pago anotado en 2 deudas. 8 horas a casa."
+    ],
+    "saldos": {
+     "u": 0,
+     "v": 49.4
+    },
+    "historial": 0
+   },
+   "despues": {
+    "saldos": {
+     "u": 0,
+     "v": 49.4
+    },
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "xc": 1,
+    "pagos": 2,
+    "orden": [
+     "v"
+    ],
+    "grps": [
+     "6kej5ssaue3t3y",
+     "6kej5ssaue3t3y"
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "6kej5ssaue3t3y",
+     "6kej5ssaue3t3y"
+    ]
+   },
+   "si": {
+    "pregunta": "¿Deshacer el último pago de $101? El saldo vuelve a como estaba.",
+    "quitados": 2,
+    "logros_quitados": [
+     "pay1",
+     "extra1",
+     "h8",
+     "debt1"
+    ],
+    "earned": [
+     "plan",
+     "ess"
+    ],
+    "xc": 0,
+    "toasts": [
+     "Último pago deshecho."
+    ],
+    "saldos": {
+     "u": 100.4,
+     "v": 50
+    },
+    "pagos": []
+   },
+   "anotar2": {
+    "elegida": "u",
+    "opciones": [
+     "v"
+    ],
+    "aviso": "Visa debe $100. Te sugiero pasar los otros $50 a Master.",
+    "boton": "Anotar y pasar lo que sobra",
+    "pagos": [
+     {
+      "debt": "u",
+      "total": 100.4,
+      "grp": "s9fshwidzhszul",
+      "cero": null,
+      "gave": null,
+      "date": "2026-10-02"
+     },
+     {
+      "debt": "v",
+      "total": 49.7,
+      "grp": "s9fshwidzhszul",
+      "cero": 0.3,
+      "gave": [
+       "pay1",
+       "ontime1",
+       "extra1",
+       "h8",
+       "debt1",
+       "debtall"
+      ],
+      "date": "2026-10-02"
+     }
+    ],
+    "nuevos_logros": [
+     "pay1",
+     "ontime1",
+     "extra1",
+     "h8",
+     "debt1",
+     "debtall"
+    ],
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "ontime1",
+     "extra1",
+     "h8",
+     "debt1",
+     "debtall"
+    ],
+    "xc": 1,
+    "toasts": [
+     "Pago anotado en 2 deudas. 12 horas a casa."
+    ],
+    "saldos": {
+     "u": 0,
+     "v": 0
+    },
+    "historial": 0
+   },
+   "final": {
+    "saldos": {
+     "u": 0,
+     "v": 0
+    },
+    "earned": [
+     "plan",
+     "ess",
+     "pay1",
+     "ontime1",
+     "extra1",
+     "h8",
+     "debt1",
+     "debtall"
+    ],
+    "xc": 1,
+    "pagos": 2,
+    "orden": [],
+    "grps": [
+     "s9fshwidzhszul",
+     "s9fshwidzhszul"
+    ],
+    "respaldo_ok": true,
+    "respaldo_grps": [
+     "s9fshwidzhszul",
+     "s9fshwidzhszul"
+    ]
+   },
+   "errores": []
+  }
+ }
+}

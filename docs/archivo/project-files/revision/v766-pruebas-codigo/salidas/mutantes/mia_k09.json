@@ -1,0 +1,26 @@
+{
+ "A": {
+  "n": 4,
+  "ok": 4,
+  "mal": [],
+  "cuentas": {
+   "aviso_por_hora": 2,
+   "otro_54": 1,
+   "otro_1,49": 1,
+   "tarjeta_60": 1,
+   "tarjeta_48": 1
+  }
+ },
+ "B": {
+  "n": 79,
+  "ok": 79,
+  "mal": []
+ },
+ "C": {
+  "n": 30,
+  "ok": 30,
+  "mal": []
+ },
+ "ida_y_vuelta_1_112": true,
+ "errores": []
+}

@@ -1,0 +1,234 @@
+[
+{
+"id": "v_q16",
+"base": "v",
+"cmd": [
+"python3",
+"v7113/quincena16.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "v_cam",
+"base": "v",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "v_k001",
+"base": "v",
+"cmd": [
+"python3",
+"v7113/k001_quincena.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "v_c10",
+"base": "v",
+"cmd": [
+"python3",
+"v780test.py"
+],
+"env": {
+"SOLO": "c10"
+},
+"tope": 3000
+},
+{
+"id": "v_g787",
+"base": "v",
+"cmd": [
+"python3",
+"v787/gratis.py"
+],
+"env": {
+"SOLO": "g03,g04,g05,g11"
+},
+"tope": 3000
+},
+{
+"id": "v_q20",
+"base": "v",
+"cmd": [
+"python3",
+"v764/q20.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "v_p07",
+"base": "v",
+"cmd": [
+"python3",
+"v763/p07.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "v_ach",
+"base": "v",
+"cmd": [
+"python3",
+"achtest.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "v_math",
+"base": "v",
+"cmd": [
+"python3",
+"mathcheck.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "v_inv",
+"base": "v",
+"cmd": [
+"python3",
+"invariantes.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "n_q16",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/quincena16.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "n_cam",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "n_k001",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/k001_quincena.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "n_c10",
+"base": "n",
+"cmd": [
+"python3",
+"v780test.py"
+],
+"env": {
+"SOLO": "c10"
+},
+"tope": 3000
+},
+{
+"id": "n_g787",
+"base": "n",
+"cmd": [
+"python3",
+"v787/gratis.py"
+],
+"env": {
+"SOLO": "g03,g04,g05,g11"
+},
+"tope": 3000
+},
+{
+"id": "n_q20",
+"base": "n",
+"cmd": [
+"python3",
+"v764/q20.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "n_p07",
+"base": "n",
+"cmd": [
+"python3",
+"v763/p07.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "n_ach",
+"base": "n",
+"cmd": [
+"python3",
+"achtest.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "n_math",
+"base": "n",
+"cmd": [
+"python3",
+"mathcheck.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "n_inv",
+"base": "n",
+"cmd": [
+"python3",
+"invariantes.py"
+],
+"env": {},
+"tope": 3000
+},
+{
+"id": "v_k10",
+"base": "v",
+"cmd": [
+"python3",
+"k063test.py"
+],
+"env": {
+"SOLO": "k10-camino"
+},
+"tope": 3000
+},
+{
+"id": "n_k10",
+"base": "n",
+"cmd": [
+"python3",
+"k063test.py"
+],
+"env": {
+"SOLO": "k10-camino"
+},
+"tope": 3000
+}
+]

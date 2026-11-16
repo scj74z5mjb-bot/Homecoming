@@ -1,0 +1,169 @@
+{
+ "app": "app",
+ "k3_las_dos": {
+  "mp": [
+   {
+    "id": "a",
+    "amount": 10300,
+    "paid": true,
+    "paidTotal": 10300,
+    "part": 0,
+    "plan": 10300,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "amount": 20333,
+    "paid": true,
+    "paidTotal": 20333,
+    "part": 0,
+    "plan": 20333,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "suma_filas": 30633,
+  "p": {
+   "debt": 30633,
+   "plan": 100000,
+   "paid": 30633,
+   "pm": 30633,
+   "rest": 0,
+   "live": false
+  },
+  "free": 469367,
+  "saldos": [
+   [
+    "a",
+    0
+   ],
+   [
+    "b",
+    0
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    false
+   ],
+   [
+    "b",
+    false
+   ]
+  ],
+  "meses": 0,
+  "termina": {
+   "m": 1,
+   "sh": 0,
+   "q": true
+  },
+  "meta": null,
+  "masA": [],
+  "quincena": null,
+  "stickers": [
+   [
+    "debt1",
+    true
+   ],
+   [
+    "debtall",
+    true
+   ]
+  ],
+  "ics": [],
+  "cero": [],
+  "tu_mes_deudas": [
+   "Pagadas este mes ✓ −₡30,633 [ok]"
+  ],
+  "tu_mes_total": "Lo que te queda₡469,367›",
+  "hay_payOrder": true,
+  "hoy": "TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡30,633 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 2 pagos del mes 2 ya pagados ›",
+  "pagos": [
+   {
+    "id": "a",
+    "T": 10300,
+    "interes": 300
+   },
+   {
+    "id": "b",
+    "T": 20333,
+    "interes": 333
+   }
+  ],
+  "errores": [],
+  "ms_500_monthParts": 5
+ },
+ "k3_solo_cuotas": {
+  "mp": [
+   {
+    "id": "t",
+    "amount": 20000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 20000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "suma_filas": 20000,
+  "p": {
+   "debt": 20000,
+   "plan": 100000,
+   "paid": 0,
+   "pm": 0,
+   "rest": 0,
+   "live": true
+  },
+  "free": 480000,
+  "saldos": [
+   [
+    "t",
+    120000
+   ]
+  ],
+  "liveName": [
+   [
+    "t",
+    true
+   ]
+  ],
+  "meses": 6,
+  "termina": {
+   "m": 6,
+   "sh": 0,
+   "q": true
+  },
+  "meta": "t",
+  "masA": [],
+  "quincena": null,
+  "stickers": [
+   [
+    "debt1",
+    false
+   ],
+   [
+    "debtall",
+    false
+   ]
+  ],
+  "ics": [
+   "t"
+  ],
+  "cero": [],
+  "tu_mes_deudas": [
+   "Por pagar −₡20,000"
+  ],
+  "tu_mes_total": "Lo que te queda₡480,000›",
+  "hay_payOrder": true,
+  "hoy": "TU PRÓXIMO PAGO ₡20,000 Tele Toca pagar el 10. Ya pagué Recordármelo en el calendario ›",
+  "pagos": [],
+  "errores": [],
+  "ms_500_monthParts": 18
+ }
+}

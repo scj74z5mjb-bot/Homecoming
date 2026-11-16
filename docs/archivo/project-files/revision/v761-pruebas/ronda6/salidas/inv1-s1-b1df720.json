@@ -1,0 +1,251 @@
+[
+ {
+  "k": 28,
+  "met": "avalanche",
+  "bud": 91000,
+  "pasos": [
+   [
+    "extra_otra",
+    "d0",
+    20000,
+    true
+   ],
+   [
+    "media",
+    "d1",
+    28350
+   ],
+   [
+    "extra_otra",
+    "d0",
+    31500,
+    true
+   ],
+   [
+    "fila",
+    "d0",
+    526
+   ],
+   [
+    "media",
+    "d1",
+    30318
+   ]
+  ],
+  "fallas": [
+   "(c) paso 3: la plata extra a d0 cambió la deuda del mes de d0 a None"
+  ],
+  "ds": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Visa Roja",
+    "type": "loan",
+    "balance": 52000,
+    "apr": 30,
+    "min": 5000,
+    "due": 15,
+    "ins": 1500
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 255000,
+    "apr": 12,
+    "min": 26000,
+    "due": 15,
+    "ins": 0
+   }
+  ]
+ },
+ {
+  "k": 30,
+  "met": "snowball",
+  "bud": 99000,
+  "pasos": [
+   [
+    "extra_otra",
+    "d0",
+    33500,
+    true
+   ],
+   [
+    "fila",
+    "d0",
+    510
+   ]
+  ],
+  "fallas": [
+   "(c) paso 0: la plata extra a d0 cambió la deuda del mes de d0 a d1"
+  ],
+  "ds": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Visa Roja",
+    "type": "card",
+    "balance": 34000,
+    "apr": 24,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 681000,
+    "apr": 36,
+    "min": 34000,
+    "due": 15,
+    "ins": 1500
+   }
+  ]
+ },
+ {
+  "k": 92,
+  "met": "avalanche",
+  "bud": 62001,
+  "pasos": [
+   [
+    "fila",
+    "d0",
+    50000
+   ],
+   [
+    "extra_meta",
+    "d1",
+    60000,
+    true
+   ],
+   [
+    "media",
+    "d0",
+    1698
+   ],
+   [
+    "extra_otra",
+    "d1",
+    6500,
+    true
+   ],
+   [
+    "media",
+    "d0",
+    4148
+   ],
+   [
+    "extra_meta",
+    "d0",
+    5000,
+    true
+   ]
+  ],
+  "fallas": [
+   "(c) paso 3: la plata extra a d1 cambió la deuda del mes de d1 a None"
+  ],
+  "ds": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Visa Roja",
+    "type": "card",
+    "balance": 495000,
+    "apr": 18,
+    "min": 50000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 67000,
+    "apr": 18,
+    "min": 7000,
+    "due": 15,
+    "ins": 1500
+   }
+  ]
+ },
+ {
+  "k": 129,
+  "met": "snowball",
+  "bud": 125000,
+  "pasos": [
+   [
+    "media",
+    "d2",
+    24500
+   ],
+   [
+    "media",
+    "d1",
+    7500
+   ],
+   [
+    "extra_otra",
+    "d0",
+    60000,
+    true
+   ],
+   [
+    "fila",
+    "d2",
+    84500
+   ],
+   [
+    "media",
+    "d1",
+    3750
+   ],
+   [
+    "media",
+    "d1",
+    1875
+   ]
+  ],
+  "fallas": [
+   "(c) paso 2: la plata extra a d0 cambió la deuda del mes de d0 a None"
+  ],
+  "ds": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Visa Roja",
+    "type": "card",
+    "balance": 61000,
+    "apr": 0,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "cuotas",
+    "balance": 75000,
+    "apr": 0,
+    "min": 15000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d2",
+    "onb": false,
+    "name": "Moto Verde",
+    "type": "loan",
+    "balance": 454000,
+    "apr": 12,
+    "min": 45000,
+    "due": 15,
+    "ins": 1500
+   }
+  ]
+ }
+]

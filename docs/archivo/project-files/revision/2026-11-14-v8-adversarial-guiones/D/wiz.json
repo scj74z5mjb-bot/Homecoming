@@ -1,0 +1,1040 @@
+[
+ {
+  "s": 0,
+  "p": "tema",
+  "a": {
+   "wiz": {
+    "step": 0,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 0,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "dark",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 0,
+  "p": "recarga",
+  "a": {
+   "wiz": {
+    "step": 0,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 0,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 0,
+  "p": "atras",
+  "a": {
+   "wiz": {
+    "step": 0,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": null,
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 0,
+  "p": "dobleSig",
+  "a": {
+   "wiz": {
+    "step": 0,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 1,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wName": "",
+    "wBal": ""
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 1,
+  "p": "tema",
+  "a": {
+   "wiz": {
+    "step": 1,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wName": "Tarjeta nueva D",
+    "wBal": "333,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 1,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wName": "Tarjeta nueva D",
+    "wBal": "333,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "dark",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 1,
+  "p": "recarga",
+  "a": {
+   "wiz": {
+    "step": 1,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wName": "Tarjeta nueva D",
+    "wBal": "333,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 1,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wName": "",
+    "wBal": ""
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": [
+   "campo wName: «Tarjeta nueva D» → «»",
+   "campo wBal: «333,000» → «»"
+  ]
+ },
+ {
+  "s": 1,
+  "p": "atras",
+  "a": {
+   "wiz": {
+    "step": 1,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wName": "Tarjeta nueva D",
+    "wBal": "333,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 0,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 1,
+  "p": "dobleSig",
+  "a": {
+   "wiz": {
+    "step": 1,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wName": "Tarjeta nueva D",
+    "wBal": "333,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 1,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wName": "Tarjeta nueva D",
+    "wBal": "333,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 2,
+  "p": "tema",
+  "a": {
+   "wiz": {
+    "step": 2,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wBudget": "444,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 2,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wBudget": "444,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "dark",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 2,
+  "p": "recarga",
+  "a": {
+   "wiz": {
+    "step": 2,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wBudget": "444,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 2,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wBudget": "84,500"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": [
+   "campo wBudget: «444,000» → «84,500»"
+  ]
+ },
+ {
+  "s": 2,
+  "p": "atras",
+  "a": {
+   "wiz": {
+    "step": 2,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wBudget": "444,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 1,
+    "n": 3,
+    "budget": 879500,
+    "fund": 60000
+   },
+   "campos": {
+    "wName": "",
+    "wBal": ""
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 2,
+  "p": "dobleSig",
+  "a": {
+   "wiz": {
+    "step": 2,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wBudget": "444,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 3,
+    "n": 3,
+    "budget": 879500,
+    "fund": 60000
+   },
+   "campos": {
+    "wFund": "60,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 3,
+  "p": "tema",
+  "a": {
+   "wiz": {
+    "step": 3,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wFund": "22,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 3,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wFund": "22,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "dark",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 3,
+  "p": "recarga",
+  "a": {
+   "wiz": {
+    "step": 3,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wFund": "22,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 3,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wFund": "60,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": [
+   "campo wFund: «22,000» → «60,000»"
+  ]
+ },
+ {
+  "s": 3,
+  "p": "atras",
+  "a": {
+   "wiz": {
+    "step": 3,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wFund": "22,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 2,
+    "n": 3,
+    "budget": 520000,
+    "fund": 22000
+   },
+   "campos": {
+    "wBudget": "84,500"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 3,
+  "p": "dobleSig",
+  "a": {
+   "wiz": {
+    "step": 3,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wFund": "22,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 4,
+    "n": 3,
+    "budget": 520000,
+    "fund": 22000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 4,
+  "p": "tema",
+  "a": {
+   "wiz": {
+    "step": 4,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 4,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "dark",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 4,
+  "p": "recarga",
+  "a": {
+   "wiz": {
+    "step": 4,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 4,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 4,
+  "p": "atras",
+  "a": {
+   "wiz": {
+    "step": 4,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 3,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {
+    "wFund": "60,000"
+   },
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 4,
+  "p": "dobleSig",
+  "a": {
+   "wiz": {
+    "step": 4,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 5,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 5,
+  "p": "tema",
+  "a": {
+   "wiz": {
+    "step": 5,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 5,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "dark",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 5,
+  "p": "recarga",
+  "a": {
+   "wiz": {
+    "step": 5,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 5,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 5,
+  "p": "atras",
+  "a": {
+   "wiz": {
+    "step": 5,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": {
+    "step": 4,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ },
+ {
+  "s": 5,
+  "p": "dobleSig",
+  "a": {
+   "wiz": {
+    "step": 5,
+    "n": 3,
+    "budget": 520000,
+    "fund": 60000
+   },
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "b": {
+   "wiz": null,
+   "campos": {},
+   "guardado": {
+    "deudas": 3,
+    "budget": 520000,
+    "fondo": 60000,
+    "planDone": true,
+    "metodo": "snowball"
+   },
+   "theme": "light",
+   "vacia": false
+  },
+  "mal": []
+ }
+]

@@ -1,0 +1,731 @@
+{
+ "caso": "t03-anio",
+ "app": "<revisor>/mut/m5_mes_de_cobro_resta",
+ "letra": "la del contenedor",
+ "info_a_al_empezar_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡15,000 · False"
+ ],
+ "ok_a_al_empezar_filas_como_6t": true,
+ "ok_a_al_empezar_menos_pegado": true,
+ "info_a_al_empezar_cuenta": {
+  "llega": 900000,
+  "filas_restan": -535000,
+  "total_visto": 365000,
+  "modelo": 365000,
+  "yr": 15000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_a_al_empezar_filas_suman_lo_que_te_queda": true,
+ "ok_a_al_empezar_lo_que_te_queda": true,
+ "ok_a_al_empezar_arriba_igual": true,
+ "ok_a_al_empezar_hoy_igual": true,
+ "ok_a_al_empezar_cajita_gastos_del_anio": true,
+ "info_a_al_empezar_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "diciembre",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "marzo",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  },
+  "Matrícula": {
+   "linea": "Pagado ✓",
+   "monto": "₡90,000",
+   "debajo": "Una sola vez"
+  }
+ },
+ "ok_a_al_empezar_lista_anual_como_la_cuenta": true,
+ "ok_a_al_empezar_fila_gastos_del_anio": true,
+ "ok_b_toca_ya_lo_pague": true,
+ "info_b_guardado_r1": {
+  "id": "r1",
+  "name": "Regalos de diciembre",
+  "amount": 120000,
+  "month": 12,
+  "paid": "2026-10-28"
+ },
+ "info_b_regalos_pagado_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡5,000 · False"
+ ],
+ "ok_b_regalos_pagado_filas_como_6t": true,
+ "ok_b_regalos_pagado_menos_pegado": true,
+ "info_b_regalos_pagado_cuenta": {
+  "llega": 900000,
+  "filas_restan": -525000,
+  "total_visto": 375000,
+  "modelo": 375000,
+  "yr": 5000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_b_regalos_pagado_filas_suman_lo_que_te_queda": true,
+ "ok_b_regalos_pagado_lo_que_te_queda": true,
+ "ok_b_regalos_pagado_arriba_igual": true,
+ "ok_b_regalos_pagado_hoy_igual": true,
+ "ok_b_regalos_pagado_cajita_gastos_del_anio": true,
+ "info_b_regalos_pagado_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "Pagado ✓",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "marzo",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  },
+  "Matrícula": {
+   "linea": "Pagado ✓",
+   "monto": "₡90,000",
+   "debajo": "Una sola vez"
+  }
+ },
+ "ok_b_regalos_pagado_lista_anual_como_la_cuenta": false,
+ "ok_b_regalos_pagado_fila_gastos_del_anio": true,
+ "ok_c_toca_ya_lo_pague": true,
+ "info_c_todos_pagados_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False"
+ ],
+ "ok_c_todos_pagados_filas_como_6t": true,
+ "ok_c_todos_pagados_menos_pegado": true,
+ "info_c_todos_pagados_cuenta": {
+  "llega": 900000,
+  "filas_restan": -520000,
+  "total_visto": 380000,
+  "modelo": 380000,
+  "yr": 0,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_c_todos_pagados_filas_suman_lo_que_te_queda": true,
+ "ok_c_todos_pagados_lo_que_te_queda": true,
+ "ok_c_todos_pagados_arriba_igual": true,
+ "ok_c_todos_pagados_hoy_igual": true,
+ "ok_c_todos_pagados_cajita_gastos_del_anio": true,
+ "info_c_todos_pagados_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "Pagado ✓",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "Pagado ✓",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  },
+  "Matrícula": {
+   "linea": "Pagado ✓",
+   "monto": "₡90,000",
+   "debajo": "Una sola vez"
+  }
+ },
+ "ok_c_todos_pagados_lista_anual_como_la_cuenta": false,
+ "ok_c_todos_pagados_fila_gastos_del_anio": true,
+ "ok_d_toca_todavia_no": true,
+ "info_d_seguro_de_vuelta_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡5,000 · False"
+ ],
+ "ok_d_seguro_de_vuelta_filas_como_6t": true,
+ "ok_d_seguro_de_vuelta_menos_pegado": true,
+ "info_d_seguro_de_vuelta_cuenta": {
+  "llega": 900000,
+  "filas_restan": -525000,
+  "total_visto": 375000,
+  "modelo": 375000,
+  "yr": 5000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_d_seguro_de_vuelta_filas_suman_lo_que_te_queda": true,
+ "ok_d_seguro_de_vuelta_lo_que_te_queda": true,
+ "ok_d_seguro_de_vuelta_arriba_igual": true,
+ "ok_d_seguro_de_vuelta_hoy_igual": true,
+ "ok_d_seguro_de_vuelta_cajita_gastos_del_anio": true,
+ "info_d_seguro_de_vuelta_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "Pagado ✓",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "marzo",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  },
+  "Matrícula": {
+   "linea": "Pagado ✓",
+   "monto": "₡90,000",
+   "debajo": "Una sola vez"
+  }
+ },
+ "ok_d_seguro_de_vuelta_lista_anual_como_la_cuenta": false,
+ "ok_d_seguro_de_vuelta_fila_gastos_del_anio": true,
+ "ok_e_toca_todavia_no": true,
+ "info_e_regalos_de_vuelta_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡15,000 · False"
+ ],
+ "ok_e_regalos_de_vuelta_filas_como_6t": true,
+ "ok_e_regalos_de_vuelta_menos_pegado": true,
+ "info_e_regalos_de_vuelta_cuenta": {
+  "llega": 900000,
+  "filas_restan": -535000,
+  "total_visto": 365000,
+  "modelo": 365000,
+  "yr": 15000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_e_regalos_de_vuelta_filas_suman_lo_que_te_queda": true,
+ "ok_e_regalos_de_vuelta_lo_que_te_queda": true,
+ "ok_e_regalos_de_vuelta_arriba_igual": true,
+ "ok_e_regalos_de_vuelta_hoy_igual": true,
+ "ok_e_regalos_de_vuelta_cajita_gastos_del_anio": true,
+ "info_e_regalos_de_vuelta_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "diciembre",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "marzo",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  },
+  "Matrícula": {
+   "linea": "Pagado ✓",
+   "monto": "₡90,000",
+   "debajo": "Una sola vez"
+  }
+ },
+ "ok_e_regalos_de_vuelta_lista_anual_como_la_cuenta": true,
+ "ok_e_regalos_de_vuelta_fila_gastos_del_anio": true,
+ "errores_es": [],
+ "ok_control_f_ingles": true,
+ "ok_f_toca_ya_lo_pague": true,
+ "info_f_ingles_regalos_pagado_filas": [
+  "Monthly income · None · ₡900,000 · False",
+  "Essentials · None · −₡400,000 · False",
+  "Your debts · To pay · −₡100,000 · False",
+  "Emergency savings · To set aside · −₡20,000 · False",
+  "Yearly costs · None · −₡5,000 · False"
+ ],
+ "ok_f_ingles_regalos_pagado_filas_como_6t": true,
+ "ok_f_ingles_regalos_pagado_menos_pegado": true,
+ "info_f_ingles_regalos_pagado_cuenta": {
+  "llega": 900000,
+  "filas_restan": -525000,
+  "total_visto": 375000,
+  "modelo": 375000,
+  "yr": 5000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_f_ingles_regalos_pagado_filas_suman_lo_que_te_queda": true,
+ "ok_f_ingles_regalos_pagado_lo_que_te_queda": true,
+ "ok_f_ingles_regalos_pagado_arriba_igual": true,
+ "ok_f_ingles_regalos_pagado_hoy_igual": true,
+ "ok_f_ingles_regalos_pagado_cajita_gastos_del_anio": true,
+ "info_f_ingles_regalos_pagado_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "Paid ✓",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 a month"
+  },
+  "Seguro": {
+   "linea": "March",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 a month"
+  },
+  "Matrícula": {
+   "linea": "Paid ✓",
+   "monto": "₡90,000",
+   "debajo": "Just once"
+  }
+ },
+ "ok_f_ingles_regalos_pagado_lista_anual_como_la_cuenta": false,
+ "ok_f_ingles_regalos_pagado_fila_gastos_del_anio": true,
+ "errores_en": [],
+ "_resultado": "FALLA: ok_b_regalos_pagado_lista_anual_como_la_cuenta, ok_c_todos_pagados_lista_anual_como_la_cuenta, ok_d_seguro_de_vuelta_lista_anual_como_la_cuenta, ok_f_ingles_regalos_pagado_lista_anual_como_la_cuenta",
+ "_segundos": 20.2
+}
+{
+ "caso": "t04-reloj",
+ "app": "<revisor>/mut/m5_mes_de_cobro_resta",
+ "letra": "la del contenedor",
+ "ok_control_a_28oct_modelo_igual_al_ejemplo": true,
+ "info_a_28oct_fecha_en_la_app": "2026-10-28",
+ "info_a_28oct_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡5,000 · False"
+ ],
+ "ok_a_28oct_filas_como_6t": true,
+ "ok_a_28oct_menos_pegado": true,
+ "info_a_28oct_cuenta": {
+  "llega": 900000,
+  "filas_restan": -525000,
+  "total_visto": 375000,
+  "modelo": 375000,
+  "yr": 5000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_a_28oct_filas_suman_lo_que_te_queda": true,
+ "ok_a_28oct_lo_que_te_queda": true,
+ "ok_a_28oct_arriba_igual": true,
+ "ok_a_28oct_hoy_igual": true,
+ "ok_a_28oct_cajita_gastos_del_anio": true,
+ "info_a_28oct_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "Pagado ✓",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "marzo",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  }
+ },
+ "ok_a_28oct_lista_anual_como_la_cuenta": false,
+ "errores_a_28oct": [],
+ "ok_control_b_31dic_modelo_igual_al_ejemplo": true,
+ "info_b_31dic_fecha_en_la_app": "2026-12-31",
+ "info_b_31dic_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡15,000 · False"
+ ],
+ "ok_b_31dic_filas_como_6t": false,
+ "info_b_31dic_esperadas": [
+  "Te llega al mes ·  · 900000 · False",
+  "Lo básico ·  · -400000 · False",
+  "Tus deudas · Por pagar · -100000 · False",
+  "Ahorro de emergencia · Por apartar · -20000 · False",
+  "Gastos del año ·  · -5000 · False"
+ ],
+ "ok_b_31dic_menos_pegado": true,
+ "info_b_31dic_cuenta": {
+  "llega": 900000,
+  "filas_restan": -535000,
+  "total_visto": 365000,
+  "modelo": 375000,
+  "yr": 5000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_b_31dic_filas_suman_lo_que_te_queda": true,
+ "ok_b_31dic_lo_que_te_queda": false,
+ "ok_b_31dic_arriba_igual": false,
+ "ok_b_31dic_hoy_igual": false,
+ "ok_b_31dic_cajita_gastos_del_anio": false,
+ "info_b_31dic_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "Pagado ✓",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "marzo",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  }
+ },
+ "ok_b_31dic_lista_anual_como_la_cuenta": false,
+ "errores_b_31dic": [],
+ "ok_control_c_1ene_modelo_igual_al_ejemplo": true,
+ "info_c_1ene_fecha_en_la_app": "2027-1-1",
+ "info_c_1ene_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡15,000 · False"
+ ],
+ "ok_c_1ene_filas_como_6t": true,
+ "ok_c_1ene_menos_pegado": true,
+ "info_c_1ene_cuenta": {
+  "llega": 900000,
+  "filas_restan": -535000,
+  "total_visto": 365000,
+  "modelo": 365000,
+  "yr": 15000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_c_1ene_filas_suman_lo_que_te_queda": true,
+ "ok_c_1ene_lo_que_te_queda": true,
+ "ok_c_1ene_arriba_igual": true,
+ "ok_c_1ene_hoy_igual": true,
+ "ok_c_1ene_cajita_gastos_del_anio": true,
+ "info_c_1ene_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "diciembre",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "marzo",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  }
+ },
+ "ok_c_1ene_lista_anual_como_la_cuenta": true,
+ "errores_c_1ene": [],
+ "ok_control_d_31mar_modelo_igual_al_ejemplo": true,
+ "info_d_31mar_fecha_en_la_app": "2027-3-31",
+ "info_d_31mar_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡15,000 · False"
+ ],
+ "ok_d_31mar_filas_como_6t": false,
+ "info_d_31mar_esperadas": [
+  "Te llega al mes ·  · 900000 · False",
+  "Lo básico ·  · -400000 · False",
+  "Tus deudas · Por pagar · -100000 · False",
+  "Ahorro de emergencia · Por apartar · -20000 · False",
+  "Gastos del año ·  · -10000 · False"
+ ],
+ "ok_d_31mar_menos_pegado": true,
+ "info_d_31mar_cuenta": {
+  "llega": 900000,
+  "filas_restan": -535000,
+  "total_visto": 365000,
+  "modelo": 370000,
+  "yr": 10000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_d_31mar_filas_suman_lo_que_te_queda": true,
+ "ok_d_31mar_lo_que_te_queda": false,
+ "ok_d_31mar_arriba_igual": false,
+ "ok_d_31mar_hoy_igual": false,
+ "ok_d_31mar_cajita_gastos_del_anio": false,
+ "info_d_31mar_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "diciembre",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "Pagado ✓",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  }
+ },
+ "ok_d_31mar_lista_anual_como_la_cuenta": false,
+ "errores_d_31mar": [],
+ "ok_control_e_1abr_modelo_igual_al_ejemplo": true,
+ "info_e_1abr_fecha_en_la_app": "2027-4-1",
+ "info_e_1abr_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡15,000 · False"
+ ],
+ "ok_e_1abr_filas_como_6t": true,
+ "ok_e_1abr_menos_pegado": true,
+ "info_e_1abr_cuenta": {
+  "llega": 900000,
+  "filas_restan": -535000,
+  "total_visto": 365000,
+  "modelo": 365000,
+  "yr": 15000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_e_1abr_filas_suman_lo_que_te_queda": true,
+ "ok_e_1abr_lo_que_te_queda": true,
+ "ok_e_1abr_arriba_igual": true,
+ "ok_e_1abr_hoy_igual": true,
+ "ok_e_1abr_cajita_gastos_del_anio": true,
+ "info_e_1abr_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "diciembre",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "marzo",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  }
+ },
+ "ok_e_1abr_lista_anual_como_la_cuenta": true,
+ "errores_e_1abr": [],
+ "ok_control_f_ciclo_pasado_modelo_igual_al_ejemplo": true,
+ "info_f_ciclo_pasado_fecha_en_la_app": "2026-10-28",
+ "info_f_ciclo_pasado_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡15,000 · False"
+ ],
+ "ok_f_ciclo_pasado_filas_como_6t": true,
+ "ok_f_ciclo_pasado_menos_pegado": true,
+ "info_f_ciclo_pasado_cuenta": {
+  "llega": 900000,
+  "filas_restan": -535000,
+  "total_visto": 365000,
+  "modelo": 365000,
+  "yr": 15000,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_f_ciclo_pasado_filas_suman_lo_que_te_queda": true,
+ "ok_f_ciclo_pasado_lo_que_te_queda": true,
+ "ok_f_ciclo_pasado_arriba_igual": true,
+ "ok_f_ciclo_pasado_hoy_igual": true,
+ "ok_f_ciclo_pasado_cajita_gastos_del_anio": true,
+ "info_f_ciclo_pasado_lista_anual": {
+  "Regalos de diciembre": {
+   "linea": "diciembre",
+   "monto": "₡120,000",
+   "debajo": "₡10,000 al mes"
+  },
+  "Seguro": {
+   "linea": "marzo",
+   "monto": "₡60,000",
+   "debajo": "₡5,000 al mes"
+  }
+ },
+ "ok_f_ciclo_pasado_lista_anual_como_la_cuenta": true,
+ "errores_f_ciclo_pasado": [],
+ "_resultado": "FALLA: ok_a_28oct_lista_anual_como_la_cuenta, ok_b_31dic_filas_como_6t, ok_b_31dic_lo_que_te_queda, ok_b_31dic_arriba_igual, ok_b_31dic_hoy_igual, ok_b_31dic_cajita_gastos_del_anio, ok_b_31dic_lista_anual_como_la_cuenta, ok_d_31mar_filas_como_6t, ok_d_31mar_lo_que_te_queda, ok_d_31mar_arriba_igual, ok_d_31mar_hoy_igual, ok_d_31mar_cajita_gastos_del_anio, ok_d_31mar_lista_anual_como_la_cuenta",
+ "_segundos": 16.2
+}
+{
+ "caso": "t05-suma",
+ "app": "<revisor>/mut/m5_mes_de_cobro_resta",
+ "letra": "la del contenedor",
+ "info_a_medio_colon_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡17,500 · False"
+ ],
+ "ok_a_medio_colon_filas_como_6t": false,
+ "info_a_medio_colon_esperadas": [
+  "Te llega al mes ·  · 900000 · False",
+  "Lo básico ·  · -400000 · False",
+  "Tus deudas · Por pagar · -100000 · False",
+  "Ahorro de emergencia · Apartado ✓ · ('par1', 20000, 8000.5) · True",
+  "Ahorro de emergencia · Por apartar · ('par2', 20000, 8000.5) · False",
+  "Gastos del año ·  · -17500 · False"
+ ],
+ "ok_a_medio_colon_ahorro_par_suma_fm": false,
+ "ok_a_medio_colon_ahorro_par_montos": false,
+ "ok_a_medio_colon_menos_pegado": true,
+ "info_a_medio_colon_cuenta": {
+  "llega": 900000,
+  "filas_restan": -537500,
+  "total_visto": 362500,
+  "modelo": 362500,
+  "yr": 17500,
+  "fm": 20000,
+  "A": 8000.5,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_a_medio_colon_filas_suman_lo_que_te_queda": true,
+ "ok_a_medio_colon_lo_que_te_queda": true,
+ "ok_a_medio_colon_arriba_igual": true,
+ "ok_a_medio_colon_hoy_igual": true,
+ "ok_a_medio_colon_cajita_gastos_del_anio": true,
+ "errores_a_medio_colon": [],
+ "info_b_casi_justo_abajo_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡17,500 · False"
+ ],
+ "ok_b_casi_justo_abajo_filas_como_6t": false,
+ "info_b_casi_justo_abajo_esperadas": [
+  "Te llega al mes ·  · 900000 · False",
+  "Lo básico ·  · -400000 · False",
+  "Tus deudas · Por pagar · -100000 · False",
+  "Ahorro de emergencia · Apartado ✓ · ('par1', 20000, 19999.4) · True",
+  "Ahorro de emergencia · Por apartar · ('par2', 20000, 19999.4) · False",
+  "Gastos del año ·  · -17500 · False"
+ ],
+ "ok_b_casi_justo_abajo_ahorro_par_suma_fm": false,
+ "ok_b_casi_justo_abajo_ahorro_par_montos": false,
+ "ok_b_casi_justo_abajo_menos_pegado": true,
+ "info_b_casi_justo_abajo_cuenta": {
+  "llega": 900000,
+  "filas_restan": -537500,
+  "total_visto": 362500,
+  "modelo": 362500,
+  "yr": 17500,
+  "fm": 20000,
+  "A": 19999.4,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_b_casi_justo_abajo_filas_suman_lo_que_te_queda": true,
+ "ok_b_casi_justo_abajo_lo_que_te_queda": true,
+ "ok_b_casi_justo_abajo_arriba_igual": true,
+ "ok_b_casi_justo_abajo_hoy_igual": true,
+ "ok_b_casi_justo_abajo_cajita_gastos_del_anio": true,
+ "ok_b_casi_justo_abajo_montos": false,
+ "errores_b_casi_justo_abajo": [],
+ "info_c_casi_justo_margen_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Por pagar · −₡100,000 · False",
+  "Ahorro de emergencia · Apartado ✓ · −₡20,000 · True",
+  "Gastos del año · None · −₡17,500 · False"
+ ],
+ "ok_c_casi_justo_margen_filas_como_6t": true,
+ "ok_c_casi_justo_margen_menos_pegado": true,
+ "info_c_casi_justo_margen_cuenta": {
+  "llega": 900000,
+  "filas_restan": -537500,
+  "total_visto": 362500,
+  "modelo": 362500,
+  "yr": 17500,
+  "fm": 20000,
+  "A": 19999.6,
+  "D": 100000,
+  "P": 0
+ },
+ "ok_c_casi_justo_margen_filas_suman_lo_que_te_queda": true,
+ "ok_c_casi_justo_margen_lo_que_te_queda": true,
+ "ok_c_casi_justo_margen_arriba_igual": true,
+ "ok_c_casi_justo_margen_hoy_igual": true,
+ "ok_c_casi_justo_margen_cajita_gastos_del_anio": true,
+ "errores_c_casi_justo_margen": [],
+ "info_d_pagos_con_centimos_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Pagadas 1 de 3 · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡17,500 · False"
+ ],
+ "ok_d_pagos_con_centimos_filas_como_6t": false,
+ "info_d_pagos_con_centimos_esperadas": [
+  "Te llega al mes ·  · 900000 · False",
+  "Lo básico ·  · -400000 · False",
+  "Tus deudas · Pagado ✓ · -25000 · True",
+  "Tus deudas · Por pagar · -75000 · False",
+  "Ahorro de emergencia · Por apartar · -20000 · False",
+  "Gastos del año ·  · -17500 · False"
+ ],
+ "ok_d_pagos_con_centimos_menos_pegado": true,
+ "info_d_pagos_con_centimos_cuenta": {
+  "llega": 900000,
+  "filas_restan": -537500,
+  "total_visto": 362500,
+  "modelo": 362500,
+  "yr": 17500,
+  "fm": 20000,
+  "A": 0,
+  "D": 100000,
+  "P": 25000
+ },
+ "ok_d_pagos_con_centimos_filas_suman_lo_que_te_queda": true,
+ "ok_d_pagos_con_centimos_lo_que_te_queda": true,
+ "ok_d_pagos_con_centimos_arriba_igual": true,
+ "ok_d_pagos_con_centimos_hoy_igual": true,
+ "ok_d_pagos_con_centimos_cajita_gastos_del_anio": true,
+ "errores_d_pagos_con_centimos": [],
+ "info_e_todo_junto_filas": [
+  "Te llega al mes · None · ₡900,000 · False",
+  "Lo básico · None · −₡400,000 · False",
+  "Tus deudas · Pagadas 1 de 3 · −₡100,000 · False",
+  "Ahorro de emergencia · Por apartar · −₡20,000 · False",
+  "Gastos del año · None · −₡17,500 · False"
+ ],
+ "ok_e_todo_junto_filas_como_6t": false,
+ "info_e_todo_junto_esperadas": [
+  "Te llega al mes ·  · 900000 · False",
+  "Lo básico ·  · -400000 · False",
+  "Tus deudas · Pagado ✓ · -40000 · True",
+  "Tus deudas · Por pagar · -60000 · False",
+  "Ahorro de emergencia · Apartado ✓ · ('par1', 20000, 8000) · True",
+  "Ahorro de emergencia · Por apartar · ('par2', 20000, 8000) · False",
+  "Gastos del año ·  · -17500 · False"
+ ],
+ "ok_e_todo_junto_ahorro_par_suma_fm": false,
+ "ok_e_todo_junto_ahorro_par_montos": false,
+ "ok_e_todo_junto_menos_pegado": true,
+ "info_e_todo_junto_cuenta": {
+  "llega": 900000,
+  "filas_restan": -537500,
+  "total_visto": 362500,
+  "modelo": 362500,
+  "yr": 17500,
+  "fm": 20000,
+  "A": 8000,
+  "D": 100000,
+  "P": 40000
+ },
+ "ok_e_todo_junto_filas_suman_lo_que_te_queda": true,
+ "ok_e_todo_junto_lo_que_te_queda": true,
+ "ok_e_todo_junto_arriba_igual": true,
+ "ok_e_todo_junto_hoy_igual": true,
+ "ok_e_todo_junto_cajita_gastos_del_anio": true,
+ "ok_control_e_todo_junto_modelo": true,
+ "errores_e_todo_junto": [],
+ "_resultado": "FALLA: ok_a_medio_colon_filas_como_6t, ok_a_medio_colon_ahorro_par_suma_fm, ok_a_medio_colon_ahorro_par_montos, ok_b_casi_justo_abajo_filas_como_6t, ok_b_casi_justo_abajo_ahorro_par_suma_fm, ok_b_casi_justo_abajo_ahorro_par_montos, ok_b_casi_justo_abajo_montos, ok_d_pagos_con_centimos_filas_como_6t, ok_e_todo_junto_filas_como_6t, ok_e_todo_junto_ahorro_par_suma_fm, ok_e_todo_junto_ahorro_par_montos",
+ "_segundos": 13.1
+}
+{"resumen": "v7702test", "fallan": ["t03-anio", "t04-reloj", "t05-suma"]}

@@ -1,0 +1,1211 @@
+[
+ {
+  "k": 39,
+  "lang": "en",
+  "met": "avalanche",
+  "bud": 60001,
+  "monto": 300000,
+  "cent": [
+   "Banco Azul"
+  ],
+  "saldos": {
+   "Visa Roja": 0.18,
+   "Banco Azul": 0.2,
+   "Moto Verde": 204555.75,
+   "Casa Gris": 461347.0
+  },
+  "texto_distinto": [
+   "tp",
+   "ysi",
+   "p5txt"
+  ],
+  "fallas": [
+   "lo de más: ['Casa Gris'] y APP2 ['Visa Roja']",
+   "¿Y si…?: ['Casa Gris'] y APP2 ['Visa Roja', 'Casa Gris', 'Visa Roja', 'Casa Gris']",
+   "paso 4: ['Casa Gris', 'Casa Gris', 'Banco Azul'] y APP2 ['Visa Roja', 'Visa Roja', 'Casa Gris', 'Casa Gris', 'Moto Verde']",
+   "paso 5 «Empezás por»: ['Casa Gris'] y APP2 ['Visa Roja']",
+   "«Me cayó plata extra» marcada: ['Casa Gris'] y APP2 ['Visa Roja']",
+   "«Me cayó plata extra» texto: ['Casa Gris'] y APP2 ['Visa Roja']",
+   "¿Por qué este orden?: ['Casa Gris'] y APP2 ['Visa Roja']"
+  ],
+  "una_deuda": [],
+  "vivas0": 3,
+  "a": {
+   "va": [
+    "Casa Gris"
+   ],
+   "p5": "Casa Gris",
+   "extra": "Casa Gris",
+   "ysi": "That money goes to Casa Gris. You finish 7 months sooner and pay ₡109,013 less in interest."
+  },
+  "b": {
+   "va": [
+    "Visa Roja"
+   ],
+   "p5": "Visa Roja",
+   "extra": "Visa Roja",
+   "ysi": "With ₡1, Visa Roja is paid off. The other ₡299,999 goes to Casa Gris. You finish 7 months sooner and pay ₡109,013 less in interest. If that money comes in, log "
+  },
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 0.18,
+     "apr": 36.48,
+     "min": 14000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 0.2,
+     "apr": 18,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 204555.75,
+     "apr": 30,
+     "min": 22000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "card",
+     "balance": 461347.0,
+     "apr": 36,
+     "min": 14000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 483650,
+     "interest": 14269.18,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 14000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-08",
+     "total": 85629,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 22000,
+     "interest": 5525.75,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 14000,
+     "interest": 14140.41,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p5",
+     "debt": "d3",
+     "date": "2026-10-08",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "bud": 60001,
+   "met": "avalanche",
+   "monto": 300000,
+   "cent": [
+    1
+   ]
+  },
+  "la": {
+   "hoy": "Hi Today is Wednesday, October 14. How does this screen work? › YOUR NEXT PAYMENT ₡1,500 Banco Azul Due on the 15th. I paid See the 4 payments this month 3 already paid › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 128 h ₡665,903 · at ₡5,202 per hour of work Hours home 114 h See debt by debt › UNTIL PAYDAY You have ₡439,999 left until the 30th See how it adds up › Your next steps 2 of 4 done 01 Start your emergency savings Even a little. It keeps a surprise from turning into new debt. ›",
+   "extra_btn": true,
+   "extra_sel": "Casa Gris",
+   "extra_tip": "Your plan suggests Casa Gris: with that one you finish sooner.",
+   "tp": "YOUR PLAN ₡60,001 a month, to your debts Your payments ₡37,502 On top ₡22,499 Each month, in total ₡60,001 You pay ₡60,001 a month: ₡22,499 more than your payments. What you add on top goes to one debt at a time. What you add on top goes to Casa Gris. Everything is paid in about 15 months. WHICH GOES FIRST Smallest first Most expensive first If you pay the most expensive first, you pay ₡4,019 less interest in total. Why this order? › HOW MUCH GOES TO EACH DEBT THIS MONTH Visa Roja paid on the 5th ₡483,650 › Banco Azul this pays it off · due on the 15th ₡1,500 › Moto Verde paid on the 5th ₡22,000 › Casa Gris paid on the 5th ₡14,000 › They add up to ₡521,150: more than your monthly payment (₡60,001). It is what you already paid this month plus the payments still due, which have to be paid anyway. Change my payment What if…? Review my plan step by step",
+   "why": "Which is best for me? Your plan starts with Casa Gris. Highest interest first: you usually pay less. Smallest first: you see it at zero sooner. Got it",
+   "ysi": "That money goes to Casa Gris. You finish 7 months sooner and pay ₡109,013 less in interest.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Back STEP 4 OF 4 · HOW TO PAY Your plan starts with Casa Gris It charges the most interest (36% a year). It saves you ₡4,019 in interest compared with starting with the smallest. Start with Casa Gris Start with Banco Azul Which is best for me? ›",
+   "p5": "Casa Gris",
+   "p5txt": "‹ Back YOUR PLAN This is how you start Each month ₡60,001 4 debts You finish Dec 2027 in 15 months You start with Casa Gris Your payments ₡37,502 On top Change ₡22,499 This month you pay ₡521,150, because you already recorded payments that differ from your plan: Visa Roja paid on the 5th ₡483,650 › Banco Azul this pays it off ₡1,500 › Moto Verde paid on the 5th ₡22,000 › Casa Gris paid on the 5th ₡14,000 › Banco Azul reaches zero in October 2026 ₡1,500 move to Visa Roja You can change it in Debts. Start my plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  },
+  "lb": {
+   "hoy": "Hi Today is Wednesday, October 14. How does this screen work? › YOUR NEXT PAYMENT ₡1,500 Banco Azul Due on the 15th. I paid See the 4 payments this month 3 already paid › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 128 h ₡665,903 · at ₡5,202 per hour of work Hours home 114 h See debt by debt › UNTIL PAYDAY You have ₡439,999 left until the 30th See how it adds up › Your next steps 2 of 4 done 01 Start your emergency savings Even a little. It keeps a surprise from turning into new debt. ›",
+   "extra_btn": true,
+   "extra_sel": "Visa Roja",
+   "extra_tip": "Your plan suggests Visa Roja: with that one you finish sooner.",
+   "tp": "YOUR PLAN ₡60,001 a month, to your debts Your payments ₡37,502 On top ₡22,499 Each month, in total ₡60,001 You pay ₡60,001 a month: ₡22,499 more than your payments. What you add on top goes to one debt at a time. What you add on top goes to Visa Roja. Everything is paid in about 15 months. WHICH GOES FIRST Smallest first Most expensive first If you pay the most expensive first, you pay ₡4,019 less interest in total. Why this order? › HOW MUCH GOES TO EACH DEBT THIS MONTH Visa Roja paid on the 5th ₡483,650 › Banco Azul this pays it off · due on the 15th ₡1,500 › Moto Verde paid on the 5th ₡22,000 › Casa Gris paid on the 5th ₡14,000 › They add up to ₡521,150: more than your monthly payment (₡60,001). It is what you already paid this month plus the payments still due, which have to be paid anyway. Change my payment What if…? Review my plan step by step",
+   "why": "Which is best for me? Your plan starts with Visa Roja. Highest interest first: you usually pay less. Smallest first: you see it at zero sooner. Got it",
+   "ysi": "With ₡1, Visa Roja is paid off. The other ₡299,999 goes to Casa Gris. You finish 7 months sooner and pay ₡109,013 less in interest. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡1 to Visa Roja and ₡299,999 to Casa Gris.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Back STEP 4 OF 4 · HOW TO PAY Your plan starts with Visa Roja It is the smallest and also the one that charges the most interest. After Visa Roja, continuing with Casa Gris saves you ₡4,019 in interest compared with continuing with the smallest. Then Casa Gris Then Moto Verde Which is best for me? ›",
+   "p5": "Visa Roja",
+   "p5txt": "‹ Back YOUR PLAN This is how you start Each month ₡60,001 4 debts You finish Dec 2027 in 15 months You start with Visa Roja Your payments ₡37,502 On top Change ₡22,499 This month you pay ₡521,150, because you already recorded payments that differ from your plan: Visa Roja paid on the 5th ₡483,650 › Banco Azul this pays it off ₡1,500 › Moto Verde paid on the 5th ₡22,000 › Casa Gris paid on the 5th ₡14,000 › Banco Azul reaches zero in October 2026 ₡1,500 move to Visa Roja You can change it in Debts. Start my plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  }
+ },
+ {
+  "k": 49,
+  "lang": "en",
+  "met": "avalanche",
+  "bud": 109001,
+  "monto": 300000,
+  "cent": [
+   "Moto Verde"
+  ],
+  "saldos": {
+   "Visa Roja": 0.41,
+   "Banco Azul": 544600.8,
+   "Moto Verde": 0.8,
+   "Casa Gris": 551129.45
+  },
+  "texto_distinto": [
+   "tp",
+   "ysi",
+   "p5txt"
+  ],
+  "fallas": [
+   "lo de más: ['Banco Azul'] y APP2 ['Visa Roja']",
+   "¿Y si…?: ['Banco Azul'] y APP2 ['Visa Roja', 'Banco Azul', 'Visa Roja', 'Banco Azul']",
+   "paso 5 «Empezás por»: ['Banco Azul'] y APP2 ['Visa Roja']",
+   "«Me cayó plata extra» marcada: ['Banco Azul'] y APP2 ['Visa Roja']",
+   "«Me cayó plata extra» texto: ['Banco Azul'] y APP2 ['Visa Roja']",
+   "¿Por qué este orden?: ['Banco Azul'] y APP2 ['Visa Roja']"
+  ],
+  "una_deuda": [],
+  "vivas0": 3,
+  "a": {
+   "va": [
+    "Banco Azul"
+   ],
+   "p5": "Banco Azul",
+   "extra": "Banco Azul",
+   "ysi": "That money goes to Banco Azul. You finish 3 months sooner and pay ₡62,355 less in interest."
+  },
+  "b": {
+   "va": [
+    "Visa Roja"
+   ],
+   "p5": "Visa Roja",
+   "extra": "Visa Roja",
+   "ysi": "With ₡1, Visa Roja is paid off. The other ₡299,999 goes to Banco Azul. You finish 3 months sooner and pay ₡62,355 less in interest. If that money comes in, log "
+  },
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.41,
+     "apr": 36,
+     "min": 22000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 544600.8,
+     "apr": 24,
+     "min": 17000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 0.8,
+     "apr": 24,
+     "min": 53000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 551129.45,
+     "apr": 18,
+     "min": 17000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 228109,
+     "interest": 6643.96,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-08",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 17000.45,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-08",
+     "total": 532543,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "bud": 109001,
+   "met": "avalanche",
+   "monto": 300000,
+   "cent": [
+    2
+   ]
+  },
+  "la": {
+   "hoy": "Hi Today is Wednesday, October 14. How does this screen work? › YOUR NEXT PAYMENT ₡17,000 Banco Azul Due on the 15th. I paid See the 4 payments this month 1 already paid › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 211 h ₡1,095,731 · at ₡5,202 per hour of work Hours home 150 h See debt by debt › UNTIL PAYDAY You have ₡390,999 left until the 30th See how it adds up › Your next steps 2 of 4 done 01 Start your emergency savings Even a little. It keeps a surprise from turning into new debt. ›",
+   "extra_btn": true,
+   "extra_sel": "Banco Azul",
+   "extra_tip": "Your plan suggests Banco Azul: with that one you finish sooner.",
+   "tp": "YOUR PLAN ₡109,001 a month, to your debts Your payments ₡34,003 On top ₡74,998 Each month, in total ₡109,001 You pay ₡109,001 a month: ₡74,998 more than your payments. What you add on top goes to one debt at a time. What you add on top goes to Banco Azul. Everything is paid in about 12 months. HOW MUCH GOES TO EACH DEBT THIS MONTH Visa Roja paid on the 5th ₡228,109 › Banco Azul minimum · due on the 15th ₡17,000 › Moto Verde this pays it off · due on the 15th ₡1 › Casa Gris installment · due on the 15th ₡17,000 › They add up to ₡262,110: more than your monthly payment (₡109,001). It is what you already paid this month plus the payments still due, which have to be paid anyway. Change my payment What if…? Review my plan step by step",
+   "why": "Which is best for me? Your plan starts with Banco Azul. Highest interest first: you usually pay less. Smallest first: you see it at zero sooner. Got it",
+   "ysi": "That money goes to Banco Azul. You finish 3 months sooner and pay ₡62,355 less in interest.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Back STEP 4 OF 4 · HOW TO PAY Your plan starts with Banco Azul After this month's payments, it comes first both as the smallest and as the most expensive. You start with it either way. Start with Banco Azul Which is best for me? ›",
+   "p5": "Banco Azul",
+   "p5txt": "‹ Back YOUR PLAN This is how you start Each month ₡109,001 4 debts You finish Sep 2027 in 12 months You start with Banco Azul Your payments ₡34,003 On top Change ₡74,998 This month you pay ₡262,110, because you already recorded payments that differ from your plan: Visa Roja paid on the 5th ₡228,109 › Banco Azul minimum ₡17,000 › Moto Verde this pays it off ₡1 › Casa Gris installment ₡17,000 › Moto Verde reaches zero in October 2026 ₡1 move to Visa Roja You can change it in Debts. Start my plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  },
+  "lb": {
+   "hoy": "Hi Today is Wednesday, October 14. How does this screen work? › YOUR NEXT PAYMENT ₡17,000 Banco Azul Due on the 15th. I paid See the 4 payments this month 1 already paid › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 211 h ₡1,095,731 · at ₡5,202 per hour of work Hours home 150 h See debt by debt › UNTIL PAYDAY You have ₡390,999 left until the 30th See how it adds up › Your next steps 2 of 4 done 01 Start your emergency savings Even a little. It keeps a surprise from turning into new debt. ›",
+   "extra_btn": true,
+   "extra_sel": "Visa Roja",
+   "extra_tip": "Your plan suggests Visa Roja: with that one you finish sooner.",
+   "tp": "YOUR PLAN ₡109,001 a month, to your debts Your payments ₡34,003 On top ₡74,998 Each month, in total ₡109,001 You pay ₡109,001 a month: ₡74,998 more than your payments. What you add on top goes to one debt at a time. What you add on top goes to Visa Roja. Everything is paid in about 12 months. HOW MUCH GOES TO EACH DEBT THIS MONTH Visa Roja paid on the 5th ₡228,109 › Banco Azul minimum · due on the 15th ₡17,000 › Moto Verde this pays it off · due on the 15th ₡1 › Casa Gris installment · due on the 15th ₡17,000 › They add up to ₡262,110: more than your monthly payment (₡109,001). It is what you already paid this month plus the payments still due, which have to be paid anyway. Change my payment What if…? Review my plan step by step",
+   "why": "Which is best for me? Your plan starts with Visa Roja. Highest interest first: you usually pay less. Smallest first: you see it at zero sooner. Got it",
+   "ysi": "With ₡1, Visa Roja is paid off. The other ₡299,999 goes to Banco Azul. You finish 3 months sooner and pay ₡62,355 less in interest. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡1 to Visa Roja and ₡299,999 to Banco Azul.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Back STEP 4 OF 4 · HOW TO PAY Your plan starts with Banco Azul After this month's payments, it comes first both as the smallest and as the most expensive. You start with it either way. Start with Banco Azul Which is best for me? ›",
+   "p5": "Visa Roja",
+   "p5txt": "‹ Back YOUR PLAN This is how you start Each month ₡109,001 4 debts You finish Sep 2027 in 12 months You start with Visa Roja Your payments ₡34,003 On top Change ₡74,998 This month you pay ₡262,110, because you already recorded payments that differ from your plan: Visa Roja paid on the 5th ₡228,109 › Banco Azul minimum ₡17,000 › Moto Verde this pays it off ₡1 › Casa Gris installment ₡17,000 › Moto Verde reaches zero in October 2026 ₡1 move to Visa Roja You can change it in Debts. Start my plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  }
+ },
+ {
+  "k": 51,
+  "lang": "es",
+  "met": "avalanche",
+  "bud": 69001,
+  "monto": 300000,
+  "cent": [
+   "Visa Roja",
+   "Moto Verde"
+  ],
+  "saldos": {
+   "Visa Roja": 0.5,
+   "Banco Azul": 0.28,
+   "Moto Verde": 0.8
+  },
+  "texto_distinto": [
+   "tp",
+   "ysi",
+   "p5txt"
+  ],
+  "fallas": [
+   "lo de más: [] y APP2 ['Banco Azul']",
+   "¿Y si…?: ['Visa Roja'] y APP2 ['Banco Azul', 'Visa Roja']",
+   "paso 4: ['Visa Roja', 'Visa Roja'] y APP2 ['Visa Roja', 'Visa Roja', 'Banco Azul']",
+   "paso 5 «Empezás por»: ['Moto Verde'] y APP2 ['Banco Azul']",
+   "«Me cayó plata extra» marcada: ['Visa Roja'] y APP2 ['Banco Azul']",
+   "«Me cayó plata extra» texto: ['Visa Roja'] y APP2 ['Banco Azul']",
+   "¿Por qué este orden?: ['Visa Roja'] y APP2 ['Banco Azul']"
+  ],
+  "una_deuda": [],
+  "vivas0": 1,
+  "a": {
+   "va": [],
+   "p5": "Moto Verde",
+   "extra": "Visa Roja",
+   "ysi": "Con ₡1 quedan pagadas todas tus deudas. Los otros ₡299,999 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Ano"
+  },
+  "b": {
+   "va": [
+    "Banco Azul"
+   ],
+   "p5": "Banco Azul",
+   "extra": "Banco Azul",
+   "ysi": "Con ₡2 quedan pagadas todas tus deudas. Los otros ₡299,998 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Ano"
+  },
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.5,
+     "apr": 36.48,
+     "min": 19000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 0.28,
+     "apr": 24,
+     "min": 37000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 0.8,
+     "apr": 30,
+     "min": 8000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 372926,
+     "interest": 7312.28,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 69001,
+   "met": "avalanche",
+   "monto": 300000,
+   "cent": [
+    0,
+    2
+   ]
+  },
+  "la": {
+   "hoy": "Hola Hoy es miércoles 14 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡1,501 Moto Verde Toca pagar el 15. Ya pagué Ver los 2 pagos del mes 1 ya pagado › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 0 h ₡2 · a ₡5,202 la hora de trabajo Horas a casa 70 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡430,999 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+   "extra_btn": true,
+   "extra_sel": "Visa Roja",
+   "extra_tip": "Tu plan sugiere Visa Roja: con esa terminás antes.",
+   "tp": "TU PLAN ₡69,001 al mes, a tus deudas Tus pagos ₡1,503 Lo de más ₡67,498 Al mes, en total ₡69,001 Pagás ₡69,001 al mes: ₡67,498 más que tus pagos. Eso de más va a una sola deuda a la vez. Terminás todo en unos 2 meses. CUÁNTO VA A CADA DEUDA ESTE MES Banco Azul pagado el 5 ₡372,926 › Moto Verde con esto queda en cero · toca pagar el 15 ₡1,501 › Suman ₡374,427: más que tu pago del mes (₡69,001). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+   "why": "¿Cuál me conviene? Tu plan empieza por Visa Roja. Primero la que cobra más intereses: casi siempre pagás menos. Primero la más pequeña: la ves en cero antes. Entendido",
+   "ysi": "Con ₡1 quedan pagadas todas tus deudas. Los otros ₡299,999 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Visa Roja.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Visa Roja Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma. Por Visa Roja ¿Cuál me conviene? ›",
+   "p5": "Moto Verde",
+   "p5txt": "‹ Atrás TU PLAN Así arrancás Al mes ₡69,001 3 deudas Terminás nov. 2026 en 2 meses Empezás por Moto Verde Tus pagos ₡1,503 Lo de más Cambiar ₡67,498 Este mes pagás ₡374,427, porque ya anotaste pagos distintos a tu plan: Banco Azul pagado el 5 ₡372,926 › Moto Verde con esto queda en cero ₡1,501 › Moto Verde queda en cero en octubre de 2026 ₡1,501 pasan a Banco Azul Podés cambiarlo en Deudas. Empezar mi plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  },
+  "lb": {
+   "hoy": "Hola Hoy es miércoles 14 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡1,501 Moto Verde Toca pagar el 15. Ya pagué Ver los 2 pagos del mes 1 ya pagado › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 0 h ₡2 · a ₡5,202 la hora de trabajo Horas a casa 70 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡430,999 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+   "extra_btn": true,
+   "extra_sel": "Banco Azul",
+   "extra_tip": "Tu plan sugiere Banco Azul: con esa terminás antes.",
+   "tp": "TU PLAN ₡69,001 al mes, a tus deudas Tus pagos ₡1,503 Lo de más ₡67,498 Al mes, en total ₡69,001 Pagás ₡69,001 al mes: ₡67,498 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Banco Azul. Terminás todo en unos 2 meses. CUÁNTO VA A CADA DEUDA ESTE MES Banco Azul pagado el 5 ₡372,926 › Moto Verde con esto queda en cero · toca pagar el 15 ₡1,501 › Suman ₡374,427: más que tu pago del mes (₡69,001). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+   "why": "¿Cuál me conviene? Tu plan empieza por Banco Azul. Primero la que cobra más intereses: casi siempre pagás menos. Primero la más pequeña: la ves en cero antes. Entendido",
+   "ysi": "Con ₡2 quedan pagadas todas tus deudas. Los otros ₡299,998 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Banco Azul y ₡1 a Visa Roja.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Visa Roja Es la que cobra más intereses (36.48% al año). Da casi igual por cuál empecés. Por Visa Roja Por Banco Azul ¿Cuál me conviene? ›",
+   "p5": "Banco Azul",
+   "p5txt": "‹ Atrás TU PLAN Así arrancás Al mes ₡69,001 3 deudas Terminás nov. 2026 en 2 meses Empezás por Banco Azul Tus pagos ₡1,503 Lo de más Cambiar ₡67,498 Este mes pagás ₡374,427, porque ya anotaste pagos distintos a tu plan: Banco Azul pagado el 5 ₡372,926 › Moto Verde con esto queda en cero ₡1,501 › Moto Verde queda en cero en octubre de 2026 ₡1,501 pasan a Banco Azul Podés cambiarlo en Deudas. Empezar mi plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  }
+ },
+ {
+  "k": 56,
+  "lang": "es",
+  "met": "avalanche",
+  "bud": 262000,
+  "monto": 1000,
+  "cent": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "saldos": {
+   "Visa Roja": 0.42,
+   "Banco Azul": 0.2,
+   "Moto Verde": 0.5
+  },
+  "texto_distinto": [
+   "tp",
+   "ysi",
+   "p5txt"
+  ],
+  "fallas": [
+   "lo de más: [] y APP2 ['Visa Roja']",
+   "¿Y si…?: ['Banco Azul'] y APP2 ['Visa Roja', 'Banco Azul']",
+   "paso 5 «Empezás por»: ['Moto Verde'] y APP2 ['Visa Roja']",
+   "«Me cayó plata extra» marcada: ['Banco Azul'] y APP2 ['Visa Roja']",
+   "«Me cayó plata extra» texto: ['Banco Azul'] y APP2 ['Visa Roja']",
+   "¿Por qué este orden?: ['Banco Azul'] y APP2 ['Visa Roja']"
+  ],
+  "una_deuda": [],
+  "vivas0": 1,
+  "a": {
+   "va": [],
+   "p5": "Moto Verde",
+   "extra": "Banco Azul",
+   "ysi": "Con ₡1 quedan pagadas todas tus deudas. Los otros ₡999 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar "
+  },
+  "b": {
+   "va": [
+    "Visa Roja"
+   ],
+   "p5": "Visa Roja",
+   "extra": "Visa Roja",
+   "ysi": "Con ₡2 quedan pagadas todas tus deudas. Los otros ₡998 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar "
+  },
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.42,
+     "apr": 30,
+     "min": 49000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 0.2,
+     "apr": 36.48,
+     "min": 58000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 0.5,
+     "apr": 18,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 503669,
+     "interest": 12284.62,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-08",
+     "total": 577337,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-08",
+     "total": 95732,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "bud": 262000,
+   "met": "avalanche",
+   "monto": 1000,
+   "cent": [
+    1,
+    2
+   ]
+  },
+  "la": {
+   "hoy": "Hola Hoy es miércoles 14 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡1 Moto Verde Toca pagar el 15. Ya pagué Ver los 2 pagos del mes 1 ya pagado › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 0 h ₡1 · a ₡5,202 la hora de trabajo Horas a casa 223 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡238,000 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+   "extra_btn": true,
+   "extra_sel": "Banco Azul",
+   "extra_tip": "Tu plan sugiere Banco Azul: con esa terminás antes.",
+   "tp": "TU PLAN ₡262,000 al mes, a tus deudas Tus pagos ₡3 Lo de más ₡261,997 Al mes, en total ₡262,000 Pagás ₡262,000 al mes: ₡261,997 más que tus pagos. Eso de más va a una sola deuda a la vez. Terminás todo en unos 2 meses. CUÁNTO VA A CADA DEUDA ESTE MES Visa Roja pagado el 5 ₡503,669 › Moto Verde con esto queda en cero · toca pagar el 15 ₡1 › Suman ₡503,670: más que tu pago del mes (₡262,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+   "why": "¿Cuál me conviene? Tu plan empieza por Banco Azul. Primero la que cobra más intereses: casi siempre pagás menos. Primero la más pequeña: la ves en cero antes. Entendido",
+   "ysi": "Con ₡1 quedan pagadas todas tus deudas. Los otros ₡999 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Banco Azul.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Banco Azul Es la más pequeña y también la que cobra más intereses. Se empieza por ella de cualquier forma. Por Banco Azul ¿Cuál me conviene? ›",
+   "p5": "Moto Verde",
+   "p5txt": "‹ Atrás TU PLAN Así arrancás Al mes ₡262,000 3 deudas Terminás nov. 2026 en 2 meses Empezás por Moto Verde Tus pagos ₡3 Lo de más Cambiar ₡261,997 Este mes pagás ₡503,670, porque ya anotaste pagos distintos a tu plan: Visa Roja pagado el 5 ₡503,669 › Moto Verde con esto queda en cero ₡1 › Moto Verde queda en cero en octubre de 2026 ₡1 pasan a Visa Roja Podés cambiarlo en Deudas. Empezar mi plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  },
+  "lb": {
+   "hoy": "Hola Hoy es miércoles 14 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡1 Moto Verde Toca pagar el 15. Ya pagué Ver los 2 pagos del mes 1 ya pagado › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 0 h ₡1 · a ₡5,202 la hora de trabajo Horas a casa 223 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡238,000 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+   "extra_btn": true,
+   "extra_sel": "Visa Roja",
+   "extra_tip": "Tu plan sugiere Visa Roja: con esa terminás antes.",
+   "tp": "TU PLAN ₡262,000 al mes, a tus deudas Tus pagos ₡3 Lo de más ₡261,997 Al mes, en total ₡262,000 Pagás ₡262,000 al mes: ₡261,997 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Visa Roja. Terminás todo en unos 2 meses. CUÁNTO VA A CADA DEUDA ESTE MES Visa Roja pagado el 5 ₡503,669 › Moto Verde con esto queda en cero · toca pagar el 15 ₡1 › Suman ₡503,670: más que tu pago del mes (₡262,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+   "why": "¿Cuál me conviene? Tu plan empieza por Visa Roja. Primero la que cobra más intereses: casi siempre pagás menos. Primero la más pequeña: la ves en cero antes. Entendido",
+   "ysi": "Con ₡2 quedan pagadas todas tus deudas. Los otros ₡998 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Visa Roja y ₡1 a Banco Azul.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Banco Azul Es la más pequeña y también la que cobra más intereses. Se empieza por ella de cualquier forma. Por Banco Azul ¿Cuál me conviene? ›",
+   "p5": "Visa Roja",
+   "p5txt": "‹ Atrás TU PLAN Así arrancás Al mes ₡262,000 3 deudas Terminás nov. 2026 en 2 meses Empezás por Visa Roja Tus pagos ₡3 Lo de más Cambiar ₡261,997 Este mes pagás ₡503,670, porque ya anotaste pagos distintos a tu plan: Visa Roja pagado el 5 ₡503,669 › Moto Verde con esto queda en cero ₡1 › Moto Verde queda en cero en octubre de 2026 ₡1 pasan a Visa Roja Podés cambiarlo en Deudas. Empezar mi plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  }
+ },
+ {
+  "k": 67,
+  "lang": "es",
+  "met": "avalanche",
+  "bud": 40000,
+  "monto": 60000,
+  "cent": [
+   "Banco Azul"
+  ],
+  "saldos": {
+   "Visa Roja": 0.25,
+   "Banco Azul": 0.2,
+   "Moto Verde": 70000.0,
+   "Casa Gris": 30000
+  },
+  "texto_distinto": [
+   "tp",
+   "ysi"
+  ],
+  "fallas": [
+   "lo de más: [] y APP2 ['Visa Roja']",
+   "¿Y si…?: ['Banco Azul', 'Casa Gris', 'Moto Verde', 'Banco Azul', 'Casa Gris', 'Moto Verde'] y APP2 ['Visa Roja', 'Banco Azul', 'Casa Gris', 'Moto Verde', 'Visa Roja', 'Banco Azul', 'Casa Gris', 'Moto Verde']",
+   "paso 4: ['Banco Azul', 'Banco Azul'] y APP2 ['Visa Roja', 'Visa Roja']",
+   "«Me cayó plata extra» marcada: ['Banco Azul'] y APP2 ['Visa Roja']",
+   "«Me cayó plata extra» texto: ['Banco Azul'] y APP2 ['Visa Roja']",
+   "¿Por qué este orden?: ['Banco Azul'] y APP2 ['Visa Roja']"
+  ],
+  "una_deuda": [],
+  "vivas0": 1,
+  "a": {
+   "va": [],
+   "p5": "Visa Roja",
+   "extra": "Banco Azul",
+   "ysi": "Con ₡20,001 quedan pagadas Banco Azul y Casa Gris. Los otros ₡39,999 van a Moto Verde. Terminás 3 meses antes y pagás ₡0 menos de intereses. Si te cae esa plata"
+  },
+  "b": {
+   "va": [
+    "Visa Roja"
+   ],
+   "p5": "Visa Roja",
+   "extra": "Visa Roja",
+   "ysi": "Con ₡20,002 quedan pagadas Visa Roja, Banco Azul y Casa Gris. Los otros ₡39,998 van a Moto Verde. Terminás 3 meses antes y pagás ₡0 menos de intereses. Si te ca"
+  },
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 0.25,
+     "apr": 36,
+     "min": 8000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 0.2,
+     "apr": 12,
+     "min": 7000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "cuotas",
+     "balance": 70000.0,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "cuotas",
+     "balance": 30000,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 281801,
+     "interest": 8207.8,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 8000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-08",
+     "total": 220639,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 10000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d3",
+     "date": "2026-09-20",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 40000,
+   "met": "avalanche",
+   "monto": 60000,
+   "cent": [
+    1
+   ]
+  },
+  "la": {
+   "hoy": "Hola Hoy es miércoles 14 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡10,000 Casa Gris Toca pagar el 15. Ya pagué Ver los 3 pagos del mes 2 ya pagados › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 0 h ₡0 · a ₡5,202 la hora de trabajo Más ₡100,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 100 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡460,000 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+   "extra_btn": true,
+   "extra_sel": "Banco Azul",
+   "extra_tip": "Tu plan sugiere Banco Azul: con esa terminás antes.",
+   "tp": "TU PLAN ₡40,000 al mes, a tus deudas Tus pagos ₡20,002 Lo de más ₡19,998 Al mes, en total ₡40,000 Pagás ₡40,000 al mes: ₡19,998 más que tus pagos. Eso de más va a una sola deuda a la vez. Terminás todo en unos 8 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota. CUÁNTO VA A CADA DEUDA ESTE MES Visa Roja pagado el 5 ₡281,801 › Moto Verde pagado el 5 ₡10,000 › Casa Gris cuota · toca pagar el 15 ₡10,000 › Suman ₡301,801: más que tu pago del mes (₡40,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+   "why": "¿Cuál me conviene? Tu plan empieza por Banco Azul. Primero la que cobra más intereses: casi siempre pagás menos. Primero la más pequeña: la ves en cero antes. Entendido",
+   "ysi": "Con ₡20,001 quedan pagadas Banco Azul y Casa Gris. Los otros ₡39,999 van a Moto Verde. Terminás 3 meses antes y pagás ₡0 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Banco Azul, ₡20,000 a Casa Gris y ₡39,999 a Moto Verde.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Banco Azul Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma. Por Banco Azul ¿Cuál me conviene? ›",
+   "p5": "Visa Roja",
+   "p5txt": "‹ Atrás TU PLAN Así arrancás Al mes ₡40,000 4 deudas Terminás may. 2027 en 8 meses Empezás por Visa Roja Tus pagos ₡20,002 Lo de más Cambiar ₡19,998 Este mes pagás ₡301,801, porque ya anotaste pagos distintos a tu plan: Visa Roja pagado el 5 ₡281,801 › Moto Verde pagado el 5 ₡10,000 › Casa Gris cuota ₡10,000 › Visa Roja queda en cero en noviembre de 2026 Podés cambiarlo en Deudas. Empezar mi plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  },
+  "lb": {
+   "hoy": "Hola Hoy es miércoles 14 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡10,000 Casa Gris Toca pagar el 15. Ya pagué Ver los 3 pagos del mes 2 ya pagados › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 0 h ₡0 · a ₡5,202 la hora de trabajo Más ₡100,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 100 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡460,000 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+   "extra_btn": true,
+   "extra_sel": "Visa Roja",
+   "extra_tip": "Tu plan sugiere Visa Roja: con esa terminás antes.",
+   "tp": "TU PLAN ₡40,000 al mes, a tus deudas Tus pagos ₡20,002 Lo de más ₡19,998 Al mes, en total ₡40,000 Pagás ₡40,000 al mes: ₡19,998 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Visa Roja. Terminás todo en unos 8 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota. CUÁNTO VA A CADA DEUDA ESTE MES Visa Roja pagado el 5 ₡281,801 › Moto Verde pagado el 5 ₡10,000 › Casa Gris cuota · toca pagar el 15 ₡10,000 › Suman ₡301,801: más que tu pago del mes (₡40,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+   "why": "¿Cuál me conviene? Tu plan empieza por Visa Roja. Primero la que cobra más intereses: casi siempre pagás menos. Primero la más pequeña: la ves en cero antes. Entendido",
+   "ysi": "Con ₡20,002 quedan pagadas Visa Roja, Banco Azul y Casa Gris. Los otros ₡39,998 van a Moto Verde. Terminás 3 meses antes y pagás ₡0 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Visa Roja, ₡1 a Banco Azul, ₡20,000 a Casa Gris y ₡39,998 a Moto Verde.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Visa Roja Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma. Por Visa Roja ¿Cuál me conviene? ›",
+   "p5": "Visa Roja",
+   "p5txt": "‹ Atrás TU PLAN Así arrancás Al mes ₡40,000 4 deudas Terminás may. 2027 en 8 meses Empezás por Visa Roja Tus pagos ₡20,002 Lo de más Cambiar ₡19,998 Este mes pagás ₡301,801, porque ya anotaste pagos distintos a tu plan: Visa Roja pagado el 5 ₡281,801 › Moto Verde pagado el 5 ₡10,000 › Casa Gris cuota ₡10,000 › Visa Roja queda en cero en noviembre de 2026 Podés cambiarlo en Deudas. Empezar mi plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  }
+ },
+ {
+  "k": 69,
+  "lang": "en",
+  "met": "avalanche",
+  "bud": 136000,
+  "monto": 15000,
+  "cent": [
+   "Visa Roja"
+  ],
+  "saldos": {
+   "Visa Roja": 0.35,
+   "Banco Azul": 0.06
+  },
+  "texto_distinto": [
+   "tp",
+   "ysi",
+   "p5txt"
+  ],
+  "fallas": [
+   "lo de más: [] y APP2 ['Banco Azul']",
+   "¿Y si…?: ['Visa Roja'] y APP2 ['Banco Azul', 'Visa Roja']",
+   "paso 4: ['Visa Roja', 'Visa Roja'] y APP2 ['Banco Azul', 'Banco Azul']",
+   "paso 5 «Empezás por»: ['Visa Roja'] y APP2 ['Banco Azul']",
+   "«Me cayó plata extra» marcada: ['Visa Roja'] y APP2 ['Banco Azul']",
+   "«Me cayó plata extra» texto: ['Visa Roja'] y APP2 ['Banco Azul']",
+   "¿Por qué este orden?: ['Visa Roja'] y APP2 ['Banco Azul']"
+  ],
+  "una_deuda": [],
+  "vivas0": 1,
+  "a": {
+   "va": [],
+   "p5": "Visa Roja",
+   "extra": "Visa Roja",
+   "ysi": "With ₡1 all your debts are paid off. The other ₡14,999 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log "
+  },
+  "b": {
+   "va": [
+    "Banco Azul"
+   ],
+   "p5": "Banco Azul",
+   "extra": "Banco Azul",
+   "ysi": "With ₡2 all your debts are paid off. The other ₡14,998 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log "
+  },
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.35,
+     "apr": 24,
+     "min": 32000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 0.06,
+     "apr": 24,
+     "min": 44000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 444713,
+     "interest": 8719.86,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 136000,
+   "met": "avalanche",
+   "monto": 15000,
+   "cent": [
+    0
+   ]
+  },
+  "la": {
+   "hoy": "Hi Today is Wednesday, October 14. How does this screen work? › YOUR NEXT PAYMENT Everything for this month is paid ₡444,713 in total. Nothing else to do until payday on the 30th. Remind me in my calendar › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 0 h ₡0 · at ₡5,202 per hour of work Hours home 83 h See debt by debt › UNTIL PAYDAY You have ₡364,000 left until the 30th See how it adds up › Your next steps 2 of 4 done 01 Start your emergency savings Even a little. It keeps a surprise from turning into new debt. ›",
+   "extra_btn": true,
+   "extra_sel": "Visa Roja",
+   "extra_tip": "Your plan suggests Visa Roja: with that one you finish sooner.",
+   "tp": "YOUR PLAN ₡136,000 a month, to your debts Your payments ₡2 On top ₡135,998 Each month, in total ₡136,000 You pay ₡136,000 a month: ₡135,998 more than your payments. What you add on top goes to one debt at a time. Everything is paid in about 2 months. HOW MUCH GOES TO EACH DEBT THIS MONTH Banco Azul paid on the 5th ₡444,713 › They add up to ₡444,713: more than your monthly payment (₡136,000). It is what you already paid this month plus the payments still due, which have to be paid anyway. Change my payment What if…? Review my plan step by step",
+   "why": "Which is best for me? Your plan starts with Visa Roja. Highest interest first: you usually pay less. Smallest first: you see it at zero sooner. Got it",
+   "ysi": "With ₡1 all your debts are paid off. The other ₡14,999 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡1 to Visa Roja.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Back STEP 4 OF 4 · HOW TO PAY Your plan starts with Visa Roja With this month's payments, it is the smallest. You start with it either way. Start with Visa Roja Which is best for me? ›",
+   "p5": "Visa Roja",
+   "p5txt": "‹ Back YOUR PLAN This is how you start Each month ₡136,000 2 debts You finish Nov 2026 in 2 months You start with Visa Roja Your payments ₡2 On top Change ₡135,998 This month you pay ₡444,713, because you already recorded payments that differ from your plan: Banco Azul paid on the 5th ₡444,713 › Visa Roja reaches zero in November 2026 You can change it in Debts. Start my plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  },
+  "lb": {
+   "hoy": "Hi Today is Wednesday, October 14. How does this screen work? › YOUR NEXT PAYMENT Everything for this month is paid ₡444,713 in total. Nothing else to do until payday on the 30th. Remind me in my calendar › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 0 h ₡0 · at ₡5,202 per hour of work Hours home 83 h See debt by debt › UNTIL PAYDAY You have ₡364,000 left until the 30th See how it adds up › Your next steps 2 of 4 done 01 Start your emergency savings Even a little. It keeps a surprise from turning into new debt. ›",
+   "extra_btn": true,
+   "extra_sel": "Banco Azul",
+   "extra_tip": "Your plan suggests Banco Azul: with that one you finish sooner.",
+   "tp": "YOUR PLAN ₡136,000 a month, to your debts Your payments ₡2 On top ₡135,998 Each month, in total ₡136,000 You pay ₡136,000 a month: ₡135,998 more than your payments. What you add on top goes to one debt at a time. What you add on top goes to Banco Azul. Everything is paid in about 2 months. HOW MUCH GOES TO EACH DEBT THIS MONTH Banco Azul paid on the 5th ₡444,713 › They add up to ₡444,713: more than your monthly payment (₡136,000). It is what you already paid this month plus the payments still due, which have to be paid anyway. Change my payment What if…? Review my plan step by step",
+   "why": "Which is best for me? Your plan starts with Banco Azul. Highest interest first: you usually pay less. Smallest first: you see it at zero sooner. Got it",
+   "ysi": "With ₡2 all your debts are paid off. The other ₡14,998 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡1 to Banco Azul and ₡1 to Visa Roja.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Back STEP 4 OF 4 · HOW TO PAY Your plan starts with Banco Azul It hardly matters which one you start with. It is the smallest: you see it at zero in 1 month. Start with Banco Azul Which is best for me? ›",
+   "p5": "Banco Azul",
+   "p5txt": "‹ Back YOUR PLAN This is how you start Each month ₡136,000 2 debts You finish Nov 2026 in 2 months You start with Banco Azul Your payments ₡2 On top Change ₡135,998 This month you pay ₡444,713, because you already recorded payments that differ from your plan: Banco Azul paid on the 5th ₡444,713 › Visa Roja reaches zero in November 2026 You can change it in Debts. Start my plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  }
+ },
+ {
+  "k": 97,
+  "lang": "es",
+  "met": "avalanche",
+  "bud": 229000,
+  "monto": 15000,
+  "cent": [
+   "Moto Verde"
+  ],
+  "saldos": {
+   "Visa Roja": 0.0,
+   "Banco Azul": 153418.48,
+   "Moto Verde": 0.2,
+   "Casa Gris": 0.04
+  },
+  "texto_distinto": [
+   "tp",
+   "ysi",
+   "p5txt"
+  ],
+  "fallas": [
+   "lo de más: ['Banco Azul'] y APP2 ['Casa Gris']",
+   "¿Y si…?: ['Banco Azul'] y APP2 ['Casa Gris', 'Moto Verde', 'Banco Azul', 'Casa Gris', 'Moto Verde', 'Banco Azul']",
+   "paso 5 «Empezás por»: ['Banco Azul'] y APP2 ['Casa Gris']",
+   "«Me cayó plata extra» marcada: ['Banco Azul'] y APP2 ['Casa Gris']",
+   "«Me cayó plata extra» texto: ['Banco Azul'] y APP2 ['Casa Gris']",
+   "¿Por qué este orden?: ['Banco Azul'] y APP2 ['Casa Gris']"
+  ],
+  "una_deuda": [],
+  "vivas0": 2,
+  "a": {
+   "va": [
+    "Banco Azul"
+   ],
+   "p5": "Banco Azul",
+   "extra": "Banco Azul",
+   "ysi": "Esa plata va a Banco Azul. Pagás ₡300 menos de intereses. El mes en que terminás todo no cambia."
+  },
+  "b": {
+   "va": [
+    "Casa Gris"
+   ],
+   "p5": "Casa Gris",
+   "extra": "Casa Gris",
+   "ysi": "Con ₡2 quedan pagadas Casa Gris y Moto Verde. Los otros ₡14,998 van a Banco Azul. Pagás ₡300 menos de intereses. El mes en que terminás todo no cambia. Si te ca"
+  },
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 24,
+     "min": 9000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 153418.48,
+     "apr": 24,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 0.2,
+     "apr": 24,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 0.04,
+     "apr": 36,
+     "min": 55000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 186536,
+     "interest": 3657.56,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 30000,
+     "interest": 4184.68,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-08",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p3",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 563178,
+     "interest": 16403.24,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 229000,
+   "met": "avalanche",
+   "monto": 15000,
+   "cent": [
+    2
+   ]
+  },
+  "la": {
+   "hoy": "Hola Hoy es miércoles 14 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡779,714 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 29 h ₡153,419 · a ₡5,202 la hora de trabajo Horas a casa 150 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡271,000 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+   "extra_btn": true,
+   "extra_sel": "Banco Azul",
+   "extra_tip": "Tu plan sugiere Banco Azul: con esa terminás antes.",
+   "tp": "TU PLAN ₡229,000 al mes, a tus deudas Tus pagos ₡10,002 Lo de más ₡218,998 Al mes, en total ₡229,000 Pagás ₡229,000 al mes: ₡218,998 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Banco Azul. Terminás todo en unos 2 meses. CUÁNTO VA A CADA DEUDA ESTE MES Visa Roja pagado el 5 ₡186,536 › Banco Azul pagado el 5 ₡30,000 › Casa Gris pagado el 5 ₡563,178 › Suman ₡779,714: más que tu pago del mes (₡229,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+   "why": "¿Cuál me conviene? Tu plan empieza por Banco Azul. Primero la que cobra más intereses: casi siempre pagás menos. Primero la más pequeña: la ves en cero antes. Entendido",
+   "ysi": "Esa plata va a Banco Azul. Pagás ₡300 menos de intereses. El mes en que terminás todo no cambia.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Banco Azul Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma. Por Banco Azul ¿Cuál me conviene? ›",
+   "p5": "Banco Azul",
+   "p5txt": "‹ Atrás TU PLAN Así arrancás Al mes ₡229,000 3 deudas Terminás nov. 2026 en 2 meses Empezás por Banco Azul Tus pagos ₡10,002 Lo de más Cambiar ₡218,998 Este mes pagás ₡779,714, porque ya anotaste pagos distintos a tu plan: Visa Roja pagado el 5 ₡186,536 › Banco Azul pagado el 5 ₡30,000 › Casa Gris pagado el 5 ₡563,178 › Casa Gris queda en cero en noviembre de 2026 Podés cambiarlo en Deudas. Empezar mi plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  },
+  "lb": {
+   "hoy": "Hola Hoy es miércoles 14 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡779,714 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 29 h ₡153,419 · a ₡5,202 la hora de trabajo Horas a casa 150 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡271,000 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+   "extra_btn": true,
+   "extra_sel": "Casa Gris",
+   "extra_tip": "Tu plan sugiere Casa Gris: con esa terminás antes.",
+   "tp": "TU PLAN ₡229,000 al mes, a tus deudas Tus pagos ₡10,002 Lo de más ₡218,998 Al mes, en total ₡229,000 Pagás ₡229,000 al mes: ₡218,998 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Casa Gris. Terminás todo en unos 2 meses. CUÁNTO VA A CADA DEUDA ESTE MES Visa Roja pagado el 5 ₡186,536 › Banco Azul pagado el 5 ₡30,000 › Casa Gris pagado el 5 ₡563,178 › Suman ₡779,714: más que tu pago del mes (₡229,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+   "why": "¿Cuál me conviene? Tu plan empieza por Casa Gris. Primero la que cobra más intereses: casi siempre pagás menos. Primero la más pequeña: la ves en cero antes. Entendido",
+   "ysi": "Con ₡2 quedan pagadas Casa Gris y Moto Verde. Los otros ₡14,998 van a Banco Azul. Pagás ₡300 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Casa Gris, ₡1 a Moto Verde y ₡14,998 a Banco Azul.",
+   "chips": [
+    "extra*",
+    "raise",
+    "surprise",
+    "job"
+   ],
+   "p4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Banco Azul Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma. Por Banco Azul ¿Cuál me conviene? ›",
+   "p5": "Casa Gris",
+   "p5txt": "‹ Atrás TU PLAN Así arrancás Al mes ₡229,000 3 deudas Terminás nov. 2026 en 2 meses Empezás por Casa Gris Tus pagos ₡10,002 Lo de más Cambiar ₡218,998 Este mes pagás ₡779,714, porque ya anotaste pagos distintos a tu plan: Visa Roja pagado el 5 ₡186,536 › Banco Azul pagado el 5 ₡30,000 › Casa Gris pagado el 5 ₡563,178 › Casa Gris queda en cero en noviembre de 2026 Podés cambiarlo en Deudas. Empezar mi plan",
+   "pasos": [
+    4,
+    5
+   ],
+   "errs": []
+  }
+ }
+]

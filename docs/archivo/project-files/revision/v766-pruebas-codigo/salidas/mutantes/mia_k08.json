@@ -1,0 +1,87 @@
+{
+ "A": {
+  "n": 4,
+  "ok": 4,
+  "mal": [],
+  "cuentas": {
+   "aviso_por_hora": 2,
+   "otro_54": 1,
+   "otro_1,49": 1,
+   "tarjeta_60": 1,
+   "tarjeta_48": 1
+  }
+ },
+ "B": {
+  "n": 79,
+  "ok": 73,
+  "mal": [
+   [
+    "113",
+    173,
+    {
+     "hours": 490,
+     "abierta": false
+    },
+    173,
+    true
+   ],
+   [
+    "113",
+    170,
+    {
+     "hours": 490,
+     "abierta": false
+    },
+    170,
+    true
+   ],
+   [
+    "113",
+    260,
+    {
+     "hours": 490,
+     "abierta": false
+    },
+    260,
+    true
+   ],
+   [
+    "112,5",
+    173,
+    {
+     "hours": 490,
+     "abierta": false
+    },
+    173,
+    true
+   ],
+   [
+    "112,5",
+    170,
+    {
+     "hours": 490,
+     "abierta": false
+    },
+    170,
+    true
+   ],
+   [
+    "112,5",
+    260,
+    {
+     "hours": 490,
+     "abierta": false
+    },
+    260,
+    true
+   ]
+  ]
+ },
+ "C": {
+  "n": 30,
+  "ok": 30,
+  "mal": []
+ },
+ "ida_y_vuelta_1_112": true,
+ "errores": []
+}

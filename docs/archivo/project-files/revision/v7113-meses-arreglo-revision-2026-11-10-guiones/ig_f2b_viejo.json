@@ -1,0 +1,98 @@
+{
+ "estados": 384,
+ "viejo": 11,
+ "q": 217,
+ "saltados": 156,
+ "dif": [
+  {
+   "caso": "azar13",
+   "dia": "2026-11-06",
+   "mB": 17,
+   "regla": 18,
+   "sh": 1,
+   "solo": [
+    [
+     "Deuda 1",
+     18,
+     true
+    ]
+   ]
+  },
+  {
+   "caso": "azar23",
+   "dia": "2026-11-07",
+   "mB": 0,
+   "regla": 1,
+   "sh": 1,
+   "solo": [
+    [
+     "Deuda 1",
+     1,
+     true
+    ]
+   ]
+  },
+  {
+   "caso": "azar99",
+   "dia": "2026-10-28",
+   "mB": 650,
+   "regla": 651,
+   "sh": 1,
+   "solo": [
+    [
+     "Deuda 1",
+     2,
+     false
+    ],
+    [
+     "Deuda 2",
+     651,
+     true
+    ],
+    [
+     "Deuda 3",
+     5,
+     true
+    ]
+   ]
+  },
+  {
+   "caso": "azar118",
+   "dia": "2026-10-01",
+   "mB": 0,
+   "regla": 1,
+   "sh": 1,
+   "solo": [
+    [
+     "Deuda 1",
+     1,
+     true
+    ]
+   ]
+  },
+  {
+   "caso": "azar268",
+   "dia": "2026-10-16",
+   "mB": 7,
+   "regla": 8,
+   "sh": 1,
+   "solo": [
+    [
+     "Deuda 1",
+     1,
+     false
+    ],
+    [
+     "Deuda 2",
+     8,
+     true
+    ],
+    [
+     "Deuda 3",
+     3,
+     false
+    ]
+   ]
+  }
+ ]
+}

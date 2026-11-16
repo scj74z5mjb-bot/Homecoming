@@ -1,0 +1,1056 @@
+{
+ "light|today": [
+  {
+   "k": "BUTTON[home] «homecoming»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tour] «¿Cómo funciona esta pantalla»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Ajustes»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[pay] «Ya pagué»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 352,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[month] «Ver los 3 pagos del mes›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 440,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[total] «Tu deuda, en horas de trabaj»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 552,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[until] «Hasta tu día de pago₡41,292h»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 634,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[agui-step] «01Tu aguinaldoDecidí antes d»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 770,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Hoy»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Deudas»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  },
+  {
+   "k": "BUTTON «Anotar»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «¢Tu plata»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Progreso»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  }
+ ],
+ "light|debts": [
+  {
+   "k": "BUTTON[home] «homecoming»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tour] «¿Cómo funciona esta pantalla»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Ajustes»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[total] «Ver deuda por deuda›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 310,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[dhist] «Tarjetamínimo ₡55,500 · 36% »",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 534,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[dhist] «Préstamo Popularcuota ₡165,0»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 622,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[dhist] «Carrocuota ₡215,000 · 11.5% »",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 692,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[budget] «Cambiar mi pago»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 864,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[whatif] «¿Y si…?»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 916,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[wiz-open] «Revisar mi plan paso a paso»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 969,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[edit] «+ Agregar una deuda»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1022,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Hoy»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Deudas»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  },
+  {
+   "k": "BUTTON «Anotar»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «¢Tu plata»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Progreso»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  }
+ ],
+ "light|savings": [
+  {
+   "k": "BUTTON[home] «homecoming»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tour] «¿Cómo funciona esta pantalla»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Ajustes»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[perday] «Por día₡1,300del mes, parejo»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 316,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[set-f] «Hasta tu día de pago13 díash»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 388,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Te llega al mes₡1,450,000›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 682,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[ess] «Lo básico−₡800,000›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 734,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[month] «Tus deudasPor pagar−₡520,000»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 787,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Ahorro de emergenciaPor apar»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 860,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Gastos del año−₡28,708›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 933,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[yr-list] «Ver los 3 gastos del año›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1280,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[yearly] «+ Agregar un gasto del año»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1333,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[pf-pro] «PROPresupuesto por grupo›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1418,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Hoy»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Deudas»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  },
+  {
+   "k": "BUTTON «Anotar»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «¢Tu plata»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Progreso»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  }
+ ],
+ "light|progress": [
+  {
+   "k": "BUTTON[home] «homecoming»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tour] «¿Cómo funciona esta pantalla»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Ajustes»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[way] «Cuánto del camino llevás2%›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 302,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[intereses] «Ver tus intereses›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 533,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[fund] «Agregué»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1088,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[fund] «Usé»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1141,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[sav-next] «Siguiente pasofaltan ₡600,00»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1194,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[fund-log] «Entradas y salidas4›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1247,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[ahorrar] «¿Querés ahorrar? Acá te ayud»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1300,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[album] «Tus logros8 de 26›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1384,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[pays] «Historial de pagos5›»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1436,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Hoy»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Deudas»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  },
+  {
+   "k": "BUTTON «Anotar»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «¢Tu plata»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Progreso»",
+   "ind": true,
+   "ol": "auto 1px rgb(16, 16, 16)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  }
+ ],
+ "light|hoja": {
+  "foco_al_abrir": "INPUT#pTotal",
+  "dentro": true,
+  "escape_cierra": true,
+  "foco_al_cerrar": "BUTTON[pay]#",
+  "vuelve": true
+ },
+ "dark|today": [
+  {
+   "k": "BUTTON[home] «homecoming»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tour] «¿Cómo funciona esta pantalla»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Ajustes»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[pay] «Ya pagué»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 352,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[month] «Ver los 3 pagos del mes›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 440,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[total] «Tu deuda, en horas de trabaj»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 552,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[until] «Hasta tu día de pago₡41,292h»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 634,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[agui-step] «01Tu aguinaldoDecidí antes d»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 770,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Hoy»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Deudas»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  },
+  {
+   "k": "BUTTON «Anotar»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «¢Tu plata»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Progreso»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 881,
+   "hid": false
+  }
+ ],
+ "dark|debts": [
+  {
+   "k": "BUTTON[home] «homecoming»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tour] «¿Cómo funciona esta pantalla»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Ajustes»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[total] «Ver deuda por deuda›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 310,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[dhist] «Tarjetamínimo ₡55,500 · 36% »",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 534,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[dhist] «Préstamo Popularcuota ₡165,0»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 622,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[dhist] «Carrocuota ₡215,000 · 11.5% »",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 692,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[budget] «Cambiar mi pago»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 864,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[whatif] «¿Y si…?»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 916,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[wiz-open] «Revisar mi plan paso a paso»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 969,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[edit] «+ Agregar una deuda»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1022,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Hoy»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Deudas»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  },
+  {
+   "k": "BUTTON «Anotar»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «¢Tu plata»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Progreso»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1152,
+   "hid": false
+  }
+ ],
+ "dark|savings": [
+  {
+   "k": "BUTTON[home] «homecoming»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tour] «¿Cómo funciona esta pantalla»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Ajustes»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[perday] «Por día₡1,300del mes, parejo»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 316,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[set-f] «Hasta tu día de pago13 díash»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 388,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Te llega al mes₡1,450,000›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 682,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[ess] «Lo básico−₡800,000›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 734,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[month] «Tus deudasPor pagar−₡520,000»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 787,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Ahorro de emergenciaPor apar»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 860,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Gastos del año−₡28,708›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 933,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[yr-list] «Ver los 3 gastos del año›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1280,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[yearly] «+ Agregar un gasto del año»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1333,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[pf-pro] «PROPresupuesto por grupo›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1418,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Hoy»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Deudas»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  },
+  {
+   "k": "BUTTON «Anotar»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «¢Tu plata»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Progreso»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1515,
+   "hid": false
+  }
+ ],
+ "dark|progress": [
+  {
+   "k": "BUTTON[home] «homecoming»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tour] «¿Cómo funciona esta pantalla»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[settings] «Ajustes»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 12,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[way] «Cuánto del camino llevás2%›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 302,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[intereses] «Ver tus intereses›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 533,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[fund] «Agregué»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1088,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[fund] «Usé»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1141,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[sav-next] «Siguiente pasofaltan ₡600,00»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1194,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[fund-log] «Entradas y salidas4›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1247,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[ahorrar] «¿Querés ahorrar? Acá te ayud»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1300,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[album] «Tus logros8 de 26›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1384,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[pays] «Historial de pagos5›»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1436,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Hoy»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Deudas»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  },
+  {
+   "k": "BUTTON «Anotar»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «¢Tu plata»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  },
+  {
+   "k": "BUTTON[tab] «Progreso»",
+   "ind": true,
+   "ol": "auto 1px rgb(238, 238, 238)",
+   "bs": "none",
+   "y": 1518,
+   "hid": false
+  }
+ ],
+ "dark|hoja": {
+  "foco_al_abrir": "INPUT#pTotal",
+  "dentro": true,
+  "escape_cierra": true,
+  "foco_al_cerrar": "BUTTON[pay]#",
+  "vuelve": true
+ }
+}

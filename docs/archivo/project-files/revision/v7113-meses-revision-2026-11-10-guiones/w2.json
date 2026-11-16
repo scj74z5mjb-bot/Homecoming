@@ -1,0 +1,1 @@
+[{"id": "w2_v7101", "base": "wt", "cmd": ["python3", "v7101test.py"], "env": {}, "tope": 2400}, {"id": "w2_v7102", "base": "wt", "cmd": ["python3", "v7102test.py"], "env": {}, "tope": 2400}]

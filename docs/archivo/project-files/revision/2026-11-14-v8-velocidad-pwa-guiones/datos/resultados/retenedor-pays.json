@@ -1,0 +1,48 @@
+{
+ "act": "pays",
+ "tab": "progress",
+ "nodosDesconectados": 172,
+ "top": [
+  [
+   "<button class=\"row-btn\" data-action=\"dhist\" data-id=\"d24\">",
+   4
+  ],
+  [
+   "<button class=\"row-btn\" data-action=\"dhist\" data-id=\"d23\">",
+   4
+  ],
+  [
+   "<button class=\"row-btn\" data-action=\"dhist\" data-id=\"d38\">",
+   4
+  ],
+  [
+   "<button class=\"row-btn\" data-action=\"dhist\" data-id=\"d17\">",
+   4
+  ],
+  [
+   "<button class=\"row-btn\" data-action=\"dhist\" data-id=\"d48\">",
+   4
+  ],
+  [
+   "<button class=\"row-btn\" data-action=\"dhist\" data-id=\"d31\">",
+   4
+  ],
+  [
+   "<button class=\"row-btn\" data-action=\"dhist\" data-id=\"d34\">",
+   4
+  ],
+  [
+   "<button class=\"row-btn\" data-action=\"dhist\" data-id=\"d49\">",
+   4
+  ]
+ ],
+ "camino": [
+  "synthetic: --element:[1]--> synthetic:(GC roots)",
+  "synthetic:(GC roots) --element:[10]--> synthetic:(Global handles)",
+  "synthetic:(Global handles) --internal:6 / DevTools console--> native:<button class=\"row-btn rc-cero rc-parada rc-llena\" data-acti",
+  "native:<button class=\"row-btn rc-cero rc-parada rc-llena\" data-acti --element:[9]--> native:<button type=\"button\" class=\"rc-parada rc-pliegue\">",
+  "native:<button type=\"button\" class=\"rc-parada rc-pliegue\"> --element:[9]--> native:<div class=\"sw-row rc-parada rc-plegada\" data-id=\"d8\" style=",
+  "native:<div class=\"sw-row rc-parada rc-plegada\" data-id=\"d8\" style= --element:[6]--> native:<button class=\"sw-pay\" tabindex=\"-1\" aria-hidden=\"true\" data",
+  "native:<button class=\"sw-pay\" tabindex=\"-1\" aria-hidden=\"true\" data --element:[8]--> native:<button class=\"row-btn\" data-action=\"dhist\" data-id=\"d8\">"
+ ]
+}

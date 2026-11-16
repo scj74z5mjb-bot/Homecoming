@@ -1,0 +1,141 @@
+[
+ {
+  "k": 26,
+  "met": "snowball",
+  "bud": 161000,
+  "pasos": [
+   [
+    "fila",
+    "d0",
+    64960
+   ],
+   [
+    "sobre",
+    "d1",
+    81901
+   ]
+  ],
+  "fallas": [
+   "(b) paso 0 fila: las filas suman ₡144,910 y el pago del mes es ₡161,000"
+  ],
+  "ds": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Visa Roja",
+    "type": "card",
+    "balance": 64000,
+    "apr": 18,
+    "min": 6000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 78000,
+    "apr": 30,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   }
+  ]
+ },
+ {
+  "k": 51,
+  "met": "snowball",
+  "bud": 165000,
+  "pasos": [
+   [
+    "fila",
+    "d0",
+    44307
+   ],
+   [
+    "fila",
+    "d1",
+    10000
+   ]
+  ],
+  "fallas": [
+   "(b) paso 0 fila: las filas suman ₡54,307 y el pago del mes es ₡165,000",
+   "(b) paso 2 fila: las filas suman ₡54,307 y el pago del mes es ₡165,000"
+  ],
+  "ds": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Visa Roja",
+    "type": "card",
+    "balance": 43000,
+    "apr": 36.48,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "cuotas",
+    "balance": 20000,
+    "apr": 0,
+    "min": 10000,
+    "due": 15,
+    "ins": 0
+   }
+  ]
+ },
+ {
+  "k": 180,
+  "met": "avalanche",
+  "bud": 116001,
+  "pasos": [
+   [
+    "extra_otra",
+    "d0",
+    29500,
+    true
+   ],
+   [
+    "fila",
+    "d0",
+    515
+   ],
+   [
+    "sobre",
+    "d1",
+    120486
+   ]
+  ],
+  "fallas": [
+   "(c) paso 0: la plata extra a d0 cambió la deuda del mes de d0 a d1"
+  ],
+  "ds": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Visa Roja",
+    "type": "card",
+    "balance": 30000,
+    "apr": 36.48,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "card",
+    "balance": 509000,
+    "apr": 18,
+    "min": 51000.45,
+    "due": 15,
+    "ins": 0
+   }
+  ]
+ }
+]

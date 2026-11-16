@@ -1,0 +1,390 @@
+{
+ "caso": "t66-dia",
+ "app": "…/r766/mut/k02",
+ "letra": "la del contenedor",
+ "info_escenarios": 61,
+ "info_con_cajita": 46,
+ "info_bien": 57,
+ "info_fijos": {
+  "45000_m6": {
+   "hoy": "2026-10-03",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": "Por día unos ₡1,500 del mes, parejo ›",
+   "falla": []
+  },
+  "41292_30": {
+   "hoy": "2026-10-05",
+   "free": 41292,
+   "dias": 30,
+   "div": 1376,
+   "a": 1300,
+   "cajita": "Por día unos ₡1,300 del mes, parejo ›",
+   "falla": []
+  },
+  "2999_30": {
+   "hoy": "2026-10-05",
+   "free": 2999,
+   "dias": 30,
+   "div": 99,
+   "a": 0,
+   "cajita": null,
+   "falla": []
+  },
+  "3000_30": {
+   "hoy": "2026-10-05",
+   "free": 3000,
+   "dias": 30,
+   "div": 100,
+   "a": 100,
+   "cajita": "Por día unos ₡100 del mes, parejo ›",
+   "falla": []
+  },
+  "m5_302999": {
+   "hoy": "2026-10-05",
+   "free": 3000,
+   "dias": 30,
+   "div": 100,
+   "a": 100,
+   "cajita": "Por día unos ₡100 del mes, parejo ›",
+   "falla": []
+  },
+  "m5_344999": {
+   "hoy": "2026-10-05",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": "Por día unos ₡1,500 del mes, parejo ›",
+   "falla": []
+  },
+  "enorme": {
+   "hoy": "2026-10-05",
+   "free": 8999999999999999,
+   "dias": 30,
+   "div": 299999999999999,
+   "a": 299999999999900,
+   "cajita": "Por día unos ₡299,999,999,999,900 del mes, parejo ›",
+   "falla": []
+  },
+  "dolares": {
+   "hoy": "2026-10-05",
+   "free": 812,
+   "dias": 30,
+   "div": 27,
+   "a": 27,
+   "cajita": "Por día unos $27 del mes, parejo ›",
+   "falla": []
+  },
+  "dolares_cent": {
+   "hoy": "2026-10-05",
+   "free": 812,
+   "dias": 30,
+   "div": 27,
+   "a": 27,
+   "cajita": "Por día unos $27 del mes, parejo ›",
+   "falla": []
+  },
+  "ingles": {
+   "hoy": "2026-10-05",
+   "free": 41292,
+   "dias": 30,
+   "div": 1376,
+   "a": 1300,
+   "cajita": "Per day about ₡1,300 of the month, evenly ›",
+   "falla": []
+  },
+  "salario_cent": {
+   "hoy": "2026-10-05",
+   "free": 92317,
+   "dias": 30,
+   "div": 3077,
+   "a": 3000,
+   "cajita": "Por día unos ₡3,000 del mes, parejo ›",
+   "falla": []
+  },
+  "45000_31": {
+   "hoy": "2026-10-10",
+   "free": 45000,
+   "dias": 31,
+   "div": 1451,
+   "a": 1400,
+   "cajita": "Por día unos ₡1,400 del mes, parejo ›",
+   "falla": []
+  },
+  "3099_31": {
+   "hoy": "2026-10-10",
+   "free": 3099,
+   "dias": 31,
+   "div": 99,
+   "a": 0,
+   "cajita": null,
+   "falla": []
+  },
+  "3100_31": {
+   "hoy": "2026-10-10",
+   "free": 3100,
+   "dias": 31,
+   "div": 100,
+   "a": 100,
+   "cajita": "Por día unos ₡100 del mes, parejo ›",
+   "falla": []
+  },
+  "pago_ayer_w1": {
+   "hoy": "2026-10-14",
+   "free": 500000,
+   "dias": 30,
+   "div": 16666,
+   "a": 16600,
+   "cajita": "Por día unos ₡16,600 del mes, parejo ›",
+   "falla": []
+  },
+  "pago_hoy_w1": {
+   "hoy": "2026-10-15",
+   "free": 550000,
+   "dias": 31,
+   "div": 17741,
+   "a": 17700,
+   "cajita": "Por día unos ₡17,700 del mes, parejo ›",
+   "falla": []
+  },
+  "45000_30": {
+   "hoy": "2026-11-10",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": "Por día unos ₡1,500 del mes, parejo ›",
+   "falla": []
+  },
+  "dic31": {
+   "hoy": "2026-12-31",
+   "free": 269167,
+   "dias": 31,
+   "div": 8682,
+   "a": 8600,
+   "cajita": "Por día unos ₡8,600 del mes, parejo ›",
+   "falla": []
+  },
+  "ene1": {
+   "hoy": "2027-01-01",
+   "free": 265000,
+   "dias": 31,
+   "div": 8548,
+   "a": 8500,
+   "cajita": "Por día unos ₡8,500 del mes, parejo ›",
+   "falla": []
+  },
+  "45000_28": {
+   "hoy": "2027-02-10",
+   "free": 45000,
+   "dias": 28,
+   "div": 1607,
+   "a": 1600,
+   "cajita": "Por día unos ₡1,600 del mes, parejo ›",
+   "falla": []
+  },
+  "feb29": {
+   "hoy": "2028-02-29",
+   "free": 290000,
+   "dias": 29,
+   "div": 10000,
+   "a": 10000,
+   "cajita": "Por día unos ₡10,000 del mes, parejo ›",
+   "falla": []
+  }
+ },
+ "info_fallas": {
+  "r018": [
+   "hay cajita «Por día» y el modelo da 9900 (lo básico 0): 'Per day about ₡9,900 of the month, evenly ›'"
+  ],
+  "r030": [
+   "hay cajita «Por día» y el modelo da 25100 (lo básico 0): 'Per day about ₡25,100 of the month, evenly ›'"
+  ],
+  "r033": [
+   "hay cajita «Por día» y el modelo da 47500 (lo básico 0): 'Por día unos ₡47,500 del mes, parejo ›'"
+  ],
+  "r017": [
+   "hay cajita «Por día» y el modelo da 17700 (lo básico 0): 'Por día unos ₡17,700 del mes, parejo ›'"
+  ]
+ },
+ "info_n_fallas": 4,
+ "ok_control_hay_de_los_dos": true,
+ "ok_todos_los_escenarios": false,
+ "ok_fijo_41292_30": true,
+ "ok_fijo_45000_28": true,
+ "ok_fijo_45000_30": true,
+ "ok_fijo_45000_31": true,
+ "ok_fijo_3000_30": true,
+ "ok_fijo_3100_31": true,
+ "ok_fijo_m5_302999": true,
+ "ok_fijo_m5_344999": true,
+ "ok_fijo_dolares": true,
+ "ok_fijo_pago_hoy_w1": true,
+ "ok_fijo_45000_m6": true,
+ "ok_fijo_enorme": true,
+ "ok_borrador_numeros": true,
+ "errores": [],
+ "_resultado": "FALLA: ok_todos_los_escenarios"
+}
+{
+ "caso": "t66-c5",
+ "app": "…/r766/mut/k02",
+ "letra": "la del contenedor",
+ "info_390_sin_basico": {
+  "dia": "Por día unos ₡30,000 del mes, parejo ›",
+  "dia_rect": [
+   20,
+   460.1,
+   189,
+   587.2
+  ],
+  "dias_rect": [
+   201,
+   460.1,
+   370,
+   587.2
+  ],
+  "tarjeta": 350
+ },
+ "ok_390_sin_basico_sin_por_dia": false,
+ "ok_390_sin_basico_dias_sola_y_ancha": false,
+ "info_390_cero": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   402.7,
+   370,
+   508.8
+  ],
+  "tarjeta": 350
+ },
+ "ok_390_cero_sin_por_dia": true,
+ "ok_390_cero_dias_sola_y_ancha": true,
+ "info_390_negativo": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   508.1,
+   370,
+   614.2
+  ],
+  "tarjeta": 350
+ },
+ "ok_390_negativo_sin_por_dia": true,
+ "ok_390_negativo_dias_sola_y_ancha": true,
+ "info_390_2999": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   402.7,
+   370,
+   508.8
+  ],
+  "tarjeta": 350
+ },
+ "ok_390_2999_sin_por_dia": true,
+ "ok_390_2999_dias_sola_y_ancha": true,
+ "info_390_control": {
+  "dia": "Por día unos ₡1,300 del mes, parejo ›",
+  "dia_rect": [
+   20,
+   402.7,
+   189,
+   529.8
+  ],
+  "dias_rect": [
+   201,
+   402.7,
+   370,
+   529.8
+  ],
+  "tarjeta": 350
+ },
+ "ok_control_390_hay_por_dia": true,
+ "ok_390_control_lado_a_lado": true,
+ "errores_390": [],
+ "info_320_sin_basico": {
+  "dia": "Por día unos ₡30,000 del mes, parejo ›",
+  "dia_rect": [
+   20,
+   439.7,
+   300,
+   541.8
+  ],
+  "dias_rect": [
+   20,
+   549.8,
+   300,
+   651.9
+  ],
+  "tarjeta": 280
+ },
+ "ok_320_sin_basico_sin_por_dia": false,
+ "ok_320_sin_basico_dias_sola_y_ancha": true,
+ "info_320_cero": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   382.3,
+   300,
+   484.4
+  ],
+  "tarjeta": 280
+ },
+ "ok_320_cero_sin_por_dia": true,
+ "ok_320_cero_dias_sola_y_ancha": true,
+ "info_320_negativo": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   487.7,
+   300,
+   589.8
+  ],
+  "tarjeta": 280
+ },
+ "ok_320_negativo_sin_por_dia": true,
+ "ok_320_negativo_dias_sola_y_ancha": true,
+ "info_320_2999": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   382.3,
+   300,
+   484.4
+  ],
+  "tarjeta": 280
+ },
+ "ok_320_2999_sin_por_dia": true,
+ "ok_320_2999_dias_sola_y_ancha": true,
+ "info_320_control": {
+  "dia": "Por día unos ₡1,300 del mes, parejo ›",
+  "dia_rect": [
+   20,
+   382.3,
+   300,
+   484.4
+  ],
+  "dias_rect": [
+   20,
+   492.4,
+   300,
+   594.5
+  ],
+  "tarjeta": 280
+ },
+ "ok_control_320_hay_por_dia": true,
+ "ok_320_control_en_columna": true,
+ "errores_320": [],
+ "_resultado": "FALLA: ok_390_sin_basico_sin_por_dia, ok_390_sin_basico_dias_sola_y_ancha, ok_320_sin_basico_sin_por_dia"
+}
+{"resumen": "v766test", "fallan": ["t66-dia", "t66-c5"]}

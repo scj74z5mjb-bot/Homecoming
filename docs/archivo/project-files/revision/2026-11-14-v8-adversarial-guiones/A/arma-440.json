@@ -1,0 +1,1911 @@
+[
+ {
+  "visto": "",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Deuda 4\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "    ",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Deuda 4\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "espacios",
+  "caso": "espacios"
+ },
+ {
+  "visto": "🏠💸",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"🏠💸\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "‮anaid‬",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"anaid\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "rtl",
+  "caso": "rtl"
+ },
+ {
+  "visto": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "largo",
+  "caso": "largo"
+ },
+ {
+  "visto": "BAC Credix X",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"BAC Credix X\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "saltos",
+  "caso": "saltos"
+ },
+ {
+  "visto": "​‌‍﻿",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Deuda 4\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "zw",
+  "caso": "zw"
+ },
+ {
+  "visto": "<img src=x onerror=__x++>",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"<img src=x onerror=__x++>\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "\"><svg onload=__x++>",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"\\\"><svg onload=__x++>\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "xss2",
+  "caso": "xss2"
+ },
+ {
+  "visto": "${7*7}",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"${7*7}\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wName",
+  "et": "tpl2",
+  "caso": "tpl2"
+ },
+ {
+  "visto": "500",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",500,40,20000,12,0]],\"bud\":466017,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": "0",
+  "nota": [
+   "paso1 rechazado «Falta cuánto debés.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": "1,308",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",1308,40,20000,12,0]],\"bud\":466852,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": "9,999,999,999,999,999",
+  "nota": [
+   "paso2 rechazado «Con ₡333,333,333,409,000 al mes ya empieza a bajar.Usar ₡333,333,333,409,000|Con»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "card",
+  "campo": "wBal",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta cuánto debés.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": "1.5",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",1.5,40,20000,12,0]],\"bud\":465502,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": "1,000,000.50",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",1000000.5,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta cuánto debés.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta cuánto debés.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta cuánto debés.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "1",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",1,40,20000,12,0]],\"bud\":465502,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBal",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": "99,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999",
+  "nota": [
+   "paso2 rechazado «Con ₡1,099,511,627,776,000 al mes ya empieza a bajar.Usar ₡1,099,511,627,776,000»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "card",
+  "campo": "wBal",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": "-500",
+  "nota": [
+   "paso2 rechazado «Con ₡108,000 al mes ya empieza a bajar.Usar ₡108,000|Con ₡108,000 al mes ya empi»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "card",
+  "campo": "wApr",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": "0",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,0,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wApr",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": "1e308",
+  "nota": [
+   "paso2 rechazado «Con ₡585,000 al mes ya empieza a bajar.Usar ₡585,000|Con ₡585,000 al mes ya empi»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "card",
+  "campo": "wApr",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": "9999999999999999",
+  "nota": [
+   "paso2 rechazado «Con ₡1,099,511,627,776,000 al mes ya empieza a bajar.Usar ₡1,099,511,627,776,000»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "card",
+  "campo": "wApr",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": "NaN",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,0,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wApr",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": "1,5",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,1.5,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wApr",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": "1.000.000,50",
+  "nota": [
+   "paso2 rechazado «Con ₡265,966,000 al mes ya empieza a bajar.Usar ₡265,966,000|Con ₡265,966,000 al»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "card",
+  "campo": "wApr",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta la tasa. Si no la sabés, marcá «No la sé».»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wApr",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "🏠💸",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,0,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wApr",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "<img src=x onerror=__x++>",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,0,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wApr",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "1",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,1,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wApr",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+  "nota": [
+   "paso2 rechazado «Con ₡1,099,511,627,776,000 al mes ya empieza a bajar.Usar ₡1,099,511,627,776,000»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "card",
+  "campo": "wApr",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": "200",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,200,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wApr",
+  "et": "200",
+  "caso": "200"
+ },
+ {
+  "visto": "1000",
+  "nota": [
+   "paso2 rechazado «Con ₡236,000 al mes ya empieza a bajar.Usar ₡236,000|Con ₡236,000 al mes ya empi»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "card",
+  "campo": "wApr",
+  "et": "1000",
+  "caso": "1000"
+ },
+ {
+  "visto": "0",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,0,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wApr",
+  "et": "0",
+  "caso": "0"
+ },
+ {
+  "visto": "500",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,500,12,0]],\"bud\":466000,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": "0",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": "1,308",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,1308,12,0]],\"bud\":466808,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": "9,999,999,999,999,999",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,10000000000000000,12,0]],\"bud\":775500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": "1.5",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,1.5,12,0]],\"bud\":465502,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": "1,000,000.50",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,1000000.5,12,0]],\"bud\":775500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "1",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,1,12,0]],\"bud\":465501,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": "99,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,1e+308,12,0]],\"bud\":775500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMin",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": "-500",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": "0",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": "1e308",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": "9999999999999999",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": "NaN",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": "1,5",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,2,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": "1.000.000,50",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "🏠💸",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "<img src=x onerror=__x++>",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "1",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,1,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": "0",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "0d",
+  "caso": "0d"
+ },
+ {
+  "visto": "32",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "32",
+  "caso": "32"
+ },
+ {
+  "visto": "31",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,31,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wDue",
+  "et": "31",
+  "caso": "31"
+ },
+ {
+  "visto": "500",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,500]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": "0",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,0]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": "1,308",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,1308]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": "9,999,999,999,999,999",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,60000]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": "",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,0]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": "1.5",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,1.5]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": "1,000,000.50",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,60000]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": "",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,0]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,0]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,0]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "1",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,1]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": "99,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Q\",\"loan\",2000000,18,60000,12,60000]],\"bud\":525500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "loan",
+  "campo": "wIns",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": "500",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",3000,0,500,12,0]],\"bud\":466000,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": "0",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": "1,308",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",7848,0,1308,12,0]],\"bud\":466808,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": "9,999,999,999,999,999",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",60000000000000000,0,10000000000000000,12,0]],\"bud\":10000000000465500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [
+   "pestañas/debts: desborde página 450>440"
+  ],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": "1.5",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",9,0,1.5,12,0]],\"bud\":465502,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": "1,000,000.50",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",6000003,0,1000000.5,12,0]],\"bud\":1465501,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta el pago del mes.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "1",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",6,0,1,12,0]],\"bud\":465501,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": "99,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999",
+  "nota": [
+   "paso1 rechazado «Falta cuántas cuotas quedan.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wMin",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": "-500",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",10000000,0,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": "0",
+  "nota": [
+   "paso1 rechazado «Falta cuántas cuotas quedan.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": "1e308",
+  "nota": [
+   "paso2 rechazado «Con ₡1,099,511,627,776,000 al mes ya empieza a bajar.Usar ₡1,099,511,627,776,000»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": "9999999999999999",
+  "nota": [
+   "paso2 rechazado «Con ₡1,099,511,627,776,000 al mes ya empieza a bajar.Usar ₡1,099,511,627,776,000»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": "NaN",
+  "nota": [
+   "paso1 rechazado «Falta cuántas cuotas quedan.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": "1,5",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",40000,0,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": "1.000.000,50",
+  "nota": [
+   "paso2 rechazado «Con ₡1,099,511,627,776,000 al mes ya empieza a bajar.Usar ₡1,099,511,627,776,000»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «Falta cuántas cuotas quedan.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "🏠💸",
+  "nota": [
+   "paso1 rechazado «Falta cuántas cuotas quedan.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "<img src=x onerror=__x++>",
+  "nota": [
+   "paso1 rechazado «Falta cuántas cuotas quedan.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "1",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",20000,0,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+  "nota": [
+   "paso1 rechazado «Falta cuántas cuotas quedan.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": "10000",
+  "nota": [
+   "paso2 rechazado «Con ₡1,099,511,627,776,000 al mes ya empieza a bajar.Usar ₡1,099,511,627,776,000»",
+   "no llegué al 5: 2"
+  ],
+  "mal": [],
+  "err": [],
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "10000",
+  "caso": "10000"
+ },
+ {
+  "visto": "1",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",20000,0,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wLeft",
+  "et": "1",
+  "caso": "1"
+ },
+ {
+  "visto": "-500",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": "0",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": "1e308",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": "9999999999999999",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": "NaN",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": "1,5",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",120000,0,20000,2,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": "1.000.000,50",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": "",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "🏠💸",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "<img src=x onerror=__x++>",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "1",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",120000,0,20000,1,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": "0",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "0d",
+  "caso": "0d"
+ },
+ {
+  "visto": "32",
+  "nota": [
+   "paso1 rechazado «El día que toca pagar va del 1 al 31.»"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "32",
+  "caso": "32"
+ },
+ {
+  "visto": "31",
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tele Q\",\"cuotas\",120000,0,20000,31,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "cuotas",
+  "campo": "wDue",
+  "et": "31",
+  "caso": "31"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":456000,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":456808,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":10000000000455500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455501.5,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":1455500.5,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455501,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":1e+308,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [
+   "paso5: desborde página 3313>440",
+   "pestañas/debts: desborde página 6968>440",
+   "pestañas/debts: fuera de pantalla: DIV.big «₡100,000,000,000,000,000,000,0» right=6968 | STRONG. «₡100,000,000,000,000,000,000,0» right=3392"
+  ],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wBudget",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":500,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":0,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":1308,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000000000000000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":0,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":1.5,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":1000000.5,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":0,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":0,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":0,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":1,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":1e+308,\"m\":\"snowball\",\"done\":true}",
+  "mal": [
+   "paso5: desborde página 3764>440",
+   "paso5: fuera de pantalla: P.wz-v «₡100,000,000,000,000,000,000,0» right=3764",
+   "pestañas/savings: desborde página 7514>440",
+   "pestañas/savings: fuera de pantalla: SPAN.nw «−₡100,000,000,000,000,000,000,» right=3736 | SPAN.chev «›» right=3754 | SPAN.amt «₡100,000,000,000,000,000,000,0» right=3836"
+  ],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wFund",
+  "et": "300dig",
+  "caso": "300dig"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":456000,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":456808,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":10000000000455500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "16nueves",
+  "caso": "16nueves"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455501.5,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "1,5",
+  "caso": "1,5"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":1455500.5,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "millon",
+  "caso": "millon"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":485500,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":455501,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "visto": null,
+  "nota": [],
+  "S": "{\"debts\":[[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Q\",\"card\",300000,40,20000,12,0]],\"bud\":1e+308,\"fund\":10000,\"m\":\"snowball\",\"done\":true}",
+  "mal": [
+   "pestañas/debts: desborde página 6968>440",
+   "pestañas/debts: fuera de pantalla: DIV.big «₡100,000,000,000,000,000,000,0» right=6968 | STRONG. «₡100,000,000,000,000,000,000,0» right=3392"
+  ],
+  "err": [],
+  "x": 0,
+  "ty": "card",
+  "campo": "wMore5",
+  "et": "300dig",
+  "caso": "300dig"
+ }
+]

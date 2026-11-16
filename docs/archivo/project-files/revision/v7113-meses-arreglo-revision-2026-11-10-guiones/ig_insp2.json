@@ -1,0 +1,417 @@
+{
+ "azar10": {
+  "dia": "2026-10-01",
+  "wiz": {
+   "0_snowball": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest: you see it at zero in 9 months. Start with Deuda 3 Start with Deuda 2 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡22,904 3 debts You finish Aug 2027 in 10 months You start with Deuda 3 Your payments ₡22,904 On top Change ₡0 This month you pay ₡23,702, because you already recorded payments that differ from your plan: Deuda 1 minimum ₡194 › Deuda 3 paid on the 1st ₡833 › Deuda 2 minimum ₡22,675 › Deuda 3 reaches zero in July 2027 ₡35 move to Deuda 1 Savings a month ₡100,000 You can change it in Debts. Start my plan",
+    "p4": 9,
+    "p5_cero": 9,
+    "p5_quien": "3",
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest: you see it at zero in 9 months. Start with Deuda 3 Start with Deuda 2 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡22,904 3 debts You finish Aug 2027 in 10 months You start with Deuda 2 Your payments ₡22,904 On top Change ₡0 This month you pay ₡23,702, because you already recorded payments that differ from your plan: Deuda 1 minimum ₡194 › Deuda 3 paid on the 1st ₡833 › Deuda 2 minimum ₡22,675 › Deuda 2 reaches zero in July 2027 ₡22,675 move to Deuda 1 Savings a month ₡100,000 You can change it in Debts. Start my plan",
+    "p4": 9,
+    "p5_cero": 9,
+    "p5_quien": "2",
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 2 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡52,904 3 debts You finish Feb 2027 in 4 months You start with Deuda 3 Your payments ₡22,904 On top Change ₡30,000 This month you pay ₡48,849, because you already recorded payments that differ from your plan: Deuda 1 this pays it off ₡18,654 › Deuda 3 paid on the 1st ₡833 › Deuda 2 minimum ₡22,675 + ₡6,687 ₡29,362 › Deuda 1 reaches zero in October 2026 ₡30,194 move to Deuda 3 Savings a month ₡100,000 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "30000_avalanche": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 2 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡52,904 3 debts You finish Feb 2027 in 4 months You start with Deuda 2 Your payments ₡22,904 On top Change ₡30,000 This month you pay ₡53,702, because you already recorded payments that differ from your plan: Deuda 1 minimum ₡194 › Deuda 3 paid on the 1st ₡833 › Deuda 2 minimum ₡22,675 + ₡30,000 ₡52,675 › Deuda 2 reaches zero in January 2027 ₡52,675 move to Deuda 3 Savings a month ₡100,000 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 3,
+    "p5_quien": "2",
+    "p4_txt": ""
+   },
+   "600000_snowball": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 2 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡622,904 3 debts You finish Nov 2026 in 1 month You start with Deuda 3 Your payments ₡22,904 On top Change ₡600,000 This month you pay ₡197,253, because you already recorded payments that differ from your plan: Deuda 1 this pays it off ₡18,654 › Deuda 3 paid on the 1st ₡833 › Deuda 2 this pays it off ₡177,766 › Deuda 1 reaches zero in October 2026 ₡600,194 move to Deuda 3 Savings a month ₡100,000 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "600000_avalanche": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 2 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡622,904 3 debts You finish Nov 2026 in 1 month You start with Deuda 2 Your payments ₡22,904 On top Change ₡600,000 This month you pay ₡197,253, because you already recorded payments that differ from your plan: Deuda 1 this pays it off ₡18,654 › Deuda 3 paid on the 1st ₡833 › Deuda 2 this pays it off ₡177,766 › Deuda 2 reaches zero in October 2026 ₡622,675 move to Deuda 3 Savings a month ₡100,000 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "2",
+    "p4_txt": ""
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 2",
+     10,
+     false
+    ],
+    [
+     "Deuda 3",
+     Infinity,
+     true
+    ]
+   ],
+   "mvp": null,
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": Infinity,
+    "sh": 0,
+    "q": false
+   }
+  },
+  "tulista": "Your list 1 Next up Deuda 3 2 Deuda 1 3 Deuda 2"
+ },
+ "azar45": {
+  "dia": "2026-10-28",
+  "wiz": {
+   "0_snowball": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest, not counting installment purchases: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 1 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡12,164 4 debts You finish Feb 2027 in 4 months You start with Deuda 3 Your payments ₡12,164 On top Change ₡0 This month you pay ₡23,967, because you already recorded payments that differ from your plan: Deuda 4 this pays it off ₡779 › Deuda 3 paid on the 14th ₡4,198 › Deuda 2 installment ₡11,319 › Deuda 1 paid on the 6th ₡1,077 › Deuda 4 reaches zero in October 2026 ₡779 move to Deuda 1 Savings a month ₡12,500 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest, not counting installment purchases: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 1 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡12,164 4 debts You finish Feb 2027 in 4 months You start with Deuda 1 Your payments ₡12,164 On top Change ₡0 This month you pay ₡23,967, because you already recorded payments that differ from your plan: Deuda 4 this pays it off ₡779 › Deuda 3 paid on the 14th ₡4,198 › Deuda 2 installment ₡11,319 › Deuda 1 paid on the 6th ₡1,077 › Deuda 4 reaches zero in October 2026 ₡779 move to Deuda 1 Savings a month ₡12,500 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest, not counting installment purchases: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 1 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡42,164 4 debts You finish Dec 2026 in 2 months You start with Deuda 3 Your payments ₡12,164 On top Change ₡30,000 This month you pay ₡42,163, because you already recorded payments that differ from your plan: Deuda 4 this pays it off ₡779 › Deuda 3 paid on the 2nd ₡4,198 › Deuda 2 installment ₡11,319 › Deuda 1 minimum ₡58 + ₡18,138 ₡18,196 › Deuda 4 reaches zero in October 2026 ₡7,373 move to Deuda 3 Savings a month ₡12,500 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": ""
+   },
+   "30000_avalanche": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest, not counting installment purchases: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 1 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡42,164 4 debts You finish Dec 2026 in 2 months You start with Deuda 1 Your payments ₡12,164 On top Change ₡30,000 This month you pay ₡46,335, because you already recorded payments that differ from your plan: Deuda 4 this pays it off ₡779 › Deuda 3 paid on the 14th ₡4,198 › Deuda 2 installment ₡11,319 › Deuda 1 minimum ₡58 + ₡22,310 ₡22,368 › Deuda 4 reaches zero in October 2026 ₡7,373 move to Deuda 1 Savings a month ₡12,500 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": ""
+   },
+   "600000_snowball": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest, not counting installment purchases: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 1 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡612,164 4 debts You finish Dec 2026 in 2 months You start with Deuda 3 Your payments ₡12,164 On top Change ₡600,000 This month you pay ₡47,188, because you already recorded payments that differ from your plan: Deuda 4 this pays it off ₡779 › Deuda 3 paid on the 2nd ₡4,198 › Deuda 2 installment ₡11,319 › Deuda 1 this pays it off ₡23,221 › Deuda 1 reaches zero in October 2026 ₡593,445 move to Deuda 3 Savings a month ₡12,500 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "600000_avalanche": {
+    "p4_raw": "‹ Back Step 4 of 4 · How to pay Your plan starts with Deuda 3 It hardly matters which one you start with. It is the smallest, not counting installment purchases: you see it at zero in 1 month. Start with Deuda 3 Start with Deuda 1 Which is best for me? ›",
+    "p5_raw": "‹ Back Your plan This is how you start Each month ₡612,164 4 debts You finish Dec 2026 in 2 months You start with Deuda 1 Your payments ₡12,164 On top Change ₡600,000 This month you pay ₡47,188, because you already recorded payments that differ from your plan: Deuda 4 this pays it off ₡779 › Deuda 3 paid on the 2nd ₡4,198 › Deuda 2 installment ₡11,319 › Deuda 1 this pays it off ₡23,221 › Deuda 1 reaches zero in October 2026 ₡593,445 move to Deuda 3 Savings a month ₡12,500 You can change it in Debts. Start my plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 2",
+     3,
+     false
+    ],
+    [
+     "Deuda 3",
+     1,
+     true
+    ],
+    [
+     "Deuda 4",
+     1,
+     false
+    ]
+   ],
+   "mvp": {
+    "never": [
+     "Deuda 1",
+     "Deuda 3"
+    ]
+   },
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": 3,
+    "sh": 0,
+    "q": true
+   }
+  },
+  "tulista": "Your list 1 Next up Deuda 4 this month Oct 2026 2 Deuda 3 in 1 month Nov 2026 3 Deuda 1 in 1 month Nov 2026 4 Deuda 2 in 2 months Dec 2026"
+ },
+ "azar121": {
+  "dia": "2026-11-06",
+  "wiz": {
+   "0_snowball": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 2 Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en 3 meses. Por Deuda 2 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡2,708 3 deudas Terminás abr. 2027 en 5 meses Empezás por Deuda 2 Tus pagos ₡2,708 Lo de más Cambiar ₡0 Este mes Deuda 1 mínimo ₡132 › Deuda 2 mínimo ₡203 › Deuda 3 pagado el 5 ₡2,337 › Deuda 3 queda en cero en enero de 2027 ₡2,337 pasan a Deuda 2 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 3,
+    "p5_cero": 2,
+    "p5_quien": "3",
+    "p4_txt": "Deuda 2"
+   },
+   "0_avalanche": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 2 Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en 3 meses. Por Deuda 2 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡2,708 3 deudas Terminás abr. 2027 en 5 meses Empezás por Deuda 1 Tus pagos ₡2,708 Lo de más Cambiar ₡0 Este mes Deuda 1 mínimo ₡132 › Deuda 2 mínimo ₡203 › Deuda 3 pagado el 5 ₡2,337 › Deuda 3 queda en cero en enero de 2027 ₡2,337 pasan a Deuda 1 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 3,
+    "p5_cero": 2,
+    "p5_quien": "3",
+    "p4_txt": "Deuda 2"
+   },
+   "30000_snowball": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 2 Da casi igual por cuál empecés. Es la más pequeña: la ves en cero este mes. Por Deuda 2 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡32,708 3 deudas Terminás nov. 2026 este mes Empezás por Deuda 2 Tus pagos ₡2,708 Lo de más Cambiar ₡30,000 Este mes pagás ₡18,111, porque ya anotaste pagos distintos a tu plan: Deuda 1 con esto queda en cero ₡5,045 › Deuda 2 con esto queda en cero ₡2,851 › Deuda 3 con esto queda en cero ₡7,842 › Deuda 2 queda en cero en noviembre de 2026 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "2",
+    "p4_txt": "Deuda 2"
+   },
+   "30000_avalanche": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 2 Da casi igual por cuál empecés. Es la más pequeña: la ves en cero este mes. Por Deuda 2 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡32,708 3 deudas Terminás nov. 2026 este mes Empezás por Deuda 1 Tus pagos ₡2,708 Lo de más Cambiar ₡30,000 Este mes pagás ₡18,111, porque ya anotaste pagos distintos a tu plan: Deuda 1 con esto queda en cero ₡5,045 › Deuda 2 con esto queda en cero ₡2,851 › Deuda 3 con esto queda en cero ₡7,842 › Deuda 1 queda en cero en noviembre de 2026 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 2"
+   },
+   "600000_snowball": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 2 Da casi igual por cuál empecés. Es la más pequeña: la ves en cero este mes. Por Deuda 2 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡602,708 3 deudas Terminás nov. 2026 este mes Empezás por Deuda 2 Tus pagos ₡2,708 Lo de más Cambiar ₡600,000 Este mes pagás ₡18,111, porque ya anotaste pagos distintos a tu plan: Deuda 1 con esto queda en cero ₡5,045 › Deuda 2 con esto queda en cero ₡2,851 › Deuda 3 con esto queda en cero ₡7,842 › Deuda 2 queda en cero en noviembre de 2026 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "2",
+    "p4_txt": "Deuda 2"
+   },
+   "600000_avalanche": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 2 Da casi igual por cuál empecés. Es la más pequeña: la ves en cero este mes. Por Deuda 2 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡602,708 3 deudas Terminás nov. 2026 este mes Empezás por Deuda 1 Tus pagos ₡2,708 Lo de más Cambiar ₡600,000 Este mes pagás ₡18,111, porque ya anotaste pagos distintos a tu plan: Deuda 1 con esto queda en cero ₡5,045 › Deuda 2 con esto queda en cero ₡2,851 › Deuda 3 con esto queda en cero ₡7,842 › Deuda 1 queda en cero en noviembre de 2026 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 2"
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 2",
+     15,
+     false
+    ],
+    [
+     "Deuda 3",
+     2,
+     true
+    ]
+   ],
+   "mvp": null,
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": Infinity,
+    "sh": 0,
+    "q": false
+   }
+  },
+  "tulista": "Tu lista 1 La próxima Deuda 2 2 Deuda 3 3 Deuda 1"
+ },
+ "azar174": {
+  "dia": "2026-10-15",
+  "wiz": {
+   "0_snowball": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar ¿Cuál deuda querés terminar primero? Con ₡14,000 al mes ya empieza a bajar. Usar ₡14,000",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Con ₡14,000 al mes ya empieza a bajar. Usar ₡14,000",
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar ¿Cuál deuda querés terminar primero? Con ₡14,000 al mes ya empieza a bajar. Usar ₡14,000",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Con ₡14,000 al mes ya empieza a bajar. Usar ₡14,000",
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 4 Es la más pequeña, sin contar las compras a cuotas: la ves en cero en 6 meses. Empezar por la más cara te ahorraría ₡87,661 de intereses, menos de una semana de tu trabajo. Por Deuda 4 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡30,452 3 deudas Terminás dic. 2033 en 86 meses Empezás por Deuda 4 Tus pagos ₡452 Lo de más Cambiar ₡30,000 Este mes pagás ₡30,202, porque ya anotaste pagos distintos a tu plan: Deuda 4 mínimo ₡145 + ₡12,675 ₡12,820 › Deuda 3 cuota ₡122 › Deuda 2 pagado el 8 ₡16,653 › Deuda 1 cuota ₡185 + ₡282 ₡467 › Deuda 4 queda en cero en abril de 2027 ₡30,145 pasan a Deuda 1 Ahorro al mes ₡12,500 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 6,
+    "p5_cero": 6,
+    "p5_quien": "4",
+    "p4_txt": "Deuda 4"
+   },
+   "30000_avalanche": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 4 Es la más pequeña, sin contar las compras a cuotas: la ves en cero en 6 meses. Empezar por la más cara te ahorraría ₡87,661 de intereses, menos de una semana de tu trabajo. Por Deuda 4 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡30,452 3 deudas Terminás dic. 2033 en 86 meses Empezás por Deuda 1 Tus pagos ₡452 Lo de más Cambiar ₡30,000 Este mes pagás ₡44,302, porque ya anotaste pagos distintos a tu plan: Deuda 4 mínimo ₡6 › Deuda 3 cuota ₡122 › Deuda 2 pagado el 8 ₡16,653 › Deuda 1 cuota ₡185 + ₡27,196 ₡27,381 › Deuda 1 queda en cero en enero de 2028 ₡30,185 pasan a Deuda 4 Ahorro al mes ₡12,500 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 6,
+    "p5_cero": 15,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 4"
+   },
+   "600000_snowball": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 4 Da casi igual por cuál empecés. Es la más pequeña, sin contar las compras a cuotas: la ves en cero este mes. Por Deuda 4 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡600,452 3 deudas Terminás dic. 2033 en 86 meses Empezás por Deuda 4 Tus pagos ₡452 Lo de más Cambiar ₡600,000 Este mes pagás ₡574,076, porque ya anotaste pagos distintos a tu plan: Deuda 4 con esto queda en cero ₡174,198 › Deuda 3 cuota ₡122 › Deuda 2 pagado el 8 ₡16,653 › Deuda 1 con esto queda en cero ₡382,963 › Deuda 4 queda en cero en octubre de 2026 Ahorro al mes ₡12,500 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": "Deuda 4"
+   },
+   "600000_avalanche": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 4 Da casi igual por cuál empecés. Es la más pequeña, sin contar las compras a cuotas: la ves en cero este mes. Por Deuda 4 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡600,452 3 deudas Terminás dic. 2033 en 86 meses Empezás por Deuda 1 Tus pagos ₡452 Lo de más Cambiar ₡600,000 Este mes pagás ₡574,076, porque ya anotaste pagos distintos a tu plan: Deuda 4 con esto queda en cero ₡174,198 › Deuda 3 cuota ₡122 › Deuda 2 pagado el 8 ₡16,653 › Deuda 1 con esto queda en cero ₡382,963 › Deuda 1 queda en cero en octubre de 2026 Ahorro al mes ₡12,500 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 4"
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 3",
+     87,
+     false
+    ],
+    [
+     "Deuda 4",
+     Infinity,
+     false
+    ]
+   ],
+   "mvp": null,
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": Infinity,
+    "sh": 0,
+    "q": false
+   }
+  },
+  "tulista": "Tu lista Ya se fue 1 de 4 2 La próxima Deuda 4 3 Deuda 1 4 Deuda 3 Tachadas ✓ Deuda 2"
+ },
+ "azar216": {
+  "dia": "2026-10-28",
+  "wiz": {
+   "0_snowball": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar ¿Cuál deuda querés terminar primero? Con ₡11,000 al mes ya empieza a bajar. Usar ₡11,000",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Con ₡11,000 al mes ya empieza a bajar. Usar ₡11,000",
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar ¿Cuál deuda querés terminar primero? Con ₡11,000 al mes ya empieza a bajar. Usar ₡11,000",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Con ₡11,000 al mes ya empieza a bajar. Usar ₡11,000",
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 4 Es la más pequeña, sin contar las compras a cuotas: la ves en cero en 2 meses. Empezar por la más cara te ahorraría ₡17,782 de intereses, menos de una semana de tu trabajo. Por Deuda 4 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡30,237 3 deudas Terminás oct. 2027 en 12 meses Empezás por Deuda 4 Tus pagos ₡237 Lo de más Cambiar ₡30,000 Este mes pagás ₡13,625, porque ya anotaste pagos distintos a tu plan: Tarjeta vieja pagado el 1 ₡2,212 Deuda 2 pagado el 24 ₡3,670 › Deuda 4 pagado el 21 ₡2,312 › Deuda 1 cuota ₡23 + ₡1,347 ₡1,370 › Deuda 3 pagado el 2 ₡4,061 › Deuda 2 queda en cero en noviembre de 2026 ₡162 pasan a Deuda 4 Ahorro al mes ₡100,000 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 2,
+    "p5_cero": 1,
+    "p5_quien": "2",
+    "p4_txt": "Deuda 4"
+   },
+   "30000_avalanche": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 4 Es la más pequeña, sin contar las compras a cuotas: la ves en cero en 2 meses. Empezar por la más cara te ahorraría ₡17,782 de intereses, menos de una semana de tu trabajo. Por Deuda 4 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡30,237 3 deudas Terminás ago. 2027 en 10 meses Empezás por Deuda 1 Tus pagos ₡237 Lo de más Cambiar ₡30,000 Este mes pagás ₡34,353, porque ya anotaste pagos distintos a tu plan: Tarjeta vieja pagado el 1 ₡2,212 Deuda 2 pagado el 24 ₡3,670 › Deuda 4 pagado el 21 ₡2,312 › Deuda 1 cuota ₡23 + ₡22,075 ₡22,098 › Deuda 3 pagado el 2 ₡4,061 › Deuda 2 queda en cero en noviembre de 2026 ₡162 pasan a Deuda 1 Ahorro al mes ₡100,000 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 2,
+    "p5_cero": 1,
+    "p5_quien": "2",
+    "p4_txt": "Deuda 4"
+   },
+   "600000_snowball": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 4 Da casi igual por cuál empecés. Es la más pequeña, sin contar las compras a cuotas: la ves en cero en 1 mes. Por Deuda 4 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡600,237 3 deudas Terminás nov. 2026 en 1 mes Empezás por Deuda 4 Tus pagos ₡237 Lo de más Cambiar ₡600,000 Este mes pagás ₡228,875, porque ya anotaste pagos distintos a tu plan: Tarjeta vieja pagado el 1 ₡2,212 Deuda 2 pagado el 24 ₡3,670 › Deuda 4 pagado el 21 ₡2,312 › Deuda 1 con esto queda en cero ₡216,620 › Deuda 3 pagado el 2 ₡4,061 › Deuda 1 queda en cero en octubre de 2026 ₡599,922 pasan a Deuda 4 Ahorro al mes ₡100,000 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 4"
+   },
+   "600000_avalanche": {
+    "p4_raw": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Deuda 4 Da casi igual por cuál empecés. Es la más pequeña, sin contar las compras a cuotas: la ves en cero en 1 mes. Por Deuda 4 Por Deuda 1 ¿Cuál me conviene? ›",
+    "p5_raw": "‹ Atrás Tu plan Así arrancás Al mes ₡600,237 3 deudas Terminás nov. 2026 en 1 mes Empezás por Deuda 1 Tus pagos ₡237 Lo de más Cambiar ₡600,000 Este mes pagás ₡228,875, porque ya anotaste pagos distintos a tu plan: Tarjeta vieja pagado el 1 ₡2,212 Deuda 2 pagado el 24 ₡3,670 › Deuda 4 pagado el 21 ₡2,312 › Deuda 1 con esto queda en cero ₡216,620 › Deuda 3 pagado el 2 ₡4,061 › Deuda 1 queda en cero en octubre de 2026 ₡599,922 pasan a Deuda 4 Ahorro al mes ₡100,000 Podés cambiarlo en Deudas. Empezar mi plan",
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 4"
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 2",
+     1,
+     true
+    ],
+    [
+     "Deuda 4",
+     677,
+     true
+    ]
+   ],
+   "mvp": null,
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": Infinity,
+    "sh": 0,
+    "q": false
+   }
+  },
+  "tulista": "Tu lista Ya se fue 1 de 4 2 La próxima Deuda 2 en 1 mes nov. 2026 3 Deuda 4 4 Deuda 1 Tachadas ✓ Deuda 3"
+ }
+}

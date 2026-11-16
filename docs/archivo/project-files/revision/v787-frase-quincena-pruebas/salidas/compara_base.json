@@ -1,0 +1,165 @@
+{
+ "app": "base",
+ "errores_consola": [],
+ "n_errores_consola": 0,
+ "cuenta": {
+  "casos": 560,
+  "variante_normal": 473,
+  "sin_grupos_validos": 283,
+  "con_quincena_y_tarjeta_apagado": 200,
+  "con_quincena_y_tarjeta_prendido": 200,
+  "variante_nopro": 56,
+  "sinpro_nopro_S.pro_despues_sí": 56,
+  "sinpro_nopro_S.pro_antes_no": 56,
+  "grupos_validos_con_pro": 190,
+  "variante_promin": 31,
+  "sinpro_promin_S.pro_despues_sí": 31,
+  "sinpro_promin_S.pro_antes_sí": 31
+ },
+ "prendido_vs_apagado": {},
+ "contra_el_modelo": {
+  "move_apagado": [
+   10,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "app": null,
+     "modelo": 26550
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": null,
+     "modelo": 153850
+    },
+    {
+     "reloj": "2026-10-20",
+     "k": 4,
+     "app": 30387,
+     "modelo": null
+    }
+   ]
+  ],
+  "short_apagado": [
+   8,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "app": 26550,
+     "modelo": null
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": 153850,
+     "modelo": null
+    },
+    {
+     "reloj": "2026-10-20",
+     "k": 33,
+     "app": 8346,
+     "modelo": null
+    }
+   ]
+  ],
+  "fraseEnPantalla_apagado": [
+   13,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "app": "Esta quincena no alcanza por ₡26,550.",
+     "modelo": "Pasá ₡26,550 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": "Esta quincena no alcanza por ₡153,850.",
+     "modelo": "Pasá ₡153,850 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-20",
+     "k": 4,
+     "app": "Pasá ₡30,387 de la otra quincena.",
+     "modelo": null
+    }
+   ]
+  ],
+  "move_prendido": [
+   10,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "app": null,
+     "modelo": 26550
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": null,
+     "modelo": 153850
+    },
+    {
+     "reloj": "2026-10-20",
+     "k": 4,
+     "app": 30387,
+     "modelo": null
+    }
+   ]
+  ],
+  "short_prendido": [
+   8,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "app": 26550,
+     "modelo": null
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": 153850,
+     "modelo": null
+    },
+    {
+     "reloj": "2026-10-20",
+     "k": 33,
+     "app": 8346,
+     "modelo": null
+    }
+   ]
+  ],
+  "fraseEnPantalla_prendido": [
+   13,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "app": "Esta quincena no alcanza por ₡26,550.",
+     "modelo": "Pasá ₡26,550 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "app": "Esta quincena no alcanza por ₡153,850.",
+     "modelo": "Pasá ₡153,850 de la otra quincena."
+    },
+    {
+     "reloj": "2026-10-20",
+     "k": 4,
+     "app": "Pasá ₡30,387 de la otra quincena.",
+     "modelo": null
+    }
+   ]
+  ]
+ },
+ "quincena_no_cuadra": [
+  0,
+  []
+ ],
+ "sin_S.pro": {}
+}

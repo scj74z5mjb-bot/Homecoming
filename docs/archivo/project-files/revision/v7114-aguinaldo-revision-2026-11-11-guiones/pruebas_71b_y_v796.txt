@@ -1,0 +1,20 @@
+== n71_a_tu_ahorro.log
+{"resumen": "a_tu_ahorro v7.114", "fallan": []}
+##RC=0 ##T=17s
+== n71_agui_paso.log
+{"resumen": "agui_paso v7.114", "fallan": []}
+##RC=0 ##T=12s
+== n71_aguinaldo.log
+{"resumen": "aguinaldo v7.114", "fallan": ["azar", "especiales"]}
+##RC=1 ##T=781s
+== n71_c33_centimos.log
+{"resumen": "c33_centimos v7.114", "fallan": []}
+##RC=0 ##T=230s
+== n71_v751.log
+ "corridas": 38,
+ "pasaron": 38,
+ "fallaron": []
+##RC=0 ##T=1097s
+== v796as en la v7.113
+{"resumen": "v796/as.py (spec 6as)", "casos": {"es": {"nuevo": "falla", "controles": "fallan", "errores_consola": false, "excepcion": false}, "en": {"nuevo": "falla", "controles": "fallan", "errores_consola": false, "excepcion": false}, "datos": {"nuevo": "pasa", "controles": "pasan", "errores_consola": false, "excepcion": false}}, "fallan": ["es", "en"]}
+##RC=1 ##T=218s

@@ -1,0 +1,602 @@
+{
+ "recorrido": [
+  {
+   "ver": 110,
+   "pasos": [
+    {
+     "sel": "#jarHero",
+     "alt": null,
+     "existe": true,
+     "alto": 530,
+     "tarrito": true,
+     "t": "Tu tarrito",
+     "b": "Se llena con las horas que traés de vuelta, hacia tu siguiente logro. Cada logro trae un sticker."
+    },
+    {
+     "sel": "#tuLista",
+     "alt": null,
+     "existe": true,
+     "alto": 328,
+     "tarrito": false,
+     "t": "Tu lista",
+     "b": "Tus deudas en el orden de tu plan, y cuándo terminás cada una."
+    },
+    {
+     "sel": "#fundTop",
+     "alt": "#fundProg",
+     "existe": true,
+     "alto": 299,
+     "tarrito": false,
+     "t": "Tu ahorro de emergencia",
+     "b": "Cuando metás o saqués plata del ahorro, anotalo aquí. Las marcas son 1, 2 y 3 meses de lo básico."
+    },
+    {
+     "sel": "#view [data-action=undo-pay]",
+     "alt": null,
+     "existe": true,
+     "alto": 44,
+     "tarrito": false,
+     "t": "Si te equivocaste",
+     "b": "Tocá «Deshacer el último pago». El saldo vuelve a como estaba."
+    }
+   ],
+   "errores": []
+  },
+  {
+   "ver": 111,
+   "pasos": [
+    {
+     "sel": "#jarHero",
+     "alt": null,
+     "existe": true,
+     "alto": 248,
+     "tarrito": false,
+     "t": "Tu tarrito",
+     "b": "Se llena con las horas que traés de vuelta, hacia tu siguiente logro. Cada logro trae un sticker."
+    },
+    {
+     "sel": "#tuLista",
+     "alt": null,
+     "existe": true,
+     "alto": 328,
+     "tarrito": false,
+     "t": "Tu lista",
+     "b": "Tus deudas en el orden de tu plan, y cuándo terminás cada una."
+    },
+    {
+     "sel": "#fundTop",
+     "alt": "#fundProg",
+     "existe": true,
+     "alto": 289,
+     "tarrito": false,
+     "t": "Tu ahorro de emergencia",
+     "b": "Cuando metás o saqués plata del ahorro, anotalo aquí. Las marcas son 1, 2 y 3 meses de lo básico."
+    },
+    {
+     "sel": "#stkCard",
+     "alt": null,
+     "existe": true,
+     "alto": 45,
+     "tarrito": false,
+     "t": "Tu álbum",
+     "b": "Tocá para abrir tu álbum y ver cómo se gana cada sticker."
+    }
+   ],
+   "errores": []
+  }
+ ],
+ "aviso": [
+  {
+   "lang": "es",
+   "W": 390,
+   "t0.25": {
+    "on": true,
+    "ach": false,
+    "txt": "Pago anotado. 4 horas a casa.",
+    "toast": [
+     57,
+     333,
+     46
+    ],
+    "vw": 390,
+    "jar": null,
+    "img": null
+   },
+   "logro": {
+    "on": true,
+    "ach": true,
+    "txt": "Logro nuevo: Primer pago anotado",
+    "toast": [
+     25,
+     365,
+     56
+    ],
+    "vw": 390,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     10,
+     10
+    ]
+   },
+   "logro+3.5s": {
+    "on": true,
+    "ach": true,
+    "txt": "Logro nuevo: Primer pago anotado",
+    "toast": [
+     25,
+     365,
+     56
+    ],
+    "vw": 390,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     10,
+     10
+    ]
+   },
+   "logro+4.5s": {
+    "on": true,
+    "ach": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "toast": [
+     47,
+     343,
+     56
+    ],
+    "vw": 390,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     10,
+     10
+    ]
+   },
+   "normal+2.3s": {
+    "on": true,
+    "ach": false,
+    "txt": "Último pago deshecho.",
+    "toast": [
+     86,
+     304,
+     46
+    ],
+    "vw": 390,
+    "jar": null,
+    "img": null
+   },
+   "normal+3.0s": {
+    "on": false,
+    "ach": false,
+    "txt": "",
+    "toast": [
+     86,
+     304,
+     46
+    ],
+    "vw": 390,
+    "jar": null,
+    "img": null
+   },
+   "largo": {
+    "on": true,
+    "ach": true,
+    "txt": "Logro nuevo: Una semana de trabajo",
+    "toast": [
+     20,
+     371,
+     71
+    ],
+    "vw": 390,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "errores": []
+  },
+  {
+   "lang": "es",
+   "W": 320,
+   "t0.25": {
+    "on": true,
+    "ach": false,
+    "txt": "Pago anotado. 4 horas a casa.",
+    "toast": [
+     22,
+     298,
+     46
+    ],
+    "vw": 320,
+    "jar": null,
+    "img": null
+   },
+   "logro": {
+    "on": true,
+    "ach": true,
+    "txt": "Logro nuevo: Primer pago anotado",
+    "toast": [
+     16,
+     304,
+     71
+    ],
+    "vw": 320,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "logro+3.5s": {
+    "on": true,
+    "ach": true,
+    "txt": "Logro nuevo: Primer pago anotado",
+    "toast": [
+     16,
+     304,
+     71
+    ],
+    "vw": 320,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "logro+4.5s": {
+    "on": true,
+    "ach": true,
+    "txt": "Logro nuevo: Tu plan armado",
+    "toast": [
+     16,
+     304,
+     71
+    ],
+    "vw": 320,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "normal+2.3s": {
+    "on": true,
+    "ach": false,
+    "txt": "Último pago deshecho.",
+    "toast": [
+     51,
+     269,
+     46
+    ],
+    "vw": 320,
+    "jar": null,
+    "img": null
+   },
+   "normal+3.0s": {
+    "on": false,
+    "ach": false,
+    "txt": "",
+    "toast": [
+     51,
+     269,
+     46
+    ],
+    "vw": 320,
+    "jar": null,
+    "img": null
+   },
+   "largo": {
+    "on": true,
+    "ach": true,
+    "txt": "Logro nuevo: Una semana de trabajo",
+    "toast": [
+     16,
+     304,
+     71
+    ],
+    "vw": 320,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "errores": []
+  },
+  {
+   "lang": "en",
+   "W": 390,
+   "t0.25": {
+    "on": true,
+    "ach": false,
+    "txt": "Payment saved. 4 hours home.",
+    "toast": [
+     55,
+     335,
+     46
+    ],
+    "vw": 390,
+    "jar": null,
+    "img": null
+   },
+   "logro": {
+    "on": true,
+    "ach": true,
+    "txt": "New achievement: First payment recorded",
+    "toast": [
+     20,
+     371,
+     71
+    ],
+    "vw": 390,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "logro+3.5s": {
+    "on": true,
+    "ach": true,
+    "txt": "New achievement: First payment recorded",
+    "toast": [
+     20,
+     371,
+     71
+    ],
+    "vw": 390,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "logro+4.5s": {
+    "on": true,
+    "ach": true,
+    "txt": "New achievement: Your plan built",
+    "toast": [
+     30,
+     360,
+     56
+    ],
+    "vw": 390,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     10,
+     10
+    ]
+   },
+   "normal+2.3s": {
+    "on": true,
+    "ach": false,
+    "txt": "Last payment undone.",
+    "toast": [
+     90,
+     300,
+     46
+    ],
+    "vw": 390,
+    "jar": null,
+    "img": null
+   },
+   "normal+3.0s": {
+    "on": false,
+    "ach": false,
+    "txt": "",
+    "toast": [
+     90,
+     300,
+     46
+    ],
+    "vw": 390,
+    "jar": null,
+    "img": null
+   },
+   "largo": {
+    "on": true,
+    "ach": true,
+    "txt": "New achievement: First payment recorded",
+    "toast": [
+     20,
+     371,
+     71
+    ],
+    "vw": 390,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "errores": []
+  },
+  {
+   "lang": "en",
+   "W": 320,
+   "t0.25": {
+    "on": true,
+    "ach": false,
+    "txt": "Payment saved. 4 hours home.",
+    "toast": [
+     20,
+     300,
+     46
+    ],
+    "vw": 320,
+    "jar": null,
+    "img": null
+   },
+   "logro": {
+    "on": true,
+    "ach": true,
+    "txt": "New achievement: First payment recorded",
+    "toast": [
+     16,
+     304,
+     71
+    ],
+    "vw": 320,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "logro+3.5s": {
+    "on": true,
+    "ach": true,
+    "txt": "New achievement: First payment recorded",
+    "toast": [
+     16,
+     304,
+     71
+    ],
+    "vw": 320,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "logro+4.5s": {
+    "on": true,
+    "ach": true,
+    "txt": "New achievement: Your plan built",
+    "toast": [
+     16,
+     304,
+     71
+    ],
+    "vw": 320,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "normal+2.3s": {
+    "on": true,
+    "ach": false,
+    "txt": "Last payment undone.",
+    "toast": [
+     55,
+     265,
+     46
+    ],
+    "vw": 320,
+    "jar": null,
+    "img": null
+   },
+   "normal+3.0s": {
+    "on": false,
+    "ach": false,
+    "txt": "",
+    "toast": [
+     55,
+     265,
+     46
+    ],
+    "vw": 320,
+    "jar": null,
+    "img": null
+   },
+   "largo": {
+    "on": true,
+    "ach": true,
+    "txt": "New achievement: First payment recorded",
+    "toast": [
+     16,
+     304,
+     71
+    ],
+    "vw": 320,
+    "jar": [
+     26,
+     36
+    ],
+    "img": [
+     26,
+     37,
+     17,
+     17
+    ]
+   },
+   "errores": []
+  }
+ ]
+}

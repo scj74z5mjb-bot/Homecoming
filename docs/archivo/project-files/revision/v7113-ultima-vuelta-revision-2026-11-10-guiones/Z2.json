@@ -1,0 +1,384 @@
+[
+{
+"id": "MN_cazatest",
+"base": "wt",
+"cmd": [
+"python3",
+"cazatest.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_cuotastest",
+"base": "wt",
+"cmd": [
+"python3",
+"cuotastest.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_qtest",
+"base": "wt",
+"cmd": [
+"python3",
+"qtest.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v725test",
+"base": "wt",
+"cmd": [
+"python3",
+"v725test.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v727test",
+"base": "wt",
+"cmd": [
+"python3",
+"v727test.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v7106test",
+"base": "wt",
+"cmd": [
+"python3",
+"v7106test.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v7111_a1_solo_minimo",
+"base": "wt",
+"cmd": [
+"python3",
+"v7111/a1_solo_minimo.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v7602test",
+"base": "wt",
+"cmd": [
+"python3",
+"v7602test.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v761fecha",
+"base": "wt",
+"cmd": [
+"python3",
+"v761fecha.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v761rev",
+"base": "wt",
+"cmd": [
+"python3",
+"v761rev.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v7703_t15_terminas",
+"base": "wt",
+"cmd": [
+"python3",
+"v7703/t15-terminas.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v7821_k003",
+"base": "wt",
+"cmd": [
+"python3",
+"v7821/k003.py"
+],
+"env": {
+"BASE_DIR": "<trabajo>/v782/app"
+},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v759test",
+"base": "wt",
+"cmd": [
+"python3",
+"v759test.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v760b",
+"base": "wt",
+"cmd": [
+"python3",
+"v760b.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v763_t11",
+"base": "wt",
+"cmd": [
+"python3",
+"v763/t11.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v7112_por_que_paso4",
+"base": "wt",
+"cmd": [
+"python3",
+"v7112/por_que_paso4.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_listatest",
+"base": "wt",
+"cmd": [
+"python3",
+"listatest.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v7113_igual7112",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MN_v7113_meses",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/meses.py"
+],
+"env": {
+"APPDIR": "{APP}"
+},
+"mut": {
+"antes": "function calN(m,sh=0){return Math.max(0,m-1+sh);}",
+"despues": "function calN(m,sh=0){return Math.max(0,m+sh);}"
+},
+"tope": 3600
+},
+{
+"id": "MF2b_igual7112",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {},
+"mut": {
+"antes": "M=Math.max(M,r.months+(!Q.q&&monthDone(d,mp)?1:0));});",
+"despues": "M=Math.max(M,r.months+(!Q.q&&Q.sh?1:0));});"
+},
+"tope": 3600
+},
+{
+"id": "MF2b_meses",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/meses.py"
+],
+"env": {
+"APPDIR": "{APP}"
+},
+"mut": {
+"antes": "M=Math.max(M,r.months+(!Q.q&&monthDone(d,mp)?1:0));});",
+"despues": "M=Math.max(M,r.months+(!Q.q&&Q.sh?1:0));});"
+},
+"tope": 3600
+},
+{
+"id": "MF1_igual7112",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {},
+"mut": {
+"antes": "R4={payoff:{[me.id]:e4&&e4.q?e4.R.payoff[me.id]:(p4>0&&mp4&&monthDone(me,mp4)?p4+1:p4)}}",
+"despues": "R4={payoff:{[me.id]:p4}}"
+},
+"tope": 3600
+},
+{
+"id": "MF1_meses",
+"base": "wt",
+"cmd": [
+"python3",
+"v7113/meses.py"
+],
+"env": {
+"APPDIR": "{APP}"
+},
+"mut": {
+"antes": "R4={payoff:{[me.id]:e4&&e4.q?e4.R.payoff[me.id]:(p4>0&&mp4&&monthDone(me,mp4)?p4+1:p4)}}",
+"despues": "R4={payoff:{[me.id]:p4}}"
+},
+"tope": 3600
+},
+{
+"id": "MF1_v7112_por_que_paso4",
+"base": "wt",
+"cmd": [
+"python3",
+"v7112/por_que_paso4.py"
+],
+"env": {},
+"mut": {
+"antes": "R4={payoff:{[me.id]:e4&&e4.q?e4.R.payoff[me.id]:(p4>0&&mp4&&monthDone(me,mp4)?p4+1:p4)}}",
+"despues": "R4={payoff:{[me.id]:p4}}"
+},
+"tope": 3600
+},
+{
+"id": "MF1_v727test",
+"base": "wt",
+"cmd": [
+"python3",
+"v727test.py"
+],
+"env": {},
+"mut": {
+"antes": "R4={payoff:{[me.id]:e4&&e4.q?e4.R.payoff[me.id]:(p4>0&&mp4&&monthDone(me,mp4)?p4+1:p4)}}",
+"despues": "R4={payoff:{[me.id]:p4}}"
+},
+"tope": 3600
+},
+{
+"id": "C_k003_base",
+"base": "wt",
+"cmd": [
+"python3",
+"v7821/k003.py"
+],
+"env": {
+"BASE_DIR": "<trabajo>/v782/app"
+},
+"tope": 3600
+},
+{
+"id": "C_k002_base",
+"base": "wt",
+"cmd": [
+"python3",
+"v7821/k002.py"
+],
+"env": {
+"BASE_DIR": "<trabajo>/v782/app"
+},
+"tope": 3600
+}
+]

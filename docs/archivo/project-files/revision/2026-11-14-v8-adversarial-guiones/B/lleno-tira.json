@@ -1,0 +1,113 @@
+{
+ "modo": "tira",
+ "ya_pague": {
+  "lleno": null,
+  "valorTrasAccion": 19,
+  "error": null,
+  "avisos": [
+   "No se pudo guardar en este teléfono."
+  ],
+  "guardoAlgo": false,
+  "enPantalla": {
+   "debts": 4,
+   "payments": 19,
+   "fondo": 150000,
+   "theme": "auto"
+  },
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "fondo": 150000,
+   "theme": "auto"
+  },
+  "errores": []
+ },
+ "agregar_deuda": {
+  "lleno": null,
+  "valorTrasAccion": 5,
+  "error": null,
+  "avisos": [
+   "No se pudo guardar en este teléfono."
+  ],
+  "guardoAlgo": false,
+  "enPantalla": {
+   "debts": 5,
+   "payments": 18,
+   "fondo": 150000,
+   "theme": "auto"
+  },
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "fondo": 150000,
+   "theme": "auto"
+  },
+  "errores": []
+ },
+ "ahorro_anotar": {
+  "lleno": null,
+  "valorTrasAccion": 165000,
+  "error": null,
+  "avisos": [
+   "No se pudo guardar en este teléfono."
+  ],
+  "guardoAlgo": false,
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "fondo": 165000,
+   "theme": "auto"
+  },
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "fondo": 150000,
+   "theme": "auto"
+  },
+  "errores": []
+ },
+ "tema": {
+  "lleno": null,
+  "valorTrasAccion": "dark",
+  "error": null,
+  "avisos": [
+   "No se pudo guardar en este teléfono."
+  ],
+  "guardoAlgo": false,
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "fondo": 150000,
+   "theme": "dark"
+  },
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "fondo": 150000,
+   "theme": "auto"
+  },
+  "errores": []
+ },
+ "restaurar_valido": {
+  "lleno": null,
+  "valorTrasAccion": 4,
+  "error": null,
+  "avisos": [
+   "Ese archivo no es un respaldo de Homecoming."
+  ],
+  "guardoAlgo": false,
+  "enPantalla": {
+   "debts": 4,
+   "payments": 18,
+   "fondo": 150000,
+   "theme": "auto"
+  },
+  "alRecargar": {
+   "debts": 4,
+   "payments": 18,
+   "fondo": 150000,
+   "theme": "auto"
+  },
+  "errores": []
+ }
+}

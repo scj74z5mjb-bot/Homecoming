@@ -1,0 +1,348 @@
+{
+ "app_v7109": {
+  "res": [
+   {
+    "rows": [
+     [
+      "z",
+      "pend",
+      701,
+      0,
+      0,
+      701,
+      "",
+      "",
+      "clears"
+     ],
+     [
+      "k",
+      "pend",
+      19299,
+      0,
+      0,
+      19299,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 20000,
+    "pm": 0,
+    "left": 480000,
+    "hoy": {
+     "big": 701,
+     "btn": {
+      "id": "z",
+      "a": 701
+     },
+     "done": null,
+     "until": "₡480,000"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 900000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -400000,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -20000,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar, lo que puedas",
+      "amt": null,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 480000
+    },
+    "top": 480000,
+    "sheet": {
+     "porpagar": 20000,
+     "pagaste": 0,
+     "rows": [
+      {
+       "id": "z",
+       "done": false,
+       "amt": 701,
+       "sm": "Por pagar"
+      },
+      {
+       "id": "k",
+       "done": false,
+       "amt": 19299,
+       "sm": "Por pagar"
+      }
+     ],
+     "btn": {
+      "id": "z",
+      "a": 701
+     }
+    },
+    "split": {
+     "rows": [
+      {
+       "id": "z",
+       "amt": 701
+      },
+      {
+       "id": "k",
+       "amt": 19299
+      }
+     ],
+     "hint": "Suman ₡20,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes»."
+    },
+    "q": null,
+    "qs": null,
+    "eng": {
+     "mode": "none",
+     "ids": [
+      "z",
+      "k"
+     ],
+     "bud": 20000,
+     "short": false,
+     "alloc": [
+      700.4,
+      19299.6
+     ],
+     "amin": [
+      500,
+      15000
+     ],
+     "regX": [
+      0,
+      0
+     ]
+    },
+    "yi": 0,
+    "balances": {
+     "z": 700.4,
+     "k": 300000
+    }
+   },
+   {
+    "pay": {
+     "prop": 701,
+     "total": 701,
+     "int": "0",
+     "ins": null,
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "z",
+      "date": "2026-10-10",
+      "total": 701,
+      "interest": 0.6,
+      "ins": 0,
+      "gave": [
+       "pay1",
+       "debt1"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "hist": "ajó la deuda ₡700 Intereses ₡1 Horas a casa 0 h Pagos anotados 1 10 de octubre de 2026 Bajó ₡700 · intereses ₡1 ₡701 0 h",
+     "yi": {
+      "T": 1,
+      "rows": [
+       {
+        "id": "z",
+        "name": "Tarjeta tasa 0",
+        "v": 1
+       }
+      ],
+      "n": 1,
+      "y": "2026"
+     }
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7108": {
+  "res": [
+   {
+    "rows": [
+     [
+      "z",
+      "pend",
+      700,
+      0,
+      0,
+      700,
+      "",
+      "",
+      "clears"
+     ],
+     [
+      "k",
+      "pend",
+      19300,
+      0,
+      0,
+      19300,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 20000,
+    "pm": 0,
+    "left": 480000,
+    "hoy": {
+     "big": 700,
+     "btn": {
+      "id": "z",
+      "a": 700
+     },
+     "done": null,
+     "until": "₡480,000"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 900000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -400000,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -20000,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar, lo que puedas",
+      "amt": null,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 480000
+    },
+    "top": 480000,
+    "sheet": {
+     "porpagar": 20000,
+     "pagaste": 0,
+     "rows": [
+      {
+       "id": "z",
+       "done": false,
+       "amt": 700,
+       "sm": "Por pagar"
+      },
+      {
+       "id": "k",
+       "done": false,
+       "amt": 19300,
+       "sm": "Por pagar"
+      }
+     ],
+     "btn": {
+      "id": "z",
+      "a": 700
+     }
+    },
+    "split": {
+     "rows": [
+      {
+       "id": "z",
+       "amt": 700
+      },
+      {
+       "id": "k",
+       "amt": 19300
+      }
+     ],
+     "hint": "Suman ₡20,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes»."
+    },
+    "q": null,
+    "qs": null,
+    "eng": {
+     "mode": "none",
+     "ids": [
+      "z",
+      "k"
+     ],
+     "bud": 20000,
+     "short": false,
+     "alloc": [
+      700.4,
+      19299.6
+     ],
+     "amin": null,
+     "regX": [
+      0,
+      0
+     ]
+    },
+    "yi": 0,
+    "balances": {
+     "z": 700.4,
+     "k": 300000
+    }
+   },
+   {
+    "pay": {
+     "prop": 700,
+     "total": 700,
+     "int": "0",
+     "ins": null,
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "z",
+      "date": "2026-10-10",
+      "total": 700,
+      "interest": 0,
+      "ins": 0,
+      "cero": 0.4,
+      "gave": [
+       "pay1",
+       "debt1"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "hist": "ajó la deuda ₡700 Intereses ₡0 Horas a casa 0 h Pagos anotados 1 10 de octubre de 2026 Bajó ₡700 · intereses ₡0 ₡700 0 h",
+     "yi": {
+      "T": 0,
+      "rows": [],
+      "n": 1,
+      "y": "2026"
+     }
+    }
+   }
+  ],
+  "errs": []
+ }
+}

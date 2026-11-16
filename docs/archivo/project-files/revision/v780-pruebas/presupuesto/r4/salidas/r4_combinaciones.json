@@ -1,0 +1,309 @@
+{
+ "combinaciones_con_huecos": {
+  "pago_15": [
+   "P1A_P2A_P4B",
+   "P1B_P2A_P4A",
+   "P1B_P2A_P4B"
+  ],
+  "pago_24": [
+   "P1A_P2A_P4B",
+   "P1B_P2A_P4A",
+   "P1B_P2A_P4B"
+  ],
+  "pago_30": [
+   "P1A_P2A_P4B",
+   "P1B_P2A_P4A",
+   "P1B_P2A_P4B"
+  ]
+ },
+ "detalle": {
+  "pago_15": {
+   "P1A_P2A_P4A": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1A_P2A_P4B": {
+    "huecos": 2,
+    "subidas_sin_plata": [
+     {
+      "dia": "2026-11-01",
+      "que": "queda",
+      "de": -50000,
+      "a": 250000
+     }
+    ],
+    "arrastre_del_periodo_anterior": [
+     {
+      "dia": "2026-10-15",
+      "que": "queda",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     }
+    ]
+   },
+   "P1A_P2B_P4A": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1A_P2B_P4B": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1B_P2A_P4A": {
+    "huecos": 2,
+    "subidas_sin_plata": [
+     {
+      "dia": "2026-11-01",
+      "que": "r",
+      "de": -50000,
+      "a": 250000
+     }
+    ],
+    "arrastre_del_periodo_anterior": [
+     {
+      "dia": "2026-10-15",
+      "que": "r",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     }
+    ]
+   },
+   "P1B_P2A_P4B": {
+    "huecos": 4,
+    "subidas_sin_plata": [
+     {
+      "dia": "2026-11-01",
+      "que": "queda",
+      "de": -50000,
+      "a": 250000
+     },
+     {
+      "dia": "2026-11-01",
+      "que": "r",
+      "de": -50000,
+      "a": 250000
+     }
+    ],
+    "arrastre_del_periodo_anterior": [
+     {
+      "dia": "2026-10-15",
+      "que": "queda",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     },
+     {
+      "dia": "2026-10-15",
+      "que": "r",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     }
+    ]
+   },
+   "P1B_P2B_P4A": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1B_P2B_P4B": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   }
+  },
+  "pago_24": {
+   "P1A_P2A_P4A": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1A_P2A_P4B": {
+    "huecos": 2,
+    "subidas_sin_plata": [
+     {
+      "dia": "2026-11-01",
+      "que": "queda",
+      "de": -50000,
+      "a": 250000
+     }
+    ],
+    "arrastre_del_periodo_anterior": [
+     {
+      "dia": "2026-10-24",
+      "que": "queda",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     }
+    ]
+   },
+   "P1A_P2B_P4A": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1A_P2B_P4B": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1B_P2A_P4A": {
+    "huecos": 2,
+    "subidas_sin_plata": [
+     {
+      "dia": "2026-11-01",
+      "que": "r",
+      "de": -50000,
+      "a": 250000
+     }
+    ],
+    "arrastre_del_periodo_anterior": [
+     {
+      "dia": "2026-10-24",
+      "que": "r",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     }
+    ]
+   },
+   "P1B_P2A_P4B": {
+    "huecos": 4,
+    "subidas_sin_plata": [
+     {
+      "dia": "2026-11-01",
+      "que": "queda",
+      "de": -50000,
+      "a": 250000
+     },
+     {
+      "dia": "2026-11-01",
+      "que": "r",
+      "de": -50000,
+      "a": 250000
+     }
+    ],
+    "arrastre_del_periodo_anterior": [
+     {
+      "dia": "2026-10-24",
+      "que": "queda",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     },
+     {
+      "dia": "2026-10-24",
+      "que": "r",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     }
+    ]
+   },
+   "P1B_P2B_P4A": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1B_P2B_P4B": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   }
+  },
+  "pago_30": {
+   "P1A_P2A_P4A": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1A_P2A_P4B": {
+    "huecos": 2,
+    "subidas_sin_plata": [
+     {
+      "dia": "2026-11-01",
+      "que": "queda",
+      "de": -50000,
+      "a": 250000
+     }
+    ],
+    "arrastre_del_periodo_anterior": [
+     {
+      "dia": "2026-10-30",
+      "que": "queda",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     }
+    ]
+   },
+   "P1A_P2B_P4A": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1A_P2B_P4B": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1B_P2A_P4A": {
+    "huecos": 2,
+    "subidas_sin_plata": [
+     {
+      "dia": "2026-11-01",
+      "que": "r",
+      "de": -50000,
+      "a": 250000
+     }
+    ],
+    "arrastre_del_periodo_anterior": [
+     {
+      "dia": "2026-10-30",
+      "que": "r",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     }
+    ]
+   },
+   "P1B_P2A_P4B": {
+    "huecos": 4,
+    "subidas_sin_plata": [
+     {
+      "dia": "2026-11-01",
+      "que": "queda",
+      "de": -50000,
+      "a": 250000
+     },
+     {
+      "dia": "2026-11-01",
+      "que": "r",
+      "de": -50000,
+      "a": 250000
+     }
+    ],
+    "arrastre_del_periodo_anterior": [
+     {
+      "dia": "2026-10-30",
+      "que": "queda",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     },
+     {
+      "dia": "2026-10-30",
+      "que": "r",
+      "se_ve": 50000,
+      "sin_lo_de_antes": 250000
+     }
+    ]
+   },
+   "P1B_P2B_P4A": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   },
+   "P1B_P2B_P4B": {
+    "huecos": 0,
+    "subidas_sin_plata": [],
+    "arrastre_del_periodo_anterior": []
+   }
+  }
+ }
+}

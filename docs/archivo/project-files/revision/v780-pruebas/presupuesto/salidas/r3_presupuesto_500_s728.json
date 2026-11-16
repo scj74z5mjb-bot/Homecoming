@@ -1,0 +1,114 @@
+{
+ "fijos": {
+  "maqueta": {
+   "M": 800000,
+   "X": 279100,
+   "r": {
+    "casa": 67500,
+    "comida": 123700,
+    "pasajes": 48800,
+    "familia": 48000,
+    "gustos": -8900
+   },
+   "G": 0,
+   "ok": true
+  },
+  "arranca_limpio_1_nov": {
+   "X": 800000,
+   "ok": true
+  },
+  "otros_300mil": {
+   "X": -20900,
+   "O": 300000,
+   "grupos_pasados": [
+    "gustos"
+   ],
+   "G": 20900,
+   "suma_r_menos_O": -20900
+  },
+  "alquiler_el_30": {
+   "tarjeta_X": 60000,
+   "borrador": {
+    "q1": 250000,
+    "q2": 0,
+    "q2_otra": 0,
+    "h": 2,
+    "Gh": 190000,
+    "qhp": -190000,
+    "move": null,
+    "short": 190000,
+    "free": 250000
+   },
+   "propuesta": {
+    "q1": 250000,
+    "q2": 0,
+    "q2_otra": 0,
+    "h": 2,
+    "Gh": 0,
+    "qhp": 0,
+    "move": null,
+    "short": null,
+    "free": 250000
+   },
+   "plata_de_verdad_al_30": 310000
+  },
+  "alquiler_el_1": {
+   "tarjeta_X": 360000,
+   "borrador": {
+    "q1": 250000,
+    "q2": 0,
+    "q2_otra": 0,
+    "h": 1,
+    "Gh": 40000,
+    "qhp": 210000,
+    "move": null,
+    "short": null,
+    "free": 250000
+   }
+  },
+  "p1b_gastaste_G": {
+   "G": 0,
+   "gastado_S": 50000
+  },
+  "p2_pago_el_30_hoy_31": {
+   "A": 80000,
+   "B": 780000
+  },
+  "p2b_dia_30_guardado_pero_es_15": {
+   "B_con_30": 460000,
+   "B_con_15": 760000,
+   "A": 460000
+  },
+  "p2_pago_el_15_hoy_20": {
+   "A": 190000,
+   "B": 770000
+  }
+ },
+ "azar": {
+  "estados": 500,
+  "fallas": {
+   "X_igual_suma_r_menos_O": 0,
+   "G_igual_max0_menosX": 0,
+   "barras_0_a_1": 0,
+   "completa_pareja_igual_free_menos_G": 0
+  },
+  "tarjeta_queda_pero_quincena_no_alcanza": {
+   "borrador": {
+    "1": 1,
+    "2": 2
+   },
+   "propuesta": {
+    "1": 1,
+    "2": 0
+   },
+   "completa": {
+    "1": 0,
+    "2": 0
+   }
+  },
+  "estados_por_mitad": {
+   "1": 208,
+   "2": 230
+  }
+ }
+}

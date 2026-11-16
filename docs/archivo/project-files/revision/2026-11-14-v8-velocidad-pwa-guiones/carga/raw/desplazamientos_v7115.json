@@ -1,0 +1,41 @@
+{
+ "archivo": "v7115/index.html",
+ "brotliTotal_q5": 8106989,
+ "marcas": {
+  "<body>": {
+   "linea": 912,
+   "byte": 193214,
+   "pct": 1.6,
+   "brotliAntes": 41956
+  },
+  "<script>": {
+   "linea": 932,
+   "byte": 196815,
+   "pct": 1.6,
+   "brotliAntes": 42970
+  },
+   "linea": 951,
+   "byte": 214429,
+   "pct": 1.8,
+   "brotliAntes": 46271
+  },
+  "fin WEBP": {
+   "linea": 952,
+   "byte": 11350985,
+   "pct": 93.2,
+   "brotliAntes": 7847481
+  },
+  "</script>": {
+   "linea": 4528,
+   "byte": 12180936,
+   "pct": 100,
+   "brotliAntes": 8106968
+  },
+  "fin": {
+   "linea": 4531,
+   "byte": 12180962,
+   "pct": 100,
+   "brotliAntes": 8106989
+  }
+ }
+}

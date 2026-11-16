@@ -1,0 +1,20 @@
+{
+ "E7_tope": {
+  "wBudgetR_al_escribir": "Con ese monto pagás todas tus deudas de una vez. ¿Escribiste el total? Aquí va solo lo que ponés además de ₡56,000.",
+  "wBudgetR_despues": "Con ese monto pagás todas tus deudas de una vez. ¿Escribiste el total? Aquí va solo lo que ponés además de ₡56,000.",
+  "wErr": "Ese monto es demasiado grande. Revisalo.",
+  "paso": 2
+ },
+ "E8_redondeo": {
+  "simulate": {
+   "3001_short": true,
+   "3001_months": Infinity,
+   "3003_months": 1
+  },
+  "mins": 3003,
+  "owedAll": 3003,
+  "wBudgetR": "Con ese monto pagás todas tus deudas de una vez. ¿Escribiste el total? Aquí va solo lo que ponés además de ₡3,003.",
+  "wiz_more": 0
+ },
+ "errores": []
+}

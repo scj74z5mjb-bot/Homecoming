@@ -1,0 +1,2224 @@
+{
+ "app": "app",
+ "ejemplo_bola": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "hechas": [],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      620000
+     ],
+     [
+      "d2",
+      6400000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 41
+    },
+    "hechas": [
+     "d1"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6400000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d1",
+     "T": 140000,
+     "interes": 18600,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 40
+    },
+    "hechas": [
+     "d1",
+     "d2"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6331000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d2",
+     "T": 165000,
+     "interes": 96000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 40
+    },
+    "hechas": [
+     "d1",
+     "d2",
+     "d3"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6331000
+     ],
+     [
+      "d3",
+      9091167
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d3",
+     "T": 215000,
+     "interes": 88167,
+     "ins": 18000
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "ejemplo_avalancha": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "hechas": [],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      620000
+     ],
+     [
+      "d2",
+      6400000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 41
+    },
+    "hechas": [
+     "d1"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6400000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d1",
+     "T": 140000,
+     "interes": 18600,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 40
+    },
+    "hechas": [
+     "d1",
+     "d2"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6331000
+     ],
+     [
+      "d3",
+      9200000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d2",
+     "T": 165000,
+     "interes": 96000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "d1",
+      5,
+      0,
+      4
+     ],
+     [
+      "d2",
+      29,
+      0,
+      28
+     ],
+     [
+      "d3",
+      41,
+      0,
+      40
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "d1": 4,
+     "d2": 28,
+     "d3": 40
+    },
+    "hechas": [
+     "d1",
+     "d2",
+     "d3"
+    ],
+    "termina": {
+     "m": 41,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2030"
+    },
+    "quieto": {
+     "d1": 5,
+     "d2": 29,
+     "d3": 41
+    },
+    "paso5": {
+     "id": "d1",
+     "m": 5,
+     "q": true
+    },
+    "saldos": [
+     [
+      "d1",
+      498600
+     ],
+     [
+      "d2",
+      6331000
+     ],
+     [
+      "d3",
+      9091167
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta BAC en 4 meses feb. 2027",
+     "2 Préstamo Popular en 2 años y 4 meses feb. 2029",
+     "3 Carro en 3 años y 4 meses feb. 2030"
+    ],
+    "visto_hoy": "Se va primero feb. 2027 Tarjeta BAC ›",
+    "paso": {
+     "id": "d3",
+     "T": 215000,
+     "interes": 88167,
+     "ins": 18000
+    },
+    "paso5_real": {
+     "zero": "Tarjeta BAC queda en cero en febrero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "cuotas_primero_avalancha": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "t",
+      4,
+      0,
+      3
+     ],
+     [
+      "a",
+      8,
+      0,
+      7
+     ],
+     [
+      "b",
+      13,
+      0,
+      12
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 8,
+     "b": 13,
+     "t": 4
+    },
+    "hechas": [],
+    "termina": {
+     "m": 13,
+     "sh": 0,
+     "q": true,
+     "txt": "oct. 2027"
+    },
+    "quieto": {
+     "a": 8,
+     "b": 13,
+     "t": 4
+    },
+    "paso5": {
+     "id": "t",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      300000
+     ],
+     [
+      "b",
+      500000
+     ],
+     [
+      "t",
+      60000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tele en 3 meses ene. 2027",
+     "2 Tarjeta A en 7 meses may. 2027",
+     "3 Préstamo B en 1 año oct. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tele ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tele queda en cero en enero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "t",
+      4,
+      0,
+      3
+     ],
+     [
+      "a",
+      8,
+      0,
+      7
+     ],
+     [
+      "b",
+      13,
+      0,
+      12
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 7,
+     "b": 12,
+     "t": 3
+    },
+    "hechas": [
+     "t"
+    ],
+    "termina": {
+     "m": 13,
+     "sh": 0,
+     "q": true,
+     "txt": "oct. 2027"
+    },
+    "quieto": {
+     "a": 8,
+     "b": 13,
+     "t": 4
+    },
+    "paso5": {
+     "id": "t",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      300000
+     ],
+     [
+      "b",
+      500000
+     ],
+     [
+      "t",
+      45000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tele en 3 meses ene. 2027",
+     "2 Tarjeta A en 7 meses may. 2027",
+     "3 Préstamo B en 1 año oct. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tele ›",
+    "paso": {
+     "id": "t",
+     "T": 15000,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tele queda en cero en enero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "t",
+      4,
+      0,
+      3
+     ],
+     [
+      "a",
+      8,
+      0,
+      7
+     ],
+     [
+      "b",
+      13,
+      0,
+      12
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 7,
+     "b": 12,
+     "t": 3
+    },
+    "hechas": [
+     "a",
+     "t"
+    ],
+    "termina": {
+     "m": 13,
+     "sh": 0,
+     "q": true,
+     "txt": "oct. 2027"
+    },
+    "quieto": {
+     "a": 8,
+     "b": 13,
+     "t": 4
+    },
+    "paso5": {
+     "id": "t",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      269000
+     ],
+     [
+      "b",
+      500000
+     ],
+     [
+      "t",
+      45000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tele en 3 meses ene. 2027",
+     "2 Tarjeta A en 7 meses may. 2027",
+     "3 Préstamo B en 1 año oct. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tele ›",
+    "paso": {
+     "id": "a",
+     "T": 40000,
+     "interes": 9000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tele queda en cero en enero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "empate_bola": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "x",
+      3,
+      0,
+      2
+     ],
+     [
+      "y",
+      3,
+      0,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 3,
+     "y": 3
+    },
+    "hechas": [],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      90000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo X en 2 meses dic. 2026",
+     "2 Préstamo Y en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo X ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "y",
+      3,
+      0,
+      2
+     ],
+     [
+      "x",
+      3,
+      0,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 3,
+     "y": 2
+    },
+    "hechas": [
+     "y"
+    ],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      50000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo Y en 2 meses dic. 2026",
+     "2 Préstamo X en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo Y ›",
+    "paso": {
+     "id": "y",
+     "T": 40000,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "empate_bola_exacto": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "x",
+      3,
+      0,
+      2
+     ],
+     [
+      "y",
+      3,
+      0,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 3,
+     "y": 3
+    },
+    "hechas": [],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      90000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo X en 2 meses dic. 2026",
+     "2 Préstamo Y en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo X ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "x",
+      3,
+      0,
+      2
+     ],
+     [
+      "y",
+      3,
+      0,
+      2
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "x": 3,
+     "y": 2
+    },
+    "hechas": [
+     "y"
+    ],
+    "termina": {
+     "m": 3,
+     "sh": 0,
+     "q": true,
+     "txt": "dic. 2026"
+    },
+    "quieto": {
+     "x": 3,
+     "y": 3
+    },
+    "paso5": {
+     "id": "x",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "x",
+      60000
+     ],
+     [
+      "y",
+      60000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Préstamo X en 2 meses dic. 2026",
+     "2 Préstamo Y en 2 meses dic. 2026"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Préstamo X ›",
+    "paso": {
+     "id": "y",
+     "T": 30000,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Préstamo X queda en cero en diciembre de 2026"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "quitada": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      4,
+      0,
+      3
+     ],
+     [
+      "b",
+      7,
+      0,
+      6
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 6
+    },
+    "hechas": [],
+    "termina": {
+     "m": 7,
+     "sh": 0,
+     "q": true,
+     "txt": "abr. 2027"
+    },
+    "quieto": {
+     "a": 4,
+     "b": 7
+    },
+    "paso5": {
+     "id": "a",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 3 meses ene. 2027",
+     "2 Préstamo B en 6 meses abr. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en enero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      4,
+      0,
+      3
+     ],
+     [
+      "b",
+      7,
+      0,
+      6
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 6
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 7,
+     "sh": 0,
+     "q": true,
+     "txt": "abr. 2027"
+    },
+    "quieto": {
+     "a": 4,
+     "b": 7
+    },
+    "paso5": {
+     "id": "a",
+     "m": 4,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      196000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 3 meses ene. 2027",
+     "2 Préstamo B en 6 meses abr. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tarjeta A ›",
+    "paso": {
+     "id": "a",
+     "T": 10000,
+     "interes": 6000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en enero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "cubierto_sin_q": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      1,
+      3
+     ],
+     [
+      "t",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "t": 6
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": false,
+     "txt": "mar. 2027"
+    },
+    "quieto": null,
+    "paso5": {
+     "id": "a",
+     "m": 4,
+     "q": false
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "t",
+      60000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 3 meses ene. 2027",
+     "2 Tele en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en enero de 2027"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      1,
+      3
+     ],
+     [
+      "t",
+      5,
+      1,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "t": 5
+    },
+    "hechas": [
+     "a",
+     "t"
+    ],
+    "termina": {
+     "m": 5,
+     "sh": 1,
+     "q": false,
+     "txt": "mar. 2027"
+    },
+    "quieto": null,
+    "paso5": {
+     "id": "a",
+     "m": 4,
+     "q": false
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "t",
+      50000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 3 meses ene. 2027",
+     "2 Tele en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero ene. 2027 Tarjeta A ›",
+    "paso": {
+     "id": "t",
+     "T": 10000,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en enero de 2027"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "cero_este_mes": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      1,
+      0,
+      0
+     ],
+     [
+      "b",
+      8,
+      0,
+      7
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 1,
+     "b": 8
+    },
+    "hechas": [],
+    "termina": {
+     "m": 8,
+     "sh": 0,
+     "q": true,
+     "txt": "may. 2027"
+    },
+    "quieto": {
+     "a": 1,
+     "b": 8
+    },
+    "paso5": {
+     "id": "a",
+     "m": 1,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      30000
+     ],
+     [
+      "b",
+      400000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A este mes oct. 2026",
+     "2 Préstamo B en 7 meses may. 2027"
+    ],
+    "visto_hoy": "Se va primero oct. 2026 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en octubre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "b",
+      8,
+      0,
+      7
+     ]
+    ],
+    "tachadas": [
+     "a"
+    ],
+    "plan_hoy": {
+     "a": 1,
+     "b": 8
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 8,
+     "sh": 0,
+     "q": true,
+     "txt": "may. 2027"
+    },
+    "quieto": {
+     "a": 1,
+     "b": 8
+    },
+    "paso5": {
+     "id": "b",
+     "m": 8,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      0
+     ],
+     [
+      "b",
+      400000
+     ]
+    ],
+    "visto_lista": [
+     "2 LA PRÓXIMA Préstamo B en 7 meses may. 2027"
+    ],
+    "visto_hoy": "Se va primero may. 2027 Préstamo B ›",
+    "paso": {
+     "id": "a",
+     "T": 30900,
+     "interes": 900,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": null
+    }
+   }
+  ],
+  "errores": []
+ },
+ "a_medias": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      0,
+      2
+     ],
+     [
+      "b",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 6
+    },
+    "hechas": [],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": true,
+     "txt": "mar. 2027"
+    },
+    "quieto": {
+     "a": 3,
+     "b": 6
+    },
+    "paso5": {
+     "id": "a",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 2 meses dic. 2026",
+     "2 Préstamo B en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      0,
+      2
+     ],
+     [
+      "b",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 5
+    },
+    "hechas": [],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": true,
+     "txt": "mar. 2027"
+    },
+    "quieto": {
+     "a": 3,
+     "b": 6
+    },
+    "paso5": {
+     "id": "a",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      163500
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 2 meses dic. 2026",
+     "2 Préstamo B en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Tarjeta A ›",
+    "paso": {
+     "id": "a",
+     "T": 42500,
+     "interes": 6000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      0,
+      2
+     ],
+     [
+      "b",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 2,
+     "b": 5
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": true,
+     "txt": "mar. 2027"
+    },
+    "quieto": {
+     "a": 3,
+     "b": 6
+    },
+    "paso5": {
+     "id": "a",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      121000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 2 meses dic. 2026",
+     "2 Préstamo B en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Tarjeta A ›",
+    "paso": {
+     "id": "a",
+     "T": 42500,
+     "interes": 0,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en diciembre de 2026"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "de_mas": {
+  "pasos": [
+   {
+    "tl": [
+     [
+      "a",
+      3,
+      0,
+      2
+     ],
+     [
+      "b",
+      6,
+      0,
+      5
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 3,
+     "b": 6
+    },
+    "hechas": [],
+    "termina": {
+     "m": 6,
+     "sh": 0,
+     "q": true,
+     "txt": "mar. 2027"
+    },
+    "quieto": {
+     "a": 3,
+     "b": 6
+    },
+    "paso5": {
+     "id": "a",
+     "m": 3,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      200000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 2 meses dic. 2026",
+     "2 Préstamo B en 5 meses mar. 2027"
+    ],
+    "visto_hoy": "Se va primero dic. 2026 Tarjeta A ›",
+    "paso": "antes",
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en diciembre de 2026"
+    }
+   },
+   {
+    "tl": [
+     [
+      "a",
+      2,
+      0,
+      1
+     ],
+     [
+      "b",
+      5,
+      0,
+      4
+     ]
+    ],
+    "tachadas": [],
+    "plan_hoy": {
+     "a": 1,
+     "b": 4
+    },
+    "hechas": [
+     "a"
+    ],
+    "termina": {
+     "m": 5,
+     "sh": 0,
+     "q": true,
+     "txt": "feb. 2027"
+    },
+    "quieto": {
+     "a": 2,
+     "b": 5
+    },
+    "paso5": {
+     "id": "a",
+     "m": 2,
+     "q": true
+    },
+    "saldos": [
+     [
+      "a",
+      71000
+     ],
+     [
+      "b",
+      300000
+     ]
+    ],
+    "visto_lista": [
+     "1 LA PRÓXIMA Tarjeta A en 1 mes nov. 2026",
+     "2 Préstamo B en 4 meses feb. 2027"
+    ],
+    "visto_hoy": "Se va primero nov. 2026 Tarjeta A ›",
+    "paso": {
+     "id": "a",
+     "T": 135000,
+     "interes": 6000,
+     "ins": 0
+    },
+    "paso5_real": {
+     "zero": "Tarjeta A queda en cero en noviembre de 2026"
+    }
+   }
+  ],
+  "errores": []
+ },
+ "azar": {
+  "n": 595,
+  "q": 595,
+  "viejo": 0,
+  "no_ok": 5,
+  "falta_en_E": [],
+  "ultima_vs_termina": [],
+  "primera_vs_paso5_mes": [],
+  "primera_vs_paso5_empate": [],
+  "salto": [
+   {
+    "pagada": "d0",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d2",
+      1
+     ],
+     [
+      "d0",
+      19
+     ]
+    ],
+    "despues": [
+     [
+      "d2",
+      1
+     ],
+     [
+      "d0",
+      18
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       546573,
+       18,
+       15200,
+       19000
+      ],
+      [
+       "d1",
+       "loan",
+       0,
+       18,
+       6800,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       23000,
+       18,
+       3800,
+       1000
+      ]
+     ],
+     "budget": 55800,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d1",
+       246764,
+       3647,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d1",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d2",
+      14
+     ],
+     [
+      "d0",
+      26
+     ],
+     [
+      "d3",
+      27
+     ],
+     [
+      "d1",
+      63
+     ]
+    ],
+    "despues": [
+     [
+      "d2",
+      14
+     ],
+     [
+      "d0",
+      26
+     ],
+     [
+      "d3",
+      27
+     ],
+     [
+      "d1",
+      61
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       609298,
+       24,
+       30500,
+       0
+      ],
+      [
+       "d1",
+       "card",
+       745000,
+       52,
+       22400,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       36390,
+       12,
+       3000,
+       3000
+      ],
+      [
+       "d3",
+       "card",
+       159877,
+       52,
+       8100,
+       0
+      ]
+     ],
+     "budget": 67000,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d2",
+       6000,
+       390,
+       3000,
+       0
+      ],
+      [
+       "d3",
+       8100,
+       6977,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d0",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d1",
+      20
+     ],
+     [
+      "d0",
+      27
+     ]
+    ],
+    "despues": [
+     [
+      "d1",
+      20
+     ],
+     [
+      "d0",
+      26
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       764254,
+       52,
+       22900,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       354625,
+       18,
+       34600,
+       12000
+      ]
+     ],
+     "budget": 79500,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "zz",
+       108000,
+       0,
+       0,
+       0
+      ],
+      [
+       "d1",
+       78600,
+       6225,
+       12000,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d0",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d0",
+      42
+     ]
+    ],
+    "despues": [
+     [
+      "d0",
+      41
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "loan",
+       548000,
+       24,
+       15200,
+       13000
+      ],
+      [
+       "d1",
+       "card",
+       0,
+       36,
+       2900,
+       0
+      ]
+     ],
+     "budget": 33100,
+     "method": "avalanche",
+     "pagos": [
+      [
+       "d1",
+       100940,
+       2940,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "pagada": "d2",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d0",
+      1
+     ],
+     [
+      "d3",
+      2
+     ],
+     [
+      "d1",
+      11
+     ],
+     [
+      "d2",
+      23
+     ]
+    ],
+    "despues": [
+     [
+      "d0",
+      1
+     ],
+     [
+      "d3",
+      2
+     ],
+     [
+      "d1",
+      11
+     ],
+     [
+      "d2",
+      22
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "cuotas",
+       7000,
+       0,
+       7000,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       30000,
+       18,
+       3000,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       385000,
+       24,
+       10700,
+       9000
+      ],
+      [
+       "d3",
+       "card",
+       16118,
+       45,
+       2000,
+       0
+      ]
+     ],
+     "budget": 33700,
+     "method": "avalanche",
+     "pagos": []
+    }
+   },
+   {
+    "pagada": "d2",
+    "q_antes": true,
+    "q_despues": true,
+    "antes": [
+     [
+      "d3",
+      13
+     ],
+     [
+      "d0",
+      15
+     ],
+     [
+      "d2",
+      19
+     ],
+     [
+      "d1",
+      31
+     ]
+    ],
+    "despues": [
+     [
+      "d3",
+      13
+     ],
+     [
+      "d0",
+      15
+     ],
+     [
+      "d2",
+      18
+     ],
+     [
+      "d1",
+      30
+     ]
+    ],
+    "caso": {
+     "debts": [
+      [
+       "d0",
+       "card",
+       399775,
+       30,
+       33800,
+       0
+      ],
+      [
+       "d1",
+       "loan",
+       883000,
+       24,
+       24500,
+       0
+      ],
+      [
+       "d2",
+       "loan",
+       107830,
+       18,
+       3000,
+       4000
+      ],
+      [
+       "d3",
+       "card",
+       66960,
+       36,
+       2200,
+       0
+      ]
+     ],
+     "budget": 69500,
+     "method": "snowball",
+     "pagos": [
+      [
+       "d0",
+       33800,
+       10575,
+       0,
+       0
+      ],
+      [
+       "d3",
+       7200,
+       2160,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  ],
+  "salto_n": 6,
+  "pagos_probados": 827,
+  "errores": [],
+  "orden_mal": [],
+  "salto_qq": 6,
+  "errores_consola": []
+ }
+}

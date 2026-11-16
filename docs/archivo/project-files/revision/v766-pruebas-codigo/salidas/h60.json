@@ -1,0 +1,39 @@
+{
+ "A": {
+  "n": 60,
+  "ok": 60,
+  "mal": [],
+  "cuentas": {
+   "aviso_por_hora": 11,
+   "otro_54": 1,
+   "otro_1,49": 1,
+   "tarjeta_60": 6,
+   "tarjeta_48": 7,
+   "otro_no_valido": 7,
+   "tarjeta_20": 5,
+   "nose": 8,
+   "otro_37,5": 4,
+   "tarjeta_40": 4,
+   "otro_7": 2,
+   "otro_99,5": 2,
+   "otro_112,4": 1,
+   "otro_1": 1,
+   "otro_112": 2,
+   "otro_45": 5,
+   "otro_-5": 3,
+   "otro_0,5": 1
+  }
+ },
+ "B": {
+  "n": 79,
+  "ok": 79,
+  "mal": []
+ },
+ "C": {
+  "n": 30,
+  "ok": 30,
+  "mal": []
+ },
+ "ida_y_vuelta_1_112": true,
+ "errores": []
+}

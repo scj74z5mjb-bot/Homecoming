@@ -1,0 +1,79 @@
+{
+ "cuenta": {
+  "h2_con_quincena": 260,
+  "h2_rojo_sin_frase": 74,
+  "h2_pago_otro (1, 30, 31)": 132,
+  "h2_G_cero": 180,
+  "h2_con_G": 80,
+  "h2_pasa": 54,
+  "F_pasa_hacia_la_primera": 32,
+  "h2_con_deuda_que_vence_despues_del_15": 134,
+  "h2_pasa_de_la_primera_a_la_segunda": 22,
+  "h2_pago_mitad (15, 16, 24)": 128,
+  "E_G_trae_gastos_de_antes_del_16": 12,
+  "E_pide_pasar_mas_de_lo_que_la_primera_guardo": 4
+ },
+ "fallas": {},
+ "ejemplos_E": [
+  {
+   "reloj": "2026-10-16",
+   "k": 29,
+   "lado": "off",
+   "pago": 30,
+   "L": "2026-09-30",
+   "q1": 250000,
+   "q2": 218150,
+   "G": 372000,
+   "q2p": -153850,
+   "X": 153850,
+   "Otros_antes_del_16": 372000,
+   "grupos_antes_del_16": 2000,
+   "left": 96150
+  },
+  {
+   "reloj": "2026-10-16",
+   "k": 29,
+   "lado": "on",
+   "pago": 30,
+   "L": "2026-09-30",
+   "q1": 250000,
+   "q2": 218150,
+   "G": 372000,
+   "q2p": -153850,
+   "X": 153850,
+   "Otros_antes_del_16": 372000,
+   "grupos_antes_del_16": 2000,
+   "left": 96150
+  },
+  {
+   "reloj": "2026-10-30",
+   "k": 0,
+   "lado": "off",
+   "pago": 1,
+   "L": "2026-10-01",
+   "q1": 1818162,
+   "q2": -244362,
+   "G": 1382000,
+   "q2p": -1626362,
+   "X": 1626362,
+   "Otros_antes_del_16": 809000,
+   "grupos_antes_del_16": 400,
+   "left": 191800
+  },
+  {
+   "reloj": "2026-10-30",
+   "k": 0,
+   "lado": "on",
+   "pago": 1,
+   "L": "2026-10-01",
+   "q1": 1818162,
+   "q2": -244362,
+   "G": 1382000,
+   "q2p": -1626362,
+   "X": 1626362,
+   "Otros_antes_del_16": 809000,
+   "grupos_antes_del_16": 400,
+   "left": 191800
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "E2_termina_mes2_minimos": {
+  "more0": true,
+  "more0L": true,
+  "g": 30000,
+  "m": 11001,
+  "mL": 11001,
+  "b": 35000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "E1b_termina_mes1_con_centimos": {
+  "more0": true,
+  "more0L": true,
+  "g": 20000,
+  "m": 9001,
+  "mL": 9001,
+  "b": 25000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": null
+ },
+ "_errores": []
+}

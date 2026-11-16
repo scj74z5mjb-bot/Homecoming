@@ -1,0 +1,202 @@
+{
+ "v116": {
+  "Q_bAmt_quitada": {
+   "antes": {
+    "budget": 60000,
+    "mins": 10000,
+    "termina": "en 2 meses (enero de 2027)",
+    "m": 3,
+    "sh": 0,
+    "goneSum": 50000,
+    "sim_sin_firstLess": 2,
+    "sim_con_firstLess": 3,
+    "filas": [
+     {
+      "n": "Tarjeta Vieja",
+      "amount": 50000,
+      "part": 0,
+      "paid": true,
+      "clears": false
+     },
+     {
+      "n": "Préstamo Verde",
+      "amount": 10000,
+      "part": 0,
+      "paid": false,
+      "clears": false
+     }
+    ],
+    "suma_filas": 60000
+   },
+   "toasts": [
+    "Con ese monto pagás todas tus deudas de una vez."
+   ],
+   "despues": {
+    "budget": 102000,
+    "mins": 10000,
+    "termina": "en 1 mes (diciembre de 2026)",
+    "m": 2,
+    "sh": 0,
+    "goneSum": 50000,
+    "sim_sin_firstLess": 1,
+    "sim_con_firstLess": 2,
+    "filas": [
+     {
+      "n": "Tarjeta Vieja",
+      "amount": 50000,
+      "part": 0,
+      "paid": true,
+      "clears": false
+     },
+     {
+      "n": "Préstamo Verde",
+      "amount": 52000,
+      "part": 0,
+      "paid": false,
+      "clears": false
+     }
+    ],
+    "suma_filas": 102000
+   },
+   "deudas_terminas": ",000 más que tu cuota. Eso de más baja tu deuda más rápido. Terminás todo en 1 mes. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso ¿Cóm",
+   "errores": []
+  },
+  "W_wiz_pago_este_mes": {
+   "wBudgetR": "Con ese monto pagás todas tus deudas de una vez. ¿Escribiste el total? Aquí va solo lo que ponés además de ₡56,000.",
+   "paso5_terminas": "Así arrancás Al mes ₡1,143,160 2 deudas Terminás dic. 2026 en 1 mes Empezás por Tarjeta Roja Tus pag",
+   "wiz": {
+    "more": 1087160,
+    "mins": 56000,
+    "simW": 1
+   },
+   "despues": {
+    "budget": 1143160,
+    "mins": 56000,
+    "termina": "en 1 mes (diciembre de 2026)",
+    "m": 2,
+    "sh": 0,
+    "goneSum": 0,
+    "sim_sin_firstLess": 2,
+    "sim_con_firstLess": 2,
+    "filas": [
+     {
+      "n": "Tarjeta Roja",
+      "amount": 392000,
+      "part": 20000,
+      "paid": false,
+      "clears": true
+     },
+     {
+      "n": "Préstamo del banco",
+      "amount": 731160,
+      "part": 0,
+      "paid": false,
+      "clears": false
+     }
+    ],
+    "suma_filas": 1143160
+   },
+   "errores": []
+  }
+ },
+ "v115": {
+  "Q_bAmt_quitada": {
+   "antes": {
+    "budget": 60000,
+    "mins": 10000,
+    "termina": "en 2 meses (enero de 2027)",
+    "m": 3,
+    "sh": 0,
+    "goneSum": 50000,
+    "sim_sin_firstLess": 2,
+    "sim_con_firstLess": 3,
+    "filas": [
+     {
+      "n": "Tarjeta Vieja",
+      "amount": 50000,
+      "part": 0,
+      "paid": true,
+      "clears": false
+     },
+     {
+      "n": "Préstamo Verde",
+      "amount": 10000,
+      "part": 0,
+      "paid": false,
+      "clears": false
+     }
+    ],
+    "suma_filas": 60000
+   },
+   "toasts": [
+    "Logro nuevo: Tu plan armado"
+   ],
+   "despues": {
+    "budget": 5010000,
+    "mins": 10000,
+    "termina": "este mes (noviembre de 2026)",
+    "m": 1,
+    "sh": 0,
+    "goneSum": 50000,
+    "sim_sin_firstLess": 1,
+    "sim_con_firstLess": 1,
+    "filas": [
+     {
+      "n": "Tarjeta Vieja",
+      "amount": 50000,
+      "part": 0,
+      "paid": true,
+      "clears": false
+     },
+     {
+      "n": "Préstamo Verde",
+      "amount": 102000,
+      "part": 0,
+      "paid": false,
+      "clears": true
+     }
+    ],
+    "suma_filas": 152000
+   },
+   "deudas_terminas": ",000 más que tu cuota. Eso de más baja tu deuda más rápido. Terminás todo este mes. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso ¿Cóm",
+   "errores": []
+  },
+  "W_wiz_pago_este_mes": {
+   "wBudgetR": "¿Escribiste el total? Aquí va solo lo que ponés además de ₡56,000.",
+   "paso5_terminas": "Así arrancás Al mes ₡5,056,000 2 deudas Terminás nov. 2026 este mes Empezás por Tarjeta Roja Tus pag",
+   "wiz": {
+    "more": 5000000,
+    "mins": 56000,
+    "simW": 1
+   },
+   "despues": {
+    "budget": 5056000,
+    "mins": 56000,
+    "termina": "este mes (noviembre de 2026)",
+    "m": 1,
+    "sh": 0,
+    "goneSum": 0,
+    "sim_sin_firstLess": 1,
+    "sim_con_firstLess": 1,
+    "filas": [
+     {
+      "n": "Tarjeta Roja",
+      "amount": 392000,
+      "part": 20000,
+      "paid": false,
+      "clears": true
+     },
+     {
+      "n": "Préstamo del banco",
+      "amount": 739400,
+      "part": 0,
+      "paid": false,
+      "clears": true
+     }
+    ],
+    "suma_filas": 1151400
+   },
+   "errores": []
+  }
+ }
+}

@@ -1,0 +1,5797 @@
+{
+ "s1_0": {
+  "more0": false,
+  "more0L": false,
+  "g": 45000,
+  "m": 26000,
+  "mL": 26000,
+  "b": 86000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_1": {
+  "more0": true,
+  "more0L": true,
+  "g": 230000,
+  "m": 59001,
+  "mL": 59001,
+  "b": 119001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_2": {
+  "more0": true,
+  "more0L": true,
+  "g": 350000,
+  "m": 125001,
+  "mL": 125001,
+  "b": 145001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_3": {
+  "more0": true,
+  "more0L": true,
+  "g": 400000,
+  "m": 104000,
+  "mL": 104000,
+  "b": 164000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_4": {
+  "more0": true,
+  "more0L": true,
+  "g": 180000,
+  "m": 35001,
+  "mL": 35001,
+  "b": 55001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_5": {
+  "more0": false,
+  "more0L": true,
+  "g": 150000,
+  "m": 54710,
+  "mL": 61000,
+  "b": 211000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_6": {
+  "more0": false,
+  "more0L": false,
+  "g": 500000,
+  "m": 21000,
+  "mL": 21000,
+  "b": 21000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_7": {
+  "more0": true,
+  "more0L": true,
+  "g": 65000,
+  "m": 65001,
+  "mL": 65001,
+  "b": 85001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_8": {
+  "more0": true,
+  "more0L": true,
+  "g": 140000,
+  "m": 53002,
+  "mL": 53002,
+  "b": 58002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_9": {
+  "more0": true,
+  "more0L": true,
+  "g": 400000,
+  "m": 28001,
+  "mL": 28001,
+  "b": 33001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_10": {
+  "more0": true,
+  "more0L": true,
+  "g": 230000,
+  "m": 16648,
+  "mL": 27000,
+  "b": 177000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_11": {
+  "more0": false,
+  "more0L": false,
+  "g": 5000,
+  "m": 41000,
+  "mL": 41000,
+  "b": 191000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": null
+ },
+ "s1_12": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 17974,
+  "mL": 21000,
+  "b": 26000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_13": {
+  "more0": true,
+  "more0L": true,
+  "g": 20000,
+  "m": 54000,
+  "mL": 54000,
+  "b": 59000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_14": {
+  "more0": true,
+  "more0L": true,
+  "g": 270000,
+  "m": 77001,
+  "mL": 77001,
+  "b": 227001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_15": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 91000,
+  "mL": 91000,
+  "b": 111000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_16": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 66000,
+  "mL": 66000,
+  "b": 126000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_17": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 71001,
+  "mL": 71001,
+  "b": 221001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_18": {
+  "more0": false,
+  "more0L": false,
+  "g": 290000,
+  "m": 25001,
+  "mL": 25001,
+  "b": 25001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_19": {
+  "more0": true,
+  "more0L": true,
+  "g": 140000,
+  "m": 34000,
+  "mL": 34000,
+  "b": 94000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_20": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 74001,
+  "mL": 74001,
+  "b": 134001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_21": {
+  "more0": true,
+  "more0L": true,
+  "g": 170000,
+  "m": 43001,
+  "mL": 43001,
+  "b": 48001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_22": {
+  "more0": false,
+  "more0L": false,
+  "g": 65000,
+  "m": 65000,
+  "mL": 65000,
+  "b": 65000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_23": {
+  "more0": false,
+  "more0L": false,
+  "g": 250000,
+  "m": 24001,
+  "mL": 24001,
+  "b": 24001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_24": {
+  "more0": true,
+  "more0L": true,
+  "g": 25000,
+  "m": 34001,
+  "mL": 34001,
+  "b": 54001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_25": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 30001,
+  "mL": 30001,
+  "b": 50001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_26": {
+  "more0": true,
+  "more0L": true,
+  "g": 230000,
+  "m": 44001,
+  "mL": 44001,
+  "b": 64001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_27": {
+  "more0": false,
+  "more0L": false,
+  "g": 80000,
+  "m": 31002,
+  "mL": 31002,
+  "b": 31002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": false,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_28": {
+  "more0": true,
+  "more0L": true,
+  "g": 160000,
+  "m": 18489,
+  "mL": 20000,
+  "b": 40000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_29": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 27000,
+  "mL": 27000,
+  "b": 177000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_30": {
+  "more0": true,
+  "more0L": true,
+  "g": 350000,
+  "m": 18248,
+  "mL": 30000,
+  "b": 35000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_31": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 28001,
+  "mL": 28001,
+  "b": 33001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_32": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 72001,
+  "mL": 72001,
+  "b": 222001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde",
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_33": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 68255,
+  "mL": 69001,
+  "b": 69001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_34": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 108000,
+  "mL": 108000,
+  "b": 168000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_35": {
+  "more0": false,
+  "more0L": false,
+  "g": 140000,
+  "m": 18001,
+  "mL": 18001,
+  "b": 168001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_36": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 62000,
+  "mL": 62000,
+  "b": 212000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_37": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 64000,
+  "mL": 64000,
+  "b": 69000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s1_38": {
+  "more0": false,
+  "more0L": false,
+  "g": 250000,
+  "m": 71000,
+  "mL": 71000,
+  "b": 71000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_39": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 86000,
+  "mL": 86000,
+  "b": 86000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_40": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 64002,
+  "mL": 64002,
+  "b": 84002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_41": {
+  "more0": false,
+  "more0L": false,
+  "g": 510000,
+  "m": 79002,
+  "mL": 79002,
+  "b": 79002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [
+   "Casa Gris"
+  ],
+  "sale": false,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s1_42": {
+  "more0": true,
+  "more0L": true,
+  "g": 10000,
+  "m": 69001,
+  "mL": 69001,
+  "b": 74001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_43": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 51001,
+  "mL": 51001,
+  "b": 201001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_44": {
+  "more0": true,
+  "more0L": true,
+  "g": 45000,
+  "m": 60000,
+  "mL": 60000,
+  "b": 65000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s1_45": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 72000,
+  "mL": 72000,
+  "b": 222000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_46": {
+  "more0": true,
+  "more0L": true,
+  "g": 275000,
+  "m": 77001,
+  "mL": 77001,
+  "b": 227001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_47": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 69000,
+  "mL": 69000,
+  "b": 129000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_48": {
+  "more0": true,
+  "more0L": true,
+  "g": 85000,
+  "m": 80001,
+  "mL": 80001,
+  "b": 85001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_49": {
+  "more0": true,
+  "more0L": true,
+  "g": 255000,
+  "m": 37319,
+  "mL": 43000,
+  "b": 63000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_50": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 51485,
+  "mL": 53000,
+  "b": 58000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [],
+  "todo": [],
+  "desde2": [],
+  "mes1": [],
+  "sale": false,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s1_51": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 80001,
+  "mL": 80001,
+  "b": 140001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_52": {
+  "more0": true,
+  "more0L": true,
+  "g": 80000,
+  "m": 57904,
+  "mL": 73000,
+  "b": 133000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_53": {
+  "more0": false,
+  "more0L": false,
+  "g": 355000,
+  "m": 84000,
+  "mL": 84000,
+  "b": 84000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s1_54": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 41001,
+  "mL": 41001,
+  "b": 191001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_55": {
+  "more0": false,
+  "more0L": false,
+  "g": 45000,
+  "m": 19001,
+  "mL": 19001,
+  "b": 19001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_56": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 35000,
+  "mL": 35000,
+  "b": 185000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Moto Verde"
+ },
+ "s1_57": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 27000,
+  "mL": 27000,
+  "b": 177000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_58": {
+  "more0": true,
+  "more0L": true,
+  "g": 405000,
+  "m": 52772,
+  "mL": 56001,
+  "b": 56001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_59": {
+  "more0": true,
+  "more0L": true,
+  "g": 270000,
+  "m": 73000,
+  "mL": 73000,
+  "b": 133000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s1_60": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 18714,
+  "mL": 20001,
+  "b": 40001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_61": {
+  "more0": true,
+  "more0L": true,
+  "g": 300000,
+  "m": 76079,
+  "mL": 84001,
+  "b": 234001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_62": {
+  "more0": false,
+  "more0L": false,
+  "g": 5000,
+  "m": 29001,
+  "mL": 29001,
+  "b": 29001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_63": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 25604,
+  "mL": 32002,
+  "b": 37002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_64": {
+  "more0": false,
+  "more0L": false,
+  "g": 140000,
+  "m": 43002,
+  "mL": 43002,
+  "b": 43002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_65": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 96000,
+  "mL": 96000,
+  "b": 116000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_66": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 48000,
+  "mL": 48000,
+  "b": 108000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_67": {
+  "more0": true,
+  "more0L": true,
+  "g": 290000,
+  "m": 66775,
+  "mL": 68001,
+  "b": 218001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_68": {
+  "more0": true,
+  "more0L": true,
+  "g": 20000,
+  "m": 41558,
+  "mL": 44002,
+  "b": 49002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_69": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 49000,
+  "mL": 49000,
+  "b": 49000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_70": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 70001,
+  "mL": 70001,
+  "b": 70001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_71": {
+  "more0": true,
+  "more0L": true,
+  "g": 210000,
+  "m": 53597,
+  "mL": 57001,
+  "b": 207001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_72": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 25001,
+  "mL": 25001,
+  "b": 85001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_73": {
+  "more0": true,
+  "more0L": true,
+  "g": 160000,
+  "m": 48000,
+  "mL": 48000,
+  "b": 198000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_74": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 85828,
+  "mL": 87000,
+  "b": 147000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_75": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 63000,
+  "mL": 63000,
+  "b": 83000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_76": {
+  "more0": false,
+  "more0L": true,
+  "g": 5000,
+  "m": 72517,
+  "mL": 87000,
+  "b": 92000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_77": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 98000,
+  "mL": 98000,
+  "b": 158000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_78": {
+  "more0": false,
+  "more0L": false,
+  "g": 330000,
+  "m": 46000,
+  "mL": 46000,
+  "b": 46000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_79": {
+  "more0": true,
+  "more0L": true,
+  "g": 45000,
+  "m": 52000,
+  "mL": 52000,
+  "b": 57000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_80": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 43000,
+  "mL": 43000,
+  "b": 103000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_81": {
+  "more0": true,
+  "more0L": true,
+  "g": 370000,
+  "m": 71000,
+  "mL": 71000,
+  "b": 76000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_82": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 27001,
+  "mL": 27001,
+  "b": 27001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_83": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 23000,
+  "mL": 23000,
+  "b": 83000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_84": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 93677,
+  "mL": 94000,
+  "b": 114000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_85": {
+  "more0": false,
+  "more0L": false,
+  "g": 60000,
+  "m": 57000,
+  "mL": 57000,
+  "b": 207000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Casa Gris"
+  ],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s1_86": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 92671,
+  "mL": 100001,
+  "b": 120001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_87": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 33000,
+  "mL": 33000,
+  "b": 183000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "todo": [
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_88": {
+  "more0": true,
+  "more0L": true,
+  "g": 120000,
+  "m": 29452,
+  "mL": 31001,
+  "b": 51001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_89": {
+  "more0": true,
+  "more0L": true,
+  "g": 350000,
+  "m": 30001,
+  "mL": 30001,
+  "b": 35001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_90": {
+  "more0": false,
+  "more0L": false,
+  "g": 5000,
+  "m": 92000,
+  "mL": 92000,
+  "b": 242000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_91": {
+  "more0": true,
+  "more0L": true,
+  "g": 275000,
+  "m": 84305,
+  "mL": 89001,
+  "b": 109001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_92": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 58001,
+  "mL": 58001,
+  "b": 58001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_93": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 48000,
+  "mL": 48000,
+  "b": 48000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_94": {
+  "more0": false,
+  "more0L": false,
+  "g": 375000,
+  "m": 45001,
+  "mL": 45001,
+  "b": 45001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_95": {
+  "more0": true,
+  "more0L": true,
+  "g": 25000,
+  "m": 132001,
+  "mL": 132001,
+  "b": 152001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_96": {
+  "more0": true,
+  "more0L": true,
+  "g": 25000,
+  "m": 24000,
+  "mL": 24000,
+  "b": 29000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_97": {
+  "more0": true,
+  "more0L": true,
+  "g": 410000,
+  "m": 48276,
+  "mL": 59001,
+  "b": 59001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_98": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 23383,
+  "mL": 39001,
+  "b": 44001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_99": {
+  "more0": true,
+  "more0L": true,
+  "g": 20000,
+  "m": 38948,
+  "mL": 51001,
+  "b": 56001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_100": {
+  "more0": true,
+  "more0L": true,
+  "g": 440000,
+  "m": 53000,
+  "mL": 53000,
+  "b": 58000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_101": {
+  "more0": false,
+  "more0L": false,
+  "g": 5000,
+  "m": 39001,
+  "mL": 39001,
+  "b": 99001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_102": {
+  "more0": true,
+  "more0L": true,
+  "g": 120000,
+  "m": 17000,
+  "mL": 17000,
+  "b": 77000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_103": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 54346,
+  "mL": 57000,
+  "b": 62000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_104": {
+  "more0": false,
+  "more0L": false,
+  "g": 250000,
+  "m": 40001,
+  "mL": 40001,
+  "b": 40001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_105": {
+  "more0": true,
+  "more0L": true,
+  "g": 520000,
+  "m": 19452,
+  "mL": 25001,
+  "b": 175001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [],
+  "todo": [],
+  "desde2": [],
+  "mes1": [],
+  "sale": false,
+  "target": null,
+  "extra": null
+ },
+ "s1_106": {
+  "more0": true,
+  "more0L": true,
+  "g": 160000,
+  "m": 73000,
+  "mL": 73000,
+  "b": 223000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_107": {
+  "more0": true,
+  "more0L": true,
+  "g": 370000,
+  "m": 18200,
+  "mL": 24001,
+  "b": 84001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_108": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 63001,
+  "mL": 63001,
+  "b": 123001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_109": {
+  "more0": true,
+  "more0L": true,
+  "g": 210000,
+  "m": 51001,
+  "mL": 51001,
+  "b": 56001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_110": {
+  "more0": false,
+  "more0L": false,
+  "g": 60000,
+  "m": 66000,
+  "mL": 66000,
+  "b": 66000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_111": {
+  "more0": false,
+  "more0L": false,
+  "g": 45000,
+  "m": 47000,
+  "mL": 47000,
+  "b": 197000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_112": {
+  "more0": false,
+  "more0L": true,
+  "g": 25000,
+  "m": 53812,
+  "mL": 61000,
+  "b": 81000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_113": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 42001,
+  "mL": 42001,
+  "b": 62001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_114": {
+  "more0": true,
+  "more0L": true,
+  "g": 160000,
+  "m": 40250,
+  "mL": 46002,
+  "b": 196002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Casa Gris"
+  ],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s1_115": {
+  "more0": true,
+  "more0L": true,
+  "g": 190000,
+  "m": 23622,
+  "mL": 25000,
+  "b": 175000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [],
+  "todo": [],
+  "desde2": [],
+  "mes1": [],
+  "sale": false,
+  "target": null,
+  "extra": null
+ },
+ "s1_116": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 22000,
+  "mL": 22000,
+  "b": 172000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "todo": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s1_117": {
+  "more0": true,
+  "more0L": true,
+  "g": 170000,
+  "m": 66376,
+  "mL": 82000,
+  "b": 87000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_118": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 71000,
+  "mL": 71000,
+  "b": 221000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s1_119": {
+  "more0": true,
+  "more0L": true,
+  "g": 290000,
+  "m": 63466,
+  "mL": 79001,
+  "b": 99001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_0": {
+  "more0": true,
+  "more0L": true,
+  "g": 290000,
+  "m": 67001,
+  "mL": 67001,
+  "b": 127001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_1": {
+  "more0": true,
+  "more0L": true,
+  "g": 180000,
+  "m": 129001,
+  "mL": 129001,
+  "b": 189001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_2": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 49000,
+  "mL": 49000,
+  "b": 69000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_3": {
+  "more0": false,
+  "more0L": false,
+  "g": 250000,
+  "m": 10001,
+  "mL": 10001,
+  "b": 10001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_4": {
+  "more0": true,
+  "more0L": true,
+  "g": 440000,
+  "m": 13407,
+  "mL": 21001,
+  "b": 81001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_5": {
+  "more0": true,
+  "more0L": true,
+  "g": 420000,
+  "m": 63890,
+  "mL": 72002,
+  "b": 77002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_6": {
+  "more0": true,
+  "more0L": true,
+  "g": 215000,
+  "m": 37002,
+  "mL": 37002,
+  "b": 187002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_7": {
+  "more0": false,
+  "more0L": false,
+  "g": 45000,
+  "m": 85001,
+  "mL": 85001,
+  "b": 145001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_8": {
+  "more0": true,
+  "more0L": true,
+  "g": 350000,
+  "m": 25024,
+  "mL": 29000,
+  "b": 29000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_9": {
+  "more0": true,
+  "more0L": true,
+  "g": 50000,
+  "m": 68000,
+  "mL": 68000,
+  "b": 73000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_10": {
+  "more0": true,
+  "more0L": true,
+  "g": 275000,
+  "m": 30002,
+  "mL": 30002,
+  "b": 50002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_11": {
+  "more0": true,
+  "more0L": true,
+  "g": 155000,
+  "m": 21000,
+  "mL": 21000,
+  "b": 171000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul",
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "todo": [
+   "Banco Azul",
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_12": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 80000,
+  "mL": 80000,
+  "b": 85000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_13": {
+  "more0": true,
+  "more0L": true,
+  "g": 400000,
+  "m": 10000,
+  "mL": 10000,
+  "b": 88000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [],
+  "todo": [],
+  "desde2": [],
+  "mes1": [],
+  "sale": false,
+  "target": null,
+  "extra": null
+ },
+ "s2_14": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 80000,
+  "mL": 80000,
+  "b": 140000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "todo": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_15": {
+  "more0": true,
+  "more0L": true,
+  "g": 550000,
+  "m": 46001,
+  "mL": 46001,
+  "b": 106001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_16": {
+  "more0": false,
+  "more0L": false,
+  "g": 85000,
+  "m": 46001,
+  "mL": 46001,
+  "b": 46001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": false,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_17": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 61002,
+  "mL": 61002,
+  "b": 121002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_18": {
+  "more0": true,
+  "more0L": true,
+  "g": 160000,
+  "m": 77000,
+  "mL": 77000,
+  "b": 137000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_19": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 44000,
+  "mL": 44000,
+  "b": 104000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_20": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 84003,
+  "mL": 84003,
+  "b": 89003,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_21": {
+  "more0": false,
+  "more0L": false,
+  "g": 200000,
+  "m": 58001,
+  "mL": 58001,
+  "b": 58001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_22": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 76000,
+  "mL": 76000,
+  "b": 96000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_23": {
+  "more0": true,
+  "more0L": true,
+  "g": 505000,
+  "m": 67001,
+  "mL": 67001,
+  "b": 72001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_24": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 81231,
+  "mL": 90001,
+  "b": 150001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_25": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 41357,
+  "mL": 54000,
+  "b": 54000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s2_26": {
+  "more0": true,
+  "more0L": true,
+  "g": 400000,
+  "m": 10587,
+  "mL": 12001,
+  "b": 162001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_27": {
+  "more0": true,
+  "more0L": true,
+  "g": 80000,
+  "m": 89000,
+  "mL": 89000,
+  "b": 109000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_28": {
+  "more0": true,
+  "more0L": true,
+  "g": 255000,
+  "m": 24000,
+  "mL": 24000,
+  "b": 44000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_29": {
+  "more0": false,
+  "more0L": false,
+  "g": 315000,
+  "m": 37000,
+  "mL": 37000,
+  "b": 37000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_30": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 28000,
+  "mL": 28000,
+  "b": 88000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_31": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 114000,
+  "mL": 114000,
+  "b": 134000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_32": {
+  "more0": true,
+  "more0L": true,
+  "g": 300000,
+  "m": 48000,
+  "mL": 48000,
+  "b": 108000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_33": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 16001,
+  "mL": 16001,
+  "b": 166001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_34": {
+  "more0": true,
+  "more0L": true,
+  "g": 255000,
+  "m": 91000,
+  "mL": 91000,
+  "b": 241000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_35": {
+  "more0": false,
+  "more0L": false,
+  "g": 5000,
+  "m": 61001,
+  "mL": 61001,
+  "b": 61001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": false,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_36": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 62000,
+  "mL": 62000,
+  "b": 92000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_37": {
+  "more0": true,
+  "more0L": true,
+  "g": 690000,
+  "m": 20000,
+  "mL": 20000,
+  "b": 80000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_38": {
+  "more0": true,
+  "more0L": true,
+  "g": 405000,
+  "m": 48001,
+  "mL": 48001,
+  "b": 53001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_39": {
+  "more0": true,
+  "more0L": true,
+  "g": 65000,
+  "m": 41000,
+  "mL": 41000,
+  "b": 46000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_40": {
+  "more0": false,
+  "more0L": true,
+  "g": 5000,
+  "m": 298,
+  "mL": 20001,
+  "b": 20001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [],
+  "todo": [],
+  "desde2": [],
+  "mes1": [],
+  "sale": false,
+  "target": null,
+  "extra": null
+ },
+ "s2_41": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 83001,
+  "mL": 83001,
+  "b": 233001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_42": {
+  "more0": false,
+  "more0L": false,
+  "g": 5000,
+  "m": 15000,
+  "mL": 15000,
+  "b": 35000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_43": {
+  "more0": true,
+  "more0L": true,
+  "g": 255000,
+  "m": 69000,
+  "mL": 69000,
+  "b": 219000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_44": {
+  "more0": true,
+  "more0L": true,
+  "g": 160000,
+  "m": 44000,
+  "mL": 44000,
+  "b": 64000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_45": {
+  "more0": true,
+  "more0L": true,
+  "g": 20000,
+  "m": 14001,
+  "mL": 14001,
+  "b": 19001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_46": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 10754,
+  "mL": 12001,
+  "b": 17001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_47": {
+  "more0": true,
+  "more0L": true,
+  "g": 155000,
+  "m": 37001,
+  "mL": 37001,
+  "b": 57001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_48": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 23000,
+  "mL": 23000,
+  "b": 28000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_49": {
+  "more0": false,
+  "more0L": true,
+  "g": 5000,
+  "m": 24428,
+  "mL": 35001,
+  "b": 35001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_50": {
+  "more0": false,
+  "more0L": false,
+  "g": 5000,
+  "m": 35000,
+  "mL": 35000,
+  "b": 185000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_51": {
+  "more0": true,
+  "more0L": true,
+  "g": 80000,
+  "m": 38170,
+  "mL": 44002,
+  "b": 104002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_52": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 97001,
+  "mL": 97001,
+  "b": 102001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_53": {
+  "more0": true,
+  "more0L": true,
+  "g": 295000,
+  "m": 13937,
+  "mL": 15000,
+  "b": 75000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_54": {
+  "more0": true,
+  "more0L": true,
+  "g": 155000,
+  "m": 98001,
+  "mL": 98001,
+  "b": 248001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_55": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 21001,
+  "mL": 21001,
+  "b": 81001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_56": {
+  "more0": false,
+  "more0L": false,
+  "g": 5000,
+  "m": 130000,
+  "mL": 130000,
+  "b": 190000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_57": {
+  "more0": true,
+  "more0L": true,
+  "g": 375000,
+  "m": 40000,
+  "mL": 40000,
+  "b": 60000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_58": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 71000,
+  "mL": 71000,
+  "b": 131000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde",
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Moto Verde",
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Moto Verde",
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_59": {
+  "more0": true,
+  "more0L": true,
+  "g": 190000,
+  "m": 56593,
+  "mL": 59002,
+  "b": 59002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_60": {
+  "more0": false,
+  "more0L": false,
+  "g": 45000,
+  "m": 45000,
+  "mL": 45000,
+  "b": 195000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_61": {
+  "more0": true,
+  "more0L": true,
+  "g": 140000,
+  "m": 70001,
+  "mL": 70001,
+  "b": 75001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [
+   "Casa Gris"
+  ],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s2_62": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 77002,
+  "mL": 77002,
+  "b": 82002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_63": {
+  "more0": false,
+  "more0L": false,
+  "g": 150000,
+  "m": 32001,
+  "mL": 32001,
+  "b": 32001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_64": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 53001,
+  "mL": 53001,
+  "b": 53001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": false,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_65": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 119001,
+  "mL": 119001,
+  "b": 139001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_66": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 34688,
+  "mL": 37001,
+  "b": 42001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_67": {
+  "more0": true,
+  "more0L": true,
+  "g": 400000,
+  "m": 10000,
+  "mL": 10000,
+  "b": 15000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_68": {
+  "more0": false,
+  "more0L": false,
+  "g": 65000,
+  "m": 77001,
+  "mL": 77001,
+  "b": 227001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_69": {
+  "more0": true,
+  "more0L": true,
+  "g": 290000,
+  "m": 34000,
+  "mL": 34000,
+  "b": 54000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_70": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 49001,
+  "mL": 49001,
+  "b": 54001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_71": {
+  "more0": false,
+  "more0L": false,
+  "g": 105000,
+  "m": 34000,
+  "mL": 34000,
+  "b": 34000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_72": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 7361,
+  "mL": 24000,
+  "b": 84000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_73": {
+  "more0": true,
+  "more0L": true,
+  "g": 290000,
+  "m": 31000,
+  "mL": 31000,
+  "b": 91000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_74": {
+  "more0": true,
+  "more0L": true,
+  "g": 350000,
+  "m": 95317,
+  "mL": 106001,
+  "b": 256001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [
+   "Casa Gris"
+  ],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s2_75": {
+  "more0": true,
+  "more0L": true,
+  "g": 210000,
+  "m": 38000,
+  "mL": 38000,
+  "b": 43000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_76": {
+  "more0": true,
+  "more0L": true,
+  "g": 140000,
+  "m": 31002,
+  "mL": 31002,
+  "b": 91002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_77": {
+  "more0": true,
+  "more0L": true,
+  "g": 105000,
+  "m": 26000,
+  "mL": 26000,
+  "b": 31000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_78": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 55148,
+  "mL": 70002,
+  "b": 90002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_79": {
+  "more0": true,
+  "more0L": true,
+  "g": 20000,
+  "m": 83252,
+  "mL": 94000,
+  "b": 99000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s2_80": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 73532,
+  "mL": 79000,
+  "b": 139000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_81": {
+  "more0": false,
+  "more0L": false,
+  "g": 150000,
+  "m": 32001,
+  "mL": 32001,
+  "b": 32001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_82": {
+  "more0": true,
+  "more0L": true,
+  "g": 270000,
+  "m": 23000,
+  "mL": 23000,
+  "b": 28000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_83": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 19001,
+  "mL": 19001,
+  "b": 24001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_84": {
+  "more0": true,
+  "more0L": true,
+  "g": 100000,
+  "m": 17624,
+  "mL": 23000,
+  "b": 43000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_85": {
+  "more0": true,
+  "more0L": true,
+  "g": 140000,
+  "m": 27001,
+  "mL": 27001,
+  "b": 87001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_86": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 30001,
+  "mL": 30001,
+  "b": 90001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_87": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 59000,
+  "mL": 59000,
+  "b": 209000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_88": {
+  "more0": false,
+  "more0L": false,
+  "g": 140000,
+  "m": 57000,
+  "mL": 57000,
+  "b": 57000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [],
+  "todo": [],
+  "desde2": [],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_89": {
+  "more0": true,
+  "more0L": true,
+  "g": 290000,
+  "m": 60067,
+  "mL": 64001,
+  "b": 64001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_90": {
+  "more0": true,
+  "more0L": true,
+  "g": 105000,
+  "m": 43355,
+  "mL": 45002,
+  "b": 45002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": false,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_91": {
+  "more0": true,
+  "more0L": true,
+  "g": 20000,
+  "m": 59000,
+  "mL": 59000,
+  "b": 79000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_92": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 28402,
+  "mL": 29001,
+  "b": 179001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_93": {
+  "more0": true,
+  "more0L": true,
+  "g": 150000,
+  "m": 26002,
+  "mL": 26002,
+  "b": 86002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_94": {
+  "more0": true,
+  "more0L": true,
+  "g": 220000,
+  "m": 20000,
+  "mL": 20000,
+  "b": 170000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_95": {
+  "more0": true,
+  "more0L": true,
+  "g": 450000,
+  "m": 40001,
+  "mL": 40001,
+  "b": 60001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_96": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 77041,
+  "mL": 87002,
+  "b": 107002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_97": {
+  "more0": true,
+  "more0L": true,
+  "g": 255000,
+  "m": 43000,
+  "mL": 43000,
+  "b": 63000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_98": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 37000,
+  "mL": 37000,
+  "b": 57000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_99": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 6500,
+  "mL": 10001,
+  "b": 30001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [],
+  "todo": [],
+  "desde2": [],
+  "mes1": [],
+  "sale": false,
+  "target": null,
+  "extra": null
+ },
+ "s2_100": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 62002,
+  "mL": 62002,
+  "b": 62002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [
+   "Casa Gris"
+  ],
+  "sale": false,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s2_101": {
+  "more0": false,
+  "more0L": false,
+  "g": 40000,
+  "m": 63001,
+  "mL": 63001,
+  "b": 63001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_102": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 31000,
+  "mL": 31000,
+  "b": 51000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_103": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 73628,
+  "mL": 77000,
+  "b": 82000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_104": {
+  "more0": false,
+  "more0L": false,
+  "g": 60000,
+  "m": 80002,
+  "mL": 80002,
+  "b": 80002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [
+   "Casa Gris"
+  ],
+  "sale": false,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s2_105": {
+  "more0": true,
+  "more0L": true,
+  "g": 45000,
+  "m": 105000,
+  "mL": 105000,
+  "b": 125000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "todo": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Moto Verde",
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_106": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 63001,
+  "mL": 63001,
+  "b": 83001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_107": {
+  "more0": false,
+  "more0L": false,
+  "g": 250000,
+  "m": 43000,
+  "mL": 43000,
+  "b": 43000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_108": {
+  "more0": true,
+  "more0L": true,
+  "g": 290000,
+  "m": 80230,
+  "mL": 90000,
+  "b": 95000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_109": {
+  "more0": false,
+  "more0L": false,
+  "g": 100000,
+  "m": 14000,
+  "mL": 14000,
+  "b": 164000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_110": {
+  "more0": false,
+  "more0L": false,
+  "g": 20000,
+  "m": 49001,
+  "mL": 49001,
+  "b": 49001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_111": {
+  "more0": false,
+  "more0L": false,
+  "g": 150000,
+  "m": 19000,
+  "mL": 19000,
+  "b": 19000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": false,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_112": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 114328,
+  "mL": 120001,
+  "b": 125001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris"
+  ],
+  "todo": [
+   "Casa Gris"
+  ],
+  "desde2": [
+   "Casa Gris"
+  ],
+  "mes1": [
+   "Casa Gris"
+  ],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s2_113": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 45001,
+  "mL": 45001,
+  "b": 50001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_114": {
+  "more0": true,
+  "more0L": true,
+  "g": 310000,
+  "m": 62924,
+  "mL": 72001,
+  "b": 72001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul"
+  ],
+  "todo": [
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Moto Verde",
+   "Casa Gris"
+  ],
+  "mes1": [
+   "Banco Azul"
+  ],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "s2_115": {
+  "more0": true,
+  "more0L": true,
+  "g": 60000,
+  "m": 38001,
+  "mL": 38001,
+  "b": 98001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_116": {
+  "more0": true,
+  "more0L": true,
+  "g": 310000,
+  "m": 28416,
+  "mL": 34000,
+  "b": 184000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_117": {
+  "more0": true,
+  "more0L": true,
+  "g": 40000,
+  "m": 65000,
+  "mL": 65000,
+  "b": 85000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja"
+  ],
+  "todo": [
+   "Tarjeta Roja"
+  ],
+  "desde2": [
+   "Tarjeta Roja"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s2_118": {
+  "more0": false,
+  "more0L": true,
+  "g": 65000,
+  "m": 70113,
+  "mL": 78000,
+  "b": 138000,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "s2_119": {
+  "more0": false,
+  "more0L": false,
+  "g": 45000,
+  "m": 94749,
+  "mL": 102001,
+  "b": 162001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Moto Verde"
+  ],
+  "todo": [
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Moto Verde"
+  ],
+  "mes1": [
+   "Moto Verde"
+  ],
+  "sale": true,
+  "target": "Moto Verde",
+  "extra": "Moto Verde"
+ },
+ "_errores": []
+}

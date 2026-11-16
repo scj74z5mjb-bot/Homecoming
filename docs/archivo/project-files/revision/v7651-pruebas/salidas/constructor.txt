@@ -1,0 +1,48 @@
+Pruebas del constructor, mathcheck e invariantes · corridas por el revisor el 20 oct 2026 (UTC)
+
+Código de salida (0 = pasa) · prueba · versión:
+t65-p26 3c8adde 0
+t65-p26 015aad1 1
+t65-p27 3c8adde 0
+t65-p27 015aad1 1
+t65-p28 3c8adde 0
+t65-p28 015aad1 1
+t65-wiplain 3c8adde 0
+t65-wiplain 015aad1 1
+mathcheck 0
+invariantes 0
+
+Resumen de cada corrida:
+t65-p26.015aad1.txt: "fallan": ["t65-p26"]}
+t65-p26.3c8adde.txt: "fallan": []}
+t65-p27.015aad1.txt: "fallan": ["t65-p27"]}
+t65-p27.3c8adde.txt: "fallan": []}
+t65-p28.015aad1.txt: "fallan": ["t65-p28"]}
+t65-p28.3c8adde.txt: "fallan": []}
+t65-wiplain.015aad1.txt: "fallan": ["t65-wiplain"]}
+t65-wiplain.3c8adde.txt: "fallan": []}
+
+mathcheck (3c8adde), final:
+0, "seq_mismatches": 0, "seq_changes_numbers": 0, "hits_mismatches": 0, "hits_months": 8226, "faltan_scenarios": 240, "faltan_mismatches": 0, "faltan_first_in_rank": 0, "faltan_extra_while_own_debts": 0, "fecha_quieta_scenarios": 297, "fecha_quieta_mismatches": 0, "fecha_quieta_pagos": {"medias": 122, "demas": 73, "cero_este_mes": 37, "extra": 136, "mes_pasado": 166}, "fecha_quieta_examples": []}
+
+
+invariantes (3c8adde):
+{
+ "i1_sumEqualsBudget": true,
+ "i2_orderKeepsBudget": true,
+ "i3_moreNeverSlower": true,
+ "i4_removeNeverLonger": true,
+ "i5_jobNoPayment": true,
+ "i6_noEnglishInSpanish": true,
+ "i6_leaks": [],
+ "i8_badPaymentRejected": true,
+ "i18n": {
+  "es": 933,
+  "en": 933,
+  "ok": true
+ }
+}
+undo: {'n1': 6, 'b1': 9091167, 'n2': 5, 'b2': 9200000, 'bal': 9200000} ok
+confirm cancel: {'open': True, 'still': 3}
+tour: {'a': 'Tu deuda, en horas de trabajo', 'c': 'Hasta tu día de pago', 'hidden': False}
+errors: []

@@ -1,0 +1,86 @@
+{
+ "casos": [
+  {
+   "v": 100000,
+   "ypB": "Bajó la deuda₡100,000",
+   "ypH": "Horas a casa19 h",
+   "pOver": "Sin intereses: todo lo que pagás baja la deuda.",
+   "pWarn": "",
+   "anotado": true,
+   "saldo": 0
+  },
+  {
+   "v": 100000.5,
+   "ypB": "Bajó la deuda₡100,000",
+   "ypH": "Horas a casa19 h",
+   "pOver": "Sin intereses: todo lo que pagás baja la deuda.",
+   "pWarn": "",
+   "anotado": true,
+   "saldo": 0
+  },
+  {
+   "v": 100000.51,
+   "ypB": "Bajó la deuda—",
+   "ypH": "Horas a casa—",
+   "pOver": "",
+   "pWarn": "Refri a cuotas debe ₡100,000.",
+   "anotado": false,
+   "saldo": 100000
+  },
+  {
+   "v": 100001,
+   "ypB": "Bajó la deuda—",
+   "ypH": "Horas a casa—",
+   "pOver": "",
+   "pWarn": "Refri a cuotas debe ₡100,000.",
+   "anotado": false,
+   "saldo": 100000
+  },
+  {
+   "v": 150000,
+   "ypB": "Bajó la deuda—",
+   "ypH": "Horas a casa—",
+   "pOver": "",
+   "pWarn": "Refri a cuotas debe ₡100,000.",
+   "anotado": false,
+   "saldo": 100000
+  },
+  {
+   "v": 100,
+   "ypB": "Bajó la deuda$100",
+   "ypH": "Horas a casa0 h",
+   "pOver": "Sin intereses: todo lo que pagás baja la deuda.",
+   "pWarn": "",
+   "anotado": true,
+   "saldo": 0
+  },
+  {
+   "v": 100.5,
+   "ypB": "Bajó la deuda$100",
+   "ypH": "Horas a casa0 h",
+   "pOver": "Sin intereses: todo lo que pagás baja la deuda.",
+   "pWarn": "",
+   "anotado": true,
+   "saldo": 0
+  },
+  {
+   "v": 100.51,
+   "ypB": "Bajó la deuda—",
+   "ypH": "Horas a casa—",
+   "pOver": "",
+   "pWarn": "Refri a cuotas debe $100.",
+   "anotado": false,
+   "saldo": 100
+  },
+  {
+   "v": 150,
+   "ypB": "Bajó la deuda—",
+   "ypH": "Horas a casa—",
+   "pOver": "",
+   "pWarn": "Refri a cuotas debe $100.",
+   "anotado": false,
+   "saldo": 100
+  }
+ ],
+ "errores": []
+}

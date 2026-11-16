@@ -1,0 +1,6 @@
+toolu_01SWj9oFCEU38cmejyYrNTRR 2026-11-02T02:02:03.233Z ronda-a-matematica opus xhigh
+toolu_011HZDc2y7tWr6wxfr9xsUuW 2026-11-02T02:02:19.620Z ronda-b-flujos opus high
+A terminó ~02:30Z (1,677,843 ms, 81 tool uses). 0 reales, 2 dudosos, 4 descartados. hallazgos.md en k30/a.
+Reproduje 02:31Z: nunca_ejemplo.py -> k30/rep_nunca.log (app ok:false con 121k-125k; aritmética termina 278..108 meses; need 6000). motor_sin_apr.py -> k30/rep_sinapr.log (okFile false; dueMin 25000; simulate sin apr false/Inf/NaN; apr null ok 9).
+OJO D1: el agente dijo que §3 no define «no termina», pero el spec L1284 C6 sí: «Si el saldo total no baja en un mes completo, después del segundo, el plan no termina.» El código (L1802) y mathcheck L72 siguen C6. => es la regla escrita; el texto wi_no_plan «no termina» es falso en esos casos. Cambiar = regla de cálculo => sí de Wil.
+Descartado extra_interes: 8e.8 H7; nota spec §5 inv 3 sin la excepción.

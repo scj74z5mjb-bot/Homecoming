@@ -1,0 +1,305 @@
+{
+ "app_v7109h": {
+  "res": [
+   {
+    "js": {
+     "rows": {
+      "onb0": {
+       "amount": 40978,
+       "part": 0,
+       "plan": 40978,
+       "paid": true,
+       "gone": true
+      },
+      "d1": {
+       "amount": 205771,
+       "part": 0,
+       "plan": 205771,
+       "paid": false,
+       "gone": false
+      },
+      "d2": {
+       "amount": 53616,
+       "part": 614,
+       "plan": 54229,
+       "paid": false,
+       "gone": false
+      },
+      "d3": {
+       "amount": 750,
+       "part": 0,
+       "plan": 750,
+       "paid": false,
+       "gone": false
+      }
+     },
+     "T": 301729,
+     "d2bal": 541676.5,
+     "d2pagado": 613.5
+    }
+   },
+   {
+    "pay": {
+     "prop": 53616,
+     "total": 53616,
+     "int": null,
+     "ins": null,
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "d2",
+      "date": "2026-10-01",
+      "total": 53616,
+      "interest": 0,
+      "ins": 0,
+      "gave": [
+       "s_double"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "rows": {
+      "onb0": {
+       "amount": 40978,
+       "part": 0,
+       "plan": 40978,
+       "paid": true,
+       "gone": true
+      },
+      "d1": {
+       "amount": 205771,
+       "part": 0,
+       "plan": 205771,
+       "paid": false,
+       "gone": false
+      },
+      "d2": {
+       "amount": 54230,
+       "part": 0,
+       "plan": 54229,
+       "paid": true,
+       "gone": false
+      },
+      "d3": {
+       "amount": 750,
+       "part": 0,
+       "plan": 750,
+       "paid": false,
+       "gone": false
+      }
+     },
+     "T": 301729,
+     "d2bal": 488060.5,
+     "d2pagado": 54229.5
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7109": {
+  "res": [
+   {
+    "js": {
+     "rows": {
+      "onb0": {
+       "amount": 40978,
+       "part": 0,
+       "plan": 40978,
+       "paid": true,
+       "gone": true
+      },
+      "d1": {
+       "amount": 205771,
+       "part": 0,
+       "plan": 205771,
+       "paid": false,
+       "gone": false
+      },
+      "d2": {
+       "amount": 53615,
+       "part": 614,
+       "plan": 54229,
+       "paid": false,
+       "gone": false
+      },
+      "d3": {
+       "amount": 750,
+       "part": 0,
+       "plan": 750,
+       "paid": false,
+       "gone": false
+      }
+     },
+     "T": 301728,
+     "d2bal": 541676.5,
+     "d2pagado": 613.5
+    }
+   },
+   {
+    "pay": {
+     "prop": 53615,
+     "total": 53615,
+     "int": null,
+     "ins": null,
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "d2",
+      "date": "2026-10-01",
+      "total": 53615,
+      "interest": 0,
+      "ins": 0,
+      "gave": [
+       "s_double"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "rows": {
+      "onb0": {
+       "amount": 40978,
+       "part": 0,
+       "plan": 40978,
+       "paid": true,
+       "gone": true
+      },
+      "d1": {
+       "amount": 205771,
+       "part": 0,
+       "plan": 205771,
+       "paid": false,
+       "gone": false
+      },
+      "d2": {
+       "amount": 54229,
+       "part": 0,
+       "plan": 54229,
+       "paid": true,
+       "gone": false
+      },
+      "d3": {
+       "amount": 750,
+       "part": 0,
+       "plan": 750,
+       "paid": false,
+       "gone": false
+      }
+     },
+     "T": 301728,
+     "d2bal": 488061.5,
+     "d2pagado": 54228.5
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7107": {
+  "res": [
+   {
+    "js": {
+     "rows": {
+      "onb0": {
+       "amount": 40978,
+       "part": 0,
+       "plan": 40978,
+       "paid": true,
+       "gone": true
+      },
+      "d1": {
+       "amount": 205771,
+       "part": 0,
+       "plan": 205771,
+       "paid": false,
+       "gone": false
+      },
+      "d2": {
+       "amount": 53615,
+       "part": 614,
+       "plan": 54229,
+       "paid": false,
+       "gone": false
+      },
+      "d3": {
+       "amount": 750,
+       "part": 0,
+       "plan": 750,
+       "paid": false,
+       "gone": false
+      }
+     },
+     "T": 301728,
+     "d2bal": 541676.5,
+     "d2pagado": 613.5
+    }
+   },
+   {
+    "pay": {
+     "prop": 53615,
+     "total": 53615,
+     "int": null,
+     "ins": null,
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "d2",
+      "date": "2026-10-01",
+      "total": 53615,
+      "interest": 0,
+      "ins": 0,
+      "gave": [
+       "s_double"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "rows": {
+      "onb0": {
+       "amount": 40978,
+       "part": 0,
+       "plan": 40978,
+       "paid": true,
+       "gone": true
+      },
+      "d1": {
+       "amount": 205771,
+       "part": 0,
+       "plan": 205771,
+       "paid": false,
+       "gone": false
+      },
+      "d2": {
+       "amount": 54229,
+       "part": 0,
+       "plan": 54229,
+       "paid": true,
+       "gone": false
+      },
+      "d3": {
+       "amount": 750,
+       "part": 0,
+       "plan": 750,
+       "paid": false,
+       "gone": false
+      }
+     },
+     "T": 301728,
+     "d2bal": 488061.5,
+     "d2pagado": 54228.5
+    }
+   }
+  ],
+  "errs": []
+ }
+}

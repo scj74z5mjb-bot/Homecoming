@@ -1,0 +1,403 @@
+{
+ "1_E5c": {
+  "pares": 35526,
+  "con_0": 27,
+  "con_2": 27,
+  "otros": [],
+  "dias_de_pago_raros": [
+   29,
+   30,
+   31
+  ],
+  "deudas_raras": [
+   28,
+   29,
+   30
+  ]
+ },
+ "2_3_cambio_de_dia": {
+  "A_distinto": {
+   "corridas": 84630,
+   "con_repetido": 13308,
+   "con_saltado": 0,
+   "ej_repetido": [
+    {
+     "dia_viejo": 2,
+     "dia_nuevo": 1,
+     "cambio": "2026-10-03",
+     "meses": [
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-10",
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02"
+     ]
+    },
+    {
+     "dia_viejo": 2,
+     "dia_nuevo": 1,
+     "cambio": "2026-10-05",
+     "meses": [
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-10",
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02"
+     ]
+    },
+    {
+     "dia_viejo": 2,
+     "dia_nuevo": 1,
+     "cambio": "2026-10-07",
+     "meses": [
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-10",
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02"
+     ]
+    }
+   ]
+  },
+  "A_posterior": {
+   "corridas": 84630,
+   "con_repetido": 0,
+   "con_saltado": 0,
+   "ej_repetido": []
+  },
+  "B1": {
+   "corridas": 84630,
+   "con_hueco": 0,
+   "encimadas": 0,
+   "ej_hueco": [],
+   "ej_encima": [],
+   "ventanas_con_mes_anterior": 0,
+   "ej_mes_anterior": []
+  },
+  "B5": {
+   "corridas": 84630,
+   "con_hueco": 962,
+   "encimadas": 0,
+   "ej_hueco": [
+    [
+     5,
+     1,
+     2,
+     "2026-11-02",
+     [
+      "2026-10-01",
+      "2026-11-01",
+      "2026-10-01"
+     ],
+     [
+      "2026-11-02",
+      "2026-12-02",
+      "2026-11-05"
+     ]
+    ],
+    [
+     5,
+     1,
+     2,
+     "2026-11-04",
+     [
+      "2026-10-01",
+      "2026-11-01",
+      "2026-10-01"
+     ],
+     [
+      "2026-11-02",
+      "2026-12-02",
+      "2026-11-05"
+     ]
+    ],
+    [
+     5,
+     1,
+     2,
+     "2026-12-02",
+     [
+      "2026-11-01",
+      "2026-12-01",
+      "2026-11-05"
+     ],
+     [
+      "2026-12-02",
+      "2027-01-02",
+      "2026-12-05"
+     ]
+    ]
+   ],
+   "ej_encima": [],
+   "ventanas_con_mes_anterior": 34711,
+   "ej_mes_anterior": [
+    {
+     "cada": 5,
+     "dia_viejo": 1,
+     "dia_nuevo": 30,
+     "cambio": "2026-10-01",
+     "contesta": "2027-02-03",
+     "ventana": [
+      "2027-01-30",
+      "2027-02-28"
+     ]
+    },
+    {
+     "cada": 5,
+     "dia_viejo": 1,
+     "dia_nuevo": 30,
+     "cambio": "2026-10-03",
+     "contesta": "2027-02-03",
+     "ventana": [
+      "2027-01-30",
+      "2027-02-28"
+     ]
+    },
+    {
+     "cada": 5,
+     "dia_viejo": 1,
+     "dia_nuevo": 30,
+     "cambio": "2026-10-05",
+     "contesta": "2027-02-03",
+     "ventana": [
+      "2027-01-30",
+      "2027-02-28"
+     ]
+    }
+   ]
+  }
+ },
+ "4_K1_K2": [
+  {
+   "caso": "día 30, 30 oct: mes que empieza",
+   "da": "2026-11",
+   "espera": "2026-11",
+   "bien": true
+  },
+  {
+   "caso": "mutación «el mes de hoy», día 30, 30 oct (tiene que dar distinto de 2026-11)",
+   "da": true,
+   "espera": true,
+   "bien": true
+  },
+  {
+   "caso": "día 1, 1 nov: mes que empieza",
+   "da": "2026-11",
+   "espera": "2026-11",
+   "bien": true
+  },
+  {
+   "caso": "mutación «el mes siguiente al de hoy», día 1, 1 nov (da 2026-12)",
+   "da": "2026-12",
+   "espera": "2026-12",
+   "bien": true
+  },
+  {
+   "caso": "mutación «el mes de paydays().next», día 1, 1 nov",
+   "da": "2026-12",
+   "espera": "2026-12",
+   "bien": true
+  },
+  {
+   "caso": "mutación «el mes de next», ¿falla también con día 30 el 30 oct? (no: da lo mismo)",
+   "da": true,
+   "espera": true,
+   "bien": true
+  },
+  {
+   "caso": "caso fijo UTC: día 30, 29 oct 23:55 CR → mes que empieza",
+   "da": "2026-10",
+   "espera": "2026-10",
+   "bien": true
+  },
+  {
+   "caso": "mutación «fecha en UTC» (= 30 oct)",
+   "da": "2026-11",
+   "espera": "2026-11",
+   "bien": true
+  },
+  {
+   "caso": "contestó 24 set con día 24, abre 3 oct: sale",
+   "da": false,
+   "espera": false,
+   "bien": true
+  },
+  {
+   "caso": "mutación «mes del calendario»: marca 2026-09, el 3 oct el mes de hoy es 2026-10 → sale",
+   "da": true,
+   "espera": true,
+   "bien": true
+  },
+  {
+   "caso": "contestó 30 oct día 30; 2 nov día 15: sale",
+   "da": false,
+   "espera": false,
+   "bien": true
+  },
+  {
+   "caso": "mutación «marca = último día de pago»: 2026-10-30 contra 2026-10-15 → sale",
+   "da": true,
+   "espera": true,
+   "bien": true
+  },
+  {
+   "caso": "contestó 30 oct día 30; 2 nov día 5: sale",
+   "da": false,
+   "espera": false,
+   "bien": true
+  },
+  {
+   "caso": "contestó 30 oct día 30; 31 oct pone día 1: sale (con «no es»)",
+   "da": true,
+   "espera": false,
+   "bien": false
+  },
+  {
+   "caso": "lo mismo con «es posterior a la marca»",
+   "da": false,
+   "espera": false,
+   "bien": true
+  },
+  {
+   "caso": "contestó 15 oct día 15; 20 oct pone día 1: sale (con «no es»)",
+   "da": true,
+   "espera": false,
+   "bien": false
+  },
+  {
+   "caso": "B: contestó 30 oct día 30 (marca 30 nov); 2 nov día 15: sale",
+   "da": false,
+   "espera": false,
+   "bien": true
+  },
+  {
+   "caso": "B: lo mismo, el 15 nov: sale, ventana",
+   "da": [
+    true,
+    "2026-11-30",
+    "2026-12-15"
+   ],
+   "espera": [
+    true,
+    "2026-11-30",
+    "2026-12-15"
+   ],
+   "bien": true
+  },
+  {
+   "caso": "B: contestó 30 oct, cambia ese mismo día a 15: sale",
+   "da": false,
+   "espera": false,
+   "bien": true
+  },
+  {
+   "caso": "B: día 15, 15 oct: vencimientos de una deuda del 20 y una del 10",
+   "da": [
+    [
+     "2026-10-20"
+    ],
+    [
+     "2026-11-10"
+    ]
+   ],
+   "espera": [
+    [
+     "2026-10-20"
+    ],
+    [
+     "2026-11-10"
+    ]
+   ],
+   "bien": true
+  },
+  {
+   "caso": "B: día 30 y deuda del 30, el 30 oct",
+   "da": [
+    "2026-10-30"
+   ],
+   "espera": [
+    "2026-10-30"
+   ],
+   "bien": true
+  },
+  {
+   "caso": "B: día 31 y deuda del 31, el 30 nov (mes de 30)",
+   "da": [
+    "2026-11-30"
+   ],
+   "espera": [
+    "2026-11-30"
+   ],
+   "bien": true
+  },
+  {
+   "caso": "B: día 31 y deuda del 31, el 31 oct",
+   "da": [
+    "2026-10-31"
+   ],
+   "espera": [
+    "2026-10-31"
+   ],
+   "bien": true
+  },
+  {
+   "caso": "B: día 30 y deuda del 28, el 30 ene 2027 y el 28 feb 2027",
+   "da": [
+    [],
+    [
+     "2027-02-28",
+     "2027-03-28"
+    ]
+   ],
+   "espera": [
+    [],
+    [
+     "2027-02-28",
+     "2027-03-28"
+    ]
+   ],
+   "bien": true
+  },
+  {
+   "caso": "B: día 15, primera apertura del período el 3 nov: ventana y vencimientos de la deuda del 20 y la del 10",
+   "da": [
+    [
+     "2026-10-15",
+     "2026-11-15"
+    ],
+    [
+     "2026-10-20"
+    ],
+    [
+     "2026-11-10"
+    ]
+   ],
+   "espera": [
+    [
+     "2026-10-15",
+     "2026-11-15"
+    ],
+    [
+     "2026-10-20"
+    ],
+    [
+     "2026-11-10"
+    ]
+   ],
+   "bien": true
+  }
+ ],
+ "4_fallas": [
+  "contestó 30 oct día 30; 31 oct pone día 1: sale (con «no es»)",
+  "contestó 15 oct día 15; 20 oct pone día 1: sale (con «no es»)"
+ ]
+}

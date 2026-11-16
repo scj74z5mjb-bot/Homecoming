@@ -1,0 +1,259 @@
+{
+  "lang": "es",
+  "theme": "auto",
+  "cur": "₡",
+  "salary": 1200000,
+  "hours": 173,
+  "essentials": 650000,
+  "payday": 15,
+  "budget": 420000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+    {
+      "id": "c1",
+      "name": "Préstamo de la cooperativa",
+      "type": "loan",
+      "balance": 192400,
+      "apr": 12,
+      "min": 25000,
+      "due": 8,
+      "ins": 0,
+      "color": 0
+    },
+    {
+      "id": "c2",
+      "name": "Tarjeta principal",
+      "type": "card",
+      "balance": 4807123,
+      "apr": 36,
+      "min": 230000,
+      "due": 12,
+      "ins": 0,
+      "color": 1
+    },
+    {
+      "id": "c3",
+      "name": "Préstamo familiar",
+      "type": "loan",
+      "balance": 740000,
+      "apr": 0,
+      "min": 40000,
+      "due": 22,
+      "ins": 0,
+      "color": 2
+    },
+    {
+      "id": "c4",
+      "name": "Préstamo personal",
+      "type": "loan",
+      "balance": 3055777,
+      "apr": 20,
+      "min": 95000,
+      "due": 27,
+      "ins": 6500,
+      "color": 3
+    }
+  ],
+  "fund": {
+    "balance": 150000,
+    "monthly": 20000,
+    "log": [
+      {
+        "id": "g3",
+        "date": "2026-08-15",
+        "amount": 20000
+      },
+      {
+        "id": "g2",
+        "date": "2026-09-15",
+        "amount": 20000
+      },
+      {
+        "id": "g1",
+        "date": "2026-10-15",
+        "amount": 20000
+      }
+    ]
+  },
+  "yearly": [
+    {
+      "id": "y1",
+      "name": "Marchamo",
+      "amount": 180000,
+      "month": 12
+    },
+    {
+      "id": "y2",
+      "name": "Riteve",
+      "amount": 15000,
+      "month": 5
+    }
+  ],
+  "aguinaldo": 0,
+  "payments": [
+    {
+      "id": "q1",
+      "debt": "c1",
+      "date": "2026-07-08",
+      "total": 55000,
+      "interest": 4500,
+      "ins": 0
+    },
+    {
+      "id": "q2",
+      "debt": "c2",
+      "date": "2026-07-12",
+      "total": 230000,
+      "interest": 156000,
+      "ins": 0
+    },
+    {
+      "id": "q3",
+      "debt": "c3",
+      "date": "2026-07-22",
+      "total": 40000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q4",
+      "debt": "c4",
+      "date": "2026-07-27",
+      "total": 95000,
+      "interest": 53333,
+      "ins": 6500
+    },
+    {
+      "id": "q5",
+      "debt": "c1",
+      "date": "2026-08-08",
+      "total": 55000,
+      "interest": 3995,
+      "ins": 0
+    },
+    {
+      "id": "q6",
+      "debt": "c2",
+      "date": "2026-08-12",
+      "total": 230000,
+      "interest": 153780,
+      "ins": 0
+    },
+    {
+      "id": "q7",
+      "debt": "c3",
+      "date": "2026-08-22",
+      "total": 40000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q8",
+      "debt": "c4",
+      "date": "2026-08-27",
+      "total": 95000,
+      "interest": 52747,
+      "ins": 6500
+    },
+    {
+      "id": "q9",
+      "debt": "c1",
+      "date": "2026-09-08",
+      "total": 55000,
+      "interest": 3485,
+      "ins": 0
+    },
+    {
+      "id": "q10",
+      "debt": "c2",
+      "date": "2026-09-12",
+      "total": 230000,
+      "interest": 151493,
+      "ins": 0
+    },
+    {
+      "id": "q11",
+      "debt": "c3",
+      "date": "2026-09-22",
+      "total": 40000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q12",
+      "debt": "c4",
+      "date": "2026-09-27",
+      "total": 95000,
+      "interest": 52151,
+      "ins": 6500
+    },
+    {
+      "id": "q13",
+      "debt": "c1",
+      "date": "2026-10-08",
+      "total": 55000,
+      "interest": 2970,
+      "ins": 0
+    },
+    {
+      "id": "q14",
+      "debt": "c2",
+      "date": "2026-10-12",
+      "total": 230000,
+      "interest": 149138,
+      "ins": 0
+    },
+    {
+      "id": "q15",
+      "debt": "c3",
+      "date": "2026-10-22",
+      "total": 40000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q16",
+      "debt": "c4",
+      "date": "2026-10-27",
+      "total": 95000,
+      "interest": 51546,
+      "ins": 6500
+    },
+    {
+      "id": "q17",
+      "debt": "c1",
+      "date": "2026-11-08",
+      "total": 55000,
+      "interest": 2450,
+      "ins": 0
+    },
+    {
+      "id": "q18",
+      "debt": "c2",
+      "date": "2026-11-12",
+      "total": 230000,
+      "interest": 146712,
+      "ins": 0
+    }
+  ],
+  "onboarded": true,
+  "demo": "cards",
+  "demoSig": "[[{\"id\":\"c1\",\"name\":\"Préstamo de la cooperativa\",\"type\":\"loan\",\"balance\":192400,\"apr\":12,\"min\":25000,\"due\":8,\"ins\":0},{\"id\":\"c2\",\"name\":\"Tarjeta principal\",\"type\":\"card\",\"balance\":4807123,\"apr\":36,\"min\":230000,\"due\":12,\"ins\":0},{\"id\":\"c3\",\"name\":\"Préstamo familiar\",\"type\":\"loan\",\"balance\":740000,\"apr\":0,\"min\":40000,\"due\":22,\"ins\":0},{\"id\":\"c4\",\"name\":\"Préstamo personal\",\"type\":\"loan\",\"balance\":3055777,\"apr\":20,\"min\":95000,\"due\":27,\"ins\":6500}],[{\"id\":\"q1\",\"debt\":\"c1\",\"date\":\"2026-07-08\",\"total\":55000,\"interest\":4500,\"ins\":0},{\"id\":\"q2\",\"debt\":\"c2\",\"date\":\"2026-07-12\",\"total\":230000,\"interest\":156000,\"ins\":0},{\"id\":\"q3\",\"debt\":\"c3\",\"date\":\"2026-07-22\",\"total\":40000,\"interest\":0,\"ins\":0},{\"id\":\"q4\",\"debt\":\"c4\",\"date\":\"2026-07-27\",\"total\":95000,\"interest\":53333,\"ins\":6500},{\"id\":\"q5\",\"debt\":\"c1\",\"date\":\"2026-08-08\",\"total\":55000,\"interest\":3995,\"ins\":0},{\"id\":\"q6\",\"debt\":\"c2\",\"date\":\"2026-08-12\",\"total\":230000,\"interest\":153780,\"ins\":0},{\"id\":\"q7\",\"debt\":\"c3\",\"date\":\"2026-08-22\",\"total\":40000,\"interest\":0,\"ins\":0},{\"id\":\"q8\",\"debt\":\"c4\",\"date\":\"2026-08-27\",\"total\":95000,\"interest\":52747,\"ins\":6500},{\"id\":\"q9\",\"debt\":\"c1\",\"date\":\"2026-09-08\",\"total\":55000,\"interest\":3485,\"ins\":0},{\"id\":\"q10\",\"debt\":\"c2\",\"date\":\"2026-09-12\",\"total\":230000,\"interest\":151493,\"ins\":0},{\"id\":\"q11\",\"debt\":\"c3\",\"date\":\"2026-09-22\",\"total\":40000,\"interest\":0,\"ins\":0},{\"id\":\"q12\",\"debt\":\"c4\",\"date\":\"2026-09-27\",\"total\":95000,\"interest\":52151,\"ins\":6500},{\"id\":\"q13\",\"debt\":\"c1\",\"date\":\"2026-10-08\",\"total\":55000,\"interest\":2970,\"ins\":0},{\"id\":\"q14\",\"debt\":\"c2\",\"date\":\"2026-10-12\",\"total\":230000,\"interest\":149138,\"ins\":0},{\"id\":\"q15\",\"debt\":\"c3\",\"date\":\"2026-10-22\",\"total\":40000,\"interest\":0,\"ins\":0},{\"id\":\"q16\",\"debt\":\"c4\",\"date\":\"2026-10-27\",\"total\":95000,\"interest\":51546,\"ins\":6500},{\"id\":\"q17\",\"debt\":\"c1\",\"date\":\"2026-11-08\",\"total\":55000,\"interest\":2450,\"ins\":0},{\"id\":\"q18\",\"debt\":\"c2\",\"date\":\"2026-11-12\",\"total\":230000,\"interest\":146712,\"ins\":0}],420000,\"snowball\",1200000,650000,15,{\"balance\":150000,\"monthly\":20000,\"log\":[{\"id\":\"g3\",\"date\":\"2026-08-15\",\"amount\":20000},{\"id\":\"g2\",\"date\":\"2026-09-15\",\"amount\":20000},{\"id\":\"g1\",\"date\":\"2026-10-15\",\"amount\":20000}]},[{\"id\":\"y1\",\"name\":\"Marchamo\",\"amount\":180000,\"month\":12},{\"id\":\"y2\",\"name\":\"Riteve\",\"amount\":15000,\"month\":5}],0,173]",
+  "toured": true,
+  "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "ontime1",
+    "ontime2",
+    "ontime3",
+    "fund0",
+    "h8",
+    "h40"
+  ],
+  "bkAt": "2026-11-14",
+  "nudge": {
+    "bk": "2026-11-14"
+  }
+}

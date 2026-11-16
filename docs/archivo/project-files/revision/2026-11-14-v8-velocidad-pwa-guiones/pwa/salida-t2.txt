@@ -1,0 +1,108 @@
+{
+ "corridas": [
+  {
+   "i": 0,
+   "tLoad": 497,
+   "tSW": 785,
+   "sw": {
+    "active": true,
+    "controller": true,
+    "ms": 280
+   },
+   "pedidos": 124,
+   "bytes_total": 20739266,
+   "pedidos_raiz": [
+    {
+     "url": "/",
+     "status": 200,
+     "bytes": 9326687,
+     "condicional": 0,
+     "sw": "",
+     "modo": "navigate"
+    },
+    {
+     "url": "/",
+     "status": 200,
+     "bytes": 9326687,
+     "condicional": 0,
+     "sw": "",
+     "modo": "cors"
+    }
+   ],
+   "caches": {
+    "homecoming-v8.0-vista2": 65
+   },
+   "consola": []
+  },
+  {
+   "i": 1,
+   "tLoad": 534,
+   "tSW": 814,
+   "sw": {
+    "active": true,
+    "controller": true,
+    "ms": 275
+   },
+   "pedidos": 124,
+   "bytes_total": 20739266,
+   "pedidos_raiz": [
+    {
+     "url": "/",
+     "status": 200,
+     "bytes": 9326687,
+     "condicional": 0,
+     "sw": "",
+     "modo": "navigate"
+    },
+    {
+     "url": "/",
+     "status": 200,
+     "bytes": 9326687,
+     "condicional": 0,
+     "sw": "",
+     "modo": "cors"
+    }
+   ],
+   "caches": {
+    "homecoming-v8.0-vista2": 65
+   },
+   "consola": []
+  },
+  {
+   "i": 2,
+   "tLoad": 450,
+   "tSW": 687,
+   "sw": {
+    "active": true,
+    "controller": true,
+    "ms": 232
+   },
+   "pedidos": 124,
+   "bytes_total": 20739266,
+   "pedidos_raiz": [
+    {
+     "url": "/",
+     "status": 200,
+     "bytes": 9326687,
+     "condicional": 0,
+     "sw": "",
+     "modo": "navigate"
+    },
+    {
+     "url": "/",
+     "status": 200,
+     "bytes": 9326687,
+     "condicional": 0,
+     "sw": "",
+     "modo": "cors"
+    }
+   ],
+   "caches": {
+    "homecoming-v8.0-vista2": 65
+   },
+   "consola": []
+  }
+ ],
+ "mediana_tSW_ms": 785,
+ "mediana_tLoad_ms": 497
+}

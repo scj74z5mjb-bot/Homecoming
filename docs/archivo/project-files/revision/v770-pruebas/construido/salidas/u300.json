@@ -1,0 +1,10 @@
+{
+ "estados": 300,
+ "iguales": 300,
+ "distintos": [],
+ "claves_distintas": {},
+ "errores": {
+  "a": [],
+  "b": []
+ }
+}

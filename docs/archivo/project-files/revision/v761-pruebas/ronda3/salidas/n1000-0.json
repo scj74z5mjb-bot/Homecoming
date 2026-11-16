@@ -1,0 +1,78 @@
+[
+ {
+  "k": 359,
+  "lang": "en",
+  "met": "snowball",
+  "bud": 170000,
+  "extra": 150000,
+  "cero_hoy": false,
+  "tuplan": "› They add up to ₡99,175. Your debts already have this month's payment; you can log the other ₡70,825 of your monthly payment on Today, with “Log an extra payment”. Change my payment What if…? Review my plan step by step",
+  "va": [
+   "Visa Roja"
+  ],
+  "modelo": [
+   "Visa Roja"
+  ],
+  "hits1": [
+   "Visa Roja"
+  ],
+  "N": 10,
+  "p5": {
+   "start": "Visa Roja",
+   "endh": "in 10 months"
+  },
+  "ysi": "That money goes to Banco Azul. You finish 6 months sooner and pay ₡0 less in interest.",
+  "fallas": [
+   "¿Y si…? nombra primero «Banco Azul» y el modelo ['Visa Roja']: «That money goes to Banco Azul. You finish 6 months sooner and pay ₡0 less in interest.»"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 87000,
+     "apr": 30,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "cuotas",
+     "balance": 100000,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-08",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 170000,
+   "met": "snowball",
+   "monto": 60000
+  }
+ }
+]

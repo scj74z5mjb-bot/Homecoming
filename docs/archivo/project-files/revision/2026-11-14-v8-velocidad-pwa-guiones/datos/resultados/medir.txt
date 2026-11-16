@@ -1,0 +1,307 @@
+1× | vacio | Arranque hasta bienvenida (ms) | {"n":5,"med":482.1,"min":454.3,"max":567.1}
+1× | vacio | Arranque: suma de tareas largas (ms) | {"n":5,"med":271,"min":257,"max":296}
+1× | vacio | Arranque: tarea larga mayor (ms) | {"n":5,"med":201,"min":188,"max":210}
+1× | normal | Arranque hasta Hoy pintado (ms) | {"n":5,"med":492.5,"min":436,"max":600.9}
+1× | normal | Arranque: suma de tareas largas (ms) | {"n":5,"med":310,"min":275,"max":376}
+1× | normal | Arranque: tarea larga mayor (ms) | {"n":5,"med":235,"min":206,"max":290}
+1× | normal | tab:debts · toque→pintado (ms) | {"n":5,"med":51.5,"min":37.7,"max":59.9}
+1× | normal | tab:debts · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":72,"min":56,"max":80}
+1× | normal | tab:debts · render()+v8 (ms) / llamadas | {"n":5,"med":31.4,"min":28.4,"max":38.8} | render×1 | v8run×12 | v8 ms 14.3
+1× | normal | tab:debts · simulate llamadas / ms | n=21 | {"n":5,"med":4.3,"min":3.5,"max":8.2} | save×0 | save ms 0.0 | checkAch ms 0.9
+1× | normal | tab:savings · toque→pintado (ms) | {"n":5,"med":56.8,"min":33.6,"max":70.9}
+1× | normal | tab:savings · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":64,"min":48,"max":96}
+1× | normal | tab:savings · render()+v8 (ms) / llamadas | {"n":5,"med":35.7,"min":25.3,"max":48} | render×1 | v8run×12 | v8 ms 9.6
+1× | normal | tab:savings · simulate llamadas / ms | n=23 | {"n":5,"med":3.6,"min":2.4,"max":8.6} | save×0 | save ms 0.0 | checkAch ms 0.6
+1× | normal | tab:progress · toque→pintado (ms) | {"n":5,"med":25.4,"min":21.9,"max":38.1}
+1× | normal | tab:progress · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":40,"min":32,"max":56}
+1× | normal | tab:progress · render()+v8 (ms) / llamadas | {"n":5,"med":19.7,"min":17.2,"max":26.2} | render×1 | v8run×12 | v8 ms 6.3
+1× | normal | tab:progress · simulate llamadas / ms | n=26 | {"n":5,"med":2.7,"min":2.1,"max":4.1} | save×0 | save ms 0.0 | checkAch ms 1.2
+1× | normal | tab:today · toque→pintado (ms) | {"n":5,"med":17.1,"min":16.5,"max":18.5}
+1× | normal | tab:today · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":32,"min":32,"max":32}
+1× | normal | tab:today · render()+v8 (ms) / llamadas | {"n":5,"med":14,"min":10.8,"max":14.7} | render×1 | v8run×12 | v8 ms 4.0
+1× | normal | tab:today · simulate llamadas / ms | n=13 | {"n":5,"med":1.4,"min":0.6,"max":1.9} | save×0 | save ms 0.0 | checkAch ms 1.2
+1× | normal | Hoy · Ver los pagos del mes · toque→pintado (ms) | {"n":5,"med":16.6,"min":14.9,"max":21.9}
+1× | normal | Hoy · Ver los pagos del mes · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":32,"min":24,"max":48}
+1× | normal | Hoy · Ver los pagos del mes · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Hoy · Ver los pagos del mes · simulate llamadas / ms | n=1 | {"n":5,"med":0.1,"min":0,"max":0.2} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Deudas · Tu deuda total · toque→pintado (ms) | {"n":5,"med":21.7,"min":21.1,"max":38.3}
+1× | normal | Deudas · Tu deuda total · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":40,"max":64}
+1× | normal | Deudas · Tu deuda total · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Deudas · Tu deuda total · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Deudas · historial de una deuda · toque→pintado (ms) | {"n":5,"med":20.7,"min":15,"max":23.7}
+1× | normal | Deudas · historial de una deuda · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":32,"max":56}
+1× | normal | Deudas · historial de una deuda · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Deudas · historial de una deuda · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Deudas · ¿Y si pago más? · toque→pintado (ms) | {"n":5,"med":22.1,"min":20.6,"max":27.8}
+1× | normal | Deudas · ¿Y si pago más? · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":40,"min":40,"max":48}
+1× | normal | Deudas · ¿Y si pago más? · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Deudas · ¿Y si pago más? · simulate llamadas / ms | n=13 | {"n":5,"med":3.9,"min":2.4,"max":5} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Tu plata · Lo que anotaste (gastos) · toque→pintado (ms) | {"n":5,"med":29,"min":22.5,"max":42.5}
+1× | normal | Tu plata · Lo que anotaste (gastos) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":56,"min":40,"max":56}
+1× | normal | Tu plata · Lo que anotaste (gastos) · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Tu plata · Lo que anotaste (gastos) · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Tu plata · gastos del año · toque→pintado (ms) | {"n":5,"med":10.2,"min":10.1,"max":14.5}
+1× | normal | Tu plata · gastos del año · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":24,"min":16,"max":32}
+1× | normal | Tu plata · gastos del año · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Tu plata · gastos del año · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Progreso · Historial de pagos · toque→pintado (ms) | {"n":5,"med":16.3,"min":13.2,"max":19.4}
+1× | normal | Progreso · Historial de pagos · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":24,"min":24,"max":32}
+1× | normal | Progreso · Historial de pagos · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Progreso · Historial de pagos · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Progreso · Tus logros (álbum) · toque→pintado (ms) | {"n":5,"med":24.3,"min":18.2,"max":27}
+1× | normal | Progreso · Tus logros (álbum) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":40,"max":48}
+1× | normal | Progreso · Tus logros (álbum) · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Progreso · Tus logros (álbum) · simulate llamadas / ms | n=7 | {"n":5,"med":0.7,"min":0.3,"max":1.4} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Progreso · Tus intereses · toque→pintado (ms) | {"n":5,"med":12.8,"min":10.5,"max":21.5}
+1× | normal | Progreso · Tus intereses · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":32,"min":24,"max":40}
+1× | normal | Progreso · Tus intereses · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Progreso · Tus intereses · simulate llamadas / ms | n=10 | {"n":5,"med":0.5,"min":0.2,"max":0.8} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Progreso · Entradas y salidas del ahorro · toque→pintado (ms) | {"n":5,"med":12.8,"min":8.3,"max":20.1}
+1× | normal | Progreso · Entradas y salidas del ahorro · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":24,"min":16,"max":24}
+1× | normal | Progreso · Entradas y salidas del ahorro · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Progreso · Entradas y salidas del ahorro · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Barra · Anotar · toque→pintado (ms) | {"n":5,"med":13.3,"min":11.9,"max":21.5}
+1× | normal | Barra · Anotar · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":32,"min":24,"max":32}
+1× | normal | Barra · Anotar · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Barra · Anotar · simulate llamadas / ms | n=3 | {"n":5,"med":0.2,"min":0.1,"max":0.7} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Escribir 5 cifras en el monto · toque→pintado (ms) | {"n":5,"med":4.6,"min":2.7,"max":9.3}
+1× | normal | Escribir 5 cifras en el monto · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":32,"min":24,"max":40}
+1× | normal | Escribir 5 cifras en el monto · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Escribir 5 cifras en el monto · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | normal | Anotar el gasto (tocar Anotar) · toque→pintado (ms) | {"n":5,"med":31.3,"min":24.2,"max":40.3}
+1× | normal | Anotar el gasto (tocar Anotar) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":72,"min":56,"max":184}
+1× | normal | Anotar el gasto (tocar Anotar) · render()+v8 (ms) / llamadas | {"n":5,"med":18.3,"min":16.1,"max":25.1} | render×1 | v8run×12 | v8 ms 5.6
+1× | normal | Anotar el gasto (tocar Anotar) · simulate llamadas / ms | n=23 | {"n":5,"med":1.8,"min":1.1,"max":6.3} | save×1 | save ms 1.3 | checkAch ms 0.6
+1× | normal | Escribir 6 cifras en ¿Y si pago más? · toque→pintado (ms) | {"n":5,"med":9.2,"min":6.8,"max":13.7}
+1× | normal | Escribir 6 cifras en ¿Y si pago más? · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":0,"min":0,"max":16}
+1× | normal | Escribir 6 cifras en ¿Y si pago más? · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | normal | Escribir 6 cifras en ¿Y si pago más? · simulate llamadas / ms | n=60 | {"n":5,"med":4.9,"min":4.3,"max":5.4} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Arranque hasta Hoy pintado (ms) | {"n":5,"med":686.9,"min":602.9,"max":742.3}
+1× | pesado | Arranque: suma de tareas largas (ms) | {"n":5,"med":459,"min":389,"max":501}
+1× | pesado | Arranque: tarea larga mayor (ms) | {"n":5,"med":380,"min":313,"max":411}
+1× | pesado | tab:debts · toque→pintado (ms) | {"n":5,"med":154.9,"min":135.6,"max":353.4}
+1× | pesado | tab:debts · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":184,"min":152,"max":392}
+1× | pesado | tab:debts · render()+v8 (ms) / llamadas | {"n":5,"med":142.7,"min":123.7,"max":312.8} | render×1 | v8run×12 | v8 ms 45.8
+1× | pesado | tab:debts · simulate llamadas / ms | n=23 | {"n":5,"med":17.8,"min":9.2,"max":27.2} | save×0 | save ms 0.0 | checkAch ms 44.7
+1× | pesado | tab:savings · toque→pintado (ms) | {"n":5,"med":240.4,"min":218.9,"max":346.8}
+1× | pesado | tab:savings · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":264,"min":240,"max":368}
+1× | pesado | tab:savings · render()+v8 (ms) / llamadas | {"n":5,"med":232.1,"min":201.6,"max":336.9} | render×1 | v8run×12 | v8 ms 7.6
+1× | pesado | tab:savings · simulate llamadas / ms | n=23 | {"n":5,"med":13.1,"min":8.8,"max":17.5} | save×0 | save ms 0.0 | checkAch ms 88.9
+1× | pesado | tab:progress · toque→pintado (ms) | {"n":5,"med":218.7,"min":193.2,"max":299.8}
+1× | pesado | tab:progress · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":240,"min":216,"max":320}
+1× | pesado | tab:progress · render()+v8 (ms) / llamadas | {"n":5,"med":205.7,"min":177.8,"max":289.8} | render×1 | v8run×12 | v8 ms 9.6
+1× | pesado | tab:progress · simulate llamadas / ms | n=64 | {"n":5,"med":17.4,"min":6.7,"max":19.4} | save×0 | save ms 0.0 | checkAch ms 69.6
+1× | pesado | tab:today · toque→pintado (ms) | {"n":5,"med":137.5,"min":101.7,"max":167.2}
+1× | pesado | tab:today · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":152,"min":112,"max":200}
+1× | pesado | tab:today · render()+v8 (ms) / llamadas | {"n":5,"med":128.9,"min":91.2,"max":152.8} | render×1 | v8run×12 | v8 ms 8.9
+1× | pesado | tab:today · simulate llamadas / ms | n=13 | {"n":5,"med":3.8,"min":3.4,"max":4.4} | save×0 | save ms 0.0 | checkAch ms 65.7
+1× | pesado | Hoy · Ver los pagos del mes · toque→pintado (ms) | {"n":5,"med":28.6,"min":22.8,"max":38}
+1× | pesado | Hoy · Ver los pagos del mes · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":40,"max":48}
+1× | pesado | Hoy · Ver los pagos del mes · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Hoy · Ver los pagos del mes · simulate llamadas / ms | n=1 | {"n":5,"med":0.3,"min":0.2,"max":0.6} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Deudas · Tu deuda total · toque→pintado (ms) | {"n":5,"med":45.1,"min":37.5,"max":69}
+1× | pesado | Deudas · Tu deuda total · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":64,"min":64,"max":112}
+1× | pesado | Deudas · Tu deuda total · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Deudas · Tu deuda total · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Deudas · historial de una deuda · toque→pintado (ms) | {"n":5,"med":20.6,"min":17.6,"max":24.4}
+1× | pesado | Deudas · historial de una deuda · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":40,"max":56}
+1× | pesado | Deudas · historial de una deuda · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Deudas · historial de una deuda · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Deudas · ¿Y si pago más? · toque→pintado (ms) | {"n":5,"med":51.9,"min":47,"max":59.8}
+1× | pesado | Deudas · ¿Y si pago más? · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":88,"min":64,"max":104}
+1× | pesado | Deudas · ¿Y si pago más? · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Deudas · ¿Y si pago más? · simulate llamadas / ms | n=13 | {"n":5,"med":5.9,"min":4.9,"max":7.3} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Tu plata · Lo que anotaste (gastos) · toque→pintado (ms) | {"n":5,"med":34.1,"min":28.2,"max":52.2}
+1× | pesado | Tu plata · Lo que anotaste (gastos) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":56,"min":48,"max":64}
+1× | pesado | Tu plata · Lo que anotaste (gastos) · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Tu plata · Lo que anotaste (gastos) · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Tu plata · gastos del año · toque→pintado (ms) | {"n":5,"med":13,"min":12.4,"max":14.7}
+1× | pesado | Tu plata · gastos del año · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":24,"min":16,"max":24}
+1× | pesado | Tu plata · gastos del año · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Tu plata · gastos del año · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Progreso · Historial de pagos · toque→pintado (ms) | {"n":5,"med":185.6,"min":171,"max":219.8}
+1× | pesado | Progreso · Historial de pagos · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":192,"min":184,"max":232}
+1× | pesado | Progreso · Historial de pagos · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Progreso · Historial de pagos · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Progreso · Tus logros (álbum) · toque→pintado (ms) | {"n":5,"med":100.6,"min":95.1,"max":132.4}
+1× | pesado | Progreso · Tus logros (álbum) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":128,"min":120,"max":168}
+1× | pesado | Progreso · Tus logros (álbum) · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Progreso · Tus logros (álbum) · simulate llamadas / ms | n=5 | {"n":5,"med":2.4,"min":2.3,"max":2.8} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Progreso · Tus intereses · toque→pintado (ms) | {"n":5,"med":32.2,"min":27,"max":41.6}
+1× | pesado | Progreso · Tus intereses · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":56,"min":48,"max":72}
+1× | pesado | Progreso · Tus intereses · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Progreso · Tus intereses · simulate llamadas / ms | n=50 | {"n":5,"med":4.3,"min":3.6,"max":5.1} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Progreso · Entradas y salidas del ahorro · toque→pintado (ms) | {"n":5,"med":14.1,"min":11.4,"max":18.5}
+1× | pesado | Progreso · Entradas y salidas del ahorro · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":24,"min":24,"max":32}
+1× | pesado | Progreso · Entradas y salidas del ahorro · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Progreso · Entradas y salidas del ahorro · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Barra · Anotar · toque→pintado (ms) | {"n":5,"med":28,"min":24.6,"max":33.8}
+1× | pesado | Barra · Anotar · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":40,"min":40,"max":56}
+1× | pesado | Barra · Anotar · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Barra · Anotar · simulate llamadas / ms | n=3 | {"n":5,"med":2.7,"min":0.8,"max":5.3} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Escribir 5 cifras en el monto · toque→pintado (ms) | {"n":5,"med":5.3,"min":2.8,"max":8.7}
+1× | pesado | Escribir 5 cifras en el monto · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":32,"min":32,"max":48}
+1× | pesado | Escribir 5 cifras en el monto · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Escribir 5 cifras en el monto · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+1× | pesado | Anotar el gasto (tocar Anotar) · toque→pintado (ms) | {"n":5,"med":205.9,"min":163.4,"max":320.6}
+1× | pesado | Anotar el gasto (tocar Anotar) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":256,"min":192,"max":352}
+1× | pesado | Anotar el gasto (tocar Anotar) · render()+v8 (ms) / llamadas | {"n":5,"med":173.6,"min":138.2,"max":269.1} | render×1 | v8run×12 | v8 ms 6.2
+1× | pesado | Anotar el gasto (tocar Anotar) · simulate llamadas / ms | n=23 | {"n":5,"med":7.6,"min":6.4,"max":13.9} | save×1 | save ms 16.8 | checkAch ms 69.5
+1× | pesado | Escribir 6 cifras en ¿Y si pago más? · toque→pintado (ms) | {"n":5,"med":41.1,"min":34.6,"max":69.9}
+1× | pesado | Escribir 6 cifras en ¿Y si pago más? · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":40,"max":72}
+1× | pesado | Escribir 6 cifras en ¿Y si pago más? · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+1× | pesado | Escribir 6 cifras en ¿Y si pago más? · simulate llamadas / ms | n=60 | {"n":5,"med":16.1,"min":15.5,"max":25.2} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | vacio | Arranque hasta bienvenida (ms) | {"n":5,"med":2463.2,"min":2269,"max":2770.1}
+4× | vacio | Arranque: suma de tareas largas (ms) | {"n":5,"med":1685,"min":1560,"max":2051}
+4× | vacio | Arranque: tarea larga mayor (ms) | {"n":5,"med":972,"min":914,"max":1197}
+4× | normal | Arranque hasta Hoy pintado (ms) | {"n":5,"med":2252.2,"min":2126.2,"max":2371.2}
+4× | normal | Arranque: suma de tareas largas (ms) | {"n":5,"med":1738,"min":1602,"max":1815}
+4× | normal | Arranque: tarea larga mayor (ms) | {"n":5,"med":1077,"min":1031,"max":1131}
+4× | normal | tab:debts · toque→pintado (ms) | {"n":5,"med":229.9,"min":198.5,"max":378.4}
+4× | normal | tab:debts · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":304,"min":232,"max":408}
+4× | normal | tab:debts · render()+v8 (ms) / llamadas | {"n":5,"med":184.2,"min":152.2,"max":293.9} | render×1 | v8run×12 | v8 ms 84.9
+4× | normal | tab:debts · simulate llamadas / ms | n=21 | {"n":5,"med":27.7,"min":15.4,"max":48.6} | save×0 | save ms 0.0 | checkAch ms 9.8
+4× | normal | tab:savings · toque→pintado (ms) | {"n":5,"med":168.1,"min":138.4,"max":251.9}
+4× | normal | tab:savings · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":176,"min":168,"max":280}
+4× | normal | tab:savings · render()+v8 (ms) / llamadas | {"n":5,"med":129.3,"min":112.7,"max":206.9} | render×1 | v8run×12 | v8 ms 36.8
+4× | normal | tab:savings · simulate llamadas / ms | n=23 | {"n":5,"med":11,"min":9.9,"max":15.3} | save×0 | save ms 0.0 | checkAch ms 2.4
+4× | normal | tab:progress · toque→pintado (ms) | {"n":5,"med":128.9,"min":95.1,"max":240}
+4× | normal | tab:progress · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":152,"min":112,"max":264}
+4× | normal | tab:progress · render()+v8 (ms) / llamadas | {"n":5,"med":105.8,"min":82.3,"max":195.4} | render×1 | v8run×12 | v8 ms 48.2
+4× | normal | tab:progress · simulate llamadas / ms | n=26 | {"n":5,"med":8.3,"min":5.6,"max":18.5} | save×0 | save ms 0.0 | checkAch ms 3.4
+4× | normal | tab:today · toque→pintado (ms) | {"n":5,"med":85.4,"min":63.2,"max":166.3}
+4× | normal | tab:today · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":104,"min":80,"max":176}
+4× | normal | tab:today · render()+v8 (ms) / llamadas | {"n":5,"med":74.6,"min":53.1,"max":131.2} | render×1 | v8run×12 | v8 ms 26.5
+4× | normal | tab:today · simulate llamadas / ms | n=13 | {"n":5,"med":7.5,"min":4.8,"max":19.8} | save×0 | save ms 0.0 | checkAch ms 5.4
+4× | normal | Hoy · Ver los pagos del mes · toque→pintado (ms) | {"n":5,"med":95.3,"min":92.2,"max":117.7}
+4× | normal | Hoy · Ver los pagos del mes · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":112,"min":112,"max":144}
+4× | normal | Hoy · Ver los pagos del mes · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Hoy · Ver los pagos del mes · simulate llamadas / ms | n=1 | {"n":5,"med":0.1,"min":0,"max":0.9} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Deudas · Tu deuda total · toque→pintado (ms) | {"n":5,"med":155.5,"min":107.6,"max":274.4}
+4× | normal | Deudas · Tu deuda total · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":200,"min":128,"max":312}
+4× | normal | Deudas · Tu deuda total · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Deudas · Tu deuda total · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Deudas · historial de una deuda · toque→pintado (ms) | {"n":5,"med":71.7,"min":56,"max":95.2}
+4× | normal | Deudas · historial de una deuda · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":96,"min":88,"max":120}
+4× | normal | Deudas · historial de una deuda · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Deudas · historial de una deuda · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Deudas · ¿Y si pago más? · toque→pintado (ms) | {"n":5,"med":76.9,"min":67.3,"max":124.5}
+4× | normal | Deudas · ¿Y si pago más? · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":112,"min":104,"max":176}
+4× | normal | Deudas · ¿Y si pago más? · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Deudas · ¿Y si pago más? · simulate llamadas / ms | n=13 | {"n":5,"med":11.1,"min":6.4,"max":15.8} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Tu plata · Lo que anotaste (gastos) · toque→pintado (ms) | {"n":5,"med":103.2,"min":94.9,"max":114.5}
+4× | normal | Tu plata · Lo que anotaste (gastos) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":128,"min":128,"max":136}
+4× | normal | Tu plata · Lo que anotaste (gastos) · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Tu plata · Lo que anotaste (gastos) · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Tu plata · gastos del año · toque→pintado (ms) | {"n":5,"med":37.3,"min":29.4,"max":69}
+4× | normal | Tu plata · gastos del año · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":40,"max":104}
+4× | normal | Tu plata · gastos del año · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Tu plata · gastos del año · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Progreso · Historial de pagos · toque→pintado (ms) | {"n":5,"med":74.8,"min":51.2,"max":82.9}
+4× | normal | Progreso · Historial de pagos · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":88,"min":64,"max":112}
+4× | normal | Progreso · Historial de pagos · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Progreso · Historial de pagos · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Progreso · Tus logros (álbum) · toque→pintado (ms) | {"n":5,"med":84.1,"min":72.4,"max":92.8}
+4× | normal | Progreso · Tus logros (álbum) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":128,"min":96,"max":144}
+4× | normal | Progreso · Tus logros (álbum) · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Progreso · Tus logros (álbum) · simulate llamadas / ms | n=7 | {"n":5,"med":2.8,"min":0.5,"max":4.4} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Progreso · Tus intereses · toque→pintado (ms) | {"n":5,"med":48.8,"min":39.3,"max":68.3}
+4× | normal | Progreso · Tus intereses · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":80,"min":64,"max":120}
+4× | normal | Progreso · Tus intereses · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Progreso · Tus intereses · simulate llamadas / ms | n=10 | {"n":5,"med":1.2,"min":0.7,"max":3.2} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Progreso · Entradas y salidas del ahorro · toque→pintado (ms) | {"n":5,"med":30.5,"min":14.7,"max":40.3}
+4× | normal | Progreso · Entradas y salidas del ahorro · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":40,"min":40,"max":64}
+4× | normal | Progreso · Entradas y salidas del ahorro · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Progreso · Entradas y salidas del ahorro · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Barra · Anotar · toque→pintado (ms) | {"n":5,"med":34.5,"min":25.1,"max":56.2}
+4× | normal | Barra · Anotar · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":40,"max":72}
+4× | normal | Barra · Anotar · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Barra · Anotar · simulate llamadas / ms | n=3 | {"n":5,"med":0.2,"min":0,"max":2.5} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Escribir 5 cifras en el monto · toque→pintado (ms) | {"n":5,"med":18.5,"min":12.4,"max":23.9}
+4× | normal | Escribir 5 cifras en el monto · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":40,"max":56}
+4× | normal | Escribir 5 cifras en el monto · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Escribir 5 cifras en el monto · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | normal | Anotar el gasto (tocar Anotar) · toque→pintado (ms) | {"n":5,"med":128.6,"min":112.6,"max":206.4}
+4× | normal | Anotar el gasto (tocar Anotar) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":184,"min":152,"max":256}
+4× | normal | Anotar el gasto (tocar Anotar) · render()+v8 (ms) / llamadas | {"n":5,"med":93,"min":79.7,"max":152.1} | render×1 | v8run×12 | v8 ms 27.9
+4× | normal | Anotar el gasto (tocar Anotar) · simulate llamadas / ms | n=23 | {"n":5,"med":10.4,"min":6.2,"max":14.2} | save×1 | save ms 3.2 | checkAch ms 3.2
+4× | normal | Escribir 6 cifras en ¿Y si pago más? · toque→pintado (ms) | {"n":5,"med":40.1,"min":21.2,"max":49.2}
+4× | normal | Escribir 6 cifras en ¿Y si pago más? · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":40,"min":24,"max":56}
+4× | normal | Escribir 6 cifras en ¿Y si pago más? · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | normal | Escribir 6 cifras en ¿Y si pago más? · simulate llamadas / ms | n=60 | {"n":5,"med":27.1,"min":19.3,"max":27.7} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Arranque hasta Hoy pintado (ms) | {"n":5,"med":3152.1,"min":2776.3,"max":3710.1}
+4× | pesado | Arranque: suma de tareas largas (ms) | {"n":5,"med":2404,"min":2137,"max":2733}
+4× | pesado | Arranque: tarea larga mayor (ms) | {"n":5,"med":1512,"min":1351,"max":1806}
+4× | pesado | tab:debts · toque→pintado (ms) | {"n":5,"med":770,"min":654.3,"max":1011.9}
+4× | pesado | tab:debts · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":808,"min":672,"max":1064}
+4× | pesado | tab:debts · render()+v8 (ms) / llamadas | {"n":5,"med":714.1,"min":569,"max":879.4} | render×1 | v8run×12 | v8 ms 229.4
+4× | pesado | tab:debts · simulate llamadas / ms | n=23 | {"n":5,"med":48.8,"min":37.7,"max":67.8} | save×0 | save ms 0.0 | checkAch ms 175.3
+4× | pesado | tab:savings · toque→pintado (ms) | {"n":5,"med":961.2,"min":815.3,"max":1069.8}
+4× | pesado | tab:savings · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":992,"min":832,"max":1112}
+4× | pesado | tab:savings · render()+v8 (ms) / llamadas | {"n":5,"med":911.4,"min":771.2,"max":1010.2} | render×1 | v8run×12 | v8 ms 46.6
+4× | pesado | tab:savings · simulate llamadas / ms | n=23 | {"n":5,"med":32.3,"min":27.8,"max":42.5} | save×0 | save ms 0.0 | checkAch ms 317.2
+4× | pesado | tab:progress · toque→pintado (ms) | {"n":5,"med":988.1,"min":798.6,"max":1049.8}
+4× | pesado | tab:progress · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":1008,"min":816,"max":1064}
+4× | pesado | tab:progress · render()+v8 (ms) / llamadas | {"n":5,"med":956.2,"min":765.9,"max":1004.3} | render×1 | v8run×12 | v8 ms 46.5
+4× | pesado | tab:progress · simulate llamadas / ms | n=64 | {"n":5,"med":62.3,"min":39.1,"max":70.4} | save×0 | save ms 0.0 | checkAch ms 303.2
+4× | pesado | tab:today · toque→pintado (ms) | {"n":5,"med":589.9,"min":498.9,"max":785.9}
+4× | pesado | tab:today · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":616,"min":520,"max":784}
+4× | pesado | tab:today · render()+v8 (ms) / llamadas | {"n":5,"med":565.9,"min":453.7,"max":744.9} | render×1 | v8run×12 | v8 ms 32.7
+4× | pesado | tab:today · simulate llamadas / ms | n=13 | {"n":5,"med":18.7,"min":16.7,"max":27.3} | save×0 | save ms 0.0 | checkAch ms 320.5
+4× | pesado | Hoy · Ver los pagos del mes · toque→pintado (ms) | {"n":5,"med":153.4,"min":87.5,"max":195.2}
+4× | pesado | Hoy · Ver los pagos del mes · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":176,"min":128,"max":208}
+4× | pesado | Hoy · Ver los pagos del mes · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Hoy · Ver los pagos del mes · simulate llamadas / ms | n=1 | {"n":5,"med":2.3,"min":0.5,"max":7.3} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Deudas · Tu deuda total · toque→pintado (ms) | {"n":5,"med":250.7,"min":148.1,"max":366.9}
+4× | pesado | Deudas · Tu deuda total · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":280,"min":192,"max":400}
+4× | pesado | Deudas · Tu deuda total · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Deudas · Tu deuda total · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Deudas · historial de una deuda · toque→pintado (ms) | {"n":5,"med":98.9,"min":89.9,"max":154.2}
+4× | pesado | Deudas · historial de una deuda · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":176,"min":120,"max":184}
+4× | pesado | Deudas · historial de una deuda · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Deudas · historial de una deuda · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Deudas · ¿Y si pago más? · toque→pintado (ms) | {"n":5,"med":286.8,"min":214.1,"max":366.5}
+4× | pesado | Deudas · ¿Y si pago más? · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":304,"min":256,"max":408}
+4× | pesado | Deudas · ¿Y si pago más? · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Deudas · ¿Y si pago más? · simulate llamadas / ms | n=13 | {"n":5,"med":38.1,"min":29.1,"max":69.9} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Tu plata · Lo que anotaste (gastos) · toque→pintado (ms) | {"n":5,"med":157.5,"min":145.4,"max":287.3}
+4× | pesado | Tu plata · Lo que anotaste (gastos) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":208,"min":184,"max":312}
+4× | pesado | Tu plata · Lo que anotaste (gastos) · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Tu plata · Lo que anotaste (gastos) · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Tu plata · gastos del año · toque→pintado (ms) | {"n":5,"med":41.8,"min":29.5,"max":70.1}
+4× | pesado | Tu plata · gastos del año · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":48,"min":40,"max":96}
+4× | pesado | Tu plata · gastos del año · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Tu plata · gastos del año · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Progreso · Historial de pagos · toque→pintado (ms) | {"n":5,"med":866.5,"min":758.8,"max":1218.7}
+4× | pesado | Progreso · Historial de pagos · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":904,"min":776,"max":1240}
+4× | pesado | Progreso · Historial de pagos · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Progreso · Historial de pagos · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Progreso · Tus logros (álbum) · toque→pintado (ms) | {"n":5,"med":467,"min":302,"max":699.7}
+4× | pesado | Progreso · Tus logros (álbum) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":512,"min":368,"max":744}
+4× | pesado | Progreso · Tus logros (álbum) · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Progreso · Tus logros (álbum) · simulate llamadas / ms | n=5 | {"n":5,"med":9.8,"min":7.7,"max":21.7} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Progreso · Tus intereses · toque→pintado (ms) | {"n":5,"med":143.8,"min":83.2,"max":243.5}
+4× | pesado | Progreso · Tus intereses · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":168,"min":96,"max":288}
+4× | pesado | Progreso · Tus intereses · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Progreso · Tus intereses · simulate llamadas / ms | n=50 | {"n":5,"med":19.2,"min":9.3,"max":34.2} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Progreso · Entradas y salidas del ahorro · toque→pintado (ms) | {"n":5,"med":91.6,"min":58.5,"max":96.7}
+4× | pesado | Progreso · Entradas y salidas del ahorro · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":104,"min":80,"max":136}
+4× | pesado | Progreso · Entradas y salidas del ahorro · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Progreso · Entradas y salidas del ahorro · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Barra · Anotar · toque→pintado (ms) | {"n":5,"med":127.1,"min":116.3,"max":337.4}
+4× | pesado | Barra · Anotar · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":152,"min":136,"max":432}
+4× | pesado | Barra · Anotar · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Barra · Anotar · simulate llamadas / ms | n=3 | {"n":5,"med":8.8,"min":6.8,"max":24.5} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Escribir 5 cifras en el monto · toque→pintado (ms) | {"n":5,"med":21.1,"min":15.9,"max":45}
+4× | pesado | Escribir 5 cifras en el monto · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":88,"min":56,"max":120}
+4× | pesado | Escribir 5 cifras en el monto · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Escribir 5 cifras en el monto · simulate llamadas / ms | n=0 | {"n":5,"med":0,"min":0,"max":0} | save×0 | save ms 0.0 | checkAch ms 0.0
+4× | pesado | Anotar el gasto (tocar Anotar) · toque→pintado (ms) | {"n":5,"med":864.2,"min":786.2,"max":1077.8}
+4× | pesado | Anotar el gasto (tocar Anotar) · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":912,"min":800,"max":1128}
+4× | pesado | Anotar el gasto (tocar Anotar) · render()+v8 (ms) / llamadas | {"n":5,"med":675.9,"min":625.3,"max":958.9} | render×1 | v8run×12 | v8 ms 33.7
+4× | pesado | Anotar el gasto (tocar Anotar) · simulate llamadas / ms | n=23 | {"n":5,"med":28.9,"min":22.5,"max":42.3} | save×1 | save ms 67.3 | checkAch ms 315.0
+4× | pesado | Escribir 6 cifras en ¿Y si pago más? · toque→pintado (ms) | {"n":5,"med":164.5,"min":139.2,"max":234.3}
+4× | pesado | Escribir 6 cifras en ¿Y si pago más? · Event Timing máx (ms, <16 no se anota) | {"n":5,"med":184,"min":144,"max":232}
+4× | pesado | Escribir 6 cifras en ¿Y si pago más? · render()+v8 (ms) / llamadas | {"n":5,"med":0,"min":0,"max":0} | render×0 | v8run×0 | v8 ms 0.0
+4× | pesado | Escribir 6 cifras en ¿Y si pago más? · simulate llamadas / ms | n=60 | {"n":5,"med":82.7,"min":69.9,"max":123.6} | save×0 | save ms 0.0 | checkAch ms 0.0
+loadavg 0.73 0.43 0.21 1/221 4249 / 0.67 0.42 0.20 1/215 4374 / 0.67 0.42 0.20 2/218 4454 / 0.61 0.41 0.20 2/279 4593 / 0.57 0.41 0.20 2/278 4755 / 0.57 0.41 0.20 1/272 4824 / 0.83 0.48 0.23 4/418 5126 / 1.63 0.71 0.32 8/354 5194 / 2.66 1.06 0.45 3/478 5448 / 2.15 1.09 0.48 8/467 5660 / 3.38 1.54 0.66 3/538 5884 / 3.47 1.78 0.77 7/541 5962 / 3.19 1.87 0.83 4/469 6234 / 3.80 2.17 0.97 4/468 6387 / 4.08 2.42 1.10 4/421 6496 / 4.10 2.61 1.22 5/425 6572 / 4.46 2.74 1.27 4/428 6776 / 4.53 2.84 1.33 5/430 6903 / 4.45 2.88 1.36 6/356 7134 / 4.70 3.01 1.43 4/436 7333 / 4.59 3.05 1.46 6/443 7448 / 5.34 3.56 1.76 7/478 8048 / 4.69 3.81 1.99 3/492 8403 / 5.39 4.13 2.24 6/499 8953 / 5.10 4.37 2.48 4/431 9415 / 4.29 4.27 2.58 10/501 10095 / 5.74 4.66 2.86 12/573 10763 / 7.91 5.74 3.42 11/578 11729 / 6.29 5.87 3.68 6/500 12353 / 7.01 6.20 3.99 10/503 13106 / 4.98 5.75 4.02 8/567 14289

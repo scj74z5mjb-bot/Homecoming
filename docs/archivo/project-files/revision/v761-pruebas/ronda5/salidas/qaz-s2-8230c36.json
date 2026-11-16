@@ -1,0 +1,121 @@
+[
+ {
+  "k": 40,
+  "lang": "es",
+  "met": "snowball",
+  "bud": 20001,
+  "g": 5000.0,
+  "extra": 20000,
+  "N": 2,
+  "fechas": [
+   "2026-11",
+   "2026-11",
+   "2026-11"
+  ],
+  "va": [],
+  "modelo": [],
+  "p5": {
+   "start": "Banco Azul",
+   "endh": "en 2 meses"
+  },
+  "chips": [
+   "raise",
+   "surprise",
+   "job"
+  ],
+  "sug": "Banco Azul",
+  "ysi": "",
+  "fallas": [
+   "8d.5: «Pongo un pago extra» no está y a alguna deuda le falta algo"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 36,
+     "min": 6000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 0.4,
+     "apr": 36.48,
+     "min": 14000.45,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "g00",
+     "debt": "q0",
+     "name": "Quitada 1",
+     "date": "2026-10-08",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "gx0",
+     "debt": "q0",
+     "name": "Quitada 1",
+     "date": "2026-10-09",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p2",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 200850,
+     "interest": 5850.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 469862,
+     "interest": 13862.4,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 20001,
+   "met": "snowball",
+   "monto": 15000
+  },
+  "filas": [
+   {
+    "id": "q0",
+    "gone": true,
+    "amount": 5000,
+    "paid": true
+   },
+   {
+    "id": "d0",
+    "gone": false,
+    "amount": 200850,
+    "paid": true
+   },
+   {
+    "id": "d1",
+    "gone": false,
+    "amount": 469862,
+    "paid": true
+   }
+  ]
+ }
+]

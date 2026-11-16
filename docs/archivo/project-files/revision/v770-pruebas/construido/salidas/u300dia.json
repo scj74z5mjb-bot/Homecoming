@@ -1,0 +1,1116 @@
+{
+ "estados": 300,
+ "iguales": 298,
+ "distintos": [
+  {
+   "i": 59,
+   "claves": [
+    "ach",
+    "vProgress"
+   ],
+   "a": {
+    "ach": [
+     [
+      "plan",
+      true,
+      null,
+      null
+     ],
+     [
+      "ess",
+      true,
+      null,
+      null
+     ],
+     [
+      "pay1",
+      true,
+      null,
+      null
+     ],
+     [
+      "ontime1",
+      true,
+      [
+       0,
+       1,
+       "m"
+      ],
+      "0 of 1 month"
+     ],
+     [
+      "ontime2",
+      false,
+      [
+       0,
+       2,
+       "m"
+      ],
+      "0 of 2 months"
+     ],
+     [
+      "ontime3",
+      false,
+      [
+       0,
+       3,
+       "m"
+      ],
+      "0 of 3 months"
+     ],
+     [
+      "ontime6",
+      false,
+      [
+       0,
+       6,
+       "m"
+      ],
+      "0 of 6 months"
+     ],
+     [
+      "ontime12",
+      false,
+      [
+       0,
+       12,
+       "m"
+      ],
+      "0 of 12 months"
+     ],
+     [
+      "fund0",
+      true,
+      null,
+      null
+     ],
+     [
+      "fund1",
+      true,
+      [
+       1,
+       1,
+       "m"
+      ],
+      "1 of 1 month"
+     ],
+     [
+      "fund2",
+      true,
+      [
+       2,
+       2,
+       "m"
+      ],
+      "2 of 2 months"
+     ],
+     [
+      "fund3",
+      false,
+      [
+       2.9999999999999996,
+       3,
+       "m"
+      ],
+      "2.9 of 3 months"
+     ],
+     [
+      "extra1",
+      true,
+      [
+       3,
+       1,
+       "n"
+      ],
+      "3 of 1"
+     ],
+     [
+      "extra5",
+      false,
+      [
+       3,
+       5,
+       "n"
+      ],
+      "3 of 5"
+     ],
+     [
+      "h8",
+      true,
+      [
+       8,
+       8,
+       "h"
+      ],
+      "8 of 8 h"
+     ],
+     [
+      "h40",
+      true,
+      [
+       40,
+       40,
+       "h"
+      ],
+      "40 of 40 h"
+     ],
+     [
+      "h173",
+      false,
+      [
+       68,
+       173,
+       "h"
+      ],
+      "68 of 173 h"
+     ],
+     [
+      "h346",
+      false,
+      [
+       68,
+       346,
+       "h"
+      ],
+      "68 of 346 h"
+     ],
+     [
+      "h519",
+      false,
+      [
+       68,
+       519,
+       "h"
+      ],
+      "68 of 519 h"
+     ],
+     [
+      "h1038",
+      false,
+      [
+       68,
+       1038,
+       "h"
+      ],
+      "68 of 1,038 h"
+     ],
+     [
+      "h2076",
+      false,
+      [
+       68,
+       2076,
+       "h"
+      ],
+      "68 of 2,076 h"
+     ],
+     [
+      "debt1",
+      true,
+      null,
+      null
+     ],
+     [
+      "debtall",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_early",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_double",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_dec",
+      false,
+      null,
+      null
+     ]
+    ],
+    "vProgress": [
+     "68",
+     "105",
+     "9",
+     "12",
+     "14",
+     "2",
+     "17",
+     "18",
+     "278",
+     "19",
+     "451",
+     "20",
+     "970",
+     "21",
+     "2,008",
+     "05",
+     "2",
+     "06",
+     "3",
+     "07",
+     "6",
+     "08",
+     "12",
+     "23",
+     "24",
+     "25",
+     "26",
+     "11",
+     "26",
+     "1",
+     "15",
+     "1,00043",
+     "0",
+     "19",
+     "302",
+     "0",
+     "16",
+     "1506",
+     "4"
+    ]
+   },
+   "b": {
+    "ach": [
+     [
+      "plan",
+      true,
+      null,
+      null
+     ],
+     [
+      "ess",
+      true,
+      null,
+      null
+     ],
+     [
+      "pay1",
+      true,
+      null,
+      null
+     ],
+     [
+      "ontime1",
+      true,
+      [
+       0,
+       1,
+       "m"
+      ],
+      "0 of 1 month"
+     ],
+     [
+      "ontime2",
+      false,
+      [
+       0,
+       2,
+       "m"
+      ],
+      "0 of 2 months"
+     ],
+     [
+      "ontime3",
+      false,
+      [
+       0,
+       3,
+       "m"
+      ],
+      "0 of 3 months"
+     ],
+     [
+      "ontime6",
+      false,
+      [
+       0,
+       6,
+       "m"
+      ],
+      "0 of 6 months"
+     ],
+     [
+      "ontime12",
+      false,
+      [
+       0,
+       12,
+       "m"
+      ],
+      "0 of 12 months"
+     ],
+     [
+      "fund0",
+      true,
+      null,
+      null
+     ],
+     [
+      "fund1",
+      true,
+      [
+       1,
+       1,
+       "m"
+      ],
+      "1 of 1 month"
+     ],
+     [
+      "fund2",
+      true,
+      [
+       2,
+       2,
+       "m"
+      ],
+      "2 of 2 months"
+     ],
+     [
+      "fund3",
+      true,
+      [
+       3,
+       3,
+       "m"
+      ],
+      "3 of 3 months"
+     ],
+     [
+      "extra1",
+      true,
+      [
+       3,
+       1,
+       "n"
+      ],
+      "3 of 1"
+     ],
+     [
+      "extra5",
+      false,
+      [
+       3,
+       5,
+       "n"
+      ],
+      "3 of 5"
+     ],
+     [
+      "h8",
+      true,
+      [
+       8,
+       8,
+       "h"
+      ],
+      "8 of 8 h"
+     ],
+     [
+      "h40",
+      true,
+      [
+       40,
+       40,
+       "h"
+      ],
+      "40 of 40 h"
+     ],
+     [
+      "h173",
+      false,
+      [
+       68,
+       173,
+       "h"
+      ],
+      "68 of 173 h"
+     ],
+     [
+      "h346",
+      false,
+      [
+       68,
+       346,
+       "h"
+      ],
+      "68 of 346 h"
+     ],
+     [
+      "h519",
+      false,
+      [
+       68,
+       519,
+       "h"
+      ],
+      "68 of 519 h"
+     ],
+     [
+      "h1038",
+      false,
+      [
+       68,
+       1038,
+       "h"
+      ],
+      "68 of 1,038 h"
+     ],
+     [
+      "h2076",
+      false,
+      [
+       68,
+       2076,
+       "h"
+      ],
+      "68 of 2,076 h"
+     ],
+     [
+      "debt1",
+      true,
+      null,
+      null
+     ],
+     [
+      "debtall",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_early",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_double",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_dec",
+      false,
+      null,
+      null
+     ]
+    ],
+    "vProgress": [
+     "68",
+     "105",
+     "9",
+     "14",
+     "2",
+     "17",
+     "18",
+     "278",
+     "19",
+     "451",
+     "20",
+     "970",
+     "21",
+     "2,008",
+     "05",
+     "2",
+     "06",
+     "3",
+     "07",
+     "6",
+     "08",
+     "12",
+     "23",
+     "24",
+     "25",
+     "26",
+     "12",
+     "26",
+     "1",
+     "15",
+     "1,00043",
+     "0",
+     "19",
+     "302",
+     "0",
+     "16",
+     "1506",
+     "4"
+    ]
+   },
+   "estado": {
+    "cur": "$",
+    "lang": "en",
+    "salary": 2000.0,
+    "hours": 87,
+    "essentials": 500.1462,
+    "payday": 15,
+    "_hoy": "2026-11-15"
+   }
+  },
+  {
+   "i": 141,
+   "claves": [
+    "ach",
+    "vProgress"
+   ],
+   "a": {
+    "ach": [
+     [
+      "plan",
+      true,
+      null,
+      null
+     ],
+     [
+      "ess",
+      true,
+      null,
+      null
+     ],
+     [
+      "pay1",
+      true,
+      null,
+      null
+     ],
+     [
+      "ontime1",
+      false,
+      [
+       0,
+       1,
+       "m"
+      ],
+      "0 de 1 mes"
+     ],
+     [
+      "ontime2",
+      false,
+      [
+       0,
+       2,
+       "m"
+      ],
+      "0 de 2 meses"
+     ],
+     [
+      "ontime3",
+      false,
+      [
+       0,
+       3,
+       "m"
+      ],
+      "0 de 3 meses"
+     ],
+     [
+      "ontime6",
+      false,
+      [
+       0,
+       6,
+       "m"
+      ],
+      "0 de 6 meses"
+     ],
+     [
+      "ontime12",
+      false,
+      [
+       0,
+       12,
+       "m"
+      ],
+      "0 de 12 meses"
+     ],
+     [
+      "fund0",
+      true,
+      null,
+      null
+     ],
+     [
+      "fund1",
+      true,
+      [
+       1,
+       1,
+       "m"
+      ],
+      "1 de 1 mes"
+     ],
+     [
+      "fund2",
+      true,
+      [
+       2,
+       2,
+       "m"
+      ],
+      "2 de 2 meses"
+     ],
+     [
+      "fund3",
+      false,
+      [
+       2.9999999999999996,
+       3,
+       "m"
+      ],
+      "2.9 de 3 meses"
+     ],
+     [
+      "extra1",
+      false,
+      [
+       0,
+       1,
+       "n"
+      ],
+      "0 de 1"
+     ],
+     [
+      "extra5",
+      false,
+      [
+       0,
+       5,
+       "n"
+      ],
+      "0 de 5"
+     ],
+     [
+      "h8",
+      true,
+      [
+       8,
+       8,
+       "h"
+      ],
+      "8 de 8 h"
+     ],
+     [
+      "h40",
+      false,
+      [
+       10,
+       40,
+       "h"
+      ],
+      "10 de 40 h"
+     ],
+     [
+      "h173",
+      false,
+      [
+       10,
+       173,
+       "h"
+      ],
+      "10 de 173 h"
+     ],
+     [
+      "h346",
+      false,
+      [
+       10,
+       346,
+       "h"
+      ],
+      "10 de 346 h"
+     ],
+     [
+      "h519",
+      false,
+      [
+       10,
+       519,
+       "h"
+      ],
+      "10 de 519 h"
+     ],
+     [
+      "h1038",
+      false,
+      [
+       10,
+       1038,
+       "h"
+      ],
+      "10 de 1,038 h"
+     ],
+     [
+      "h2076",
+      false,
+      [
+       10,
+       2076,
+       "h"
+      ],
+      "10 de 2,076 h"
+     ],
+     [
+      "debt1",
+      true,
+      null,
+      null
+     ],
+     [
+      "debtall",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_early",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_double",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_dec",
+      true,
+      null,
+      null
+     ]
+    ],
+    "vProgress": [
+     "10",
+     "30",
+     "33",
+     "12",
+     "16",
+     "17",
+     "163",
+     "18",
+     "336",
+     "19",
+     "509",
+     "20",
+     "1,028",
+     "21",
+     "2,066",
+     "04",
+     "1",
+     "05",
+     "2",
+     "06",
+     "3",
+     "07",
+     "6",
+     "08",
+     "12",
+     "13",
+     "1",
+     "14",
+     "5",
+     "23",
+     "24",
+     "25",
+     "9",
+     "26",
+     "016",
+     "2026",
+     "40010"
+    ]
+   },
+   "b": {
+    "ach": [
+     [
+      "plan",
+      true,
+      null,
+      null
+     ],
+     [
+      "ess",
+      true,
+      null,
+      null
+     ],
+     [
+      "pay1",
+      true,
+      null,
+      null
+     ],
+     [
+      "ontime1",
+      false,
+      [
+       0,
+       1,
+       "m"
+      ],
+      "0 de 1 mes"
+     ],
+     [
+      "ontime2",
+      false,
+      [
+       0,
+       2,
+       "m"
+      ],
+      "0 de 2 meses"
+     ],
+     [
+      "ontime3",
+      false,
+      [
+       0,
+       3,
+       "m"
+      ],
+      "0 de 3 meses"
+     ],
+     [
+      "ontime6",
+      false,
+      [
+       0,
+       6,
+       "m"
+      ],
+      "0 de 6 meses"
+     ],
+     [
+      "ontime12",
+      false,
+      [
+       0,
+       12,
+       "m"
+      ],
+      "0 de 12 meses"
+     ],
+     [
+      "fund0",
+      true,
+      null,
+      null
+     ],
+     [
+      "fund1",
+      true,
+      [
+       1,
+       1,
+       "m"
+      ],
+      "1 de 1 mes"
+     ],
+     [
+      "fund2",
+      true,
+      [
+       2,
+       2,
+       "m"
+      ],
+      "2 de 2 meses"
+     ],
+     [
+      "fund3",
+      true,
+      [
+       3,
+       3,
+       "m"
+      ],
+      "3 de 3 meses"
+     ],
+     [
+      "extra1",
+      false,
+      [
+       0,
+       1,
+       "n"
+      ],
+      "0 de 1"
+     ],
+     [
+      "extra5",
+      false,
+      [
+       0,
+       5,
+       "n"
+      ],
+      "0 de 5"
+     ],
+     [
+      "h8",
+      true,
+      [
+       8,
+       8,
+       "h"
+      ],
+      "8 de 8 h"
+     ],
+     [
+      "h40",
+      false,
+      [
+       10,
+       40,
+       "h"
+      ],
+      "10 de 40 h"
+     ],
+     [
+      "h173",
+      false,
+      [
+       10,
+       173,
+       "h"
+      ],
+      "10 de 173 h"
+     ],
+     [
+      "h346",
+      false,
+      [
+       10,
+       346,
+       "h"
+      ],
+      "10 de 346 h"
+     ],
+     [
+      "h519",
+      false,
+      [
+       10,
+       519,
+       "h"
+      ],
+      "10 de 519 h"
+     ],
+     [
+      "h1038",
+      false,
+      [
+       10,
+       1038,
+       "h"
+      ],
+      "10 de 1,038 h"
+     ],
+     [
+      "h2076",
+      false,
+      [
+       10,
+       2076,
+       "h"
+      ],
+      "10 de 2,076 h"
+     ],
+     [
+      "debt1",
+      true,
+      null,
+      null
+     ],
+     [
+      "debtall",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_early",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_double",
+      false,
+      null,
+      null
+     ],
+     [
+      "s_dec",
+      true,
+      null,
+      null
+     ]
+    ],
+    "vProgress": [
+     "10",
+     "30",
+     "33",
+     "16",
+     "17",
+     "163",
+     "18",
+     "336",
+     "19",
+     "509",
+     "20",
+     "1,028",
+     "21",
+     "2,066",
+     "04",
+     "1",
+     "05",
+     "2",
+     "06",
+     "3",
+     "07",
+     "6",
+     "08",
+     "12",
+     "13",
+     "1",
+     "14",
+     "5",
+     "23",
+     "24",
+     "25",
+     "10",
+     "26",
+     "016",
+     "2026",
+     "40010"
+    ]
+   },
+   "estado": {
+    "cur": "$",
+    "lang": "es",
+    "salary": 6500.0,
+    "hours": 173,
+    "essentials": 500.1462,
+    "payday": 1,
+    "_hoy": "2027-01-31"
+   }
+  }
+ ],
+ "claves_distintas": {
+  "ach": 2,
+  "vProgress": 2
+ },
+ "errores": {
+  "a": [],
+  "b": []
+ }
+}

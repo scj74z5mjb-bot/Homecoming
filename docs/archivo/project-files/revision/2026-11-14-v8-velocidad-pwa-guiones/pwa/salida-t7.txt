@@ -1,0 +1,21 @@
+repo app/: APP_V ('8.0-vista2', 2338) · CACHE ['8.0-vista2']
+copia A: APP_V='8.0-vista2' CACHE=['8.0-vista2'] -> IGUALES
+copia B: APP_V='8.0-pruebaB' CACHE=['8.0-pruebaB'] -> IGUALES
+copia C: APP_V='8.0-vista2' CACHE=['8.0-vista2'] -> IGUALES
+copia D: APP_V='8.0-vista2' CACHE=['8.0-pruebaD'] -> DISTINTAS
+copia E: APP_V='8.0-pruebaE' CACHE=['8.0-vista2'] -> DISTINTAS
+copia F: APP_V='8.0-vista2' CACHE=['8.0-vista2'] -> IGUALES
+
+Archivos que fijan el nombre de la versión (sin index.html):
+  pruebas/v760b.py:1080:    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v8.0-vista2'])  # 6v8.9: vista previa 2 (APP_V alineada con el 
+  pruebas/v7100/cache.py:19:        todas = sorted(set(re.findall(r'homecoming-v[0-9][0-9a-z.-]*[0-9a-z]', s)))  # 6v8.9: vista previa 1 de la v8 (Wil 13 nov 21:30:26Z), ca
+  pruebas/v7100/cache.py:21:        ok(R, 'cache_v7100', 'homecoming-v8.0-vista2' in todas, todas)
+  pruebas/v7100/cache.py:22:        ok(R, 'una_sola', todas == ['homecoming-v8.0-vista2'], todas)
+  pruebas/v8/logo.cjs:62:  if (!cache || cache === 'homecoming-v8.0-vista1') fallas.push(`sw.js: CACHE sigue en ${cache}`);
+  pruebas/v760test.py:1236:    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v8.0-vista2'])  # 6v8.9: vista previa 2 (APP_V alineada con el caché, Revisión 14 n
+  pruebas/v7112/u4_contanos.py:385:    # v8: la vista previa lleva «-vista2» (APP_V = caché, spec 6v8.9); al unirse con la v7.116 queda «8.0»
+  pruebas/v758test.py:866:    R['ok_sw_cache_v7_58'] = R['info_cache_const'] == ['homecoming-v8.0-vista2'] and 'homecoming-v7.57' not in s
+  pruebas/v764/q24.py:95:    R['ok_cache_de_esta_version'] = "'homecoming-v8.0-vista2'" in swt  # 6v8.9: vista previa 2 (APP_V alineada con el caché, Revisión 14 nov); vist
+  app/sw.js:2:const CACHE='homecoming-v8.0-vista2';
+
+¿u4_contanos.py (la que compara APP_V con CACHE) está en la lista de CLAUDE.md? False

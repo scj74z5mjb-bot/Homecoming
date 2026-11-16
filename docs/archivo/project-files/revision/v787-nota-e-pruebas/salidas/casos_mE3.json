@@ -1,0 +1,989 @@
+{
+ "E_otros_antes_del_16_hoy_16": {
+  "dia": "2026-10-16",
+  "free": 500000,
+  "G": 372000,
+  "left": 128000,
+  "payLast": "2026-09-30",
+  "hoy": "2026-10-16",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 372000,
+  "G2": 0,
+  "q1p": -122000,
+  "q2p": 250000,
+  "move": 122000,
+  "short": null,
+  "primera": "−₡122,000",
+  "segunda": "₡250,000",
+  "frase": "Pasá ₡122,000 de la otra quincena.",
+  "arriba": "Lo que te queda ₡128,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡372,000"
+   ],
+   [
+    "Queda",
+    "−₡122,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 372000,
+   "G2": 0,
+   "q1p": -122000,
+   "q2p": 250000,
+   "move": 122000,
+   "short": null,
+   "nombre1": "bg_other",
+   "nombre2": null
+  },
+  "difiere_del_modelo": {}
+ },
+ "foto_otros_el_10": {
+  "dia": "2026-10-20",
+  "free": 250000,
+  "G": 100000,
+  "left": 150000,
+  "payLast": "2026-09-30",
+  "hoy": "2026-10-20",
+  "q1": 600000,
+  "q2": -350000,
+  "G1": 100000,
+  "G2": 0,
+  "q1p": 500000,
+  "q2p": -350000,
+  "move": 350000,
+  "short": null,
+  "primera": "₡500,000",
+  "segunda": "−₡350,000",
+  "frase": "Pasá ₡350,000 de la otra quincena.",
+  "arriba": "Lo que te queda ₡150,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡1,000,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡100,000"
+   ],
+   [
+    "Queda",
+    "₡500,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡50,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "−₡350,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 100000,
+   "G2": 0,
+   "q1p": 500000,
+   "q2p": -350000,
+   "move": 350000,
+   "short": null,
+   "nombre1": "bg_other",
+   "nombre2": null
+  },
+  "difiere_del_modelo": {}
+ },
+ "foto_otros_el_10_y_el_20": {
+  "dia": "2026-10-20",
+  "free": 250000,
+  "G": 300000,
+  "left": -50000,
+  "payLast": "2026-09-30",
+  "hoy": "2026-10-20",
+  "q1": 600000,
+  "q2": -350000,
+  "G1": 100000,
+  "G2": 200000,
+  "q1p": 500000,
+  "q2p": -550000,
+  "move": null,
+  "short": null,
+  "primera": "₡500,000",
+  "segunda": "−₡550,000",
+  "frase": null,
+  "arriba": "No alcanza por ₡50,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡1,000,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡100,000"
+   ],
+   [
+    "Queda",
+    "₡500,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡50,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡200,000"
+   ],
+   [
+    "Queda",
+    "−₡550,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 100000,
+   "G2": 200000,
+   "q1p": 500000,
+   "q2p": -550000,
+   "move": null,
+   "short": null,
+   "nombre1": "bg_other",
+   "nombre2": "bg_other"
+  },
+  "difiere_del_modelo": {}
+ },
+ "pago_24_gasto_del_26_sep": {
+  "dia": "2026-10-20",
+  "free": 500000,
+  "G": 350000,
+  "left": 150000,
+  "payLast": "2026-09-24",
+  "hoy": "2026-10-20",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 350000,
+  "G2": 0,
+  "q1p": -100000,
+  "q2p": 250000,
+  "move": 100000,
+  "short": null,
+  "primera": "−₡100,000",
+  "segunda": "₡250,000",
+  "frase": "Pasá ₡100,000 de la otra quincena.",
+  "arriba": "Lo que te queda ₡150,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡350,000"
+   ],
+   [
+    "Queda",
+    "−₡100,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 350000,
+   "G2": 0,
+   "q1p": -100000,
+   "q2p": 250000,
+   "move": 100000,
+   "short": null,
+   "nombre1": "bg_other",
+   "nombre2": null
+  },
+  "difiere_del_modelo": {}
+ },
+ "pago_24_hoy_26_ventana_vacia": {
+  "dia": "2026-10-26",
+  "free": 500000,
+  "G": 300000,
+  "left": 200000,
+  "payLast": "2026-10-24",
+  "hoy": "2026-10-26",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 0,
+  "G2": 300000,
+  "q1p": 250000,
+  "q2p": -50000,
+  "move": 50000,
+  "short": null,
+  "primera": "₡250,000",
+  "segunda": "−₡50,000",
+  "frase": "Pasá ₡50,000 de la otra quincena.",
+  "arriba": "Lo que te queda ₡200,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡300,000"
+   ],
+   [
+    "Queda",
+    "−₡50,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 0,
+   "G2": 300000,
+   "q1p": 250000,
+   "q2p": -50000,
+   "move": 50000,
+   "short": null,
+   "nombre1": null,
+   "nombre2": "bg_other"
+  },
+  "difiere_del_modelo": {}
+ },
+ "pago_16_hoy_20_ventana_vacia": {
+  "dia": "2026-10-20",
+  "free": 500000,
+  "G": 300000,
+  "left": 200000,
+  "payLast": "2026-10-16",
+  "hoy": "2026-10-20",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 0,
+  "G2": 300000,
+  "q1p": 250000,
+  "q2p": -50000,
+  "move": 50000,
+  "short": null,
+  "primera": "₡250,000",
+  "segunda": "−₡50,000",
+  "frase": "Pasá ₡50,000 de la otra quincena.",
+  "arriba": "Lo que te queda ₡200,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡300,000"
+   ],
+   [
+    "Queda",
+    "−₡50,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 0,
+   "G2": 300000,
+   "q1p": 250000,
+   "q2p": -50000,
+   "move": 50000,
+   "short": null,
+   "nombre1": null,
+   "nombre2": "bg_other"
+  },
+  "difiere_del_modelo": {}
+ },
+ "pago_16_hoy_16": {
+  "dia": "2026-10-16",
+  "free": 500000,
+  "G": 100000,
+  "left": 400000,
+  "payLast": "2026-10-16",
+  "hoy": "2026-10-16",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 0,
+  "G2": 100000,
+  "q1p": 250000,
+  "q2p": 150000,
+  "move": null,
+  "short": null,
+  "primera": "₡250,000",
+  "segunda": "₡150,000",
+  "frase": null,
+  "arriba": "Lo que te queda ₡400,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡100,000"
+   ],
+   [
+    "Queda",
+    "₡150,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 0,
+   "G2": 100000,
+   "q1p": 250000,
+   "q2p": 150000,
+   "move": null,
+   "short": null,
+   "nombre1": null,
+   "nombre2": "bg_other"
+  },
+  "difiere_del_modelo": {}
+ },
+ "pago_15_hoy_20_un_dia": {
+  "dia": "2026-10-20",
+  "free": 500000,
+  "G": 500000,
+  "left": 0,
+  "payLast": "2026-10-15",
+  "hoy": "2026-10-20",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 200000,
+  "G2": 300000,
+  "q1p": 50000,
+  "q2p": -50000,
+  "move": 50000,
+  "short": null,
+  "primera": "₡50,000",
+  "segunda": "−₡50,000",
+  "frase": "Pasá ₡50,000 de la otra quincena.",
+  "arriba": "Lo que te queda ₡0",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡200,000"
+   ],
+   [
+    "Queda",
+    "₡50,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡300,000"
+   ],
+   [
+    "Queda",
+    "−₡50,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 200000,
+   "G2": 300000,
+   "q1p": 50000,
+   "q2p": -50000,
+   "move": 50000,
+   "short": null,
+   "nombre1": "bg_other",
+   "nombre2": "bg_other"
+  },
+  "difiere_del_modelo": {}
+ },
+ "basico_se_pasa_despues_del_16": {
+  "dia": "2026-10-20",
+  "free": 500000,
+  "G": 100000,
+  "left": 400000,
+  "payLast": "2026-09-30",
+  "hoy": "2026-10-20",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 0,
+  "G2": 100000,
+  "q1p": 250000,
+  "q2p": 150000,
+  "move": null,
+  "short": null,
+  "primera": "₡250,000",
+  "segunda": "₡150,000",
+  "frase": null,
+  "arriba": "Lo que te queda ₡400,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Lo que te pasaste",
+    "−₡100,000"
+   ],
+   [
+    "Queda",
+    "₡150,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 0,
+   "G2": 100000,
+   "q1p": 250000,
+   "q2p": 150000,
+   "move": null,
+   "short": null,
+   "nombre1": null,
+   "nombre2": "bg_over_row"
+  },
+  "difiere_del_modelo": {}
+ },
+ "basico_se_pasa_en_las_dos": {
+  "dia": "2026-10-20",
+  "free": 500000,
+  "G": 250000,
+  "left": 250000,
+  "payLast": "2026-09-30",
+  "hoy": "2026-10-20",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 100000,
+  "G2": 150000,
+  "q1p": 150000,
+  "q2p": 100000,
+  "move": null,
+  "short": null,
+  "primera": "₡150,000",
+  "segunda": "₡100,000",
+  "frase": null,
+  "arriba": "Lo que te queda ₡250,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Lo que te pasaste",
+    "−₡100,000"
+   ],
+   [
+    "Queda",
+    "₡150,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros y lo que te pasaste",
+    "−₡150,000"
+   ],
+   [
+    "Queda",
+    "₡100,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 100000,
+   "G2": 150000,
+   "q1p": 150000,
+   "q2p": 100000,
+   "move": null,
+   "short": null,
+   "nombre1": "bg_over_row",
+   "nombre2": "bg_more_row"
+  },
+  "difiere_del_modelo": {}
+ },
+ "otros_el_10_y_basico_se_pasa_el_20": {
+  "dia": "2026-10-20",
+  "free": 500000,
+  "G": 150000,
+  "left": 350000,
+  "payLast": "2026-09-30",
+  "hoy": "2026-10-20",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 50000,
+  "G2": 100000,
+  "q1p": 200000,
+  "q2p": 150000,
+  "move": null,
+  "short": null,
+  "primera": "₡200,000",
+  "segunda": "₡150,000",
+  "frase": null,
+  "arriba": "Lo que te queda ₡350,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡50,000"
+   ],
+   [
+    "Queda",
+    "₡200,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros y lo que te pasaste",
+    "−₡100,000"
+   ],
+   [
+    "Queda",
+    "₡150,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 50000,
+   "G2": 100000,
+   "q1p": 200000,
+   "q2p": 150000,
+   "move": null,
+   "short": null,
+   "nombre1": "bg_other",
+   "nombre2": "bg_over_row"
+  },
+  "difiere_del_modelo": {}
+ },
+ "hoy_16_gasto_del_15": {
+  "dia": "2026-10-16",
+  "free": 500000,
+  "G": 100000,
+  "left": 400000,
+  "payLast": "2026-09-30",
+  "hoy": "2026-10-16",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 100000,
+  "G2": 0,
+  "q1p": 150000,
+  "q2p": 250000,
+  "move": null,
+  "short": null,
+  "primera": "₡150,000",
+  "segunda": "₡250,000",
+  "frase": null,
+  "arriba": "Lo que te queda ₡400,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡100,000"
+   ],
+   [
+    "Queda",
+    "₡150,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 100000,
+   "G2": 0,
+   "q1p": 150000,
+   "q2p": 250000,
+   "move": null,
+   "short": null,
+   "nombre1": "bg_other",
+   "nombre2": null
+  },
+  "difiere_del_modelo": {}
+ },
+ "feb_28_pago_31_gasto_31_ene": {
+  "dia": "2027-02-28",
+  "free": 500000,
+  "G": 0,
+  "left": 500000,
+  "payLast": "2027-02-28",
+  "hoy": "2027-02-28",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 0,
+  "G2": 0,
+  "q1p": 250000,
+  "q2p": 250000,
+  "move": null,
+  "short": null,
+  "primera": "₡250,000",
+  "segunda": "₡250,000",
+  "frase": null,
+  "arriba": "Lo que te queda ₡500,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 0,
+   "G2": 0,
+   "q1p": 250000,
+   "q2p": 250000,
+   "move": null,
+   "short": null,
+   "nombre1": null,
+   "nombre2": null
+  },
+  "difiere_del_modelo": {}
+ },
+ "dia_15_igual_que_antes": {
+  "dia": "2026-10-15",
+  "free": 500000,
+  "G": 300000,
+  "left": 200000,
+  "payLast": "2026-09-30",
+  "hoy": "2026-10-15",
+  "q1": 250000,
+  "q2": 250000,
+  "G1": 300000,
+  "G2": 0,
+  "q1p": -50000,
+  "q2p": 250000,
+  "move": 50000,
+  "short": null,
+  "primera": "−₡50,000",
+  "segunda": "₡250,000",
+  "frase": "Pasá ₡50,000 de la otra quincena.",
+  "arriba": "Lo que te queda ₡200,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡300,000"
+   ],
+   [
+    "Queda",
+    "−₡50,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡650,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡250,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 300000,
+   "G2": 0,
+   "q1p": -50000,
+   "q2p": 250000,
+   "move": 50000,
+   "short": null,
+   "nombre1": "bg_other",
+   "nombre2": null
+  },
+  "difiere_del_modelo": {}
+ },
+ "dia_10_igual_que_antes": {
+  "dia": "2026-10-10",
+  "free": 500000,
+  "G": 250000,
+  "left": 250000,
+  "payLast": "2026-09-30",
+  "hoy": "2026-10-10",
+  "q1": 100000,
+  "q2": 400000,
+  "G1": 250000,
+  "G2": 0,
+  "q1p": -150000,
+  "q2p": 400000,
+  "move": 150000,
+  "short": null,
+  "primera": "−₡150,000",
+  "segunda": "₡400,000",
+  "frase": "Pasá ₡150,000 de la otra quincena.",
+  "arriba": "Lo que te queda ₡250,000",
+  "hoja1": [
+   [
+    "Entra",
+    "₡500,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Otros",
+    "−₡250,000"
+   ],
+   [
+    "Queda",
+    "−₡150,000"
+   ]
+  ],
+  "hoja2": [
+   [
+    "Entra",
+    "₡800,000"
+   ],
+   [
+    "Sale",
+    "−₡400,000"
+   ],
+   [
+    "Queda",
+    "₡400,000"
+   ]
+  ],
+  "hojaFrase": null,
+  "errores": [],
+  "modelo": {
+   "G1": 250000,
+   "G2": 0,
+   "q1p": -150000,
+   "q2p": 400000,
+   "move": 150000,
+   "short": null,
+   "nombre1": "bg_other",
+   "nombre2": null
+  },
+  "difiere_del_modelo": {}
+ }
+}

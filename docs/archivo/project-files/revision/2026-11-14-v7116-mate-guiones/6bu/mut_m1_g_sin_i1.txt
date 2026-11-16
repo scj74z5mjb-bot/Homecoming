@@ -1,0 +1,49 @@
+{
+ "caso": "t15_bAmt",
+ "app": "<revisor>/v116/wf/6bu/mut/m1_g_sin_i1",
+ "ok_toast_wz_budget_all": true,
+ "ok_S_budget_1151400": true,
+ "errores": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "caso": "t15_centimos",
+ "app": "<revisor>/v116/wf/6bu/mut/m1_g_sin_i1",
+ "ok_sale_wz_budget_all": true,
+ "ok_pago_604252": true,
+ "errores": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "caso": "t16_azar",
+ "app": "<revisor>/v116/wf/6bu/mut/m1_g_sin_i1",
+ "info_escenarios": {
+  "N": 40,
+  "con_monto": 33,
+  "sin_monto": 7,
+  "con_pago_este_mes": 20,
+  "bAmt": 30
+ },
+ "ok_azar_40_paso2_como_simulate_wizAll": true,
+ "ok_azar_bAmt_como_simulate_monthBase": true,
+ "ok_control_azar_el_modelo_cuadra_con_simulate_wizAll": true,
+ "ok_control_azar_el_modelo_mes_cuadra_con_simulate_monthBase": true,
+ "ok_azar_hay_de_los_tres_tipos": true,
+ "errores": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "prueba": "v7116/bu_todo.py (spec 6bu.9; 6bu.15 puntos 15, 16, 20, 21 y 22)",
+ "app": "<revisor>/v116/wf/6bu/mut/m1_g_sin_i1",
+ "casos": {
+  "t15_bAmt": "PASA",
+  "t15_centimos": "PASA",
+  "t16_azar": "PASA"
+ }
+}

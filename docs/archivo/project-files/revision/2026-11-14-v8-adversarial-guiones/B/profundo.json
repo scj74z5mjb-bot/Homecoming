@@ -1,0 +1,680 @@
+{
+ "fecha_mes13": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 114,
+   "debts": 125,
+   "savings": 122,
+   "progress": 104,
+   "tema": 2352
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "fecha_ceros": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 104,
+   "debts": 122,
+   "savings": 104,
+   "progress": 98,
+   "tema": 2362
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "fecha_99999": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 150,
+   "debts": 144,
+   "savings": 100,
+   "progress": 102,
+   "tema": 2362
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "fecha_barras": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 117,
+   "debts": 152,
+   "savings": 129,
+   "progress": 94,
+   "tema": 2372
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "fecha_vacia": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 109,
+   "debts": 137,
+   "savings": 129,
+   "progress": 103,
+   "tema": 2417
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "fecha_futura": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 108,
+   "debts": 131,
+   "savings": 137,
+   "progress": 108,
+   "tema": 2348
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "fecha_31feb_todos": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 122,
+   "debts": 146,
+   "savings": 143,
+   "progress": 125,
+   "tema": 2373
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "yearly_paid_roto": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 139,
+   "debts": 138,
+   "savings": 126,
+   "progress": 128,
+   "tema": 2388
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "start_roto": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 214,
+   "debts": 146,
+   "savings": 117,
+   "progress": 101,
+   "tema": 2380
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "pagos_huerfanos": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 118,
+   "debts": 137,
+   "savings": 111,
+   "progress": 125,
+   "tema": 2380
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "pago_total_1e999": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 160,
+   "debts": 137,
+   "savings": 102,
+   "progress": 143,
+   "tema": 2381
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "balance_1e15": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 136,
+   "debts": 154,
+   "savings": 123,
+   "progress": 106,
+   "tema": 2379
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": false,
+   "months": null,
+   "interest": 92727000537374
+  },
+  "errores": []
+ },
+ "apr_999_min_0": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 106,
+   "debts": 108,
+   "savings": 107,
+   "progress": 87,
+   "tema": 2404
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": false,
+   "months": null,
+   "interest": 3294818
+  },
+  "errores": []
+ },
+ "apr_null": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 129,
+   "debts": 125,
+   "savings": 138,
+   "progress": 147,
+   "tema": 2390
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4036335
+  },
+  "errores": []
+ },
+ "dias_fuera": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 117,
+   "debts": 132,
+   "savings": 158,
+   "progress": 93,
+   "tema": 2383
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "cur_btc": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 129,
+   "debts": 142,
+   "savings": 125,
+   "progress": 132,
+   "tema": 2380
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "method_loco": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 107,
+   "debts": 141,
+   "savings": 103,
+   "progress": 120,
+   "tema": 2431
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "version_futura": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 142,
+   "debts": 142,
+   "savings": 144,
+   "progress": 111,
+   "tema": 2400
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "ids_repetidos": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 139,
+   "debts": 170,
+   "savings": 112,
+   "progress": 116,
+   "tema": 2382
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d1: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "xss_deudas": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 141,
+   "debts": 132,
+   "savings": 145,
+   "progress": 136,
+   "tema": 2376
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "xss_pagos": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 146,
+   "debts": 139,
+   "savings": 165,
+   "progress": 151,
+   "tema": 2366
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "xss_yearly": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 145,
+   "debts": 134,
+   "savings": 121,
+   "progress": 117,
+   "tema": 2430
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "xss_pro": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 143,
+   "debts": 236,
+   "savings": 197,
+   "progress": 181,
+   "tema": 2412
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "xss_onbGone": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 134,
+   "debts": 204,
+   "savings": 211,
+   "progress": 162,
+   "tema": 2375
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "salario_1e308": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 124,
+   "debts": 139,
+   "savings": 137,
+   "progress": 141,
+   "tema": 2401
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "ok",
+  "hojasDeuda": [
+   "d1: ok",
+   "d2: ok",
+   "d3: ok"
+  ],
+  "plan": {
+   "ok": true,
+   "months": 41,
+   "interest": 4125247
+  },
+  "errores": []
+ },
+ "diez_mil_deudas": {
+  "aviso": "Respaldo restaurado.",
+  "tiempos": {
+   "today": 189,
+   "debts": 8457,
+   "savings": 1839,
+   "progress": 1059,
+   "tema": 2840
+  },
+  "today": "ok",
+  "debts": "ok",
+  "savings": "ok",
+  "progress": "ok",
+  "hojaPagos": "sin hoja",
+  "hojasDeuda": [
+   "d0: ok",
+   "d1: ok",
+   "d2: ok",
+   "d3: ok",
+   "d4: ok"
+  ],
+  "plan": {
+   "ok": false,
+   "months": null,
+   "interest": 0
+  },
+  "errores": []
+ }
+}

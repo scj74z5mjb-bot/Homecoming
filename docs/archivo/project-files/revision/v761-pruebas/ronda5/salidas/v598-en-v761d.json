@@ -1,0 +1,46 @@
+{
+ "saldos": {
+  "Visa Roja": [
+   452000,
+   "loan",
+   30
+  ],
+  "Banco Azul": [
+   406000.0,
+   "card",
+   0
+  ]
+ },
+ "pagos": [
+  [
+   "d1",
+   "2026-10-05",
+   13000,
+   false
+  ]
+ ],
+ "bud": 71001,
+ "met": "snowball",
+ "monto": 60000,
+ "hoy": "Hi Today is Wednesday, October 14. How does this screen work? › YOUR NEXT PAYMENT ₡45,000 Visa Roja Due on the 15th. I paid See the 2 payments this month › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 165 h ₡858,000 · at ₡5,202 per hour of work Hours home 2 h See debt by debt › UNTIL PAYDAY You have ₡428,999 left until the 30th See how it adds up › Your next steps 2 of 4 done 01 Start your emergency savings Even a little. It keeps a surprise from turning into new debt. ›",
+ "extra_btn": true,
+ "extra_sel": "Banco Azul",
+ "extra_tip": "Your plan suggests Banco Azul: with that one you finish sooner.",
+ "tp": "YOUR PLAN ₡71,001 a month, to your debts Your payments ₡66,001 On top ₡5,000 Each month, in total ₡71,001 You pay ₡71,001 a month: ₡5,000 more than your payments. What you add on top goes to one debt at a time. What you add on top goes to Banco Azul. Everything is paid in about 14 months. WHICH GOES FIRST Smallest first Most expensive first If you pay the most expensive first, you pay ₡4,681 less interest in total. Why this order? › HOW MUCH GOES TO EACH DEBT THIS MONTH Visa Roja installment · due on the 15th ₡45,000 › Banco Azul minimum · due on the 15th ₡13,001 › They add up to ₡71,001, your monthly payment. It is the same list you open on Today with “See the 2 payments this month”. Change my payment What if…? Review my plan step by step",
+ "why": "Which is best for me? Your plan starts with Banco Azul. Highest interest first: you usually pay less. Smallest first: you see it at zero sooner. Got it",
+ "ysi": "That money goes to Banco Azul. You finish 1 month sooner and pay ₡-3,701 less in interest.",
+ "chips": [
+  "extra*",
+  "raise",
+  "surprise",
+  "job"
+ ],
+ "p4": "‹ Back STEP 4 OF 4 · HOW TO PAY Your plan starts with Banco Azul It is the smallest: you see it at zero in 14 months. Starting with the most expensive would save you ₡4,681 in interest, less than a week of your work. Start with Banco Azul Start with Visa Roja Which is best for me? ›",
+ "p5": "Banco Azul",
+ "p5txt": "‹ Back YOUR PLAN This is how you start Each month ₡71,001 2 debts You finish Nov 2027 in 14 months You start with Banco Azul Your payments ₡66,001 On top Change ₡5,000 This month Visa Roja installment ₡45,000 › Banco Azul minimum ₡13,001 › Visa Roja reaches zero in August 2027 ₡45,000 move to Banco Azul You can change it in Debts. Start my plan",
+ "pasos": [
+  4,
+  5
+ ],
+ "errs": []
+}

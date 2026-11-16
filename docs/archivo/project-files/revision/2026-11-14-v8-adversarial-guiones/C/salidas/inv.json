@@ -1,0 +1,48 @@
+{
+ "casos": 3000,
+ "igual": 3000,
+ "distinto": [],
+ "inv": {
+  "I1 suma de lo que va a cada deuda (mes 1) = pago del mes": 3000,
+  "I1b «Cuánto va a cada deuda» (enteros) suma el pago del mes": 3000,
+  "I2 cambiar el orden no cambia el total del mes": 3000,
+  "I3 más pago nunca termina más tarde": 3000,
+  "I4 una deuda en ₡0 no cambia el plan": 3000,
+  "I5 intereses = pagado − capital − pólizas": 3000,
+  "I6 el saldo no sube si el pago cubre el interés": 3000,
+  "I7 cada deuda queda en cero dentro del plan": 3000,
+  "I8 intereses finitos y ≥ 0": 3000
+ },
+ "malos": {
+  "I1b «Cuánto va a cada deuda» (enteros) suma el pago del mes": [
+   {
+    "m": "snowball",
+    "b": 122333,
+    "ss": 114622,
+    "owe": 114620.58
+   },
+   {
+    "m": "avalanche",
+    "b": 122333,
+    "ss": 114622,
+    "owe": 114620.58
+   },
+   {
+    "m": "snowball",
+    "b": 375818,
+    "ss": 149418,
+    "owe": 149416.57
+   },
+   {
+    "m": "avalanche",
+    "b": 375818,
+    "ss": 149418,
+    "owe": 149416.57
+   }
+  ]
+ },
+ "fail": {
+  "I1b «Cuánto va a cada deuda» (enteros) suma el pago del mes": 12
+ },
+ "errores": []
+}

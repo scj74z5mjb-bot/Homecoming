@@ -1,0 +1,32 @@
+{
+ "app_v7109h": {
+  "res": [
+   {
+    "js": {
+     "pide": 5073,
+     "B": "Bajó la deuda ₡5,072",
+     "H": "Horas a casa 0 h",
+     "sum": "10 de octubre de 2026",
+     "over": "Sin intereses: todo lo que pagás baja la deuda.",
+     "warn": ""
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7109": {
+  "res": [
+   {
+    "js": {
+     "pide": 5073,
+     "B": "Bajó la deuda ₡5,072",
+     "H": "Horas a casa 0 h",
+     "sum": "10 de octubre de 2026",
+     "over": "Sin intereses: todo lo que pagás baja la deuda.",
+     "warn": ""
+    }
+   }
+  ],
+  "errs": []
+ }
+}

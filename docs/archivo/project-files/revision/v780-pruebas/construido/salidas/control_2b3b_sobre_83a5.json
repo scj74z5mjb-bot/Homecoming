@@ -1,0 +1,174 @@
+[
+ {
+  "caso": "c03-fijos",
+  "app": "<app de 83a5c65c>",
+  "letra": "la del contenedor",
+  "ok_existe_bgState": true,
+  "ok_maqueta_igual_al_modelo": false,
+  "info_maqueta_barras": [
+   "[maqueta] gustos: rayada False con r=-8900 a=90000 s=98900 (2B)"
+  ],
+  "ok_maqueta_numero_grande": true,
+  "ok_maqueta_te_quedan_de": true,
+  "ok_maqueta_barra_grande_65_por_ciento": true,
+  "ok_maqueta_gustos_menos_8900": true,
+  "ok_maqueta_las_otras_no_se_pasan": true,
+  "ok_maqueta_restos": true,
+  "ok_maqueta_lo_que_te_queda_250000": true,
+  "ok_maqueta_sin_fila_de_G": true,
+  "ok_maqueta_bgState": true,
+  "ok_tele_igual_al_modelo": false,
+  "info_tele_tumes": [
+   "[tele] #bgMore se llama 'Otros y lo que te pasaste' y no «Otros» (3B: O 300000, exceso 0)"
+  ],
+  "info_tele_barras": [
+   "[tele] gustos: rayada False con r=-8900 a=90000 s=98900 (2B)"
+  ],
+  "ok_tele_la_tarjeta_no_se_mueve": true,
+  "ok_tele_no_alcanza_por_50000": true,
+  "ok_tele_sin_consejo_del_plan": true,
+  "ok_tele_sin_por_dia": true,
+  "ok_tele_hoy_no_alcanza_por_50000": true,
+  "ok_tele_tu_mes_fila_de_G": true,
+  "ok_tele_fila_de_Otros": true,
+  "ok_tele_bgState": true,
+  "ok_tele_grande_antes_igual_al_modelo": false,
+  "info_tele_grande_antes_barras": [
+   "[tele_grande_antes] gustos: rayada False con r=-8900 a=90000 s=98900 (2B)"
+  ],
+  "ok_tele_grande_igual_al_modelo": false,
+  "info_tele_grande_tumes": [
+   "[tele_grande] #bgMore se llama 'Otros y lo que te pasaste' y no «Otros» (3B: O 300000, exceso 0)"
+  ],
+  "info_tele_grande_barras": [
+   "[tele_grande] gustos: rayada False con r=-8900 a=90000 s=98900 (2B)"
+  ],
+  "ok_tele_grande_antes_750000_y_24100_por_dia": true,
+  "ok_tele_grande_despues_450000_y_14500_por_dia": true,
+  "ok_tele_grande_baja_exactamente_300000": true,
+  "ok_limpio_el_dia_de_pago_igual_al_modelo": true,
+  "ok_limpio_solo_cuenta_lo_del_dia_de_pago": true,
+  "ok_limpio_casa_vuelve_al_monto": true,
+  "ok_limpio_un_dia_antes_igual_al_modelo": false,
+  "info_limpio_un_dia_antes_tumes": [
+   "[limpio_un_dia_antes] #bgMore se llama 'Otros y lo que te pasaste' y no «Otros» (3B: O 80000, exceso 0)"
+  ],
+  "info_limpio_un_dia_antes_barras": [
+   "[limpio_un_dia_antes] casa: rayada False con r=-200000 a=300000 s=500000 (2B)"
+  ],
+  "ok_limpio_un_dia_antes_todavia_es_el_periodo_de_antes": true,
+  "ok_limpio_sin_gastos_del_periodo_igual_al_modelo": true,
+  "ok_limpio_todo_vuelve_al_monto": true,
+  "ok_futuro_igual_al_modelo": true,
+  "ok_futuro_no_cuenta_hasta_su_dia": true,
+  "ok_alquiler_el_3_igual_al_modelo": true,
+  "ok_alquiler_el_3_la_tarjeta_es_del_periodo": true,
+  "ok_alquiler_el_3_la_casa_no_se_pasa": true,
+  "ok_alquiler_el_20_igual_al_modelo": true,
+  "ok_alquiler_el_20_la_tarjeta_es_del_periodo": true,
+  "ok_alquiler_el_20_la_casa_no_se_pasa": true,
+  "ok_alquiler_el_30_igual_al_modelo": true,
+  "ok_alquiler_el_30_la_tarjeta_es_del_periodo": true,
+  "ok_alquiler_el_30_la_casa_no_se_pasa": true,
+  "ok_pasado_igual_al_modelo": false,
+  "info_pasado_tumes": [
+   "[pasado] #bgMore se llama 'Otros y lo que te pasaste' y no «None» (3B: O 0, exceso 100000)"
+  ],
+  "info_pasado_barras": [
+   "[pasado] casa: rayada False con r=-100000 a=300000 s=400000 (2B)"
+  ],
+  "ok_pasado_numero_grande_menos_100000": true,
+  "ok_pasado_G_100000_y_queda_150000": true,
+  "ok_pasado_barra_llena": true,
+  "ok_pasado_la_cajita_de_casa_se_pasa": true,
+  "ok_pasado_con_otros_igual_al_modelo": false,
+  "info_pasado_con_otros_barras": [
+   "[pasado_con_otros] casa: rayada False con r=-100000 a=300000 s=400000 (2B)"
+  ],
+  "ok_pasado_con_otros_G_150000_queda_100000_y_3200_por_dia": true,
+  "ok_pasado_con_otros_tu_mes_fila_150000": true,
+  "ok_sin_monto_igual_al_modelo": false,
+  "info_sin_monto_barras": [
+   "[sin_monto] casa: rayada False con r=-20000 a=0 s=20000 (2B)"
+  ],
+  "ok_sin_monto_dice_sin_monto": true,
+  "ok_sin_monto_con_gastos_menos_20000": true,
+  "ok_sin_monto_barrita_llena": true,
+  "ok_sin_monto_no_baja_lo_que_te_queda": true,
+  "ok_sin_monto_sin_gastos_igual_al_modelo": true,
+  "ok_sin_monto_sin_gastos_solo_sin_monto": true,
+  "errores": [],
+  "_resultado": "FALLA: ok_maqueta_igual_al_modelo, ok_tele_igual_al_modelo, ok_tele_grande_antes_igual_al_modelo, ok_tele_grande_igual_al_modelo, ok_limpio_un_dia_antes_igual_al_modelo, ok_pasado_igual_al_modelo, ok_pasado_con_otros_igual_al_modelo, ok_sin_monto_igual_al_modelo",
+  "_segundos": 14.5
+ },
+ {
+  "caso": "c13-sin-tarjeta",
+  "app": "<app de 83a5c65c>",
+  "letra": "la del contenedor",
+  "ok_existe_bgState": true,
+  "ok_apagado_igual_al_modelo": true,
+  "ok_apagado_sin_tarjeta": true,
+  "ok_apagado_sin_otros": true,
+  "ok_apagado_sin_fila_de_G": true,
+  "ok_apagado_queda_es_free": true,
+  "ok_apagado_por_dia_8000": true,
+  "ok_apagado_bgState_no_resta": true,
+  "ok_nunca_sin_tarjeta": true,
+  "ok_nunca_queda_es_free": true,
+  "ok_nunca_bgState_no_tira_ni_resta": true,
+  "info_nunca_bgState": "ok",
+  "ok_sin_salario_igual_al_modelo": true,
+  "ok_sin_salario_sin_tarjeta": true,
+  "ok_sin_salario_queda_la_fila_Presupuesto_PRO_Activo": true,
+  "ok_sin_salario_sin_otros_ni_fila_de_G": true,
+  "ok_sin_salario_G_es_cero": true,
+  "ok_sin_basico_igual_al_modelo": true,
+  "ok_sin_basico_sin_tarjeta": true,
+  "ok_sin_basico_queda_la_fila_Presupuesto_PRO_Activo": true,
+  "ok_sin_basico_sin_otros_ni_fila_de_G": true,
+  "ok_sin_basico_G_es_cero": true,
+  "ok_plan_corto_igual_al_modelo": true,
+  "ok_plan_corto_free_es_negativo": true,
+  "ok_plan_corto_no_alcanza_por_el_faltante": true,
+  "ok_plan_corto_el_consejo": true,
+  "ok_plan_corto_que_podes_mover": true,
+  "ok_plan_corto_sin_por_dia": true,
+  "ok_plan_corto_con_otros_tumes": false,
+  "info_plan_corto_con_otros_tumes_n": 1,
+  "info_plan_corto_con_otros_tumes_primeras": [
+   "[plan_corto_con_otros] #bgMore se llama 'Otros y lo que te pasaste' y no «Otros» (3B: O 70000, exceso 0)"
+  ],
+  "ok_plan_corto_con_otros_igual_al_modelo": false,
+  "ok_plan_corto_con_otros_faltante_mas_G": true,
+  "ok_plan_corto_con_otros_sigue_el_consejo_y_mover": true,
+  "ok_gasto_pasa_tumes": false,
+  "info_gasto_pasa_tumes_n": 1,
+  "info_gasto_pasa_tumes_primeras": [
+   "[gasto_pasa] #bgMore se llama 'Otros y lo que te pasaste' y no «Otros» (3B: O 300000, exceso 0)"
+  ],
+  "ok_gasto_pasa_igual_al_modelo": false,
+  "ok_gasto_pasa_No_alcanza_por_50000": true,
+  "ok_gasto_pasa_sin_por_dia": true,
+  "ok_gasto_pasa_fila_de_G_arriba_del_total": true,
+  "ok_gasto_pasa_sin_consejo_ni_mover_porque_free_es_positivo": true,
+  "ok_justo_tumes": false,
+  "info_justo_tumes_n": 1,
+  "info_justo_tumes_primeras": [
+   "[justo] #bgMore se llama 'Otros y lo que te pasaste' y no «Otros» (3B: O 250000, exceso 0)"
+  ],
+  "ok_justo_igual_al_modelo": false,
+  "ok_justo_queda_en_cero": true,
+  "ok_justo_sin_No_alcanza": true,
+  "ok_justo_sin_por_dia": true,
+  "ok_en_ingles_dolares_tumes": false,
+  "info_en_ingles_dolares_tumes_n": 1,
+  "info_en_ingles_dolares_tumes_primeras": [
+   "[en_ingles_dolares] #bgMore se llama 'Other and what you went over' y no «Other» (3B: O 1500, exceso 0)"
+  ],
+  "ok_en_ingles_dolares_igual_al_modelo": false,
+  "ok_en_ingles_dolares_no_alcanza": true,
+  "errores": [],
+  "_resultado": "FALLA: ok_plan_corto_con_otros_tumes, ok_plan_corto_con_otros_igual_al_modelo, ok_gasto_pasa_tumes, ok_gasto_pasa_igual_al_modelo, ok_justo_tumes, ok_justo_igual_al_modelo, ok_en_ingles_dolares_tumes, ok_en_ingles_dolares_igual_al_modelo",
+  "_segundos": 3.7
+ }
+]

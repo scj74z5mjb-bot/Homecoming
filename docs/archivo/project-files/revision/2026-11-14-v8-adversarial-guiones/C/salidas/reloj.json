@@ -1,0 +1,55 @@
+{
+ "casos": 4,
+ "dif": [],
+ "errores": [],
+ "todos": [
+  {
+   "fin": "2026-11-30",
+   "seed": 501,
+   "tab": "today",
+   "dias": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-01"
+   ],
+   "cambio": false,
+   "hoy": "Hola  Hoy es lunes 30 de noviembre.  TU PRÓXIMO PAGO ₡11,000 → Hola  Hoy es martes 1 de diciembre.  TU PRÓXIMO PAGO ₡11,000"
+  },
+  {
+   "fin": "2026-11-30",
+   "seed": 501,
+   "tab": "debts",
+   "dias": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-01"
+   ],
+   "cambio": false,
+   "hoy": "Deudas  Todo lo que estás pagando, en un solo lugar.  DEBÉS  → Deudas  Todo lo que estás pagando, en un solo lugar.  DEBÉS "
+  },
+  {
+   "fin": "2026-11-30",
+   "seed": 501,
+   "tab": "savings",
+   "dias": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-01"
+   ],
+   "cambio": true,
+   "hoy": "Tu plata  Lo que te queda este mes.  LO QUE TE QUEDA ₡775,00 → Tu plata  Lo que te queda este mes.  LO QUE TE QUEDA ₡775,00"
+  },
+  {
+   "fin": "2026-11-30",
+   "seed": 501,
+   "tab": "progress",
+   "dias": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-01"
+   ],
+   "cambio": true,
+   "hoy": "Progreso 27 h HORAS A CASA  Faltan 13 h para una semana de t → Progreso 27 h HORAS A CASA  Faltan 13 h para una semana de t"
+  }
+ ]
+}

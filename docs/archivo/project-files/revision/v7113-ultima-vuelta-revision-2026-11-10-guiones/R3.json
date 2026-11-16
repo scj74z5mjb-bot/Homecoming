@@ -1,0 +1,72 @@
+[
+{
+"id": "R_tuitest",
+"base": "wt",
+"cmd": [
+"python3",
+"tuitest.py"
+],
+"env": {
+"MOTOR": "chromium"
+},
+"tope": 3600
+},
+{
+"id": "R_paso3test",
+"base": "wt",
+"cmd": [
+"python3",
+"paso3test.py"
+],
+"env": {
+"MOTOR": "chromium"
+},
+"tope": 3600
+},
+{
+"id": "R_v758test",
+"base": "wt",
+"cmd": [
+"python3",
+"v758test.py"
+],
+"env": {
+"MOTOR": "chromium"
+},
+"tope": 3600
+},
+{
+"id": "R_flechatest_cr",
+"base": "wt",
+"cmd": [
+"python3",
+"flechatest_cr.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "R_tour_baja_113",
+"base": "wt",
+"cmd": [
+"python3",
+"tourtest.py"
+],
+"env": {
+"SOLO": "baja"
+},
+"tope": 3600
+},
+{
+"id": "R_tour_baja_112",
+"base": "b112",
+"cmd": [
+"python3",
+"tourtest.py"
+],
+"env": {
+"SOLO": "baja"
+},
+"tope": 3600
+}
+]

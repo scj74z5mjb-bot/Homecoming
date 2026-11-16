@@ -1,0 +1,480 @@
+[
+ {
+  "h": "Confirmación «Quitar deuda»",
+  "p": "temaSistema",
+  "a": {
+   "hoja": "",
+   "pila": 0,
+   "conf": true,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "b": {
+   "hoja": "",
+   "pila": 0,
+   "conf": true,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "dark",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "nota": "el teléfono pasó a oscuro",
+  "mal": []
+ },
+ {
+  "h": "Confirmación «Quitar deuda»",
+  "p": "temaCodigo",
+  "a": {
+   "hoja": "",
+   "pila": 0,
+   "conf": true,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "b": {
+   "hoja": "",
+   "pila": 0,
+   "conf": true,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "dark",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "nota": "",
+  "mal": []
+ },
+ {
+  "h": "Confirmación «Quitar deuda»",
+  "p": "atras",
+  "a": {
+   "hoja": "",
+   "pila": 0,
+   "conf": true,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "b": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "nota": "",
+  "mal": []
+ },
+ {
+  "h": "Confirmación «Quitar deuda»",
+  "p": "atras2",
+  "a": {
+   "hoja": "",
+   "pila": 0,
+   "conf": true,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "b": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "nota": "",
+  "mal": []
+ },
+ {
+  "h": "Confirmación «Quitar deuda»",
+  "p": "recarga",
+  "a": {
+   "hoja": "",
+   "pila": 0,
+   "conf": true,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "b": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "nota": "",
+  "mal": []
+ },
+ {
+  "dos": "today",
+  "a": {
+   "hoja": "¿Qué querés anotar?",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 1361
+  },
+  "b": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ },
+ {
+  "dos": "savings",
+  "a": {
+   "hoja": "¿Qué querés anotar?",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 1361
+  },
+  "b": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ },
+ {
+  "dos": "debts",
+  "a": {
+   "hoja": "Préstamo Popular",
+   "pila": 1,
+   "conf": false,
+   "shade": true,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 79198
+  },
+  "b": {
+   "hoja": "Tarjeta",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 79114
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ },
+ {
+  "dos": "progress",
+  "a": {
+   "hoja": "Usé mi ahorro",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 318
+  },
+  "b": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ },
+ {
+  "anotar": "pay",
+  "b": {
+   "hoja": "Ya pagué",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 1805
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ },
+ {
+  "anotar": "extra",
+  "b": {
+   "hoja": "Anotar un pago extra",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 96000
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ },
+ {
+  "anotar": "ess",
+  "b": {
+   "hoja": "Lo básico",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 91609
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ },
+ {
+  "anotar": "add",
+  "b": {
+   "hoja": "Agregué a mi ahorro",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 333
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ },
+ {
+  "anotar": "use",
+  "b": {
+   "hoja": "Usé mi ahorro",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "fixed",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 318
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ },
+ {
+  "anotar": "yearly",
+  "b": {
+   "hoja": "Gastos del año",
+   "pila": 0,
+   "conf": false,
+   "shade": true,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 886
+  },
+  "c": {
+   "hoja": "",
+   "pila": 0,
+   "conf": false,
+   "shade": false,
+   "candado": "",
+   "wiz": false,
+   "theme": "light",
+   "datos": "284:5",
+   "url": "p/index.html",
+   "cuerpo": 0
+  },
+  "mal": []
+ }
+]

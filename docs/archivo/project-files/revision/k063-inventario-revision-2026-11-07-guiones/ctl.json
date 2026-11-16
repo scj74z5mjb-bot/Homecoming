@@ -1,0 +1,418 @@
+[
+ {
+  "id": "C01",
+  "que": "v764: Hoy, Deudas, dona, días, pagos del mes, camino",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v764test.py"
+  ],
+  "env": {
+   "SOLO": "q02,q10,q12,q14,q16,q19,q20"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C02",
+  "que": "v782: Tu lista, Se va primero, Tus logros",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v782test.py"
+  ],
+  "env": {
+   "SOLO": "c02,c03,c05,c06,c07,c21,c22"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C03",
+  "que": "v783 c01: ahorro de Progreso",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v783test.py"
+  ],
+  "env": {
+   "SOLO": "c01"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C04",
+  "que": "v7702: Tu mes",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v7702test.py"
+  ],
+  "env": {
+   "SOLO": "t01,t02,t03,t05,t08,t11,t12"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C05",
+  "que": "rtest entero",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "rtest.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 3000
+ },
+ {
+  "id": "C06",
+  "que": "v734test",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v734test.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C07",
+  "que": "v759test",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v759test.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 3000
+ },
+ {
+  "id": "C08",
+  "que": "v766 t66-sug y t66-ing",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v766test.py"
+  ],
+  "env": {
+   "SOLO": "t66-sug,t66-ing"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C09",
+  "que": "v795/an.py quincena",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v795/an.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C10",
+  "que": "v7662 k7-pago y k9-anual",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v7662test.py"
+  ],
+  "env": {
+   "SOLO": "k7-pago,k9-anual"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C11",
+  "que": "v765 t65-wi",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v765test.py"
+  ],
+  "env": {
+   "SOLO": "t65-wi"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C12",
+  "que": "v761fecha",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v761fecha.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C13",
+  "que": "cazatest",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "cazatest.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C14",
+  "que": "v727test",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v727test.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C15",
+  "que": "v729test",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v729test.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C16",
+  "que": "v794/al.py",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v794/al.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C17",
+  "que": "v7104centimos p074",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v7104centimos.py"
+  ],
+  "env": {
+   "SOLO": "p074",
+   "V7103_REF": "<trabajo>/k35/v7103.html"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C18",
+  "que": "mathcheck",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "mathcheck.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C19",
+  "que": "invariantes",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "invariantes.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C20",
+  "que": "v6bz/ahorrar.py",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v6bz/ahorrar.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C21",
+  "que": "v7101 mover (contra la v7.100)",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v7101test.py"
+  ],
+  "env": {
+   "SOLO": "mover",
+   "V7100_REF": "<trabajo>/k35/v7100.html"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C22",
+  "que": "v784/pago_extra en arbol (para ver si es la app)",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v784/pago_extra.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C23",
+  "que": "wiztest",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "wiztest.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 3000
+ },
+ {
+  "id": "C24",
+  "que": "v7602test",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v7602test.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C25",
+  "que": "v766 t66-dia",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v766test.py"
+  ],
+  "env": {
+   "SOLO": "t66-dia"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 3600
+ },
+ {
+  "id": "C26",
+  "que": "v761rev",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v761rev.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 3000
+ },
+ {
+  "id": "C27",
+  "que": "k063test entero",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "k063test.py"
+  ],
+  "env": {},
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 2400
+ },
+ {
+  "id": "C28",
+  "que": "v7111test entero",
+  "antes": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "despues": "const hourly=()=>S.hours>0?S.salary/S.hours:0;",
+  "cmd": [
+   "python3",
+   "v7111test.py"
+  ],
+  "env": {
+   "V7111_REF": "<trabajo>/k35/v110.html"
+  },
+  "modo": "arbol",
+  "ctl_only": true,
+  "tope": 3000
+ }
+]

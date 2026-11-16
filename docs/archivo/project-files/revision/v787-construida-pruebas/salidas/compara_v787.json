@@ -1,0 +1,26 @@
+{
+ "app": "v787",
+ "errores_consola": [],
+ "n_errores_consola": 0,
+ "cuenta": {
+  "casos": 300,
+  "variante_normal": 248,
+  "sin_grupos_validos": 146,
+  "con_quincena_y_tarjeta_apagado": 99,
+  "con_quincena_y_tarjeta_prendido": 99,
+  "variante_nopro": 34,
+  "sinpro_nopro_S.pro_despues_sí": 34,
+  "sinpro_nopro_S.pro_antes_no": 34,
+  "grupos_validos_con_pro": 102,
+  "variante_promin": 18,
+  "sinpro_promin_S.pro_despues_sí": 18,
+  "sinpro_promin_S.pro_antes_sí": 18
+ },
+ "prendido_vs_apagado": {},
+ "contra_el_modelo": {},
+ "quincena_no_cuadra": [
+  0,
+  []
+ ],
+ "sin_S.pro": {}
+}

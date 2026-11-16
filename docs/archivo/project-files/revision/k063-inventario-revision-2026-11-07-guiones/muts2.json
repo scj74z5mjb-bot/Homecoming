@@ -1,0 +1,104 @@
+[
+ {
+  "id": "M08b",
+  "que": "Progreso: «Entradas y salidas · N» +1",
+  "antes": "' id=\"flOpen\"',String(fm))",
+  "despues": "' id=\"flOpen\"',String(fm+1))",
+  "cmd": [
+   "python3",
+   "v764test.py",
+   "{APP}"
+  ],
+  "env": {
+   "SOLO": "q17"
+  }
+ },
+ {
+  "id": "M20",
+  "que": "Progreso: «N h» del tarrito +1",
+  "antes": "<span data-roll=\"${Math.round(h)}\">${hrs(h)}</span> h</div>",
+  "despues": "<span data-roll=\"${Math.round(h)+1}\">${hrs(h+1)}</span> h</div>",
+  "cmd": [
+   "python3",
+   "achtest.py"
+  ],
+  "env": {},
+  "modo": "arbol"
+ },
+ {
+  "id": "M21",
+  "que": "Progreso: «Te faltan {n} h para…» +1",
+  "antes": "}))(J.need-J.have)",
+  "despues": "}))(J.need-J.have+1)",
+  "cmd": [
+   "python3",
+   "achtest.py"
+  ],
+  "env": {},
+  "modo": "arbol"
+ },
+ {
+  "id": "M24",
+  "que": "logros: «te faltan ₡X» del logro de ahorro +₡1",
+  "antes": "return m>0?t('ach_miss_amt',{amount:money(m)}):'';}",
+  "despues": "return m>0?t('ach_miss_amt',{amount:money(m+1)}):'';}",
+  "cmd": [
+   "python3",
+   "achtest.py"
+  ],
+  "env": {},
+  "modo": "arbol"
+ },
+ {
+  "id": "M25",
+  "que": "logros: «{have} de {need} h» +1 h",
+  "antes": "hrs(pr[0]),need:pr[2]==='h'?hrs(pr[1]):pr[1]}",
+  "despues": "hrs(pr[0]+1),need:pr[2]==='h'?hrs(pr[1]):pr[1]}",
+  "cmd": [
+   "python3",
+   "achtest.py"
+  ],
+  "env": {},
+  "modo": "arbol"
+ },
+ {
+  "id": "M26",
+  "que": "deshacer plata extra: monto de la pregunta +₡1",
+  "antes": "t('undo_confirm',{amount:money(cents(G.reduce((a,p)=>a+p.total,0)))})",
+  "despues": "t('undo_confirm',{amount:money(cents(G.reduce((a,p)=>a+p.total,0))+1)})",
+  "cmd": [
+   "python3",
+   "v784/pago_extra.py"
+  ],
+  "env": {
+   "APP_DIR": "{APP}"
+  }
+ },
+ {
+  "id": "M27",
+  "que": "Armá tu plan paso 4: «¿Por qué?» monto de avalancha +₡1",
+  "antes": "t('wz4_why_then_aval',{prev:p,next,amount:money(diff)})",
+  "despues": "t('wz4_why_then_aval',{prev:p,next,amount:money(diff+1)})",
+  "cmd": [
+   "python3",
+   "k063test.py"
+  ],
+  "env": {
+   "K063_HTML": "{HTML}",
+   "SOLO": "k6-armar"
+  }
+ },
+ {
+  "id": "M28",
+  "que": "«Ya pagué»: interés que pone la app con /1199",
+  "antes": "const x=balance*(+apr||0)/1200;",
+  "despues": "const x=balance*(+apr||0)/1199;",
+  "cmd": [
+   "python3",
+   "modelosindependientes.py"
+  ],
+  "env": {
+   "APP_HTML": "{HTML}"
+  }
+ }
+]

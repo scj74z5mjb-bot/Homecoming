@@ -1,0 +1,184 @@
+[
+{
+"id": "mq1_revert",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/quincena16.py"
+],
+"env": {},
+"mut": {
+"antes": ":leftNow(); /* v7.113 · spec 6bl.1",
+"despues": ":Q.q2p+Math.min(0,Q.q1p); /* v7.113 · spec 6bl.1"
+},
+"tope": 3000
+},
+{
+"id": "mq2_suma",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/quincena16.py"
+],
+"env": {},
+"mut": {
+"antes": ":leftNow(); /* v7.113 · spec 6bl.1",
+"despues": ":Q.q1p+Q.q2p; /* v7.113 · spec 6bl.1"
+},
+"tope": 3000
+},
+{
+"id": "mq3_dia16",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/quincena16.py"
+],
+"env": {},
+"mut": {
+"antes": "h=+hoy.slice(8,10)<=15?1:2",
+"despues": "h=+hoy.slice(8,10)<=16?1:2"
+},
+"tope": 3000
+},
+{
+"id": "mq4_siempre",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/quincena16.py"
+],
+"env": {},
+"mut": {
+"antes": "const v=Q.h===1?Q.q1p+Math.min(0,Q.q2p):leftNow();",
+"despues": "const v=Q.h===1?leftNow():leftNow();"
+},
+"tope": 3000
+},
+{
+"id": "mq5_cero",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/quincena16.py"
+],
+"env": {},
+"mut": {
+"antes": "pfSigned(v),t(v<0?'pf_q_falta':'pf_q_queda')",
+"despues": "pfSigned(v),t(v<=0?'pf_q_falta':'pf_q_queda')"
+},
+"tope": 3000
+},
+{
+"id": "mc1_revert",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"mut": {
+"antes": "function wayPct(){const start=startingDebt();if(!(start>0))return 0;if(!S.debts.some(d=>d.balance>.005))return 100;return Math.min(99,pctDown(principalPaid(),start));}",
+"despues": "function wayPct(){const paid=principalPaid(),start=startingDebt();return start>0?paid/start*100:0;}"
+},
+"tope": 3000
+},
+{
+"id": "mc2_sintope",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"mut": {
+"antes": "return Math.min(99,pctDown(principalPaid(),start));}",
+"despues": "return pctDown(principalPaid(),start);}"
+},
+"tope": 3000
+},
+{
+"id": "mc3_umbral",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"mut": {
+"antes": "if(!S.debts.some(d=>d.balance>.005))return 100;",
+"despues": "if(!S.debts.some(d=>d.balance>0))return 100;"
+},
+"tope": 3000
+},
+{
+"id": "mc4_sinround",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"mut": {
+"antes": "const P=Math.round(p*100),T=Math.round(tt*100);",
+"despues": "const P=p*100,T=tt*100;"
+},
+"tope": 3000
+},
+{
+"id": "mc5_deuda",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"mut": {
+"antes": "return tt>0?Math.min(99,pctDown(p,tt)):0;}",
+"despues": "return tt>0?Math.min(99,Math.floor(p/tt*100)):0;}"
+},
+"tope": 3000
+},
+{
+"id": "mc6_hoja",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"mut": {
+"antes": "pct=wayPct(); /* v7.113 · spec 6bl.2 · el mismo número de Hoy y Progreso */",
+"despues": "pct=start>0?paid/start*100:0;"
+},
+"tope": 3000
+},
+{
+"id": "mc7_cero",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"mut": {
+"antes": "if(!(start>0))return 0;if(!S.debts",
+"despues": "if(!(start>0))return 100;if(!S.debts"
+},
+"tope": 3000
+},
+{
+"id": "mc8_round",
+"base": "n",
+"cmd": [
+"python3",
+"v7113/camino.py"
+],
+"env": {},
+"mut": {
+"antes": "return T>0?Math.floor(P*100/T):0;}",
+"despues": "return T>0?Math.round(P*100/T):0;}"
+},
+"tope": 3000
+}
+]

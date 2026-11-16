@@ -1,0 +1,52 @@
+{
+ "casos": 6,
+ "ok": 3,
+ "mal": [
+  [
+   "500_justos_no_se",
+   [
+    [
+     "no_debia_avisar",
+     {
+      "s": 5,
+      "err": "Con lo que te llega, salen ₡500 por hora de trabajo. Si está bien, tocá otra vez el mismo botón.",
+      "cur": "₡",
+      "sal": 86500,
+      "hm": 173
+     }
+    ]
+   ]
+  ],
+  [
+   "500_justos_48h",
+   [
+    [
+     "no_debia_avisar",
+     {
+      "s": 5,
+      "err": "Con lo que te llega, salen ₡500 por hora de trabajo. Si está bien, tocá otra vez el mismo botón.",
+      "cur": "₡",
+      "sal": 104000,
+      "hm": 208
+     }
+    ]
+   ]
+  ],
+  [
+   "1_dolar_justo",
+   [
+    [
+     "no_debia_avisar",
+     {
+      "s": 5,
+      "err": "Con lo que te llega, salen $1 por hora de trabajo. Si está bien, tocá otra vez el mismo botón.",
+      "cur": "$",
+      "sal": 173,
+      "hm": 173
+     }
+    ]
+   ]
+  ]
+ ],
+ "errores": []
+}

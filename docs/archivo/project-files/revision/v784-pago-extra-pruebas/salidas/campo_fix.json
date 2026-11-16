@@ -1,0 +1,66 @@
+{
+ "app": "fix",
+ "monto y después la deuda": {
+  "por_defecto": "Tarjeta BAC",
+  "deuda": "Carro",
+  "aviso": "Carro debe ₡900,000. Te sugiero pasar los otros ₡1,400 a Tarjeta BAC.",
+  "campo": "Tarjeta BAC",
+  "opciones": [
+   "Tarjeta BAC",
+   "Préstamo Popular"
+  ],
+  "anotado": [
+   [
+    "Carro",
+    900000
+   ],
+   [
+    "Tarjeta BAC",
+    1400
+   ]
+  ],
+  "errores": []
+ },
+ "la deuda y después el monto": {
+  "por_defecto": "Tarjeta BAC",
+  "deuda": "Carro",
+  "aviso": "Carro debe ₡900,000. Te sugiero pasar los otros ₡1,400 a Tarjeta BAC.",
+  "campo": "Tarjeta BAC",
+  "opciones": [
+   "Tarjeta BAC",
+   "Préstamo Popular"
+  ],
+  "anotado": [
+   [
+    "Carro",
+    900000
+   ],
+   [
+    "Tarjeta BAC",
+    1400
+   ]
+  ],
+  "errores": []
+ },
+ "sin cambiar la deuda": {
+  "por_defecto": "Tarjeta BAC",
+  "deuda": "Tarjeta BAC",
+  "aviso": "Tarjeta BAC debe ₡138,600. Te sugiero pasar los otros ₡1,400 a Préstamo Popular.",
+  "campo": "Préstamo Popular",
+  "opciones": [
+   "Préstamo Popular",
+   "Carro"
+  ],
+  "anotado": [
+   [
+    "Tarjeta BAC",
+    138600
+   ],
+   [
+    "Préstamo Popular",
+    1400
+   ]
+  ],
+  "errores": []
+ }
+}

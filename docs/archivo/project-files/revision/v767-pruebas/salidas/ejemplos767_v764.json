@@ -1,0 +1,1109 @@
+{
+ "E1": {
+  "caso": "una tarjeta, día 30, vence el 15",
+  "pago_oct_15": {
+   "monto_de_la_fila": 55500,
+   "res": {
+    "hoja": [
+     55500,
+     27000,
+     "2026-10-15"
+    ],
+    "guardado": [
+     "2026-10-15",
+     55500,
+     27000,
+     0
+    ],
+    "saldo": 871500
+   }
+  },
+  "el_30_oct": {
+   "filas_mes_calendario": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "terminas": [
+    23,
+    0,
+    "ago. 2028"
+   ],
+   "periodo_y_R6a": {
+    "debt": 55500,
+    "paid": 0,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "el_1_nov_sin_anotar_nada": {
+   "filas_mes_calendario": [
+    [
+     "Tarjeta BAC",
+     55500,
+     false,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "terminas": [
+    22,
+    0,
+    "ago. 2028"
+   ],
+   "periodo_y_R6a": {
+    "debt": 55500,
+    "paid": 0,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "anotar_el_30_oct_lo_de_noviembre_regla_de_hoy": {
+   "hoja": [
+    55500,
+    0,
+    "2026-10-30"
+   ],
+   "guardado": [
+    "2026-10-30",
+    55500,
+    0,
+    0
+   ],
+   "saldo": 816000
+  },
+  "el_30_oct_despues": {
+   "filas_mes_calendario": [
+    [
+     "Tarjeta BAC",
+     111000,
+     true,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "terminas": [
+    21,
+    0,
+    "jun. 2028"
+   ],
+   "periodo_y_R6a": {
+    "debt": 55500,
+    "paid": 55500,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "el_1_nov_despues": {
+   "filas_mes_calendario": [
+    [
+     "Tarjeta BAC",
+     55500,
+     false,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "terminas": [
+    20,
+    0,
+    "jun. 2028"
+   ],
+   "periodo_y_R6a": {
+    "debt": 55500,
+    "paid": 55500,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "anotar_el_1_nov_lo_de_noviembre": {
+   "monto_de_la_fila": 55500,
+   "res": {
+    "hoja": [
+     55500,
+     26145,
+     "2026-11-01"
+    ],
+    "guardado": [
+     "2026-11-01",
+     55500,
+     26145,
+     0
+    ],
+    "saldo": 842145
+   }
+  },
+  "el_1_nov_anotado_ese_dia": {
+   "filas_mes_calendario": [
+    [
+     "Tarjeta BAC",
+     55500,
+     true,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Tarjeta BAC",
+     55500
+    ]
+   ],
+   "terminas": [
+    22,
+    0,
+    "ago. 2028"
+   ],
+   "periodo_y_R6a": {
+    "debt": 55500,
+    "paid": 55500,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "errores_consola": []
+ },
+ "E2": {
+  "caso": "dos deudas, octubre pagado",
+  "oct_5": {
+   "monto_de_la_fila": 35000,
+   "res": {
+    "hoja": [
+     35000,
+     16000,
+     "2026-10-05"
+    ],
+    "guardado": [
+     "2026-10-05",
+     35000,
+     16000,
+     0
+    ],
+    "saldo": 781000
+   }
+  },
+  "oct_15": {
+   "monto_de_la_fila": 45000,
+   "res": {
+    "hoja": [
+     45000,
+     4000,
+     "2026-10-15"
+    ],
+    "guardado": [
+     "2026-10-15",
+     45000,
+     4000,
+     0
+    ],
+    "saldo": 79000
+   }
+  },
+  "el_30_oct": {
+   "filas_mes_calendario": [
+    [
+     "Préstamo",
+     35000,
+     true,
+     0
+    ],
+    [
+     "Visa",
+     45000,
+     true,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "terminas": [
+    14,
+    0,
+    "nov. 2027"
+   ],
+   "periodo_y_R6a": {
+    "debt": 80000,
+    "paid": 0,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "el_1_nov": {
+   "filas_mes_calendario": [
+    [
+     "Préstamo",
+     35000,
+     false,
+     0
+    ],
+    [
+     "Visa",
+     45000,
+     false,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "terminas": [
+    13,
+    0,
+    "nov. 2027"
+   ],
+   "periodo_y_R6a": {
+    "debt": 80000,
+    "paid": 0,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "errores_consola": []
+ },
+ "E3": {
+  "caso": "dos deudas, Visa de ₡60,000, falta la Visa de octubre",
+  "oct_5": {
+   "monto_de_la_fila": 35000,
+   "res": {
+    "hoja": [
+     35000,
+     16000,
+     "2026-10-05"
+    ],
+    "guardado": [
+     "2026-10-05",
+     35000,
+     16000,
+     0
+    ],
+    "saldo": 781000
+   }
+  },
+  "el_30_oct": {
+   "filas_mes_calendario": [
+    [
+     "Préstamo",
+     35000,
+     true,
+     0
+    ],
+    [
+     "Visa",
+     45000,
+     false,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Visa",
+     17567
+    ],
+    [
+     "Préstamo",
+     62433
+    ]
+   ],
+   "terminas": [
+    13,
+    0,
+    "oct. 2027"
+   ],
+   "periodo_y_R6a": {
+    "debt": 80000,
+    "paid": 0,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "el_1_nov_sin_anotar_la_visa": {
+   "filas_mes_calendario": [
+    [
+     "Préstamo",
+     35000,
+     false,
+     0
+    ],
+    [
+     "Visa",
+     45000,
+     false,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "terminas": [
+    12,
+    0,
+    "oct. 2027"
+   ],
+   "periodo_y_R6a": {
+    "debt": 80000,
+    "paid": 0,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "visa_oct_anotada_el_31": {
+   "monto_de_la_fila": 45000,
+   "res": {
+    "hoja": [
+     45000,
+     2000,
+     "2026-10-31"
+    ],
+    "guardado": [
+     "2026-10-31",
+     45000,
+     2000,
+     0
+    ],
+    "saldo": 17000
+   }
+  },
+  "visa_oct_anotada_el_30": {
+   "monto_de_la_fila": 45000,
+   "res": {
+    "hoja": [
+     45000,
+     2000,
+     "2026-10-30"
+    ],
+    "guardado": [
+     "2026-10-30",
+     45000,
+     2000,
+     0
+    ],
+    "saldo": 17000
+   }
+  },
+  "el_30_oct_con_la_visa_anotada_el_30": {
+   "filas_mes_calendario": [
+    [
+     "Préstamo",
+     35000,
+     true,
+     0
+    ],
+    [
+     "Visa",
+     45000,
+     true,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Visa",
+     17567
+    ],
+    [
+     "Préstamo",
+     62433
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Visa",
+     17567
+    ],
+    [
+     "Préstamo",
+     62433
+    ]
+   ],
+   "terminas": [
+    13,
+    0,
+    "oct. 2027"
+   ],
+   "periodo_y_R6a": {
+    "debt": 80000,
+    "paid": 45000,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "el_1_nov_con_la_visa_anotada_el_31": {
+   "filas_mes_calendario": [
+    [
+     "Préstamo",
+     62433,
+     false,
+     0
+    ],
+    [
+     "Visa",
+     17567,
+     false,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Visa",
+     17567
+    ],
+    [
+     "Préstamo",
+     62433
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Visa",
+     17567
+    ],
+    [
+     "Préstamo",
+     62433
+    ]
+   ],
+   "terminas": [
+    12,
+    0,
+    "oct. 2027"
+   ],
+   "periodo_y_R6a": {
+    "debt": 80000,
+    "paid": 45000,
+    "live": true,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "errores_consola": []
+ },
+ "E4": {
+  "caso": "R6 a, la última deuda se paga el 30",
+  "oct_15": {
+   "monto_de_la_fila": 10000,
+   "res": {
+    "hoja": [
+     10000,
+     1000,
+     "2026-10-15"
+    ],
+    "guardado": [
+     "2026-10-15",
+     10000,
+     1000,
+     0
+    ],
+    "saldo": 31000
+   }
+  },
+  "el_30_paga_todo": {
+   "hoja": [
+    31000,
+    0,
+    "2026-10-30"
+   ],
+   "guardado": [
+    "2026-10-30",
+    31000,
+    0,
+    0
+   ],
+   "saldo": 0
+  },
+  "el_30_oct": {
+   "filas_mes_calendario": [
+    [
+     "Tienda",
+     41000,
+     true,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [],
+   "P1_mes2_si_se_paga_lo_que_falta": [],
+   "terminas": [
+    1,
+    0,
+    "oct. 2026"
+   ],
+   "periodo_y_R6a": {
+    "debt": 31000,
+    "paid": 31000,
+    "live": false,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "el_1_nov": {
+   "filas_mes_calendario": [],
+   "P2_mes1_con_saldos_de_hoy": [],
+   "P1_mes2_si_se_paga_lo_que_falta": [],
+   "terminas": [
+    0,
+    0,
+    "oct. 2026"
+   ],
+   "periodo_y_R6a": {
+    "debt": 31000,
+    "paid": 31000,
+    "live": false,
+    "last": "2026-10-30",
+    "next": "2026-11-30",
+    "days": 31
+   }
+  },
+  "el_30_nov": {
+   "filas_mes_calendario": [],
+   "P2_mes1_con_saldos_de_hoy": [],
+   "P1_mes2_si_se_paga_lo_que_falta": [],
+   "terminas": [
+    0,
+    0,
+    "oct. 2026"
+   ],
+   "periodo_y_R6a": {
+    "debt": 0,
+    "paid": 0,
+    "live": false,
+    "last": "2026-11-30",
+    "next": "2026-12-30",
+    "days": 30
+   }
+  },
+  "errores_consola": []
+ },
+ "E7": {
+  "caso": "día de pago 15, préstamo el 10, Visa el 20",
+  "oct_10": {
+   "monto_de_la_fila": 35000,
+   "res": {
+    "hoja": [
+     35000,
+     16000,
+     "2026-10-10"
+    ],
+    "guardado": [
+     "2026-10-10",
+     35000,
+     16000,
+     0
+    ],
+    "saldo": 781000
+   }
+  },
+  "el_15_oct": {
+   "filas_mes_calendario": [
+    [
+     "Préstamo",
+     35000,
+     true,
+     0
+    ],
+    [
+     "Visa",
+     45000,
+     false,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "terminas": [
+    14,
+    0,
+    "nov. 2027"
+   ],
+   "periodo_y_R6a": {
+    "debt": 80000,
+    "paid": 0,
+    "live": true,
+    "last": "2026-10-15",
+    "next": "2026-11-15",
+    "days": 31
+   }
+  },
+  "el_1_nov_sin_anotar_la_visa": {
+   "filas_mes_calendario": [
+    [
+     "Préstamo",
+     35000,
+     false,
+     0
+    ],
+    [
+     "Visa",
+     45000,
+     false,
+     0
+    ]
+   ],
+   "P2_mes1_con_saldos_de_hoy": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "P1_mes2_si_se_paga_lo_que_falta": [
+    [
+     "Visa",
+     45000
+    ],
+    [
+     "Préstamo",
+     35000
+    ]
+   ],
+   "terminas": [
+    13,
+    0,
+    "nov. 2027"
+   ],
+   "periodo_y_R6a": {
+    "debt": 80000,
+    "paid": 0,
+    "live": true,
+    "last": "2026-10-15",
+    "next": "2026-11-15",
+    "days": 31
+   }
+  },
+  "errores_consola": []
+ },
+ "E5_periodos": {
+  "periodos_revisados": 33976,
+  "periodos_sin_un_solo_dia_1": 0,
+  "primeros_malos": [],
+  "ejemplos": {
+   "dia 24, hoy 2026-10-03": {
+    "periodo": [
+     "2026-09-24",
+     "2026-10-24"
+    ],
+    "mes_que_empieza": "2026-10"
+   },
+   "dia 15, hoy 2026-10-15": {
+    "periodo": [
+     "2026-10-15",
+     "2026-11-15"
+    ],
+    "mes_que_empieza": "2026-11"
+   },
+   "dia 30, hoy 2026-10-30": {
+    "periodo": [
+     "2026-10-30",
+     "2026-11-30"
+    ],
+    "mes_que_empieza": "2026-11"
+   },
+   "dia 30, hoy 2026-10-31": {
+    "periodo": [
+     "2026-10-30",
+     "2026-11-30"
+    ],
+    "mes_que_empieza": "2026-11"
+   },
+   "dia 1, hoy 2026-11-01": {
+    "periodo": [
+     "2026-11-01",
+     "2026-12-01"
+    ],
+    "mes_que_empieza": "2026-11"
+   },
+   "dia 15, hoy 2026-11-01": {
+    "periodo": [
+     "2026-10-15",
+     "2026-11-15"
+    ],
+    "mes_que_empieza": "2026-11"
+   },
+   "dia 30, hoy 2026-11-01": {
+    "periodo": [
+     "2026-10-30",
+     "2026-11-30"
+    ],
+    "mes_que_empieza": "2026-11"
+   },
+   "dia 31, hoy 2026-11-30": {
+    "periodo": [
+     "2026-11-30",
+     "2026-12-31"
+    ],
+    "mes_que_empieza": "2026-12"
+   },
+   "dia 31, hoy 2026-12-31": {
+    "periodo": [
+     "2026-12-31",
+     "2027-01-31"
+    ],
+    "mes_que_empieza": "2027-01"
+   },
+   "dia 31, hoy 2027-01-01": {
+    "periodo": [
+     "2026-12-31",
+     "2027-01-31"
+    ],
+    "mes_que_empieza": "2027-01"
+   },
+   "dia 30, hoy 2027-02-28": {
+    "periodo": [
+     "2027-02-28",
+     "2027-03-30"
+    ],
+    "mes_que_empieza": "2027-03"
+   },
+   "dia 30, hoy 2028-02-29": {
+    "periodo": [
+     "2028-02-29",
+     "2028-03-30"
+    ],
+    "mes_que_empieza": "2028-03"
+   }
+  }
+ },
+ "E5c_vence_en_el_periodo": {
+  "pares_periodo_deuda": 35526,
+  "con_0": 27,
+  "con_2": 27,
+  "ejemplos_0": [
+   [
+    29,
+    28,
+    "2026-01-29",
+    "2026-02-28",
+    []
+   ],
+   [
+    30,
+    28,
+    "2026-01-30",
+    "2026-02-28",
+    []
+   ],
+   [
+    30,
+    29,
+    "2026-01-30",
+    "2026-02-28",
+    []
+   ]
+  ],
+  "ejemplos_2": [
+   [
+    29,
+    28,
+    "2026-02-28",
+    "2026-03-29",
+    [
+     "2026-02-28",
+     "2026-03-28"
+    ]
+   ],
+   [
+    30,
+    28,
+    "2026-02-28",
+    "2026-03-30",
+    [
+     "2026-02-28",
+     "2026-03-28"
+    ]
+   ],
+   [
+    30,
+    29,
+    "2026-02-28",
+    "2026-03-30",
+    [
+     "2026-02-28",
+     "2026-03-29"
+    ]
+   ]
+  ]
+ },
+ "E5b_modelo_contra_app": {
+  "momentos": 240,
+  "distintos": 0,
+  "ejemplos": []
+ },
+ "E6_dia_de_pago_escrito": [
+  {
+   "escrito": "",
+   "num": 0,
+   "Ajustes_guarda": 1,
+   "regla_de_Arma_tu_plan": "error"
+  },
+  {
+   "escrito": "0",
+   "num": 0,
+   "Ajustes_guarda": 1,
+   "regla_de_Arma_tu_plan": "error"
+  },
+  {
+   "escrito": "1",
+   "num": 1,
+   "Ajustes_guarda": 1,
+   "regla_de_Arma_tu_plan": 1
+  },
+  {
+   "escrito": "7",
+   "num": 7,
+   "Ajustes_guarda": 7,
+   "regla_de_Arma_tu_plan": 7
+  },
+  {
+   "escrito": " 7 ",
+   "num": 7,
+   "Ajustes_guarda": 7,
+   "regla_de_Arma_tu_plan": 7
+  },
+  {
+   "escrito": "07",
+   "num": 7,
+   "Ajustes_guarda": 7,
+   "regla_de_Arma_tu_plan": 7
+  },
+  {
+   "escrito": "15",
+   "num": 15,
+   "Ajustes_guarda": 15,
+   "regla_de_Arma_tu_plan": 15
+  },
+  {
+   "escrito": "15,5",
+   "num": 15.5,
+   "Ajustes_guarda": 16,
+   "regla_de_Arma_tu_plan": 16
+  },
+  {
+   "escrito": "15.5",
+   "num": 15.5,
+   "Ajustes_guarda": 16,
+   "regla_de_Arma_tu_plan": 16
+  },
+  {
+   "escrito": "30",
+   "num": 30,
+   "Ajustes_guarda": 30,
+   "regla_de_Arma_tu_plan": 30
+  },
+  {
+   "escrito": "31",
+   "num": 31,
+   "Ajustes_guarda": 31,
+   "regla_de_Arma_tu_plan": 31
+  },
+  {
+   "escrito": "32",
+   "num": 32,
+   "Ajustes_guarda": 31,
+   "regla_de_Arma_tu_plan": "error"
+  },
+  {
+   "escrito": "45",
+   "num": 45,
+   "Ajustes_guarda": 31,
+   "regla_de_Arma_tu_plan": "error"
+  },
+  {
+   "escrito": "-5",
+   "num": 5,
+   "Ajustes_guarda": 5,
+   "regla_de_Arma_tu_plan": 5
+  },
+  {
+   "escrito": "abc",
+   "num": 0,
+   "Ajustes_guarda": 1,
+   "regla_de_Arma_tu_plan": "error"
+  },
+  {
+   "escrito": "1.234.567",
+   "num": 1234567,
+   "Ajustes_guarda": 31,
+   "regla_de_Arma_tu_plan": "error"
+  },
+  {
+   "escrito": "₡700,000",
+   "num": 700000,
+   "Ajustes_guarda": 31,
+   "regla_de_Arma_tu_plan": "error"
+  },
+  {
+   "escrito": "0,4",
+   "num": 0.4,
+   "Ajustes_guarda": 1,
+   "regla_de_Arma_tu_plan": "error"
+  },
+  {
+   "escrito": "31,6",
+   "num": 31.6,
+   "Ajustes_guarda": 31,
+   "regla_de_Arma_tu_plan": "error"
+  },
+  {
+   "escrito": "1e1",
+   "num": 11,
+   "Ajustes_guarda": 11,
+   "regla_de_Arma_tu_plan": 11
+  }
+ ]
+}

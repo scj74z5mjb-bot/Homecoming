@@ -1,0 +1,276 @@
+{
+ "estados": 41,
+ "corridas": 372,
+ "iguales": 363,
+ "por_rama": {
+  "extra:goes": 38,
+  "extra:spill_1": 34,
+  "extra:all": 50,
+  "raise:raise": 46,
+  "surprise:until_need_ess": 8,
+  "surprise:parte": 30,
+  "job:until_need_ess": 13,
+  "extra:paid_1": 31,
+  "extra:cuo": 10,
+  "surprise:cubre": 9,
+  "job:job": 11,
+  "extra:spill_n": 8,
+  "job:wi_job_zero": 6,
+  "extra:paid_n": 12,
+  "extra:wi_short": 33,
+  "raise:wi_short": 12,
+  "surprise:wi_short": 12,
+  "extra:wi_no_plan": 6,
+  "raise:wi_no_plan": 2,
+  "surprise:wi_no_plan": 1
+ },
+ "difs": [
+  {
+   "n": 2,
+   "k": "surprise",
+   "v": 780184,
+   "f": [
+    [
+     "quedan",
+     "₡1,719,816",
+     "₡2,500,000"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "k": "surprise",
+   "v": 135779,
+   "f": [
+    [
+     "quedan",
+     "₡641,999",
+     "₡777,778"
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "k": "surprise",
+   "v": 39388,
+   "f": [
+    [
+     "quedan",
+     "₡10,612",
+     "₡50,000"
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "k": "surprise",
+   "v": 476512,
+   "f": [
+    [
+     "quedan",
+     "₡301,266",
+     "₡777,778"
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "k": "surprise",
+   "v": 725724,
+   "f": [
+    [
+     "quedan",
+     "₡52,054",
+     "₡777,778"
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "k": "surprise",
+   "v": 1371889,
+   "f": [
+    [
+     "quedan",
+     "₡1,128,111",
+     "₡2,500,000"
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "k": "surprise",
+   "v": 2983,
+   "f": [
+    [
+     "quedan",
+     "$4,795",
+     "$7,778"
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "k": "surprise",
+   "v": 781777,
+   "f": [
+    [
+     "quedan",
+     "₡118,223",
+     "₡900,000"
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "k": "surprise",
+   "v": 206135,
+   "f": [
+    [
+     "quedan",
+     "₡693,865",
+     "₡900,000"
+    ]
+   ]
+  }
+ ],
+ "propia_ok": 86,
+ "propia_mal": [
+  [
+   "cubre",
+   2,
+   780184,
+   "₡1,719,816",
+   5.7,
+   {
+    "rama": "cubre",
+    "quedan": "₡2,500,000",
+    "alcanza": "5.7 meses",
+    "sub": "de lo básico",
+    "ncaj": 2
+   }
+  ],
+  [
+   "cubre",
+   4,
+   135779,
+   "₡641,999",
+   1.4,
+   {
+    "rama": "cubre",
+    "quedan": "₡777,778",
+    "alcanza": "1.4 meses",
+    "sub": "de lo básico",
+    "ncaj": 2
+   }
+  ],
+  [
+   "cubre",
+   7,
+   39388,
+   "₡10,612",
+   "menos de un mes",
+   {
+    "rama": "cubre",
+    "quedan": "₡50,000",
+    "alcanza": "menos de un mes",
+    "sub": "de lo básico",
+    "ncaj": 2
+   }
+  ],
+  [
+   "cubre",
+   9,
+   476512,
+   "₡301,266",
+   2.4,
+   {
+    "rama": "cubre",
+    "quedan": "₡777,778",
+    "alcanza": "2.4 meses",
+    "sub": "de lo básico",
+    "ncaj": 2
+   }
+  ],
+  [
+   "cubre",
+   12,
+   725724,
+   "₡52,054",
+   "menos de un mes",
+   {
+    "rama": "cubre",
+    "quedan": "₡777,778",
+    "alcanza": "menos de un mes",
+    "sub": "de lo básico",
+    "ncaj": 2
+   }
+  ],
+  [
+   "cubre",
+   20,
+   1371889,
+   "₡1,128,111",
+   9.1,
+   {
+    "rama": "cubre",
+    "quedan": "₡2,500,000",
+    "alcanza": "9.1 months",
+    "sub": "of essentials",
+    "ncaj": 2
+   }
+  ],
+  [
+   "cubre",
+   23,
+   2983,
+   "$4,795",
+   3.8,
+   {
+    "rama": "cubre",
+    "quedan": "$7,778",
+    "alcanza": "3.8 months",
+    "sub": "of essentials",
+    "ncaj": 2
+   }
+  ],
+  [
+   "cubre",
+   25,
+   781777,
+   "₡118,223",
+   "menos de un mes",
+   {
+    "rama": "cubre",
+    "quedan": "₡900,000",
+    "alcanza": "menos de un mes",
+    "sub": "de lo básico",
+    "ncaj": 2
+   }
+  ],
+  [
+   "cubre",
+   29,
+   206135,
+   "₡693,865",
+   2.3,
+   {
+    "rama": "cubre",
+    "quedan": "₡900,000",
+    "alcanza": "2.3 months",
+    "sub": "of essentials",
+    "ncaj": 2
+   }
+  ]
+ ],
+ "propia_sin": 1,
+ "oculto_int_0": 10,
+ "oculto_int_cuo": 34,
+ "meses_uno": 22,
+ "mas_int": 1,
+ "errores_consola": [
+  "v765: console: Failed to load resource: net::ERR_FILE_NOT_FOUND"
+ ],
+ "n_difs": 9,
+ "n_propia_mal": 9
+}

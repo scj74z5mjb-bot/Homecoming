@@ -1,0 +1,1003 @@
+{
+ "estados": 58,
+ "ok": 43,
+ "mal": [
+  [
+   "45,000 en 31 días",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,452 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,451 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "el mismo día de pago (15 oct)",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,452 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,451 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "día de pago 31 en febrero bisiesto",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,452 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,451 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "día de pago 31, hoy 31 dic (cambio de año)",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,452 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,451 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 3",
+   [
+    [
+     "hoja",
+     [
+      [
+       "What you have left",
+       "$5,764"
+      ],
+      [
+       "Over 29 days, payday to payday",
+       "$199 a day"
+      ],
+      [
+       "Rounded",
+       "about $198"
+      ]
+     ],
+     [
+      [
+       "What you have left",
+       "$5,764"
+      ],
+      [
+       "Over 29 days, payday to payday",
+       "$198 a day"
+      ],
+      [
+       "Rounded",
+       "about $198"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 9",
+   [
+    [
+     "hoja",
+     [
+      [
+       "What you have left",
+       "₡257,627"
+      ],
+      [
+       "Over 31 days, payday to payday",
+       "₡8,311 a day"
+      ],
+      [
+       "Rounded",
+       "about ₡8,300"
+      ]
+     ],
+     [
+      [
+       "What you have left",
+       "₡257,627"
+      ],
+      [
+       "Over 31 days, payday to payday",
+       "₡8,310 a day"
+      ],
+      [
+       "Rounded",
+       "about ₡8,300"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 16",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "$15,549"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "$502 por día"
+      ],
+      [
+       "Redondeado",
+       "unos $501"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "$15,549"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "$501 por día"
+      ],
+      [
+       "Redondeado",
+       "unos $501"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 19",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡2,090,000"
+      ],
+      [
+       "Entre 29 días, de un pago al siguiente",
+       "₡72,069 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡72,000"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡2,090,000"
+      ],
+      [
+       "Entre 29 días, de un pago al siguiente",
+       "₡72,068 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡72,000"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 22",
+   [
+    [
+     "hoja",
+     [
+      [
+       "What you have left",
+       "₡2,425,242"
+      ],
+      [
+       "Over 31 days, payday to payday",
+       "₡78,234 a day"
+      ],
+      [
+       "Rounded",
+       "about ₡78,200"
+      ]
+     ],
+     [
+      [
+       "What you have left",
+       "₡2,425,242"
+      ],
+      [
+       "Over 31 days, payday to payday",
+       "₡78,233 a day"
+      ],
+      [
+       "Rounded",
+       "about ₡78,200"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 23",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡381,136"
+      ],
+      [
+       "Entre 30 días, de un pago al siguiente",
+       "₡12,705 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡12,700"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡381,136"
+      ],
+      [
+       "Entre 30 días, de un pago al siguiente",
+       "₡12,704 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡12,700"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 26",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡949,153"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡30,618 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡30,600"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡949,153"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡30,617 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡30,600"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 31",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡2,157,594"
+      ],
+      [
+       "Entre 30 días, de un pago al siguiente",
+       "₡71,920 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡71,900"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡2,157,594"
+      ],
+      [
+       "Entre 30 días, de un pago al siguiente",
+       "₡71,919 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡71,900"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 33",
+   [
+    [
+     "hoja",
+     [
+      [
+       "What you have left",
+       "₡200,000"
+      ],
+      [
+       "Over 31 days, payday to payday",
+       "₡6,452 a day"
+      ],
+      [
+       "Rounded",
+       "about ₡6,400"
+      ]
+     ],
+     [
+      [
+       "What you have left",
+       "₡200,000"
+      ],
+      [
+       "Over 31 days, payday to payday",
+       "₡6,451 a day"
+      ],
+      [
+       "Rounded",
+       "about ₡6,400"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 36",
+   [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡2,145,533"
+      ],
+      [
+       "Entre 29 días, de un pago al siguiente",
+       "₡73,984 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡73,900"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡2,145,533"
+      ],
+      [
+       "Entre 29 días, de un pago al siguiente",
+       "₡73,983 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡73,900"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "azar 39",
+   [
+    [
+     "hoja",
+     [
+      [
+       "What you have left",
+       "₡134,999"
+      ],
+      [
+       "Over 30 days, payday to payday",
+       "₡4,500 a day"
+      ],
+      [
+       "Rounded",
+       "about ₡4,400"
+      ]
+     ],
+     [
+      [
+       "What you have left",
+       "₡134,999"
+      ],
+      [
+       "Over 30 days, payday to payday",
+       "₡4,499 a day"
+      ],
+      [
+       "Rounded",
+       "about ₡4,400"
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ "cuentas": {
+  "con_cajita": 34,
+  "sin_cajita": 24,
+  "dias": {
+   "30": 17,
+   "28": 2,
+   "31": 35,
+   "29": 4
+  },
+  "dolares": 6,
+  "hoy_es_dia_de_pago": 8,
+  "cambio_de_anio": 8
+ },
+ "fijos": {
+  "41,292 en 30 días": {
+   "queda": 41292,
+   "dias": 30,
+   "por_dia": 1300,
+   "cajita": "Por díaunos ₡1,300del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡41,292"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡1,376 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡1,300"
+    ]
+   ],
+   "mal": []
+  },
+  "45,000 en 28 días": {
+   "queda": 45000,
+   "dias": 28,
+   "por_dia": 1600,
+   "cajita": "Por díaunos ₡1,600del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡45,000"
+    ],
+    [
+     "Entre 28 días, de un pago al siguiente",
+     "₡1,607 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡1,600"
+    ]
+   ],
+   "mal": []
+  },
+  "45,000 en 30 días": {
+   "queda": 45000,
+   "dias": 30,
+   "por_dia": 1500,
+   "cajita": "Por díaunos ₡1,500del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡45,000"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡1,500 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡1,500"
+    ]
+   ],
+   "mal": []
+  },
+  "45,000 en 31 días": {
+   "queda": 45000,
+   "dias": 31,
+   "por_dia": 1400,
+   "cajita": "Por díaunos ₡1,400del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡45,000"
+    ],
+    [
+     "Entre 31 días, de un pago al siguiente",
+     "₡1,452 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡1,400"
+    ]
+   ],
+   "mal": [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,452 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,451 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ]
+    ]
+   ]
+  },
+  "2,999 en 30 días": {
+   "queda": 2999,
+   "dias": 30,
+   "por_dia": 0,
+   "cajita": null,
+   "hoja": null,
+   "mal": []
+  },
+  "3,000 en 30 días": {
+   "queda": 3000,
+   "dias": 30,
+   "por_dia": 100,
+   "cajita": "Por díaunos ₡100del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡3,000"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡100 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡100"
+    ]
+   ],
+   "mal": []
+  },
+  "3,099 en 31 días": {
+   "queda": 3099,
+   "dias": 31,
+   "por_dia": 0,
+   "cajita": null,
+   "hoja": null,
+   "mal": []
+  },
+  "3,100 en 31 días": {
+   "queda": 3100,
+   "dias": 31,
+   "por_dia": 100,
+   "cajita": "Por díaunos ₡100del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡3,100"
+    ],
+    [
+     "Entre 31 días, de un pago al siguiente",
+     "₡100 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡100"
+    ]
+   ],
+   "mal": []
+  },
+  "salario 302,999.50": {
+   "queda": 3000,
+   "dias": 30,
+   "por_dia": 100,
+   "cajita": "Por díaunos ₡100del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡3,000"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡100 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡100"
+    ]
+   ],
+   "mal": []
+  },
+  "salario 344,999.50": {
+   "queda": 45000,
+   "dias": 30,
+   "por_dia": 1500,
+   "cajita": "Por díaunos ₡1,500del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡45,000"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡1,500 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡1,500"
+    ]
+   ],
+   "mal": []
+  },
+  "$27.07 por día (812.10 en 30)": {
+   "queda": 812,
+   "dias": 30,
+   "por_dia": 27,
+   "cajita": "Por díaunos $27del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "$812"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "$27 por día"
+    ],
+    [
+     "Redondeado",
+     "unos $27"
+    ]
+   ],
+   "mal": []
+  },
+  "el mismo día de pago (15 oct)": {
+   "queda": 45000,
+   "dias": 31,
+   "por_dia": 1400,
+   "cajita": "Por díaunos ₡1,400del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡45,000"
+    ],
+    [
+     "Entre 31 días, de un pago al siguiente",
+     "₡1,452 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡1,400"
+    ]
+   ],
+   "mal": [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,452 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,451 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ]
+    ]
+   ]
+  },
+  "día de pago 31 en febrero bisiesto": {
+   "queda": 45000,
+   "dias": 31,
+   "por_dia": 1400,
+   "cajita": "Por díaunos ₡1,400del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡45,000"
+    ],
+    [
+     "Entre 31 días, de un pago al siguiente",
+     "₡1,452 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡1,400"
+    ]
+   ],
+   "mal": [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,452 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,451 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ]
+    ]
+   ]
+  },
+  "día de pago 30, hoy 28 feb 2027": {
+   "queda": 45000,
+   "dias": 30,
+   "por_dia": 1500,
+   "cajita": "Por díaunos ₡1,500del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡45,000"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡1,500 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡1,500"
+    ]
+   ],
+   "mal": []
+  },
+  "día de pago 31, hoy 31 dic (cambio de año)": {
+   "queda": 45000,
+   "dias": 31,
+   "por_dia": 1400,
+   "cajita": "Por díaunos ₡1,400del mes, parejo›",
+   "hoja": [
+    [
+     "Lo que te queda",
+     "₡45,000"
+    ],
+    [
+     "Entre 31 días, de un pago al siguiente",
+     "₡1,452 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡1,400"
+    ]
+   ],
+   "mal": [
+    [
+     "hoja",
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,452 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡45,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡1,451 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡1,400"
+      ]
+     ]
+    ]
+   ]
+  },
+  "sin lo básico": {
+   "queda": 345000,
+   "dias": 31,
+   "por_dia": 11100,
+   "cajita": null,
+   "hoja": null,
+   "mal": []
+  },
+  "no alcanza": {
+   "queda": -10000,
+   "dias": 31,
+   "por_dia": 0,
+   "cajita": null,
+   "hoja": null,
+   "mal": []
+  },
+  "queda 0": {
+   "queda": 0,
+   "dias": 31,
+   "por_dia": 0,
+   "cajita": null,
+   "hoja": null,
+   "mal": []
+  }
+ },
+ "errores": []
+}

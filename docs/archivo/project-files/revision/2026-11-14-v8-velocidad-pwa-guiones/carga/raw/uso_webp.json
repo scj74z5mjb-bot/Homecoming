@@ -1,0 +1,50 @@
+{
+ "bienvenida": {
+  "claves": [],
+  "imgsData": 38
+ },
+ "nombre": {
+  "claves": []
+ },
+ "demo_hoy": {
+  "claves": [
+   "sunrise",
+   "pila_t5",
+   "jarE",
+   "jarF",
+   "jarLid",
+   "jarL1"
+  ],
+  "html": "touring"
+ },
+ "tab_debts": {
+  "claves": [
+   "sunrise",
+   "pila_t5",
+   "jarE",
+   "jarF",
+   "jarLid",
+   "jarL1",
+   "deudas"
+  ]
+ },
+ "tab_progress": {
+  "claves": [
+   "sunrise",
+   "pila_t5",
+   "jarE",
+   "jarF",
+   "jarLid",
+   "jarL1",
+   "deudas",
+   "piggy"
+  ]
+ },
+ "navHtml": [
+  "<button class=\"tab \" data-action=\"tab\" data-tab=\"today\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11l9-8 9",
+  "<button class=\"tab \" data-action=\"tab\" data-tab=\"debts\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" wi",
+  "<button type=\"button\" class=\"tab lg-anotar\" data-lg-anotar=\"1\"><span class=\"lg-circ\" aria-hidden=\"true\"><svg viewBox=\"0 ",
+  "<button class=\"tab \" data-action=\"tab\" data-tab=\"savings\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 3h5l",
+  "<button class=\"tab on\" aria-current=\"page\" data-action=\"tab\" data-tab=\"progress\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"t"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "app_v7109": {
+  "res": [
+   {
+    "pay": {
+     "prop": 105000,
+     "total": 67089.25,
+     "int": "20,000",
+     "ins": "11,408.45",
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "L",
+      "date": "2026-10-06",
+      "total": 67089.25,
+      "interest": 20000,
+      "ins": 11408.45,
+      "gave": [
+       "pay1"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "amount": 37910,
+     "part": 67089,
+     "plan": 105000,
+     "paid": null,
+     "all": null,
+     "paidTotal": 0,
+     "bal": 964319.2,
+     "T": 119999,
+     "left": 380001,
+     "pays": [
+      [
+       67089.25,
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "js": {
+     "pide": 37910,
+     "pregunta": "¿Pagaste todo lo de Préstamo este mes? Según tu plan ₡105,000 Pagaste ₡104,999 Sí, era todo No, me falta pagar Si era todo, tenés ₡1 más para gastar este mes."
+    }
+   },
+   {
+    "js": 1
+   },
+   {
+    "js": {
+     "amount": 104999,
+     "part": 0,
+     "plan": 105000,
+     "paid": {
+      "id": "2xiw4vc",
+      "debt": "L",
+      "date": "2026-10-06",
+      "total": 67089.25,
+      "interest": 20000,
+      "ins": 11408.45,
+      "gave": [
+       "pay1"
+      ]
+     },
+     "all": null,
+     "paidTotal": 104999,
+     "bal": 926409.2,
+     "T": 119999,
+     "left": 380001,
+     "pays": [
+      [
+       67089.25,
+       null
+      ],
+      [
+       37910,
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "js": "fila OK"
+   }
+  ],
+  "errs": []
+ }
+}

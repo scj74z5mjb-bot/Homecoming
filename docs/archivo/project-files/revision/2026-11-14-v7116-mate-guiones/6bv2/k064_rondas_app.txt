@@ -1,0 +1,36 @@
+{
+ "caso": "rondas_2a5",
+ "app": "<revisor>/v116/tree/app",
+ "info_ronda2_rojos": [],
+ "ok_ronda2_46_y_114_en_verde": true,
+ "info_ronda2_otros_rojos_del_modelo_el_13_nov": [
+  12,
+  18,
+  45,
+  56
+ ],
+ "info_ronda3_rojos": [],
+ "ok_ronda3_46_y_114_en_verde": true,
+ "info_ronda3_otros_rojos_del_modelo_el_13_nov": [
+  45,
+  56
+ ],
+ "info_ronda4_rojos": [],
+ "ok_ronda4_46_y_114_en_verde": true,
+ "info_ronda4_otros_rojos_del_modelo_el_13_nov": [
+  56
+ ],
+ "info_ronda5_rojos": [],
+ "ok_ronda5_46_y_114_en_verde": true,
+ "info_ronda5_otros_rojos_del_modelo_el_13_nov": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "prueba": "v7116/k064_nombres.py (K064, spec 6bv)",
+ "app": "<revisor>/v116/tree/app",
+ "casos": {
+  "rondas_2a5": "PASA"
+ }
+}

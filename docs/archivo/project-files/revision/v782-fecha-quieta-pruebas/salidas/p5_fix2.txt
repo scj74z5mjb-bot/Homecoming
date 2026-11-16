@@ -1,0 +1,9 @@
+wiztest.py -> 0
+cuotastest.py -> 0
+v7602test.py -> 0
+v760d.py -> 1
+v761fecha.py -> 0
+v761rev.py -> 124
+v763/t11.py -> 0
+v7662/k12-paso5.py -> 0
+FIN

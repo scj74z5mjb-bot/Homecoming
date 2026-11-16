@@ -1,0 +1,92 @@
+{
+ "a_bienvenida_sin_red": {
+  "marca": {
+   "marca": "A",
+   "appv": "8.0-vista2"
+  },
+  "onb": true,
+  "imagenes_rotas": [],
+  "total_imgs": 119
+ },
+ "b": [
+  {
+   "i": 0,
+   "estado_al_cortar": {
+    "installing": false,
+    "waiting": false,
+    "active": false
+   },
+   "estado_4s_despues": "sin registro",
+   "recarga_sin_red": {
+    "error": "Error: page.reload: net::ERR_EMPTY_RESPONSE\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[2"
+   },
+   "titulo": "",
+   "url": "http://localhost:8302/",
+   "al_volver_la_senal": {
+    "active": true,
+    "controller": true,
+    "ms": 249
+   },
+   "caches": {
+    "homecoming-v8.0-vista2": 65
+   }
+  },
+  {
+   "i": 1,
+   "estado_al_cortar": {
+    "installing": false,
+    "waiting": false,
+    "active": false
+   },
+   "estado_4s_despues": "sin registro",
+   "recarga_sin_red": {
+    "error": "Error: page.reload: net::ERR_EMPTY_RESPONSE\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[2"
+   },
+   "titulo": "",
+   "url": "http://localhost:8302/",
+   "al_volver_la_senal": {
+    "active": true,
+    "controller": true,
+    "ms": 232
+   },
+   "caches": {
+    "homecoming-v8.0-vista2": 65
+   }
+  },
+  {
+   "i": 2,
+   "estado_al_cortar": {
+    "installing": false,
+    "waiting": false,
+    "active": false
+   },
+   "estado_4s_despues": "sin registro",
+   "recarga_sin_red": {
+    "error": "Error: page.reload: net::ERR_EMPTY_RESPONSE\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[2"
+   },
+   "titulo": "",
+   "url": "http://localhost:8302/",
+   "al_volver_la_senal": {
+    "active": true,
+    "controller": true,
+    "ms": 274
+   },
+   "caches": {
+    "homecoming-v8.0-vista2": 65
+   }
+  }
+ ],
+ "c_falta_encuesta": {
+  "sw": {
+   "reg": false,
+   "active": false,
+   "installing": false,
+   "ctrl": false,
+   "caches": [
+    "homecoming-v8.0-vista2"
+   ]
+  },
+  "recarga_sin_red": "no cargó: Error: page.reload: net::ERR_EMPTY_RESPONSE\nCall log:\n\u001b[2m  - waiting for naviga",
+  "consola": []
+ }
+}

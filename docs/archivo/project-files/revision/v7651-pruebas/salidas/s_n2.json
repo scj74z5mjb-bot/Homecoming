@@ -1,0 +1,284 @@
+{
+ "estados": 60,
+ "R2": {
+  "ok": 11,
+  "mal": [
+   [
+    0,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Emergency savings",
+      "sub": "Set aside ✓",
+      "amt": "−₡1 a month",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 1,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    2,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Ahorro de emergencia",
+      "sub": "Apartado ✓",
+      "amt": "−₡1 al mes",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 1,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    3,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Emergency savings",
+      "sub": "Set aside ✓",
+      "amt": "what you can",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 0,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    5,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Emergency savings",
+      "sub": "Set aside ✓",
+      "amt": "what you can",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 0,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    6,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Emergency savings",
+      "sub": "Set aside ✓",
+      "amt": "what you can",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 0,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    7,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Emergency savings",
+      "sub": "Set aside ✓",
+      "amt": "−₡60,000 a month",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 60000,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    8,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Ahorro de emergencia",
+      "sub": "Apartado ✓",
+      "amt": "−₡25,000 al mes",
+      "ok": false
+     },
+     {
+      "ap": 12500.0,
+      "fm": 25000,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    9,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Ahorro de emergencia",
+      "sub": "Apartado ✓",
+      "amt": "−₡60,000 al mes",
+      "ok": false
+     },
+     {
+      "ap": 1,
+      "fm": 60000,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    10,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Ahorro de emergencia",
+      "sub": "Apartado ✓",
+      "amt": "−₡3 al mes",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 3,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    12,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Ahorro de emergencia",
+      "sub": "Apartado ✓",
+      "amt": "lo que puedas",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 0,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    13,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Emergency savings",
+      "sub": "Set aside ✓",
+      "amt": "−₡25,000 a month",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 25000,
+      "fd": false
+     }
+    ]
+   ],
+   [
+    14,
+    [
+     "R2_ahorro",
+     {
+      "lab": "Ahorro de emergencia",
+      "sub": "Apartado ✓",
+      "amt": "−₡3 al mes",
+      "ok": false
+     },
+     {
+      "ap": 0,
+      "fm": 3,
+      "fd": false
+     }
+    ]
+   ]
+  ],
+  "filas_pagadas_sin_check": 0,
+  "vivas_sin_filas": 0,
+  "a_medias": 27,
+  "quitadas_con_pago": 14,
+  "casos_nm": 23,
+  "casos_por_pagar": 11
+ },
+ "R3": {
+  "ok": 60,
+  "mal": [],
+  "con_mes": 10,
+  "sin_mes": 20,
+  "meta": 17,
+  "cambio_de_anio": 8,
+  "grande_igual": 60,
+  "frase_igual": 60
+ },
+ "R4": {
+  "ok": 60,
+  "mal": [],
+  "jar_ok": 60,
+  "lineas": 644,
+  "lineas_por_g": {
+   "ontime": 236,
+   "hours": 261,
+   "extra": 82,
+   "cushion": 65
+  },
+  "album_igual": 60,
+  "ahorro_igual_paso": 24,
+  "ahorro_paso_mal": [
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "faltan ₡1",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ]
+  ],
+  "miles": 92
+ },
+ "errores_consola": [
+  "v7651: console: Failed to load resource: net::ERR_FILE_NOT_FOUND"
+ ]
+}

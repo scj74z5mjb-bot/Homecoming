@@ -1,0 +1,216 @@
+{
+ "estados": 60,
+ "R2": {
+  "ok": 52,
+  "mal": [
+   [
+    1,
+    [
+     "R2_deudas",
+     {
+      "lab": "Your debts",
+      "sub": "Paid 4 of 5",
+      "amt": "−₡362,559",
+      "ok": false
+     },
+     {
+      "m": 5,
+      "n": 3,
+      "done": false
+     }
+    ]
+   ],
+   [
+    2,
+    [
+     "R2_deudas",
+     {
+      "lab": "Tus deudas",
+      "sub": "Pagadas 1 de 1",
+      "amt": "−₡1,200",
+      "ok": false
+     },
+     {
+      "m": 1,
+      "n": 0,
+      "done": false
+     }
+    ]
+   ],
+   [
+    14,
+    [
+     "R2_deudas",
+     {
+      "lab": "Tus deudas",
+      "sub": "Pagadas 2 de 2",
+      "amt": "−₡21,000",
+      "ok": false
+     },
+     {
+      "m": 2,
+      "n": 1,
+      "done": false
+     }
+    ]
+   ],
+   [
+    27,
+    [
+     "R2_deudas",
+     {
+      "lab": "Your debts",
+      "sub": "Paid 2 of 3",
+      "amt": "−₡4,581",
+      "ok": false
+     },
+     {
+      "m": 3,
+      "n": 1,
+      "done": false
+     }
+    ]
+   ],
+   [
+    40,
+    [
+     "R2_deudas",
+     {
+      "lab": "Your debts",
+      "sub": "Paid 3 of 4",
+      "amt": "−₡74,524",
+      "ok": false
+     },
+     {
+      "m": 4,
+      "n": 2,
+      "done": false
+     }
+    ]
+   ],
+   [
+    46,
+    [
+     "R2_deudas",
+     {
+      "lab": "Tus deudas",
+      "sub": "Pagadas 3 de 3",
+      "amt": "−₡325,936",
+      "ok": false
+     },
+     {
+      "m": 3,
+      "n": 2,
+      "done": false
+     }
+    ]
+   ],
+   [
+    48,
+    [
+     "R2_deudas",
+     {
+      "lab": "Tus deudas",
+      "sub": "Pagadas 2 de 2",
+      "amt": "−₡107,536",
+      "ok": false
+     },
+     {
+      "m": 2,
+      "n": 1,
+      "done": false
+     }
+    ]
+   ],
+   [
+    49,
+    [
+     "R2_deudas",
+     {
+      "lab": "Tus deudas",
+      "sub": "Pagadas 2 de 2",
+      "amt": "−₡16,200",
+      "ok": false
+     },
+     {
+      "m": 2,
+      "n": 1,
+      "done": false
+     }
+    ]
+   ]
+  ],
+  "filas_pagadas_sin_check": 0,
+  "vivas_sin_filas": 0,
+  "a_medias": 27,
+  "quitadas_con_pago": 14,
+  "casos_nm": 23,
+  "casos_por_pagar": 11
+ },
+ "R3": {
+  "ok": 60,
+  "mal": [],
+  "con_mes": 10,
+  "sin_mes": 20,
+  "meta": 17,
+  "cambio_de_anio": 8,
+  "grande_igual": 60,
+  "frase_igual": 60
+ },
+ "R4": {
+  "ok": 60,
+  "mal": [],
+  "jar_ok": 60,
+  "lineas": 644,
+  "lineas_por_g": {
+   "ontime": 236,
+   "hours": 261,
+   "extra": 82,
+   "cushion": 65
+  },
+  "album_igual": 60,
+  "ahorro_igual_paso": 24,
+  "ahorro_paso_mal": [
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "faltan ₡1",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ]
+  ],
+  "miles": 92
+ },
+ "errores_consola": [
+  "v7651: console: Failed to load resource: net::ERR_FILE_NOT_FOUND"
+ ]
+}

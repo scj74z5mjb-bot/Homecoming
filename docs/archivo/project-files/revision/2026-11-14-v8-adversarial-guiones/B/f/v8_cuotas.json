@@ -1,0 +1,297 @@
+{
+  "lang": "es",
+  "theme": "auto",
+  "cur": "₡",
+  "salary": 750000,
+  "hours": 173,
+  "essentials": 430000,
+  "payday": 30,
+  "budget": 195000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+    {
+      "id": "k1",
+      "name": "Tarjeta Credix",
+      "type": "card",
+      "balance": 1015920,
+      "apr": 36,
+      "min": 60000,
+      "due": 15,
+      "ins": 0,
+      "color": 0
+    },
+    {
+      "id": "k2",
+      "name": "Celular en Gollo",
+      "type": "cuotas",
+      "balance": 360000,
+      "apr": 0,
+      "min": 40000,
+      "due": 5,
+      "ins": 0,
+      "color": 1
+    },
+    {
+      "id": "k3",
+      "name": "Refri",
+      "type": "cuotas",
+      "balance": 245000,
+      "apr": 0,
+      "min": 35000,
+      "due": 5,
+      "ins": 0,
+      "color": 2
+    },
+    {
+      "id": "k4",
+      "name": "Zapatos",
+      "type": "cuotas",
+      "balance": 15000,
+      "apr": 0,
+      "min": 15000,
+      "due": 28,
+      "ins": 0,
+      "color": 3
+    },
+    {
+      "id": "k5",
+      "name": "Lentes",
+      "type": "cuotas",
+      "balance": 100000,
+      "apr": 0,
+      "min": 25000,
+      "due": 20,
+      "ins": 0,
+      "color": 4
+    }
+  ],
+  "fund": {
+    "balance": 20000,
+    "monthly": 10000,
+    "log": [
+      {
+        "id": "g3",
+        "date": "2026-08-28",
+        "amount": 10000
+      },
+      {
+        "id": "g2",
+        "date": "2026-09-28",
+        "amount": 10000
+      },
+      {
+        "id": "g1",
+        "date": "2026-10-28",
+        "amount": 10000
+      }
+    ]
+  },
+  "yearly": [
+    {
+      "id": "y1",
+      "name": "Útiles escolares",
+      "amount": 60000,
+      "month": 2
+    }
+  ],
+  "aguinaldo": 0,
+  "payments": [
+    {
+      "id": "q1",
+      "debt": "k2",
+      "date": "2026-07-05",
+      "total": 40000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q2",
+      "debt": "k3",
+      "date": "2026-07-05",
+      "total": 35000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q3",
+      "debt": "k1",
+      "date": "2026-07-15",
+      "total": 80000,
+      "interest": 36000,
+      "ins": 0
+    },
+    {
+      "id": "q4",
+      "debt": "k5",
+      "date": "2026-07-20",
+      "total": 25000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q5",
+      "debt": "k4",
+      "date": "2026-07-28",
+      "total": 15000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q6",
+      "debt": "k2",
+      "date": "2026-08-05",
+      "total": 40000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q7",
+      "debt": "k3",
+      "date": "2026-08-05",
+      "total": 35000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q8",
+      "debt": "k1",
+      "date": "2026-08-15",
+      "total": 80000,
+      "interest": 34680,
+      "ins": 0
+    },
+    {
+      "id": "q9",
+      "debt": "k5",
+      "date": "2026-08-20",
+      "total": 25000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q10",
+      "debt": "k4",
+      "date": "2026-08-28",
+      "total": 15000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q11",
+      "debt": "k2",
+      "date": "2026-09-05",
+      "total": 40000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q12",
+      "debt": "k3",
+      "date": "2026-09-05",
+      "total": 35000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q13",
+      "debt": "k1",
+      "date": "2026-09-15",
+      "total": 80000,
+      "interest": 33320,
+      "ins": 0
+    },
+    {
+      "id": "q14",
+      "debt": "k5",
+      "date": "2026-09-20",
+      "total": 25000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q15",
+      "debt": "k4",
+      "date": "2026-09-28",
+      "total": 15000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q16",
+      "debt": "k2",
+      "date": "2026-10-05",
+      "total": 40000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q17",
+      "debt": "k3",
+      "date": "2026-10-05",
+      "total": 35000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q18",
+      "debt": "k1",
+      "date": "2026-10-15",
+      "total": 80000,
+      "interest": 31920,
+      "ins": 0
+    },
+    {
+      "id": "q19",
+      "debt": "k5",
+      "date": "2026-10-20",
+      "total": 25000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q20",
+      "debt": "k4",
+      "date": "2026-10-28",
+      "total": 15000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q21",
+      "debt": "k2",
+      "date": "2026-11-05",
+      "total": 40000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "q22",
+      "debt": "k3",
+      "date": "2026-11-05",
+      "total": 35000,
+      "interest": 0,
+      "ins": 0
+    }
+  ],
+  "onboarded": true,
+  "demo": "cuotas",
+  "demoSig": "[[{\"id\":\"k1\",\"name\":\"Tarjeta Credix\",\"type\":\"card\",\"balance\":1015920,\"apr\":36,\"min\":60000,\"due\":15,\"ins\":0},{\"id\":\"k2\",\"name\":\"Celular en Gollo\",\"type\":\"cuotas\",\"balance\":360000,\"apr\":0,\"min\":40000,\"due\":5,\"ins\":0},{\"id\":\"k3\",\"name\":\"Refri\",\"type\":\"cuotas\",\"balance\":245000,\"apr\":0,\"min\":35000,\"due\":5,\"ins\":0},{\"id\":\"k4\",\"name\":\"Zapatos\",\"type\":\"cuotas\",\"balance\":15000,\"apr\":0,\"min\":15000,\"due\":28,\"ins\":0},{\"id\":\"k5\",\"name\":\"Lentes\",\"type\":\"cuotas\",\"balance\":100000,\"apr\":0,\"min\":25000,\"due\":20,\"ins\":0}],[{\"id\":\"q1\",\"debt\":\"k2\",\"date\":\"2026-07-05\",\"total\":40000,\"interest\":0,\"ins\":0},{\"id\":\"q2\",\"debt\":\"k3\",\"date\":\"2026-07-05\",\"total\":35000,\"interest\":0,\"ins\":0},{\"id\":\"q3\",\"debt\":\"k1\",\"date\":\"2026-07-15\",\"total\":80000,\"interest\":36000,\"ins\":0},{\"id\":\"q4\",\"debt\":\"k5\",\"date\":\"2026-07-20\",\"total\":25000,\"interest\":0,\"ins\":0},{\"id\":\"q5\",\"debt\":\"k4\",\"date\":\"2026-07-28\",\"total\":15000,\"interest\":0,\"ins\":0},{\"id\":\"q6\",\"debt\":\"k2\",\"date\":\"2026-08-05\",\"total\":40000,\"interest\":0,\"ins\":0},{\"id\":\"q7\",\"debt\":\"k3\",\"date\":\"2026-08-05\",\"total\":35000,\"interest\":0,\"ins\":0},{\"id\":\"q8\",\"debt\":\"k1\",\"date\":\"2026-08-15\",\"total\":80000,\"interest\":34680,\"ins\":0},{\"id\":\"q9\",\"debt\":\"k5\",\"date\":\"2026-08-20\",\"total\":25000,\"interest\":0,\"ins\":0},{\"id\":\"q10\",\"debt\":\"k4\",\"date\":\"2026-08-28\",\"total\":15000,\"interest\":0,\"ins\":0},{\"id\":\"q11\",\"debt\":\"k2\",\"date\":\"2026-09-05\",\"total\":40000,\"interest\":0,\"ins\":0},{\"id\":\"q12\",\"debt\":\"k3\",\"date\":\"2026-09-05\",\"total\":35000,\"interest\":0,\"ins\":0},{\"id\":\"q13\",\"debt\":\"k1\",\"date\":\"2026-09-15\",\"total\":80000,\"interest\":33320,\"ins\":0},{\"id\":\"q14\",\"debt\":\"k5\",\"date\":\"2026-09-20\",\"total\":25000,\"interest\":0,\"ins\":0},{\"id\":\"q15\",\"debt\":\"k4\",\"date\":\"2026-09-28\",\"total\":15000,\"interest\":0,\"ins\":0},{\"id\":\"q16\",\"debt\":\"k2\",\"date\":\"2026-10-05\",\"total\":40000,\"interest\":0,\"ins\":0},{\"id\":\"q17\",\"debt\":\"k3\",\"date\":\"2026-10-05\",\"total\":35000,\"interest\":0,\"ins\":0},{\"id\":\"q18\",\"debt\":\"k1\",\"date\":\"2026-10-15\",\"total\":80000,\"interest\":31920,\"ins\":0},{\"id\":\"q19\",\"debt\":\"k5\",\"date\":\"2026-10-20\",\"total\":25000,\"interest\":0,\"ins\":0},{\"id\":\"q20\",\"debt\":\"k4\",\"date\":\"2026-10-28\",\"total\":15000,\"interest\":0,\"ins\":0},{\"id\":\"q21\",\"debt\":\"k2\",\"date\":\"2026-11-05\",\"total\":40000,\"interest\":0,\"ins\":0},{\"id\":\"q22\",\"debt\":\"k3\",\"date\":\"2026-11-05\",\"total\":35000,\"interest\":0,\"ins\":0}],195000,\"snowball\",750000,430000,30,{\"balance\":20000,\"monthly\":10000,\"log\":[{\"id\":\"g3\",\"date\":\"2026-08-28\",\"amount\":10000},{\"id\":\"g2\",\"date\":\"2026-09-28\",\"amount\":10000},{\"id\":\"g1\",\"date\":\"2026-10-28\",\"amount\":10000}]},[{\"id\":\"y1\",\"name\":\"Útiles escolares\",\"amount\":60000,\"month\":2}],0,173]",
+  "toured": true,
+  "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "ontime1",
+    "ontime2",
+    "ontime3",
+    "fund0",
+    "h8",
+    "h40",
+    "s_double"
+  ],
+  "bkAt": "2026-11-14",
+  "nudge": {
+    "bk": "2026-11-14"
+  }
+}

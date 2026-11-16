@@ -1,0 +1,70 @@
+[
+ {
+  "id": "Z3_MF1_meses",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7113/meses.py"
+  ],
+  "env": {
+   "APPDIR": "{APP}"
+  },
+  "mut": {
+   "antes": "R4={payoff:{[me.id]:e4&&e4.q?e4.R.payoff[me.id]:(p4>0&&mp4&&monthDone(me,mp4)?p4+1:p4)}}",
+   "despues": "R4={payoff:{[me.id]:p4}}"
+  },
+  "tope": 3600
+ },
+ {
+  "id": "Z3_MF1_v7112_por_que_paso4",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7112/por_que_paso4.py"
+  ],
+  "env": {},
+  "mut": {
+   "antes": "R4={payoff:{[me.id]:e4&&e4.q?e4.R.payoff[me.id]:(p4>0&&mp4&&monthDone(me,mp4)?p4+1:p4)}}",
+   "despues": "R4={payoff:{[me.id]:p4}}"
+  },
+  "tope": 3600
+ },
+ {
+  "id": "Z3_MF1_v727test",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v727test.py"
+  ],
+  "env": {},
+  "mut": {
+   "antes": "R4={payoff:{[me.id]:e4&&e4.q?e4.R.payoff[me.id]:(p4>0&&mp4&&monthDone(me,mp4)?p4+1:p4)}}",
+   "despues": "R4={payoff:{[me.id]:p4}}"
+  },
+  "tope": 3600
+ },
+ {
+  "id": "Z3_C_k003_base",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7821/k003.py"
+  ],
+  "env": {
+   "BASE_DIR": "<trabajo>/v782/app"
+  },
+  "tope": 3600
+ },
+ {
+  "id": "Z3_C_k002_base",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7821/k002.py"
+  ],
+  "env": {
+   "BASE_DIR": "<trabajo>/v782/app"
+  },
+  "tope": 3600
+ }
+]

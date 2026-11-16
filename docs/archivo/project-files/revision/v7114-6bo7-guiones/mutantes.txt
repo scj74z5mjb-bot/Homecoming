@@ -1,0 +1,15 @@
+Mutantes de 4391d9f6 (app/index.html; número de línea del archivo completo). Cada uno cambia una sola cosa.
+Ma (sin la decisión a), línea 3486, en planEndQ:
+  old=()=>{if(!ds.some(d=>advP(d,localISO().slice(0,7))>.005))return{...planEnd(ds,R,mp),R,q:false};…   →   old=()=>{if(true)return{...planEnd(ds,R,mp),R,q:false};…
+  Resultado: «Terminás» baja un mes el día del adelanto en 4 de 8 casos fijos (cub_cero 11→10, att 10→9, cub_una 20→19, cub_15 13→12). Con a: 0 de 8.
+Mb (sin la decisión b), línea 3485, en f5Base:
+  Math.max(balAdv(ds[i]),d.balance-over)   →   Math.max((ds[i].balance),d.balance-over)
+  Resultado: el crédito F5 A de B sube el día del adelanto (piso_15000: 7,000 → 15,000; piso_40000: 32,000 → 40,000). Con b: igual en 85 de 85.
+Mf (sin la decisión f), línea 4174, en cleanPays:
+  (typeof p.mes!=='string'||p.mes!==mesNext(p.date)||p.extra||p.pre))delete p.mes   →   (typeof p.mes!=='string'||p.mes!==mesNext(p.date)))delete p.mes
+  Resultado (cdef.py, f_guardado): x1 (extra) y pr (bienvenida) conservan mes 2026-11. Con f: lo pierden.
+Uso: python3 adel.py <carpeta-app> salida.jsonl [N] [semilla]   (FIJOS=2 corre los casos fijos raros; PAR=2 por defecto)
+     python3 ana.py salida.jsonl [-v]    reglas 8 y 9
+     python3 clas.py salida.jsonl [...]  K1, K2a, K2b, K3 y adelantos que dejan en cero
+     python3 cdef.py <carpeta-app>       casos a mano de c, d, e y f
+Chromium: variable CHROME en adel.py. Las rutas de trabajo dicen <trabajo>.

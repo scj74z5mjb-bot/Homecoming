@@ -1,0 +1,170 @@
+{
+ "v116": {
+  "fun": {
+   "m": 31,
+   "sh": 0,
+   "int": 581288.75,
+   "payoff": {
+    "b": 17,
+    "a": 31
+   },
+   "mv": {
+    "never": [
+     "Tarjeta A",
+     "Tarjeta B"
+    ]
+   },
+   "target": "Tarjeta B",
+   "more": [
+    "Tarjeta B"
+   ],
+   "filas": [
+    [
+     "Quitada",
+     40000,
+     true,
+     40000
+    ],
+    [
+     "Tarjeta A",
+     15000,
+     true,
+     15000
+    ],
+    [
+     "Tarjeta B",
+     9000,
+     true,
+     9000
+    ]
+   ],
+   "parts": {
+    "debt": 64000,
+    "paid": 64000
+   },
+   "wiNeed": [
+    600000,
+    600000
+   ]
+  },
+  "tab_today": "Hola\n\nHoy es miércoles 14 de octubre.\n\nTu próximo pago\nTodo lo de este mes está pagado\n\n₡64,000 en total. Nada más que hacer hasta tu día de pago, el 30.\n\nVer los 3 pagos del mes\n3 ya pagados\n›\nAnotar un pago extra\n›\nTu deuda, en horas de trabajo\n231 h\n7 h menos desde que empezaste\n›\nHasta tu día de pago\n₡436,000\nhasta el 30\n›\nTus próximos pasos\n2 de 4 listos\n01\nEmpezá tu ahorro de emergencia\nAunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva.\n›\nUn consejo\n\nUn mes de lo básico ahorrado evita que un imprevisto se vuelva deuda nueva.\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_debts": "Deudas\n\nTodo lo que estás pagando, en un solo lugar.\n\nDebés en total\n₡1,200,000\n\nEn 2 deudas.\n\nVer deuda por deuda\n›\nTus deudas\nTarjeta A\nmínimo ₡15,000 · 36% · pagado el 14\n₡600,000\n›\nTarjeta B\nmínimo ₡9,000 · 24% · pagado el 14\n₡600,000\n›\n+ Agregar una deuda\nTu plan\n₡60,000\n\nal mes, a tus deudas\n\nTus pagos\n₡24,000\nLo de más\n₡36,000\nAl mes, en total\n₡60,000\n\nPagás ₡60,000 al mes: ₡36,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nLo de más va a Tarjeta B. Terminás todo en unos 30 meses.\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso\nCuánto va a cada deuda este mes\nQuitada\npagado el 4\n₡40,000\n›\nTarjeta A\npagado el 14\n₡15,000\n›\nTarjeta B\npagado el 14\n₡9,000\n›\n\nSuman ₡64,000: más que tu pago del mes (₡60,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual.\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_savings": "Tu plata\n\nLo que te queda este mes.\n\nLo que te queda\n₡436,000\nPor día\n₡14,500\ndel mes, parejo\n›\nHasta tu día de pago\n16 días\nhasta el 30\n›\nLo básico hasta tu día de pago\n₡400,000\n\nte quedan de ₡400,000\n\nTu mes\nTe llega al mes\n₡900,000\n›\nLo básico\n−₡400,000\n›\nTus deudas\nPagadas ✓\n−₡64,000\n›\nAhorro de emergencia\nPor apartar, lo que puedas\n›\nLo que te queda\n₡436,000\n\nEl ✓ aparece solo cuando anotás el pago o lo que apartaste.\n\nGastos del año\n\nMarchamo, Riteve, clases, regalos de diciembre.\n\n+ Agregar un gasto del año\nAnotar a mano\n›\nPRO\nPresupuesto por grupo\n›\n¿Cómo funciona esta pantalla?\n›",
+  "tab_progress": "Progreso\n7 h\nhoras a casa\n\nFalta 1 h para una jornada completa.\n\nCuánto del camino llevás\n3%\n›\n\nTus intereses\n\n₡23,000\n\npagaste este año\n\nVer tus intereses\n›\nTu lista\n1\nLa próxima\nTarjeta B\nen 1 año y 4 meses\nfeb. 2028\n2\nTarjeta A\nen 2 años y 6 meses\nabr. 2029\nAhorro de emergencia\n₡0\n\nTodavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta.\n\n1 mes\n2 meses\n3 meses\nAgregué\nUsé\nSiguiente paso\nfaltan ₡92,308\n›\n¿Querés ahorrar? Acá te ayudo\n›\nTus logros\n6 de 26\n›\nHistorial de pagos\n3\n›\n¿Cómo funciona esta pantalla?\n›",
+  "ysi": "Va a Tarjeta B.\n\nTerminás antes\n4 meses\nMenos intereses\n₡99,243",
+  "paso5": "‹ Atrás\nTu plan\nAsí arrancás\n\nAl mes\n\n₡60,000\n\n2 deudas\n\nTerminás\n\nabr. 2029\n\nen 30 meses\n\nEmpezás por\n\nTarjeta B\n\nTus pagos\n₡24,000\nLo de más\nCambiar\n₡36,000\n\nEste mes pagás ₡64,000, porque ya anotaste pagos distintos a tu plan:\n\nQuitada\npagado el 4\n₡40,000\nTarjeta A\npagado el 14\n₡15,000\n›\nTarjeta B\npagado el 14\n₡9,000\n›\n\nTarjeta B queda en cero en febrero de 2028\n\n₡45,000 pasan a Tarjeta A\n\nPodés cambiarlo en Deudas.\n\nEmpezar mi plan",
+  "errores": []
+ },
+ "sin6by": {
+  "fun": {
+   "m": 29,
+   "sh": 0,
+   "int": 447651.34,
+   "payoff": {
+    "a": 16,
+    "b": 29
+   },
+   "mv": {
+    "never": [
+     "Tarjeta A",
+     "Tarjeta B"
+    ]
+   },
+   "target": "Tarjeta A",
+   "more": [
+    "Tarjeta A"
+   ],
+   "filas": [
+    [
+     "Quitada",
+     40000,
+     true,
+     40000
+    ],
+    [
+     "Tarjeta A",
+     15000,
+     true,
+     15000
+    ],
+    [
+     "Tarjeta B",
+     9000,
+     true,
+     9000
+    ]
+   ],
+   "parts": {
+    "debt": 64000,
+    "paid": 64000
+   },
+   "wiNeed": [
+    600000,
+    600000
+   ]
+  },
+  "tab_today": "Hola\n\nHoy es miércoles 14 de octubre.\n\nTu próximo pago\nTodo lo de este mes está pagado\n\n₡64,000 en total. Nada más que hacer hasta tu día de pago, el 30.\n\nVer los 3 pagos del mes\n3 ya pagados\n›\nAnotar un pago extra\n›\nTu deuda, en horas de trabajo\n231 h\n7 h menos desde que empezaste\n›\nHasta tu día de pago\n₡436,000\nhasta el 30\n›\nTus próximos pasos\n2 de 4 listos\n01\nEmpezá tu ahorro de emergencia\nAunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva.\n›\nUn consejo\n\nUn mes de lo básico ahorrado evita que un imprevisto se vuelva deuda nueva.\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_debts": "Deudas\n\nTodo lo que estás pagando, en un solo lugar.\n\nDebés en total\n₡1,200,000\n\nEn 2 deudas.\n\nVer deuda por deuda\n›\nTus deudas\nTarjeta A\nmínimo ₡15,000 · 36% · pagado el 14\n₡600,000\n›\nTarjeta B\nmínimo ₡9,000 · 24% · pagado el 14\n₡600,000\n›\n+ Agregar una deuda\nTu plan\n₡60,000\n\nal mes, a tus deudas\n\nTus pagos\n₡24,000\nLo de más\n₡36,000\nAl mes, en total\n₡60,000\n\nPagás ₡60,000 al mes: ₡36,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nLo de más va a Tarjeta A. Terminás todo en unos 28 meses.\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso\nCuánto va a cada deuda este mes\nQuitada\npagado el 4\n₡40,000\n›\nTarjeta A\npagado el 14\n₡15,000\n›\nTarjeta B\npagado el 14\n₡9,000\n›\n\nSuman ₡64,000: más que tu pago del mes (₡60,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual.\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_savings": "Tu plata\n\nLo que te queda este mes.\n\nLo que te queda\n₡436,000\nPor día\n₡14,500\ndel mes, parejo\n›\nHasta tu día de pago\n16 días\nhasta el 30\n›\nLo básico hasta tu día de pago\n₡400,000\n\nte quedan de ₡400,000\n\nTu mes\nTe llega al mes\n₡900,000\n›\nLo básico\n−₡400,000\n›\nTus deudas\nPagadas ✓\n−₡64,000\n›\nAhorro de emergencia\nPor apartar, lo que puedas\n›\nLo que te queda\n₡436,000\n\nEl ✓ aparece solo cuando anotás el pago o lo que apartaste.\n\nGastos del año\n\nMarchamo, Riteve, clases, regalos de diciembre.\n\n+ Agregar un gasto del año\nAnotar a mano\n›\nPRO\nPresupuesto por grupo\n›\n¿Cómo funciona esta pantalla?\n›",
+  "tab_progress": "Progreso\n7 h\nhoras a casa\n\nFalta 1 h para una jornada completa.\n\nCuánto del camino llevás\n3%\n›\n\nTus intereses\n\n₡23,000\n\npagaste este año\n\nVer tus intereses\n›\nTu lista\n1\nLa próxima\nTarjeta A\nen 1 año y 3 meses\nene. 2028\n2\nTarjeta B\nen 2 años y 4 meses\nfeb. 2029\nAhorro de emergencia\n₡0\n\nTodavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta.\n\n1 mes\n2 meses\n3 meses\nAgregué\nUsé\nSiguiente paso\nfaltan ₡92,308\n›\n¿Querés ahorrar? Acá te ayudo\n›\nTus logros\n6 de 26\n›\nHistorial de pagos\n3\n›\n¿Cómo funciona esta pantalla?\n›",
+  "ysi": "Va a Tarjeta A.\n\nTerminás antes\n4 meses\nMenos intereses\n₡91,243",
+  "paso5": "‹ Atrás\nTu plan\nAsí arrancás\n\nAl mes\n\n₡60,000\n\n2 deudas\n\nTerminás\n\nfeb. 2029\n\nen 28 meses\n\nEmpezás por\n\nTarjeta A\n\nTus pagos\n₡24,000\nLo de más\nCambiar\n₡36,000\n\nEste mes pagás ₡64,000, porque ya anotaste pagos distintos a tu plan:\n\nQuitada\npagado el 4\n₡40,000\nTarjeta A\npagado el 14\n₡15,000\n›\nTarjeta B\npagado el 14\n₡9,000\n›\n\nTarjeta A queda en cero en enero de 2028\n\n₡51,000 pasan a Tarjeta B\n\nPodés cambiarlo en Deudas.\n\nEmpezar mi plan",
+  "errores": []
+ },
+ "v115": {
+  "fun": {
+   "m": 29,
+   "sh": 0,
+   "int": 447651.34,
+   "payoff": {
+    "a": 16,
+    "b": 29
+   },
+   "mv": {
+    "never": [
+     "Tarjeta A",
+     "Tarjeta B"
+    ]
+   },
+   "target": "Tarjeta A",
+   "more": [
+    "Tarjeta A"
+   ],
+   "filas": [
+    [
+     "Quitada",
+     40000,
+     true,
+     40000
+    ],
+    [
+     "Tarjeta A",
+     15000,
+     true,
+     15000
+    ],
+    [
+     "Tarjeta B",
+     9000,
+     true,
+     9000
+    ]
+   ],
+   "parts": {
+    "debt": 64000,
+    "paid": 64000
+   },
+   "wiNeed": [
+    600000,
+    600000
+   ]
+  },
+  "tab_today": "Hola\n\nHoy es miércoles 14 de octubre.\n\nTu próximo pago\nTodo lo de este mes está pagado\n\n₡64,000 en total. Nada más que hacer hasta tu día de pago, el 30.\n\nVer los 3 pagos del mes\n3 ya pagados\n›\nAnotar un pago extra\n›\nTu deuda, en horas de trabajo\n231 h\n7 h menos desde que empezaste\n›\nHasta tu día de pago\n₡436,000\nhasta el 30\n›\nTus próximos pasos\n2 de 4 listos\n01\nEmpezá tu ahorro de emergencia\nAunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva.\n›\nUn consejo\n\nUn mes de lo básico ahorrado evita que un imprevisto se vuelva deuda nueva.\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_debts": "Deudas\n\nTodo lo que estás pagando, en un solo lugar.\n\nDebés en total\n₡1,200,000\n\nEn 2 deudas.\n\nVer deuda por deuda\n›\nTus deudas\nTarjeta A\nmínimo ₡15,000 · 36% · toca pagar el 15\n₡600,000\n›\nTarjeta B\nmínimo ₡9,000 · 24% · toca pagar el 15\n₡600,000\n›\n+ Agregar una deuda\nTu plan\n₡60,000\n\nal mes, a tus deudas\n\nTus pagos\n₡24,000\nLo de más\n₡36,000\nAl mes, en total\n₡60,000\n\nPagás ₡60,000 al mes: ₡36,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nLo de más va a Tarjeta A. Terminás todo en unos 28 meses.\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso\nCuánto va a cada deuda este mes\nQuitada\npagado el 4\n₡40,000\n›\nTarjeta A\npagado el 14\n₡15,000\n›\nTarjeta B\npagado el 14\n₡9,000\n›\n\nSuman ₡64,000: más que tu pago del mes (₡60,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual.\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_savings": "Tu plata\n\nLo que te queda este mes.\n\nLo que te queda\n₡436,000\nPor día\n₡14,500\ndel mes, parejo\n›\nHasta tu día de pago\n16 días\nhasta el 30\n›\nLo básico hasta tu día de pago\n₡400,000\n\nte quedan de ₡400,000\n\nTu mes\nTe llega al mes\n₡900,000\n›\nLo básico\n−₡400,000\n›\nTus deudas\nPagadas este mes ✓\n−₡64,000\n›\nAhorro de emergencia\nPor apartar, lo que puedas\n›\nLo que te queda\n₡436,000\n\nEl ✓ aparece solo cuando anotás el pago o lo que apartaste.\n\nGastos del año\n\nMarchamo, Riteve, clases, regalos de diciembre.\n\n+ Agregar un gasto del año\nAnotar a mano\n›\nPRO\nPresupuesto por grupo\n›\n¿Cómo funciona esta pantalla?\n›",
+  "tab_progress": "Progreso\n7 h\nhoras a casa\n\nFalta 1 h para una jornada completa.\n\nCuánto del camino llevás\n3%\n›\n\nTus intereses\n\n₡23,000\n\npagaste este año\n\nVer tus intereses\n›\nTu lista\n1\nLa próxima\nTarjeta A\nen 1 año y 3 meses\nene. 2028\n2\nTarjeta B\nen 2 años y 4 meses\nfeb. 2029\nAhorro de emergencia\n₡0\n\nTodavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta.\n\n1 mes\n2 meses\n3 meses\nAgregué\nUsé\nSiguiente paso\nfaltan ₡92,308\n›\n¿Querés ahorrar? Acá te ayudo\n›\nTus logros\n6 de 26\n›\nHistorial de pagos\n3\n›\n¿Cómo funciona esta pantalla?\n›",
+  "ysi": "Va a Tarjeta A.\n\nTerminás antes\n4 meses\nMenos intereses\n₡91,243",
+  "paso5": "‹ Atrás\nTu plan\nAsí arrancás\n\nAl mes\n\n₡60,000\n\n2 deudas\n\nTerminás\n\nfeb. 2029\n\nen 28 meses\n\nEmpezás por\n\nTarjeta A\n\nTus pagos\n₡24,000\nLo de más\nCambiar\n₡36,000\n\nEste mes pagás ₡64,000, porque ya anotaste pagos distintos a tu plan:\n\nQuitada\npagado el 4\n₡40,000\nTarjeta A\npagado el 14\n₡15,000\n›\nTarjeta B\npagado el 14\n₡9,000\n›\n\nTarjeta A queda en cero en enero de 2028\n\n₡51,000 pasan a Tarjeta B\n\nPodés cambiarlo en Deudas.\n\nEmpezar mi plan",
+  "errores": []
+ }
+}

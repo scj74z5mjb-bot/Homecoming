@@ -1,0 +1,1 @@
+[{"id":"b_c6","base":"b","cmd":["python3","iniciotest.py"],"env":{"SOLO":"c6"}},{"id":"b_v4","base":"b","cmd":["python3","v751/v750-4.py"],"env":{}}]

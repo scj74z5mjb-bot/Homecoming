@@ -1,0 +1,1818 @@
+{
+ "inicio": "2026-11-14T09:40:57.223Z",
+ "loadavg": [
+  "0.32 0.33 0.16 1/289 3961",
+  "0.26 0.31 0.16 2/349 4033",
+  "0.76 0.43 0.20 2/285 4187"
+ ],
+ "runs": [
+  {
+   "cpu": 1,
+   "set": "normal",
+   "r": 0,
+   "start": {
+    "hoyRaf": 422.79999999993015,
+    "hoyPaint": 438.5,
+    "onb": null,
+    "dcl": 427.89999999990687,
+    "load": 432.5999999999767,
+    "fcp": 64
+   },
+   "longtasks": [
+    {
+     "s": 128,
+     "d": 69
+    },
+    {
+     "s": 198,
+     "d": 223
+    }
+   ],
+   "acts": [
+    {
+     "k": "tab:debts",
+     "c": {
+      "simulate": 21,
+      "plan": 2,
+      "monthPayments": 9,
+      "vDebts": 1,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "tlData": 1,
+      "render": 1
+     },
+     "t": {
+      "simulate": 3.6,
+      "plan": 0.5,
+      "monthPayments": 1.6,
+      "vDebts": 4.9,
+      "checkAchievements": 0.9,
+      "v8run": 13.8,
+      "tlData": 1.4,
+      "render": 30.4
+     },
+     "clk": [
+      40.5
+     ],
+     "key": [],
+     "inp": 56,
+     "evs": [
+      "pointerover:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "mouseover:56",
+      "pointerdown:56",
+      "mousedown:56",
+      "pointerup:56",
+      "mouseup:56",
+      "click:56",
+      "pointerover:56",
+      "mouseover:56",
+      "pointerout:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": []
+    },
+    {
+     "k": "tab:savings",
+     "c": {
+      "simulate": 23,
+      "monthPayments": 23,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "render": 1,
+      "proList": 6,
+      "bgState": 6,
+      "vSavings": 1
+     },
+     "t": {
+      "simulate": 2.2,
+      "monthPayments": 2.7,
+      "checkAchievements": 0.5,
+      "v8run": 7.3,
+      "render": 25.5,
+      "proList": 1,
+      "bgState": 3.2,
+      "vSavings": 5.8
+     },
+     "clk": [
+      33.79999999993015
+     ],
+     "key": [],
+     "inp": 48,
+     "evs": [
+      "pointerout:48",
+      "pointerleave:48",
+      "pointerover:48",
+      "pointerenter:48",
+      "mouseout:48",
+      "mouseover:48",
+      "pointerdown:48",
+      "mousedown:48",
+      "pointerup:48",
+      "mouseup:48",
+      "click:48",
+      "pointerover:48",
+      "mouseover:48",
+      "pointerout:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": []
+    },
+    {
+     "k": "tab:progress",
+     "c": {
+      "simulate": 26,
+      "plan": 2,
+      "monthPayments": 14,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "tlData": 1,
+      "render": 1,
+      "vProgress": 1
+     },
+     "t": {
+      "simulate": 3.5,
+      "plan": 0.3,
+      "monthPayments": 2.1,
+      "checkAchievements": 1.6,
+      "v8run": 8,
+      "tlData": 1.7,
+      "render": 24.5,
+      "vProgress": 6.7
+     },
+     "clk": [
+      32.699999999953434
+     ],
+     "key": [],
+     "inp": 48,
+     "evs": [
+      "pointerout:48",
+      "pointerleave:48",
+      "pointerover:48",
+      "pointerenter:48",
+      "mouseout:48",
+      "mouseover:48",
+      "pointerdown:48",
+      "mousedown:48",
+      "pointerup:48",
+      "mouseup:48",
+      "click:48",
+      "pointerover:48",
+      "mouseover:48",
+      "pointerout:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": []
+    },
+    {
+     "k": "tab:today",
+     "c": {
+      "simulate": 13,
+      "monthPayments": 13,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "render": 1,
+      "proList": 1,
+      "bgState": 1,
+      "vToday": 1
+     },
+     "t": {
+      "simulate": 1.5,
+      "monthPayments": 2.1,
+      "checkAchievements": 1.4,
+      "v8run": 4.2,
+      "render": 14.3,
+      "proList": 0.1,
+      "bgState": 0.3,
+      "vToday": 1.4
+     },
+     "clk": [
+      17.199999999953434
+     ],
+     "key": [],
+     "inp": 32,
+     "evs": [
+      "pointerdown:32",
+      "mousedown:32",
+      "pointerup:32",
+      "mouseup:32",
+      "click:32",
+      "pointerover:32",
+      "mouseover:32",
+      "pointerout:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": []
+    },
+    {
+     "k": "Hoy · Ver los pagos del mes",
+     "c": {
+      "simulate": 1,
+      "monthPayments": 1,
+      "openSheet": 1
+     },
+     "t": {
+      "simulate": 0.1,
+      "monthPayments": 0.2,
+      "openSheet": 7.4
+     },
+     "clk": [
+      15.099999999976717
+     ],
+     "key": [],
+     "inp": 24,
+     "evs": [
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerdown:24",
+      "mousedown:24",
+      "pointerup:24",
+      "mouseup:24",
+      "click:24"
+     ],
+     "lt": [],
+     "rows": 0
+    },
+    {
+     "k": "Deudas · Tu deuda total",
+     "c": {
+      "openSheet": 1
+     },
+     "t": {
+      "openSheet": 10.9
+     },
+     "clk": [
+      29.5
+     ],
+     "key": [],
+     "inp": 48,
+     "evs": [
+      "pointerout:48",
+      "pointerleave:48",
+      "pointerleave:48",
+      "pointerleave:48",
+      "pointerover:48",
+      "pointerenter:48",
+      "pointerenter:48",
+      "pointerenter:48",
+      "pointerenter:48",
+      "pointerenter:48",
+      "pointerenter:48",
+      "pointerenter:48",
+      "mouseout:48",
+      "mouseover:48",
+      "pointerdown:48",
+      "mousedown:48",
+      "pointerup:48",
+      "mouseup:48",
+      "click:48",
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24"
+     ],
+     "lt": [],
+     "rows": 5
+    },
+    {
+     "k": "Deudas · historial de una deuda",
+     "c": {
+      "openSheet": 1,
+      "payHours": 1
+     },
+     "t": {
+      "openSheet": 5.9,
+      "payHours": 0
+     },
+     "clk": [
+      14.800000000046566
+     ],
+     "key": [],
+     "inp": 32,
+     "evs": [
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerdown:32",
+      "mousedown:32",
+      "pointerup:32",
+      "mouseup:32",
+      "click:32",
+      "pointerout:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": [],
+     "rows": 3
+    },
+    {
+     "k": "Deudas · ¿Y si pago más?",
+     "c": {
+      "simulate": 13,
+      "plan": 1,
+      "monthPayments": 3,
+      "openSheet": 1
+     },
+     "t": {
+      "simulate": 2.1,
+      "plan": 0.2,
+      "monthPayments": 0.6,
+      "openSheet": 5.2
+     },
+     "clk": [
+      16.199999999953434
+     ],
+     "key": [],
+     "inp": 32,
+     "evs": [
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerdown:32",
+      "mousedown:32",
+      "pointerup:32",
+      "mouseup:32",
+      "click:32",
+      "pointerout:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": [],
+     "rows": 0
+    },
+    {
+     "k": "Tu plata · Lo que anotaste (gastos)",
+     "c": {
+      "proList": 1,
+      "openSheet": 1
+     },
+     "t": {
+      "proList": 0.3,
+      "openSheet": 16.6
+     },
+     "clk": [
+      33.90000000002328
+     ],
+     "key": [],
+     "inp": 56,
+     "evs": [
+      "pointerout:56",
+      "pointerleave:56",
+      "pointerleave:56",
+      "pointerleave:56",
+      "pointerover:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "mouseout:56",
+      "mouseover:56",
+      "pointerdown:56",
+      "mousedown:56",
+      "pointerup:56",
+      "mouseup:56",
+      "click:56",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32"
+     ],
+     "lt": [],
+     "rows": 146
+    },
+    {
+     "k": "Tu plata · gastos del año",
+     "c": {
+      "openSheet": 1
+     },
+     "t": {
+      "openSheet": 3.5
+     },
+     "clk": [
+      13.600000000093132
+     ],
+     "key": [],
+     "inp": 24,
+     "evs": [
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerdown:24",
+      "mousedown:24",
+      "pointerup:24",
+      "mouseup:24",
+      "click:24"
+     ],
+     "lt": [],
+     "rows": 2
+    },
+    {
+     "k": "Progreso · Historial de pagos",
+     "c": {
+      "openSheet": 1,
+      "payHours": 1,
+      "paysSorted": 1
+     },
+     "t": {
+      "openSheet": 5.8,
+      "payHours": 0,
+      "paysSorted": 0.2
+     },
+     "clk": [
+      15.699999999953434
+     ],
+     "key": [],
+     "inp": 24,
+     "evs": [
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerdown:24",
+      "mousedown:24",
+      "pointerup:24",
+      "mouseup:24",
+      "click:24"
+     ],
+     "lt": [],
+     "rows": 15
+    },
+    {
+     "k": "Progreso · Tus logros (álbum)",
+     "c": {
+      "simulate": 7,
+      "monthPayments": 7,
+      "openSheet": 1,
+      "achievementsHTML": 1
+     },
+     "t": {
+      "simulate": 0.7,
+      "monthPayments": 0.9,
+      "openSheet": 10.5,
+      "achievementsHTML": 2.8
+     },
+     "clk": [
+      21.399999999906868
+     ],
+     "key": [],
+     "inp": 40,
+     "evs": [
+      "pointerout:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerover:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "mouseout:40",
+      "mouseover:40",
+      "pointerdown:40",
+      "mousedown:40",
+      "pointerup:40",
+      "mouseup:40",
+      "click:40",
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24"
+     ],
+     "lt": [],
+     "rows": 0
+    },
+    {
+     "k": "Progreso · Tus intereses",
+     "c": {
+      "simulate": 10,
+      "plan": 1,
+      "monthPayments": 1,
+      "openSheet": 1
+     },
+     "t": {
+      "simulate": 0.4,
+      "plan": 0.1,
+      "monthPayments": 0.1,
+      "openSheet": 5.8
+     },
+     "clk": [
+      10.5
+     ],
+     "key": [],
+     "inp": 24,
+     "evs": [
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerdown:24",
+      "mousedown:24",
+      "pointerup:24",
+      "mouseup:24",
+      "click:24",
+      "pointerout:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": [],
+     "rows": 0
+    },
+    {
+     "k": "Progreso · Entradas y salidas del ahorro",
+     "c": {
+      "openSheet": 1
+     },
+     "t": {
+      "openSheet": 4.3
+     },
+     "clk": [
+      13.699999999953434
+     ],
+     "key": [],
+     "inp": 24,
+     "evs": [
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerdown:24",
+      "mousedown:24",
+      "pointerup:24",
+      "mouseup:24",
+      "click:24"
+     ],
+     "lt": [],
+     "rows": 4
+    },
+    {
+     "k": "Barra · Anotar",
+     "c": {
+      "simulate": 3,
+      "monthPayments": 3,
+      "proList": 1,
+      "bgState": 1,
+      "openSheet": 1
+     },
+     "t": {
+      "simulate": 0.2,
+      "monthPayments": 0.4,
+      "proList": 0.1,
+      "bgState": 0.5,
+      "openSheet": 4.2
+     },
+     "clk": [
+      12.29999999993015
+     ],
+     "key": [],
+     "inp": 32,
+     "evs": [
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerdown:32",
+      "mousedown:32",
+      "pointerup:32",
+      "mouseup:32",
+      "click:32",
+      "pointerout:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": [],
+     "rows": 0
+    },
+    {
+     "k": "Escribir 5 cifras en el monto",
+     "c": {},
+     "t": {},
+     "clk": [],
+     "key": [
+      4.5,
+      2.800000000046566,
+      1.5,
+      2.400000000023283,
+      2.900000000023283
+     ],
+     "inp": 32,
+     "evs": [
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:24",
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:24",
+      "keydown:32",
+      "keypress:32",
+      "beforeinput:32",
+      "input:32",
+      "keydown:32",
+      "keypress:32",
+      "beforeinput:32",
+      "input:32",
+      "keydown:32",
+      "keypress:32",
+      "beforeinput:32",
+      "input:32"
+     ],
+     "lt": []
+    },
+    {
+     "k": "Anotar el gasto (tocar Anotar)",
+     "c": {
+      "simulate": 23,
+      "monthPayments": 23,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "render": 1,
+      "proList": 6,
+      "bgState": 6,
+      "vSavings": 1,
+      "save": 1
+     },
+     "t": {
+      "simulate": 2.1,
+      "monthPayments": 2.7,
+      "checkAchievements": 0.6,
+      "v8run": 6.5,
+      "render": 21.1,
+      "proList": 2,
+      "bgState": 3.9,
+      "vSavings": 5.1,
+      "save": 0.9
+     },
+     "clk": [
+      29.400000000023283
+     ],
+     "key": [],
+     "inp": 64,
+     "evs": [
+      "pointerout:64",
+      "pointerleave:64",
+      "pointerleave:64",
+      "pointerover:64",
+      "pointerenter:64",
+      "pointerenter:64",
+      "mouseout:64",
+      "mouseover:64",
+      "pointerdown:64",
+      "mousedown:64",
+      "pointerup:64",
+      "mouseup:64",
+      "click:64",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerout:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32"
+     ],
+     "lt": [],
+     "gastos": 466
+    },
+    {
+     "k": "Escribir 6 cifras en ¿Y si pago más?",
+     "c": {
+      "simulate": 60,
+      "plan": 6,
+      "monthPayments": 12
+     },
+     "t": {
+      "simulate": 4.6,
+      "plan": 0.7,
+      "monthPayments": 2.1
+     },
+     "clk": [],
+     "key": [
+      4.799999999930151,
+      6.800000000046566,
+      4.800000000046566,
+      4.300000000046566,
+      5.5,
+      7.200000000069849
+     ],
+     "inp": null,
+     "evs": [],
+     "lt": []
+    }
+   ],
+   "errs": []
+  },
+  {
+   "cpu": 1,
+   "set": "pesado",
+   "r": 0,
+   "start": {
+    "hoyRaf": 619.4000000000233,
+    "hoyPaint": 657.0999999999767,
+    "onb": null,
+    "dcl": 637.4000000000233,
+    "load": 640.8000000000466,
+    "fcp": 76
+   },
+   "longtasks": [
+    {
+     "s": 157,
+     "d": 88
+    },
+    {
+     "s": 246,
+     "d": 371
+    }
+   ],
+   "acts": [
+    {
+     "k": "tab:debts",
+     "c": {
+      "simulate": 23,
+      "plan": 2,
+      "monthPayments": 11,
+      "vDebts": 1,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "tlData": 1,
+      "render": 1
+     },
+     "t": {
+      "simulate": 13.8,
+      "plan": 1.7,
+      "monthPayments": 28.6,
+      "vDebts": 34.9,
+      "checkAchievements": 39.1,
+      "v8run": 60,
+      "tlData": 9.2,
+      "render": 149.2
+     },
+     "clk": [
+      161.30000000004657
+     ],
+     "key": [],
+     "inp": 192,
+     "evs": [
+      "pointerover:192",
+      "pointerenter:192",
+      "pointerenter:192",
+      "pointerenter:192",
+      "pointerenter:192",
+      "pointerenter:192",
+      "pointerenter:192",
+      "mouseover:192",
+      "pointerdown:192",
+      "mousedown:192",
+      "pointerup:192",
+      "mouseup:192",
+      "click:192",
+      "pointerover:192",
+      "mouseover:192",
+      "pointerout:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32"
+     ],
+     "lt": [
+      155
+     ]
+    },
+    {
+     "k": "tab:savings",
+     "c": {
+      "simulate": 23,
+      "monthPayments": 23,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "render": 1,
+      "proList": 6,
+      "bgState": 6,
+      "vSavings": 1
+     },
+     "t": {
+      "simulate": 7.1,
+      "monthPayments": 92.9,
+      "checkAchievements": 66.9,
+      "v8run": 10.2,
+      "render": 184.3,
+      "proList": 9.2,
+      "bgState": 51.6,
+      "vSavings": 92.1
+     },
+     "clk": [
+      195.5
+     ],
+     "key": [],
+     "inp": 208,
+     "evs": [
+      "pointerout:208",
+      "pointerleave:208",
+      "pointerover:208",
+      "pointerenter:208",
+      "mouseout:208",
+      "mouseover:208",
+      "pointerdown:208",
+      "mousedown:208",
+      "pointerup:208",
+      "mouseup:208",
+      "click:208",
+      "pointerover:208",
+      "mouseover:208",
+      "pointerout:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": [
+      188
+     ]
+    },
+    {
+     "k": "tab:progress",
+     "c": {
+      "simulate": 64,
+      "plan": 2,
+      "monthPayments": 12,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "tlData": 1,
+      "render": 1,
+      "vProgress": 1
+     },
+     "t": {
+      "simulate": 9.6,
+      "plan": 0.9,
+      "monthPayments": 41.3,
+      "checkAchievements": 61.4,
+      "v8run": 10.4,
+      "tlData": 12,
+      "render": 181.2,
+      "vProgress": 101.2
+     },
+     "clk": [
+      188.59999999997672
+     ],
+     "key": [],
+     "inp": 200,
+     "evs": [
+      "pointerout:200",
+      "pointerleave:200",
+      "pointerover:200",
+      "pointerenter:200",
+      "mouseout:200",
+      "mouseover:200",
+      "pointerdown:200",
+      "mousedown:200",
+      "pointerup:200",
+      "mouseup:200",
+      "click:200",
+      "pointerover:200",
+      "mouseover:200",
+      "pointerout:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": [
+      184
+     ]
+    },
+    {
+     "k": "tab:today",
+     "c": {
+      "simulate": 13,
+      "monthPayments": 13,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "render": 1,
+      "proList": 1,
+      "bgState": 1,
+      "vToday": 1
+     },
+     "t": {
+      "simulate": 3.2,
+      "monthPayments": 38.5,
+      "checkAchievements": 50.1,
+      "v8run": 6.5,
+      "render": 93.6,
+      "proList": 1,
+      "bgState": 7,
+      "vToday": 29
+     },
+     "clk": [
+      98.69999999995343
+     ],
+     "key": [],
+     "inp": 104,
+     "evs": [
+      "pointerout:104",
+      "pointerleave:104",
+      "pointerover:104",
+      "pointerenter:104",
+      "mouseout:104",
+      "mouseover:104",
+      "pointerdown:104",
+      "mousedown:104",
+      "pointerup:104",
+      "mouseup:104",
+      "click:104",
+      "pointerover:104",
+      "mouseover:104"
+     ],
+     "lt": [
+      95
+     ]
+    },
+    {
+     "k": "Hoy · Ver los pagos del mes",
+     "c": {
+      "simulate": 1,
+      "monthPayments": 1,
+      "openSheet": 1
+     },
+     "t": {
+      "simulate": 0.2,
+      "monthPayments": 2.9,
+      "openSheet": 12.2
+     },
+     "clk": [
+      25.400000000023283
+     ],
+     "key": [],
+     "inp": 40,
+     "evs": [
+      "pointerout:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerover:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "mouseout:40",
+      "mouseover:40",
+      "pointerdown:40",
+      "mousedown:40",
+      "pointerup:40",
+      "mouseup:40",
+      "click:40",
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24"
+     ],
+     "lt": [],
+     "rows": 0
+    },
+    {
+     "k": "Deudas · Tu deuda total",
+     "c": {
+      "openSheet": 1
+     },
+     "t": {
+      "openSheet": 11.8
+     },
+     "clk": [
+      37
+     ],
+     "key": [],
+     "inp": 56,
+     "evs": [
+      "pointerout:56",
+      "pointerleave:56",
+      "pointerleave:56",
+      "pointerleave:56",
+      "pointerover:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "pointerenter:56",
+      "mouseout:56",
+      "mouseover:56",
+      "pointerdown:56",
+      "mousedown:56",
+      "pointerup:56",
+      "mouseup:56",
+      "click:56",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32"
+     ],
+     "lt": [],
+     "rows": 45
+    },
+    {
+     "k": "Deudas · historial de una deuda",
+     "c": {
+      "openSheet": 1,
+      "payHours": 1
+     },
+     "t": {
+      "openSheet": 7.3,
+      "payHours": 0.6
+     },
+     "clk": [
+      18.699999999953434
+     ],
+     "key": [],
+     "inp": 40,
+     "evs": [
+      "pointerout:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerover:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "mouseout:40",
+      "mouseover:40",
+      "pointerdown:40",
+      "mousedown:40",
+      "pointerup:40",
+      "mouseup:40",
+      "click:40",
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24"
+     ],
+     "lt": [],
+     "rows": 4
+    },
+    {
+     "k": "Deudas · ¿Y si pago más?",
+     "c": {
+      "simulate": 13,
+      "plan": 1,
+      "monthPayments": 3,
+      "openSheet": 1
+     },
+     "t": {
+      "simulate": 5,
+      "plan": 0.2,
+      "monthPayments": 9.1,
+      "openSheet": 6.3
+     },
+     "clk": [
+      45.70000000006985
+     ],
+     "key": [],
+     "inp": 64,
+     "evs": [
+      "pointerout:64",
+      "pointerleave:64",
+      "pointerleave:64",
+      "pointerleave:64",
+      "pointerleave:64",
+      "pointerleave:64",
+      "pointerleave:64",
+      "pointerover:64",
+      "pointerenter:64",
+      "pointerenter:64",
+      "pointerenter:64",
+      "mouseout:64",
+      "mouseover:64",
+      "pointerdown:64",
+      "mousedown:64",
+      "pointerup:64",
+      "mouseup:64",
+      "click:64",
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24"
+     ],
+     "lt": [],
+     "rows": 0
+    },
+    {
+     "k": "Tu plata · Lo que anotaste (gastos)",
+     "c": {
+      "proList": 1,
+      "openSheet": 1
+     },
+     "t": {
+      "proList": 1.3,
+      "openSheet": 19.6
+     },
+     "clk": [
+      40.09999999997672
+     ],
+     "key": [],
+     "inp": 64,
+     "evs": [
+      "pointerout:64",
+      "pointerleave:64",
+      "pointerleave:64",
+      "pointerleave:64",
+      "pointerover:64",
+      "pointerenter:64",
+      "pointerenter:64",
+      "pointerenter:64",
+      "pointerenter:64",
+      "pointerenter:64",
+      "pointerenter:64",
+      "mouseout:64",
+      "mouseover:64",
+      "pointerdown:64",
+      "mousedown:64",
+      "pointerup:64",
+      "mouseup:64",
+      "click:64",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32"
+     ],
+     "lt": [],
+     "rows": 208
+    },
+    {
+     "k": "Tu plata · gastos del año",
+     "c": {
+      "openSheet": 1
+     },
+     "t": {
+      "openSheet": 3.6
+     },
+     "clk": [
+      13.5
+     ],
+     "key": [],
+     "inp": 24,
+     "evs": [
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerdown:24",
+      "mousedown:24",
+      "pointerup:24",
+      "mouseup:24",
+      "click:24"
+     ],
+     "lt": [],
+     "rows": 2
+    },
+    {
+     "k": "Progreso · Historial de pagos",
+     "c": {
+      "openSheet": 1,
+      "payHours": 1,
+      "paysSorted": 1
+     },
+     "t": {
+      "openSheet": 66.2,
+      "payHours": 0.3,
+      "paysSorted": 0.4
+     },
+     "clk": [
+      161.69999999995343
+     ],
+     "key": [],
+     "inp": 168,
+     "evs": [
+      "pointerout:168",
+      "pointerleave:168",
+      "pointerleave:168",
+      "pointerleave:168",
+      "pointerover:168",
+      "pointerenter:168",
+      "pointerenter:168",
+      "pointerenter:168",
+      "pointerenter:168",
+      "pointerenter:168",
+      "pointerenter:168",
+      "mouseout:168",
+      "mouseover:168",
+      "pointerdown:168",
+      "mousedown:168",
+      "pointerup:168",
+      "mouseup:168",
+      "click:168",
+      "pointerout:48",
+      "pointerleave:48",
+      "pointerleave:48",
+      "pointerleave:48",
+      "pointerleave:48",
+      "pointerleave:48",
+      "pointerleave:48",
+      "pointerover:48",
+      "pointerenter:48",
+      "mouseout:48",
+      "mouseover:48"
+     ],
+     "lt": [
+      114
+     ],
+     "rows": 1163
+    },
+    {
+     "k": "Progreso · Tus logros (álbum)",
+     "c": {
+      "simulate": 5,
+      "monthPayments": 5,
+      "openSheet": 1,
+      "achievementsHTML": 1
+     },
+     "t": {
+      "simulate": 2,
+      "monthPayments": 16.8,
+      "openSheet": 10,
+      "achievementsHTML": 70.4
+     },
+     "clk": [
+      90.80000000004657
+     ],
+     "key": [],
+     "inp": 112,
+     "evs": [
+      "pointerout:112",
+      "pointerleave:112",
+      "pointerleave:112",
+      "pointerleave:112",
+      "pointerover:112",
+      "pointerenter:112",
+      "pointerenter:112",
+      "pointerenter:112",
+      "mouseout:112",
+      "mouseover:112",
+      "pointerdown:112",
+      "mousedown:112",
+      "pointerup:112",
+      "mouseup:112",
+      "click:112",
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24"
+     ],
+     "lt": [
+      85
+     ],
+     "rows": 0
+    },
+    {
+     "k": "Progreso · Tus intereses",
+     "c": {
+      "simulate": 50,
+      "plan": 1,
+      "monthPayments": 1,
+      "openSheet": 1
+     },
+     "t": {
+      "simulate": 3.4,
+      "plan": 0.4,
+      "monthPayments": 5.3,
+      "openSheet": 6.2
+     },
+     "clk": [
+      29.599999999976717
+     ],
+     "key": [],
+     "inp": 40,
+     "evs": [
+      "pointerout:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerleave:40",
+      "pointerover:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "pointerenter:40",
+      "mouseout:40",
+      "mouseover:40",
+      "pointerdown:40",
+      "mousedown:40",
+      "pointerup:40",
+      "mouseup:40",
+      "click:40",
+      "pointerout:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerleave:16",
+      "pointerover:16",
+      "pointerenter:16",
+      "mouseout:16",
+      "mouseover:16"
+     ],
+     "lt": [],
+     "rows": 0
+    },
+    {
+     "k": "Progreso · Entradas y salidas del ahorro",
+     "c": {
+      "openSheet": 1
+     },
+     "t": {
+      "openSheet": 6.2
+     },
+     "clk": [
+      13.5
+     ],
+     "key": [],
+     "inp": 24,
+     "evs": [
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerdown:24",
+      "mousedown:24",
+      "pointerup:24",
+      "mouseup:24",
+      "click:24"
+     ],
+     "lt": [],
+     "rows": 29
+    },
+    {
+     "k": "Barra · Anotar",
+     "c": {
+      "simulate": 3,
+      "monthPayments": 3,
+      "proList": 1,
+      "bgState": 1,
+      "openSheet": 1
+     },
+     "t": {
+      "simulate": 1.1,
+      "monthPayments": 9.8,
+      "proList": 1.1,
+      "bgState": 8.1,
+      "openSheet": 3.7
+     },
+     "clk": [
+      17.599999999976717
+     ],
+     "key": [],
+     "inp": 24,
+     "evs": [
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerdown:24",
+      "mousedown:24",
+      "pointerup:24",
+      "mouseup:24",
+      "click:24"
+     ],
+     "lt": [],
+     "rows": 0
+    },
+    {
+     "k": "Escribir 5 cifras en el monto",
+     "c": {},
+     "t": {},
+     "clk": [],
+     "key": [
+      3.3999999999068677,
+      2,
+      1.6000000000931323,
+      2.400000000023283,
+      1.599999999976717
+     ],
+     "inp": 24,
+     "evs": [
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:24",
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:16",
+      "keydown:16",
+      "keypress:16",
+      "beforeinput:16",
+      "input:16",
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:24",
+      "keydown:16",
+      "keypress:16",
+      "beforeinput:16",
+      "input:16"
+     ],
+     "lt": []
+    },
+    {
+     "k": "Anotar el gasto (tocar Anotar)",
+     "c": {
+      "simulate": 23,
+      "monthPayments": 23,
+      "checkAchievements": 1,
+      "v8run": 12,
+      "render": 1,
+      "proList": 6,
+      "bgState": 6,
+      "vSavings": 1,
+      "save": 1
+     },
+     "t": {
+      "simulate": 8.8,
+      "monthPayments": 97.1,
+      "checkAchievements": 59.5,
+      "v8run": 5.4,
+      "render": 169.5,
+      "proList": 12.1,
+      "bgState": 69.9,
+      "vSavings": 97.3,
+      "save": 13.9
+     },
+     "clk": [
+      194.5
+     ],
+     "key": [],
+     "inp": 216,
+     "evs": [
+      "pointerout:216",
+      "pointerleave:216",
+      "pointerleave:216",
+      "pointerover:216",
+      "pointerenter:216",
+      "pointerenter:216",
+      "mouseout:216",
+      "mouseover:216",
+      "pointerdown:216",
+      "mousedown:216",
+      "pointerup:216",
+      "mouseup:216",
+      "click:216",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "pointerenter:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerout:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerleave:24",
+      "pointerover:24",
+      "mouseout:24",
+      "mouseover:24",
+      "pointerout:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "mouseout:32",
+      "mouseover:32",
+      "pointerout:32",
+      "pointerleave:32",
+      "pointerover:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "pointerenter:32",
+      "mouseout:32",
+      "mouseover:32"
+     ],
+     "lt": [
+      188
+     ],
+     "gastos": 5073
+    },
+    {
+     "k": "Escribir 6 cifras en ¿Y si pago más?",
+     "c": {
+      "simulate": 60,
+      "plan": 6,
+      "monthPayments": 12
+     },
+     "t": {
+      "simulate": 13.7,
+      "plan": 1.8,
+      "monthPayments": 36.6
+     },
+     "clk": [],
+     "key": [
+      25,
+      23.400000000023283,
+      24.400000000023283,
+      23.29999999993015,
+      26.599999999976717,
+      24.5
+     ],
+     "inp": 32,
+     "evs": [
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:24",
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:24",
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:24",
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:24",
+      "keydown:32",
+      "keypress:32",
+      "beforeinput:32",
+      "input:24",
+      "keydown:24",
+      "keypress:24",
+      "beforeinput:24",
+      "input:24"
+     ],
+     "lt": []
+    }
+   ],
+   "errs": []
+  }
+ ]
+}

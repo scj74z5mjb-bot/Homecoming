@@ -1,0 +1,108 @@
+[
+ {
+  "k": 147,
+  "lang": "es",
+  "met": "avalanche",
+  "bud": 33000,
+  "extra": 11999,
+  "cero_hoy": false,
+  "tuplan": "₡5,000 › Moto Verde pagado el 5 ₡16,000 › Suman ₡261,083: más que tu pago del mes (₡33,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+  "va": [
+   "Moto Verde"
+  ],
+  "modelo": [
+   "Moto Verde"
+  ],
+  "hits1": [
+   "Moto Verde"
+  ],
+  "N": 15,
+  "p5": {
+   "start": "Visa Roja",
+   "endh": "en 15 meses"
+  },
+  "ysi": "Con ₡1, Visa Roja queda pagada. Los otros ₡14,999 van a Moto Verde. Terminás 1 mes antes y pagás ₡7,637 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un p",
+  "fallas": [
+   "«Empezás por Visa Roja» y el modelo Moto Verde",
+   "¿Y si…? nombra primero «Visa Roja» y el modelo ['Moto Verde']: «Con ₡1, Visa Roja queda pagada. Los otros ₡14,999 van a Moto Verde. Terminás 1 mes antes y pagás ₡7,637 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Visa Roja y ₡14,999 a Moto Verde.»"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.2,
+     "apr": 36.48,
+     "min": 12000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 47530.0,
+     "apr": 36,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 313728.0,
+     "apr": 36.48,
+     "min": 16000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 240083,
+     "interest": 7083.2,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 12000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 5000,
+     "interest": 1530.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 16000,
+     "interest": 9728.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 33000,
+   "met": "avalanche",
+   "monto": 15000
+  }
+ }
+]

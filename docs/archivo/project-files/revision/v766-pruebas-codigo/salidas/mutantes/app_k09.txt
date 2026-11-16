@@ -1,0 +1,374 @@
+{
+ "caso": "t66-u6a",
+ "app": "…/r766/mut/k09",
+ "letra": "la del contenedor",
+ "info_1_malos": [],
+ "ok_1_ajustes_112": true,
+ "ok_1_modelo": true,
+ "errores_1": [],
+ "errores_2_1000000_1": [],
+ "errores_2_1000000_20": [],
+ "errores_2_1000000_37,5": [],
+ "ok_13_claves": true,
+ "info_13_claves": [
+  "aguinaldo",
+  "budget",
+  "cur",
+  "debts",
+  "essentials",
+  "fund",
+  "hours",
+  "lang",
+  "method",
+  "name",
+  "nameAsked",
+  "onboarded",
+  "payday",
+  "payments",
+  "planDone",
+  "salary",
+  "theme",
+  "tips",
+  "toured",
+  "yearly"
+ ],
+ "errores_2_1000000_40": [],
+ "errores_2_1000000_48": [],
+ "errores_2_1000000_60": [],
+ "errores_2_1000000_112": [],
+ "errores_2_450000_1": [],
+ "errores_2_450000_20": [],
+ "errores_2_450000_37,5": [],
+ "errores_2_450000_40": [],
+ "errores_2_450000_48": [],
+ "errores_2_450000_60": [],
+ "errores_2_450000_112": [],
+ "errores_2_2500000_1": [],
+ "errores_2_2500000_20": [],
+ "errores_2_2500000_37,5": [],
+ "errores_2_2500000_40": [],
+ "errores_2_2500000_48": [],
+ "errores_2_2500000_60": [],
+ "errores_2_2500000_112": [],
+ "info_2": {
+  "1000000_650000_1": [
+   6,
+   6,
+   4,
+   6,
+   4
+  ],
+  "1000000_650000_20": [
+   134,
+   134,
+   87,
+   134,
+   87
+  ],
+  "1000000_650000_37,5": [
+   246,
+   246,
+   160,
+   254,
+   165
+  ],
+  "1000000_650000_40": [
+   266,
+   266,
+   173,
+   266,
+   173
+  ],
+  "1000000_650000_48": [
+   320,
+   320,
+   208,
+   320,
+   208
+  ],
+  "1000000_650000_60": [
+   400,
+   400,
+   260,
+   400,
+   260
+  ],
+  "1000000_650000_112": [
+   746,
+   746,
+   485,
+   746,
+   485
+  ],
+  "450000_380000_1": [
+   5,
+   5,
+   4,
+   5,
+   4
+  ],
+  "450000_380000_20": [
+   103,
+   103,
+   87,
+   103,
+   87
+  ],
+  "450000_380000_37,5": [
+   189,
+   189,
+   160,
+   195,
+   165
+  ],
+  "450000_380000_40": [
+   205,
+   205,
+   173,
+   205,
+   173
+  ],
+  "450000_380000_48": [
+   246,
+   246,
+   208,
+   246,
+   208
+  ],
+  "450000_380000_60": [
+   308,
+   308,
+   260,
+   308,
+   260
+  ],
+  "450000_380000_112": [
+   574,
+   574,
+   485,
+   574,
+   485
+  ],
+  "2500000_1450000_1": [
+   7,
+   7,
+   4,
+   7,
+   4
+  ],
+  "2500000_1450000_20": [
+   150,
+   150,
+   87,
+   150,
+   87
+  ],
+  "2500000_1450000_37,5": [
+   276,
+   276,
+   160,
+   284,
+   165
+  ],
+  "2500000_1450000_40": [
+   298,
+   298,
+   173,
+   298,
+   173
+  ],
+  "2500000_1450000_48": [
+   359,
+   359,
+   208,
+   359,
+   208
+  ],
+  "2500000_1450000_60": [
+   448,
+   448,
+   260,
+   448,
+   260
+  ],
+  "2500000_1450000_112": [
+   836,
+   836,
+   485,
+   836,
+   485
+  ]
+ },
+ "ok_2_revelacion_igual_hoy_y_modelo": false,
+ "info_2_malos": [
+  "1000000_650000_37,5",
+  "450000_380000_37,5",
+  "2500000_1450000_37,5"
+ ],
+ "ok_2_60h_400": true,
+ "ok_11_hoy": true,
+ "info_11_hoy": "Tu deuda, en horas de trabajo 484 h ›",
+ "ok_11_dona": true,
+ "info_11_dona": [
+  "74% | 26% | ₡1,210,000 | Debés en total | 484 h de trabajo",
+  484
+ ],
+ "ok_11_historial": true,
+ "info_11_historial": [
+  "Tarjeta Sus datos Cambiar Saldo ₡310,000 Tasa al año 36% Pago mínimo ₡15,000 Día que toca pagar 5 HISTORIAL DE PAGOS Pagaste en total ₡65,000 Bajó la deuda ₡58,000 Intereses ₡7,000 Horas a casa 23 h Pagos anotados 2 20 de septiembre de 2026",
+  {
+   "p1": 16,
+   "p2": 32,
+   "p3": 7
+  }
+ ],
+ "ok_11_csv": true,
+ "info_11_csv": [
+  {
+   "2026-09-05": "16",
+   "2026-09-15": "32",
+   "2026-09-20": "7"
+  },
+  {
+   "p1": 16,
+   "p2": 32,
+   "p3": 7
+  }
+ ],
+ "ok_control_11_no_es_173": true,
+ "errores_11": [],
+ "_resultado": "FALLA: ok_2_revelacion_igual_hoy_y_modelo"
+}
+{
+ "caso": "t66-u6b",
+ "app": "…/r766/mut/k09",
+ "letra": "la del contenedor",
+ "info_9": [
+  "Paso 1 de 4",
+  "Paso 2 de 4",
+  "Paso 3 de 4",
+  "Paso 4 de 4"
+ ],
+ "ok_9_contador": true,
+ "ok_control_hay_pregunta_de_horas": true,
+ "ok_15_nada_marcado": true,
+ "ok_15_sin_elegir_pick": true,
+ "info_15": [
+  [
+   [
+    "20 h 5 días de 4 horas",
+    false
+   ],
+   [
+    "40 h 5 días de 8 horas",
+    false
+   ],
+   [
+    "48 h 6 días de 8 horas",
+    true
+   ],
+   [
+    "60 h 6 días de 10 horas",
+    false
+   ],
+   [
+    "Otro número",
+    false
+   ]
+  ],
+  [
+   [
+    "20 h 5 días de 4 horas",
+    true
+   ],
+   [
+    "40 h 5 días de 8 horas",
+    false
+   ],
+   [
+    "48 h 6 días de 8 horas",
+    false
+   ],
+   [
+    "60 h 6 días de 10 horas",
+    false
+   ],
+   [
+    "Otro número",
+    false
+   ]
+  ]
+ ],
+ "ok_15_una_a_la_vez": true,
+ "ok_15_otro_abre_y_desmarca": true,
+ "ok_10b_sin_coma": true,
+ "info_10b": [
+  "onbIn",
+  "1000",
+  "numeric"
+ ],
+ "ok_15_recarga_campo": true,
+ "errores_9_15": [],
+ "ok_control_10b_monto_con_coma": true,
+ "errores_10c": [],
+ "ok_3_no_se_frase": true,
+ "ok_16_no_se_vuelve_sin_marca": true,
+ "ok_3_escribir_50_apaga_no_se": true,
+ "ok_3_40_frase_de_siempre": true,
+ "ok_16_atras_con_40": true,
+ "ok_16_atras_navegador": true,
+ "ok_3_40_guarda_173": true,
+ "errores_3": [],
+ "ok_3_no_se_guarda_173": true,
+ "errores_3b": [],
+ "ok_4_fuera_de_rango_no_avanza": true,
+ "info_4_malos": [],
+ "errores_4": [],
+ "errores_4_1": [],
+ "errores_4_112": [],
+ "errores_4_40 horas": [],
+ "errores_4_37,5": [],
+ "errores_4_-5": [],
+ "ok_4_en_rango_pasa": false,
+ "info_4_pasan_malos": [
+  [
+   "37,5",
+   160,
+   165
+  ]
+ ],
+ "ok_5a_avisa_en_plata": true,
+ "ok_5a_segunda_pasa": true,
+ "errores_5a": [],
+ "ok_5b_40_no_avisa": true,
+ "ok_5b_60_avisa_462": true,
+ "ok_5b_segunda_pasa": true,
+ "ok_5b_mismo_por_hora_que_la_revelacion": true,
+ "ok_5c_avisa_otra_vez": true,
+ "errores_5b": [],
+ "ok_5d_no_se_avisa": true,
+ "ok_5d_segunda_pasa": true,
+ "ok_7_idioma_conserva": true,
+ "ok_7_aviso_otra_vez": true,
+ "errores_7": [],
+ "ok_7_idioma_conserva_campo": true,
+ "errores_7b": [],
+ "ok_6_recarga_horas_48": true,
+ "ok_6_recarga_revelacion_208": true,
+ "info_6": [
+  320,
+  320
+ ],
+ "errores_6": [],
+ "errores_6_113": [],
+ "errores_6_abc": [],
+ "errores_6_NaN": [],
+ "errores_6_{'a': 1}": [],
+ "ok_6_borrador_malo_no_pasa": true,
+ "info_6_malos": [],
+ "ok_17_nada_marcado": true,
+ "ok_17_recarga_no_salta": true,
+ "errores_17": [],
+ "_resultado": "FALLA: ok_4_en_rango_pasa"
+}
+{"resumen": "v766test", "fallan": ["t66-u6a", "t66-u6b"]}

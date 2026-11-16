@@ -1,0 +1,307 @@
+[
+ {
+  "id": "M01",
+  "que": "#intCard: total del año +₡1",
+  "antes": "<div class=\"big\">${money(Y.T)}</div><p class=\"hint\">${t('int_paid_y')}",
+  "despues": "<div class=\"big\">${money(Y.T+1)}</div><p class=\"hint\">${t('int_paid_y')}",
+  "cmd": [
+   "python3",
+   "v7111test.py"
+  ],
+  "env": {
+   "V7111_HTML": "{HTML}",
+   "V7111_REF": "<trabajo>/k35/v110.html",
+   "SOLO": "intereses"
+  }
+ },
+ {
+  "id": "M02",
+  "que": "#intCard: «Con tu plan te ahorrás» +₡1",
+  "antes": "mxRun(t('int_saves'),money(V.save))",
+  "despues": "mxRun(t('int_saves'),money(V.save+1))",
+  "cmd": [
+   "python3",
+   "v7111test.py"
+  ],
+  "env": {
+   "V7111_HTML": "{HTML}",
+   "V7111_REF": "<trabajo>/k35/v110.html",
+   "SOLO": "intereses"
+  }
+ },
+ {
+  "id": "M03",
+  "que": "#intCard: fila del ahorro también con ₡0",
+  "antes": "V&&!V.never.length&&V.save>0?mxRun(t('int_saves')",
+  "despues": "V&&!V.never.length&&V.save>=0?mxRun(t('int_saves')",
+  "cmd": [
+   "python3",
+   "v7111test.py"
+  ],
+  "env": {
+   "V7111_HTML": "{HTML}",
+   "V7111_REF": "<trabajo>/k35/v110.html",
+   "SOLO": "intereses"
+  }
+ },
+ {
+  "id": "M04",
+  "que": "hoja intereses: «terminás …» de Con tu plan +1 mes",
+  "antes": "t('int_end',{t:tlIn(V.mA)})",
+  "despues": "t('int_end',{t:tlIn(V.mA+1)})",
+  "cmd": [
+   "python3",
+   "v7106test.py"
+  ],
+  "env": {
+   "V7106_HTML": "{HTML}",
+   "SOLO": "ejemplo,referencia,bordes"
+  }
+ },
+ {
+  "id": "M05",
+  "que": "hoja intereses: «terminás …» de Solo el mínimo +1 mes",
+  "antes": "t('int_end',{t:tlIn(V.mB)})",
+  "despues": "t('int_end',{t:tlIn(V.mB+1)})",
+  "cmd": [
+   "python3",
+   "v7106test.py"
+  ],
+  "env": {
+   "V7106_HTML": "{HTML}",
+   "SOLO": "ejemplo,referencia,bordes"
+  }
+ },
+ {
+  "id": "M06",
+  "que": "int_guess: tasa supuesta redondeada (36.48 → 36)",
+  "antes": "rate:esc(g[0].apr)",
+  "despues": "rate:esc(Math.round(g[0].apr))",
+  "cmd": [
+   "python3",
+   "v7108test.py"
+  ],
+  "env": {
+   "V7108_HTML": "{HTML}"
+  }
+ },
+ {
+  "id": "M07",
+  "que": "int_from: el mes de la nota +1",
+  "antes": "{month:monthName(today().getMonth())}",
+  "despues": "{month:monthName((today().getMonth()+1)%12)}",
+  "cmd": [
+   "python3",
+   "v7108test.py"
+  ],
+  "env": {
+   "V7108_HTML": "{HTML}"
+  }
+ },
+ {
+  "id": "M08",
+  "que": "Progreso: «Entradas y salidas · N» +1",
+  "antes": "' id=\"flOpen\"',String(fm))",
+  "despues": "' id=\"flOpen\"',String(fm+1))",
+  "cmd": [
+   "python3",
+   "v7111test.py"
+  ],
+  "env": {
+   "V7111_HTML": "{HTML}",
+   "V7111_REF": "<trabajo>/k35/v110.html",
+   "SOLO": "ahorro"
+  }
+ },
+ {
+  "id": "M09",
+  "que": "hoja de ahorro: sugerencia +₡1,000 (texto)",
+  "antes": "${t(g.line,{amt:money(g.S)})}",
+  "despues": "${t(g.line,{amt:money(g.S+1000)})}",
+  "cmd": [
+   "python3",
+   "v7111/q_ahorro.py",
+   "{APP}"
+  ],
+  "env": {}
+ },
+ {
+  "id": "M09s",
+  "que": "hoja de ahorro: sugerencia +₡1,000 (texto)",
+  "antes": "${t(g.line,{amt:money(g.S)})}",
+  "despues": "${t(g.line,{amt:money(g.S+1000)})}",
+  "cmd": [
+   "python3",
+   "v6bz/sugerir.py",
+   "{APP}"
+  ],
+  "env": {}
+ },
+ {
+  "id": "M10",
+  "que": "hoja de ahorro: mes de «Así llegás» +1",
+  "antes": "d.setMonth(d.getMonth()+n);when=",
+  "despues": "d.setMonth(d.getMonth()+n+1);when=",
+  "cmd": [
+   "python3",
+   "v7111/q_ahorro.py",
+   "{APP}"
+  ],
+  "env": {}
+ },
+ {
+  "id": "M10s",
+  "que": "hoja de ahorro: mes de «Así llegás» +1",
+  "antes": "d.setMonth(d.getMonth()+n);when=",
+  "despues": "d.setMonth(d.getMonth()+n+1);when=",
+  "cmd": [
+   "python3",
+   "v6bz/sugerir.py",
+   "{APP}"
+  ],
+  "env": {}
+ },
+ {
+  "id": "M10b",
+  "que": "savSug: B redondeado (no hacia arriba)",
+  "antes": "B=Math.ceil(p.ess/6/U)*U",
+  "despues": "B=Math.round(p.ess/6/U)*U",
+  "cmd": [
+   "python3",
+   "v6bz/sugerir.py",
+   "{APP}"
+  ],
+  "env": {}
+ },
+ {
+  "id": "M10c",
+  "que": "hoja de ahorro: lo que escribe el botón +₡1,000",
+  "antes": "data-v=\"${g.S}\"",
+  "despues": "data-v=\"${g.S+1000}\"",
+  "cmd": [
+   "python3",
+   "v7111/q_ahorro.py",
+   "{APP}"
+  ],
+  "env": {}
+ },
+ {
+  "id": "M11",
+  "que": "minUp: cuota y mínimo redondeados (no hacia arriba)",
+  "antes": "const minUp=d=>Math.ceil(cents(d.min||0)-.005);",
+  "despues": "const minUp=d=>Math.round(cents(d.min||0));",
+  "cmd": [
+   "python3",
+   "v7109minup.py"
+  ],
+  "env": {
+   "V7109M_HTML": "{HTML}"
+  }
+ },
+ {
+  "id": "M12",
+  "que": "«Ya pagué»: «Bajó la deuda» +₡1",
+  "antes": "setN('ypB',bad||over?'—':money(kV))",
+  "despues": "setN('ypB',bad||over?'—':money(kV+1))",
+  "cmd": [
+   "python3",
+   "v765test.py",
+   "{APP}"
+  ],
+  "env": {
+   "SOLO": "t65-p33"
+  }
+ },
+ {
+  "id": "M13",
+  "que": "«Ya pagué»: «Horas a casa» +1 h",
+  "antes": "hrs(hoursNew(kV,dt))+' h'",
+  "despues": "hrs(hoursNew(kV,dt)+1)+' h'",
+  "cmd": [
+   "python3",
+   "v765test.py",
+   "{APP}"
+  ],
+  "env": {
+   "SOLO": "t65-p33"
+  }
+ },
+ {
+  "id": "M15",
+  "que": "Hoy: cuotas que terminan «te quedan» +₡1",
+  "antes": "ce.reduce((s,d)=>s+minUp(d),0))",
+  "despues": "ce.reduce((s,d)=>s+minUp(d),1))",
+  "cmd": [
+   "python3",
+   "cuotastest.py"
+  ],
+  "env": {},
+  "modo": "arbol"
+ },
+ {
+  "id": "M15m",
+  "que": "Hoy: cuotas que terminan «te quedan» +₡1",
+  "antes": "ce.reduce((s,d)=>s+minUp(d),0))",
+  "despues": "ce.reduce((s,d)=>s+minUp(d),1))",
+  "cmd": [
+   "python3",
+   "v7109minup.py"
+  ],
+  "env": {
+   "V7109M_HTML": "{HTML}",
+   "SOLO": "hoy"
+  }
+ },
+ {
+  "id": "M16",
+  "que": "dueMin: redondeado (no hacia arriba)",
+  "antes": "const dueMin=(d,i1)=>d.balance>.005?Math.ceil(cDue(d,i1)-.005):0;",
+  "despues": "const dueMin=(d,i1)=>d.balance>.005?Math.round(cDue(d,i1)):0;",
+  "cmd": [
+   "python3",
+   "k063test.py"
+  ],
+  "env": {
+   "K063_HTML": "{HTML}",
+   "SOLO": "k1-proximo,k6-armar,k7-centimos"
+  }
+ },
+ {
+  "id": "M17",
+  "que": "reparto: parte redondeada (no hacia abajo)",
+  "antes": "r=a.map((x,i)=>Math.max(Math.floor(x+1e-9),lo[i]))",
+  "despues": "r=a.map((x,i)=>Math.max(Math.round(x),lo[i]))",
+  "cmd": [
+   "python3",
+   "k063test.py"
+  ],
+  "env": {
+   "K063_HTML": "{HTML}",
+   "SOLO": "k1-proximo,k6-armar,k7-centimos"
+  }
+ },
+ {
+  "id": "M18",
+  "que": "historial de una deuda: «Bajó la deuda» +₡1",
+  "antes": "c=tt-k,ph=PH[p.id]||0;T+=tt;K+=k;",
+  "despues": "c=tt-k,ph=PH[p.id]||0;T+=tt;K+=k+1;",
+  "cmd": [
+   "python3",
+   "v725test.py"
+  ],
+  "env": {},
+  "modo": "arbol"
+ },
+ {
+  "id": "M19",
+  "que": ".ics: monto del recordatorio +₡1",
+  "antes": "t('rem_desc',{amount:money(minUp(d))})",
+  "despues": "t('rem_desc',{amount:money(minUp(d)+1)})",
+  "cmd": [
+   "python3",
+   "journey.py"
+  ],
+  "env": {},
+  "modo": "arbol"
+ }
+]

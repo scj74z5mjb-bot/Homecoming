@@ -1,0 +1,102 @@
+{
+ "app": "/tmp/claude-0/-home-user-Homecoming/27ec25e9-7de7-542c-8e3c-eefe86739ecf/scratchpad/rev/m2/app",
+ "origen": "argumento",
+ "reloj": "2026-10-21T14:09:00-06:00",
+ "pagos": [
+  {
+   "id": "p3",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-08-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 25569,
+   "app_regla": 25569,
+   "app_ya_pague": 25569,
+   "py_regla": 25569,
+   "py_cuadra": 25569,
+   "py_ya_pague": 25569,
+   "ok": true
+  },
+  {
+   "id": "p6",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-09-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 22136,
+   "app_regla": 22136,
+   "app_ya_pague": 22136,
+   "py_regla": 22136,
+   "py_cuadra": 22136,
+   "py_ya_pague": 22136,
+   "ok": true
+  },
+  {
+   "id": "p1",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-08-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 98024,
+   "app_regla": 98024,
+   "app_ya_pague": 98024,
+   "py_regla": 98024,
+   "py_cuadra": 98024,
+   "py_ya_pague": 98024,
+   "ok": true
+  },
+  {
+   "id": "p4",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-09-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 97019,
+   "app_regla": 97020,
+   "app_ya_pague": 97020,
+   "py_regla": 97020,
+   "py_cuadra": 97020,
+   "py_ya_pague": 97020,
+   "ok": false
+  },
+  {
+   "id": "p2",
+   "deuda": "Carro",
+   "fecha": "2026-08-20",
+   "total": 215000,
+   "poliza": 18000,
+   "guardado": 89200,
+   "app_regla": 89200,
+   "app_ya_pague": 89200,
+   "py_regla": 89200,
+   "py_cuadra": 89200,
+   "py_ya_pague": 89200,
+   "ok": true
+  }
+ ],
+ "saldos_fin_ya_pague": {
+  "d1": 620000,
+  "d2": 6400001,
+  "d3": 9200000
+ },
+ "saldos_hoy": {
+  "d1": 620000,
+  "d2": 6400000,
+  "d3": 9200000
+ },
+ "saldos_fin_python": {
+  "d1": 620000,
+  "d2": 6400001,
+  "d3": 9200000
+ },
+ "guardado_es_sample": true,
+ "errores_consola": [],
+ "pagos_que_no_cuadran": [
+  "p4"
+ ],
+ "resultado": "FALLA",
+ "fallas": [
+  "p4 (Préstamo Popular, 2026-09-15): guardado 97019, app 97020 / «Ya pagué» 97020, Python 97020 / cuadra 97020",
+  "d2: «Ya pagué» hacia adelante termina en 6400001, el saldo de hoy es 6400000"
+ ]
+}

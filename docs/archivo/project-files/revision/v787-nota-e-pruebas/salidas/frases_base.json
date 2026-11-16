@@ -1,0 +1,121 @@
+{
+ "cuenta": {
+  "h2_con_quincena": 378,
+  "h2_rojo_sin_frase": 106,
+  "h2_pasa": 74,
+  "h2_pasa_hacia_la_primera": 38,
+  "h2_pasa_hacia_la_primera_por_lo_gastado_hasta_el_15": 6,
+  "h2_pasa_de_la_primera_a_la_segunda": 36,
+  "h2_G1_trae_gastos_del_mes_pasado": 16,
+  "h2_gasto_en_las_dos": 18
+ },
+ "fallas": {
+  "E2_la_primera_gasto_de_mas_y_se_le_pide": [
+   4,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "lado": "off",
+     "G1": 372000,
+     "q1": 250000
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "lado": "on",
+     "G1": 372000,
+     "q1": 250000
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 44,
+     "lado": "off",
+     "G1": 415000,
+     "q1": 219080
+    }
+   ]
+  ],
+  "E2_pide_mas_de_lo_que_la_primera_guardo": [
+   6,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "lado": "off",
+     "q1": 250000,
+     "G1": 372000,
+     "X": 153850
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "lado": "on",
+     "q1": 250000,
+     "G1": 372000,
+     "X": 153850
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 44,
+     "lado": "off",
+     "q1": 219080,
+     "G1": 415000,
+     "X": 67513
+    }
+   ]
+  ]
+ },
+ "ejemplos": {
+  "primera_gasto_de_mas": [
+   {
+    "reloj": "2026-10-16",
+    "k": 6,
+    "lado": "off",
+    "pago": 1,
+    "L": "2026-10-01",
+    "q1": -107293,
+    "q2": 272943,
+    "G1": 8000,
+    "G2": 0,
+    "q1p": -107293,
+    "q2p": 264943,
+    "move": 107293,
+    "frase": "Pasá ₡107,293 de la otra quincena.",
+    "left": 157650
+   },
+   {
+    "reloj": "2026-10-16",
+    "k": 6,
+    "lado": "on",
+    "pago": 1,
+    "L": "2026-10-01",
+    "q1": -107293,
+    "q2": 272943,
+    "G1": 8000,
+    "G2": 0,
+    "q1p": -107293,
+    "q2p": 264943,
+    "move": 107293,
+    "frase": "Pasá ₡107,293 de la otra quincena.",
+    "left": 157650
+   },
+   {
+    "reloj": "2026-10-16",
+    "k": 8,
+    "lado": "off",
+    "pago": 30,
+    "L": "2026-09-30",
+    "q1": -224300,
+    "q2": -210000,
+    "G1": 0,
+    "G2": 0,
+    "q1p": -224300,
+    "q2p": -210000,
+    "move": null,
+    "frase": null,
+    "left": -434300
+   }
+  ]
+ }
+}

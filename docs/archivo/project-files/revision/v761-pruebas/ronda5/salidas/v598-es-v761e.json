@@ -1,0 +1,46 @@
+{
+ "saldos": {
+  "Visa Roja": [
+   452000,
+   "loan",
+   30
+  ],
+  "Banco Azul": [
+   406000.0,
+   "card",
+   0
+  ]
+ },
+ "pagos": [
+  [
+   "d1",
+   "2026-10-05",
+   13000,
+   false
+  ]
+ ],
+ "bud": 71001,
+ "met": "snowball",
+ "monto": 60000,
+ "hoy": "Hola Hoy es miércoles 14 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡45,000 Visa Roja Toca pagar el 15. Ya pagué Ver los 2 pagos del mes › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 165 h ₡858,000 · a ₡5,202 la hora de trabajo Horas a casa 2 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡428,999 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+ "extra_btn": true,
+ "extra_sel": "Banco Azul",
+ "extra_tip": "Tu plan sugiere Banco Azul: con esa terminás antes.",
+ "tp": "TU PLAN ₡71,001 al mes, a tus deudas Tus pagos ₡66,001 Lo de más ₡5,000 Al mes, en total ₡71,001 Pagás ₡71,001 al mes: ₡5,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Banco Azul. Terminás todo en unos 14 meses. CUÁL VA PRIMERO La más pequeña primero La más cara primero Si pagás primero la más cara, pagás ₡4,681 menos de intereses en total. ¿Por qué este orden? › CUÁNTO VA A CADA DEUDA ESTE MES Visa Roja cuota · toca pagar el 15 ₡45,000 › Banco Azul mínimo · toca pagar el 15 ₡13,001 › Suman ₡71,001, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes». Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+ "why": "¿Cuál me conviene? Tu plan empieza por Banco Azul. Primero la que cobra más intereses: casi siempre pagás menos. Primero la más pequeña: la ves en cero antes. Entendido",
+ "ysi": "Esa plata va a Banco Azul. Terminás 1 mes antes, pero pagás ₡3,701 más de intereses.",
+ "chips": [
+  "extra*",
+  "raise",
+  "surprise",
+  "job"
+ ],
+ "p4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Banco Azul Es la más pequeña: la ves en cero en 14 meses. Empezar por la más cara te ahorraría ₡4,681 de intereses, menos de una semana de tu trabajo. Por Banco Azul Por Visa Roja ¿Cuál me conviene? ›",
+ "p5": "Banco Azul",
+ "p5txt": "‹ Atrás TU PLAN Así arrancás Al mes ₡71,001 2 deudas Terminás nov. 2027 en 14 meses Empezás por Banco Azul Tus pagos ₡66,001 Lo de más Cambiar ₡5,000 Este mes Visa Roja cuota ₡45,000 › Banco Azul mínimo ₡13,001 › Visa Roja queda en cero en agosto de 2027 ₡45,000 pasan a Banco Azul Podés cambiarlo en Deudas. Empezar mi plan",
+ "pasos": [
+  4,
+  5
+ ],
+ "errs": []
+}

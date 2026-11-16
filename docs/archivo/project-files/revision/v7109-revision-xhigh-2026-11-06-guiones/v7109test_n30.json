@@ -1,0 +1,1011 @@
+{
+ "resumen": "v7109test",
+ "html": "/tmp/claude-0/w7109/app/index.html",
+ "base": "origin/proto/v7108",
+ "semilla": 7109,
+ "n": 30,
+ "meses": 6,
+ "nadie_queda_debiendo_fijos": {
+  "nq_solo_cuotas": {
+   "ok": true,
+   "filas": {
+    "c1": {
+     "ok": true,
+     "pide": 10001,
+     "c": 10000.4,
+     "termina": false,
+     "saldo_despues": 20000.2,
+     "pagado": 10001
+    },
+    "c2": {
+     "ok": true,
+     "pide": 7501,
+     "c": 7500.75,
+     "termina": false,
+     "saldo_despues": 30002.75,
+     "pagado": 7501
+    },
+    "c3": {
+     "ok": true,
+     "pide": 5000,
+     "c": 4999.4,
+     "termina": true,
+     "saldo_despues": 0,
+     "pagado": 5000
+    }
+   },
+   "ref_sin_colon": 1
+  },
+  "nq_todas_terminan": {
+   "ok": true,
+   "filas": {
+    "t1": {
+     "ok": true,
+     "pide": 20001,
+     "c": 5000.0,
+     "termina": true,
+     "saldo_despues": 0,
+     "pagado": 20001
+    },
+    "t2": {
+     "ok": true,
+     "pide": 10001,
+     "c": 3000.25,
+     "termina": true,
+     "saldo_despues": 0,
+     "pagado": 10001
+    },
+    "t3": {
+     "ok": true,
+     "pide": 2501,
+     "c": 2500.6,
+     "termina": true,
+     "saldo_despues": 0,
+     "pagado": 2501
+    }
+   },
+   "ref_sin_colon": 2
+  },
+  "nq_termina_u": {
+   "ok": true,
+   "filas": {
+    "t": {
+     "ok": true,
+     "pide": 1001,
+     "c": 500.01,
+     "termina": true,
+     "saldo_despues": 0,
+     "pagado": 1001
+    },
+    "g": {
+     "ok": true,
+     "pide": 20500,
+     "c": 20000.0,
+     "termina": false,
+     "saldo_despues": 379500,
+     "pagado": 20500
+    }
+   },
+   "ref_sin_colon": 0
+  },
+  "nq_termina_u_parcial": {
+   "ok": true,
+   "filas": {
+    "t": {
+     "ok": true,
+     "pide": 801,
+     "c": 500.01,
+     "termina": true,
+     "saldo_despues": 0,
+     "pagado": 1001.6
+    },
+    "g": {
+     "ok": true,
+     "pide": 20499,
+     "c": 20000.0,
+     "termina": false,
+     "saldo_despues": 379501,
+     "pagado": 20499
+    }
+   },
+   "ref_sin_colon": 0
+  },
+  "nq_e124b_parcial": {
+   "ok": true,
+   "filas": {
+    "d1": {
+     "ok": true,
+     "pide": 37090,
+     "c": 67089.25,
+     "termina": false,
+     "saldo_despues": 964318.05,
+     "pagado": 67090.4
+    },
+    "d3": {
+     "ok": true,
+     "pide": 14680,
+     "c": 5682.0,
+     "termina": false,
+     "saldo_despues": 466220.5,
+     "pagado": 19680.55
+    }
+   },
+   "ref_sin_colon": 0
+  },
+  "termina_colon": {
+   "ok": true,
+   "filas": {
+    "d1": {
+     "ok": true,
+     "pide": 50000,
+     "c": 5000.0,
+     "termina": true,
+     "saldo_despues": 0,
+     "pagado": 50000
+    },
+    "d2": {
+     "ok": true,
+     "pide": 29999,
+     "c": 10000.0,
+     "termina": false,
+     "saldo_despues": 470001,
+     "pagado": 29999
+    },
+    "d3": {
+     "ok": true,
+     "pide": 19696,
+     "c": 19695.67,
+     "termina": false,
+     "saldo_despues": 39391.01,
+     "pagado": 19696
+    },
+    "d4": {
+     "ok": true,
+     "pide": 49150,
+     "c": 49149.32,
+     "termina": false,
+     "saldo_despues": 196596.6,
+     "pagado": 49150
+    }
+   },
+   "ref_sin_colon": 0
+  },
+  "e124": {
+   "ok": true,
+   "filas": {
+    "d1": {
+     "ok": true,
+     "pide": 67090,
+     "c": 67089.25,
+     "termina": false,
+     "saldo_despues": 11418665.55,
+     "pagado": 67090
+    },
+    "d3": {
+     "ok": true,
+     "pide": 19681,
+     "c": 5682.0,
+     "termina": false,
+     "saldo_despues": 466220.5,
+     "pagado": 19681
+    }
+   },
+   "ref_sin_colon": 0
+  },
+  "e124b": {
+   "ok": true,
+   "filas": {
+    "d1": {
+     "ok": true,
+     "pide": 67090,
+     "c": 67089.25,
+     "termina": false,
+     "saldo_despues": 964318.45,
+     "pagado": 67090
+    },
+    "d3": {
+     "ok": true,
+     "pide": 19681,
+     "c": 5682.0,
+     "termina": false,
+     "saldo_despues": 466220.5,
+     "pagado": 19681
+    }
+   },
+   "ref_sin_colon": 0
+  }
+ },
+ "p5_azar18": {
+  "ok": true,
+  "tumes_pagado": 47724.0,
+  "hoja_pagaste": 47724.0,
+  "tumes_por_pagar": 5399.0,
+  "hoja_por_pagar": 5399.0,
+  "base_pagado": 47110.0,
+  "base_por_pagar": 6013.0,
+  "cambia_algo_mas": []
+ },
+ "p6_e124": {
+  "ok": true,
+  "fila": "₡67,090",
+  "ya_pague": "67,090",
+  "ref": 67090
+ },
+ "p6_spec6bd3": {
+  "ok": true,
+  "fila": "₡150",
+  "ref": 150
+ },
+ "k065_futuro_solo": {
+  "ok": true,
+  "tumes": [
+   [
+    "pagado",
+    10000.0
+   ],
+   [
+    "por_pagar",
+    15614.0
+   ]
+  ],
+  "hoja": [
+   10000.0,
+   15614.0
+  ]
+ },
+ "c8d_termina_colon": {
+  "ok": true,
+  "filas": {
+   "d1": 50000.0,
+   "d2": 29999.0,
+   "d3": 19696.0,
+   "d4": 49150.0
+  },
+  "pide": 50000,
+  "saldo_d1_despues": 0,
+  "ref": {
+   "d1": 50000,
+   "d2": 29999,
+   "d3": 19696,
+   "d4": 49150
+  },
+  "ref_sin_colon": 0
+ },
+ "c8d_banco_exacto_cierra": {
+  "ok": true,
+  "caso": "e124",
+  "pagado": 67089.25,
+  "se_anoto": true,
+  "pregunta": false,
+  "hoja_abierta": "‹ Atrás Pagos de este mes Por pagar ₡19,681 Pagaste ₡120,085 Tarjeta 3 › toca pagar el 1 ₡19,681 Por pagar Tarjeta 2 › pagado el 11 ₡52,996 ✓ Préstamo 1 › pagado el 24 ₡67,089 ✓ Ya pagué Recordármelos en el calendario Un recordatorio por de",
+  "fila": {
+   "id": "d1",
+   "done": true,
+   "amt": "₡67,089",
+   "sm": "✓"
+  },
+  "ref": [
+   67089,
+   true
+  ]
+ },
+ "c8d_banco_sin_centimos_no": {
+  "ok": true,
+  "caso": "e124",
+  "pagado": 67089,
+  "se_anoto": true,
+  "pregunta": false,
+  "hoja_abierta": "‹ Atrás Pagos de este mes Por pagar ₡19,682 Pagaste ₡120,085 Tarjeta 3 › toca pagar el 1 ₡19,681 Por pagar Tarjeta 2 › pagado el 11 ₡52,996 ✓ Préstamo 1 › toca pagar el 31 ₡1 Faltan ₡1 Ya pagué Recordármelos en el calendario Un recordatorio",
+  "fila": {
+   "id": "d1",
+   "done": false,
+   "amt": "₡1",
+   "sm": "Faltan ₡1"
+  },
+  "ref": [
+   1,
+   false
+  ]
+ },
+ "c8d_banco_exacto_cierra_b": {
+  "ok": true,
+  "caso": "e124b",
+  "pagado": 67089.25,
+  "se_anoto": true,
+  "pregunta": false,
+  "hoja_abierta": "‹ Atrás Pagos de este mes Por pagar ₡19,681 Pagaste ₡120,085 Tarjeta 3 › toca pagar el 1 ₡19,681 Por pagar Tarjeta 2 › pagado el 11 ₡52,996 ✓ Préstamo 1 › pagado el 24 ₡67,089 ✓ Ya pagué Recordármelos en el calendario Un recordatorio por de",
+  "fila": {
+   "id": "d1",
+   "done": true,
+   "amt": "₡67,089",
+   "sm": "✓"
+  },
+  "ref": [
+   67089,
+   true
+  ]
+ },
+ "c8d_banco_sin_centimos_no_b": {
+  "ok": true,
+  "caso": "e124b",
+  "pagado": 67089,
+  "se_anoto": true,
+  "pregunta": false,
+  "hoja_abierta": "‹ Atrás Pagos de este mes Por pagar ₡19,682 Pagaste ₡120,085 Tarjeta 3 › toca pagar el 1 ₡19,681 Por pagar Tarjeta 2 › pagado el 11 ₡52,996 ✓ Préstamo 1 › toca pagar el 31 ₡1 Faltan ₡1 Ya pagué Recordármelos en el calendario Un recordatorio",
+  "fila": {
+   "id": "d1",
+   "done": false,
+   "amt": "₡1",
+   "sm": "Faltan ₡1"
+  },
+  "ref": [
+   1,
+   false
+  ]
+ },
+ "c6bh3b_cuota_red": {
+  "ok": true,
+  "fila": "₡5,073",
+  "pago": [
+   {
+    "id": "zl6q666",
+    "debt": "q",
+    "date": "2026-10-10",
+    "total": 5073,
+    "interest": 0,
+    "ins": 0,
+    "red": 0.62,
+    "gave": [
+     "pay1",
+     "debt1"
+    ]
+   }
+  ],
+  "saldo_despues": 0
+ },
+ "c6bh3b_historial_sin_interes": {
+  "ok": true,
+  "filas": [
+   "10 de octubre de 2026 Bajó ₡5,073 · intereses ₡0 ₡5,073 0 h"
+  ]
+ },
+ "c6bh3b_p111_cero": {
+  "ok": true,
+  "p111": {
+   "fila": "Intereses en 2026₡0›",
+   "hoja": "‹ Atrás Lo que pagaste en intereses ₡0 en intereses este año, de lo que anotaste Lo que te ahorrás con tu plan ₡69,080 menos en intereses que pagando solo el mínimo Con tu plan ₡40,909 Solo el mínimo ₡109,989 Terminás Con tu plan en 1 año Solo el mínimo en 2 años y 7 meses Desde el inicio de este mes hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre."
+  }
+ },
+ "c6bh3b_deshacer_exacto": {
+  "ok": true,
+  "boton": {
+   "pregunta": "",
+   "boton": "Deshacer"
+  },
+  "saldo": 5072.38,
+  "pagos_q": []
+ },
+ "c8d_yapague_mes_siguiente": {
+  "ok": true,
+  "fila": "₡30,900",
+  "interes": "900",
+  "pago": [
+   {
+    "id": "0l4fo5i",
+    "debt": "t",
+    "date": "2026-10-28",
+    "total": 30900,
+    "interest": 900,
+    "ins": 0,
+    "gave": [
+     "ontime1",
+     "debt1",
+     "debtall"
+    ]
+   }
+  ],
+  "saldo_despues": 0,
+  "ref_interes": 900
+ },
+ "serie": {
+  "pagos": 320,
+  "extras": 9,
+  "quitadas": 10,
+  "lecturas": 360,
+  "fuera_modelo": 3,
+  "pregunta_con_lo_propuesto": 0,
+  "pregunta_ej": [],
+  "p0_tipos": {}
+ },
+ "p4_max_pedido_por_mes": [
+  1.2,
+  1.2,
+  1.2,
+  1.2,
+  1.2,
+  1.2
+ ],
+ "pares": {
+  "nadie_queda_debiendo": {
+   "n": 248,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_tumes_pagado_vs_hoja": {
+   "n": 95,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_tumes_porpagar_vs_hoja": {
+   "n": 95,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_faltan_fila": {
+   "n": 69,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_hoy_fila": {
+   "n": 244,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_hoy_yapague_fila": {
+   "n": 244,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_hoy_deuda_fila": {
+   "n": 244,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_yapague_fila": {
+   "n": 244,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_queda_arriba_tumes": {
+   "n": 347,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_queda_arriba_hoy": {
+   "n": 347,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_queda_hoja_pordia": {
+   "n": 295,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_pordia_cajita_hoja": {
+   "n": 295,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_historial_fila": {
+   "n": 257,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p3_tellega_menos_filas": {
+   "n": 347,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p3_hoja_suma_T": {
+   "n": 345,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p3_porpagar_suma_filas": {
+   "n": 345,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p1_falta_banco": {
+   "n": 463,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p1_ok_banco": {
+   "n": 272,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_quincena_cajita_hoja": {
+   "n": 41,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "ref_fila_monto": {
+   "n": 767,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "ref_fila_estado": {
+   "n": 767,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "ref_mismas_filas": {
+   "n": 342,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "ref_hoja_pagaste": {
+   "n": 342,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "ref_hoja_porpagar": {
+   "n": 342,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "ref_T": {
+   "n": 342,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "ref_tumes_filas": {
+   "n": 338,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "ref_queda": {
+   "n": 320,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_tumes_una_vs_hoja_porpagar": {
+   "n": 149,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_tumes_una_hoja_pagaste_cero": {
+   "n": 149,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p4_saldos": {
+   "n": 802,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p4_pedido_vs_motor": {
+   "n": 343,
+   "fallan": 0,
+   "max_dif": 1.2,
+   "ej": null
+  },
+  "p0_pago_se_anota": {
+   "n": 320,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "ref_interes_yapague": {
+   "n": 214,
+   "fallan": 3,
+   "max_dif": 283.0,
+   "ej": {
+    "estado": 21,
+    "mes": 3,
+    "dia": "2027-01-01",
+    "deuda": "d2",
+    "total": 283,
+    "app": 283,
+    "otra": 0.0
+   },
+   "ej_max": {
+    "estado": 21,
+    "mes": 3,
+    "dia": "2027-01-01",
+    "deuda": "d2",
+    "total": 283,
+    "app": 283,
+    "otra": 0.0
+   }
+  },
+  "p2_tumes_pagadas_vs_hoja": {
+   "n": 101,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "p2_tumes_pagadas_hoja_cero": {
+   "n": 101,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "arrastre_queda_en_cero": {
+   "n": 8,
+   "fallan": 0,
+   "max_dif": 0.0,
+   "ej": null
+  }
+ },
+ "vs_base": {
+  "fila_d4": {
+   "n": 46,
+   "cambian": 14,
+   "max_dif": 74009.0,
+   "ej": {
+    "estado": 26,
+    "mes": 0,
+    "dia": "2026-10-31",
+    "cuando": "despues",
+    "nueva": 74010.0,
+    "base": 1.0
+   }
+  },
+  "fila_d3": {
+   "n": 192,
+   "cambian": 28,
+   "max_dif": 54278.0,
+   "ej": {
+    "estado": 15,
+    "mes": 0,
+    "dia": "2026-11-30",
+    "cuando": "despues",
+    "nueva": 54279.0,
+    "base": 1.0
+   }
+  },
+  "tumes_una": {
+   "n": 164,
+   "cambian": 37,
+   "max_dif": 1.0,
+   "ej": {
+    "estado": 5,
+    "mes": 0,
+    "dia": "2027-01-15",
+    "cuando": "antes",
+    "nueva": 112757.0,
+    "base": 112756.0
+   }
+  },
+  "hoy": {
+   "n": 360,
+   "cambian": 67,
+   "max_dif": 148766.0,
+   "ej": {
+    "estado": 0,
+    "mes": 4,
+    "dia": "2027-04-30",
+    "cuando": "despues",
+    "nueva": 148767.0,
+    "base": 1.0
+   }
+  },
+  "pordia": {
+   "n": 360,
+   "cambian": 2,
+   "max_dif": 1000.0,
+   "ej": {
+    "estado": 29,
+    "mes": 4,
+    "dia": "2027-03-28",
+    "cuando": "antes",
+    "nueva": 6600.0,
+    "base": 7600.0
+   }
+  },
+  "fila_d2": {
+   "n": 224,
+   "cambian": 38,
+   "max_dif": 74768.0,
+   "ej": {
+    "estado": 0,
+    "mes": 0,
+    "dia": "2026-12-31",
+    "cuando": "despues",
+    "nueva": 74769.0,
+    "base": 1.0
+   }
+  },
+  "fila_d1": {
+   "n": 288,
+   "cambian": 39,
+   "max_dif": 87502.0,
+   "ej": {
+    "estado": 18,
+    "mes": 0,
+    "dia": "2027-01-28",
+    "cuando": "despues",
+    "nueva": 87503.0,
+    "base": 1.0
+   }
+  },
+  "queda_tumes": {
+   "n": 360,
+   "cambian": 55,
+   "max_dif": 30790.0,
+   "ej": {
+    "estado": 29,
+    "mes": 4,
+    "dia": "2027-03-28",
+    "cuando": "antes",
+    "nueva": 206710.0,
+    "base": 237500.0
+   }
+  },
+  "hoja_porpagar": {
+   "n": 360,
+   "cambian": 56,
+   "max_dif": 2.0,
+   "ej": {
+    "estado": 18,
+    "mes": 1,
+    "dia": "2027-02-28",
+    "cuando": "antes",
+    "nueva": 115673.0,
+    "base": 115671.0
+   }
+  },
+  "queda_arriba": {
+   "n": 360,
+   "cambian": 55,
+   "max_dif": 30790.0,
+   "ej": {
+    "estado": 29,
+    "mes": 4,
+    "dia": "2027-03-28",
+    "cuando": "antes",
+    "nueva": 206710.0,
+    "base": 237500.0
+   }
+  },
+  "hoy_yapague": {
+   "n": 360,
+   "cambian": 67,
+   "max_dif": 148766.0,
+   "ej": {
+    "estado": 0,
+    "mes": 4,
+    "dia": "2027-04-30",
+    "cuando": "despues",
+    "nueva": 148767.0,
+    "base": 1.0
+   }
+  },
+  "queda_hoy": {
+   "n": 360,
+   "cambian": 55,
+   "max_dif": 30790.0,
+   "ej": {
+    "estado": 29,
+    "mes": 4,
+    "dia": "2027-03-28",
+    "cuando": "antes",
+    "nueva": 206710.0,
+    "base": 237500.0
+   }
+  },
+  "quincena": {
+   "n": 360,
+   "cambian": 1,
+   "max_dif": 1.0,
+   "ej": {
+    "estado": 19,
+    "mes": 1,
+    "dia": "2027-01-28",
+    "cuando": "despues",
+    "nueva": -100709.0,
+    "base": -100708.0
+   }
+  },
+  "hoja_pagaste": {
+   "n": 360,
+   "cambian": 0,
+   "max_dif": 0.0,
+   "ej": null
+  },
+  "tumes_por_pagar": {
+   "n": 95,
+   "cambian": 56,
+   "max_dif": 295257.0,
+   "ej": {
+    "estado": 2,
+    "mes": 1,
+    "dia": "2026-12-28",
+    "cuando": "despues",
+    "nueva": 15081.0,
+    "base": 310338.0
+   }
+  },
+  "tumes_pagado": {
+   "n": 95,
+   "cambian": 38,
+   "max_dif": 295256.0,
+   "ej": {
+    "estado": 2,
+    "mes": 0,
+    "dia": "2026-11-01",
+    "cuando": "despues",
+    "nueva": 308556.0,
+    "base": 13300.0
+   }
+  },
+  "tumes_pagadas": {
+   "n": 105,
+   "cambian": 10,
+   "max_dif": 0.0,
+   "ej": {
+    "estado": 8,
+    "mes": 1,
+    "dia": "2027-01-01",
+    "cuando": "despues",
+    "nueva": 57890.0,
+    "base": null
+   }
+  }
+ },
+ "medidas": {
+  "fila_vs_parte_exacta": {
+   "n": 398,
+   "max": 1.25,
+   "ej": {
+    "estado": "e124",
+    "mes": 0,
+    "dia": "2026-10-24",
+    "deuda": "d3",
+    "fila": 19681.0,
+    "exacta": 19682.25,
+    "c": 5682.0,
+    "lo_de_mas": 14000.25
+   }
+  },
+  "T_vs_suma_exacta": {
+   "n": 338,
+   "max": 2.38,
+   "ej": {
+    "estado": 18,
+    "mes": 1,
+    "dia": "2027-02-28",
+    "cuando": "antes",
+    "T": 120163.0,
+    "exacta": 120160.62
+   }
+  },
+  "queda_vs_exacto": {
+   "n": 316,
+   "max": 2.38,
+   "ej": {
+    "estado": 18,
+    "mes": 1,
+    "dia": "2027-02-28",
+    "cuando": "antes",
+    "queda": 804837.0,
+    "exacto": 804839.38
+   }
+  }
+ },
+ "nadie_queda_debiendo": {
+  "filas_revisadas": 248,
+  "fallan": 0,
+  "peor_dif_colones": 0.0,
+  "fallan_por_causa": {},
+  "peor": null,
+  "primera": null,
+  "otras": [],
+  "casos_fijos": {
+   "nq_solo_cuotas": true,
+   "nq_todas_terminan": true,
+   "nq_termina_u": true,
+   "nq_termina_u_parcial": true,
+   "nq_e124b_parcial": true,
+   "termina_colon": true,
+   "e124": true,
+   "e124b": true
+  }
+ },
+ "errores": [],
+ "puntos": {
+  "0": {
+   "p0_pago_se_anota": 0,
+   "nadie_queda_debiendo": 0
+  },
+  "1": {
+   "p1_falta_banco": 0,
+   "p1_ok_banco": 0
+  },
+  "2": {
+   "p2_tumes_pagado_vs_hoja": 0,
+   "p2_tumes_porpagar_vs_hoja": 0,
+   "p2_faltan_fila": 0,
+   "p2_hoy_fila": 0,
+   "p2_hoy_yapague_fila": 0,
+   "p2_hoy_deuda_fila": 0,
+   "p2_yapague_fila": 0,
+   "p2_queda_arriba_tumes": 0,
+   "p2_queda_arriba_hoy": 0,
+   "p2_queda_hoja_pordia": 0,
+   "p2_pordia_cajita_hoja": 0,
+   "p2_historial_fila": 0,
+   "p2_quincena_cajita_hoja": 0,
+   "p2_tumes_una_vs_hoja_porpagar": 0,
+   "p2_tumes_una_hoja_pagaste_cero": 0,
+   "p2_tumes_pagadas_vs_hoja": 0,
+   "p2_tumes_pagadas_hoja_cero": 0
+  },
+  "3": {
+   "p3_tellega_menos_filas": 0,
+   "p3_hoja_suma_T": 0,
+   "p3_porpagar_suma_filas": 0
+  },
+  "4": {
+   "p4_saldos": 0,
+   "p4_pedido_vs_motor": 0,
+   "arrastre_queda_en_cero": 0
+  },
+  "5": true,
+  "6": true,
+  "k065": true,
+  "c6bh3b_cuota_red": true,
+  "c6bh3b_historial_sin_interes": true,
+  "c6bh3b_p111_cero": true,
+  "c6bh3b_deshacer_exacto": true,
+  "c8d_termina_colon": true,
+  "c8d_banco_exacto_cierra": true,
+  "c8d_banco_sin_centimos_no": true,
+  "c8d_banco_exacto_cierra_b": true,
+  "c8d_banco_sin_centimos_no_b": true,
+  "c8d_yapague_mes_siguiente": true
+ },
+ "ref_fallan": {
+  "ref_fila_monto": 0,
+  "ref_fila_estado": 0,
+  "ref_mismas_filas": 0,
+  "ref_hoja_pagaste": 0,
+  "ref_hoja_porpagar": 0,
+  "ref_T": 0,
+  "ref_tumes_filas": 0,
+  "ref_queda": 0,
+  "ref_interes_yapague": 3
+ },
+ "arrastre": {
+  "n": 8,
+  "fallan": 0,
+  "max_dif": 0.0,
+  "ej": null
+ },
+ "pasa": true,
+ "segundos": 159
+}
+EXIT 0

@@ -1,0 +1,17 @@
+t65-p33 rc=0 112s
+t65-wi rc=0 372s
+ysicuotas rc=0 239s
+modelo_ind_u2 rc=0 48s
+v759test rc=1 1s
+mathcheck rc=0 4s
+fin
+u2_m10 rc=1 25s
+v759_m10 rc=1 1s
+u2_m11 rc=1 25s
+v759_m11 rc=1 1s
+fin
+v759test(chromium) rc=0 504s
+v759cr_m10 rc=0 509s
+v759cr_m11 rc=1 505s
+fin
+t65-p33 con m10: rc=1 (10 chequeos *_phint_vacio / *_phint_sin_no_alcanza en false)

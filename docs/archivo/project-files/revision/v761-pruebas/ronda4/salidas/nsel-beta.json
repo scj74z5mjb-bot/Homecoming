@@ -1,0 +1,469 @@
+[
+ {
+  "k": 147,
+  "lang": "es",
+  "met": "avalanche",
+  "bud": 33000,
+  "extra": 11999,
+  "cero_hoy": false,
+  "tuplan": "₡5,000 › Moto Verde pagado el 5 ₡16,000 › Suman ₡261,083: más que tu pago del mes (₡33,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+  "va": [],
+  "modelo": [
+   "Moto Verde"
+  ],
+  "hits1": [
+   "Moto Verde"
+  ],
+  "N": 15,
+  "p5": {
+   "start": "Moto Verde",
+   "endh": "en 14 meses"
+  },
+  "ysi": "Con ₡1, Visa Roja queda pagada. Los otros ₡14,999 van a Moto Verde. Terminás 1 mes antes y pagás ₡6,984 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un p",
+  "fallas": [
+   "paso 5 dice «en 14 meses» y el modelo 15 meses",
+   "Tu plan no dice «Lo de más va a» y el modelo nombra ['Moto Verde']",
+   "¿Y si…? nombra primero «Visa Roja» y el modelo ['Moto Verde']: «Con ₡1, Visa Roja queda pagada. Los otros ₡14,999 van a Moto Verde. Terminás 1 mes antes y pagás ₡6,984 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Visa Roja y ₡14,999 a Moto Verde.»"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.2,
+     "apr": 36.48,
+     "min": 12000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 47530.0,
+     "apr": 36,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 313728.0,
+     "apr": 36.48,
+     "min": 16000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 240083,
+     "interest": 7083.2,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 12000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 5000,
+     "interest": 1530.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 16000,
+     "interest": 9728.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 33000,
+   "met": "avalanche",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 266,
+  "lang": "es",
+  "met": "snowball",
+  "bud": 54000,
+  "extra": 35999,
+  "cero_hoy": true,
+  "tuplan": "000 › Moto Verde pagado el 5 ₡585,000 › Suman ₡1,219,179: más que tu pago del mes (₡54,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+  "va": [],
+  "modelo": [
+   "Banco Azul"
+  ],
+  "hits1": [
+   "Banco Azul"
+  ],
+  "N": 14,
+  "p5": {
+   "start": "Banco Azul",
+   "endh": "en 13 meses"
+  },
+  "ysi": "Con ₡1, Visa Roja queda pagada. Los otros ₡14,999 van a Banco Azul. Pagás ₡4,024 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pa",
+  "fallas": [
+   "paso 5 dice «en 13 meses» y el modelo 14 meses",
+   "Tu plan no dice «Lo de más va a» y el modelo nombra ['Banco Azul']",
+   "¿Y si…? nombra primero «Visa Roja» y el modelo ['Banco Azul']: «Con ₡1, Visa Roja queda pagada. Los otros ₡14,999 van a Banco Azul. Pagás ₡4,024 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Visa Roja y ₡14,999 a Banco Azul.»"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.2,
+     "apr": 36.48,
+     "min": 18000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 582240.0,
+     "apr": 24,
+     "min": 18000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 0,
+     "min": 18000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 616179,
+     "interest": 18179.2,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 18000,
+     "interest": 11740.0,
+     "ins": 1500,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 585000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 54000,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 598,
+  "lang": "es",
+  "met": "snowball",
+  "bud": 71001,
+  "extra": 5000,
+  "cero_hoy": false,
+  "tuplan": "a pagar el 15 ₡45,000 › Banco Azul mínimo · toca pagar el 15 ₡13,001 › Suman ₡71,001, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes». Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+  "va": [],
+  "modelo": [
+   "Banco Azul"
+  ],
+  "hits1": [
+   "Banco Azul"
+  ],
+  "N": 14,
+  "p5": {
+   "start": "Banco Azul",
+   "endh": "en 14 meses"
+  },
+  "ysi": "Esa plata va a Banco Azul. Terminás 1 mes antes y pagás ₡-2,757 menos de intereses.",
+  "fallas": [
+   "¿Y si…? dice un ahorro negativo",
+   "Tu plan no dice «Lo de más va a» y el modelo nombra ['Banco Azul']"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 452000,
+     "apr": 30,
+     "min": 45000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 406000.0,
+     "apr": 0,
+     "min": 21000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 13000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 71001,
+   "met": "snowball",
+   "monto": 60000
+  }
+ },
+ {
+  "k": 743,
+  "lang": "es",
+  "met": "snowball",
+  "bud": 217001,
+  "extra": 161001,
+  "cero_hoy": true,
+  "tuplan": "5,000 › Casa Gris pagado el 5 ₡379,920 › Suman ₡581,630: más que tu pago del mes (₡217,001). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+  "va": [],
+  "modelo": [
+   "Visa Roja"
+  ],
+  "hits1": [
+   "Visa Roja"
+  ],
+  "N": 7,
+  "p5": {
+   "start": "Visa Roja",
+   "endh": "en 7 meses"
+  },
+  "ysi": "Esa plata va a Visa Roja. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia.",
+  "fallas": [
+   "Tu plan no dice «Lo de más va a» y el modelo nombra ['Visa Roja']"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 80855.0,
+     "apr": 36,
+     "min": 16000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "cuotas",
+     "balance": 97500.0,
+     "apr": 0,
+     "min": 15000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "cuotas",
+     "balance": 175000,
+     "apr": 0,
+     "min": 25000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 24,
+     "min": 11000.45,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 80855,
+     "interest": 4710.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 7500,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 379920,
+     "interest": 7420.0,
+     "ins": 1500,
+     "extra": false
+    }
+   ],
+   "bud": 217001,
+   "met": "snowball",
+   "monto": 1000
+  }
+ },
+ {
+  "k": 777,
+  "lang": "es",
+  "met": "snowball",
+  "bud": 29000,
+  "extra": 7999,
+  "cero_hoy": false,
+  "tuplan": "5,000 › Moto Verde pagado el 5 ₡155,590 › Suman ₡176,590: más que tu pago del mes (₡29,000). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+  "va": [],
+  "modelo": [
+   "Banco Azul"
+  ],
+  "hits1": [
+   "Banco Azul"
+  ],
+  "N": 17,
+  "p5": {
+   "start": "Banco Azul",
+   "endh": "en 17 meses"
+  },
+  "ysi": "Con ₡76,601 quedan pagadas Moto Verde y Banco Azul. Los otros ₡223,399 van a Visa Roja. Terminás 13 meses antes y pagás ₡75,310 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu pr",
+  "fallas": [
+   "Tu plan no dice «Lo de más va a» y el modelo nombra ['Banco Azul']",
+   "¿Y si…? nombra primero «Moto Verde» y el modelo ['Banco Azul']: «Con ₡76,601 quedan pagadas Moto Verde y Banco Azul. Los otros ₡223,399 van a Visa Roja. Terminás 13 meses antes y pagás ₡75,310 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡1 a Moto Verde, ₡76,600 a Banco Azul y ₡223,399 a Visa Roja.»"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 310000,
+     "apr": 30,
+     "min": 16000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 76600.0,
+     "apr": 24,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 0.4,
+     "apr": 36.48,
+     "min": 8000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 5000,
+     "interest": 1600.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 155590,
+     "interest": 4590.4,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 29000,
+   "met": "snowball",
+   "monto": 300000
+  }
+ }
+]

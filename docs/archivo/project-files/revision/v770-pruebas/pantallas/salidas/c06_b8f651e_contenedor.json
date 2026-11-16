@@ -1,0 +1,391 @@
+[
+ {
+  "caso": "t70-c06",
+  "app": "…/c05/xb8f651e/app",
+  "letra": "la del contenedor",
+  "ok_es-light-320_pro_prendido": true,
+  "ok_es-light-320_gap": true,
+  "ok_es-light-320_numeros": true,
+  "info_es-light-320_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_es-light-375_pro_prendido": true,
+  "ok_es-light-375_gap": true,
+  "ok_es-light-375_numeros": true,
+  "info_es-light-375_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_es-light-390_pro_prendido": true,
+  "ok_es-light-390_gap": true,
+  "ok_es-light-390_numeros": true,
+  "info_es-light-390_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_es-light-440_pro_prendido": true,
+  "ok_es-light-440_gap": true,
+  "ok_es-light-440_numeros": true,
+  "info_es-light-440_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_es-dark-320_pro_prendido": true,
+  "ok_es-dark-320_gap": true,
+  "ok_es-dark-320_numeros": true,
+  "info_es-dark-320_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_es-dark-375_pro_prendido": true,
+  "ok_es-dark-375_gap": true,
+  "ok_es-dark-375_numeros": true,
+  "info_es-dark-375_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_es-dark-390_pro_prendido": true,
+  "ok_es-dark-390_gap": true,
+  "ok_es-dark-390_numeros": true,
+  "info_es-dark-390_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_es-dark-440_pro_prendido": true,
+  "ok_es-dark-440_gap": true,
+  "ok_es-dark-440_numeros": true,
+  "info_es-dark-440_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_en-light-320_pro_prendido": true,
+  "ok_en-light-320_gap": true,
+  "ok_en-light-320_numeros": true,
+  "info_en-light-320_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_en-light-375_pro_prendido": true,
+  "ok_en-light-375_gap": false,
+  "ok_en-light-375_numeros": false,
+  "info_en-light-375_gap": [
+   [
+    "porsemana",
+    "",
+    "Spent",
+    1,
+    31
+   ]
+  ],
+  "info_en-light-375_numeros": [
+   [
+    "whatif",
+    "",
+    [
+     [
+      "You finish sooner",
+      592.5
+     ],
+     [
+      "Less interest",
+      571.5
+     ]
+    ]
+   ]
+  ],
+  "info_en-light-375_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_control_en-light-375_una_palabra": true,
+  "ok_en-light-390_pro_prendido": true,
+  "ok_en-light-390_gap": false,
+  "ok_en-light-390_numeros": false,
+  "info_en-light-390_gap": [
+   [
+    "porsemana",
+    "",
+    "Spent",
+    1,
+    31
+   ]
+  ],
+  "info_en-light-390_numeros": [
+   [
+    "whatif",
+    "",
+    [
+     [
+      "You finish sooner",
+      767.5
+     ],
+     [
+      "Less interest",
+      746.5
+     ]
+    ]
+   ]
+  ],
+  "info_en-light-390_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_control_en-light-390_una_palabra": true,
+  "ok_en-light-440_pro_prendido": true,
+  "ok_en-light-440_gap": true,
+  "ok_en-light-440_numeros": true,
+  "info_en-light-440_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_en-dark-320_pro_prendido": true,
+  "ok_en-dark-320_gap": true,
+  "ok_en-dark-320_numeros": true,
+  "info_en-dark-320_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_en-dark-375_pro_prendido": true,
+  "ok_en-dark-375_gap": false,
+  "ok_en-dark-375_numeros": false,
+  "info_en-dark-375_gap": [
+   [
+    "porsemana",
+    "",
+    "Spent",
+    1,
+    31
+   ]
+  ],
+  "info_en-dark-375_numeros": [
+   [
+    "whatif",
+    "",
+    [
+     [
+      "You finish sooner",
+      592.5
+     ],
+     [
+      "Less interest",
+      571.5
+     ]
+    ]
+   ]
+  ],
+  "info_en-dark-375_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_control_en-dark-375_una_palabra": true,
+  "ok_en-dark-390_pro_prendido": true,
+  "ok_en-dark-390_gap": false,
+  "ok_en-dark-390_numeros": false,
+  "info_en-dark-390_gap": [
+   [
+    "porsemana",
+    "",
+    "Spent",
+    1,
+    31
+   ]
+  ],
+  "info_en-dark-390_numeros": [
+   [
+    "whatif",
+    "",
+    [
+     [
+      "You finish sooner",
+      767.5
+     ],
+     [
+      "Less interest",
+      746.5
+     ]
+    ]
+   ]
+  ],
+  "info_en-dark-390_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "ok_control_en-dark-390_una_palabra": true,
+  "ok_en-dark-440_pro_prendido": true,
+  "ok_en-dark-440_gap": true,
+  "ok_en-dark-440_numeros": true,
+  "info_en-dark-440_medidas_en": [
+   "today",
+   "debts",
+   "savings",
+   "progress",
+   "porsemana",
+   "semana",
+   "ingreso",
+   "fundlog",
+   "whatif",
+   "hist",
+   "pago",
+   "anual"
+  ],
+  "errores": [],
+  "_resultado": "FALLA: ok_en-light-375_gap, ok_en-light-375_numeros, ok_en-light-390_gap, ok_en-light-390_numeros, ok_en-dark-375_gap, ok_en-dark-375_numeros, ok_en-dark-390_gap, ok_en-dark-390_numeros"
+ },
+ {
+  "resumen": "v770test",
+  "fallan": [
+   "t70-c06"
+  ]
+ }
+]

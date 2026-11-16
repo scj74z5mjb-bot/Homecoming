@@ -1,0 +1,106 @@
+{
+ "estados": 45,
+ "ok": 44,
+ "mal": [
+  [
+   "C13 día 31 en noviembre",
+   [
+    [
+     "C13",
+     "Día de pago30",
+     "31",
+     "31"
+    ]
+   ]
+  ]
+ ],
+ "cuentas": {
+  "con_sug": 31,
+  "sin_sug_otro_anio": 6,
+  "sin_fila_deuda": 12,
+  "meta_igual_extra": 27,
+  "diciembre": 13,
+  "cambia_1_vs_v7651": 8,
+  "dolares": 13
+ },
+ "fijos": {
+  "C15 ejemplo 1 (₡100,000; meta ₡10,000.50)": {
+   "agui": "Aguinaldo₡100,000llega en diciembre",
+   "sug": [
+    [
+     "A tu ahorro",
+     "₡50,000"
+    ],
+    [
+     "A Tarjeta",
+     "₡10,001"
+    ],
+    [
+     "Para vos",
+     "₡39,999"
+    ]
+   ],
+   "pay": "Día de pago30",
+   "until": "Hasta tu día de pago10 díashasta el 30›",
+   "mal": []
+  },
+  "C15 ejemplo 2 (₡2,270,446.61; meta ₡2,805,031.50)": {
+   "agui": "Aguinaldo₡2,270,447llega en diciembre",
+   "sug": [
+    [
+     "A tu ahorro",
+     "₡1,135,224"
+    ],
+    [
+     "A Préstamo",
+     "₡794,656"
+    ],
+    [
+     "Para vos",
+     "₡340,567"
+    ]
+   ],
+   "pay": "Día de pago30",
+   "until": "Hasta tu día de pago10 díashasta el 30›",
+   "mal": []
+  },
+  "C13 día 31 en noviembre": {
+   "agui": "Aguinaldo—llega en diciembre",
+   "sug": null,
+   "pay": "Día de pago30",
+   "until": "Hasta tu día de pago20 díashasta el 30›",
+   "mal": [
+    [
+     "C13",
+     "Día de pago30",
+     "31",
+     "31"
+    ]
+   ]
+  },
+  "C32 aguinaldo del año pasado": {
+   "agui": "Aguinaldo—llega en diciembre",
+   "sug": null,
+   "pay": "Día de pago30",
+   "until": "Hasta tu día de pago10 díashasta el 30›",
+   "mal": []
+  },
+  "C33 solo una deuda de ₡0.40 con su pago del mes": {
+   "agui": "Aguinaldo₡500,000llega en diciembre",
+   "sug": [
+    [
+     "A tu ahorro",
+     "₡250,000"
+    ],
+    [
+     "Para vos",
+     "₡250,000"
+    ]
+   ],
+   "pay": "Día de pago30",
+   "until": "Hasta tu día de pago10 díashasta el 30›",
+   "mal": []
+  }
+ },
+ "errores": []
+}

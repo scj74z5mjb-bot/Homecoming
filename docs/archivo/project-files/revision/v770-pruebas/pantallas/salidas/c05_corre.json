@@ -1,0 +1,240 @@
+{
+ "c05_0a2f2ed_contenedor": {
+  "rc": 1,
+  "s": 444.6,
+  "falsas": [
+   "ok_en-dark-320_b_porsemana",
+   "ok_en-dark-320_b_porsemana_hastael",
+   "ok_en-dark-375_a_ingreso",
+   "ok_en-dark-375_b_porsemana",
+   "ok_en-dark-375_b_porsemana_hastael",
+   "ok_en-dark-375_b_porsemana_noalcanza",
+   "ok_en-dark-390_a_ingreso",
+   "ok_en-dark-390_b_porsemana",
+   "ok_en-dark-390_b_porsemana_hastael",
+   "ok_en-dark-390_b_porsemana_noalcanza",
+   "ok_en-dark-440_a_ingreso",
+   "ok_en-dark-440_b_porsemana",
+   "ok_en-dark-440_b_porsemana_hastael",
+   "ok_en-light-320_b_porsemana",
+   "ok_en-light-320_b_porsemana_hastael",
+   "ok_en-light-375_a_ingreso",
+   "ok_en-light-375_b_porsemana",
+   "ok_en-light-375_b_porsemana_hastael",
+   "ok_en-light-375_b_porsemana_noalcanza",
+   "ok_en-light-390_a_ingreso",
+   "ok_en-light-390_b_porsemana",
+   "ok_en-light-390_b_porsemana_hastael",
+   "ok_en-light-390_b_porsemana_noalcanza",
+   "ok_en-light-440_a_ingreso",
+   "ok_en-light-440_b_porsemana",
+   "ok_en-light-440_b_porsemana_hastael",
+   "ok_es-dark-320_b_porsemana",
+   "ok_es-dark-320_b_porsemana_hastael",
+   "ok_es-dark-375_a_ingreso",
+   "ok_es-dark-375_b_porsemana",
+   "ok_es-dark-375_b_porsemana_hastael",
+   "ok_es-dark-375_b_porsemana_noalcanza",
+   "ok_es-dark-390_a_ingreso",
+   "ok_es-dark-390_b_porsemana",
+   "ok_es-dark-390_b_porsemana_hastael",
+   "ok_es-dark-390_b_porsemana_noalcanza",
+   "ok_es-dark-440_a_ingreso",
+   "ok_es-dark-440_b_porsemana",
+   "ok_es-dark-440_b_porsemana_hastael",
+   "ok_es-light-320_b_porsemana",
+   "ok_es-light-320_b_porsemana_hastael",
+   "ok_es-light-375_a_ingreso",
+   "ok_es-light-375_b_porsemana",
+   "ok_es-light-375_b_porsemana_hastael",
+   "ok_es-light-375_b_porsemana_noalcanza",
+   "ok_es-light-390_a_ingreso",
+   "ok_es-light-390_b_porsemana",
+   "ok_es-light-390_b_porsemana_hastael",
+   "ok_es-light-390_b_porsemana_noalcanza",
+   "ok_es-light-440_a_ingreso",
+   "ok_es-light-440_b_porsemana",
+   "ok_es-light-440_b_porsemana_hastael"
+  ],
+  "resumen": [
+   {
+    "resumen": "v770test",
+    "fallan": [
+     "t70-c05"
+    ]
+   }
+  ],
+  "err": "~~~~~~~^^^^^^\n  File \"/usr/lib/python3.13/asyncio/runners.py\", line 119, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.13/asyncio/base_events.py\", line 726, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"…/c05/xb8f651e/pruebas/v765/../v764/_v764.py\", line 374, in correr_casos\n    assert not fallan, quien + ' falla: ' + ', '.join(fallan)\n           ^^^^^^^^^^\nAssertionError: v770test falla: t70-c05\n"
+ },
+ "c05_0a2f2ed_angosta": {
+  "rc": 1,
+  "s": 447.3,
+  "falsas": [
+   "ok_en-dark-320_b_porsemana",
+   "ok_en-dark-320_b_porsemana_hastael",
+   "ok_en-dark-375_a_ingreso",
+   "ok_en-dark-375_b_porsemana",
+   "ok_en-dark-375_b_porsemana_hastael",
+   "ok_en-dark-390_a_ingreso",
+   "ok_en-dark-390_b_porsemana",
+   "ok_en-dark-390_b_porsemana_hastael",
+   "ok_en-dark-440_a_ingreso",
+   "ok_en-dark-440_b_porsemana",
+   "ok_en-dark-440_b_porsemana_hastael",
+   "ok_en-light-320_b_porsemana",
+   "ok_en-light-320_b_porsemana_hastael",
+   "ok_en-light-375_a_ingreso",
+   "ok_en-light-375_b_porsemana",
+   "ok_en-light-375_b_porsemana_hastael",
+   "ok_en-light-390_a_ingreso",
+   "ok_en-light-390_b_porsemana",
+   "ok_en-light-390_b_porsemana_hastael",
+   "ok_en-light-440_a_ingreso",
+   "ok_en-light-440_b_porsemana",
+   "ok_en-light-440_b_porsemana_hastael",
+   "ok_es-dark-320_b_porsemana",
+   "ok_es-dark-320_b_porsemana_hastael",
+   "ok_es-dark-375_a_ingreso",
+   "ok_es-dark-375_b_porsemana",
+   "ok_es-dark-375_b_porsemana_hastael",
+   "ok_es-dark-375_b_porsemana_noalcanza",
+   "ok_es-dark-390_a_ingreso",
+   "ok_es-dark-390_b_porsemana",
+   "ok_es-dark-390_b_porsemana_hastael",
+   "ok_es-dark-390_b_porsemana_noalcanza",
+   "ok_es-dark-440_a_ingreso",
+   "ok_es-dark-440_b_porsemana",
+   "ok_es-dark-440_b_porsemana_hastael",
+   "ok_es-light-320_b_porsemana",
+   "ok_es-light-320_b_porsemana_hastael",
+   "ok_es-light-375_a_ingreso",
+   "ok_es-light-375_b_porsemana",
+   "ok_es-light-375_b_porsemana_hastael",
+   "ok_es-light-375_b_porsemana_noalcanza",
+   "ok_es-light-390_a_ingreso",
+   "ok_es-light-390_b_porsemana",
+   "ok_es-light-390_b_porsemana_hastael",
+   "ok_es-light-390_b_porsemana_noalcanza",
+   "ok_es-light-440_a_ingreso",
+   "ok_es-light-440_b_porsemana",
+   "ok_es-light-440_b_porsemana_hastael"
+  ],
+  "resumen": [
+   {
+    "resumen": "v770test",
+    "fallan": [
+     "t70-c05"
+    ]
+   }
+  ],
+  "err": "~~~~~~~^^^^^^\n  File \"/usr/lib/python3.13/asyncio/runners.py\", line 119, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.13/asyncio/base_events.py\", line 726, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"…/c05/xb8f651e/pruebas/v765/../v764/_v764.py\", line 374, in correr_casos\n    assert not fallan, quien + ' falla: ' + ', '.join(fallan)\n           ^^^^^^^^^^\nAssertionError: v770test falla: t70-c05\n"
+ },
+ "c05_b8f651e_contenedor": {
+  "rc": 0,
+  "s": 446.0,
+  "falsas": [],
+  "resumen": [
+   {
+    "resumen": "v770test",
+    "fallan": []
+   }
+  ],
+  "err": ""
+ },
+ "c05_b8f651e_angosta": {
+  "rc": 0,
+  "s": 447.2,
+  "falsas": [],
+  "resumen": [
+   {
+    "resumen": "v770test",
+    "fallan": []
+   }
+  ],
+  "err": ""
+ },
+ "base_b8f651e": {
+  "rc": 0,
+  "s": 22.9,
+  "falsas": {
+   "t70-r07": [],
+   "t70-r09": [],
+   "t70-r10": [],
+   "t70-r10b": []
+  },
+  "resumen": [
+   {
+    "resumen": "v770test",
+    "fallan": []
+   }
+  ]
+ },
+ "M17": {
+  "desc": "d desde la hora de ahora (sin medianoche)",
+  "prueba": "t70-r07",
+  "rc": 1,
+  "s": 2.3,
+  "falsas": [
+   "ok_ejemplo_20_15h"
+  ],
+  "agarra_su_caso": true
+ },
+ "M18b": {
+  "desc": "hasta el día al millar más cercano",
+  "prueba": "t70-r07",
+  "rc": 1,
+  "s": 2.2,
+  "falsas": [
+   "ok_hasta_614600"
+  ],
+  "agarra_su_caso": true
+ },
+ "M52": {
+  "desc": "barra de deudas con las filas también sin deudas con saldo",
+  "prueba": "t70-r09",
+  "rc": 1,
+  "s": 2.3,
+  "falsas": [
+   "ok_sin_filas_llena"
+  ],
+  "agarra_su_caso": true
+ },
+ "M28c": {
+  "desc": "y1 = ⌈yr ÷ 2⌉",
+  "prueba": "t70-r10",
+  "rc": 1,
+  "s": 12.7,
+  "falsas": [
+   "ok_yr_impar"
+  ],
+  "agarra_su_caso": true
+ },
+ "M41": {
+  "desc": "la hoja con «Pasá…» del plan",
+  "prueba": "t70-r10b",
+  "rc": 1,
+  "s": 8.0,
+  "falsas": [
+   "ok_dia15_hoja",
+   "ok_n2_10_450_hoja",
+   "ok_n2_10_520_hoja",
+   "ok_p3_1_hoja"
+  ],
+  "agarra_su_caso": true
+ },
+ "M42": {
+  "desc": "«desde el 16» en la primera",
+  "prueba": "t70-r10b",
+  "rc": 1,
+  "s": 8.0,
+  "falsas": [
+   "ok_dia15_hoja",
+   "ok_dia16_gasto_hoja",
+   "ok_n2_10_450_hoja",
+   "ok_n2_10_520_hoja",
+   "ok_n2_20_hoja",
+   "ok_p3_1_hoja"
+  ],
+  "agarra_su_caso": true
+ }
+}

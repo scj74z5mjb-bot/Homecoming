@@ -877,3 +877,5 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 16:34:51Z (cmsg_0133ZathTTJuAGqCPyYETvPG7CceXCfuGKrjiWNVK1Aow9, hilo de la galería): «con lo del álbum, no sé si hay que quitarlo o si hay que rehacer los iconos, bueno, los stickers con Weave, pero eso va por aparte, asumo. Entonces no me estresa tanto. Igual es algo muy pequeño, entonces podemos dejarlo tal cual, pero quería dejar la anotación porque siento que el aesthetic no está matchando.» (P148).
 ## 16 nov
 - 06:18:16Z (cmsg_0133ZathTTJuAGqCPyYETvPGBV2BSB28Uhw7uHkqabiGsu): «A y seguimos con 97%, aprovechemos» (la A: el seguro de 0,7 s también frena «No, me falta pagar»; P149).
+- 06:30:07Z (cmsg_0133ZathTTJuAGqCPyYETvPGBoNza7i2UTGQQJLDN3mFeb): «entiendo y este proyecto no se puede exportar? estoy amarrado a claude desktop?»
+- 06:32:18Z (cmsg_0133ZathTTJuAGqCPyYETvPGDSJ5Ccb1D9irYbCTUhvL9W): «ok hazlo por mi, quiero intentar usar orca para los proyectos, por que siento que estamos durando demasiado aqui y teniendo huecos. pero tambien puede que sea mi sesgo / ansiedad por tener la beta» (P150).

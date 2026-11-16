@@ -1,0 +1,672 @@
+{
+ "app": "app",
+ "todo_junto": {
+  "bg": {
+   "ok": true,
+   "M": 400000,
+   "X": -10000,
+   "Sg": 410000,
+   "O": 30000,
+   "G": 40000,
+   "grp": [
+    [
+     "casa",
+     200000,
+     200000,
+     0
+    ],
+    [
+     "comida",
+     100000,
+     150000,
+     -50000
+    ],
+    [
+     "pasajes",
+     50000,
+     0,
+     50000
+    ],
+    [
+     "familia",
+     30000,
+     0,
+     30000
+    ],
+    [
+     "gustos",
+     20000,
+     60000,
+     -40000
+    ]
+   ]
+  },
+  "free": 362500,
+  "left": 322500,
+  "dia": 10700,
+  "dias": 30,
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 40000,
+   "pm": 40000,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "ess": 400000,
+  "quincena": {
+   "h": 2,
+   "I": "2026-10-16",
+   "Bh": 210000,
+   "Qh": 30000,
+   "Gh": 40000,
+   "eh": 200000,
+   "q1": 186250,
+   "q2": 176250,
+   "qhp": 136250
+  },
+  "moneyCard": {
+   "eyebrow": "Lo que te queda",
+   "big": "₡322,500"
+  },
+  "rows": [
+   {
+    "id": null,
+    "nombre": "Te llega al mes",
+    "chica": null,
+    "monto": "₡900,000"
+   },
+   {
+    "id": null,
+    "nombre": "Lo básico",
+    "chica": null,
+    "monto": "−₡400,000"
+   },
+   {
+    "id": null,
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡40,000"
+   },
+   {
+    "id": null,
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡60,000"
+   },
+   {
+    "id": null,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Apartado ✓",
+    "monto": "−₡10,000"
+   },
+   {
+    "id": null,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar",
+    "monto": "−₡10,000"
+   },
+   {
+    "id": null,
+    "nombre": "Gastos del año",
+    "chica": null,
+    "monto": "−₡17,500"
+   },
+   {
+    "id": "bgMore",
+    "nombre": "Otros y lo que te pasaste",
+    "chica": null,
+    "monto": "−₡40,000"
+   }
+  ],
+  "total": {
+   "nombre": "Lo que te queda",
+   "monto": "₡322,500"
+  },
+  "porDia": "Por día₡10,700del mes, parejo›",
+  "tarjeta": {
+   "big": "−₡10,000",
+   "money": "te pasaste de ₡400,000",
+   "cajas": [
+    "Casa₡0de ₡200,000›",
+    "Comida−₡50,000te pasaste›",
+    "Pasajes o gasolina₡50,000de ₡50,000›",
+    "Familia y salud₡30,000de ₡30,000›",
+    "Gustitos−₡40,000te pasaste›"
+   ],
+   "otros": "Otros, hasta tu día de pago₡30,000›"
+  },
+  "quinPantalla": "Por quincenaPrimera₡186,250queda›Segunda₡136,250queda›",
+  "hoy_until": "Hasta tu día de pago₡322,500hasta el 30›",
+  "hoja_por_dia": "Lo que te queda₡322,500Entre 30 días, de un pago al siguiente₡10,750 por díaRedondeadounos ₡10,700",
+  "errores": []
+ },
+ "sin_pasarse": {
+  "bg": {
+   "ok": true,
+   "M": 400000,
+   "X": 140000,
+   "Sg": 260000,
+   "O": 30000,
+   "G": 30000,
+   "grp": [
+    [
+     "casa",
+     200000,
+     200000,
+     0
+    ],
+    [
+     "comida",
+     100000,
+     0,
+     100000
+    ],
+    [
+     "pasajes",
+     50000,
+     0,
+     50000
+    ],
+    [
+     "familia",
+     30000,
+     0,
+     30000
+    ],
+    [
+     "gustos",
+     20000,
+     60000,
+     -40000
+    ]
+   ]
+  },
+  "free": 362500,
+  "left": 332500,
+  "dia": 11000,
+  "dias": 30,
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 40000,
+   "pm": 40000,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "ess": 400000,
+  "quincena": {
+   "h": 2,
+   "I": "2026-10-16",
+   "Bh": 60000,
+   "Qh": 30000,
+   "Gh": 30000,
+   "eh": 200000,
+   "q1": 186250,
+   "q2": 176250,
+   "qhp": 146250
+  },
+  "moneyCard": {
+   "eyebrow": "Lo que te queda",
+   "big": "₡332,500"
+  },
+  "rows": [
+   {
+    "id": null,
+    "nombre": "Te llega al mes",
+    "chica": null,
+    "monto": "₡900,000"
+   },
+   {
+    "id": null,
+    "nombre": "Lo básico",
+    "chica": null,
+    "monto": "−₡400,000"
+   },
+   {
+    "id": null,
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡40,000"
+   },
+   {
+    "id": null,
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡60,000"
+   },
+   {
+    "id": null,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Apartado ✓",
+    "monto": "−₡10,000"
+   },
+   {
+    "id": null,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar",
+    "monto": "−₡10,000"
+   },
+   {
+    "id": null,
+    "nombre": "Gastos del año",
+    "chica": null,
+    "monto": "−₡17,500"
+   },
+   {
+    "id": "bgMore",
+    "nombre": "Otros y lo que te pasaste",
+    "chica": null,
+    "monto": "−₡30,000"
+   }
+  ],
+  "total": {
+   "nombre": "Lo que te queda",
+   "monto": "₡332,500"
+  },
+  "porDia": "Por día₡11,000del mes, parejo›",
+  "tarjeta": {
+   "big": "₡140,000",
+   "money": "te quedan de ₡400,000",
+   "cajas": [
+    "Casa₡0de ₡200,000›",
+    "Comida₡100,000de ₡100,000›",
+    "Pasajes o gasolina₡50,000de ₡50,000›",
+    "Familia y salud₡30,000de ₡30,000›",
+    "Gustitos−₡40,000te pasaste›"
+   ],
+   "otros": "Otros, hasta tu día de pago₡30,000›"
+  },
+  "quinPantalla": "Por quincenaPrimera₡186,250queda›Segunda₡146,250queda›",
+  "hoy_until": "Hasta tu día de pago₡332,500hasta el 30›",
+  "hoja_por_dia": "Lo que te queda₡332,500Entre 30 días, de un pago al siguiente₡11,083 por díaRedondeadounos ₡11,000",
+  "errores": []
+ },
+ "dolares_100_40_accion": {
+  "r": true,
+  "ess": 300,
+  "grp": [
+   100,
+   100,
+   100,
+   0,
+   0
+  ],
+  "ok": true
+ },
+ "dolares_100_40": {
+  "bg": {
+   "ok": true,
+   "M": 300,
+   "X": 300,
+   "Sg": 0,
+   "O": 0,
+   "G": 0,
+   "grp": [
+    [
+     "casa",
+     100,
+     0,
+     100
+    ],
+    [
+     "comida",
+     100,
+     0,
+     100
+    ],
+    [
+     "pasajes",
+     100,
+     0,
+     100
+    ],
+    [
+     "familia",
+     0,
+     0,
+     0
+    ],
+    [
+     "gustos",
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "free": 2700,
+  "left": 2700,
+  "dia": 90,
+  "dias": 30,
+  "p": {
+   "inc": 3000,
+   "ess": 300,
+   "debt": 0,
+   "plan": 300,
+   "paid": 0,
+   "pm": 0,
+   "rest": 0,
+   "live": false,
+   "fund": 0,
+   "yr": 0
+  },
+  "ess": 300,
+  "quincena": null,
+  "moneyCard": {
+   "eyebrow": "Lo que te queda",
+   "big": "$2,700"
+  },
+  "rows": [
+   {
+    "id": null,
+    "nombre": "Te llega al mes",
+    "chica": null,
+    "monto": "$3,000"
+   },
+   {
+    "id": null,
+    "nombre": "Lo básico",
+    "chica": null,
+    "monto": "−$300"
+   },
+   {
+    "id": null,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar, lo que puedas",
+    "monto": ""
+   }
+  ],
+  "total": {
+   "nombre": "Lo que te queda",
+   "monto": "$2,700"
+  },
+  "porDia": "Por día$90del mes, parejo›",
+  "tarjeta": {
+   "big": "$300",
+   "money": "te quedan de $300",
+   "cajas": [
+    "Casa$100de $100›",
+    "Comida$100de $100›",
+    "Pasajes o gasolina$100de $100›",
+    "Familia y saludsin monto›",
+    "Gustitossin monto›"
+   ],
+   "otros": ""
+  },
+  "quinPantalla": null,
+  "hoy_until": "Hasta tu día de pago$2,700hasta el 30›",
+  "hoja_por_dia": "Lo que te queda$2,700Entre 30 días, de un pago al siguiente$90 por díaRedondeadounos $90",
+  "errores": []
+ },
+ "dolares_850_50_accion": {
+  "r": true,
+  "ess": 851,
+  "grp": [
+   851,
+   0,
+   0,
+   0,
+   0
+  ],
+  "ok": true
+ },
+ "dolares_850_50": {
+  "bg": {
+   "ok": true,
+   "M": 851,
+   "X": 851,
+   "Sg": 0,
+   "O": 0,
+   "G": 0,
+   "grp": [
+    [
+     "casa",
+     851,
+     0,
+     851
+    ],
+    [
+     "comida",
+     0,
+     0,
+     0
+    ],
+    [
+     "pasajes",
+     0,
+     0,
+     0
+    ],
+    [
+     "familia",
+     0,
+     0,
+     0
+    ],
+    [
+     "gustos",
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "free": 2149,
+  "left": 2149,
+  "dia": 71,
+  "dias": 30,
+  "p": {
+   "inc": 3000,
+   "ess": 851,
+   "debt": 0,
+   "plan": 300,
+   "paid": 0,
+   "pm": 0,
+   "rest": 0,
+   "live": false,
+   "fund": 0,
+   "yr": 0
+  },
+  "ess": 851,
+  "quincena": null,
+  "moneyCard": {
+   "eyebrow": "Lo que te queda",
+   "big": "$2,149"
+  },
+  "rows": [
+   {
+    "id": null,
+    "nombre": "Te llega al mes",
+    "chica": null,
+    "monto": "$3,000"
+   },
+   {
+    "id": null,
+    "nombre": "Lo básico",
+    "chica": null,
+    "monto": "−$851"
+   },
+   {
+    "id": null,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar, lo que puedas",
+    "monto": ""
+   }
+  ],
+  "total": {
+   "nombre": "Lo que te queda",
+   "monto": "$2,149"
+  },
+  "porDia": "Por día$71del mes, parejo›",
+  "tarjeta": {
+   "big": "$851",
+   "money": "te quedan de $851",
+   "cajas": [
+    "Casa$851de $851›",
+    "Comidasin monto›",
+    "Pasajes o gasolinasin monto›",
+    "Familia y saludsin monto›",
+    "Gustitossin monto›"
+   ],
+   "otros": ""
+  },
+  "quinPantalla": null,
+  "hoy_until": "Hasta tu día de pago$2,149hasta el 30›",
+  "hoja_por_dia": "Lo que te queda$2,149Entre 30 días, de un pago al siguiente$71 por díaRedondeadounos $71",
+  "errores": []
+ },
+ "ess_con_centimos": {
+  "bg": {
+   "ok": true,
+   "M": 400000,
+   "X": -10000,
+   "Sg": 410000,
+   "O": 30000,
+   "G": 40000,
+   "grp": [
+    [
+     "casa",
+     200000,
+     200000,
+     0
+    ],
+    [
+     "comida",
+     100000,
+     150000,
+     -50000
+    ],
+    [
+     "pasajes",
+     50000,
+     0,
+     50000
+    ],
+    [
+     "familia",
+     30000,
+     0,
+     30000
+    ],
+    [
+     "gustos",
+     20000,
+     60000,
+     -40000
+    ]
+   ]
+  },
+  "free": 362500,
+  "left": 322500,
+  "dia": 10700,
+  "dias": 30,
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 40000,
+   "pm": 40000,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "ess": 400000.4,
+  "quincena": {
+   "h": 2,
+   "I": "2026-10-16",
+   "Bh": 210000,
+   "Qh": 30000,
+   "Gh": 40000,
+   "eh": 200000,
+   "q1": 186250,
+   "q2": 176250,
+   "qhp": 136250
+  },
+  "moneyCard": {
+   "eyebrow": "Lo que te queda",
+   "big": "₡322,500"
+  },
+  "rows": [
+   {
+    "id": null,
+    "nombre": "Te llega al mes",
+    "chica": null,
+    "monto": "₡900,000"
+   },
+   {
+    "id": null,
+    "nombre": "Lo básico",
+    "chica": null,
+    "monto": "−₡400,000"
+   },
+   {
+    "id": null,
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡40,000"
+   },
+   {
+    "id": null,
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡60,000"
+   },
+   {
+    "id": null,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Apartado ✓",
+    "monto": "−₡10,000"
+   },
+   {
+    "id": null,
+    "nombre": "Ahorro de emergencia",
+    "chica": "Por apartar",
+    "monto": "−₡10,000"
+   },
+   {
+    "id": null,
+    "nombre": "Gastos del año",
+    "chica": null,
+    "monto": "−₡17,500"
+   },
+   {
+    "id": "bgMore",
+    "nombre": "Otros y lo que te pasaste",
+    "chica": null,
+    "monto": "−₡40,000"
+   }
+  ],
+  "total": {
+   "nombre": "Lo que te queda",
+   "monto": "₡322,500"
+  },
+  "porDia": "Por día₡10,700del mes, parejo›",
+  "tarjeta": {
+   "big": "−₡10,000",
+   "money": "te pasaste de ₡400,000",
+   "cajas": [
+    "Casa₡0de ₡200,000›",
+    "Comida−₡50,000te pasaste›",
+    "Pasajes o gasolina₡50,000de ₡50,000›",
+    "Familia y salud₡30,000de ₡30,000›",
+    "Gustitos−₡40,000te pasaste›"
+   ],
+   "otros": "Otros, hasta tu día de pago₡30,000›"
+  },
+  "quinPantalla": "Por quincenaPrimera₡186,250queda›Segunda₡136,250queda›",
+  "hoy_until": "Hasta tu día de pago₡322,500hasta el 30›",
+  "hoja_por_dia": "Lo que te queda₡322,500Entre 30 días, de un pago al siguiente₡10,750 por díaRedondeadounos ₡10,700",
+  "errores": []
+ }
+}

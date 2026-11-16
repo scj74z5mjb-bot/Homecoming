@@ -1,0 +1,237 @@
+[
+ {
+  "k": 8,
+  "lang": "es",
+  "met": "snowball",
+  "bud": 31000,
+  "modos": [
+   "medias",
+   "justo",
+   "justo"
+  ],
+  "quitada": false,
+  "q": true,
+  "n2": true,
+  "N": 34,
+  "modelo": 33,
+  "fechas": [
+   "2029-07",
+   "2029-07",
+   "2029-07"
+  ],
+  "nums": [
+   {
+    "m": 34,
+    "q": true,
+    "int": 359493.33,
+    "F": {
+     "bal": [
+      283110,
+      251417.6,
+      50000
+     ],
+     "int": 21527.6,
+     "fee": 3000
+    }
+   },
+   {
+    "m": 34,
+    "q": true,
+    "int": 359493.33,
+    "F": {
+     "bal": [
+      283110,
+      251417.6,
+      50000
+     ],
+     "int": 21527.6,
+     "fee": 3000
+    }
+   },
+   {
+    "m": 33,
+    "q": true,
+    "int": 327606.59,
+    "F": null
+   }
+  ],
+  "ysi": "Va a Banco Azul. Terminás antes 5 meses Menos intereses ₡93,330",
+  "fallas": [
+   "Terminás: la app 34 meses y el modelo 33"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Tarjeta Roja",
+     "type": "loan",
+     "balance": 287000,
+     "apr": 36,
+     "min": 14000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 244000,
+     "apr": 36.48,
+     "min": 7000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "cuotas",
+     "balance": 60000,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 31000,
+   "met": "snowball",
+   "modos": [
+    "medias",
+    "justo",
+    "justo"
+   ],
+   "xs": [
+    5000,
+    5000,
+    30000
+   ],
+   "gone": [],
+   "monto": 60000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 31000,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Tarjeta Roja",
+     "type": "loan",
+     "balance": 283110,
+     "apr": 36,
+     "min": 14000,
+     "due": 15,
+     "ins": 1500,
+     "color": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 244000,
+     "apr": 36.48,
+     "min": 7000,
+     "due": 15,
+     "ins": 1500,
+     "color": 1
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "cuotas",
+     "balance": 50000,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0,
+     "color": 2
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "769evl5",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 7000,
+     "interest": 5500,
+     "ins": 1500,
+     "gave": [
+      "pay1"
+     ]
+    },
+    {
+     "id": "e5oulqd",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 7000,
+     "interest": 5500,
+     "ins": 1500,
+     "gave": [
+      "s_double"
+     ]
+    },
+    {
+     "id": "3uv2p06",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "gave": [
+      "ontime1"
+     ]
+    },
+    {
+     "id": "l6yxdyr",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 7000,
+     "interest": 3110,
+     "ins": 0,
+     "gave": []
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "bkAt": "2026-10-14",
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "s_double",
+    "ontime1"
+   ],
+   "achWait": [
+    "pay1",
+    "s_double",
+    "ontime1"
+   ]
+  }
+ }
+]

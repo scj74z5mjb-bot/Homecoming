@@ -1,0 +1,171 @@
+[
+ {
+  "k": 191,
+  "lang": "es",
+  "met": "snowball",
+  "bud": 47000,
+  "extra": 46999,
+  "cero_hoy": true,
+  "tuplan": " cuota ₡1 Lo de más ₡46,999 Al mes, en total ₡47,000 Pagás ₡47,000 al mes: ₡46,999 más que tu cuota. Eso de más baja tu deuda más rápido. Terminás todo en unos 2 meses. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+  "va": [],
+  "modelo": [],
+  "hits1": [],
+  "N": 2,
+  "p5": {
+   "start": "Visa Roja",
+   "endh": "en 2 meses"
+  },
+  "ysi": "Un 15000% son ₡135,000,000 más al mes. Si la mitad va al plan (₡67,500,000), terminás 0 meses antes. La otra mitad es tuya.",
+  "extra_marca": "Visa Roja",
+  "cent": [
+   "Visa Roja"
+  ],
+  "fallas": [
+   "[8e.7] «Empezás por» nombra ['Visa Roja'], pagada con céntimos",
+   "[8e.7] «Me cayó plata extra» nombra ['Visa Roja'], pagada con céntimos"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 0.2,
+     "apr": 36.48,
+     "min": 22000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "cuotas",
+     "balance": 0.0,
+     "apr": 0,
+     "min": 25000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 456467,
+     "interest": 13467.2,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 50000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 47000,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 487,
+  "lang": "es",
+  "met": "avalanche",
+  "bud": 67002,
+  "extra": 52001,
+  "cero_hoy": true,
+  "tuplan": "51,500 › Moto Verde pagado el 5 ₡15,000 › Suman ₡648,727: más que tu pago del mes (₡67,002). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+  "va": [],
+  "modelo": [],
+  "hits1": [],
+  "N": 8,
+  "p5": {
+   "start": "Visa Roja",
+   "endh": "en 8 meses"
+  },
+  "ysi": "Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia.",
+  "extra_marca": "Moto Verde",
+  "cent": [
+   "Visa Roja"
+  ],
+  "fallas": [
+   "[8e.7] «Empezás por» nombra ['Visa Roja'], pagada con céntimos"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 0.2,
+     "apr": 36.48,
+     "min": 47000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 12,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "cuotas",
+     "balance": 105000.0,
+     "apr": 0,
+     "min": 15000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 482227,
+     "interest": 14227.2,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 151500,
+     "interest": 1500.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 15000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 67002,
+   "met": "avalanche",
+   "monto": 1000
+  }
+ }
+]

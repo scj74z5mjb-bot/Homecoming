@@ -1,0 +1,63 @@
+{
+ "loadavg": "1.91 4.26 3.69 1/499 15928",
+ "tam_normal": {
+  "homecoming.v7.proto": 48789,
+  "__total": 48808,
+  "__porGasto": 98.5,
+  "__porPago": 85.3,
+  "__gastos": 465,
+  "__pagos": 15,
+  "__stringifyMs": 0.14,
+  "__saveMs": 0.24
+ },
+ "tam_pesado": {
+  "homecoming.v7.proto": 611240,
+  "__total": 611259,
+  "__porGasto": 99.1,
+  "__porPago": 86.6,
+  "__gastos": 5072,
+  "__pagos": 1163,
+  "__stringifyMs": 1.6,
+  "__saveMs": 6.42
+ },
+ "cuota": {
+  "asciiChars": 5241856,
+  "enieChars": 5241856
+ },
+ "lleno_relleno": {
+  "enMemoria": 5073,
+  "aviso": "No se pudo guardar en este teléfono.",
+  "avisoVisible": true,
+  "guardado": 5072,
+  "segundo": {
+   "enMemoria": 5074,
+   "aviso": "No se pudo guardar en este teléfono.",
+   "avisoVisible": true
+  },
+  "antes": 5072,
+  "trasRecargar": {
+   "gastos": 5072,
+   "onboarded": true,
+   "deudas": 50
+  },
+  "errs": []
+ },
+ "lleno_setItem_tira": {
+  "enMemoria": 5073,
+  "aviso": "No se pudo guardar en este teléfono.",
+  "avisoVisible": true,
+  "guardado": 5072,
+  "segundo": {
+   "enMemoria": 5074,
+   "aviso": "No se pudo guardar en este teléfono.",
+   "avisoVisible": true
+  },
+  "antes": 5072,
+  "trasRecargar": {
+   "gastos": 5072,
+   "onboarded": true,
+   "deudas": 50
+  },
+  "errs": []
+ }
+}

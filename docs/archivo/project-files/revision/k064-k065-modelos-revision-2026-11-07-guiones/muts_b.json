@@ -1,0 +1,578 @@
+[
+{
+"id": "c111_v7109",
+"base": "t111",
+"cmd": [
+"python3",
+"v7109test.py"
+],
+"env": {
+"V7109_HTML": "{APP}/index.html",
+"V7109_BASE": "0"
+},
+"tope": 7000
+},
+{
+"id": "K6_v7109",
+"base": "t111",
+"cmd": [
+"python3",
+"v7109test.py"
+],
+"env": {
+"V7109_HTML": "{APP}/index.html",
+"V7109_BASE": "0"
+},
+"mut": {
+"antes": "clr?Math.ceil(cents(aB-pX)-1e-9):0",
+"despues": "0"
+},
+"ctl": "c111_v7109",
+"que": "Faltan: sin lo que falta para terminar",
+"tope": 7000
+},
+{
+"id": "J1_v7109",
+"base": "t111",
+"cmd": [
+"python3",
+"v7109test.py"
+],
+"env": {
+"V7109_HTML": "{APP}/index.html",
+"V7109_BASE": "0"
+},
+"mut": {
+"antes": "pm=r(S.payments.filter(p=>!p.extra&&p.date.startsWith(ym)).reduce",
+"despues": "pm=r(S.payments.filter(p=>!p.extra&&p.date.startsWith(ym)&&p.date<=now).reduce"
+},
+"ctl": "c111_v7109",
+"que": "pm solo hasta hoy",
+"tope": 7000
+},
+{
+"id": "J1_dia",
+"base": "t111",
+"cmd": [
+"python3",
+"v766test.py"
+],
+"env": {
+"SOLO": "t66-dia"
+},
+"que": "pm solo hasta hoy",
+"mut": {
+"antes": "pm=r(S.payments.filter(p=>!p.extra&&p.date.startsWith(ym)).reduce",
+"despues": "pm=r(S.payments.filter(p=>!p.extra&&p.date.startsWith(ym)&&p.date<=now).reduce"
+},
+"ctl": "c111_dia"
+},
+{
+"id": "J2_dia",
+"base": "t111",
+"cmd": [
+"python3",
+"v766test.py"
+],
+"env": {
+"SOLO": "t66-dia"
+},
+"que": "paid solo hasta hoy",
+"mut": {
+"antes": "(p.date<=now||p.date.startsWith(now.slice(0,7)))",
+"despues": "(p.date<=now)"
+},
+"ctl": "c111_dia"
+},
+{
+"id": "J3_dia",
+"base": "t111",
+"cmd": [
+"python3",
+"v766test.py"
+],
+"env": {
+"SOLO": "t66-dia"
+},
+"que": "paid cuenta también meses que vienen",
+"mut": {
+"antes": "(p.date<=now||p.date.startsWith(now.slice(0,7)))",
+"despues": "(true)"
+},
+"ctl": "c111_dia"
+},
+{
+"id": "F5_dia",
+"base": "t111",
+"cmd": [
+"python3",
+"v766test.py"
+],
+"env": {
+"SOLO": "t66-dia"
+},
+"que": "Por día: la fila de la hoja +₡1",
+"mut": {
+"antes": "t('day_per',{amount:money(Math.floor(free/pd.days))})",
+"despues": "t('day_per',{amount:money(Math.floor(free/pd.days)+1)})"
+},
+"ctl": "c111_dia"
+},
+{
+"id": "K1_caza",
+"base": "t111",
+"cmd": [
+"python3",
+"cazatest.py"
+],
+"env": {
+"CAZA_OUT": "{D}/caza.json"
+},
+"que": "c del reparto hacia abajo",
+"mut": {
+"antes": "lo=c.map((x,i)=>Math.max(Math.ceil(x-1e-9),",
+"despues": "lo=c.map((x,i)=>Math.max(Math.floor(x+1e-9),"
+},
+"ctl": "c111_caza"
+},
+{
+"id": "K1_v7702",
+"base": "t111",
+"cmd": [
+"python3",
+"v7702test.py"
+],
+"env": {
+"SOLO": "t05,t11"
+},
+"que": "c del reparto hacia abajo",
+"mut": {
+"antes": "lo=c.map((x,i)=>Math.max(Math.ceil(x-1e-9),",
+"despues": "lo=c.map((x,i)=>Math.max(Math.floor(x+1e-9),"
+},
+"ctl": "c111_v7702"
+},
+{
+"id": "K1_reparto",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/reparto_dos.py"
+],
+"env": {},
+"que": "c del reparto hacia abajo",
+"mut": {
+"antes": "lo=c.map((x,i)=>Math.max(Math.ceil(x-1e-9),",
+"despues": "lo=c.map((x,i)=>Math.max(Math.floor(x+1e-9),"
+},
+"ctl": "c111_reparto"
+},
+{
+"id": "K3_caza",
+"base": "t111",
+"cmd": [
+"python3",
+"cazatest.py"
+],
+"env": {
+"CAZA_OUT": "{D}/caza.json"
+},
+"que": "sin el piso de la que termina",
+"mut": {
+"antes": "cl[i]?Math.ceil(a[i]-1e-9):0",
+"despues": "cl[i]?Math.floor(a[i]+1e-9):0"
+},
+"ctl": "c111_caza"
+},
+{
+"id": "K3_reparto",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/reparto_dos.py"
+],
+"env": {},
+"que": "sin el piso de la que termina",
+"mut": {
+"antes": "cl[i]?Math.ceil(a[i]-1e-9):0",
+"despues": "cl[i]?Math.floor(a[i]+1e-9):0"
+},
+"ctl": "c111_reparto"
+},
+{
+"id": "K5_caza",
+"base": "t111",
+"cmd": [
+"python3",
+"cazatest.py"
+],
+"env": {
+"CAZA_OUT": "{D}/caza.json"
+},
+"que": "Faltan: c − pagado hacia abajo",
+"mut": {
+"antes": "Math.ceil(cents(cB-pX)-1e-9)",
+"despues": "Math.floor(cents(cB-pX)+1e-9)"
+},
+"ctl": "c111_caza"
+},
+{
+"id": "K5_v7702",
+"base": "t111",
+"cmd": [
+"python3",
+"v7702test.py"
+],
+"env": {
+"SOLO": "t05,t11"
+},
+"que": "Faltan: c − pagado hacia abajo",
+"mut": {
+"antes": "Math.ceil(cents(cB-pX)-1e-9)",
+"despues": "Math.floor(cents(cB-pX)+1e-9)"
+},
+"ctl": "c111_v7702"
+},
+{
+"id": "K6_caza",
+"base": "t111",
+"cmd": [
+"python3",
+"cazatest.py"
+],
+"env": {
+"CAZA_OUT": "{D}/caza.json"
+},
+"que": "Faltan: sin lo que falta para terminar",
+"mut": {
+"antes": "clr?Math.ceil(cents(aB-pX)-1e-9):0",
+"despues": "0"
+},
+"ctl": "c111_caza"
+},
+{
+"id": "K6_v7702",
+"base": "t111",
+"cmd": [
+"python3",
+"v7702test.py"
+],
+"env": {
+"SOLO": "t05,t11"
+},
+"que": "Faltan: sin lo que falta para terminar",
+"mut": {
+"antes": "clr?Math.ceil(cents(aB-pX)-1e-9):0",
+"despues": "0"
+},
+"ctl": "c111_v7702"
+},
+{
+"id": "K8_v7702",
+"base": "t111",
+"cmd": [
+"python3",
+"v7702test.py"
+],
+"env": {
+"SOLO": "t05,t11"
+},
+"que": "T: la fila pendiente cuenta su parte",
+"mut": {
+"antes": ":(+x.part||0)+(+x.amount||0)),0)):plan;",
+"despues": ":(+x.plan||0)),0)):plan;"
+},
+"ctl": "c111_v7702"
+},
+{
+"id": "J1_v7702",
+"base": "t111",
+"cmd": [
+"python3",
+"v7702test.py"
+],
+"env": {
+"SOLO": "t05,t11"
+},
+"que": "pm solo hasta hoy",
+"mut": {
+"antes": "pm=r(S.payments.filter(p=>!p.extra&&p.date.startsWith(ym)).reduce",
+"despues": "pm=r(S.payments.filter(p=>!p.extra&&p.date.startsWith(ym)&&p.date<=now).reduce"
+},
+"ctl": "c111_v7702"
+},
+{
+"id": "F1_ics",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/ics_monto.py"
+],
+"env": {},
+"que": ".ics +₡1 (M19)",
+"mut": {
+"antes": "t('rem_desc',{amount:money(minUp(d))})",
+"despues": "t('rem_desc',{amount:money(minUp(d)+1)})"
+},
+"ctl": "c111_ics"
+},
+{
+"id": "F2a_ach",
+"base": "t111",
+"cmd": [
+"python3",
+"achtest.py"
+],
+"env": {},
+"que": "tarrito N h +1 (M20)",
+"mut": {
+"antes": "<span data-roll=\"${Math.round(h)}\">${hrs(h)}</span> h</div>",
+"despues": "<span data-roll=\"${Math.round(h)+1}\">${hrs(h+1)}</span> h</div>"
+},
+"ctl": "c111_ach"
+},
+{
+"id": "F2b_ach",
+"base": "t111",
+"cmd": [
+"python3",
+"achtest.py"
+],
+"env": {},
+"que": "Te faltan N h +1 (M21)",
+"mut": {
+"antes": "}))(J.need-J.have)",
+"despues": "}))(J.need-J.have+1)"
+},
+"ctl": "c111_ach"
+},
+{
+"id": "F3a_extra",
+"base": "t111",
+"cmd": [
+"python3",
+"v784/pago_extra.py"
+],
+"env": {},
+"que": "plata extra: Bajó la deuda +₡1",
+"mut": {
+"antes": "setN('xB',k==null?'—':money(k));",
+"despues": "setN('xB',k==null?'—':money(k+1));"
+},
+"ctl": "c111_extra"
+},
+{
+"id": "F3b_extra",
+"base": "t111",
+"cmd": [
+"python3",
+"v784/pago_extra.py"
+],
+"env": {},
+"que": "plata extra: Horas a casa +1",
+"mut": {
+"antes": "setN('xH',k==null?'—':hrs(hoursAdd(k))+' h');",
+"despues": "setN('xH',k==null?'—':hrs(hoursAdd(k)+1)+' h');"
+},
+"ctl": "c111_extra"
+},
+{
+"id": "F3c_extra",
+"base": "t111",
+"cmd": [
+"python3",
+"v784/pago_extra.py"
+],
+"env": {},
+"que": "Deshacer plata extra +₡1 (M26)",
+"mut": {
+"antes": "t('undo_confirm',{amount:money(cents(G.reduce((a,p)=>a+p.total,0)))})",
+"despues": "t('undo_confirm',{amount:money(cents(G.reduce((a,p)=>a+p.total,0))+1)})"
+},
+"ctl": "c111_extra"
+},
+{
+"id": "F4a_al",
+"base": "t111",
+"cmd": [
+"python3",
+"v794/al.py"
+],
+"env": {},
+"que": "h menos +1",
+"mut": {
+"antes": "t('h_down',{n:hrs(hoursFloor())})",
+"despues": "t('h_down',{n:hrs(hoursFloor()+1)})"
+},
+"ctl": "c111_al"
+},
+{
+"id": "F4b_al",
+"base": "t111",
+"cmd": [
+"python3",
+"v794/al.py"
+],
+"env": {},
+"que": "meses de trabajo +1",
+"mut": {
+"antes": "t('h_months',{m:Math.round(th/173)})",
+"despues": "t('h_months',{m:Math.round(th/173)+1})"
+},
+"ctl": "c111_al"
+},
+{
+"id": "F6_v7702",
+"base": "t111",
+"cmd": [
+"python3",
+"v7702test.py"
+],
+"env": {
+"SOLO": "t05,t11"
+},
+"que": "¿Pagaste todo?: Tu parte del plan +₡1",
+"mut": {
+"antes": "cajita('','','',t('pa_plan'),money(A.plan),'')",
+"despues": "cajita('','','',t('pa_plan'),money(A.plan+1),'')"
+},
+"ctl": "c111_v7702"
+},
+{
+"id": "F7_v782",
+"base": "t111",
+"cmd": [
+"python3",
+"v782test.py"
+],
+"env": {
+"SOLO": "c22"
+},
+"que": "Tus logros: have +1",
+"mut": {
+"antes": "t('ach_count',{done:stkPick().got,total:ACH.length})",
+"despues": "t('ach_count',{done:stkPick().got+1,total:ACH.length})"
+},
+"ctl": "c111_v782"
+},
+{
+"id": "F8a_ach",
+"base": "t111",
+"cmd": [
+"python3",
+"achtest.py"
+],
+"env": {},
+"que": "logros: te faltan ₡X +₡1 (M24)",
+"mut": {
+"antes": "return m>0?t('ach_miss_amt',{amount:money(m)}):'';}",
+"despues": "return m>0?t('ach_miss_amt',{amount:money(m+1)}):'';}"
+},
+"ctl": "c111_ach"
+},
+{
+"id": "F8b_ach",
+"base": "t111",
+"cmd": [
+"python3",
+"achtest.py"
+],
+"env": {},
+"que": "logros: have de need h +1 (M25)",
+"mut": {
+"antes": "hrs(pr[0]),need:pr[2]==='h'?hrs(pr[1]):pr[1]}",
+"despues": "hrs(pr[0]+1),need:pr[2]==='h'?hrs(pr[1]):pr[1]}"
+},
+"ctl": "c111_ach"
+},
+{
+"id": "F9_porque",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/por_que_paso4.py"
+],
+"env": {},
+"que": "paso 4 ¿Por qué? +₡1 (M27)",
+"mut": {
+"antes": "t('wz4_why_then_aval',{prev:p,next,amount:money(diff)})",
+"despues": "t('wz4_why_then_aval',{prev:p,next,amount:money(diff+1)})"
+},
+"ctl": "c111_porque"
+},
+{
+"id": "B1_pro6",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/pro_sexta.py"
+],
+"env": {},
+"que": "PRO sexta: suma −₡1 (de App)",
+"mut": {
+"antes": "M=ok?sum:p.ess",
+"despues": "M=ok?sum-1:p.ess"
+},
+"ctl": "c111_pro6"
+},
+{
+"id": "B2_ing",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/ingreso_hoja.py"
+],
+"env": {},
+"que": "Lo que te llega: quincena +₡1 en el cálculo",
+"mut": {
+"antes": "qa=proQA();",
+"despues": "qa=(x=>x==null?x:x+1)(proQA());"
+},
+"ctl": "c111_ing"
+},
+{
+"id": "B3_racha",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/racha_al_dia.py"
+],
+"env": {},
+"que": "racha: cualquier pago del año cuenta",
+"mut": {
+"antes": "p.date.startsWith(ym))); /* v7.59 · D1",
+"despues": "p.date.startsWith(ym.slice(0,4)))); /* v7.59 · D1"
+},
+"ctl": "c111_racha"
+},
+{
+"id": "B4_histf",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/historial_fechas.py"
+],
+"env": {},
+"que": "historial: día −1",
+"mut": {
+"antes": "day:+m[3],month:monthName(mo",
+"despues": "day:+m[3]-1,month:monthName(mo"
+},
+"ctl": "c111_histf"
+},
+{
+"id": "B5_logros",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/logros_umbral.py"
+],
+"env": {},
+"que": "logro extra5 con 4",
+"mut": {
+"antes": "done:()=>extraCount()>=5,",
+"despues": "done:()=>extraCount()>=4,"
+},
+"ctl": "c111_logros"
+}
+]

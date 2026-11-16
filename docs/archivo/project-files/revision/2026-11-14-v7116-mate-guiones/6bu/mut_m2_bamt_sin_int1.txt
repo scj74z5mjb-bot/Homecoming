@@ -1,0 +1,276 @@
+{
+ "caso": "t15_bAmt",
+ "app": "<revisor>/v116/wf/6bu/mut/m2_bamt_sin_int1",
+ "ok_toast_wz_budget_all": true,
+ "ok_S_budget_1151400": true,
+ "errores": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "caso": "t15_centimos",
+ "app": "<revisor>/v116/wf/6bu/mut/m2_bamt_sin_int1",
+ "ok_sale_wz_budget_all": true,
+ "ok_pago_604252": true,
+ "errores": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "caso": "t16_azar",
+ "app": "<revisor>/v116/wf/6bu/mut/m2_bamt_sin_int1",
+ "info_escenarios": {
+  "N": 40,
+  "con_monto": 33,
+  "sin_monto": 7,
+  "con_pago_este_mes": 20,
+  "bAmt": 30
+ },
+ "ok_azar_40_paso2_como_simulate_wizAll": true,
+ "ok_azar_bAmt_como_simulate_monthBase": false,
+ "info_azar_bAmt_como_simulate_monthBase": {
+  "cuantos_mal": 4,
+  "primeros": [
+   {
+    "i": 0,
+    "pago_este_mes": true,
+    "simulate": 8737140,
+    "app": {
+     "budget": 8735906,
+     "mins": 232995
+    },
+    "toasts": [
+     "Con ese monto pagás todas tus deudas de una vez."
+    ],
+    "debts": [
+     {
+      "type": "loan",
+      "balance": 4990031.37,
+      "min": 49900.31,
+      "apr": 12.5,
+      "ins": 1500
+     },
+     {
+      "type": "loan",
+      "balance": 3661878.5,
+      "min": 183093.93,
+      "apr": 10,
+      "ins": 0
+     }
+    ],
+    "payments": [
+     {
+      "id": "p0",
+      "debt": "d0",
+      "date": "2026-11-02",
+      "total": 49900.31,
+      "interest": 53214.049999999996,
+      "ins": 0
+     }
+    ]
+   },
+   {
+    "i": 8,
+    "pago_este_mes": true,
+    "simulate": 11759725,
+    "app": {
+     "budget": 11758490,
+     "mins": 372983
+    },
+    "toasts": [
+     "Con ese monto pagás todas tus deudas de una vez."
+    ],
+    "debts": [
+     {
+      "type": "card",
+      "balance": 2226228.99,
+      "min": 22262.29,
+      "apr": 30,
+      "ins": 0
+     },
+     {
+      "type": "card",
+      "balance": 4681923.37,
+      "min": 140457.7,
+      "apr": 51.51,
+      "ins": 0
+     },
+     {
+      "type": "card",
+      "balance": 4111660,
+      "min": 205583.0,
+      "apr": 0,
+      "ins": 0
+     },
+     {
+      "type": "loan",
+      "balance": 467827.99,
+      "min": 4678.28,
+      "apr": 36.48,
+      "ins": 0
+     }
+    ],
+    "payments": [
+     {
+      "id": "p3",
+      "debt": "d3",
+      "date": "2026-11-05",
+      "total": 4678.28,
+      "interest": 15456.529999999999,
+      "ins": 0
+     }
+    ]
+   },
+   {
+    "i": 26,
+    "pago_este_mes": true,
+    "simulate": 10146638,
+    "app": {
+     "budget": 10146138,
+     "mins": 187631
+    },
+    "toasts": [
+     "Con ese monto pagás todas tus deudas de una vez."
+    ],
+    "debts": [
+     {
+      "type": "loan",
+      "balance": 2992021.01,
+      "min": 29920.21,
+      "apr": 30,
+      "ins": 5000
+     },
+     {
+      "type": "card",
+      "balance": 4554219,
+      "min": 45542.19,
+      "apr": 30,
+      "ins": 0
+     },
+     {
+      "type": "cuotas",
+      "balance": 42509.5,
+      "min": 42509.5,
+      "apr": 0,
+      "ins": 0
+     },
+     {
+      "type": "loan",
+      "balance": 988518,
+      "min": 29655.54,
+      "apr": 0,
+      "ins": 0
+     },
+     {
+      "type": "loan",
+      "balance": 1333363,
+      "min": 40000.89,
+      "apr": 0,
+      "ins": 2350.5
+     }
+    ],
+    "payments": [
+     {
+      "id": "p4",
+      "debt": "d4",
+      "date": "2026-11-03",
+      "total": 40000.89,
+      "interest": 500,
+      "ins": 0
+     }
+    ]
+   },
+   {
+    "i": 27,
+    "pago_este_mes": true,
+    "simulate": 3295628,
+    "app": {
+     "budget": 3294550,
+     "mins": 95433
+    },
+    "toasts": [
+     "Con ese monto pagás todas tus deudas de una vez."
+    ],
+    "debts": [
+     {
+      "type": "card",
+      "balance": 908960.99,
+      "min": 27268.83,
+      "apr": 24,
+      "ins": 0
+     },
+     {
+      "type": "card",
+      "balance": 1416649.37,
+      "min": 42499.48,
+      "apr": 36,
+      "ins": 0
+     },
+     {
+      "type": "loan",
+      "balance": 855462,
+      "min": 25663.86,
+      "apr": 24,
+      "ins": 1500
+     }
+    ],
+    "payments": [
+     {
+      "id": "p0",
+      "debt": "d0",
+      "date": "2026-11-05",
+      "total": 27268.83,
+      "interest": 19413.780000000002,
+      "ins": 0
+     },
+     {
+      "id": "p2",
+      "debt": "d2",
+      "date": "2026-11-01",
+      "total": 25663.86,
+      "interest": 0,
+      "ins": 0
+     }
+    ]
+   }
+  ]
+ },
+ "ok_control_azar_el_modelo_cuadra_con_simulate_wizAll": true,
+ "ok_control_azar_el_modelo_mes_cuadra_con_simulate_monthBase": true,
+ "ok_azar_hay_de_los_tres_tipos": true,
+ "errores": [],
+ "_resultado": "FALLA: ok_azar_bAmt_como_simulate_monthBase",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 1
+}
+{
+ "prueba": "v7116/bu_todo.py (spec 6bu.9; 6bu.15 puntos 15, 16, 20, 21 y 22)",
+ "app": "<revisor>/v116/wf/6bu/mut/m2_bamt_sin_int1",
+ "casos": {
+  "t15_bAmt": "PASA",
+  "t15_centimos": "PASA",
+  "t16_azar": "FALLA: ok_azar_bAmt_como_simulate_monthBase"
+ }
+}
+Traceback (most recent call last):
+  File "<revisor>/v116/tree/pruebas/v7116/bu_todo.py", line 358, in <module>
+    C.correr(CASOS, 'v7116/bu_todo.py (spec 6bu.9; 6bu.15 puntos 15, 16, 20, 21 y 22)')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<revisor>/v116/tree/pruebas/v7116/_c116.py", line 338, in correr
+    asyncio.run(_correr(casos, quien))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<revisor>/v116/tree/pruebas/v7116/_c116.py", line 334, in _correr
+    assert not fallan, quien + ' falla en: ' + ', '.join(fallan)
+           ^^^^^^^^^^
+AssertionError: v7116/bu_todo.py (spec 6bu.9; 6bu.15 puntos 15, 16, 20, 21 y 22) falla en: t16_azar

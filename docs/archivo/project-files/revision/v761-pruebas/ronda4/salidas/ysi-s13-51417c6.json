@@ -1,0 +1,2242 @@
+[
+ {
+  "k": 1,
+  "met": "snowball",
+  "bud": 159000,
+  "modos": [
+   "extra_antes",
+   "extra_despues"
+  ],
+  "quitada": false,
+  "n2": false,
+  "monto": 60000,
+  "ysi": "Con ₡52,950, Visa Roja queda pagada. Los otros ₡7,050 van a Banco Azul. Terminás 1 mes antes y pagás ₡2,817 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así",
+  "leido": true,
+  "partes": {
+   "d0": 52950,
+   "d1": 7050
+  },
+  "dm": 1,
+  "di": 2817,
+  "need86": {
+   "d0": 52950,
+   "d1": 258840
+  },
+  "m0": 4,
+  "m1": 3,
+  "N0": 4,
+  "N1": 3,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   20545.89,
+   17728.83
+  ],
+  "int_modelo": [
+   "20545.89",
+   "17782.32"
+  ],
+  "di_modelo": 2764,
+  "di_app_despues": 2817,
+  "fallas": [
+   "8e.2: dice ₡2,817 menos y el modelo da ₡2,764"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 298000,
+     "apr": 30,
+     "min": 30000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 292000,
+     "apr": 24,
+     "min": 9000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 159000,
+   "met": "snowball",
+   "modos": [
+    "extra_antes",
+    "extra_despues"
+   ],
+   "xs": [
+    100000,
+    30000
+   ],
+   "gone": [],
+   "monto": 60000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 159000,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 52950,
+     "apr": 30,
+     "min": 30000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 258840,
+     "apr": 24,
+     "min": 9000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "59g32gh",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 100000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "pay1",
+      "extra1",
+      "h8"
+     ]
+    },
+    {
+     "id": "66ltt53",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 150000,
+     "interest": 4950,
+     "ins": 0,
+     "gave": [
+      "h40",
+      "s_double"
+     ]
+    },
+    {
+     "id": "fwjst8o",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 9000,
+     "interest": 5840,
+     "ins": 0,
+     "gave": [
+      "ontime1"
+     ]
+    },
+    {
+     "id": "6h0a32p",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": []
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "extra1",
+    "h8",
+    "h40",
+    "s_double",
+    "ontime1"
+   ]
+  }
+ },
+ {
+  "k": 14,
+  "met": "snowball",
+  "bud": 170000,
+  "modos": [
+   "extra_despues",
+   "demas",
+   "justo"
+  ],
+  "quitada": false,
+  "n2": false,
+  "monto": 300000,
+  "ysi": "Con ₡29,260, Visa Roja queda pagada. Los otros ₡270,740 van a Moto Verde. Terminás 2 meses antes y pagás ₡36,691 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»)",
+  "leido": true,
+  "partes": {
+   "d0": 29260,
+   "d2": 270740
+  },
+  "dm": 2,
+  "di": 36691,
+  "need86": {
+   "d0": 29260,
+   "d2": 411325
+  },
+  "m0": 7,
+  "m1": 5,
+  "N0": 7,
+  "N1": 5,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   90479.67,
+   53788.33
+  ],
+  "int_modelo": [
+   "90479.67",
+   "53871.08"
+  ],
+  "di_modelo": 36609,
+  "di_app_despues": 36691,
+  "fallas": [
+   "8e.2: dice ₡36,691 menos y el modelo da ₡36,609"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 184000,
+     "apr": 18,
+     "min": 9000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 574000,
+     "apr": 24,
+     "min": 29000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 413000,
+     "apr": 30,
+     "min": 12000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 170000,
+   "met": "snowball",
+   "modos": [
+    "extra_despues",
+    "demas",
+    "justo"
+   ],
+   "xs": [
+    30000,
+    100000,
+    100000
+   ],
+   "gone": [],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 170000,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 29260,
+     "apr": 18,
+     "min": 9000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 456480,
+     "apr": 24,
+     "min": 29000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 411325,
+     "apr": 30,
+     "min": 12000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "8zkwmab",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 129000,
+     "interest": 2760,
+     "ins": 1500,
+     "gave": [
+      "pay1",
+      "h8"
+     ]
+    },
+    {
+     "id": "8mmfaj1",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 129000,
+     "interest": 11480,
+     "ins": 0,
+     "gave": [
+      "h40",
+      "s_double"
+     ]
+    },
+    {
+     "id": "rq3b3fd",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 12000,
+     "interest": 10325,
+     "ins": 0,
+     "gave": [
+      "ontime1"
+     ]
+    },
+    {
+     "id": "n3yd5w4",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "extra1"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "h8",
+    "h40",
+    "s_double",
+    "ontime1"
+   ]
+  }
+ },
+ {
+  "k": 45,
+  "met": "snowball",
+  "bud": 60001,
+  "modos": [
+   "medias",
+   "extra_despues"
+  ],
+  "quitada": true,
+  "n2": false,
+  "monto": 300000,
+  "ysi": "Con ₡41,899, Visa Roja queda pagada. Los otros ₡258,101 van a Banco Azul. Terminás 6 meses antes y pagás ₡77,277 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»)",
+  "leido": true,
+  "partes": {
+   "d0": 41899,
+   "d1": 258101
+  },
+  "dm": 6,
+  "di": 77277,
+  "need86": {
+   "d0": 41459,
+   "d1": 489000
+  },
+  "m0": 12,
+  "m1": 6,
+  "N0": 12,
+  "N1": 6,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   111230.39,
+   33953.1
+  ],
+  "int_modelo": [
+   "111230.39",
+   "33953.10"
+  ],
+  "di_modelo": 77277,
+  "di_app_despues": 77277,
+  "fallas": [
+   "8e.6: a d0 le pide ₡41,899 y el spec da ₡41,459"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 46000,
+     "apr": 12,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 494000,
+     "apr": 36.48,
+     "min": 15000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 60001,
+   "met": "snowball",
+   "modos": [
+    "medias",
+    "extra_despues"
+   ],
+   "xs": [
+    100000,
+    5000
+   ],
+   "gone": [
+    {
+     "id": "g0",
+     "debt": "q0",
+     "name": "Quitada",
+     "date": "2026-10-04",
+     "total": 200000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 60001,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 43960,
+     "apr": 12,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 489000,
+     "apr": 36.48,
+     "min": 15000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "g0",
+     "debt": "q0",
+     "name": "Quitada",
+     "date": "2026-10-04",
+     "total": 200000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "64bw5zj",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 2500,
+     "interest": 460,
+     "ins": 0,
+     "gave": []
+    },
+    {
+     "id": "mv6xs0a",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 15000,
+     "interest": 15000,
+     "ins": 0,
+     "gave": [
+      "ontime1",
+      "s_double"
+     ]
+    },
+    {
+     "id": "4vwwvfc",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "extra1"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "h8",
+    "s_early",
+    "ontime1",
+    "s_double"
+   ]
+  }
+ },
+ {
+  "k": 71,
+  "met": "snowball",
+  "bud": 57001,
+  "modos": [
+   "demas",
+   "extra_despues",
+   "medias"
+  ],
+  "quitada": false,
+  "n2": true,
+  "monto": 300000,
+  "ysi": "Con ₡267,699, Banco Azul queda pagada. Los otros ₡32,301 van a Visa Roja. Terminás 18 meses antes y pagás ₡657,183 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra",
+  "leido": true,
+  "partes": {
+   "d1": 267699,
+   "d0": 32301
+  },
+  "dm": 18,
+  "di": 657183,
+  "need86": {
+   "d1": 267699,
+   "d0": 528538
+  },
+  "m0": 50,
+  "m1": 32,
+  "N0": 50,
+  "N1": 32,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   1313784.01,
+   656600.79
+  ],
+  "int_modelo": [
+   "1313784.01",
+   "663016.02"
+  ],
+  "di_modelo": 650768,
+  "di_app_despues": 657183,
+  "fallas": [
+   "8e.2: dice ₡657,183 menos y el modelo da ₡650,768"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 544000,
+     "apr": 36.48,
+     "min": 27000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 368000,
+     "apr": 30,
+     "min": 11000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 628000,
+     "apr": 36.48,
+     "min": 19000.45,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 57001,
+   "met": "snowball",
+   "modos": [
+    "demas",
+    "extra_despues",
+    "medias"
+   ],
+   "xs": [
+    5000,
+    100000,
+    100000
+   ],
+   "gone": [],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 57001,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 528538,
+     "apr": 36.48,
+     "min": 27000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 267699,
+     "apr": 30,
+     "min": 11000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 628000,
+     "apr": 36.48,
+     "min": 19000.45,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "t1z6j8g",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 32000,
+     "interest": 16538,
+     "ins": 0,
+     "gave": [
+      "pay1"
+     ]
+    },
+    {
+     "id": "bwzi4gv",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 11001,
+     "interest": 9200,
+     "ins": 1500,
+     "gave": [
+      "s_double"
+     ]
+    },
+    {
+     "id": "gem8b45",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 9500,
+     "interest": 9500,
+     "ins": 0,
+     "gave": [
+      "ontime1"
+     ]
+    },
+    {
+     "id": "2agekd0",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 100000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "extra1",
+      "h8"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "s_double",
+    "ontime1"
+   ]
+  }
+ },
+ {
+  "k": 77,
+  "met": "snowball",
+  "bud": 31001,
+  "modos": [
+   "justo",
+   "justo"
+  ],
+  "quitada": false,
+  "n2": false,
+  "monto": 60000,
+  "ysi": "Con ₡47,749, Banco Azul queda pagada. Los otros ₡12,251 van a Visa Roja. Terminás 3 meses antes y pagás ₡13,042 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»),",
+  "leido": true,
+  "partes": {
+   "d1": 47749,
+   "d0": 12251
+  },
+  "dm": 3,
+  "di": 13042,
+  "need86": {
+   "d1": 47749,
+   "d0": 234060
+  },
+  "m0": 12,
+  "m1": 9,
+  "N0": 12,
+  "N1": 9,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   26704.12,
+   13661.87
+  ],
+  "int_modelo": [
+   "26704.13",
+   "13760.79"
+  ],
+  "di_modelo": 12943,
+  "di_app_despues": 13042,
+  "fallas": [
+   "8e.2: dice ₡13,042 menos y el modelo da ₡12,943"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 256000,
+     "apr": 12,
+     "min": 26000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 50000,
+     "apr": 30,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "bud": 31001,
+   "met": "snowball",
+   "modos": [
+    "justo",
+    "justo"
+   ],
+   "xs": [
+    100000,
+    100000
+   ],
+   "gone": [],
+   "monto": 60000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 31001,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 234060,
+     "apr": 12,
+     "min": 26000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 47749,
+     "apr": 30,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "8i8iv7y",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 26000,
+     "interest": 2560,
+     "ins": 1500,
+     "gave": [
+      "pay1"
+     ]
+    },
+    {
+     "id": "v7fxm1e",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 5001,
+     "interest": 1250,
+     "ins": 1500,
+     "gave": [
+      "ontime1",
+      "s_double"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1"
+   ]
+  }
+ },
+ {
+  "k": 103,
+  "met": "snowball",
+  "bud": 220001,
+  "modos": [
+   "extra_antes",
+   "demas",
+   "extra_antes"
+  ],
+  "quitada": false,
+  "n2": false,
+  "monto": 300000,
+  "ysi": "Con ₡133,579, Visa Roja queda pagada. Los otros ₡166,421 van a Moto Verde. Terminás 2 meses antes y pagás ₡12,406 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»",
+  "leido": true,
+  "partes": {
+   "d0": 133579,
+   "d2": 166421
+  },
+  "dm": 2,
+  "di": 12406,
+  "need86": {
+   "d0": 133579,
+   "d2": 528835
+  },
+  "m0": 5,
+  "m1": 3,
+  "N0": 5,
+  "N1": 3,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   33934.36,
+   21528.57
+  ],
+  "int_modelo": [
+   "33934.36",
+   "21568.95"
+  ],
+  "di_modelo": 12365,
+  "di_app_despues": 12406,
+  "fallas": [
+   "8e.2: dice ₡12,406 menos y el modelo da ₡12,365"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 263000,
+     "apr": 12,
+     "min": 26000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 115000,
+     "apr": 36,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 689000,
+     "apr": 18,
+     "min": 69000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 220001,
+   "met": "snowball",
+   "modos": [
+    "extra_antes",
+    "demas",
+    "extra_antes"
+   ],
+   "xs": [
+    100000,
+    30000,
+    100000
+   ],
+   "gone": [],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 220001,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 133579,
+     "apr": 12,
+     "min": 26000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 0,
+     "apr": 36,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 528835,
+     "apr": 18,
+     "min": 69000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "h9tpooi",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 100000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "pay1",
+      "extra1",
+      "h8"
+     ]
+    },
+    {
+     "id": "nwnh18s",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 100000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "s_double"
+     ]
+    },
+    {
+     "id": "c5sm8qa",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 32551,
+     "interest": 1630,
+     "ins": 1500,
+     "gave": [
+      "h40"
+     ]
+    },
+    {
+     "id": "lulsvu3",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 118450,
+     "interest": 3450,
+     "ins": 0,
+     "gave": [
+      "debt1"
+     ]
+    },
+    {
+     "id": "eds9e7v",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 69000,
+     "interest": 8835,
+     "ins": 0,
+     "gave": [
+      "ontime1"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "extra1",
+    "h8",
+    "s_double",
+    "h40",
+    "debt1"
+   ]
+  }
+ },
+ {
+  "k": 109,
+  "met": "snowball",
+  "bud": 84001,
+  "modos": [
+   "solo_extra",
+   "extra_antes",
+   "extra_despues"
+  ],
+  "quitada": false,
+  "n2": false,
+  "monto": 300000,
+  "ysi": "Con ₡183,447, Moto Verde queda pagada. Los otros ₡116,553 van a Visa Roja. Terminás 2 meses antes y pagás ₡39,570 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»",
+  "leido": true,
+  "partes": {
+   "d2": 183447,
+   "d0": 116553
+  },
+  "dm": 2,
+  "di": 39570,
+  "need86": {
+   "d2": 183447,
+   "d0": 233950
+  },
+  "m0": 8,
+  "m1": 6,
+  "N0": 8,
+  "N1": 6,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   53709.77,
+   14139.83
+  ],
+  "int_modelo": [
+   "53709.77",
+   "14429.87"
+  ],
+  "di_modelo": 39280,
+  "di_app_despues": 39570,
+  "fallas": [
+   "8e.2: dice ₡39,570 menos y el modelo da ₡39,280"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 338000,
+     "apr": 30,
+     "min": 10000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "cuotas",
+     "balance": 90000,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 245000,
+     "apr": 36.48,
+     "min": 24000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 84001,
+   "met": "snowball",
+   "modos": [
+    "solo_extra",
+    "extra_antes",
+    "extra_despues"
+   ],
+   "xs": [
+    100000,
+    30000,
+    5000
+   ],
+   "gone": [],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 84001,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 238000,
+     "apr": 30,
+     "min": 10000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "cuotas",
+     "balance": 50000,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 183447,
+     "apr": 36.48,
+     "min": 24000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "hu25768",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "pay1",
+      "extra1"
+     ]
+    },
+    {
+     "id": "7ujxrvs",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "gave": [
+      "s_double"
+     ]
+    },
+    {
+     "id": "j9c7837",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 64001,
+     "interest": 7448,
+     "ins": 0,
+     "gave": [
+      "h8"
+     ]
+    },
+    {
+     "id": "uairizf",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 100000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": []
+    },
+    {
+     "id": "fts73s9",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": []
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "extra1",
+    "s_double",
+    "h8"
+   ]
+  }
+ },
+ {
+  "k": 111,
+  "met": "snowball",
+  "bud": 61000,
+  "modos": [
+   "extra_antes",
+   "solo_extra",
+   "medias"
+  ],
+  "quitada": false,
+  "n2": false,
+  "monto": 300000,
+  "ysi": "Con ₡79,435, Moto Verde queda pagada. Los otros ₡220,565 van a Visa Roja. Terminás 7 meses antes y pagás ₡145,891 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»",
+  "leido": true,
+  "partes": {
+   "d2": 79435,
+   "d0": 220565
+  },
+  "dm": 7,
+  "di": 145891,
+  "need86": {
+   "d2": 76260,
+   "d0": 678642
+  },
+  "m0": 18,
+  "m1": 11,
+  "N0": 18,
+  "N1": 11,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   243711.95,
+   97821.11
+  ],
+  "int_modelo": [
+   "243711.95",
+   "98375.89"
+  ],
+  "di_modelo": 145336,
+  "di_app_despues": 145891,
+  "fallas": [
+   "8e.6: a d2 le pide ₡79,435 y el spec da ₡76,260",
+   "8e.2: dice ₡145,891 menos y el modelo da ₡145,336"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 684000,
+     "apr": 36.48,
+     "min": 21000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "cuotas",
+     "balance": 150000,
+     "apr": 0,
+     "min": 25000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 88000,
+     "apr": 24,
+     "min": 5000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "bud": 61000,
+   "met": "snowball",
+   "modos": [
+    "extra_antes",
+    "solo_extra",
+    "medias"
+   ],
+   "xs": [
+    5000,
+    100000,
+    30000
+   ],
+   "gone": [],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 61000,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 678642,
+     "apr": 36.48,
+     "min": 21000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "cuotas",
+     "balance": 50000,
+     "apr": 0,
+     "min": 25000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 83760,
+     "apr": 24,
+     "min": 5000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "tzz3z8u",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "pay1",
+      "extra1"
+     ]
+    },
+    {
+     "id": "0u7tlwu",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 21000,
+     "interest": 20642,
+     "ins": 0,
+     "gave": [
+      "s_double"
+     ]
+    },
+    {
+     "id": "zvn3v7b",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 7500,
+     "interest": 1760,
+     "ins": 1500,
+     "gave": []
+    },
+    {
+     "id": "trwtvjw",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 100000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "h8"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "extra1",
+    "s_double"
+   ]
+  }
+ },
+ {
+  "k": 117,
+  "met": "avalanche",
+  "bud": 52002,
+  "modos": [
+   "extra_despues",
+   "nada",
+   "justo"
+  ],
+  "quitada": true,
+  "n2": false,
+  "monto": 300000,
+  "ysi": "Con ₡195,589, Visa Roja queda pagada. Los otros ₡104,411 van a Moto Verde. Terminás 8 meses antes y pagás ₡94,394 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»",
+  "leido": true,
+  "partes": {
+   "d0": 195589,
+   "d2": 104411
+  },
+  "dm": 8,
+  "di": 94394,
+  "need86": {
+   "d0": 195589,
+   "d2": 188074
+  },
+  "m0": 15,
+  "m1": 7,
+  "N0": 15,
+  "N1": 7,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   119925.68,
+   25531.9
+  ],
+  "int_modelo": [
+   "119925.14",
+   "25531.91"
+  ],
+  "di_modelo": 94393,
+  "di_app_despues": 94394,
+  "fallas": [
+   "8e.2: dice ₡94,394 menos y el modelo da ₡94,393"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 203000,
+     "apr": 36,
+     "min": 10000.45,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 220000,
+     "apr": 12,
+     "min": 22000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 203000,
+     "apr": 30,
+     "min": 20000.45,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 52002,
+   "met": "avalanche",
+   "modos": [
+    "extra_despues",
+    "nada",
+    "justo"
+   ],
+   "xs": [
+    5000,
+    5000,
+    30000
+   ],
+   "gone": [
+    {
+     "id": "g0",
+     "debt": "q0",
+     "name": "Quitada",
+     "date": "2026-10-04",
+     "total": 60000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 52002,
+   "method": "avalanche",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 195589,
+     "apr": 36,
+     "min": 10000.45,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 220000,
+     "apr": 12,
+     "min": 22000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 188074,
+     "apr": 30,
+     "min": 20000.45,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "g0",
+     "debt": "q0",
+     "name": "Quitada",
+     "date": "2026-10-04",
+     "total": 60000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "mvmszfw",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 10001,
+     "interest": 6090,
+     "ins": 1500,
+     "gave": []
+    },
+    {
+     "id": "ib6nv0l",
+     "debt": "d2",
+     "date": "2026-10-14",
+     "total": 20001,
+     "interest": 5075,
+     "ins": 0,
+     "gave": [
+      "s_double"
+     ]
+    },
+    {
+     "id": "nh5np13",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "extra1"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "h8",
+    "s_early",
+    "s_double"
+   ]
+  }
+ },
+ {
+  "k": 120,
+  "met": "snowball",
+  "bud": 148000,
+  "modos": [
+   "justo",
+   "extra_despues",
+   "nada"
+  ],
+  "quitada": false,
+  "n2": false,
+  "monto": 300000,
+  "ysi": "Esa plata va a Visa Roja. Terminás 2 meses antes y pagás ₡6,247 menos de intereses.",
+  "leido": true,
+  "partes": {
+   "d0": 300000
+  },
+  "dm": 2,
+  "di": 6247,
+  "need86": {
+   "d0": 402405
+  },
+  "m0": 4,
+  "m1": 2,
+  "N0": 4,
+  "N1": 2,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   13643.47,
+   7396.08
+  ],
+  "int_modelo": [
+   "13643.47",
+   "7441.08"
+  ],
+  "di_modelo": 6202,
+  "di_app_despues": 6247,
+  "fallas": [
+   "8e.2: dice ₡6,247 menos y el modelo da ₡6,202"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 418000,
+     "apr": 12,
+     "min": 13000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "cuotas",
+     "balance": 20000,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 115000,
+     "apr": 18,
+     "min": 5000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "bud": 148000,
+   "met": "snowball",
+   "modos": [
+    "justo",
+    "extra_despues",
+    "nada"
+   ],
+   "xs": [
+    5000,
+    100000,
+    30000
+   ],
+   "gone": [],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 148000,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 402405,
+     "apr": 12,
+     "min": 13000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "cuotas",
+     "balance": 0,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 115000,
+     "apr": 18,
+     "min": 5000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "j4ymclq",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 19775,
+     "interest": 4180,
+     "ins": 0,
+     "gave": [
+      "pay1"
+     ]
+    },
+    {
+     "id": "aydp3vb",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "gave": [
+      "s_double"
+     ]
+    },
+    {
+     "id": "sc5psz1",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "extra1",
+      "debt1"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "s_double"
+   ]
+  }
+ },
+ {
+  "k": 130,
+  "met": "snowball",
+  "bud": 39000,
+  "modos": [
+   "medias",
+   "nada"
+  ],
+  "quitada": false,
+  "n2": false,
+  "monto": 300000,
+  "ysi": "Con ₡111,945, Visa Roja queda pagada. Los otros ₡188,055 van a Banco Azul. Terminás 10 meses antes y pagás ₡75,358 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra",
+  "leido": true,
+  "partes": {
+   "d0": 111945,
+   "d1": 188055
+  },
+  "dm": 10,
+  "di": 75358,
+  "need86": {
+   "d0": 108510,
+   "d1": 253630
+  },
+  "m0": 13,
+  "m1": 3,
+  "N0": 13,
+  "N1": 3,
+  "q": [
+   true,
+   true
+  ],
+  "int_app": [
+   83623.93,
+   8265.81
+  ],
+  "int_modelo": [
+   "83623.93",
+   "8314.10"
+  ],
+  "di_modelo": 75310,
+  "di_app_despues": 75358,
+  "fallas": [
+   "8e.6: a d0 le pide ₡111,945 y el spec da ₡108,510",
+   "8e.2: dice ₡75,358 menos y el modelo da ₡75,310"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 117000,
+     "apr": 36,
+     "min": 12000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 271000,
+     "apr": 36,
+     "min": 27000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "bud": 39000,
+   "met": "snowball",
+   "modos": [
+    "medias",
+    "nada"
+   ],
+   "xs": [
+    5000,
+    30000
+   ],
+   "gone": [],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 39000,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 114510,
+     "apr": 36,
+     "min": 12000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 271000,
+     "apr": 36,
+     "min": 27000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "a3guj40",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 6000,
+     "interest": 3510,
+     "ins": 0,
+     "gave": [
+      "pay1"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess"
+   ]
+  }
+ }
+]

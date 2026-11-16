@@ -1,0 +1,44 @@
+{
+ "app_v7109": {
+  "res": [
+   {
+    "js": {
+     "okFile": true,
+     "okShared": true,
+     "way": "Cuánto del camino llevás ₡5,072 pagados de ₡205,072 · 2% pagado Semanas con pago",
+     "undoWouldBe": 5072.38,
+     "hours": 0.9750241555555555
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7108": {
+  "res": [
+   {
+    "js": {
+     "okFile": true,
+     "okShared": true,
+     "way": "Cuánto del camino llevás ₡5,073 pagados de ₡205,073 · 2% pagado Semanas con pago",
+     "undoWouldBe": 5073,
+     "hours": 0.9751433333333334
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7107": {
+  "res": [
+   {
+    "js": {
+     "okFile": true,
+     "okShared": true,
+     "way": "Cuánto del camino llevás ₡5,073 pagados de ₡205,073 · 2% pagado Semanas con pago",
+     "undoWouldBe": 5073,
+     "hours": 0.9751433333333334
+    }
+   }
+  ],
+  "errs": []
+ }
+}

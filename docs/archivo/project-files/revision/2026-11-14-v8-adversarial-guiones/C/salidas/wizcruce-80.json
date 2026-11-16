@@ -1,0 +1,603 @@
+{
+ "casos": 69,
+ "saltados": [
+  {
+   "s": 3,
+   "por": "no llegó al paso 5",
+   "paso": 5,
+   "trabado": null,
+   "txt": "‹ Atrás\nTU PLAN\nAsí arrancás\nTus deudas ya están en cero: no hay plan que armar."
+  },
+  {
+   "s": 6,
+   "por": "el asistente cambió presupuesto u orden",
+   "w": [
+    228000,
+    "snowball"
+   ],
+   "d": [
+    205200,
+    "snowball"
+   ],
+   "short": true,
+   "txt": "‹ Atrás\nTU PLAN\nAsí arrancás\n\nAl mes\n\n₡228,000\n\n1 deuda\n\nTerminás\n\ndic. 2027\n\nen 13 meses\n\nEmpezás por\n\nDeuda 1\n\nTu mínimo\n₡228,000\nLo de más\nCambiar\n₡0\n\nESTE MES\n\nDeuda 1\nmínimo\n₡228,000\n›\n\nPodés cambiarlo en Deudas.\n\nEmpezar mi plan"
+  },
+  {
+   "s": 13,
+   "por": "el asistente cambió presupuesto u orden",
+   "w": [
+    81000,
+    "snowball"
+   ],
+   "d": [
+    72900,
+    "snowball"
+   ],
+   "short": true,
+   "txt": "‹ Atrás\nTU PLAN\nAsí arrancás\n\nAl mes\n\n₡81,000\n\n3 deudas\n\nTerminás\n\ndic. 2031\n\nen 61 meses\n\nEmpezás por\n\nDeuda 1\n\nTus pagos\n₡81,000\nLo de más\nCambiar\n₡0\n\nESTE MES\n\nDeuda 1\nmínimo\n₡7,574\n›\nDeuda 3\ncuota\n₡28,300\n›\nDeuda 2\nmínimo\n₡37,100\n›\n\nDeuda 1 queda en cero en abril de 2028\n\n₡15,600 pasan a Deuda 2"
+  },
+  {
+   "s": 25,
+   "por": "no llegó al paso 5",
+   "paso": 2,
+   "trabado": null,
+   "txt": "‹ Atrás\nPASO 2 DE 4 · TU PAGO AL MES\nTus pagos\n₡245,700\nal mes, ya está contado\n¿Cuánto más podés pagar cada mes?\n\nVa a una sola deuda a la vez y terminás antes"
+  },
+  {
+   "s": 27,
+   "por": "no llegó al paso 5",
+   "paso": 5,
+   "trabado": null,
+   "txt": "‹ Atrás\nTU PLAN\nAsí arrancás\nTus deudas ya están en cero: no hay plan que armar."
+  },
+  {
+   "s": 45,
+   "por": "el asistente cambió presupuesto u orden",
+   "w": [
+    2046400,
+    "snowball"
+   ],
+   "d": [
+    1841760,
+    "snowball"
+   ],
+   "short": true,
+   "txt": "‹ Atrás\nTU PLAN\nAsí arrancás\n\nAl mes\n\n₡2,046,400\n\n38 deudas\n\nTerminás\n\nago. 2030\n\nen 45 meses\n\nEmpezás por\n\nDeuda 24\n\nTus pagos\n₡2,046,400\nLo de más\nCambiar\n₡0\n\nESTE MES\n\nDeuda 4\nmínimo\n₡21,900\n›\nDeuda 6\ncuota\n₡3,700\n›\nDeuda 7\ncuota\n₡8,240\n›\nDeuda 33\nmínimo\n₡16,200\n›\nDeuda 30 (cuotas)\ncuota\n₡13,000\n"
+  },
+  {
+   "s": 50,
+   "por": "el asistente cambió presupuesto u orden",
+   "w": [
+    95100,
+    "snowball"
+   ],
+   "d": [
+    85590,
+    "snowball"
+   ],
+   "short": true,
+   "txt": "‹ Atrás\nTU PLAN\nAsí arrancás\n\nAl mes\n\n₡95,100\n\n1 deuda\n\nTerminás\n\nago. 2030\n\nen 45 meses\n\nEmpezás por\n\nDeuda 1\n\nTu mínimo\n₡95,100\nLo de más\nCambiar\n₡0\n\nESTE MES\n\nDeuda 1\npagado el 30\n₡95,100\n›\n\nAhorro al mes\n\n₡10,000\n\nPodés cambiarlo en Deudas.\n\nEmpezar mi plan"
+  },
+  {
+   "s": 54,
+   "por": "el asistente cambió presupuesto u orden",
+   "w": [
+    605600,
+    "avalanche"
+   ],
+   "d": [
+    545040,
+    "avalanche"
+   ],
+   "short": true,
+   "txt": "‹ Atrás\nTU PLAN\nAsí arrancás\n\nAl mes\n\n₡605,600\n\n6 deudas\n\nTerminás\n\njul. 2028\n\nen 20 meses\n\nEmpezás por\n\nDeuda 5\n\nTus pagos\n₡605,600\nLo de más\nCambiar\n₡0\n\nESTE MES\n\nDeuda 6\nmínimo\n₡5,000\n›\nDeuda 5\nmínimo\n₡5,000\n›\nDeuda 1\ncuota\n₡295,700\n›\nDeuda 2\npagado el 14\n₡259,700\n›\nDeuda 3\npagado el 14\n₡29,800\n›"
+  },
+  {
+   "s": 64,
+   "por": "no llegó al paso 5",
+   "paso": 2,
+   "trabado": null,
+   "txt": "‹ Atrás\nPASO 2 DE 4 · TU PAGO AL MES\nTus pagos\n₡1,716,800\nal mes, ya está contado\n¿Cuánto más podés pagar cada mes?\n\nVa a una sola deuda a la vez y terminás ant"
+  },
+  {
+   "s": 70,
+   "por": "el asistente cambió presupuesto u orden",
+   "w": [
+    215400,
+    "avalanche"
+   ],
+   "d": [
+    193860,
+    "avalanche"
+   ],
+   "short": true,
+   "txt": "‹ Atrás\nTU PLAN\nAsí arrancás\n\nAl mes\n\n₡215,400\n\n3 deudas\n\nTerminás\n\noct. 2029\n\nen 35 meses\n\nEmpezás por\n\nDeuda 1\n\nTus pagos\n₡215,400\nLo de más\nCambiar\n₡0\n\nESTE MES\n\nDeuda 1\ncuota\n₡118,300\n›\nDeuda 2\nmínimo\n₡40,000\n›\nDeuda 3\npagado el 14\n₡57,100\n›\n\nDeuda 2 queda en cero en noviembre de 2027\n\n₡40,000 p"
+  },
+  {
+   "s": 77,
+   "por": "el asistente cambió presupuesto u orden",
+   "w": [
+    2000,
+    "avalanche"
+   ],
+   "d": [
+    1800,
+    "avalanche"
+   ],
+   "short": true,
+   "txt": "‹ Atrás\nTU PLAN\nAsí arrancás\n\nAl mes\n\n₡2,000\n\n1 deuda\n\nTerminás\n\njul. 2030\n\nen 44 meses\n\nEmpezás por\n\nDeuda 1\n\nTu cuota\n₡2,000\nLo de más\nCambiar\n₡0\n\nESTE MES\n\nDeuda 1\npagado el 14\n₡2,000\n›\n\nAhorro al mes\n\n₡60,000\n\nPodés cambiarlo en Deudas.\n\nEmpezar mi plan"
+  }
+ ],
+ "cuentas": {
+  "Al mes: paso 5 vs Deudas «Total al mes»": 69,
+  "«Tus pagos»/mínimos: paso 5 vs Deudas": 69,
+  "«Lo de más»: paso 5 vs Deudas": 69,
+  "meses que faltan: paso 5 «Terminás … en N meses» vs Deudas «Terminás todo»": 63,
+  "mes en que terminás: paso 5 vs última fecha de Tu lista": 68,
+  "fecha en que queda en cero la primera: paso 5 vs Tu lista": 53,
+  "«Este mes» de una deuda: paso 5 vs parada de Deudas": 290,
+  "paso 5: «Este mes pagás ₡X» vs suma de sus filas": 13
+ },
+ "dif": [
+  {
+   "seed": 35,
+   "k": "paso 5: «Este mes pagás ₡X» vs suma de sus filas",
+   "a": 1855903,
+   "b": 1708156,
+   "head": "Este mes pagás ₡1,855,903, porque ya anotaste pagos distintos a tu plan:",
+   "yaPagadoDeFilasAMedias": 147747,
+   "explicaDif": true,
+   "filas": [
+    {
+     "name": "Deuda 25",
+     "sub": "cuota",
+     "amt": "₡258,300"
+    },
+    {
+     "name": "Deuda 4",
+     "sub": "mínimo",
+     "amt": "₡141,800"
+    },
+    {
+     "name": "Deuda 17 (cuotas)",
+     "sub": "cuota",
+     "amt": "₡7,000"
+    },
+    {
+     "name": "Deuda 7",
+     "sub": "pagado el 6",
+     "amt": "₡71,800"
+    },
+    {
+     "name": "Deuda 18",
+     "sub": "con esto queda en cero",
+     "amt": "₡127,356"
+    },
+    {
+     "name": "Deuda 22",
+     "sub": "cuota",
+     "amt": "₡207,800"
+    },
+    {
+     "name": "Deuda 5",
+     "sub": "mínimo",
+     "amt": "₡19,242"
+    },
+    {
+     "name": "Deuda 13",
+     "sub": "mínimo",
+     "amt": "₡134,200"
+    },
+    {
+     "name": "Deuda 23",
+     "sub": "cuota",
+     "amt": "₡103,400"
+    },
+    {
+     "name": "Deuda 12",
+     "sub": "cuota",
+     "amt": "₡103,400"
+    },
+    {
+     "name": "Deuda 21 (cuotas)",
+     "sub": "con esto queda en cero",
+     "amt": "₡10,000"
+    },
+    {
+     "name": "Deuda 16 (cuotas)",
+     "sub": "cuota",
+     "amt": "₡13,000"
+    },
+    {
+     "name": "Deuda 6 (cuotas)",
+     "sub": "cuota",
+     "amt": "₡26,000"
+    },
+    {
+     "name": "Deuda 1",
+     "sub": "mínimo",
+     "amt": "₡70,400"
+    },
+    {
+     "name": "Deuda 2",
+     "sub": "mínimo",
+     "amt": "₡25,600"
+    },
+    {
+     "name": "Deuda 24",
+     "sub": "mínimo",
+     "amt": "₡28,115"
+    },
+    {
+     "name": "Deuda 11 (cuotas)",
+     "sub": "pagado el 14",
+     "amt": "₡21,000"
+    },
+    {
+     "name": "Deuda 14 (cuotas)",
+     "sub": "cuota",
+     "amt": "₡17,196"
+    },
+    {
+     "name": "Deuda 9",
+     "sub": "cuota",
+     "amt": "₡164,300"
+    },
+    {
+     "name": "Deuda 20",
+     "sub": "pagado el 14",
+     "amt": "₡25,703"
+    },
+    {
+     "name": "Deuda 15",
+     "sub": "mínimo ₡18,700 + ₡112,844",
+     "amt": "₡131,544"
+    },
+    {
+     "name": "Deuda 10",
+     "sub": "pagado el 14",
+     "amt": "₡1,000"
+    }
+   ]
+  },
+  {
+   "seed": 39,
+   "k": "paso 5: «Este mes pagás ₡X» vs suma de sus filas",
+   "a": 4543027,
+   "b": 4542502,
+   "head": "Este mes pagás ₡4,543,027, porque ya anotaste pagos distintos a tu plan:",
+   "yaPagadoDeFilasAMedias": 525,
+   "explicaDif": true,
+   "filas": [
+    {
+     "name": "Deuda 25",
+     "sub": "pagado el 1",
+     "amt": "₡1,000"
+    },
+    {
+     "name": "Deuda 13",
+     "sub": "pagado el 3",
+     "amt": "₡1,780,500"
+    },
+    {
+     "name": "Deuda 20 (cuotas)",
+     "sub": "pagado el 3",
+     "amt": "₡39,000"
+    },
+    {
+     "name": "Deuda 33",
+     "sub": "pagado el 4",
+     "amt": "₡104,200"
+    },
+    {
+     "name": "Deuda 15",
+     "sub": "mínimo",
+     "amt": "₡59,500"
+    },
+    {
+     "name": "Deuda 21",
+     "sub": "mínimo",
+     "amt": "₡5,000"
+    },
+    {
+     "name": "Deuda 24",
+     "sub": "pagado el 7",
+     "amt": "₡5,000"
+    },
+    {
+     "name": "Deuda 9",
+     "sub": "cuota",
+     "amt": "₡99,100"
+    },
+    {
+     "name": "Deuda 12",
+     "sub": "pagado el 8",
+     "amt": "₡62,200"
+    },
+    {
+     "name": "Deuda 32 (cuotas)",
+     "sub": "pagado el 10",
+     "amt": "₡13,000"
+    },
+    {
+     "name": "Deuda 19",
+     "sub": "mínimo",
+     "amt": "₡5,000"
+    },
+    {
+     "name": "Deuda 8",
+     "sub": "cuota",
+     "amt": "₡1,500"
+    },
+    {
+     "name": "Deuda 11",
+     "sub": "mínimo",
+     "amt": "₡5,000"
+    },
+    {
+     "name": "Deuda 6",
+     "sub": "pagado el 16",
+     "amt": "₡2,200"
+    },
+    {
+     "name": "Deuda 14",
+     "sub": "mínimo",
+     "amt": "₡203,500"
+    },
+    {
+     "name": "Deuda 31",
+     "sub": "cuota",
+     "amt": "₡30,800"
+    },
+    {
+     "name": "Deuda 3 (cuotas)",
+     "sub": "pagado el 20",
+     "amt": "₡48,000"
+    },
+    {
+     "name": "Deuda 7",
+     "sub": "mínimo",
+     "amt": "₡161,100"
+    },
+    {
+     "name": "Deuda 22",
+     "sub": "cuota",
+     "amt": "₡1,436,000"
+    },
+    {
+     "name": "Deuda 4",
+     "sub": "mínimo",
+     "amt": "₡39,000"
+    },
+    {
+     "name": "Deuda 5",
+     "sub": "cuota",
+     "amt": "₡129,900"
+    },
+    {
+     "name": "Deuda 16",
+     "sub": "pagado el 14",
+     "amt": "₡3,127"
+    },
+    {
+     "name": "Deuda 29",
+     "sub": "cuota",
+     "amt": "₡2,500"
+    },
+    {
+     "name": "Deuda 23",
+     "sub": "cuota",
+     "amt": "₡75"
+    },
+    {
+     "name": "Deuda 30",
+     "sub": "pagado el 26",
+     "amt": "₡17,800"
+    },
+    {
+     "name": "Deuda 1",
+     "sub": "pagado el 27",
+     "amt": "₡11,400"
+    },
+    {
+     "name": "Deuda 26",
+     "sub": "pagado el 14",
+     "amt": "₡6,900"
+    },
+    {
+     "name": "Deuda 27",
+     "sub": "mínimo ₡61,100 + ₡86,000",
+     "amt": "₡147,100"
+    },
+    {
+     "name": "Deuda 2",
+     "sub": "pagado el 14",
+     "amt": "₡10,900"
+    },
+    {
+     "name": "Deuda 18",
+     "sub": "mínimo",
+     "amt": "₡112,200"
+    }
+   ]
+  },
+  {
+   "seed": 46,
+   "k": "paso 5: «Este mes pagás ₡X» vs suma de sus filas",
+   "a": 5068793,
+   "b": 4584449,
+   "head": "Este mes pagás ₡5,068,793, porque ya anotaste pagos distintos a tu plan:",
+   "yaPagadoDeFilasAMedias": 484344,
+   "explicaDif": true,
+   "filas": [
+    {
+     "name": "Deuda 22",
+     "sub": "pagado el 1",
+     "amt": "₡9,000"
+    },
+    {
+     "name": "Deuda 26 (cuotas)",
+     "sub": "pagado el 2",
+     "amt": "₡20,000"
+    },
+    {
+     "name": "Deuda 21",
+     "sub": "mínimo",
+     "amt": "₡181,000"
+    },
+    {
+     "name": "Deuda 7",
+     "sub": "cuota",
+     "amt": "₡10,100"
+    },
+    {
+     "name": "Deuda 34 (cuotas)",
+     "sub": "pagado el 7",
+     "amt": "₡60,000"
+    },
+    {
+     "name": "Deuda 33",
+     "sub": "mínimo",
+     "amt": "₡220,400"
+    },
+    {
+     "name": "Deuda 2",
+     "sub": "cuota",
+     "amt": "₡317,500"
+    },
+    {
+     "name": "Deuda 14",
+     "sub": "cuota",
+     "amt": "₡50,300"
+    },
+    {
+     "name": "Deuda 16",
+     "sub": "mínimo",
+     "amt": "₡559,500"
+    },
+    {
+     "name": "Deuda 12",
+     "sub": "pagado el 13",
+     "amt": "₡30,100"
+    },
+    {
+     "name": "Deuda 18",
+     "sub": "pagado el 13",
+     "amt": "₡117,100"
+    },
+    {
+     "name": "Deuda 9",
+     "sub": "pagado el 14",
+     "amt": "₡55,795"
+    },
+    {
+     "name": "Deuda 25 (cuotas)",
+     "sub": "cuota",
+     "amt": "₡69,000"
+    },
+    {
+     "name": "Deuda 15 (cuotas)",
+     "sub": "cuota",
+     "amt": "₡14,000"
+    },
+    {
+     "name": "Deuda 37 (cuotas)",
+     "sub": "cuota",
+     "amt": "₡22,000"
+    },
+    {
+     "name": "Deuda 10",
+     "sub": "pagado el 14",
+     "amt": "₡157,000"
+    },
+    {
+     "name": "Deuda 23",
+     "sub": "cuota",
+     "amt": "₡13,700"
+    },
+    {
+     "name": "Deuda 13",
+     "sub": "cuota",
+     "amt": "₡1,305,900"
+    },
+    {
+     "name": "Deuda 27",
+     "sub": "pagado el 21",
+     "amt": "₡194,893"
+    },
+    {
+     "name": "Deuda 31",
+     "sub": "cuota",
+     "amt": "₡356"
+    },
+    {
+     "name": "Deuda 3",
+     "sub": "mínimo",
+     "amt": "₡34,200"
+    },
+    {
+     "name": "Deuda 8",
+     "sub": "con esto queda en cero",
+     "amt": "₡344,005"
+    },
+    {
+     "name": "Deuda 20 (cuotas)",
+     "sub": "pagado el 14",
+     "amt": "₡23,000"
+    },
+    {
+     "name": "Deuda 4",
+     "sub": "mínimo",
+     "amt": "₡38,100"
+    },
+    {
+     "name": "Deuda 24",
+     "sub": "cuota",
+     "amt": "₡133,200"
+    },
+    {
+     "name": "Deuda 30",
+     "sub": "mínimo",
+     "amt": "₡226,300"
+    },
+    {
+     "name": "Deuda 35",
+     "sub": "pagado el 28",
+     "amt": "₡286,300"
+    },
+    {
+     "name": "Deuda 36",
+     "sub": "mínimo",
+     "amt": "₡27,100"
+    },
+    {
+     "name": "Deuda 5",
+     "sub": "mínimo",
+     "amt": "₡38,500"
+    },
+    {
+     "name": "Deuda 29",
+     "sub": "mínimo",
+     "amt": "₡26,100"
+    }
+   ]
+  },
+  {
+   "seed": 60,
+   "k": "paso 5: «Este mes pagás ₡X» vs suma de sus filas",
+   "a": 56000,
+   "b": 34053,
+   "head": "Este mes pagás ₡56,000, porque ya anotaste pagos distintos a tu plan:",
+   "yaPagadoDeFilasAMedias": 21947,
+   "explicaDif": true,
+   "filas": [
+    {
+     "name": "Deuda 1 (cuotas)",
+     "sub": "cuota",
+     "amt": "₡34,053"
+    }
+   ]
+  }
+ ],
+ "errores": []
+}

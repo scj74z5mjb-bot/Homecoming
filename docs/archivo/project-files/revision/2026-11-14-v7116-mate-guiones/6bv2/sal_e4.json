@@ -1,0 +1,259 @@
+{
+ "E4d_int1_centimos": {
+  "v116": {
+   "more0": false,
+   "g": 30000,
+   "m": 34121,
+   "liveMins": 43001,
+   "bud1": 42000,
+   "modo": "none",
+   "att": 0,
+   "short": false,
+   "meses": 8,
+   "h": [
+    [
+     "Casa Gris"
+    ],
+    [
+     "Casa Gris",
+     "Banco Azul"
+    ],
+    [
+     "Banco Azul"
+    ]
+   ],
+   "hlen": 8,
+   "moreTo": [
+    "Casa Gris"
+   ],
+   "target": "Casa Gris",
+   "extraTarget": "Casa Gris",
+   "wiOrder": [
+    "Casa Gris",
+    "Banco Azul",
+    "Tarjeta Roja"
+   ],
+   "sugiere": "Casa Gris",
+   "tu_plan": "Lo de más va a Casa Gris.",
+   "tu_plan_linea": "Lo de más va a Casa Gris. Terminás todo en unos 7 meses.",
+   "ysi": "Casa Gris",
+   "ysi_txt": "Va a Casa Gris. Menos intereses ₡183 El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Casa Gris",
+   "errores": []
+  },
+  "v115": {
+   "more0": false,
+   "g": 30000,
+   "m": 34121,
+   "liveMins": 43001,
+   "bud1": 42000,
+   "modo": "none",
+   "att": 0,
+   "short": false,
+   "meses": 8,
+   "h": [
+    [
+     "Casa Gris"
+    ],
+    [
+     "Casa Gris",
+     "Banco Azul"
+    ],
+    [
+     "Banco Azul"
+    ]
+   ],
+   "hlen": 8,
+   "moreTo": [
+    "Casa Gris"
+   ],
+   "target": "Casa Gris",
+   "extraTarget": "Casa Gris",
+   "wiOrder": [
+    "Casa Gris",
+    "Banco Azul",
+    "Tarjeta Roja"
+   ],
+   "sugiere": "Casa Gris",
+   "tu_plan": "Lo de más va a Casa Gris.",
+   "tu_plan_linea": "Lo de más va a Casa Gris. Terminás todo en unos 7 meses.",
+   "ysi": "Casa Gris",
+   "ysi_txt": "Va a Casa Gris. Menos intereses ₡183 El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Casa Gris",
+   "errores": []
+  }
+ },
+ "E4e_int1_sin_centimos": {
+  "v116": {
+   "more0": false,
+   "g": 30000,
+   "m": 34120,
+   "liveMins": 43000,
+   "bud1": 42000,
+   "modo": "none",
+   "att": 0,
+   "short": false,
+   "meses": 8,
+   "h": [
+    [],
+    [
+     "Casa Gris",
+     "Banco Azul"
+    ],
+    [
+     "Banco Azul"
+    ]
+   ],
+   "hlen": 8,
+   "moreTo": [
+    "Casa Gris",
+    "Banco Azul"
+   ],
+   "target": "Casa Gris",
+   "extraTarget": "Casa Gris",
+   "wiOrder": [
+    "Casa Gris",
+    "Banco Azul",
+    "Tarjeta Roja"
+   ],
+   "sugiere": "Casa Gris",
+   "tu_plan": "Lo de más va a Casa Gris y Banco Azul.",
+   "tu_plan_linea": "Lo de más va a Casa Gris y Banco Azul. Terminás todo en unos 7 meses.",
+   "ysi": "Casa Gris",
+   "ysi_txt": "Va a Casa Gris. Menos intereses ₡183 El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Casa Gris",
+   "errores": []
+  },
+  "v115": {
+   "more0": false,
+   "g": 30000,
+   "m": 34120,
+   "liveMins": 43000,
+   "bud1": 42000,
+   "modo": "none",
+   "att": 0,
+   "short": false,
+   "meses": 8,
+   "h": [
+    [],
+    [
+     "Casa Gris",
+     "Banco Azul"
+    ],
+    [
+     "Banco Azul"
+    ]
+   ],
+   "hlen": 8,
+   "moreTo": [
+    "Casa Gris",
+    "Banco Azul"
+   ],
+   "target": "Casa Gris",
+   "extraTarget": "Casa Gris",
+   "wiOrder": [
+    "Casa Gris",
+    "Banco Azul",
+    "Tarjeta Roja"
+   ],
+   "sugiere": "Casa Gris",
+   "tu_plan": "Lo de más va a Casa Gris y Banco Azul.",
+   "tu_plan_linea": "Lo de más va a Casa Gris y Banco Azul. Terminás todo en unos 7 meses.",
+   "ysi": "Casa Gris",
+   "ysi_txt": "Va a Casa Gris. Menos intereses ₡183 El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Casa Gris",
+   "errores": []
+  }
+ },
+ "E4f_sin_extra": {
+  "v116": {
+   "more0": true,
+   "g": 30000,
+   "m": 45001,
+   "liveMins": 45001,
+   "bud1": 45001,
+   "modo": "none",
+   "att": 0,
+   "short": false,
+   "meses": 13,
+   "h": [
+    [
+     "Casa Gris"
+    ],
+    [
+     "Casa Gris",
+     "Tarjeta Roja"
+    ],
+    [
+     "Tarjeta Roja"
+    ]
+   ],
+   "hlen": 13,
+   "moreTo": [
+    "Casa Gris",
+    "Tarjeta Roja"
+   ],
+   "target": "Casa Gris",
+   "extraTarget": "Casa Gris",
+   "wiOrder": [
+    "Casa Gris",
+    "Tarjeta Roja",
+    "Banco Azul"
+   ],
+   "sugiere": "Casa Gris",
+   "tu_plan": "Lo de más va a Casa Gris y Tarjeta Roja.",
+   "tu_plan_linea": "Lo de más va a Casa Gris y Tarjeta Roja. Terminás todo en unos 12 meses.",
+   "ysi": "Casa Gris",
+   "ysi_txt": "Va a Casa Gris. Menos intereses ₡385 El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Casa Gris",
+   "errores": []
+  },
+  "v115": {
+   "more0": true,
+   "g": 30000,
+   "m": 45001,
+   "liveMins": 45001,
+   "bud1": 45001,
+   "modo": "none",
+   "att": 0,
+   "short": false,
+   "meses": 13,
+   "h": [
+    [
+     "Casa Gris"
+    ],
+    [
+     "Casa Gris",
+     "Tarjeta Roja"
+    ],
+    [
+     "Tarjeta Roja"
+    ]
+   ],
+   "hlen": 13,
+   "moreTo": [
+    "Casa Gris"
+   ],
+   "target": "Casa Gris",
+   "extraTarget": "Casa Gris",
+   "wiOrder": [
+    "Casa Gris",
+    "Tarjeta Roja",
+    "Banco Azul"
+   ],
+   "sugiere": "Casa Gris",
+   "tu_plan": "Lo de más va a Casa Gris.",
+   "tu_plan_linea": "Lo de más va a Casa Gris. Terminás todo en unos 12 meses.",
+   "ysi": "Casa Gris",
+   "ysi_txt": "Va a Casa Gris. Menos intereses ₡385 El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Casa Gris",
+   "errores": []
+  }
+ }
+}

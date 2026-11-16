@@ -1,0 +1,104 @@
+{
+ "estados": 300,
+ "R2": {
+  "ok": 300,
+  "mal": [],
+  "filas_pagadas_sin_check": 3,
+  "vivas_sin_filas": 0,
+  "a_medias": 85,
+  "quitadas_con_pago": 53,
+  "casos_nm": 66,
+  "casos_por_pagar": 97
+ },
+ "R3": {
+  "ok": 300,
+  "mal": [],
+  "con_mes": 81,
+  "sin_mes": 98,
+  "meta": 67,
+  "cambio_de_anio": 62,
+  "grande_igual": 300,
+  "frase_igual": 300
+ },
+ "R4": {
+  "ok": 300,
+  "mal": [],
+  "jar_ok": 300,
+  "lineas": 3429,
+  "lineas_por_g": {
+   "hours": 1342,
+   "extra": 428,
+   "ontime": 1277,
+   "cushion": 382
+  },
+  "album_igual": 300,
+  "ahorro_igual_paso": 146,
+  "ahorro_paso_mal": [
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "faltan ₡1",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "faltan ₡1",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "faltan ₡1",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ]
+  ],
+  "miles": 461
+ },
+ "errores_consola": []
+}

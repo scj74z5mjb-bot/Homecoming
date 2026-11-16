@@ -1,0 +1,744 @@
+[
+ {
+  "id": "F_invariantes",
+  "de": "F_invariantes",
+  "rc": 0,
+  "seg": 27,
+  "nota": ""
+ },
+ {
+  "id": "F_journey",
+  "de": "F_journey",
+  "rc": 0,
+  "seg": 36,
+  "nota": ""
+ },
+ {
+  "id": "F_onbtest",
+  "de": "F_onbtest",
+  "rc": 0,
+  "seg": 33,
+  "nota": ""
+ },
+ {
+  "id": "F_wiztest",
+  "de": "F_wiztest",
+  "rc": 0,
+  "seg": 27,
+  "nota": ""
+ },
+ {
+  "id": "F_v710",
+  "de": "F_v710",
+  "rc": 0,
+  "seg": 24,
+  "nota": ""
+ },
+ {
+  "id": "F_achtest",
+  "de": "F_achtest",
+  "rc": 0,
+  "seg": 118,
+  "nota": ""
+ },
+ {
+  "id": "F_mathcheck",
+  "de": "F_mathcheck",
+  "rc": 0,
+  "seg": 6,
+  "nota": ""
+ },
+ {
+  "id": "F_stktest",
+  "de": "F_stktest",
+  "rc": 0,
+  "seg": 89,
+  "nota": ""
+ },
+ {
+  "id": "F_nametest",
+  "de": "F_nametest",
+  "rc": 0,
+  "seg": 34,
+  "nota": ""
+ },
+ {
+  "id": "F_hoytest",
+  "de": "F_hoytest",
+  "rc": 0,
+  "seg": 40,
+  "nota": ""
+ },
+ {
+  "id": "F_v725test",
+  "de": "F_v725test",
+  "rc": 0,
+  "seg": 127,
+  "nota": ""
+ },
+ {
+  "id": "F_v727test",
+  "de": "F_v727test",
+  "rc": 0,
+  "seg": 90,
+  "nota": ""
+ },
+ {
+  "id": "F_v729test",
+  "de": "F_v729test",
+  "rc": 0,
+  "seg": 84,
+  "nota": ""
+ },
+ {
+  "id": "F_v734test",
+  "de": "F_v734test",
+  "rc": 0,
+  "seg": 26,
+  "nota": ""
+ },
+ {
+  "id": "F_synctest",
+  "de": "F_synctest",
+  "rc": 0,
+  "seg": 46,
+  "nota": ""
+ },
+ {
+  "id": "F_v740test",
+  "de": "F_v740test",
+  "rc": 0,
+  "seg": 7,
+  "nota": ""
+ },
+ {
+  "id": "F_presupuestocheck",
+  "de": "F_presupuestocheck",
+  "rc": 0,
+  "seg": 13,
+  "nota": ""
+ },
+ {
+  "id": "F_presupuestotest",
+  "de": "F_presupuestotest",
+  "rc": 0,
+  "seg": 12,
+  "nota": ""
+ },
+ {
+  "id": "F_syncfix",
+  "de": "F_syncfix",
+  "rc": 0,
+  "seg": 111,
+  "nota": ""
+ },
+ {
+  "id": "F_seguridadtest",
+  "de": "F_seguridadtest",
+  "rc": 0,
+  "seg": 90,
+  "nota": ""
+ },
+ {
+  "id": "F_botonestest",
+  "de": "F_botonestest",
+  "rc": 0,
+  "seg": 130,
+  "nota": ""
+ },
+ {
+  "id": "F_margenestest",
+  "de": "F_margenestest",
+  "rc": 0,
+  "seg": 129,
+  "nota": ""
+ },
+ {
+  "id": "F_campostest",
+  "de": "F_campostest",
+  "rc": 0,
+  "seg": 87,
+  "nota": ""
+ },
+ {
+  "id": "F_cuotastest",
+  "de": "F_cuotastest",
+  "rc": 0,
+  "seg": 121,
+  "nota": ""
+ },
+ {
+  "id": "F_v751test",
+  "de": "F_v751test",
+  "rc": 0,
+  "seg": 1082,
+  "nota": ""
+ },
+ {
+  "id": "F_etiquetadtest",
+  "de": "F_etiquetadtest",
+  "rc": 0,
+  "seg": 43,
+  "nota": ""
+ },
+ {
+  "id": "F_anillotest",
+  "de": "F_anillotest",
+  "rc": 0,
+  "seg": 14,
+  "nota": ""
+ },
+ {
+  "id": "F_qtest",
+  "de": "F_qtest",
+  "rc": 0,
+  "seg": 897,
+  "nota": ""
+ },
+ {
+  "id": "F_cazatest",
+  "de": "F_cazatest",
+  "rc": 0,
+  "seg": 121,
+  "nota": ""
+ },
+ {
+  "id": "F_rtest",
+  "de": "F_rtest",
+  "rc": 0,
+  "seg": 587,
+  "nota": ""
+ },
+ {
+  "id": "F_listatest",
+  "de": "F_listatest",
+  "rc": 0,
+  "seg": 531,
+  "nota": ""
+ },
+ {
+  "id": "F_cambiartest",
+  "de": "F_cambiartest",
+  "rc": 0,
+  "seg": 500,
+  "nota": ""
+ },
+ {
+  "id": "F_iniciotest",
+  "de": "F_iniciotest",
+  "rc": 0,
+  "seg": 515,
+  "nota": ""
+ },
+ {
+  "id": "F_ntest",
+  "de": "F_ntest",
+  "rc": 0,
+  "seg": 272,
+  "nota": ""
+ },
+ {
+  "id": "F_primerusotest",
+  "de": "F_primerusotest",
+  "rc": 0,
+  "seg": 304,
+  "nota": ""
+ },
+ {
+  "id": "F_tourtest",
+  "de": "F_tourtest",
+  "rc": 1,
+  "seg": 1411,
+  "nota": ""
+ },
+ {
+  "id": "F_paso3test",
+  "de": "R_paso3test",
+  "rc": 0,
+  "seg": 82,
+  "nota": "MOTOR=chromium (no hay WebKit)"
+ },
+ {
+  "id": "F_tuitest",
+  "de": "R_tuitest",
+  "rc": 0,
+  "seg": 499,
+  "nota": "MOTOR=chromium (no hay WebKit)"
+ },
+ {
+  "id": "F_ttxttest",
+  "de": "F_ttxttest",
+  "rc": 0,
+  "seg": 205,
+  "nota": ""
+ },
+ {
+  "id": "F_v758test",
+  "de": "R_v758test",
+  "rc": 0,
+  "seg": 626,
+  "nota": "MOTOR=chromium (no hay WebKit)"
+ },
+ {
+  "id": "F_v758b",
+  "de": "F_v758b",
+  "rc": 0,
+  "seg": 6,
+  "nota": ""
+ },
+ {
+  "id": "F_v759test",
+  "de": "F_v759test",
+  "rc": 0,
+  "seg": 531,
+  "nota": ""
+ },
+ {
+  "id": "F_v759fix",
+  "de": "F_v759fix",
+  "rc": 0,
+  "seg": 19,
+  "nota": ""
+ },
+ {
+  "id": "F_modelosindependientes",
+  "de": "F_modelosindependientes",
+  "rc": 0,
+  "seg": 144,
+  "nota": ""
+ },
+ {
+  "id": "F_v760test",
+  "de": "F_v760test",
+  "rc": 0,
+  "seg": 697,
+  "nota": ""
+ },
+ {
+  "id": "F_v760fix",
+  "de": "F_v760fix",
+  "rc": 0,
+  "seg": 29,
+  "nota": ""
+ },
+ {
+  "id": "F_v760b",
+  "de": "F_v760b",
+  "rc": 0,
+  "seg": 480,
+  "nota": ""
+ },
+ {
+  "id": "F_v760c",
+  "de": "F_v760c",
+  "rc": 0,
+  "seg": 18,
+  "nota": ""
+ },
+ {
+  "id": "F_v760d",
+  "de": "F_v760d",
+  "rc": 0,
+  "seg": 234,
+  "nota": ""
+ },
+ {
+  "id": "F_zoomtest",
+  "de": "F_zoomtest",
+  "rc": 0,
+  "seg": 11,
+  "nota": ""
+ },
+ {
+  "id": "F_flechatest",
+  "de": "R_flechatest_cr",
+  "rc": 0,
+  "seg": 12,
+  "nota": "copia solo Chromium (no hay WebKit)"
+ },
+ {
+  "id": "F_letratest",
+  "de": "F_letratest",
+  "rc": 0,
+  "seg": 20,
+  "nota": ""
+ },
+ {
+  "id": "F_v761fecha",
+  "de": "F_v761fecha",
+  "rc": 0,
+  "seg": 31,
+  "nota": ""
+ },
+ {
+  "id": "F_v761monto",
+  "de": "F_v761monto",
+  "rc": 0,
+  "seg": 294,
+  "nota": ""
+ },
+ {
+  "id": "F_v761rev",
+  "de": "F_v761rev",
+  "rc": 0,
+  "seg": 1028,
+  "nota": ""
+ },
+ {
+  "id": "F_ysicuotas",
+  "de": "F_ysicuotas",
+  "rc": 0,
+  "seg": 258,
+  "nota": ""
+ },
+ {
+  "id": "F_v761test",
+  "de": "F_v761test",
+  "rc": 0,
+  "seg": 259,
+  "nota": ""
+ },
+ {
+  "id": "F_w23test",
+  "de": "F_w23test",
+  "rc": 0,
+  "seg": 77,
+  "nota": ""
+ },
+ {
+  "id": "F_v7602test",
+  "de": "F_v7602test",
+  "rc": 0,
+  "seg": 275,
+  "nota": ""
+ },
+ {
+  "id": "F_v7601test",
+  "de": "F_v7601test",
+  "rc": 0,
+  "seg": 60,
+  "nota": ""
+ },
+ {
+  "id": "F_v762test",
+  "de": "F_v762test",
+  "rc": 0,
+  "seg": 628,
+  "nota": ""
+ },
+ {
+  "id": "F_v762_tournudge",
+  "de": "F_v762_tournudge",
+  "rc": 0,
+  "seg": 6,
+  "nota": ""
+ },
+ {
+  "id": "F_v762_abc762",
+  "de": "F_v762_abc762",
+  "rc": 0,
+  "seg": 260,
+  "nota": ""
+ },
+ {
+  "id": "F_v763test",
+  "de": "F_v763test",
+  "rc": 0,
+  "seg": 431,
+  "nota": ""
+ },
+ {
+  "id": "F_v763_t11",
+  "de": "F_v763_t11",
+  "rc": 0,
+  "seg": 121,
+  "nota": ""
+ },
+ {
+  "id": "F_v763_t14",
+  "de": "F_v763_t14",
+  "rc": 0,
+  "seg": 44,
+  "nota": ""
+ },
+ {
+  "id": "F_v763_t14b",
+  "de": "F_v763_t14b",
+  "rc": 0,
+  "seg": 19,
+  "nota": ""
+ },
+ {
+  "id": "F_v763_t15b",
+  "de": "F_v763_t15b",
+  "rc": 0,
+  "seg": 7,
+  "nota": ""
+ },
+ {
+  "id": "F_v763_t16",
+  "de": "F_v763_t16",
+  "rc": 0,
+  "seg": 15,
+  "nota": ""
+ },
+ {
+  "id": "F_v763_t17",
+  "de": "F_v763_t17",
+  "rc": 0,
+  "seg": 31,
+  "nota": ""
+ },
+ {
+  "id": "F_v782test",
+  "de": "F_v782test",
+  "rc": 0,
+  "seg": 149,
+  "nota": ""
+ },
+ {
+  "id": "F_v782_aviso_logro",
+  "de": "F_v782_aviso_logro",
+  "rc": 0,
+  "seg": 14,
+  "nota": ""
+ },
+ {
+  "id": "F_v782_fechaquieta",
+  "de": "F_v782_fechaquieta",
+  "rc": 0,
+  "seg": 93,
+  "nota": ""
+ },
+ {
+  "id": "F_v7821_k003",
+  "de": "Z3_C_k003_base",
+  "rc": 0,
+  "seg": 336,
+  "nota": "con BASE_DIR = v7.82 congelada"
+ },
+ {
+  "id": "F_v7821_k002",
+  "de": "Z3_C_k002_base",
+  "rc": 0,
+  "seg": 295,
+  "nota": "con BASE_DIR = v7.82 congelada"
+ },
+ {
+  "id": "F_v7821_k002b",
+  "de": "F_v7821_k002b",
+  "rc": 0,
+  "seg": 5,
+  "nota": ""
+ },
+ {
+  "id": "F_v783test",
+  "de": "F_v783test",
+  "rc": 0,
+  "seg": 168,
+  "nota": ""
+ },
+ {
+  "id": "F_v764test",
+  "de": "F_v764test",
+  "rc": 0,
+  "seg": 1618,
+  "nota": ""
+ },
+ {
+  "id": "F_v765test",
+  "de": "F_v765test",
+  "rc": 0,
+  "seg": 1419,
+  "nota": ""
+ },
+ {
+  "id": "F_v766test",
+  "de": "F_v766test",
+  "rc": 0,
+  "seg": 2421,
+  "nota": ""
+ },
+ {
+  "id": "F_v770test",
+  "de": "F_v770test",
+  "rc": 1,
+  "seg": 1237,
+  "nota": ""
+ },
+ {
+  "id": "F_v780test",
+  "de": "F_v780test",
+  "rc": 0,
+  "seg": 634,
+  "nota": ""
+ },
+ {
+  "id": "F_v7802test",
+  "de": "F_v7802test",
+  "rc": 0,
+  "seg": 41,
+  "nota": ""
+ },
+ {
+  "id": "F_v7661test",
+  "de": "F_v7661test",
+  "rc": 0,
+  "seg": 380,
+  "nota": ""
+ },
+ {
+  "id": "F_v7662test",
+  "de": "F_v7662test",
+  "rc": 0,
+  "seg": 1234,
+  "nota": ""
+ },
+ {
+  "id": "F_v7701test",
+  "de": "F_v7701test",
+  "rc": 0,
+  "seg": 187,
+  "nota": ""
+ },
+ {
+  "id": "F_v7702test",
+  "de": "F_v7702test",
+  "rc": 0,
+  "seg": 644,
+  "nota": ""
+ },
+ {
+  "id": "F_v6bz_ahorrar",
+  "de": "F_v6bz_ahorrar",
+  "rc": 0,
+  "seg": 348,
+  "nota": ""
+ },
+ {
+  "id": "F_v6bz_sugerir",
+  "de": "F_v6bz_sugerir",
+  "rc": 0,
+  "seg": 1491,
+  "nota": ""
+ },
+ {
+  "id": "F_v6bz_sug7_compara",
+  "de": "F_v6bz_sug7_compara",
+  "rc": 0,
+  "seg": 6,
+  "nota": ""
+ },
+ {
+  "id": "F_ejemplotest",
+  "de": "F_ejemplotest",
+  "rc": 0,
+  "seg": 3,
+  "nota": ""
+ },
+ {
+  "id": "F_v7106test",
+  "de": "G_v7106test",
+  "rc": 0,
+  "seg": 1035,
+  "nota": "con origin/proto/v7105 en mi copia"
+ },
+ {
+  "id": "F_v7109test",
+  "de": "G_v7109test",
+  "rc": 0,
+  "seg": 1086,
+  "nota": "con origin/proto/v7108 en mi copia"
+ },
+ {
+  "id": "F_v7111_a1_solo_minimo",
+  "de": "P2_v7111_a1_solo_minimo",
+  "rc": 0,
+  "seg": 21,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v7112_por_que_paso4",
+  "de": "P2_v7112_por_que_paso4",
+  "rc": 0,
+  "seg": 16,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v7113_camino",
+  "de": "P2_v7113_camino",
+  "rc": 0,
+  "seg": 78,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v7113_igual7112",
+  "de": "F_v7113_igual7112",
+  "rc": 0,
+  "seg": 1837,
+  "nota": "adelantada"
+ },
+ {
+  "id": "F_v7113_k001_quincena",
+  "de": "P2_v7113_k001_quincena",
+  "rc": 0,
+  "seg": 90,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v7113_k025_por_dia",
+  "de": "P2_v7113_k025_por_dia",
+  "rc": 0,
+  "seg": 30,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v7113_k040_pagadas",
+  "de": "P2_v7113_k040_pagadas",
+  "rc": 0,
+  "seg": 46,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v7113_meses",
+  "de": "P2_v7113_meses",
+  "rc": 0,
+  "seg": 180,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v7113_pctdown",
+  "de": "F_v7113_pctdown",
+  "rc": 0,
+  "seg": 0,
+  "nota": ""
+ },
+ {
+  "id": "F_v7113_quincena16",
+  "de": "P2_v7113_quincena16",
+  "rc": 0,
+  "seg": 106,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v7113_super",
+  "de": "P2_v7113_super",
+  "rc": 0,
+  "seg": 52,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v7703_t15_terminas",
+  "de": "P2_v7703_t15_terminas",
+  "rc": 0,
+  "seg": 8,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ },
+ {
+  "id": "F_v765_t65_p25g",
+  "de": "P2_v765_t65_p25g",
+  "rc": 0,
+  "seg": 26,
+  "nota": "repetida (la de F se frenó: corría en P)"
+ }
+]

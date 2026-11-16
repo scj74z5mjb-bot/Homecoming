@@ -1,0 +1,60 @@
+{
+ "caso": "igual_46",
+ "app": "<revisor>/v116/tree/app",
+ "ok_control_hoy_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_plan_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_paso5_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_ysi_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_paso_5_llega": true,
+ "ok_control_target_la_misma_deuda": true,
+ "ok_control_empezas_la_misma_deuda": true,
+ "ok_control_extra_sugiere_la_misma_deuda": true,
+ "errores": [],
+ "errores_v115": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "caso": "igual_114",
+ "app": "<revisor>/v116/tree/app",
+ "ok_control_hoy_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_plan_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_paso5_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_ysi_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_paso_5_llega": true,
+ "ok_control_target_la_misma_deuda": true,
+ "ok_control_empezas_la_misma_deuda": true,
+ "ok_control_extra_sugiere_la_misma_deuda": true,
+ "errores": [],
+ "errores_v115": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "caso": "igual_92",
+ "app": "<revisor>/v116/tree/app",
+ "ok_control_hoy_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_plan_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_paso5_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_ysi_igual_a_la_v7115_sin_la_frase": true,
+ "ok_control_paso_5_llega": true,
+ "ok_control_target_la_misma_deuda": true,
+ "ok_control_empezas_la_misma_deuda": true,
+ "ok_control_extra_sugiere_la_misma_deuda": true,
+ "errores": [],
+ "errores_v115": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "prueba": "v7116/k064_nombres.py (K064, spec 6bv)",
+ "app": "<revisor>/v116/tree/app",
+ "casos": {
+  "igual_46": "PASA",
+  "igual_114": "PASA",
+  "igual_92": "PASA"
+ }
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "id": "G_v7109test",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7109test.py"
+  ],
+  "env": {},
+  "tope": 3600
+ },
+ {
+  "id": "G_v7106test",
+  "base": "wt",
+  "cmd": [
+   "python3",
+   "v7106test.py"
+  ],
+  "env": {},
+  "tope": 3600
+ }
+]

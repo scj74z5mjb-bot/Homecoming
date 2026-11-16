@@ -1,0 +1,71 @@
+{
+ "pasado_100mil": {
+  "free": 41292,
+  "proSpent": {
+   "B": 900000,
+   "Q": 30000,
+   "G": 130000,
+   "ess": 800000
+  },
+  "ess": 800000,
+  "tu_plata": {
+   "por_semana": null,
+   "hasta_el": null,
+   "gastaste": "Gastaste ₡900,000−₡800,000› Tus deudasPor pagar−₡520,000› Ah",
+   "no_alcanza": "No alcanza por₡88,708con lo anotado›Hasta tu día de pago27 d",
+   "free_visible": true
+  },
+  "hoy": {
+   "free_visible": true,
+   "gastaste": null,
+   "no_alcanza": null
+  },
+  "errores_consola": []
+ },
+ "pasado_de_free": {
+  "free": 41292,
+  "proSpent": {
+   "B": 900000,
+   "Q": 700000,
+   "G": 800000,
+   "ess": 800000
+  },
+  "ess": 800000,
+  "tu_plata": {
+   "por_semana": null,
+   "hasta_el": null,
+   "gastaste": "Gastaste ₡900,000−₡800,000› Tus deudasPor pagar−₡520,000› Ah",
+   "no_alcanza": "No alcanza por₡758,708con lo anotado›Hasta tu día de pago27 ",
+   "free_visible": true
+  },
+  "hoy": {
+   "free_visible": true,
+   "gastaste": null,
+   "no_alcanza": null
+  },
+  "errores_consola": []
+ },
+ "sin_gastos": {
+  "free": 41292,
+  "proSpent": {
+   "B": 0,
+   "Q": 0,
+   "G": 0,
+   "ess": 800000
+  },
+  "ess": 800000,
+  "tu_plata": {
+   "por_semana": "Por semana₡10,000con lo anotado›Hasta tu día de pago27 díash",
+   "hasta_el": null,
+   "gastaste": null,
+   "no_alcanza": null,
+   "free_visible": true
+  },
+  "hoy": {
+   "free_visible": true,
+   "gastaste": null,
+   "no_alcanza": null
+  },
+  "errores_consola": []
+ }
+}

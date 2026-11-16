@@ -1,0 +1,6 @@
+{
+ "estados": 240,
+ "more0": 157,
+ "no_cuadran": {},
+ "errores": []
+}

@@ -1,0 +1,254 @@
+{
+ "casos": [
+  {
+   "seed": 1,
+   "info": {
+    "nd": 1,
+    "lang": "es",
+    "salary": 1410000,
+    "hours": 173,
+    "budget": 65800,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 6,
+     "part": 0,
+     "futuro": 0,
+     "extra": 1,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 2,
+   "info": {
+    "nd": 3,
+    "lang": "en",
+    "salary": 2852000,
+    "hours": 173,
+    "budget": 499400,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 0,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 3,
+   "info": {
+    "nd": 1,
+    "lang": "es",
+    "salary": 396000,
+    "hours": 173,
+    "budget": 127000,
+    "method": "avalanche",
+    "pro": false,
+    "log": {
+     "hist": 1,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  }
+ ],
+ "dif": [],
+ "errores": [],
+ "cuentas": {
+  "deuda total: franja Deudas vs suma de paradas del camino + hoja «Tus cuotas»": 3,
+  "deuda total: franja Deudas vs centro del anillo": 2,
+  "deuda total: centro del anillo vs suma de filas del anillo": 2,
+  "saldo de una deuda: anillo vs parada del camino": 4,
+  "saldo de una deuda: parada vs hoja de la deuda": 5,
+  "hoja de la deuda: «Pagaste en total» vs suma de sus partes": 2,
+  "hoja de la deuda: «Pagaste en total» vs suma de filas": 2,
+  "hoja de la deuda: «Horas a casa» vs suma de horas de las filas": 2,
+  "Tu plan: pago al mes vs «Tus pagos» + «Lo de más»": 2,
+  "meses que faltan: Deudas «Terminás todo» vs la última de Tu lista": 2,
+  "meses que faltan: Deudas «Terminás todo» vs «Tus intereses» con tu plan": 1,
+  "Tu lista: «en N meses» vs meses de calendario a su fecha": 4,
+  "Cuánto del camino llevás: Progreso vs la hoja": 3,
+  "camino: «de ₡X» (deuda de partida) vs deuda total + pagado": 3,
+  "camino: % que se ve vs pagado ÷ partida hacia abajo (con lo que se ve)": 3,
+  "lo que bajó la deuda: hoja del camino vs Historial de pagos": 2,
+  "horas a casa: Progreso vs Hoy «N h menos»": 2,
+  "horas a casa: Progreso vs Historial de pagos": 2,
+  "pagado en total: Historial de pagos vs suma de hojas de deudas": 2,
+  "intereses de este año: Progreso vs hoja «Tus intereses»": 3,
+  "intereses de este año: hoja vs suma por deuda": 2,
+  "te ahorrás: Progreso vs hoja «Tus intereses»": 3,
+  "te ahorrás: hoja vs «Solo el mínimo» − «Con tu plan»": 1,
+  "ahorro: Progreso vs «Tenés hoy» de Siguiente paso": 3,
+  "ahorro que falta: Progreso «faltan» vs hoja «Te faltan»": 3,
+  "ahorro: meta vs tenés + faltan": 3,
+  "horas: Hoy vs centro del anillo": 1,
+  "pedazo del anillo: centro vs su(s) fila(s)": 3,
+  "Pagos de este mes: «Pagaste» vs suma de filas con ✓ (sin filas a medias)": 1,
+  "lo de este mes de una deuda: parada del camino vs «Pagos de este mes»": 3,
+  "Pagos de este mes: «Por pagar» vs suma de filas sin ✓": 1,
+  "por pagar este mes: Tu plata «Tus deudas» vs «Pagos de este mes»": 1,
+  "próximo pago: Hoy vs su fila en «Pagos de este mes»": 1,
+  "cuántos pagos del mes: botón de Hoy vs filas": 1
+ },
+ "lugares": {
+  "deuda total: franja Deudas vs suma de paradas del camino + hoja «Tus cuotas»": [
+   "franja",
+   "paradas"
+  ],
+  "deuda total: franja Deudas vs centro del anillo": [
+   "franja",
+   "anillo"
+  ],
+  "deuda total: centro del anillo vs suma de filas del anillo": [
+   "anillo",
+   "filas"
+  ],
+  "saldo de una deuda: anillo vs parada del camino": [
+   "anillo",
+   "parada"
+  ],
+  "horas Hoy vs deuda que se ve ÷ (salario ÷ horas)": [
+   "hoy",
+   "cuenta"
+  ],
+  "saldo de una deuda: parada vs hoja de la deuda": [
+   "parada",
+   "hoja"
+  ],
+  "hoja de la deuda: «Pagaste en total» vs suma de sus partes": [
+   "total",
+   "partes"
+  ],
+  "hoja de la deuda: «Pagaste en total» vs suma de filas": [
+   "total",
+   "filas"
+  ],
+  "hoja de la deuda: «Horas a casa» vs suma de horas de las filas": [
+   "total",
+   "filas"
+  ],
+  "Tu plan: pago al mes vs «Tus pagos» + «Lo de más»": [
+   "plan",
+   "suma"
+  ],
+  "meses que faltan: Deudas «Terminás todo» vs la última de Tu lista": [
+   "deudas",
+   "tulista"
+  ],
+  "meses que faltan: Deudas «Terminás todo» vs «Tus intereses» con tu plan": [
+   "deudas",
+   "intereses"
+  ],
+  "Tu lista: «en N meses» vs meses de calendario a su fecha": [
+   "N",
+   "fecha"
+  ],
+  "Cuánto del camino llevás: Progreso vs la hoja": [
+   "progreso",
+   "hoja"
+  ],
+  "camino: «de ₡X» (deuda de partida) vs deuda total + pagado": [
+   "hoja",
+   "suma"
+  ],
+  "camino: % que se ve vs pagado ÷ partida hacia abajo (con lo que se ve)": [
+   "hoja",
+   "cuenta"
+  ],
+  "lo que bajó la deuda: hoja del camino vs Historial de pagos": [
+   "camino",
+   "historial"
+  ],
+  "horas a casa: Progreso vs Hoy «N h menos»": [
+   "progreso",
+   "hoy"
+  ],
+  "horas a casa: Progreso vs Historial de pagos": [
+   "progreso",
+   "historial"
+  ],
+  "pagado en total: Historial de pagos vs suma de hojas de deudas": [
+   "historial",
+   "hojas"
+  ],
+  "intereses de este año: Progreso vs hoja «Tus intereses»": [
+   "progreso",
+   "hoja"
+  ],
+  "intereses de este año: hoja vs suma por deuda": [
+   "hoja",
+   "filas"
+  ],
+  "te ahorrás: Progreso vs hoja «Tus intereses»": [
+   "progreso",
+   "hoja"
+  ],
+  "te ahorrás: hoja vs «Solo el mínimo» − «Con tu plan»": [
+   "ahorras",
+   "resta"
+  ],
+  "ahorro: Progreso vs «Tenés hoy» de Siguiente paso": [
+   "progreso",
+   "hoja"
+  ],
+  "ahorro que falta: Progreso «faltan» vs hoja «Te faltan»": [
+   "progreso",
+   "hoja"
+  ],
+  "ahorro: meta vs tenés + faltan": [
+   "meta",
+   "suma"
+  ],
+  "horas: Hoy vs centro del anillo": [
+   "hoy",
+   "anillo"
+  ],
+  "pedazo del anillo: centro vs su(s) fila(s)": [
+   "centro",
+   "filas"
+  ],
+  "Pagos de este mes: «Pagaste» vs suma de filas con ✓ (sin filas a medias)": [
+   "hero",
+   "filas"
+  ],
+  "lo de este mes de una deuda: parada del camino vs «Pagos de este mes»": [
+   "camino",
+   "mes"
+  ],
+  "Pagos de este mes: «Por pagar» vs suma de filas sin ✓": [
+   "hero",
+   "filas"
+  ],
+  "por pagar este mes: Tu plata «Tus deudas» vs «Pagos de este mes»": [
+   "tuplata",
+   "mes"
+  ],
+  "próximo pago: Hoy vs su fila en «Pagos de este mes»": [
+   "hoy",
+   "mes"
+  ],
+  "cuántos pagos del mes: botón de Hoy vs filas": [
+   "hoy",
+   "filas"
+  ]
+ },
+ "nulos": {
+  "te ahorrás: Progreso vs hoja «Tus intereses»": 2
+ },
+ "tolUsada": {}
+}

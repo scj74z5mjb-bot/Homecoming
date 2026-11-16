@@ -1,0 +1,541 @@
+{
+ "estados": 41,
+ "corridas": 372,
+ "iguales": 326,
+ "por_rama": {
+  "extra:goes": 38,
+  "extra:spill_1": 34,
+  "extra:all": 50,
+  "raise:raise": 46,
+  "surprise:until_need_ess": 8,
+  "surprise:parte": 30,
+  "job:until_need_ess": 13,
+  "extra:paid_1": 31,
+  "extra:cuo": 10,
+  "surprise:cubre": 9,
+  "job:job": 11,
+  "extra:spill_n": 8,
+  "job:wi_job_zero": 6,
+  "extra:paid_n": 12,
+  "extra:wi_short": 33,
+  "raise:wi_short": 12,
+  "surprise:wi_short": 12,
+  "extra:wi_no_plan": 6,
+  "raise:wi_no_plan": 2,
+  "surprise:wi_no_plan": 1
+ },
+ "difs": [
+  {
+   "n": 0,
+   "k": "raise",
+   "v": 15,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "$3,750",
+      "mitad": "$1,875",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "$3,750",
+      "mitad": "$1,875",
+      "mitad2": "$3,750",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 0,
+   "k": "raise",
+   "v": 5,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "$1,250",
+      "mitad": "$625",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "$1,250",
+      "mitad": "$625",
+      "mitad2": "$1,250",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 1,
+   "k": "raise",
+   "v": 3,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡19,500",
+      "mitad": "₡9,750",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡19,500",
+      "mitad": "₡9,750",
+      "mitad2": "₡19,500",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 1,
+   "k": "raise",
+   "v": 10,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡65,000",
+      "mitad": "₡32,500",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡65,000",
+      "mitad": "₡32,500",
+      "mitad2": "₡65,000",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "k": "raise",
+   "v": 50,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡617,284",
+      "mitad": "₡308,642",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡617,284",
+      "mitad": "₡308,642",
+      "mitad2": "₡617,284",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "k": "raise",
+   "v": 15,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡185,185",
+      "mitad": "₡92,593",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡185,185",
+      "mitad": "₡92,593",
+      "mitad2": "₡185,185",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "k": "raise",
+   "v": 5,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "$175",
+      "mitad": "$88",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "$175",
+      "mitad": "$88",
+      "mitad2": "$175",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "k": "raise",
+   "v": 33,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "$1,155",
+      "mitad": "$578",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "$1,155",
+      "mitad": "$578",
+      "mitad2": "$1,155",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "k": "raise",
+   "v": 5,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡61,728",
+      "mitad": "₡30,864",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡61,728",
+      "mitad": "₡30,864",
+      "mitad2": "₡61,728",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "k": "raise",
+   "v": 15,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡185,185",
+      "mitad": "₡92,593",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡185,185",
+      "mitad": "₡92,593",
+      "mitad2": "₡185,185",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "k": "raise",
+   "v": 15,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "$1,852",
+      "mitad": "$926",
+      "meses": 5.0
+     },
+     {
+      "rama": "raise",
+      "monto": "$1,852",
+      "mitad": "$926",
+      "mitad2": "$1,852",
+      "meses": 5.0,
+      "same": false,
+      "ncaj": 4
+     }
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "k": "raise",
+   "v": 10,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "$1,235",
+      "mitad": "$617",
+      "meses": 4.0
+     },
+     {
+      "rama": "raise",
+      "monto": "$1,235",
+      "mitad": "$617",
+      "mitad2": "$1,235",
+      "meses": 4.0,
+      "same": false,
+      "ncaj": 4
+     }
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "k": "raise",
+   "v": 1,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡3,500",
+      "mitad": "₡1,750",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡3,500",
+      "mitad": "₡1,750",
+      "mitad2": "₡3,500",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "k": "raise",
+   "v": 10,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡35,000",
+      "mitad": "₡17,500",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡35,000",
+      "mitad": "₡17,500",
+      "mitad2": "₡35,000",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "k": "raise",
+   "v": 1,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡12,346",
+      "mitad": "₡6,173",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡12,346",
+      "mitad": "₡6,173",
+      "mitad2": "₡12,346",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "k": "raise",
+   "v": 3,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡37,037",
+      "mitad": "₡18,519",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡37,037",
+      "mitad": "₡18,519",
+      "mitad2": "₡37,037",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "k": "raise",
+   "v": 3,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡19,500",
+      "mitad": "₡9,750",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡19,500",
+      "mitad": "₡9,750",
+      "mitad2": "₡19,500",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "k": "raise",
+   "v": 5,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡32,500",
+      "mitad": "₡16,250",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡32,500",
+      "mitad": "₡16,250",
+      "mitad2": "₡32,500",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "k": "raise",
+   "v": 3,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡10,500",
+      "mitad": "₡5,250",
+      "meses": 1.0
+     },
+     {
+      "rama": "raise",
+      "monto": "₡10,500",
+      "mitad": "₡5,250",
+      "mitad2": "₡10,500",
+      "meses": 1.0,
+      "same": false,
+      "ncaj": 4
+     }
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "k": "raise",
+   "v": 1,
+   "f": [
+    [
+     "raise",
+     {
+      "rama": "raise",
+      "monto": "₡3,500",
+      "mitad": "₡1,750",
+      "meses": null
+     },
+     {
+      "rama": "raise",
+      "monto": "₡3,500",
+      "mitad": "₡1,750",
+      "mitad2": "₡3,500",
+      "meses": null,
+      "same": true,
+      "ncaj": 3
+     }
+    ]
+   ]
+  }
+ ],
+ "propia_ok": 95,
+ "propia_mal": [],
+ "propia_sin": 1,
+ "oculto_int_0": 10,
+ "oculto_int_cuo": 34,
+ "meses_uno": 22,
+ "mas_int": 1,
+ "errores_consola": [
+  "v765: console: Failed to load resource: net::ERR_FILE_NOT_FOUND"
+ ],
+ "n_difs": 46,
+ "n_propia_mal": 0
+}

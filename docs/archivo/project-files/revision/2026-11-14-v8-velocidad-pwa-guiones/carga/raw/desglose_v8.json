@@ -1,0 +1,115 @@
+{
+ "archivo": "/home/user/Homecoming/app/index.html",
+ "total": 13426586,
+ "suma": 13426587,
+ "lineas": {
+  "style": [
+   15,
+   2300
+  ],
+  "fuentes": [
+   913,
+   914
+  ],
+  "body": 2302,
+  "script": [
+   2322,
+   7084
+  ],
+  "i18n": [
+   2350,
+   3219
+  ],
+  "WEBP": 2341,
+  "ART": 2340,
+  "JAR": 4213,
+  "FLOTA": 6524,
+  "SHAPES": 2344
+ },
+ "bloques": [
+  {
+   "bloque": "WEBP",
+   "lineas": 1,
+   "crudo": 11136556,
+   "gzip": 8295125,
+   "brotli": 7780818
+  },
+  {
+   "bloque": "V8_FLOTA_ARTE",
+   "lineas": 1,
+   "crudo": 956973,
+   "gzip": 574741,
+   "brotli": 539987
+  },
+  {
+   "bloque": "js",
+   "lineas": 3888,
+   "crudo": 696341,
+   "gzip": 243677,
+   "brotli": 195679
+  },
+  {
+   "bloque": "css",
+   "lineas": 2280,
+   "crudo": 274228,
+   "gzip": 70853,
+   "brotli": 57658
+  },
+  {
+   "bloque": "i18n",
+   "lineas": 870,
+   "crudo": 137637,
+   "gzip": 43074,
+   "brotli": 34832
+  },
+  {
+   "bloque": "JAR(svg)",
+   "lineas": 1,
+   "crudo": 77716,
+   "gzip": 25339,
+   "brotli": 15764
+  },
+  {
+   "bloque": "fuentes",
+   "lineas": 2,
+   "crudo": 65956,
+   "gzip": 49540,
+   "brotli": 49192
+  },
+  {
+   "bloque": "css-keyframes-carro",
+   "lineas": 4,
+   "crudo": 53779,
+   "gzip": 6673,
+   "brotli": 4353
+  },
+  {
+   "bloque": "ART(svg)",
+   "lineas": 1,
+   "crudo": 13941,
+   "gzip": 1851,
+   "brotli": 1554
+  },
+  {
+   "bloque": "SHAPES(svg)",
+   "lineas": 1,
+   "crudo": 9048,
+   "gzip": 3453,
+   "brotli": 2561
+  },
+  {
+   "bloque": "html-body",
+   "lineas": 21,
+   "crudo": 3609,
+   "gzip": 1101,
+   "brotli": 932
+  },
+  {
+   "bloque": "head",
+   "lineas": 17,
+   "crudo": 803,
+   "gzip": 379,
+   "brotli": 284
+  }
+ ]
+}

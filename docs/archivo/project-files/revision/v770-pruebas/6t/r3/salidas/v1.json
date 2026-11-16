@@ -1,0 +1,1936 @@
+{
+ "app": "v1",
+ "x29": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 58967,
+    "paid": true,
+    "paidTotal": 58967,
+    "part": 0,
+    "plan": 58967,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": true,
+    "paidTotal": 40000,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "c",
+    "nombre": "Visa",
+    "amount": 1000,
+    "paid": true,
+    "paidTotal": 1000,
+    "part": 0,
+    "plan": 1033,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 99967,
+   "plan": 100000,
+   "paid": 99967,
+   "pm": 99967,
+   "rest": 33,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362533,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    0
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    false
+   ]
+  ],
+  "termina": {
+   "m": 15,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    310000,
+    900000,
+    0
+   ],
+   "int": 0
+  },
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagadas este mes ✓",
+    "monto": "−₡99,967",
+    "ok": true
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,533›",
+  "errores": []
+ },
+ "x29_pro": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 58967,
+    "paid": true,
+    "paidTotal": 58967,
+    "part": 0,
+    "plan": 58967,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": true,
+    "paidTotal": 40000,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "c",
+    "nombre": "Visa",
+    "amount": 1000,
+    "paid": true,
+    "paidTotal": 1000,
+    "part": 0,
+    "plan": 1033,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 99967,
+   "plan": 100000,
+   "paid": 99967,
+   "pm": 99967,
+   "rest": 33,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362533,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    0
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    false
+   ]
+  ],
+  "termina": {
+   "m": 15,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    310000,
+    900000,
+    0
+   ],
+   "int": 0
+  },
+  "masA": [
+   0
+  ],
+  "quincena": {
+   "dA": 98967,
+   "dB": 1000,
+   "s1": 307717,
+   "s2": 229750,
+   "q1": 142283,
+   "q2": 220250
+  },
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagadas este mes ✓",
+    "monto": "−₡99,967",
+    "ok": true
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,533›",
+  "errores": []
+ },
+ "x29_prestamo_sin_pagar": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 58967,
+    "paid": true,
+    "paidTotal": 58967,
+    "part": 0,
+    "plan": 58967,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "c",
+    "nombre": "Visa",
+    "amount": 1000,
+    "paid": true,
+    "paidTotal": 1000,
+    "part": 0,
+    "plan": 1033,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 99967,
+   "plan": 100000,
+   "paid": 59967,
+   "pm": 59967,
+   "rest": 33,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362533,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    0
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    false
+   ]
+  ],
+  "termina": {
+   "m": 15,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    310000,
+    875000,
+    0
+   ],
+   "int": 15000
+  },
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡59,967",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡40,000",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,533›",
+  "errores": []
+ },
+ "quincena_visa10_prestamo20": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 58967,
+    "paid": true,
+    "paidTotal": 58967,
+    "part": 0,
+    "plan": 58967,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "c",
+    "nombre": "Visa",
+    "amount": 1000,
+    "paid": true,
+    "paidTotal": 1000,
+    "part": 0,
+    "plan": 1033,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 99967,
+   "plan": 100000,
+   "paid": 59967,
+   "pm": 59967,
+   "rest": 33,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362533,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    0
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    false
+   ]
+  ],
+  "termina": {
+   "m": 15,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    310000,
+    875000,
+    0
+   ],
+   "int": 15000
+  },
+  "masA": [
+   0
+  ],
+  "quincena": {
+   "dA": 60000,
+   "dB": 39967,
+   "s1": 268750,
+   "s2": 268717,
+   "q1": 181250,
+   "q2": 181283
+  },
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡59,967",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡40,000",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,533›",
+  "errores": []
+ },
+ "solo_extra": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 45000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 15000,
+    "plan": 60000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 15000,
+   "pm": 15000,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362500,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    0
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    false
+   ]
+  ],
+  "termina": {
+   "m": 15,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    274750,
+    875000,
+    0
+   ],
+   "int": 24750
+  },
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡15,000",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡85,000",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,500›",
+  "errores": []
+ },
+ "normal_y_extra": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 52000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 52000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "c",
+    "nombre": "Visa",
+    "amount": 8000,
+    "paid": true,
+    "paidTotal": 8000,
+    "part": 0,
+    "plan": 8000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 8000,
+   "pm": 8000,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362500,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    0
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    false
+   ]
+  ],
+  "termina": {
+   "m": 14,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    267300,
+    875000,
+    0
+   ],
+   "int": 27300
+  },
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡8,000",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡92,000",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,500›",
+  "errores": []
+ },
+ "quitada_en_0": {
+  "mp": [
+   {
+    "id": "c",
+    "nombre": "Deuda que quitaste",
+    "amount": 1000,
+    "paid": true,
+    "paidTotal": 1000,
+    "part": 0,
+    "plan": 1000,
+    "all": false,
+    "rest": null,
+    "gone": true
+   },
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 33,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 58967,
+    "plan": 59000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": true,
+    "paidTotal": 40000,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 99967,
+   "pm": 99967,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362500,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ]
+  ],
+  "termina": {
+   "m": 15,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    321036.01,
+    900000
+   ],
+   "int": 11069.01
+  },
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡99,967",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡33",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,500›",
+  "errores": []
+ },
+ "centimos_040": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 58967,
+    "paid": true,
+    "paidTotal": 58967,
+    "part": 0,
+    "plan": 58966,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": true,
+    "paidTotal": 40000,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "c",
+    "nombre": "Visa",
+    "amount": 34,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 1000,
+    "plan": 1034,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 99967,
+   "pm": 99967,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362500,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    0.4
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    false
+   ]
+  ],
+  "termina": {
+   "m": 15,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    310000,
+    900000,
+    0
+   ],
+   "int": 33.35
+  },
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡99,967",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡33",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,500›",
+  "errores": []
+ },
+ "centimos_pregunta": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 58967,
+    "paid": true,
+    "paidTotal": 58967,
+    "part": 0,
+    "plan": 58966,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": true,
+    "paidTotal": 40000,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "c",
+    "nombre": "Visa",
+    "amount": 1034,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 1034,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 98967,
+   "pm": 98967,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362500,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    1000.4
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    true
+   ]
+  ],
+  "termina": {
+   "m": 15,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    310000,
+    900000,
+    0
+   ],
+   "int": 33.35
+  },
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡98,967",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡1,033",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,500›",
+  "extra": null,
+  "errores": []
+ },
+ "x29_pregunta": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 58967,
+    "paid": true,
+    "paidTotal": 58967,
+    "part": 0,
+    "plan": 58967,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": true,
+    "paidTotal": 40000,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "c",
+    "nombre": "Visa",
+    "amount": 1033,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 1033,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 98967,
+   "pm": 98967,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362500,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    1000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    true
+   ]
+  ],
+  "termina": {
+   "m": 15,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    310000,
+    900000,
+    0
+   ],
+   "int": 33.33
+  },
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡98,967",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡1,033",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,500›",
+  "extra": null,
+  "errores": []
+ },
+ "marca_y_despues_cero": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 30000,
+    "paid": true,
+    "paidTotal": 30000,
+    "part": 0,
+    "plan": 30900,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": true,
+    "paidTotal": 40000,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "c",
+    "nombre": "Visa",
+    "amount": 29100,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 29100,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 99100,
+   "plan": 100000,
+   "paid": 70000,
+   "pm": 70000,
+   "rest": 900,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 363400,
+  "saldos": [
+   [
+    "a",
+    0
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    150000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    false
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    true
+   ]
+  ],
+  "termina": {
+   "m": 13,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    0,
+    900000,
+    125900
+   ],
+   "int": 5000
+  },
+  "masA": [
+   2
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡70,000",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡29,100",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡363,400›",
+  "errores": []
+ },
+ "ultimo_mes_sin_pagos": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta A",
+    "amount": 10300,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 10300,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo B",
+    "amount": 20333,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 20333,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 0,
+   "pm": 0,
+   "rest": 0,
+   "live": true,
+   "fund": 0,
+   "yr": 0
+  },
+  "free": 400000,
+  "saldos": [
+   [
+    "a",
+    10000
+   ],
+   [
+    "b",
+    20000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ]
+  ],
+  "termina": {
+   "m": 1,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": null,
+  "masA": [
+   0,
+   1
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡100,000",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡400,000›",
+  "errores": []
+ },
+ "ultimo_mes_a_pagada": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta A",
+    "amount": 10300,
+    "paid": true,
+    "paidTotal": 10300,
+    "part": 0,
+    "plan": 10300,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo B",
+    "amount": 20333,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 20333,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 10300,
+   "pm": 10300,
+   "rest": 0,
+   "live": true,
+   "fund": 0,
+   "yr": 0
+  },
+  "free": 400000,
+  "saldos": [
+   [
+    "a",
+    0
+   ],
+   [
+    "b",
+    20000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    false
+   ],
+   [
+    "b",
+    true
+   ]
+  ],
+  "termina": {
+   "m": 1,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    0,
+    0
+   ],
+   "int": 633.33
+  },
+  "masA": [
+   1
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Pagado ✓",
+    "monto": "−₡10,300",
+    "ok": true
+   },
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡89,700",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡400,000›",
+  "errores": []
+ },
+ "ultimo_mes_las_dos": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta A",
+    "amount": 10300,
+    "paid": true,
+    "paidTotal": 10300,
+    "part": 0,
+    "plan": 10300,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo B",
+    "amount": 20333,
+    "paid": true,
+    "paidTotal": 20333,
+    "part": 0,
+    "plan": 20333,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 30633,
+   "plan": 100000,
+   "paid": 30633,
+   "pm": 30633,
+   "rest": 0,
+   "live": false,
+   "fund": 0,
+   "yr": 0
+  },
+  "free": 469367,
+  "saldos": [
+   [
+    "a",
+    0
+   ],
+   [
+    "b",
+    0
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    false
+   ],
+   [
+    "b",
+    false
+   ]
+  ],
+  "termina": {
+   "m": 1,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": {
+   "bal": [
+    0,
+    0
+   ],
+   "int": 633
+  },
+  "masA": [],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Tus pagos de este mes",
+    "monto": "−₡30,633",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡469,367›",
+  "errores": []
+ },
+ "deshacer": {
+  "antes": {
+   "mp": [
+    {
+     "id": "a",
+     "nombre": "Tarjeta BAC",
+     "amount": 58967,
+     "paid": true,
+     "paidTotal": 58967,
+     "part": 0,
+     "plan": 58967,
+     "all": false,
+     "rest": null,
+     "gone": false
+    },
+    {
+     "id": "b",
+     "nombre": "Préstamo",
+     "amount": 40000,
+     "paid": true,
+     "paidTotal": 40000,
+     "part": 0,
+     "plan": 40000,
+     "all": false,
+     "rest": null,
+     "gone": false
+    },
+    {
+     "id": "c",
+     "nombre": "Visa",
+     "amount": 1033,
+     "paid": false,
+     "paidTotal": 0,
+     "part": 0,
+     "plan": 1033,
+     "all": false,
+     "rest": null,
+     "gone": false
+    }
+   ],
+   "p": {
+    "inc": 900000,
+    "ess": 400000,
+    "debt": 100000,
+    "plan": 100000,
+    "paid": 98967,
+    "pm": 98967,
+    "rest": 0,
+    "live": true,
+    "fund": 20000,
+    "yr": 17500
+   },
+   "free": 362500,
+   "saldos": [
+    [
+     "a",
+     310000
+    ],
+    [
+     "b",
+     900000
+    ],
+    [
+     "c",
+     1000
+    ]
+   ],
+   "liveName": [
+    [
+     "a",
+     true
+    ],
+    [
+     "b",
+     true
+    ],
+    [
+     "c",
+     true
+    ]
+   ],
+   "termina": {
+    "m": 15,
+    "sh": 0,
+    "q": true
+   },
+   "monthEnd": {
+    "bal": [
+     310000,
+     900000,
+     0
+    ],
+    "int": 33.33
+   },
+   "masA": [
+    0
+   ],
+   "quincena": null,
+   "tu_mes_deudas": [
+    {
+     "nombre": "Tus deudas",
+     "chica": "Pagado ✓",
+     "monto": "−₡98,967",
+     "ok": true
+    },
+    {
+     "nombre": "Tus deudas",
+     "chica": "Por pagar",
+     "monto": "−₡1,033",
+     "ok": false
+    }
+   ],
+   "tu_mes_total": "Lo que te queda₡362,500›"
+  },
+  "pagado": {
+   "mp": [
+    {
+     "id": "a",
+     "nombre": "Tarjeta BAC",
+     "amount": 58967,
+     "paid": true,
+     "paidTotal": 58967,
+     "part": 0,
+     "plan": 58967,
+     "all": false,
+     "rest": null,
+     "gone": false
+    },
+    {
+     "id": "b",
+     "nombre": "Préstamo",
+     "amount": 40000,
+     "paid": true,
+     "paidTotal": 40000,
+     "part": 0,
+     "plan": 40000,
+     "all": false,
+     "rest": null,
+     "gone": false
+    },
+    {
+     "id": "c",
+     "nombre": "Visa",
+     "amount": 1000,
+     "paid": true,
+     "paidTotal": 1000,
+     "part": 0,
+     "plan": 1033,
+     "all": false,
+     "rest": null,
+     "gone": false
+    }
+   ],
+   "p": {
+    "inc": 900000,
+    "ess": 400000,
+    "debt": 99967,
+    "plan": 100000,
+    "paid": 99967,
+    "pm": 99967,
+    "rest": 33,
+    "live": true,
+    "fund": 20000,
+    "yr": 17500
+   },
+   "free": 362533,
+   "saldos": [
+    [
+     "a",
+     310000
+    ],
+    [
+     "b",
+     900000
+    ],
+    [
+     "c",
+     0
+    ]
+   ],
+   "liveName": [
+    [
+     "a",
+     true
+    ],
+    [
+     "b",
+     true
+    ],
+    [
+     "c",
+     false
+    ]
+   ],
+   "termina": {
+    "m": 15,
+    "sh": 0,
+    "q": true
+   },
+   "monthEnd": {
+    "bal": [
+     310000,
+     900000,
+     0
+    ],
+    "int": 0
+   },
+   "masA": [
+    0
+   ],
+   "quincena": null,
+   "tu_mes_deudas": [
+    {
+     "nombre": "Tus deudas",
+     "chica": "Pagadas este mes ✓",
+     "monto": "−₡99,967",
+     "ok": true
+    }
+   ],
+   "tu_mes_total": "Lo que te queda₡362,533›"
+  },
+  "pagos_tras_pagar": 5,
+  "despues": {
+   "mp": [
+    {
+     "id": "a",
+     "nombre": "Tarjeta BAC",
+     "amount": 58967,
+     "paid": true,
+     "paidTotal": 58967,
+     "part": 0,
+     "plan": 58967,
+     "all": false,
+     "rest": null,
+     "gone": false
+    },
+    {
+     "id": "b",
+     "nombre": "Préstamo",
+     "amount": 40000,
+     "paid": true,
+     "paidTotal": 40000,
+     "part": 0,
+     "plan": 40000,
+     "all": false,
+     "rest": null,
+     "gone": false
+    },
+    {
+     "id": "c",
+     "nombre": "Visa",
+     "amount": 1033,
+     "paid": false,
+     "paidTotal": 0,
+     "part": 0,
+     "plan": 1033,
+     "all": false,
+     "rest": null,
+     "gone": false
+    }
+   ],
+   "p": {
+    "inc": 900000,
+    "ess": 400000,
+    "debt": 100000,
+    "plan": 100000,
+    "paid": 98967,
+    "pm": 98967,
+    "rest": 0,
+    "live": true,
+    "fund": 20000,
+    "yr": 17500
+   },
+   "free": 362500,
+   "saldos": [
+    [
+     "a",
+     310000
+    ],
+    [
+     "b",
+     900000
+    ],
+    [
+     "c",
+     1000
+    ]
+   ],
+   "liveName": [
+    [
+     "a",
+     true
+    ],
+    [
+     "b",
+     true
+    ],
+    [
+     "c",
+     true
+    ]
+   ],
+   "termina": {
+    "m": 15,
+    "sh": 0,
+    "q": true
+   },
+   "monthEnd": {
+    "bal": [
+     310000,
+     900000,
+     0
+    ],
+    "int": 33.33
+   },
+   "masA": [
+    0
+   ],
+   "quincena": null,
+   "tu_mes_deudas": [
+    {
+     "nombre": "Tus deudas",
+     "chica": "Pagado ✓",
+     "monto": "−₡98,967",
+     "ok": true
+    },
+    {
+     "nombre": "Tus deudas",
+     "chica": "Por pagar",
+     "monto": "−₡1,033",
+     "ok": false
+    }
+   ],
+   "tu_mes_total": "Lo que te queda₡362,500›"
+  },
+  "errores": [],
+  "igual_que_antes": {
+   "mp": true,
+   "p": true,
+   "free": true,
+   "saldos": true,
+   "tu_mes_deudas": true,
+   "tu_mes_total": true,
+   "termina": true,
+   "monthEnd": true
+  }
+ },
+ "mes_siguiente": {
+  "mp": [
+   {
+    "id": "a",
+    "nombre": "Tarjeta BAC",
+    "amount": 60000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 60000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "nombre": "Préstamo",
+    "amount": 40000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 40000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "p": {
+   "inc": 900000,
+   "ess": 400000,
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 0,
+   "pm": 0,
+   "rest": 0,
+   "live": true,
+   "fund": 20000,
+   "yr": 17500
+  },
+  "free": 362500,
+  "saldos": [
+   [
+    "a",
+    310000
+   ],
+   [
+    "b",
+    900000
+   ],
+   [
+    "c",
+    0
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ],
+   [
+    "c",
+    false
+   ]
+  ],
+  "termina": {
+   "m": 14,
+   "sh": 0,
+   "q": true
+  },
+  "monthEnd": null,
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "tu_mes_deudas": [
+   {
+    "nombre": "Tus deudas",
+    "chica": "Por pagar",
+    "monto": "−₡100,000",
+    "ok": false
+   }
+  ],
+  "tu_mes_total": "Lo que te queda₡362,500›",
+  "errores": []
+ }
+}

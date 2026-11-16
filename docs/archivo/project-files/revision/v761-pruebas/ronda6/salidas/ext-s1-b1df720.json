@@ -1,0 +1,193 @@
+[
+ {
+  "k": 14,
+  "lang": "en",
+  "met": "snowball",
+  "bud": 23000,
+  "modos": [
+   "medias",
+   "extra_despues"
+  ],
+  "quitada": true,
+  "q": true,
+  "n2": true,
+  "N": 95,
+  "modelo": 95,
+  "fechas": [
+   "2034-08",
+   "2034-07",
+   "2034-07"
+  ],
+  "ysi": "With ₡67,520, Banco Azul is paid off. The other ₡232,480 goes to Visa Roja. You finish 69 months sooner and pay ₡1,179,106 less in interest.",
+  "fallas": [
+   "F3: 2034-08 → 2034-07 al pagar lo que falta de «Cuánto va» (N2)"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 607000,
+     "apr": 36,
+     "min": 18000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 76000,
+     "apr": 24,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 23000,
+   "met": "snowball",
+   "modos": [
+    "medias",
+    "extra_despues"
+   ],
+   "xs": [
+    5000,
+    5000
+   ],
+   "gone": [
+    {
+     "id": "g0",
+     "debt": "q0",
+     "name": "Quitada",
+     "date": "2026-10-04",
+     "total": 200000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "monto": 300000
+  },
+  "est": {
+   "lang": "en",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 23000,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 607000,
+     "apr": 36,
+     "min": 18000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 67520,
+     "apr": 24,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "g0",
+     "debt": "q0",
+     "name": "Quitada",
+     "date": "2026-10-04",
+     "total": 200000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "t27qrx2",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 9000,
+     "interest": 7500,
+     "ins": 1500,
+     "gave": []
+    },
+    {
+     "id": "uqc6e7c",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 5000,
+     "interest": 1520,
+     "ins": 0,
+     "gave": [
+      "ontime1",
+      "s_double"
+     ]
+    },
+    {
+     "id": "rcbu6sr",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "extra1",
+      "h40"
+     ]
+    },
+    {
+     "id": "0difyzk",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 9000,
+     "interest": 9000,
+     "ins": 0,
+     "gave": []
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "h8",
+    "s_early",
+    "ontime1",
+    "s_double",
+    "extra1",
+    "h40"
+   ]
+  }
+ }
+]

@@ -1,0 +1,149 @@
+{
+ "v116": {
+  "fun": {
+   "m": 49,
+   "sh": 0,
+   "int": 832717.75,
+   "payoff": {
+    "d0": 43,
+    "d1": 49
+   },
+   "mv": {
+    "never": [
+     "Tarjeta Roja"
+    ]
+   },
+   "target": "Tarjeta Roja",
+   "more": [
+    "Tarjeta Roja"
+   ],
+   "filas": [
+    [
+     "Tarjeta Roja",
+     18000,
+     true,
+     18000
+    ],
+    [
+     "Banco Azul",
+     20000,
+     true,
+     20000
+    ]
+   ],
+   "parts": {
+    "debt": 38000,
+    "paid": 38000
+   },
+   "wiNeed": [
+    700000,
+    889000
+   ]
+  },
+  "tab_today": "Hola\n\nHoy es miércoles 14 de octubre.\n\nTu próximo pago\nTodo lo de este mes está pagado\n\n₡38,000 en total. Nada más que hacer hasta tu día de pago, el 30.\n\nVer los 2 pagos del mes\n2 ya pagados\n›\nAnotar un pago extra\n›\nTu deuda, en horas de trabajo\n305 h\n2 h menos desde que empezaste\n›\nHasta tu día de pago\n₡462,000\nhasta el 30\n›\nTus próximos pasos\n2 de 4 listos\n01\nEmpezá tu ahorro de emergencia\nAunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva.\n›\nUn consejo\n\nUn mes de lo básico ahorrado evita que un imprevisto se vuelva deuda nueva.\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_debts": "Deudas\n\nTodo lo que estás pagando, en un solo lugar.\n\nDebés en total\n₡1,589,000\n\nEn 2 deudas.\n\nVer deuda por deuda\n›\nTus deudas\nTarjeta Roja\nmínimo ₡18,000 · 36% · pagado el 14\n₡700,000\n›\nBanco Azul\nmínimo ₡20,000 · 12% · pagado el 14\n₡889,000\n›\n+ Agregar una deuda\nTu plan\n₡50,000\n\nal mes, a tus deudas\n\nTus pagos\n₡38,000\nLo de más\n₡12,000\nAl mes, en total\n₡50,000\n\nPagás ₡50,000 al mes: ₡12,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nLo de más va a Tarjeta Roja. Terminás todo en unos 48 meses.\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso\nCuánto va a cada deuda este mes\nTarjeta Roja\npagado el 14\n₡18,000\n›\nBanco Azul\npagado el 14\n₡20,000\n›\n\nSuman ₡38,000. Tus deudas ya tienen su pago de este mes; los otros ₡12,000 de tu pago del mes podés anotarlos en Hoy, con «Anotar un pago extra».\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_savings": "Tu plata\n\nLo que te queda este mes.\n\nLo que te queda\n₡462,000\nPor día\n₡15,400\ndel mes, parejo\n›\nHasta tu día de pago\n16 días\nhasta el 30\n›\nLo básico hasta tu día de pago\n₡400,000\n\nte quedan de ₡400,000\n\nTu mes\nTe llega al mes\n₡900,000\n›\nLo básico\n−₡400,000\n›\nTus deudas\nPagadas ✓\n−₡38,000\n›\nAhorro de emergencia\nPor apartar, lo que puedas\n›\nLo que te queda\n₡462,000\n\nEl ✓ aparece solo cuando anotás el pago o lo que apartaste.\n\nGastos del año\n\nMarchamo, Riteve, clases, regalos de diciembre.\n\n+ Agregar un gasto del año\nAnotar a mano\n›\nPRO\nPresupuesto por grupo\n›\n¿Cómo funciona esta pantalla?\n›",
+  "tab_progress": "Progreso\n2 h\nhoras a casa\n\nFaltan 6 h para una jornada completa.\n\nCuánto del camino llevás\n0%\n›\n\nTus intereses\n\n₡27,000\n\npagaste este año\n\nVer tus intereses\n›\nTu lista\n1\nLa próxima\nTarjeta Roja\nen 3 años y 6 meses\nabr. 2030\n2\nBanco Azul\nen 4 años\noct. 2030\nAhorro de emergencia\n₡0\n\nTodavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta.\n\n1 mes\n2 meses\n3 meses\nAgregué\nUsé\nSiguiente paso\nfaltan ₡92,308\n›\n¿Querés ahorrar? Acá te ayudo\n›\nTus logros\n5 de 26\n›\nHistorial de pagos\n2\n›\n¿Cómo funciona esta pantalla?\n›",
+  "ysi": "Va a Tarjeta Roja.\n\nTerminás antes\n6 meses\nMenos intereses\n₡229,134",
+  "paso5": "‹ Atrás\nTu plan\nAsí arrancás\n\nAl mes\n\n₡50,000\n\n2 deudas\n\nTerminás\n\noct. 2030\n\nen 48 meses\n\nEmpezás por\n\nTarjeta Roja\n\nTus pagos\n₡38,000\nLo de más\nCambiar\n₡12,000\n\nEste mes pagás ₡38,000, porque ya anotaste pagos distintos a tu plan:\n\nTarjeta Roja\npagado el 14\n₡18,000\n›\nBanco Azul\npagado el 14\n₡20,000\n›\n\nTarjeta Roja queda en cero en abril de 2030\n\n₡30,000 pasan a Banco Azul\n\nPodés cambiarlo en Deudas.\n\nEmpezar mi plan",
+  "errores": []
+ },
+ "sin6by": {
+  "fun": {
+   "m": 49,
+   "sh": 0,
+   "int": 821866.21,
+   "payoff": {
+    "d0": 42,
+    "d1": 49
+   },
+   "mv": {
+    "never": [
+     "Tarjeta Roja"
+    ]
+   },
+   "target": "Tarjeta Roja",
+   "more": [
+    "Tarjeta Roja"
+   ],
+   "filas": [
+    [
+     "Tarjeta Roja",
+     18000,
+     true,
+     18000
+    ],
+    [
+     "Banco Azul",
+     20000,
+     true,
+     20000
+    ]
+   ],
+   "parts": {
+    "debt": 38000,
+    "paid": 38000
+   },
+   "wiNeed": [
+    700000,
+    889000
+   ]
+  },
+  "tab_today": "Hola\n\nHoy es miércoles 14 de octubre.\n\nTu próximo pago\nTodo lo de este mes está pagado\n\n₡38,000 en total. Nada más que hacer hasta tu día de pago, el 30.\n\nVer los 2 pagos del mes\n2 ya pagados\n›\nAnotar un pago extra\n›\nTu deuda, en horas de trabajo\n305 h\n2 h menos desde que empezaste\n›\nHasta tu día de pago\n₡462,000\nhasta el 30\n›\nTus próximos pasos\n2 de 4 listos\n01\nEmpezá tu ahorro de emergencia\nAunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva.\n›\nUn consejo\n\nUn mes de lo básico ahorrado evita que un imprevisto se vuelva deuda nueva.\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_debts": "Deudas\n\nTodo lo que estás pagando, en un solo lugar.\n\nDebés en total\n₡1,589,000\n\nEn 2 deudas.\n\nVer deuda por deuda\n›\nTus deudas\nTarjeta Roja\nmínimo ₡18,000 · 36% · pagado el 14\n₡700,000\n›\nBanco Azul\nmínimo ₡20,000 · 12% · pagado el 14\n₡889,000\n›\n+ Agregar una deuda\nTu plan\n₡50,000\n\nal mes, a tus deudas\n\nTus pagos\n₡38,000\nLo de más\n₡12,000\nAl mes, en total\n₡50,000\n\nPagás ₡50,000 al mes: ₡12,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nLo de más va a Tarjeta Roja. Terminás todo en unos 48 meses.\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso\nCuánto va a cada deuda este mes\nTarjeta Roja\npagado el 14\n₡18,000\n›\nBanco Azul\npagado el 14\n₡20,000\n›\n\nSuman ₡38,000. Tus deudas ya tienen su pago de este mes; los otros ₡12,000 de tu pago del mes podés anotarlos en Hoy, con «Anotar un pago extra».\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_savings": "Tu plata\n\nLo que te queda este mes.\n\nLo que te queda\n₡462,000\nPor día\n₡15,400\ndel mes, parejo\n›\nHasta tu día de pago\n16 días\nhasta el 30\n›\nLo básico hasta tu día de pago\n₡400,000\n\nte quedan de ₡400,000\n\nTu mes\nTe llega al mes\n₡900,000\n›\nLo básico\n−₡400,000\n›\nTus deudas\nPagadas ✓\n−₡38,000\n›\nAhorro de emergencia\nPor apartar, lo que puedas\n›\nLo que te queda\n₡462,000\n\nEl ✓ aparece solo cuando anotás el pago o lo que apartaste.\n\nGastos del año\n\nMarchamo, Riteve, clases, regalos de diciembre.\n\n+ Agregar un gasto del año\nAnotar a mano\n›\nPRO\nPresupuesto por grupo\n›\n¿Cómo funciona esta pantalla?\n›",
+  "tab_progress": "Progreso\n2 h\nhoras a casa\n\nFaltan 6 h para una jornada completa.\n\nCuánto del camino llevás\n0%\n›\n\nTus intereses\n\n₡27,000\n\npagaste este año\n\nVer tus intereses\n›\nTu lista\n1\nLa próxima\nTarjeta Roja\nen 3 años y 5 meses\nmar. 2030\n2\nBanco Azul\nen 4 años\noct. 2030\nAhorro de emergencia\n₡0\n\nTodavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta.\n\n1 mes\n2 meses\n3 meses\nAgregué\nUsé\nSiguiente paso\nfaltan ₡92,308\n›\n¿Querés ahorrar? Acá te ayudo\n›\nTus logros\n5 de 26\n›\nHistorial de pagos\n2\n›\n¿Cómo funciona esta pantalla?\n›",
+  "ysi": "Va a Tarjeta Roja.\n\nTerminás antes\n6 meses\nMenos intereses\n₡218,283",
+  "paso5": "‹ Atrás\nTu plan\nAsí arrancás\n\nAl mes\n\n₡50,000\n\n2 deudas\n\nTerminás\n\noct. 2030\n\nen 48 meses\n\nEmpezás por\n\nTarjeta Roja\n\nTus pagos\n₡38,000\nLo de más\nCambiar\n₡12,000\n\nEste mes pagás ₡38,000, porque ya anotaste pagos distintos a tu plan:\n\nTarjeta Roja\npagado el 14\n₡18,000\n›\nBanco Azul\npagado el 14\n₡20,000\n›\n\nTarjeta Roja queda en cero en marzo de 2030\n\n₡30,000 pasan a Banco Azul\n\nPodés cambiarlo en Deudas.\n\nEmpezar mi plan",
+  "errores": []
+ },
+ "v115": {
+  "fun": {
+   "m": 49,
+   "sh": 0,
+   "int": 821866.21,
+   "payoff": {
+    "d0": 42,
+    "d1": 49
+   },
+   "mv": {
+    "never": [
+     "Tarjeta Roja"
+    ]
+   },
+   "target": "Tarjeta Roja",
+   "more": [
+    "Tarjeta Roja"
+   ],
+   "filas": [
+    [
+     "Tarjeta Roja",
+     18000,
+     true,
+     18000
+    ],
+    [
+     "Banco Azul",
+     20000,
+     true,
+     20000
+    ]
+   ],
+   "parts": {
+    "debt": 38000,
+    "paid": 38000
+   },
+   "wiNeed": [
+    700000,
+    889000
+   ]
+  },
+  "tab_today": "Hola\n\nHoy es miércoles 14 de octubre.\n\nTu próximo pago\nTodo lo de este mes está pagado\n\n₡38,000 en total. Nada más que hacer hasta tu día de pago, el 30.\n\nVer los 2 pagos del mes\n2 ya pagados\n›\nAnotar un pago extra\n›\nTu deuda, en horas de trabajo\n305 h\n2 h menos desde que empezaste\n›\nHasta tu día de pago\n₡462,000\nhasta el 30\n›\nTus próximos pasos\n2 de 4 listos\n01\nEmpezá tu ahorro de emergencia\nAunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva.\n›\nUn consejo\n\nUn mes de lo básico ahorrado evita que un imprevisto se vuelva deuda nueva.\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_debts": "Deudas\n\nTodo lo que estás pagando, en un solo lugar.\n\nDebés en total\n₡1,589,000\n\nEn 2 deudas.\n\nVer deuda por deuda\n›\nTus deudas\nTarjeta Roja\nmínimo ₡18,000 · 36% · toca pagar el 15\n₡700,000\n›\nBanco Azul\nmínimo ₡20,000 · 12% · toca pagar el 15\n₡889,000\n›\n+ Agregar una deuda\nTu plan\n₡50,000\n\nal mes, a tus deudas\n\nTus pagos\n₡38,000\nLo de más\n₡12,000\nAl mes, en total\n₡50,000\n\nPagás ₡50,000 al mes: ₡12,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nLo de más va a Tarjeta Roja. Terminás todo en unos 48 meses.\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso\nCuánto va a cada deuda este mes\nTarjeta Roja\npagado el 14\n₡18,000\n›\nBanco Azul\npagado el 14\n₡20,000\n›\n\nSuman ₡38,000. Tus deudas ya tienen su pago de este mes; los otros ₡12,000 de tu pago del mes podés anotarlos en Hoy, con «Anotar un pago extra».\n\n¿Cómo funciona esta pantalla?\n›",
+  "tab_savings": "Tu plata\n\nLo que te queda este mes.\n\nLo que te queda\n₡462,000\nPor día\n₡15,400\ndel mes, parejo\n›\nHasta tu día de pago\n16 días\nhasta el 30\n›\nLo básico hasta tu día de pago\n₡400,000\n\nte quedan de ₡400,000\n\nTu mes\nTe llega al mes\n₡900,000\n›\nLo básico\n−₡400,000\n›\nTus deudas\nPagadas este mes ✓\n−₡38,000\n›\nAhorro de emergencia\nPor apartar, lo que puedas\n›\nLo que te queda\n₡462,000\n\nEl ✓ aparece solo cuando anotás el pago o lo que apartaste.\n\nGastos del año\n\nMarchamo, Riteve, clases, regalos de diciembre.\n\n+ Agregar un gasto del año\nAnotar a mano\n›\nPRO\nPresupuesto por grupo\n›\n¿Cómo funciona esta pantalla?\n›",
+  "tab_progress": "Progreso\n2 h\nhoras a casa\n\nFaltan 6 h para una jornada completa.\n\nCuánto del camino llevás\n0%\n›\n\nTus intereses\n\n₡27,000\n\npagaste este año\n\nVer tus intereses\n›\nTu lista\n1\nLa próxima\nTarjeta Roja\nen 3 años y 5 meses\nmar. 2030\n2\nBanco Azul\nen 4 años\noct. 2030\nAhorro de emergencia\n₡0\n\nTodavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta.\n\n1 mes\n2 meses\n3 meses\nAgregué\nUsé\nSiguiente paso\nfaltan ₡92,308\n›\n¿Querés ahorrar? Acá te ayudo\n›\nTus logros\n5 de 26\n›\nHistorial de pagos\n2\n›\n¿Cómo funciona esta pantalla?\n›",
+  "ysi": "Va a Tarjeta Roja.\n\nTerminás antes\n6 meses\nMenos intereses\n₡218,283",
+  "paso5": "‹ Atrás\nTu plan\nAsí arrancás\n\nAl mes\n\n₡50,000\n\n2 deudas\n\nTerminás\n\noct. 2030\n\nen 48 meses\n\nEmpezás por\n\nTarjeta Roja\n\nTus pagos\n₡38,000\nLo de más\nCambiar\n₡12,000\n\nEste mes pagás ₡38,000, porque ya anotaste pagos distintos a tu plan:\n\nTarjeta Roja\npagado el 14\n₡18,000\n›\nBanco Azul\npagado el 14\n₡20,000\n›\n\nTarjeta Roja queda en cero en marzo de 2030\n\n₡30,000 pasan a Banco Azul\n\nPodés cambiarlo en Deudas.\n\nEmpezar mi plan",
+  "errores": []
+ }
+}

@@ -1,0 +1,168 @@
+[
+ {
+  "k": 97,
+  "met": "snowball",
+  "bud": 152001,
+  "modos": [
+   "justo",
+   "extra_despues"
+  ],
+  "quitada": false,
+  "n2": false,
+  "monto": 91000,
+  "ysi": "Con ₡85,508 quedan pagadas todas tus deudas. Los otros ₡5,492 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡57,809 a Vi",
+  "variante": "todas",
+  "leido": true,
+  "todas": true,
+  "need": 85508,
+  "partes": {
+   "d0": 57809,
+   "d1": 27699
+  },
+  "m1": 2,
+  "quedan": {
+   "Banco Azul": 120001
+  },
+  "fallas": [
+   "todas: después de anotar las partes «Terminás» dice 2 meses",
+   "todas: después de pagar lo que falta quedan saldos {'Banco Azul': 120001}"
+  ],
+  "inicio": {
+   "ds": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 181000,
+     "apr": 12,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 268000,
+     "apr": 30,
+     "min": 27000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "bud": 152001,
+   "met": "snowball",
+   "modos": [
+    "justo",
+    "extra_despues"
+   ],
+   "xs": [
+    5000,
+    100000
+   ],
+   "gone": [],
+   "monto": 91000
+  },
+  "est": {
+   "lang": "es",
+   "theme": "light",
+   "cur": "₡",
+   "onboarded": true,
+   "name": "",
+   "nameAsked": true,
+   "salary": 900000,
+   "hours": 173,
+   "essentials": 400000,
+   "payday": 30,
+   "budget": 152001,
+   "method": "snowball",
+   "planDone": true,
+   "debts": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 57809,
+     "apr": 12,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 147700,
+     "apr": 30,
+     "min": 27000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "fund": {
+    "balance": 0,
+    "monthly": 0
+   },
+   "yearly": [],
+   "aguinaldo": 0,
+   "payments": [
+    {
+     "id": "lxe2mvf",
+     "debt": "d0",
+     "date": "2026-10-14",
+     "total": 125001,
+     "interest": 1810,
+     "ins": 0,
+     "gave": [
+      "pay1",
+      "h8"
+     ]
+    },
+    {
+     "id": "31t50l3",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 27000,
+     "interest": 6700,
+     "ins": 0,
+     "gave": [
+      "ontime1",
+      "s_double"
+     ]
+    },
+    {
+     "id": "llr1oh5",
+     "debt": "d1",
+     "date": "2026-10-14",
+     "total": 100000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "extra1",
+      "h40"
+     ]
+    }
+   ],
+   "toured": true,
+   "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "h8",
+    "ontime1",
+    "s_double"
+   ]
+  }
+ }
+]

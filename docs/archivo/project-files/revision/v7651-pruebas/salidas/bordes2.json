@@ -1,0 +1,576 @@
+{
+ "C1 «Pagadas 2 de 2» sin ✓: la tarjeta quedó en 0 con ₡4,000 y su parte llevaba el interés del mes": {
+  "v765": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Al mes, en total",
+     "−₡30,000",
+     false
+    ],
+    [
+     "Ahorro de emergencia",
+     "En otra cuenta o en un bolsillo de tu banco",
+     "lo que puedas",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Tarjeta",
+     4000,
+     true,
+     4000,
+     0,
+     false
+    ],
+    [
+     "Préstamo",
+     25880,
+     true,
+     25880,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [],
+   "pagado": 29880,
+   "budget": 30000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "Te faltan <strong>₡69,231</strong> para el siguiente paso. El día de pago, apartá lo que puedas.",
+    "sub": null
+   },
+   "fm": 0
+  },
+  "v7651": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Pagadas 2 de 2",
+     "−₡30,000",
+     false
+    ],
+    [
+     "Ahorro de emergencia",
+     "Por apartar",
+     "lo que puedas",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Tarjeta",
+     4000,
+     true,
+     4000,
+     0,
+     false
+    ],
+    [
+     "Préstamo",
+     25880,
+     true,
+     25880,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [],
+   "pagado": 29880,
+   "budget": 30000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "Te faltan <strong>₡69,231</strong> para el siguiente paso. El día de pago, apartá lo que puedas.",
+    "sub": "faltan ₡69,231"
+   },
+   "fm": 0
+  }
+ },
+ "C1-en lo mismo en inglés": {
+  "v765": {
+   "rows": [
+    [
+     "Your debts",
+     "Each month, in total",
+     "−₡30,000",
+     false
+    ],
+    [
+     "Emergency savings",
+     "In another account or a pocket at your bank",
+     "what you can",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Tarjeta",
+     4000,
+     true,
+     4000,
+     0,
+     false
+    ],
+    [
+     "Préstamo",
+     25880,
+     true,
+     25880,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [],
+   "pagado": 29880,
+   "budget": 30000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "You need <strong>₡69,231</strong> more for the next step. On payday, set aside what you can.",
+    "sub": null
+   },
+   "fm": 0
+  },
+  "v7651": {
+   "rows": [
+    [
+     "Your debts",
+     "Paid 2 of 2",
+     "−₡30,000",
+     false
+    ],
+    [
+     "Emergency savings",
+     "To set aside",
+     "what you can",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Tarjeta",
+     4000,
+     true,
+     4000,
+     0,
+     false
+    ],
+    [
+     "Préstamo",
+     25880,
+     true,
+     25880,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [],
+   "pagado": 29880,
+   "budget": 30000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "You need <strong>₡69,231</strong> more for the next step. On payday, set aside what you can.",
+    "sub": "₡69,231 to go"
+   },
+   "fm": 0
+  }
+ },
+ "C2 modo covered: un pago de antes del plan (₡50,000) cubre el mes": {
+  "v765": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Pagadas este mes ✓",
+     "−₡40,000",
+     true
+    ],
+    [
+     "Ahorro de emergencia",
+     "En otra cuenta o en un bolsillo de tu banco",
+     "lo que puedas",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Deuda que quitaste",
+     50000,
+     true,
+     50000,
+     0,
+     true
+    ]
+   ],
+   "cubiertas": [
+    "d1"
+   ],
+   "pagado": 50000,
+   "budget": 40000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "Te faltan <strong>₡69,231</strong> para el siguiente paso. El día de pago, apartá lo que puedas.",
+    "sub": null
+   },
+   "fm": 0
+  },
+  "v7651": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Pagadas este mes ✓",
+     "−₡40,000",
+     true
+    ],
+    [
+     "Ahorro de emergencia",
+     "Por apartar",
+     "lo que puedas",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Deuda que quitaste",
+     50000,
+     true,
+     50000,
+     0,
+     true
+    ]
+   ],
+   "cubiertas": [
+    "d1"
+   ],
+   "pagado": 50000,
+   "budget": 40000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "Te faltan <strong>₡69,231</strong> para el siguiente paso. El día de pago, apartá lo que puedas.",
+    "sub": "faltan ₡69,231"
+   },
+   "fm": 0
+  }
+ },
+ "C2b modo covered con una compra a cuotas pagada": {
+  "v765": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Pagadas este mes ✓",
+     "−₡40,000",
+     true
+    ],
+    [
+     "Ahorro de emergencia",
+     "En otra cuenta o en un bolsillo de tu banco",
+     "lo que puedas",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Deuda que quitaste",
+     30000,
+     true,
+     30000,
+     0,
+     true
+    ],
+    [
+     "Refri",
+     15000,
+     true,
+     15000,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [
+    "d1"
+   ],
+   "pagado": 45000,
+   "budget": 40000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "Te faltan <strong>₡69,231</strong> para el siguiente paso. El día de pago, apartá lo que puedas.",
+    "sub": null
+   },
+   "fm": 0
+  },
+  "v7651": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Pagadas este mes ✓",
+     "−₡40,000",
+     true
+    ],
+    [
+     "Ahorro de emergencia",
+     "Por apartar",
+     "lo que puedas",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Deuda que quitaste",
+     30000,
+     true,
+     30000,
+     0,
+     true
+    ],
+    [
+     "Refri",
+     15000,
+     true,
+     15000,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [
+    "d1"
+   ],
+   "pagado": 45000,
+   "budget": 40000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "Te faltan <strong>₡69,231</strong> para el siguiente paso. El día de pago, apartá lo que puedas.",
+    "sub": "faltan ₡69,231"
+   },
+   "fm": 0
+  }
+ },
+ "C3 deuda viva de ₡0.30 sin pagos (¿sin filas?)": {
+  "v765": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Al mes, en total",
+     "−₡5,000",
+     false
+    ],
+    [
+     "Ahorro de emergencia",
+     "En otra cuenta o en un bolsillo de tu banco",
+     "lo que puedas",
+     false
+    ]
+   ],
+   "mp": [],
+   "cubiertas": [],
+   "pagado": 0,
+   "budget": 5000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "Te faltan <strong>₡69,231</strong> para el siguiente paso. El día de pago, apartá lo que puedas.",
+    "sub": null
+   },
+   "fm": 0
+  },
+  "v7651": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Al mes, en total",
+     "−₡5,000",
+     false
+    ],
+    [
+     "Ahorro de emergencia",
+     "Por apartar",
+     "lo que puedas",
+     false
+    ]
+   ],
+   "mp": [],
+   "cubiertas": [],
+   "pagado": 0,
+   "budget": 5000,
+   "savNext": {
+    "amt": 69231,
+    "done": false,
+    "key": "goal_w",
+    "line": "Te faltan <strong>₡69,231</strong> para el siguiente paso. El día de pago, apartá lo que puedas.",
+    "sub": "faltan ₡69,231"
+   },
+   "fm": 0
+  }
+ },
+ "C4 B1 otra vez: la frase larga de «Siguiente paso»": {
+  "v765": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Al mes, en total",
+     "−₡5,000",
+     false
+    ],
+    [
+     "Ahorro de emergencia",
+     "En otra cuenta o en un bolsillo de tu banco",
+     "−₡1,000 al mes",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Tarjeta",
+     5000,
+     false,
+     0,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [],
+   "pagado": 0,
+   "budget": 5000,
+   "savNext": {
+    "amt": 30322,
+    "done": true,
+    "key": "goal_done",
+    "line": "",
+    "sub": null
+   },
+   "fm": 2.9999999999999996
+  },
+  "v7651": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Por pagar",
+     "−₡5,000",
+     false
+    ],
+    [
+     "Ahorro de emergencia",
+     "Por apartar",
+     "−₡1,000 al mes",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Tarjeta",
+     5000,
+     false,
+     0,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [],
+   "pagado": 0,
+   "budget": 5000,
+   "savNext": {
+    "amt": 30322,
+    "done": true,
+    "key": "goal_done",
+    "line": "",
+    "sub": ""
+   },
+   "fm": 2.9999999999999996
+  }
+ },
+ "C4b B1 con ₡0.01 más": {
+  "v765": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Al mes, en total",
+     "−₡5,000",
+     false
+    ],
+    [
+     "Ahorro de emergencia",
+     "En otra cuenta o en un bolsillo de tu banco",
+     "−₡1,000 al mes",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Tarjeta",
+     5000,
+     false,
+     0,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [],
+   "pagado": 0,
+   "budget": 5000,
+   "savNext": {
+    "amt": 30322,
+    "done": true,
+    "key": "goal_done",
+    "line": "Ya tenés 3 meses cubiertos. La siguiente meta son 6.",
+    "sub": null
+   },
+   "fm": 3.000000989409362
+  },
+  "v7651": {
+   "rows": [
+    [
+     "Tus deudas",
+     "Por pagar",
+     "−₡5,000",
+     false
+    ],
+    [
+     "Ahorro de emergencia",
+     "Por apartar",
+     "−₡1,000 al mes",
+     false
+    ]
+   ],
+   "mp": [
+    [
+     "Tarjeta",
+     5000,
+     false,
+     0,
+     0,
+     false
+    ]
+   ],
+   "cubiertas": [],
+   "pagado": 0,
+   "budget": 5000,
+   "savNext": {
+    "amt": 30322,
+    "done": true,
+    "key": "goal_done",
+    "line": "Ya tenés 3 meses cubiertos. La siguiente meta son 6.",
+    "sub": ""
+   },
+   "fm": 3.000000989409362
+  }
+ },
+ "errores": {
+  "v765": [],
+  "v7651": []
+ }
+}

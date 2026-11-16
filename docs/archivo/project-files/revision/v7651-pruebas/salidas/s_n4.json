@@ -1,0 +1,230 @@
+{
+ "estados": 60,
+ "R2": {
+  "ok": 60,
+  "mal": [],
+  "filas_pagadas_sin_check": 0,
+  "vivas_sin_filas": 0,
+  "a_medias": 27,
+  "quitadas_con_pago": 14,
+  "casos_nm": 23,
+  "casos_por_pagar": 11
+ },
+ "R3": {
+  "ok": 50,
+  "mal": [
+   [
+    7,
+    [
+     "R3",
+     "₡27,514 to go · Dec 2026",
+     "₡27,514 to go · Dec 2026",
+     "₡27,514 to go · Nov 2026",
+     {
+      "ess": 300000,
+      "fb": 872486.44,
+      "mo": 60000,
+      "hoy": "2026-10-20"
+     }
+    ]
+   ],
+   [
+    8,
+    [
+     "R3",
+     "faltan ₡123,456 · abr. 2027",
+     "faltan ₡123,456 · abr. 2027",
+     "faltan ₡123,456 · mar. 2027",
+     {
+      "ess": 123456.0,
+      "fb": 246912.0,
+      "mo": 25000,
+      "hoy": "2026-10-20"
+     }
+    ]
+   ],
+   [
+    9,
+    [
+     "R3",
+     "faltan ₡94,967 · abr. 2027",
+     "faltan ₡94,967 · abr. 2027",
+     "faltan ₡94,967 · mar. 2027",
+     {
+      "ess": 123456.0,
+      "fb": 28489.85,
+      "mo": 60000,
+      "hoy": "2027-01-31"
+     }
+    ]
+   ],
+   [
+    21,
+    [
+     "R3",
+     "faltan ₡99,817 · mar. 2027",
+     "faltan ₡99,817 · mar. 2027",
+     "faltan ₡99,817 · feb. 2027",
+     {
+      "ess": 123456.7,
+      "fb": 270553.55,
+      "mo": 25000,
+      "hoy": "2026-10-20"
+     }
+    ]
+   ],
+   [
+    22,
+    [
+     "R3",
+     "₡94,967 to go · Mar 2027",
+     "₡94,967 to go · Mar 2027",
+     "₡94,967 to go · Feb 2027",
+     {
+      "ess": 123456.7,
+      "fb": 28490.01,
+      "mo": 25000,
+      "hoy": "2026-10-20"
+     }
+    ]
+   ],
+   [
+    33,
+    [
+     "R3",
+     "₡954 to go · May 2053",
+     "₡954 to go · May 2053",
+     "₡954 to go · Apr 2053",
+     {
+      "ess": 123456.0,
+      "fb": 122502.79,
+      "mo": 3,
+      "hoy": "2026-10-20"
+     }
+    ]
+   ],
+   [
+    36,
+    [
+     "R3",
+     "faltan ₡34,331 · may. 2029",
+     "faltan ₡34,331 · may. 2029",
+     "faltan ₡34,331 · abr. 2029",
+     {
+      "ess": 452317.48,
+      "fb": 417987.35,
+      "mo": 1234.5,
+      "hoy": "2026-12-28"
+     }
+    ]
+   ],
+   [
+    43,
+    [
+     "R3",
+     "faltan $1,044 · abr. 2027",
+     "faltan $1,044 · abr. 2027",
+     "faltan $1,044 · mar. 2027",
+     {
+      "ess": 4523.17,
+      "fb": 0,
+      "mo": 250.0,
+      "hoy": "2026-10-20"
+     }
+    ]
+   ],
+   [
+    52,
+    [
+     "R3",
+     "₡300,000 to go · Nov 2027",
+     "₡300,000 to go · Nov 2027",
+     "₡300,000 to go · Oct 2027",
+     {
+      "ess": 300000,
+      "fb": 600000,
+      "mo": 25000,
+      "hoy": "2026-10-20"
+     }
+    ]
+   ],
+   [
+    59,
+    [
+     "R3",
+     "faltan ₡452,318 · jun. 2028",
+     "faltan ₡452,318 · jun. 2028",
+     "faltan ₡452,318 · may. 2028",
+     {
+      "ess": 452317.48,
+      "fb": 452317.48,
+      "mo": 25000,
+      "hoy": "2026-10-20"
+     }
+    ]
+   ]
+  ],
+  "con_mes": 10,
+  "sin_mes": 20,
+  "meta": 17,
+  "cambio_de_anio": 8,
+  "grande_igual": 60,
+  "frase_igual": 60
+ },
+ "R4": {
+  "ok": 60,
+  "mal": [],
+  "jar_ok": 60,
+  "lineas": 644,
+  "lineas_por_g": {
+   "ontime": 236,
+   "hours": 261,
+   "extra": 82,
+   "cushion": 65
+  },
+  "album_igual": 60,
+  "ahorro_igual_paso": 24,
+  "ahorro_paso_mal": [
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "faltan ₡1",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ]
+  ],
+  "miles": 92
+ },
+ "errores_consola": [
+  "v7651: console: Failed to load resource: net::ERR_FILE_NOT_FOUND"
+ ]
+}

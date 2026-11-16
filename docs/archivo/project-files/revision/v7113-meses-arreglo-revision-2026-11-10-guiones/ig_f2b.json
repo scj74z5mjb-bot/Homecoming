@@ -1,0 +1,37 @@
+{
+ "estados": 384,
+ "viejo": 11,
+ "q": 217,
+ "saltados": 156,
+ "dif": [
+  {
+   "caso": "azar227",
+   "dia": "2026-10-31",
+   "mB": 5,
+   "regla": 4,
+   "sh": 1,
+   "solo": [
+    [
+     "Deuda 1",
+     1,
+     false
+    ],
+    [
+     "Deuda 2",
+     1,
+     true
+    ],
+    [
+     "Deuda 3",
+     5,
+     false
+    ],
+    [
+     "Deuda 4",
+     1,
+     true
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+[
+ {
+  "k": 965,
+  "lang": "es",
+  "met": "snowball",
+  "bud": 120001,
+  "extra": 76000,
+  "cero_hoy": true,
+  "tuplan": "eda en cero · toca pagar el 15 ₡52,020 › Suman ₡323,420: más que tu pago del mes (₡120,001). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso",
+  "va": [
+   "Casa Gris"
+  ],
+  "modelo": [
+   "Casa Gris"
+  ],
+  "hits1": [
+   "Banco Azul",
+   "Casa Gris",
+   "Visa Roja"
+  ],
+  "N": 4,
+  "p5": {
+   "start": "Casa Gris",
+   "endh": "en 4 meses"
+  },
+  "ysi": "Esa plata va a Visa Roja. Pagás ₡2,741 menos de intereses. El mes en que terminás todo no cambia.",
+  "fallas": [
+   "¿Y si…? nombra primero «Visa Roja» y el modelo ['Casa Gris']: «Esa plata va a Visa Roja. Pagás ₡2,741 menos de intereses. El mes en que terminás todo no cambia.»"
+  ],
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 338880.0,
+     "apr": 18,
+     "min": 39000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 24,
+     "min": 6000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "cuotas",
+     "balance": 0.0,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "card",
+     "balance": 51000,
+     "apr": 24,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 59000,
+     "interest": 5880.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 39000.45,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 122400,
+     "interest": 2400.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 90000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d2",
+     "date": "2026-09-20",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 120001,
+   "met": "snowball",
+   "monto": 60000
+  }
+ }
+]

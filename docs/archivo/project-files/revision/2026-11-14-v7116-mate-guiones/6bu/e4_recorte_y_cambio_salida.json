@@ -1,0 +1,46 @@
+{
+ "v116": {
+  "paso5_antes_de_cambiar": {
+   "terminas": "ás Al mes ₡1,151,400 2 deudas Terminás nov. 2026 este mes Empezás por ",
+   "step": 5,
+   "more": 1095400,
+   "mins": 56000,
+   "owed": 1151400
+  },
+  "paso5_despues_de_cambiar": {
+   "terminas": "ás Al mes ₡1,151,400 2 deudas Terminás dic. 2026 en 1 mes Empezás por ",
+   "step": 5,
+   "more": 1095400,
+   "mins": 56000,
+   "owed": 2171400
+  },
+  "al_terminar": {
+   "budget": 1151400,
+   "mins": 56000,
+   "months": 2
+  },
+  "errores": []
+ },
+ "v115": {
+  "paso5_antes_de_cambiar": {
+   "terminas": "ás Al mes ₡5,056,000 2 deudas Terminás nov. 2026 este mes Empezás por ",
+   "step": 5,
+   "more": 5000000,
+   "mins": 56000,
+   "owed": null
+  },
+  "paso5_despues_de_cambiar": {
+   "terminas": "ás Al mes ₡5,056,000 2 deudas Terminás nov. 2026 este mes Empezás por ",
+   "step": 5,
+   "more": 5000000,
+   "mins": 56000,
+   "owed": null
+  },
+  "al_terminar": {
+   "budget": 5056000,
+   "mins": 56000,
+   "months": 1
+  },
+  "errores": []
+ }
+}

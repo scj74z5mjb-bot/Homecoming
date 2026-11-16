@@ -8,7 +8,7 @@ const WEBP= ni un dato privado; (3) en project-files/ no hay archivos que el man
 (4) INDICE.md nombra cada imagen, PDF y video del manifiesto, y cada archivo de texto que quedó fuera."""
 import os,re,sys
 A='docs/archivo'; PF=A+'/project-files'; RAIZ='/mnt/project-files/'
-PRIV=re.compile(r'sk-ant-|ghp_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|wa\.me/\d|\+506[ -]?\d{4}[ -]?\d{4}|\b506\d{8}\b|tel:\+?\d|\b\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4}\b|privaterelay\.appleid\.com|estado de cuenta',re.I)
+PRIV=re.compile(r'sk-ant-|ghp_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|wa\.me/\d|\+506[ -]?\d{4}[ -]?\d{4}|\b506\d{8}\b|tel:\+?\d|\b\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4}\b|privaterelay\.appleid\.com|(?i:estado de cuenta)')
 MEDIA={'.png','.jpg','.jpeg','.webp','.gif','.pdf','.mp4','.mov','.svg'}
 fallas=[]
 filas=[l.rstrip('\n').split('\t') for l in open(A+'/manifiesto.tsv',encoding='utf-8')][1:]

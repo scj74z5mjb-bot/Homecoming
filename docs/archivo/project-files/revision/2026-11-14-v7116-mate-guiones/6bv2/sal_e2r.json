@@ -1,0 +1,142 @@
+{
+ "f7_55": {
+  "v116": {
+   "more0": true,
+   "g": 100000,
+   "m": 14923,
+   "liveMins": 19284,
+   "bud1": 14923,
+   "modo": "share",
+   "att": 0,
+   "short": false,
+   "meses": 2,
+   "h": [
+    [
+     "Moto Verde"
+    ],
+    []
+   ],
+   "hlen": 2,
+   "moreTo": [],
+   "target": "Moto Verde",
+   "extraTarget": "Moto Verde",
+   "wiOrder": [
+    "Moto Verde",
+    "Tarjeta Roja"
+   ],
+   "sugiere": "Moto Verde",
+   "tu_plan": null,
+   "tu_plan_linea": "Terminás todo en 1 mes.",
+   "ysi": "Moto Verde",
+   "ysi_txt": "Va a Moto Verde. El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Moto Verde",
+   "errores": []
+  },
+  "v115": {
+   "more0": true,
+   "g": 100000,
+   "m": 14923,
+   "liveMins": 19284,
+   "bud1": 14923,
+   "modo": "share",
+   "att": 0,
+   "short": false,
+   "meses": 2,
+   "h": [
+    [
+     "Moto Verde"
+    ],
+    []
+   ],
+   "hlen": 2,
+   "moreTo": [
+    "Moto Verde"
+   ],
+   "target": "Moto Verde",
+   "extraTarget": "Moto Verde",
+   "wiOrder": [
+    "Moto Verde",
+    "Tarjeta Roja"
+   ],
+   "sugiere": "Moto Verde",
+   "tu_plan": "Lo de más va a Moto Verde.",
+   "tu_plan_linea": "Lo de más va a Moto Verde. Terminás todo en 1 mes.",
+   "ysi": "Moto Verde",
+   "ysi_txt": "Va a Moto Verde. El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Moto Verde",
+   "errores": []
+  }
+ },
+ "f7_80": {
+  "v116": {
+   "more0": true,
+   "g": 100000,
+   "m": 18001,
+   "liveMins": 18001,
+   "bud1": 18001,
+   "modo": "none",
+   "att": 0,
+   "short": false,
+   "meses": 2,
+   "h": [
+    [
+     "Tarjeta Roja"
+    ],
+    []
+   ],
+   "hlen": 2,
+   "moreTo": [],
+   "target": "Tarjeta Roja",
+   "extraTarget": "Tarjeta Roja",
+   "wiOrder": [
+    "Tarjeta Roja",
+    "Banco Azul"
+   ],
+   "sugiere": "Tarjeta Roja",
+   "tu_plan": null,
+   "tu_plan_linea": "Terminás todo en 1 mes. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.",
+   "ysi": "Tarjeta Roja",
+   "ysi_txt": "Va a Tarjeta Roja. Menos intereses ₡20 El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Tarjeta Roja",
+   "errores": []
+  },
+  "v115": {
+   "more0": true,
+   "g": 100000,
+   "m": 18001,
+   "liveMins": 18001,
+   "bud1": 18001,
+   "modo": "none",
+   "att": 0,
+   "short": false,
+   "meses": 2,
+   "h": [
+    [
+     "Tarjeta Roja"
+    ],
+    []
+   ],
+   "hlen": 2,
+   "moreTo": [
+    "Tarjeta Roja"
+   ],
+   "target": "Tarjeta Roja",
+   "extraTarget": "Tarjeta Roja",
+   "wiOrder": [
+    "Tarjeta Roja",
+    "Banco Azul"
+   ],
+   "sugiere": "Tarjeta Roja",
+   "tu_plan": "Lo de más va a Tarjeta Roja.",
+   "tu_plan_linea": "Lo de más va a Tarjeta Roja. Terminás todo en 1 mes. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.",
+   "ysi": "Tarjeta Roja",
+   "ysi_txt": "Va a Tarjeta Roja. Menos intereses ₡20 El mes en que terminás todo no cambia.",
+   "paso": 5,
+   "empezas": "Tarjeta Roja",
+   "errores": []
+  }
+ }
+}

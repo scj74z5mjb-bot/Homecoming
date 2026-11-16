@@ -1,0 +1,381 @@
+{
+ "loadavg": [
+  "0.48 0.58 0.93 1/131 28967"
+ ],
+ "esc": {
+  "pesado + 20 vueltas": [
+   {
+    "serie": [
+     {
+      "heapUsedMB": 14.3,
+      "heapTotalMB": 14.7,
+      "nodes": 468,
+      "listeners": 92,
+      "documents": 1,
+      "layoutObjects": 361,
+      "rssMB": 178.4,
+      "renderers": 1,
+      "gpuMB": 70,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 3.4,
+      "mayor": [
+       "1200×438",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 5,
+      "heapUsedMB": 16.4,
+      "heapTotalMB": 16.8,
+      "nodes": 2546,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 236.5,
+      "renderers": 1,
+      "gpuMB": 83.8,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 10,
+      "heapUsedMB": 16.7,
+      "heapTotalMB": 17.3,
+      "nodes": 2546,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 262.4,
+      "renderers": 1,
+      "gpuMB": 81.8,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 15,
+      "heapUsedMB": 16.9,
+      "heapTotalMB": 17.5,
+      "nodes": 2546,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 290.9,
+      "renderers": 1,
+      "gpuMB": 84.1,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 20,
+      "heapUsedMB": 17.1,
+      "heapTotalMB": 17.8,
+      "nodes": 2546,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 317.9,
+      "renderers": 1,
+      "gpuMB": 84.1,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     }
+    ],
+    "errs": []
+   },
+   {
+    "serie": [
+     {
+      "heapUsedMB": 14.3,
+      "heapTotalMB": 15,
+      "nodes": 468,
+      "listeners": 92,
+      "documents": 1,
+      "layoutObjects": 361,
+      "rssMB": 177.9,
+      "renderers": 1,
+      "gpuMB": 69.6,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 3.4,
+      "mayor": [
+       "1200×438",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 5,
+      "heapUsedMB": 16.4,
+      "heapTotalMB": 16.8,
+      "nodes": 2546,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 238.8,
+      "renderers": 1,
+      "gpuMB": 83.3,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 10,
+      "heapUsedMB": 16.7,
+      "heapTotalMB": 17.3,
+      "nodes": 2546,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 261.5,
+      "renderers": 1,
+      "gpuMB": 83,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 15,
+      "heapUsedMB": 16.8,
+      "heapTotalMB": 17.5,
+      "nodes": 2547,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 290.1,
+      "renderers": 1,
+      "gpuMB": 83.4,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 20,
+      "heapUsedMB": 17,
+      "heapTotalMB": 17.8,
+      "nodes": 2547,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 315.8,
+      "renderers": 1,
+      "gpuMB": 83.8,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     }
+    ],
+    "errs": []
+   },
+   {
+    "serie": [
+     {
+      "heapUsedMB": 14.3,
+      "heapTotalMB": 15,
+      "nodes": 468,
+      "listeners": 92,
+      "documents": 1,
+      "layoutObjects": 361,
+      "rssMB": 176.1,
+      "renderers": 1,
+      "gpuMB": 67.8,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 3.4,
+      "mayor": [
+       "1200×438",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 5,
+      "heapUsedMB": 16.4,
+      "heapTotalMB": 16.8,
+      "nodes": 2546,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 237.8,
+      "renderers": 1,
+      "gpuMB": 83.2,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 10,
+      "heapUsedMB": 16.7,
+      "heapTotalMB": 17.3,
+      "nodes": 2546,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 262.6,
+      "renderers": 1,
+      "gpuMB": 83.2,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 15,
+      "heapUsedMB": 16.9,
+      "heapTotalMB": 17.3,
+      "nodes": 2547,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 290.5,
+      "renderers": 1,
+      "gpuMB": 79.6,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     },
+     {
+      "vuelta": 20,
+      "heapUsedMB": 17.1,
+      "heapTotalMB": 17.5,
+      "nodes": 2547,
+      "listeners": 106,
+      "documents": 1,
+      "layoutObjects": 317,
+      "rssMB": 316.8,
+      "renderers": 1,
+      "gpuMB": 83.9,
+      "srcTipos": "data:image/webp",
+      "imgs": 3,
+      "dataImgs": 3,
+      "decodedMB": 5.5,
+      "mayor": [
+       "1200×896",
+       "460×649",
+       "460×167"
+      ],
+      "cssBg": 0,
+      "webpChars": 11132396,
+      "flotaChars": 956420
+     }
+    ],
+    "errs": []
+   }
+  ]
+ }
+}

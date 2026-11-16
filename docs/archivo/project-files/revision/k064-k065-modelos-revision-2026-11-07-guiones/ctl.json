@@ -1,0 +1,350 @@
+[
+{
+"id": "c111_dia",
+"base": "t111",
+"cmd": [
+"python3",
+"v766test.py"
+],
+"env": {
+"SOLO": "t66-dia"
+}
+},
+{
+"id": "c112_dia",
+"base": "t112",
+"cmd": [
+"python3",
+"v766test.py"
+],
+"env": {
+"SOLO": "t66-dia"
+}
+},
+{
+"id": "c111_caza",
+"base": "t111",
+"cmd": [
+"python3",
+"cazatest.py"
+],
+"env": {
+"CAZA_OUT": "{D}/caza.json"
+}
+},
+{
+"id": "c112_caza",
+"base": "t112",
+"cmd": [
+"python3",
+"cazatest.py"
+],
+"env": {
+"CAZA_OUT": "{D}/caza.json"
+}
+},
+{
+"id": "c111_v7702",
+"base": "t111",
+"cmd": [
+"python3",
+"v7702test.py"
+],
+"env": {
+"SOLO": "t05,t11"
+}
+},
+{
+"id": "c112_v7702",
+"base": "t112",
+"cmd": [
+"python3",
+"v7702test.py"
+],
+"env": {
+"SOLO": "t05,t11"
+}
+},
+{
+"id": "c111_ach",
+"base": "t111",
+"cmd": [
+"python3",
+"achtest.py"
+],
+"env": {}
+},
+{
+"id": "c112_ach",
+"base": "t112",
+"cmd": [
+"python3",
+"achtest.py"
+],
+"env": {}
+},
+{
+"id": "c111_extra",
+"base": "t111",
+"cmd": [
+"python3",
+"v784/pago_extra.py"
+],
+"env": {}
+},
+{
+"id": "c112_extra",
+"base": "t112",
+"cmd": [
+"python3",
+"v784/pago_extra.py"
+],
+"env": {}
+},
+{
+"id": "c111_al",
+"base": "t111",
+"cmd": [
+"python3",
+"v794/al.py"
+],
+"env": {}
+},
+{
+"id": "c112_al",
+"base": "t112",
+"cmd": [
+"python3",
+"v794/al.py"
+],
+"env": {}
+},
+{
+"id": "c111_v782",
+"base": "t111",
+"cmd": [
+"python3",
+"v782test.py"
+],
+"env": {
+"SOLO": "c01,c06,c07,c10,c17,c20,c22"
+}
+},
+{
+"id": "c112_v782",
+"base": "t112",
+"cmd": [
+"python3",
+"v782test.py"
+],
+"env": {
+"SOLO": "c01,c06,c07,c10,c17,c20,c22"
+}
+},
+{
+"id": "c111_v764",
+"base": "t111",
+"cmd": [
+"python3",
+"v764test.py"
+],
+"env": {
+"SOLO": "q17,q20"
+}
+},
+{
+"id": "c112_v764",
+"base": "t112",
+"cmd": [
+"python3",
+"v764test.py"
+],
+"env": {
+"SOLO": "q17,q20"
+}
+},
+{
+"id": "c111_v759",
+"base": "t111",
+"cmd": [
+"python3",
+"v759test.py"
+],
+"env": {
+"SOLO": "u2-11"
+}
+},
+{
+"id": "c112_v759",
+"base": "t112",
+"cmd": [
+"python3",
+"v759test.py"
+],
+"env": {
+"SOLO": "u2-11"
+}
+},
+{
+"id": "c111_ics",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/ics_monto.py"
+],
+"env": {}
+},
+{
+"id": "c112_ics",
+"base": "t112",
+"cmd": [
+"python3",
+"v7112/ics_monto.py"
+],
+"env": {}
+},
+{
+"id": "c111_porque",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/por_que_paso4.py"
+],
+"env": {}
+},
+{
+"id": "c112_porque",
+"base": "t112",
+"cmd": [
+"python3",
+"v7112/por_que_paso4.py"
+],
+"env": {}
+},
+{
+"id": "c111_reparto",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/reparto_dos.py"
+],
+"env": {}
+},
+{
+"id": "c112_reparto",
+"base": "t112",
+"cmd": [
+"python3",
+"v7112/reparto_dos.py"
+],
+"env": {}
+},
+{
+"id": "c111_csv",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/csv_pagos.py"
+],
+"env": {}
+},
+{
+"id": "c112_csv",
+"base": "t112",
+"cmd": [
+"python3",
+"v7112/csv_pagos.py"
+],
+"env": {}
+},
+{
+"id": "c111_ing",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/ingreso_hoja.py"
+],
+"env": {}
+},
+{
+"id": "c112_ing",
+"base": "t112",
+"cmd": [
+"python3",
+"v7112/ingreso_hoja.py"
+],
+"env": {}
+},
+{
+"id": "c111_racha",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/racha_al_dia.py"
+],
+"env": {}
+},
+{
+"id": "c112_racha",
+"base": "t112",
+"cmd": [
+"python3",
+"v7112/racha_al_dia.py"
+],
+"env": {}
+},
+{
+"id": "c111_pro6",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/pro_sexta.py"
+],
+"env": {}
+},
+{
+"id": "c112_pro6",
+"base": "t112",
+"cmd": [
+"python3",
+"v7112/pro_sexta.py"
+],
+"env": {}
+},
+{
+"id": "c111_histf",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/historial_fechas.py"
+],
+"env": {}
+},
+{
+"id": "c112_histf",
+"base": "t112",
+"cmd": [
+"python3",
+"v7112/historial_fechas.py"
+],
+"env": {}
+},
+{
+"id": "c111_logros",
+"base": "t111",
+"cmd": [
+"python3",
+"v7112/logros_umbral.py"
+],
+"env": {}
+},
+{
+"id": "c112_logros",
+"base": "t112",
+"cmd": [
+"python3",
+"v7112/logros_umbral.py"
+],
+"env": {}
+}
+]

@@ -1,0 +1,197 @@
+{
+ "cuenta": {
+  "casos": 384,
+  "una": 66,
+  "deshacer": 317,
+  "reparte": 251,
+  "reparte_n2": 133,
+  "reparte_n3": 70,
+  "reparte_n4": 48,
+  "no": 67,
+  "no_extra_over_all": 65,
+  "no_extra_over_one": 2,
+  "base_comparados": 66,
+  "base_reparte_anotados_0": 251
+ },
+ "fallas": {},
+ "obs": {
+  "T3_parte_menor_de_1": [
+   47,
+   [
+    [
+     0,
+     "1349000.51",
+     [
+      [
+       "Deuda 0",
+       "1349000.00"
+      ],
+      [
+       "Deuda 1",
+       "0.51"
+      ]
+     ]
+    ],
+    [
+     0,
+     "1349000.51",
+     [
+      [
+       "Deuda 0",
+       "1349000.00"
+      ],
+      [
+       "Deuda 3",
+       "0.51"
+      ]
+     ]
+    ],
+    [
+     0,
+     "2715000.30",
+     [
+      [
+       "Deuda 0",
+       "1349000.00"
+      ],
+      [
+       "Deuda 1",
+       "1366000.00"
+      ],
+      [
+       "Deuda 2",
+       "0.30"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "T2_aviso_nombra_la_sugerida_con_otra_en_el_campo": [
+   120,
+   [
+    [
+     0,
+     "Deuda 0 debe ₡1,349,000. Te sugiero pasar los otros ₡1 a Deuda 1.",
+     "Deuda 3"
+    ],
+    [
+     0,
+     "Deuda 0 debe ₡1,349,000. Te sugiero pasar los otros ₡1,400 a Deuda 1.",
+     "Deuda 3"
+    ],
+    [
+     0,
+     "Deuda 0 debe ₡1,349,000. Te sugiero pasar los otros ₡1,366,000 a Deuda 1.",
+     "Deuda 3"
+    ]
+   ]
+  ],
+  "T1_aviso_un_destino_pero_reparte_en_mas": [
+   118,
+   [
+    [
+     0,
+     "d0",
+     "2715000.30",
+     "Deuda 0 debe ₡1,349,000. Te sugiero pasar los otros ₡1,366,000 a Deuda 1.",
+     [
+      [
+       "Deuda 0",
+       "1349000.00"
+      ],
+      [
+       "Deuda 1",
+       "1366000.00"
+      ],
+      [
+       "Deuda 2",
+       "0.30"
+      ]
+     ]
+    ],
+    [
+     0,
+     "d0",
+     "2716000.00",
+     "Deuda 0 debe ₡1,349,000. Te sugiero pasar los otros ₡1,367,000 a Deuda 1.",
+     [
+      [
+       "Deuda 0",
+       "1349000.00"
+      ],
+      [
+       "Deuda 1",
+       "1366000.00"
+      ],
+      [
+       "Deuda 2",
+       "1000.00"
+      ]
+     ]
+    ],
+    [
+     0,
+     "d0",
+     "5976582.54",
+     "Deuda 0 debe ₡1,349,000. Te sugiero pasar los otros ₡4,627,583 a Deuda 1.",
+     [
+      [
+       "Deuda 0",
+       "1349000.00"
+      ],
+      [
+       "Deuda 1",
+       "1366000.00"
+      ],
+      [
+       "Deuda 2",
+       "1614582.00"
+      ],
+      [
+       "Deuda 3",
+       "1647000.54"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "T4_sobra_sin_anotar": [
+   34,
+   [
+    [
+     0,
+     "5976583.04",
+     "0.50",
+     "5976582.54"
+    ],
+    [
+     0,
+     "5976583.04",
+     "0.50",
+     "5976582.54"
+    ],
+    [
+     0,
+     "5976583.04",
+     "0.50",
+     "5976582.54"
+    ]
+   ]
+  ],
+  "base_ejemplo": [
+   2,
+   [
+    [
+     "1349000.51",
+     "Deuda 0 debe ₡1,349,000. Anotá ₡1,349,000 aquí y los otros ₡1 en otra deuda.",
+     "Anotar el pago extra"
+    ],
+    [
+     "1349000.51",
+     "Deuda 0 debe ₡1,349,000. Anotá ₡1,349,000 aquí y los otros ₡1 en otra deuda.",
+     "Anotar el pago extra"
+    ]
+   ]
+  ]
+ }
+}

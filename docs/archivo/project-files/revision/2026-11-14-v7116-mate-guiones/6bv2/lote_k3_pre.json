@@ -1,0 +1,86 @@
+{
+ "s1_46": {
+  "more0": true,
+  "more0L": true,
+  "g": 275000,
+  "m": 77000,
+  "mL": 77000,
+  "b": 227001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Tarjeta Roja",
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "todo": [
+   "Tarjeta Roja",
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Tarjeta Roja",
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Tarjeta Roja",
+  "extra": "Tarjeta Roja"
+ },
+ "s1_114": {
+  "more0": true,
+  "more0L": true,
+  "g": 160000,
+  "m": 40251,
+  "mL": 46002,
+  "b": 196002,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "todo": [
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "desde2": [
+   "Casa Gris",
+   "Banco Azul"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Casa Gris",
+  "extra": "Casa Gris"
+ },
+ "s2_92": {
+  "more0": true,
+  "more0L": true,
+  "g": 250000,
+  "m": 28403,
+  "mL": 29001,
+  "b": 179001,
+  "short": false,
+  "modo": "none",
+  "moreTo": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "todo": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "desde2": [
+   "Banco Azul",
+   "Moto Verde"
+  ],
+  "mes1": [],
+  "sale": true,
+  "target": "Banco Azul",
+  "extra": "Banco Azul"
+ },
+ "_errores": [
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ]
+}

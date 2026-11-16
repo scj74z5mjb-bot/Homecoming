@@ -1,0 +1,945 @@
+{
+ "app": "/tmp/claude-0/-home-user-Homecoming/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/rev2/app_v7109h",
+ "n": 240,
+ "meses": 6,
+ "semilla": 3,
+ "seg": 281,
+ "errores": [],
+ "f": {
+  "T_igual_suma_filas": {
+   "n": 2544,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "c_motor_vs_aparte": {
+   "n": 6023,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "ej": null,
+   "ejs": []
+  },
+  "camino_vs_historial_bajo": {
+   "n": 2674,
+   "fallan": 775,
+   "max": 4,
+   "lo": -2,
+   "hi": 4,
+   "ej": {
+    "k": 14,
+    "m": 4,
+    "hoy": "2027-05-01",
+    "cuando": "despues",
+    "K": 1686294,
+    "way": 1686290,
+    "n": 16,
+    "red": 1
+   },
+   "ejs": [
+    {
+     "k": 2,
+     "m": 1,
+     "hoy": "2027-02-10",
+     "mes_sig": "2027-03-03",
+     "cuando": "despues",
+     "K": 283288,
+     "way": 283289,
+     "n": 8,
+     "red": 0
+    },
+    {
+     "k": 2,
+     "m": 2,
+     "hoy": "2027-03-10",
+     "cuando": "antes",
+     "K": 283288,
+     "way": 283289,
+     "n": 8,
+     "red": 0
+    },
+    {
+     "k": 2,
+     "m": 2,
+     "hoy": "2027-03-10",
+     "quita": "d1",
+     "cuando": "despues",
+     "K": 286100,
+     "way": 286101,
+     "n": 9,
+     "red": 0
+    },
+    {
+     "k": 0,
+     "m": 2,
+     "hoy": "2027-03-01",
+     "quita": "d2",
+     "cuando": "despues",
+     "K": 113981,
+     "way": 113982,
+     "n": 13,
+     "red": 0
+    }
+   ]
+  },
+  "camino_vs_historial_con_red": {
+   "n": 974,
+   "fallan": 348,
+   "max": 4,
+   "lo": -2,
+   "hi": 4,
+   "ej": {
+    "k": 14,
+    "m": 4,
+    "hoy": "2027-05-01",
+    "cuando": "despues",
+    "K": 1686294,
+    "way": 1686290,
+    "n": 16,
+    "red": 1
+   },
+   "ejs": [
+    {
+     "k": 1,
+     "m": 2,
+     "hoy": "2027-03-01",
+     "cuando": "despues",
+     "K": 108259,
+     "way": 108258,
+     "n": 11,
+     "red": 1
+    },
+    {
+     "k": 1,
+     "m": 3,
+     "hoy": "2027-04-30",
+     "cuando": "antes",
+     "K": 108259,
+     "way": 108258,
+     "n": 11,
+     "red": 1
+    },
+    {
+     "k": 1,
+     "m": 3,
+     "hoy": "2027-04-30",
+     "quita": "d1",
+     "cuando": "despues",
+     "K": 138317,
+     "way": 138316,
+     "n": 13,
+     "red": 1
+    },
+    {
+     "k": 1,
+     "m": 4,
+     "hoy": "2027-05-31",
+     "cuando": "antes",
+     "K": 138317,
+     "way": 138316,
+     "n": 13,
+     "red": 1
+    }
+   ]
+  },
+  "f1_ok_con_menos_que_c": {
+   "n": 2324,
+   "fallan": 0,
+   "max": 1080694.99,
+   "lo": -1080694.99,
+   "hi": 0.0,
+   "ej": {
+    "k": 24,
+    "m": 4,
+    "hoy": "2027-01-10",
+    "pre": "-",
+    "cuando": "despues",
+    "id": "d3",
+    "c": 219859.01,
+    "pX": 1300554
+   },
+   "ejs": []
+  },
+  "f1_pide_menos_que_c": {
+   "n": 3755,
+   "fallan": 0,
+   "max": 435264,
+   "lo": -435264,
+   "hi": 0,
+   "ej": {
+    "k": 24,
+    "m": 3,
+    "hoy": "2026-12-02",
+    "mes_sig": "2027-01-11",
+    "cuando": "antes",
+    "id": "d3",
+    "pide": 655124,
+    "c": 219859.01,
+    "pX": 0
+   },
+   "ejs": []
+  },
+  "f1_termina_pide_menos": {
+   "n": 484,
+   "fallan": 0,
+   "max": 1,
+   "lo": -1,
+   "hi": 0,
+   "ej": {
+    "k": 18,
+    "m": 1,
+    "hoy": "2026-12-10",
+    "pre": "d3",
+    "cuando": "antes",
+    "id": "d3",
+    "pide": 36595,
+    "debe": 75208.03,
+    "pX": 38614.25
+   },
+   "ejs": []
+  },
+  "hoja_fila_vs_funcion": {
+   "n": 6258,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "hoja_pagaste_mas_porpagar_T": {
+   "n": 2544,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "hoy_boton_vs_primera": {
+   "n": 1836,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "hoy_vs_primera": {
+   "n": 1836,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "med_T_vs_exacto": {
+   "n": 1142,
+   "fallan": 0,
+   "max": 2.88,
+   "lo": 0.0,
+   "hi": 2.88,
+   "ej": {
+    "k": 172,
+    "m": 3,
+    "hoy": "2027-02-01",
+    "cuando": "antes",
+    "T": 213159,
+    "ex": 213156.12
+   },
+   "ejs": []
+  },
+  "med_fila_menos_c_lo_de_mas": {
+   "n": 855,
+   "fallan": 0,
+   "max": 435264.99,
+   "lo": 0,
+   "hi": 435264.99,
+   "ej": {
+    "k": 24,
+    "m": 3,
+    "hoy": "2026-12-02",
+    "mes_sig": "2027-01-11",
+    "cuando": "antes",
+    "id": "d3",
+    "fila": 655124,
+    "c": 219859.01
+   },
+   "ejs": []
+  },
+  "med_fila_menos_c_solo_c": {
+   "n": 1948,
+   "fallan": 0,
+   "max": 0.99,
+   "lo": 0,
+   "hi": 0.99,
+   "ej": {
+    "k": 24,
+    "m": 0,
+    "hoy": "2026-09-02",
+    "mes_sig": "2026-10-27",
+    "cuando": "antes",
+    "id": "d3",
+    "fila": 219860,
+    "c": 219859.01
+   },
+   "ejs": []
+  },
+  "med_fila_menos_c_termina": {
+   "n": 422,
+   "fallan": 0,
+   "max": 171473,
+   "lo": 0,
+   "hi": 171473,
+   "ej": {
+    "k": 215,
+    "m": 4,
+    "hoy": "2027-01-31",
+    "cuando": "antes",
+    "id": "d2",
+    "fila": 199635,
+    "c": 28162
+   },
+   "ejs": []
+  },
+  "med_fila_menos_exacta_lo_de_mas": {
+   "n": 855,
+   "fallan": 0,
+   "max": 2.56,
+   "lo": -2.56,
+   "hi": 0,
+   "ej": {
+    "k": 18,
+    "m": 0,
+    "hoy": "2026-11-16",
+    "cuando": "antes",
+    "id": "d3",
+    "fila": 81929,
+    "exacta": 81931.56,
+    "c": 59928.57
+   },
+   "ejs": []
+  },
+  "med_fila_menos_exacta_solo_c": {
+   "n": 1948,
+   "fallan": 0,
+   "max": 0.99,
+   "lo": 0,
+   "hi": 0.99,
+   "ej": {
+    "k": 24,
+    "m": 0,
+    "hoy": "2026-09-02",
+    "mes_sig": "2026-10-27",
+    "cuando": "antes",
+    "id": "d3",
+    "fila": 219860,
+    "exacta": 219859.01,
+    "c": 219859.01
+   },
+   "ejs": []
+  },
+  "med_fila_menos_exacta_termina": {
+   "n": 422,
+   "fallan": 0,
+   "max": 0.99,
+   "lo": 0,
+   "hi": 0.99,
+   "ej": {
+    "k": 100,
+    "m": 2,
+    "hoy": "2027-02-15",
+    "cuando": "antes",
+    "id": "d3",
+    "fila": 67592,
+    "exacta": 67591.01,
+    "c": 52905.15
+   },
+   "ejs": []
+  },
+  "med_fila_vs_exacta": {
+   "n": 3225,
+   "fallan": 0,
+   "max": 2.56,
+   "lo": -2.56,
+   "hi": 0.99,
+   "ej": {
+    "k": 18,
+    "m": 0,
+    "hoy": "2026-11-16",
+    "cuando": "antes",
+    "id": "d3",
+    "fila": 81929,
+    "exacta": 81931.56
+   },
+   "ejs": []
+  },
+  "nq_paga_menos_que_c": {
+   "n": 1878,
+   "fallan": 1,
+   "max": 435264.99,
+   "lo": -435264.99,
+   "hi": 0.39,
+   "ej": {
+    "k": 24,
+    "m": 5,
+    "hoy": "2027-02-28",
+    "id": "d3",
+    "act": "ask",
+    "c": 219859.01,
+    "pag": 655124.0
+   },
+   "ejs": [
+    {
+     "k": 62,
+     "m": 3,
+     "hoy": "2027-01-15",
+     "futuro": "2027-01-26",
+     "pre": "d5",
+     "extra": 1,
+     "id": "d1",
+     "act": "parcial2",
+     "c": 1236.17,
+     "pag": 1235.78
+    }
+   ]
+  },
+  "nq_termina_queda_saldo": {
+   "n": 232,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "queda_arriba_vs_total": {
+   "n": 2712,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "quincena_dA_vs_filas": {
+   "n": 933,
+   "fallan": 5,
+   "max": 33703,
+   "lo": 0,
+   "hi": 33703,
+   "ej": {
+    "k": 234,
+    "m": 5,
+    "hoy": "2027-03-01",
+    "pre": "d3",
+    "cuando": "despues",
+    "dA": 302519,
+    "filas_1_15": 268816,
+    "T": 337587,
+    "rows": [
+     [
+      "d3",
+      13,
+      true,
+      false,
+      146082,
+      146082,
+      0,
+      146082
+     ],
+     [
+      "d1",
+      14,
+      true,
+      false,
+      9904,
+      9904,
+      0,
+      9904
+     ],
+     [
+      "d2",
+      14,
+      true,
+      true,
+      146533,
+      112830,
+      0,
+      112830
+     ],
+     [
+      "d4",
+      18,
+      true,
+      false,
+      68771,
+      68771,
+      0,
+      68771
+     ]
+    ]
+   },
+   "ejs": [
+    {
+     "k": 93,
+     "m": 1,
+     "hoy": "2027-01-31",
+     "cuando": "despues",
+     "dA": 24347,
+     "filas_1_15": 24346,
+     "T": 303169,
+     "rows": [
+      [
+       "d4",
+       3,
+       true,
+       true,
+       5691,
+       5690,
+       0,
+       5690
+      ],
+      [
+       "d2",
+       4,
+       false,
+       false,
+       18656,
+       0,
+       0,
+       18656
+      ],
+      [
+       "d3",
+       16,
+       true,
+       false,
+       32949,
+       32949,
+       0,
+       32949
+      ],
+      [
+       "d5",
+       29,
+       true,
+       false,
+       245874,
+       245874,
+       0,
+       245874
+      ]
+     ]
+    },
+    {
+     "k": 101,
+     "m": 5,
+     "hoy": "2027-05-15",
+     "cuando": "despues",
+     "dA": 135413,
+     "filas_1_15": 135412,
+     "T": 136983,
+     "rows": [
+      [
+       "d3",
+       1,
+       true,
+       false,
+       83304,
+       83305,
+       0,
+       83305
+      ],
+      [
+       "d1",
+       9,
+       true,
+       true,
+       52108,
+       52107,
+       0,
+       52107
+      ],
+      [
+       "d2",
+       17,
+       false,
+       false,
+       1571,
+       0,
+       0,
+       1571
+      ]
+     ]
+    },
+    {
+     "k": 214,
+     "m": 0,
+     "hoy": "2026-11-15",
+     "cuando": "despues",
+     "dA": 18671,
+     "filas_1_15": 16805,
+     "T": 75287,
+     "rows": [
+      [
+       "d3",
+       9,
+       true,
+       true,
+       18671,
+       16805,
+       0,
+       16805
+      ],
+      [
+       "d1",
+       17,
+       true,
+       false,
+       55341,
+       55341,
+       0,
+       55341
+      ],
+      [
+       "d2",
+       26,
+       true,
+       false,
+       3141,
+       3141,
+       0,
+       3141
+      ]
+     ]
+    },
+    {
+     "k": 213,
+     "m": 3,
+     "hoy": "2026-12-31",
+     "cuando": "despues",
+     "dA": 51299,
+     "filas_1_15": 51296,
+     "T": 55393,
+     "rows": [
+      [
+       "d4",
+       4,
+       false,
+       false,
+       4808,
+       0,
+       0,
+       4808
+      ],
+      [
+       "d1",
+       5,
+       true,
+       true,
+       2805,
+       2802,
+       0,
+       2802
+      ],
+      [
+       "d3",
+       9,
+       true,
+       false,
+       43686,
+       43686,
+       0,
+       43686
+      ],
+      [
+       "d2",
+       18,
+       true,
+       false,
+       4097,
+       4097,
+       0,
+       4097
+      ]
+     ]
+    }
+   ]
+  },
+  "tumes_pagado_vs_hoja": {
+   "n": 733,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "tumes_porpagar_vs_hoja": {
+   "n": 733,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "tumes_una_porpagar_hoja_pagaste": {
+   "n": 1103,
+   "fallan": 0,
+   "max": 105493,
+   "lo": 0,
+   "hi": 105493,
+   "ej": {
+    "k": 191,
+    "m": 3,
+    "hoy": "2027-01-28",
+    "cuando": "despues",
+    "tm": {
+     "una": 105494,
+     "ok": false
+    },
+    "sh": [
+     105493,
+     1
+    ],
+    "pm": 105494
+   },
+   "ejs": []
+  },
+  "tumes_una_vs_T": {
+   "n": 1811,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "tuplan_frase_otros_con_pendientes": {
+   "n": 1652,
+   "fallan": 205,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": {
+    "k": 3,
+    "m": 3,
+    "hoy": "2027-03-28",
+    "cuando": "antes",
+    "hint": "They add up to ₡260,809. Your debts already have this month's payment; you can log the other ₡51,409 of your monthly payment on Today, with “Log an extra payment”.",
+    "T": 260809,
+    "B": 312218,
+    "pend": 2,
+    "rows": [
+     [
+      "d5",
+      false,
+      false,
+      false,
+      false,
+      58154,
+      0,
+      0,
+      58154
+     ],
+     [
+      "d3",
+      false,
+      false,
+      false,
+      false,
+      202655,
+      0,
+      0,
+      202655
+     ]
+    ]
+   },
+   "ejs": [
+    {
+     "k": 3,
+     "m": 3,
+     "hoy": "2027-03-28",
+     "cuando": "antes",
+     "hint": "They add up to ₡260,809. Your debts already have this month's payment; you can log the other ₡51,409 of your monthly payment on Today, with “Log an extra payment”.",
+     "T": 260809,
+     "B": 312218,
+     "pend": 2,
+     "rows": [
+      [
+       "d5",
+       false,
+       false,
+       false,
+       false,
+       58154,
+       0,
+       0,
+       58154
+      ],
+      [
+       "d3",
+       false,
+       false,
+       false,
+       false,
+       202655,
+       0,
+       0,
+       202655
+      ]
+     ]
+    },
+    {
+     "k": 3,
+     "m": 3,
+     "hoy": "2027-03-28",
+     "cuando": "despues",
+     "hint": "They add up to ₡260,809. Your debts already have this month's payment; you can log the other ₡51,409 of your monthly payment on Today, with “Log an extra payment”.",
+     "T": 260809,
+     "B": 312218,
+     "pend": 1,
+     "rows": [
+      [
+       "d5",
+       true,
+       false,
+       false,
+       false,
+       58154,
+       58154,
+       0,
+       58154
+      ],
+      [
+       "d3",
+       false,
+       false,
+       false,
+       false,
+       202655,
+       0,
+       156045,
+       46610
+      ]
+     ]
+    },
+    {
+     "k": 3,
+     "m": 4,
+     "hoy": "2027-04-01",
+     "cuando": "antes",
+     "hint": "They add up to ₡105,933. Your debts already have this month's payment; you can log the other ₡206,285 of your monthly payment on Today, with “Log an extra payment”.",
+     "T": 105933,
+     "B": 312218,
+     "pend": 2,
+     "rows": [
+      [
+       "d5",
+       false,
+       false,
+       false,
+       false,
+       58154,
+       0,
+       0,
+       58154
+      ],
+      [
+       "d3",
+       false,
+       false,
+       false,
+       false,
+       47779,
+       0,
+       0,
+       47779
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "m": 4,
+     "hoy": "2027-04-10",
+     "cuando": "antes",
+     "hint": "Suman ₡113,715. Tus deudas ya tienen su pago de este mes; los otros ₡7,248 de tu pago del mes podés anotarlos en Hoy, con «Anotar un pago extra».",
+     "T": 113715,
+     "B": 120963,
+     "pend": 4,
+     "rows": [
+      [
+       "d2",
+       false,
+       false,
+       false,
+       false,
+       36912,
+       0,
+       0,
+       36912
+      ],
+      [
+       "d3",
+       false,
+       false,
+       false,
+       false,
+       4149,
+       0,
+       0,
+       4149
+      ],
+      [
+       "d4",
+       false,
+       false,
+       false,
+       false,
+       32553,
+       0,
+       0,
+       32553
+      ],
+      [
+       "d5",
+       false,
+       false,
+       false,
+       false,
+       40101,
+       0,
+       0,
+       40101
+      ]
+     ]
+    }
+   ]
+  },
+  "tuplan_frase_over_sin_pagos": {
+   "n": 1652,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  },
+  "tuplan_suma_vs_T": {
+   "n": 1652,
+   "fallan": 0,
+   "max": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ej": null,
+   "ejs": []
+  }
+ }
+}

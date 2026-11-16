@@ -1,0 +1,197 @@
+{
+ "caso": "t66-sug",
+ "app": "…/r766/mut/k03",
+ "letra": "la del contenedor",
+ "info_meta_50": {
+  "filas": {
+   "ahorro": "₡50,000",
+   "deuda": [
+    "Meta",
+    "₡10,001"
+   ],
+   "vos": "₡39,999"
+  },
+  "extra": "Meta",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡50,000 A Meta ₡10,001 Para vos ₡39,999 Atrás"
+ },
+ "info_meta_50_modelo": [
+  50000,
+  10001,
+  39999
+ ],
+ "ok_meta_50_ahorro": true,
+ "ok_meta_50_vos": true,
+ "ok_meta_50_deuda": true,
+ "ok_meta_50_misma_que_pago_extra": true,
+ "ok_meta_50_suma_el_aguinaldo": true,
+ "info_mitad_redondeada": {
+  "filas": {
+   "ahorro": "₡1,135,224",
+   "deuda": [
+    "Préstamo",
+    "₡794,656"
+   ],
+   "vos": "₡340,567"
+  },
+  "extra": "Préstamo",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡1,135,224 A Préstamo ₡794,656 Para vos ₡340,567 Atrás"
+ },
+ "info_mitad_redondeada_modelo": [
+  1135224,
+  794656,
+  340567
+ ],
+ "ok_mitad_redondeada_ahorro": true,
+ "ok_mitad_redondeada_vos": true,
+ "ok_mitad_redondeada_deuda": true,
+ "ok_mitad_redondeada_misma_que_pago_extra": true,
+ "ok_mitad_redondeada_suma_el_aguinaldo": true,
+ "info_chico": {
+  "filas": {
+   "ahorro": "₡1",
+   "deuda": [
+    "Meta",
+    "₡0"
+   ],
+   "vos": "₡1"
+  },
+  "extra": "Meta",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡1 A Meta ₡0 Para vos ₡1 Atrás"
+ },
+ "ok_chico_suma_y_sin_negativos": false,
+ "info_chico_modelo_sin_deuda": [
+  1,
+  0,
+  0
+ ],
+ "info_sin_basico": {
+  "filas": {
+   "ahorro": "₡0",
+   "deuda": [
+    "Tarjeta",
+    "₡300,000"
+   ],
+   "vos": "₡350,000"
+  },
+  "extra": "Tarjeta",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡0 A Tarjeta ₡300,000 Para vos ₡350,000 Atrás"
+ },
+ "info_sin_basico_modelo": [
+  0,
+  300000,
+  350000
+ ],
+ "ok_sin_basico_ahorro": true,
+ "ok_sin_basico_vos": true,
+ "ok_sin_basico_deuda": true,
+ "ok_sin_basico_misma_que_pago_extra": true,
+ "ok_sin_basico_suma_el_aguinaldo": true,
+ "info_ahorro_lleno": {
+  "filas": {
+   "ahorro": "₡0",
+   "deuda": [
+    "Tarjeta",
+    "₡300,000"
+   ],
+   "vos": "₡350,000"
+  },
+  "extra": "Tarjeta",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡0 A Tarjeta ₡300,000 Para vos ₡350,000 Atrás"
+ },
+ "info_ahorro_lleno_modelo": [
+  0,
+  300000,
+  350000
+ ],
+ "ok_ahorro_lleno_ahorro": true,
+ "ok_ahorro_lleno_vos": true,
+ "ok_ahorro_lleno_deuda": true,
+ "ok_ahorro_lleno_misma_que_pago_extra": true,
+ "ok_ahorro_lleno_suma_el_aguinaldo": true,
+ "info_sin_deudas": {
+  "filas": {
+   "ahorro": "₡325,000",
+   "deuda": null,
+   "vos": "₡325,000"
+  },
+  "extra": null,
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 Para vos ₡325,000 Atrás"
+ },
+ "info_sin_deudas_modelo": [
+  325000,
+  0,
+  325000
+ ],
+ "ok_sin_deudas_ahorro": true,
+ "ok_sin_deudas_vos": true,
+ "ok_sin_deudas_sin_fila_deuda": true,
+ "ok_sin_deudas_suma_el_aguinaldo": true,
+ "info_c33_banco": {
+  "filas": {
+   "ahorro": "₡200,000",
+   "deuda": [
+    "Banco",
+    "₡140,000"
+   ],
+   "vos": "₡60,000"
+  },
+  "extra": "Banco",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡200,000 A Banco ₡140,000 Para vos ₡60,000 Atrás"
+ },
+ "info_c33_banco_modelo": [
+  200000,
+  140000,
+  60000
+ ],
+ "ok_c33_banco_ahorro": true,
+ "ok_c33_banco_vos": true,
+ "ok_c33_banco_deuda": true,
+ "ok_c33_banco_misma_que_pago_extra": true,
+ "ok_c33_banco_suma_el_aguinaldo": true,
+ "info_centimos": {
+  "filas": {
+   "ahorro": "₡325,000",
+   "deuda": null,
+   "vos": "₡325,000"
+  },
+  "extra": null,
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 Para vos ₡325,000 Atrás"
+ },
+ "info_centimos_modelo": [
+  325000,
+  0,
+  325000
+ ],
+ "ok_centimos_ahorro": true,
+ "ok_centimos_vos": true,
+ "ok_centimos_sin_fila_deuda": true,
+ "ok_centimos_suma_el_aguinaldo": true,
+ "info_centimos_sin_pago": {
+  "filas": {
+   "ahorro": "₡325,000",
+   "deuda": [
+    "Centavitos",
+    "₡0"
+   ],
+   "vos": "₡325,000"
+  },
+  "extra": "Centavitos",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 A Centavitos ₡0 Para vos ₡325,000 Atrás"
+ },
+ "info_centimos_sin_pago_modelo": [
+  325000,
+  0,
+  325000
+ ],
+ "ok_centimos_sin_pago_ahorro": true,
+ "ok_centimos_sin_pago_vos": true,
+ "ok_centimos_sin_pago_deuda": true,
+ "ok_centimos_sin_pago_misma_que_pago_extra": true,
+ "ok_centimos_sin_pago_suma_el_aguinaldo": true,
+ "ok_borrador_mitad": true,
+ "ok_borrador_meta_50": true,
+ "ok_borrador_chico": true,
+ "errores": [],
+ "_resultado": "FALLA: ok_chico_suma_y_sin_negativos"
+}
+{"resumen": "v766test", "fallan": ["t66-sug"]}

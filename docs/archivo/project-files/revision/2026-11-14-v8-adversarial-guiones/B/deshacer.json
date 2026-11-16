@@ -1,0 +1,46 @@
+{
+ "a_antes": [
+  "d1:Tarjeta",
+  "d1:Préstamo Popular",
+  "d3:Carro"
+ ],
+ "a_hojaAbreLaQueToque": false,
+ "a_hojaMuestra": "Tarjeta",
+ "a_pregunta": "¿Quitar Tarjeta de tu plan? No anota ningún pago.",
+ "a_despues": [
+  "d3:Carro"
+ ],
+ "a_alRecargar": 1,
+ "b_avisoTieneBoton": false,
+ "b_haciaAtrasPosible": [],
+ "b_ultimoPagoDelArchivo": "{\"id\":\"p6\",\"debt\":\"nadie\",\"date\":\"2026-09-05\",\"total\":140000,\"interest\":22136,\"ins\":0}",
+ "c_pregunta": "¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida.",
+ "c_alRecargar": {
+  "onb": true,
+  "debts": 3,
+  "payments": 5,
+  "guardado": null
+ },
+ "d_v8_cuotas": [],
+ "d_v8_cuotas_n": 0,
+ "d_v8_cards": [],
+ "d_v8_cards_n": 0,
+ "d_old_1d030a22_cuotas": [
+  "debts.0.color: undefined → 0",
+  "debts.1.color: undefined → 1",
+  "debts.2.color: undefined → 2",
+  "debts.3.color: undefined → 3",
+  "debts.4.color: undefined → 4",
+  "earned: undefined → [\"plan\",\"ess\",\"pay1\",\"ontime1\",\"ontime2\",\"ontime3\",\"fund0\",\"h8\",\"h40\",\"s_double\"]"
+ ],
+ "d_old_1d030a22_cuotas_n": 6,
+ "d_old_ccc7fa15__init": [
+  "debts.0.color: undefined → 0",
+  "debts.1.color: undefined → 1",
+  "debts.2.color: undefined → 2",
+  "earned: undefined → [\"plan\",\"ess\",\"pay1\",\"fund0\",\"fund1\",\"fund2\",\"h8\",\"h40\"]",
+  "aguiYear: undefined → 2026"
+ ],
+ "d_old_ccc7fa15__init_n": 5,
+ "errores": []
+}

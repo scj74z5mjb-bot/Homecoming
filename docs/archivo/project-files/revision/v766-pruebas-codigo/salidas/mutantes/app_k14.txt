@@ -1,0 +1,127 @@
+{
+ "caso": "t66-u6b",
+ "app": "…/r766/mut/k14",
+ "letra": "la del contenedor",
+ "info_9": [
+  "Paso 1 de 4",
+  "Paso 2 de 4",
+  "Paso 3 de 4",
+  "Paso 4 de 4"
+ ],
+ "ok_9_contador": true,
+ "ok_control_hay_pregunta_de_horas": true,
+ "ok_15_nada_marcado": true,
+ "ok_15_sin_elegir_pick": true,
+ "info_15": [
+  [
+   [
+    "20 h 5 días de 4 horas",
+    false
+   ],
+   [
+    "40 h 5 días de 8 horas",
+    false
+   ],
+   [
+    "48 h 6 días de 8 horas",
+    true
+   ],
+   [
+    "60 h 6 días de 10 horas",
+    false
+   ],
+   [
+    "Otro número",
+    false
+   ]
+  ],
+  [
+   [
+    "20 h 5 días de 4 horas",
+    true
+   ],
+   [
+    "40 h 5 días de 8 horas",
+    false
+   ],
+   [
+    "48 h 6 días de 8 horas",
+    false
+   ],
+   [
+    "60 h 6 días de 10 horas",
+    false
+   ],
+   [
+    "Otro número",
+    false
+   ]
+  ]
+ ],
+ "ok_15_una_a_la_vez": true,
+ "ok_15_otro_abre_y_desmarca": true,
+ "ok_10b_sin_coma": true,
+ "info_10b": [
+  "onbIn",
+  "1000",
+  "numeric"
+ ],
+ "ok_15_recarga_campo": true,
+ "errores_9_15": [],
+ "ok_control_10b_monto_con_coma": true,
+ "errores_10c": [],
+ "ok_3_no_se_frase": true,
+ "ok_16_no_se_vuelve_sin_marca": true,
+ "ok_3_escribir_50_apaga_no_se": true,
+ "ok_3_40_frase_de_siempre": true,
+ "ok_16_atras_con_40": true,
+ "ok_16_atras_navegador": true,
+ "ok_3_40_guarda_173": true,
+ "errores_3": [],
+ "ok_3_no_se_guarda_173": true,
+ "errores_3b": [],
+ "ok_4_fuera_de_rango_no_avanza": true,
+ "info_4_malos": [],
+ "errores_4": [],
+ "errores_4_1": [],
+ "errores_4_112": [],
+ "errores_4_40 horas": [],
+ "errores_4_37,5": [],
+ "errores_4_-5": [],
+ "ok_4_en_rango_pasa": true,
+ "info_4_pasan_malos": [],
+ "ok_5a_avisa_en_plata": true,
+ "ok_5a_segunda_pasa": true,
+ "errores_5a": [],
+ "ok_5b_40_no_avisa": true,
+ "ok_5b_60_avisa_462": true,
+ "ok_5b_segunda_pasa": true,
+ "ok_5b_mismo_por_hora_que_la_revelacion": true,
+ "ok_5c_avisa_otra_vez": true,
+ "errores_5b": [],
+ "ok_5d_no_se_avisa": true,
+ "ok_5d_segunda_pasa": true,
+ "ok_7_idioma_conserva": true,
+ "ok_7_aviso_otra_vez": true,
+ "errores_7": [],
+ "ok_7_idioma_conserva_campo": true,
+ "errores_7b": [],
+ "ok_6_recarga_horas_48": true,
+ "ok_6_recarga_revelacion_208": true,
+ "info_6": [
+  320,
+  320
+ ],
+ "errores_6": [],
+ "errores_6_113": [],
+ "errores_6_abc": [],
+ "errores_6_NaN": [],
+ "errores_6_{'a': 1}": [],
+ "ok_6_borrador_malo_no_pasa": true,
+ "info_6_malos": [],
+ "ok_17_nada_marcado": true,
+ "ok_17_recarga_no_salta": true,
+ "errores_17": [],
+ "_resultado": "PASA"
+}
+{"resumen": "v766test", "fallan": []}

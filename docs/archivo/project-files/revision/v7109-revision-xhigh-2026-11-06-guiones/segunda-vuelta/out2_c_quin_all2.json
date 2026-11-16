@@ -1,0 +1,941 @@
+{
+ "app_v7109h": {
+  "res": [
+   {
+    "rows": [
+     [
+      "L",
+      "pend",
+      105000,
+      0,
+      0,
+      105000,
+      "",
+      "",
+      ""
+     ],
+     [
+      "C",
+      "pend",
+      15000,
+      0,
+      0,
+      15000,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 120000,
+    "pm": 0,
+    "left": 380000,
+    "hoy": {
+     "big": 105000,
+     "btn": {
+      "id": "L",
+      "a": 105000
+     },
+     "done": null,
+     "until": "₡380,000"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 900000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -400000,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -120000,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar, lo que puedas",
+      "amt": null,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 380000
+    },
+    "top": 380000,
+    "sheet": {
+     "porpagar": 120000,
+     "pagaste": 0,
+     "rows": [
+      {
+       "id": "L",
+       "done": false,
+       "amt": 105000,
+       "sm": "Por pagar"
+      },
+      {
+       "id": "C",
+       "done": false,
+       "amt": 15000,
+       "sm": "Por pagar"
+      }
+     ],
+     "btn": {
+      "id": "L",
+      "a": 105000
+     }
+    },
+    "split": null,
+    "q": {
+     "dA": 105000,
+     "dB": 15000,
+     "s1": 305000,
+     "s2": 215000,
+     "q1": 95000,
+     "q2": 285000,
+     "q1p": 95000,
+     "q2p": 285000
+    },
+    "qs": [
+     [
+      400000,
+      -305000,
+      95000
+     ],
+     [
+      500000,
+      -215000,
+      285000
+     ]
+    ],
+    "eng": {
+     "mode": "none",
+     "ids": [
+      "L",
+      "C"
+     ],
+     "bud": 120000,
+     "short": false,
+     "alloc": [
+      105000,
+      15000
+     ],
+     "amin": [
+      67089.25,
+      15000
+     ],
+     "regX": [
+      0,
+      0
+     ]
+    },
+    "yi": 0,
+    "balances": {
+     "L": 1000000,
+     "C": 3000000
+    }
+   },
+   {
+    "pay": {
+     "prop": 105000,
+     "total": 80000,
+     "int": "20,000",
+     "ins": "11,408.45",
+     "preg": true,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "L",
+      "date": "2026-10-06",
+      "total": 80000,
+      "interest": 20000,
+      "ins": 11408.45,
+      "all": 1,
+      "gave": [
+       "pay1",
+       "h8"
+      ]
+     }
+    }
+   },
+   {
+    "rows": [
+     [
+      "L",
+      "OK",
+      80000,
+      0,
+      80000,
+      105000,
+      "all",
+      "",
+      ""
+     ],
+     [
+      "C",
+      "pend",
+      15000,
+      0,
+      0,
+      15000,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 95000,
+    "pm": 80000,
+    "left": 405000,
+    "hoy": {
+     "big": 15000,
+     "btn": {
+      "id": "C",
+      "a": 15000
+     },
+     "done": null,
+     "until": "₡405,000"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 900000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -400000,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Pagado ✓",
+      "amt": -80000,
+      "ok": true
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -15000,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar, lo que puedas",
+      "amt": null,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 405000
+    },
+    "top": 405000,
+    "sheet": {
+     "porpagar": 15000,
+     "pagaste": 80000,
+     "rows": [
+      {
+       "id": "L",
+       "done": true,
+       "amt": 80000,
+       "sm": "✓"
+      },
+      {
+       "id": "C",
+       "done": false,
+       "amt": 15000,
+       "sm": "Por pagar"
+      }
+     ],
+     "btn": {
+      "id": "C",
+      "a": 15000
+     }
+    },
+    "split": null,
+    "q": {
+     "dA": 95000,
+     "dB": 0,
+     "s1": 295000,
+     "s2": 200000,
+     "q1": 105000,
+     "q2": 300000,
+     "q1p": 105000,
+     "q2p": 300000
+    },
+    "qs": [
+     [
+      400000,
+      -295000,
+      105000
+     ],
+     [
+      500000,
+      -200000,
+      300000
+     ]
+    ],
+    "eng": {
+     "mode": "none",
+     "ids": [
+      "L",
+      "C"
+     ],
+     "bud": 120000,
+     "short": false,
+     "alloc": [
+      105000,
+      15000
+     ],
+     "amin": [
+      67089.25,
+      15000
+     ],
+     "regX": [
+      80000,
+      0
+     ]
+    },
+    "yi": 20000,
+    "balances": {
+     "L": 951408.45,
+     "C": 3000000
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7109": {
+  "res": [
+   {
+    "rows": [
+     [
+      "L",
+      "pend",
+      105000,
+      0,
+      0,
+      105000,
+      "",
+      "",
+      ""
+     ],
+     [
+      "C",
+      "pend",
+      15000,
+      0,
+      0,
+      15000,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 120000,
+    "pm": 0,
+    "left": 380000,
+    "hoy": {
+     "big": 105000,
+     "btn": {
+      "id": "L",
+      "a": 105000
+     },
+     "done": null,
+     "until": "₡380,000"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 900000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -400000,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -120000,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar, lo que puedas",
+      "amt": null,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 380000
+    },
+    "top": 380000,
+    "sheet": {
+     "porpagar": 120000,
+     "pagaste": 0,
+     "rows": [
+      {
+       "id": "L",
+       "done": false,
+       "amt": 105000,
+       "sm": "Por pagar"
+      },
+      {
+       "id": "C",
+       "done": false,
+       "amt": 15000,
+       "sm": "Por pagar"
+      }
+     ],
+     "btn": {
+      "id": "L",
+      "a": 105000
+     }
+    },
+    "split": null,
+    "q": {
+     "dA": 105000,
+     "dB": 15000,
+     "s1": 305000,
+     "s2": 215000,
+     "q1": 95000,
+     "q2": 285000,
+     "q1p": 95000,
+     "q2p": 285000
+    },
+    "qs": [
+     [
+      400000,
+      -305000,
+      95000
+     ],
+     [
+      500000,
+      -215000,
+      285000
+     ]
+    ],
+    "eng": {
+     "mode": "none",
+     "ids": [
+      "L",
+      "C"
+     ],
+     "bud": 120000,
+     "short": false,
+     "alloc": [
+      105000,
+      15000
+     ],
+     "amin": [
+      67089.25,
+      15000
+     ],
+     "regX": [
+      0,
+      0
+     ]
+    },
+    "yi": 0,
+    "balances": {
+     "L": 1000000,
+     "C": 3000000
+    }
+   },
+   {
+    "pay": {
+     "prop": 105000,
+     "total": 80000,
+     "int": "20,000",
+     "ins": "11,408.45",
+     "preg": true,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "L",
+      "date": "2026-10-06",
+      "total": 80000,
+      "interest": 20000,
+      "ins": 11408.45,
+      "all": 1,
+      "gave": [
+       "pay1",
+       "h8"
+      ]
+     }
+    }
+   },
+   {
+    "rows": [
+     [
+      "L",
+      "OK",
+      80000,
+      0,
+      80000,
+      105000,
+      "all",
+      "",
+      ""
+     ],
+     [
+      "C",
+      "pend",
+      15000,
+      0,
+      0,
+      15000,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 95000,
+    "pm": 80000,
+    "left": 405000,
+    "hoy": {
+     "big": 15000,
+     "btn": {
+      "id": "C",
+      "a": 15000
+     },
+     "done": null,
+     "until": "₡405,000"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 900000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -400000,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Pagado ✓",
+      "amt": -80000,
+      "ok": true
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -15000,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar, lo que puedas",
+      "amt": null,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 405000
+    },
+    "top": 405000,
+    "sheet": {
+     "porpagar": 15000,
+     "pagaste": 80000,
+     "rows": [
+      {
+       "id": "L",
+       "done": true,
+       "amt": 80000,
+       "sm": "✓"
+      },
+      {
+       "id": "C",
+       "done": false,
+       "amt": 15000,
+       "sm": "Por pagar"
+      }
+     ],
+     "btn": {
+      "id": "C",
+      "a": 15000
+     }
+    },
+    "split": null,
+    "q": {
+     "dA": 80000,
+     "dB": 15000,
+     "s1": 280000,
+     "s2": 215000,
+     "q1": 120000,
+     "q2": 285000,
+     "q1p": 120000,
+     "q2p": 285000
+    },
+    "qs": [
+     [
+      400000,
+      -280000,
+      120000
+     ],
+     [
+      500000,
+      -215000,
+      285000
+     ]
+    ],
+    "eng": {
+     "mode": "none",
+     "ids": [
+      "L",
+      "C"
+     ],
+     "bud": 120000,
+     "short": false,
+     "alloc": [
+      105000,
+      15000
+     ],
+     "amin": [
+      67089.25,
+      15000
+     ],
+     "regX": [
+      80000,
+      0
+     ]
+    },
+    "yi": 20000,
+    "balances": {
+     "L": 951408.45,
+     "C": 3000000
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7107": {
+  "res": [
+   {
+    "rows": [
+     [
+      "L",
+      "pend",
+      105000,
+      0,
+      0,
+      105000,
+      "",
+      "",
+      ""
+     ],
+     [
+      "C",
+      "pend",
+      15000,
+      0,
+      0,
+      15000,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 120000,
+    "pm": 0,
+    "left": 380000,
+    "hoy": {
+     "big": 105000,
+     "btn": {
+      "id": "L",
+      "a": 105000
+     },
+     "done": null,
+     "until": "₡380,000"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 900000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -400000,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -120000,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar, lo que puedas",
+      "amt": null,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 380000
+    },
+    "top": 380000,
+    "sheet": {
+     "porpagar": 120000,
+     "pagaste": 0,
+     "rows": [
+      {
+       "id": "L",
+       "done": false,
+       "amt": 105000,
+       "sm": "Por pagar"
+      },
+      {
+       "id": "C",
+       "done": false,
+       "amt": 15000,
+       "sm": "Por pagar"
+      }
+     ],
+     "btn": {
+      "id": "L",
+      "a": 105000
+     }
+    },
+    "split": null,
+    "q": {
+     "dA": 105000,
+     "dB": 15000,
+     "s1": 305000,
+     "s2": 215000,
+     "q1": 95000,
+     "q2": 285000,
+     "q1p": 95000,
+     "q2p": 285000
+    },
+    "qs": [
+     [
+      400000,
+      -305000,
+      95000
+     ],
+     [
+      500000,
+      -215000,
+      285000
+     ]
+    ],
+    "eng": {
+     "mode": "none",
+     "ids": [
+      "L",
+      "C"
+     ],
+     "bud": 120000,
+     "short": false,
+     "alloc": [
+      105000,
+      15000
+     ],
+     "amin": null,
+     "regX": [
+      0,
+      0
+     ]
+    },
+    "yi": 0,
+    "balances": {
+     "L": 1000000,
+     "C": 3000000
+    }
+   },
+   {
+    "pay": {
+     "prop": 105000,
+     "total": 80000,
+     "int": "20,000",
+     "ins": "11,408.45",
+     "preg": true,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "L",
+      "date": "2026-10-06",
+      "total": 80000,
+      "interest": 20000,
+      "ins": 11408.45,
+      "all": 1,
+      "gave": [
+       "pay1",
+       "h8"
+      ]
+     }
+    }
+   },
+   {
+    "rows": [
+     [
+      "L",
+      "OK",
+      80000,
+      0,
+      80000,
+      105000,
+      "all",
+      "",
+      ""
+     ],
+     [
+      "C",
+      "pend",
+      15000,
+      0,
+      0,
+      15000,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 95000,
+    "pm": 80000,
+    "left": 405000,
+    "hoy": {
+     "big": 15000,
+     "btn": {
+      "id": "C",
+      "a": 15000
+     },
+     "done": null,
+     "until": "₡405,000"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 900000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -400000,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Pagado ✓",
+      "amt": -80000,
+      "ok": true
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -15000,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar, lo que puedas",
+      "amt": null,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 405000
+    },
+    "top": 405000,
+    "sheet": {
+     "porpagar": 15000,
+     "pagaste": 80000,
+     "rows": [
+      {
+       "id": "L",
+       "done": true,
+       "amt": 80000,
+       "sm": "✓"
+      },
+      {
+       "id": "C",
+       "done": false,
+       "amt": 15000,
+       "sm": "Por pagar"
+      }
+     ],
+     "btn": {
+      "id": "C",
+      "a": 15000
+     }
+    },
+    "split": null,
+    "q": {
+     "dA": 80000,
+     "dB": 15000,
+     "s1": 280000,
+     "s2": 215000,
+     "q1": 120000,
+     "q2": 285000,
+     "q1p": 120000,
+     "q2p": 285000
+    },
+    "qs": [
+     [
+      400000,
+      -280000,
+      120000
+     ],
+     [
+      500000,
+      -215000,
+      285000
+     ]
+    ],
+    "eng": {
+     "mode": "none",
+     "ids": [
+      "L",
+      "C"
+     ],
+     "bud": 120000,
+     "short": false,
+     "alloc": [
+      105000,
+      15000
+     ],
+     "amin": null,
+     "regX": [
+      80000,
+      0
+     ]
+    },
+    "yi": 20000,
+    "balances": {
+     "L": 951408.45,
+     "C": 3000000
+    }
+   }
+  ],
+  "errs": []
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "s1": {
+  "p1_paso_a_B_ms": null,
+  "p2_paso_a_B": false,
+  "total_ms": 50188,
+  "p1_pestana_despues": "debts",
+  "p1_appv": "8.0-vista2",
+  "sw": {
+   "active": "activated",
+   "waiting": false,
+   "installing": false,
+   "caches": [
+    "homecoming-v8.0-pruebaB"
+   ]
+  }
+ },
+ "s2": {
+  "error": "Error: page.evaluate: ReferenceError: S is not defined\n    at eval (eval at evaluate (:311:30), <anonymous>:1:22)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+ },
+ "s3": {
+  "hay_campo": true,
+  "sigue_A_en_el_asistente": "A",
+  "paso": 1,
+  "texto": "Tarjeta A",
+  "swPend": true,
+  "borrador_guardado": "{\"step\":1,\"edit\":null,\"debts\":[{\"id\":\"d1\",\"name\":\"Tarjeta\",\"type\":\"card\",\"balance\":620000,\"apr\":36,\"min\":55500,\"due\":5,\"ins\":0,\"color\":0},{\"id\":\"d2\",\"name\":\"Pré"
+ },
+ "s4": {
+  "hay_campo": true,
+  "onbStep": 2,
+  "marca_despues_8s": "A",
+  "monto_escrito": "1,500,000",
+  "swPend": true
+ },
+ "s5": {
+  "sin_recargar": {
+   "marca": "A",
+   "sw": {
+    "active": "activated",
+    "waiting": false,
+    "installing": false,
+    "caches": [
+     "homecoming-v8.0-vista2"
+    ]
+   }
+  },
+  "primera_apertura": {
+   "marca": "C"
+  },
+  "guia_navegacion_1": "guia-C",
+  "guia_navegacion_2": "guia-C",
+  "guia_como_recurso": "nueva",
+  "senal_mala_apertura_1": "A",
+  "senal_mala_apertura_2": "C"
+ },
+ "s6": {
+  "paso_a_D_ms": null,
+  "appv": "8.0-vista2",
+  "cache": [
+   "homecoming-v8.0-pruebaD"
+  ],
+  "linea_contanos": "Homecoming 8.0-vista2 · 440 × 956 · día"
+ },
+ "s7": {
+  "libre_paso_a_B_ms": null,
+  "ocupada_marca": "A",
+  "ocupada_controlada_por_B": "http://localhost:8302/sw.js",
+  "caches": [
+   "homecoming-v8.0-pruebaB"
+  ],
+  "ocupada_appv": "8.0-vista2",
+  "ocupada_pide_sticker": 200,
+  "ocupada_al_cerrar_paso_a_B_ms": null
+ },
+ "s8": {
+  "marca_primera_carga": "B",
+  "cargas_ms": [
+   46,
+   746,
+   1110
+  ],
+  "marca_final": "B",
+  "sw": {
+   "active": "activated",
+   "waiting": false,
+   "installing": false,
+   "caches": [
+    "homecoming-v8.0-pruebaB"
+   ]
+  }
+ }
+}

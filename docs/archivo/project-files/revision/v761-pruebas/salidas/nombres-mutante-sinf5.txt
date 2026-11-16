@@ -1,0 +1,1 @@
+RESUMEN {"casos": 80, "fallas": 42, "extra0": 13, "cero_hoy": 41, "con_nombres": 50}

@@ -1,0 +1,418 @@
+[
+ {
+  "lang": "es",
+  "s": 0,
+  "p": "idioma",
+  "antes": {
+   "step": 0,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 0,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "es",
+  "s": 1,
+  "p": "idioma",
+  "antes": {
+   "step": 1,
+   "val": "Beto",
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 1,
+   "val": "Beto",
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "es",
+  "s": 2,
+  "p": "idioma",
+  "antes": {
+   "step": 2,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 2,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "es",
+  "s": 3,
+  "p": "idioma",
+  "antes": {
+   "step": 3,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 3,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "es",
+  "s": 4,
+  "p": "idioma",
+  "antes": {
+   "step": 4,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 4,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "es",
+  "s": 5,
+  "p": "idioma",
+  "antes": {
+   "step": 5,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 5,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "es",
+  "s": 6,
+  "p": "idioma",
+  "antes": {
+   "step": 6,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 6,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "es",
+  "s": 7,
+  "p": "idioma",
+  "antes": {
+   "step": 6,
+   "val": null,
+   "day": null,
+   "th": 2,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 6,
+   "val": null,
+   "day": null,
+   "th": 2,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "en",
+  "s": 0,
+  "p": "idioma",
+  "antes": {
+   "step": 0,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 0,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "en",
+  "s": 1,
+  "p": "idioma",
+  "antes": {
+   "step": 1,
+   "val": "Beto",
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 1,
+   "val": "Beto",
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "en",
+  "s": 2,
+  "p": "idioma",
+  "antes": {
+   "step": 2,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 2,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "en",
+  "s": 3,
+  "p": "idioma",
+  "antes": {
+   "step": 3,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 3,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "en",
+  "s": 4,
+  "p": "idioma",
+  "antes": {
+   "step": 4,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 4,
+   "val": "777",
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "en",
+  "s": 5,
+  "p": "idioma",
+  "antes": {
+   "step": 5,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 5,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "en",
+  "s": 6,
+  "p": "idioma",
+  "antes": {
+   "step": 6,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 6,
+   "val": null,
+   "day": null,
+   "th": 1,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ },
+ {
+  "lang": "en",
+  "s": 7,
+  "p": "idioma",
+  "antes": {
+   "step": 6,
+   "val": null,
+   "day": null,
+   "th": 2,
+   "lang": "en",
+   "theme": "light",
+   "vacia": false
+  },
+  "despues": {
+   "step": 6,
+   "val": null,
+   "day": null,
+   "th": 2,
+   "lang": "es",
+   "theme": "light",
+   "vacia": false
+  },
+  "otroIdioma": "",
+  "err": [],
+  "mal": []
+ }
+]

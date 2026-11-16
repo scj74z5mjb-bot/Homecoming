@@ -1,0 +1,220 @@
+{
+ "A": {
+  "n": 60,
+  "ok": 53,
+  "mal": [
+   [
+    7,
+    "otro",
+    "37,5",
+    75000.5,
+    1200000,
+    [
+     [
+      "S.hours",
+      "37,5",
+      160,
+      165
+     ]
+    ]
+   ],
+   [
+    15,
+    "otro",
+    "99,5",
+    250000,
+    1200000,
+    [
+     [
+      "revelacion",
+      "99,5",
+      89,
+      90
+     ],
+     [
+      "S.hours",
+      "99,5",
+      429,
+      433
+     ],
+     [
+      "hoy_igual_revelacion",
+      {
+       "hours": 429,
+       "hoy": 89,
+       "hoytxt": "89 h"
+      },
+      90
+     ]
+    ]
+   ],
+   [
+    30,
+    "otro",
+    "37,5",
+    1000000,
+    452317.48,
+    [
+     [
+      "revelacion",
+      "37,5",
+      354,
+      365
+     ],
+     [
+      "S.hours",
+      "37,5",
+      160,
+      165
+     ],
+     [
+      "hoy_igual_revelacion",
+      {
+       "hours": 160,
+       "hoy": 354,
+       "hoytxt": "354 h"
+      },
+      365
+     ]
+    ]
+   ],
+   [
+    41,
+    "otro",
+    "99,5",
+    250000,
+    1200000,
+    [
+     [
+      "revelacion",
+      "99,5",
+      89,
+      90
+     ],
+     [
+      "S.hours",
+      "99,5",
+      429,
+      433
+     ],
+     [
+      "hoy_igual_revelacion",
+      {
+       "hours": 429,
+       "hoy": 89,
+       "hoytxt": "89 h"
+      },
+      90
+     ]
+    ]
+   ],
+   [
+    43,
+    "otro",
+    "37,5",
+    75000.5,
+    452317.48,
+    [
+     [
+      "S.hours",
+      "37,5",
+      160,
+      165
+     ]
+    ]
+   ],
+   [
+    44,
+    "otro",
+    "37,5",
+    1000000,
+    40000,
+    [
+     [
+      "aviso_por_hora",
+      {
+       "s": 5,
+       "err": "Con lo que te llega, salen ₡250 por hora de trabajo. Si está bien, tocá otra vez el mismo botón.",
+       "T": {
+        "herr": "Poné un número entre 1 y 112, o tocá «No sé»."
+       }
+      },
+      "Con lo que te llega, salen ₡242 por hora de trabajo. Si está bien, tocá otra vez el mismo botón."
+     ],
+     [
+      "revelacion",
+      "37,5",
+      4000,
+      4125
+     ],
+     [
+      "S.hours",
+      "37,5",
+      160,
+      165
+     ],
+     [
+      "hoy_igual_revelacion",
+      {
+       "hours": 160,
+       "hoy": 4000,
+       "hoytxt": "4,000 h"
+      },
+      4125
+     ]
+    ]
+   ],
+   [
+    58,
+    "otro",
+    "0,5",
+    250000,
+    25000,
+    [
+     [
+      "no_llega_a_la_revelacion",
+      "0,5",
+      {
+       "s": 5,
+       "err": "Con lo que te llega, salen ₡145 por hora de trabajo. Si está bien, tocá otra vez el mismo botón.",
+       "T": {
+        "herr": "Poné un número entre 1 y 112, o tocá «No sé»."
+       }
+      }
+     ]
+    ]
+   ]
+  ],
+  "cuentas": {
+   "aviso_por_hora": 11,
+   "otro_54": 1,
+   "otro_1,49": 1,
+   "tarjeta_60": 6,
+   "tarjeta_48": 7,
+   "otro_no_valido": 7,
+   "tarjeta_20": 5,
+   "nose": 8,
+   "otro_37,5": 4,
+   "tarjeta_40": 4,
+   "otro_7": 2,
+   "otro_99,5": 2,
+   "otro_112,4": 1,
+   "otro_1": 1,
+   "otro_112": 2,
+   "otro_45": 5,
+   "otro_-5": 3
+  }
+ },
+ "B": {
+  "n": 79,
+  "ok": 79,
+  "mal": []
+ },
+ "C": {
+  "n": 30,
+  "ok": 30,
+  "mal": []
+ },
+ "ida_y_vuelta_1_112": true,
+ "errores": []
+}

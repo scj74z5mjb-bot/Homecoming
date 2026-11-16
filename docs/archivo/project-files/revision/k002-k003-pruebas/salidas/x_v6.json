@@ -1,0 +1,444 @@
+{
+ "app": "v6",
+ "k3_sin_pagos": {
+  "mp": [
+   {
+    "id": "a",
+    "amount": 10300,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 10300,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "amount": 20333,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 20333,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "suma_filas": 30633,
+  "p": {
+   "debt": 30633,
+   "plan": 100000,
+   "paid": 0,
+   "pm": 0,
+   "rest": 0,
+   "live": true
+  },
+  "free": 469367,
+  "saldos": [
+   [
+    "a",
+    10000
+   ],
+   [
+    "b",
+    20000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ]
+  ],
+  "meses": 1,
+  "termina": {
+   "m": 1,
+   "sh": 0,
+   "q": true
+  },
+  "meta": "a",
+  "masA": [
+   0,
+   1
+  ],
+  "quincena": null,
+  "stickers": [
+   [
+    "debt1",
+    false
+   ],
+   [
+    "debtall",
+    false
+   ]
+  ],
+  "ics": [
+   "a",
+   "b"
+  ],
+  "cero": [],
+  "tu_mes_deudas": [
+   "Por pagar −₡30,633"
+  ],
+  "tu_mes_total": "Lo que te queda₡469,367›",
+  "hay_payOrder": true,
+  "hoy": "TU PRÓXIMO PAGO ₡10,300 Tarjeta A Toca pagar el 5. Ya pagué Ver los 2 pagos del mes ›",
+  "pagos": [],
+  "errores": [],
+  "ms_500_monthParts": 20
+ },
+ "k3_normal": {
+  "mp": [
+   {
+    "id": "a",
+    "amount": 85000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 85000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   },
+   {
+    "id": "b",
+    "amount": 15000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 15000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "suma_filas": 100000,
+  "p": {
+   "debt": 100000,
+   "plan": 100000,
+   "paid": 0,
+   "pm": 0,
+   "rest": 0,
+   "live": true
+  },
+  "free": 400000,
+  "saldos": [
+   [
+    "a",
+    200000
+   ],
+   [
+    "b",
+    300000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "b",
+    true
+   ]
+  ],
+  "meses": 6,
+  "termina": {
+   "m": 6,
+   "sh": 0,
+   "q": true
+  },
+  "meta": "a",
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "stickers": [
+   [
+    "debt1",
+    false
+   ],
+   [
+    "debtall",
+    false
+   ]
+  ],
+  "ics": [
+   "a",
+   "b"
+  ],
+  "cero": [],
+  "tu_mes_deudas": [
+   "Por pagar −₡100,000"
+  ],
+  "tu_mes_total": "Lo que te queda₡400,000›",
+  "hay_payOrder": true,
+  "hoy": "TU PRÓXIMO PAGO ₡85,000 Tarjeta A Toca pagar el 5. Ya pagué Ver los 2 pagos del mes ›",
+  "pagos": [],
+  "errores": [],
+  "ms_500_monthParts": 24
+ },
+ "k3_cubierto": {
+  "mp": [
+   {
+    "id": "onb1",
+    "amount": 95000,
+    "paid": true,
+    "paidTotal": 95000,
+    "part": 0,
+    "plan": 95000,
+    "all": false,
+    "rest": null,
+    "gone": true
+   },
+   {
+    "id": "t",
+    "amount": 10000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 10000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "suma_filas": 105000,
+  "p": {
+   "debt": 105000,
+   "plan": 100000,
+   "paid": 95000,
+   "pm": 95000,
+   "rest": 0,
+   "live": true
+  },
+  "free": 395000,
+  "saldos": [
+   [
+    "a",
+    200000
+   ],
+   [
+    "t",
+    60000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "t",
+    true
+   ]
+  ],
+  "meses": 6,
+  "termina": {
+   "m": 6,
+   "sh": 0,
+   "q": false
+  },
+  "meta": "a",
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "stickers": [
+   [
+    "debt1",
+    false
+   ],
+   [
+    "debtall",
+    false
+   ]
+  ],
+  "ics": [
+   "a",
+   "t"
+  ],
+  "cero": [],
+  "tu_mes_deudas": [
+   "Pagado ✓ −₡95,000 [ok]",
+   "Por pagar −₡10,000"
+  ],
+  "tu_mes_total": "Lo que te queda₡395,000›",
+  "hay_payOrder": true,
+  "hoy": "TU PRÓXIMO PAGO ₡10,000 Tele Toca pagar el 10. Ya pagué Ver los 2 pagos del mes 1 ya pagado ›",
+  "pagos": [],
+  "errores": [],
+  "ms_500_monthParts": 32
+ },
+ "k3_cubierto_tele_pagada": {
+  "mp": [
+   {
+    "id": "onb1",
+    "amount": 95000,
+    "paid": true,
+    "paidTotal": 95000,
+    "part": 0,
+    "plan": 95000,
+    "all": false,
+    "rest": null,
+    "gone": true
+   },
+   {
+    "id": "t",
+    "amount": 10000,
+    "paid": true,
+    "paidTotal": 10000,
+    "part": 0,
+    "plan": 10000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "suma_filas": 105000,
+  "p": {
+   "debt": 105000,
+   "plan": 100000,
+   "paid": 105000,
+   "pm": 105000,
+   "rest": 0,
+   "live": true
+  },
+  "free": 395000,
+  "saldos": [
+   [
+    "a",
+    200000
+   ],
+   [
+    "t",
+    50000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ],
+   [
+    "t",
+    true
+   ]
+  ],
+  "meses": 5,
+  "termina": {
+   "m": 5,
+   "sh": 1,
+   "q": false
+  },
+  "meta": "a",
+  "masA": [
+   0
+  ],
+  "quincena": null,
+  "stickers": [
+   [
+    "debt1",
+    false
+   ],
+   [
+    "debtall",
+    false
+   ]
+  ],
+  "ics": [
+   "a",
+   "t"
+  ],
+  "cero": [],
+  "tu_mes_deudas": [
+   "Pagadas este mes ✓ −₡105,000 [ok]"
+  ],
+  "tu_mes_total": "Lo que te queda₡395,000›",
+  "hay_payOrder": true,
+  "hoy": "TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡105,000 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 2 pagos del mes 2 ya pagados ›",
+  "pagos": [
+   {
+    "id": "t",
+    "T": 10000,
+    "interes": 0
+   }
+  ],
+  "errores": [],
+  "ms_500_monthParts": 25
+ },
+ "k3_pago_al_mes_0": {
+  "mp": [
+   {
+    "id": "a",
+    "amount": 10000,
+    "paid": false,
+    "paidTotal": 0,
+    "part": 0,
+    "plan": 10000,
+    "all": false,
+    "rest": null,
+    "gone": false
+   }
+  ],
+  "suma_filas": 10000,
+  "p": {
+   "debt": 10000,
+   "plan": 0,
+   "paid": 0,
+   "pm": 0,
+   "rest": 0,
+   "live": true
+  },
+  "free": 490000,
+  "saldos": [
+   [
+    "a",
+    200000
+   ]
+  ],
+  "liveName": [
+   [
+    "a",
+    true
+   ]
+  ],
+  "meses": Infinity,
+  "termina": {
+   "m": Infinity,
+   "sh": 0,
+   "q": false
+  },
+  "meta": "a",
+  "masA": [],
+  "quincena": null,
+  "stickers": [
+   [
+    "debt1",
+    false
+   ],
+   [
+    "debtall",
+    false
+   ]
+  ],
+  "ics": [
+   "a"
+  ],
+  "cero": [],
+  "tu_mes_deudas": [
+   "Por pagar −₡10,000"
+  ],
+  "tu_mes_total": "Lo que te queda₡490,000›",
+  "hay_payOrder": true,
+  "hoy": "TU PRÓXIMO PAGO ₡10,000 Tarjeta A Toca pagar el 5. Ya pagué Recordármelo en el calendario ›",
+  "pagos": [],
+  "errores": [],
+  "ms_500_monthParts": 9
+ }
+}

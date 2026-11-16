@@ -1,0 +1,106 @@
+{
+ "axe": {
+  "light|color-contrast": {
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "donde": [
+    {
+     "etq": "bienvenida 0",
+     "n": 1,
+     "nodos": [
+      {
+       "t": ".lead",
+       "h": "<p class=\"lead\">Entendé tu deuda, planeá según tu vida y mirá tu progreso. Sin juicios, sean como sean tus números.</p>",
+       "m": "Element has insufficient color contrast of 1.28 (foreground color: #dce3f7, background color: #ffffff, font size: 11.3pt (15px), font weight: normal). Expected "
+      }
+     ]
+    }
+   ]
+  },
+  "dark|color-contrast": {
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "donde": [
+    {
+     "etq": "bienvenida 0",
+     "n": 7,
+     "nodos": [
+      {
+       "t": ".brand",
+       "h": "<button class=\"brand\" data-action=\"home\"><i></i>homecoming</button>",
+       "m": "Element has insufficient color contrast of 1.12 (foreground color: #f6f1e7, background color: #ffffff, font size: 15.0pt (20px), font weight: bold). Expected co"
+      },
+      {
+       "t": "#langPill",
+       "h": "<button class=\"langpill\" data-action=\"onb-lang\" id=\"langPill\" type=\"button\" data-l=\"en\" lang=\"en\">English</button>",
+       "m": "Element has insufficient color contrast of 1.12 (foreground color: #f6f1e7, background color: #ffffff, font size: 12.8pt (17px), font weight: normal). Expected "
+      },
+      {
+       "t": "h1",
+       "h": "<h1>Tu ritmo. Tu plan.</h1>",
+       "m": "Element has insufficient color contrast of 1.12 (foreground color: #f6f1e7, background color: #ffffff, font size: 25.5pt (34px), font weight: normal). Expected "
+      },
+      {
+       "t": ".lead",
+       "h": "<p class=\"lead\">Entendé tu deuda, planeá según tu vida y mirá tu progreso. Sin juicios, sean como sean tus números.</p>",
+       "m": "Element has insufficient color contrast of 1.51 (foreground color: #cfd2dc, background color: #ffffff, font size: 11.3pt (15px), font weight: normal). Expected "
+      },
+      {
+       "t": ".body",
+       "h": "<p class=\"body onb-promise\">Un plan puede cambiar. Tu valor no.</p>",
+       "m": "Element has insufficient color contrast of 1.12 (foreground color: #f6f1e7, background color: #ffffff, font size: 11.3pt (15px), font weight: normal). Expected "
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "toque": {
+  "light|input#wUnk «»": {
+   "w": 24,
+   "h": 24,
+   "donde": "Armá tu plan paso 1"
+  },
+  "dark|input#wUnk «»": {
+   "w": 24,
+   "h": 24,
+   "donde": "Armá tu plan paso 1"
+  }
+ },
+ "pant": [
+  "light bienvenida 0",
+  "light bienvenida 1 tras onb-next «Empezar» (onb)",
+  "light bienvenida 2 tras onb-next «Siguiente» (onb)",
+  "light bienvenida 3 tras onb-next «Siguiente» (onb)",
+  "light bienvenida 4 tras onb-next «Siguiente» (onb)",
+  "light bienvenida 5 tras onb-next «Siguiente» (onb)",
+  "light bienvenida 6 tras onb-next «Siguiente» (onb)",
+  "light bienvenida 7 tras onb-next «Siguiente» (onb)",
+  "light bienvenida 8 tras onb-next «Siguiente» (onb)",
+  "light Armá tu plan paso 0",
+  "light Armá tu plan paso 1",
+  "light Armá tu plan paso 2",
+  "light Armá tu plan paso 3",
+  "light Armá tu plan paso 4",
+  "light Armá tu plan paso 5",
+  "light Armá tu plan paso 6",
+  "dark bienvenida 0",
+  "dark bienvenida 1 tras onb-next «Empezar» (onb)",
+  "dark bienvenida 2 tras onb-next «Siguiente» (onb)",
+  "dark bienvenida 3 tras onb-next «Siguiente» (onb)",
+  "dark bienvenida 4 tras onb-next «Siguiente» (onb)",
+  "dark bienvenida 5 tras onb-next «Siguiente» (onb)",
+  "dark bienvenida 6 tras onb-next «Siguiente» (onb)",
+  "dark bienvenida 7 tras onb-next «Siguiente» (onb)",
+  "dark bienvenida 8 tras onb-next «Siguiente» (onb)",
+  "dark Armá tu plan paso 0",
+  "dark Armá tu plan paso 1",
+  "dark Armá tu plan paso 2",
+  "dark Armá tu plan paso 3",
+  "dark Armá tu plan paso 4",
+  "dark Armá tu plan paso 5",
+  "dark Armá tu plan paso 6"
+ ],
+ "err": [],
+ "wizAbierto": "fn"
+}

@@ -1,0 +1,49 @@
+[
+{
+"id": "K6_v7109",
+"base": "t111",
+"cmd": [
+"python3",
+"v7109test.py"
+],
+"env": {
+"V7109_HTML": "{APP}/index.html",
+"V7109_BASE": "0"
+},
+"mut": {
+"antes": "clr?Math.ceil(cents(aB-pX)-1e-9):0",
+"despues": "0"
+},
+"ctl": "c111_v7109",
+"que": "Faltan: sin lo que falta para terminar",
+"tope": 7000
+},
+{
+"id": "c111_p8",
+"base": "t111",
+"cmd": [
+"python3",
+"v770test.py"
+],
+"env": {
+"SOLO": "t70-p8"
+}
+},
+{
+"id": "F8a_p8",
+"base": "t111",
+"cmd": [
+"python3",
+"v770test.py"
+],
+"env": {
+"SOLO": "t70-p8"
+},
+"mut": {
+"antes": "return m>0?t('ach_miss_amt',{amount:money(m)}):'';}",
+"despues": "return m>0?t('ach_miss_amt',{amount:money(m+1)}):'';}"
+},
+"ctl": "c111_p8",
+"que": "logros: te faltan ₡X +₡1 (M24)"
+}
+]

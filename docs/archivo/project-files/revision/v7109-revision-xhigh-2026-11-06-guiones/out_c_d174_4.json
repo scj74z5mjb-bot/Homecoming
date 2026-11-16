@@ -1,0 +1,548 @@
+{
+ "app_v7109": {
+  "res": [
+   {
+    "rows": [
+     [
+      "onb0",
+      "OK",
+      18857,
+      0,
+      18857,
+      18857,
+      "",
+      "",
+      ""
+     ],
+     [
+      "d1",
+      "OK",
+      24950,
+      0,
+      24950,
+      24950,
+      "",
+      "",
+      ""
+     ],
+     [
+      "d3",
+      "OK",
+      18260,
+      0,
+      18260,
+      18260,
+      "",
+      "",
+      ""
+     ],
+     [
+      "d2",
+      "pend",
+      12737,
+      12738,
+      0,
+      25475,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 87542,
+    "pm": 74805,
+    "left": 799957,
+    "hoy": {
+     "big": 12737,
+     "btn": {
+      "id": "d2",
+      "a": 12737
+     },
+     "done": null,
+     "until": "₡799,957"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 1250000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -350001,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Pagado ✓",
+      "amt": -74805,
+      "ok": true
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -12737,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar",
+      "amt": -12500,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 799957
+    },
+    "top": 799957,
+    "sheet": {
+     "porpagar": 12737,
+     "pagaste": 74805,
+     "rows": [
+      {
+       "id": "onb0",
+       "done": true,
+       "amt": 18857,
+       "sm": "✓"
+      },
+      {
+       "id": "d1",
+       "done": true,
+       "amt": 24950,
+       "sm": "✓"
+      },
+      {
+       "id": "d3",
+       "done": true,
+       "amt": 18260,
+       "sm": "✓"
+      },
+      {
+       "id": "d2",
+       "done": false,
+       "amt": 12737,
+       "sm": "Faltan ₡12,737"
+      }
+     ],
+     "btn": {
+      "id": "d2",
+      "a": 12737
+     }
+    },
+    "split": {
+     "rows": [
+      {
+       "id": "onb0",
+       "amt": 18857
+      },
+      {
+       "id": "d1",
+       "amt": 24950
+      },
+      {
+       "id": "d3",
+       "amt": 18260
+      },
+      {
+       "id": "d2",
+       "amt": 12737
+      }
+     ],
+     "hint": "Suman ₡87,542: más que tu pago del mes (₡68,685). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual."
+    },
+    "q": null,
+    "qs": null,
+    "eng": {
+     "mode": "share",
+     "ids": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "bud": 49828,
+     "short": true,
+     "alloc": null,
+     "amin": null,
+     "regX": [
+      24950,
+      12737.5,
+      18260
+     ]
+    },
+    "yi": 0,
+    "balances": {
+     "d1": 472567.49,
+     "d2": 193411,
+     "d3": 82928.25
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7108": {
+  "res": [
+   {
+    "rows": [
+     [
+      "onb0",
+      "OK",
+      18857,
+      0,
+      18857,
+      18857,
+      "",
+      "",
+      ""
+     ],
+     [
+      "d1",
+      "OK",
+      24950,
+      0,
+      24950,
+      24950,
+      "",
+      "",
+      ""
+     ],
+     [
+      "d3",
+      "OK",
+      18260,
+      0,
+      18260,
+      18260,
+      "",
+      "",
+      ""
+     ],
+     [
+      "d2",
+      "pend",
+      12737,
+      12738,
+      0,
+      25475,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 87542,
+    "pm": 74805,
+    "left": 799957,
+    "hoy": {
+     "big": 12737,
+     "btn": {
+      "id": "d2",
+      "a": 12737
+     },
+     "done": null,
+     "until": "₡799,957"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 1250000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -350001,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Pagado ✓",
+      "amt": -74805,
+      "ok": true
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -12737,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar",
+      "amt": -12500,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 799957
+    },
+    "top": 799957,
+    "sheet": {
+     "porpagar": 12737,
+     "pagaste": 74805,
+     "rows": [
+      {
+       "id": "onb0",
+       "done": true,
+       "amt": 18857,
+       "sm": "✓"
+      },
+      {
+       "id": "d1",
+       "done": true,
+       "amt": 24950,
+       "sm": "✓"
+      },
+      {
+       "id": "d3",
+       "done": true,
+       "amt": 18260,
+       "sm": "✓"
+      },
+      {
+       "id": "d2",
+       "done": false,
+       "amt": 12737,
+       "sm": "Faltan ₡12,737"
+      }
+     ],
+     "btn": {
+      "id": "d2",
+      "a": 12737
+     }
+    },
+    "split": {
+     "rows": [
+      {
+       "id": "onb0",
+       "amt": 18857
+      },
+      {
+       "id": "d1",
+       "amt": 24950
+      },
+      {
+       "id": "d3",
+       "amt": 18260
+      },
+      {
+       "id": "d2",
+       "amt": 12737
+      }
+     ],
+     "hint": "Suman ₡87,542: más que tu pago del mes (₡68,685). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual."
+    },
+    "q": null,
+    "qs": null,
+    "eng": {
+     "mode": "share",
+     "ids": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "bud": 49828,
+     "short": true,
+     "alloc": null,
+     "amin": null,
+     "regX": [
+      24950,
+      12737.5,
+      18260
+     ]
+    },
+    "yi": 0,
+    "balances": {
+     "d1": 472567.49,
+     "d2": 193411,
+     "d3": 82928.25
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7107": {
+  "res": [
+   {
+    "rows": [
+     [
+      "onb0",
+      "OK",
+      18857,
+      0,
+      18857,
+      18857,
+      "",
+      "",
+      ""
+     ],
+     [
+      "d1",
+      "OK",
+      24950,
+      0,
+      24950,
+      24950,
+      "",
+      "",
+      ""
+     ],
+     [
+      "d3",
+      "OK",
+      18260,
+      0,
+      18260,
+      18260,
+      "",
+      "",
+      ""
+     ],
+     [
+      "d2",
+      "pend",
+      12737,
+      12738,
+      0,
+      25475,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "T": 87542,
+    "pm": 74805,
+    "left": 799957,
+    "hoy": {
+     "big": 12737,
+     "btn": {
+      "id": "d2",
+      "a": 12737
+     },
+     "done": null,
+     "until": "₡799,957"
+    },
+    "tm": [
+     {
+      "lab": "Te llega al mes",
+      "sm": "",
+      "amt": 1250000,
+      "ok": false
+     },
+     {
+      "lab": "Lo básico",
+      "sm": "",
+      "amt": -350001,
+      "ok": false
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Pagado ✓",
+      "amt": -74805,
+      "ok": true
+     },
+     {
+      "lab": "Tus deudas",
+      "sm": "Por pagar",
+      "amt": -12737,
+      "ok": false
+     },
+     {
+      "lab": "Ahorro de emergencia",
+      "sm": "Por apartar",
+      "amt": -12500,
+      "ok": false
+     }
+    ],
+    "tmTot": {
+     "lab": "Lo que te queda",
+     "amt": 799957
+    },
+    "top": 799957,
+    "sheet": {
+     "porpagar": 12737,
+     "pagaste": 74805,
+     "rows": [
+      {
+       "id": "onb0",
+       "done": true,
+       "amt": 18857,
+       "sm": "✓"
+      },
+      {
+       "id": "d1",
+       "done": true,
+       "amt": 24950,
+       "sm": "✓"
+      },
+      {
+       "id": "d3",
+       "done": true,
+       "amt": 18260,
+       "sm": "✓"
+      },
+      {
+       "id": "d2",
+       "done": false,
+       "amt": 12737,
+       "sm": "Faltan ₡12,737"
+      }
+     ],
+     "btn": {
+      "id": "d2",
+      "a": 12737
+     }
+    },
+    "split": {
+     "rows": [
+      {
+       "id": "onb0",
+       "amt": 18857
+      },
+      {
+       "id": "d1",
+       "amt": 24950
+      },
+      {
+       "id": "d3",
+       "amt": 18260
+      },
+      {
+       "id": "d2",
+       "amt": 12737
+      }
+     ],
+     "hint": "Suman ₡87,542: más que tu pago del mes (₡68,685). Es lo que ya pagaste este mes más los pagos que faltan, que se pagan igual."
+    },
+    "q": null,
+    "qs": null,
+    "eng": {
+     "mode": "share",
+     "ids": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "bud": 49828,
+     "short": true,
+     "alloc": null,
+     "amin": null,
+     "regX": [
+      24950,
+      12737.5,
+      18260
+     ]
+    },
+    "yi": 0,
+    "balances": {
+     "d1": 472567.49,
+     "d2": 193411,
+     "d3": 82928.25
+    }
+   }
+  ],
+  "errs": []
+ }
+}

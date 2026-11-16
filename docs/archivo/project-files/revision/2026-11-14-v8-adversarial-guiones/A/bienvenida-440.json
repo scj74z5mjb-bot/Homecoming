@@ -1,0 +1,636 @@
+[
+ {
+  "campo": "day",
+  "carga": "-500",
+  "nota": [
+   "sal rechazado «El día que toca pagar va del 1 al 31.» campo=400,000"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "campo": "day",
+  "carga": "0",
+  "nota": [
+   "sal rechazado «El día que toca pagar va del 1 al 31.» campo=400,000"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "campo": "day",
+  "carga": "1e308",
+  "nota": [
+   "sal rechazado «El día que toca pagar va del 1 al 31.» campo=400,000"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "campo": "day",
+  "carga": "NaN",
+  "nota": [
+   "sal rechazado «El día que toca pagar va del 1 al 31.» campo=400,000"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "campo": "day",
+  "carga": "1.5",
+  "nota": [
+   "sal rechazado «El día que toca pagar va del 1 al 31.» campo=400,000"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "1.5",
+  "caso": "1.5"
+ },
+ {
+  "campo": "day",
+  "carga": "",
+  "nota": [
+   "sal rechazado «El día que toca pagar va del 1 al 31.» campo=400,000"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "campo": "day",
+  "carga": "🏠💸",
+  "nota": [
+   "sal rechazado «El día que toca pagar va del 1 al 31.» campo=400,000"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "campo": "day",
+  "carga": "<img src=x onerror=_",
+  "nota": [
+   "sal rechazado «El día que toca pagar va del 1 al 31.» campo=400,000"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "campo": "day",
+  "carga": "1",
+  "nota": [],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 1,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "campo": "day",
+  "carga": "32",
+  "nota": [
+   "sal rechazado «El día que toca pagar va del 1 al 31.» campo=400,000"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "32",
+  "caso": "32"
+ },
+ {
+  "campo": "day",
+  "carga": "31",
+  "nota": [],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 31,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "31",
+  "caso": "31"
+ },
+ {
+  "campo": "day",
+  "carga": "07",
+  "nota": [],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 7,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "007",
+  "caso": "007"
+ },
+ {
+  "campo": "hw",
+  "carga": "-500",
+  "nota": [
+   "horas rechazado «Poné un número entre 1 y 112, o tocá «No sé».»"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "neg",
+  "caso": "neg"
+ },
+ {
+  "campo": "hw",
+  "carga": "0",
+  "nota": [
+   "horas rechazado «Poné un número entre 1 y 112, o tocá «No sé».»"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "cero",
+  "caso": "cero"
+ },
+ {
+  "campo": "hw",
+  "carga": "1e308",
+  "nota": [
+   "horas rechazado «Poné un número entre 1 y 112, o tocá «No sé».»"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "1e308",
+  "caso": "1e308"
+ },
+ {
+  "campo": "hw",
+  "carga": "NaN",
+  "nota": [
+   "horas rechazado «Poné un número entre 1 y 112, o tocá «No sé».»"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "NaN",
+  "caso": "NaN"
+ },
+ {
+  "campo": "hw",
+  "carga": "1.5",
+  "nota": [],
+  "rev": {
+   "n": "11",
+   "big": "11 h",
+   "lead": "₡500,000, a ₡44,444 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 9,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "1.5",
+  "caso": "1.5"
+ },
+ {
+  "campo": "hw",
+  "carga": "",
+  "nota": [
+   "horas rechazado «Poné un número entre 1 y 112, o tocá «No sé».»"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "campo": "hw",
+  "carga": "🏠💸",
+  "nota": [
+   "horas rechazado «Poné un número entre 1 y 112, o tocá «No sé».»"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "campo": "hw",
+  "carga": "<img src=x onerror=_",
+  "nota": [
+   "horas rechazado «Poné un número entre 1 y 112, o tocá «No sé».»"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "campo": "hw",
+  "carga": "1",
+  "nota": [],
+  "rev": {
+   "n": "5",
+   "big": "5 h",
+   "lead": "₡500,000, a ₡100,000 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 4,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "uno",
+  "caso": "uno"
+ },
+ {
+  "campo": "hw",
+  "carga": "113",
+  "nota": [
+   "horas rechazado «Poné un número entre 1 y 112, o tocá «No sé».»"
+  ],
+  "rev": {
+   "n": "216",
+   "big": "216 h",
+   "lead": "₡500,000, a ₡2,312 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 173,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "113",
+  "caso": "113"
+ },
+ {
+  "campo": "hw",
+  "carga": "112",
+  "nota": [],
+  "rev": {
+   "n": "606",
+   "big": "606 h",
+   "lead": "₡500,000, a ₡825 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 485,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "112",
+  "caso": "112"
+ },
+ {
+  "campo": "hw",
+  "carga": "0.5",
+  "nota": [],
+  "rev": {
+   "n": "5",
+   "big": "5 h",
+   "lead": "₡500,000, a ₡100,000 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 4,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "0.5",
+  "caso": "0.5"
+ },
+ {
+  "campo": "hw",
+  "carga": "1",
+  "nota": [],
+  "rev": {
+   "n": "5",
+   "big": "5 h",
+   "lead": "₡500,000, a ₡100,000 la hora de trabajo"
+  },
+  "S": {
+   "name": "Ana",
+   "salary": 400000,
+   "hours": 4,
+   "payday": 15,
+   "budget": 50000,
+   "bal": 500000,
+   "min": 50000,
+   "onb": true
+  },
+  "mal": [],
+  "err": [],
+  "et": "1",
+  "caso": "1"
+ }
+]

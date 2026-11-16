@@ -1,0 +1,200 @@
+{
+ "estados": 60,
+ "R2": {
+  "ok": 60,
+  "mal": [],
+  "filas_pagadas_sin_check": 0,
+  "vivas_sin_filas": 0,
+  "a_medias": 27,
+  "quitadas_con_pago": 14,
+  "casos_nm": 23,
+  "casos_por_pagar": 11
+ },
+ "R3": {
+  "ok": 60,
+  "mal": [],
+  "con_mes": 10,
+  "sin_mes": 20,
+  "meta": 17,
+  "cambio_de_anio": 8,
+  "grande_igual": 60,
+  "frase_igual": 60
+ },
+ "R4": {
+  "ok": 2,
+  "mal": [
+   [
+    1,
+    [
+     "R4_jar",
+     "115 h to go for A quarter.",
+     "114 h to go for A quarter.",
+     405,
+     405
+    ]
+   ],
+   [
+    2,
+    [
+     "R4_jar",
+     "Faltan 9 h para Una jornada completa.",
+     "Faltan 8 h para Una jornada completa.",
+     0,
+     0
+    ]
+   ],
+   [
+    3,
+    [
+     "R4_jar",
+     "107 h to go for A month of work.",
+     "106 h to go for A month of work.",
+     67,
+     67
+    ]
+   ],
+   [
+    5,
+    [
+     "R4_jar",
+     "12 h to go for A month of work.",
+     "11 h to go for A month of work.",
+     162,
+     162
+    ]
+   ],
+   [
+    6,
+    [
+     "R4_jar",
+     "16 h to go for A week of work.",
+     "15 h to go for A week of work.",
+     25,
+     25
+    ]
+   ],
+   [
+    7,
+    [
+     "R4_jar",
+     "104 h to go for A quarter.",
+     "103 h to go for A quarter.",
+     416,
+     416
+    ]
+   ],
+   [
+    8,
+    [
+     "R4_jar",
+     "Faltan 8 h para Una jornada completa.",
+     "Faltan 7 h para Una jornada completa.",
+     1,
+     1
+    ]
+   ],
+   [
+    9,
+    [
+     "R4_jar",
+     "Faltan 130 h para Dos meses.",
+     "Faltan 129 h para Dos meses.",
+     217,
+     217
+    ]
+   ],
+   [
+    10,
+    [
+     "R4_jar",
+     "Faltan 98 h para Un mes de trabajo.",
+     "Faltan 97 h para Un mes de trabajo.",
+     76,
+     76
+    ]
+   ],
+   [
+    11,
+    [
+     "R4_jar",
+     "Faltan 458 h para Medio año.",
+     "Faltan 457 h para Medio año.",
+     581,
+     581
+    ]
+   ],
+   [
+    12,
+    [
+     "R4_jar",
+     "Faltan 5 h para Una jornada completa.",
+     "Faltan 4 h para Una jornada completa.",
+     4,
+     4
+    ]
+   ],
+   [
+    13,
+    [
+     "R4_jar",
+     "9 h to go for A full day.",
+     "8 h to go for A full day.",
+     0,
+     0
+    ]
+   ]
+  ],
+  "jar_ok": 2,
+  "lineas": 644,
+  "lineas_por_g": {
+   "ontime": 236,
+   "hours": 261,
+   "extra": 82,
+   "cushion": 65
+  },
+  "album_igual": 60,
+  "ahorro_igual_paso": 24,
+  "ahorro_paso_mal": [
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "faltan ₡1",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ],
+   [
+    "linea_con_meta_cumplida",
+    "fund3",
+    "₡1 to go",
+    {
+     "ess": 50014.62,
+     "fb": 150043.86
+    }
+   ]
+  ],
+  "miles": 92
+ },
+ "errores_consola": [
+  "v7651: console: Failed to load resource: net::ERR_FILE_NOT_FOUND"
+ ]
+}

@@ -1,0 +1,2284 @@
+[
+ {
+  "k": 21,
+  "met": "snowball",
+  "app": "Banco Azul queda en cero en abril de 2027 ₡33,001 pasan a Visa Roja",
+  "app2": "Banco Azul queda en cero en abril de 2027 ₡33,001 pasan a Visa Roja",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 7,
+  "plan": 62001,
+  "bueno": 62001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 539000,
+     "apr": 18,
+     "min": 54000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 304620.0,
+     "apr": 24,
+     "min": 33000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 12,
+     "min": 9000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 33000,
+     "interest": 6620.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 90900,
+     "interest": 900.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 116002,
+   "met": "snowball",
+   "monto": 60000
+  }
+ },
+ {
+  "k": 26,
+  "met": "avalanche",
+  "app": "Banco Azul queda en cero en diciembre de 2026 ₡8,000 pasan a Moto Verde",
+  "app2": "Banco Azul queda en cero en diciembre de 2026 ₡8,000 pasan a Moto Verde",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 3,
+  "plan": 182000,
+  "bueno": 182000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 36,
+     "min": 24000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 268000,
+     "apr": 24,
+     "min": 8000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 458000,
+     "apr": 0,
+     "min": 23000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 492340,
+     "interest": 14340.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 8000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 205000,
+   "met": "avalanche",
+   "monto": 1000
+  }
+ },
+ {
+  "k": 29,
+  "met": "snowball",
+  "app": "Visa Roja queda en cero en abril de 2027 ₡16,000 pasan a Banco Azul",
+  "app2": "Visa Roja queda en cero en abril de 2027 ₡46,000 pasan a Banco Azul",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 7,
+  "plan": 46000,
+  "bueno": 46000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 239175.0,
+     "apr": 30,
+     "min": 16000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 299000,
+     "apr": 30,
+     "min": 30000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "cuotas",
+     "balance": 0.0,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 342050.0,
+     "apr": 12,
+     "min": 18000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 96000,
+     "interest": 8175.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 70000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 18000,
+     "interest": 3550.0,
+     "ins": 1500,
+     "extra": false
+    }
+   ],
+   "bud": 94000,
+   "met": "snowball",
+   "monto": 60000
+  }
+ },
+ {
+  "k": 40,
+  "met": "snowball",
+  "app": "Banco Azul queda en cero en marzo de 2027 ₡24,000 pasan a Casa Gris",
+  "app2": "Banco Azul queda en cero en marzo de 2027 ₡24,000 pasan a Casa Gris",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 6,
+  "plan": 35001,
+  "bueno": 35001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 36.48,
+     "min": 11000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 144880.0,
+     "apr": 24,
+     "min": 24000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 266000,
+     "apr": 24,
+     "min": 13000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "card",
+     "balance": 267520.0,
+     "apr": 24,
+     "min": 28000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 117935,
+     "interest": 3435.2,
+     "ins": 1500,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-10-08",
+     "total": 0.2,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p2",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 11000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 104000,
+     "interest": 4880.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 14000,
+     "interest": 5520.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p5",
+     "debt": "d3",
+     "date": "2026-09-20",
+     "total": 28000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 76001,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 44,
+  "met": "avalanche",
+  "app": "Moto Verde queda en cero en enero de 2027 ₡36,000 pasan a Casa Gris",
+  "app2": "Moto Verde queda en cero en enero de 2027 ₡36,000 pasan a Casa Gris",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 4,
+  "plan": 153002,
+  "bueno": 153002,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 12,
+     "min": 37000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 36,
+     "min": 20000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 356000,
+     "apr": 24,
+     "min": 36000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 508480.0,
+     "apr": 24,
+     "min": 26000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 372690,
+     "interest": 3690.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 37000.45,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 203940,
+     "interest": 5940.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 20000.45,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 26000,
+     "interest": 10480.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 179002,
+   "met": "avalanche",
+   "monto": 1000
+  }
+ },
+ {
+  "k": 64,
+  "met": "snowball",
+  "app": "Banco Azul queda en cero en diciembre de 2026 ₡48,051 pasan a Visa Roja",
+  "app2": "Banco Azul queda en cero en diciembre de 2026 ₡48,051 pasan a Visa Roja",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 3,
+  "plan": 180001,
+  "bueno": 180001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 301600.0,
+     "apr": 30,
+     "min": 12000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 212319.0,
+     "apr": 12,
+     "min": 17000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 18,
+     "min": 13000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 567000,
+     "apr": 0,
+     "min": 17000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 92000,
+     "interest": 9600.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 128051,
+     "interest": 3370.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 131950,
+     "interest": 1950.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 209001,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 76,
+  "met": "avalanche",
+  "app": "Casa Gris queda en cero en marzo de 2027 ₡8,000 pasan a Visa Roja",
+  "app2": "Casa Gris queda en cero en marzo de 2027 ₡8,000 pasan a Visa Roja",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 6,
+  "plan": 13001,
+  "bueno": 13001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 235590.0,
+     "apr": 12,
+     "min": 26000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 315200.0,
+     "apr": 12,
+     "min": 16000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 36,
+     "min": 5000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 54010.0,
+     "apr": 36,
+     "min": 8000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 26000,
+     "interest": 2590.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 8000,
+     "interest": 3200.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 118450,
+     "interest": 3450.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 88000,
+     "interest": 5010.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d3",
+     "date": "2026-10-08",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "bud": 55002,
+   "met": "avalanche",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 109,
+  "met": "snowball",
+  "app": "Banco Azul queda en cero en noviembre de 2026 ₡90,001 pasan a Casa Gris",
+  "app2": "Banco Azul queda en cero en noviembre de 2026 ₡67,001 pasan a Casa Gris",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 2,
+  "plan": 90001,
+  "bueno": 90001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 489000,
+     "apr": 36,
+     "min": 15000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 115999.0,
+     "apr": 0,
+     "min": 7000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 18,
+     "min": 23000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 212900.0,
+     "apr": 30,
+     "min": 24000.45,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 33501,
+     "interest": 0.0,
+     "ins": 1500,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 467915,
+     "interest": 6915.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 29000,
+     "interest": 5900.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 129002,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 116,
+  "met": "snowball",
+  "app": "Visa Roja queda en cero en diciembre de 2026 ₡104,001 pasan a Moto Verde",
+  "app2": "Visa Roja queda en cero en diciembre de 2026 ₡88,001 pasan a Moto Verde",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 3,
+  "plan": 104001,
+  "bueno": 104001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 278000,
+     "apr": 36.48,
+     "min": 28000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 0,
+     "min": 16000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 577120.0,
+     "apr": 24,
+     "min": 17000.45,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 28000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 324000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 16000.45,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 17000,
+     "interest": 11620.0,
+     "ins": 1500,
+     "extra": false
+    }
+   ],
+   "bud": 121002,
+   "met": "snowball",
+   "monto": 300000
+  }
+ },
+ {
+  "k": 117,
+  "met": "avalanche",
+  "app": "Visa Roja queda en cero en diciembre de 2026 ₡24,000 pasan a Banco Azul",
+  "app2": "Visa Roja queda en cero en diciembre de 2026 ₡24,000 pasan a Banco Azul",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 3,
+  "plan": 91001,
+  "bueno": 91001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 148350.0,
+     "apr": 36,
+     "min": 24000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 520800.0,
+     "apr": 36,
+     "min": 56000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 36,
+     "min": 7000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "card",
+     "balance": 224470.0,
+     "apr": 12,
+     "min": 25000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 104000,
+     "interest": 7350.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 24000.45,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 56000,
+     "interest": 16800.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 67001,
+     "interest": 2220.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d2",
+     "date": "2026-10-08",
+     "total": 9219.0,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p5",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 25000,
+     "interest": 2470.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 172001,
+   "met": "avalanche",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 122,
+  "met": "snowball",
+  "app": "Banco Azul queda en cero en mayo de 2027 ₡50,000 pasan a Visa Roja",
+  "app2": "Banco Azul queda en cero en mayo de 2027 ₡70,000 pasan a Visa Roja",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 8,
+  "plan": 70000,
+  "bueno": 70000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 380010.0,
+     "apr": 12,
+     "min": 20000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 385000.0,
+     "apr": 36,
+     "min": 50000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "cuotas",
+     "balance": 100000,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "cuotas",
+     "balance": 0.0,
+     "apr": 0,
+     "min": 15000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 25000,
+     "interest": 4010.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 130000,
+     "interest": 15000.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 50000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 120000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d3",
+     "date": "2026-09-20",
+     "total": 15000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 100000,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 123,
+  "met": "snowball",
+  "app": "Banco Azul queda en cero en febrero de 2027 ₡25,001 pasan a Moto Verde",
+  "app2": "Banco Azul queda en cero en febrero de 2027 ₡25,001 pasan a Moto Verde",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 5,
+  "plan": 69003,
+  "bueno": 69003,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 18,
+     "min": 23000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 252000,
+     "apr": 36,
+     "min": 25000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 524000,
+     "apr": 0,
+     "min": 26000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 24,
+     "min": 16000.45,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 236495,
+     "interest": 3495.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 23000.45,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 25000.45,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 334020,
+     "interest": 6520.0,
+     "ins": 1500,
+     "extra": false
+    }
+   ],
+   "bud": 95004,
+   "met": "snowball",
+   "monto": 300000
+  }
+ },
+ {
+  "k": 155,
+  "met": "avalanche",
+  "app": "Visa Roja queda en cero en diciembre de 2026 ₡18,000 pasan a Banco Azul",
+  "app2": "Visa Roja queda en cero en diciembre de 2026 ₡18,000 pasan a Banco Azul",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 3,
+  "plan": 112001,
+  "bueno": 112001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 154625.0,
+     "apr": 18,
+     "min": 18000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 478500.0,
+     "apr": 0,
+     "min": 25000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 18,
+     "min": 26000.45,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 30,
+     "min": 8000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 23000,
+     "interest": 2625.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 25000,
+     "interest": 0.0,
+     "ins": 1500,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 25000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 535390,
+     "interest": 7890.0,
+     "ins": 1500,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 264450,
+     "interest": 6450.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 137001,
+   "met": "avalanche",
+   "monto": 300000
+  }
+ },
+ {
+  "k": 169,
+  "met": "avalanche",
+  "app": "Banco Azul queda en cero en marzo de 2027 ₡8,000 pasan a Moto Verde",
+  "app2": "Banco Azul queda en cero en marzo de 2027 ₡8,000 pasan a Moto Verde",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 6,
+  "plan": 33000,
+  "bueno": 33000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 36,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 150100.0,
+     "apr": 24,
+     "min": 8000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 574000.0,
+     "apr": 0,
+     "min": 18000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 67980,
+     "interest": 1980.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 8000,
+     "interest": 3100.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 23000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-09-20",
+     "total": 18000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 51000,
+   "met": "avalanche",
+   "monto": 1000
+  }
+ },
+ {
+  "k": 187,
+  "met": "snowball",
+  "app": "Visa Roja queda en cero en junio de 2027 ₡38,000 pasan a Moto Verde",
+  "app2": "Visa Roja queda en cero en junio de 2027 ₡38,000 pasan a Moto Verde",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 9,
+  "plan": 51001,
+  "bueno": 51001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 375000,
+     "apr": 24,
+     "min": 38000.45,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 24,
+     "min": 13000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 362000,
+     "apr": 36.48,
+     "min": 11000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 270300,
+     "interest": 5300.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 62001,
+   "met": "snowball",
+   "monto": 60000
+  }
+ },
+ {
+  "k": 217,
+  "met": "snowball",
+  "app": "Visa Roja queda en cero en junio de 2027 ₡48,000 pasan a Banco Azul",
+  "app2": "Visa Roja queda en cero en junio de 2027 ₡48,000 pasan a Banco Azul",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 9,
+  "plan": 73000,
+  "bueno": 73000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 428780.0,
+     "apr": 12,
+     "min": 48000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 283000,
+     "apr": 24,
+     "min": 8000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 24,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 24000,
+     "interest": 4780.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-10-08",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 38760,
+     "interest": 760.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-09-20",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 81001,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 232,
+  "met": "snowball",
+  "app": "Visa Roja queda en cero en mayo de 2027 ₡24,000 pasan a Banco Azul",
+  "app2": "Visa Roja queda en cero en mayo de 2027 ₡24,000 pasan a Banco Azul",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 8,
+  "plan": 35000,
+  "bueno": 35000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 223450.0,
+     "apr": 12,
+     "min": 24000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 361760.0,
+     "apr": 24,
+     "min": 19000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "cuotas",
+     "balance": 95000.0,
+     "apr": 0,
+     "min": 10000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 36,
+     "min": 6000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 24000,
+     "interest": 2450.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 24000,
+     "interest": 7760.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-08",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 5000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 115360,
+     "interest": 3360.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 64000,
+   "met": "snowball",
+   "monto": 60000
+  }
+ },
+ {
+  "k": 239,
+  "met": "snowball",
+  "app": "Visa Roja queda en cero en septiembre de 2027 ₡10,000 pasan a Moto Verde",
+  "app2": "Banco Azul queda en cero en noviembre de 2026 ₡11,000 pasan a Visa Roja",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 12,
+  "plan": 21000,
+  "bueno": 21000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 196040.0,
+     "apr": 24,
+     "min": 10000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 0.2,
+     "apr": 36.48,
+     "min": 11000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 305000,
+     "apr": 30,
+     "min": 15000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 10000,
+     "interest": 4040.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 111283,
+     "interest": 3283.2,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-09-20",
+     "total": 15000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 36001,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 241,
+  "met": "snowball",
+  "app": "Visa Roja queda en cero en diciembre de 2026 ₡148,470 pasan a Banco Azul",
+  "app2": "Visa Roja queda en cero en diciembre de 2026 ₡148,470 pasan a Banco Azul",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 3,
+  "plan": 202000,
+  "bueno": 202000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 468000,
+     "apr": 24,
+     "min": 47000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 553920.0,
+     "apr": 24,
+     "min": 57000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 505975.0,
+     "apr": 30,
+     "min": 26000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 12,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 28500,
+     "interest": 11420.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 26000,
+     "interest": 12975.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 53530,
+     "interest": 530.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 285000,
+   "met": "snowball",
+   "monto": 60000
+  }
+ },
+ {
+  "k": 244,
+  "met": "snowball",
+  "app": "Visa Roja queda en cero en noviembre de 2026 ₡35,000 pasan a Moto Verde",
+  "app2": "Visa Roja queda en cero en noviembre de 2026 ₡35,000 pasan a Moto Verde",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 2,
+  "plan": 70000,
+  "bueno": 70000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 80000,
+     "apr": 30,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 0,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 167360.0,
+     "apr": 36,
+     "min": 21000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-09-20",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 35000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 21000,
+     "interest": 6360.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d2",
+     "date": "2026-10-08",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    }
+   ],
+   "bud": 91000,
+   "met": "snowball",
+   "monto": 300000
+  }
+ },
+ {
+  "k": 248,
+  "met": "avalanche",
+  "app": "Banco Azul queda en cero en febrero de 2027 ₡23,000 pasan a Visa Roja",
+  "app2": "Banco Azul queda en cero en febrero de 2027 ₡23,000 pasan a Visa Roja",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 5,
+  "plan": 142000,
+  "bueno": 142000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 536000.0,
+     "apr": 36,
+     "min": 16000.45,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 441000.0,
+     "apr": 36,
+     "min": 23000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 36.48,
+     "min": 59000,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 16000,
+     "interest": 16080.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 11500,
+     "interest": 13530.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-08",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 607936,
+     "interest": 17936.0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 158001,
+   "met": "avalanche",
+   "monto": 1000
+  }
+ },
+ {
+  "k": 284,
+  "met": "snowball",
+  "app": "Moto Verde queda en cero en julio de 2027 ₡33,000 pasan a Visa Roja",
+  "app2": "Moto Verde queda en cero en julio de 2027 ₡33,000 pasan a Visa Roja",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 10,
+  "plan": 38001,
+  "bueno": 38001,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "loan",
+     "balance": 227529.0,
+     "apr": 12,
+     "min": 13000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "card",
+     "balance": 538525.0,
+     "apr": 30,
+     "min": 16000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 301000,
+     "apr": 30,
+     "min": 33000.45,
+     "due": 15,
+     "ins": 0
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 18001,
+     "interest": 2530.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d0",
+     "date": "2026-10-08",
+     "total": 10000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 16000,
+     "interest": 13525.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-08",
+     "total": 30000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p4",
+     "debt": "d2",
+     "date": "2026-09-20",
+     "total": 33000.45,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 67001,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 289,
+  "met": "snowball",
+  "app": "Banco Azul queda en cero en noviembre de 2026 ₡77,585 pasan a Visa Roja",
+  "app2": "Casa Gris queda en cero en noviembre de 2026 ₡66,415 pasan a Visa Roja",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 2,
+  "plan": 167499,
+  "bueno": 167499,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 312800.0,
+     "apr": 24,
+     "min": 34000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 80680.0,
+     "apr": 18,
+     "min": 8000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "card",
+     "balance": 0.0,
+     "apr": 0,
+     "min": 5000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d3",
+     "onb": false,
+     "name": "Casa Gris",
+     "type": "loan",
+     "balance": 0.2,
+     "apr": 36.48,
+     "min": 6000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 34000,
+     "interest": 6800.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 72585,
+     "interest": 2265.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d1",
+     "date": "2026-09-20",
+     "total": 8000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p3",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 25000,
+     "interest": 0.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p4",
+     "debt": "d2",
+     "date": "2026-10-08",
+     "total": 25000.0,
+     "interest": 0,
+     "ins": 0,
+     "extra": true
+    },
+    {
+     "id": "p5",
+     "debt": "d2",
+     "date": "2026-09-20",
+     "total": 5000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p6",
+     "debt": "d3",
+     "date": "2026-10-05",
+     "total": 66415,
+     "interest": 1915.2,
+     "ins": 1500,
+     "extra": false
+    },
+    {
+     "id": "p7",
+     "debt": "d3",
+     "date": "2026-09-20",
+     "total": 6000,
+     "interest": 0,
+     "ins": 0,
+     "extra": false
+    }
+   ],
+   "bud": 203000,
+   "met": "snowball",
+   "monto": 15000
+  }
+ },
+ {
+  "k": 290,
+  "met": "snowball",
+  "app": "Visa Roja queda en cero en noviembre de 2026 ₡127,375 pasan a Banco Azul",
+  "app2": "Visa Roja queda en cero en noviembre de 2026 ₡127,375 pasan a Banco Azul",
+  "recibe_lo_de_mas": true,
+  "mes_cae": 2,
+  "plan": 167000,
+  "bueno": 167000,
+  "est": {
+   "hoy": [
+    {
+     "id": "d0",
+     "onb": false,
+     "name": "Visa Roja",
+     "type": "card",
+     "balance": 127625.0,
+     "apr": 24,
+     "min": 12000,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "onb": false,
+     "name": "Banco Azul",
+     "type": "loan",
+     "balance": 501000.0,
+     "apr": 36,
+     "min": 25000,
+     "due": 15,
+     "ins": 1500
+    },
+    {
+     "id": "d2",
+     "onb": false,
+     "name": "Moto Verde",
+     "type": "loan",
+     "balance": 0.0,
+     "apr": 36.48,
+     "min": 5000,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "ps": [
+    {
+     "id": "p0",
+     "debt": "d0",
+     "date": "2026-10-05",
+     "total": 127375,
+     "interest": 5000.0,
+     "ins": 0,
+     "extra": false
+    },
+    {
+     "id": "p1",
+     "debt": "d1",
+     "date": "2026-10-05",
+     "total": 12500,
+     "interest": 15030.0,
+     "ins": 1500,
+     "extra": false
+    },
+    {
+     "id": "p2",
+     "debt": "d2",
+     "date": "2026-10-05",
+     "total": 39625,
+     "interest": 1124.8,
+     "ins": 1500,
+     "extra": false
+    }
+   ],
+   "bud": 192000,
+   "met": "snowball",
+   "monto": 1000
+  }
+ }
+]

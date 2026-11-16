@@ -1,0 +1,15 @@
+== r9-01
+Traceback (most recent call last):
+  File "/home/user/Homecoming/pruebas/v751/r9-01.py", line 10, in <module>
+    from playwright.async_api import async_playwright
+ModuleNotFoundError: No module named 'playwright'
+== r9-02
+Traceback (most recent call last):
+  File "/home/user/Homecoming/pruebas/v751/r9-02.py", line 10, in <module>
+    from playwright.async_api import async_playwright
+ModuleNotFoundError: No module named 'playwright'
+== r9-05
+Traceback (most recent call last):
+  File "/home/user/Homecoming/pruebas/v751/r9-05.py", line 9, in <module>
+    from playwright.async_api import async_playwright
+ModuleNotFoundError: No module named 'playwright'

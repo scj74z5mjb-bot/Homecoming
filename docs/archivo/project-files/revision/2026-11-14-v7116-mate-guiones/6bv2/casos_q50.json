@@ -1,0 +1,935 @@
+{
+ "s2_10": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 50002,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "loan",
+    "balance": 8948.0,
+    "apr": 30,
+    "min": 12000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "card",
+    "balance": 177502.4,
+    "apr": 36.48,
+    "min": 18000.45,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "g00",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-04",
+    "total": 60000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g01",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-09",
+    "total": 150000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "gx0",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-09",
+    "total": 30000,
+    "interest": 0,
+    "ins": 0,
+    "extra": true
+   },
+   {
+    "id": "g10",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-10-04",
+    "total": 60000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g11",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-10-10",
+    "total": 5000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p5",
+    "debt": "d0",
+    "date": "2026-10-05",
+    "total": 112002,
+    "interest": 2950.0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p6",
+    "debt": "d1",
+    "date": "2026-10-05",
+    "total": 9000,
+    "interest": 5502.4,
+    "ins": 0,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "s2_23": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 72001,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "loan",
+    "balance": 412000,
+    "apr": 36.48,
+    "min": 41000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "cuotas",
+    "balance": 75000,
+    "apr": 0,
+    "min": 15000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d2",
+    "onb": false,
+    "name": "Moto Verde",
+    "type": "loan",
+    "balance": 365000,
+    "apr": 24,
+    "min": 11000.45,
+    "due": 15,
+    "ins": 1500
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "g00",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-12",
+    "total": 100000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g01",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-04",
+    "total": 150000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g10",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-10-06",
+    "total": 5000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g11",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-10-02",
+    "total": 250000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "gp1",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-09-25",
+    "total": 50000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "s2_33": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 166001,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "loan",
+    "balance": 102000,
+    "apr": 36.48,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 116000,
+    "apr": 0,
+    "min": 6000.45,
+    "due": 15,
+    "ins": 1500
+   },
+   {
+    "id": "d2",
+    "onb": false,
+    "name": "Moto Verde",
+    "type": "card",
+    "balance": 0.0,
+    "apr": 0,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "g00",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-12",
+    "total": 100000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p1",
+    "debt": "d2",
+    "date": "2026-10-05",
+    "total": 72000,
+    "interest": 0.0,
+    "ins": 0,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "s2_46": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 17001,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 0.0,
+    "apr": 24,
+    "min": 7000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "card",
+    "balance": 20000,
+    "apr": 18,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "g00",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-03",
+    "total": 150000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "gp0",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-09-25",
+    "total": 50000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p2",
+    "debt": "d0",
+    "date": "2026-10-05",
+    "total": 69360,
+    "interest": 1360.0,
+    "ins": 0,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "s23_63": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 85001,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "loan",
+    "balance": 245840.0,
+    "apr": 24,
+    "min": 8000.45,
+    "due": 15,
+    "ins": 1500
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 127431.4,
+    "apr": 36.48,
+    "min": 7000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d2",
+    "onb": false,
+    "name": "Moto Verde",
+    "type": "loan",
+    "balance": 0.0,
+    "apr": 30,
+    "min": 5000,
+    "due": 15,
+    "ins": 1500
+   },
+   {
+    "id": "d3",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 14500.0,
+    "apr": 0,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "g00",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-07",
+    "total": 20000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p1",
+    "debt": "d0",
+    "date": "2026-10-05",
+    "total": 28000,
+    "interest": 5340.0,
+    "ins": 1500,
+    "extra": false
+   },
+   {
+    "id": "p2",
+    "debt": "d1",
+    "date": "2026-10-05",
+    "total": 7551,
+    "interest": 3982.4,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p3",
+    "debt": "d2",
+    "date": "2026-10-05",
+    "total": 40450,
+    "interest": 950.0,
+    "ins": 1500,
+    "extra": false
+   },
+   {
+    "id": "p4",
+    "debt": "d3",
+    "date": "2026-10-05",
+    "total": 14500,
+    "interest": 0.0,
+    "ins": 0,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "s29_16": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 238001,
+  "method": "avalanche",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "loan",
+    "balance": 33000,
+    "apr": 12,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 0.0,
+    "apr": 30,
+    "min": 18000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d2",
+    "onb": false,
+    "name": "Moto Verde",
+    "type": "card",
+    "balance": 568000,
+    "apr": 0,
+    "min": 57000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d3",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "loan",
+    "balance": 76000.0,
+    "apr": 0,
+    "min": 8000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "g00",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-09",
+    "total": 60000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g10",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-10-06",
+    "total": 5000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g11",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-10-02",
+    "total": 60000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p3",
+    "debt": "d1",
+    "date": "2026-10-05",
+    "total": 609875,
+    "interest": 14875.0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p4",
+    "debt": "d3",
+    "date": "2026-10-05",
+    "total": 4000,
+    "interest": 0.0,
+    "ins": 0,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "s1_46": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 227001,
+  "method": "avalanche",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "loan",
+    "balance": 12750.0,
+    "apr": 24,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 167359.0,
+    "apr": 12,
+    "min": 26000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d2",
+    "onb": false,
+    "name": "Moto Verde",
+    "type": "card",
+    "balance": 0.0,
+    "apr": 0,
+    "min": 40000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d3",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 61000,
+    "apr": 24,
+    "min": 6000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "g00",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-03",
+    "total": 20000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g01",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-08",
+    "total": 250000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g10",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-10-08",
+    "total": 5000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p3",
+    "debt": "d0",
+    "date": "2026-10-05",
+    "total": 12750,
+    "interest": 500.0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p4",
+    "debt": "d1",
+    "date": "2026-10-05",
+    "total": 99281,
+    "interest": 2640.0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p5",
+    "debt": "d2",
+    "date": "2026-10-05",
+    "total": 404000,
+    "interest": 0.0,
+    "ins": 0,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "s1_114": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 196002,
+  "method": "avalanche",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "loan",
+    "balance": 493580.0,
+    "apr": 24,
+    "min": 26000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 172000,
+    "apr": 24,
+    "min": 9000,
+    "due": 15,
+    "ins": 1500
+   },
+   {
+    "id": "d2",
+    "onb": false,
+    "name": "Moto Verde",
+    "type": "loan",
+    "balance": 0.0,
+    "apr": 36,
+    "min": 6000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d3",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "loan",
+    "balance": 72000,
+    "apr": 24,
+    "min": 5000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "g00",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-07",
+    "total": 20000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g01",
+    "debt": "q0",
+    "name": "Quitada 1",
+    "date": "2026-10-02",
+    "total": 40000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "g10",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-10-05",
+    "total": 100000,
+    "interest": 0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "gx1",
+    "debt": "q1",
+    "name": "Quitada 2",
+    "date": "2026-10-09",
+    "total": 30000,
+    "interest": 0,
+    "ins": 0,
+    "extra": true
+   },
+   {
+    "id": "p4",
+    "debt": "d0",
+    "date": "2026-10-05",
+    "total": 46000,
+    "interest": 10580.0,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p5",
+    "debt": "d2",
+    "date": "2026-10-05",
+    "total": 197760,
+    "interest": 5760.0,
+    "ins": 0,
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ }
+}

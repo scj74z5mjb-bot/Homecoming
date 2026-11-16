@@ -1,0 +1,172 @@
+[
+{
+"id": "B_k063test",
+"base": "wt114",
+"cmd": [
+"python3",
+"k063test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7101test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7101test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7104centimos",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7104centimos.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7104hipoteca",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7104hipoteca.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7104igual",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7104igual.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7105test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7105test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7107igual",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7107igual.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7112_igual7111",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7112/igual7111.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7112_ingreso_hoja",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7112/ingreso_hoja.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v781test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v781test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7831_aviso_pago",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7831/aviso_pago.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v7831_destello",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7831/destello.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v784_pago_extra",
+"base": "wt114",
+"cmd": [
+"python3",
+"v784/pago_extra.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v786_sin_dibujo",
+"base": "wt114",
+"cmd": [
+"python3",
+"v786/sin_dibujo.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v796_as",
+"base": "wt114",
+"cmd": [
+"python3",
+"v796/as.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v798_pct",
+"base": "wt114",
+"cmd": [
+"python3",
+"v798/pct.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "B_v799_aw-a",
+"base": "wt114",
+"cmd": [
+"python3",
+"v799/aw-a.py"
+],
+"env": {},
+"tope": 3600
+}
+]

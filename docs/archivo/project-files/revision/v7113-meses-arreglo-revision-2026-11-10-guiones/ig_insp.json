@@ -1,0 +1,871 @@
+{
+ "ejemplo_split_es": {
+  "dia": "2026-11-07",
+  "wiz": {
+   "0_snowball": {
+    "p4": 24,
+    "p5_cero": 24,
+    "p5_quien": "celular",
+    "p4_txt": "Préstamo del celular"
+   },
+   "0_avalanche": {
+    "p4": 24,
+    "p5_cero": 24,
+    "p5_quien": "celular",
+    "p4_txt": "Préstamo del celular"
+   },
+   "30000_snowball": {
+    "p4": 9,
+    "p5_cero": 9,
+    "p5_quien": "celular",
+    "p4_txt": "Préstamo del celular"
+   },
+   "30000_avalanche": {
+    "p4": 9,
+    "p5_cero": 20,
+    "p5_quien": "Tarjeta",
+    "p4_txt": "Préstamo del celular"
+   },
+   "600000_snowball": {
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "celular",
+    "p4_txt": "Préstamo del celular"
+   },
+   "600000_avalanche": {
+    "p4": 0,
+    "p5_cero": 2,
+    "p5_quien": "Tarjeta",
+    "p4_txt": "Préstamo del celular"
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Préstamo del celular",
+     24,
+     true
+    ],
+    [
+     "Tarjeta",
+     36,
+     false
+    ],
+    [
+     "Préstamo personal",
+     43,
+     false
+    ]
+   ],
+   "mvp": {
+    "A": 950787,
+    "B": 1931227,
+    "save": 980440,
+    "mA": 20,
+    "mB": 42,
+    "later": true,
+    "never": []
+   },
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": 21,
+    "sh": 0,
+    "q": true
+   }
+  },
+  "tulista": "Tu lista 1 La próxima Préstamo del celular en 4 meses mar. 2027 2 Tarjeta en 1 año nov. 2027 3 Préstamo personal en 1 año y 8 meses jul. 2028"
+ },
+ "ejemplo_split_en": {
+  "dia": "2026-11-07",
+  "wiz": {
+   "0_snowball": {
+    "p4": 24,
+    "p5_cero": 24,
+    "p5_quien": "celular",
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4": 24,
+    "p5_cero": 24,
+    "p5_quien": "celular",
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4": 9,
+    "p5_cero": 9,
+    "p5_quien": "celular",
+    "p4_txt": ""
+   },
+   "30000_avalanche": {
+    "p4": 9,
+    "p5_cero": 20,
+    "p5_quien": "Tarjeta",
+    "p4_txt": ""
+   },
+   "600000_snowball": {
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "celular",
+    "p4_txt": ""
+   },
+   "600000_avalanche": {
+    "p4": 0,
+    "p5_cero": 2,
+    "p5_quien": "Tarjeta",
+    "p4_txt": ""
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Préstamo del celular",
+     24,
+     true
+    ],
+    [
+     "Tarjeta",
+     36,
+     false
+    ],
+    [
+     "Préstamo personal",
+     43,
+     false
+    ]
+   ],
+   "mvp": {
+    "A": 950787,
+    "B": 1931227,
+    "save": 980440,
+    "mA": 20,
+    "mB": 42,
+    "later": true,
+    "never": []
+   },
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": 21,
+    "sh": 0,
+    "q": true
+   }
+  },
+  "tulista": "Your list 1 Next up Préstamo del celular in 4 months Mar 2027 2 Tarjeta in 1 year Nov 2027 3 Préstamo personal in 1 year and 8 months Jul 2028"
+ },
+ "azar10": {
+  "dia": "2026-10-01",
+  "wiz": {
+   "0_snowball": {
+    "p4": 9,
+    "p5_cero": 9,
+    "p5_quien": "3",
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4": 9,
+    "p5_cero": 9,
+    "p5_quien": "2",
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "30000_avalanche": {
+    "p4": 1,
+    "p5_cero": 3,
+    "p5_quien": "2",
+    "p4_txt": ""
+   },
+   "600000_snowball": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "600000_avalanche": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "2",
+    "p4_txt": ""
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 2",
+     10,
+     false
+    ],
+    [
+     "Deuda 3",
+     Infinity,
+     true
+    ]
+   ],
+   "mvp": null,
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": Infinity,
+    "sh": 0,
+    "q": false
+   }
+  },
+  "tulista": "Your list 1 Next up Deuda 3 2 Deuda 1 3 Deuda 2"
+ },
+ "azar13": {
+  "dia": "2026-11-06",
+  "wiz": {
+   "0_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "30000_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "600000_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "600000_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     18,
+     true
+    ]
+   ],
+   "mvp": {
+    "A": 0,
+    "B": 0,
+    "save": 0,
+    "mA": 18,
+    "mB": 18,
+    "later": false,
+    "never": []
+   },
+   "d1": "covered",
+   "att": 0,
+   "pq": {
+    "m": 18,
+    "sh": 1,
+    "q": false
+   }
+  },
+  "tulista": "Your list 1 Next up Deuda 1 in 1 year and 6 months May 2028"
+ },
+ "azar23": {
+  "dia": "2026-11-07",
+  "wiz": {
+   "0_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "30000_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "600000_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "600000_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     1,
+     true
+    ]
+   ],
+   "mvp": {
+    "A": 0,
+    "B": 0,
+    "save": 0,
+    "mA": 1,
+    "mB": 1,
+    "later": false,
+    "never": []
+   },
+   "d1": "covered",
+   "att": 0,
+   "pq": {
+    "m": 1,
+    "sh": 1,
+    "q": false
+   }
+  },
+  "tulista": "Your list 1 Next up Deuda 1 in 1 month Dec 2026"
+ },
+ "azar45": {
+  "dia": "2026-10-28",
+  "wiz": {
+   "0_snowball": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": ""
+   },
+   "30000_avalanche": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": ""
+   },
+   "600000_snowball": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "600000_avalanche": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 2",
+     3,
+     false
+    ],
+    [
+     "Deuda 3",
+     1,
+     true
+    ],
+    [
+     "Deuda 4",
+     1,
+     false
+    ]
+   ],
+   "mvp": {
+    "never": [
+     "Deuda 1",
+     "Deuda 3"
+    ]
+   },
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": 3,
+    "sh": 0,
+    "q": true
+   }
+  },
+  "tulista": "Your list 1 Next up Deuda 4 this month Oct 2026 2 Deuda 3 in 1 month Nov 2026 3 Deuda 1 in 1 month Nov 2026 4 Deuda 2 in 2 months Dec 2026"
+ },
+ "azar99": {
+  "dia": "2026-10-28",
+  "wiz": {
+   "0_snowball": {
+    "p4": null,
+    "p5_cero": 1,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4": null,
+    "p5_cero": 1,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "30000_avalanche": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "600000_snowball": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "600000_avalanche": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     2,
+     false
+    ],
+    [
+     "Deuda 2",
+     651,
+     true
+    ],
+    [
+     "Deuda 3",
+     5,
+     true
+    ]
+   ],
+   "mvp": {
+    "A": 150,
+    "B": 150,
+    "save": 0,
+    "mA": 651,
+    "mB": 651,
+    "later": true,
+    "never": []
+   },
+   "d1": "covered",
+   "att": 0,
+   "pq": {
+    "m": 651,
+    "sh": 1,
+    "q": false
+   }
+  },
+  "tulista": "Tu lista 1 La próxima Deuda 1 en 1 mes nov. 2026 2 Deuda 3 en 5 meses mar. 2027 3 Deuda 2 en 54 años y 3 meses ene. 2081"
+ },
+ "azar118": {
+  "dia": "2026-10-01",
+  "wiz": {
+   "0_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": "Deuda 1"
+   },
+   "0_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": "Deuda 1"
+   },
+   "30000_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": "Deuda 1"
+   },
+   "30000_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": "Deuda 1"
+   },
+   "600000_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": "Deuda 1"
+   },
+   "600000_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": "Deuda 1"
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     1,
+     true
+    ]
+   ],
+   "mvp": {
+    "A": 12,
+    "B": 12,
+    "save": 0,
+    "mA": 1,
+    "mB": 1,
+    "later": false,
+    "never": []
+   },
+   "d1": "none",
+   "att": 1,
+   "pq": {
+    "m": 1,
+    "sh": 1,
+    "q": false
+   }
+  },
+  "tulista": "Tu lista 1 La próxima Deuda 1 en 1 mes nov. 2026"
+ },
+ "azar121": {
+  "dia": "2026-11-06",
+  "wiz": {
+   "0_snowball": {
+    "p4": 3,
+    "p5_cero": 2,
+    "p5_quien": "3",
+    "p4_txt": "Deuda 2"
+   },
+   "0_avalanche": {
+    "p4": 3,
+    "p5_cero": 2,
+    "p5_quien": "3",
+    "p4_txt": "Deuda 2"
+   },
+   "30000_snowball": {
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "2",
+    "p4_txt": "Deuda 2"
+   },
+   "30000_avalanche": {
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 2"
+   },
+   "600000_snowball": {
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "2",
+    "p4_txt": "Deuda 2"
+   },
+   "600000_avalanche": {
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 2"
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 2",
+     15,
+     false
+    ],
+    [
+     "Deuda 3",
+     2,
+     true
+    ]
+   ],
+   "mvp": null,
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": Infinity,
+    "sh": 0,
+    "q": false
+   }
+  },
+  "tulista": "Tu lista 1 La próxima Deuda 2 2 Deuda 3 3 Deuda 1"
+ },
+ "azar174": {
+  "dia": "2026-10-15",
+  "wiz": {
+   "0_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4": 6,
+    "p5_cero": 6,
+    "p5_quien": "4",
+    "p4_txt": "Deuda 4"
+   },
+   "30000_avalanche": {
+    "p4": 6,
+    "p5_cero": 15,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 4"
+   },
+   "600000_snowball": {
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "4",
+    "p4_txt": "Deuda 4"
+   },
+   "600000_avalanche": {
+    "p4": 0,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 4"
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 3",
+     87,
+     false
+    ],
+    [
+     "Deuda 4",
+     Infinity,
+     false
+    ]
+   ],
+   "mvp": null,
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": Infinity,
+    "sh": 0,
+    "q": false
+   }
+  },
+  "tulista": "Tu lista Ya se fue 1 de 4 2 La próxima Deuda 4 3 Deuda 1 4 Deuda 3 Tachadas ✓ Deuda 2"
+ },
+ "azar216": {
+  "dia": "2026-10-28",
+  "wiz": {
+   "0_snowball": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4": null,
+    "p5_cero": null,
+    "p5_quien": null,
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4": 2,
+    "p5_cero": 1,
+    "p5_quien": "2",
+    "p4_txt": "Deuda 4"
+   },
+   "30000_avalanche": {
+    "p4": 2,
+    "p5_cero": 1,
+    "p5_quien": "2",
+    "p4_txt": "Deuda 4"
+   },
+   "600000_snowball": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 4"
+   },
+   "600000_avalanche": {
+    "p4": 1,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": "Deuda 4"
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     Infinity,
+     false
+    ],
+    [
+     "Deuda 2",
+     1,
+     true
+    ],
+    [
+     "Deuda 4",
+     677,
+     true
+    ]
+   ],
+   "mvp": null,
+   "d1": "none",
+   "att": 0,
+   "pq": {
+    "m": Infinity,
+    "sh": 0,
+    "q": false
+   }
+  },
+  "tulista": "Tu lista Ya se fue 1 de 4 2 La próxima Deuda 2 en 1 mes nov. 2026 3 Deuda 4 4 Deuda 1 Tachadas ✓ Deuda 3"
+ },
+ "azar227": {
+  "dia": "2026-10-31",
+  "wiz": {
+   "0_snowball": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "0_avalanche": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "1",
+    "p4_txt": ""
+   },
+   "30000_snowball": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "3",
+    "p4_txt": ""
+   },
+   "30000_avalanche": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "3",
+    "p4_txt": ""
+   },
+   "600000_snowball": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "3",
+    "p4_txt": ""
+   },
+   "600000_avalanche": {
+    "p4": null,
+    "p5_cero": 0,
+    "p5_quien": "3",
+    "p4_txt": ""
+   }
+  },
+  "diag": {
+   "solo": [
+    [
+     "Deuda 1",
+     1,
+     false
+    ],
+    [
+     "Deuda 2",
+     1,
+     true
+    ],
+    [
+     "Deuda 3",
+     5,
+     false
+    ],
+    [
+     "Deuda 4",
+     1,
+     true
+    ]
+   ],
+   "mvp": {
+    "A": 39,
+    "B": 50,
+    "save": 11,
+    "mA": 1,
+    "mB": 5,
+    "later": false,
+    "never": []
+   },
+   "d1": "none",
+   "att": 1,
+   "pq": {
+    "m": 1,
+    "sh": 1,
+    "q": false
+   }
+  },
+  "tulista": "Tu lista 1 La próxima Deuda 3 este mes oct. 2026 2 Deuda 1 este mes oct. 2026 3 Deuda 2 en 1 mes nov. 2026 4 Deuda 4 en 1 mes nov. 2026"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "cuenta": {
+  "h2_con_quincena": 260,
+  "h2_rojo_sin_frase": 82,
+  "h2_pago_otro (1, 30, 31)": 132,
+  "h2_G_cero": 180,
+  "h2_con_G": 80,
+  "h2_pasa": 46,
+  "F_pasa_hacia_la_primera": 34,
+  "h2_con_deuda_que_vence_despues_del_15": 134,
+  "h2_pago_mitad (15, 16, 24)": 128,
+  "h2_pasa_de_la_primera_a_la_segunda": 12,
+  "E_G_trae_gastos_de_antes_del_16": 8
+ },
+ "fallas": {
+  "D_sale_no_alcanza": [
+   16,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "lado": "off"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "lado": "on"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "lado": "off"
+    }
+   ]
+  ],
+  "C_rojo_sin_frase_y_sin_no_alcanza": [
+   10,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "lado": "off",
+     "q1": 353700,
+     "q2p": -26550,
+     "left": 327150,
+     "eb": "Lo que te queda"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "lado": "on",
+     "q1": 353700,
+     "q2p": -26550,
+     "left": 327150,
+     "eb": "Lo que te queda"
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "lado": "off",
+     "q1": 250000,
+     "q2p": -153850,
+     "left": 96150,
+     "eb": "Lo que te queda"
+    }
+   ]
+  ],
+  "frase_sin_move": [
+   16,
+   [
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "lado": "off",
+     "frase": "Esta quincena no alcanza por ₡26,550."
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 15,
+     "lado": "on",
+     "frase": "Esta quincena no alcanza por ₡26,550."
+    },
+    {
+     "reloj": "2026-10-16",
+     "k": 29,
+     "lado": "off",
+     "frase": "Esta quincena no alcanza por ₡153,850."
+    }
+   ]
+  ],
+  "A_despues_de_pasar_queda_rojo": [
+   10,
+   [
+    {
+     "reloj": "2026-10-20",
+     "k": 4,
+     "lado": "off",
+     "q1": -30387,
+     "q2p": -87963,
+     "X": 30387
+    },
+    {
+     "reloj": "2026-10-20",
+     "k": 4,
+     "lado": "on",
+     "q1": -30387,
+     "q2p": -87963,
+     "X": 30387
+    },
+    {
+     "reloj": "2026-10-20",
+     "k": 8,
+     "lado": "off",
+     "q1": 391780,
+     "q2p": -296780,
+     "X": 291780
+    }
+   ]
+  ],
+  "B_pasa_con_no_alcanza": [
+   2,
+   [
+    {
+     "reloj": "2026-10-20",
+     "k": 4,
+     "lado": "off",
+     "left": -118350,
+     "eb": "No alcanza por"
+    },
+    {
+     "reloj": "2026-10-20",
+     "k": 4,
+     "lado": "on",
+     "left": -118350,
+     "eb": "No alcanza por"
+    }
+   ]
+  ]
+ },
+ "ejemplos_E": []
+}

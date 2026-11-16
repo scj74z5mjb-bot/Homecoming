@@ -1,0 +1,307 @@
+{
+ "app_v7109h": {
+  "res": [
+   {
+    "js": {
+     "pide": 1000,
+     "B": "Bajó la deuda ₡999",
+     "H": "Horas a casa 0 h"
+    }
+   },
+   {
+    "js": {
+     "hf": 7,
+     "hh": 7,
+     "ph": {
+      "p0": 7
+     },
+     "phsum": 7,
+     "ach": [],
+     "earned": [
+      "plan",
+      "ess",
+      "pay1"
+     ],
+     "bal": [
+      [
+       "q",
+       999.4
+      ],
+      [
+       "k",
+       200000
+      ]
+     ],
+     "pays": [
+      [
+       "p0",
+       7000,
+       null,
+       null
+      ]
+     ],
+     "hoyH": [
+      "201 h ",
+      "7 h "
+     ],
+     "pays_sheet": "‹ Atrás Historial de pagos ₡7,000 Pagaste en total Bajó la deuda ₡7,000 Intereses ₡0 Horas a casa 7 h Pagos anotados 1 Tarjeta 5 de setiembre ₡7,000 7 h ›",
+     "toast": "Logro nuevo: Tu plan armado"
+    }
+   },
+   {
+    "pay": {
+     "prop": 1000,
+     "total": 1000,
+     "int": null,
+     "ins": null,
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "q",
+      "date": "2026-10-10",
+      "total": 1000,
+      "interest": 0,
+      "ins": 0,
+      "red": 0.6,
+      "gave": [
+       "ontime1",
+       "h8",
+       "debt1"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "hf": 8,
+     "hh": 8,
+     "ph": {
+      "p0": 7,
+      "2xiw4vc": 1
+     },
+     "phsum": 8,
+     "ach": [
+      "h8"
+     ],
+     "earned": [
+      "plan",
+      "ess",
+      "pay1",
+      "ontime1",
+      "h8",
+      "debt1"
+     ],
+     "bal": [
+      [
+       "q",
+       0
+      ],
+      [
+       "k",
+       200000
+      ]
+     ],
+     "pays": [
+      [
+       "p0",
+       7000,
+       null,
+       null
+      ],
+      [
+       "2xiw4vc",
+       1000,
+       0.6,
+       [
+        "ontime1",
+        "h8",
+        "debt1"
+       ]
+      ]
+     ],
+     "hoyH": [
+      "200 h ",
+      "8 h "
+     ],
+     "pays_sheet": "‹ Atrás Historial de pagos ₡8,000 Pagaste en total Bajó la deuda ₡8,000 Intereses ₡0 Horas a casa 8 h Pagos anotados 2 Celular 10 de octubre ₡1,000 1 h › Tarjeta 5 de setiembre ₡7,000 7 h ›",
+     "toast": "Pago anotado. 1 hora a casa."
+    }
+   },
+   {
+    "js": {
+     "clicked": "",
+     "bal": [
+      [
+       "q",
+       999.4
+      ],
+      [
+       "k",
+       200000
+      ]
+     ],
+     "n": 1,
+     "hf": 7,
+     "earned": [
+      "plan",
+      "ess",
+      "pay1"
+     ]
+    }
+   }
+  ],
+  "errs": []
+ },
+ "app_v7109": {
+  "res": [
+   {
+    "js": {
+     "pide": 1000,
+     "B": "Bajó la deuda ₡999",
+     "H": "Horas a casa 0 h"
+    }
+   },
+   {
+    "js": {
+     "hf": 7,
+     "hh": 7,
+     "ph": {
+      "p0": 7
+     },
+     "phsum": 7,
+     "ach": [],
+     "earned": [
+      "plan",
+      "ess",
+      "pay1"
+     ],
+     "bal": [
+      [
+       "q",
+       999.4
+      ],
+      [
+       "k",
+       200000
+      ]
+     ],
+     "pays": [
+      [
+       "p0",
+       7000,
+       null,
+       null
+      ]
+     ],
+     "hoyH": [
+      "201 h ",
+      "7 h "
+     ],
+     "pays_sheet": "‹ Atrás Historial de pagos ₡7,000 Pagaste en total Bajó la deuda ₡7,000 Intereses ₡0 Horas a casa 7 h Pagos anotados 1 Tarjeta 5 de setiembre ₡7,000 7 h ›",
+     "toast": "Logro nuevo: Tu plan armado"
+    }
+   },
+   {
+    "pay": {
+     "prop": 1000,
+     "total": 1000,
+     "int": null,
+     "ins": null,
+     "preg": false,
+     "ok": true,
+     "warn": "",
+     "rec": {
+      "id": "2xiw4vc",
+      "debt": "q",
+      "date": "2026-10-10",
+      "total": 1000,
+      "interest": 0,
+      "ins": 0,
+      "red": 0.6,
+      "gave": [
+       "ontime1",
+       "debt1"
+      ]
+     }
+    }
+   },
+   {
+    "js": {
+     "hf": 7,
+     "hh": 7.9994,
+     "ph": {
+      "p0": 7,
+      "2xiw4vc": 0
+     },
+     "phsum": 7,
+     "ach": [],
+     "earned": [
+      "plan",
+      "ess",
+      "pay1",
+      "ontime1",
+      "debt1"
+     ],
+     "bal": [
+      [
+       "q",
+       0
+      ],
+      [
+       "k",
+       200000
+      ]
+     ],
+     "pays": [
+      [
+       "p0",
+       7000,
+       null,
+       null
+      ],
+      [
+       "2xiw4vc",
+       1000,
+       0.6,
+       [
+        "ontime1",
+        "debt1"
+       ]
+      ]
+     ],
+     "hoyH": [
+      "200 h ",
+      "7 h "
+     ],
+     "pays_sheet": "‹ Atrás Historial de pagos ₡8,000 Pagaste en total Bajó la deuda ₡8,000 Intereses ₡0 Horas a casa 7 h Pagos anotados 2 Celular 10 de octubre ₡1,000 0 h › Tarjeta 5 de setiembre ₡7,000 7 h ›",
+     "toast": "Pago anotado. 0 horas a casa."
+    }
+   },
+   {
+    "js": {
+     "clicked": "",
+     "bal": [
+      [
+       "q",
+       999.4
+      ],
+      [
+       "k",
+       200000
+      ]
+     ],
+     "n": 1,
+     "hf": 7,
+     "earned": [
+      "plan",
+      "ess",
+      "pay1"
+     ]
+    }
+   }
+  ],
+  "errs": []
+ }
+}

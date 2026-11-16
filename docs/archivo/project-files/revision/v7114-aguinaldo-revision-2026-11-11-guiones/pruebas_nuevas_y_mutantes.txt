@@ -1,0 +1,63 @@
+== agui_113
+{"resumen": "aguinaldo v7.114", "fallan": ["empate_medio"]}
+AssertionError: aguinaldo v7.114 falla: empate_medio
+##RC=1 ##T=790s
+== agui_114
+{"resumen": "aguinaldo v7.114", "fallan": []}
+##RC=0 ##T=789s
+== agui_m2b_sinx
+{"resumen": "aguinaldo v7.114", "fallan": []}
+##RC=0 ##T=764s
+== c33_113
+{"resumen": "c33_centimos v7.114", "fallan": ["g0_c25", "g0_c36", "g0_c40", "g0_c42.52", "g24_c25", "g24_c36", "g24_c40", "g24_c42.52"]}
+AssertionError: c33_centimos v7.114 falla: g0_c25, g0_c36, g0_c40, g0_c42.52, g24_c25, g24_c36, g24_c40, g24_c42.52
+##RC=1 ##T=217s
+== c33_114
+{"resumen": "c33_centimos v7.114", "fallan": []}
+##RC=0 ##T=217s
+== c33_m1_06
+{"resumen": "c33_centimos v7.114", "fallan": []}
+##RC=0 ##T=87s
+== c33_m2_wineed113
+{"resumen": "c33_centimos v7.114", "fallan": ["g0_c25", "g0_c36", "g24_c40", "g24_c42.52"]}
+AssertionError: c33_centimos v7.114 falla: g0_c25, g0_c36, g24_c40, g24_c42.52
+##RC=1 ##T=81s
+== c33_m2b_sinx
+{"resumen": "c33_centimos v7.114", "fallan": []}
+##RC=0 ##T=80s
+== c33_m3_paso113
+{"resumen": "c33_centimos v7.114", "fallan": []}
+##RC=0 ##T=79s
+== c33full_m2b_sinx
+{"resumen": "c33_centimos v7.114", "fallan": []}
+##RC=0 ##T=219s
+== emp_m1_06
+{"resumen": "aguinaldo v7.114", "fallan": ["empate_medio"]}
+AssertionError: aguinaldo v7.114 falla: empate_medio
+##RC=1 ##T=18s
+== emp_m2_wineed113
+{"resumen": "aguinaldo v7.114", "fallan": []}
+##RC=0 ##T=18s
+== emp_m3_paso113
+{"resumen": "aguinaldo v7.114", "fallan": []}
+##RC=0 ##T=18s
+== paso_113
+{"resumen": "agui_paso v7.114", "fallan": ["paso"]}
+AssertionError: agui_paso v7.114 falla: paso
+##RC=1 ##T=17s
+== paso_114
+{"resumen": "agui_paso v7.114", "fallan": []}
+##RC=0 ##T=15s
+== paso_m1_06
+{"resumen": "agui_paso v7.114", "fallan": []}
+##RC=0 ##T=15s
+== paso_m2_wineed113
+{"resumen": "agui_paso v7.114", "fallan": []}
+##RC=0 ##T=14s
+== paso_m2b_sinx
+{"resumen": "agui_paso v7.114", "fallan": []}
+##RC=0 ##T=14s
+== paso_m3_paso113
+{"resumen": "agui_paso v7.114", "fallan": ["paso"]}
+AssertionError: agui_paso v7.114 falla: paso
+##RC=1 ##T=17s

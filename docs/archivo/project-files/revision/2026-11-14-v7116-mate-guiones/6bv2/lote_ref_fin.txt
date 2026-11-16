@@ -1,0 +1,95 @@
+{
+ "estados": 300,
+ "more0": 222,
+ "no_cuadran": {
+  "f7_19": {
+   "more0": true,
+   "q": false
+  },
+  "f7_29": {
+   "more0": true,
+   "q": false
+  },
+  "f7_33": {
+   "more0": true,
+   "q": false
+  },
+  "f7_63": {
+   "more0": true,
+   "q": false
+  },
+  "f7_69": {
+   "more0": true,
+   "q": false
+  },
+  "f7_85": {
+   "more0": true,
+   "q": false
+  },
+  "f7_126": {
+   "more0": true,
+   "q": false
+  },
+  "f7_130": {
+   "more0": true,
+   "q": false
+  },
+  "f7_131": {
+   "more0": true,
+   "q": false
+  },
+  "f7_152": {
+   "more0": true,
+   "q": false
+  },
+  "f7_159": {
+   "more0": true,
+   "q": false
+  },
+  "f7_161": {
+   "more0": true,
+   "q": false
+  },
+  "f7_163": {
+   "more0": true,
+   "q": false
+  },
+  "f7_180": {
+   "more0": true,
+   "q": false
+  },
+  "f7_195": {
+   "more0": true,
+   "q": false
+  },
+  "f7_197": {
+   "more0": true,
+   "q": false
+  },
+  "f7_207": {
+   "more0": true,
+   "q": false
+  },
+  "f7_227": {
+   "more0": true,
+   "q": false
+  },
+  "f7_254": {
+   "more0": true,
+   "q": false
+  },
+  "f7_258": {
+   "more0": true,
+   "q": false
+  },
+  "f7_281": {
+   "more0": true,
+   "q": false
+  },
+  "f7_292": {
+   "more0": true,
+   "q": false
+  }
+ },
+ "errores": []
+}

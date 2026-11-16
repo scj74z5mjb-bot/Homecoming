@@ -1,0 +1,58 @@
+[
+ {
+  "mutante": "k01",
+  "que": "C4 · la fila del medio de la hoja redondea al más cercano"
+ },
+ {
+  "mutante": "k02",
+  "que": "C5 · «Por día» sale aunque no haya lo básico"
+ },
+ {
+  "mutante": "k03",
+  "que": "C15 · «Al ahorro» sin el redondeo de afuera (lo básico con céntimos)"
+ },
+ {
+  "mutante": "k04",
+  "que": "C15 · «A la deuda» con el saldo sin redondear"
+ },
+ {
+  "mutante": "k05",
+  "que": "C8 · «Por día» suma el aguinaldo ÷ 12"
+ },
+ {
+  "mutante": "k06",
+  "que": "C8 · la hora suma el aguinaldo ÷ 12"
+ },
+ {
+  "mutante": "k07",
+  "que": "U6 · Ajustes muestra las horas por semana con piso"
+ },
+ {
+  "mutante": "k08",
+  "que": "U6 · Ajustes acepta hasta 120 horas"
+ },
+ {
+  "mutante": "k09",
+  "que": "U6 · la bienvenida usa piso en vez de redondear las horas"
+ },
+ {
+  "mutante": "k10",
+  "que": "6o.1 · «Por día» en dólares redondeado a la centena"
+ },
+ {
+  "mutante": "k11",
+  "que": "C32 · guardar el aguinaldo en la hoja no le pone el año"
+ },
+ {
+  "mutante": "k12",
+  "que": "6o.2 b · la hoja guarda el día de pago con tope 30"
+ },
+ {
+  "mutante": "k13",
+  "que": "C13 · la cajita del día de pago muestra el día del próximo pago, no el escrito"
+ },
+ {
+  "mutante": "k14",
+  "que": "U6 · el aviso «por hora» sale también con ₡500 justos"
+ }
+]

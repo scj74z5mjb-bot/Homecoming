@@ -1,0 +1,68 @@
+{
+ "loadavg": "0.44 0.65 0.78 1/189 29383",
+ "s": [
+  {
+   "k": "v0",
+   "rssMB": 178.3,
+   "heapMB": 14.3,
+   "heapTotalMB": 14.7,
+   "nodes": 468
+  },
+  {
+   "k": "v5",
+   "rssMB": 239.9,
+   "heapMB": 16.3,
+   "heapTotalMB": 17.5,
+   "nodes": 2680
+  },
+  {
+   "k": "v10",
+   "rssMB": 263.2,
+   "heapMB": 16.7,
+   "heapTotalMB": 17.5,
+   "nodes": 2680
+  },
+  {
+   "k": "v15",
+   "rssMB": 290.3,
+   "heapMB": 16.8,
+   "heapTotalMB": 18,
+   "nodes": 2680
+  },
+  {
+   "k": "v20",
+   "rssMB": 317.5,
+   "heapMB": 17,
+   "heapTotalMB": 18,
+   "nodes": 2680
+  },
+  {
+   "k": "v25",
+   "rssMB": 343.3,
+   "heapMB": 17.1,
+   "heapTotalMB": 18,
+   "nodes": 2680
+  },
+  {
+   "k": "v30",
+   "rssMB": 369,
+   "heapMB": 17.3,
+   "heapTotalMB": 18.3,
+   "nodes": 2680
+  },
+  {
+   "k": "15 s quieto",
+   "rssMB": 353.6,
+   "heapMB": 17.3,
+   "heapTotalMB": 17.8,
+   "nodes": 2547
+  },
+  {
+   "k": "presión crítica",
+   "rssMB": 241.9,
+   "heapMB": 17.3,
+   "heapTotalMB": 17.8,
+   "nodes": 2547
+  }
+ ]
+}

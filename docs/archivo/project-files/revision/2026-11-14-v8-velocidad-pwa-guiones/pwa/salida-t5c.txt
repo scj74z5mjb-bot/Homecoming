@@ -1,0 +1,59 @@
+{
+ "closeSheet": {
+  "campo_con_cursor_al_abrir": "INPUT#fAmt",
+  "antes": {
+   "marca": "A",
+   "swPend": true
+  },
+  "despues_de_cerrar": {
+   "sheet": false,
+   "activo": "BODY#",
+   "dentro_de_la_hoja": false,
+   "busy": false
+  },
+  "paso_a_B_ms": null
+ },
+ "boton_x_boton": "no hay",
+ "boton_x": {
+  "campo_con_cursor_al_abrir": "INPUT#fAmt",
+  "antes": {
+   "marca": "A",
+   "swPend": true
+  },
+  "despues_de_cerrar": {
+   "sheet": true,
+   "activo": "INPUT#fAmt",
+   "dentro_de_la_hoja": true,
+   "busy": true
+  },
+  "paso_a_B_ms": null
+ },
+ "escape": {
+  "campo_con_cursor_al_abrir": "INPUT#fAmt",
+  "antes": {
+   "marca": "A",
+   "swPend": true
+  },
+  "despues_de_cerrar": {
+   "sheet": false,
+   "activo": "BODY#",
+   "dentro_de_la_hoja": false,
+   "busy": false
+  },
+  "paso_a_B_ms": null
+ },
+ "guardar": {
+  "campo_con_cursor_al_abrir": "INPUT#fAmt",
+  "antes": {
+   "marca": "A",
+   "swPend": true
+  },
+  "despues_de_cerrar": {
+   "sheet": false,
+   "activo": "BODY#",
+   "dentro_de_la_hoja": false,
+   "busy": false
+  },
+  "paso_a_B_ms": 3111
+ }
+}

@@ -1,0 +1,2373 @@
+[
+ {
+  "visto": "",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Nueva deuda\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "    ",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Nueva deuda\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "espacios",
+  "caso": "espacios"
+ },
+ {
+  "visto": "🏠💸",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"🏠💸\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "‮anaid‬",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"anaid\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "rtl",
+  "caso": "rtl"
+ },
+ {
+  "visto": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "largo",
+  "caso": "largo"
+ },
+ {
+  "visto": "BAC Credix X",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"BAC Credix X\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "saltos",
+  "caso": "saltos"
+ },
+ {
+  "visto": "​‌‍﻿",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Nueva deuda\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "zw",
+  "caso": "zw"
+ },
+ {
+  "visto": "<img src=x onerror=__x++>",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"<img src=x onerror=__x++>\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "\"><svg onload=__x++>",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"\\\"><svg onload=__x++>\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "xss2",
+  "caso": "xss2"
+ },
+ {
+  "visto": "${7*7}",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"${7*7}\",\"card\",300000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dName",
+  "et": "tpl2",
+  "caso": "tpl2"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",150000000,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dBal",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",999999999,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dBal",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",9999999999,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dBal",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",99999999999,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dBal",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",999999999999,45,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [
+   "pestañas/debts: desborde página 353>320"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dBal",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150000000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,150000000,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dApr",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,999999999,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dApr",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,9999999999,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dApr",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,99999999999,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dApr",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,999999999999,15000,10,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dApr",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,150000000,10,0]]",
+   "bud: 831250"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dMin",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,999999999,10,0]]",
+   "bud: 831250"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dMin",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,9999999999,10,0]]",
+   "bud: 831250"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dMin",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,99999999999,10,0]]",
+   "bud: 831250"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dMin",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,999999999999,10,0]]",
+   "bud: 831250"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dMin",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150000000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,15000,31,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dDue",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,15000,31,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dDue",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,15000,31,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dDue",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,15000,31,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dDue",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Tarjeta Z\",\"card\",300000,45,15000,31,0]]",
+   "bud: 535000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-tarjeta",
+  "campo": "dDue",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Nueva deuda\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "    ",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Nueva deuda\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "espacios",
+  "caso": "espacios"
+ },
+ {
+  "visto": "🏠💸",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"🏠💸\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "‮anaid‬",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"anaid\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "rtl",
+  "caso": "rtl"
+ },
+ {
+  "visto": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "largo",
+  "caso": "largo"
+ },
+ {
+  "visto": "BAC Credix X",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"BAC Credix X\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "saltos",
+  "caso": "saltos"
+ },
+ {
+  "visto": "​‌‍﻿",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Nueva deuda\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "zw",
+  "caso": "zw"
+ },
+ {
+  "visto": "<img src=x onerror=__x++>",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"<img src=x onerror=__x++>\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "\"><svg onload=__x++>",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"\\\"><svg onload=__x++>\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "xss2",
+  "caso": "xss2"
+ },
+ {
+  "visto": "${7*7}",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"${7*7}\",\"loan\",2000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dName",
+  "et": "tpl2",
+  "caso": "tpl2"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",150000000,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dBal",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",999999999,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dBal",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",9999999999,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dBal",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",99999999999,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dBal",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",999999999999,18,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [
+   "pestañas/debts: desborde página 353>320"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dBal",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150000000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,150000000,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dApr",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,999999999,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dApr",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,9999999999,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dApr",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,99999999999,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dApr",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,999999999999,60000,10,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dApr",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,150000000,10,3000]]",
+   "bud: 2553000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dMin",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,999999999,10,3000]]",
+   "bud: 2553000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dMin",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,9999999999,10,3000]]",
+   "bud: 2553000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dMin",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,99999999999,10,3000]]",
+   "bud: 2553000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dMin",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,999999999999,10,3000]]",
+   "bud: 2553000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dMin",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150000000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,31,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dDue",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,31,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dDue",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,31,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dDue",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,31,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dDue",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999999999999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,31,3000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dDue",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,10,60000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dIns",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,10,60000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dIns",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,10,60000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dIns",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,10,60000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dIns",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",620000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000],[\"Prestamo Z\",\"loan\",2000000,18,60000,10,60000]]",
+   "bud: 580000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "deuda-prestamo",
+  "campo": "dIns",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",0,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",150000000,149380000,0]]"
+  ],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pTotal",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",0,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",999999999,999379999,0]]"
+  ],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pTotal",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",0,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",9999999999,9999379999,0]]"
+  ],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pTotal",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",0,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",99999999999,99999379999,0]]"
+  ],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pTotal",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",0,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",999999999999,999999379999,0]]"
+  ],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pTotal",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": {
+   "t": "Ya pagué",
+   "err": "Los intereses y las pólizas no pueden ser más que el pago.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280",
+   "hoja tras guardar: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pInt",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": {
+   "t": "Ya pagué",
+   "err": "Los intereses y las pólizas no pueden ser más que el pago.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280",
+   "hoja tras guardar: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pInt",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": {
+   "t": "Ya pagué",
+   "err": "Los intereses y las pólizas no pueden ser más que el pago.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280",
+   "hoja tras guardar: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pInt",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": {
+   "t": "Ya pagué",
+   "err": "Los intereses y las pólizas no pueden ser más que el pago.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280",
+   "hoja tras guardar: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pInt",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": {
+   "t": "Ya pagué",
+   "err": "Los intereses y las pólizas no pueden ser más que el pago.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280",
+   "hoja tras guardar: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pInt",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "error": "no hay campo pIns",
+  "esc": "ya-pague",
+  "campo": "pIns",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "error": "no hay campo pIns",
+  "esc": "ya-pague",
+  "campo": "pIns",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "error": "no hay campo pIns",
+  "esc": "ya-pague",
+  "campo": "pIns",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "error": "no hay campo pIns",
+  "esc": "ya-pague",
+  "campo": "pIns",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "error": "no hay campo pIns",
+  "esc": "ya-pague",
+  "campo": "pIns",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "fill": "no se pudo escribir: page.fill: Error: Malformed value",
+  "esc": "ya-pague",
+  "campo": "pDate",
+  "et": "31feb",
+  "caso": "31feb"
+ },
+ {
+  "fill": "no se pudo escribir: page.fill: Error: Malformed value",
+  "esc": "ya-pague",
+  "campo": "pDate",
+  "et": "30feb",
+  "caso": "30feb"
+ },
+ {
+  "fill": "no se pudo escribir: page.fill: Error: Malformed value",
+  "esc": "ya-pague",
+  "campo": "pDate",
+  "et": "ceros",
+  "caso": "ceros"
+ },
+ {
+  "visto": "9999-12-31",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",498600,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",140000,18600,0]]"
+  ],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pDate",
+  "et": "9999",
+  "caso": "9999"
+ },
+ {
+  "visto": "1900-01-01",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",505569,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"1900-01-01\",140000,25569,0]]"
+  ],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pDate",
+  "et": "1900",
+  "caso": "1900"
+ },
+ {
+  "visto": "2027-01-01",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",498600,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",140000,18600,0]]"
+  ],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pDate",
+  "et": "futuro",
+  "caso": "futuro"
+ },
+ {
+  "fill": "no se pudo escribir: page.fill: Error: Malformed value",
+  "esc": "ya-pague",
+  "campo": "pDate",
+  "et": "basura",
+  "caso": "basura"
+ },
+ {
+  "visto": "",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",498600,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",140000,18600,0]]"
+  ],
+  "mal": [
+   "hoja escrita: desborde hoja 283>280"
+  ],
+  "err": [],
+  "x": 0,
+  "esc": "ya-pague",
+  "campo": "pDate",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": {
+   "t": "Anotar un pago extra",
+   "err": "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "extra",
+  "campo": "xAmt",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": {
+   "t": "Anotar un pago extra",
+   "err": "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "extra",
+  "campo": "xAmt",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": {
+   "t": "Anotar un pago extra",
+   "err": "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "extra",
+  "campo": "xAmt",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": {
+   "t": "Anotar un pago extra",
+   "err": "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "extra",
+  "campo": "xAmt",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": {
+   "t": "Anotar un pago extra",
+   "err": "Tus deudas suman ₡16,220,000. Anotá hasta esa cantidad.",
+   "shake": false
+  },
+  "guardo": false,
+  "dif": [],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "extra",
+  "campo": "xAmt",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "fill": "no se pudo escribir: page.fill: Error: Malformed value",
+  "esc": "extra",
+  "campo": "xDate",
+  "et": "31feb",
+  "caso": "31feb"
+ },
+ {
+  "fill": "no se pudo escribir: page.fill: Error: Malformed value",
+  "esc": "extra",
+  "campo": "xDate",
+  "et": "30feb",
+  "caso": "30feb"
+ },
+ {
+  "fill": "no se pudo escribir: page.fill: Error: Malformed value",
+  "esc": "extra",
+  "campo": "xDate",
+  "et": "ceros",
+  "caso": "ceros"
+ },
+ {
+  "visto": "9999-12-31",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",570000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",50000,0,0]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "extra",
+  "campo": "xDate",
+  "et": "9999",
+  "caso": "9999"
+ },
+ {
+  "visto": "1900-01-01",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",570000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"1900-01-01\",50000,0,0]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "extra",
+  "campo": "xDate",
+  "et": "1900",
+  "caso": "1900"
+ },
+ {
+  "visto": "2027-01-01",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",570000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",50000,0,0]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "extra",
+  "campo": "xDate",
+  "et": "futuro",
+  "caso": "futuro"
+ },
+ {
+  "fill": "no se pudo escribir: page.fill: Error: Malformed value",
+  "esc": "extra",
+  "campo": "xDate",
+  "et": "basura",
+  "caso": "basura"
+ },
+ {
+  "visto": "",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "debts: [[\"Tarjeta\",\"card\",570000,36,55500,5,0],[\"Préstamo Popular\",\"loan\",6400000,18,165000,15,0],[\"Carro\",\"loan\",9200000,11.5,215000,20,18000]]",
+   "pays: [[\"d2\",\"2026-08-15\",165000,98024,0],[\"d3\",\"2026-08-20\",215000,89200,18000],[\"d1\",\"2026-08-05\",140000,25569,0],[\"d2\",\"2026-09-15\",165000,97020,0],[\"d1\",\"2026-09-05\",140000,22136,0],[\"d1\",\"2026-11-14\",50000,0,0]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "extra",
+  "campo": "xDate",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "bud: 150435500"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "pago-al-mes",
+  "campo": "bAmt",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "bud: 1000435499"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "pago-al-mes",
+  "campo": "bAmt",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "bud: 10000435499"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "pago-al-mes",
+  "campo": "bAmt",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "bud: 100000435499"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "pago-al-mes",
+  "campo": "bAmt",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "bud: 1000000435499"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "pago-al-mes",
+  "campo": "bAmt",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "sal: 150000000",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sSal",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "sal: 999999999",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sSal",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "sal: 9999999999",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sSal",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "sal: 99999999999",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sSal",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "sal: 999999999999",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sSal",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150000000",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "pd: 31",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sPay",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999999999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "pd: 31",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sPay",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9999999999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "pd: 31",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sPay",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99999999999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "pd: 31",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sPay",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999999999999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "pd: 31",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sPay",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "ag: 150000000",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sAgui",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "ag: 999999999",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sAgui",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "ag: 9999999999",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sAgui",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "ag: 99999999999",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sAgui",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": {
+   "t": "Lo que te llega al mes",
+   "err": "",
+   "shake": false
+  },
+  "guardo": true,
+  "dif": [
+   "ag: 999999999999",
+   "pro: {\"g\":[],\"grp\":[]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "ingresos",
+  "campo": "sAgui",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "ess: 150000000"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "lo-basico",
+  "campo": "eEss",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "ess: 999999999"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "lo-basico",
+  "campo": "eEss",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "ess: 9999999999"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "lo-basico",
+  "campo": "eEss",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "ess: 99999999999"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "lo-basico",
+  "campo": "eEss",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "ess: 999999999999"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "lo-basico",
+  "campo": "eEss",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"Gasto del año\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "vacio",
+  "caso": "vacio"
+ },
+ {
+  "visto": "    ",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"Gasto del año\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "espacios",
+  "caso": "espacios"
+ },
+ {
+  "visto": "🏠💸",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"🏠💸\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "emoji",
+  "caso": "emoji"
+ },
+ {
+  "visto": "‮anaid‬",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"anaid\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "rtl",
+  "caso": "rtl"
+ },
+ {
+  "visto": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "largo",
+  "caso": "largo"
+ },
+ {
+  "visto": "BAC Credix X",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"BAC Credix X\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "saltos",
+  "caso": "saltos"
+ },
+ {
+  "visto": "​‌‍﻿",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"Gasto del año\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "zw",
+  "caso": "zw"
+ },
+ {
+  "visto": "<img src=x onerror=__x++>",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"<img src=x onerror=__x++>\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "xss",
+  "caso": "xss"
+ },
+ {
+  "visto": "\"><svg onload=__x++>",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"\\\"><svg onload=__x++>\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "xss2",
+  "caso": "xss2"
+ },
+ {
+  "visto": "${7*7}",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"${7*7}\",150000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yName",
+  "et": "tpl2",
+  "caso": "tpl2"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"Marchamo\",150000000,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yAmt",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"Marchamo\",999999999,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yAmt",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"Marchamo\",9999999999,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yAmt",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"Marchamo\",99999999999,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yAmt",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "yr: [[\"Marchamo\",210000,12],[\"Riteve\",14500,3],[\"Regalos de diciembre\",120000,12],[\"Marchamo\",999999999999,12]]"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "gasto-del-año",
+  "campo": "yAmt",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":151800000,\"monthly\":60000,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000},{\"id\":\"hxe48rt\",\"date\":\"202"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "agregue",
+  "campo": "fAmt",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":1001799999,\"monthly\":60000,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000},{\"id\":\"ohq7egq\",\"date\":\"20"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "agregue",
+  "campo": "fAmt",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":10001799999,\"monthly\":60000,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000},{\"id\":\"p2tjkur\",\"date\":\"2"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "agregue",
+  "campo": "fAmt",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":100001799999,\"monthly\":60000,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000},{\"id\":\"5bevrrz\",\"date\":\""
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "agregue",
+  "campo": "fAmt",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":1000001799999,\"monthly\":60000,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000},{\"id\":\"mmd0lf0\",\"date\":"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "agregue",
+  "campo": "fAmt",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ },
+ {
+  "visto": "150,000,000",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":1800000,\"monthly\":150000000,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000}]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "aj-ahorro-mes",
+  "campo": "sFund",
+  "et": "150M",
+  "caso": "150M"
+ },
+ {
+  "visto": "999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":1800000,\"monthly\":999999999,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000}]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "aj-ahorro-mes",
+  "campo": "sFund",
+  "et": "999M",
+  "caso": "999M"
+ },
+ {
+  "visto": "9,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":1800000,\"monthly\":9999999999,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000}]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "aj-ahorro-mes",
+  "campo": "sFund",
+  "et": "9mil-M",
+  "caso": "9mil-M"
+ },
+ {
+  "visto": "99,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":1800000,\"monthly\":99999999999,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000}]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "aj-ahorro-mes",
+  "campo": "sFund",
+  "et": "99mil-M",
+  "caso": "99mil-M"
+ },
+ {
+  "visto": "999,999,999,999",
+  "abierta": null,
+  "guardo": true,
+  "dif": [
+   "fund: {\"balance\":1800000,\"monthly\":999999999999,\"log\":[{\"id\":\"f1\",\"date\":\"2026-07-24\",\"amount\":60000},{\"id\":\"f2\",\"date\":\"2026-08-24\",\"amount\":60000},{\"id\":\"f3\",\"date\":\"2026-09-02\",\"amount\":-35000},{\"id\":\"f4\",\"date\":\"2026-09-24\",\"amount\":60000}]}"
+  ],
+  "mal": [],
+  "err": [],
+  "x": 0,
+  "esc": "aj-ahorro-mes",
+  "campo": "sFund",
+  "et": "999mil-M",
+  "caso": "999mil-M"
+ }
+]

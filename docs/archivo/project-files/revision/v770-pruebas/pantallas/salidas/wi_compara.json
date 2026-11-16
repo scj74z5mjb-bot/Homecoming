@@ -1,0 +1,104 @@
+{
+ "estados": 300,
+ "lecturas": 5700,
+ "distintas": [],
+ "errores": {
+  "vieja": [],
+  "nueva": []
+ },
+ "con_cajitas": 3690,
+ "filas_desparejas": {
+  "vieja": 821,
+  "nueva": 0
+ },
+ "ej_desparejas": {
+  "vieja": [
+   {
+    "i": 0,
+    "k": "surprise",
+    "v": null,
+    "lang": "es",
+    "filas": [
+     [
+      1033.7,
+      1054.7
+     ]
+    ],
+    "tx": "Tu ahorro cubre₡0Sale de tus pagos₡450,000Terminás después11 meses"
+   },
+   {
+    "i": 0,
+    "k": "surprise",
+    "v": 100000,
+    "lang": "es",
+    "filas": [
+     [
+      787.7,
+      808.7
+     ]
+    ],
+    "tx": "Tu ahorro cubre₡0Sale de tus pagos₡100,000Terminás después2 meses"
+   },
+   {
+    "i": 0,
+    "k": "surprise",
+    "v": 450000,
+    "lang": "es",
+    "filas": [
+     [
+      700.9,
+      721.9
+     ]
+    ],
+    "tx": "Tu ahorro cubre₡0Sale de tus pagos₡450,000Terminás después11 meses"
+   },
+   {
+    "i": 2,
+    "k": "surprise",
+    "v": null,
+    "lang": "es",
+    "filas": [
+     [
+      683,
+      704
+     ]
+    ],
+    "tx": "Tu ahorro cubre₡0Sale de tus pagos₡450,000Terminás después7 meses"
+   },
+   {
+    "i": 2,
+    "k": "surprise",
+    "v": 100000,
+    "lang": "es",
+    "filas": [
+     [
+      683,
+      704
+     ]
+    ],
+    "tx": "Tu ahorro cubre₡0Sale de tus pagos₡100,000Terminás después2 meses"
+   },
+   {
+    "i": 2,
+    "k": "surprise",
+    "v": 450000,
+    "lang": "es",
+    "filas": [
+     [
+      683,
+      704
+     ]
+    ],
+    "tx": "Tu ahorro cubre₡0Sale de tus pagos₡450,000Terminás después7 meses"
+   }
+  ],
+  "nueva": []
+ },
+ "opciones": {
+  "extra": 1239,
+  "raise": 2661,
+  "surprise": 1500,
+  "job": 300
+ },
+ "n_distintas": 0
+}

@@ -1,0 +1,1237 @@
+[
+ {
+  "caso": "sonda_unapalabra",
+  "app": "…/c05/x8cf3252/app",
+  "letra": "la del contenedor",
+  "malos": {
+   "en-360_porsemana": [
+    [
+     [
+      "Spent",
+      1,
+      10
+     ],
+     [
+      "You have left today",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-375_porsemana": [
+    [
+     [
+      "Spent",
+      1,
+      10
+     ],
+     [
+      "You have left today",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-390_porsemana": [
+    [
+     [
+      "Spent",
+      1,
+      10
+     ],
+     [
+      "You have left today",
+      2,
+      10
+     ]
+    ]
+   ]
+  },
+  "todos": {
+   "es-360_savings": [
+    [
+     [
+      "Por semana",
+      2,
+      10
+     ],
+     [
+      "Hasta tu día de pago",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Esta semana",
+      2,
+      10
+     ],
+     [
+      "Sin grupo",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Primera",
+      1,
+      10
+     ],
+     [
+      "Segunda",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Siguiente paso",
+      2,
+      10
+     ],
+     [
+      "Entradas y salidas",
+      2,
+      10
+     ]
+    ]
+   ],
+   "es-360_today": [
+    [
+     [
+      "Tu deuda, en horas de trabajo",
+      3,
+      10
+     ],
+     [
+      "Hasta tu día de pago",
+      3,
+      10
+     ]
+    ],
+    [
+     [
+      "Ahorro de emergencia",
+      2,
+      10
+     ],
+     [
+      "Cuánto del camino llevás",
+      2,
+      10
+     ]
+    ]
+   ],
+   "es-360_porsemana": [
+    [
+     [
+      "Lo gastado",
+      1,
+      10
+     ],
+     [
+      "Te queda hoy",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Por día",
+      1,
+      10
+     ],
+     [
+      "Redondeado",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-360_semana": [],
+   "es-360_quincena": [],
+   "es-360_ingreso": [
+    [
+     [
+      "Cada mes",
+      1,
+      10
+     ],
+     [
+      "Día de pago",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Del 1 al 15",
+      1,
+      10
+     ],
+     [
+      "Aguinaldo",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-360_ingreso_cambiar": [],
+   "es-360_pro": [],
+   "es-360_lobasico": [],
+   "es-360_whatif": [
+    [
+     [
+      "Terminás antes",
+      2,
+      10
+     ],
+     [
+      "Menos intereses",
+      2,
+      10
+     ]
+    ]
+   ],
+   "es-375_savings": [
+    [
+     [
+      "Por semana",
+      2,
+      10
+     ],
+     [
+      "Hasta tu día de pago",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Esta semana",
+      1,
+      10
+     ],
+     [
+      "Sin grupo",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Primera",
+      1,
+      10
+     ],
+     [
+      "Segunda",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Siguiente paso",
+      2,
+      10
+     ],
+     [
+      "Entradas y salidas",
+      2,
+      10
+     ]
+    ]
+   ],
+   "es-375_today": [
+    [
+     [
+      "Tu deuda, en horas de trabajo",
+      2,
+      10
+     ],
+     [
+      "Hasta tu día de pago",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Ahorro de emergencia",
+      2,
+      10
+     ],
+     [
+      "Cuánto del camino llevás",
+      2,
+      10
+     ]
+    ]
+   ],
+   "es-375_porsemana": [
+    [
+     [
+      "Lo gastado",
+      1,
+      10
+     ],
+     [
+      "Te queda hoy",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Por día",
+      1,
+      10
+     ],
+     [
+      "Redondeado",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-375_semana": [],
+   "es-375_quincena": [],
+   "es-375_ingreso": [
+    [
+     [
+      "Cada mes",
+      1,
+      10
+     ],
+     [
+      "Día de pago",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Del 1 al 15",
+      1,
+      10
+     ],
+     [
+      "Aguinaldo",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-375_ingreso_cambiar": [],
+   "es-375_pro": [],
+   "es-375_lobasico": [],
+   "es-375_whatif": [
+    [
+     [
+      "Terminás antes",
+      1,
+      10
+     ],
+     [
+      "Menos intereses",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-390_savings": [
+    [
+     [
+      "Por semana",
+      2,
+      10
+     ],
+     [
+      "Hasta tu día de pago",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Esta semana",
+      1,
+      10
+     ],
+     [
+      "Sin grupo",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Primera",
+      1,
+      10
+     ],
+     [
+      "Segunda",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Siguiente paso",
+      2,
+      10
+     ],
+     [
+      "Entradas y salidas",
+      2,
+      10
+     ]
+    ]
+   ],
+   "es-390_today": [
+    [
+     [
+      "Tu deuda, en horas de trabajo",
+      2,
+      10
+     ],
+     [
+      "Hasta tu día de pago",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Ahorro de emergencia",
+      2,
+      10
+     ],
+     [
+      "Cuánto del camino llevás",
+      2,
+      10
+     ]
+    ]
+   ],
+   "es-390_porsemana": [
+    [
+     [
+      "Lo gastado",
+      1,
+      10
+     ],
+     [
+      "Te queda hoy",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Por día",
+      1,
+      10
+     ],
+     [
+      "Redondeado",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-390_semana": [],
+   "es-390_quincena": [],
+   "es-390_ingreso": [
+    [
+     [
+      "Cada mes",
+      1,
+      10
+     ],
+     [
+      "Día de pago",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Del 1 al 15",
+      1,
+      10
+     ],
+     [
+      "Aguinaldo",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-390_ingreso_cambiar": [],
+   "es-390_pro": [],
+   "es-390_lobasico": [],
+   "es-390_whatif": [
+    [
+     [
+      "Terminás antes",
+      1,
+      10
+     ],
+     [
+      "Menos intereses",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-440_savings": [
+    [
+     [
+      "Por semana",
+      2,
+      10
+     ],
+     [
+      "Hasta tu día de pago",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Esta semana",
+      1,
+      10
+     ],
+     [
+      "Sin grupo",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Primera",
+      1,
+      10
+     ],
+     [
+      "Segunda",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Siguiente paso",
+      2,
+      10
+     ],
+     [
+      "Entradas y salidas",
+      2,
+      10
+     ]
+    ]
+   ],
+   "es-440_today": [
+    [
+     [
+      "Tu deuda, en horas de trabajo",
+      2,
+      10
+     ],
+     [
+      "Hasta tu día de pago",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Ahorro de emergencia",
+      2,
+      10
+     ],
+     [
+      "Cuánto del camino llevás",
+      2,
+      10
+     ]
+    ]
+   ],
+   "es-440_porsemana": [
+    [
+     [
+      "Lo gastado",
+      1,
+      10
+     ],
+     [
+      "Te queda hoy",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Por día",
+      1,
+      10
+     ],
+     [
+      "Redondeado",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-440_semana": [],
+   "es-440_quincena": [],
+   "es-440_ingreso": [
+    [
+     [
+      "Cada mes",
+      1,
+      10
+     ],
+     [
+      "Día de pago",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Del 1 al 15",
+      1,
+      10
+     ],
+     [
+      "Aguinaldo",
+      1,
+      10
+     ]
+    ]
+   ],
+   "es-440_ingreso_cambiar": [],
+   "es-440_pro": [],
+   "es-440_lobasico": [],
+   "es-440_whatif": [
+    [
+     [
+      "Terminás antes",
+      1,
+      10
+     ],
+     [
+      "Menos intereses",
+      1,
+      10
+     ]
+    ]
+   ],
+   "en-360_savings": [
+    [
+     [
+      "Per week",
+      1,
+      10
+     ],
+     [
+      "Until payday",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "This week",
+      1,
+      10
+     ],
+     [
+      "No group",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "First",
+      1,
+      10
+     ],
+     [
+      "Second",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Next step",
+      2,
+      10
+     ],
+     [
+      "Money in and out",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-360_today": [
+    [
+     [
+      "Your debt, in hours of work",
+      2,
+      10
+     ],
+     [
+      "Until payday",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Emergency savings",
+      2,
+      10
+     ],
+     [
+      "How far you have come",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-360_porsemana": [
+    [
+     [
+      "Spent",
+      1,
+      10
+     ],
+     [
+      "You have left today",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Per day",
+      1,
+      10
+     ],
+     [
+      "Rounded",
+      1,
+      10
+     ]
+    ]
+   ],
+   "en-360_semana": [],
+   "en-360_quincena": [],
+   "en-360_ingreso": [
+    [
+     [
+      "Each month",
+      1,
+      10
+     ],
+     [
+      "Payday",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "1st to 15th",
+      1,
+      10
+     ],
+     [
+      "Aguinaldo",
+      1,
+      10
+     ]
+    ]
+   ],
+   "en-360_ingreso_cambiar": [],
+   "en-360_pro": [],
+   "en-360_lobasico": [],
+   "en-360_whatif": [
+    [
+     [
+      "You finish sooner",
+      2,
+      10
+     ],
+     [
+      "Less interest",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-375_savings": [
+    [
+     [
+      "Per week",
+      1,
+      10
+     ],
+     [
+      "Until payday",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "This week",
+      1,
+      10
+     ],
+     [
+      "No group",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "First",
+      1,
+      10
+     ],
+     [
+      "Second",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Next step",
+      2,
+      10
+     ],
+     [
+      "Money in and out",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-375_today": [
+    [
+     [
+      "Your debt, in hours of work",
+      2,
+      10
+     ],
+     [
+      "Until payday",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Emergency savings",
+      2,
+      10
+     ],
+     [
+      "How far you have come",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-375_porsemana": [
+    [
+     [
+      "Spent",
+      1,
+      10
+     ],
+     [
+      "You have left today",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Per day",
+      1,
+      10
+     ],
+     [
+      "Rounded",
+      1,
+      10
+     ]
+    ]
+   ],
+   "en-375_semana": [],
+   "en-375_quincena": [],
+   "en-375_ingreso": [
+    [
+     [
+      "Each month",
+      1,
+      10
+     ],
+     [
+      "Payday",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "1st to 15th",
+      1,
+      10
+     ],
+     [
+      "Aguinaldo",
+      1,
+      10
+     ]
+    ]
+   ],
+   "en-375_ingreso_cambiar": [],
+   "en-375_pro": [],
+   "en-375_lobasico": [],
+   "en-375_whatif": [
+    [
+     [
+      "You finish sooner",
+      2,
+      10
+     ],
+     [
+      "Less interest",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-390_savings": [
+    [
+     [
+      "Per week",
+      1,
+      10
+     ],
+     [
+      "Until payday",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "This week",
+      1,
+      10
+     ],
+     [
+      "No group",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "First",
+      1,
+      10
+     ],
+     [
+      "Second",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Next step",
+      2,
+      10
+     ],
+     [
+      "Money in and out",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-390_today": [
+    [
+     [
+      "Your debt, in hours of work",
+      2,
+      10
+     ],
+     [
+      "Until payday",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Emergency savings",
+      2,
+      10
+     ],
+     [
+      "How far you have come",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-390_porsemana": [
+    [
+     [
+      "Spent",
+      1,
+      10
+     ],
+     [
+      "You have left today",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Per day",
+      1,
+      10
+     ],
+     [
+      "Rounded",
+      1,
+      10
+     ]
+    ]
+   ],
+   "en-390_semana": [],
+   "en-390_quincena": [],
+   "en-390_ingreso": [
+    [
+     [
+      "Each month",
+      1,
+      10
+     ],
+     [
+      "Payday",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "1st to 15th",
+      1,
+      10
+     ],
+     [
+      "Aguinaldo",
+      1,
+      10
+     ]
+    ]
+   ],
+   "en-390_ingreso_cambiar": [],
+   "en-390_pro": [],
+   "en-390_lobasico": [],
+   "en-390_whatif": [
+    [
+     [
+      "You finish sooner",
+      2,
+      10
+     ],
+     [
+      "Less interest",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-440_savings": [
+    [
+     [
+      "Per week",
+      1,
+      10
+     ],
+     [
+      "Until payday",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "This week",
+      1,
+      10
+     ],
+     [
+      "No group",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "First",
+      1,
+      10
+     ],
+     [
+      "Second",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Next step",
+      2,
+      10
+     ],
+     [
+      "Money in and out",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-440_today": [
+    [
+     [
+      "Your debt, in hours of work",
+      2,
+      10
+     ],
+     [
+      "Until payday",
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      "Emergency savings",
+      2,
+      10
+     ],
+     [
+      "How far you have come",
+      2,
+      10
+     ]
+    ]
+   ],
+   "en-440_porsemana": [
+    [
+     [
+      "Spent",
+      1,
+      10
+     ],
+     [
+      "You have left today",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "Per day",
+      1,
+      10
+     ],
+     [
+      "Rounded",
+      1,
+      10
+     ]
+    ]
+   ],
+   "en-440_semana": [],
+   "en-440_quincena": [],
+   "en-440_ingreso": [
+    [
+     [
+      "Each month",
+      1,
+      10
+     ],
+     [
+      "Payday",
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      "1st to 15th",
+      1,
+      10
+     ],
+     [
+      "Aguinaldo",
+      1,
+      10
+     ]
+    ]
+   ],
+   "en-440_ingreso_cambiar": [],
+   "en-440_pro": [],
+   "en-440_lobasico": [],
+   "en-440_whatif": [
+    [
+     [
+      "You finish sooner",
+      1,
+      10
+     ],
+     [
+      "Less interest",
+      1,
+      10
+     ]
+    ]
+   ]
+  },
+  "ok_ninguna_una_palabra_corta": false,
+  "_resultado": "FALLA: ok_ninguna_una_palabra_corta"
+ },
+ {
+  "resumen": "sonda_unapalabra",
+  "fallan": [
+   "sonda_unapalabra"
+  ]
+ }
+]

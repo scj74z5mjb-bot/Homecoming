@@ -1,0 +1,69 @@
+{
+ "caso": "t66-guardar",
+ "app": "…/r766/mut/k12",
+ "letra": "la del contenedor",
+ "errores_A0": [],
+ "errores_B0": [],
+ "ok_0_caminos_llegan": true,
+ "ok_0_mismo_S": true,
+ "ok_0_modelo": true,
+ "info_0": {
+  "A": {
+   "salary": 1234567,
+   "payday": 16
+  },
+  "B": {
+   "salary": 1234567,
+   "payday": 16
+  },
+  "esperado": [
+   1234567,
+   16
+  ],
+  "distinto": []
+ },
+ "errores_A1": [],
+ "errores_B1": [],
+ "ok_1_caminos_llegan": true,
+ "ok_1_mismo_S": false,
+ "ok_1_modelo": false,
+ "info_1": {
+  "A": {
+   "salary": 700000,
+   "payday": 30
+  },
+  "B": {
+   "salary": 700000,
+   "payday": 31
+  },
+  "esperado": [
+   700000,
+   31
+  ],
+  "distinto": [
+   "payday"
+  ]
+ },
+ "errores_A2": [],
+ "errores_B2": [],
+ "ok_2_caminos_llegan": true,
+ "ok_2_mismo_S": true,
+ "ok_2_modelo": true,
+ "info_2": {
+  "A": {
+   "salary": 650000,
+   "payday": 16
+  },
+  "B": {
+   "salary": 650000,
+   "payday": 16
+  },
+  "esperado": [
+   650000,
+   16
+  ],
+  "distinto": []
+ },
+ "_resultado": "FALLA: ok_1_mismo_S, ok_1_modelo"
+}
+{"resumen": "v766test", "fallan": ["t66-guardar"]}

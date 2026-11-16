@@ -1,0 +1,3 @@
+{"k": 159, "lang": "en", "met": "snowball", "bud": 63000, "extra": 20000, "cero_hoy": false, "tuplan": "They add up to ₡143,000: more than your monthly payment (₡63,000). It is what you already paid this month plus the payments still due, which have to be paid anyway. Change my payment What if…? Review my plan step by step", "va": ["Visa Roja"], "modelo": ["Visa Roja"], "hits1": ["Visa Roja"], "N": 11, "p5": {"start": "Visa Roja", "endh": "in 11 months"}, "ysi": "That money goes to Visa Roja. You finish 1 month sooner and pay ₡5,159 less in interest.", "fallas": []}
+RESUMEN {"casos": 160, "fallas": 3, "extra0": 25, "cero_hoy": 87, "con_nombres": 94}
+exit 0

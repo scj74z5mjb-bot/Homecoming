@@ -1,0 +1,848 @@
+{
+ "casos": 11,
+ "ok": 7,
+ "mal": [
+  [
+   "feb_dia27_pago31",
+   [
+    [
+     "no_guardo_lo_escrito",
+     {
+      "sal": 1450017.5,
+      "pay": 30,
+      "ag": 0,
+      "ay": null,
+      "ess": 800000.4
+     },
+     1450017.5,
+     31
+    ],
+    [
+     "periodo",
+     [
+      30,
+      1,
+      28,
+      2,
+      29
+     ],
+     [
+      31,
+      1,
+      28,
+      2,
+      28
+     ]
+    ],
+    [
+     "C13_cajita_dia",
+     "Día de pago30",
+     31
+    ],
+    [
+     "cuenta",
+     650018,
+     22400,
+     650018,
+     23200
+    ],
+    [
+     "cajita_por_dia",
+     "Por díaunos ₡22,400del mes, parejo›",
+     "Por día unos ₡23,200"
+    ],
+    [
+     "hoja_por_dia",
+     [
+      [
+       "Lo que te queda",
+       "₡650,018"
+      ],
+      [
+       "Entre 29 días, de un pago al siguiente",
+       "₡22,414 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡22,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡650,018"
+      ],
+      [
+       "Entre 28 días, de un pago al siguiente",
+       "₡23,214 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡23,200"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "feb_dia28_pago31",
+   [
+    [
+     "no_guardo_lo_escrito",
+     {
+      "sal": 1450017.5,
+      "pay": 30,
+      "ag": 0,
+      "ay": null,
+      "ess": 800000.4
+     },
+     1450017.5,
+     31
+    ],
+    [
+     "periodo",
+     [
+      28,
+      2,
+      30,
+      3,
+      30
+     ],
+     [
+      28,
+      2,
+      31,
+      3,
+      31
+     ]
+    ],
+    [
+     "C13_cajita_dia",
+     "Día de pago30",
+     31
+    ],
+    [
+     "cuenta",
+     650018,
+     21600,
+     650018,
+     20900
+    ],
+    [
+     "cajita_por_dia",
+     "Por díaunos ₡21,600del mes, parejo›",
+     "Por día unos ₡20,900"
+    ],
+    [
+     "hoja_por_dia",
+     [
+      [
+       "Lo que te queda",
+       "₡650,018"
+      ],
+      [
+       "Entre 30 días, de un pago al siguiente",
+       "₡21,667 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡21,600"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡650,018"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡20,968 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡20,900"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "nov30_pago31",
+   [
+    [
+     "no_guardo_lo_escrito",
+     {
+      "sal": 903000,
+      "pay": 30,
+      "ag": 0,
+      "ay": null,
+      "ess": 800000.4
+     },
+     903000.0,
+     31
+    ],
+    [
+     "periodo",
+     [
+      30,
+      11,
+      30,
+      12,
+      30
+     ],
+     [
+      30,
+      11,
+      31,
+      12,
+      31
+     ]
+    ],
+    [
+     "C13_cajita_dia",
+     "Día de pago30",
+     31
+    ],
+    [
+     "cuenta",
+     103000,
+     3400,
+     103000,
+     3300
+    ],
+    [
+     "cajita_por_dia",
+     "Por díaunos ₡3,400del mes, parejo›",
+     "Por día unos ₡3,300"
+    ],
+    [
+     "hoja_por_dia",
+     [
+      [
+       "Lo que te queda",
+       "₡103,000"
+      ],
+      [
+       "Entre 30 días, de un pago al siguiente",
+       "₡3,433 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡3,400"
+      ]
+     ],
+     [
+      [
+       "Lo que te queda",
+       "₡103,000"
+      ],
+      [
+       "Entre 31 días, de un pago al siguiente",
+       "₡3,322 por día"
+      ],
+      [
+       "Redondeado",
+       "unos ₡3,300"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "fin_de_anio_pago31",
+   [
+    [
+     "no_guardo_lo_escrito",
+     {
+      "sal": 903000,
+      "pay": 30,
+      "ag": 0,
+      "ay": null,
+      "ess": 800000.4
+     },
+     903000.0,
+     31
+    ],
+    [
+     "periodo",
+     [
+      30,
+      12,
+      30,
+      1,
+      31
+     ],
+     [
+      31,
+      12,
+      31,
+      1,
+      31
+     ]
+    ],
+    [
+     "C13_cajita_dia",
+     "Día de pago30",
+     31
+    ]
+   ]
+  ]
+ ],
+ "detalle": {
+  "feb_dia27_pago31": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡1,450,018",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡1,450,018Día de pago30Aguinaldo—llega en diciembreSi te pagan por quincena, sumá las dos.Atrás",
+   "guardado": {
+    "sal": 1450017.5,
+    "pay": 30,
+    "ag": 0,
+    "ay": null,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡22,400del mes, parejo›",
+    "dias": "Hasta tu día de pago1 díahasta el 28›",
+    "uno": false,
+    "free": 650018,
+    "dy": 22400,
+    "hr": 8381.604046242775,
+    "pd": [
+     30,
+     1,
+     28,
+     2,
+     29
+    ]
+   },
+   "modelo": {
+    "queda": 650018,
+    "dias": 28,
+    "fila": 23214,
+    "por_dia": 23200
+   },
+   "hoja_por_dia": [
+    [
+     "Lo que te queda",
+     "₡650,018"
+    ],
+    [
+     "Entre 29 días, de un pago al siguiente",
+     "₡22,414 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡22,400"
+    ]
+   ]
+  },
+  "feb_dia28_pago31": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡1,450,018",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡1,450,018Día de pago30Aguinaldo—llega en diciembreSi te pagan por quincena, sumá las dos.Atrás",
+   "guardado": {
+    "sal": 1450017.5,
+    "pay": 30,
+    "ag": 0,
+    "ay": null,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡21,600del mes, parejo›",
+    "dias": "Hasta tu día de pago30 díashasta el 30›",
+    "uno": false,
+    "free": 650018,
+    "dy": 21600,
+    "hr": 8381.604046242775,
+    "pd": [
+     28,
+     2,
+     30,
+     3,
+     30
+    ]
+   },
+   "modelo": {
+    "queda": 650018,
+    "dias": 31,
+    "fila": 20968,
+    "por_dia": 20900
+   },
+   "hoja_por_dia": [
+    [
+     "Lo que te queda",
+     "₡650,018"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡21,667 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡21,600"
+    ]
+   ]
+  },
+  "bisiesto_29feb_pago30": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡1,450,018",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡1,450,018Día de pago30Aguinaldo—llega en diciembreSi te pagan por quincena, sumá las dos.Atrás",
+   "guardado": {
+    "sal": 1450017.5,
+    "pay": 30,
+    "ag": 0,
+    "ay": null,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡21,600del mes, parejo›",
+    "dias": "Hasta tu día de pago30 díashasta el 30›",
+    "uno": false,
+    "free": 650018,
+    "dy": 21600,
+    "hr": 8381.604046242775,
+    "pd": [
+     29,
+     2,
+     30,
+     3,
+     30
+    ]
+   },
+   "modelo": {
+    "queda": 650018,
+    "dias": 30,
+    "fila": 21667,
+    "por_dia": 21600
+   },
+   "hoja_por_dia": [
+    [
+     "Lo que te queda",
+     "₡650,018"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡21,667 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡21,600"
+    ]
+   ]
+  },
+  "nov30_pago31": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡903,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡903,000Día de pago30Aguinaldo—llega en diciembreSi te pagan por quincena, sumá las dos.Atrás",
+   "guardado": {
+    "sal": 903000,
+    "pay": 30,
+    "ag": 0,
+    "ay": null,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡3,400del mes, parejo›",
+    "dias": "Hasta tu día de pago30 díashasta el 30›",
+    "uno": false,
+    "free": 103000,
+    "dy": 3400,
+    "hr": 5219.653179190752,
+    "pd": [
+     30,
+     11,
+     30,
+     12,
+     30
+    ]
+   },
+   "modelo": {
+    "queda": 103000,
+    "dias": 31,
+    "fila": 3322,
+    "por_dia": 3300
+   },
+   "hoja_por_dia": [
+    [
+     "Lo que te queda",
+     "₡103,000"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡3,433 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡3,400"
+    ]
+   ]
+  },
+  "fin_de_anio_pago31": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡903,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡903,000Día de pago30Aguinaldo—llega en diciembreSi te pagan por quincena, sumá las dos.Atrás",
+   "guardado": {
+    "sal": 903000,
+    "pay": 30,
+    "ag": 0,
+    "ay": null,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡3,300del mes, parejo›",
+    "dias": "Hasta tu día de pago30 díashasta el 30›",
+    "uno": false,
+    "free": 103000,
+    "dy": 3300,
+    "hr": 5219.653179190752,
+    "pd": [
+     30,
+     12,
+     30,
+     1,
+     31
+    ]
+   },
+   "modelo": {
+    "queda": 103000,
+    "dias": 31,
+    "fila": 3322,
+    "por_dia": 3300
+   },
+   "hoja_por_dia": [
+    [
+     "Lo que te queda",
+     "₡103,000"
+    ],
+    [
+     "Entre 31 días, de un pago al siguiente",
+     "₡3,322 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡3,300"
+    ]
+   ]
+  },
+  "quincena_pago30": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡825,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡825,000Día de pago30Aguinaldo—llega en diciembreSi te pagan por quincena, sumá las dos.Atrás",
+   "guardado": {
+    "sal": 825000.25,
+    "pay": 30,
+    "ag": 0,
+    "ay": null,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡800del mes, parejo›",
+    "dias": "Hasta tu día de pago10 díashasta el 30›",
+    "uno": false,
+    "free": 25000,
+    "dy": 800,
+    "hr": 4768.787572254335,
+    "pd": [
+     30,
+     9,
+     30,
+     10,
+     30
+    ]
+   },
+   "modelo": {
+    "queda": 25000,
+    "dias": 30,
+    "fila": 833,
+    "por_dia": 800
+   },
+   "hoja_por_dia": [
+    [
+     "Lo que te queda",
+     "₡25,000"
+    ],
+    [
+     "Entre 30 días, de un pago al siguiente",
+     "₡833 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡800"
+    ]
+   ]
+  },
+  "centena_justa_3100_31d": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡803,100",
+    "Día de pago15",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡803,100Día de pago15Aguinaldo—llega en diciembreSi te pagan por quincena, sumá las dos.Atrás",
+   "guardado": {
+    "sal": 803100.4,
+    "pay": 15,
+    "ag": 0,
+    "ay": null,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡100del mes, parejo›",
+    "dias": "Hasta tu día de pago26 díashasta el 15›",
+    "uno": false,
+    "free": 3100,
+    "dy": 100,
+    "hr": 4642.198843930636,
+    "pd": [
+     15,
+     10,
+     15,
+     11,
+     31
+    ]
+   },
+   "modelo": {
+    "queda": 3100,
+    "dias": 31,
+    "fila": 100,
+    "por_dia": 100
+   },
+   "hoja_por_dia": [
+    [
+     "Lo que te queda",
+     "₡3,100"
+    ],
+    [
+     "Entre 31 días, de un pago al siguiente",
+     "₡100 por día"
+    ],
+    [
+     "Redondeado",
+     "unos ₡100"
+    ]
+   ]
+  },
+  "centena_menos_1_3099_31d": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡803,099",
+    "Día de pago15",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡803,099Día de pago15Aguinaldo—llega en diciembreSi te pagan por quincena, sumá las dos.Atrás",
+   "guardado": {
+    "sal": 803099.4,
+    "pay": 15,
+    "ag": 0,
+    "ay": null,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": null,
+    "dias": "Hasta tu día de pago26 díashasta el 15›",
+    "uno": true,
+    "free": 3099,
+    "dy": 0,
+    "hr": 4642.193063583815,
+    "pd": [
+     15,
+     10,
+     15,
+     11,
+     31
+    ]
+   },
+   "modelo": {
+    "queda": 3099,
+    "dias": 31,
+    "fila": 99,
+    "por_dia": 0
+   }
+  },
+  "agui_0_diciembre": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡1,450,018",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡1,450,018Día de pago30Aguinaldo—llega en diciembreSi te pagan por quincena, sumá las dos.Atrás",
+   "guardado": {
+    "sal": 1450017.5,
+    "pay": 30,
+    "ag": 0,
+    "ay": 2026,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡21,600del mes, parejo›",
+    "dias": "Hasta tu día de pago20 díashasta el 30›",
+    "uno": false,
+    "free": 650018,
+    "dy": 21600,
+    "hr": 8381.604046242775,
+    "pd": [
+     30,
+     11,
+     30,
+     12,
+     30
+    ]
+   }
+  },
+  "agui_centimos_diciembre": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡1,450,018",
+    "Día de pago30",
+    "Aguinaldo₡650,001llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡1,450,018Día de pago30Aguinaldo₡650,001llega en diciembreSi te pagan por quincena, sumá las dos.Con tu aguinaldo, te sugieroA tu ahorro₡325,001A Tarjeta BAC₡80,001Para vos₡244,999Atrás",
+   "guardado": {
+    "sal": 1450017.5,
+    "pay": 30,
+    "ag": 650000.5,
+    "ay": 2026,
+    "ess": 300000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡38,300del mes, parejo›",
+    "dias": "Hasta tu día de pago20 díashasta el 30›",
+    "uno": false,
+    "free": 1150018,
+    "dy": 38300,
+    "hr": 8381.604046242775,
+    "pd": [
+     30,
+     11,
+     30,
+     12,
+     30
+    ]
+   },
+   "modelo_agui": {
+    "A": 650001,
+    "ahorro": 325001,
+    "deuda": 80001,
+    "vos": 244999
+   }
+  },
+  "agui_del_anio_pasado_y_otro": {
+   "hoja_abre": [
+    "Cada mes₡650,000",
+    "Día de pago30",
+    "Aguinaldo—llega en diciembre"
+   ],
+   "frase_quincena": true,
+   "hoja_guardada": [
+    "Cada mes₡1,450,018",
+    "Día de pago30",
+    "Aguinaldo₡700,000llega en diciembre"
+   ],
+   "hoja_texto": "Lo que te llega al mesCambiarCada mes₡1,450,018Día de pago30Aguinaldo₡700,000llega en diciembreSi te pagan por quincena, sumá las dos.Con tu aguinaldo, te sugieroA tu ahorro₡350,000A Tarjeta BAC₡80,001Para vos₡269,999Atrás",
+   "guardado": {
+    "sal": 1450017.5,
+    "pay": 30,
+    "ag": 700000,
+    "ay": 2026,
+    "ess": 800000.4
+   },
+   "tu_mes": {
+    "dia": "Por díaunos ₡21,600del mes, parejo›",
+    "dias": "Hasta tu día de pago20 díashasta el 30›",
+    "uno": false,
+    "free": 650018,
+    "dy": 21600,
+    "hr": 8381.604046242775,
+    "pd": [
+     30,
+     11,
+     30,
+     12,
+     30
+    ]
+   },
+   "modelo_agui": {
+    "A": 700000,
+    "ahorro": 350000,
+    "deuda": 80001,
+    "vos": 269999
+   }
+  }
+ },
+ "errores": []
+}

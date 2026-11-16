@@ -1,0 +1,278 @@
+{
+ "E4d_int1_centimos": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 72000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 4000,
+    "apr": 36,
+    "min": 15000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 400000,
+    "apr": 24,
+    "min": 20000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 30000,
+    "apr": 30,
+    "min": 10000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "p1",
+    "debt": "a",
+    "date": "2026-10-05",
+    "total": 15000,
+    "interest": 9000,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p2",
+    "debt": "a",
+    "date": "2026-10-08",
+    "total": 290000,
+    "interest": 0,
+    "ins": 0,
+    "extra": true
+   },
+   {
+    "id": "gq",
+    "debt": "q0",
+    "date": "2026-10-03",
+    "total": 30000,
+    "interest": 0,
+    "ins": 0,
+    "name": "Quitada 1",
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E4e_int1_sin_centimos": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 72000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 4000,
+    "apr": 36,
+    "min": 15000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 400000,
+    "apr": 24,
+    "min": 20000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 30000,
+    "apr": 30,
+    "min": 10000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "p1",
+    "debt": "a",
+    "date": "2026-10-05",
+    "total": 15000,
+    "interest": 9000,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "p2",
+    "debt": "a",
+    "date": "2026-10-08",
+    "total": 290000,
+    "interest": 0,
+    "ins": 0,
+    "extra": true
+   },
+   {
+    "id": "gq",
+    "debt": "q0",
+    "date": "2026-10-03",
+    "total": 30000,
+    "interest": 0,
+    "ins": 0,
+    "name": "Quitada 1",
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "E4f_sin_extra": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 72000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "a",
+    "onb": false,
+    "name": "Tarjeta Roja",
+    "type": "card",
+    "balance": 294000,
+    "apr": 36,
+    "min": 15000,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "b",
+    "onb": false,
+    "name": "Banco Azul",
+    "type": "loan",
+    "balance": 400000,
+    "apr": 24,
+    "min": 20000.45,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "c",
+    "onb": false,
+    "name": "Casa Gris",
+    "type": "card",
+    "balance": 30000,
+    "apr": 30,
+    "min": 10000,
+    "due": 15,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "p1",
+    "debt": "a",
+    "date": "2026-10-05",
+    "total": 15000,
+    "interest": 9000,
+    "ins": 0,
+    "extra": false
+   },
+   {
+    "id": "gq",
+    "debt": "q0",
+    "date": "2026-10-03",
+    "total": 30000,
+    "interest": 0,
+    "ins": 0,
+    "name": "Quitada 1",
+    "extra": false
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ }
+}

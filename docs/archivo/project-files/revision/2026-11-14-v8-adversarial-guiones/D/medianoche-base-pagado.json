@@ -1,0 +1,158 @@
+[
+ {
+  "dia": "2026-11-30",
+  "modo": "hoy",
+  "demo": "base",
+  "hoyAntes": "2026-11-30",
+  "hoyDespues": "2026-12-01",
+  "pasos": [
+   "agui",
+   "agui",
+   "agui"
+  ],
+  "filas": [
+   "Tarjeta:pagado 2026-11-30 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000"
+  ],
+  "igual": false,
+  "dif": {
+   "soloAntes": [
+    "UN CONSEJO, YA QUE HAY ESPACIO"
+   ],
+   "soloRecarga": [
+    "UN CONSEJO"
+   ]
+  },
+  "err": [],
+  "cambioPorCruce": true
+ },
+ {
+  "dia": "2026-11-30",
+  "modo": "deudas",
+  "demo": "base",
+  "hoyAntes": "2026-11-30",
+  "hoyDespues": "2026-12-01",
+  "pasos": [
+   "agui",
+   "agui",
+   "agui"
+  ],
+  "filas": [
+   "Tarjeta:pagado 2026-11-30 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000"
+  ],
+  "igual": true,
+  "dif": {
+   "soloAntes": [],
+   "soloRecarga": []
+  },
+  "err": [],
+  "cambioPorCruce": true
+ },
+ {
+  "dia": "2026-12-31",
+  "modo": "hoy",
+  "demo": "base",
+  "hoyAntes": "2026-12-31",
+  "hoyDespues": "2027-01-01",
+  "pasos": [
+   "",
+   "",
+   ""
+  ],
+  "filas": [
+   "Tarjeta:pagado 2026-12-31 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000"
+  ],
+  "igual": false,
+  "dif": {
+   "soloAntes": [
+    "UN CONSEJO, YA QUE HAY ESPACIO"
+   ],
+   "soloRecarga": [
+    "UN CONSEJO"
+   ]
+  },
+  "err": [],
+  "cambioPorCruce": true
+ },
+ {
+  "dia": "2026-12-31",
+  "modo": "deudas",
+  "demo": "base",
+  "hoyAntes": "2026-12-31",
+  "hoyDespues": "2027-01-01",
+  "pasos": [
+   "",
+   "",
+   ""
+  ],
+  "filas": [
+   "Tarjeta:pagado 2026-12-31 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000"
+  ],
+  "igual": true,
+  "dif": {
+   "soloAntes": [],
+   "soloRecarga": []
+  },
+  "err": [],
+  "cambioPorCruce": true
+ },
+ {
+  "dia": "2028-02-29",
+  "modo": "hoy",
+  "demo": "base",
+  "hoyAntes": "2028-02-29",
+  "hoyDespues": "2028-03-01",
+  "pasos": [
+   "",
+   "",
+   ""
+  ],
+  "filas": [
+   "Tarjeta:pagado 2028-02-29 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000"
+  ],
+  "igual": false,
+  "dif": {
+   "soloAntes": [
+    "UN CONSEJO, YA QUE HAY ESPACIO"
+   ],
+   "soloRecarga": [
+    "UN CONSEJO"
+   ]
+  },
+  "err": [],
+  "cambioPorCruce": true
+ },
+ {
+  "dia": "2028-02-29",
+  "modo": "deudas",
+  "demo": "base",
+  "hoyAntes": "2028-02-29",
+  "hoyDespues": "2028-03-01",
+  "pasos": [
+   "",
+   "",
+   ""
+  ],
+  "filas": [
+   "Tarjeta:pagado 2028-02-29 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000",
+   "Tarjeta:pend 140000 | Préstamo Popular:pend 165000 | Carro:pend 215000"
+  ],
+  "igual": true,
+  "dif": {
+   "soloAntes": [],
+   "soloRecarga": []
+  },
+  "err": [],
+  "cambioPorCruce": true
+ }
+]

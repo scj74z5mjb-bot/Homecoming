@@ -1,0 +1,98 @@
+{
+ "archivo": "v7115/index.html",
+ "total": 12180962,
+ "suma": 12180963,
+ "lineas": {
+  "style": [
+   15,
+   910
+  ],
+  "fuentes": [],
+  "body": 912,
+  "script": [
+   932,
+   4528
+  ],
+  "i18n": [
+   960,
+   1829
+  ],
+  "WEBP": 951,
+  "ART": 950,
+  "JAR": 2823,
+  "FLOTA": 0,
+  "SHAPES": 954
+ },
+ "bloques": [
+  {
+   "bloque": "WEBP",
+   "lineas": 1,
+   "crudo": 11136556,
+   "gzip": 8295125,
+   "brotli": 7780818
+  },
+  {
+   "bloque": "js",
+   "lineas": 2723,
+   "crudo": 609161,
+   "gzip": 215255,
+   "brotli": 172084
+  },
+  {
+   "bloque": "css",
+   "lineas": 892,
+   "crudo": 138806,
+   "gzip": 37648,
+   "brotli": 31528
+  },
+  {
+   "bloque": "i18n",
+   "lineas": 870,
+   "crudo": 137709,
+   "gzip": 43092,
+   "brotli": 34850
+  },
+  {
+   "bloque": "JAR(svg)",
+   "lineas": 1,
+   "crudo": 77716,
+   "gzip": 25339,
+   "brotli": 15764
+  },
+  {
+   "bloque": "css-keyframes-carro",
+   "lineas": 4,
+   "crudo": 53779,
+   "gzip": 6673,
+   "brotli": 4353
+  },
+  {
+   "bloque": "ART(svg)",
+   "lineas": 1,
+   "crudo": 13941,
+   "gzip": 1851,
+   "brotli": 1554
+  },
+  {
+   "bloque": "SHAPES(svg)",
+   "lineas": 1,
+   "crudo": 9048,
+   "gzip": 3453,
+   "brotli": 2561
+  },
+  {
+   "bloque": "html-body",
+   "lineas": 21,
+   "crudo": 3609,
+   "gzip": 1101,
+   "brotli": 932
+  },
+  {
+   "bloque": "head",
+   "lineas": 17,
+   "crudo": 638,
+   "gzip": 299,
+   "brotli": 196
+  }
+ ]
+}

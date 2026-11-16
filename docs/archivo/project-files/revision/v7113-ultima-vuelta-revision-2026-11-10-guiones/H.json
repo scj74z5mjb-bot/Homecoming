@@ -1,0 +1,2 @@
+[{"id":"H_v770_c01_113","base":"wt","cmd":["python3","v770test.py"],"env":{"SOLO":"t70-c01"},"tope":3000},
+ {"id":"H_v770_c01_112","base":"b112","cmd":["python3","v770test.py"],"env":{"SOLO":"t70-c01"},"tope":3000}]

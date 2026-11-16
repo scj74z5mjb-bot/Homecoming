@@ -1,0 +1,879 @@
+{
+ "casos": [
+  {
+   "seed": 1,
+   "info": {
+    "nd": 1,
+    "lang": "es",
+    "salary": 1410000,
+    "hours": 173,
+    "budget": 65800,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 6,
+     "part": 0,
+     "futuro": 0,
+     "extra": 1,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 2,
+   "info": {
+    "nd": 3,
+    "lang": "en",
+    "salary": 2852000,
+    "hours": 173,
+    "budget": 499400,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 0,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 3,
+   "info": {
+    "nd": 1,
+    "lang": "es",
+    "salary": 396000,
+    "hours": 173,
+    "budget": 127000,
+    "method": "avalanche",
+    "pro": false,
+    "log": {
+     "hist": 1,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 4,
+   "info": {
+    "nd": 3,
+    "lang": "en",
+    "salary": 406000,
+    "hours": 173,
+    "budget": 746800,
+    "method": "avalanche",
+    "pro": false,
+    "log": {
+     "hist": 6,
+     "part": 0,
+     "futuro": 0,
+     "extra": 2,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 5,
+   "info": {
+    "nd": 7,
+    "lang": "en",
+    "salary": 2638000,
+    "hours": 173,
+    "budget": 865600,
+    "method": "snowball",
+    "pro": true,
+    "log": {
+     "hist": 33,
+     "part": 1,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 1
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 6,
+   "info": {
+    "nd": 1,
+    "lang": "es",
+    "salary": 267000,
+    "hours": 173,
+    "budget": 9000,
+    "method": "avalanche",
+    "pro": false,
+    "log": {
+     "hist": 1,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": true
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 7,
+   "info": {
+    "nd": 10,
+    "lang": "es",
+    "salary": 1811000,
+    "hours": 173,
+    "budget": 2201900,
+    "method": "avalanche",
+    "pro": false,
+    "log": {
+     "hist": 48,
+     "part": 0,
+     "futuro": 2,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 8,
+   "info": {
+    "nd": 6,
+    "lang": "es",
+    "salary": 1979000,
+    "hours": 118,
+    "budget": 527200,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 2,
+     "part": 0,
+     "futuro": 1,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 9,
+   "info": {
+    "nd": 7,
+    "lang": "en",
+    "salary": 3205000,
+    "hours": 173,
+    "budget": 1199200,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 20,
+     "part": 0,
+     "futuro": 0,
+     "extra": 1,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 10,
+   "info": {
+    "nd": 8,
+    "lang": "es",
+    "salary": 1974000,
+    "hours": 173,
+    "budget": 1075300,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 1,
+     "part": 1,
+     "futuro": 0,
+     "extra": 1,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 11,
+   "info": {
+    "nd": 5,
+    "lang": "es",
+    "salary": 2365000,
+    "hours": 173,
+    "budget": 201500,
+    "method": "avalanche",
+    "pro": false,
+    "log": {
+     "hist": 17,
+     "part": 0,
+     "futuro": 0,
+     "extra": 2,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 12,
+   "info": {
+    "nd": 1,
+    "lang": "es",
+    "salary": 822000,
+    "hours": 173,
+    "budget": 259700,
+    "method": "snowball",
+    "pro": true,
+    "log": {
+     "hist": 2,
+     "part": 0,
+     "futuro": 1,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 13,
+   "info": {
+    "nd": 3,
+    "lang": "en",
+    "salary": 0,
+    "hours": 173,
+    "budget": 72900,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 6,
+     "part": 1,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": true
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 14,
+   "info": {
+    "nd": 4,
+    "lang": "es",
+    "salary": 375000,
+    "hours": 173,
+    "budget": 272500,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 2,
+     "part": 0,
+     "futuro": 1,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 15,
+   "info": {
+    "nd": 4,
+    "lang": "es",
+    "salary": 3031000,
+    "hours": 129,
+    "budget": 740400,
+    "method": "snowball",
+    "pro": true,
+    "log": {
+     "hist": 4,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 16,
+   "info": {
+    "nd": 2,
+    "lang": "es",
+    "salary": 255000,
+    "hours": 162,
+    "budget": 135100,
+    "method": "avalanche",
+    "pro": true,
+    "log": {
+     "hist": 13,
+     "part": 1,
+     "futuro": 0,
+     "extra": 1,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 17,
+   "info": {
+    "nd": 2,
+    "lang": "es",
+    "salary": 517000,
+    "hours": 173,
+    "budget": 53500,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 5,
+     "part": 1,
+     "futuro": 1,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 18,
+   "info": {
+    "nd": 5,
+    "lang": "es",
+    "salary": 416000,
+    "hours": 173,
+    "budget": 1038200,
+    "method": "avalanche",
+    "pro": true,
+    "log": {
+     "hist": 2,
+     "part": 1,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 19,
+   "info": {
+    "nd": 19,
+    "lang": "es",
+    "salary": 1532000,
+    "hours": 173,
+    "budget": 3465700,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 71,
+     "part": 0,
+     "futuro": 2,
+     "extra": 0,
+     "adel": 1
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 20,
+   "info": {
+    "nd": 4,
+    "lang": "es",
+    "salary": 300000,
+    "hours": 173,
+    "budget": 129200,
+    "method": "avalanche",
+    "pro": true,
+    "log": {
+     "hist": 8,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 21,
+   "info": {
+    "nd": 4,
+    "lang": "en",
+    "salary": 586000,
+    "hours": 135,
+    "budget": 796200,
+    "method": "snowball",
+    "pro": true,
+    "log": {
+     "hist": 17,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 22,
+   "info": {
+    "nd": 2,
+    "lang": "en",
+    "salary": 589000,
+    "hours": 173,
+    "budget": 220500,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 3,
+     "part": 0,
+     "futuro": 0,
+     "extra": 2,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 23,
+   "info": {
+    "nd": 11,
+    "lang": "es",
+    "salary": 307000,
+    "hours": 173,
+    "budget": 3139700,
+    "method": "avalanche",
+    "pro": false,
+    "log": {
+     "hist": 33,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 24,
+   "info": {
+    "nd": 8,
+    "lang": "en",
+    "salary": 280000,
+    "hours": 173,
+    "budget": 1428900,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 12,
+     "part": 1,
+     "futuro": 3,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 25,
+   "info": {
+    "nd": 7,
+    "lang": "es",
+    "salary": 989000,
+    "hours": 173,
+    "budget": 228100,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 11,
+     "part": 1,
+     "futuro": 0,
+     "extra": 2,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 26,
+   "info": {
+    "nd": 6,
+    "lang": "es",
+    "salary": 419000,
+    "hours": 200,
+    "budget": 569800,
+    "method": "avalanche",
+    "pro": false,
+    "log": {
+     "hist": 4,
+     "part": 1,
+     "futuro": 1,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 27,
+   "info": {
+    "nd": 1,
+    "lang": "en",
+    "salary": 315000,
+    "hours": 173,
+    "budget": 18400,
+    "method": "avalanche",
+    "pro": true,
+    "log": {
+     "hist": 3,
+     "part": 0,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 28,
+   "info": {
+    "nd": 6,
+    "lang": "es",
+    "salary": 1418000,
+    "hours": 173,
+    "budget": 875800,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 4,
+     "part": 0,
+     "futuro": 2,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 29,
+   "info": {
+    "nd": 2,
+    "lang": "es",
+    "salary": 348000,
+    "hours": 173,
+    "budget": 2332900,
+    "method": "snowball",
+    "pro": false,
+    "log": {
+     "hist": 5,
+     "part": 1,
+     "futuro": 0,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  },
+  {
+   "seed": 30,
+   "info": {
+    "nd": 7,
+    "lang": "es",
+    "salary": 379000,
+    "hours": 151,
+    "budget": 782200,
+    "method": "avalanche",
+    "pro": false,
+    "log": {
+     "hist": 18,
+     "part": 0,
+     "futuro": 1,
+     "extra": 0,
+     "adel": 0
+    },
+    "short": false
+   },
+   "n": 0,
+   "errores": 0
+  }
+ ],
+ "dif": [],
+ "errores": [],
+ "cuentas": {
+  "deuda total: franja Deudas vs suma de paradas del camino + hoja «Tus cuotas»": 29,
+  "deuda total: franja Deudas vs centro del anillo": 28,
+  "deuda total: centro del anillo vs suma de filas del anillo": 28,
+  "saldo de una deuda: anillo vs parada del camino": 93,
+  "saldo de una deuda: parada vs hoja de la deuda": 109,
+  "hoja de la deuda: «Pagaste en total» vs suma de sus partes": 88,
+  "hoja de la deuda: «Pagaste en total» vs suma de filas": 88,
+  "hoja de la deuda: «Horas a casa» vs suma de horas de las filas": 88,
+  "Tu plan: pago al mes vs «Tus pagos» + «Lo de más»": 25,
+  "meses que faltan: Deudas «Terminás todo» vs la última de Tu lista": 25,
+  "meses que faltan: Deudas «Terminás todo» vs «Tus intereses» con tu plan": 20,
+  "Tu lista: «en N meses» vs meses de calendario a su fecha": 112,
+  "Cuánto del camino llevás: Progreso vs la hoja": 30,
+  "camino: «de ₡X» (deuda de partida) vs deuda total + pagado": 30,
+  "camino: % que se ve vs pagado ÷ partida hacia abajo (con lo que se ve)": 30,
+  "lo que bajó la deuda: hoja del camino vs Historial de pagos": 29,
+  "horas a casa: Progreso vs Hoy «N h menos»": 28,
+  "horas a casa: Progreso vs Historial de pagos": 29,
+  "pagado en total: Historial de pagos vs suma de hojas de deudas": 14,
+  "intereses de este año: Progreso vs hoja «Tus intereses»": 30,
+  "intereses de este año: hoja vs suma por deuda": 27,
+  "te ahorrás: Progreso vs hoja «Tus intereses»": 30,
+  "te ahorrás: hoja vs «Solo el mínimo» − «Con tu plan»": 20,
+  "ahorro: Progreso vs «Tenés hoy» de Siguiente paso": 29,
+  "ahorro que falta: Progreso «faltan» vs hoja «Te faltan»": 29,
+  "ahorro: meta vs tenés + faltan": 27,
+  "horas: Hoy vs centro del anillo": 8,
+  "pedazo del anillo: centro vs su(s) fila(s)": 100,
+  "Pagos de este mes: «Pagaste» vs suma de filas con ✓ (sin filas a medias)": 15,
+  "lo de este mes de una deuda: parada del camino vs «Pagos de este mes»": 83,
+  "Pagos de este mes: «Por pagar» vs suma de filas sin ✓": 23,
+  "por pagar este mes: Tu plata «Tus deudas» vs «Pagos de este mes»": 23,
+  "próximo pago: Hoy vs su fila en «Pagos de este mes»": 23,
+  "cuántos pagos del mes: botón de Hoy vs filas": 23,
+  "horas (D9, con cuotas): Hoy vs deuda sin cuotas ÷ (salario ÷ horas)": 14,
+  "pagado este mes: Tu plata «Tus deudas ✓» vs «Pagos de este mes»": 20,
+  "cuotas al mes: Deudas «Tus cuotas · ₡X» vs hoja «Al mes»": 11,
+  "cuotas al mes: hoja «Al mes» vs suma de lo que cobra cada fila (cuota o saldo)": 11,
+  "saldo de una compra a cuotas: hoja «Tus cuotas» vs anillo": 26
+ },
+ "lugares": {
+  "deuda total: franja Deudas vs suma de paradas del camino + hoja «Tus cuotas»": [
+   "franja",
+   "paradas"
+  ],
+  "deuda total: franja Deudas vs centro del anillo": [
+   "franja",
+   "anillo"
+  ],
+  "deuda total: centro del anillo vs suma de filas del anillo": [
+   "anillo",
+   "filas"
+  ],
+  "saldo de una deuda: anillo vs parada del camino": [
+   "anillo",
+   "parada"
+  ],
+  "horas Hoy vs deuda que se ve ÷ (salario ÷ horas)": [
+   "hoy",
+   "cuenta"
+  ],
+  "saldo de una deuda: parada vs hoja de la deuda": [
+   "parada",
+   "hoja"
+  ],
+  "hoja de la deuda: «Pagaste en total» vs suma de sus partes": [
+   "total",
+   "partes"
+  ],
+  "hoja de la deuda: «Pagaste en total» vs suma de filas": [
+   "total",
+   "filas"
+  ],
+  "hoja de la deuda: «Horas a casa» vs suma de horas de las filas": [
+   "total",
+   "filas"
+  ],
+  "Tu plan: pago al mes vs «Tus pagos» + «Lo de más»": [
+   "plan",
+   "suma"
+  ],
+  "meses que faltan: Deudas «Terminás todo» vs la última de Tu lista": [
+   "deudas",
+   "tulista"
+  ],
+  "meses que faltan: Deudas «Terminás todo» vs «Tus intereses» con tu plan": [
+   "deudas",
+   "intereses"
+  ],
+  "Tu lista: «en N meses» vs meses de calendario a su fecha": [
+   "N",
+   "fecha"
+  ],
+  "Cuánto del camino llevás: Progreso vs la hoja": [
+   "progreso",
+   "hoja"
+  ],
+  "camino: «de ₡X» (deuda de partida) vs deuda total + pagado": [
+   "hoja",
+   "suma"
+  ],
+  "camino: % que se ve vs pagado ÷ partida hacia abajo (con lo que se ve)": [
+   "hoja",
+   "cuenta"
+  ],
+  "lo que bajó la deuda: hoja del camino vs Historial de pagos": [
+   "camino",
+   "historial"
+  ],
+  "horas a casa: Progreso vs Hoy «N h menos»": [
+   "progreso",
+   "hoy"
+  ],
+  "horas a casa: Progreso vs Historial de pagos": [
+   "progreso",
+   "historial"
+  ],
+  "pagado en total: Historial de pagos vs suma de hojas de deudas": [
+   "historial",
+   "hojas"
+  ],
+  "intereses de este año: Progreso vs hoja «Tus intereses»": [
+   "progreso",
+   "hoja"
+  ],
+  "intereses de este año: hoja vs suma por deuda": [
+   "hoja",
+   "filas"
+  ],
+  "te ahorrás: Progreso vs hoja «Tus intereses»": [
+   "progreso",
+   "hoja"
+  ],
+  "te ahorrás: hoja vs «Solo el mínimo» − «Con tu plan»": [
+   "ahorras",
+   "resta"
+  ],
+  "ahorro: Progreso vs «Tenés hoy» de Siguiente paso": [
+   "progreso",
+   "hoja"
+  ],
+  "ahorro que falta: Progreso «faltan» vs hoja «Te faltan»": [
+   "progreso",
+   "hoja"
+  ],
+  "ahorro: meta vs tenés + faltan": [
+   "meta",
+   "suma"
+  ],
+  "horas: Hoy vs centro del anillo": [
+   "hoy",
+   "anillo"
+  ],
+  "pedazo del anillo: centro vs su(s) fila(s)": [
+   "centro",
+   "filas"
+  ],
+  "Pagos de este mes: «Pagaste» vs suma de filas con ✓ (sin filas a medias)": [
+   "hero",
+   "filas"
+  ],
+  "lo de este mes de una deuda: parada del camino vs «Pagos de este mes»": [
+   "camino",
+   "mes"
+  ],
+  "Pagos de este mes: «Por pagar» vs suma de filas sin ✓": [
+   "hero",
+   "filas"
+  ],
+  "por pagar este mes: Tu plata «Tus deudas» vs «Pagos de este mes»": [
+   "tuplata",
+   "mes"
+  ],
+  "próximo pago: Hoy vs su fila en «Pagos de este mes»": [
+   "hoy",
+   "mes"
+  ],
+  "cuántos pagos del mes: botón de Hoy vs filas": [
+   "hoy",
+   "filas"
+  ],
+  "horas (D9, con cuotas): Hoy vs deuda sin cuotas ÷ (salario ÷ horas)": [
+   "hoy",
+   "cuenta"
+  ],
+  "pagado este mes: Tu plata «Tus deudas ✓» vs «Pagos de este mes»": [
+   "tuplata",
+   "mes"
+  ],
+  "cuotas al mes: Deudas «Tus cuotas · ₡X» vs hoja «Al mes»": [
+   "deudas",
+   "hoja"
+  ],
+  "cuotas al mes: hoja «Al mes» vs suma de lo que cobra cada fila (cuota o saldo)": [
+   "hoja",
+   "filas"
+  ],
+  "saldo de una compra a cuotas: hoja «Tus cuotas» vs anillo": [
+   "cuotas",
+   "anillo"
+  ]
+ },
+ "nulos": {
+  "te ahorrás: Progreso vs hoja «Tus intereses»": 11,
+  "hoja de la deuda: «Horas a casa» vs suma de horas de las filas": 3,
+  "horas a casa: Progreso vs Historial de pagos": 1,
+  "ahorro que falta: Progreso «faltan» vs hoja «Te faltan»": 2,
+  "te ahorrás: hoja vs «Solo el mínimo» − «Con tu plan»": 1
+ },
+ "tolUsada": {},
+ "d9": 14,
+ "d9dif": 14
+}

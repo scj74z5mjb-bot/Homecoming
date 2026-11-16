@@ -1,0 +1,657 @@
+{
+ "caso": "t66-dia",
+ "app": "…/r766/mut/k05",
+ "letra": "la del contenedor",
+ "info_escenarios": 61,
+ "info_con_cajita": 46,
+ "info_bien": 61,
+ "info_fijos": {
+  "45000_m6": {
+   "hoy": "2026-10-03",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": "Por día unos ₡1,500 del mes, parejo ›",
+   "falla": []
+  },
+  "41292_30": {
+   "hoy": "2026-10-05",
+   "free": 41292,
+   "dias": 30,
+   "div": 1376,
+   "a": 1300,
+   "cajita": "Por día unos ₡1,300 del mes, parejo ›",
+   "falla": []
+  },
+  "2999_30": {
+   "hoy": "2026-10-05",
+   "free": 2999,
+   "dias": 30,
+   "div": 99,
+   "a": 0,
+   "cajita": null,
+   "falla": []
+  },
+  "3000_30": {
+   "hoy": "2026-10-05",
+   "free": 3000,
+   "dias": 30,
+   "div": 100,
+   "a": 100,
+   "cajita": "Por día unos ₡100 del mes, parejo ›",
+   "falla": []
+  },
+  "m5_302999": {
+   "hoy": "2026-10-05",
+   "free": 3000,
+   "dias": 30,
+   "div": 100,
+   "a": 100,
+   "cajita": "Por día unos ₡100 del mes, parejo ›",
+   "falla": []
+  },
+  "m5_344999": {
+   "hoy": "2026-10-05",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": "Por día unos ₡1,500 del mes, parejo ›",
+   "falla": []
+  },
+  "enorme": {
+   "hoy": "2026-10-05",
+   "free": 8999999999999999,
+   "dias": 30,
+   "div": 299999999999999,
+   "a": 299999999999900,
+   "cajita": "Por día unos ₡299,999,999,999,900 del mes, parejo ›",
+   "falla": []
+  },
+  "dolares": {
+   "hoy": "2026-10-05",
+   "free": 812,
+   "dias": 30,
+   "div": 27,
+   "a": 27,
+   "cajita": "Por día unos $27 del mes, parejo ›",
+   "falla": []
+  },
+  "dolares_cent": {
+   "hoy": "2026-10-05",
+   "free": 812,
+   "dias": 30,
+   "div": 27,
+   "a": 27,
+   "cajita": "Por día unos $27 del mes, parejo ›",
+   "falla": []
+  },
+  "ingles": {
+   "hoy": "2026-10-05",
+   "free": 41292,
+   "dias": 30,
+   "div": 1376,
+   "a": 1300,
+   "cajita": "Per day about ₡1,300 of the month, evenly ›",
+   "falla": []
+  },
+  "salario_cent": {
+   "hoy": "2026-10-05",
+   "free": 92317,
+   "dias": 30,
+   "div": 3077,
+   "a": 3000,
+   "cajita": "Por día unos ₡3,000 del mes, parejo ›",
+   "falla": []
+  },
+  "45000_31": {
+   "hoy": "2026-10-10",
+   "free": 45000,
+   "dias": 31,
+   "div": 1451,
+   "a": 1400,
+   "cajita": "Por día unos ₡1,400 del mes, parejo ›",
+   "falla": []
+  },
+  "3099_31": {
+   "hoy": "2026-10-10",
+   "free": 3099,
+   "dias": 31,
+   "div": 99,
+   "a": 0,
+   "cajita": null,
+   "falla": []
+  },
+  "3100_31": {
+   "hoy": "2026-10-10",
+   "free": 3100,
+   "dias": 31,
+   "div": 100,
+   "a": 100,
+   "cajita": "Por día unos ₡100 del mes, parejo ›",
+   "falla": []
+  },
+  "pago_ayer_w1": {
+   "hoy": "2026-10-14",
+   "free": 500000,
+   "dias": 30,
+   "div": 16666,
+   "a": 16600,
+   "cajita": "Por día unos ₡16,600 del mes, parejo ›",
+   "falla": []
+  },
+  "pago_hoy_w1": {
+   "hoy": "2026-10-15",
+   "free": 550000,
+   "dias": 31,
+   "div": 17741,
+   "a": 17700,
+   "cajita": "Por día unos ₡17,700 del mes, parejo ›",
+   "falla": []
+  },
+  "45000_30": {
+   "hoy": "2026-11-10",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": "Por día unos ₡1,500 del mes, parejo ›",
+   "falla": []
+  },
+  "dic31": {
+   "hoy": "2026-12-31",
+   "free": 269167,
+   "dias": 31,
+   "div": 8682,
+   "a": 8600,
+   "cajita": "Por día unos ₡8,600 del mes, parejo ›",
+   "falla": []
+  },
+  "ene1": {
+   "hoy": "2027-01-01",
+   "free": 265000,
+   "dias": 31,
+   "div": 8548,
+   "a": 8500,
+   "cajita": "Por día unos ₡8,500 del mes, parejo ›",
+   "falla": []
+  },
+  "45000_28": {
+   "hoy": "2027-02-10",
+   "free": 45000,
+   "dias": 28,
+   "div": 1607,
+   "a": 1600,
+   "cajita": "Por día unos ₡1,600 del mes, parejo ›",
+   "falla": []
+  },
+  "feb29": {
+   "hoy": "2028-02-29",
+   "free": 290000,
+   "dias": 29,
+   "div": 10000,
+   "a": 10000,
+   "cajita": "Por día unos ₡10,000 del mes, parejo ›",
+   "falla": []
+  }
+ },
+ "info_fallas": {},
+ "info_n_fallas": 0,
+ "ok_control_hay_de_los_dos": true,
+ "ok_todos_los_escenarios": true,
+ "ok_fijo_41292_30": true,
+ "ok_fijo_45000_28": true,
+ "ok_fijo_45000_30": true,
+ "ok_fijo_45000_31": true,
+ "ok_fijo_3000_30": true,
+ "ok_fijo_3100_31": true,
+ "ok_fijo_m5_302999": true,
+ "ok_fijo_m5_344999": true,
+ "ok_fijo_dolares": true,
+ "ok_fijo_pago_hoy_w1": true,
+ "ok_fijo_45000_m6": true,
+ "ok_fijo_enorme": true,
+ "ok_borrador_numeros": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t66-ing",
+ "app": "…/r766/mut/k05",
+ "letra": "la del contenedor",
+ "info_base": {
+  "esperado": "₡1,450,000",
+  "ajustes": "₡1,450,000",
+  "tu_mes": "₡1,450,000",
+  "cada_mes": "Cada mes ₡1,450,000",
+  "dia": "Día de pago 24",
+  "agui": "Aguinaldo — llega en diciembre"
+ },
+ "ok_base_cada_mes_igual": true,
+ "ok_base_dia_escrito": true,
+ "ok_base_tres_cajitas": true,
+ "ok_base_agui_cuando": true,
+ "ok_base_quincena": true,
+ "ok_base_cambiar": true,
+ "ok_base_sin_lo_que_sale": true,
+ "info_base_texto": "Lo que te llega al mes Cambiar Cada mes ₡1,450,000 Día de pago 24 Aguinaldo — llega en diciembre Si te pagan por quincena, sumá las dos. Atrás",
+ "info_cards": {
+  "esperado": "₡1,200,000",
+  "ajustes": "₡1,200,000",
+  "tu_mes": "₡1,200,000",
+  "cada_mes": "Cada mes ₡1,200,000",
+  "dia": "Día de pago 15",
+  "agui": "Aguinaldo — llega en diciembre"
+ },
+ "ok_cards_cada_mes_igual": true,
+ "ok_cards_dia_escrito": true,
+ "ok_cards_tres_cajitas": true,
+ "ok_cards_agui_cuando": true,
+ "ok_cards_quincena": true,
+ "ok_cards_cambiar": true,
+ "ok_cards_sin_lo_que_sale": true,
+ "info_small": {
+  "esperado": "₡780,000",
+  "ajustes": "₡780,000",
+  "tu_mes": "₡780,000",
+  "cada_mes": "Cada mes ₡780,000",
+  "dia": "Día de pago 30",
+  "agui": "Aguinaldo — llega en diciembre"
+ },
+ "ok_small_cada_mes_igual": true,
+ "ok_small_dia_escrito": true,
+ "ok_small_tres_cajitas": true,
+ "ok_small_agui_cuando": true,
+ "ok_small_quincena": true,
+ "ok_small_cambiar": true,
+ "ok_small_sin_lo_que_sale": true,
+ "info_house": {
+  "esperado": "₡2,400,000",
+  "ajustes": "₡2,400,000",
+  "tu_mes": "₡2,400,000",
+  "cada_mes": "Cada mes ₡2,400,000",
+  "dia": "Día de pago 25",
+  "agui": "Aguinaldo — llega en diciembre"
+ },
+ "ok_house_cada_mes_igual": true,
+ "ok_house_dia_escrito": true,
+ "ok_house_tres_cajitas": true,
+ "ok_house_agui_cuando": true,
+ "ok_house_quincena": true,
+ "ok_house_cambiar": true,
+ "ok_house_sin_lo_que_sale": true,
+ "info_tight": {
+  "esperado": "₡650,000",
+  "ajustes": "₡650,000",
+  "tu_mes": "₡650,000",
+  "cada_mes": "Cada mes ₡650,000",
+  "dia": "Día de pago 15",
+  "agui": "Aguinaldo — llega en diciembre"
+ },
+ "ok_tight_cada_mes_igual": true,
+ "ok_tight_dia_escrito": true,
+ "ok_tight_tres_cajitas": true,
+ "ok_tight_agui_cuando": true,
+ "ok_tight_quincena": true,
+ "ok_tight_cambiar": true,
+ "ok_tight_sin_lo_que_sale": true,
+ "info_split": {
+  "esperado": "₡900,000",
+  "ajustes": "₡900,000",
+  "tu_mes": "₡900,000",
+  "cada_mes": "Cada mes ₡900,000",
+  "dia": "Día de pago 30",
+  "agui": "Aguinaldo — llega en diciembre"
+ },
+ "ok_split_cada_mes_igual": true,
+ "ok_split_dia_escrito": true,
+ "ok_split_tres_cajitas": true,
+ "ok_split_agui_cuando": true,
+ "ok_split_quincena": true,
+ "ok_split_cambiar": true,
+ "ok_split_sin_lo_que_sale": true,
+ "info_cuotas": {
+  "esperado": "₡750,000",
+  "ajustes": "₡750,000",
+  "tu_mes": "₡750,000",
+  "cada_mes": "Cada mes ₡750,000",
+  "dia": "Día de pago 30",
+  "agui": "Aguinaldo — llega en diciembre"
+ },
+ "ok_cuotas_cada_mes_igual": true,
+ "ok_cuotas_dia_escrito": true,
+ "ok_cuotas_tres_cajitas": true,
+ "ok_cuotas_agui_cuando": true,
+ "ok_cuotas_quincena": true,
+ "ok_cuotas_cambiar": true,
+ "ok_cuotas_sin_lo_que_sale": true,
+ "errores_A": [],
+ "info_B_cent": {
+  "esperado": "₡452,317",
+  "ajustes": "₡452,317",
+  "tu_mes": "₡452,317",
+  "cada_mes": "Cada mes ₡452,317"
+ },
+ "ok_B_cent": true,
+ "errores_B_cent": [],
+ "info_B_ocho": {
+  "esperado": "₡12,345,679",
+  "ajustes": "₡12,345,679",
+  "tu_mes": "₡12,345,679",
+  "cada_mes": "Cada mes ₡12,345,679"
+ },
+ "ok_B_ocho": true,
+ "errores_B_ocho": [],
+ "info_B_en": {
+  "esperado": "₡452,317",
+  "ajustes": "₡452,317",
+  "tu_mes": "₡452,317",
+  "cada_mes": "Each month ₡452,317"
+ },
+ "ok_B_en": true,
+ "errores_B_en": [],
+ "info_C_nov": {
+  "dias": "Hasta tu día de pago 25 días hasta el 30 ›",
+  "dia": "Día de pago 31"
+ },
+ "ok_C_nov_dice_31": true,
+ "ok_control_C_nov_tu_plata_hasta_el_30": true,
+ "errores_C_nov": [],
+ "info_C_feb": {
+  "dias": "Hasta tu día de pago 18 días hasta el 28 ›",
+  "dia": "Día de pago 31"
+ },
+ "ok_C_feb_dice_31": true,
+ "ok_control_C_feb_tu_plata_hasta_el_28": true,
+ "errores_C_feb": [],
+ "info_D_otro_anio": {
+  "agui": "Aguinaldo — llega en diciembre",
+  "txt": "Lo que te llega al mes Cambiar Cada mes ₡650,000 Día de pago 30 Aguinaldo — llega en diciembre Si te pagan por quincena, sumá las dos. Atrás"
+ },
+ "ok_D_otro_anio_vacia": true,
+ "ok_D_otro_anio_sin_sugerencia": true,
+ "info_D_campos": [
+  {
+   "rotulo": "Lo que te llega al mes",
+   "valor": "650,000",
+   "id": "sSal"
+  },
+  {
+   "rotulo": "Día de pago",
+   "valor": "30",
+   "id": "sPay"
+  },
+  {
+   "rotulo": "Monto del aguinaldo",
+   "valor": "",
+   "id": "sAgui"
+  }
+ ],
+ "ok_D_otro_anio_campo_vacio": true,
+ "errores_D_otro_anio": [],
+ "info_D_este_anio": {
+  "agui": "Aguinaldo ₡650,000 llega en diciembre",
+  "txt": "Lo que te llega al mes Cambiar Cada mes ₡650,000 Día de pago 30 Aguinaldo ₡650,000 llega en diciembre Si te pagan por quincena, sumá las dos. Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 A Tarjeta ₡227,500 Para vos ₡97,500 Atrás"
+ },
+ "ok_control_D_este_anio": true,
+ "errores_D_este_anio": [],
+ "info_E_campos": [
+  {
+   "rotulo": "Lo que te llega al mes",
+   "valor": "650,000",
+   "id": "sSal"
+  },
+  {
+   "rotulo": "Día de pago",
+   "valor": "30",
+   "id": "sPay"
+  },
+  {
+   "rotulo": "Monto del aguinaldo",
+   "valor": "",
+   "id": "sAgui"
+  }
+ ],
+ "ok_E_tres_campos": true,
+ "info_E_despues": {
+  "S": {
+   "salary": 700000,
+   "payday": 15,
+   "aguinaldo": 500000,
+   "aguiYear": 2026
+  },
+  "m": "Cada mes ₡700,000",
+  "abierta": true
+ },
+ "ok_E_guardo": true,
+ "ok_E_vuelve_a_las_cajitas": true,
+ "ok_E_atras_pregunta": true,
+ "ok_E_salir_no_guarda": true,
+ "ok_E_atras_sin_cambio_a_cajitas": true,
+ "errores_E": [],
+ "ok_control_F_hay_paso": true,
+ "info_F_foco": "Monto del aguinaldo",
+ "ok_F_foco_en_el_aguinaldo": true,
+ "errores_F": [],
+ "ok_G_320_en_columna": true,
+ "info_G": {
+  "m": [
+   23,
+   153.6,
+   297,
+   236.1
+  ],
+  "p": [
+   23,
+   244.1,
+   297,
+   326.6
+  ],
+  "g": [
+   23,
+   334.6,
+   297,
+   436.7
+  ]
+ },
+ "errores_G": [],
+ "_resultado": "PASA"
+}
+{
+ "caso": "t66-sug",
+ "app": "…/r766/mut/k05",
+ "letra": "la del contenedor",
+ "info_meta_50": {
+  "filas": {
+   "ahorro": "₡50,000",
+   "deuda": [
+    "Meta",
+    "₡10,001"
+   ],
+   "vos": "₡39,999"
+  },
+  "extra": "Meta",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡50,000 A Meta ₡10,001 Para vos ₡39,999 Atrás"
+ },
+ "info_meta_50_modelo": [
+  50000,
+  10001,
+  39999
+ ],
+ "ok_meta_50_ahorro": true,
+ "ok_meta_50_vos": true,
+ "ok_meta_50_deuda": true,
+ "ok_meta_50_misma_que_pago_extra": true,
+ "ok_meta_50_suma_el_aguinaldo": true,
+ "info_mitad_redondeada": {
+  "filas": {
+   "ahorro": "₡1,135,224",
+   "deuda": [
+    "Préstamo",
+    "₡794,656"
+   ],
+   "vos": "₡340,567"
+  },
+  "extra": "Préstamo",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡1,135,224 A Préstamo ₡794,656 Para vos ₡340,567 Atrás"
+ },
+ "info_mitad_redondeada_modelo": [
+  1135224,
+  794656,
+  340567
+ ],
+ "ok_mitad_redondeada_ahorro": true,
+ "ok_mitad_redondeada_vos": true,
+ "ok_mitad_redondeada_deuda": true,
+ "ok_mitad_redondeada_misma_que_pago_extra": true,
+ "ok_mitad_redondeada_suma_el_aguinaldo": true,
+ "info_chico": {
+  "filas": {
+   "ahorro": "₡1",
+   "deuda": [
+    "Meta",
+    "₡0"
+   ],
+   "vos": "₡0"
+  },
+  "extra": "Meta",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡1 A Meta ₡0 Para vos ₡0 Atrás"
+ },
+ "ok_chico_suma_y_sin_negativos": true,
+ "info_chico_modelo_sin_deuda": [
+  1,
+  0,
+  0
+ ],
+ "info_sin_basico": {
+  "filas": {
+   "ahorro": "₡0",
+   "deuda": [
+    "Tarjeta",
+    "₡300,000"
+   ],
+   "vos": "₡350,000"
+  },
+  "extra": "Tarjeta",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡0 A Tarjeta ₡300,000 Para vos ₡350,000 Atrás"
+ },
+ "info_sin_basico_modelo": [
+  0,
+  300000,
+  350000
+ ],
+ "ok_sin_basico_ahorro": true,
+ "ok_sin_basico_vos": true,
+ "ok_sin_basico_deuda": true,
+ "ok_sin_basico_misma_que_pago_extra": true,
+ "ok_sin_basico_suma_el_aguinaldo": true,
+ "info_ahorro_lleno": {
+  "filas": {
+   "ahorro": "₡0",
+   "deuda": [
+    "Tarjeta",
+    "₡300,000"
+   ],
+   "vos": "₡350,000"
+  },
+  "extra": "Tarjeta",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡0 A Tarjeta ₡300,000 Para vos ₡350,000 Atrás"
+ },
+ "info_ahorro_lleno_modelo": [
+  0,
+  300000,
+  350000
+ ],
+ "ok_ahorro_lleno_ahorro": true,
+ "ok_ahorro_lleno_vos": true,
+ "ok_ahorro_lleno_deuda": true,
+ "ok_ahorro_lleno_misma_que_pago_extra": true,
+ "ok_ahorro_lleno_suma_el_aguinaldo": true,
+ "info_sin_deudas": {
+  "filas": {
+   "ahorro": "₡325,000",
+   "deuda": null,
+   "vos": "₡325,000"
+  },
+  "extra": null,
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 Para vos ₡325,000 Atrás"
+ },
+ "info_sin_deudas_modelo": [
+  325000,
+  0,
+  325000
+ ],
+ "ok_sin_deudas_ahorro": true,
+ "ok_sin_deudas_vos": true,
+ "ok_sin_deudas_sin_fila_deuda": true,
+ "ok_sin_deudas_suma_el_aguinaldo": true,
+ "info_c33_banco": {
+  "filas": {
+   "ahorro": "₡200,000",
+   "deuda": [
+    "Banco",
+    "₡140,000"
+   ],
+   "vos": "₡60,000"
+  },
+  "extra": "Banco",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡200,000 A Banco ₡140,000 Para vos ₡60,000 Atrás"
+ },
+ "info_c33_banco_modelo": [
+  200000,
+  140000,
+  60000
+ ],
+ "ok_c33_banco_ahorro": true,
+ "ok_c33_banco_vos": true,
+ "ok_c33_banco_deuda": true,
+ "ok_c33_banco_misma_que_pago_extra": true,
+ "ok_c33_banco_suma_el_aguinaldo": true,
+ "info_centimos": {
+  "filas": {
+   "ahorro": "₡325,000",
+   "deuda": null,
+   "vos": "₡325,000"
+  },
+  "extra": null,
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 Para vos ₡325,000 Atrás"
+ },
+ "info_centimos_modelo": [
+  325000,
+  0,
+  325000
+ ],
+ "ok_centimos_ahorro": true,
+ "ok_centimos_vos": true,
+ "ok_centimos_sin_fila_deuda": true,
+ "ok_centimos_suma_el_aguinaldo": true,
+ "info_centimos_sin_pago": {
+  "filas": {
+   "ahorro": "₡325,000",
+   "deuda": [
+    "Centavitos",
+    "₡0"
+   ],
+   "vos": "₡325,000"
+  },
+  "extra": "Centavitos",
+  "texto": "Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 A Centavitos ₡0 Para vos ₡325,000 Atrás"
+ },
+ "info_centimos_sin_pago_modelo": [
+  325000,
+  0,
+  325000
+ ],
+ "ok_centimos_sin_pago_ahorro": true,
+ "ok_centimos_sin_pago_vos": true,
+ "ok_centimos_sin_pago_deuda": true,
+ "ok_centimos_sin_pago_misma_que_pago_extra": true,
+ "ok_centimos_sin_pago_suma_el_aguinaldo": true,
+ "ok_borrador_mitad": true,
+ "ok_borrador_meta_50": true,
+ "ok_borrador_chico": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+{"resumen": "v766test", "fallan": []}

@@ -1,0 +1,84 @@
+{
+ "caso": "frase_46",
+ "app": "<revisor>/v116/wf/6bv2/mut_siempre",
+ "info_precondicion": {
+  "more0": true,
+  "g": 275000,
+  "mes1": [
+   "Tarjeta Roja"
+  ],
+  "mes1_nombrables": [
+   "Tarjeta Roja"
+  ],
+  "mes2_nombrables": [
+   "Tarjeta Roja",
+   "Casa Gris",
+   "Banco Azul"
+  ]
+ },
+ "ok_control_sigue_siendo_el_caso_more0_y_una_sola_nombrable_en_el_mes_1": true,
+ "ok_tu_plan_dice_Lo de más va a Tarjeta Roja, Casa Gris y Banco Azul.": true,
+ "errores": [],
+ "ok_control_la_v7115_dice_la_otra_columna": true,
+ "errores_v115": [],
+ "ok_control_c1423d0d_se_pudo_sacar_con_git": false,
+ "_resultado": "FALLA: ok_control_c1423d0d_se_pudo_sacar_con_git",
+ "_fallan_controles": 1,
+ "_fallan_nuevos": 0
+}
+{
+ "caso": "sin_more0",
+ "app": "<revisor>/v116/wf/6bv2/mut_siempre",
+ "info_precondicion": {
+  "more0": false,
+  "g": 0,
+  "mes1": [
+   "Tarjeta Chica",
+   "Préstamo Grande"
+  ],
+  "mes1_nombrables": [
+   "Tarjeta Chica",
+   "Préstamo Grande"
+  ],
+  "mes2_nombrables": [
+   "Préstamo Grande"
+  ]
+ },
+ "ok_control_sin_more0_mes1_dos_mes2_una": true,
+ "ok_control_tu_plan_nombra_las_dos_del_mes_1": false,
+ "info_control_tu_plan_nombra_las_dos_del_mes_1": "Lo de más va a Préstamo Grande. Terminás todo en unos 5 meses.",
+ "ok_control_la_v7115_dice_lo_mismo": true,
+ "errores": [],
+ "errores_v115": [],
+ "_resultado": "FALLA: ok_control_tu_plan_nombra_las_dos_del_mes_1",
+ "_fallan_controles": 1,
+ "_fallan_nuevos": 0
+}
+{
+ "prueba": "v7116/k064_nombres.py (K064, spec 6bv)",
+ "app": "<revisor>/v116/wf/6bv2/mut_siempre",
+ "casos": {
+  "frase_46": "FALLA: ok_control_c1423d0d_se_pudo_sacar_con_git",
+  "sin_more0": "FALLA: ok_control_tu_plan_nombra_las_dos_del_mes_1"
+ }
+}
+Traceback (most recent call last):
+  File "<revisor>/v116/tree/pruebas/v7116/k064_nombres.py", line 328, in <module>
+    C.correr(CASOS, 'v7116/k064_nombres.py (K064, spec 6bv)')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<revisor>/v116/tree/pruebas/v7116/_c116.py", line 338, in correr
+    asyncio.run(_correr(casos, quien))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<revisor>/v116/tree/pruebas/v7116/_c116.py", line 334, in _correr
+    assert not fallan, quien + ' falla en: ' + ', '.join(fallan)
+           ^^^^^^^^^^
+AssertionError: v7116/k064_nombres.py (K064, spec 6bv) falla en: frase_46, sin_more0

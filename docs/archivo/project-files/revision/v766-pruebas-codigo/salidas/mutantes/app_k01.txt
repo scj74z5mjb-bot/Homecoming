@@ -1,0 +1,272 @@
+{
+ "caso": "t66-dia",
+ "app": "…/r766/mut/k01",
+ "letra": "la del contenedor",
+ "info_escenarios": 61,
+ "info_con_cajita": 46,
+ "info_bien": 47,
+ "info_fijos": {
+  "45000_m6": {
+   "hoy": "2026-10-03",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": "Por día unos ₡1,500 del mes, parejo ›",
+   "falla": []
+  },
+  "41292_30": {
+   "hoy": "2026-10-05",
+   "free": 41292,
+   "dias": 30,
+   "div": 1376,
+   "a": 1300,
+   "cajita": "Por día unos ₡1,300 del mes, parejo ›",
+   "falla": []
+  },
+  "2999_30": {
+   "hoy": "2026-10-05",
+   "free": 2999,
+   "dias": 30,
+   "div": 99,
+   "a": 0,
+   "cajita": null,
+   "falla": []
+  },
+  "3000_30": {
+   "hoy": "2026-10-05",
+   "free": 3000,
+   "dias": 30,
+   "div": 100,
+   "a": 100,
+   "cajita": "Por día unos ₡100 del mes, parejo ›",
+   "falla": []
+  },
+  "m5_302999": {
+   "hoy": "2026-10-05",
+   "free": 3000,
+   "dias": 30,
+   "div": 100,
+   "a": 100,
+   "cajita": "Por día unos ₡100 del mes, parejo ›",
+   "falla": []
+  },
+  "m5_344999": {
+   "hoy": "2026-10-05",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": "Por día unos ₡1,500 del mes, parejo ›",
+   "falla": []
+  },
+  "enorme": {
+   "hoy": "2026-10-05",
+   "free": 8999999999999999,
+   "dias": 30,
+   "div": 299999999999999,
+   "a": 299999999999900,
+   "cajita": "Por día unos ₡299,999,999,999,900 del mes, parejo ›",
+   "falla": [
+    "hoja sin 'Entre 30 días, de un pago al siguiente ₡299,999,999,999,999 por día'"
+   ]
+  },
+  "dolares": {
+   "hoy": "2026-10-05",
+   "free": 812,
+   "dias": 30,
+   "div": 27,
+   "a": 27,
+   "cajita": "Por día unos $27 del mes, parejo ›",
+   "falla": []
+  },
+  "dolares_cent": {
+   "hoy": "2026-10-05",
+   "free": 812,
+   "dias": 30,
+   "div": 27,
+   "a": 27,
+   "cajita": "Por día unos $27 del mes, parejo ›",
+   "falla": []
+  },
+  "ingles": {
+   "hoy": "2026-10-05",
+   "free": 41292,
+   "dias": 30,
+   "div": 1376,
+   "a": 1300,
+   "cajita": "Per day about ₡1,300 of the month, evenly ›",
+   "falla": []
+  },
+  "salario_cent": {
+   "hoy": "2026-10-05",
+   "free": 92317,
+   "dias": 30,
+   "div": 3077,
+   "a": 3000,
+   "cajita": "Por día unos ₡3,000 del mes, parejo ›",
+   "falla": []
+  },
+  "45000_31": {
+   "hoy": "2026-10-10",
+   "free": 45000,
+   "dias": 31,
+   "div": 1451,
+   "a": 1400,
+   "cajita": "Por día unos ₡1,400 del mes, parejo ›",
+   "falla": [
+    "hoja sin 'Entre 31 días, de un pago al siguiente ₡1,451 por día'"
+   ]
+  },
+  "3099_31": {
+   "hoy": "2026-10-10",
+   "free": 3099,
+   "dias": 31,
+   "div": 99,
+   "a": 0,
+   "cajita": null,
+   "falla": []
+  },
+  "3100_31": {
+   "hoy": "2026-10-10",
+   "free": 3100,
+   "dias": 31,
+   "div": 100,
+   "a": 100,
+   "cajita": "Por día unos ₡100 del mes, parejo ›",
+   "falla": []
+  },
+  "pago_ayer_w1": {
+   "hoy": "2026-10-14",
+   "free": 500000,
+   "dias": 30,
+   "div": 16666,
+   "a": 16600,
+   "cajita": "Por día unos ₡16,600 del mes, parejo ›",
+   "falla": [
+    "hoja sin 'Entre 30 días, de un pago al siguiente ₡16,666 por día'"
+   ]
+  },
+  "pago_hoy_w1": {
+   "hoy": "2026-10-15",
+   "free": 550000,
+   "dias": 31,
+   "div": 17741,
+   "a": 17700,
+   "cajita": "Por día unos ₡17,700 del mes, parejo ›",
+   "falla": [
+    "hoja sin 'Entre 31 días, de un pago al siguiente ₡17,741 por día'"
+   ]
+  },
+  "45000_30": {
+   "hoy": "2026-11-10",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": "Por día unos ₡1,500 del mes, parejo ›",
+   "falla": []
+  },
+  "dic31": {
+   "hoy": "2026-12-31",
+   "free": 269167,
+   "dias": 31,
+   "div": 8682,
+   "a": 8600,
+   "cajita": "Por día unos ₡8,600 del mes, parejo ›",
+   "falla": [
+    "hoja sin 'Entre 31 días, de un pago al siguiente ₡8,682 por día'"
+   ]
+  },
+  "ene1": {
+   "hoy": "2027-01-01",
+   "free": 265000,
+   "dias": 31,
+   "div": 8548,
+   "a": 8500,
+   "cajita": "Por día unos ₡8,500 del mes, parejo ›",
+   "falla": []
+  },
+  "45000_28": {
+   "hoy": "2027-02-10",
+   "free": 45000,
+   "dias": 28,
+   "div": 1607,
+   "a": 1600,
+   "cajita": "Por día unos ₡1,600 del mes, parejo ›",
+   "falla": []
+  },
+  "feb29": {
+   "hoy": "2028-02-29",
+   "free": 290000,
+   "dias": 29,
+   "div": 10000,
+   "a": 10000,
+   "cajita": "Por día unos ₡10,000 del mes, parejo ›",
+   "falla": []
+  }
+ },
+ "info_fallas": {
+  "enorme": [
+   "hoja sin 'Entre 30 días, de un pago al siguiente ₡299,999,999,999,999 por día'"
+  ],
+  "45000_31": [
+   "hoja sin 'Entre 31 días, de un pago al siguiente ₡1,451 por día'"
+  ],
+  "pago_ayer_w1": [
+   "hoja sin 'Entre 30 días, de un pago al siguiente ₡16,666 por día'"
+  ],
+  "pago_hoy_w1": [
+   "hoja sin 'Entre 31 días, de un pago al siguiente ₡17,741 por día'"
+  ],
+  "r003": [
+   "hoja sin 'Over 31 days, payday to payday ₡50,689 a day'"
+  ],
+  "r010": [
+   "hoja sin 'Entre 30 días, de un pago al siguiente ₡13,438 por día'"
+  ],
+  "r012": [
+   "hoja sin 'Entre 30 días, de un pago al siguiente ₡40,219 por día'"
+  ],
+  "r006": [
+   "hoja sin 'Entre 31 días, de un pago al siguiente $29 por día'"
+  ],
+  "r015": [
+   "hoja sin 'Entre 30 días, de un pago al siguiente ₡18,181 por día'"
+  ],
+  "r007": [
+   "hoja sin 'Entre 31 días, de un pago al siguiente ₡25,702 por día'"
+  ],
+  "dic31": [
+   "hoja sin 'Entre 31 días, de un pago al siguiente ₡8,682 por día'"
+  ],
+  "r032": [
+   "hoja sin 'Entre 31 días, de un pago al siguiente ₡62,306 por día'"
+  ],
+  "r005": [
+   "hoja sin 'Entre 31 días, de un pago al siguiente ₡44,392 por día'"
+  ],
+  "r027": [
+   "hoja sin 'Entre 31 días, de un pago al siguiente ₡11,610 por día'"
+  ]
+ },
+ "info_n_fallas": 14,
+ "ok_control_hay_de_los_dos": true,
+ "ok_todos_los_escenarios": false,
+ "ok_fijo_41292_30": true,
+ "ok_fijo_45000_28": true,
+ "ok_fijo_45000_30": true,
+ "ok_fijo_45000_31": false,
+ "ok_fijo_3000_30": true,
+ "ok_fijo_3100_31": true,
+ "ok_fijo_m5_302999": true,
+ "ok_fijo_m5_344999": true,
+ "ok_fijo_dolares": true,
+ "ok_fijo_pago_hoy_w1": false,
+ "ok_fijo_45000_m6": true,
+ "ok_fijo_enorme": false,
+ "ok_borrador_numeros": true,
+ "errores": [],
+ "_resultado": "FALLA: ok_todos_los_escenarios, ok_fijo_45000_31, ok_fijo_pago_hoy_w1, ok_fijo_enorme"
+}
+{"resumen": "v766test", "fallan": ["t66-dia"]}

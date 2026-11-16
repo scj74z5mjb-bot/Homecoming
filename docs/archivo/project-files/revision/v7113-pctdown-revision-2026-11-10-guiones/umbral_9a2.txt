@@ -1,0 +1,11 @@
+10^6 {'exacto': '0 abajo, 0 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^7 {'exacto': '0 abajo, 0 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^8 {'exacto': '0 abajo, 0 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^9 {'exacto': '0 abajo, 0 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^10 {'exacto': '0 abajo, 0 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^11 {'exacto': '0 abajo, 0 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^12 {'exacto': '58 abajo, 0 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^13 {'exacto': '129 abajo, 6 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^14 {'exacto': '245 abajo, 480 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^15 {'exacto': '167 abajo, 820 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}
+10^16 {'exacto': '169 abajo, 908 arriba, de 3000', 'azar': '0 abajo, 0 arriba, de 3000'}

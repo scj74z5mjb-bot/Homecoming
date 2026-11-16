@@ -1,0 +1,454 @@
+[
+{
+"id": "N_invariantes",
+"base": "wt114",
+"cmd": [
+"python3",
+"invariantes.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v710",
+"base": "wt114",
+"cmd": [
+"python3",
+"v710.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_nametest",
+"base": "wt114",
+"cmd": [
+"python3",
+"nametest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_hoytest",
+"base": "wt114",
+"cmd": [
+"python3",
+"hoytest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v725test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v725test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v729test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v729test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v734test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v734test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_presupuestocheck",
+"base": "wt114",
+"cmd": [
+"python3",
+"presupuestocheck.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_presupuestotest",
+"base": "wt114",
+"cmd": [
+"python3",
+"presupuestotest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_seguridadtest",
+"base": "wt114",
+"cmd": [
+"python3",
+"seguridadtest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_botonestest",
+"base": "wt114",
+"cmd": [
+"python3",
+"botonestest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_margenestest",
+"base": "wt114",
+"cmd": [
+"python3",
+"margenestest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_cuotastest",
+"base": "wt114",
+"cmd": [
+"python3",
+"cuotastest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v751test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v751test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_cazatest",
+"base": "wt114",
+"cmd": [
+"python3",
+"cazatest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_rtest",
+"base": "wt114",
+"cmd": [
+"python3",
+"rtest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_iniciotest",
+"base": "wt114",
+"cmd": [
+"python3",
+"iniciotest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_ttxttest",
+"base": "wt114",
+"cmd": [
+"python3",
+"ttxttest.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v758test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v758test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v759test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v759test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v759fix",
+"base": "wt114",
+"cmd": [
+"python3",
+"v759fix.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v760test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v760test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v760fix",
+"base": "wt114",
+"cmd": [
+"python3",
+"v760fix.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v760b",
+"base": "wt114",
+"cmd": [
+"python3",
+"v760b.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v760c",
+"base": "wt114",
+"cmd": [
+"python3",
+"v760c.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v760d",
+"base": "wt114",
+"cmd": [
+"python3",
+"v760d.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v761fecha",
+"base": "wt114",
+"cmd": [
+"python3",
+"v761fecha.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v761monto",
+"base": "wt114",
+"cmd": [
+"python3",
+"v761monto.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v761rev",
+"base": "wt114",
+"cmd": [
+"python3",
+"v761rev.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_ysicuotas",
+"base": "wt114",
+"cmd": [
+"python3",
+"ysicuotas.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v7602test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7602test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v7601test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7601test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v763test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v763test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v7821_k002",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7821/k002.py"
+],
+"env": {
+"BASE_DIR": "<trabajo>/K/v782/app"
+},
+"tope": 3600
+},
+{
+"id": "N_v764test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v764test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v765test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v765test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v766test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v766test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v770test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v770test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v780test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v780test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v7661test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7661test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v7662test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7662test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v7702test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7702test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v7106test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7106test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v7109test",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7109test.py"
+],
+"env": {},
+"tope": 3600
+},
+{
+"id": "N_v7113_igual7112",
+"base": "wt114",
+"cmd": [
+"python3",
+"v7113/igual7112.py"
+],
+"env": {},
+"tope": 3600
+}
+]

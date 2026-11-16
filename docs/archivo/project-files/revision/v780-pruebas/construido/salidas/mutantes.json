@@ -1,0 +1,18 @@
+{
+ "queda_sin_G": {
+  "c03-fijos": "FALLA: ok_tele_igual_al_modelo, ok_tele_no_alcanza_por_50000, ok_tele_sin_por_dia, ok_tele_hoy_no_alcanza_por_50000, ok_tele_grande_igual_al_modelo, ok_tele_grande_despues_450000_y_14500_por_dia, ok_tele_grande_baja_exactamente_300000, ok_limpio_un_dia_antes_igual_al_modelo, ok_pasado_igual_al_modelo, ok_pasado_G_100000_y_queda_150000, ok_pasado_con_otros_igual_al_modelo, ok_pasado_con_otros_G_150000_queda_100000_y_3200_por_dia",
+  "c13-sin-tarjeta": "FALLA: ok_plan_corto_con_otros_queda, ok_plan_corto_con_otros_hoy, ok_plan_corto_con_otros_tumes, ok_plan_corto_con_otros_igual_al_modelo, ok_plan_corto_con_otros_faltante_mas_G, ok_gasto_pasa_queda, ok_gasto_pasa_pordia, ok_gasto_pasa_hoy, ok_gasto_pasa_tumes, ok_gasto_pasa_igual_al_modelo, ok_gasto_pasa_No_alcanza_por_50000, ok_gasto_pasa_sin_por_dia, ok_justo_queda, ok_justo_pordia, ok_justo_hoy, ok_justo_tumes, ok_justo_igual_al_modelo, ok_justo_queda_en_cero, ok_justo_sin_por_dia, ok_en_ingles_dolares_queda, ok_en_ingles_dolares_pordia, ok_en_ingles_dolares_hoy, ok_en_ingles_dolares_tumes, ok_en_ingles_dolares_igual_al_modelo (y 1 más)"
+ },
+ "total_sin_signo": {
+  "c03-fijos": "FALLA: ok_tele_igual_al_modelo",
+  "c13-sin-tarjeta": "FALLA: ok_gasto_pasa_tumes, ok_gasto_pasa_igual_al_modelo, ok_en_ingles_dolares_tumes, ok_en_ingles_dolares_igual_al_modelo"
+ },
+ "cajita_con_de": {
+  "c03-fijos": "FALLA: ok_maqueta_igual_al_modelo, ok_tele_igual_al_modelo, ok_tele_grande_antes_igual_al_modelo, ok_tele_grande_igual_al_modelo, ok_limpio_un_dia_antes_igual_al_modelo, ok_pasado_igual_al_modelo, ok_pasado_con_otros_igual_al_modelo",
+  "c13-sin-tarjeta": "PASA"
+ },
+ "barrita_a0_llena": {
+  "c03-fijos": "FALLA: ok_sin_monto_sin_gastos_igual_al_modelo",
+  "c13-sin-tarjeta": "PASA"
+ }
+}

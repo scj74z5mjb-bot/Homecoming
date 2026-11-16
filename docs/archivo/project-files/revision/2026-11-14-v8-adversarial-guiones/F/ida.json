@@ -1,0 +1,245 @@
+[
+ {
+  "estado": "base",
+  "archivo": {
+   "nombre": "homecoming-respaldo-2026-11-14.json",
+   "bytes": 2557
+  },
+  "trasBorrar": {
+   "onb": true,
+   "claves": [
+    "homecoming.v7.proto.onb"
+   ],
+   "deudas": 3
+  },
+  "bienvenida": {
+   "acciones": [
+    "home «homecoming»",
+    "theme «»",
+    "onb-lang «English»",
+    "onb-next «Empezar»",
+    "onb-demo «Ver con datos de ejemplo»",
+    "confirm-no «Cancelar»",
+    "confirm-yes «Borrar»"
+   ],
+   "ajustes": false,
+   "restaurar": false
+  },
+  "caminoEjemplo": "onb-demo",
+  "aviso": "Respaldo restaurado.",
+  "diferencias": [
+   ".nudge: {\"bk\":\"2026-11-14\"} ≠ (falta después)"
+  ],
+  "err": [],
+  "vista": {
+   "lang": "es",
+   "theme": "auto",
+   "deudas": 3,
+   "pagos": 5,
+   "pro": null
+  }
+ },
+ {
+  "estado": "cuotas",
+  "archivo": {
+   "nombre": "homecoming-respaldo-2026-11-14.json",
+   "bytes": 5005
+  },
+  "trasBorrar": {
+   "onb": true,
+   "claves": [
+    "homecoming.v7.proto.onb"
+   ],
+   "deudas": 3
+  },
+  "bienvenida": {
+   "acciones": [
+    "home «homecoming»",
+    "theme «»",
+    "onb-lang «English»",
+    "onb-next «Empezar»",
+    "onb-demo «Ver con datos de ejemplo»",
+    "confirm-no «Cancelar»",
+    "confirm-yes «Borrar»"
+   ],
+   "ajustes": false,
+   "restaurar": false
+  },
+  "caminoEjemplo": "onb-demo",
+  "aviso": "Respaldo restaurado.",
+  "diferencias": [
+   ".nudge: {\"bk\":\"2026-11-14\"} ≠ (falta después)"
+  ],
+  "err": [],
+  "vista": {
+   "lang": "es",
+   "theme": "auto",
+   "deudas": 5,
+   "pagos": 22,
+   "pro": null
+  }
+ },
+ {
+  "estado": "pro",
+  "archivo": {
+   "nombre": "homecoming-respaldo-2026-11-14.json",
+   "bytes": 3714
+  },
+  "trasBorrar": {
+   "onb": true,
+   "claves": [
+    "homecoming.v7.proto.onb"
+   ],
+   "deudas": 3
+  },
+  "bienvenida": {
+   "acciones": [
+    "home «homecoming»",
+    "theme «»",
+    "onb-lang «English»",
+    "onb-next «Empezar»",
+    "onb-demo «Ver con datos de ejemplo»",
+    "confirm-no «Cancelar»",
+    "confirm-yes «Borrar»"
+   ],
+   "ajustes": false,
+   "restaurar": false
+  },
+  "caminoEjemplo": "onb-demo",
+  "aviso": "Respaldo restaurado.",
+  "diferencias": [
+   ".nudge: {\"bk\":\"2026-11-14\"} ≠ (falta después)",
+   ".proTour: (falta antes) ≠ 1"
+  ],
+  "err": [],
+  "vista": {
+   "lang": "es",
+   "theme": "auto",
+   "deudas": 3,
+   "pagos": 5,
+   "pro": 6
+  }
+ },
+ {
+  "estado": "todo",
+  "archivo": {
+   "nombre": "homecoming-respaldo-2026-11-14.json",
+   "bytes": 6602
+  },
+  "trasBorrar": {
+   "onb": true,
+   "claves": [
+    "homecoming.v7.proto.onb"
+   ],
+   "deudas": 3
+  },
+  "bienvenida": {
+   "acciones": [
+    "home «homecoming»",
+    "theme «»",
+    "onb-lang «English»",
+    "onb-next «Empezar»",
+    "onb-demo «Ver con datos de ejemplo»",
+    "confirm-no «Cancelar»",
+    "confirm-yes «Borrar»"
+   ],
+   "ajustes": false,
+   "restaurar": false
+  },
+  "caminoEjemplo": "onb-demo",
+  "aviso": "Respaldo restaurado.",
+  "diferencias": [
+   ".nudge: {\"inst\":\"2026-11-01\",\"bk\":\"2026-11-14\",\"k36\":\"2026-11-01\"} ≠ (falta después)",
+   ".proTour: (falta antes) ≠ 1"
+  ],
+  "err": [],
+  "vista": {
+   "nombre": "Ana Prueba",
+   "lang": "es",
+   "theme": "dark",
+   "deudas": 5,
+   "pagos": 23,
+   "pro": 6
+  }
+ },
+ {
+  "estado": "ingles",
+  "archivo": {
+   "nombre": "homecoming-respaldo-2026-11-14.json",
+   "bytes": 4142
+  },
+  "trasBorrar": {
+   "onb": true,
+   "claves": [
+    "homecoming.v7.proto.onb"
+   ],
+   "deudas": 3
+  },
+  "bienvenida": {
+   "acciones": [
+    "home «homecoming»",
+    "theme «»",
+    "onb-lang «Español»",
+    "onb-next «Begin»",
+    "onb-demo «Explore with sample data»",
+    "confirm-no «Cancel»",
+    "confirm-yes «Erase»"
+   ],
+   "ajustes": false,
+   "restaurar": false
+  },
+  "caminoEjemplo": "onb-demo",
+  "aviso": "Backup restored.",
+  "diferencias": [
+   ".nudge: {\"inst\":\"2026-11-01\",\"bk\":\"2026-11-14\",\"k36\":\"2026-11-01\"} ≠ (falta después)",
+   ".proTour: (falta antes) ≠ 1"
+  ],
+  "err": [],
+  "vista": {
+   "nombre": "Ana Prueba",
+   "lang": "en",
+   "theme": "dark",
+   "deudas": 3,
+   "pagos": 6,
+   "pro": 6
+  }
+ },
+ {
+  "estado": "v7115",
+  "trasBorrar": {
+   "onb": true,
+   "claves": [
+    "homecoming.v7.proto.onb"
+   ],
+   "deudas": 3
+  },
+  "bienvenida": {
+   "acciones": [
+    "home «homecoming»",
+    "theme «»",
+    "onb-lang «English»",
+    "onb-next «Empezar»",
+    "onb-demo «Ver con datos de ejemplo»",
+    "confirm-no «Cancelar»",
+    "confirm-yes «Borrar»"
+   ],
+   "ajustes": false,
+   "restaurar": false
+  },
+  "caminoEjemplo": "onb-demo",
+  "aviso": "Respaldo restaurado.",
+  "diferencias": [
+   ".nudge: {\"bk\":\"2026-11-14\"} ≠ (falta después)",
+   ".proTour: (falta antes) ≠ 1"
+  ],
+  "err": [],
+  "vista": {
+   "nombre": "Ana Prueba",
+   "lang": "es",
+   "theme": "dark",
+   "deudas": 5,
+   "pagos": 23,
+   "pro": 6
+  }
+ }
+]

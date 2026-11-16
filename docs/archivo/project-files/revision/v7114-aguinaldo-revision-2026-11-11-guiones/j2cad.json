@@ -1,0 +1,160 @@
+[
+{
+"id": "C_invariantes",
+"base": "t2cad",
+"cmd": [
+"python3",
+"invariantes.py"
+],
+"env": {},
+"sub": "",
+"tope": 3600
+},
+{
+"id": "C_rtest",
+"base": "t2cad",
+"cmd": [
+"python3",
+"rtest.py"
+],
+"env": {},
+"sub": "",
+"tope": 3600
+},
+{
+"id": "C_v734test",
+"base": "t2cad",
+"cmd": [
+"python3",
+"v734test.py"
+],
+"env": {},
+"sub": "",
+"tope": 3600
+},
+{
+"id": "C_v764test",
+"base": "t2cad",
+"cmd": [
+"python3",
+"v764test.py"
+],
+"env": {},
+"sub": "",
+"tope": 3600
+},
+{
+"id": "C_v766test",
+"base": "t2cad",
+"cmd": [
+"python3",
+"v766test.py"
+],
+"env": {},
+"sub": "",
+"tope": 3600
+},
+{
+"id": "C_v770test",
+"base": "t2cad",
+"cmd": [
+"python3",
+"v770test.py"
+],
+"env": {},
+"sub": "",
+"tope": 3600
+},
+{
+"id": "C_v780test",
+"base": "t2cad",
+"cmd": [
+"python3",
+"v780test.py"
+],
+"env": {},
+"sub": "",
+"tope": 3600
+},
+{
+"id": "C_v7112_ingreso_hoja",
+"base": "t2cad",
+"cmd": [
+"python3",
+"ingreso_hoja.py"
+],
+"env": {},
+"sub": "v7112",
+"tope": 3600
+},
+{
+"id": "C_v7113_igual7112",
+"base": "t2cad",
+"cmd": [
+"python3",
+"igual7112.py"
+],
+"env": {},
+"sub": "v7113",
+"tope": 3600
+},
+{
+"id": "C_v7114_a_tu_ahorro",
+"base": "t2cad",
+"cmd": [
+"python3",
+"a_tu_ahorro.py",
+"{APP}"
+],
+"env": {},
+"sub": "v7114",
+"tope": 3600
+},
+{
+"id": "C_v7114_agui_paso",
+"base": "t2cad",
+"cmd": [
+"python3",
+"agui_paso.py",
+"{APP}"
+],
+"env": {},
+"sub": "v7114",
+"tope": 3600
+},
+{
+"id": "C_v7114_aguinaldo",
+"base": "t2cad",
+"cmd": [
+"python3",
+"aguinaldo.py",
+"{APP}"
+],
+"env": {},
+"sub": "v7114",
+"tope": 3600
+},
+{
+"id": "C_v7114_c33_centimos",
+"base": "t2cad",
+"cmd": [
+"python3",
+"c33_centimos.py",
+"{APP}"
+],
+"env": {},
+"sub": "v7114",
+"tope": 3600
+},
+{
+"id": "C_v751test",
+"base": "t2cad",
+"cmd": [
+"python3",
+"v751test.py"
+],
+"env": {},
+"sub": "",
+"tope": 3600
+}
+]

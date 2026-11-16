@@ -1,0 +1,76 @@
+{
+ "s1": {
+  "p1_paso_a_B_ms": 2332,
+  "p2_paso_a_B": true,
+  "total_ms": 2343,
+  "p1_pestana_despues": "today",
+  "p1_appv": "8.0-pruebaB",
+  "sw": {
+   "active": "activated",
+   "waiting": false,
+   "installing": false,
+   "caches": [
+    "homecoming-v8.0-pruebaB"
+   ]
+  }
+ },
+ "s2": {
+  "con_cursor": {
+   "marca": "A",
+   "texto": "Préstamo del carro",
+   "sw": {
+    "active": "activated",
+    "waiting": false,
+    "installing": false,
+    "caches": [
+     "homecoming-v8.0-pruebaB"
+    ]
+   },
+   "swPend": true
+  },
+  "fuera_del_campo": {
+   "marca": "A",
+   "texto": "Préstamo del carro",
+   "activo": "DIV"
+  },
+  "al_cerrar_la_hoja": {
+   "paso_a_B_ms": 1451,
+   "borrador_de_la_deuda_quedo": "[\"Tarjeta\",\"Préstamo Popular\",\"Carro\"]"
+  }
+ },
+ "s6": {
+  "paso_a_D_ms": 1672,
+  "appv": "8.0-vista2",
+  "cache": [
+   "homecoming-v8.0-pruebaD"
+  ],
+  "linea_contanos": "Homecoming 8.0-vista2 · 440 × 956 · día"
+ },
+ "s7": {
+  "libre_paso_a_B_ms": 2179,
+  "ocupada_marca": "A",
+  "ocupada_controlada_por_B": "http://localhost:8302/sw.js",
+  "caches": [
+   "homecoming-v8.0-pruebaB"
+  ],
+  "ocupada_appv": "8.0-vista2",
+  "ocupada_pide_sticker": 200,
+  "ocupada_al_cerrar_paso_a_B_ms": null
+ },
+ "s8": {
+  "marca_primera_carga": "B",
+  "cargas_ms": [
+   696,
+   2472
+  ],
+  "marca_final": "B",
+  "sw": {
+   "active": "activated",
+   "waiting": false,
+   "installing": false,
+   "caches": [
+    "homecoming-v8.0-pruebaB"
+   ]
+  }
+ }
+}

@@ -1,0 +1,5 @@
+{"budget": 40000, "method": "snowball",
+ "debts": [{"id":"d0","onb":false,"name":"Visa Roja","type":"card","balance":50000,"apr":24,"min":5000,"due":15,"ins":0},
+           {"id":"d1","onb":false,"name":"Banco Azul","type":"card","balance":21600,"apr":24,"min":5000,"due":15,"ins":0},
+           {"id":"d2","onb":false,"name":"Moto Verde","type":"card","balance":200000,"apr":24,"min":10000,"due":15,"ins":0}],
+ "payments": [{"id":"p0","debt":"d1","date":"2026-10-05","total":60000,"interest":1600,"ins":0,"extra":false}]}

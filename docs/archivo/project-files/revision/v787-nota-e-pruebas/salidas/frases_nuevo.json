@@ -1,0 +1,65 @@
+{
+ "cuenta": {
+  "h2_con_quincena": 378,
+  "h2_rojo_sin_frase": 106,
+  "h2_pasa": 74,
+  "h2_pasa_hacia_la_primera": 44,
+  "h2_pasa_hacia_la_primera_por_lo_gastado_hasta_el_15": 12,
+  "h2_pasa_de_la_primera_a_la_segunda": 30,
+  "h2_G1_trae_gastos_del_mes_pasado": 16,
+  "h2_gasto_en_las_dos": 18
+ },
+ "fallas": {},
+ "ejemplos": {
+  "primera_gasto_de_mas": [
+   {
+    "reloj": "2026-10-16",
+    "k": 6,
+    "lado": "off",
+    "pago": 1,
+    "L": "2026-10-01",
+    "q1": -107293,
+    "q2": 272943,
+    "G1": 8000,
+    "G2": 0,
+    "q1p": -115293,
+    "q2p": 272943,
+    "move": 115293,
+    "frase": "Pasá ₡115,293 de la otra quincena.",
+    "left": 157650
+   },
+   {
+    "reloj": "2026-10-16",
+    "k": 6,
+    "lado": "on",
+    "pago": 1,
+    "L": "2026-10-01",
+    "q1": -107293,
+    "q2": 272943,
+    "G1": 8000,
+    "G2": 0,
+    "q1p": -115293,
+    "q2p": 272943,
+    "move": 115293,
+    "frase": "Pasá ₡115,293 de la otra quincena.",
+    "left": 157650
+   },
+   {
+    "reloj": "2026-10-16",
+    "k": 8,
+    "lado": "off",
+    "pago": 30,
+    "L": "2026-09-30",
+    "q1": -224300,
+    "q2": -210000,
+    "G1": 0,
+    "G2": 0,
+    "q1p": -224300,
+    "q2p": -210000,
+    "move": null,
+    "frase": null,
+    "left": -434300
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "caso": "t15_bAmt",
+ "app": "<revisor>/v116/tree/app",
+ "ok_toast_wz_budget_all": true,
+ "ok_S_budget_1151400": true,
+ "errores": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "caso": "t16_azar",
+ "app": "<revisor>/v116/tree/app",
+ "info_escenarios": {
+  "N": 80,
+  "con_monto": 60,
+  "sin_monto": 20,
+  "con_pago_este_mes": 41,
+  "bAmt": 65
+ },
+ "ok_azar_80_paso2_como_simulate_wizAll": true,
+ "ok_azar_bAmt_como_simulate_monthBase": true,
+ "ok_control_azar_el_modelo_cuadra_con_simulate_wizAll": true,
+ "ok_control_azar_el_modelo_mes_cuadra_con_simulate_monthBase": true,
+ "ok_azar_hay_de_los_tres_tipos": true,
+ "errores": [],
+ "_resultado": "PASA",
+ "_fallan_controles": 0,
+ "_fallan_nuevos": 0
+}
+{
+ "prueba": "v7116/bu_todo.py (spec 6bu.9; 6bu.15 puntos 15, 16, 20, 21 y 22)",
+ "app": "<revisor>/v116/tree/app",
+ "casos": {
+  "t15_bAmt": "PASA",
+  "t16_azar": "PASA"
+ }
+}

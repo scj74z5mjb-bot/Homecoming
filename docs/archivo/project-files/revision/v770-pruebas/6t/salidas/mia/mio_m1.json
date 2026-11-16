@@ -1,0 +1,1317 @@
+{
+ "estados": 600,
+ "grupos": {
+  "regla_6t2_azar": {
+   "casos": 600,
+   "fallan": 144
+  },
+  "regla_6t1_pantalla": {
+   "casos": 1041,
+   "fallan": 236
+  },
+  "dato_filas_suman_D": {
+   "casos": 441,
+   "fallan": 79
+  },
+  "dato_filas_suman_D_limpio": {
+   "casos": 330,
+   "fallan": 21
+  },
+  "borde_deudas": {
+   "casos": 160,
+   "fallan": 90
+  },
+  "borde_deudas_limpio_otro_dia": {
+   "casos": 72,
+   "fallan": 34
+  },
+  "borde_deudas_limpio_filas_suman_D": {
+   "casos": 90,
+   "fallan": 32
+  },
+  "borde_deudas_P0_con_pagos_del_mes": {
+   "casos": 39,
+   "fallan": 39
+  },
+  "borde_ahorro_casi_cero": {
+   "casos": 7,
+   "fallan": 7
+  },
+  "borde_deudas_limpio_dia1": {
+   "casos": 21,
+   "fallan": 1
+  },
+  "regla_6t2_fijos": {
+   "casos": 9,
+   "fallan": 4
+  },
+  "borde_tarde": {
+   "casos": 2,
+   "fallan": 2
+  },
+  "borde_mes": {
+   "casos": 2,
+   "fallan": 0
+  }
+ },
+ "ejemplos": {
+  "regla_6t1_pantalla": [
+   {
+    "i": 3,
+    "caso": "deudas a medias",
+    "P": 280,
+    "D": 1500,
+    "filas": [
+     {
+      "t": "Tus deudas",
+      "sub": "Por pagar",
+      "amt": "−$1,500",
+      "ok": false
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "caso": "deudas a medias",
+    "P": 39000,
+    "D": 65000,
+    "filas": [
+     {
+      "t": "Tus deudas",
+      "sub": "Pagadas 1 de 3",
+      "amt": "−₡65,000",
+      "ok": false
+     }
+    ]
+   },
+   {
+    "i": 7,
+    "caso": "ahorro a medias",
+    "A": 20001,
+    "fm": 45001,
+    "filas": [
+     {
+      "t": "Ahorro de emergencia",
+      "sub": "Por apartar",
+      "amt": "−₡45,001",
+      "ok": false
+     }
+    ]
+   },
+   {
+    "i": 9,
+    "caso": "deudas a medias",
+    "P": 25000,
+    "D": 60000,
+    "filas": [
+     {
+      "t": "Tus deudas",
+      "sub": "Pagadas 1 de 3",
+      "amt": "−₡60,000",
+      "ok": false
+     }
+    ]
+   },
+   {
+    "i": 10,
+    "caso": "deudas a medias",
+    "P": 35000,
+    "D": 60000,
+    "filas": [
+     {
+      "t": "Tus deudas",
+      "sub": "Pagadas 1 de 2",
+      "amt": "−₡60,000",
+      "ok": false
+     }
+    ]
+   },
+   {
+    "i": 12,
+    "caso": "deudas a medias",
+    "P": 25000,
+    "D": 40000,
+    "filas": [
+     {
+      "t": "Tus deudas",
+      "sub": "Pagadas 1 de 2",
+      "amt": "−₡40,000",
+      "ok": false
+     }
+    ]
+   }
+  ],
+  "dato_filas_suman_D": [
+   {
+    "i": 4,
+    "D": 20000,
+    "suma_filas": 45000,
+    "falta": 0,
+    "filas": [
+     {
+      "id": "quitada",
+      "gone": true,
+      "paid": true,
+      "amount": 25000,
+      "paidTotal": 25000,
+      "part": 0,
+      "plan": 25000
+     },
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": true,
+      "amount": 38000,
+      "paidTotal": 38000,
+      "part": 0,
+      "plan": 20000
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "D": 65000,
+    "suma_filas": 70000,
+    "falta": 45000,
+    "filas": [
+     {
+      "id": "quitada",
+      "gone": true,
+      "paid": true,
+      "amount": 25000,
+      "paidTotal": 25000,
+      "part": 0,
+      "plan": 25000
+     },
+     {
+      "id": "d1",
+      "gone": false,
+      "paid": false,
+      "amount": 35000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 35000
+     },
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 10000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 10000
+     }
+    ]
+   },
+   {
+    "i": 9,
+    "D": 60000,
+    "suma_filas": 65000,
+    "falta": 40000,
+    "filas": [
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 20000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 20000
+     },
+     {
+      "id": "quitada",
+      "gone": true,
+      "paid": true,
+      "amount": 25000,
+      "paidTotal": 25000,
+      "part": 0,
+      "plan": 25000
+     },
+     {
+      "id": "d1",
+      "gone": false,
+      "paid": false,
+      "amount": 20000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 20000
+     }
+    ]
+   },
+   {
+    "i": 12,
+    "D": 40000,
+    "suma_filas": 45000,
+    "falta": 20000,
+    "filas": [
+     {
+      "id": "quitada",
+      "gone": true,
+      "paid": true,
+      "amount": 25000,
+      "paidTotal": 25000,
+      "part": 0,
+      "plan": 25000
+     },
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 20000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 20000
+     }
+    ]
+   },
+   {
+    "i": 20,
+    "D": 55000,
+    "suma_filas": 43000,
+    "falta": 43000,
+    "filas": [
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 43000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 43000
+     }
+    ]
+   },
+   {
+    "i": 23,
+    "D": 95000,
+    "suma_filas": 43000,
+    "falta": 43000,
+    "filas": [
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 43000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 43000
+     }
+    ]
+   }
+  ],
+  "borde_deudas": [
+   {
+    "i": 6,
+    "regla": "spec",
+    "hoy": "2027-10-15",
+    "dia_pago": 23,
+    "L": "2027-09-23",
+    "D": 65000,
+    "P": 39000,
+    "falta_en_pagos_del_mes": 45000,
+    "pagado_en_el_mes": 25000,
+    "pagos": [
+     [
+      "d0",
+      "2027-09-27",
+      14000.0
+     ],
+     [
+      "d1",
+      "2027-09-21",
+      35000
+     ],
+     [
+      "quitada",
+      "2027-10-12",
+      25000
+     ]
+    ],
+    "por_pagar_6t1": 26000
+   },
+   {
+    "i": 9,
+    "regla": "spec",
+    "hoy": "2027-11-20",
+    "dia_pago": 15,
+    "L": "2027-11-15",
+    "D": 60000,
+    "P": 25000,
+    "falta_en_pagos_del_mes": 40000,
+    "pagado_en_el_mes": 25000,
+    "pagos": [
+     [
+      "quitada",
+      "2027-11-20",
+      25000
+     ]
+    ],
+    "por_pagar_6t1": 35000
+   },
+   {
+    "i": 12,
+    "regla": "spec",
+    "hoy": "2028-04-01",
+    "dia_pago": 31,
+    "L": "2028-03-31",
+    "D": 40000,
+    "P": 25000,
+    "falta_en_pagos_del_mes": 20000,
+    "pagado_en_el_mes": 25000,
+    "pagos": [
+     [
+      "quitada",
+      "2028-04-01",
+      25000
+     ]
+    ],
+    "por_pagar_6t1": 15000
+   },
+   {
+    "i": 13,
+    "regla": "spec",
+    "hoy": "2027-04-19",
+    "dia_pago": 22,
+    "L": "2027-03-22",
+    "D": 50000,
+    "P": 38000,
+    "falta_en_pagos_del_mes": 25000,
+    "pagado_en_el_mes": 33000,
+    "pagos": [
+     [
+      "d0",
+      "2027-04-08",
+      28000.0
+     ],
+     [
+      "d1",
+      "2027-03-25",
+      5000.0
+     ],
+     [
+      "d1",
+      "2027-04-09",
+      5000.0
+     ]
+    ],
+    "por_pagar_6t1": 12000
+   },
+   {
+    "i": 14,
+    "regla": "spec",
+    "hoy": "2026-01-15",
+    "dia_pago": 30,
+    "L": "2025-12-30",
+    "D": 65000,
+    "P": 6000,
+    "falta_en_pagos_del_mes": 65000,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d1",
+      "2025-12-31",
+      6000.0
+     ],
+     [
+      "d2",
+      "2025-12-08",
+      49000.0
+     ],
+     [
+      "d2",
+      "2025-12-13",
+      10500.0
+     ]
+    ],
+    "por_pagar_6t1": 59000
+   },
+   {
+    "i": 16,
+    "regla": "spec",
+    "hoy": "2027-06-16",
+    "dia_pago": 30,
+    "L": "2027-05-30",
+    "D": 350,
+    "P": 30,
+    "falta_en_pagos_del_mes": 350,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d0",
+      "2027-05-30",
+      30.0
+     ],
+     [
+      "d1",
+      "2027-05-12",
+      100.0
+     ],
+     [
+      "d1",
+      "2027-05-04",
+      280.0
+     ]
+    ],
+    "por_pagar_6t1": 320
+   }
+  ],
+  "regla_6t2_azar": [
+   {
+    "i": 7,
+    "hoy": "2027-07-16",
+    "yearly": [
+     {
+      "id": "y0",
+      "name": "Gasto 0",
+      "amount": 14500,
+      "month": 6
+     },
+     {
+      "id": "y1",
+      "name": "Gasto 1",
+      "amount": 95001,
+      "month": 5,
+      "paid": "2027-05-31"
+     }
+    ],
+    "app_yr": 1208,
+    "esperado": 9125,
+    "mesYr": "−₡1,208"
+   },
+   {
+    "i": 9,
+    "hoy": "2027-11-20",
+    "yearly": [
+     {
+      "id": "y0",
+      "name": "Gasto 0",
+      "amount": 14500,
+      "month": 10
+     },
+     {
+      "id": "y1",
+      "name": "Gasto 1",
+      "amount": 210000,
+      "month": 8,
+      "paid": "2027-08-31"
+     }
+    ],
+    "app_yr": 1208,
+    "esperado": 18708,
+    "mesYr": "−₡1,208"
+   },
+   {
+    "i": 11,
+    "hoy": "2028-03-16",
+    "yearly": [
+     {
+      "id": "y0",
+      "name": "Gasto 0",
+      "amount": 6,
+      "month": 1,
+      "paid": "2028-01-31"
+     },
+     {
+      "id": "y1",
+      "name": "Gasto 1",
+      "amount": 14500,
+      "month": 1,
+      "paid": "2028-01-31"
+     },
+     {
+      "id": "y2",
+      "name": "Gasto 2",
+      "amount": 120000,
+      "month": 11
+     }
+    ],
+    "app_yr": 10000,
+    "esperado": 11209,
+    "mesYr": "−₡10,000"
+   },
+   {
+    "i": 12,
+    "hoy": "2028-04-01",
+    "yearly": [
+     {
+      "id": "y0",
+      "name": "Gasto 0",
+      "amount": 6,
+      "month": 1
+     },
+     {
+      "id": "y1",
+      "name": "Gasto 1",
+      "amount": 120000,
+      "month": 11,
+      "paid": "2027-11-30"
+     }
+    ],
+    "app_yr": 1,
+    "esperado": 10001,
+    "mesYr": "−₡1"
+   },
+   {
+    "i": 14,
+    "hoy": "2026-01-15",
+    "yearly": [
+     {
+      "id": "y0",
+      "name": "Gasto 0",
+      "amount": 14500,
+      "month": 12,
+      "paid": "2025-12-12"
+     },
+     {
+      "id": "y1",
+      "name": "Gasto 1",
+      "amount": 95001,
+      "month": 5,
+      "once": true,
+      "paid": "2025-07-20"
+     }
+    ],
+    "app_yr": 0,
+    "esperado": 1208,
+    "mesYr": null
+   },
+   {
+    "i": 20,
+    "hoy": "2026-08-15",
+    "yearly": [
+     {
+      "id": "y0",
+      "name": "Gasto 0",
+      "amount": 18,
+      "month": 4
+     },
+     {
+      "id": "y1",
+      "name": "Gasto 1",
+      "amount": 18,
+      "month": 6,
+      "paid": "2026-03-03"
+     },
+     {
+      "id": "y2",
+      "name": "Gasto 2",
+      "amount": 210000,
+      "month": 7
+     }
+    ],
+    "app_yr": 17502,
+    "esperado": 17504,
+    "mesYr": "−₡17,502"
+   }
+  ],
+  "borde_deudas_P0_con_pagos_del_mes": [
+   {
+    "i": 11,
+    "regla": "spec",
+    "hoy": "2028-03-16",
+    "dia_pago": 9,
+    "L": "2028-03-09",
+    "D": 35000,
+    "P": 0,
+    "falta_en_pagos_del_mes": 24500,
+    "pagado_en_el_mes": 10500,
+    "pagos": [
+     [
+      "d0",
+      "2028-03-06",
+      10500.0
+     ]
+    ]
+   },
+   {
+    "i": 22,
+    "regla": "spec",
+    "hoy": "2026-05-31",
+    "dia_pago": 31,
+    "L": "2026-05-31",
+    "D": 55000,
+    "P": 0,
+    "falta_en_pagos_del_mes": 35000,
+    "pagado_en_el_mes": 20000,
+    "pagos": [
+     [
+      "d1",
+      "2026-05-05",
+      20000
+     ]
+    ]
+   },
+   {
+    "i": 44,
+    "regla": "spec",
+    "hoy": "2026-10-15",
+    "dia_pago": 15,
+    "L": "2026-10-15",
+    "D": 35000,
+    "P": 0,
+    "falta_en_pagos_del_mes": 30000,
+    "pagado_en_el_mes": 5000,
+    "pagos": [
+     [
+      "d2",
+      "2026-10-13",
+      5000.0
+     ]
+    ]
+   },
+   {
+    "i": 73,
+    "regla": "spec",
+    "hoy": "2027-11-30",
+    "dia_pago": 30,
+    "L": "2027-11-30",
+    "D": 25000,
+    "P": 0,
+    "falta_en_pagos_del_mes": 10000,
+    "pagado_en_el_mes": 15000,
+    "pagos": [
+     [
+      "d0",
+      "2027-11-08",
+      5000.0
+     ],
+     [
+      "d0",
+      "2027-11-13",
+      10000
+     ]
+    ]
+   },
+   {
+    "i": 87,
+    "regla": "spec",
+    "hoy": "2026-12-24",
+    "dia_pago": 15,
+    "L": "2026-12-15",
+    "D": 10000,
+    "P": 0,
+    "falta_en_pagos_del_mes": 5000,
+    "pagado_en_el_mes": 5000,
+    "pagos": [
+     [
+      "d0",
+      "2026-12-05",
+      5000.0
+     ]
+    ]
+   },
+   {
+    "i": 96,
+    "regla": "spec",
+    "hoy": "2027-07-31",
+    "dia_pago": 31,
+    "L": "2027-07-31",
+    "D": 600,
+    "P": 0,
+    "falta_en_pagos_del_mes": 425,
+    "pagado_en_el_mes": 175,
+    "pagos": [
+     [
+      "d0",
+      "2027-06-25",
+      200.0
+     ],
+     [
+      "d1",
+      "2027-07-05",
+      175.0
+     ]
+    ]
+   }
+  ],
+  "borde_deudas_limpio_otro_dia": [
+   {
+    "i": 14,
+    "regla": "spec",
+    "hoy": "2026-01-15",
+    "dia_pago": 30,
+    "L": "2025-12-30",
+    "D": 65000,
+    "P": 6000,
+    "falta_en_pagos_del_mes": 65000,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d1",
+      "2025-12-31",
+      6000.0
+     ],
+     [
+      "d2",
+      "2025-12-08",
+      49000.0
+     ],
+     [
+      "d2",
+      "2025-12-13",
+      10500.0
+     ]
+    ],
+    "por_pagar_6t1": 59000
+   },
+   {
+    "i": 16,
+    "regla": "spec",
+    "hoy": "2027-06-16",
+    "dia_pago": 30,
+    "L": "2027-05-30",
+    "D": 350,
+    "P": 30,
+    "falta_en_pagos_del_mes": 350,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d0",
+      "2027-05-30",
+      30.0
+     ],
+     [
+      "d1",
+      "2027-05-12",
+      100.0
+     ],
+     [
+      "d1",
+      "2027-05-04",
+      280.0
+     ]
+    ],
+    "por_pagar_6t1": 320
+   },
+   {
+    "i": 28,
+    "regla": "spec",
+    "hoy": "2026-05-31",
+    "dia_pago": 15,
+    "L": "2026-05-15",
+    "D": 35000,
+    "P": 3000,
+    "falta_en_pagos_del_mes": 29000,
+    "pagado_en_el_mes": 6000,
+    "pagos": [
+     [
+      "d0",
+      "2026-04-24",
+      28000.0
+     ],
+     [
+      "d1",
+      "2026-05-17",
+      3000.0
+     ],
+     [
+      "d1",
+      "2026-05-12",
+      3000.0
+     ]
+    ],
+    "por_pagar_6t1": 32000
+   },
+   {
+    "i": 40,
+    "regla": "spec",
+    "hoy": "2026-12-01",
+    "dia_pago": 31,
+    "L": "2026-11-30",
+    "D": 900,
+    "P": 350,
+    "falta_en_pagos_del_mes": 900,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d0",
+      "2026-10-21",
+      105.0
+     ],
+     [
+      "d0",
+      "2026-11-30",
+      350.0
+     ],
+     [
+      "d1",
+      "2026-10-23",
+      105.0
+     ],
+     [
+      "d1",
+      "2026-10-18",
+      175.0
+     ]
+    ],
+    "por_pagar_6t1": 550
+   },
+   {
+    "i": 42,
+    "regla": "spec",
+    "hoy": "2026-04-01",
+    "dia_pago": 15,
+    "L": "2026-03-15",
+    "D": 30000,
+    "P": 15000,
+    "falta_en_pagos_del_mes": 30000,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d0",
+      "2026-03-24",
+      5000.0
+     ],
+     [
+      "d0",
+      "2026-03-27",
+      10000
+     ]
+    ],
+    "por_pagar_6t1": 15000
+   },
+   {
+    "i": 70,
+    "regla": "spec",
+    "hoy": "2027-01-01",
+    "dia_pago": 3,
+    "L": "2026-12-03",
+    "D": 135000,
+    "P": 17500,
+    "falta_en_pagos_del_mes": 135000,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d0",
+      "2026-11-18",
+      28000.0
+     ],
+     [
+      "d1",
+      "2026-12-17",
+      17500.0
+     ],
+     [
+      "d1",
+      "2026-11-23",
+      10500.0
+     ]
+    ],
+    "por_pagar_6t1": 117500
+   }
+  ],
+  "borde_deudas_limpio_filas_suman_D": [
+   {
+    "i": 14,
+    "regla": "spec",
+    "hoy": "2026-01-15",
+    "dia_pago": 30,
+    "L": "2025-12-30",
+    "D": 65000,
+    "P": 6000,
+    "falta_en_pagos_del_mes": 65000,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d1",
+      "2025-12-31",
+      6000.0
+     ],
+     [
+      "d2",
+      "2025-12-08",
+      49000.0
+     ],
+     [
+      "d2",
+      "2025-12-13",
+      10500.0
+     ]
+    ],
+    "por_pagar_6t1": 59000
+   },
+   {
+    "i": 16,
+    "regla": "spec",
+    "hoy": "2027-06-16",
+    "dia_pago": 30,
+    "L": "2027-05-30",
+    "D": 350,
+    "P": 30,
+    "falta_en_pagos_del_mes": 350,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d0",
+      "2027-05-30",
+      30.0
+     ],
+     [
+      "d1",
+      "2027-05-12",
+      100.0
+     ],
+     [
+      "d1",
+      "2027-05-04",
+      280.0
+     ]
+    ],
+    "por_pagar_6t1": 320
+   },
+   {
+    "i": 28,
+    "regla": "spec",
+    "hoy": "2026-05-31",
+    "dia_pago": 15,
+    "L": "2026-05-15",
+    "D": 35000,
+    "P": 3000,
+    "falta_en_pagos_del_mes": 29000,
+    "pagado_en_el_mes": 6000,
+    "pagos": [
+     [
+      "d0",
+      "2026-04-24",
+      28000.0
+     ],
+     [
+      "d1",
+      "2026-05-17",
+      3000.0
+     ],
+     [
+      "d1",
+      "2026-05-12",
+      3000.0
+     ]
+    ],
+    "por_pagar_6t1": 32000
+   },
+   {
+    "i": 40,
+    "regla": "spec",
+    "hoy": "2026-12-01",
+    "dia_pago": 31,
+    "L": "2026-11-30",
+    "D": 900,
+    "P": 350,
+    "falta_en_pagos_del_mes": 900,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d0",
+      "2026-10-21",
+      105.0
+     ],
+     [
+      "d0",
+      "2026-11-30",
+      350.0
+     ],
+     [
+      "d1",
+      "2026-10-23",
+      105.0
+     ],
+     [
+      "d1",
+      "2026-10-18",
+      175.0
+     ]
+    ],
+    "por_pagar_6t1": 550
+   },
+   {
+    "i": 42,
+    "regla": "spec",
+    "hoy": "2026-04-01",
+    "dia_pago": 15,
+    "L": "2026-03-15",
+    "D": 30000,
+    "P": 15000,
+    "falta_en_pagos_del_mes": 30000,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d0",
+      "2026-03-24",
+      5000.0
+     ],
+     [
+      "d0",
+      "2026-03-27",
+      10000
+     ]
+    ],
+    "por_pagar_6t1": 15000
+   },
+   {
+    "i": 70,
+    "regla": "spec",
+    "hoy": "2027-01-01",
+    "dia_pago": 3,
+    "L": "2026-12-03",
+    "D": 135000,
+    "P": 17500,
+    "falta_en_pagos_del_mes": 135000,
+    "pagado_en_el_mes": 0,
+    "pagos": [
+     [
+      "d0",
+      "2026-11-18",
+      28000.0
+     ],
+     [
+      "d1",
+      "2026-12-17",
+      17500.0
+     ],
+     [
+      "d1",
+      "2026-11-23",
+      10500.0
+     ]
+    ],
+    "por_pagar_6t1": 117500
+   }
+  ],
+  "borde_ahorro_casi_cero": [
+   {
+    "i": 16,
+    "A": 0.3,
+    "fm": 50,
+    "fila_apartado": "$0"
+   },
+   {
+    "i": 38,
+    "A": 0.3,
+    "fm": 50,
+    "fila_apartado": "$0"
+   },
+   {
+    "i": 127,
+    "A": 0.3,
+    "fm": 120,
+    "fila_apartado": "$0"
+   },
+   {
+    "i": 399,
+    "A": 0.3,
+    "fm": 120,
+    "fila_apartado": "$0"
+   },
+   {
+    "i": 523,
+    "A": 0.3,
+    "fm": 120,
+    "fila_apartado": "$0"
+   },
+   {
+    "i": 536,
+    "A": 0.3,
+    "fm": 120,
+    "fila_apartado": "$0"
+   }
+  ],
+  "dato_filas_suman_D_limpio": [
+   {
+    "i": 20,
+    "D": 55000,
+    "suma_filas": 43000,
+    "falta": 43000,
+    "filas": [
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 43000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 43000
+     }
+    ]
+   },
+   {
+    "i": 23,
+    "D": 95000,
+    "suma_filas": 43000,
+    "falta": 43000,
+    "filas": [
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 43000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 43000
+     }
+    ]
+   },
+   {
+    "i": 25,
+    "D": 70000,
+    "suma_filas": 44433,
+    "falta": 44433,
+    "filas": [
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 44433,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 44433
+     }
+    ]
+   },
+   {
+    "i": 49,
+    "D": 80000,
+    "suma_filas": 43000,
+    "falta": 43000,
+    "filas": [
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 43000,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 43000
+     }
+    ]
+   },
+   {
+    "i": 121,
+    "D": 70000,
+    "suma_filas": 54767,
+    "falta": 44767,
+    "filas": [
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 44767,
+      "paidTotal": 0,
+      "part": 10000,
+      "plan": 54767
+     }
+    ]
+   },
+   {
+    "i": 137,
+    "D": 1150,
+    "suma_filas": 1059,
+    "falta": 1059,
+    "filas": [
+     {
+      "id": "d0",
+      "gone": false,
+      "paid": false,
+      "amount": 439,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 439
+     },
+     {
+      "id": "d1",
+      "gone": false,
+      "paid": false,
+      "amount": 620,
+      "paidTotal": 0,
+      "part": 0,
+      "plan": 620
+     }
+    ]
+   }
+  ],
+  "borde_deudas_limpio_dia1": [
+   {
+    "i": 121,
+    "regla": "spec",
+    "hoy": "2028-05-23",
+    "dia_pago": 1,
+    "L": "2028-05-01",
+    "D": 70000,
+    "P": 10000,
+    "falta_en_pagos_del_mes": 44767,
+    "pagado_en_el_mes": 10000,
+    "pagos": [
+     [
+      "d0",
+      "2028-05-19",
+      10000
+     ]
+    ],
+    "por_pagar_6t1": 60000
+   }
+  ],
+  "regla_6t2_fijos": [
+   {
+    "caso": "2027-01-01 00:00",
+    "yr": 18708,
+    "esperado": 28708
+   },
+   {
+    "caso": "2027-06-15 12:00",
+    "yr": 18708,
+    "esperado": 28708
+   },
+   {
+    "caso": "bisiesto 2028-03-01 00:00",
+    "yr": 0,
+    "esperado": 1208
+   },
+   {
+    "caso": "pagado el 31 dic, hoy 2027-01-01",
+    "yr": 0,
+    "esperado": 10000
+   }
+  ],
+  "borde_tarde": [
+   {
+    "caso": "Regalos de diciembre ₡120,000 pagado el 1 ene 2027 (cobro de dic 2026, un día tarde)",
+    "resta_cada_mes_2027": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "apartado_para_dic_2027": 0,
+    "hoja": null
+   },
+   {
+    "caso": "Riteve ₡14,500 (marzo) anotado el 2 abr 2026: abr 2026 a mar 2027",
+    "resta_cada_mes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "apartado_para_mar_2027": 0
+   }
+  ],
+  "borde_tarde_hoja": [
+   "Pagado ✓ el 1 de enero de 2027. Volvés a apartar desde enero."
+  ]
+ },
+ "errores_consola": []
+}

@@ -1,0 +1,96 @@
+{
+ "n_medidas": 1800,
+ "seg": 84,
+ "errores": [],
+ "casos": {
+  "ahorro>0": 781,
+  "con red": 1039,
+  "con céntimos": 1712,
+  "inglés": 378,
+  "sin V": 292,
+  "no termina": 413,
+  "ahorro 0 sin frase": 286,
+  "con tasa supuesta": 210,
+  "sin pagos este año": 48,
+  "sin deudas, con pagos": 33,
+  "ahorro 0 (int_same)": 25,
+  "ahorro<0": 3
+ },
+ "f": {
+  "t0 la tarjeta sale si hay deudas o pagos": {
+   "n": 1800,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t1 tarjeta grande = hoja grande": {
+   "n": 1800,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t1b tarjeta grande = money(yearInt().T)": {
+   "n": 1800,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t2 fila del ahorro ⇔ número de la hoja": {
+   "n": 1800,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t2b mismo ahorro, al colón": {
+   "n": 781,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t4 suma de filas de la hoja = total": {
+   "n": 1606,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t5 total = cuenta propia (Python)": {
+   "n": 1800,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t5b filas = cuenta propia por deuda": {
+   "n": 1606,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t6 «Intereses» del Historial = tarjeta (sin pólizas ni otros años)": {
+   "n": 589,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t7b con filas de comparación, la nota sale": {
+   "n": 1095,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t8 línea de tasa supuesta ⇔ deuda con saldo y tasa supuesta": {
+   "n": 1508,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t9 rótulo de la tarjeta": {
+   "n": 1800,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t7c sin V: ni ahorro, ni filas, ni nota": {
+   "n": 292,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t3 sin fila cuando la hoja dice int_same o int_never": {
+   "n": 438,
+   "fallan": 0,
+   "ejs": []
+  },
+  "t7 sin nota en «no termina»": {
+   "n": 413,
+   "fallan": 0,
+   "ejs": []
+  }
+ }
+}

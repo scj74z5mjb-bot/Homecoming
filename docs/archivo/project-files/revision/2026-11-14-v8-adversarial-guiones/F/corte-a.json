@@ -1,0 +1,778 @@
+{
+ "control": {
+  "pago": {
+   "cambios": [
+    ".debts[0].balance: 620000 ≠ 498600",
+    ".payments.5: (falta antes) ≠ {\"id\":\"g4zfzu7\",\"debt\":\"d1\",\"date\":\"2026-11-14\",\"total\":140000,\"interest\":18600,"
+   ],
+   "memoriaVsDisco": [],
+   "err": []
+  },
+  "deuda": {
+   "cambios": [
+    ".budget: 520000 ≠ 530000",
+    ".debts.3: (falta antes) ≠ {\"id\":\"g4zfzu7\",\"onb\":false,\"name\":\"Deuda de prueba F\",\"type\":\"card\",\"balance\":1"
+   ],
+   "memoriaVsDisco": [],
+   "err": []
+  },
+  "anotar": {
+   "cambios": [
+    ".fund.balance: 1800000 ≠ 1804321",
+    ".fund.log.4: (falta antes) ≠ {\"id\":\"g4zfzu7\",\"date\":\"2026-11-14\",\"amount\":4321,\"gave\":[]}"
+   ],
+   "memoriaVsDisco": [],
+   "err": []
+  },
+  "plan": {
+   "cambios": [
+    ".planDone: false ≠ true",
+    ".debts[0].onb: (falta antes) ≠ false",
+    ".debts[1].onb: (falta antes) ≠ false",
+    ".debts[2].onb: (falta antes) ≠ false",
+    ".earned.7: (falta antes) ≠ \"plan\"",
+    ".bkAt: (falta antes) ≠ \"2026-11-14\""
+   ],
+   "memoriaVsDisco": [],
+   "err": []
+  }
+ },
+ "casos": [
+  {
+   "a": "pago",
+   "m": "pageclose",
+   "ms": 0,
+   "tc": 509,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 6
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "pageclose",
+   "ms": 5,
+   "tc": 540,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 6
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "pageclose",
+   "ms": 50,
+   "tc": 553,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 6
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "pageclose",
+   "ms": 500,
+   "tc": 997,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 6
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "ctxclose",
+   "ms": 0,
+   "tc": 527,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 6
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "ctxclose",
+   "ms": 5,
+   "tc": 519,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 6
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "ctxclose",
+   "ms": 50,
+   "tc": 563,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 6
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "ctxclose",
+   "ms": 500,
+   "tc": 1005,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 6
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "kill9",
+   "ms": 0,
+   "tc": 511,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".debts[0].balance: 498600 ≠ 620000",
+    ".payments.5: {\"id\":\"g4zfzu7\",\"debt\":\"d1\",\"date\":\"2026-11-14\",\"total\":140000,\"interest\":18600, ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "kill9",
+   "ms": 5,
+   "tc": 525,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".debts[0].balance: 498600 ≠ 620000",
+    ".payments.5: {\"id\":\"g4zfzu7\",\"debt\":\"d1\",\"date\":\"2026-11-14\",\"total\":140000,\"interest\":18600, ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "kill9",
+   "ms": 50,
+   "tc": 583,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".debts[0].balance: 498600 ≠ 620000",
+    ".payments.5: {\"id\":\"g4zfzu7\",\"debt\":\"d1\",\"date\":\"2026-11-14\",\"total\":140000,\"interest\":18600, ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "pago",
+   "m": "kill9",
+   "ms": 500,
+   "tc": 1016,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".debts[0].balance: 498600 ≠ 620000",
+    ".payments.5: {\"id\":\"g4zfzu7\",\"debt\":\"d1\",\"date\":\"2026-11-14\",\"total\":140000,\"interest\":18600, ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "pageclose",
+   "ms": 0,
+   "tc": 1240,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 4,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "pageclose",
+   "ms": 5,
+   "tc": 1252,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 4,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "pageclose",
+   "ms": 50,
+   "tc": 1250,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 4,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "pageclose",
+   "ms": 500,
+   "tc": 1708,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 4,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "ctxclose",
+   "ms": 0,
+   "tc": 1158,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 4,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "ctxclose",
+   "ms": 5,
+   "tc": 1184,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 4,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "ctxclose",
+   "ms": 50,
+   "tc": 1271,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 4,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "ctxclose",
+   "ms": 500,
+   "tc": 1691,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 4,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "kill9",
+   "ms": 0,
+   "tc": 1292,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".budget: 530000 ≠ 520000",
+    ".debts.3: {\"id\":\"g4zfzu7\",\"onb\":false,\"name\":\"Deuda de prueba F\",\"type\":\"card\",\"balance\":1 ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "kill9",
+   "ms": 5,
+   "tc": 1167,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".budget: 530000 ≠ 520000",
+    ".debts.3: {\"id\":\"g4zfzu7\",\"onb\":false,\"name\":\"Deuda de prueba F\",\"type\":\"card\",\"balance\":1 ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "kill9",
+   "ms": 50,
+   "tc": 1256,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".budget: 530000 ≠ 520000",
+    ".debts.3: {\"id\":\"g4zfzu7\",\"onb\":false,\"name\":\"Deuda de prueba F\",\"type\":\"card\",\"balance\":1 ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "deuda",
+   "m": "kill9",
+   "ms": 500,
+   "tc": 1684,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".budget: 530000 ≠ 520000",
+    ".debts.3: {\"id\":\"g4zfzu7\",\"onb\":false,\"name\":\"Deuda de prueba F\",\"type\":\"card\",\"balance\":1 ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "pageclose",
+   "ms": 0,
+   "tc": 1273,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "pageclose",
+   "ms": 5,
+   "tc": 1324,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "pageclose",
+   "ms": 50,
+   "tc": 1336,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "pageclose",
+   "ms": 500,
+   "tc": 1794,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "ctxclose",
+   "ms": 0,
+   "tc": 1293,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "ctxclose",
+   "ms": 5,
+   "tc": 1282,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "ctxclose",
+   "ms": 50,
+   "tc": 1317,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "ctxclose",
+   "ms": 500,
+   "tc": 1874,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "kill9",
+   "ms": 0,
+   "tc": 1292,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".fund.balance: 1804321 ≠ 1800000",
+    ".fund.log.4: {\"id\":\"g4zfzu7\",\"date\":\"2026-11-14\",\"amount\":4321,\"gave\":[]} ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "kill9",
+   "ms": 5,
+   "tc": 1313,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".fund.balance: 1804321 ≠ 1800000",
+    ".fund.log.4: {\"id\":\"g4zfzu7\",\"date\":\"2026-11-14\",\"amount\":4321,\"gave\":[]} ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "kill9",
+   "ms": 50,
+   "tc": 1323,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".fund.balance: 1804321 ≠ 1800000",
+    ".fund.log.4: {\"id\":\"g4zfzu7\",\"date\":\"2026-11-14\",\"amount\":4321,\"gave\":[]} ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "anotar",
+   "m": "kill9",
+   "ms": 500,
+   "tc": 1764,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".fund.balance: 1804321 ≠ 1800000",
+    ".fund.log.4: {\"id\":\"g4zfzu7\",\"date\":\"2026-11-14\",\"amount\":4321,\"gave\":[]} ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "pageclose",
+   "ms": 0,
+   "tc": 4032,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "pageclose",
+   "ms": 5,
+   "tc": 4056,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "pageclose",
+   "ms": 50,
+   "tc": 4135,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "pageclose",
+   "ms": 500,
+   "tc": 4556,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "ctxclose",
+   "ms": 0,
+   "tc": 4018,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "ctxclose",
+   "ms": 5,
+   "tc": 4046,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "ctxclose",
+   "ms": 50,
+   "tc": 4138,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "ctxclose",
+   "ms": 500,
+   "tc": 4589,
+   "r": "COMPLETO",
+   "difEsperado": [],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "kill9",
+   "ms": 0,
+   "tc": 4090,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".planDone: true ≠ false",
+    ".debts[0].onb: false ≠ (falta después)",
+    ".debts[1].onb: false ≠ (falta después)",
+    ".debts[2].onb: false ≠ (falta después)",
+    ".earned.7: \"plan\" ≠ (falta después)",
+    ".bkAt: \"2026-11-14\" ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "kill9",
+   "ms": 5,
+   "tc": 4032,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".planDone: true ≠ false",
+    ".debts[0].onb: false ≠ (falta después)",
+    ".debts[1].onb: false ≠ (falta después)",
+    ".debts[2].onb: false ≠ (falta después)",
+    ".earned.7: \"plan\" ≠ (falta después)",
+    ".bkAt: \"2026-11-14\" ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "kill9",
+   "ms": 50,
+   "tc": 4096,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".planDone: true ≠ false",
+    ".debts[0].onb: false ≠ (falta después)",
+    ".debts[1].onb: false ≠ (falta después)",
+    ".debts[2].onb: false ≠ (falta después)",
+    ".earned.7: \"plan\" ≠ (falta después)",
+    ".bkAt: \"2026-11-14\" ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  },
+  {
+   "a": "plan",
+   "m": "kill9",
+   "ms": 500,
+   "tc": 4514,
+   "r": "PERDIDO (quedó lo de antes)",
+   "difEsperado": [
+    ".planDone: true ≠ false",
+    ".debts[0].onb: false ≠ (falta después)",
+    ".debts[1].onb: false ≠ (falta después)",
+    ".debts[2].onb: false ≠ (falta después)",
+    ".earned.7: \"plan\" ≠ (falta después)",
+    ".bkAt: \"2026-11-14\" ≠ (falta después)"
+   ],
+   "abre": {
+    "onboarded": true,
+    "deudas": 3,
+    "pagos": 5
+   },
+   "err": []
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+[
+ {"id": "p5_pctdown", "base": "n5", "cmd": ["python3", "v7113/pctdown.py"], "env": {}, "tope": 600},
+ {"id": "p5_camino", "base": "n5", "cmd": ["python3", "v7113/camino.py"], "env": {}, "tope": 3000},
+ {"id": "p5_v750_8", "base": "n5", "cmd": ["python3", "v751/v750-8.py"], "env": {}, "tope": 3000},
+ {"id": "p5_meses", "base": "n5", "cmd": ["python3", "v7113/meses.py"], "env": {"APPDIR": "{APP}"}, "tope": 3000},
+ {"id": "pm_P_sinround", "base": "n5", "cmd": ["python3", "v7113/camino.py"], "env": {}, "mut": {"antes": "const P=Math.round(p*100),T=Math.round(tt*100);", "despues": "const P=p*100,T=Math.round(tt*100);"}, "tope": 3000},
+ {"id": "pm_mc4", "base": "n5", "cmd": ["python3", "v7113/camino.py"], "env": {}, "mut": {"antes": "const P=Math.round(p*100),T=Math.round(tt*100);", "despues": "const P=p*100,T=tt*100;"}, "tope": 3000}
+]

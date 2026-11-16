@@ -1,0 +1,215 @@
+[
+ {
+  "mutante": "k00",
+  "que": "sin mutante (control)",
+  "app_fallan": [],
+  "app_que": []
+ },
+ {
+  "mutante": "k01",
+  "que": "C4 · la fila del medio de la hoja redondea al más cercano",
+  "app_fallan": [
+   "t66-dia"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_todos_los_escenarios, ok_fijo_45000_31, ok_fijo_pago_hoy_w1, ok_fijo_enorme\""
+  ],
+  "mia_falla": true,
+  "mia_que": [
+   "['45,000 en 31 días', [['hoja', [['Lo que te queda', '₡45,000'], ['Entre 31 días, de un pago al siguiente', '₡1,452 por día'], ['Redondeado', 'unos ₡1,400']], [['Lo que te queda', '₡45,000'], ['Entre ",
+   "['el mismo día de pago (15 oct)', [['hoja', [['Lo que te queda', '₡45,000'], ['Entre 31 días, de un pago al siguiente', '₡1,452 por día'], ['Redondeado', 'unos ₡1,400']], [['Lo que te queda', '₡45,000",
+   "['día de pago 31 en febrero bisiesto', [['hoja', [['Lo que te queda', '₡45,000'], ['Entre 31 días, de un pago al siguiente', '₡1,452 por día'], ['Redondeado', 'unos ₡1,400']], [['Lo que te queda', '₡4"
+  ],
+  "mia_n_mal": 15
+ },
+ {
+  "mutante": "k02",
+  "que": "C5 · «Por día» sale aunque no haya lo básico",
+  "app_fallan": [
+   "t66-dia",
+   "t66-c5"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_todos_los_escenarios\"",
+   "\"_resultado\": \"FALLA: ok_390_sin_basico_sin_por_dia, ok_390_sin_basico_dias_sola_y_ancha, ok_320_sin_basico_sin_por_dia\""
+  ],
+  "mia_falla": true,
+  "mia_que": [
+   "['sin lo básico', [['cajita_sale', True, False], ['dias_sola_y_ancha', False, True], ['hoja', [['Lo que te queda', '₡45,000'], ['Entre 31 días, de un pago al siguiente', '₡1,451 por día'], ['Redondead",
+   "['azar 4', [['cajita_sale', True, False], ['dias_sola_y_ancha', False, True], ['hoja', [['What you have left', '$5,764'], ['Over 29 days, payday to payday', '$198 a day'], ['Rounded', 'about $198']], ",
+   "['azar 5', [['cajita_sale', True, False], ['dias_sola_y_ancha', False, True], ['hoja', [['What you have left', '$5,764'], ['Over 29 days, payday to payday', '$198 a day'], ['Rounded', 'about $198']], "
+  ],
+  "mia_n_mal": 10
+ },
+ {
+  "mutante": "k03",
+  "que": "C15 · «Al ahorro» sin el redondeo de afuera (lo básico con céntimos)",
+  "app_fallan": [
+   "t66-sug"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_chico_suma_y_sin_negativos\""
+  ],
+  "mia_falla": false,
+  "mia_que": [],
+  "mia_n_mal": 0
+ },
+ {
+  "mutante": "k04",
+  "que": "C15 · «A la deuda» con el saldo sin redondear",
+  "app_fallan": [
+   "t66-sug"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_meta_50_vos, ok_meta_50_suma_el_aguinaldo\""
+  ],
+  "mia_falla": true,
+  "mia_que": [
+   "['C15 ejemplo 1 (₡100,000; meta ₡10,000.50)', [['C15_filas', [['A tu ahorro', '₡50,000'], ['A Tarjeta', '₡10,001'], ['Para vos', '₡40,000']], [['A tu ahorro', '₡50,000'], ['A Tarjeta', '₡10,001'], ['P",
+   "['azar 36', [['C15_filas', [['To your savings', '₡50,000'], ['To Visa & Co 0', '₡10,001'], ['For you', '₡40,000']], [['To your savings', '₡50,000'], ['To Visa & Co 0', '₡10,001'], ['For you', '₡39,999"
+  ],
+  "mia_n_mal": 2
+ },
+ {
+  "mutante": "k05",
+  "que": "C8 · «Por día» suma el aguinaldo ÷ 12",
+  "app_fallan": [],
+  "app_que": [],
+  "mia_falla": true,
+  "mia_que": [
+   "['C15 ejemplo 2 (₡2,270,446.61; meta ₡2,805,031.50)', [['C8', {'free': -155000, 'dy': 1100, 'hr': 3757.225433526012, 'hf': 0, 'inc': 650000}, {'free': -155000, 'dy': 0, 'hr': 3757.225433526012, 'hf': ",
+   "['C33 solo una deuda de ₡0.40 con su pago del mes', [['C8', {'free': 345000, 'dy': 12800, 'hr': 3757.225433526012, 'hf': 1, 'inc': 650000}, {'free': 345000, 'dy': 11500, 'hr': 3757.225433526012, 'hf':",
+   "['azar 2', [['C8', {'free': 452317, 'dy': 17200, 'hr': 2614.5519075144507, 'hf': 0, 'inc': 452317}, {'free': 452317, 'dy': 14500, 'hr': 2614.5519075144507, 'hf': 0, 'inc': 452317}]]]"
+  ],
+  "mia_n_mal": 21
+ },
+ {
+  "mutante": "k06",
+  "que": "C8 · la hora suma el aguinaldo ÷ 12",
+  "app_fallan": [],
+  "app_que": [],
+  "mia_falla": true,
+  "mia_que": [
+   "['C15 ejemplo 1 (₡100,000; meta ₡10,000.50)', [['C8', {'free': -155000, 'dy': 0, 'hr': 3805.3949903660887, 'hf': 0, 'inc': 650000}, {'free': -155000, 'dy': 0, 'hr': 3757.225433526012, 'hf': 0, 'inc': ",
+   "['C15 ejemplo 2 (₡2,270,446.61; meta ₡2,805,031.50)', [['C8', {'free': -155000, 'dy': 0, 'hr': 4850.889503853565, 'hf': 0, 'inc': 650000}, {'free': -155000, 'dy': 0, 'hr': 3757.225433526012, 'hf': 0, ",
+   "['C33 solo una deuda de ₡0.40 con su pago del mes', [['C8', {'free': 345000, 'dy': 11500, 'hr': 3998.0732177263967, 'hf': 1, 'inc': 650000}, {'free': 345000, 'dy': 11500, 'hr': 3757.225433526012, 'hf'"
+  ],
+  "mia_n_mal": 25
+ },
+ {
+  "mutante": "k07",
+  "que": "U6 · Ajustes muestra las horas por semana con piso",
+  "app_fallan": [
+   "t66-u6aj"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_c31_1000\""
+  ],
+  "mia_falla": true,
+  "mia_que": [
+   "[173, 650000, [['fila_ajustes', '39', '40']]]",
+   "[173, 0, [['fila_ajustes', '39', '40']]]",
+   "[485, 650000, [['fila_ajustes', '111', '112']]]"
+  ],
+  "mia_n_mal": 10
+ },
+ {
+  "mutante": "k08",
+  "que": "U6 · Ajustes acepta hasta 120 horas",
+  "app_fallan": [
+   "t66-u6aj"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_12_113_no_guarda, ok_12_113_sacude_y_sigue, ok_12_0,4_no_guarda\""
+  ],
+  "mia_falla": true,
+  "mia_que": [
+   "['113', 173, {'hours': 490, 'abierta': False}, 173, True]",
+   "['113', 170, {'hours': 490, 'abierta': False}, 170, True]",
+   "['113', 260, {'hours': 490, 'abierta': False}, 260, True]"
+  ],
+  "mia_n_mal": 6
+ },
+ {
+  "mutante": "k09",
+  "que": "U6 · la bienvenida usa piso en vez de redondear las horas",
+  "app_fallan": [
+   "t66-u6a",
+   "t66-u6b"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_2_revelacion_igual_hoy_y_modelo\"",
+   "\"_resultado\": \"FALLA: ok_4_en_rango_pasa\""
+  ],
+  "mia_falla": false,
+  "mia_que": [],
+  "mia_n_mal": 0
+ },
+ {
+  "mutante": "k10",
+  "que": "6o.1 · «Por día» en dólares redondeado a la centena",
+  "app_fallan": [
+   "t66-dia"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_todos_los_escenarios, ok_fijo_dolares\""
+  ],
+  "mia_falla": true,
+  "mia_que": [
+   "['$27.07 por día (812.10 en 30)', [['dy', 0, 27], ['cajita_sale', False, True], ['dias_sola_y_ancha', True, False]]]",
+   "['azar 3', [['dy', 100, 198], ['cajita_texto', 'Per dayabout $100of the month, evenly›', 'Per day about $198 of the month, evenly'], ['hoja', [['What you have left', '$5,764'], ['Over 29 days, payday ",
+   "['azar 8', [['dy', 100, 130]]]"
+  ],
+  "mia_n_mal": 5
+ },
+ {
+  "mutante": "k11",
+  "que": "C32 · guardar el aguinaldo en la hoja no le pone el año",
+  "app_fallan": [
+   "t66-ing"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_E_guardo\""
+  ],
+  "mia_falla": false,
+  "mia_que": [],
+  "mia_n_mal": 0
+ },
+ {
+  "mutante": "k12",
+  "que": "6o.2 b · la hoja guarda el día de pago con tope 30",
+  "app_fallan": [
+   "t66-guardar"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_1_mismo_S, ok_1_modelo\""
+  ],
+  "mia_falla": false,
+  "mia_que": [],
+  "mia_n_mal": 0
+ },
+ {
+  "mutante": "k13",
+  "que": "C13 · la cajita del día de pago muestra el día del próximo pago, no el escrito",
+  "app_fallan": [
+   "t66-ing"
+  ],
+  "app_que": [
+   "\"_resultado\": \"FALLA: ok_C_nov_dice_31, ok_C_feb_dice_31\""
+  ],
+  "mia_falla": true,
+  "mia_que": [
+   "['C13 día 31 en noviembre', [['C13', 'Día de pago30', '31', '31']]]"
+  ],
+  "mia_n_mal": 1
+ },
+ {
+  "mutante": "k14",
+  "que": "U6 · el aviso «por hora» sale también con ₡500 justos",
+  "app_fallan": [],
+  "app_que": [],
+  "mia_falla": false,
+  "mia_que": [],
+  "mia_n_mal": 0
+ }
+]

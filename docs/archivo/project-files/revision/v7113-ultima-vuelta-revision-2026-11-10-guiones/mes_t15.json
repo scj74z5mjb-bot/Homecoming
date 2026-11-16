@@ -1,0 +1,101 @@
+{
+ "a_x29": {
+  "deudas": "Lo de más va a Tarjeta BAC. Terminás todo en unos 14 meses.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡1,210,000 En 3 deudas. Ver deuda por deuda › Tus deudas Tarjeta BAC ₡310,000 toca pagar el 5 18% pagado Préstamo ₡900,000 toca pagar el 15 7% pagado Visa ₡0 Esta deuda ya está en cero. 100% pagado Ver todas en lista › + Agregar una deuda Tu plan ₡100,000 al mes, a tus deudas Tus pagos ₡55,000 Lo de más ₡45,000 Al mes, en total ₡100,000 Pagás ₡100,000 al mes: ₡45,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Tarjeta BAC. Terminás todo en unos 14 meses. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Cuánto va a cada deuda este mes Tarjeta BAC pagado el 1 ₡58,967 › Préstamo pagado el 1 ₡40,000 › Visa pagado el 1 ₡1,000 › Suman ₡99,967. Tus deudas ya tienen su pago de este mes; los otros ₡33 de tu pago del mes podés anotarlos en Hoy, con «Anotar un pago extra». ¿Cómo funciona esta pantal",
+  "tulista": "Tu lista Ya se fue 1 de 3 2 La próxima Tarjeta BAC en 6 meses abr. 2027 3 Préstamo en 1 año y 2 meses dic. 2027 Tachadas ✓ Visa",
+  "intereses": "‹ Atrás Tus intereses ₡20,000 en intereses este año, de lo que anotaste Tarjeta BAC ₡5,000 Préstamo ₡15,000 Con tu plan te ahorrás en intereses ₡338,122 Con tu plan terminás en 1 año y 2 meses ₡169,997 Solo el mínimo terminás en 3 años y 6 meses ₡508,119 Desde el 1 de octubre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tus pagos ₡55,000 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0. Monto (₡) Nada por ahora Con eso terminás unos 16 meses antes que pagando solo ₡55,000 al mes. Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Tarjeta BAC Es la más pequeña y la que cobra más intereses. Se empieza por ella de cualquier forma. Por Tarjeta BAC ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡100,000 2 deudas Terminás dic. 2027 en 14 meses Empezás por Tarjeta BAC Tus pagos ₡55,000 Lo de más Cambiar ₡45,000 Este mes pagás ₡99,967, porque ya anotaste pagos distintos a tu plan: Tarjeta BAC pagado el 1 ₡58,967 › Préstamo pagado el 1 ₡40,000 › Visa pagado el 1 ₡1,000 › Tarjeta BAC queda en cero en abril de 2027 ₡60,000 pasan a Préstamo Ahorro al mes ₡20,000 Podés cambiarlo en Deudas. Empezar mi plan",
+  "diag": {
+   "solo": [
+    [
+     "Tarjeta BAC",
+     33,
+     true
+    ],
+    [
+     "Préstamo",
+     29,
+     true
+    ],
+    [
+     "Visa",
+     0,
+     true
+    ]
+   ],
+   "mvp": {
+    "mA": 14,
+    "mB": 42
+   },
+   "d1": "none"
+  }
+ },
+ "b_prestamo": {
+  "deudas": "Lo de más va a Tarjeta BAC. Terminás todo en unos 14 meses.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡1,210,000 En 3 deudas. Ver deuda por deuda › Tus deudas Tarjeta BAC ₡310,000 toca pagar el 5 18% pagado Préstamo ₡900,000 toca pagar el 15 3% pagado Visa ₡0 Esta deuda ya está en cero. 100% pagado Ver todas en lista › + Agregar una deuda Tu plan ₡100,000 al mes, a tus deudas Tus pagos ₡55,000 Lo de más ₡45,000 Al mes, en total ₡100,000 Pagás ₡100,000 al mes: ₡45,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Tarjeta BAC. Terminás todo en unos 14 meses. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Cuánto va a cada deuda este mes Tarjeta BAC pagado el 1 ₡58,967 › Préstamo cuota · toca pagar el 15 ₡40,000 › Visa pagado el 1 ₡1,000 › Suman ₡99,967. Tus deudas ya tienen su pago de este mes; los otros ₡33 de tu pago del mes podés anotarlos en Hoy, con «Anotar un pago extra». ¿Cómo funcion",
+  "tulista": "Tu lista Ya se fue 1 de 3 2 La próxima Tarjeta BAC en 6 meses abr. 2027 3 Préstamo en 1 año y 2 meses dic. 2027 Tachadas ✓ Visa",
+  "intereses": "‹ Atrás Tus intereses ₡20,000 en intereses este año, de lo que anotaste Tarjeta BAC ₡5,000 Préstamo ₡15,000 Con tu plan te ahorrás en intereses ₡329,632 Con tu plan terminás en 1 año y 2 meses ₡178,487 Solo el mínimo terminás en 3 años y 6 meses ₡508,119 Desde el 1 de octubre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tus pagos ₡55,000 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0. Monto (₡) Nada por ahora Con eso terminás unos 16 meses antes que pagando solo ₡55,000 al mes. Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Tarjeta BAC Es la más pequeña y la que cobra más intereses. Se empieza por ella de cualquier forma. Por Tarjeta BAC ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡100,000 2 deudas Terminás dic. 2027 en 14 meses Empezás por Tarjeta BAC Tus pagos ₡55,000 Lo de más Cambiar ₡45,000 Este mes pagás ₡99,967, porque ya anotaste pagos distintos a tu plan: Tarjeta BAC pagado el 1 ₡58,967 › Préstamo cuota ₡40,000 › Visa pagado el 1 ₡1,000 › Tarjeta BAC queda en cero en abril de 2027 ₡60,000 pasan a Préstamo Ahorro al mes ₡20,000 Podés cambiarlo en Deudas. Empezar mi plan",
+  "diag": {
+   "solo": [
+    [
+     "Tarjeta BAC",
+     33,
+     true
+    ],
+    [
+     "Préstamo",
+     29,
+     false
+    ],
+    [
+     "Visa",
+     0,
+     true
+    ]
+   ],
+   "mvp": {
+    "mA": 14,
+    "mB": 42
+   },
+   "d1": "none"
+  }
+ },
+ "c_si_y_cero": {
+  "deudas": "Lo de más va a Visa. Terminás todo en unos 12 meses.",
+  "deudas_todo": "Deudas Todo lo que estás pagando, en un solo lugar. Debés en total ₡1,050,000 En 3 deudas. Ver deuda por deuda › Tus deudas Tarjeta BAC ₡0 Esta deuda ya está en cero. 100% pagado Préstamo ₡900,000 toca pagar el 15 7% pagado Visa ₡150,000 toca pagar el 25 0% pagado Ver todas en lista › + Agregar una deuda Tu plan ₡100,000 al mes, a tus deudas Tus pagos ₡48,000 Lo de más ₡52,000 Al mes, en total ₡100,000 Pagás ₡100,000 al mes: ₡52,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Lo de más va a Visa. Terminás todo en unos 12 meses. Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Cuánto va a cada deuda este mes Tarjeta BAC pagado el 1 ₡30,000 › Préstamo pagado el 1 ₡40,000 › Visa mínimo ₡8,000 + ₡21,100 · toca pagar el 25 ₡29,100 › Suman ₡99,100. Tus deudas ya tienen su pago de este mes; los otros ₡900 de tu pago del mes podés anotarlos en Hoy, con «Anotar un pago extra». ",
+  "tulista": "Tu lista Ya se fue 1 de 3 2 La próxima Visa en 3 meses ene. 2027 3 Préstamo en 1 año oct. 2027 Tachadas ✓ Tarjeta BAC",
+  "intereses": "‹ Atrás Tus intereses ₡20,000 en intereses este año, de lo que anotaste Tarjeta BAC ₡5,000 Préstamo ₡15,000 Con tu plan te ahorrás en intereses ₡209,377 Con tu plan terminás en 1 año ₡117,862 Solo el mínimo terminás en 2 años y 5 meses ₡327,239 Desde el 1 de octubre hasta terminar. Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.",
+  "p2": "‹ Atrás Paso 2 de 4 · Tu pago al mes Tus pagos ₡48,000 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0. Monto (₡) Nada por ahora ¿Escribiste el total? Aquí va solo lo que ponés además de ₡48,000. Siguiente",
+  "p4": "‹ Atrás Paso 4 de 4 · Cómo pagar Tu plan empieza por Visa Es la más pequeña y la que cobra más intereses. Se empieza por ella de cualquier forma. Por Visa ¿Cuál me conviene? ›",
+  "p5": "‹ Atrás Tu plan Así arrancás Al mes ₡100,000 2 deudas Terminás oct. 2027 en 12 meses Empezás por Visa Tus pagos ₡48,000 Lo de más Cambiar ₡52,000 Este mes pagás ₡99,100, porque ya anotaste pagos distintos a tu plan: Tarjeta BAC pagado el 1 ₡30,000 › Préstamo pagado el 1 ₡40,000 › Visa mínimo ₡8,000 + ₡21,100 ₡29,100 › Visa queda en cero en enero de 2027 ₡60,000 pasan a Préstamo Ahorro al mes ₡20,000 Podés cambiarlo en Deudas. Empezar mi plan",
+  "diag": {
+   "solo": [
+    [
+     "Tarjeta BAC",
+     0,
+     true
+    ],
+    [
+     "Préstamo",
+     29,
+     true
+    ],
+    [
+     "Visa",
+     30,
+     false
+    ]
+   ],
+   "mvp": {
+    "mA": 12,
+    "mB": 29
+   },
+   "d1": "none"
+  }
+ }
+}

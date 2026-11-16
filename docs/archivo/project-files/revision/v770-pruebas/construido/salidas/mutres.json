@@ -1,0 +1,1725 @@
+{
+ "M9": {
+  "desc": "contar los gastos de antes de L",
+  "prueba_app": "t70-r05",
+  "mia_azar": {
+   "estados_con_dif": 205,
+   "consola": 0,
+   "c6": 28,
+   "ej": [
+    "box.n: app 2454000 · modelo 2489000",
+    "box.r: app 2454991 · modelo 2489992"
+   ],
+   "s": 18.0
+  },
+  "mia_fijos": {
+   "fallan": 6,
+   "casos": [
+    "C2 · Gustitos en L − 1, L, hoy y mañana",
+    "C2 · Comida en L − 1, L, hoy y mañana (B < ess)",
+    "C2 · día de pago 31 en noviembre",
+    "C2 · día de pago 31 en febrero"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r05\"]}"
+  }
+ },
+ "M10": {
+  "desc": "contar los gastos de mañana",
+  "prueba_app": "t70-r05",
+  "mia_azar": {
+   "estados_con_dif": 84,
+   "consola": 0,
+   "c6": 16,
+   "ej": [
+    "barra 1: app 0.8 · modelo 0.0",
+    "línea de lo básico: app 'Gastaste ₡2,500' · modelo None"
+   ],
+   "s": 19.0
+  },
+  "mia_fijos": {
+   "fallan": 2,
+   "casos": [
+    "C2 · Gustitos en L − 1, L, hoy y mañana",
+    "C2 · Comida en L − 1, L, hoy y mañana (B < ess)"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r05\"]}"
+  }
+ },
+ "M11": {
+  "desc": "G = Q + B (lo básico entero)",
+  "prueba_app": "t70-r05",
+  "mia_azar": {
+   "estados_con_dif": 91,
+   "consola": 0,
+   "c6": 11,
+   "ej": [
+    "box.r: app 2489991 · modelo 2489992",
+    "hoja Por semana: app [['Lo gastado', '−₡7', None], ['Te queda hoy', '₡2,489,991', None], ['Hasta el 31', '₡2,489,000', 'Redondeado']] · modelo [['Lo gastado', '−₡6', None], ['Te queda hoy', '₡2,489,992', None], ['Hasta el 31', '₡2,489,000', 'Redondeado']]"
+   ],
+   "s": 18.6
+  },
+  "mia_fijos": {
+   "fallan": 4,
+   "casos": [
+    "C2 · Comida en L − 1, L, hoy y mañana (B < ess)",
+    "C2 · B = ess",
+    "C2 · B > ess por 1",
+    "C7 · lo básico ₡400,001, el 20, Comida ₡200,001 desde el 16: Gh = 0"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r05\"]}"
+  }
+ },
+ "M12": {
+  "desc": "d > L en vez de d ≥ L (también en la quincena)",
+  "prueba_app": "t70-r05",
+  "mia_azar": {
+   "estados_con_dif": 55,
+   "consola": 0,
+   "c6": 10,
+   "ej": [
+    "box.k: app 'week' · modelo 'short'",
+    "box.n: app 58000 · modelo 234463"
+   ],
+   "s": 18.5
+  },
+  "mia_fijos": {
+   "fallan": 5,
+   "casos": [
+    "C2 · Gustitos en L − 1, L, hoy y mañana",
+    "C2 · Comida en L − 1, L, hoy y mañana (B < ess)",
+    "C2 · día de pago 31 en noviembre",
+    "C2 · día de pago 31 en febrero"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r05\"]}"
+  }
+ },
+ "M49": {
+  "desc": "usar el g guardado aunque no calce con k",
+  "prueba_app": "t70-r01",
+  "mia_azar": {
+   "estados_con_dif": 29,
+   "consola": 0,
+   "c6": 3,
+   "ej": [
+    "línea de lo básico: app 'Gastaste ₡156,458' · modelo 'Gastaste ₡156,459'"
+   ],
+   "s": 18.5
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.9
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.8,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r01\"]}"
+  }
+ },
+ "M13": {
+  "desc": "dividir entre paydays().days",
+  "prueba_app": "t70-r07",
+  "mia_azar": {
+   "estados_con_dif": 129,
+   "consola": 0,
+   "c6": 21,
+   "ej": [
+    "box.k: app 'week' · modelo 'until'",
+    "box.n: app 562000 · modelo 2489000"
+   ],
+   "s": 18.6
+  },
+  "mia_fijos": {
+   "fallan": 34,
+   "casos": [
+    "N2 · 20 oct, día de pago 30",
+    "N2 · 25 oct: Hasta el 30",
+    "N2 · d 20, r 2,859 → ₡0",
+    "N2 · d 20, r 2,860 → ₡1,000"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r07\"]}"
+  }
+ },
+ "M14": {
+  "desc": "semana al millar más cercano",
+  "prueba_app": "t70-r07",
+  "mia_azar": {
+   "estados_con_dif": 69,
+   "consola": 0,
+   "c6": 10,
+   "ej": [
+    "box.n: app 86000 · modelo 85000",
+    "dom.week: app {'eb': 'Por semana', 'num': '₡86,000', 'sub': 'con lo anotado'} · modelo {'eb': 'Por semana', 'num': '₡85,000', 'sub': 'con lo anotado'}"
+   ],
+   "s": 18.9
+  },
+  "mia_fijos": {
+   "fallan": 22,
+   "casos": [
+    "N2 · 20 oct, día de pago 30",
+    "N2 · d 20, r 2,859 → ₡0",
+    "N2 · por día 999 → ₡6,000",
+    "C3 · d = 7 (2026-10-23)"
+   ],
+   "s": 3.0
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r07\"]}"
+  }
+ },
+ "M14b": {
+  "desc": "por día sin bajar (7·r/d)",
+  "prueba_app": "t70-r07",
+  "mia_azar": {
+   "estados_con_dif": 157,
+   "consola": 0,
+   "c6": 22,
+   "ej": [
+    "box.per: app 19312.5 · modelo 19312",
+    "hoja Por semana: app [['Spent', '₡0', None], ['You have left today', '₡309,000', None], ['Per day', '₡19,313', 'over 16 days'], ['Rounded', '₡135,000', None]] · modelo [['Spent', '₡0', None], ['You have left today', '₡309,000', None], ['Per day', '₡19,312', 'over 16 days'], ['Rounded', '₡135,000', None]]"
+   ],
+   "s": 18.4
+  },
+  "mia_fijos": {
+   "fallan": 14,
+   "casos": [
+    "N2 · d 20, r 2,859 → ₡0",
+    "C3 · d = 7 (2026-10-23)",
+    "C3 · d = 30 (2026-09-30)",
+    "C3 · d = 31 (2026-10-30)"
+   ],
+   "s": 2.6
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.0,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r07\"]}"
+  }
+ },
+ "M15": {
+  "desc": "sin el tope de 7 días",
+  "prueba_app": "t70-r07",
+  "mia_azar": {
+   "estados_con_dif": 22,
+   "consola": 0,
+   "c6": 7,
+   "ej": [
+    "box.k: app 'week' · modelo 'until'",
+    "box.n: app 5809000 · modelo 2489000"
+   ],
+   "s": 18.5
+  },
+  "mia_fijos": {
+   "fallan": 3,
+   "casos": [
+    "N2 · 25 oct: Hasta el 30",
+    "C3 · d = 1 (2026-10-29)",
+    "C3 · d = 6 (2026-10-24)"
+   ],
+   "s": 3.1
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r07\"]}"
+  }
+ },
+ "M15b": {
+  "desc": "tope de 7 días con ≤",
+  "prueba_app": "t70-r07",
+  "mia_azar": {
+   "estados_con_dif": 2,
+   "consola": 0,
+   "c6": 2,
+   "ej": [
+    "box.k: app 'until' · modelo 'week'",
+    "box.per: app None · modelo 2688"
+   ],
+   "s": 18.1
+  },
+  "mia_fijos": {
+   "fallan": 2,
+   "casos": [
+    "C3 · d = 7 (2026-10-23)",
+    "C3 · d = 7 a las 15:00"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r07\"]}"
+  }
+ },
+ "M16": {
+  "desc": "st = 100",
+  "prueba_app": "t70-r07",
+  "mia_azar": {
+   "estados_con_dif": 158,
+   "consola": 0,
+   "c6": 22,
+   "ej": [
+    "box.n: app 2489900 · modelo 2489000",
+    "dom.week: app {'eb': 'Hasta el 31', 'num': '₡2,489,900', 'sub': 'con lo anotado'} · modelo {'eb': 'Hasta el 31', 'num': '₡2,489,000', 'sub': 'con lo anotado'}"
+   ],
+   "s": 18.1
+  },
+  "mia_fijos": {
+   "fallan": 26,
+   "casos": [
+    "N2 · 20 oct, día de pago 30",
+    "N2 · d 20, r 2,859 → ₡0",
+    "N2 · por día 999 → ₡6,000",
+    "C3 · d = 7 (2026-10-23)"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.0,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r07\"]}"
+  }
+ },
+ "M17": {
+  "desc": "d desde la hora de ahora (sin medianoche)",
+  "prueba_app": "t70-r07",
+  "mia_azar": {
+   "estados_con_dif": 93,
+   "consola": 0,
+   "c6": 15,
+   "ej": [
+    "box.n: app 100000 · modelo 92000",
+    "box.per: app 14359 · modelo 13255"
+   ],
+   "s": 18.3
+  },
+  "mia_fijos": {
+   "fallan": 2,
+   "casos": [
+    "C3 · d = 7 a las 15:00",
+    "C3 · d = 8 a las 23:55"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": false,
+   "rc": 0,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  },
+  "app_todas": {
+   "falla": false,
+   "rc": 0,
+   "s": 114.8,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  }
+ },
+ "M18": {
+  "desc": "r = free sin restar G",
+  "prueba_app": "t70-r07",
+  "mia_azar": {
+   "estados_con_dif": 124,
+   "consola": 0,
+   "c6": 18,
+   "ej": [
+    "box.r: app 2489998 · modelo 2489992",
+    "hoja Por semana: app [['Lo gastado', '−₡6', None], ['Te queda hoy', '₡2,489,998', None], ['Hasta el 31', '₡2,489,000', 'Redondeado']] · modelo [['Lo gastado', '−₡6', None], ['Te queda hoy', '₡2,489,992', None], ['Hasta el 31', '₡2,489,000', 'Redondeado']]"
+   ],
+   "s": 18.2
+  },
+  "mia_fijos": {
+   "fallan": 17,
+   "casos": [
+    "N2 · 20 oct, día de pago 30",
+    "N2 · 25 oct: Hasta el 30",
+    "C3 · G = free (r = 0)",
+    "C3 · G > free"
+   ],
+   "s": 2.9
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r07\"]}"
+  }
+ },
+ "M18b": {
+  "desc": "hasta el día al millar más cercano",
+  "prueba_app": "t70-r07",
+  "mia_azar": {
+   "estados_con_dif": 11,
+   "consola": 0,
+   "c6": 5,
+   "ej": [
+    "box.n: app 2490000 · modelo 2489000",
+    "dom.week: app {'eb': 'Hasta el 31', 'num': '₡2,490,000', 'sub': 'con lo anotado'} · modelo {'eb': 'Hasta el 31', 'num': '₡2,489,000', 'sub': 'con lo anotado'}"
+   ],
+   "s": 18.2
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": false,
+   "rc": 0,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  },
+  "app_todas": {
+   "falla": false,
+   "rc": 0,
+   "s": 114.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  }
+ },
+ "M19": {
+  "desc": "los últimos 7 días",
+  "prueba_app": "t70-r08",
+  "mia_azar": {
+   "estados_con_dif": 140,
+   "consola": 0,
+   "c6": 22,
+   "ej": [
+    "Esta semana (no tiene que salir): app {'eb': 'Esta semana', 'num': '₡202,500', 'sub': None} · modelo None",
+    "proWeek: app {'W': 202500, 'n': 1, 'c': 2} · modelo {'W': 0, 'n': 0, 'c': 0}"
+   ],
+   "s": 19.2
+  },
+  "mia_fijos": {
+   "fallan": 7,
+   "casos": [
+    "N2 · 20 oct, día de pago 30",
+    "C3 · G = free (r = 0)",
+    "C3 · G > free",
+    "C3 · free = 0 con gastos: sin cajita, sin barra ni línea del total"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r08\"]}"
+  }
+ },
+ "M20": {
+  "desc": "la semana desde el domingo",
+  "prueba_app": "t70-r08",
+  "mia_azar": {
+   "estados_con_dif": 95,
+   "consola": 0,
+   "c6": 11,
+   "ej": [
+    "Esta semana: app '₡150,000' · modelo '₡152,508'",
+    "proWeek: app {'W': 150000, 'n': 0, 'c': 1} · modelo {'W': 152508, 'n': 0, 'c': 4}"
+   ],
+   "s": 18.7
+  },
+  "mia_fijos": {
+   "fallan": 7,
+   "casos": [
+    "N2 · 20 oct, día de pago 30",
+    "C3 · G = free (r = 0)",
+    "C3 · G > free",
+    "C3 · free = 0 con gastos: sin cajita, sin barra ni línea del total"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r08\"]}"
+  }
+ },
+ "M21": {
+  "desc": "solo lo de lo que te queda",
+  "prueba_app": "t70-r08",
+  "mia_azar": {
+   "estados_con_dif": 103,
+   "consola": 0,
+   "c6": 17,
+   "ej": [
+    "Esta semana: app '₡2,500' · modelo '₡152,508'",
+    "proWeek: app {'W': 2500, 'n': 0, 'c': 1} · modelo {'W': 152508, 'n': 0, 'c': 4}"
+   ],
+   "s": 18.4
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "C2 · Comida en L − 1, L, hoy y mañana (B < ess)"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r08\"]}"
+  }
+ },
+ "M22": {
+  "desc": "cortar en el día de pago",
+  "prueba_app": "t70-r08",
+  "mia_azar": {
+   "estados_con_dif": 50,
+   "consola": 0,
+   "c6": 10,
+   "ej": [
+    "Esta semana: app None · modelo '$12'",
+    "Esta semana eb: app None · modelo 'Esta semana'"
+   ],
+   "s": 18.2
+  },
+  "mia_fijos": {
+   "fallan": 2,
+   "casos": [
+    "C2 · día de pago 31 en febrero",
+    "C2 · hoy es el día de pago"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r08\"]}"
+  }
+ },
+ "M22b": {
+  "desc": "Sin grupo cuenta también Gustitos",
+  "prueba_app": "t70-r08",
+  "mia_azar": {
+   "estados_con_dif": 81,
+   "consola": 0,
+   "c6": 13,
+   "ej": [
+    "Sin grupo: app '1' · modelo None",
+    "Esta semana ancha: app False · modelo True"
+   ],
+   "s": 19.6
+  },
+  "mia_fijos": {
+   "fallan": 11,
+   "casos": [
+    "C2 · Gustitos en L − 1, L, hoy y mañana",
+    "C2 · día de pago 31 en noviembre",
+    "C2 · día de pago 31 en febrero",
+    "C2 · hoy es el día de pago"
+   ],
+   "s": 2.9
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r08\"]}"
+  }
+ },
+ "M23": {
+  "desc": "deudas: solo lo pagado, sin part",
+  "prueba_app": "t70-r09",
+  "mia_azar": {
+   "estados_con_dif": 83,
+   "consola": 0,
+   "c6": 6,
+   "ej": [
+    "barra 2: app 62.2 · modelo 67.8"
+   ],
+   "s": 18.7
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 3.0
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r09\"]}"
+  }
+ },
+ "M24": {
+  "desc": "ahorro desde el 1 del mes",
+  "prueba_app": "t70-r09",
+  "mia_azar": {
+   "estados_con_dif": 28,
+   "consola": 0,
+   "c6": 3,
+   "ej": [
+    "barra 3: app 0 · modelo 75.0"
+   ],
+   "s": 18.1
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r09\"]}"
+  }
+ },
+ "M25": {
+  "desc": "barra del total también con free ≤ 0",
+  "prueba_app": "t70-r09",
+  "mia_azar": {
+   "estados_con_dif": 112,
+   "consola": 0,
+   "c6": 15,
+   "ej": [
+    "barras: app {'1': 39.1, '4': 100} · modelo {'1': 39.1}"
+   ],
+   "s": 18.0
+  },
+  "mia_fijos": {
+   "fallan": 2,
+   "casos": [
+    "C3 · free = 0 con gastos: sin cajita, sin barra ni línea del total",
+    "C3 · free < 0"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r09\"]}"
+  }
+ },
+ "M51": {
+  "desc": "línea del total con free ≥ 0",
+  "prueba_app": "t70-r09",
+  "mia_azar": {
+   "estados_con_dif": 0,
+   "consola": 0,
+   "c6": 2,
+   "ej": null,
+   "s": 18.3
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "C3 · free = 0 con gastos: sin cajita, sin barra ni línea del total"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r09\"]}"
+  }
+ },
+ "M52": {
+  "desc": "barra de deudas con las filas también sin deudas con saldo",
+  "prueba_app": "t70-r09",
+  "mia_azar": {
+   "estados_con_dif": 13,
+   "consola": 0,
+   "c6": 2,
+   "ej": [
+    "barra 2: app 25.9 · modelo 100.0"
+   ],
+   "s": 18.4
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": false,
+   "rc": 0,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  },
+  "app_todas": {
+   "falla": false,
+   "rc": 0,
+   "s": 113.9,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  }
+ },
+ "M23b": {
+  "desc": "barra de lo básico con G",
+  "prueba_app": "t70-r09",
+  "mia_azar": {
+   "estados_con_dif": 127,
+   "consola": 0,
+   "c6": 14,
+   "ej": [
+    "barra 1: app 51.3 · modelo 39.1"
+   ],
+   "s": 18.7
+  },
+  "mia_fijos": {
+   "fallan": 21,
+   "casos": [
+    "N2 · 20 oct, día de pago 30",
+    "N2 · 25 oct: Hasta el 30",
+    "C3 · G = free (r = 0)",
+    "C3 · G > free"
+   ],
+   "s": 3.0
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r09\"]}"
+  }
+ },
+ "M26": {
+  "desc": "peso con x.amount en vez de x.plan",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 19,
+   "consola": 0,
+   "c6": 29,
+   "ej": [
+    "quin.s1: app 235500 · modelo 227500",
+    "quin.s2: app 449500 · modelo 457500"
+   ],
+   "s": 18.9
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 12.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10\"]}"
+  }
+ },
+ "M27": {
+  "desc": "el ahorro por mitades",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 54,
+   "consola": 0,
+   "c6": 30,
+   "ej": [
+    "quin.s1: app 160000 · modelo 137500",
+    "quin.s2: app 160002 · modelo 182502"
+   ],
+   "s": 18.8
+  },
+  "mia_fijos": {
+   "fallan": 6,
+   "casos": [
+    "N9 · el 20 sin gastos: Pasá ₡100,000",
+    "N9 · el 10 con ₡450,000: ₡50,000 y sin frase",
+    "N10 · el 10 con ₡520,000: no alcanza por ₡20,000",
+    "C7 · el 16 con un gasto del 15"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 12.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10\"]}"
+  }
+ },
+ "M28": {
+  "desc": "e1 = ⌈ess ÷ 2⌉",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 47,
+   "consola": 0,
+   "c6": 31,
+   "ej": [
+    "quin.s1: app 1 · modelo 0",
+    "quin.s2: app 10001 · modelo 10002"
+   ],
+   "s": 19.1
+  },
+  "mia_fijos": {
+   "fallan": 2,
+   "casos": [
+    "C7 · lo básico ₡400,001, el 20, Comida ₡200,001 desde el 16: Gh = 0",
+    "N6 · lo básico y los gastos del año impares"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 12.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10\"]}"
+  }
+ },
+ "M28b": {
+  "desc": "a1 con Math.floor",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 28,
+   "consola": 0,
+   "c6": 16,
+   "ej": [
+    "quin.a1: app 999999 · modelo 1000000",
+    "quin.a2: app 1 · modelo 0"
+   ],
+   "s": 18.7
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 11.9,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10\"]}"
+  }
+ },
+ "M28c": {
+  "desc": "y1 = ⌈yr ÷ 2⌉",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 12,
+   "consola": 0,
+   "c6": 10,
+   "ej": [
+    "quin.s1: app 90 · modelo 89",
+    "quin.s2: app 60140 · modelo 60141"
+   ],
+   "s": 18.5
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "N6 · lo básico y los gastos del año impares"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": false,
+   "rc": 0,
+   "s": 12.0,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  },
+  "app_todas": {
+   "falla": false,
+   "rc": 0,
+   "s": 113.7,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  }
+ },
+ "M29": {
+  "desc": "dA sin mín(debt, …)",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 9,
+   "consola": 0,
+   "c6": 8,
+   "ej": [
+    "quin.s1: app 100000 · modelo 35000",
+    "quin.s2: app -64999 · modelo 1"
+   ],
+   "s": 18.5
+  },
+  "mia_fijos": {
+   "fallan": 2,
+   "casos": [
+    "N6 · deuda quitada ₡300,000 el 5 con la Tarjeta: ₡50,000 / ₡500,000",
+    "N6 · pago de la bienvenida ₡60,000 el 3: ₡50,000 / ₡500,000"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 11.9,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10\"]}"
+  }
+ },
+ "M30": {
+  "desc": "< 15 en vez de ≤ 15",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 15,
+   "consola": 0,
+   "c6": 13,
+   "ej": [
+    "quin.s1: app 207500 · modelo 227500",
+    "quin.s2: app 477500 · modelo 457500"
+   ],
+   "s": 18.2
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "N6 · vence el 15 pesa en la primera"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 12.0,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10\"]}"
+  }
+ },
+ "M50": {
+  "desc": "sin deudas con saldo, dA = 0",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 16,
+   "consola": 0,
+   "c6": 9,
+   "ej": [
+    "quin.s1: app 200000 · modelo 250000",
+    "quin.s2: app 295001 · modelo 245001"
+   ],
+   "s": 18.7
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "N6 · sin la Tarjeta: −₡200,000 / ₡500,000"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 12.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10\"]}"
+  }
+ },
+ "M53": {
+  "desc": "la parte del plan también sin deudas con saldo",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 5,
+   "consola": 0,
+   "c6": 2,
+   "ej": [
+    "quin.s1: app 205000 · modelo 245000",
+    "quin.s2: app 165001 · modelo 125001"
+   ],
+   "s": 18.9
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 12.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10\"]}"
+  }
+ },
+ "M53b": {
+  "desc": "deuda quitada con la parte del plan",
+  "prueba_app": "t70-r10",
+  "mia_azar": {
+   "estados_con_dif": 0,
+   "consola": 0,
+   "c6": 2,
+   "ej": null,
+   "s": 19.3
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": false,
+   "rc": 0,
+   "s": 12.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  },
+  "app_todas": {
+   "falla": false,
+   "rc": 0,
+   "s": 113.9,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  }
+ },
+ "M31": {
+  "desc": "Gh resta Bh entero",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 23,
+   "consola": 0,
+   "c6": 19,
+   "ej": [
+    "quin.Gh: app 7 · modelo 6",
+    "quin.qhp: app 2189991 · modelo 2189992"
+   ],
+   "s": 18.0
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "C7 · lo básico ₡400,001, el 20, Comida ₡200,001 desde el 16: Gh = 0"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M32": {
+  "desc": "ess en vez de eh",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 11,
+   "consola": 0,
+   "c6": 10,
+   "ej": [
+    "quin.Gh: app 634044 · modelo 695772",
+    "quin.qhp: app -248458 · modelo -310186"
+   ],
+   "s": 18.2
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M33": {
+  "desc": "G del período en vez de Gh",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 51,
+   "consola": 0,
+   "c6": 34,
+   "ej": [
+    "quin.Gh: app 0 · modelo 52500",
+    "quin.qhp: app -61727 · modelo -114227"
+   ],
+   "s": 18.2
+  },
+  "mia_fijos": {
+   "fallan": 2,
+   "casos": [
+    "C7 · el 16 con un gasto del 15",
+    "C7 · I < L (día de pago 25, hoy 28): cuenta desde el 16"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M34": {
+  "desc": "cortar en el 14",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 20,
+   "consola": 0,
+   "c6": 13,
+   "ej": [
+    "quin.h: app 2 · modelo 1",
+    "quin.Gh: app 0 · modelo 52500"
+   ],
+   "s": 17.9
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "C7 · el 15 con un gasto del 15"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M34b": {
+  "desc": "cortar en el 16",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 10,
+   "consola": 0,
+   "c6": 10,
+   "ej": [
+    "quin.h: app 1 · modelo 2",
+    "quin.qh: app 194314 · modelo 2134312"
+   ],
+   "s": 18.3
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "C7 · el 16 con un gasto del 15"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.0,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M35": {
+  "desc": "contar los gastos de mañana en la quincena",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 23,
+   "consola": 0,
+   "c6": 18,
+   "ej": [
+    "quin.Gh: app 58950 · modelo 52500",
+    "quin.qhp: app -120677 · modelo -114227"
+   ],
+   "s": 18.2
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.0,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M35b": {
+  "desc": "la quincena desde L (no desde I)",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 18,
+   "consola": 0,
+   "c6": 15,
+   "ej": [
+    "quin.Gh: app 0 · modelo 52500",
+    "quin.qhp: app -61727 · modelo -114227"
+   ],
+   "s": 17.9
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "C7 · I < L (día de pago 25, hoy 28): cuenta desde el 16"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M36": {
+  "desc": "la otra cajita también resta Gh",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 16,
+   "consola": 0,
+   "c6": 15,
+   "ej": [
+    "cajita Primera: app {'eb': 'Primera', 'num': '₡299,994', 'sub': 'queda'} · modelo {'eb': 'Primera', 'num': '₡300,000', 'sub': 'queda'}"
+   ],
+   "s": 18.1
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "C7 · I < L (día de pago 25, hoy 28): cuenta desde el 16"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": false,
+   "rc": 0,
+   "s": 2.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  },
+  "app_todas": {
+   "falla": true,
+   "rc": 1,
+   "s": 114.4,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-c01\"]}"
+  }
+ },
+ "M37": {
+  "desc": "«Pasá…» siempre con el plan",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 10,
+   "consola": 0,
+   "c6": 9,
+   "ej": [
+    "quin.move: app 61727 · modelo 114227",
+    "frase: app 'Move ₡61,727 from your other paycheck.' · modelo 'Move ₡114,227 from your other paycheck.'"
+   ],
+   "s": 19.2
+  },
+  "mia_fijos": {
+   "fallan": 4,
+   "casos": [
+    "N9 · el 10 con ₡450,000: ₡50,000 y sin frase",
+    "N10 · el 10 con ₡520,000: no alcanza por ₡20,000",
+    "P3 caso 1 · −₡50,000 y Pasá ₡50,000",
+    "P3 caso 2 · ₡2,500: −₡52,500 y Pasá ₡52,500"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M38": {
+  "desc": "«Pasá…» con lo de hoy también desde el 16",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 8,
+   "consola": 0,
+   "c6": 9,
+   "ej": [
+    "quin.move: app 7500 · modelo None",
+    "quin.short: app None · modelo 7500"
+   ],
+   "s": 18.3
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "C7 · I < L (día de pago 25, hoy 28): cuenta desde el 16"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M38b": {
+  "desc": "P3 2 en A: con Gh > 0 solo la segunda negativa",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 2,
+   "consola": 0,
+   "c6": 4,
+   "ej": [
+    "quin.move: app None · modelo 114227",
+    "frase: app None · modelo 'Move ₡114,227 from your other paycheck.'"
+   ],
+   "s": 18.6
+  },
+  "mia_fijos": {
+   "fallan": 2,
+   "casos": [
+    "P3 caso 1 · −₡50,000 y Pasá ₡50,000",
+    "P3 caso 2 · ₡2,500: −₡52,500 y Pasá ₡52,500"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M39": {
+  "desc": "«no alcanza» también con qh < 0",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 20,
+   "consola": 0,
+   "c6": 15,
+   "ej": [
+    "quin.short: app 89 · modelo None",
+    "frase: app 'Esta quincena no alcanza por $89.' · modelo None"
+   ],
+   "s": 18.6
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M40": {
+  "desc": "eh = e1 en la segunda",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 6,
+   "consola": 0,
+   "c6": 8,
+   "ej": [
+    "quin.Gh: app 7 · modelo 6",
+    "quin.qhp: app 2189991 · modelo 2189992"
+   ],
+   "s": 18.5
+  },
+  "mia_fijos": {
+   "fallan": 1,
+   "casos": [
+    "C7 · lo básico ₡400,001, el 20, Comida ₡200,001 desde el 16: Gh = 0"
+   ],
+   "s": 2.9
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r10b\"]}"
+  }
+ },
+ "M41": {
+  "desc": "la hoja con «Pasá…» del plan",
+  "prueba_app": "t70-r10b",
+  "mia_azar": {
+   "estados_con_dif": 7,
+   "consola": 0,
+   "c6": 7,
+   "ej": [
+    "frase de la hoja: app 'Move ₡61,727 from your other paycheck.' · modelo 'Move ₡114,227 from your other paycheck.'"
+   ],
+   "s": 18.1
+  },
+  "mia_fijos": {
+   "fallan": 4,
+   "casos": [
+    "N9 · el 10 con ₡450,000: ₡50,000 y sin frase",
+    "N10 · el 10 con ₡520,000: no alcanza por ₡20,000",
+    "P3 caso 1 · −₡50,000 y Pasá ₡50,000",
+    "P3 caso 2 · ₡2,500: −₡52,500 y Pasá ₡52,500"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": false,
+   "rc": 0,
+   "s": 2.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  },
+  "app_todas": {
+   "falla": false,
+   "rc": 0,
+   "s": 113.5,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  }
+ },
+ "M42": {
+  "desc": "«desde el 16» en la primera",
+  "prueba_app": "t70-c03",
+  "mia_azar": {
+   "estados_con_dif": 73,
+   "consola": 0,
+   "c6": 46,
+   "ej": [
+    "hoja quincena: app [[['Entra', '₡300,000'], ['Sale', '₡0'], ['Queda', '₡300,000']], [['Entra', '₡2,200,000'], ['Sale', '−₡10,002'], ['Lo gastado desde el 1', '−₡6'], ['Queda', '₡2,189,992']]] · modelo [[['Entra', '₡300,000'], ['Sale', '₡0'], ['Queda', '₡300,000']], [['Entra', '₡2,200,000'], ['Sale', '−₡10,002'], ['Lo gastado desde el 16', '−₡6'], ['Queda', '₡2,189,992']]]"
+   ],
+   "s": 18.9
+  },
+  "mia_fijos": {
+   "fallan": 18,
+   "casos": [
+    "N9 · el 20 sin gastos: Pasá ₡100,000",
+    "N9 · el 10 con ₡450,000: ₡50,000 y sin frase",
+    "N10 · el 10 con ₡520,000: no alcanza por ₡20,000",
+    "P3 caso 1 · −₡50,000 y Pasá ₡50,000"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": false,
+   "rc": 0,
+   "s": 15.6,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  },
+  "app_todas": {
+   "falla": false,
+   "rc": 0,
+   "s": 114.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  }
+ },
+ "M42b": {
+  "desc": "la hoja: Sale sin signo",
+  "prueba_app": "t70-c03",
+  "mia_azar": {
+   "estados_con_dif": 73,
+   "consola": 0,
+   "c6": 46,
+   "ej": [
+    "hoja quincena: app [[['Entra', '₡300,000'], ['Sale', '₡0'], ['Queda', '₡300,000']], [['Entra', '₡2,200,000'], ['Sale', '₡10,002'], ['Lo gastado desde el 16', '−₡6'], ['Queda', '₡2,189,992']]] · modelo [[['Entra', '₡300,000'], ['Sale', '₡0'], ['Queda', '₡300,000']], [['Entra', '₡2,200,000'], ['Sale', '−₡10,002'], ['Lo gastado desde el 16', '−₡6'], ['Queda', '₡2,189,992']]]"
+   ],
+   "s": 18.8
+  },
+  "mia_fijos": {
+   "fallan": 18,
+   "casos": [
+    "N9 · el 20 sin gastos: Pasá ₡100,000",
+    "N9 · el 10 con ₡450,000: ₡50,000 y sin frase",
+    "N10 · el 10 con ₡520,000: no alcanza por ₡20,000",
+    "P3 caso 1 · −₡50,000 y Pasá ₡50,000"
+   ],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 15.6,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-c03\"]}"
+  }
+ },
+ "M43": {
+  "desc": "freeCash resta G",
+  "prueba_app": "t70-r14",
+  "mia_azar": {
+   "estados_con_dif": 268,
+   "consola": 0,
+   "c6": 29,
+   "ej": [
+    "free: app -12917 · modelo 439583"
+   ],
+   "s": 18.8
+  },
+  "mia_fijos": {
+   "fallan": 18,
+   "casos": [
+    "N2 · 20 oct, día de pago 30",
+    "N2 · 25 oct: Hasta el 30",
+    "C3 · G = free (r = 0)",
+    "C3 · G > free"
+   ],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 12.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r14\"]}"
+  }
+ },
+ "M45": {
+  "desc": "apagar el PRO borra los gastos",
+  "prueba_app": "t70-r14",
+  "app_suya": {
+   "falla": false,
+   "rc": 0,
+   "s": 12.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": []}"
+  },
+  "app_todas": {
+   "falla": true,
+   "rc": 1,
+   "s": 114.0,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-c03\"]}"
+  }
+ },
+ "M47": {
+  "desc": "un gasto roto tira todos",
+  "prueba_app": "t70-r01",
+  "mia_azar": {
+   "estados_con_dif": 0,
+   "consola": 0,
+   "c6": 2,
+   "ej": null,
+   "s": 18.9
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.7
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.8,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r01\"]}"
+  }
+ },
+ "M48": {
+  "desc": "contar montos negativos",
+  "prueba_app": "t70-r01",
+  "mia_azar": {
+   "estados_con_dif": 22,
+   "consola": 0,
+   "c6": 6,
+   "ej": [
+    "quin.Gh: app 4995 · modelo 5000",
+    "quin.qhp: app -49998 · modelo -50003"
+   ],
+   "s": 18.6
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.9,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r01\"]}"
+  }
+ },
+ "M48b": {
+  "desc": "contar montos con decimales",
+  "prueba_app": "t70-r01",
+  "mia_azar": {
+   "estados_con_dif": 26,
+   "consola": 0,
+   "c6": 8,
+   "ej": [
+    "box.r: app 308996.5 · modelo 309000",
+    "hoja Por semana: app [['Spent', '−₡4', None], ['You have left today', '₡308,997', None], ['Per day', '₡19,312', 'over 16 days'], ['Rounded', '₡135,000', None]] · modelo [['Spent', '₡0', None], ['You have left today', '₡309,000', None], ['Per day', '₡19,312', 'over 16 days'], ['Rounded', '₡135,000', None]]"
+   ],
+   "s": 19.1
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.8,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r01\"]}"
+  }
+ },
+ "M48d": {
+  "desc": "aceptar un grupo desconocido",
+  "prueba_app": "t70-r01",
+  "mia_azar": {
+   "estados_con_dif": 18,
+   "consola": 0,
+   "c6": 5,
+   "ej": [
+    "box.n: app 622000 · modelo 709000",
+    "box.r: app 1067082 · modelo 1217082"
+   ],
+   "s": 20.8
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.9
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.9,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r01\"]}"
+  }
+ },
+ "M48e": {
+  "desc": "aceptar un src raro",
+  "prueba_app": "t70-r01",
+  "mia_azar": {
+   "estados_con_dif": 20,
+   "consola": 0,
+   "c6": 4,
+   "ej": [
+    "línea de lo básico: app 'You spent ₡113,950' · modelo 'You spent ₡61,450'"
+   ],
+   "s": 19.9
+  },
+  "mia_fijos": {
+   "fallan": 0,
+   "casos": [],
+   "s": 2.8
+  },
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.8,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r01\"]}"
+  }
+ },
+ "M2": {
+  "desc": "primero el número de antes",
+  "prueba_app": "t70-r02",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.8,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r02\"]}"
+  }
+ },
+ "M3": {
+  "desc": "«colon» con el número de después",
+  "prueba_app": "t70-r02",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.9,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r02\"]}"
+  }
+ },
+ "M4": {
+  "desc": "el número puede terminar pegado a / o :",
+  "prueba_app": "t70-r02",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.8,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r02\"]}"
+  }
+ },
+ "M5": {
+  "desc": "Math.floor en vez de Math.round",
+  "prueba_app": "t70-r02",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.8,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r02\"]}"
+  }
+ },
+ "M6": {
+  "desc": "pegar con la app en otra moneda",
+  "prueba_app": "t70-c02",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 28.4,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-c02\"]}"
+  }
+ },
+ "M7": {
+  "desc": "tope 10¹³",
+  "prueba_app": "t70-r02",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 1.8,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-r02\"]}"
+  }
+ },
+ "M8": {
+  "desc": "sin esc() en el título de la hoja del gasto",
+  "prueba_app": "t70-c02",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 19.3,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-c02\"]}"
+  }
+ },
+ "B1a": {
+  "desc": "fundStep sin el medio céntimo",
+  "prueba_app": "t70-p8",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 3.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-p8\"]}"
+  }
+ },
+ "B1b": {
+  "desc": "savNext sin el medio céntimo",
+  "prueba_app": "t70-p8",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 3.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-p8\"]}"
+  }
+ },
+ "B1c": {
+  "desc": "achMissText con fundMonths otra vez",
+  "prueba_app": "t70-p8",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 3.2,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-p8\"]}"
+  }
+ },
+ "B1d": {
+  "desc": "savNext: «listo» sin el medio céntimo",
+  "prueba_app": "t70-p8",
+  "app_suya": {
+   "falla": true,
+   "rc": 1,
+   "s": 3.1,
+   "cola": "{\"resumen\": \"v770test\", \"fallan\": [\"t70-p8\"]}"
+  }
+ }
+}

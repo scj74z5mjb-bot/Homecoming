@@ -1,0 +1,30 @@
+{
+ "lista_antes": {
+  "titulo": "Mi casa",
+  "filas": [
+   "Mi casa27 de octubre₡12,000›",
+   "PALI26 de octubre₡35,000›",
+   "Mi casa25 de octubre₡20,000›",
+   "ALQUILER24 de octubre₡150,000›"
+  ]
+ },
+ "hoja_del_gasto": "Mi casa",
+ "despues_de_quitar": {
+  "abierta": true,
+  "titulo": "Mi casa",
+  "filas": [
+   "PALI26 de octubre₡35,000›",
+   "Mi casa25 de octubre₡20,000›",
+   "ALQUILER24 de octubre₡150,000›"
+  ]
+ },
+ "bgState_casa": {
+  "id": "casa",
+  "n": "Mi casa",
+  "a": 300000,
+  "c": "dorado",
+  "s": 205000,
+  "r": 95000
+ },
+ "errores": []
+}

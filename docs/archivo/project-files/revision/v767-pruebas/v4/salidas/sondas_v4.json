@@ -1,0 +1,6486 @@
+{
+ "A1_resumen": {
+  "estados": 60,
+  "P1_igual_oraculo": 59,
+  "P2_igual_oraculo": 55,
+  "P1_distinto": [
+   56
+  ],
+  "terminas_cambia_sin_atajo": 0,
+  "terminas_cambia_al_anotar_lo_pedido": 1,
+  "sin_atajo_igual_a_despues_de_anotar": 59,
+  "errores_consola": 0
+ },
+ "A1_estados": [
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 471439.6,
+     "apr": 9.5,
+     "min": 30888,
+     "due": 9,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 700184.85,
+     "apr": 12,
+     "min": 66647,
+     "due": 3,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 227781.31,
+     "apr": 36,
+     "min": 9290,
+     "due": 16,
+     "ins": 0
+    }
+   ],
+   "budget": 108325,
+   "method": "avalanche",
+   "payday": 29,
+   "hoy": "2026-10-05",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      30888
+     ],
+     [
+      "Tarjeta 1",
+      66647
+     ],
+     [
+      "Tarjeta 2",
+      10790
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     30888
+    ],
+    [
+     "Tarjeta 1",
+     66647
+    ],
+    [
+     "Tarjeta 2",
+     10790
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     66647
+    ],
+    [
+     "Préstamo 0",
+     30888
+    ],
+    [
+     "Tarjeta 2",
+     10790
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     15,
+     0,
+     "dic. 2027"
+    ],
+    "sin_atajo_antes": [
+     15,
+     0,
+     "dic. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     15,
+     0,
+     "dic. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 1398059.86,
+     "apr": 0,
+     "min": 133791,
+     "due": 3,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 1319099.95,
+     "apr": 0,
+     "min": 57911,
+     "due": 28,
+     "ins": 0
+    }
+   ],
+   "budget": 251702,
+   "method": "snowball",
+   "payday": 9,
+   "hoy": "2026-10-04",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      193791
+     ],
+     [
+      "Tarjeta 1",
+      57911
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     133791
+    ],
+    [
+     "Tarjeta 1",
+     117911
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     193791
+    ],
+    [
+     "Tarjeta 1",
+     57911
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": false,
+   "terminas": {
+    "con_atajo_antes": [
+     11,
+     0,
+     "ago. 2027"
+    ],
+    "sin_atajo_antes": [
+     11,
+     0,
+     "ago. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     11,
+     0,
+     "ago. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 791462.39,
+     "apr": 47.5,
+     "min": 41137,
+     "due": 16,
+     "ins": 0
+    }
+   ],
+   "budget": 46137,
+   "method": "avalanche",
+   "payday": 11,
+   "hoy": "2026-10-17",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      46137
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     46137
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     46137
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     30,
+     0,
+     "mar. 2029"
+    ],
+    "sin_atajo_antes": [
+     30,
+     0,
+     "mar. 2029"
+    ],
+    "despues_de_anotar_octubre": [
+     30,
+     0,
+     "mar. 2029"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 107720.56,
+     "apr": 24,
+     "min": 6465,
+     "due": 20,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 736103.24,
+     "apr": 14,
+     "min": 70355,
+     "due": 2,
+     "ins": 1500
+    }
+   ],
+   "budget": 138320,
+   "method": "avalanche",
+   "payday": 29,
+   "hoy": "2026-10-10",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      42748
+     ],
+     [
+      "Préstamo 1",
+      95572
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     67965
+    ],
+    [
+     "Préstamo 1",
+     70355
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     95572
+    ],
+    [
+     "Tarjeta 0",
+     42748
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": false,
+   "terminas": {
+    "con_atajo_antes": [
+     7,
+     0,
+     "abr. 2027"
+    ],
+    "sin_atajo_antes": [
+     7,
+     0,
+     "abr. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     7,
+     0,
+     "abr. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 797136.58,
+     "apr": 47.5,
+     "min": 43765,
+     "due": 6,
+     "ins": 0
+    }
+   ],
+   "budget": 43765,
+   "method": "snowball",
+   "payday": 18,
+   "hoy": "2026-10-15",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      43765
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     43765
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     43765
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     33,
+     0,
+     "jun. 2029"
+    ],
+    "sin_atajo_antes": [
+     33,
+     0,
+     "jun. 2029"
+    ],
+    "despues_de_anotar_octubre": [
+     33,
+     0,
+     "jun. 2029"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 1318299.41,
+     "apr": 18,
+     "min": 127555,
+     "due": 14,
+     "ins": 0
+    }
+   ],
+   "budget": 147555,
+   "method": "snowball",
+   "payday": 15,
+   "hoy": "2026-10-07",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      147555
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     147555
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     147555
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     10,
+     0,
+     "jul. 2027"
+    ],
+    "sin_atajo_antes": [
+     10,
+     0,
+     "jul. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     10,
+     0,
+     "jul. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 15401.5,
+     "apr": 29.9,
+     "min": 5000,
+     "due": 17,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 240121.22,
+     "apr": 40,
+     "min": 10602,
+     "due": 18,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 949059.3,
+     "apr": 51.51,
+     "min": 94847,
+     "due": 2,
+     "ins": 0
+    }
+   ],
+   "budget": 170449,
+   "method": "avalanche",
+   "payday": 27,
+   "hoy": "2026-10-10",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      5000
+     ],
+     [
+      "Tarjeta 1",
+      10602
+     ],
+     [
+      "Tarjeta 2",
+      154847
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     5000
+    ],
+    [
+     "Tarjeta 1",
+     10602
+    ],
+    [
+     "Tarjeta 2",
+     154847
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 2",
+     154847
+    ],
+    [
+     "Tarjeta 0",
+     5000
+    ],
+    [
+     "Tarjeta 1",
+     10602
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     9,
+     0,
+     "jun. 2027"
+    ],
+    "sin_atajo_antes": [
+     9,
+     0,
+     "jun. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     9,
+     0,
+     "jun. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 1288000.11,
+     "apr": 36,
+     "min": 127811,
+     "due": 13,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 552697.58,
+     "apr": 12,
+     "min": 54438,
+     "due": 12,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 524686.72,
+     "apr": 12,
+     "min": 26571,
+     "due": 24,
+     "ins": 0
+    }
+   ],
+   "budget": 213820,
+   "method": "avalanche",
+   "payday": 17,
+   "hoy": "2026-10-06",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      132811
+     ],
+     [
+      "Tarjeta 1",
+      54438
+     ],
+     [
+      "Tarjeta 2",
+      26571
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     132811
+    ],
+    [
+     "Tarjeta 1",
+     54438
+    ],
+    [
+     "Tarjeta 2",
+     26571
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     54438
+    ],
+    [
+     "Tarjeta 0",
+     132811
+    ],
+    [
+     "Tarjeta 2",
+     26571
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "sin_atajo_antes": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     13,
+     0,
+     "oct. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 189198.95,
+     "apr": 24,
+     "min": 12417,
+     "due": 21,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 1214188.4,
+     "apr": 18.5,
+     "min": 83245,
+     "due": 7,
+     "ins": 0
+    }
+   ],
+   "budget": 115662,
+   "method": "snowball",
+   "payday": 22,
+   "hoy": "2026-10-22",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      32417
+     ],
+     [
+      "Tarjeta 1",
+      83245
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     32417
+    ],
+    [
+     "Tarjeta 1",
+     83245
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     83245
+    ],
+    [
+     "Préstamo 0",
+     32417
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "sin_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     14,
+     0,
+     "nov. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 856964.36,
+     "apr": 27.75,
+     "min": 78268,
+     "due": 21,
+     "ins": 4250.5
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 189847.06,
+     "apr": 47.5,
+     "min": 10124,
+     "due": 3,
+     "ins": 0
+    }
+   ],
+   "budget": 152642.5,
+   "method": "avalanche",
+   "payday": 28,
+   "hoy": "2026-10-18",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      78268
+     ],
+     [
+      "Tarjeta 1",
+      74375
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     78268
+    ],
+    [
+     "Tarjeta 1",
+     74375
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     74375
+    ],
+    [
+     "Préstamo 0",
+     78268
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     8,
+     0,
+     "may. 2027"
+    ],
+    "sin_atajo_antes": [
+     8,
+     0,
+     "may. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     8,
+     0,
+     "may. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 1322085.12,
+     "apr": 29.9,
+     "min": 97684,
+     "due": 5,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 331044.71,
+     "apr": 18.5,
+     "min": 32165,
+     "due": 23,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 1064158.37,
+     "apr": 29.9,
+     "min": 103374,
+     "due": 13,
+     "ins": 0
+    }
+   ],
+   "budget": 233223,
+   "method": "snowball",
+   "payday": 28,
+   "hoy": "2026-10-14",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      97684
+     ],
+     [
+      "Tarjeta 1",
+      32165
+     ],
+     [
+      "Tarjeta 2",
+      103374
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     97684
+    ],
+    [
+     "Tarjeta 1",
+     32165
+    ],
+    [
+     "Tarjeta 2",
+     103374
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     97684
+    ],
+    [
+     "Tarjeta 2",
+     103374
+    ],
+    [
+     "Tarjeta 1",
+     32165
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "sin_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     14,
+     0,
+     "nov. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 117300.35,
+     "apr": 18.5,
+     "min": 5599,
+     "due": 25,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 533012.56,
+     "apr": 27.75,
+     "min": 31796,
+     "due": 14,
+     "ins": 0
+    }
+   ],
+   "budget": 42395,
+   "method": "avalanche",
+   "payday": 5,
+   "hoy": "2026-10-07",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      5599
+     ],
+     [
+      "Préstamo 1",
+      36796
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     5599
+    ],
+    [
+     "Préstamo 1",
+     36796
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     36796
+    ],
+    [
+     "Tarjeta 0",
+     5599
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "sin_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     19,
+     0,
+     "abr. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 508765.74,
+     "apr": 27.75,
+     "min": 38214,
+     "due": 25,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 323347.09,
+     "apr": 14,
+     "min": 14590,
+     "due": 4,
+     "ins": 0
+    }
+   ],
+   "budget": 72804,
+   "method": "snowball",
+   "payday": 9,
+   "hoy": "2026-10-02",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      38214
+     ],
+     [
+      "Préstamo 1",
+      34590
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     38214
+    ],
+    [
+     "Préstamo 1",
+     34590
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     34590
+    ],
+    [
+     "Préstamo 0",
+     38214
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "sin_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     14,
+     0,
+     "nov. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 710915.51,
+     "apr": 14,
+     "min": 28812,
+     "due": 12,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 428744.72,
+     "apr": 12,
+     "min": 14980,
+     "due": 16,
+     "ins": 0
+    }
+   ],
+   "budget": 43792,
+   "method": "avalanche",
+   "payday": 26,
+   "hoy": "2026-10-04",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      28812
+     ],
+     [
+      "Tarjeta 1",
+      14980
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     28812
+    ],
+    [
+     "Tarjeta 1",
+     14980
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     28812
+    ],
+    [
+     "Tarjeta 1",
+     14980
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     31,
+     0,
+     "abr. 2029"
+    ],
+    "sin_atajo_antes": [
+     31,
+     0,
+     "abr. 2029"
+    ],
+    "despues_de_anotar_octubre": [
+     31,
+     0,
+     "abr. 2029"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 686485.67,
+     "apr": 9.5,
+     "min": 47524,
+     "due": 11,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 644809.82,
+     "apr": 51.51,
+     "min": 35224,
+     "due": 24,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 444896.63,
+     "apr": 24,
+     "min": 43869,
+     "due": 2,
+     "ins": 0
+    }
+   ],
+   "budget": 126617,
+   "method": "avalanche",
+   "payday": 29,
+   "hoy": "2026-10-21",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      47524
+     ],
+     [
+      "Tarjeta 1",
+      35224
+     ],
+     [
+      "Tarjeta 2",
+      43869
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     47524
+    ],
+    [
+     "Tarjeta 1",
+     35224
+    ],
+    [
+     "Tarjeta 2",
+     43869
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 2",
+     43869
+    ],
+    [
+     "Préstamo 0",
+     47524
+    ],
+    [
+     "Tarjeta 1",
+     35224
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     18,
+     0,
+     "mar. 2028"
+    ],
+    "sin_atajo_antes": [
+     18,
+     0,
+     "mar. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     18,
+     0,
+     "mar. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 827654.07,
+     "apr": 18.5,
+     "min": 27037,
+     "due": 2,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 1034847.18,
+     "apr": 51.51,
+     "min": 41454,
+     "due": 24,
+     "ins": 0
+    }
+   ],
+   "budget": 73491,
+   "method": "snowball",
+   "payday": 13,
+   "hoy": "2026-10-08",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      32037
+     ],
+     [
+      "Tarjeta 1",
+      41454
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     32037
+    ],
+    [
+     "Tarjeta 1",
+     41454
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     32037
+    ],
+    [
+     "Tarjeta 1",
+     41454
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     65,
+     0,
+     "feb. 2032"
+    ],
+    "sin_atajo_antes": [
+     65,
+     0,
+     "feb. 2032"
+    ],
+    "despues_de_anotar_octubre": [
+     64,
+     0,
+     "ene. 2032"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 146287.61,
+     "apr": 27.75,
+     "min": 7207,
+     "due": 2,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 931283.73,
+     "apr": 36,
+     "min": 36968,
+     "due": 21,
+     "ins": 0
+    }
+   ],
+   "budget": 44175,
+   "method": "avalanche",
+   "payday": 14,
+   "hoy": "2026-10-07",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      7207
+     ],
+     [
+      "Tarjeta 1",
+      36968
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     7207
+    ],
+    [
+     "Tarjeta 1",
+     36968
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     7207
+    ],
+    [
+     "Tarjeta 1",
+     36968
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     44,
+     0,
+     "may. 2030"
+    ],
+    "sin_atajo_antes": [
+     44,
+     0,
+     "may. 2030"
+    ],
+    "despues_de_anotar_octubre": [
+     44,
+     0,
+     "may. 2030"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 565856.02,
+     "apr": 18,
+     "min": 35406,
+     "due": 24,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 1190836.51,
+     "apr": 24,
+     "min": 42074,
+     "due": 24,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 405459.2,
+     "apr": 29.9,
+     "min": 23640,
+     "due": 26,
+     "ins": 0
+    }
+   ],
+   "budget": 161120,
+   "method": "snowball",
+   "payday": 18,
+   "hoy": "2026-10-02",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      35406
+     ],
+     [
+      "Tarjeta 1",
+      42074
+     ],
+     [
+      "Tarjeta 2",
+      83640
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     35406
+    ],
+    [
+     "Tarjeta 1",
+     42074
+    ],
+    [
+     "Tarjeta 2",
+     83640
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     35406
+    ],
+    [
+     "Tarjeta 1",
+     42074
+    ],
+    [
+     "Tarjeta 2",
+     83640
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "sin_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     16,
+     0,
+     "ene. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 138790.22,
+     "apr": 18,
+     "min": 9850,
+     "due": 24,
+     "ins": 4250.5
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 843771.92,
+     "apr": 51.51,
+     "min": 33110,
+     "due": 21,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 482938.08,
+     "apr": 24,
+     "min": 42606,
+     "due": 1,
+     "ins": 0
+    }
+   ],
+   "budget": 89816.5,
+   "method": "snowball",
+   "payday": 4,
+   "hoy": "2026-10-23",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      14101
+     ],
+     [
+      "Tarjeta 1",
+      33110
+     ],
+     [
+      "Tarjeta 2",
+      42606
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     14101
+    ],
+    [
+     "Tarjeta 1",
+     33110
+    ],
+    [
+     "Tarjeta 2",
+     42606
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 2",
+     42606
+    ],
+    [
+     "Tarjeta 1",
+     33110
+    ],
+    [
+     "Préstamo 0",
+     14101
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     27,
+     0,
+     "dic. 2028"
+    ],
+    "sin_atajo_antes": [
+     27,
+     0,
+     "dic. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     27,
+     0,
+     "dic. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 501408.35,
+     "apr": 29.9,
+     "min": 23276,
+     "due": 10,
+     "ins": 0
+    }
+   ],
+   "budget": 83276,
+   "method": "avalanche",
+   "payday": 14,
+   "hoy": "2026-10-13",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      83276
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     83276
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     83276
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     7,
+     0,
+     "abr. 2027"
+    ],
+    "sin_atajo_antes": [
+     7,
+     0,
+     "abr. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     7,
+     0,
+     "abr. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 493998.11,
+     "apr": 29.9,
+     "min": 33579,
+     "due": 11,
+     "ins": 0
+    }
+   ],
+   "budget": 33579,
+   "method": "snowball",
+   "payday": 7,
+   "hoy": "2026-10-27",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      33579
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     33579
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     33579
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "sin_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     19,
+     0,
+     "abr. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 1104554.9,
+     "apr": 29.9,
+     "min": 60891,
+     "due": 7,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 1406118.16,
+     "apr": 24,
+     "min": 129027,
+     "due": 3,
+     "ins": 0
+    }
+   ],
+   "budget": 194918,
+   "method": "snowball",
+   "payday": 17,
+   "hoy": "2026-10-18",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      65891
+     ],
+     [
+      "Tarjeta 1",
+      129027
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     65891
+    ],
+    [
+     "Tarjeta 1",
+     129027
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     129027
+    ],
+    [
+     "Tarjeta 0",
+     65891
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "sin_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     16,
+     0,
+     "ene. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 805573.14,
+     "apr": 18.5,
+     "min": 65674,
+     "due": 5,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 800832.0,
+     "apr": 18.5,
+     "min": 49021,
+     "due": 7,
+     "ins": 0
+    }
+   ],
+   "budget": 114695,
+   "method": "avalanche",
+   "payday": 19,
+   "hoy": "2026-10-12",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      65674
+     ],
+     [
+      "Tarjeta 1",
+      49021
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     65674
+    ],
+    [
+     "Tarjeta 1",
+     49021
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     65674
+    ],
+    [
+     "Tarjeta 1",
+     49021
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "sin_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     16,
+     0,
+     "ene. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 279417.83,
+     "apr": 47.5,
+     "min": 11833,
+     "due": 14,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 238740.96,
+     "apr": 18,
+     "min": 7779,
+     "due": 7,
+     "ins": 1500
+    }
+   ],
+   "budget": 81112,
+   "method": "snowball",
+   "payday": 14,
+   "hoy": "2026-10-13",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      11833
+     ],
+     [
+      "Préstamo 1",
+      69279
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     11833
+    ],
+    [
+     "Préstamo 1",
+     69279
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     69279
+    ],
+    [
+     "Tarjeta 0",
+     11833
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     8,
+     0,
+     "may. 2027"
+    ],
+    "sin_atajo_antes": [
+     8,
+     0,
+     "may. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     8,
+     0,
+     "may. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 1289655.66,
+     "apr": 47.5,
+     "min": 87336,
+     "due": 12,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 1125218.47,
+     "apr": 18,
+     "min": 83009,
+     "due": 7,
+     "ins": 0
+    }
+   ],
+   "budget": 230345,
+   "method": "avalanche",
+   "payday": 12,
+   "hoy": "2026-10-12",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      147336
+     ],
+     [
+      "Préstamo 1",
+      83009
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     147336
+    ],
+    [
+     "Préstamo 1",
+     83009
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     83009
+    ],
+    [
+     "Tarjeta 0",
+     147336
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "sin_atajo_antes": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     13,
+     0,
+     "oct. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 426494.95,
+     "apr": 29.9,
+     "min": 15169,
+     "due": 4,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 785573.57,
+     "apr": 40,
+     "min": 54173,
+     "due": 1,
+     "ins": 0
+    }
+   ],
+   "budget": 89342,
+   "method": "avalanche",
+   "payday": 25,
+   "hoy": "2026-10-17",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      15169
+     ],
+     [
+      "Tarjeta 1",
+      74173
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     15169
+    ],
+    [
+     "Tarjeta 1",
+     74173
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     74173
+    ],
+    [
+     "Tarjeta 0",
+     15169
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     18,
+     0,
+     "mar. 2028"
+    ],
+    "sin_atajo_antes": [
+     18,
+     0,
+     "mar. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     18,
+     0,
+     "mar. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 1119359.01,
+     "apr": 36,
+     "min": 55971,
+     "due": 16,
+     "ins": 0
+    }
+   ],
+   "budget": 75971,
+   "method": "avalanche",
+   "payday": 3,
+   "hoy": "2026-10-09",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      75971
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     75971
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     75971
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     20,
+     0,
+     "may. 2028"
+    ],
+    "sin_atajo_antes": [
+     20,
+     0,
+     "may. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     20,
+     0,
+     "may. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 932804.87,
+     "apr": 47.5,
+     "min": 68805,
+     "due": 1,
+     "ins": 0
+    }
+   ],
+   "budget": 128805,
+   "method": "avalanche",
+   "payday": 5,
+   "hoy": "2026-10-17",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      128805
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     128805
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     128805
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     9,
+     0,
+     "jun. 2027"
+    ],
+    "sin_atajo_antes": [
+     9,
+     0,
+     "jun. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     9,
+     0,
+     "jun. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 415545.48,
+     "apr": 27.75,
+     "min": 12546,
+     "due": 15,
+     "ins": 1500
+    }
+   ],
+   "budget": 34046,
+   "method": "avalanche",
+   "payday": 14,
+   "hoy": "2026-10-10",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      34046
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     34046
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     34046
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "sin_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     16,
+     0,
+     "ene. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 608029.45,
+     "apr": 27.75,
+     "min": 24158,
+     "due": 25,
+     "ins": 4250.5
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 662783.03,
+     "apr": 14,
+     "min": 63947,
+     "due": 20,
+     "ins": 4250.5
+    }
+   ],
+   "budget": 101606.0,
+   "method": "snowball",
+   "payday": 29,
+   "hoy": "2026-10-28",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      24158
+     ],
+     [
+      "Préstamo 1",
+      77448
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     37659
+    ],
+    [
+     "Préstamo 1",
+     63947
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     77448
+    ],
+    [
+     "Préstamo 0",
+     24158
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": false,
+   "terminas": {
+    "con_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "sin_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     16,
+     0,
+     "ene. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 391034.57,
+     "apr": 9.5,
+     "min": 25439,
+     "due": 19,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 1053285.11,
+     "apr": 24,
+     "min": 59366,
+     "due": 20,
+     "ins": 1500
+    }
+   ],
+   "budget": 87805,
+   "method": "snowball",
+   "payday": 21,
+   "hoy": "2026-10-22",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      28439
+     ],
+     [
+      "Préstamo 1",
+      59366
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     28439
+    ],
+    [
+     "Préstamo 1",
+     59366
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     28439
+    ],
+    [
+     "Préstamo 1",
+     59366
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     21,
+     0,
+     "jun. 2028"
+    ],
+    "sin_atajo_antes": [
+     21,
+     0,
+     "jun. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     21,
+     0,
+     "jun. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 50447.3,
+     "apr": 9.5,
+     "min": 5000,
+     "due": 1,
+     "ins": 4250.5
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 628978.96,
+     "apr": 47.5,
+     "min": 27514,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Préstamo 2",
+     "type": "loan",
+     "balance": 865439.36,
+     "apr": 27.75,
+     "min": 76937,
+     "due": 19,
+     "ins": 0
+    }
+   ],
+   "budget": 263701.5,
+   "method": "avalanche",
+   "payday": 7,
+   "hoy": "2026-10-27",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      5000
+     ],
+     [
+      "Tarjeta 1",
+      181765
+     ],
+     [
+      "Préstamo 2",
+      76937
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     5000
+    ],
+    [
+     "Tarjeta 1",
+     181765
+    ],
+    [
+     "Préstamo 2",
+     76937
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     5000
+    ],
+    [
+     "Tarjeta 1",
+     181765
+    ],
+    [
+     "Préstamo 2",
+     76937
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     7,
+     0,
+     "abr. 2027"
+    ],
+    "sin_atajo_antes": [
+     7,
+     0,
+     "abr. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     7,
+     0,
+     "abr. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 810534.3,
+     "apr": 24,
+     "min": 26627,
+     "due": 8,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 870185.14,
+     "apr": 0,
+     "min": 68598,
+     "due": 4,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 364381.06,
+     "apr": 29.9,
+     "min": 31733,
+     "due": 26,
+     "ins": 0
+    }
+   ],
+   "budget": 126958,
+   "method": "snowball",
+   "payday": 3,
+   "hoy": "2026-10-26",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      26627
+     ],
+     [
+      "Tarjeta 1",
+      68598
+     ],
+     [
+      "Tarjeta 2",
+      31733
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     26627
+    ],
+    [
+     "Tarjeta 1",
+     68598
+    ],
+    [
+     "Tarjeta 2",
+     31733
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     68598
+    ],
+    [
+     "Tarjeta 0",
+     26627
+    ],
+    [
+     "Tarjeta 2",
+     31733
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "sin_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     19,
+     0,
+     "abr. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 207261.73,
+     "apr": 29.9,
+     "min": 13130,
+     "due": 28,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 41182.69,
+     "apr": 24,
+     "min": 5000,
+     "due": 18,
+     "ins": 1500
+    },
+    {
+     "id": "d2",
+     "name": "Préstamo 2",
+     "type": "loan",
+     "balance": 382595.58,
+     "apr": 14,
+     "min": 19958,
+     "due": 18,
+     "ins": 1500
+    }
+   ],
+   "budget": 41088,
+   "method": "avalanche",
+   "payday": 18,
+   "hoy": "2026-10-04",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      16130
+     ],
+     [
+      "Préstamo 1",
+      5000
+     ],
+     [
+      "Préstamo 2",
+      19958
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     16130
+    ],
+    [
+     "Préstamo 1",
+     5000
+    ],
+    [
+     "Préstamo 2",
+     19958
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     5000
+    ],
+    [
+     "Préstamo 2",
+     19958
+    ],
+    [
+     "Tarjeta 0",
+     16130
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     20,
+     0,
+     "may. 2028"
+    ],
+    "sin_atajo_antes": [
+     20,
+     0,
+     "may. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     20,
+     0,
+     "may. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 436001.1,
+     "apr": 9.5,
+     "min": 26343,
+     "due": 25,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 886798.49,
+     "apr": 27.75,
+     "min": 80324,
+     "due": 11,
+     "ins": 4250.5
+    },
+    {
+     "id": "d2",
+     "name": "Préstamo 2",
+     "type": "loan",
+     "balance": 560342.19,
+     "apr": 14,
+     "min": 17353,
+     "due": 28,
+     "ins": 0
+    }
+   ],
+   "budget": 148270.5,
+   "method": "snowball",
+   "payday": 8,
+   "hoy": "2026-10-12",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      50594
+     ],
+     [
+      "Préstamo 1",
+      80324
+     ],
+     [
+      "Préstamo 2",
+      17353
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     50594
+    ],
+    [
+     "Préstamo 1",
+     80324
+    ],
+    [
+     "Préstamo 2",
+     17353
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     80324
+    ],
+    [
+     "Préstamo 0",
+     50594
+    ],
+    [
+     "Préstamo 2",
+     17353
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     15,
+     0,
+     "dic. 2027"
+    ],
+    "sin_atajo_antes": [
+     15,
+     0,
+     "dic. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     15,
+     0,
+     "dic. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 38335.06,
+     "apr": 29.9,
+     "min": 5000,
+     "due": 24,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 373069.59,
+     "apr": 18.5,
+     "min": 30481,
+     "due": 16,
+     "ins": 0
+    }
+   ],
+   "budget": 40481,
+   "method": "avalanche",
+   "payday": 31,
+   "hoy": "2026-10-28",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      10000
+     ],
+     [
+      "Tarjeta 1",
+      30481
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     10000
+    ],
+    [
+     "Tarjeta 1",
+     30481
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     30481
+    ],
+    [
+     "Tarjeta 0",
+     10000
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "sin_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     12,
+     0,
+     "sept. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 273347.17,
+     "apr": 27.75,
+     "min": 23502,
+     "due": 3,
+     "ins": 0
+    }
+   ],
+   "budget": 83502,
+   "method": "snowball",
+   "payday": 16,
+   "hoy": "2026-10-09",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      83502
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     83502
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     83502
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     4,
+     0,
+     "ene. 2027"
+    ],
+    "sin_atajo_antes": [
+     4,
+     0,
+     "ene. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     4,
+     0,
+     "ene. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 61686.93,
+     "apr": 0,
+     "min": 6167,
+     "due": 18,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 329485.5,
+     "apr": 29.9,
+     "min": 30755,
+     "due": 16,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 189420.59,
+     "apr": 29.9,
+     "min": 12968,
+     "due": 22,
+     "ins": 0
+    }
+   ],
+   "budget": 49890,
+   "method": "avalanche",
+   "payday": 27,
+   "hoy": "2026-10-22",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      6167
+     ],
+     [
+      "Tarjeta 1",
+      30755
+     ],
+     [
+      "Tarjeta 2",
+      12968
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     6167
+    ],
+    [
+     "Tarjeta 1",
+     30755
+    ],
+    [
+     "Tarjeta 2",
+     12968
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     30755
+    ],
+    [
+     "Tarjeta 0",
+     6167
+    ],
+    [
+     "Tarjeta 2",
+     12968
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "sin_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     14,
+     0,
+     "nov. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 1437717.76,
+     "apr": 9.5,
+     "min": 105260,
+     "due": 6,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 129699.11,
+     "apr": 14,
+     "min": 6469,
+     "due": 15,
+     "ins": 4250.5
+    }
+   ],
+   "budget": 137479.5,
+   "method": "snowball",
+   "payday": 1,
+   "hoy": "2026-10-07",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      105260
+     ],
+     [
+      "Préstamo 1",
+      32220
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     105260
+    ],
+    [
+     "Préstamo 1",
+     32220
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     105260
+    ],
+    [
+     "Préstamo 1",
+     32220
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "sin_atajo_antes": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     13,
+     0,
+     "oct. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 285760.0,
+     "apr": 0,
+     "min": 27199,
+     "due": 16,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 482936.61,
+     "apr": 9.5,
+     "min": 19500,
+     "due": 16,
+     "ins": 1500
+    }
+   ],
+   "budget": 68199,
+   "method": "snowball",
+   "payday": 5,
+   "hoy": "2026-10-07",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      48699
+     ],
+     [
+      "Préstamo 1",
+      19500
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     48699
+    ],
+    [
+     "Préstamo 1",
+     19500
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     48699
+    ],
+    [
+     "Préstamo 1",
+     19500
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "sin_atajo_antes": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     13,
+     0,
+     "oct. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 533038.65,
+     "apr": 40,
+     "min": 46551,
+     "due": 17,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 761470.96,
+     "apr": 18,
+     "min": 63538,
+     "due": 13,
+     "ins": 0
+    }
+   ],
+   "budget": 130089,
+   "method": "snowball",
+   "payday": 26,
+   "hoy": "2026-10-16",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      66551
+     ],
+     [
+      "Préstamo 1",
+      63538
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     66551
+    ],
+    [
+     "Préstamo 1",
+     63538
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     63538
+    ],
+    [
+     "Tarjeta 0",
+     66551
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "sin_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     12,
+     0,
+     "sept. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 1266783.04,
+     "apr": 24,
+     "min": 72965,
+     "due": 10,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 569051.82,
+     "apr": 27.75,
+     "min": 54281,
+     "due": 8,
+     "ins": 0
+    }
+   ],
+   "budget": 147246,
+   "method": "snowball",
+   "payday": 4,
+   "hoy": "2026-10-21",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      72965
+     ],
+     [
+      "Préstamo 1",
+      74281
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     72965
+    ],
+    [
+     "Préstamo 1",
+     74281
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     74281
+    ],
+    [
+     "Tarjeta 0",
+     72965
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     15,
+     0,
+     "dic. 2027"
+    ],
+    "sin_atajo_antes": [
+     15,
+     0,
+     "dic. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     15,
+     0,
+     "dic. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 659841.44,
+     "apr": 27.75,
+     "min": 35145,
+     "due": 14,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 1254234.94,
+     "apr": 9.5,
+     "min": 57237,
+     "due": 18,
+     "ins": 4250.5
+    }
+   ],
+   "budget": 156632.5,
+   "method": "avalanche",
+   "payday": 26,
+   "hoy": "2026-10-15",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      99396
+     ],
+     [
+      "Préstamo 1",
+      57237
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     99396
+    ],
+    [
+     "Préstamo 1",
+     57237
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     99396
+    ],
+    [
+     "Préstamo 1",
+     57237
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "sin_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     14,
+     0,
+     "nov. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 306776.44,
+     "apr": 24,
+     "min": 11127,
+     "due": 5,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 326977.38,
+     "apr": 18.5,
+     "min": 14111,
+     "due": 20,
+     "ins": 0
+    }
+   ],
+   "budget": 175238,
+   "method": "avalanche",
+   "payday": 15,
+   "hoy": "2026-10-11",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      154821
+     ],
+     [
+      "Tarjeta 1",
+      20417
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     161127
+    ],
+    [
+     "Tarjeta 1",
+     14111
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     154821
+    ],
+    [
+     "Tarjeta 1",
+     20417
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": false,
+   "terminas": {
+    "con_atajo_antes": [
+     4,
+     0,
+     "ene. 2027"
+    ],
+    "sin_atajo_antes": [
+     4,
+     0,
+     "ene. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     4,
+     0,
+     "ene. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 1127185.84,
+     "apr": 29.9,
+     "min": 110527,
+     "due": 23,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 713013.11,
+     "apr": 18.5,
+     "min": 66648,
+     "due": 8,
+     "ins": 0
+    }
+   ],
+   "budget": 177175,
+   "method": "snowball",
+   "payday": 11,
+   "hoy": "2026-10-24",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      110527
+     ],
+     [
+      "Tarjeta 1",
+      66648
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     110527
+    ],
+    [
+     "Tarjeta 1",
+     66648
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 1",
+     66648
+    ],
+    [
+     "Tarjeta 0",
+     110527
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "sin_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     12,
+     0,
+     "sept. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 197029.19,
+     "apr": 0,
+     "min": 16059,
+     "due": 9,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 878308.36,
+     "apr": 27.75,
+     "min": 40075,
+     "due": 14,
+     "ins": 0
+    }
+   ],
+   "budget": 61134,
+   "method": "snowball",
+   "payday": 26,
+   "hoy": "2026-10-09",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      21059
+     ],
+     [
+      "Préstamo 1",
+      40075
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     21059
+    ],
+    [
+     "Préstamo 1",
+     40075
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     21059
+    ],
+    [
+     "Préstamo 1",
+     40075
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     23,
+     0,
+     "ago. 2028"
+    ],
+    "sin_atajo_antes": [
+     23,
+     0,
+     "ago. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     23,
+     0,
+     "ago. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 202664.42,
+     "apr": 29.9,
+     "min": 14895,
+     "due": 2,
+     "ins": 0
+    }
+   ],
+   "budget": 19895,
+   "method": "snowball",
+   "payday": 9,
+   "hoy": "2026-10-03",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      19895
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     19895
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     19895
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "sin_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     12,
+     0,
+     "sept. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 697804.53,
+     "apr": 47.5,
+     "min": 23863,
+     "due": 7,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 1061657.58,
+     "apr": 12,
+     "min": 98044,
+     "due": 23,
+     "ins": 0
+    }
+   ],
+   "budget": 121907,
+   "method": "avalanche",
+   "payday": 3,
+   "hoy": "2026-10-03",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      23863
+     ],
+     [
+      "Tarjeta 1",
+      98044
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     23863
+    ],
+    [
+     "Tarjeta 1",
+     98044
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     23863
+    ],
+    [
+     "Tarjeta 1",
+     98044
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "sin_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     19,
+     0,
+     "abr. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 272473.46,
+     "apr": 36,
+     "min": 14085,
+     "due": 20,
+     "ins": 0
+    }
+   ],
+   "budget": 19085,
+   "method": "avalanche",
+   "payday": 2,
+   "hoy": "2026-10-27",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      19085
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     19085
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     19085
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "sin_atajo_antes": [
+     19,
+     0,
+     "abr. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     19,
+     0,
+     "abr. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 551214.57,
+     "apr": 51.51,
+     "min": 48823,
+     "due": 27,
+     "ins": 0
+    }
+   ],
+   "budget": 48823,
+   "method": "snowball",
+   "payday": 15,
+   "hoy": "2026-10-23",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      48823
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     48823
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     48823
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "sin_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     16,
+     0,
+     "ene. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 942317.23,
+     "apr": 40,
+     "min": 65824,
+     "due": 17,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 611982.67,
+     "apr": 29.9,
+     "min": 53120,
+     "due": 24,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 333212.67,
+     "apr": 24,
+     "min": 29890,
+     "due": 27,
+     "ins": 0
+    }
+   ],
+   "budget": 168834,
+   "method": "avalanche",
+   "payday": 24,
+   "hoy": "2026-10-27",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      85824
+     ],
+     [
+      "Tarjeta 1",
+      53120
+     ],
+     [
+      "Tarjeta 2",
+      29890
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     85824
+    ],
+    [
+     "Tarjeta 1",
+     53120
+    ],
+    [
+     "Tarjeta 2",
+     29890
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     85824
+    ],
+    [
+     "Tarjeta 1",
+     53120
+    ],
+    [
+     "Tarjeta 2",
+     29890
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "sin_atajo_antes": [
+     14,
+     0,
+     "nov. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     14,
+     0,
+     "nov. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 843084.61,
+     "apr": 27.75,
+     "min": 49744,
+     "due": 20,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 1334505.83,
+     "apr": 24,
+     "min": 130651,
+     "due": 4,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Tarjeta 2",
+     "type": "card",
+     "balance": 1199066.99,
+     "apr": 29.9,
+     "min": 76265,
+     "due": 16,
+     "ins": 0
+    }
+   ],
+   "budget": 256660,
+   "method": "snowball",
+   "payday": 2,
+   "hoy": "2026-10-28",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      49744
+     ],
+     [
+      "Préstamo 1",
+      130651
+     ],
+     [
+      "Tarjeta 2",
+      76265
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     49744
+    ],
+    [
+     "Préstamo 1",
+     130651
+    ],
+    [
+     "Tarjeta 2",
+     76265
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     130651
+    ],
+    [
+     "Tarjeta 2",
+     76265
+    ],
+    [
+     "Préstamo 0",
+     49744
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "sin_atajo_antes": [
+     16,
+     0,
+     "ene. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     16,
+     0,
+     "ene. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 196274.56,
+     "apr": 47.5,
+     "min": 15237,
+     "due": 15,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 1012195.95,
+     "apr": 18.5,
+     "min": 100224,
+     "due": 17,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Préstamo 2",
+     "type": "loan",
+     "balance": 644601.27,
+     "apr": 9.5,
+     "min": 57230,
+     "due": 13,
+     "ins": 1500
+    }
+   ],
+   "budget": 179191,
+   "method": "snowball",
+   "payday": 24,
+   "hoy": "2026-10-20",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      21737
+     ],
+     [
+      "Tarjeta 1",
+      100224
+     ],
+     [
+      "Préstamo 2",
+      57230
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     21737
+    ],
+    [
+     "Tarjeta 1",
+     100224
+    ],
+    [
+     "Préstamo 2",
+     57230
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 2",
+     57230
+    ],
+    [
+     "Tarjeta 0",
+     21737
+    ],
+    [
+     "Tarjeta 1",
+     100224
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "sin_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     12,
+     0,
+     "sept. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 438957.94,
+     "apr": 12,
+     "min": 24194,
+     "due": 7,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Tarjeta 1",
+     "type": "card",
+     "balance": 1395893.39,
+     "apr": 29.9,
+     "min": 102874,
+     "due": 13,
+     "ins": 0
+    },
+    {
+     "id": "d2",
+     "name": "Préstamo 2",
+     "type": "loan",
+     "balance": 102815.39,
+     "apr": 18,
+     "min": 8840,
+     "due": 3,
+     "ins": 1500
+    }
+   ],
+   "budget": 287408,
+   "method": "avalanche",
+   "payday": 12,
+   "hoy": "2026-10-28",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      24194
+     ],
+     [
+      "Tarjeta 1",
+      254374
+     ],
+     [
+      "Préstamo 2",
+      8840
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     24194
+    ],
+    [
+     "Tarjeta 1",
+     254374
+    ],
+    [
+     "Préstamo 2",
+     8840
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 2",
+     8840
+    ],
+    [
+     "Tarjeta 0",
+     24194
+    ],
+    [
+     "Tarjeta 1",
+     254374
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     8,
+     0,
+     "may. 2027"
+    ],
+    "sin_atajo_antes": [
+     8,
+     0,
+     "may. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     8,
+     0,
+     "may. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 78571.59,
+     "apr": 9.5,
+     "min": 7222,
+     "due": 18,
+     "ins": 1500
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 292821.36,
+     "apr": 24,
+     "min": 10716,
+     "due": 3,
+     "ins": 0
+    }
+   ],
+   "budget": 19438,
+   "method": "avalanche",
+   "payday": 8,
+   "hoy": "2026-10-09",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      7222
+     ],
+     [
+      "Préstamo 1",
+      12216
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     7222
+    ],
+    [
+     "Préstamo 1",
+     12216
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     12216
+    ],
+    [
+     "Préstamo 0",
+     7222
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     26,
+     0,
+     "nov. 2028"
+    ],
+    "sin_atajo_antes": [
+     26,
+     0,
+     "nov. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     26,
+     0,
+     "nov. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 387171.4,
+     "apr": 40,
+     "min": 36008,
+     "due": 1,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 1459048.11,
+     "apr": 18,
+     "min": 94425,
+     "due": 13,
+     "ins": 0
+    }
+   ],
+   "budget": 280433,
+   "method": "snowball",
+   "payday": 31,
+   "hoy": "2026-10-12",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      186008
+     ],
+     [
+      "Préstamo 1",
+      94425
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     186008
+    ],
+    [
+     "Préstamo 1",
+     94425
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     186008
+    ],
+    [
+     "Préstamo 1",
+     94425
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     8,
+     0,
+     "may. 2027"
+    ],
+    "sin_atajo_antes": [
+     8,
+     0,
+     "may. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     8,
+     0,
+     "may. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 31394.59,
+     "apr": 29.9,
+     "min": 5000,
+     "due": 13,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 684614.72,
+     "apr": 27.75,
+     "min": 46135,
+     "due": 6,
+     "ins": 0
+    }
+   ],
+   "budget": 71135,
+   "method": "avalanche",
+   "payday": 23,
+   "hoy": "2026-10-27",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      7356
+     ],
+     [
+      "Préstamo 1",
+      63779
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     25000
+    ],
+    [
+     "Préstamo 1",
+     46135
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     63780
+    ],
+    [
+     "Tarjeta 0",
+     7355
+    ]
+   ],
+   "P1_ok": false,
+   "P2_ok": false,
+   "terminas": {
+    "con_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "sin_atajo_antes": [
+     12,
+     0,
+     "sept. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     12,
+     0,
+     "sept. 2027"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 169978.78,
+     "apr": 18,
+     "min": 7987,
+     "due": 14,
+     "ins": 4250.5
+    }
+   ],
+   "budget": 72237.5,
+   "method": "avalanche",
+   "payday": 8,
+   "hoy": "2026-10-08",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      72238
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     72238
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 0",
+     72238
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     3,
+     0,
+     "dic. 2026"
+    ],
+    "sin_atajo_antes": [
+     3,
+     0,
+     "dic. 2026"
+    ],
+    "despues_de_anotar_octubre": [
+     3,
+     0,
+     "dic. 2026"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Préstamo 0",
+     "type": "loan",
+     "balance": 1025207.47,
+     "apr": 27.75,
+     "min": 59839,
+     "due": 23,
+     "ins": 0
+    },
+    {
+     "id": "d1",
+     "name": "Préstamo 1",
+     "type": "loan",
+     "balance": 544367.94,
+     "apr": 18,
+     "min": 45550,
+     "due": 10,
+     "ins": 1500
+    }
+   ],
+   "budget": 111889,
+   "method": "avalanche",
+   "payday": 18,
+   "hoy": "2026-10-19",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Préstamo 0",
+      66339
+     ],
+     [
+      "Préstamo 1",
+      45550
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Préstamo 0",
+     66339
+    ],
+    [
+     "Préstamo 1",
+     45550
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Préstamo 1",
+     45550
+    ],
+    [
+     "Préstamo 0",
+     66339
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     17,
+     0,
+     "feb. 2028"
+    ],
+    "sin_atajo_antes": [
+     17,
+     0,
+     "feb. 2028"
+    ],
+    "despues_de_anotar_octubre": [
+     17,
+     0,
+     "feb. 2028"
+    ]
+   },
+   "errores": []
+  },
+  {
+   "debts": [
+    {
+     "id": "d0",
+     "name": "Tarjeta 0",
+     "type": "card",
+     "balance": 1023140.23,
+     "apr": 12,
+     "min": 60945,
+     "due": 8,
+     "ins": 0
+    }
+   ],
+   "budget": 210945,
+   "method": "snowball",
+   "payday": 25,
+   "hoy": "2026-10-02",
+   "P1_sin_atajo": {
+    "nulo": false,
+    "filas": [
+     [
+      "Tarjeta 0",
+      210945
+     ]
+    ]
+   },
+   "P2": [
+    [
+     "Tarjeta 0",
+     210945
+    ]
+   ],
+   "oraculo_1_nov": [
+    [
+     "Tarjeta 0",
+     210945
+    ]
+   ],
+   "P1_ok": true,
+   "P2_ok": true,
+   "terminas": {
+    "con_atajo_antes": [
+     5,
+     0,
+     "feb. 2027"
+    ],
+    "sin_atajo_antes": [
+     5,
+     0,
+     "feb. 2027"
+    ],
+    "despues_de_anotar_octubre": [
+     5,
+     0,
+     "feb. 2027"
+    ]
+   },
+   "errores": []
+  }
+ ],
+ "A2_febrero_sin_pagos": {
+  "m1": {
+   "tarjeta_28_feb": {
+    "febrero": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "marzo": {
+     "nulo": true,
+     "filas": [
+      [
+       "Visa",
+       45000
+      ],
+      [
+       "Préstamo",
+       35000
+      ]
+     ]
+    }
+   },
+   "si_hoy_primero": [
+    {
+     "hoja": [
+      45000,
+      2000,
+      null,
+      "2027-02-28"
+     ],
+     "guardado": [
+      "2027-02-28",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    },
+    {
+     "hoja": [
+      35000,
+      16000,
+      0,
+      "2027-02-28"
+     ],
+     "guardado": [
+      "2027-02-28",
+      35000,
+      16000,
+      0
+     ],
+     "saldo": 781000
+    },
+    {
+     "hoja_intereses": 567,
+     "guardado": [
+      "2027-03-01",
+      45000,
+      28000,
+      0
+     ],
+     "saldo": 0
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2027-03-01",
+      35000,
+      15620,
+      0
+     ],
+     "saldo": 761620
+    }
+   ],
+   "1_mar": {
+    "filas": [
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ],
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "feb. 2028"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "intereses": [
+     [
+      "Visa",
+      "2027-02-28",
+      45000,
+      2000
+     ],
+     [
+      "Préstamo",
+      "2027-02-28",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2027-03-01",
+      45000,
+      28000
+     ],
+     [
+      "Préstamo",
+      "2027-03-01",
+      35000,
+      15620
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  },
+  "m1_sa": {
+   "tarjeta_28_feb": {
+    "febrero": [
+     [
+      "Visa",
+      45000
+     ],
+     [
+      "Préstamo",
+      35000
+     ]
+    ],
+    "marzo": {
+     "nulo": false,
+     "filas": [
+      [
+       "Visa",
+       17567
+      ],
+      [
+       "Préstamo",
+       62433
+      ]
+     ]
+    }
+   },
+   "si_hoy_primero": [
+    {
+     "hoja": [
+      45000,
+      2000,
+      null,
+      "2027-02-28"
+     ],
+     "guardado": [
+      "2027-02-28",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    },
+    {
+     "hoja": [
+      35000,
+      16000,
+      0,
+      "2027-02-28"
+     ],
+     "guardado": [
+      "2027-02-28",
+      35000,
+      16000,
+      0
+     ],
+     "saldo": 781000
+    },
+    {
+     "hoja_intereses": 567,
+     "guardado": [
+      "2027-03-01",
+      17567,
+      567,
+      0
+     ],
+     "saldo": 0
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2027-03-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    }
+   ],
+   "1_mar": {
+    "filas": [
+     [
+      "Visa",
+      17567,
+      true,
+      0
+     ],
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "feb. 2028"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Visa",
+      "2027-02-28",
+      45000,
+      2000
+     ],
+     [
+      "Préstamo",
+      "2027-02-28",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2027-03-01",
+      17567,
+      567
+     ],
+     [
+      "Préstamo",
+      "2027-03-01",
+      62433,
+      15620
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  },
+  "oraculo_feb_el_28_marzo_el_1": {
+   "filas_1_mar_antes_de_anotar": [
+    [
+     "Visa",
+     17567
+    ],
+    [
+     "Préstamo",
+     62433
+    ]
+   ],
+   "1_mar": {
+    "filas": [
+     [
+      "Visa",
+      17567,
+      true,
+      0
+     ],
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "feb. 2028"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Visa",
+      "2027-02-28",
+      45000,
+      2000
+     ],
+     [
+      "Préstamo",
+      "2027-02-28",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2027-03-01",
+      17567,
+      567
+     ],
+     [
+      "Préstamo",
+      "2027-03-01",
+      62433,
+      15620
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  }
+ },
+ "B1_orden_febrero": {
+  "hoy_primero": {
+   "tarjeta_28_feb": {
+    "febrero": [
+     [
+      "Visa",
+      45000
+     ]
+    ],
+    "marzo": {
+     "nulo": false,
+     "filas": [
+      [
+       "Visa",
+       17567
+      ],
+      [
+       "Préstamo",
+       62433
+      ]
+     ]
+    }
+   },
+   "pasos": [
+    {
+     "hoja": [
+      45000,
+      2000,
+      null,
+      "2027-02-28"
+     ],
+     "guardado": [
+      "2027-02-28",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    },
+    {
+     "hoja_intereses": 567,
+     "guardado": [
+      "2027-03-01",
+      17567,
+      567,
+      0
+     ],
+     "saldo": 0
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2027-03-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    }
+   ],
+   "1_mar": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      17567,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "feb. 2028"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2027-02-05",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2027-02-28",
+      45000,
+      2000
+     ],
+     [
+      "Visa",
+      "2027-03-01",
+      17567,
+      567
+     ],
+     [
+      "Préstamo",
+      "2027-03-01",
+      62433,
+      15620
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  },
+  "siguiente_primero": {
+   "tarjeta_28_feb": {
+    "febrero": [
+     [
+      "Visa",
+      45000
+     ]
+    ],
+    "marzo": {
+     "nulo": false,
+     "filas": [
+      [
+       "Visa",
+       17567
+      ],
+      [
+       "Préstamo",
+       62433
+      ]
+     ]
+    }
+   },
+   "pasos": [
+    {
+     "hoja_intereses": 2000,
+     "guardado": [
+      "2027-03-01",
+      17567,
+      2000,
+      0
+     ],
+     "saldo": 44433
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2027-03-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    },
+    {
+     "hoja": [
+      45000,
+      2000,
+      null,
+      "2027-02-28"
+     ],
+     "guardado": [
+      "2027-02-28",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 1433
+    }
+   ],
+   "1_mar": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      1433,
+      false,
+      17567
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "feb. 2028"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      1433
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2027-02-05",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2027-03-01",
+      17567,
+      2000
+     ],
+     [
+      "Préstamo",
+      "2027-03-01",
+      62433,
+      15620
+     ],
+     [
+      "Visa",
+      "2027-02-28",
+      45000,
+      2000
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  },
+  "oraculo": {
+   "filas_1_mar_antes_de_anotar": [
+    [
+     "Préstamo",
+     62433
+    ],
+    [
+     "Visa",
+     17567
+    ]
+   ],
+   "1_mar": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      17567,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "feb. 2028"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2027-02-05",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2027-02-28",
+      45000,
+      2000
+     ],
+     [
+      "Préstamo",
+      "2027-03-01",
+      62433,
+      15620
+     ],
+     [
+      "Visa",
+      "2027-03-01",
+      17567,
+      567
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  }
+ },
+ "B2_1B_febrero_a_medias": {
+  "febrero_a_medias": {
+   "hoja": [
+    20000,
+    2000,
+    null,
+    "2027-02-28"
+   ],
+   "guardado": [
+    "2027-02-28",
+    20000,
+    2000,
+    0
+   ],
+   "saldo": 42000
+  },
+  "P1_despues_de_la_media": {
+   "nulo": false,
+   "filas": [
+    [
+     "Visa",
+     17567
+    ],
+    [
+     "Préstamo",
+     62433
+    ]
+   ]
+  },
+  "visa_marzo": {
+   "hoja_intereses": 1400,
+   "guardado": [
+    "2027-03-01",
+    17567,
+    1400,
+    0
+   ],
+   "saldo": 25833
+  },
+  "resto_de_febrero": {
+   "hoja": [
+    25000,
+    0,
+    null,
+    "2027-02-28"
+   ],
+   "guardado": [
+    "2027-02-28",
+    25000,
+    0,
+    0
+   ],
+   "saldo": 833
+  },
+  "1_mar": {
+   "filas": [
+    [
+     "Préstamo",
+     61600,
+     false,
+     0
+    ],
+    [
+     "Visa",
+     833,
+     false,
+     17567
+    ]
+   ],
+   "terminas": [
+    12,
+    0,
+    "feb. 2028"
+   ],
+   "saldos": [
+    [
+     "Visa",
+     833
+    ],
+    [
+     "Préstamo",
+     781000
+    ]
+   ],
+   "intereses": [
+    [
+     "Préstamo",
+     "2027-02-05",
+     35000,
+     16000
+    ],
+    [
+     "Visa",
+     "2027-02-28",
+     20000,
+     2000
+    ],
+    [
+     "Visa",
+     "2027-03-01",
+     17567,
+     1400
+    ],
+    [
+     "Visa",
+     "2027-02-28",
+     25000,
+     0
+    ]
+   ],
+   "racha": 1
+  },
+  "errores": []
+ },
+ "C1_E9": {
+  "3aB_P1_visa_primero": {
+   "tarjeta": [
+    [
+     "Visa oct",
+     45000
+    ],
+    [
+     "Préstamo nov",
+     62433
+    ]
+   ],
+   "pasos": [
+    {
+     "hoja": [
+      45000,
+      2000,
+      null,
+      "2026-10-15"
+     ],
+     "guardado": [
+      "2026-10-15",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    }
+   ],
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      17567,
+      false,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-10",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2026-10-15",
+      45000,
+      2000
+     ],
+     [
+      "Préstamo",
+      "2026-11-01",
+      62433,
+      15620
+     ]
+    ],
+    "racha": 1
+   },
+   "errores": []
+  },
+  "3aB_P1_prestamo_primero": {
+   "tarjeta": [
+    [
+     "Visa oct",
+     45000
+    ],
+    [
+     "Préstamo nov",
+     62433
+    ]
+   ],
+   "pasos": [
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    },
+    {
+     "hoja": [
+      45000,
+      2000,
+      null,
+      "2026-10-15"
+     ],
+     "guardado": [
+      "2026-10-15",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    }
+   ],
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      17567,
+      false,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-10",
+      35000,
+      16000
+     ],
+     [
+      "Préstamo",
+      "2026-11-01",
+      62433,
+      15620
+     ],
+     [
+      "Visa",
+      "2026-10-15",
+      45000,
+      2000
+     ]
+    ],
+    "racha": 1
+   },
+   "errores": []
+  },
+  "3aA_3bC": {
+   "tarjeta_nov": {
+    "Visa": 45000,
+    "Préstamo": 35000
+   },
+   "si": [
+    {
+     "hoja_intereses": 2000,
+     "guardado": [
+      "2026-11-01",
+      45000,
+      2000,
+      0
+     ],
+     "saldo": 17000
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      35000,
+      15620,
+      0
+     ],
+     "saldo": 761620
+    }
+   ],
+   "visa_octubre_el_20": {
+    "hoja": [
+     45000,
+     2000,
+     null,
+     "2026-10-20"
+    ],
+    "guardado": [
+     "2026-10-20",
+     45000,
+     28000,
+     0
+    ],
+    "saldo": 0
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      761620
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-10",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2026-11-01",
+      45000,
+      2000
+     ],
+     [
+      "Préstamo",
+      "2026-11-01",
+      35000,
+      15620
+     ],
+     [
+      "Visa",
+      "2026-10-20",
+      45000,
+      28000
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  },
+  "3aA_3bD": {
+   "tarjeta_nov": {
+    "Visa": 17567,
+    "Préstamo": 62433
+   },
+   "si": [
+    {
+     "hoja_intereses": 2000,
+     "guardado": [
+      "2026-11-01",
+      17567,
+      2000,
+      0
+     ],
+     "saldo": 44433
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    }
+   ],
+   "visa_octubre_el_20": {
+    "hoja": [
+     45000,
+     2000,
+     null,
+     "2026-10-20"
+    ],
+    "guardado": [
+     "2026-10-20",
+     45000,
+     2000,
+     0
+    ],
+    "saldo": 1433
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      1433,
+      false,
+      17567
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      1433
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-10",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2026-11-01",
+      17567,
+      2000
+     ],
+     [
+      "Préstamo",
+      "2026-11-01",
+      62433,
+      15620
+     ],
+     [
+      "Visa",
+      "2026-10-20",
+      45000,
+      2000
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  }
+ },
+ "C2_K4_sin_o_despues_con_3bE": {
+  "m1": {
+   "30_oct_antes": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      781000
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-05",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2026-10-30",
+      45000,
+      2000
+     ]
+    ],
+    "racha": 1
+   },
+   "tarjeta": {
+    "nulo": false,
+    "filas": [
+     [
+      "Visa",
+      17567
+     ],
+     [
+      "Préstamo",
+      62433
+     ]
+    ]
+   },
+   "si": [
+    {
+     "hoja_intereses": 567,
+     "guardado": [
+      "2026-11-01",
+      17567,
+      567,
+      0
+     ],
+     "saldo": 0
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    }
+   ],
+   "30_oct_despues": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-05",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2026-10-30",
+      45000,
+      2000
+     ],
+     [
+      "Visa",
+      "2026-11-01",
+      17567,
+      567
+     ],
+     [
+      "Préstamo",
+      "2026-11-01",
+      62433,
+      15620
+     ]
+    ],
+    "racha": 1
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      17567,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-05",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2026-10-30",
+      45000,
+      2000
+     ],
+     [
+      "Visa",
+      "2026-11-01",
+      17567,
+      567
+     ],
+     [
+      "Préstamo",
+      "2026-11-01",
+      62433,
+      15620
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  },
+  "m1_sod": {
+   "30_oct_antes": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      17000
+     ],
+     [
+      "Préstamo",
+      781000
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-05",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2026-10-30",
+      45000,
+      2000
+     ]
+    ],
+    "racha": 1
+   },
+   "tarjeta": {
+    "nulo": false,
+    "filas": [
+     [
+      "Visa",
+      17567
+     ],
+     [
+      "Préstamo",
+      62433
+     ]
+    ]
+   },
+   "si": [
+    {
+     "hoja_intereses": 567,
+     "guardado": [
+      "2026-11-01",
+      17567,
+      567,
+      0
+     ],
+     "saldo": 0
+    },
+    {
+     "hoja_intereses": 15620,
+     "guardado": [
+      "2026-11-01",
+      62433,
+      15620,
+      0
+     ],
+     "saldo": 734187
+    }
+   ],
+   "30_oct_despues": {
+    "filas": [
+     [
+      "Préstamo",
+      35000,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      45000,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     13,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-05",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2026-10-30",
+      45000,
+      2000
+     ],
+     [
+      "Visa",
+      "2026-11-01",
+      17567,
+      567
+     ],
+     [
+      "Préstamo",
+      "2026-11-01",
+      62433,
+      15620
+     ]
+    ],
+    "racha": 1
+   },
+   "1_nov": {
+    "filas": [
+     [
+      "Préstamo",
+      62433,
+      true,
+      0
+     ],
+     [
+      "Visa",
+      17567,
+      true,
+      0
+     ]
+    ],
+    "terminas": [
+     12,
+     0,
+     "oct. 2027"
+    ],
+    "saldos": [
+     [
+      "Visa",
+      0
+     ],
+     [
+      "Préstamo",
+      734187
+     ]
+    ],
+    "intereses": [
+     [
+      "Préstamo",
+      "2026-10-05",
+      35000,
+      16000
+     ],
+     [
+      "Visa",
+      "2026-10-30",
+      45000,
+      2000
+     ],
+     [
+      "Visa",
+      "2026-11-01",
+      17567,
+      567
+     ],
+     [
+      "Préstamo",
+      "2026-11-01",
+      62433,
+      15620
+     ]
+    ],
+    "racha": 2
+   },
+   "errores": []
+  }
+ }
+}

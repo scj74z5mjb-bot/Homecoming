@@ -1,0 +1,34 @@
+{
+ "P1_igual_oraculo": 60,
+ "distintos": [],
+ "terminas_sin_atajo_igual_a_despues_de_anotar": 59,
+ "terminas_distintos": [
+  [
+   15,
+   [
+    65,
+    0,
+    "feb. 2032"
+   ],
+   {
+    "con_atajo_antes": [
+     65,
+     0,
+     "feb. 2032"
+    ],
+    "sin_atajo_antes": [
+     65,
+     0,
+     "feb. 2032"
+    ],
+    "despues_de_anotar_octubre": [
+     64,
+     0,
+     "ene. 2032"
+    ]
+   }
+  ]
+ ],
+ "errores_consola": 0,
+ "estados": 60
+}

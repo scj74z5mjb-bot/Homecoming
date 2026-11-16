@@ -1,0 +1,29 @@
+{
+ "corridas": [
+  {
+   "pendiente_3s_despues_de_cerrar": {
+    "marca": "A",
+    "swPend": true
+   },
+   "recarga_tras_tocar_Deudas_ms": 1419,
+   "pestana_despues": "today"
+  },
+  {
+   "pendiente_3s_despues_de_cerrar": {
+    "marca": "A",
+    "swPend": true
+   },
+   "recarga_tras_tocar_Deudas_ms": 1454,
+   "pestana_despues": "today"
+  },
+  {
+   "pendiente_3s_despues_de_cerrar": {
+    "marca": "A",
+    "swPend": true
+   },
+   "recarga_tras_tocar_Deudas_ms": 1406,
+   "pestana_despues": "today"
+  }
+ ],
+ "mediana_ms": 1419
+}
