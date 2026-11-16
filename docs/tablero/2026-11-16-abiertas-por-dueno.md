@@ -1,7 +1,7 @@
-# Filas abiertas por dueño (16 nov 2026, 23:00Z)
+# Filas abiertas por dueño (16 nov 2026, 23:15Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 60 filas abiertas o en curso.
+Total: 64 filas abiertas o en curso.
 
 
 ## App (28)
@@ -47,7 +47,7 @@ Total: 60 filas abiertas o en curso.
 - P146: Centrar el botón del ahorro en cero
 - P147: Rediseñar la pantalla del PRO
 
-## App · constructor v8 (13)
+## App · constructor v8 (17)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -61,6 +61,10 @@ Total: 60 filas abiertas o en curso.
 - K112: «Revisá una tasa»: dos errores posibles
 - K108: Póliza mayor que la cuota: no guardar y avisar
 - P159: Tasa que no se sabe: tarjeta arriba, después a próximos pasos
+- P161: Recorrido de hoy, con el paso «Anotar»
+- P162: Recorrido: quitar el globo «Esto pagás al mes»
+- P163: Recorrido del PRO: un paso en «Lo básico»
+- P164: Recorrido: cinco frases nuevas
 - P152: Aviso: plan de más de 1200 meses
 
 ## App + Revisión (1)
