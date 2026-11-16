@@ -88,7 +88,8 @@ AYUDA = (
     # textos de 6bu.11 que la referencia no tiene
     "function _t116(k){const T=" + json.dumps(T_REF, ensure_ascii=False) + ";return (T[S.lang]||T.es)[k];}\n"
     # 6bu.9 (116-Q12): el monto entero más chico con el que simulate deja todo en cero en el mes 1; null si con hi no termina en el mes 1
-    "function _owed116(W,hi,mt){const f=X=>simulate(W,X,mt).months===1,H0=Math.ceil(hi);if(!(hi>0)||!f(H0))return null;if(f(0))return 0;"
+    # 116-Q58 a (81cc2dfc): si con ₡0 ya queda todo en cero, no hay «lo que se debe» (antes `return 0`, y la referencia avisaba sin nada que pagar)
+    "function _owed116(W,hi,mt){const f=X=>simulate(W,X,mt).months===1,H0=Math.ceil(hi);if(!(hi>0)||!f(H0))return null;if(f(0))return null;"
     "let lo=0,H=H0;while(H-lo>1){const m=Math.floor((lo+H)/2);if(f(m))H=m;else lo=m;}return H;}\n"
     # 6bu.22 (116-Q23): sin espacios ni «%» al final; cifras con un separador como mucho (es el decimal); de 1 a 100, los dos incluidos
     "function _pct116(s){s=String(s==null?'':s).replace(/\\s/g,'').replace(/%$/,'');if(!/^\\d+(?:[.,]\\d+)?$/.test(s))return null;"
