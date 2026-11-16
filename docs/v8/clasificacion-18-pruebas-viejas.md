@@ -17,3 +17,10 @@ Clases: **Desactualizada** = la v8 cambió eso a propósito (fila o spec citada)
 | 13 | v760test.py b-01 | Desactualizada | Pide `text-align:center` en todo `.btn`; la v8 pone los botones de las hojas como filas de acción a la izquierda con «›» (`v8/css/01-corredor.css` l. 116–118). m-02 y m-11 ya pasan (802c4f5d). |
 | 14 | tui/u03.py | Desactualizada | Solo «Tu nombre» no se abre (guardar, campo y título en null); las otras 5 filas de Ajustes pasan. Con Ajustes en grupos (fila 24) esa fila queda en un grupo cerrado. |
 | 18 | v759test.py d1-01, -02, -04, -06, -08 | Desactualizada | Busca el rótulo «Este mes» y la v8 lo pone en mayúsculas («ESTE MES»). Las cifras coinciden: 40,000, 27,000 y 77,000 como espera; S.budget 44,655 = Hoy. El «None» sale de no hallar el rótulo. |
+| 9 | cuotastest.py (l. 446) | Desactualizada (ritmo) | Con el seguro del doble clic apagado (copia aparte, `__v8DobleClic=false`) PASA. Su 2.º «Agregar» llega antes de 700 ms. |
+| 11 | v751/en-01-t4.py | Desactualizada (ritmo) | Con el seguro apagado PASA. Toca «Agregar», cambia el tema y vuelve a tocar «Agregar» en menos de 700 ms. |
+| 12 | listatest.py (l23, l25) | Desactualizada | l23: ver fila 10. l25: con el seguro apagado PASA (ritmo). |
+| 15 | syncfix.py syn06 «tarjeta_sin_poliza» | Desactualizada (ritmo) | Con el seguro apagado PASA (89 s, todo bien). |
+| 16 | v758test.py p04, p05, p09, p13, p21 | Desactualizada | p04, p05 y p21 tocan `#extraCard`: fila 26 esconde el «extra» de Hoy («Anotar» en la barra). p09 abre una fila de Ajustes (fila 24, grupos). p13: el botón lleno SÍ es el tuyo («Por Prestamo Grande» en rgb(241,179,140)); falla porque compara con el color del botón de la v7. Sigue fallando igual con el seguro apagado. |
+
+**Nota para Revisión (seguro del doble clic, 6v8.19):** frena cualquier repetición de la MISMA acción antes de 700 ms, aunque sea otro formulario u otra deuda (campostest a9: dos deudas distintas). Una persona no llega a eso, pero 6 pruebas viejas sí. Decidir si las pruebas esperan 700 ms o si el seguro mira también el formulario.
