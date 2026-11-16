@@ -3768,7 +3768,7 @@ const wizNeedHtml=(n,f)=>n>0||f?`<p class="brk-note">${t('wz2_need',{need:money(
    una sola vez hacia arriba); si simulate no la confirma (con ₡1 menos tiene que no terminar), se busca con simulate: simulate manda */
 function owedAll(f,hi,ds,i1){if(!(hi>0)||!f(Math.ceil(hi)))return null;let g=0;for(let j=0;j<ds.length;j++){const d=ds[j];if(!(d.balance>.005))continue;const ty=debtType(d);if(ty==='cuotas'){if(d.balance>(d.min||0)+.005)return null;g+=cents(d.balance);continue;}
     g+=(ty==='loan'?(+d.ins||0):0)+cents(d.balance+Math.max(cents(d.balance*(+d.apr||0)/1200),i1?(+i1[j]||0):0));}
-  g=Math.ceil(cents(g)-1e-9);if(g>0&&g<=Math.ceil(hi)&&f(g)&&!f(g-1))return g;let lo=0,H=Math.ceil(hi);if(f(lo))return 0;while(H-lo>1){const m=Math.floor((lo+H)/2);if(f(m))H=m;else lo=m;}return H;}
+  g=Math.ceil(cents(g)-1e-9);if(g>0&&g<=Math.ceil(hi)&&f(g)&&!f(g-1))return g;let lo=0,H=Math.ceil(hi);if(f(lo))return null; /* v7.116 · 116-Q58 a · con ₡0 ya queda en cero: no hay nada que pagar, no hay «lo que se debe» */while(H-lo>1){const m=Math.floor((lo+H)/2);if(f(m))H=m;else lo=m;}return H;}
 /* v7.116 · spec 116-Q56 (K104, K105) · con qué se comprueba «lo que se debe»: el mismo cálculo que dice «Terminás» en Tu plan y en el paso 5 (planEndQ con simulate y monthPayments de ese pago al mes),
    así cuentan lo ya pagado este mes (6l S, 8e.5) y lo pagado este mes a deudas quitadas, que sale del mes 1 (8d.1). Verdadero si con X «Terminás» dice «este mes» (calN 0). La búsqueda (owedAll) no cambia.
    116-Q57 · además, cada fila no quitada de «Cuánto va a cada deuda» queda en cero (clears), está pagada o no tiene saldo: con céntimos o con un interés anotado mayor que el pago «Terminás» puede decir «este mes» sin eso, y para el aviso manda lo más estricto */
