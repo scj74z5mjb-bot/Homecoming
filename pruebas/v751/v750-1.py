@@ -53,7 +53,7 @@ async def main():
         ctx,pg,errs=await nueva(W=W)
         await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300); await pg.click('#onbName'); await pg.keyboard.insert_text(NOMBRE); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
         for v in ('4.000.000','150.000','700.000'):
-          await pg.fill('#onbIn',v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
+          await pg.fill('#onbIn',v); await pg.select_option('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
         await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes)
         await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(300)
         if await pg.evaluate("tourI>=0"): await pg.evaluate("endTour()")
@@ -70,7 +70,7 @@ async def main():
     if quiero('ajustes'):
       ctx,pg,errs=await nueva(); await con_emojis(pg)
       await pg.click('[data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('#view .door[data-k=pay]'); await pg.wait_for_timeout(400)   # 16a (6l Q): la hoja chica del día de pago
-      await pg.fill('#sPay','20'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400); await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+      await pg.select_option('#sPay','20'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400); await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       r=R['ajustes_solo_dia']={'nombre':cp(await pg.evaluate("S.name")),'dia':await pg.evaluate("S.payday"),'saludo':await pg.evaluate("document.querySelector('#view h1').innerText")}
       assert r['nombre']==cp(NOMBRE) and r['dia']==20 and r['saludo']=='Hola, '+NOMBRE,r
       allerr+=errs; await ctx.close()
@@ -92,7 +92,7 @@ async def main():
     if quiero('nuevas'):
       ctx,pg,errs=await nueva(); await con_emojis(pg)
       await pg.evaluate("shDebt('')"); await pg.wait_for_timeout(300)
-      await pg.fill('#dName',DEUDA); await pg.fill('#dBal','100.000'); await pg.fill('#dApr','10'); await pg.fill('#dMin','10.000'); await pg.fill('#dDue','3')
+      await pg.fill('#dName',DEUDA); await pg.fill('#dBal','100.000'); await pg.fill('#dApr','10'); await pg.fill('#dMin','10.000'); await pg.select_option('#dDue','3')
       await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
       await pg.evaluate("shYearly('')"); await pg.wait_for_timeout(300)
       await pg.fill('#yName',ANUAL); await pg.fill('#yAmt','80.000'); await pg.click('[data-action=yearly-save]'); await pg.wait_for_timeout(400)

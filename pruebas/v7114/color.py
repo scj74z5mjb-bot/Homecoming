@@ -236,7 +236,7 @@ async def extra_a(pg, ident, monto):
 async def agregar(pg, nombre, bal=100000, mn=5000, due=5, apr=20):
     await a_pestana(pg, 'debts')
     await pg.click('#view [data-action=edit][data-id=""]'); await esperar(pg, 500)
-    await pg.fill('#dName', nombre); await pg.fill('#dBal', str(bal)); await pg.fill('#dApr', str(apr)); await pg.fill('#dMin', str(mn)); await pg.fill('#dDue', str(due))
+    await pg.fill('#dName', nombre); await pg.fill('#dBal', str(bal)); await pg.fill('#dApr', str(apr)); await pg.fill('#dMin', str(mn)); await pg.select_option('#dDue', str(due))
     await pg.click('#sheet [data-action=debt-save]'); await esperar(pg, 600)
 
 

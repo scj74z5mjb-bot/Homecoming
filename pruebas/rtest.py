@@ -826,7 +826,7 @@ async def bienvenida(pg, debt, pay, sal):
     if await pg.locator('#onbName').count():
         await pg.click('[data-action=onb-skip]'); await quieto(pg, 250, 2500)
     for v in (debt, pay, sal):
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await quieto(pg, 250, 2500)
+        await pg.fill('#onbIn', v); await pg.select_option('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await quieto(pg, 250, 2500)
     await pg.click('[data-action=onb-h-skip]'); await quieto(pg, 250, 2500)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await quieto(pg, 250, 2500)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.evaluate(V8_ENTRAR); await quieto(pg, 400, 3000)
@@ -863,7 +863,7 @@ async def r14(nueva):
         await pg.click('.wiz [data-action=wiz-next]', timeout=4000); await quieto(pg, 300, 3000)
         if await pg.locator('#wType [data-v=card]').count():
             await pg.click('#wType [data-v=card]')
-        await pg.fill('#wName', 'Tarjeta'); await pg.fill('#wBal', '1000000'); await pg.fill('#wApr', '20'); await pg.fill('#wMin', '55500.50'); await pg.fill('#wDue', '10')
+        await pg.fill('#wName', 'Tarjeta'); await pg.fill('#wBal', '1000000'); await pg.fill('#wApr', '20'); await pg.fill('#wMin', '55500.50'); await pg.select_option('#wDue', '10')
         await pg.click('.wiz [data-action=wiz-next]'); await quieto(pg, 300, 3000)
         await pg.fill('#wBudget', '0'); await pg.dispatch_event('#wBudget', 'input'); await quieto(pg, 150, 2000)
         await pg.click('.wiz [data-action=wiz-next]'); await quieto(pg, 300, 3000)

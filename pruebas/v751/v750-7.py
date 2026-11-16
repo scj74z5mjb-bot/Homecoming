@@ -150,7 +150,7 @@ async def main(R):
       await A.evaluate(V8_ENTRAR); await w(A,150); await A.click('#tourSkip'); await w(A); await A.evaluate(TIPS+";save(true)")
       bu['bienvenida']=await A.evaluate(ok)
       await A.evaluate("wizOpen()"); await w(A,250); await A.click('[data-action=wiz-next]'); await w(A,250)
-      await A.fill('#wName','Tarjeta BCR'); await A.fill('#wBal','850000'); await A.fill('#wApr','38'); await A.fill('#wMin','60000'); await A.fill('#wDue','8')
+      await A.fill('#wName','Tarjeta BCR'); await A.fill('#wBal','850000'); await A.fill('#wApr','38'); await A.fill('#wMin','60000'); await A.select_option('#wDue','8')
       await A.click('[data-action=wiz-add]'); await w(A,250)
       for _ in range(10):
         acts=await A.evaluate("[...document.querySelectorAll('#view [data-action]')].map(e=>e.dataset.action)")
@@ -165,7 +165,7 @@ async def main(R):
         await w(A,250)
       bu['arma_tu_plan']=await A.evaluate(ok)
       await A.evaluate("closeSheet(true);shDebt('')"); await w(A)
-      await A.fill('#dName','Préstamo del carro'); await A.click('#dType [data-v=loan]'); await A.fill('#dBal','4200000'); await A.fill('#dApr','14'); await A.fill('#dMin','95000'); await A.fill('#dDue','')
+      await A.fill('#dName','Préstamo del carro'); await A.click('#dType [data-v=loan]'); await A.fill('#dBal','4200000'); await A.fill('#dApr','14'); await A.fill('#dMin','95000'); await A.select_option('#dDue','')
       if await A.is_visible('#dIns'): await A.fill('#dIns','12000')
       await A.click('[data-action=debt-save]'); await w(A,400)
       bu['deuda_nueva']=await A.evaluate(ok)

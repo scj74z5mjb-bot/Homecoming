@@ -140,7 +140,7 @@ async def bienvenida(pg, debo='850000', pago='60000', salario='700000', dia='15'
     await toque(pg, 'onb-next'); await pg.fill('#onbName', 'Ana'); await toque(pg, 'onb-next')
     await pg.fill('#onbIn', debo); await toque(pg, 'onb-next')
     await pg.fill('#onbIn', pago); await toque(pg, 'onb-next')
-    await pg.fill('#onbIn', salario); await pg.fill('#onbDay', dia); await toque(pg, 'onb-next')
+    await pg.fill('#onbIn', salario); await pg.select_option('#onbDay', dia); await toque(pg, 'onb-next')
     await toque(pg, 'onb-hw', nth=1); await toque(pg, 'onb-next'); await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(1500); await sin_recorrido(pg)
 
 
@@ -149,7 +149,7 @@ async def armar_plan(pg, de_mas='20000'):
     await toque(pg, 'wiz-open', ms=900); await toque(pg, 'wiz-next')
     for nombre, saldo, tasa, mn, dia, tipo, ultimo in (('Visa', '300000', '36', '15000', '20', 0, False), ('Carro', '500000', '18', '40000', '25', 1, True)):
         await toque(pg, 'wiz-type', ms=300, nth=tipo)
-        await pg.fill('#wName', nombre); await pg.fill('#wBal', saldo); await pg.fill('#wApr', tasa); await pg.fill('#wMin', mn); await pg.fill('#wDue', dia)
+        await pg.fill('#wName', nombre); await pg.fill('#wBal', saldo); await pg.fill('#wApr', tasa); await pg.fill('#wMin', mn); await pg.select_option('#wDue', dia)
         await toque(pg, 'wiz-next' if ultimo else 'wiz-add', ms=700)
     await pg.fill('#wBudget', de_mas); await toque(pg, 'wiz-next'); await pg.fill('#wFund', '0'); await toque(pg, 'wiz-next')
     await toque(pg, 'wiz-choose', ms=900); await toque(pg, 'wiz-finish', ms=1500); await sin_recorrido(pg)
@@ -309,7 +309,7 @@ async def c_sin_armar(b, base):
     ctx, pg, errs = await abrir(b, base, '2026-11-11'); await bienvenida(pg)
     for nombre, saldo, tasa, mn, dia, tipo in (('Visa', '300000', '36', '15000', '20', 'card'), ('Carro', '500000', '18', '40000', '25', 'loan')):
         await pestana(pg, 'debts'); await pg.locator('#view [data-action="edit"]:visible').last.click(); await pg.wait_for_timeout(800)     # «+ Agregar una deuda»
-        await pg.locator(f'#dType [data-v={tipo}]').click(); await pg.fill('#dName', nombre); await pg.fill('#dBal', saldo); await pg.fill('#dApr', tasa); await pg.fill('#dMin', mn); await pg.fill('#dDue', dia)
+        await pg.locator(f'#dType [data-v={tipo}]').click(); await pg.fill('#dName', nombre); await pg.fill('#dBal', saldo); await pg.fill('#dApr', tasa); await pg.fill('#dMin', mn); await pg.select_option('#dDue', dia)
         await toque(pg, 'debt-save', ms=1000)
     await mover(pg, '2026-11-15')
     S = await pg.evaluate(GUARDADO, KEY); R['ok_plan_sin_armar'] = S.get('planDone') is not True

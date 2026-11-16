@@ -235,7 +235,7 @@ async def main():
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
     b5={}
     for nm,q,n,due in [('Zapatos',15000,3,5),('Tele',20000,6,25)]:
-      await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wName',nm); await pg.fill('#wMin',str(q)); await pg.fill('#wLeft',str(n)); await pg.fill('#wDue',str(due)); await pg.wait_for_timeout(150)
+      await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wName',nm); await pg.fill('#wMin',str(q)); await pg.fill('#wLeft',str(n)); await pg.select_option('#wDue',str(due)); await pg.wait_for_timeout(150)
       b5['paso1_'+nm]=await pg.evaluate("$('wCuoR').textContent")
       await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(250)
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
@@ -265,7 +265,7 @@ async def main():
       ctx,pg,errs=await nueva(390,844,lang,clock='2026-10-10T10:00:00-06:00')
       await pg.evaluate("S.debts=[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}];S.payments=[];S.budget=25000;S.planDone=true;save();tab='debts';render()"); await pg.wait_for_timeout(250)
       await pg.click('#view .add[data-action=edit]'); await pg.wait_for_timeout(400)
-      await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dName','Tele'); await pg.fill('#dMin','15000'); await pg.fill('#dLeft','1'); await pg.fill('#dDue','5'); await pg.wait_for_timeout(150)
+      await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dName','Tele'); await pg.fill('#dMin','15000'); await pg.fill('#dLeft','1'); await pg.select_option('#dDue','5'); await pg.wait_for_timeout(150)
       hl=await pg.evaluate("$('dCuoR').textContent")
       R['b5_b_rotulo_'+lang]=await pg.evaluate("document.querySelector('label[for=dLeft]').textContent")   # la caja dice que la de este mes cuenta (texto para Wilmer)
       assert R['b5_b_rotulo_'+lang]==rotulo, R['b5_b_rotulo_'+lang]
@@ -425,7 +425,7 @@ async def main():
       R[f'wiz_vis_{W}']=vis; assert vis==[False,False,True,False,True,False], vis
       R[f'wiz_labels_{W}']=await pg.evaluate("[$('wMinL').textContent,$('wDueL').textContent,$('wTypeH').textContent,$('wCuoNote').textContent]")
       assert R[f'wiz_labels_{W}'][0]=='¿Cuánto pagás al mes?' and R[f'wiz_labels_{W}'][1]=='¿Qué día te la cobran?' and R[f'wiz_labels_{W}'][2]=='Pagás lo mismo cada mes hasta que se acaba. Con intereses, es Préstamo.' and R[f'wiz_labels_{W}'][3]=='Anotala solo si no viene en el pago de tu tarjeta.'   # v7.65 · spec 6n.9, anexo A n.º 51 y 55 · spec 6l T2 (antes: «Credix» en la ayuda y «Si esta cuota ya viene dentro del pago mínimo…»)
-      await pg.fill('#wName','Celular'); await pg.fill('#wMin','40,000'); await pg.fill('#wLeft','10'); await pg.fill('#wDue','5'); await pg.wait_for_timeout(100)
+      await pg.fill('#wName','Celular'); await pg.fill('#wMin','40,000'); await pg.fill('#wLeft','10'); await pg.select_option('#wDue','5'); await pg.wait_for_timeout(100)
       R[f'wiz_calc_{W}']=await pg.evaluate("$('wCuoR').textContent")
       assert R[f'wiz_calc_{W}']=='Te faltan ₡400,000. Termina en julio de 2027.', R[f'wiz_calc_{W}']   # 1 de octubre: la del 5 cae este mes; 10 cuotas → julio
       R[f'wiz_overflow_{W}']=await pg.evaluate("[document.documentElement.scrollWidth,[...document.querySelectorAll('#view input,#view button,#view .seg')].filter(e=>e.getBoundingClientRect().right>innerWidth+.5||e.getBoundingClientRect().left<-.5).length]")
@@ -441,7 +441,7 @@ async def main():
       assert await pg.evaluate("wiz.debts[wiz.debts.length-1].balance")==360000
       # sin cuotas que faltan: error propio, no se agrega
       n=await pg.evaluate("wiz.debts.length")
-      await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wName','Ropa'); await pg.fill('#wMin','20000'); await pg.fill('#wDue','3'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(200)
+      await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wName','Ropa'); await pg.fill('#wMin','20000'); await pg.select_option('#wDue','3'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(200)
       R[f'wiz_err_{W}']=await pg.evaluate("[$('wErr').textContent,wiz.debts.length]")
       assert R[f'wiz_err_{W}']==['Falta cuántas cuotas quedan.',n], R[f'wiz_err_{W}']
       # el paso 2 suma la cuota a «esos {mins}»
@@ -500,7 +500,7 @@ async def main():
     R['rotulo_lentes']=await pg.evaluate("$('wLeftL').textContent"); assert R['rotulo_lentes']=='¿Cuántas cuotas faltan?', R['rotulo_lentes']
     # una compra nueva con el mismo día sigue empezando este mes (3 cuotas el 20: octubre, noviembre, diciembre)
     await pg.click('.wiz [data-action=wiz-cancel-edit]'); await pg.wait_for_timeout(300)
-    await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wMin','25000'); await pg.fill('#wLeft','3'); await pg.fill('#wDue','20'); await pg.wait_for_timeout(100)
+    await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wMin','25000'); await pg.fill('#wLeft','3'); await pg.select_option('#wDue','20'); await pg.wait_for_timeout(100)
     R['termina_nueva']=await pg.evaluate("$('wCuoR').textContent"); assert R['termina_nueva']=='Te faltan ₡75,000. Termina en diciembre de 2026.', R['termina_nueva']
     R['rotulo_nueva']=await pg.evaluate("$('wLeftL').textContent"); assert R['rotulo_nueva']=='¿Cuántas cuotas faltan, contando la de este mes?', R['rotulo_nueva']
     await pg.evaluate("wiz=null;closeSheet(true);shDebt('k5')"); await pg.wait_for_timeout(300)
@@ -517,7 +517,7 @@ async def main():
     R['sheet_type_h']=await pg.evaluate("$('dCuoT').textContent"); assert R['sheet_type_h']=="You pay the same each month until it ends. With interest, it's a Loan.", R['sheet_type_h']   # spec 6l T2 (antes «record it as a Loan»)
     R['sheet_labels']=await pg.evaluate("[$('dMinL').textContent,document.querySelector('label[for=dDue]').textContent,document.querySelector('#dType [data-v=cuotas]').textContent]")
     assert R['sheet_labels']==['How much do you pay a month?','What day are you charged?','Installment purchase'], R['sheet_labels']
-    await pg.fill('#dName','Sofa'); await pg.fill('#dMin','30000'); await pg.fill('#dLeft','12'); await pg.fill('#dDue','9'); await pg.wait_for_timeout(100)
+    await pg.fill('#dName','Sofa'); await pg.fill('#dMin','30000'); await pg.fill('#dLeft','12'); await pg.select_option('#dDue','9'); await pg.wait_for_timeout(100)
     R['sheet_calc']=await pg.evaluate("$('dCuoR').textContent"); assert R['sheet_calc']=='You still owe ₡360,000. It ends in September 2027.', R['sheet_calc']   # 1 de octubre: la del 9 cae este mes; 12 cuotas → setiembre
     await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     d=await pg.evaluate("S.debts[S.debts.length-1]")
@@ -542,7 +542,7 @@ async def main():
     await pg.evaluate("shDebt('q8')"); await pg.wait_for_timeout(300)
     R['b4h_abre']=await pg.evaluate("[$('dMin').value,$('dLeft').value,$('dCuoR').textContent,$('dCuoT').textContent.includes('Préstamo')]")
     assert R['b4h_abre']==['15,000','3','Te faltan ₡35,000. Termina en diciembre de 2026.',True], R['b4h_abre']
-    await pg.fill('#dMin','15,000'); await pg.fill('#dDue','26'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    await pg.fill('#dMin','15,000'); await pg.select_option('#dDue','26'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     R['b4h_igual']=await pg.evaluate("(d=>[d.balance,d.min,d.due])(S.debts.find(d=>d.id==='q8'))"); assert R['b4h_igual']==[35000,15000,26], R['b4h_igual']
     await pg.evaluate("shDebt('q8')"); await pg.wait_for_timeout(300); await pg.fill('#dMin','14000'); await pg.wait_for_timeout(100)
     R['b4h_otra']=await pg.evaluate("$('dCuoR').textContent"); assert R['b4h_otra']=='Te faltan ₡42,000. Termina en diciembre de 2026.', R['b4h_otra']
