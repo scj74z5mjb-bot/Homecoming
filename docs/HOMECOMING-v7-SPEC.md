@@ -2841,7 +2841,7 @@ Se construye **U6** (6l U, «Horas: la última pregunta de la bienvenida, para t
 | Clave | Español | English | De dónde |
 |---|---|---|---|
 | `day_eb` | Por día | Per day | S1b; 8f 14 A |
-| `day_sub` | del mes, parejo | of the month, evenly | 8f 14 A |
+| `day_sub` | del mes, parejo *(v8: «repartido en todo el mes», 6v8.36)* | of the month, evenly *(v8: «spread over the whole month»)* | 8f 14 A |
 | `day_about` | unos {amount} | about {amount} | O10 A |
 | `day_days` | Entre {n} días, de un pago al siguiente | Over {n} days, payday to payday | S1b; inglés `dis-o10-ingles-dia` A (13 oct) |
 | `day_per` | {amount} por día | {amount} a day | S1b; ídem |
@@ -5856,6 +5856,12 @@ Una sola tarea en «Tus próximos pasos» para todas las deudas con «No la sé�
 - La tarjeta de arriba (6v8.28) no cambia.
 - Dicho en la maqueta: a 440 el título ocupa dos renglones; en inglés a 320, tres.
 - Capa `v8/js/63-tasa-titulo.js`; prueba `pruebas/v8/tasatitulo.cjs` (`MUTANTE=1` falla).
+
+### 6v8.36 · «Por día»: la línea chica dice «repartido en todo el mes» (fila 46; Wil 17 nov, tarjeta de 13:46:03Z; cambia 8f 14 A)
+- `day_sub` pasa de «del mes, parejo» / «of the month, evenly» a **«repartido en todo el mes» / «spread over the whole month»** (en minúscula, como antes). Texto aprobado en español e inglés.
+- Solo cambia esa línea: no cambia la cuenta (6o, C1), ni el rótulo «Por día», ni la hoja.
+- A 320 baja a dos renglones en los dos idiomas y la fila crece 12 px (dicho en la maqueta); a 440 y 390 va en un renglón.
+- Capa `v8/js/64-por-dia.js`; prueba `pruebas/v766/t66-dia.py` (el diccionario de `_v766.py` lleva el texto nuevo; con la app de antes falla).
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
