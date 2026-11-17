@@ -7762,16 +7762,18 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     box.dataset.firma = firma; cj.classList.add('ys-fuera'); cj.parentNode.insertBefore(box, cj); return true;
   }
 
+  // la caja del campo: su padre, o el de la envoltura del símbolo de la moneda (capa 66, 6v8.38: el campo va dentro de .mn-amt)
+  const caja = i => { const p = i.parentNode; return p && p.classList && p.classList.contains('mn-amt') ? p.parentNode : p; };
   // el deslizador: mueve el mismo campo de la app; el campo sigue ahí para escribir un monto exacto
   function deslizador(k){
-    const inp = document.getElementById('wAmt'); if (!inp || inp.parentNode.querySelector('.ys-rango')) return;
+    const inp = document.getElementById('wAmt'); if (!inp || caja(inp).querySelector('.ys-rango')) return;
     const T = tope(k), r = document.createElement('input'); r.type = 'range'; r.className = 'ys-rango'; r.min = 0; r.max = T.max; r.step = T.paso;
-    const lab = inp.parentNode.querySelector('label[for=wAmt]') || document.querySelector('#sheet label[for=wAmt]');
+    const lab = caja(inp).querySelector('label[for=wAmt]') || document.querySelector('#sheet label[for=wAmt]');
     r.setAttribute('aria-label', lab ? lab.textContent.trim() : '');
     const pinta = () => { const v = Math.min(T.max, Math.max(0, num('wAmt') || 0)); r.value = v; r.style.setProperty('--ys-p', (T.max ? v / T.max * 100 : 0).toFixed(2) + '%'); r.setAttribute('aria-valuetext', inp.value || '0'); };
     r.addEventListener('input', () => { inp.value = k === 'raise' ? String(r.value) : amtIn(+r.value); inp.dispatchEvent(new Event('input', { bubbles: true })); pinta(); });
     inp.addEventListener('input', pinta);
-    inp.parentNode.appendChild(r); pinta();
+    inp.parentNode.appendChild(r); pinta(); // hermano del campo, como pide la fila 33 (dentro de la envoltura del símbolo si la hay); la caja .ys-campo es la de afuera
   }
 
   function acomoda(){
@@ -7779,7 +7781,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     try {
       const sb = document.getElementById('sheetBody'), wr = document.getElementById('wRes'), ch = sb && sb.querySelector('.chips'); if (!wr || !ch) return;
       const on = ch.querySelector('.chip.on'), k = on ? on.dataset.k : '', campo = document.getElementById('wAmt');
-      pon(sb, 'ys'); pon(ch, 'ys-preg'); if (campo) pon(campo.parentNode, 'ys-campo'); pon(sb, 'ys-sin-campo', !campo);
+      pon(sb, 'ys'); pon(ch, 'ys-preg'); if (campo) pon(caja(campo), 'ys-campo'); pon(sb, 'ys-sin-campo', !campo);
       deslizador(k);
       const nueva = k !== kAntes; kAntes = k;
       const hecha = respuesta(wr), res = wr.querySelector('.ys-res');
