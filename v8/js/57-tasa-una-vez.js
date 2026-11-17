@@ -6,7 +6,11 @@
    La marca vive en S.tasaUnaVez = { d: el día (AAAA-MM-DD), ok: 1 con «Entendido» }: no en S.nudge, porque cleanNudge() de la base, al abrir la
    app, solo deja sus claves conocidas y la marca se perdía. No está en SH_KEYS (no viaja a la pareja); «Borrar todo» la borra. Sin texto nuevo.
    No sale con los datos de ejemplo, en la bienvenida, en Armá tu plan ni con el recorrido de Hoy (decisión de quien construye, dicha en 6v8.28).
-   window.__v8TasaUnaVez = false la apaga (solo pruebas: pruebas/v8/tasaunavez.cjs con MUTANTE=1). */
+   window.__v8TasaUnaVez = false la apaga (solo pruebas: pruebas/v8/tasaunavez.cjs con MUTANTE=1).
+   Revisión de 8b298021 (17 nov): al terminar la bienvenida, onbFinish() pinta Hoy y startTour() lo vuelve a pintar antes de abrir el recorrido
+   (tourI todavía es −1), así que la tarjeta salía debajo del recorrido. Ahora el recorrido de Hoy que falta (S.toured en false) también cuenta como
+   «recorrido abierto», y al terminarlo («Listo» o «Saltar») Hoy se vuelve a pintar para que la tarjeta salga ahí. window.__v8TasaUnaVezPendiente
+   = false apaga solo este arreglo (pruebas: MUTANTE=2); __v8TasaUnaVezSinRedibujar = true, solo el pintar al terminar (MUTANTE=3). */
 (function () {
   if (typeof stepsList !== 'function' || typeof render !== 'function' || typeof aprAssumed !== 'function' || typeof localISO !== 'function') return;
   window.__v8TasaUnaVez = true;
@@ -19,7 +23,8 @@
   const marcar = o => { const n = Object.assign({}, N(), o); S.tasaUnaVez = n.rateOk ? { d: n.rate, ok: 1 } : { d: n.rate }; save(true); };
   const deuda = () => S.debts.find(d => d.balance > .005 && d.type !== 'cuotas' && aprAssumed(d)) || null;
   const fuera = () => (typeof onb === 'function' && onb()) || (typeof wiz !== 'undefined' && wiz) || S.demo
-    || (typeof tourI === 'number' && tourI >= 0) || (!S.toured && S.tourStep && S.tourStep.t === 'today');
+    || (typeof tourI === 'number' && tourI >= 0) || (!S.toured && S.tourStep && S.tourStep.t === 'today')
+    || (!S.toured && window.__v8TasaUnaVezPendiente !== false);   // el recorrido de Hoy que falta: va a abrirse (o espera una hoja)
   // el día de la tarjeta ya pasó: «Entendido», o la fecha guardada es de antes de hoy
   const usada = () => { const n = N(); return typeof n.rate === 'string' && (!!n.rateOk || n.rate !== localISO()); };
 
@@ -60,6 +65,15 @@
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}        // el vidrio de los bloques se mide otra vez
   }
   (window.__v8runs = window.__v8runs || []).push(run);
+  // al terminar el recorrido de Hoy, Hoy se pinta otra vez: la tarjeta sale entonces (el día que toca)
+  if (typeof endTour === 'function') {
+    const fin = endTour;
+    endTour = function () {
+      const antes = !!S.toured, r = fin.apply(this, arguments);
+      if (on() && !antes && S.toured && window.__v8TasaUnaVezPendiente !== false && !window.__v8TasaUnaVezSinRedibujar) redibujar();
+      return r;
+    };
+  }
   // la app ya pintó Hoy al abrir, antes de que llegara esta capa: con una tasa supuesta se vuelve a pintar una vez (la tarjeta o el paso de primero)
   const alAbrir = () => { try { if (on() && typeof tab !== 'undefined' && tab === 'today' && deuda() && !fuera() && document.querySelector('#view .cr-hoja')
     && !document.querySelector('#view #tasaCard') && !(typeof sheetOpen === 'function' && sheetOpen())) render(true); } catch (e) {} };

@@ -4,7 +4,9 @@
 // teléfono). Si ese día Hoy ya trae otro aviso, va directo el paso. Con el 20 % de la bienvenida, apr_note_sh y después vuelve la nota pequeña.
 // Controles: datos de ejemplo, sin tasa supuesta y con la deuda en ₡0 no sale ni se marca. A 320 × 568 se mide cuánto de la tarjeta se ve sin
 // deslizar (info: la página ya dijo que no se ve entera).
-// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/tasaunavez.cjs · APP= otra index.html · MUTANTE=1 la apaga (tiene que fallar)
+// I (Revisión de 8b298021, 17 nov): al terminar la bienvenida de verdad (onbFinish(), la deuda con el 20 %), con el recorrido de Hoy abierto la
+// tarjeta no está, y tampoco se marcó el día; al tocar «Saltar» sale. Falla con 8b298021, con MUTANTE=2 (__v8TasaUnaVezPendiente = false) y con MUTANTE=3 (sin pintar Hoy al terminar).
+// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/tasaunavez.cjs · APP= otra index.html · MUTANTE=1 la apaga (tiene que fallar) · SOLO=I
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
@@ -19,6 +21,8 @@ async function pagina(ctx, fecha, prep, lang, tema, aviso) {
   const pg = await ctx.newPage(); const err = [];
   pg.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
   if (process.env.MUTANTE === '1') await pg.addInitScript(() => { window.__v8TasaUnaVez = false; });
+  if (process.env.MUTANTE === '2') await pg.addInitScript(() => { window.__v8TasaUnaVezPendiente = false; });
+  if (process.env.MUTANTE === '3') await pg.addInitScript(() => { window.__v8TasaUnaVezSinRedibujar = true; });
   await pg.clock.setFixedTime(new Date(fecha));
   await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof loadDemo === 'function');
   if (process.env.MUTANTE === '1') await pg.evaluate(() => { window.__v8TasaUnaVez = false; });
@@ -63,6 +67,29 @@ const leer = pg => pg.evaluate(LEER);
   const br = await chromium.launch({ executablePath: CHROME });
   const nuevo = (W, H, tema) => br.newContext({ serviceWorkers: 'block', viewport: { width: W, height: H }, colorScheme: tema === 'dark' ? 'dark' : 'light' });
 
+  const SOLO = process.env.SOLO || '';
+  // ---- I: por la bienvenida de verdad; la tarjeta espera a que se cierre el recorrido de Hoy
+  for (const lang of ['es', 'en']) for (const [W, H] of [[390, 844], [320, 568]]) {
+    const et = `${lang}_${W}_bienvenida`, ctx = await nuevo(W, H, 'light');
+    const { pg, err } = await pagina(ctx, D1, null, lang, 'light');
+    // durante onbFinish (y el render de startTour) se anota si la tarjeta llegó a estar en Hoy
+    await pg.evaluate(l => { try { localStorage.clear(); } catch (e) {} S.lang = l; window.__vioTarjeta = 0;
+      new MutationObserver(() => { if (document.querySelector('#view #tasaCard')) window.__vioTarjeta++; }).observe(document.getElementById('view'), { childList: true, subtree: true });
+      Object.assign(onbData, { debt: 2500000, pay: 90000, sal: 650000, name: '', hw: 0, hwSup: false, hwOther: false, day: '15' }); onbFinish(); }, lang);
+    await pg.waitForTimeout(1500);
+    const A = await pg.evaluate(() => ({ tour: typeof tourI === 'number' && tourI >= 0, tab, vio: window.__vioTarjeta, hay: !!document.querySelector('#view #tasaCard'),
+      marca: (JSON.parse(localStorage.getItem('homecoming.v7.proto')) || {}).tasaUnaVez || null, d: S.debts[0] && { apr: S.debts[0].apr, sup: !!S.debts[0].aprAssumed } }));
+    ok(A.tour && A.tab === 'today' && A.d && A.d.apr === 20 && A.d.sup, `${et}: control: después de la bienvenida no está el recorrido de Hoy con la deuda al 20 % (${JSON.stringify(A)})`);
+    ok(!A.hay && !A.vio, `${et}: con el recorrido de Hoy abierto la tarjeta de la tasa salió (${JSON.stringify(A)})`);
+    ok(!A.marca, `${et}: con el recorrido abierto ya se marcó el día de la tarjeta (${JSON.stringify(A.marca)})`);
+    await pg.click('#tourSkip'); await pg.waitForTimeout(1200);
+    const B = await leer(pg), tb = await pg.evaluate(() => ({ tour: tourI, toured: !!S.toured, tab }));
+    ok(tb.tour < 0 && tb.toured && tb.tab === 'today', `${et}: control: «Saltar» no cerró el recorrido (${JSON.stringify(tb)})`);
+    ok(B.hay && B.vis && B.txt === B.espera20, `${et}: al cerrar el recorrido no sale la tarjeta con el 20 % (${B.hay}, «${B.txt}»)`);
+    ok(B.N && B.N.rate === '2026-11-11', `${et}: al salir la tarjeta no se marcó el día (${JSON.stringify(B.N)})`);
+    ok(err.length === 0, `${et}: errores ${JSON.stringify(err)}`); await ctx.close();
+  }
+  if (SOLO === 'I') { await br.close(); console.log(`tasaunavez: ${casos - fallas.length} de ${casos}`); fallas.forEach(f => console.log('FALLA ' + f)); process.exit(fallas.length ? 1 : 0); }
   // ---- A: el primer día, a cada ancho, día y noche, ES y EN
   for (const lang of ['es', 'en']) for (const [W, H] of [[440, 956], [390, 844], [320, 568]]) for (const tema of ['light', 'dark']) {
     const et = `${lang}_${W}_${tema}`, ctx = await nuevo(W, H, tema);
