@@ -36,6 +36,8 @@ v7.116 (puesta al día el 14 nov): APP_V 7.116 y caché homecoming-v7.116 (regla
   en las filas), 6bu.8 (la fila con dueMin), 6bw.4 («Pagadas ✓»), 6bu.9 (wz_budget_all en el paso 2), 6bu.17 (menos de ₡1 no se anota), 6bu.21 a 6bu.23 (¿Y si…?), 6bv.2 («Lo de más va a» con more0) y 6bx.4 (Ajustes no abre en
   la bienvenida); `achWait` en lo guardado (6bx.5 c); y las claves nuevas o cambiadas del diccionario (6bu.11, 6cc.3, 6bw.4) con el texto del spec.
   IGUAL116_SIN=parche deja uno fuera (la prueba tiene que fallar).
+  spec 6bu.9 con 116-Q56, Q57 y Q58 (16 nov, permitido7116 F): el aviso del paso 2 se comprueba como en igual7112 (en la pantalla de la nueva, y la nueva
+  sin aviso se compara con la referencia sin el parche 6bu9_todo).
   Cualquier otra versión (APP_V fuera de VERSIONES) hace fallar la prueba. FALLAS=archivo guarda TODOS los estados distintos (la salida trae solo 8).
 Todo lo demás se compara letra por letra (números de plan(), simulate(), monthParts(), monthPayments(), freeCash(), etc.; Hoy, Deudas, Tu plata, Progreso
 y Ajustes enteros; hojas; CSV; .ics). Cualquier otra diferencia, aunque sea ₡1, hace fallar la prueba.
@@ -89,6 +91,7 @@ async def main():
     vs = I.git('show', I.REF + ':app/index.html').decode('utf-8')
     assert vs.count(S_VIEJO_68) == 1 and vs.count(I13.H_VIEJO) == 1, 'la referencia no tiene el paso del aguinaldo como se esperaba'
     v68 = vs.replace(S_VIEJO_68, I13.S_SPEC).replace(I13.H_VIEJO, I13.H_SPEC)   # spec 6bn.8 b
+    v68_sin6bu9 = Q.parchear(v68, sin=Q.sin_env() | {'6bu9_todo'})   # v7.116 · spec 6bu.9 (116-Q56, Q57, Q58): lo que se ve sin el aviso (permitido7116, F)
     v68 = Q.parchear(v68)   # v7.116 · spec 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.17, 6bu.21 a 6bu.23, 6bv.2 y 6bx.4 (v7116/permitido7116.py)
     viejo = P.parchear_ref(v68).encode('utf-8')   # spec 6bq.5b 1 y 2, 6bq.2
     viejo_sin6bq = v68.encode('utf-8')   # el control: sin los parches de 6bq
@@ -103,6 +106,7 @@ async def main():
         casos = [c for c in casos if c[0].startswith(tuple(os.environ['SOLO'].split(',')))]; nf = len([c for c in casos if not c[0].startswith('azar')])
     cuenta = P.cuenta_nueva()
     CQ = Q.cuenta_nueva()   # v7.116 · spec 6bx.5 c: achWait
+    CP = Q.cuenta_p2()   # v7.116 · spec 6bu.9 con 116-Q56, Q57 y Q58: el aviso del paso 2 (I.LEER ya lo lee, permitido7116 F)
     R = {'resumen': 'igual_color', 'html': I.HTML, 'ref': I.REF, 'appv': APP_V, 'casos': 0, 'acciones': 0, 'hojas_leidas': 0, 'fallan': [],
          'vieja_con_color': 0, 'nueva_sin_color_en_estado_con_deudas': [],
          'control_6bq_n': 0, 'control_6bq_deudas': 0, 'control_6bq_hoy': 0, 'control_6bq2': 0}
@@ -111,6 +115,8 @@ async def main():
         br = await p.chromium.launch(executable_path=I.CHROME)
         pgs = [await I.abrir(br, nuevo, False, 'nueva', F0), await I.abrir(br, viejo, True, 'vieja', F0)]
         pg_sin6bq = await I.abrir(br, viejo_sin6bq, True, 'vieja sin 6bq', F0)
+        pg_sin6bu9 = await I.abrir(br, P.parchear_ref(v68_sin6bu9).encode('utf-8'), True, 'vieja sin 6bu9_todo', F0)   # permitido7116, F
+        pg_medir = await I.abrir(br, nuevo, False, 'nueva (medir el aviso del paso 2)', F0)   # permitido7116, F
         dic = [json.loads(await pg.evaluate("()=>JSON.stringify({es:I18N.es,en:I18N.en})")) for pg in pgs]
         R['diccionario'] = I.revisar_diccionario(*dic)   # lo que cambió (para leerlo)
         # v7.114: solo las claves de permitido7114.TEXTOS con el texto del spec en los dos idiomas (entre ellas las 14 dcol_* de 6bp.2 y 6bp.4); save_fail en inglés no
@@ -136,6 +142,8 @@ async def main():
             Q.normaliza(a, CQ)   # v7.116 · spec 6bx.5 c: achWait se quita de lo guardado de la nueva y se revisa
             P.normaliza(a, cuenta); P.normaliza_ref(b)   # v7.114 · lo permitido (permitido7114, C): se quita de la nueva y se cuenta
             a6, b6 = copy.deepcopy(a), copy.deepcopy(b)
+            c9 = P.normaliza_ref(await I.cargar_leer(pg_sin6bu9, st, dia, wiAmt, xAmt, F0, nom)) if Q.p2_ref_si_nueva_no(a, b) else None
+            Q.quitar_aviso_p2(a6, b6, c9, CP)   # v7.116 · spec 6bu.9 (116-Q56, Q57, Q58): el renglón wz_budget_all se revisa aparte, abajo
             m6 = P.permitir_6bs(a6, b6, cuenta)   # v7.114 · spec 6bs (N3, N4 y N5): las compras a cuotas de las tres clases se comprueban contra el spec y se tapan en copias
             dif, pant = I.comparar(a6, b6)
             if m6: dif['cuotas_6bs'] = m6
@@ -164,6 +172,11 @@ async def main():
                 if m6a: dif['cuotas_6bs_despues_de_tocar'] = m6a
                 if A[0] != A[1]:
                     dif['despues_de_tocar'] = I.primera_dif(A[0], A[1])
+            # v7.116 · spec 6bu.9 con 116-Q56, 116-Q57 y 116-Q58 (permitido7116, F): el aviso del paso 2 contra la regla, medida en la pantalla de la nueva
+            await I.cargar(pg_medir, st, dia, F0)
+            if nom in I.POST: await pg_medir.evaluate("(v)=>{S.debts[0].balance=v;}", I.POST[nom])
+            mp2 = Q.revisar_p2(a, b, await Q.medir_p2(pg_medir, a), CP, nom)
+            if mp2: dif['aviso_p2_6bu9'] = mp2
             if dif:
                 R['fallan'].append({'caso': nom, 'dia': dia, 'que': dif})
                 if pantalla is None and pant:
@@ -179,7 +192,8 @@ async def main():
     R['ok_controles'] = (cuenta['color_bien'] > 0 and cuenta['color_6_a_11'] > 0 and cuenta['color_raro'] == 0 and cuenta['filas_color'] > 0 and not cuenta['fila_en_otro_lado']
                          and R['vieja_con_color'] == 0 and cuenta['pd30'] > 0 and cuenta['yp'] > 0 and cuenta['yp_filas_mes'] > 0 and cuenta['cero_nbsp'] > 0
                          and R['control_6bq_deudas'] > 0 and R['control_6bq_hoy'] > 0 and R['control_6bq2'] > 0
-                         and Q.ok_cuenta(CQ))   # v7.116 · spec 6bx.5 c: achWait visto con algo adentro y nunca raro
+                         and Q.ok_cuenta(CQ) and Q.ok_p2(CP))   # v7.116 · 6bu.9: el aviso del paso 2 nunca contra la regla, y visto saliendo y no saliendo
+    R['aviso_p2'] = {k: (v if not isinstance(v, list) else len(v)) for k, v in CP.items()}   # v7.116 · spec 6bu.9 (116-Q56, Q57, Q58); antes: achWait visto con algo adentro y nunca raro
     if os.environ.get('FALLAS'):   # todos los estados distintos, para leerlos uno por uno (la salida trae solo los 8 primeros)
         json.dump({'fallan': R['fallan'], 'errores': I.ERRS}, open(os.environ['FALLAS'], 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     R['fallan_n'] = len(R['fallan']); R['fallan'] = R['fallan'][:8]; R['pantalla_del_primero'] = pantalla
