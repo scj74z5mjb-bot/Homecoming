@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 66 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 63 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
@@ -14,7 +14,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 - Hoy (16 nov 21:33–21:35Z, PASE-V8 fila 38), constructor v8: P156 «Hoy ordenado», P157 «Tocaba pagar el {date}.», P158 «Arriba del todo». K112: comprobar dos errores posibles de «Revisá una tasa». P159: la tasa que no se sabe, «Una vez arriba y después el paso» (aprobada 22:55Z), constructor v8.
 - Recorrido (16 nov 23:06–23:08Z, PASE-V8 fila 39), constructor v8: P161 «El recorrido de hoy, con Anotar», P162 sin el globo «Esto pagás al mes», P163 el PRO en un paso, P164 cinco frases nuevas ES y EN.
 - PRO (16 nov 23:31–23:32Z, PASE-V8 fila 40), constructor v8: P165 la pantalla «Con «Lo que viene»», P166 sus textos ES y EN. P147 (el diseño) quedó hecho. P168 (17 nov 02:01Z): Wil pide repensar cómo se mercadea el PRO; choca con la línea de P166. Diseño.
-- P160 (pregunta para Wil, después de la v8 según la directora): si este mes ya pagó una deuda, ¿«lo que se debe» incluye lo pagado? Sale de la comparación con Kimi (K113: 528 de 588, sin errores de la app).
+- P160 (pregunta para Wil; «después» con su «Ok» del 17 nov 06:22Z): si este mes ya pagó una deuda, ¿«lo que se debe» incluye lo pagado? Sale de la comparación con Kimi (K113: 528 de 588, sin errores de la app).
 - P147: rediseñar la pantalla «Presupuesto PRO» para la beta (16:32Z), Diseño el lunes. Falta decidir si nombra los escenarios, que llegan después de la beta.
 - K104 y K105 (15 nov, Revisión): dos errores de la v7.116 en el aviso «pagás todas tus deudas de una vez» (faltan ₡8,240; llegan ₡52,000 de ₡152,000). App.
 - P149: el seguro del doble toque también frena «No, me falta pagar» (16 nov, «A»). K106: el punto de «Tu lista» sale blanco, ¿error? Los dos, constructor v8.

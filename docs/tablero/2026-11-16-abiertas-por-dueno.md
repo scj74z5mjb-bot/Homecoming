@@ -1,8 +1,7 @@
-# Filas abiertas por dueño (17 nov 2026, 02:05Z)
+# Filas abiertas por dueño (17 nov 2026, 06:25Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 66 filas abiertas o en curso.
-
+Total: 63 filas abiertas o en curso.
 
 ## App (28)
 
@@ -93,18 +92,7 @@ Total: 66 filas abiertas o en curso.
 
 - P047: Cerrar lo que dejaron abierto los hilos (en curso)
 
-## Directora + Wil (1)
-
-- P059: Ronda adversarial con agentes (primero 4)
-
 ## Narrativa (1)
 
 - P112: Mensaje: ahorrar, pagar menos intereses, vivir mejor
 
-## Wil (1)
-
-- P160: ¿«Lo que se debe» incluye lo pagado este mes?
-
-## Wil + Directora (1)
-
-- P124: Revisión final con el otro LLM de Wil
