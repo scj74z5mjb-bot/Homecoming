@@ -5,3 +5,6 @@
 .mn-amt>.mn-sym{position:absolute;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;color:var(--cr-muted);line-height:1;white-space:nowrap}
 .brk-row .mn-amt,.rc-row .mn-amt{display:inline-block;vertical-align:middle}
 .mn-linea{margin:8px 0 0}
+/* hallazgo 2 de Revisión (17 nov, sacude.cjs): el símbolo se sacude con el campo (la misma animación de input.shake), y se queda quieto con reducir movimiento */
+.mn-amt>input.shake~.mn-sym{animation:hcShake .32s ease}
+@media (prefers-reduced-motion:reduce){.mn-amt>input.shake~.mn-sym{animation:none}}

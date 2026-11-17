@@ -1,4 +1,5 @@
-// Copia de la sonda de Revisión (17 nov, revision/2026-11-17-v8-filas-44-46-48b-guiones/fila47/), igual salvo esta cabecera y las rutas por defecto.
+// Copia de la sonda de Revisión (17 nov, revision/2026-11-17-v8-filas-44-46-48b-guiones/fila47/giro.cjs), igual salvo esta cabecera, las rutas por defecto y el hallazgo 6
+// (los grupos del PRO con el PRO prendido, y cada pantalla tiene que tener campos).
 // Falla con 1a8f15cc. VIEJA = una app sin la capa 66: git worktree add /tmp/claude-0/wt-3afd 3afd7e72. Uso (desde pruebas/): NODE_PATH=$(npm root -g) VIEJA=/tmp/claude-0/wt-3afd/app/index.html node v8/moneda-giro.cjs
 // Revisión 17 nov · fila 47: la capa 66 puede fijar el ancho de la envoltura en px (w.style.width = antes+'px') cuando el campo cambia de ancho
 // al envolverlo. Pregunta: ¿qué campos quedan con ancho fijo, y al girar el teléfono (o cambiar el ancho de la ventana) sin otro render, el campo
@@ -16,7 +17,7 @@ const P = {
   'gasto-del-año': () => { shYearly(); },
   'pago-extra': () => { shExtra(); },
   'y-si': () => { shWhatIf('extra'); },
-  'pro-grupos': () => { shBgSplit(); },
+  'pro-grupos': () => { S.pro = Object.assign({}, S.pro && typeof S.pro === 'object' ? S.pro : {}, { on: true }); save(true); shBgSplit(); },   // hallazgo 6 de Revisión: sin el PRO prendido la hoja no tiene campos
   'pro-a-mano': () => { shHand(); },
   'bienvenida-2': () => { S.onboarded = false; S.debts = []; onbStep = 2; render(); },
   // agregadas después de la revisión independiente (corrida aparte con SOLO=…)
@@ -49,6 +50,7 @@ const medir = pg => pg.evaluate(() => [...document.querySelectorAll('input[data-
       const f = await abrir(br, (process.env.NUEVA || require('path').join(__dirname, '..', '..', 'app', 'index.html')), a[0], a[1], fn.toString()), fresco = await medir(f.pg);
       const v = await abrir(br, process.env.VIEJA, de[0], de[1], fn.toString()); await v.pg.setViewportSize({ width: a[0], height: a[1] }); await v.pg.waitForTimeout(600); const viejo = await medir(v.pg);
       const id = `${nom} ${de[0]}→${a[0]}`;
+      reg(tras.length > 0, `${id}: la pantalla no tiene campos de monto que medir`);   // hallazgo 6: una pantalla sin campos pasaba sin medir nada
       reg(tras.length === viejo.length, `${id}: ${tras.length} campos con la capa, ${viejo.length} sin ella`);
       for (const c of tras) { const o = viejo.find(x => x.id === c.id), fr = fresco.find(x => x.id === c.id);
         reg(c.der <= c.vw + .5 && c.x >= -.5, `${id} #${c.id}: fuera de la pantalla (x ${c.x}, derecha ${c.der}, pantalla ${c.vw})`);
