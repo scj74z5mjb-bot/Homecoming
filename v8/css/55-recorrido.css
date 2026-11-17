@@ -1,3 +1,8 @@
 /* spec 6v8.29 (fila 39): los puntos de la tarjeta del recorrido, a 8 px entre sí (venían a 6; la regla de Wil de 8 px como mínimo). Lo único de la
    burbuja que cambia frente a «se queda como en la 7.114». Sin colores, letras ni radios nuevos. */
 .tour .tour-dots{gap:8px}
+/* arreglo del 17 nov (regla 9 de v8/js/59-recorrido-ajuste.js): el alto de la barra de estado del iPhone, para el recorrido. La capa 59 mide la sonda
+   (.rec39-sonda, que no se ve ni ocupa lugar) y deja el marco y la tarjeta debajo de la barra. Una prueba la simula con :root{--rec39-barra:62px}.
+   No comprobado en iPhone. */
+:root{--rec39-barra:env(safe-area-inset-top,0px)}
+.rec39-sonda{position:fixed;left:0;top:0;width:0;height:var(--rec39-barra,0px);visibility:hidden;pointer-events:none}

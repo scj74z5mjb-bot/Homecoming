@@ -6,6 +6,22 @@ const S0 = '';
 const { abrir, pestana } = require(path.join(__dirname, 'hm.cjs'));
 const AQUI = __dirname;
 const ALTO = { 320: 568, 360: 740, 375: 667, 390: 844, 393: 852, 402: 874, 414: 896, 430: 932, 440: 956 };
+// arreglo del 17 nov (regla 9 de la capa 59) · la barra de estado del iPhone, SIMULADA (Chromium no la tiene; no comprobado en iPhone): su alto por ancho de pantalla.
+//   sim 'env':    env(safe-area-inset-top) de verdad, por CDP (Emulation.setSafeAreaInsetsOverride, solo Chromium; como pruebas/v7661test.py). Nada más se toca: el body
+//                 toma su relleno (6p), el encabezado sus 48 px de aire (6p.1 a) y --rec39-barra su valor por defecto. Es la que prueba la cadena entera.
+//   sim 'cuerpo': lo mismo con CSS, sin CDP: body{padding-top}, .brand-bar{padding-top:48px} y :root{--rec39-barra}.
+//   sim 'raiz':   la simulación de Diseño del 16 nov (:root{padding-top}): la app de base no sabe de la barra; solo la capa 59, por --rec39-barra.
+const BARRA = { 440: 62, 390: 47, 320: 20 };
+async function simBarra(pg, w, sim) {
+  const b = BARRA[w]; if (!b) throw new Error('no hay barra simulada para el ancho ' + w); if (!['env', 'cuerpo', 'raiz'].includes(sim)) throw new Error('simulación de barra desconocida: ' + sim);
+  if (sim === 'env') { const cdp = await pg.context().newCDPSession(pg); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: b, topMax: b, left: 0, right: 0, bottom: 0, bottomMax: 0 } }); }
+  else await pg.addStyleTag({ content: sim === 'raiz' ? `:root{padding-top:${b}px;--rec39-barra:${b}px}` : `:root{--rec39-barra:${b}px}body{padding-top:${b}px!important}.brand-bar{padding-top:48px!important}` });
+  await pg.waitForTimeout(300);
+  // la simulación tiene que haber entrado: el body (env, cuerpo) o :root (raiz) llevan el relleno de la barra
+  const hay = await pg.evaluate(() => [parseFloat(getComputedStyle(document.body).paddingTop) || 0, parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0]);
+  if (Math.round(hay[sim === 'raiz' ? 1 : 0]) !== b) throw new Error(`la barra simulada (${sim}) no entró: el relleno mide ${hay.join(' / ')} y se esperaban ${b} px`);
+  return b;
+}
 
 // (en la maqueta, capa elegía la propuesta; aquí se mide siempre la app)
 async function abrirCapa(br, o) {
@@ -114,12 +130,17 @@ function medirEnPagina() {
   // ---- la barra
   const navR = rc(nav), tabs = nav ? [...nav.querySelectorAll('.tab')].map(b => { const lab = lineas(b)[0], ic = b.querySelector('svg'); return { t: b.textContent.trim(), on: b.classList.contains('on'), tab: b.dataset.tab || 'anotar', r: rc(b), lab: lab ? { x: +lab.x.toFixed(1), r: +lab.r.toFixed(1), y: +lab.y.toFixed(1), b: +lab.b.toFixed(1) } : null, ic: rc(ic) }; }) : [];
   // ---- el corte: si el marco no llega al final de lo iluminado, ¿por dónde corta?
-  let corte = null;
+  let corte = null, corteArr = null;
   if (H && E && !enBarra) {
     const fuera = lineas(el).filter(q => q.y > H.b - 2 || q.b < H.y + 2);
+    const tintaU = u => { const ls = lineas(u); u.querySelectorAll('img,svg,.tp-q').forEach(d => { if (vis(d)) { const b = d.getBoundingClientRect(); ls.push({ y: b.top, b: b.bottom }); } }); return ls.length ? { top: Math.min(...ls.map(q => q.y)), bottom: Math.max(...ls.map(q => q.b)) } : null; };
+    const filas = () => [...el.querySelectorAll('button,.row-btn,.sw-row,li,.cajita')].filter(vis).filter(u => u.getBoundingClientRect().height < 220).map(tintaU);
+    // arreglo del 17 nov (regla 10 de la capa 59) · el corte por arriba: si hay tinta de lo iluminado encima del marco, el filo de arriba tampoco parte una fila ni queda a menos de 5 px de la tinta
+    const arriba = lineas(el).filter(q => q.b < H.y + 2);
+    if (arriba.length) { const y = H.y + 1.5; corteArr = { y: H.y, unidadPartida: filas().filter(b => b && b.top < y - 2 && b.bottom > y + 2).length, tinta: lineas(el).filter(q => q.b > y - 4.5 && q.y < y + 6.5).map(q => q.t), fuera: arriba.length }; }
     if (fuera.length) {
-      const y = H.b - 1.5, tintaU = u => { const ls = lineas(u); u.querySelectorAll('img,svg,.tp-q').forEach(d => { if (vis(d)) { const b = d.getBoundingClientRect(); ls.push({ y: b.top, b: b.bottom }); } }); return ls.length ? { top: Math.min(...ls.map(q => q.y)), bottom: Math.max(...ls.map(q => q.b)) } : null; };
-      const unidades = [...el.querySelectorAll('button,.row-btn,.sw-row,li,.cajita')].filter(vis).filter(u => u.getBoundingClientRect().height < 220).map(tintaU).filter(b => b && b.top < y - 2 && b.bottom > y + 2);
+      const y = H.b - 1.5;
+      const unidades = filas().filter(b => b && b.top < y - 2 && b.bottom > y + 2);
       const tinta = lineas(el).filter(q => q.y < y + 4.5 && q.b > y - 6.5).map(q => q.t);   // tinta a menos de 5 px del filo de adentro del marco (o debajo de él)
       corte = { y: H.b, seVe: +((Math.min(E.b, H.b) - Math.max(E.y, H.y)) / E.h * 100).toFixed(0), unidadPartida: unidades.length, tinta, fuera: fuera.length };
     }
@@ -127,7 +148,7 @@ function medirEnPagina() {
   const btn = [...card.querySelectorAll('button')].filter(vis).map(b => ({ t: b.textContent.trim(), r: rc(b) }));
   const cab = document.querySelector('header'), hdr = cab && vis(cab) ? rc(cab) : null;
   return { i: tourI, n: tourL.length, tb: tourTab, tab, sel: x.sel, kt: x.t, kb: x.b, titulo: document.getElementById('tourT').textContent, texto: document.getElementById('tourB').textContent, cuenta: document.getElementById('tourN').textContent,
-    lado: card.dataset.side, cls: card.className, vw, vh, el: E, hueco: H, tarjeta: C, tarjetaCorta: card.scrollHeight > card.clientHeight + 1, gap: gap == null ? null : +gap.toFixed(1), asoma, globos, nav: navR, tabs, enBarra, corte, btn, hdr,
+    lado: card.dataset.side, cls: card.className, vw, vh, el: E, hueco: H, tarjeta: C, tarjetaCorta: card.scrollHeight > card.clientHeight + 1, gap: gap == null ? null : +gap.toFixed(1), asoma, globos, nav: navR, tabs, enBarra, corte, corteArr, btn, hdr,
     pulso: [...document.querySelectorAll('.tour-tap,.sw-tdot')].filter(vis).map(rc), mnTot: vis(document.getElementById('mnTot')), bgCard: vis(document.getElementById('bgCard')), modo: document.documentElement.dataset.rec39modo || '' };
 }
 // dónde está en la pantalla lo que la frase nombra (lista de selectores o de funciones en texto): corre en la página
@@ -146,7 +167,7 @@ function nombradoEnPagina(lista) {
     const r = es.map(e => { const b = tinta(e), A = Math.max(1, b.width * b.height);
       const ih = Math.max(0, Math.min(b.right, H.right) - Math.max(b.left, H.left)) * Math.max(0, Math.min(b.bottom, H.bottom) - Math.max(b.top, H.top));
       const ic = Math.max(0, Math.min(b.right, C.right) - Math.max(b.left, C.left)) * Math.max(0, Math.min(b.bottom, C.bottom) - Math.max(b.top, C.top));
-      return { dentro: +(ih / A).toFixed(2), tapado: +(ic / A).toFixed(2) }; });
+      return { dentro: +(ih / A).toFixed(2), tapado: +(ic / A).toFixed(2), y: +b.top.toFixed(1), b: +b.bottom.toFixed(1) }; });   // y, b: dónde está, para ver cuánto le falta al filo del marco
     return { n: q.n, hay: es.length, mejor: r.sort((a, b) => b.dentro - a.dentro)[0], min: q.min || 1 };
   });
 }
@@ -156,11 +177,11 @@ function nombradoEnPagina(lista) {
 const MIN = 8;
 function reglas(m, nombrado) {
   const D = [], f = (regla, que) => D.push({ regla, que });
-  const H = m.hueco, C = m.tarjeta, n1 = v => Math.round(v * 10) / 10;
+  const H = m.hueco, C = m.tarjeta, n1 = v => Math.round(v * 10) / 10, B = m.barra || 0;   // m.barra: el alto de la barra de estado simulada (auditar.cjs, BARRAS=); sin ella, 0
   if (!H) { f('fuera', 'no hay marco: lo que el paso ilumina no se ve'); return D; }
   // 1 · marco cortado por el borde de la pantalla, o a menos de 8 px
-  { const q = []; if (H.x < MIN - .5) q.push('izquierda ' + n1(H.x)); if (m.vw - H.r < MIN - .5) q.push('derecha ' + n1(m.vw - H.r)); if (H.y < MIN - .5) q.push('arriba ' + n1(H.y)); if (m.vh - H.b < MIN - .5) q.push('abajo ' + n1(m.vh - H.b));
-    if (q.length) f('marco-borde', 'el marco queda a menos de 8 px del borde de la pantalla: ' + q.join(', ') + ' px'); }
+  { const q = []; if (H.x < MIN - .5) q.push('izquierda ' + n1(H.x)); if (m.vw - H.r < MIN - .5) q.push('derecha ' + n1(m.vw - H.r)); if (H.y < MIN + B - .5) q.push('arriba ' + n1(H.y) + (B ? ' (la barra de estado mide ' + B + ')' : '')); if (m.vh - H.b < MIN - .5) q.push('abajo ' + n1(m.vh - H.b));
+    if (q.length) f('marco-borde', 'el marco queda a menos de 8 px del borde de la pantalla' + (B ? ' o de la barra de estado' : '') + ': ' + q.join(', ') + ' px'); }
   // 2 · menos de 8 px entre marco y tarjeta
   if (m.gap != null && m.gap < MIN - .5) f('marco-tarjeta', m.gap < 0 ? 'la tarjeta y el marco se enciman' : 'entre el marco y la tarjeta hay ' + n1(m.gap) + ' px');
   // 3 · la tarjeta tapa lo iluminado o lo que su frase nombra
@@ -174,6 +195,7 @@ function reglas(m, nombrado) {
     if (g.r.x < MIN - .5 || m.vw - g.r.r < MIN - .5) f('fuera', 'el globo «' + g.t + '» queda a menos de 8 px del borde'); });
   // 7 · algo fuera de la pantalla
   { if (C.x < -.5 || C.r > m.vw + .5 || C.y < -.5 || C.b > m.vh + .5) f('fuera', 'la tarjeta se sale de la pantalla (' + [C.x, C.y, C.r, C.b].map(n1).join(', ') + ')');
+    if (B && C.y < B - .5) f('fuera', 'la tarjeta queda dentro de la barra de estado (' + n1(C.y) + ' px; la barra mide ' + B + ')');
     if (m.tarjetaCorta) f('fuera', 'el texto de la tarjeta no cabe en ella');
     m.btn.forEach(b => { if (b.r.x < C.x - .5 || b.r.r > C.r + .5 || b.r.b > C.b + .5 || b.r.h < 43.5) f('fuera', 'el botón «' + b.t + '» se sale de la tarjeta o mide menos de 44 px de alto (' + n1(b.r.h) + ')'); });
     if (H.x < -.5 || H.r > m.vw + .5 || H.y < -.5 || H.b > m.vh + .5) f('fuera', 'el marco se sale de la pantalla'); }
@@ -188,8 +210,9 @@ function reglas(m, nombrado) {
       if (t.on) { const d = Math.max(t.r.x - H.r, H.x - t.r.r); if (d < 1.5) f('barra', 'el marco pisa la píldora de la pestaña marcada «' + t.t + '» (' + n1(d) + ' px)'); } }); }
   // 9 · cortado
   if (m.corte) { if (m.corte.unidadPartida) f('cortado', 'el marco corta una fila por la mitad (se ve ' + m.corte.seVe + ' % de lo iluminado)'); else if (m.corte.tinta.length) f('cortado', 'el filo del marco queda a menos de 5 px de «' + m.corte.tinta[0] + '»'); }
+  if (m.corteArr) { if (m.corteArr.unidadPartida) f('cortado', 'el marco corta una fila por la mitad, por arriba'); else if (m.corteArr.tinta.length) f('cortado', 'el filo de arriba del marco queda a menos de 5 px de «' + m.corteArr.tinta[0] + '»'); }
   return D;
 }
 const REGLAS = ['marco-borde', 'marco-tarjeta', 'tapa', 'asoma', 'globo-pegado', 'globo-repite', 'fuera', 'barra', 'cortado'];
 
-module.exports = { abrir, pestana, abrirCapa, quieto, cerrar, iniciar, siguiente, medirEnPagina, nombradoEnPagina, reglas, REGLAS, ALTO, AQUI, S0 };
+module.exports = { abrir, pestana, abrirCapa, quieto, cerrar, iniciar, siguiente, medirEnPagina, nombradoEnPagina, reglas, REGLAS, ALTO, BARRA, simBarra, AQUI, S0 };
