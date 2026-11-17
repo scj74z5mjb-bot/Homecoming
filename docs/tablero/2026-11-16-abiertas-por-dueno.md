@@ -1,7 +1,7 @@
-# Filas abiertas por dueño (17 nov 2026, 06:25Z)
+# Filas abiertas por dueño (17 nov 2026, 10:40Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 63 filas abiertas o en curso.
+Total: 64 filas abiertas o en curso.
 
 ## App (28)
 
@@ -96,3 +96,6 @@ Total: 63 filas abiertas o en curso.
 
 - P112: Mensaje: ahorrar, pagar menos intereses, vivir mejor
 
+## Wil (1)
+
+- P169: Ver la regla 10 del recorrido a 320
