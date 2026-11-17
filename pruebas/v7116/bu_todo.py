@@ -30,6 +30,9 @@ Casos (SOLO=caso):
                 Mutante: la opción A del constructor (pide solo «Terminás este mes», sin las filas) falla.
                 Los dos controles del modelo de Python contra simulate (regla 10) siguen: sin pago, modelo() = la búsqueda con simulate(wizAll());
                 y modelo_mes() = la búsqueda con simulate(monthBase). Validan el modelo, no lo que la app guarda.
+                Cuenta (16 nov, tanda t2): cuántos escenarios leyeron las filas en la pantalla (filas_de_la_pantalla) y cuántos con
+                monthPayments (filas_de_monthPayments), por la lectura con mínimos + ₡40,000,000 del paso 2; los imprime y exige (assert) que
+                al menos la mitad de los N sean de la pantalla, para que la comprobación de 116-Q57 no quede casi toda en el dato del código.
  Controles (pasan con la v7.115 y con la v7.116):
   t15_simulate  simulate con ₡1,151,400 termina en 1 mes y con ₡1,151,399 no; con ₡604,252 en 1 mes y con ₡604,251 en 2 (el modelo y el motor
                 dicen lo mismo, así que las cifras de arriba son las del motor).
@@ -41,7 +44,7 @@ Casos (SOLO=caso):
 
 Uso (desde pruebas/):  CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v7116/bu_todo.py   (APPDIR=copia; V115=carpeta; N=400)
 """
-import math, os, random, sys
+import json, math, os, random, sys
 from decimal import Decimal, ROUND_HALF_UP
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -300,8 +303,10 @@ async def revisar(pg, e, aviso, B, M, caso):
     """Lo que la app guardó (B) contra la regla, en la pantalla. M: los mínimos. Devuelve bien."""
     H = M + 40000000
     await C.poner_estado(pg, e)
-    hay = (await cumple(pg, H))[0]
+    r40 = await cumple(pg, H)
+    hay = r40[0]
     caso['cumple_con_40M'] = hay
+    caso['fuente_filas'] = r40[3]   # de dónde salieron las filas con mínimos + ₡40,000,000: 'pantalla' (#splitCard) o 'monthPayments…'
     if not hay:
         return (not aviso) and abs(B - H) < .005
     cb = await cumple(pg, B); cm = await cumple(pg, B - 1) if B - 1 >= M - .005 else (False, None, None, None)
@@ -315,6 +320,7 @@ async def c_azar(b):
     ctx, pg, errs = await C.abrir(b, None)
     malos = {True: [], False: []}; malos_b = {True: [], False: []}; motor_mal, motor_mal_b = [], []
     n_monto, n_sin, n_pago, n_b = 0, 0, 0, 0
+    fuentes = {'pantalla': 0, 'monthPayments_una_deuda': 0, 'monthPayments_sin_tarjeta': 0, 'sin_leer': 0}   # por escenario, la lectura del paso 2
     for i in range(N):
         e = escenario(rng, i)
         pago = bool(e['payments'])
@@ -336,6 +342,9 @@ async def c_azar(b):
             bien = await revisar(pg, e, TODO in res, B, M, caso)
         except Exception as ex:
             bien = False; caso['exc'] = str(ex)[:200]
+        fz = caso.get('fuente_filas')
+        fuentes['pantalla' if fz == 'pantalla' else 'monthPayments_una_deuda' if fz == 'monthPayments' else
+                'monthPayments_sin_tarjeta' if isinstance(fz, str) and fz.startswith('monthPayments') else 'sin_leer'] += 1
         if caso.get('cumple_con_40M'):
             n_monto += 1
         else:
@@ -374,6 +383,14 @@ async def c_azar(b):
                 cb['debts'] = [{k: d[k] for k in ('type', 'balance', 'min', 'apr', 'ins')} for d in e['debts']]; cb['payments'] = e['payments']
                 malos_b[pago].append(cb)
     R['info_escenarios'] = {'N': N, 'con_monto': n_monto, 'sin_monto': n_sin, 'con_pago_este_mes': n_pago, 'bAmt': n_b}
+    # cuántos escenarios leyeron las filas de «Cuánto va» en la pantalla (#splitCard) y cuántos con monthPayments (sin la tarjeta: una sola deuda
+    # con saldo, o varias sin tarjeta); la comprobación de 116-Q57 solo es independiente del código en los de la pantalla
+    R['filas_de_la_pantalla'] = fuentes['pantalla']
+    R['filas_de_monthPayments'] = fuentes['monthPayments_una_deuda'] + fuentes['monthPayments_sin_tarjeta']
+    R['info_fuentes'] = fuentes
+    print(json.dumps({'t16_filas_de_la_pantalla': R['filas_de_la_pantalla'], 't16_filas_de_monthPayments': R['filas_de_monthPayments'], **fuentes}), flush=True)
+    C.ok(R, 'azar_filas_leidas_en_la_pantalla_al_menos_la_mitad', fuentes['pantalla'] >= N // 2, fuentes)
+    assert fuentes['pantalla'] >= N // 2, 't16_azar: menos de la mitad de los escenarios leyó las filas en la pantalla: %s' % fuentes
     R['info_mal'] = {'paso2_con_pago': [x['i'] for x in malos[True]], 'paso2_sin_pago': [x['i'] for x in malos[False]],
                      'bAmt_con_pago': [x['i'] for x in malos_b[True]], 'bAmt_sin_pago': [x['i'] for x in malos_b[False]]}
     for pg_, nom in ((True, 'con_pago'), (False, 'sin_pago')):
