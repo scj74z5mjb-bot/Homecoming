@@ -117,13 +117,15 @@
     { const fj = document.querySelector('.cr-franja'), ld = fj && fj.querySelector(':scope > p.lead'), eb2 = fj && fj.querySelector('#moneyCard .eyebrow');
       if (ld && eb2 && eb2.textContent.trim() === t('mn_short')) { ld.textContent = t('mn_short'); eb2.classList.add('tp-oculto'); } }
     const po = $i('payOrder'); if (!po) return;
-    // el recorrido del PRO (TIPS.pro) ilumina #bgCard y sus cajitas: mientras corre, el bloque se ve como en la v7.114
-    const tourPro = tourTb === 'pro';
+    // el bloque de los grupos no se ve. Antes se destapaba durante el recorrido del PRO; desde la fila 39 (spec 6v8.29) ese recorrido es un paso en la fila
+    // «Lo básico» y nada escondido se enseña. Con la capa 58 apagada (pruebas: MUTANTE=1) vuelve lo de antes
+    const tourPro = tourTb === 'pro' && window.__v8Rec39 === false;
     const bc = $i('bgCard'); if (bc) { bc.classList.toggle('tp-fuera', !tourPro); const pe = bc.nextElementSibling; if (pe && pe.classList.contains('pf-paste')) pe.classList.toggle('tp-fuera', !tourPro); }
     // sin gastos del año el bloque se queda: es la única entrada. Tampoco se esconde si «Tu mes» no trae su fila (todos pagados este mes, sin «al mes»)
     const yc = $i('yearlyCard'); if (yc) yc.classList.toggle('tp-fuera', !!S.yearly.length && !!po.querySelector(':scope > .row-btn[data-scroll="yearlyCard"]'));
-    // el paso «Tu mes» del recorrido de Tu plata (ct_mn2) dice «…es lo que te queda» e ilumina #payOrder: mientras corre, la fila se ve como en la v7.114
-    const tot = $i('mnTot'); if (tot) tot.classList.toggle('tp-fuera', tourTb !== 'savings');
+    // la fila «Lo que te queda» no se ve. Antes se destapaba en el paso «Tu mes» («…es lo que te queda»); desde la fila 39 (spec 6v8.29) la frase es otra
+    // (rec_mn2p_b o rec_mn2_b) y nada escondido se enseña. Con la capa 58 apagada vuelve lo de antes
+    const tot = $i('mnTot'); if (tot) tot.classList.toggle('tp-fuera', !(tourTb === 'savings' && window.__v8Rec39 === false));
     filaBasico(po);
     barritas(po, entra);
   }
@@ -203,7 +205,7 @@
     if (el.dataset.tpSrc) { const o = document.querySelector(el.dataset.tpSrc); para(); if (o) o.click(); return; }
     if ((el.dataset.action === 'ess' || el.dataset.action === 'bg-go' || el.dataset.scroll === 'bgCard') && typeof pfReady === 'function' && pfReady()) {
       // la app baja a #bgCard dentro de Tu plata (bgGo); aquí #bgCard ya no se ve: abre la hoja con sus nodos
-      para(); if (typeof tourI === 'number' && tourI >= 0) endTour(); if (tab !== 'savings') { tab = 'savings'; render(); } hojaBasico(); return;
+      para(); if (typeof tourLitV8 === 'function') tourLitV8(el); /* spec 6v8.29: la fila «Lo básico» iluminada (el del PRO) cuenta como hecha */ if (typeof tourI === 'number' && tourI >= 0) endTour(); if (tab !== 'savings') { tab = 'savings'; render(); } hojaBasico(); return;
     }
     // sin el PRO listo, «Otros» y «Lo que te pasaste» (data-scroll=bgCard) bajaban a #bgCard, que ya no se ve: abren la hoja de lo básico de la app (shEss, con «Lo que anotaste ›»)
     if (el.dataset.scroll === 'bgCard' && typeof shEss === 'function') { para(); if (typeof tourI === 'number' && tourI >= 0) endTour(); if (tab !== 'savings') { tab = 'savings'; render(); } shEss(); return; }

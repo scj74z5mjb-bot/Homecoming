@@ -39,6 +39,7 @@
     const f=FILAS().find(x=>x[0]===k); if(!f) return;
     closeSheet(true); // esta hoja se va del todo antes de abrir la otra
     await new Promise(r=>setTimeout(r,260));
+    if(typeof rec39Fila==='function') rec39Fila(f[4]); // spec 6v8.29 (fila 39): si venía del paso «Anotar» y la fila lleva a otra pestaña, ese recorrido queda visto
     if(f[4]!==tab){ const n=q(`nav [data-action=tab][data-tab=${f[4]}]`); if(n) n.click(); }
     const b=await esperar(()=>tab===f[4]&&q(f[5]));
     if(b) b.click();
@@ -61,7 +62,7 @@
     ocultar(q('#view [data-action=pf-hand]'));        // Tu plata: «Anotar a mano»
   }
   document.addEventListener('click',e=>{
-    const a=e.target.closest&&e.target.closest('[data-lg-anotar]'); if(a){ hoja(); return; }
+    const a=e.target.closest&&e.target.closest('[data-lg-anotar]'); if(a){ if(typeof tourLitV8==='function') tourLitV8(a); hoja(); return; } // spec 6v8.29: «Anotar» iluminado cuenta como hecho
     const f=e.target.closest&&e.target.closest('#sheet .an-fila'); if(f) ir(f.dataset.an);
   });
   (window.__v8runs=window.__v8runs||[]).push(pantalla); // 06-render-al-momento.js lo corre al terminar render()

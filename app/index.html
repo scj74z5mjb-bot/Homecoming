@@ -2463,6 +2463,11 @@ html.v8-fila38 #view #hoyCajitas>.h38-mes .h38-t{grid-column:1;grid-row:1;min-wi
 html.v8-fila38 #view #hoyCajitas>.h38-mes small{grid-column:2;grid-row:1;margin:0;font:600 13px/18px var(--cr-ui);color:var(--cr-green);text-align:right;white-space:nowrap}
 html.v8-fila38 #view #hoyCajitas>.h38-mes>.chev{display:block;position:static;grid-column:3;grid-row:1;font:400 20px/24px var(--cr-ui);color:var(--cr-muted);margin:0}
 html.v8-fila38 #view #hoyCajitas>.h38-mes+.cajita{border-top:1px solid var(--cr-hair)}
+
+/* v8 · v8/css/55-recorrido.css */
+/* spec 6v8.29 (fila 39): los puntos de la tarjeta del recorrido, a 8 px entre sí (venían a 6; la regla de Wil de 8 px como mínimo). Lo único de la
+   burbuja que cambia frente a «se queda como en la 7.114». Sin colores, letras ni radios nuevos. */
+.tour .tour-dots{gap:8px}
 /*v8:css:fin*/
 </style>
 </head>
@@ -6527,6 +6532,7 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
     const f=FILAS().find(x=>x[0]===k); if(!f) return;
     closeSheet(true); // esta hoja se va del todo antes de abrir la otra
     await new Promise(r=>setTimeout(r,260));
+    if(typeof rec39Fila==='function') rec39Fila(f[4]); // spec 6v8.29 (fila 39): si venía del paso «Anotar» y la fila lleva a otra pestaña, ese recorrido queda visto
     if(f[4]!==tab){ const n=q(`nav [data-action=tab][data-tab=${f[4]}]`); if(n) n.click(); }
     const b=await esperar(()=>tab===f[4]&&q(f[5]));
     if(b) b.click();
@@ -6549,7 +6555,7 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
     ocultar(q('#view [data-action=pf-hand]'));        // Tu plata: «Anotar a mano»
   }
   document.addEventListener('click',e=>{
-    const a=e.target.closest&&e.target.closest('[data-lg-anotar]'); if(a){ hoja(); return; }
+    const a=e.target.closest&&e.target.closest('[data-lg-anotar]'); if(a){ if(typeof tourLitV8==='function') tourLitV8(a); hoja(); return; } // spec 6v8.29: «Anotar» iluminado cuenta como hecho
     const f=e.target.closest&&e.target.closest('#sheet .an-fila'); if(f) ir(f.dataset.an);
   });
   (window.__v8runs=window.__v8runs||[]).push(pantalla); // 06-render-al-momento.js lo corre al terminar render()
@@ -7935,13 +7941,15 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     { const fj = document.querySelector('.cr-franja'), ld = fj && fj.querySelector(':scope > p.lead'), eb2 = fj && fj.querySelector('#moneyCard .eyebrow');
       if (ld && eb2 && eb2.textContent.trim() === t('mn_short')) { ld.textContent = t('mn_short'); eb2.classList.add('tp-oculto'); } }
     const po = $i('payOrder'); if (!po) return;
-    // el recorrido del PRO (TIPS.pro) ilumina #bgCard y sus cajitas: mientras corre, el bloque se ve como en la v7.114
-    const tourPro = tourTb === 'pro';
+    // el bloque de los grupos no se ve. Antes se destapaba durante el recorrido del PRO; desde la fila 39 (spec 6v8.29) ese recorrido es un paso en la fila
+    // «Lo básico» y nada escondido se enseña. Con la capa 58 apagada (pruebas: MUTANTE=1) vuelve lo de antes
+    const tourPro = tourTb === 'pro' && window.__v8Rec39 === false;
     const bc = $i('bgCard'); if (bc) { bc.classList.toggle('tp-fuera', !tourPro); const pe = bc.nextElementSibling; if (pe && pe.classList.contains('pf-paste')) pe.classList.toggle('tp-fuera', !tourPro); }
     // sin gastos del año el bloque se queda: es la única entrada. Tampoco se esconde si «Tu mes» no trae su fila (todos pagados este mes, sin «al mes»)
     const yc = $i('yearlyCard'); if (yc) yc.classList.toggle('tp-fuera', !!S.yearly.length && !!po.querySelector(':scope > .row-btn[data-scroll="yearlyCard"]'));
-    // el paso «Tu mes» del recorrido de Tu plata (ct_mn2) dice «…es lo que te queda» e ilumina #payOrder: mientras corre, la fila se ve como en la v7.114
-    const tot = $i('mnTot'); if (tot) tot.classList.toggle('tp-fuera', tourTb !== 'savings');
+    // la fila «Lo que te queda» no se ve. Antes se destapaba en el paso «Tu mes» («…es lo que te queda»); desde la fila 39 (spec 6v8.29) la frase es otra
+    // (rec_mn2p_b o rec_mn2_b) y nada escondido se enseña. Con la capa 58 apagada vuelve lo de antes
+    const tot = $i('mnTot'); if (tot) tot.classList.toggle('tp-fuera', !(tourTb === 'savings' && window.__v8Rec39 === false));
     filaBasico(po);
     barritas(po, entra);
   }
@@ -8021,7 +8029,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     if (el.dataset.tpSrc) { const o = document.querySelector(el.dataset.tpSrc); para(); if (o) o.click(); return; }
     if ((el.dataset.action === 'ess' || el.dataset.action === 'bg-go' || el.dataset.scroll === 'bgCard') && typeof pfReady === 'function' && pfReady()) {
       // la app baja a #bgCard dentro de Tu plata (bgGo); aquí #bgCard ya no se ve: abre la hoja con sus nodos
-      para(); if (typeof tourI === 'number' && tourI >= 0) endTour(); if (tab !== 'savings') { tab = 'savings'; render(); } hojaBasico(); return;
+      para(); if (typeof tourLitV8 === 'function') tourLitV8(el); /* spec 6v8.29: la fila «Lo básico» iluminada (el del PRO) cuenta como hecha */ if (typeof tourI === 'number' && tourI >= 0) endTour(); if (tab !== 'savings') { tab = 'savings'; render(); } hojaBasico(); return;
     }
     // sin el PRO listo, «Otros» y «Lo que te pasaste» (data-scroll=bgCard) bajaban a #bgCard, que ya no se ve: abren la hoja de lo básico de la app (shEss, con «Lo que anotaste ›»)
     if (el.dataset.scroll === 'bgCard' && typeof shEss === 'function') { para(); if (typeof tourI === 'number' && tourI >= 0) endTour(); if (tab !== 'savings') { tab = 'savings'; render(); } shEss(); return; }
@@ -8223,6 +8231,199 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   const alAbrir = () => { try { if (on() && typeof tab !== 'undefined' && tab === 'today' && deuda() && !fuera() && document.querySelector('#view .cr-hoja')
     && !document.querySelector('#view #tasaCard') && !(typeof sheetOpen === 'function' && sheetOpen())) render(true); } catch (e) {} };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alAbrir); else alAbrir();
+})();
+
+/* v8 · v8/js/58-recorrido-pasos.js */
+/* spec 6v8.29 (fila 39; Wil 16 nov, tarjetas de 23:06:29Z, 23:07:26Z, 23:08:06Z y 23:08:07Z): el recorrido «con Anotar». Sale de la maqueta de Diseño
+   (semana-16nov/recorrido/maqueta/rehecho.js) con lo que DECISIONES.md §5 pide para la app.
+   (1) Hoy, 5 pasos: «Anotar» de la barra es el 4.º, antes de «Tu plan está en Deudas». Título an_door; frase rec_an_b, o rec_ann_b si la hoja
+       «¿Qué querés anotar?» no trae «Anotar un gasto» (la misma condición de 11-anotar.js: bgState().card).
+   (2) Tu plata, 3 pasos: «Tu mes» con rec_mn2p_b o rec_mn2_b (la que lleva el ✓, con la condición de antes, 70-Q1), y al final el mismo «Anotar».
+   (3) El del PRO, 1 paso: la fila «Lo básico» de «Tu mes», con el puntito; frase rec_pro_b. Sin grupos guardados no hay recorrido.
+   (4) Sin el globo «Esto pagás / al mes» (ct_debts1_tag) en «Tu plan»: el renglón de al lado ya dice «al mes, a tus deudas».
+   (5) Lo iluminado responde: el toque de «Anotar» (11-anotar.js) y el de «Lo básico» (52-tu-plata.js) ponen tourLit (tourLitV8); una fila de
+       «¿Qué querés anotar?» que lleva a otra pestaña deja visto el recorrido que venía del paso «Anotar» (rec39Fila), y al cerrar la hoja que abrió
+       salen los consejos de esa pestaña (tourBack).
+   window.__v8Rec39 = false apaga esta capa y la 59 (pruebas: MUTANTE=1). __v8Rec39Sordo, __v8Rec39NoFila y __v8Rec39SinConsejos apagan un toque cada uno. */
+(function(){
+  if (typeof TIPS !== 'object' || typeof tourBack !== 'function' || typeof tourMark !== 'function') return;
+  window.__v8Rec39 = true;
+  const on = () => window.__v8Rec39 !== false;
+  try {
+    Object.assign(I18N.es, {
+      rec_an_b: 'Lo que pagás, ahorrás o gastás se anota aquí.',
+      rec_ann_b: 'Lo que pagás o ahorrás se anota aquí.',
+      rec_mn2p_b: 'Lo que te llega y lo que sale cada mes.',
+      rec_mn2_b: 'Lo que te llega y lo que sale cada mes. El ✓ aparece solo cuando anotás el pago o lo que apartaste.',
+      rec_pro_b: 'Tus grupos están en «Lo básico». Tocá para verlos y anotar un gasto.' });
+    Object.assign(I18N.en, {
+      rec_an_b: 'What you pay, save or spend gets logged here.',
+      rec_ann_b: 'What you pay or save gets logged here.',
+      rec_mn2p_b: 'What comes in and what goes out each month.',
+      rec_mn2_b: 'What comes in and what goes out each month. The ✓ appears only when you record the payment or what you set aside.',
+      rec_pro_b: 'Your groups are in “Essentials”. Tap to see them and log an expense.' });
+  } catch (e) {}
+
+  const ANOTAR = '#nav [data-lg-anotar]';
+  const hayGasto = () => { try { return typeof bgState === 'function' && !!bgState().card; } catch (e) { return false; } };
+  const pasoAnotar = () => ({ sel: ANOTAR, t: 'an_door', b: hayGasto() ? 'rec_an_b' : 'rec_ann_b', anotar: true });
+  const O = { today: TIPS.today, savings: TIPS.savings, pro: TIPS.pro };
+  TIPS.today = function () { const L = O.today.apply(this, arguments); if (!on()) return L;
+    const k = L.findIndex(x => x && x.t === 'ct_today4_t'); return k < 0 ? L.concat([pasoAnotar()]) : L.slice(0, k).concat([pasoAnotar()], L.slice(k)); };
+  TIPS.savings = function () { const L = O.savings.apply(this, arguments); if (!on()) return L;
+    return L.map(x => x && x.t === 'ct_mn2_t' ? Object.assign({}, x, { b: x.b === 'ct_mn2p_b' ? 'rec_mn2p_b' : 'rec_mn2_b' }) : x).concat([pasoAnotar()]); };
+  TIPS.pro = function () { const L = O.pro.apply(this, arguments); if (!on() || !L.length) return L;
+    const f = '#view #payOrder .row-btn[data-action="ess"]'; return [{ sel: f, tap: f, t: 'pro_t1_t', b: 'rec_pro_b', responde: true }]; };
+
+  // (4) el globo: tourMark lo pone (forma D); aquí se quita y el número vuelve a su tamaño (tourMark lo achicaba para que el globo cupiera)
+  const mk = tourMark;
+  tourMark = function () { const r = mk.apply(this, arguments); if (!on() || document.documentElement.dataset.rec39off === 'globo') return r;
+    document.querySelectorAll('#view .tour-tag').forEach(g => { const m = g.previousElementSibling; g.remove(); if (m && m.classList.contains('tour-mark')) m.style.fontSize = ''; });
+    return r; };
+
+  // (5) el toque de lo iluminado: 11-anotar.js y 52-tu-plata.js lo llaman antes de abrir su hoja. Cuenta como «hice lo que pide la tarjeta» (6l A, F2):
+  // endTour (que corre al abrir la hoja) guarda el paso que sigue y la hoja, al cerrarse, vuelve ahí; si era el último, queda visto
+  let pend = null, debe = null;
+  window.tourLitV8 = function (el) {
+    if (!on() || window.__v8Rec39Sordo || typeof tourI !== 'number' || tourI < 0) return;
+    const x = tourL[tourI], e = tourEl(); if (!x || !(x.anotar || x.responde) || !e || !e.contains(el)) return;
+    tourLit = { tb: tourTab, i: tourI }; const lit = tourLit; setTimeout(() => { if (tourLit === lit) tourLit = null; }, 0);
+    pend = x.anotar && tourI + 1 < tourL.length ? { tb: tourTab, i: tourI + 1 } : null;
+  };
+  // una fila de «¿Qué querés anotar?» tocada después del paso «Anotar»: si lleva a otra pestaña, ese recorrido queda visto (como tocar la pestaña que
+  // pide el último paso) y no queda un paso guardado colgado. La llama ir() de 11-anotar.js con la pestaña de la fila, antes de cambiar de pestaña
+  window.rec39Fila = function (dest) {
+    if (!on() || window.__v8Rec39NoFila || !pend) return;
+    const p = pend; pend = null;
+    const k = tipKey(p.tb), s = S.tourStep; if (tourI >= 0 || !s || s.t !== k || s.i !== p.i || dest === tourTabOf(p.tb)) return;
+    if (p.tb === 'today') { S.toured = true; S.tips = {}; } else { S.tips = S.tips || {}; S.tips[k] = true; }
+    delete S.tourStep; tourAfter = null; debe = dest; save();
+  };
+  // los consejos de la pestaña de destino: la app los pide al entrar (tipsMaybe) y no insiste si hay una hoja abierta; aquí siempre la hay (la que abrió la fila).
+  // Al cerrarla (tourBack corre en cada cierre) se piden otra vez
+  const tb0 = tourBack;
+  tourBack = function () { const r = tb0.apply(this, arguments);
+    if (debe && !window.__v8Rec39SinConsejos) { const d = debe; setTimeout(() => { if (debe !== d) return; if (tab !== d) { debe = null; return; } if (sheetOpen() || askOpen()) return; debe = null; tipsMaybe(); }, 450); }
+    return r; };
+})();
+
+/* v8 · v8/js/59-recorrido-ajuste.js */
+/* spec 6v8.29 (fila 39, voto a; Wil 16 nov 23:06:29Z): el ajuste del marco y la tarjeta del recorrido. Copiado de la maqueta de Diseño
+   (semana-16nov/recorrido/maqueta/ajuste.js, 16 nov), con tres cambios: no se inyecta (es una capa), la regla del globo sale (la capa 58 lo quita
+   siempre, voto b) y window.__v8Rec39 = false la apaga. Las 8 reglas:
+     1. el marco queda a 8 px o más de los bordes de la pantalla;
+     2. la tarjeta va a 12 px del marco (antes 10); a 8 px solo cuando dos tarjetas de la página están tan cerca que una franja de 12 dejaría asomando
+        el borde de la vecina;
+     3. el marco no deja asomando el borde de una tarjeta: una fila pegada al borde de su tarjeta hace que el marco abrace ese borde (con el ancho de la
+        tarjeta); una fila del medio, por su tinta (9 px); lo que va de borde a borde (la franja), por lo que tiene adentro;
+     4. si lo iluminado no cabe, el corte cae entre dos filas enteras;
+     5. en un paso de la barra el marco va ceñido al botón, a 8 px o más de la palabra vecina, sin pisar la píldora de la pestaña marcada;
+     6. (el globo: capa 58);
+     7. la tarjeta queda a 4 px o más de la barra;
+     8. si lo iluminado cabe entero con el marco más ceñido (hasta 2 px), no se corta.
+   Envuelve tourGeo y tourLay de la base (regla: solo v8/) y vuelve a llamar a tourFrame con la caja nueva. Cuando la página viaja más de 40 px, el
+   marco del viaje es el de la app y al llegar pasa al ajustado: con «Siguiente» el viaje va apagado (6l T5, E02), así que no se ve.
+   Las pruebas apagan una regla a la vez con <html data-rec39off="borde|corte|barra|asoma|globo"> (pruebas/v8/rec39/auditar.cjs, SAB=). Sin colores nuevos. */
+(function(){
+  if(typeof tourGeo!=='function'||typeof tourLay!=='function'||typeof tourFrame!=='function'||typeof tourRect!=='function') return;
+  const on=()=>window.__v8Rec39!==false;
+  const $i=id=>document.getElementById(id), GAP=12, PAD=9, MIN=8, MINCAJA=50;
+  const apagado=()=>document.documentElement.dataset.rec39off||'';   // para las pruebas: apaga UN arreglo y se ve fallar su regla (auditar.cjs, SAB=)
+  const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+  const alfa=c=>{ const m=/rgba?\(([^)]+)\)/.exec(c||''); if(!m) return 0; const p=m[1].split(',').map(parseFloat); return p.length>3?p[3]:1; };
+  const conCaja=e=>{ const s=getComputedStyle(e); return (parseFloat(s.borderTopWidth)>0&&alfa(s.borderTopColor)>.04)||alfa(s.backgroundColor)>.04||s.backgroundImage!=='none'||(s.boxShadow&&s.boxShadow!=='none'); };
+  const esTarjeta=e=>{ const s=getComputedStyle(e); return (parseFloat(s.borderTopLeftRadius)||0)>=12&&conCaja(e); };
+  const tarjetaDe=el=>{ for(let e=el.parentElement;e&&e.id!=='view'&&e!==document.body;e=e.parentElement) if(esTarjeta(e)) return e; return null; };
+  // solo lo que se ve: lo que un overflow esconde no cuenta (los carretes de las cifras llevan números escondidos debajo)
+  function clipDe(p){ let q=null; for(let e=p;e&&e!==document.body;e=e.parentElement){ const s=getComputedStyle(e); if(s.overflowY!=='visible'||s.overflowX!=='visible'){ const r=e.getBoundingClientRect(); q=q?[Math.max(q[0],r.left),Math.max(q[1],r.top),Math.min(q[2],r.right),Math.min(q[3],r.bottom)]:[r.left,r.top,r.right,r.bottom]; } } return q; }
+  function lineas(raiz,fuera){ const o=[],w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),M=new Map(); for(let n=w.nextNode();n;n=w.nextNode()){ if(!n.nodeValue.trim()) continue; const p=n.parentElement; if(!p||(fuera&&fuera(p))||!vis(p)) continue; if(!M.has(p)) M.set(p,clipDe(p)); const c=M.get(p), g=document.createRange(); g.selectNodeContents(n);
+      for(const q of g.getClientRects()){ let l=q.left,t=q.top,r=q.right,b=q.bottom; if(c){ l=Math.max(l,c[0]); t=Math.max(t,c[1]); r=Math.min(r,c[2]); b=Math.min(b,c[3]); } if(r-l>1&&b-t>1) o.push({left:l,top:t,right:r,bottom:b,width:r-l,height:b-t}); } } return o; }
+  // la tinta de lo iluminado: sus renglones de texto y sus dibujos, botones y barritas
+  function tinta(el){ let t=1e9,b=-1e9,n=0; const mete=q=>{ if(q.width>1&&q.height>1){ t=Math.min(t,q.top); b=Math.max(b,q.bottom); n++; } };
+    lineas(el).forEach(mete); el.querySelectorAll('img,svg,canvas,button,input,.btn,.tp-q,.cajita').forEach(e=>{ if(vis(e)) mete(e.getBoundingClientRect()); });
+    return n?{top:t,bottom:b}:null; }
+  // ¿queda algo a medias en la franja entre el marco y la tarjeta? (lo que no es de lo iluminado)
+  function sucio(el,y0,y1,x0,x1){ const v=$i('view'); y0+=.5; y1-=.5; if(y1-y0<1) return false;
+    for(const q of lineas(v,p=>el.contains(p))){ if(q.right<x0||q.left>x1) continue; if(Math.min(q.bottom,y1)-Math.max(q.top,y0)>2) return true; }
+    for(const e of v.querySelectorAll('*')){ if(e===el||el.contains(e)||!vis(e)) continue; const b=e.getBoundingClientRect(); if(b.width<24||b.height<12||b.right<x0+16||b.left>x1-16||!conCaja(e)) continue; if((b.top>y0&&b.top<y1)||(b.bottom>y0&&b.bottom<y1)) return true; }
+    return false; }
+
+  // ---------------------------------------------------------------- la cuenta de la app, con un poco más de aire
+  const geo0=tourGeo, lay0=tourLay, frame0=tourFrame;
+  // la tarjeta va a 12 px del marco (la app cuenta con 10) y a 8 px o más de la barra (la app la dejaba pisarla 2 px)
+  tourGeo=function(){ const g=geo0.apply(this,arguments); if(!on()) return g; const n=document.querySelector('.tabs'); if(n&&g.tbh){ g.bot0=Math.min(g.bot0,n.getBoundingClientRect().top-4)-2; } g.top0+=2; return g; };
+
+  // ---------------------------------------------------------------- la caja del marco
+  function cajaPagina(el,side,corte){
+    const r=tourRect(el), vw=document.documentElement.clientWidth, t=tinta(el)||r; let x0,x1,y0,y1,modo;
+    if(r.width>=vw-2*MIN){ modo='franja'; x0=MIN; x1=vw-MIN; y0=t.top-PAD; y1=t.bottom+PAD; }
+    else if(esTarjeta(el)){ modo='tarjeta'; x0=r.left-PAD; x1=r.right+PAD; y0=r.top-PAD; y1=r.bottom+PAD; }
+    else{ modo='fila'; x0=r.left-PAD; x1=r.right+PAD; y0=t.top-PAD; y1=t.bottom+PAD; const A=tarjetaDe(el);
+      if(A){ const a=A.getBoundingClientRect(); let pegada=false; if(t.top-a.top<=32){ y0=a.top-PAD; pegada=true; } if(a.bottom-t.bottom<=32){ y1=a.bottom+PAD; pegada=true; } if(pegada){ modo='fila-borde'; x0=a.left-PAD; x1=a.right+PAD; } } }
+    // el corte de lo que no cabe. Primero: si con el marco más ceñido cabe entero sobre la tarjeta, no se corta.
+    // Si no: el corte cae entre dos bandas de tinta (renglones, barritas y dibujos que van a menos de 11 px se cuentan como una sola fila),
+    // a 8 px o más de la tinta de arriba y a 3 px o más de la de abajo
+    if(side==='tall'&&corte!=null){ let y=corte; if(apagado()!=='corte'){
+        const ch=$i('tour').offsetHeight, n=document.querySelector('.tabs'), piso=(n?n.getBoundingClientRect().top:innerHeight)-4-ch-GAP;
+        if(y1-PAD+2<=piso){ y=Math.min(y1,piso); }
+        else{ // las cajitas (filas con caja propia, una pegada a la otra) son filas enteras: no se unen entre sí y el corte puede caer en su raya
+          const C=[...el.querySelectorAll('.cajita')].filter(vis).map(e=>e.getBoundingClientRect()), enCaja=q=>C.some(b=>q.top>=b.top-1&&q.bottom<=b.bottom+1), R=C.map(b=>[b.top,b.bottom,1]);
+          lineas(el).forEach(q=>{ if(!enCaja(q)) R.push([q.top,q.bottom,0]); }); el.querySelectorAll('img,svg,canvas,.tp-q,.btn').forEach(e=>{ if(vis(e)){ const b=e.getBoundingClientRect(); if(b.height>1&&!enCaja(b)) R.push([b.top,b.bottom,0]); } });
+          R.sort((a,b)=>a[0]-b[0]); const B=[]; R.forEach(q=>{ const u=B[B.length-1]; if(u&&!u[2]&&!q[2]&&q[0]-u[1]<11) u[1]=Math.max(u[1],q[1]); else B.push([q[0],q[1],q[2]]); });
+          let mejor=null; const tope=Math.max(corte,piso); B.forEach((u,k)=>{ const sig=B[k+1], lim=sig?(u[2]||sig[2]?sig[0]:sig[0]-3):1e9, c=Math.min(u[1]+PAD,lim,tope); if(c>=u[1]+(u[2]?0:8)-.01&&c-y0>=MINCAJA) mejor=c; }); if(mejor!=null) y=mejor; } }
+      y1=Math.min(y1,y); }
+    return clamp({x0,y0,x1,y1,modo},vw);
+  }
+  let DY=0;
+  function clamp(F,vw){ let {x0,y0,x1,y1}=F; x0=Math.round(x0); x1=Math.round(x1); y0=Math.round(y0); y1=Math.round(y1);
+    if(x1-x0<MINCAJA){ const m=Math.ceil((MINCAJA-(x1-x0))/2); x0-=m; x1+=m; } if(y1-y0<MINCAJA){ const m=Math.ceil((MINCAJA-(y1-y0))/2); y0-=m; y1+=m; }
+    if(apagado()!=='borde'){ x0=Math.max(MIN,x0); x1=Math.min(vw-MIN,x1); y0=Math.max(MIN+DY,y0); }   // DY: en un acomodo corto, el borde de arriba de la pantalla del final
+    return Object.assign(F,{x0,y0,x1,y1}); }
+  // en la barra: ceñido al botón, a 8 px o más de la palabra vecina y sin pisar la píldora de la pestaña marcada
+  function cajaBarra(el){ const r=el.getBoundingClientRect(), nav=el.closest('.tabs').getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=innerHeight;
+    let izq=MIN, der=vw-MIN; if(apagado()!=='barra') [...el.closest('.tabs').querySelectorAll('.tab')].forEach(b=>{ if(b===el) return; const br=b.getBoundingClientRect(), ls=lineas(b), on=b.classList.contains('on');
+      ls.forEach(q=>{ if(q.right<=r.left+1) izq=Math.max(izq,q.right+MIN); if(q.left>=r.right-1) der=Math.min(der,q.left-MIN); });
+      if(on){ if(br.right<=r.left+1) izq=Math.max(izq,br.right+2); if(br.left>=r.right-1) der=Math.min(der,br.left-2); } });
+    let x0=Math.max(r.left-PAD,izq), x1=Math.min(r.right+PAD,der), y0=Math.max(r.top-PAD,nav.top+2), y1=Math.min(r.bottom+PAD,nav.bottom-2,vh-MIN);
+    if(apagado()==='barra'){ y0=r.top-PAD; y1=Math.min(vh,r.bottom+PAD); }
+    return {x0:Math.round(x0),y0:Math.round(y0),x1:Math.round(x1),y1:Math.round(y1),modo:'barra'}; }
+
+  tourLay=function(sy,anim,vuelo){
+    const r=lay0.apply(this,arguments);
+    if(on()) try{ ajusta(typeof sy==='number'?sy:null); }catch(e){ setTimeout(()=>{ throw e; }); }
+    return r;
+  };
+  function ajusta(sy){
+    if(typeof tourI!=='number'||tourI<0) return; const el=tourEl(), L=$i('tourLayer'), h=$i('tourHole'), c=$i('tour'); document.documentElement.dataset.rec39modo='';
+    if(!el||L.hidden||h.hidden||L.classList.contains('nf')||!h._b) return;
+    const enBarra=!!el.closest('.tabs'), fx=L.classList.contains('fx'); // la página va de camino a sy y la capa va fija en la pantalla. Viaje largo: el marco es el de la app y al llegar la app lo vuelve a colocar (ahí entra la
+    // caja ajustada). Acomodo corto (40 px o menos: el que hace la app cuando algo de arriba cambia de alto, un segundo después de llegar): la caja
+    // ajustada viaja con la página, en las coordenadas de la pantalla del final, como hace tourLay
+    const vuela=fx&&!enBarra, dy=vuela&&sy!=null?sy-pgY():0; if(vuela&&(sy==null||Math.abs(dy)>40||c.dataset.side==='tall')) return; DY=dy;
+    const lr=L.getBoundingClientRect(), b=h._b, side=c.dataset.side, W=document.documentElement.clientWidth, HL=parseFloat(L.style.height)||document.documentElement.clientHeight;
+    const A={x0:b.x+lr.left,y0:b.y+lr.top,x1:b.x+b.w+lr.left,y1:b.y+b.h+lr.top};   // la caja de la app, en la pantalla de ahora
+    const ch=c.getBoundingClientRect().height, g=tourGeo(), cfx=c.classList.contains('fx');
+    let gap=GAP; const pone=F=>{ let want=null; if(side==='below'||side==='tall') want=F.y1+gap; else if(side==='above'||side==='tab') want=F.y0-gap-ch; return want; };
+    const franja=()=>side==='below'?[F.y1,want]:[want+ch,F.y0];   // la franja de verdad entre el marco y la tarjeta
+    let F=enBarra?cajaBarra(el):cajaPagina(el,side,side==='tall'?A.y1:null), want=pone(F);
+    // si la tarjeta ya no cabe con la caja nueva, vuelve la caja de la app (solo con los bordes de la pantalla respetados)
+    const cabe=w=>w==null||enBarra||((side==='below')?w+ch<=g.bot0+2.5:(side==='above')?w>=g.top0-2.5:true);
+    if(!cabe(want)){ F=clamp({x0:A.x0,y0:A.y0,x1:A.x1,y1:A.y1,modo:'app'},W); want=pone(F); }
+    // la franja entre el marco y la tarjeta, limpia: si asoma algo, el marco se acerca a la tinta (hasta 4 px) y la tarjeta lo sigue
+    if(!enBarra&&want!=null&&(side==='below'||side==='above')&&apagado()!=='asoma'){ const t=tinta(el), r=tourRect(el), A2=tarjetaDe(el), a2=A2?A2.getBoundingClientRect():null;
+      // hasta dónde puede acercarse: 4 px de la tinta si el marco va por la tinta; al ras de la caja si va por la caja de una tarjeta
+      const porCaja=F.modo==='tarjeta'||F.modo==='fila-borde', caja=F.modo==='tarjeta'?r:a2, yb=porCaja&&caja&&F.y1>=caja.bottom?caja.bottom:(t?t.bottom+4:F.y1), ya=porCaja&&caja&&F.y0<=caja.top?caja.top:(t?t.top-4:F.y0);
+      for(let k=0;k<12;k++){ const s=franja(); if(!sucio(el,s[0],s[1],Math.min(F.x0,14),Math.max(F.x1,W-14))) break;
+        if(side==='below'){ if(F.y1-1<yb||F.y1-1-F.y0<MINCAJA) break; F.y1-=1; } else { if(F.y0+1>ya||F.y1-F.y0-1<MINCAJA) break; F.y0+=1; } want=pone(F); }
+      // último recurso: dos tarjetas de la página a 10 px una de otra no dejan una franja de 12 limpia. La tarjeta del recorrido se acerca a 8 px
+      // (el mínimo) y tapa el borde vecino entero, en vez de dejarlo asomando
+      const limpia=()=>{ const s=franja(); return !sucio(el,s[0],s[1],Math.min(F.x0,14),Math.max(F.x1,W-14)); };
+      if(!limpia()){ gap=MIN; want=pone(F); if(!limpia()){ gap=GAP; want=pone(F); } } }
+    document.documentElement.dataset.rec39modo=F.modo;
+    if(vuela){ F.y0-=dy; F.y1-=dy; if(want!=null) want-=dy; }
+    frame0(F.x0-lr.left,F.y0-lr.top,F.x1-lr.left,F.y1-lr.top,W,HL,vuela?{dy:0}:null);
+    if(want!=null) c.style.top=(cfx?want:vuela?want+sy:want-lr.top)+'px';
+  }
 })();
 /*v8:js:fin*/
 </script>
