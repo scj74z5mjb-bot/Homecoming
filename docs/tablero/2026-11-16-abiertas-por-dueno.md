@@ -1,7 +1,7 @@
-# Filas abiertas por dueño (17 nov 2026, 21:40Z)
+# Filas abiertas por dueño (17 nov 2026, 23:45Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 66 filas abiertas o en curso.
+Total: 65 filas abiertas o en curso.
 
 ## App (24)
 
@@ -34,7 +34,6 @@ Total: 66 filas abiertas o en curso.
 
 - P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
 - P127: Rediseño completo para la v8 (Financy)
-- P132: Cifras y nombre en Plus Jakarta Sans, sin Bricolage
 - P133: Bienvenida con objetos flotando y más íconos
 - P134: Preguntas y puerta de la bienvenida en Vidrio
 - P139: Términos y condiciones
@@ -43,6 +42,7 @@ Total: 66 filas abiertas o en curso.
 - P168: Repensar cómo se mercadea el PRO
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - P169: Ver la regla 10 del recorrido a 320
+- P175: El consejo de Hoy, sin caja
 
 ## App · constructor v8 (23)
 
@@ -73,10 +73,6 @@ Total: 66 filas abiertas o en curso.
 ## App + Revisión (1)
 
 - K063: Garantía: toda cifra visible tiene su prueba
-
-## App + Wil (1)
-
-- K082: Maquetas del rediseño para Wil
 
 ## App · constructor v8 + Directora (1)
 

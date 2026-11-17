@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 66 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 65 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: cerradas con tu «si» (17 nov 21:33Z), sin captura.
@@ -47,7 +47,7 @@ Con tu «7.114 lista» (21:25Z) y tu «Sí, las probé» (23:26Z) se cerraron 13
 - K040: votaste la 11 (pesa en «Del 1 al 15»), la 13 («Pagadas ✓») y su inglés «Paid ✓». Pasa a App. K001 quedó cerrada.
 - P119 (encuesta de la beta): la de beta-prueba es de setiembre. Hay que rehacerla con las dos preguntas del nombre, solo en español (21:25Z). Te mandamos el texto entero para tu sí.
 
-## 4. Diseño v8 (P127, P045, P104, K082)
+## 4. Diseño v8 (P127, P045, P104; K082 cerrada 17 nov 23:40Z)
 Aprobado y construido en la rama: Vidrio (filas 1 a 13 del PASE), sin dibujo en las hojas (14), bienvenida sin reloj y en Vidrio (15, 16), Armá tu plan (17), una sola hoja abierta (18), confirmación sin cambio (19), aviso con filo (20), hojas con campos (23), atajo «Anotar» (24) y el espacio en «Ya pagué» (P131, cerrada).
 
 Aprobado, falta construir: Ajustes agrupado (22) y su frase «en Ajustes» (21). La maqueta ya pasó sus pruebas.
@@ -57,8 +57,8 @@ Falta en la rama: la lista completa de CLAUDE.md con «X de Y» (corriendo) y pr
 Por diseñar, cada uno con tu voto:
 - P133: la primera pantalla quedó aprobada en una sola línea, sin el colchón (23:07Z), con el cuadrito y la perrita entre los primeros; ya está construida en la v8, falta que veas cómo se abre. Los íconos lugar por lugar quedaron votados (08:36–08:38Z): mapa en la tarjeta de Deudas, sin dibujo en el primer paso de Armá tu plan ni en el consejo de «Ya pagué», tarrito quieto en «Logro nuevo». Las horas en cuadritos quedan para redes;
 - P134: las preguntas de la bienvenida en Vidrio. «Tus horas» va en dos páginas con índigo completo (23:04Z). Para la puerta elegiste «La h es la puerta» (00:28Z). «Tus horas» ya está construida en la v8, con su prueba. Faltan las preguntas en Vidrio y que la veas armada junto con la letra nueva del logo (P132);
-- P137: el logo con «Pellizco en la barra» (01:59Z) en toda la app y en los íconos. Ya está construido en la v8, con su prueba. Al subir la v8 te avisamos: el ícono del iPhone no cambia solo, hay que quitar la app y volver a agregarla;
-- P132: cifras y nombre en Plus Jakarta Sans, sin Bricolage (15:30Z);
+- P137: el logo con «Pellizco en la barra» (01:59Z) en toda la app y en los íconos. Ya está construido en la v8, con su prueba. Al subir la v8 te avisamos: el ícono del iPhone no cambia solo, hay que quitar la app y volver a agregarla. El logo lo aprobaste al verlo (17 nov 23:40Z); solo queda ese aviso;
+- P132: cerrada. Aprobaste lo que viste y te quedás con la letra plana del nombre (17 nov 23:40Z). El consejo de Hoy va sin caja (P175, Diseño);
 - hojas de leer y cajas claras en hojas oscuras (el diseño ya las está haciendo);
 - los 8 px medidos en todas las hojas aprobadas;
 - familias sin maqueta: elegir, respaldo, logros, álbum, recorrido;
