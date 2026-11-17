@@ -1079,7 +1079,7 @@ Base: las respuestas de Wilmer del 3 oct (O, P, Q) a los 11 arreglos y a D1–D1
 - **D11 · Sin cambio.** Corrige A F2: «English» es visible en toda la bienvenida; adentro, el idioma está en Ajustes.
 
 **M · Coma de miles al escribir.**
-- El campo de monto pone la coma de miles mientras escribís («520,000», sin símbolo) y pasa a teclado decimal.
+- El campo de monto pone la coma de miles mientras escribís («520,000», sin símbolo) y pasa a teclado decimal. *(En la v8 el símbolo va dentro del campo, a la izquierda, fuera del texto: 6v8.38, fila 47.)*
 - La coma o el punto que tocás es el decimal, con dos números como máximo.
 - «520.000» por costumbre (P8 b, decidido 6 oct): tres números después del punto o la coma son miles, en todas las monedas (v7.60).
 - Lo pegado, dictado o sugerido se lee entero, como hoy (`num()`).
@@ -5868,6 +5868,16 @@ Una sola tarea en «Tus próximos pasos» para todas las deudas con «No la sé�
 - Ejemplo (medido por Diseño): 20 h por semana, ₡600,000 al mes, la más cara ahorra ₡203,652 = 30 h. Antes decía «menos de una semana de tu trabajo»; ahora no lo dice.
 - No cambia la regla de 40 h que decide qué camino se sugiere (`recA`), ni la matemática. La parte (a) de la fila 48 (las horas al mes de la persona en Hoy) es matemática nueva y espera la nota, la prueba aparte y la Revisión (P142).
 - Capa `v8/js/65-semana-paso4.js`: envuelve `wizWhy` y, cuando el ahorro pasa de la semana de la persona pero no llega a 40 h, le pasa 40 h, que da la misma frase que la línea de arriba. Prueba `pruebas/v8/semana-paso4.cjs` (`MUTANTE=1` falla).
+
+### 6v8.38 · La moneda: «El símbolo y una línea» (fila 47; Wil 17 nov, tarjeta de 13:46:32Z; cambia la regla de 6l M «520,000», sin símbolo; vale la de 6l M del 2 oct, «₡520,000», también en los campos)
+1. **El símbolo dentro de cada campo de monto**, a la izquierda, como ya lo lleva el campo grande de «Ya pagué» (`.yp-amt`): el mismo carácter (`S.cur`, ₡ en la beta), en gris (`--cr-muted`), con la letra del campo. Va en todos los campos con `data-amt` de la app (Armá tu plan, la bienvenida, las hojas de las deudas, Ajustes, lo básico, el PRO, ¿Y si…?, el ahorro, los gastos del año y los demás). «Ya pagué» no cambia: ya lo tiene.
+   - El campo no cambia de tamaño, de borde ni de comportamiento: el símbolo se dibuja encima, a la izquierda, y el número empieza después. El borde rojo de un error, el foco, la sacudida, el teclado, pegar, la coma de miles (6l M) y lo que se guarda siguen igual. El lector de pantalla no lo lee (`aria-hidden`).
+   - Bajo 360 px de ancho, en las filas de dos campos, el margen de adentro baja de 16 a 8 px, para que quepa ₡12,500,000 (dicho en la maqueta).
+2. **Una línea nueva debajo de la fila del saldo de la deuda**, solo con la app en colones, una vez por pantalla: en la hoja de una deuda (nueva o anotada) y en el paso 1 de Armá tu plan. Texto aprobado: **«Montos en colones. Si debés en dólares, pasalo a colones.» / «Amounts in colones. If you owe in dollars, convert it first.»** (`mn_linea`), con la forma de las líneas grises de ayuda (`.hint`).
+- No convierte nada, no cambia cómo se guardan los montos ni cómo se muestran fuera de los campos. La hoja «Moneda» de Ajustes no cambia. Los dólares siguen fuera de la beta.
+- **Sin decidir, no se toca:** los rótulos «Monto (₡)» de la bienvenida y de los pasos 2 y 3 de Armá tu plan siguen igual (quitar «(₡)» cambia un rótulo; se le pregunta a Wil).
+- Dicho en la maqueta, en contra: en Armá tu plan quedan dos líneas grises seguidas; la línea ocupa dos renglones en español a 390, 360 y 320, y en inglés a 360 y 320; la app no da el tipo de cambio.
+- Capa `v8/js/66-moneda.js` y `v8/css/56-moneda.css`; prueba `pruebas/v8/moneda.cjs` (`MUTANTE=1` falla).
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
