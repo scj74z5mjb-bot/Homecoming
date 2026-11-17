@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 66 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 70 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
@@ -17,6 +17,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 - P169 (17 nov 10:35Z): ver la regla 10 del recorrido a 320 («Tu ahorro de emergencia»; spec 6v8.34). Cambio a lo aprobado; no sube sin tu visto.
 - P170 (17 nov 13:45Z): Ajustes «Tus números a la vista» (PASE-V8 fila 45, reemplaza la 22). Constructor v8.
 - P171 (17 nov 13:46Z): «Por día» dice «repartido en todo el mes» (PASE-V8 fila 46). Constructor v8.
+- P172 y P173 (17 nov 13:46Z): ₡ en los campos y la línea de colones (constructor v8); el rótulo «Monto (₡)» espera a Diseño y a tu visto. P174 y K114 (13:46Z): las horas con las tuyas (Revisión primero, matemática nueva) y el arreglo del paso 4 (constructor v8).
 - P160 (pregunta para Wil; «después» con su «Ok» del 17 nov 06:22Z): si este mes ya pagó una deuda, ¿«lo que se debe» incluye lo pagado? Sale de la comparación con Kimi (K113: 528 de 588, sin errores de la app).
 - P147: rediseñar la pantalla «Presupuesto PRO» para la beta (16:32Z), Diseño el lunes. Falta decidir si nombra los escenarios, que llegan después de la beta.
 - K104 y K105 (15 nov, Revisión): dos errores de la v7.116 en el aviso «pagás todas tus deudas de una vez» (faltan ₡8,240; llegan ₡52,000 de ₡152,000). App.

@@ -253,11 +253,15 @@
  "P169": "Ver la regla 10 del recorrido a 320",
  "P170": "Ajustes «Tus números a la vista»",
  "P171": "«Por día»: «repartido en todo el mes»",
+ "P172": "La moneda: ₡ en los campos y una línea",
+ "P173": "¿«Monto (₡)» pasa a «Monto»?",
+ "P174": "Hoy: meses de trabajo con tus horas",
  "K107": "Referencia de Kimi: 872 de 872",
  "K108": "¿El formulario recorta la póliza?",
  "K109": "Nombres de grupos cortados en el PRO",
  "K110": "v780test: 10 casos rojos",
  "K111": "ins_bad en inglés con installment (v7.116)",
  "K112": "«Revisá una tasa»: dos errores posibles",
- "K113": "Kimi 116-Q56/Q57: 528 de 588, sin errores de la app"
+ "K113": "Kimi 116-Q56/Q57: 528 de 588, sin errores de la app",
+ "K114": "Paso 4: «menos de una semana» con 40 h fijas"
 }
