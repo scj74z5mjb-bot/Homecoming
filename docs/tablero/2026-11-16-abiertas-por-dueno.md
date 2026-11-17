@@ -1,4 +1,4 @@
-# Filas abiertas por dueño (17 nov 2026, 13:55Z)
+# Filas abiertas por dueño (17 nov 2026, 20:45Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
 Total: 70 filas abiertas o en curso.
@@ -34,7 +34,7 @@ Total: 70 filas abiertas o en curso.
 - P141: Arreglar recorrido nuevo y seguridad
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (10)
+## Diseño (11)
 
 - P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
 - P127: Rediseño completo para la v8 (Financy)
@@ -46,6 +46,7 @@ Total: 70 filas abiertas o en curso.
 - P146: Centrar el botón del ahorro en cero
 - P168: Repensar cómo se mercadea el PRO
 - P173: ¿«Monto (₡)» pasa a «Monto»?
+- P169: Ver la regla 10 del recorrido a 320
 
 ## App · constructor v8 (23)
 
@@ -100,10 +101,6 @@ Total: 70 filas abiertas o en curso.
 ## Narrativa (1)
 
 - P112: Mensaje: ahorrar, pagar menos intereses, vivir mejor
-
-## Wil (1)
-
-- P169: Ver la regla 10 del recorrido a 320
 
 ## Revisión + App (1)
 
