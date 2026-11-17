@@ -8246,7 +8246,11 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
    Revisión de 8b298021 (17 nov): al terminar la bienvenida, onbFinish() pinta Hoy y startTour() lo vuelve a pintar antes de abrir el recorrido
    (tourI todavía es −1), así que la tarjeta salía debajo del recorrido. Ahora el recorrido de Hoy que falta (S.toured en false) también cuenta como
    «recorrido abierto», y al terminarlo («Listo» o «Saltar») Hoy se vuelve a pintar para que la tarjeta salga ahí. window.__v8TasaUnaVezPendiente
-   = false apaga solo este arreglo (pruebas: MUTANTE=2); __v8TasaUnaVezSinRedibujar = true, solo el pintar al terminar (MUTANTE=3). */
+   = false apaga solo este arreglo (pruebas: MUTANTE=2); __v8TasaUnaVezSinRedibujar = true, solo el pintar al terminar (MUTANTE=3).
+   spec 6v8.33 (Wil 17 nov 05:44:55Z): (4) solo cuenta «No la sé» (aprUnknown): el 20 % de la bienvenida ya no saca la tarjeta
+   (window.__v8TasaSoloNoLaSe = false la deja como antes: MUTANTE=4); (5) el recorrido ya no frena la tarjeta: espera solo mientras el recorrido
+   está abierto o abriéndose (startTour en curso, o el paso guardado que la app reabre al entrar), y al cerrarse de cualquier forma Hoy se pinta
+   otra vez. Un S.toured en falso sin recorrido abierto ya no la esconde. Las reglas 2 y 3 (quitar la tarea, que vuelva cada semana) esperan a Diseño. */
 (function () {
   if (typeof stepsList !== 'function' || typeof render !== 'function' || typeof aprAssumed !== 'function' || typeof localISO !== 'function') return;
   window.__v8TasaUnaVez = true;
@@ -8257,10 +8261,12 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     const d = typeof isoDay === 'function' ? isoDay(m.d) : (typeof m.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(m.d) ? m.d : null);
     return d ? { rate: d, rateOk: m.ok === 1 ? 1 : 0 } : {}; };
   const marcar = o => { const n = Object.assign({}, N(), o); S.tasaUnaVez = n.rateOk ? { d: n.rate, ok: 1 } : { d: n.rate }; save(true); };
-  const deuda = () => S.debts.find(d => d.balance > .005 && d.type !== 'cuotas' && aprAssumed(d)) || null;
+  const supuesta = d => (window.__v8TasaSoloNoLaSe === false ? aprAssumed(d) : !!d.aprUnknown);   // 6v8.33 regla 4: solo «No la sé»
+  const deuda = () => S.debts.find(d => d.balance > .005 && d.type !== 'cuotas' && supuesta(d)) || null;
+  let abriendo = 0;   // startTour() en curso: pinta Hoy antes de que el recorrido esté abierto (tourI todavía es −1)
   const fuera = () => (typeof onb === 'function' && onb()) || (typeof wiz !== 'undefined' && wiz) || S.demo
-    || (typeof tourI === 'number' && tourI >= 0) || (!S.toured && S.tourStep && S.tourStep.t === 'today')
-    || (!S.toured && window.__v8TasaUnaVezPendiente !== false);   // el recorrido de Hoy que falta: va a abrirse (o espera una hoja)
+    || (typeof tourI === 'number' && tourI >= 0) || (!S.toured && S.tourStep && S.tourStep.t === 'today')   // abierto, o el paso guardado que la app reabre al entrar
+    || (abriendo > 0 && window.__v8TasaUnaVezPendiente !== false);   // abriéndose (6v8.33 regla 5: ya no espera a que el recorrido se termine)
   // el día de la tarjeta ya pasó: «Entendido», o la fecha guardada es de antes de hoy
   const usada = () => { const n = N(); return typeof n.rate === 'string' && (!!n.rateOk || n.rate !== localISO()); };
 
@@ -8289,7 +8295,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
       if (typeof n.rate !== 'string') { marcar({ rate: hoy, rateOk: 1 }); redibujar(); }
       return;
     }
-    if (typeof n.rate !== 'string') marcar({ rate: hoy });
+    const nueva = typeof n.rate !== 'string';
     const frase = d.aprUnknown ? t('st_rate_b', { name: esc(d.name), rate: esc(d.apr) }) : t('apr_note_sh', { rate: esc(d.apr) });
     const s = document.createElement('section');
     s.className = 'card nudge'; s.id = 'tasaCard';
@@ -8299,16 +8305,23 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     s.querySelector('#tasaOk').addEventListener('click', e => { e.stopPropagation(); marcar({ rate: N().rate || hoy, rateOk: 1 }); render(true); });
     const nota = v.querySelector('#aprNote'); if (nota) nota.remove();     // ese día la nota pequeña no repite lo mismo
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}        // el vidrio de los bloques se mide otra vez
+    // el día se marca cuando la tarjeta de verdad se queda: onbFinish() pinta Hoy y en la misma tarea abre el recorrido, que vuelve a pintar
+    // sin la tarjeta (6v8.33 regla 5); en ese caso no se gasta el día y la tarjeta sale al cerrarse el recorrido
+    if (nueva) setTimeout(() => { if (s.isConnected && !fuera() && typeof N().rate !== 'string') marcar({ rate: hoy }); }, 0);
   }
   (window.__v8runs = window.__v8runs || []).push(run);
-  // al terminar el recorrido de Hoy, Hoy se pinta otra vez: la tarjeta sale entonces (el día que toca)
+  // al cerrarse el recorrido (de cualquier forma: «Listo», «Saltar» u otra), Hoy se pinta otra vez: la tarjeta sale entonces (el día que toca)
   if (typeof endTour === 'function') {
     const fin = endTour;
     endTour = function () {
-      const antes = !!S.toured, r = fin.apply(this, arguments);
-      if (on() && !antes && S.toured && window.__v8TasaUnaVezPendiente !== false && !window.__v8TasaUnaVezSinRedibujar) redibujar();
+      const abierto = typeof tourI === 'number' && tourI >= 0, r = fin.apply(this, arguments);
+      if (on() && abierto && window.__v8TasaUnaVezPendiente !== false && !window.__v8TasaUnaVezSinRedibujar) redibujar();
       return r;
     };
+  }
+  if (typeof startTour === 'function') {
+    const ini = startTour;
+    startTour = function () { abriendo++; try { return ini.apply(this, arguments); } finally { abriendo--; } };
   }
   // la app ya pintó Hoy al abrir, antes de que llegara esta capa: con una tasa supuesta se vuelve a pintar una vez (la tarjeta o el paso de primero)
   const alAbrir = () => { try { if (on() && typeof tab !== 'undefined' && tab === 'today' && deuda() && !fuera() && document.querySelector('#view .cr-hoja')
@@ -8592,6 +8605,55 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   // por si la pestaña se arma sin pasar por render() (como en la maqueta)
   new MutationObserver(() => { const h = q('#view .cr-hoja'); if (h && !h.dataset.llevas && window.__v8Llevas41 !== false) correr(); }).observe(document.body, { childList: true, subtree: true });
   correr();
+})();
+
+/* v8 · v8/js/62-tasa-semana.js */
+/* spec 6v8.33 reglas 2 y 3 (PASE fila 43; Wil 17 nov 05:44:55Z y 06:22:25Z; botón votado en la tarjeta de 06:22:23Z): la tarea «Revisá una tasa»
+   se puede quitar y vuelve cada semana. Debajo de la tarea va el mismo botón pequeño que «No tengo» de «Gastos del año» (.step-no), con
+   st_rate_no («Recordame la otra semana»). Al tocarlo la tarea sale y vuelve el lunes siguiente (el día del teléfono); se puede quitar otra vez,
+   sin tope. Vuelve antes si otra deuda pasa a «No la sé» (una que no estaba ese día): un solo recordatorio para todas. Deja de salir cuando se
+   guarda la tasa real (la base ya lo hace). No vuelve la tarjeta de 6v8.28, solo la tarea. La marca: S.tasaSemana = { d: AAAA-MM-DD, ids: [...] }.
+   window.__v8TasaSemana = false la apaga (pruebas: pruebas/v8/tasasemana.cjs con MUTANTE=1). */
+(function () {
+  if (typeof stepsList !== 'function' || typeof render !== 'function' || typeof localISO !== 'function' || typeof save !== 'function') return;
+  const NUEVAS = { es: { st_rate_no: 'Recordame la otra semana' }, en: { st_rate_no: 'Remind me next week' } };
+  try { Object.assign(I18N.es, NUEVAS.es); Object.assign(I18N.en, NUEVAS.en); } catch (e) {}
+  const on = () => window.__v8TasaSemana !== false;
+  const sinTasa = () => S.debts.filter(d => d.aprUnknown && d.balance > .005).map(d => String(d.id));
+  // la marca, leída con cuidado (un dato roto cuenta como «no hay»)
+  const M = () => { const m = S.tasaSemana; if (!m || typeof m !== 'object' || Array.isArray(m) || typeof m.d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(m.d)) return null;
+    return { d: m.d, ids: Array.isArray(m.ids) ? m.ids.map(String) : [] }; };
+  // el lunes siguiente a un día (AAAA-MM-DD): la semana empieza el lunes (Wil, 06:22:25Z)
+  const lunes = iso => { const [y, m, d] = iso.split('-').map(Number), f = new Date(y, m - 1, d, 12), dow = (f.getDay() + 6) % 7;
+    f.setDate(f.getDate() + (7 - dow)); const p = n => String(n).padStart(2, '0'); return f.getFullYear() + '-' + p(f.getMonth() + 1) + '-' + p(f.getDate()); };
+  const quitada = () => { const m = M(); if (!m) return false;
+    const vuelve = window.__v8TasaSemanaMal === 'dia' ? (() => { const [y, mm, d] = m.d.split('-').map(Number), f = new Date(y, mm - 1, d + 1, 12), p = n => String(n).padStart(2, '0'); return f.getFullYear() + '-' + p(f.getMonth() + 1) + '-' + p(f.getDate()); })() : lunes(m.d);
+    if (localISO() >= vuelve) return false;                                                          // ya es el lunes siguiente (o después)
+    if (window.__v8TasaSemanaMal !== 'nueva' && sinTasa().some(id => !m.ids.includes(id))) return false;   // otra deuda pasó a «No la sé»
+    return true; };
+
+  const base = stepsList;
+  stepsList = function () {
+    const L = base.apply(this, arguments);
+    if (!on() || !Array.isArray(L) || !quitada()) return L;
+    const i = L.findIndex(x => x && x.k === 'rate'); if (i >= 0) L.splice(i, 1);
+    return L;
+  };
+  // el botón, debajo de la tarea (la forma de «No tengo»: .step-no)
+  function run() {
+    if (!on()) return;
+    const fila = document.querySelector('#view #stepsCard .step-row[data-step="rate"]');
+    if (!fila || fila.querySelector('.step-no')) return;
+    const b = document.createElement('button'); b.className = 'step-no'; b.dataset.action = 'tasa-semana'; b.textContent = t('st_rate_no');
+    fila.appendChild(b);
+  }
+  (window.__v8runs = window.__v8runs || []).push(run);
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-action="tasa-semana"]'); if (!b || !on()) return;
+    e.stopPropagation(); S.tasaSemana = { d: localISO(), ids: sinTasa() }; save();
+    if (typeof transition === 'function') transition(() => render(true)); else render(true);
+  }, true);
+  window.__v8TasaSemanaInfo = { lunes, quitada, NUEVAS };
 })();
 /*v8:js:fin*/
 </script>

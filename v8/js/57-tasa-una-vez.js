@@ -10,7 +10,11 @@
    Revisión de 8b298021 (17 nov): al terminar la bienvenida, onbFinish() pinta Hoy y startTour() lo vuelve a pintar antes de abrir el recorrido
    (tourI todavía es −1), así que la tarjeta salía debajo del recorrido. Ahora el recorrido de Hoy que falta (S.toured en false) también cuenta como
    «recorrido abierto», y al terminarlo («Listo» o «Saltar») Hoy se vuelve a pintar para que la tarjeta salga ahí. window.__v8TasaUnaVezPendiente
-   = false apaga solo este arreglo (pruebas: MUTANTE=2); __v8TasaUnaVezSinRedibujar = true, solo el pintar al terminar (MUTANTE=3). */
+   = false apaga solo este arreglo (pruebas: MUTANTE=2); __v8TasaUnaVezSinRedibujar = true, solo el pintar al terminar (MUTANTE=3).
+   spec 6v8.33 (Wil 17 nov 05:44:55Z): (4) solo cuenta «No la sé» (aprUnknown): el 20 % de la bienvenida ya no saca la tarjeta
+   (window.__v8TasaSoloNoLaSe = false la deja como antes: MUTANTE=4); (5) el recorrido ya no frena la tarjeta: espera solo mientras el recorrido
+   está abierto o abriéndose (startTour en curso, o el paso guardado que la app reabre al entrar), y al cerrarse de cualquier forma Hoy se pinta
+   otra vez. Un S.toured en falso sin recorrido abierto ya no la esconde. Las reglas 2 y 3 (quitar la tarea, que vuelva cada semana) esperan a Diseño. */
 (function () {
   if (typeof stepsList !== 'function' || typeof render !== 'function' || typeof aprAssumed !== 'function' || typeof localISO !== 'function') return;
   window.__v8TasaUnaVez = true;
@@ -21,10 +25,12 @@
     const d = typeof isoDay === 'function' ? isoDay(m.d) : (typeof m.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(m.d) ? m.d : null);
     return d ? { rate: d, rateOk: m.ok === 1 ? 1 : 0 } : {}; };
   const marcar = o => { const n = Object.assign({}, N(), o); S.tasaUnaVez = n.rateOk ? { d: n.rate, ok: 1 } : { d: n.rate }; save(true); };
-  const deuda = () => S.debts.find(d => d.balance > .005 && d.type !== 'cuotas' && aprAssumed(d)) || null;
+  const supuesta = d => (window.__v8TasaSoloNoLaSe === false ? aprAssumed(d) : !!d.aprUnknown);   // 6v8.33 regla 4: solo «No la sé»
+  const deuda = () => S.debts.find(d => d.balance > .005 && d.type !== 'cuotas' && supuesta(d)) || null;
+  let abriendo = 0;   // startTour() en curso: pinta Hoy antes de que el recorrido esté abierto (tourI todavía es −1)
   const fuera = () => (typeof onb === 'function' && onb()) || (typeof wiz !== 'undefined' && wiz) || S.demo
-    || (typeof tourI === 'number' && tourI >= 0) || (!S.toured && S.tourStep && S.tourStep.t === 'today')
-    || (!S.toured && window.__v8TasaUnaVezPendiente !== false);   // el recorrido de Hoy que falta: va a abrirse (o espera una hoja)
+    || (typeof tourI === 'number' && tourI >= 0) || (!S.toured && S.tourStep && S.tourStep.t === 'today')   // abierto, o el paso guardado que la app reabre al entrar
+    || (abriendo > 0 && window.__v8TasaUnaVezPendiente !== false);   // abriéndose (6v8.33 regla 5: ya no espera a que el recorrido se termine)
   // el día de la tarjeta ya pasó: «Entendido», o la fecha guardada es de antes de hoy
   const usada = () => { const n = N(); return typeof n.rate === 'string' && (!!n.rateOk || n.rate !== localISO()); };
 
@@ -53,7 +59,7 @@
       if (typeof n.rate !== 'string') { marcar({ rate: hoy, rateOk: 1 }); redibujar(); }
       return;
     }
-    if (typeof n.rate !== 'string') marcar({ rate: hoy });
+    const nueva = typeof n.rate !== 'string';
     const frase = d.aprUnknown ? t('st_rate_b', { name: esc(d.name), rate: esc(d.apr) }) : t('apr_note_sh', { rate: esc(d.apr) });
     const s = document.createElement('section');
     s.className = 'card nudge'; s.id = 'tasaCard';
@@ -63,16 +69,23 @@
     s.querySelector('#tasaOk').addEventListener('click', e => { e.stopPropagation(); marcar({ rate: N().rate || hoy, rateOk: 1 }); render(true); });
     const nota = v.querySelector('#aprNote'); if (nota) nota.remove();     // ese día la nota pequeña no repite lo mismo
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}        // el vidrio de los bloques se mide otra vez
+    // el día se marca cuando la tarjeta de verdad se queda: onbFinish() pinta Hoy y en la misma tarea abre el recorrido, que vuelve a pintar
+    // sin la tarjeta (6v8.33 regla 5); en ese caso no se gasta el día y la tarjeta sale al cerrarse el recorrido
+    if (nueva) setTimeout(() => { if (s.isConnected && !fuera() && typeof N().rate !== 'string') marcar({ rate: hoy }); }, 0);
   }
   (window.__v8runs = window.__v8runs || []).push(run);
-  // al terminar el recorrido de Hoy, Hoy se pinta otra vez: la tarjeta sale entonces (el día que toca)
+  // al cerrarse el recorrido (de cualquier forma: «Listo», «Saltar» u otra), Hoy se pinta otra vez: la tarjeta sale entonces (el día que toca)
   if (typeof endTour === 'function') {
     const fin = endTour;
     endTour = function () {
-      const antes = !!S.toured, r = fin.apply(this, arguments);
-      if (on() && !antes && S.toured && window.__v8TasaUnaVezPendiente !== false && !window.__v8TasaUnaVezSinRedibujar) redibujar();
+      const abierto = typeof tourI === 'number' && tourI >= 0, r = fin.apply(this, arguments);
+      if (on() && abierto && window.__v8TasaUnaVezPendiente !== false && !window.__v8TasaUnaVezSinRedibujar) redibujar();
       return r;
     };
+  }
+  if (typeof startTour === 'function') {
+    const ini = startTour;
+    startTour = function () { abriendo++; try { return ini.apply(this, arguments); } finally { abriendo--; } };
   }
   // la app ya pintó Hoy al abrir, antes de que llegara esta capa: con una tasa supuesta se vuelve a pintar una vez (la tarjeta o el paso de primero)
   const alAbrir = () => { try { if (on() && typeof tab !== 'undefined' && tab === 'today' && deuda() && !fuera() && document.querySelector('#view .cr-hoja')

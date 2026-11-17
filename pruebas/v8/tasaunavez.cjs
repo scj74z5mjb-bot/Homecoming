@@ -6,7 +6,11 @@
 // deslizar (info: la página ya dijo que no se ve entera).
 // I (Revisión de 8b298021, 17 nov): al terminar la bienvenida de verdad (onbFinish(), la deuda con el 20 %), con el recorrido de Hoy abierto la
 // tarjeta no está, y tampoco se marcó el día; al tocar «Saltar» sale. Falla con 8b298021, con MUTANTE=2 (__v8TasaUnaVezPendiente = false) y con MUTANTE=3 (sin pintar Hoy al terminar).
-// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/tasaunavez.cjs · APP= otra index.html · MUTANTE=1 la apaga (tiene que fallar) · SOLO=I
+// spec 6v8.33 (Wil 17 nov 05:44:55Z): solo cuenta «No la sé»: el 20 % de la bienvenida ya no saca la tarjeta ni marca el día (I y G; MUTANTE=4 lo
+// deja como antes y tiene que fallar). El recorrido ya no frena la tarjeta: I2 abre el recorrido como lo abre onbFinish() (render y startTour) con una
+// deuda en «No la sé»: mientras se abre y está abierto no sale; al tocar «Saltar» sale (MUTANTE=2 y 3 fallan). J: S.toured en falso sin recorrido
+// abierto: la tarjeta sale (fallaba con 3ef0634d, que esperaba a que el recorrido se terminara).
+// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/tasaunavez.cjs · APP= otra index.html · MUTANTE=1 la apaga (tiene que fallar) · SOLO=I (I, I2 y J)
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
@@ -23,13 +27,14 @@ async function pagina(ctx, fecha, prep, lang, tema, aviso) {
   if (process.env.MUTANTE === '1') await pg.addInitScript(() => { window.__v8TasaUnaVez = false; });
   if (process.env.MUTANTE === '2') await pg.addInitScript(() => { window.__v8TasaUnaVezPendiente = false; });
   if (process.env.MUTANTE === '3') await pg.addInitScript(() => { window.__v8TasaUnaVezSinRedibujar = true; });
+  if (process.env.MUTANTE === '4') await pg.addInitScript(() => { window.__v8TasaSoloNoLaSe = false; });
   await pg.clock.setFixedTime(new Date(fecha));
   await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof loadDemo === 'function');
   if (process.env.MUTANTE === '1') await pg.evaluate(() => { window.__v8TasaUnaVez = false; });
-  if (prep) await pg.evaluate(([p, l, tm, av]) => { loadDemo('base'); S.demo = p === 'demo'; S.onboarded = true; S.toured = true; S.lang = l; S.theme = tm;
+  if (prep) await pg.evaluate(([p, l, tm, av]) => { loadDemo('base'); S.demo = p === 'demo'; S.onboarded = true; S.toured = p !== 'nsb-sin-recorrido'; S.tourStep = null; S.lang = l; S.theme = tm;
     S.tips = { today: 1, debts: 1, savings: 1, progress: 1 }; S.nudge = av ? {} : { k36: '2026-11-11', yp: localISO(paydays().next) };   // sin aviso: el del día 1 y «¿Ya pagaste?» ya contestados (6ak.2, 6bo.2 regla 8)
     const d = S.debts[0];
-    if (p === 'nsb' || p === 'demo' || p === 'cero') { d.aprUnknown = true; d.apr = 36.48; }
+    if (p === 'nsb' || p === 'nsb-sin-recorrido' || p === 'demo' || p === 'cero') { d.aprUnknown = true; d.apr = 36.48; }
     if (p === '20') { d.aprUnknown = false; d.apr = 20; d.aprAssumed = true; }
     if (p === 'sin') { d.aprUnknown = false; d.apr = 30; d.aprAssumed = false; }
     if (p === 'cero') d.balance = 0;
@@ -68,7 +73,7 @@ const leer = pg => pg.evaluate(LEER);
   const nuevo = (W, H, tema) => br.newContext({ serviceWorkers: 'block', viewport: { width: W, height: H }, colorScheme: tema === 'dark' ? 'dark' : 'light' });
 
   const SOLO = process.env.SOLO || '';
-  // ---- I: por la bienvenida de verdad; la tarjeta espera a que se cierre el recorrido de Hoy
+  // ---- I: por la bienvenida de verdad (la deuda con el 20 %, sin «No la sé»): con el recorrido abierto y al cerrarlo, la tarjeta no sale (6v8.33 regla 4)
   for (const lang of ['es', 'en']) for (const [W, H] of [[390, 844], [320, 568]]) {
     const et = `${lang}_${W}_bienvenida`, ctx = await nuevo(W, H, 'light');
     const { pg, err } = await pagina(ctx, D1, null, lang, 'light');
@@ -85,8 +90,34 @@ const leer = pg => pg.evaluate(LEER);
     await pg.click('#tourSkip'); await pg.waitForTimeout(1200);
     const B = await leer(pg), tb = await pg.evaluate(() => ({ tour: tourI, toured: !!S.toured, tab }));
     ok(tb.tour < 0 && tb.toured && tb.tab === 'today', `${et}: control: «Saltar» no cerró el recorrido (${JSON.stringify(tb)})`);
-    ok(B.hay && B.vis && B.txt === B.espera20, `${et}: al cerrar el recorrido no sale la tarjeta con el 20 % (${B.hay}, «${B.txt}»)`);
+    ok(!B.hay && !(B.N && B.N.rate) && !B.lista.includes('rate'), `${et}: con el 20 % de la bienvenida (sin «No la sé») salió la tarjeta, se marcó el día o salió el paso (${B.hay}, ${JSON.stringify(B.N)}, ${B.lista})`);
+    ok(err.length === 0, `${et}: errores ${JSON.stringify(err)}`); await ctx.close();
+  }
+  // ---- I2: con una deuda en «No la sé», el recorrido de Hoy se abre como lo abre onbFinish() (render y startTour): no sale mientras se abre ni con él abierto; al «Saltar», sí
+  for (const lang of ['es', 'en']) for (const [W, H] of [[390, 844], [320, 568]]) {
+    const et = `${lang}_${W}_abre_recorrido`, ctx = await nuevo(W, H, 'light');
+    const { pg, err } = await pagina(ctx, D1, 'nsb-sin-recorrido', lang, 'light');
+    const A0 = await pg.evaluate(() => ({ hay: !!document.querySelector('#view #tasaCard') }));
+    await pg.evaluate(() => { try { closeSheet(true); } catch (e) {} const m = S.tasaUnaVez; delete S.tasaUnaVez; save(true); window.__vioTarjeta = 0; window.__m0 = m || null;
+      new MutationObserver(() => { if (document.querySelector('#view #tasaCard')) window.__vioTarjeta++; }).observe(document.getElementById('view'), { childList: true, subtree: true });
+      tab = 'today'; save(); render(); if (!S.toured) startTour(); });
+    await pg.waitForTimeout(1500);
+    const A = await pg.evaluate(() => ({ tour: typeof tourI === 'number' && tourI >= 0, vio: window.__vioTarjeta, hay: !!document.querySelector('#view #tasaCard'), marca: (JSON.parse(localStorage.getItem('homecoming.v7.proto')) || {}).tasaUnaVez || null }));
+    ok(A.tour, `${et}: control: el recorrido de Hoy no se abrió (${JSON.stringify(A)})`);
+    ok(!A.hay && !A.vio && !A.marca, `${et}: mientras el recorrido se abre o está abierto, la tarjeta salió o se marcó el día (${JSON.stringify(A)})`);
+    await pg.click('#tourSkip'); await pg.waitForTimeout(1200);
+    const B = await leer(pg);
+    ok(B.hay && B.vis && B.txt === B.esperaNsb, `${et}: al cerrar el recorrido no sale la tarjeta (${B.hay}, «${B.txt}»)`);
     ok(B.N && B.N.rate === '2026-11-11', `${et}: al salir la tarjeta no se marcó el día (${JSON.stringify(B.N)})`);
+    ok(err.length === 0, `${et}: errores ${JSON.stringify(err)}`); await ctx.close();
+  }
+  // ---- J: el recorrido de Hoy sin terminar (S.toured en falso, sin paso guardado ni recorrido abierto) ya no esconde la tarjeta (6v8.33 regla 5)
+  for (const lang of ['es', 'en']) {
+    const et = `${lang}_sin_terminar_recorrido`, ctx = await nuevo(390, 844, 'light');
+    const { pg, err } = await pagina(ctx, D1, 'nsb-sin-recorrido', lang, 'light'); await pg.waitForTimeout(500);
+    const L = await leer(pg), c = await pg.evaluate(() => ({ toured: !!S.toured, tour: tourI }));
+    ok(!c.toured && c.tour < 0, `${et}: control: el estado no es «recorrido sin terminar y cerrado» (${JSON.stringify(c)})`);
+    ok(L.hay && L.vis && L.txt === L.esperaNsb && L.N && L.N.rate === '2026-11-11', `${et}: con el recorrido sin terminar no sale la tarjeta (${L.hay}, ${JSON.stringify(L.N)})`);
     ok(err.length === 0, `${et}: errores ${JSON.stringify(err)}`); await ctx.close();
   }
   if (SOLO === 'I') { await br.close(); console.log(`tasaunavez: ${casos - fallas.length} de ${casos}`); fallas.forEach(f => console.log('FALLA ' + f)); process.exit(fallas.length ? 1 : 0); }
@@ -150,13 +181,13 @@ const leer = pg => pg.evaluate(LEER);
       ok(!L.hay, `${et}: con otro aviso sale la tarjeta`);
       ok(L.N && L.N.rate === '2026-11-11' && L.N.rateOk == 1 && L.pasos[0] === 'rate', `${et}: no va directo el paso (${JSON.stringify(L.N)}, ${L.pasos})`);
       ok(err.length === 0, `${et}: errores ${JSON.stringify(err)}`); await ctx.close(); }
-    // ---- G: el 20 % de la bienvenida
+    // ---- G: el 20 % de la bienvenida (sin «No la sé»): 6v8.33 regla 4, ni tarjeta ni marca ni paso; la nota pequeña de la base sigue, los dos días
     { const et = `${lang}_20`, ctx = await nuevo(390, 844, 'light');
       let { pg, err } = await pagina(ctx, D1, '20', lang, 'light'); let L = await leer(pg);
-      ok(L.hay && L.txt === L.espera20, `${et}: la tarjeta con el 20 % dice «${L.txt}», quiero «${L.espera20}»`);
-      ok(!L.nota, `${et}: el día de la tarjeta sale la nota pequeña`);
+      ok(!L.hay && !(L.N && L.N.rate), `${et}: con el 20 % (sin «No la sé») sale la tarjeta o se marca el día (${L.hay}, «${L.txt}», ${JSON.stringify(L.N)})`);
+      ok(L.nota && L.notaTxt === L.espNota, `${et}: con el 20 % no está la nota pequeña de la base (${L.notaTxt})`);
       await pg.close(); ({ pg } = await pagina(ctx, D2, null, lang, 'light')); L = await leer(pg);
-      ok(!L.hay && L.nota && L.notaTxt === L.espNota, `${et}: al día siguiente no vuelve la nota pequeña o sigue la tarjeta (${L.hay}, ${L.notaTxt})`);
+      ok(!L.hay && L.nota && L.notaTxt === L.espNota, `${et}: al día siguiente no está la nota pequeña o sale la tarjeta (${L.hay}, ${L.notaTxt})`);
       ok(!L.lista.includes('rate'), `${et}: con el 20 % sale el paso`);
       ok(err.length === 0, `${et}: errores ${JSON.stringify(err)}`); await ctx.close(); }
     // ---- H: controles que no salen ni se marcan
