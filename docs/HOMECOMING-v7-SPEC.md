@@ -5877,7 +5877,7 @@ Una sola tarea en «Tus próximos pasos» para todas las deudas con «No la sé�
 - No convierte nada, no cambia cómo se guardan los montos ni cómo se muestran fuera de los campos. La hoja «Moneda» de Ajustes no cambia. Los dólares siguen fuera de la beta.
 - **Sin decidir, no se toca:** los rótulos «Monto (₡)» de la bienvenida y de los pasos 2 y 3 de Armá tu plan siguen igual (quitar «(₡)» cambia un rótulo; se le pregunta a Wil).
 - Dicho en la maqueta, en contra: en Armá tu plan quedan dos líneas grises seguidas; la línea ocupa dos renglones en español a 390, 360 y 320, y en inglés a 360 y 320; la app no da el tipo de cambio.
-- Capa `v8/js/66-moneda.js` y `v8/css/56-moneda.css`; prueba `pruebas/v8/moneda.cjs` (`MUTANTE=1` falla).
+- Capa `v8/js/66-moneda.js` y `v8/css/58-moneda.css`; prueba `pruebas/v8/moneda.cjs` (`MUTANTE=1` falla).
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
