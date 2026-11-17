@@ -118,12 +118,27 @@ async def main():
             if q and NB is not None and NB != m_oct: f.append(f'Terminás: la app {m_oct} meses y el modelo {NB}'); cuenta['modelo'] += 1
             # (4) ¿Y si…?
             ysi = None
-            if await pg.query_selector('#planCard [data-action=whatif]') is None:
-                await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(200)
+            # v7.116 (17 nov): las esperas fijas de 200 y 250 ms a veces no alcanzaban (la tarjeta del plan o la hoja de ¿Y si…? todavía no estaban)
+            # y el caso quedaba con ysi «» sin aviso, en la app o en la v7.115, también corriendo solo (n4_f3, barrido: casos 33 y 36). Ahora se
+            # espera a cada una hasta 8 s; si no aparece, se cuenta en ysi_sin_hoja. Con la espera sola, una corrida todavía dejó la tarjeta sin
+            # aparecer en 8 s (caso 36): algo abierto encima (una hoja o un aviso que llega tarde después de los pagos) hace que el toque en
+            # Deudas no cambie de pestaña. Se cierra lo abierto antes de cada intento (hasta 3).
+            for _i in range(3):
+                if await pg.query_selector('#planCard [data-action=whatif]'): break
+                await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await pg.wait_for_timeout(300)
+                await pg.click('#nav [data-tab=debts]')
+                try: await pg.wait_for_selector('#planCard [data-action=whatif]', timeout=4000)
+                except Exception:
+                    cuenta['ysi_sin_tarjeta'] = cuenta.get('ysi_sin_tarjeta', 0) + 1
+                    cuenta.setdefault('ysi_diag', []).append([k, _i, await pg.evaluate("()=>{const sh=document.getElementById('sheet'),h=sh&&sh.querySelector('h2,h3');return {tab:typeof tab!=='undefined'?tab:null,hoja:!!(sh&&sh.classList.contains('open')),h:h?h.textContent.slice(0,40):null,ask:typeof askOpen==='function'?askOpen():null,plan:!!document.getElementById('planCard'),wiz:typeof wiz!=='undefined'&&!!wiz}}")])
             if await pg.query_selector('#planCard [data-action=whatif]'):
-                await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(250)
+                await pg.click('#planCard [data-action=whatif]')
+                try: await pg.wait_for_selector('#wAmt', timeout=8000)
+                except Exception: cuenta['ysi_sin_hoja'] = cuenta.get('ysi_sin_hoja', 0) + 1
                 if await pg.query_selector('#wAmt'):
                     chips = await pg.evaluate("()=>[...document.querySelectorAll('[data-action=whatif][data-k]')].map(b=>b.dataset.k)")
+                    if 'extra' not in chips:
+                        cuenta['ysi_sin_extra'] = cuenta.get('ysi_sin_extra', 0) + 1
                     if 'extra' in chips:
                         # v7.116 · pedido de App (14 nov): con la máquina cargada, una espera fija de 200 a 250 ms a veces leía «» (n4_f3, barrido). Se espera
                         # a que #wRes traiga texto (hasta 8 s); si no llega, se lee lo que haya y queda «» como antes (el caso lo dice en ysi)
