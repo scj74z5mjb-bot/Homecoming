@@ -6517,7 +6517,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 | `wi_raise_hint` | Escribí un porcentaje entre 1 y 100. | Enter a percentage from 1 to 100. |
 | `wi_surprise_never` | Con un gasto así, el plan no termina con tu pago de ahora. | With an expense like that, the plan won't finish at your current payment. |
 
-**Propuesto por App, espera el visto bueno de Wil** (6bu.18; no hay ningún aviso de fecha en el diccionario: los únicos textos con «fecha» son `f_date`, `yp_more` y `yp_more_cuo`):
+**Propuesto por App; Wil lo aprobó el 13 nov 08:08:10Z** (ver b2-15 en la tabla de votos) (6bu.18; no hay ningún aviso de fecha en el diccionario: los únicos textos con «fecha» son `f_date`, `yp_more` y `yp_more_cuo`):
 
 | Clave | Español | English |
 |---|---|---|
