@@ -385,7 +385,7 @@ def prohibidos(S, ua, plat):
 
 
 def linea_esperada(lang, W, H, oscuro):
-    # v8: la vista previa lleva «-vista2» (APP_V = caché, spec 6v8.9); al unirse con la v7.116 queda «8.0»
+    # v8: la vista previa lleva «-vistaN» (hoy vista4, Revisión 17 nov; APP_V = caché, spec 6v8.9); al unirse con la v7.116 queda «8.0»
     return re.compile(r'^Homecoming (\d+\.\d+(?:\.\d+)?(?:-vista\d+)?) · %d × %d · %s$' % (W, H, re.escape(tx('fb_night' if oscuro else 'fb_day', lang))))
 
 
