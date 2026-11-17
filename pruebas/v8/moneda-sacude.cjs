@@ -1,30 +1,51 @@
-// Copia de la sonda de Revisión (17 nov, revision/2026-11-17-v8-filas-44-46-48b-guiones/fila47/sacude.cjs), igual salvo esta cabecera y la ruta por defecto.
-// Hallazgo 2: el símbolo se sacude con el campo. Falla con f73c5108 (0 de 2). Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/moneda-sacude.cjs · APP= otra app
-// Revisión 17 nov · fila 47: la sacudida de error (input.shake, translateX ±6 px por 0,32 s) con el símbolo de la capa 66. El spec 6v8.38 dice que
-// la sacudida sigue igual y que el símbolo va dentro del campo. Se pone la clase como la pone la app (classList.add('shake')), se congela la animación
-// en 20 % (−6 px) y 40 % (+6 px) y se mide dónde quedan el borde izquierdo del campo y el símbolo. Uso: APP=<index.html> node sacude.cjs
-// ARREGLO=1 agrega una regla de CSS que sacude también el símbolo (una idea para el constructor, probada aquí; la app no la tiene).
+// spec 6v8.38 (fila 47), hallazgos 2 y 7 de Revisión (17 nov). Parte de la sonda de Revisión (revision/2026-11-17-v8-filas-44-46-48b-guiones/fila47/sacude.cjs):
+// la sacudida de error (input.shake, hcShake: translateX −6 px al 20 % y +6 px al 40 % de 0,32 s) con el símbolo de la capa 66. Se pone la clase como la
+// pone la app (classList.add('shake')), se congela la animación en 64 ms y 128 ms y se mide el borde izquierdo del campo y el símbolo.
+// Hallazgo 7: la versión anterior pasaba aunque nada se sacudiera (sin animación, sin símbolo o sin campo no contaba). Ahora cada caso tiene que:
+//   A  encontrar el campo, con el símbolo «₡» dentro de la envoltura
+//   B  tener la animación hcShake en el campo, y el campo moverse −6 y +6 px (±0,5)
+//   C  llevar el símbolo con el campo: su distancia al borde del campo no cambia (±0,5)
+//   D  con reducir movimiento: ni el campo ni el símbolo tienen animación, y el símbolo no se mueve
+// 440 y 320. Falla con f73c5108 (el símbolo quieto) y con SABOTAJE=1 (sin sacudida), 2 (el símbolo sin animación) y 3 (el símbolo se sacude con reducir movimiento).
+// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/moneda-sacude.cjs · APP= otra app
 const { chromium } = require('playwright');
+const APP = process.env.APP || require('path').join(__dirname, '..', '..', 'app', 'index.html');
+const SAB = { '1': 'input.shake{animation:none!important}', '2': '.mn-amt>.mn-sym{animation:none!important}',
+  '3': '@media (prefers-reduced-motion:reduce){.mn-amt>input.shake~.mn-sym{animation:hcShake .32s ease!important}}' }[process.env.SABOTAJE || ''];
+let casos = 0; const fallas = []; const ok = (c, m) => { casos++; if (!c) fallas.push(m); };
+const cerca = (a, b) => a != null && b != null && Math.abs(a - b) <= .5;
 (async () => {
-  const br = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}); const out = [];
-  for (const W of [440, 320]) {
-    const ctx = await br.newContext({ serviceWorkers: 'block', viewport: { width: W, height: W === 440 ? 956 : 568 } }); const pg = await ctx.newPage();
-    await pg.clock.setFixedTime(new Date('2026-11-11T10:00:00-06:00')); await pg.goto('file://' + (process.env.APP || require('path').join(__dirname, '..', '..', 'app', 'index.html'))); await pg.waitForFunction(() => typeof loadDemo === 'function');
+  const br = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+  for (const W of [440, 320]) for (const quieto of [false, true]) {
+    const et = `${W}${quieto ? ' reducir movimiento' : ''}`;
+    const ctx = await br.newContext({ serviceWorkers: 'block', reducedMotion: quieto ? 'reduce' : 'no-preference', viewport: { width: W, height: W === 440 ? 956 : 568 } }); const pg = await ctx.newPage();
+    await pg.clock.setFixedTime(new Date('2026-11-11T10:00:00-06:00')); await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof loadDemo === 'function');
     await pg.evaluate(() => { loadDemo('base'); S.demo = false; S.onboarded = true; S.toured = true; S.tourStep = null; S.lang = 'es'; S.cur = '₡'; S.tips = { today: 1, debts: 1, savings: 1, progress: 1 }; save(true); render(); wizOpen(); wiz.step = 2; renderWiz(); });
-    if (process.env.ARREGLO === '1') await pg.addStyleTag({ content: '.mn-amt>input.shake~.mn-sym{animation:hcShake .32s ease}' });   // solo para ver si un arreglo así alcanza; no es de la app
+    if (SAB) await pg.addStyleTag({ content: SAB });
     await pg.waitForTimeout(900);
     const r = await pg.evaluate(() => { const i = [...document.querySelectorAll('input[data-amt]')].find(x => x.checkVisibility() && !x.closest('.yp-amt')); if (!i) return null;
       const s = i.parentElement.classList.contains('mn-amt') ? i.parentElement.querySelector(':scope>.mn-sym') : null;
       const m = () => { const a = i.getBoundingClientRect(), b = s ? s.getBoundingClientRect() : null; return { borde: +a.left.toFixed(1), simbolo: b ? +b.left.toFixed(1) : null, delBorde: b ? +(b.left - a.left).toFixed(1) : null }; };
-      const quieto = m(); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake');
-      const an = i.getAnimations().find(a => a.animationName === 'hcShake'); if (!an) return { id: i.id, quieto, sinAnimacion: true };
-      const otras = s ? s.getAnimations() : []; const pon = ms => { an.pause(); an.currentTime = ms; otras.forEach(a => { a.pause(); a.currentTime = ms; }); };
+      const reposo = m(); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake');
+      const an = i.getAnimations().find(a => a.animationName === 'hcShake'), otras = s ? s.getAnimations() : [];
+      const base = { id: i.id, sym: s ? s.textContent : null, reposo, animCampo: !!an, animSimbolo: otras.length };
+      if (!an) { otras.forEach(a => { a.pause(); a.currentTime = 64; }); const izq = m(); otras.forEach(a => { a.currentTime = 128; }); const der = m(); otras.forEach(a => a.cancel()); i.classList.remove('shake'); return Object.assign(base, { izq, der }); }
+      const pon = ms => { an.pause(); an.currentTime = ms; otras.forEach(a => { a.pause(); a.currentTime = ms; }); };
       pon(64); const izq = m(); pon(128); const der = m(); an.cancel(); otras.forEach(a => a.cancel()); i.classList.remove('shake');
-      return { id: i.id, quieto, izq, der }; });
-    out.push({ W, r }); await ctx.close();
+      return Object.assign(base, { izq, der }); });
+    console.log(et, JSON.stringify(r));
+    ok(!!r && r.sym === '₡', `${et}: A sin campo o sin el símbolo ₡ (${r && JSON.stringify(r.sym)})`);
+    if (r && r.sym === '₡') {
+      if (!quieto) {
+        ok(r.animCampo && cerca(r.izq.borde, r.reposo.borde - 6) && cerca(r.der.borde, r.reposo.borde + 6), `${et}: B el campo no se sacude (animación ${r.animCampo}; borde ${r.reposo.borde} → ${r.izq.borde} / ${r.der.borde})`);
+        ok(cerca(r.izq.delBorde, r.reposo.delBorde) && cerca(r.der.delBorde, r.reposo.delBorde), `${et}: C el símbolo no se mueve con el campo (del borde ${r.reposo.delBorde} → ${r.izq.delBorde} / ${r.der.delBorde})`);
+      } else {
+        ok(!r.animCampo && !r.animSimbolo && cerca(r.izq.simbolo, r.reposo.simbolo) && cerca(r.der.simbolo, r.reposo.simbolo), `${et}: D con reducir movimiento algo se sacude (campo ${r.animCampo}, símbolo ${r.animSimbolo}; símbolo ${r.reposo.simbolo} → ${r.izq.simbolo} / ${r.der.simbolo})`);
+      }
+    }
+    await ctx.close();
   }
   await br.close();
-  let mal = 0; for (const o of out) { const r = o.r; console.log(JSON.stringify(o));
-    if (r && r.quieto.delBorde !== null && r.izq) { const cambia = Math.max(Math.abs(r.izq.delBorde - r.quieto.delBorde), Math.abs(r.der.delBorde - r.quieto.delBorde)); if (cambia > .5) { mal++; console.log(`  ${o.W}: el símbolo no se mueve con el campo: su distancia al borde cambia ${cambia.toFixed(1)} px`); } } }
-  console.log(`${out.length - mal} de ${out.length} anchos con el símbolo pegado al campo durante la sacudida`); process.exit(mal ? 1 : 0);
+  console.log(fallas.join('\n'));
+  console.log(`\nmoneda-sacude: ${casos - fallas.length} de ${casos}` + (process.env.SABOTAJE ? ` (SABOTAJE=${process.env.SABOTAJE})` : '')); process.exit(fallas.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
