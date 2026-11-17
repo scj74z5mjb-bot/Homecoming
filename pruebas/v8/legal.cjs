@@ -246,18 +246,22 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
     consola(k, pg); await ctx.close(); }
 
   // ================= 4. Ajustes › «Tus datos» y la hoja =================
-  const forma = () => [...document.querySelectorAll('#view .aj-cab')].map(b => b.getAttribute('aria-expanded') === 'true' ? 1 : 0).join('');
+  // Desde la fila 45 (spec 6v8.40, «Tus números a la vista») «Tus datos» no se abre en su lugar: abre una pantalla (#sheet .reac-pant[data-g=datos]).
+  // Con la capa prendida, la fila se busca en esa pantalla y «Atrás» de la hoja legal vuelve a ella; con la capa apagada (__v8AjVista=false) mide como antes.
+  const forma = () => { const p = document.querySelector('#sheet.open .reac-pant'); if (p) return 'p:' + p.dataset.g;
+    return [...document.querySelectorAll('#view .aj-cab')].map(b => b.getAttribute('aria-expanded') === 'true' ? 1 : 0).join(''); };
   const FILA = L => { const { N, vis, hondo, cajas, fueraDe } = window.__lg;
     const cab = [...document.querySelectorAll('#view .aj-cab')].find(b => N(b.textContent) === N(I18N[S.lang].set_data)); if (!cab) return { cab: false };
-    const cuerpo = document.getElementById(cab.getAttribute('aria-controls')) || cab.closest('.aj-grupo').querySelector('.aj-cuerpo');
+    const pant = document.querySelector('#sheet.open .reac-pant[data-g="datos"]');
+    const cuerpo = pant || document.getElementById(cab.getAttribute('aria-controls')) || cab.closest('.aj-grupo').querySelector('.aj-cuerpo');
     const cont = cuerpo.querySelector('.aj-filas') || cuerpo; const filas = [...cont.children].filter(vis);
     const sinChev = e => N(e.textContent).replace(/\s*›\s*$/, '');
     const est = (e, tx) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(), lab = hondo(e, tx) || e, cl = getComputedStyle(lab);
       return { h: Math.round(r.height * 2) / 2, l: Math.round(r.left), w: Math.round(r.width), bg: c.backgroundColor, pl: c.paddingLeft, pr: c.paddingRight, bb: c.borderBottomWidth + ' ' + c.borderBottomStyle + ' ' + c.borderBottomColor,
         fs: cl.fontSize, fw: cl.fontWeight, ff: cl.fontFamily, col: cl.color }; };
     const f0 = filas[0], f1 = filas[1], f2 = filas[2];
-    const W = innerWidth, fuera = fueraDe(cajas([document.getElementById('view')], '#sheet, #toast, #confirm'), W, null);
-    return { cab: true, abierto: cab.getAttribute('aria-expanded') === 'true', n: filas.length, t0: f0 && sinChev(f0), chev: !!f0 && /›/.test(f0.textContent), t1: f1 && N(f1.textContent), a1: f1 && f1.dataset.action, backup: N(I18N[S.lang].backup),
+    const W = innerWidth, fuera = fueraDe(cajas([document.getElementById('view')], '#sheet, #toast, #confirm'), W, null).concat(pant ? fueraDe(cajas([document.getElementById('sheet')], '#toast, #confirm'), W, null) : []);
+    return { cab: true, pant: !!pant, abierto: pant ? true : cab.getAttribute('aria-expanded') === 'true', n: filas.length, t0: f0 && sinChev(f0), chev: !!f0 && /›/.test(f0.textContent), t1: f1 && N(f1.textContent), a1: f1 && f1.dataset.action, backup: N(I18N[S.lang].backup),
       encima: f0 && f1 && f0.getBoundingClientRect().bottom <= f1.getBoundingClientRect().top + .5, e0: f0 && est(f0, L.lg_row), e1: f1 && est(f1, N(f1.textContent)), e2: f2 && est(f2, N(f2.textContent)),
       toques: filas.filter(f => f.getBoundingClientRect().height < 44).map(f => sinChev(f) + ' ' + f.getBoundingClientRect().height), fuera, sx: document.documentElement.scrollWidth, W }; };
   const HOJA = L => { const { N, vis, hondo, toque } = window.__lg; const sh = document.querySelector('#sheet.open') || document.querySelector('#sheet'); if (!sh || !vis(sh)) return { abierta: false };
@@ -292,7 +296,7 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
     ok('4 toques de 44 px o más en «Tus datos»', F.n > 0 && !F.toques.length, `${k}: ${F.toques.join(', ')}`);
     ok('4 Ajustes: nada fuera de la pantalla', !F.fuera.length && F.sx <= F.W, `${k}: ${F.fuera.slice(0, 3).join(' | ')} ancho ${F.sx}`);
     const filaH = async () => (await pg.evaluateHandle(L => { const { N } = window.__lg; const cab = [...document.querySelectorAll('#view .aj-cab')].find(b => N(b.textContent) === N(I18N[S.lang].set_data));
-      const c = cab && (document.getElementById(cab.getAttribute('aria-controls')) || cab.closest('.aj-grupo').querySelector('.aj-cuerpo')); if (!c) return null; const cont = c.querySelector('.aj-filas') || c;
+      const c = document.querySelector('#sheet.open .reac-pant[data-g="datos"]') || cab && (document.getElementById(cab.getAttribute('aria-controls')) || cab.closest('.aj-grupo').querySelector('.aj-cuerpo')); if (!c) return null; const cont = c.querySelector('.aj-filas') || c;
       return [...cont.children].find(e => N(e.textContent).replace(/\s*›\s*$/, '') === L.lg_row) || null; }, L)).asElement();
     for (const como of ['Atrás', 'history.back()']) {
       const fila = await filaH(); if (!fila) { ok('4 tocar la fila abre la hoja', false, `${k}: no hay fila`); break; }
@@ -320,9 +324,10 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
         if (b) await b.click(); else ok('4 «Atrás» al final de la hoja', false, `${k}: no hay Atrás`); }
       else await pg.evaluate(() => history.back());
       await pg.waitForTimeout(900);
-      const y = await pg.evaluate(() => ({ hoja: !!document.querySelector('#sheet.open'), set: document.body.classList.contains('set-mode') }));
+      const y = await pg.evaluate(() => ({ hoja: !!document.querySelector('#sheet.open'), set: document.body.classList.contains('set-mode'), h3: [...document.querySelectorAll('#sheet.open h3')].map(e => window.__lg.N(e.textContent)), dat: window.__lg.N(I18N[S.lang].set_data) }));
       const despues = await pg.evaluate(forma), fila2 = await filaH();
-      ok(`4 ${como} cierra la hoja y deja Ajustes con «Tus datos» abierto como estaba`, !y.hoja && y.set && despues === antes && /^..1/.test(despues) && !!fila2, `${k}: hoja ${y.hoja}, ajustes ${y.set}, ${antes} → ${despues}, fila ${!!fila2}`); }
+      if (F.pant) ok(`4 ${como} cierra la hoja y vuelve a la pantalla «Tus datos» como estaba`, y.hoja && y.set && despues === antes && despues === 'p:datos' && y.h3[0] === y.dat && !!fila2, `${k}: hoja ${y.hoja}, ajustes ${y.set}, ${antes} → ${despues}, ${JSON.stringify(y.h3)}, fila ${!!fila2}`);
+      else ok(`4 ${como} cierra la hoja y deja Ajustes con «Tus datos» abierto como estaba`, !y.hoja && y.set && despues === antes && /^..1/.test(despues) && !!fila2, `${k}: hoja ${y.hoja}, ajustes ${y.set}, ${antes} → ${despues}, fila ${!!fila2}`); }
     } catch (e) { ok('4 Ajustes se pudo recorrer', false, `${k}: ${String(e.message).split('\n')[0]}`); }
     consola(k, pg); await ctx.close(); }
 
