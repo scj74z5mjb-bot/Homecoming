@@ -43,6 +43,10 @@ const CORRER = async tb => {
   const pasos = []; let guard = 0;
   while (typeof tourI === 'number' && tourI >= 0 && tourI < tourL.length && guard++ < 20) {
     const x = tourL[tourI], el = tourEl(); const p = { i: tourI, t: x.t, sel: x.sel };
+    // fila 39 (6v8.29): lo que la v7 trae en el globo «Esto pagás / al mes» y en la fila «Lo que te queda» (#mnTot), para perdonar solo eso
+    p.tag = [...document.querySelectorAll('.tour-tag')].flatMap(g => g.innerText.toLowerCase().split('\n').map(s => s.replace(/\s+/g, ' ').trim())).filter(Boolean);
+    if (x.t === 'ct_mn2_t') { const tot = document.getElementById('mnTot'); p.tot = tot ? tot.innerText.toLowerCase().split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean) : []; p.totVe = !!(tot && tot.getClientRects().length); }
+    if (x.t === 'pro_t1_t') p.proSel = x.sel;
     if (x.t === 'ct_mn1_t' && x.sel !== '#mnTop') { const mn = document.getElementById('mnTop'); p.mn = mn ? mn.innerText.toLowerCase().replace(/\s+/g, ' ') : ''; } // ver abajo
     p.txt = el ? [...new Set(el.innerText.toLowerCase().split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(s => s.length > 1 && s !== '›'))] : [];
     if (!el) p.problema = 'sin elemento';
@@ -75,6 +79,18 @@ const CORRER = async tb => {
 const TOCABA = (tb, t, s, txt) => { if (tb !== 'today' || t !== 'ct_today2_t') return false;
   let m = /^toca pagar el (.+)$/.exec(s); if (m) return txt.includes('tocaba pagar el ' + m[1]);
   m = /^due on (.+)$/.exec(s); return !!m && txt.includes('it was due on ' + m[1]); };
+// 6v8.1 fila 39 (6v8.29, Wil 16 nov 23:06:29Z, 23:07:26Z y 23:08:06Z): el recorrido «con Anotar». Se perdona, y solo así:
+//  · el paso nuevo an_door («Anotar» de la barra): en Hoy justo antes de ct_today4_t, en Tu plata de último; en ningún otro recorrido;
+//  · el del PRO: un solo paso, pro_t1_t, sobre la fila «Lo básico» de «Tu mes»; sin pro_t2_t, pro_t3_t ni pro_t4_t;
+//  · en «Tu plan» (ct_debts1_t) lo que la v7 decía en el globo, si aquí no hay globo;
+//  · en «Tu mes» (ct_mn2_t) lo que la v7 decía en la fila «Lo que te queda», si aquí esa fila no se ve.
+const ANOTAR_OK = (tb, t8) => { const n = t8.filter(t => t === 'an_door').length; if (!n) return true; if (n !== 1) return false;
+  if (tb === 'today') return t8[t8.indexOf('an_door') + 1] === 'ct_today4_t'; if (tb === 'savings') return t8[t8.length - 1] === 'an_door'; return false; };
+const PRO_UN_PASO = (tb, c8) => tb === 'pro' && c8.length === 1 && c8[0].t === 'pro_t1_t' && c8[0].proSel === '#view #payOrder .row-btn[data-action="ess"]'
+  && c8[0].txt.some(s => /^lo básico|^essentials/.test(s));
+// (en la v7 a 390 el número y el globo salían en un renglón, «₡520,000esto pagás»: vale si aquí está el número solo y lo de después es el globo)
+const FILA39 = (tb, p, q, s) => (tb === 'debts' && p.t === 'ct_debts1_t' && !p.tag.length && (q.tag.includes(s) || q.tag.some(g => s.endsWith(g) && p.txt.includes(s.slice(0, -g.length)))))
+  || (tb === 'savings' && p.t === 'ct_mn2_t' && !p.totVe && (q.tot || []).includes(s)) || (p.t === 'pro_t1_t' && PRO_UN_PASO(tb, [p]));
 const CAMINO_SALE = (tb, t, s, todo, rc, txt, txt7) => { if (tb !== 'debts' || !rc) return false;
   // la etiqueta «Esto pagás / al mes» (6l J) sigue a la derecha del número; con la tarjeta del camino el texto sale en otro renglón: el mismo texto, partido distinto
   if (t === 'ct_debts1_t' && txt.some((a, i) => i + 1 < txt.length && a + txt[i + 1] === s)) return true;
@@ -101,16 +117,20 @@ const CAMINO_SALE = (tb, t, s, todo, rc, txt, txt7) => { if (tb !== 'debts' || !
       inf.casos++; inf.pasosV7 += c7.length; inf.pasosV8 += c8.length;
       const caso = `${w} ${th} ${est} ${tb}`, f = [];
       const t7 = c7.map(p => p.t), t8 = c8.map(p => p.t);
-      for (const t of t7) if (!t8.includes(t)) f.push('paso que la v7 muestra y aquí no: ' + t + (e8 && e8.find(x => x.t === t && !x.hay) ? ' (su selector no encuentra nada)' : ''));
-      for (const t of t8) if (!t7.includes(t)) f.push('paso nuevo: ' + t);
+      const pro1 = PRO_UN_PASO(tb, c8);
+      for (const t of t7) if (!t8.includes(t) && !(pro1 && /^pro_t[234]_t$/.test(t))) f.push('paso que la v7 muestra y aquí no: ' + t + (e8 && e8.find(x => x.t === t && !x.hay) ? ' (su selector no encuentra nada)' : ''));
+      for (const t of t8) if (!t7.includes(t) && !(t === 'an_door' && ANOTAR_OK(tb, t8))) f.push('paso nuevo: ' + t);
+      if (!ANOTAR_OK(tb, t8)) f.push('«Anotar» en un lugar que la fila 39 no pide: ' + t8.join(' > '));
       if (t7.join() === t8.join() || !f.length) { if (t7.filter(t => t8.includes(t)).join() !== t8.filter(t => t7.includes(t)).join()) f.push('otro orden: ' + t8.join(' > ')); }
       // lo que la v7 ilumina en un paso tiene que estar dentro de lo que la versión nueva ilumina en ese paso (sin mayúsculas)
-      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const todo = p.txt.join(' '); const falta = q.txt.filter(s => !p.txt.includes(s) && !todo.includes(s) && !(p.ac && p.ac.includes(s)) && !(p.mn && p.mn.includes(s)) && !CAMINO_SALE(tb, p.t, s, todo, p.rc, p.txt, q.txt) && !TOCABA(tb, p.t, s, p.txt));
+      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const todo = p.txt.join(' '); const falta = q.txt.filter(s => !p.txt.includes(s) && !todo.includes(s) && !(p.ac && p.ac.includes(s)) && !(p.mn && p.mn.includes(s)) && !CAMINO_SALE(tb, p.t, s, todo, p.rc, p.txt, q.txt) && !TOCABA(tb, p.t, s, p.txt) && !FILA39(tb, p, q, s));
         // p.mn: Tu plata, paso «Lo que te queda» (diseño, 13 nov 00:30Z, opción a): ilumina la franja con el monto; «Por día» y «Hasta tu
         // día de pago» siguen en #mnTop, justo debajo, sin iluminar. Es una diferencia anotada para que Wilmer la vea con la familia del recorrido.
         if (falta.length) f.push(`paso ${p.t}: ilumina sin ${falta.slice(0, 4).map(s => '«' + s.slice(0, 40) + '»').join(', ')}`); }
       for (const p of c8) if (p.problema) { const q = c7.find(x => x.t === p.t); if (!q || q.problema !== p.problema) f.push(`paso ${p.t}: ${p.problema}` + (q && q.problema ? ` (v7: ${q.problema})` : '')); }
-      if (JSON.stringify(e7 && e7.map(x => x.t)) !== JSON.stringify(e8 && e8.map(x => x.t))) f.push('TIPS distinto');
+      { const k7 = e7 && e7.map(x => x.t), k8 = e8 && e8.filter(x => !(x.t === 'an_door' && ANOTAR_OK(tb, e8.map(y => y.t)))).map(x => x.t);
+        const proOk = tb === 'pro' && pro1 && k8 && k8.join() === 'pro_t1_t' && k7 && k7[0] === 'pro_t1_t';
+        if (!proOk && JSON.stringify(k7) !== JSON.stringify(k8)) f.push('TIPS distinto'); }
       if (f.length) inf.fallas.push({ caso, fallas: f, v7: c7, v8: c8 });
     }
     for (const pg of [p7, p8]) if (pg.__err.length) inf.fallas.push({ caso: `${w} ${th} errores ${pg === p7 ? 'v7' : 'v8'}`, fallas: pg.__err.slice(0, 5) });
