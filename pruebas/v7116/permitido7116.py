@@ -30,6 +30,8 @@ B. Lo guardado (normaliza): spec 6bx.5 c (116-Q32, Q39): la clave `achWait` de l
 C. El diccionario (TEXTOS): solo las claves de abajo, con el texto del spec letra por letra en español y en inglés.
 D. La versión y el caché: APP_V '7.116' y homecoming-v7.116 (regla 3 de CLAUDE.md, commit 09759673); cada prueba lo revisa con su cuenta.
 E. Para medir que cada parche hace falta: IGUAL116_SIN=nombre1,nombre2 deja esos parches fuera de la referencia (la prueba tiene que fallar).
+F. spec 6bu.9 con 116-Q56, 116-Q57 y 116-Q58 (16 nov): el renglón wz_budget_all del paso 2 se quita de las dos lecturas y se comprueba en la pantalla
+   de la nueva (Tu plan y #splitCard, como bu_todo t16), no contra la referencia. Ver la sección F abajo.
 
 Lo que la v7.116 trae y aquí NO se permite, porque estas pruebas no lo pisan o no lo deberían ver (si aparece, la prueba falla y hay que mirarlo):
 6bw.3 (`dA` con el pago del mes pasado, solo sin deudas con saldo), 6by.2 (el mes 1 de una deuda N2 ya pagada), 6bu.2–6bu.7 y 6bu.18–6bu.20 (lo
@@ -48,7 +50,7 @@ TEXTOS = {
     'sal_range': ('Revisá el salario: tiene que ser lo que te entra al mes, por ejemplo 450.000.',
                   'Check your salary: it should be what you get each month, for example 450,000.', '6bu.11'),
     'wz_budget_all': ('Con ese monto pagás todas tus deudas de una vez.', 'With that amount you pay off all your debts at once.', '6bu.11'),
-    'ins_bad': ('La póliza tiene que ser menos que la cuota.', 'Insurance must be less than the payment.', '6bu.11'),
+    'ins_bad': ('La póliza tiene que ser menos que la cuota.', 'Insurance must be less than the installment.', '6bu.11, 6bu.16 (el inglés, Wil 16 nov 21:31:36Z, 3aa4cd56)'),
     'day_range': ('El día de pago va del 1 al 31.', 'Your payday goes from 1 to 31.', '6bu.11'),
     'rate_bad': ('No entendí esa tasa. Escribila solo con números, por ejemplo 36.', "I couldn't read that rate. Use numbers only, for example 36.", '6bu.11'),
     'hrs_range': ('Las horas a la semana van de 1 a 112.', 'Hours per week go from 1 to 112.', '6bu.11'),
@@ -86,7 +88,8 @@ AYUDA = (
     # textos de 6bu.11 que la referencia no tiene
     "function _t116(k){const T=" + json.dumps(T_REF, ensure_ascii=False) + ";return (T[S.lang]||T.es)[k];}\n"
     # 6bu.9 (116-Q12): el monto entero más chico con el que simulate deja todo en cero en el mes 1; null si con hi no termina en el mes 1
-    "function _owed116(W,hi,mt){const f=X=>simulate(W,X,mt).months===1,H0=Math.ceil(hi);if(!(hi>0)||!f(H0))return null;if(f(0))return 0;"
+    # 116-Q58 a (81cc2dfc): si con ₡0 ya queda todo en cero, no hay «lo que se debe» (antes `return 0`, y la referencia avisaba sin nada que pagar)
+    "function _owed116(W,hi,mt){const f=X=>simulate(W,X,mt).months===1,H0=Math.ceil(hi);if(!(hi>0)||!f(H0))return null;if(f(0))return null;"
     "let lo=0,H=H0;while(H-lo>1){const m=Math.floor((lo+H)/2);if(f(m))H=m;else lo=m;}return H;}\n"
     # 6bu.22 (116-Q23): sin espacios ni «%» al final; cifras con un separador como mucho (es el decimal); de 1 a 100, los dos incluidos
     "function _pct116(s){s=String(s==null?'':s).replace(/\\s/g,'').replace(/%$/,'');if(!/^\\d+(?:[.,]\\d+)?$/.test(s))return null;"
@@ -198,6 +201,140 @@ def normaliza_acciones(A, cuenta):
 def ok_cuenta(cuenta):
     """El permiso de achWait se usó (se vio con algo adentro) y nunca con otra forma."""
     return cuenta['achWait_lleno'] > 0 and not cuenta['achWait_raro']
+
+
+# ---------------------------------------------------------------- F. el aviso del paso 2 de Armá tu plan (spec 6bu.9 con 116-Q56, 116-Q57 y 116-Q58)
+# La referencia sigue con el parche 6bu9_todo (la regla de 116-Q12: simulate(...).months===1 con los saldos del plan). La v7.116 midió después
+# «lo que se debe» con el plan que se muestra (116-Q56: el mismo cálculo que dice «Terminás», con lo ya pagado este mes y lo pagado a deudas
+# quitadas), exige que cada fila no quitada de «Cuánto va a cada deuda este mes» quede en cero, esté pagada o no tenga saldo (116-Q57), y sin nada
+# que pagar este mes (con ₡0 el plan ya queda en cero) no hay «lo que se debe» (116-Q58 a). Por eso el renglón wz_budget_all del paso 2 ya no se
+# compara con la referencia: con el aviso en las dos se quita de las dos lecturas (en copias); con el aviso solo en la referencia, la nueva se compara
+# con la referencia leída SIN el parche 6bu9_todo (lo que se ve sin aviso). Si el aviso sale o no se comprueba aparte, en la PANTALLA de la nueva
+# (en una página aparte, para no cambiar lo que la página que se compara ya vio), como bu_todo t16
+# (163d5d48, fa657417): con S.budget = X, Tu plan (Deudas) dice «Terminás todo este mes.» y las filas de #splitCard quedan en cero, pagadas o sin
+# saldo. Con una sola deuda con saldo la tarjeta no sale y se sigue con monthPayments() (el mismo dato con el que decide el código: ahí la
+# comprobación de las filas no es independiente; se cuenta en p2_filas_monthPayments).
+# Cuándo tiene que salir (6bu.9 «La regla»): la persona cambió el campo (la misma condición del parche 6bu9_todo: edited y distinto de lo que la
+# app escribió) y mínimos + lo de más ≥ lo que se debe, el entero más chico X con el que se cumple lo de arriba. Con la condición creciente en X,
+# eso es «se cumple con X = piso(mínimos + lo de más)». Sin deudas con saldo, o si ya se cumple con X = 0 (116-Q58), no sale.
+# Lo que no se lee en la pantalla: los mínimos (wizMins(), el número de «Tus pagos») y si el campo se cambió (edited, como en la referencia).
+# Supuesto (dicho): el paso 2 trabaja con wizAll() y el camino de la persona; Tu plan con S.debts y S.method. En estos estados Armá tu plan se abre
+# sobre las deudas guardadas sin cambiarlas, así que es el mismo plan; si no lo fuera, la prueba falla y lo nombra (no lo tapa).
+AVISO_P2 = {lg: T_REF[lg]['wz_budget_all'] for lg in ('es', 'en')}
+P2_TEXTOS = {'ahora': {'es': 'Terminás todo este mes.', 'en': 'Everything is paid this month.'},   # plan_end_now (6bl.3)
+             'cero': {'es': 'con esto queda en cero', 'en': 'this pays it off'},                  # la nota de la fila (v7116/_c116.py, SPLIT_CERO)
+             'pagado': {'es': 'pagado el ', 'en': 'paid on '}}                                    # paid_on (6bz.2)
+P2_VIEJO = "if(f){f.value=val;wizBudgetPreview();}out.wiz['p2_'+val]=rd();"
+P2_NUEVO = (P2_VIEJO + "out.p2i=out.p2i||{};out.p2i[val]=f?{ed:edited('wBudget')&&!(f.dataset.nt!=null&&f.value===f.dataset.nt),"
+            "m:wizMins(),raw:String(f.value||'').trim()}:null;")
+MEDIR_P2 = r"""([xs,T])=>{const N=s=>String(s||'').replace(/[\u00a0\u202f\u2009\u2007]/g,' ').replace(/[ \t]+/g,' ').replace(/\n+/g,'\n').trim();
+ const cerrar=()=>{try{closeSheet(true)}catch(e){};try{if(typeof setScr!=='undefined'&&setScr)setClose()}catch(e){};try{setScr=null}catch(e){}};
+ const L=S.lang==='en'?'en':'es',B0=S.budget,out={L,saldo:S.debts.some(d=>d.balance>.005),x:{}};
+ for(const x of xs){cerrar();wiz=null;S.budget=x;tab='debts';render(true);
+  const v=document.getElementById('view'),txt=N(v?v.innerText:''),c=document.getElementById('splitCard');let filas,fuente;
+  if(c){fuente='pantalla';filas=[...c.querySelectorAll('.wz-row')].map(b=>{const h=b.querySelector('small'),id=b.getAttribute('data-id'),d=S.debts.find(y=>y.id===id),
+     n=N(h?(h.innerText||h.textContent):'');return {quitada:!d,cero:n.includes(T.cero[L])||n.toLowerCase().startsWith(T.pagado[L])||!(d&&d.balance>.005)};});}
+  else{fuente='monthPayments';filas=monthPayments().map(r=>({quitada:!!r.d.gone,cero:!!r.clears||!!r.paid||!(r.d.balance>.005)}));}
+  const vivas=filas.filter(f=>!f.quitada);
+  out.x[String(x)]={ahora:txt.includes(T.ahora[L]),filas:vivas.length>0&&vivas.every(f=>f.cero),n:vivas.length,fuente};}
+ cerrar();S.budget=B0;tab='today';render(true);return out;}"""
+
+
+def enganchar_p2(leer):
+    """LEER de las pruebas de igualdad: además del texto del paso 2, guarda los mínimos y si el campo se cambió (out.p2i, no se compara)."""
+    assert leer.count(P2_VIEJO) == 1, 'LEER no tiene una sola vez la lectura del paso 2'
+    return leer.replace(P2_VIEJO, P2_NUEVO)
+
+
+def cuenta_p2():
+    return {'p2_leidos': 0, 'p2_aviso_bien': 0, 'p2_sin_aviso_bien': 0, 'p2_ref_si_nueva_no_q56q57': 0, 'p2_ref_si_nueva_no_q58': 0,
+            'p2_ref_no_nueva_si': 0, 'p2_filas_pantalla': 0, 'p2_filas_monthPayments': 0, 'p2_mal': 0, 'p2_distintos_de_la_ref': [],
+            'p2_comparados_con_la_ref_sin_6bu9': 0}
+
+
+def _xs_p2(a):
+    xs = {0}
+    for val, i in (a.get('p2i') or {}).items():
+        if i and i.get('ed') and i.get('raw'):
+            xs.add(int((i['m'] + float(val)) // 1))
+    return sorted(xs)
+
+
+async def medir_p2(pg, a):
+    """En la página NUEVA, con el estado recién cargado: Tu plan y las filas con S.budget = cada X que hace falta (y X = 0)."""
+    return await pg.evaluate(MEDIR_P2, [_xs_p2(a), P2_TEXTOS])
+
+
+def p2_ref_si_nueva_no(a, b):
+    """Las claves del paso 2 donde la referencia muestra el aviso y la nueva no (hace falta la lectura sin el parche 6bu9_todo)."""
+    out = []
+    for k, tn in (a.get('wiz') or {}).items():
+        tr = (b.get('wiz') or {}).get(k)
+        if k.startswith('p2_') and isinstance(tn, str) and isinstance(tr, str) and any(av in tr and av not in tn for av in AVISO_P2.values()):
+            out.append(k)
+    return out
+
+
+def quitar_aviso_p2(a6, b6, c=None, cuenta=None):
+    """En las copias que se comparan. Con el aviso en las dos: se quita el renglón de las dos (el resto tiene que ser igual). Con el aviso solo
+    en la referencia: la nueva no avisa, así que su paso 2 tiene que ser el de la referencia SIN el parche 6bu9_todo (c, leída con la misma
+    regla de lectura): ahí el aviso no tapa la línea de siempre («Pagando ₡… al mes, terminás…», «Con eso pagás menos intereses…»). Que no avisar
+    esté bien lo dice revisar_p2, en la pantalla. Con el aviso solo en la nueva no se toca nada: falla y se lee."""
+    for k, tn in list((a6.get('wiz') or {}).items()):
+        tr = (b6.get('wiz') or {}).get(k)
+        if not (k.startswith('p2_') and isinstance(tn, str) and isinstance(tr, str)):
+            continue
+        for av in AVISO_P2.values():
+            if av in tn and av in tr:
+                quita = lambda v: v.replace('\n' + av + '\n', '\n').replace('\n' + av, '').replace(av + '\n', '')
+                a6['wiz'][k] = quita(tn); b6['wiz'][k] = quita(tr)
+            elif av in tr and av not in tn:
+                cc = ((c or {}).get('wiz') or {}).get(k)
+                if isinstance(cc, str) and not any(x in cc for x in AVISO_P2.values()):
+                    b6['wiz'][k] = cc
+                    if cuenta is not None:
+                        cuenta['p2_comparados_con_la_ref_sin_6bu9'] += 1
+
+
+def revisar_p2(a, b, med, cuenta, nom=None):
+    """El aviso del paso 2 en la nueva contra la regla, medida en su pantalla. Devuelve lo que está mal (vacío si está bien)."""
+    mal = []
+    L = med['L']; av = AVISO_P2[L]
+    def cumple(x):
+        r = med['x'].get(str(x))
+        if r is None:
+            return None
+        cuenta['p2_filas_' + ('pantalla' if r['fuente'] == 'pantalla' else 'monthPayments')] += 1
+        return bool(r['ahora'] and r['filas'])
+    for k, tn in sorted((a.get('wiz') or {}).items()):
+        if not k.startswith('p2_') or not isinstance(tn, str) or tn.startswith('(') or tn.startswith('error:'):
+            continue
+        val = k[3:]; i = (a.get('p2i') or {}).get(val)
+        tr = (b.get('wiz') or {}).get(k) or ''
+        avn, avr = av in tn, av in tr
+        cuenta['p2_leidos'] += 1
+        cero = not med['saldo'] or bool(cumple(0))
+        X = int((i['m'] + float(val)) // 1) if i and i.get('raw') else None
+        debe = bool(i and i.get('ed') and i.get('raw') and not cero and cumple(X))
+        if avn != debe:
+            cuenta['p2_mal'] += 1
+            mal.append({'paso2': val, 'aviso_nueva': avn, 'aviso_ref': avr, 'debe': debe, 'editado': bool(i and i.get('ed')), 'X': X,
+                        'con_X': med['x'].get(str(X)), 'con_0': med['x'].get('0'), 'con_saldo': med['saldo']})
+            continue
+        cuenta['p2_aviso_bien' if avn else 'p2_sin_aviso_bien'] += 1
+        if avr and not avn:
+            cuenta['p2_ref_si_nueva_no_q58' if cero else 'p2_ref_si_nueva_no_q56q57'] += 1
+        elif avn and not avr:
+            cuenta['p2_ref_no_nueva_si'] += 1
+        if avr != avn:   # para leer caso por caso (con FALLAS se guarda entera)
+            cuenta['p2_distintos_de_la_ref'].append({'caso': nom, 'paso2': val, 'aviso_nueva': avn, 'X': X, 'con_X': med['x'].get(str(X)),
+                                                     'con_0': med['x'].get('0'), 'con_saldo': med['saldo'], 'por': 'Q58' if cero else 'Q56/Q57'})
+    return mal
+
+
+def ok_p2(cuenta):
+    """El permiso se usó en los dos sentidos (un aviso que sale bien y uno que no sale bien) y nunca contra la regla."""
+    return cuenta['p2_mal'] == 0 and cuenta['p2_aviso_bien'] > 0 and cuenta['p2_sin_aviso_bien'] > 0
 
 
 if __name__ == '__main__':

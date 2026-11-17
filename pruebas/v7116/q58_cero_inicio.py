@@ -26,6 +26,16 @@ b · 6bu.18 (116-Q58 b): con datos de la v7.115 (sin startAt, con deudas y un pa
   ctrl_nueva_deuda       CONTROL: con la bienvenida hecha y sin deudas ni startAt, «+ Agregar una deuda» guarda la primera → «2026-11-13».
   ctrl_nueva_plan        CONTROL: igual, la primera deuda en Armá tu plan → «2026-11-13» al terminar (116-Q38).
   Los tres controles fallan con un arreglo que no escriba nunca startAt.
+b2 · 6bu.18 «Lo nuevo» y 116-Q58 b, segunda revisión (spec bd2a040e, código f78a62c8): con pagos ya anotados, startAt tampoco se escribe.
+  b_onb_plan      datos de la v7.115 con solo «Todas mis deudas» (onb:true, la de la bienvenida de la v7.115) y un «Ya pagué» del 10 set a esa
+                  deuda, sin startAt: la primera deuda de verdad por Armá tu plan (hasta «Listo») → sin startAt en S ni en lo guardado (también
+                  al recargar); «Ya pagué» de la deuda nueva con min="2026-09-01" y un pago del 30 oct se anota sin error de fecha.
+  b_onb_hoja      lo mismo con «+ Agregar una deuda» (el botón de Deudas).
+  b_sin_deudas_pagos  S.debts vacío (las deudas se quitaron) con pagos del 15 ago y del 15 set: «+ Agregar una deuda» → sin startAt y
+                  min="2026-08-01"; el pago del 30 oct se anota.
+  Con 3b191c7a fallan los tres (startAt queda en 2026-11-13 y min="2026-11-01"). El mutante de f78a62c8 «fst=!S.debts.length» (en los dos
+  lugares) tumba b_sin_deudas_pagos; los dos de «Todas mis deudas» no los tumba, porque con la deuda de la bienvenida S.debts no está vacío
+  (eso lo agarra 3b191c7a, que no mira los pagos).
 
 Medido el 16 nov (Chromium): con 40c3cf89 pasan los 10. Con 2eba7b42 fallan los 4 de a y los 2 de b; pasan los 4 controles. Mutantes de
 40c3cf89 (uno a la vez): owedAll con `return 0` (sin 116-Q58 a) → fallan los 4 de a; wizFinish sin `fst` → falla b_rehacer_plan; debtSave
@@ -220,9 +230,9 @@ async def agregar_deuda(pg, R, nombre='Tarjeta Azul'):
     await K.clic(pg, '#sheet [data-action=debt-save]', 700)
 
 
-async def ya_pague_30oct(pg, R):
-    """«Ya pagué» de la Tarjeta Roja: el min del campo de fecha, y un pago de ₡15,000 con fecha 30 oct."""
-    await K.ev(pg, "()=>{closeSheet(true);shPay('a')}", 600)
+async def ya_pague_30oct(pg, R, id_='a'):
+    """«Ya pagué» de la deuda id_ (la Tarjeta Roja si no se dice): el min del campo de fecha, y un pago de ₡15,000 con fecha 30 oct."""
+    await K.ev(pg, f"()=>{{closeSheet(true);shPay('{id_}')}}", 600)
     mn = await pg.evaluate("()=>{const e=document.getElementById('pDate');return e?e.getAttribute('min'):'sin campo'}")
     n0 = await pg.evaluate("()=>S.payments.length")
     await pg.fill('#pTotal', '15,000')
@@ -233,7 +243,7 @@ async def ya_pague_30oct(pg, R):
     err = await C.linea(pg, 'pErr') if await pg.locator('#pErr').count() else ''
     av = await C.toasts(pg, t0)
     n1 = await pg.evaluate("()=>S.payments.length")
-    hay = await pg.evaluate("()=>S.payments.some(p=>p.debt==='a'&&p.date==='2026-10-30')")
+    hay = await pg.evaluate("(i)=>S.payments.some(p=>p.debt===i&&p.date==='2026-10-30')", id_)
     await K.ev(pg, "()=>closeSheet(true)", 300)
     return {'min': mn, 'pagos_antes': n0, 'pagos_despues': n1, 'el_30oct_en_S': hay, 'toasts': av, 'linea_error': err}
 
@@ -354,9 +364,97 @@ async def c_nueva_plan(b):
     return R
 
 
+# ---------------------------------------------------------------- b2 (116-Q58 b, segunda revisión)
+def onb_v7115():
+    """Datos de la v7.115: solo la deuda de la bienvenida («Todas mis deudas», onb:true, como la escribe onbFinish de la v7.115: préstamo al 20 %
+    supuesto, día 15), el plan sin armar, y un «Ya pagué» del 10 set a esa deuda (₡60,000 con ₡8,333.33 de interés). Sin startAt."""
+    d = C.deuda('o', 'Todas mis deudas', 'loan', 448333.33, 60000, 15, apr=20, onb=True, aprAssumed=True)
+    e = C.estado([d], [C.pago('p1', 'o', '2026-09-10', 60000, interest=8333.33)], budget=60000, salary=900000, planDone=False)
+    assert 'startAt' not in e
+    return e
+
+
+def sin_deudas_con_pagos():
+    """Las deudas se quitaron: S.debts vacío y dos pagos de antes (15 ago y 15 set) a una deuda que ya no está. Sin startAt."""
+    e = C.estado([], [C.pago('p1', 'zz', '2026-08-15', 20000, interest=0, name='Tarjeta Vieja'),
+                      C.pago('p2', 'zz', '2026-09-15', 380000, name='Tarjeta Vieja')], budget=0, planDone=True)
+    assert 'startAt' not in e
+    return e
+
+
+async def revisar_sin_start(pg, R, id_, min_esp):
+    """Después de anotar la primera deuda de verdad: sin startAt (S, lo guardado y al recargar), «Ya pagué» de esa deuda con min=min_esp,
+    y un pago del 30 oct que se anota sin el error de fecha."""
+    C.ok(R, 'control_hay_deuda_nueva', bool(id_), id_)
+    if not id_:
+        return
+    sa = await start_S(pg)
+    g = await guardado(pg)
+    C.ok(R, 'sin_startAt_en_S', sa == 'no está', sa)
+    C.ok(R, 'sin_startAt_guardado', g['startAt'] == 'no está', g)
+    p = await ya_pague_30oct(pg, R, id_)
+    g2 = await guardado(pg)
+    fecha_mal = C.tx('date_before_start', date='').split('{')[0][:30]
+    R['info'] = {'deuda': id_, 'startAt_S': sa, 'guardado': g, 'ya_pague': p, 'guardado_tras_pago': g2}
+    C.ok(R, 'pDate_min_' + min_esp.replace('-', '_'), p['min'] == min_esp, p)
+    C.ok(R, 'el_pago_del_30oct_se_anota', p['el_30oct_en_S'] and p['pagos_despues'] == p['pagos_antes'] + 1, p)
+    C.ok(R, 'el_pago_del_30oct_guardado', (id_, '2026-10-30', 15000) in [tuple(x) for x in g2['pagos']], g2)
+    C.ok(R, 'sin_error_de_fecha', not any(fecha_mal in x for x in p['toasts']) and fecha_mal not in (p['linea_error'] or ''), p)
+    await C.recargar(pg)
+    sa2 = await start_S(pg)
+    mn2 = await pg.evaluate("(i)=>{closeSheet(true);shPay(i);const e=document.getElementById('pDate');const m=e?e.getAttribute('min'):'sin campo';closeSheet(true);return m}", id_)
+    R['info']['al_recargar'] = {'startAt_S': sa2, 'min': mn2}
+    C.ok(R, 'al_recargar_sin_startAt_y_el_mismo_min', sa2 == 'no está' and mn2 == min_esp, R['info']['al_recargar'])
+
+
+async def c_onb_plan(b):
+    R = {}
+    ctx, pg, errs = await C.abrir(b, onb_v7115())
+    C.ok(R, 'control_solo_la_deuda_de_la_bienvenida', await pg.evaluate("()=>S.debts.length===1&&isOnbDebt(S.debts[0])&&S.payments.length===1"))
+    await K.wiz_paso1(pg)
+    await K.clic(pg, '.wiz [data-action=wiz-add]', 450)
+    for _ in range(10):
+        st = await pg.evaluate("()=>wiz&&wiz.step")
+        if st is None or st == 5:
+            break
+        if st == 4 and await pg.locator('.wiz [data-action=wiz-choose]').count():
+            await pg.locator('.wiz [data-action=wiz-choose]').first.click(); await C.esperar(pg, 400); continue
+        await K.clic(pg, '.wiz [data-action=wiz-next]', 450)
+    C.ok(R, 'control_llega_al_paso_5', await pg.evaluate("()=>wiz&&wiz.step") == 5)
+    await K.clic(pg, '.wiz [data-action=wiz-finish]', 900)
+    C.ok(R, 'control_el_plan_termina', not await pg.evaluate("()=>!!wiz"))
+    id_ = await pg.evaluate("()=>{const d=S.debts.find(d=>!isOnbDebt(d));return d?d.id:null}")
+    await revisar_sin_start(pg, R, id_, '2026-09-01')
+    R['errores'] = errs; await ctx.close()
+    return R
+
+
+async def c_onb_hoja(b):
+    R = {}
+    ctx, pg, errs = await C.abrir(b, onb_v7115())
+    C.ok(R, 'control_solo_la_deuda_de_la_bienvenida', await pg.evaluate("()=>S.debts.length===1&&isOnbDebt(S.debts[0])&&S.payments.length===1"))
+    await agregar_deuda(pg, R, 'Tarjeta Primera')
+    id_ = await pg.evaluate("()=>{const d=S.debts.find(d=>d.name==='Tarjeta Primera');return d?d.id:null}")
+    await revisar_sin_start(pg, R, id_, '2026-09-01')
+    R['errores'] = errs; await ctx.close()
+    return R
+
+
+async def c_sin_deudas_pagos(b):
+    R = {}
+    ctx, pg, errs = await C.abrir(b, sin_deudas_con_pagos())
+    C.ok(R, 'control_sin_deudas_con_dos_pagos', await pg.evaluate("()=>S.debts.length===0&&S.payments.length===2"))
+    await agregar_deuda(pg, R, 'Tarjeta Primera')
+    id_ = await pg.evaluate("()=>{const d=S.debts.find(d=>d.name==='Tarjeta Primera');return d?d.id:null}")
+    await revisar_sin_start(pg, R, id_, '2026-08-01')
+    R['errores'] = errs; await ctx.close()
+    return R
+
+
 CASOS = [('a_cero_bamt', c_cero_bamt), ('a_pagado_bamt', c_pagado_bamt), ('a_cero_paso2', c_cero_paso2), ('a_pagado_paso2', c_pagado_paso2),
          ('ctrl_debe_avisa', c_debe_avisa), ('b_otra_deuda', c_otra_deuda), ('b_rehacer_plan', c_rehacer_plan),
-         ('ctrl_nueva_bienvenida', c_nueva_bienvenida), ('ctrl_nueva_deuda', c_nueva_deuda), ('ctrl_nueva_plan', c_nueva_plan)]
+         ('ctrl_nueva_bienvenida', c_nueva_bienvenida), ('ctrl_nueva_deuda', c_nueva_deuda), ('ctrl_nueva_plan', c_nueva_plan),
+         ('b_onb_plan', c_onb_plan), ('b_onb_hoja', c_onb_hoja), ('b_sin_deudas_pagos', c_sin_deudas_pagos)]
 
 if __name__ == '__main__':
     C.correr(CASOS, 'v7116/q58_cero_inicio.py (spec 116-Q58: 6bu.9 y 6bu.18)')
