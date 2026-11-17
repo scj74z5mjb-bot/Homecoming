@@ -26,7 +26,8 @@ HOJA = r"""()=>{const b=document.getElementById('sheetBody');return {open:docume
   caj:[...b.querySelectorAll('.cajita,#ingRows .runway')].map(x=>x.innerText.replace(/\s+/g,' ').trim()),seal:!!b.querySelector('.pf-seal-72'),
   btns:[...b.querySelectorAll('.pf-two .btn')].map(x=>{const r=x.getBoundingClientRect();return [x.textContent,Math.round(r.width),Math.round(r.height),x.className];}),
   shake:!!b.querySelector('.shake'),pro:S.pro?JSON.parse(JSON.stringify(S.pro)):null,tab,
-  T:{on:t('pf_on'),off:t('pf_off'),no:t('pp_off_no'),t:t('pp_off_t'),q1:t('pp_q1'),quin:t('ing_quin'),ask:t('pp_q_ask'),spent:t('pp_spent_k')}};}"""
+  /* v8 · spec 6v8.32 (fila 42, Wil 17 nov 04:39Z): la hoja del PRO se titula «Homecoming PRO» (pp_all_t); sin esa clave, pp_off_t como antes */
+  T:{on:t('pf_on'),off:t('pf_off'),no:t('pp_off_no'),t:(typeof I18N!=='undefined'&&I18N.es&&I18N.es.pp_all_t)?t('pp_all_t'):t('pp_off_t'),q1:t('pp_q1'),quin:t('ing_quin'),ask:t('pp_q_ask'),spent:t('pp_spent_k')}};}"""
 
 
 PERDIDOS = []
