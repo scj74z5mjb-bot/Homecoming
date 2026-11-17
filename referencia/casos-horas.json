@@ -1,0 +1,254 @@
+[
+  {
+    "nombre": "ejemplo_obligatorio_40_horas",
+    "entrada": {"salario": 750000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 1875000, "tasa": 24}]},
+    "esperado": {"deudaCajita": 1875000, "m": 3, "sale": true, "es": "unos 3 meses de trabajo", "en": "about 3 months of work"},
+    "porque": "1875000 / 750000 = 2,5 y el medio sube a 3."
+  },
+  {
+    "nombre": "justo_uno_y_medio_salarios",
+    "entrada": {"salario": 400000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 600000, "tasa": 18}]},
+    "esperado": {"deudaCajita": 600000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "600000 es exactamente 1,5 salarios; redondea a 2 y alcanza el umbral de la línea."
+  },
+  {
+    "nombre": "un_colon_menos_de_uno_y_medio",
+    "entrada": {"salario": 400000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 599999, "tasa": 18}]},
+    "esperado": {"deudaCajita": 599999, "m": 1, "sale": false, "es": null, "en": null},
+    "porque": "599999 / 400000 queda por debajo de 1,5; el entero más cercano es 1 y no se muestra."
+  },
+  {
+    "nombre": "justo_dos_salarios",
+    "entrada": {"salario": 400000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 800000, "tasa": 30}]},
+    "esperado": {"deudaCajita": 800000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "800000 / 400000 = 2 exactamente."
+  },
+  {
+    "nombre": "mitad_k2_salario_200000",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 500000, "tasa": 12}]},
+    "esperado": {"deudaCajita": 500000, "m": 3, "sale": true, "es": "unos 3 meses de trabajo", "en": "about 3 months of work"},
+    "porque": "500000 / 200000 = 2,5; el medio sube a 3."
+  },
+  {
+    "nombre": "mitad_k3_salario_240000",
+    "entrada": {"salario": 240000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 840000, "tasa": 13}]},
+    "esperado": {"deudaCajita": 840000, "m": 4, "sale": true, "es": "unos 4 meses de trabajo", "en": "about 4 months of work"},
+    "porque": "840000 / 240000 = 3,5; el medio sube a 4."
+  },
+  {
+    "nombre": "mitad_k4_salario_280000",
+    "entrada": {"salario": 280000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 1260000, "tasa": 14}]},
+    "esperado": {"deudaCajita": 1260000, "m": 5, "sale": true, "es": "unos 5 meses de trabajo", "en": "about 5 months of work"},
+    "porque": "1260000 / 280000 = 4,5; el medio sube a 5."
+  },
+  {
+    "nombre": "mitad_k5_salario_320000",
+    "entrada": {"salario": 320000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 1760000, "tasa": 15}]},
+    "esperado": {"deudaCajita": 1760000, "m": 6, "sale": true, "es": "unos 6 meses de trabajo", "en": "about 6 months of work"},
+    "porque": "1760000 / 320000 = 5,5; el medio sube a 6."
+  },
+  {
+    "nombre": "mitad_k6_salario_360000",
+    "entrada": {"salario": 360000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 2340000, "tasa": 16}]},
+    "esperado": {"deudaCajita": 2340000, "m": 7, "sale": true, "es": "unos 7 meses de trabajo", "en": "about 7 months of work"},
+    "porque": "2340000 / 360000 = 6,5; el medio sube a 7."
+  },
+  {
+    "nombre": "mitad_k7_salario_400000",
+    "entrada": {"salario": 400000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 3000000, "tasa": 17}]},
+    "esperado": {"deudaCajita": 3000000, "m": 8, "sale": true, "es": "unos 8 meses de trabajo", "en": "about 8 months of work"},
+    "porque": "3000000 / 400000 = 7,5; el medio sube a 8."
+  },
+  {
+    "nombre": "mitad_k8_salario_440000",
+    "entrada": {"salario": 440000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 3740000, "tasa": 18}]},
+    "esperado": {"deudaCajita": 3740000, "m": 9, "sale": true, "es": "unos 9 meses de trabajo", "en": "about 9 months of work"},
+    "porque": "3740000 / 440000 = 8,5; el medio sube a 9."
+  },
+  {
+    "nombre": "mitad_k9_salario_480000",
+    "entrada": {"salario": 480000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 4560000, "tasa": 19}]},
+    "esperado": {"deudaCajita": 4560000, "m": 10, "sale": true, "es": "unos 10 meses de trabajo", "en": "about 10 months of work"},
+    "porque": "4560000 / 480000 = 9,5; el medio sube a 10."
+  },
+  {
+    "nombre": "mitad_k10_salario_500000",
+    "entrada": {"salario": 500000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 5250000, "tasa": 20}]},
+    "esperado": {"deudaCajita": 5250000, "m": 11, "sale": true, "es": "unos 11 meses de trabajo", "en": "about 11 months of work"},
+    "porque": "5250000 / 500000 = 10,5; el medio sube a 11."
+  },
+  {
+    "nombre": "mismo_caso_20_horas",
+    "entrada": {"salario": 600000, "horasSemana": 20, "deudas": [{"tipo": "tarjeta", "saldo": 1500000, "tasa": 22}]},
+    "esperado": {"deudaCajita": 1500000, "m": 3, "sale": true, "es": "unos 3 meses de trabajo", "en": "about 3 months of work"},
+    "porque": "La deuda es 2,5 salarios y las 20 horas semanales no intervienen."
+  },
+  {
+    "nombre": "mismo_caso_40_horas",
+    "entrada": {"salario": 600000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 1500000, "tasa": 22}]},
+    "esperado": {"deudaCajita": 1500000, "m": 3, "sale": true, "es": "unos 3 meses de trabajo", "en": "about 3 months of work"},
+    "porque": "La misma razón 2,5 da 3 con 40 horas semanales."
+  },
+  {
+    "nombre": "mismo_caso_48_horas",
+    "entrada": {"salario": 600000, "horasSemana": 48, "deudas": [{"tipo": "tarjeta", "saldo": 1500000, "tasa": 22}]},
+    "esperado": {"deudaCajita": 1500000, "m": 3, "sale": true, "es": "unos 3 meses de trabajo", "en": "about 3 months of work"},
+    "porque": "La misma razón 2,5 da 3 con 48 horas semanales."
+  },
+  {
+    "nombre": "salario_cero_con_deuda",
+    "entrada": {"salario": 0, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 1000000, "tasa": 20}]},
+    "esperado": {"deudaCajita": 1000000, "m": null, "sale": false, "es": null, "en": null},
+    "porque": "No se divide por cero; m queda indefinido y la regla prohíbe mostrar la línea."
+  },
+  {
+    "nombre": "salario_cero_sin_deudas",
+    "entrada": {"salario": 0, "horasSemana": 40, "deudas": []},
+    "esperado": {"deudaCajita": 0, "m": null, "sale": false, "es": null, "en": null},
+    "porque": "No hay división posible ni deuda visible; no sale la línea."
+  },
+  {
+    "nombre": "lista_vacia",
+    "entrada": {"salario": 500000, "horasSemana": 40, "deudas": []},
+    "esperado": {"deudaCajita": 0, "m": 0, "sale": false, "es": null, "en": null},
+    "porque": "La deuda de la cajita es cero, m es cero y no hay línea."
+  },
+  {
+    "nombre": "todos_los_saldos_cero",
+    "entrada": {"salario": 500000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 0, "tasa": 10}, {"tipo": "prestamo", "saldo": 0, "tasa": 11}, {"tipo": "cuotas", "cuota": 0, "cuotasFaltan": 5}]},
+    "esperado": {"deudaCajita": 0, "m": 0, "sale": false, "es": null, "en": null},
+    "porque": "Ninguna deuda aporta saldo positivo."
+  },
+  {
+    "nombre": "mezcla_excluye_cuotas_y_no_llega_a_uno",
+    "entrada": {"salario": 500000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 100000, "tasa": 18}, {"tipo": "cuotas", "cuota": 50000, "cuotasFaltan": 10}]},
+    "esperado": {"deudaCajita": 100000, "m": 0, "sale": false, "es": null, "en": null},
+    "porque": "Hay una tarjeta positiva; los 500000 de cuotas se excluyen y 100000 / 500000 = 0,2 redondea a 0."
+  },
+  {
+    "nombre": "mezcla_excluye_cuotas_y_sale",
+    "entrada": {"salario": 400000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 800000, "tasa": 18}, {"tipo": "cuotas", "cuota": 50000, "cuotasFaltan": 10}]},
+    "esperado": {"deudaCajita": 800000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "Solo entra la tarjeta: 800000 / 400000 = 2."
+  },
+  {
+    "nombre": "solo_cuotas_cuentan_y_medio_sube",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "cuotas", "cuota": 50000, "cuotasFaltan": 6}]},
+    "esperado": {"deudaCajita": 300000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "50000 × 6 = 300000; al ser solo cuotas sí entra y es 1,5 salarios."
+  },
+  {
+    "nombre": "dos_cuotas_suman_uno_coma_uno",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "cuotas", "cuota": 30000, "cuotasFaltan": 4}, {"tipo": "cuotas", "cuota": 20000, "cuotasFaltan": 5}]},
+    "esperado": {"deudaCajita": 220000, "m": 1, "sale": false, "es": null, "en": null},
+    "porque": "120000 + 100000 = 220000; 1,1 redondea a 1 y no sale."
+  },
+  {
+    "nombre": "tarjeta_cero_no_desplaza_cuotas",
+    "entrada": {"salario": 300000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 0, "tasa": 5}, {"tipo": "cuotas", "cuota": 150000, "cuotasFaltan": 3}]},
+    "esperado": {"deudaCajita": 450000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "La tarjeta en cero no activa la exclusión; las cuotas suman 450000 = 1,5 salarios."
+  },
+  {
+    "nombre": "varias_ordinarias_excluyen_cuotas",
+    "entrada": {"salario": 400000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 200000, "tasa": 12}, {"tipo": "prestamo", "saldo": 600000, "tasa": 18}, {"tipo": "cuotas", "cuota": 100000, "cuotasFaltan": 10}]},
+    "esperado": {"deudaCajita": 800000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "Tarjeta y préstamo suman 800000; el millón de cuotas no entra."
+  },
+  {
+    "nombre": "docientos_salarios_minimos",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 40000000, "tasa": 20}]},
+    "esperado": {"deudaCajita": 40000000, "m": 200, "sale": true, "es": "unos 200 meses de trabajo", "en": "about 200 months of work"},
+    "porque": "40000000 / 200000 = 200."
+  },
+  {
+    "nombre": "docientos_salarios_maximos",
+    "entrada": {"salario": 5000000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 1000000000, "tasa": 20}]},
+    "esperado": {"deudaCajita": 1000000000, "m": 200, "sale": true, "es": "unos 200 meses de trabajo", "en": "about 200 months of work"},
+    "porque": "1000000000 / 5000000 = 200."
+  },
+  {
+    "nombre": "justo_debajo_de_medio_salario_alto",
+    "entrada": {"salario": 5000000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 2499999, "tasa": 25}]},
+    "esperado": {"deudaCajita": 2499999, "m": 0, "sale": false, "es": null, "en": null},
+    "porque": "La razón queda por debajo de 0,5 y redondea a 0."
+  },
+  {
+    "nombre": "exactamente_medio_salario_alto",
+    "entrada": {"salario": 5000000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 2500000, "tasa": 25}]},
+    "esperado": {"deudaCajita": 2500000, "m": 1, "sale": false, "es": null, "en": null},
+    "porque": "0,5 sube a 1, pero 1 no muestra la línea."
+  },
+  {
+    "nombre": "justo_debajo_de_uno_y_medio_alto",
+    "entrada": {"salario": 5000000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 7499999, "tasa": 25}]},
+    "esperado": {"deudaCajita": 7499999, "m": 1, "sale": false, "es": null, "en": null},
+    "porque": "La razón queda por debajo de 1,5; redondea a 1."
+  },
+  {
+    "nombre": "exactamente_uno_y_medio_alto",
+    "entrada": {"salario": 5000000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 7500000, "tasa": 25}]},
+    "esperado": {"deudaCajita": 7500000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "7500000 / 5000000 = 1,5 y sube a 2."
+  },
+  {
+    "nombre": "salario_impar_debajo_del_medio",
+    "entrada": {"salario": 333333, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 499999, "tasa": 21}]},
+    "esperado": {"deudaCajita": 499999, "m": 1, "sale": false, "es": null, "en": null},
+    "porque": "499999 / 333333 es menor que 1,5; redondea a 1."
+  },
+  {
+    "nombre": "salario_impar_arriba_del_medio",
+    "entrada": {"salario": 333333, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 500000, "tasa": 21}]},
+    "esperado": {"deudaCajita": 500000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "500000 / 333333 es mayor que 1,5; redondea a 2."
+  },
+  {
+    "nombre": "un_colon_de_deuda",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 1, "tasa": 9}]},
+    "esperado": {"deudaCajita": 1, "m": 0, "sale": false, "es": null, "en": null},
+    "porque": "Un colón es mucho menos de medio salario y m es 0."
+  },
+  {
+    "nombre": "un_colon_menos_de_medio_salario",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 99999, "tasa": 9}]},
+    "esperado": {"deudaCajita": 99999, "m": 0, "sale": false, "es": null, "en": null},
+    "porque": "99999 / 200000 queda debajo de 0,5 y redondea a 0."
+  },
+  {
+    "nombre": "exactamente_medio_salario",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 100000, "tasa": 9}]},
+    "esperado": {"deudaCajita": 100000, "m": 1, "sale": false, "es": null, "en": null},
+    "porque": "0,5 sube a 1, pero no alcanza el mínimo de 2 para mostrar."
+  },
+  {
+    "nombre": "un_colon_menos_de_uno_y_medio_salario_200000",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 299999, "tasa": 9}]},
+    "esperado": {"deudaCajita": 299999, "m": 1, "sale": false, "es": null, "en": null},
+    "porque": "299999 / 200000 queda debajo de 1,5 y redondea a 1."
+  },
+  {
+    "nombre": "exactamente_uno_y_medio_salario_200000",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 300000, "tasa": 9}]},
+    "esperado": {"deudaCajita": 300000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "300000 / 200000 = 1,5 y sube a 2."
+  },
+  {
+    "nombre": "un_colon_menos_de_dos_y_medio",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "tarjeta", "saldo": 499999, "tasa": 9}]},
+    "esperado": {"deudaCajita": 499999, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "499999 / 200000 queda debajo de 2,5; redondea a 2 y la línea sí sale."
+  },
+  {
+    "nombre": "prestamo_cero_y_cuotas_sin_otra_deuda_cuentan_los_dos",
+    "entrada": {"salario": 200000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 200000, "tasa": 0}, {"tipo": "cuotas", "cuota": 50000, "cuotasFaltan": 4}]},
+    "esperado": {"deudaCajita": 400000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "No hay saldo con tasa positiva: entran 200000 del préstamo y 200000 de cuotas; el total es 2 salarios."
+  },
+  {
+    "nombre": "prestamo_cero_tarjeta_positiva_y_cuotas_excluidas",
+    "entrada": {"salario": 300000, "horasSemana": 40, "deudas": [{"tipo": "prestamo", "saldo": 200000, "tasa": 0}, {"tipo": "tarjeta", "saldo": 400000, "tasa": 20}, {"tipo": "cuotas", "cuota": 50000, "cuotasFaltan": 4}]},
+    "esperado": {"deudaCajita": 600000, "m": 2, "sale": true, "es": "unos 2 meses de trabajo", "en": "about 2 months of work"},
+    "porque": "La tarjeta con tasa positiva excluye las cuotas; préstamo y tarjeta suman 600000 = 2 salarios."
+  }
+]
