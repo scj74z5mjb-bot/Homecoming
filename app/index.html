@@ -2545,6 +2545,77 @@ html.v8-fila41 #view .cr-hoja #stkCard.v8-logros #paysRow.v8-hist .door{margin-t
 /* hallazgo 2 de Revisión (17 nov, sacude.cjs): el símbolo se sacude con el campo (la misma animación de input.shake), y se queda quieto con reducir movimiento */
 .mn-amt>input.shake~.mn-sym{animation:hcShake .32s ease}
 @media (prefers-reduced-motion:reduce){.mn-amt>input.shake~.mn-sym{animation:none}}
+
+/* v8 · v8/css/59-ajustes-vista.css */
+/* Ajustes «Tus números a la vista» (spec 6v8.40, PASE fila 45). Copia de la maqueta de Diseño (semana-16nov/ajustes/maqueta/reac.css,
+   parte «Tus números a la vista», sin la variante data-reac-pref; y parejo.css, lo que te llega al mes del mismo tamaño que los otros datos).
+   Los atributos data-reac y data-reac-sal los pone v8/js/67-ajustes-vista.js. Colores: solo los que ya usa Ajustes en la v8. */
+/* ============================================================ «Tus números a la vista» */
+/* el rótulo «Tus números» deja de ser un botón: es el rótulo del bloque (12/16 600 mayúsculas, la voz de rótulo del sistema) */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"]{border:0!important;margin:0 0 24px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-rot{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted);margin:0 0 12px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-cuerpo{padding:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .set-scr>h1{margin:4px 0 20px}
+/* el bloque: una sola superficie (--cr-block, radio 24), dos columnas */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas{display:grid;grid-template-columns:1fr 1fr;border:0;background:var(--cr-block);border-radius:24px;padding:4px 20px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dl chev" "val chev";align-content:end;justify-content:stretch;column-gap:12px;row-gap:4px;
+  min-height:80px;padding:16px 0;margin:0;border:0;border-bottom:1px solid var(--cr-hair);border-radius:0;text-align:left;width:auto;min-width:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato>.dl{grid-area:dl;font:400 13px/18px var(--cr-ui);color:var(--cr-muted);min-width:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato>.val{grid-area:val;font:500 20px/26px var(--cr-ui);color:var(--cr-ink);text-align:left;margin:0;min-width:0;max-width:none;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;white-space:normal}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-cab[hidden]{display:none!important}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato>.chev{grid-area:chev;align-self:center;color:#B5C6FF;margin:0}
+/* el dato que manda: lo que te llega al mes, con el tamaño del dato que gana en cada pestaña (68/72 700, la regla de SISTEMA: encoge de 2 en 2 hasta 36 si no cabe;
+   reac.js lo ajusta; si ni a 36 cabe, 28 y después 20). Los otros cinco van en 20/26 500:
+   con 700 competían con el que manda (probado: 20/700, 20/500 y 17/600; ver MEDIDAS, «Dudas») */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]{row-gap:8px;padding:20px 0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]>.val{font:700 68px/1.06 var(--cr-num,var(--cr-ui));letter-spacing:-.02em;white-space:nowrap;overflow-wrap:normal}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"].reac-chico>.val{font:700 20px/26px var(--cr-ui);letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-ancho{grid-column:1 / -1}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-izq{padding-right:16px;border-right:1px solid var(--cr-hair)}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-der{padding-left:16px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-fin{border-bottom:0}
+/* una pareja cuyo dato no cabe en media columna se apila (clase que pone reac.js al medir) */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-apilada{grid-column:1 / -1;padding-left:0;padding-right:0;border-right:0;border-bottom:1px solid var(--cr-hair)}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-apilada.reac-ultima{border-bottom:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:focus-visible{outline:2px solid #B5C6FF;outline-offset:-2px;border-radius:12px}
+/* bajo 360 px no caben dos columnas (el rótulo de media columna se parte): lo que te llega queda arriba y los otros cinco van en filas de un renglón,
+   rótulo a la izquierda y dato a la derecha; así a 320 × 568 los seis datos entran sin deslizar. Un dato que no cabe en el renglón baja (reac-larga, la pone reac.js) */
+@media (max-width:359px){
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas{padding:4px 16px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]{row-gap:4px;padding:14px 0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]>.val{font-size:36px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]){grid-column:1 / -1;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"dl val chev";align-items:center;align-content:center;row-gap:0;min-height:52px;padding:14px 0;border-right:0;border-bottom:1px solid var(--cr-hair)}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]).reac-ultima{border-bottom:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"])>.val{text-align:right;overflow-wrap:normal}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]).reac-larga{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dl chev" "val chev";row-gap:4px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]).reac-larga>.val{text-align:left;overflow-wrap:anywhere}
+}
+/* los tres grupos: una fila cada uno, con «›» (el mismo signo y color de las filas de Ajustes); ya no se abren en su lugar */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo:not([data-g="num"]) .aj-cuerpo{display:none!important}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="app"]{border-top:1px solid var(--cr-hair)}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-cab.reac-ir::after{content:"›";width:auto;height:auto;border:0;transform:none;opacity:1;margin-right:0;font:500 22px/22px var(--cr-ui);color:#B5C6FF}
+/* la pantalla de cada grupo (hoja de pantalla completa de la app, nombre «settings»): las mismas filas de Ajustes */
+#sheet #sheetBody .reac-pant{padding:8px 0 0}
+#sheet #sheetBody .reac-pant>p.aj-frase{font:400 15px/20px var(--cr-ui);color:var(--cr-muted,#D3D6DF);margin:0 0 12px!important}
+#sheet #sheetBody .reac-pant .aj-filas{border-top:1px solid var(--cr-hair,rgba(255,255,255,.16))}
+#sheet #sheetBody .reac-pant .aj-filas>.door,#sheet #sheetBody .reac-pant .aj-filas>.btn,#sheet #sheetBody .reac-pant>.aj-borrar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:14px 0;margin:0;
+  border:0!important;border-bottom:1px solid var(--cr-hair,rgba(255,255,255,.16))!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#B5C6FF!important;font:500 17px/24px var(--cr-ui);text-align:left}
+#sheet #sheetBody .reac-pant .aj-filas>.btn{justify-content:flex-start}
+#sheet #sheetBody .reac-pant .aj-filas>.door>.dl{color:#B5C6FF}
+#sheet #sheetBody .reac-pant .aj-filas>.door>.val{color:var(--cr-ink,#F6F1E7);font:400 17px/24px var(--cr-ui);margin-left:auto;text-align:right}
+#sheet #sheetBody .reac-pant .aj-filas>.door>.chev{color:#B5C6FF;margin-right:0;font:500 22px/22px var(--cr-ui)}
+#sheet #sheetBody .reac-pant .aj-filas>.door small{display:block;font:400 13px/18px var(--cr-ui);color:var(--cr-muted,#D3D6DF);margin:2px 0 0}
+#sheet #sheetBody .reac-pant>.aj-borrar{color:#F47C7C!important}
+#sheet #sheetBody .reac-pant>.aj-borrar .chev{display:none}
+#sheet #sheetBody .reac-pant+.btnrow.set-back{margin-top:24px}
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]{row-gap:4px;padding:16px 0}
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]>.val{font:500 20px/26px var(--cr-ui);letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+/* 17 nov: bajo 360 px, con el dato del salario ya del mismo tamaño, las seis casillas llevan la misma forma (rótulo arriba, dato abajo), como en la variante con preferencias. */
+@media (max-width:359px){
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dl chev" "val chev";align-items:normal;row-gap:4px;min-height:0;padding:12px 0}
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"])>.val{text-align:left;overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:reduce){html[data-reac] body.set-mode #view .aj-cab,html[data-reac] body.set-mode #view .door{transition:none!important;animation:none!important}}
 /*v8:css:fin*/
 </style>
 </head>
@@ -8884,6 +8955,70 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   addEventListener('resize', () => { if (on()) document.querySelectorAll('.mn-amt').forEach(acomodar); });
   window.__v8MonedaInfo = { NUEVAS, aplica };
   aplica();
+})();
+
+/* v8 · v8/js/67-ajustes-vista.js */
+/* Ajustes «Tus números a la vista» (spec 6v8.40, PASE fila 45; Wil 17 nov, tarjeta de 13:45:12Z y «hazlo de una vez», 22:32:07Z).
+   Copia de la maqueta probada de Diseño (semana-16nov/ajustes/maqueta/reac.js, rama «numeros-a-la-vista», con «parejo»:
+   lo que te llega al mes del mismo tamaño que los otros datos). Corre después de 12-ajustes-grupos.js, sobre los grupos que esa capa armó.
+   No escribe cifras: los datos son los nodos .val que la app pintó (setVal). Frases: t('aj_num'), t('aj_app'), t('set_data'), t('aj_help'),
+   t('ob_back'); ninguna nueva. No reescribe funciones de la app: cada dato y cada fila son los botones de la app (mismo data-action y manejador).
+   La pantalla de un grupo se abre con openSheet() y el nombre «settings:<grupo>» (pantalla completa con «‹ Atrás», como «Moneda»).
+   window.__v8AjVista = false la apaga (solo para pruebas: la Ajustes de la fila 24). */
+(function () {
+  const H = document.documentElement;
+  const q = (s, r) => (r || document).querySelector(s), qa = (s, r) => [...(r || document).querySelectorAll(s)];
+  const ROT = { num: 'aj_num', app: 'aj_app', datos: 'set_data', ayuda: 'aj_help' };
+  if (typeof openSheet !== 'function' || typeof t !== 'function') return;
+  const prendida = () => window.__v8AjVista !== false;
+  function marcar() { if (prendida()) { H.dataset.reac = 'numeros-a-la-vista'; H.dataset.reacSal = 'parejo'; } else { delete H.dataset.reac; delete H.dataset.reacSal; } }
+
+  // orden del bloque: la plata (lo que llega; lo básico y el ahorro), el tiempo (horas), y vos (día de pago y nombre)
+  const ORDEN = [['sal', 'ancho'], ['ess', 'izq'], ['fund', 'der'], ['hrs', 'ancho'], ['pay', 'izq'], ['name', 'der']];
+  function htmlGrupo(key) {
+    const c = q('#view #ajCuerpo-' + key); if (!c) return '';
+    const d = c.cloneNode(true); d.hidden = false; d.removeAttribute('id'); d.className = 'aj-cuerpo reac-pant'; d.dataset.g = key;
+    return '<h3>' + esc(t(ROT[key])) + '</h3>' + d.outerHTML + '<div class="btnrow set-back"><button class="btn soft wide" data-action="sheet-back">' + esc(t('ob_back')) + '</button></div>';
+  }
+  function abrirGrupo(key) { const h = htmlGrupo(key); if (h) openSheet(h, { k: 'settings:' + key, f: () => abrirGrupo(key) }); }
+  function aLaVista(scr) {
+    const gNum = q('.aj-grupo[data-g="num"]', scr), fNum = gNum && q('.aj-filas', gNum); if (!fNum) return;
+    if (!scr.dataset.reacV) {
+      scr.dataset.reacV = '1';
+      ORDEN.forEach(([k, lado], i) => { const b = q('.door[data-action="set-f"][data-k="' + k + '"]', scr); if (!b) return;
+        b.classList.add('reac-dato', 'reac-' + lado); if (i >= ORDEN.length - 2) b.classList.add('reac-fin'); if (i === ORDEN.length - 1) b.classList.add('reac-ultima'); fNum.appendChild(b); });
+      // «Tus números»: rótulo, no botón (el botón de la fila 24 queda en la página, escondido)
+      const h = q('.aj-rot', gNum), b = h && q('.aj-cab', h); if (b) { b.hidden = true; const s = document.createElement('span'); s.className = 'reac-rot'; s.textContent = b.textContent; h.appendChild(s); }
+      const c = q('.aj-cuerpo', gNum); if (c) c.hidden = false;
+      // los otros tres: el botón del grupo pasa a abrir su pantalla (copia sin el manejador de abrir y cerrar)
+      qa('.aj-grupo:not([data-g="num"])', scr).forEach(g => { const b0 = q('.aj-cab', g); if (!b0) return;
+        const b1 = b0.cloneNode(true);
+        b1.removeAttribute('aria-expanded'); b1.removeAttribute('aria-controls'); b1.classList.add('reac-ir'); b1.addEventListener('click', () => abrirGrupo(g.dataset.g)); b0.replaceWith(b1); });
+    }
+    medir(scr);
+  }
+  // un dato que no cabe en media columna hace que la pareja se apile (desde 360 px: dos columnas; bajo 360 px: una casilla por renglón, ver el CSS)
+  function medir(scr) {
+    const f = q('.aj-grupo[data-g="num"] .aj-filas', scr); if (!f) return;
+    const cinco = ['ess', 'fund', 'hrs', 'pay', 'name'].map(k => q('.door[data-k="' + k + '"]', f)).filter(Boolean);
+    cinco.forEach(e => e.classList.remove('reac-larga', 'reac-apilada'));
+    if (matchMedia('(max-width:359px)').matches) return; // bajo 360 px las seis van con el dato debajo del rótulo (CSS), sin excepciones
+    [['ess', 'fund'], ['pay', 'name']].forEach(par => { const [a, b] = par.map(k => q('.door[data-k="' + k + '"]', f)); if (!a || !b) return;
+      const largo = e => { const v = q('.val', e), d = q('.dl', e); return !!v && !!d && (v.getBoundingClientRect().height > 30 || v.scrollWidth > v.clientWidth + 1 || d.getBoundingClientRect().height > 22); };
+      if (largo(a) || largo(b)) { a.classList.add('reac-apilada'); b.classList.add('reac-apilada'); } });
+  }
+
+  let lock = false;
+  function correr() {
+    if (lock) return; marcar(); if (!prendida()) return;
+    const scr = q('#view .set-scr[data-aj]'); if (!scr || !q('.aj-grupo[data-pleg]', scr)) return;
+    lock = true; try { aLaVista(scr); } finally { lock = false; }
+  }
+  (window.__v8runs = window.__v8runs || []).push(correr);
+  new MutationObserver(() => { if (!lock) correr(); }).observe(document.querySelector('#view'), { childList: true, subtree: true });
+  addEventListener('resize', () => { const s = q('#view .set-scr[data-reac-v]'); if (s && prendida()) { lock = true; try { medir(s); } finally { lock = false; } } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(correr);
+  correr();
 })();
 
 /* v8 · v8/js/68-meses-salario.js */

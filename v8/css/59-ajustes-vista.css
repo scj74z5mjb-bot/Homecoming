@@ -1,0 +1,69 @@
+/* Ajustes «Tus números a la vista» (spec 6v8.40, PASE fila 45). Copia de la maqueta de Diseño (semana-16nov/ajustes/maqueta/reac.css,
+   parte «Tus números a la vista», sin la variante data-reac-pref; y parejo.css, lo que te llega al mes del mismo tamaño que los otros datos).
+   Los atributos data-reac y data-reac-sal los pone v8/js/67-ajustes-vista.js. Colores: solo los que ya usa Ajustes en la v8. */
+/* ============================================================ «Tus números a la vista» */
+/* el rótulo «Tus números» deja de ser un botón: es el rótulo del bloque (12/16 600 mayúsculas, la voz de rótulo del sistema) */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"]{border:0!important;margin:0 0 24px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-rot{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted);margin:0 0 12px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-cuerpo{padding:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .set-scr>h1{margin:4px 0 20px}
+/* el bloque: una sola superficie (--cr-block, radio 24), dos columnas */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas{display:grid;grid-template-columns:1fr 1fr;border:0;background:var(--cr-block);border-radius:24px;padding:4px 20px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dl chev" "val chev";align-content:end;justify-content:stretch;column-gap:12px;row-gap:4px;
+  min-height:80px;padding:16px 0;margin:0;border:0;border-bottom:1px solid var(--cr-hair);border-radius:0;text-align:left;width:auto;min-width:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato>.dl{grid-area:dl;font:400 13px/18px var(--cr-ui);color:var(--cr-muted);min-width:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato>.val{grid-area:val;font:500 20px/26px var(--cr-ui);color:var(--cr-ink);text-align:left;margin:0;min-width:0;max-width:none;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;white-space:normal}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-cab[hidden]{display:none!important}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato>.chev{grid-area:chev;align-self:center;color:#B5C6FF;margin:0}
+/* el dato que manda: lo que te llega al mes, con el tamaño del dato que gana en cada pestaña (68/72 700, la regla de SISTEMA: encoge de 2 en 2 hasta 36 si no cabe;
+   reac.js lo ajusta; si ni a 36 cabe, 28 y después 20). Los otros cinco van en 20/26 500:
+   con 700 competían con el que manda (probado: 20/700, 20/500 y 17/600; ver MEDIDAS, «Dudas») */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]{row-gap:8px;padding:20px 0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]>.val{font:700 68px/1.06 var(--cr-num,var(--cr-ui));letter-spacing:-.02em;white-space:nowrap;overflow-wrap:normal}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"].reac-chico>.val{font:700 20px/26px var(--cr-ui);letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-ancho{grid-column:1 / -1}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-izq{padding-right:16px;border-right:1px solid var(--cr-hair)}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-der{padding-left:16px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-fin{border-bottom:0}
+/* una pareja cuyo dato no cabe en media columna se apila (clase que pone reac.js al medir) */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-apilada{grid-column:1 / -1;padding-left:0;padding-right:0;border-right:0;border-bottom:1px solid var(--cr-hair)}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-apilada.reac-ultima{border-bottom:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:focus-visible{outline:2px solid #B5C6FF;outline-offset:-2px;border-radius:12px}
+/* bajo 360 px no caben dos columnas (el rótulo de media columna se parte): lo que te llega queda arriba y los otros cinco van en filas de un renglón,
+   rótulo a la izquierda y dato a la derecha; así a 320 × 568 los seis datos entran sin deslizar. Un dato que no cabe en el renglón baja (reac-larga, la pone reac.js) */
+@media (max-width:359px){
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas{padding:4px 16px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]{row-gap:4px;padding:14px 0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]>.val{font-size:36px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]){grid-column:1 / -1;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"dl val chev";align-items:center;align-content:center;row-gap:0;min-height:52px;padding:14px 0;border-right:0;border-bottom:1px solid var(--cr-hair)}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]).reac-ultima{border-bottom:0}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"])>.val{text-align:right;overflow-wrap:normal}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]).reac-larga{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dl chev" "val chev";row-gap:4px}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]).reac-larga>.val{text-align:left;overflow-wrap:anywhere}
+}
+/* los tres grupos: una fila cada uno, con «›» (el mismo signo y color de las filas de Ajustes); ya no se abren en su lugar */
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo:not([data-g="num"]) .aj-cuerpo{display:none!important}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-grupo[data-g="app"]{border-top:1px solid var(--cr-hair)}
+html[data-reac="numeros-a-la-vista"] body.set-mode #view .aj-cab.reac-ir::after{content:"›";width:auto;height:auto;border:0;transform:none;opacity:1;margin-right:0;font:500 22px/22px var(--cr-ui);color:#B5C6FF}
+/* la pantalla de cada grupo (hoja de pantalla completa de la app, nombre «settings»): las mismas filas de Ajustes */
+#sheet #sheetBody .reac-pant{padding:8px 0 0}
+#sheet #sheetBody .reac-pant>p.aj-frase{font:400 15px/20px var(--cr-ui);color:var(--cr-muted,#D3D6DF);margin:0 0 12px!important}
+#sheet #sheetBody .reac-pant .aj-filas{border-top:1px solid var(--cr-hair,rgba(255,255,255,.16))}
+#sheet #sheetBody .reac-pant .aj-filas>.door,#sheet #sheetBody .reac-pant .aj-filas>.btn,#sheet #sheetBody .reac-pant>.aj-borrar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:14px 0;margin:0;
+  border:0!important;border-bottom:1px solid var(--cr-hair,rgba(255,255,255,.16))!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#B5C6FF!important;font:500 17px/24px var(--cr-ui);text-align:left}
+#sheet #sheetBody .reac-pant .aj-filas>.btn{justify-content:flex-start}
+#sheet #sheetBody .reac-pant .aj-filas>.door>.dl{color:#B5C6FF}
+#sheet #sheetBody .reac-pant .aj-filas>.door>.val{color:var(--cr-ink,#F6F1E7);font:400 17px/24px var(--cr-ui);margin-left:auto;text-align:right}
+#sheet #sheetBody .reac-pant .aj-filas>.door>.chev{color:#B5C6FF;margin-right:0;font:500 22px/22px var(--cr-ui)}
+#sheet #sheetBody .reac-pant .aj-filas>.door small{display:block;font:400 13px/18px var(--cr-ui);color:var(--cr-muted,#D3D6DF);margin:2px 0 0}
+#sheet #sheetBody .reac-pant>.aj-borrar{color:#F47C7C!important}
+#sheet #sheetBody .reac-pant>.aj-borrar .chev{display:none}
+#sheet #sheetBody .reac-pant+.btnrow.set-back{margin-top:24px}
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]{row-gap:4px;padding:16px 0}
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]>.val{font:500 20px/26px var(--cr-ui);letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+/* 17 nov: bajo 360 px, con el dato del salario ya del mismo tamaño, las seis casillas llevan la misma forma (rótulo arriba, dato abajo), como en la variante con preferencias. */
+@media (max-width:359px){
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dl chev" "val chev";align-items:normal;row-gap:4px;min-height:0;padding:12px 0}
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"])>.val{text-align:left;overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:reduce){html[data-reac] body.set-mode #view .aj-cab,html[data-reac] body.set-mode #view .door{transition:none!important;animation:none!important}}
