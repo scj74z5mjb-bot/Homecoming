@@ -1,9 +1,9 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 70 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 66 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
-- **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
+- **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: cerradas con tu «si» (17 nov 21:33Z), sin captura.
 - **v7.116** (`proto/v7116`, 53 commits sobre beta-prueba, sin subir): trae K096, K097, K098, K099, K100, K101, K102, K103 (el «toca pagar» de cuotas ya pagadas, en los dos lugares), P130 y P038.
 - **v8** (rama del constructor, 60 commits sobre beta-prueba): sube a beta-prueba solo cuando esté completa (23:54Z; anula lo de las 21:30Z). No trae los arreglos de la v7.115. Ver abajo.
 
@@ -40,7 +40,7 @@ Bloquean la beta:
 Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077, K078. Cuentan para la puerta.
 
 ## 2. Ya en beta-prueba
-En la v7.115, esperan tu prueba en el cel: K086, K087, K090 y K095.
+En la v7.115, K086, K087, K090 y K095 se cerraron con tu «si» (17 nov 21:33Z), sin captura.
 Con tu «7.114 lista» (21:25Z) y tu «Sí, las probé» (23:26Z) se cerraron 13 filas: P006, P007, P125, P126, K023, K079, K080, K081, K083, K085, K092, K093 y K094.
 
 ## 3. Te toca a vos

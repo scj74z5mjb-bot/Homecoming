@@ -1,9 +1,9 @@
-# Filas abiertas por dueño (17 nov 2026, 20:45Z)
+# Filas abiertas por dueño (17 nov 2026, 21:40Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 70 filas abiertas o en curso.
+Total: 66 filas abiertas o en curso.
 
-## App (28)
+## App (24)
 
 - P010: Plan «PRO primero»: v7.72 y v7.74 (en curso)
 - P038: Textos de error nuevos de la v7.50
@@ -16,10 +16,6 @@ Total: 70 filas abiertas o en curso.
 - K076: Nombres de modelo que ya estaban en el repo
 - K077: m-02 ya no vigila el presupuesto
 - K078: Sondas viejas de rev761 se caen
-- K086: Deshacer un adelanto deja el logro
-- K087: Aviso de logro encima de una hoja
-- K090: «pagado el 15» sin el mes
-- K095: Logro escondido: vuelve una sola vez
 - K096: Atrás: 8 toques que no vuelven
 - K097: Paso 4: Atrás muestra el sugerido
 - K098: Bienvenida: la marca es un botón que no hace nada
