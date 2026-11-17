@@ -18,6 +18,10 @@
   d) deuda por terminar (6t.5 punto 8): Tarjeta W saldo ₡20,000, mín. ₡20,000, y Tarjeta B; pago de ₡15,000 a W → no hay pregunta (el mínimo
      se mide con el saldo de inicio de mes, ₡20,000, no con los ₡5,000 de después)                                     (la pregunta: pasa)
   e) Tarjeta B por ₡20,000 con fecha del 28 de setiembre (mes pasado) → no hay pregunta; se guarda con esa fecha            (la pregunta: pasa)
+     v7.116 · spec 6bu.18 (b2-15, Wil 13 nov 07:23:17Z y 08:08:10Z): una fecha anterior al inicio del plan no se guarda. Sin S.startAt y sin
+     pagos el inicio es el 1 del mes de hoy (1 oct), así que el caso e lleva S.startAt = 2026-09-15 (inicio: 1 set) y sigue igual que antes.
+  e0) (6bu.18) lo mismo sin S.startAt y sin pagos: no se anota nada, la hoja sigue abierta con el formulario y el aviso dice «Esa fecha es de
+     antes de tu plan. Elegí una desde el 1 de octubre de 2026.»                                                                (falla con la v7.115)
   h) «Me cayó plata extra» de ₡20,000 a Tarjeta B → no hay pregunta; se guarda como extra                                  (la pregunta: pasa)
   g) «Terminás todo en unos {n} meses.» (Deudas) con una sola tarjeta al 0 %, saldo ₡1,000,000, mín. ₡20,000, pago al mes ₡100,000, pago de
      ₡50,000: con «No» el mes se cierra suponiendo que pagás los ₡50,000 que faltan (900,000 → 9 meses más); con «Sí» no (950,000 → 10 más).
@@ -290,8 +294,24 @@ async def caso(nueva):
     R['errores_d'] = errs
     await ctx.close()
 
-    # e) fecha del mes pasado
+    # e0) v7.116 · spec 6bu.18: sin S.startAt y sin pagos el inicio del plan es el 1 del mes de hoy; el 28 set no se guarda y avisa (texto de 6bu.18)
     ctx, pg, errs = await nueva(est=est0)
+    await pg.evaluate("()=>{const e=document.getElementById('toast');if(e)e.textContent=''}")
+    q = await pagar(pg, 'y', 20000, '2026-09-28')
+    aviso = await pg.evaluate("()=>{const e=document.getElementById('toast');return e?String(e.textContent).replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim():null}")
+    R['info_e0_hoja'] = q
+    R['info_e0_aviso'] = aviso
+    R['ok_e0_antes_del_inicio_aviso'] = aviso == 'Esa fecha es de antes de tu plan. Elegí una desde el 1 de octubre de 2026.'
+    R['ok_e0_antes_del_inicio_sigue_el_formulario'] = bool(q) and 'error' not in q and bool(q.get('form'))
+    g = await guardado(pg)
+    R['info_e0_guardado'] = pagos_de(g)
+    R['ok_e0_antes_del_inicio_nada_guardado'] = pagos_de(g) == [] and next(d for d in g['debts'] if d['id'] == 'y')['balance'] == 200000
+    R['errores_e0'] = errs
+    await ctx.close()
+
+    # e) fecha del mes pasado, con el plan empezado en setiembre (S.startAt, 6bu.18: el inicio es el 1 del mes de startAt)
+    est_e = dict(est0, startAt='2026-09-15')
+    ctx, pg, errs = await nueva(est=est_e)
     TX = await textos(pg)
     q = await pagar(pg, 'y', 20000, '2026-09-28')
     R['info_e_hoja'] = q
@@ -299,7 +319,7 @@ async def caso(nueva):
     g = await guardado(pg)
     R['info_e_guardado'] = pagos_de(g)
     R['ok_e_guardado_con_su_fecha'] = pagos_de(g) == [{'debt': 'y', 'date': '2026-09-28', 'total': 20000, 'extra': None, 'all': None}]
-    await mes(R, 'e_mes_pasado', pg, con_pago(est0, 'y', '2026-09-28', 20000), TX)
+    await mes(R, 'e_mes_pasado', pg, con_pago(est_e, 'y', '2026-09-28', 20000), TX)
     R['errores_e'] = errs
     await ctx.close()
 
