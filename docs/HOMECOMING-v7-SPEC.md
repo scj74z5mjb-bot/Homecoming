@@ -5863,6 +5863,12 @@ Una sola tarea en «Tus próximos pasos» para todas las deudas con «No la sé�
 - A 320 baja a dos renglones en los dos idiomas y la fila crece 12 px (dicho en la maqueta); a 440 y 390 va en un renglón.
 - Capa `v8/js/64-por-dia.js`; prueba `pruebas/v766/t66-dia.py` (el diccionario de `_v766.py` lleva el texto nuevo; con la app de antes falla).
 
+### 6v8.37 · Paso 4 de Armá tu plan: «menos de una semana de tu trabajo» con la semana de la persona (fila 48 b; Wil 17 nov, tarjeta de 13:46:45Z)
+- Arreglo de un error, sin texto nuevo. En `wizWhy`, la frase que dice que el ahorro de la más cara es «menos de una semana de tu trabajo» comparaba las horas de ese ahorro contra 40 h fijas. Ahora compara contra la semana de la persona, si es menor: `H&&dh<40` pasa a `H&&dh<Math.min(40,hoursW()||40)`, en los tres lugares (la bola de nieve sola, «then» y «gen»). Cuando el ahorro pasa de su semana sale la frase que ya existe sin esa parte (`…_costs`).
+- Ejemplo (medido por Diseño): 20 h por semana, ₡600,000 al mes, la más cara ahorra ₡203,652 = 30 h. Antes decía «menos de una semana de tu trabajo»; ahora no lo dice.
+- No cambia la regla de 40 h que decide qué camino se sugiere (`recA`), ni la matemática. La parte (a) de la fila 48 (las horas al mes de la persona en Hoy) es matemática nueva y espera la nota, la prueba aparte y la Revisión (P142).
+- Capa `v8/js/65-semana-paso4.js`: envuelve `wizWhy` y, cuando el ahorro pasa de la semana de la persona pero no llega a 40 h, le pasa 40 h, que da la misma frase que la línea de arriba. Prueba `pruebas/v8/semana-paso4.cjs` (`MUTANTE=1` falla).
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
