@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (17 nov 2026, 13:50Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 65 filas abiertas o en curso.
+Total: 66 filas abiertas o en curso.
 
 ## App (28)
 
@@ -46,7 +46,7 @@ Total: 65 filas abiertas o en curso.
 - P146: Centrar el botón del ahorro en cero
 - P168: Repensar cómo se mercadea el PRO
 
-## App · constructor v8 (20)
+## App · constructor v8 (21)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -67,6 +67,7 @@ Total: 65 filas abiertas o en curso.
 - P165: Pantalla del PRO con «Lo que viene»
 - P166: PRO: textos de «Lo que viene»
 - P170: Ajustes «Tus números a la vista»
+- P171: «Por día»: «repartido en todo el mes»
 - P152: Aviso: plan de más de 1200 meses
 
 ## App + Revisión (1)
