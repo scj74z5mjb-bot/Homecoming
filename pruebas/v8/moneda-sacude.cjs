@@ -5,13 +5,15 @@
 //   A  encontrar el campo, con el símbolo «₡» dentro de la envoltura
 //   B  tener la animación hcShake en el campo, y el campo moverse −6 y +6 px (±0,5)
 //   C  llevar el símbolo con el campo: su distancia al borde del campo no cambia (±0,5)
-//   D  con reducir movimiento: ni el campo ni el símbolo tienen animación, y el símbolo no se mueve
-// 440 y 320. Falla con f73c5108 (el símbolo quieto) y con SABOTAJE=1 (sin sacudida), 2 (el símbolo sin animación) y 3 (el símbolo se sacude con reducir movimiento).
+//   D  con reducir movimiento: ni el campo ni el símbolo tienen animación (de ningún nombre), y ninguno de los dos se mueve (hallazgo 9: también el campo)
+// 440 y 320. Falla con f73c5108 (el símbolo quieto) y con SABOTAJE=1 (sin sacudida), 2 (el símbolo sin animación), 3 (el símbolo se sacude con reducir movimiento)
+// y 4 (el campo se sacude con reducir movimiento).
 // Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/moneda-sacude.cjs · APP= otra app
 const { chromium } = require('playwright');
 const APP = process.env.APP || require('path').join(__dirname, '..', '..', 'app', 'index.html');
 const SAB = { '1': 'input.shake{animation:none!important}', '2': '.mn-amt>.mn-sym{animation:none!important}',
-  '3': '@media (prefers-reduced-motion:reduce){.mn-amt>input.shake~.mn-sym{animation:hcShake .32s ease!important}}' }[process.env.SABOTAJE || ''];
+  '3': '@media (prefers-reduced-motion:reduce){.mn-amt>input.shake~.mn-sym{animation:hcShake .32s ease!important}}',
+  '4': '@media (prefers-reduced-motion:reduce){input.shake{animation:hcShake .32s ease!important}}' }[process.env.SABOTAJE || ''];
 let casos = 0; const fallas = []; const ok = (c, m) => { casos++; if (!c) fallas.push(m); };
 const cerca = (a, b) => a != null && b != null && Math.abs(a - b) <= .5;
 (async () => {
@@ -28,8 +30,9 @@ const cerca = (a, b) => a != null && b != null && Math.abs(a - b) <= .5;
       const m = () => { const a = i.getBoundingClientRect(), b = s ? s.getBoundingClientRect() : null; return { borde: +a.left.toFixed(1), simbolo: b ? +b.left.toFixed(1) : null, delBorde: b ? +(b.left - a.left).toFixed(1) : null }; };
       const reposo = m(); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake');
       const an = i.getAnimations().find(a => a.animationName === 'hcShake'), otras = s ? s.getAnimations() : [];
-      const base = { id: i.id, sym: s ? s.textContent : null, reposo, animCampo: !!an, animSimbolo: otras.length };
-      if (!an) { otras.forEach(a => { a.pause(); a.currentTime = 64; }); const izq = m(); otras.forEach(a => { a.currentTime = 128; }); const der = m(); otras.forEach(a => a.cancel()); i.classList.remove('shake'); return Object.assign(base, { izq, der }); }
+      const todasCampo = i.getAnimations(), base = { id: i.id, sym: s ? s.textContent : null, reposo, animCampo: !!an, nAnimCampo: todasCampo.length, animSimbolo: otras.length };
+      // sin hcShake: se congelan en 64 y 128 ms las animaciones que haya (de cualquier nombre) y se mide igual el campo y el símbolo
+      if (!an) { const ts = todasCampo.concat(otras), en = ms => ts.forEach(a => { a.pause(); a.currentTime = ms; }); en(64); const izq = m(); en(128); const der = m(); ts.forEach(a => a.cancel()); i.classList.remove('shake'); return Object.assign(base, { izq, der }); }
       const pon = ms => { an.pause(); an.currentTime = ms; otras.forEach(a => { a.pause(); a.currentTime = ms; }); };
       pon(64); const izq = m(); pon(128); const der = m(); an.cancel(); otras.forEach(a => a.cancel()); i.classList.remove('shake');
       return Object.assign(base, { izq, der }); });
@@ -40,7 +43,8 @@ const cerca = (a, b) => a != null && b != null && Math.abs(a - b) <= .5;
         ok(r.animCampo && cerca(r.izq.borde, r.reposo.borde - 6) && cerca(r.der.borde, r.reposo.borde + 6), `${et}: B el campo no se sacude (animación ${r.animCampo}; borde ${r.reposo.borde} → ${r.izq.borde} / ${r.der.borde})`);
         ok(cerca(r.izq.delBorde, r.reposo.delBorde) && cerca(r.der.delBorde, r.reposo.delBorde), `${et}: C el símbolo no se mueve con el campo (del borde ${r.reposo.delBorde} → ${r.izq.delBorde} / ${r.der.delBorde})`);
       } else {
-        ok(!r.animCampo && !r.animSimbolo && cerca(r.izq.simbolo, r.reposo.simbolo) && cerca(r.der.simbolo, r.reposo.simbolo), `${et}: D con reducir movimiento algo se sacude (campo ${r.animCampo}, símbolo ${r.animSimbolo}; símbolo ${r.reposo.simbolo} → ${r.izq.simbolo} / ${r.der.simbolo})`);
+        ok(!r.nAnimCampo && !r.animSimbolo && cerca(r.izq.borde, r.reposo.borde) && cerca(r.der.borde, r.reposo.borde) && cerca(r.izq.simbolo, r.reposo.simbolo) && cerca(r.der.simbolo, r.reposo.simbolo),
+          `${et}: D con reducir movimiento algo se sacude (animaciones: campo ${r.nAnimCampo}, símbolo ${r.animSimbolo}; campo ${r.reposo.borde} → ${r.izq.borde} / ${r.der.borde}; símbolo ${r.reposo.simbolo} → ${r.izq.simbolo} / ${r.der.simbolo})`);
       }
     }
     await ctx.close();
