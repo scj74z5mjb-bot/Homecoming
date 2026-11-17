@@ -24,7 +24,7 @@ from _v764 import (correr_casos, solo_este, js, t, a_pestana, abrir_ajustes, tex
 
 # ---------------------------------------------------------------- textos del spec 6o.7 y de U6, tal cual
 TX = {
-    'es': {'day_eb': 'Por día', 'day_sub': 'del mes, parejo', 'day_about': 'unos {amount}', 'day_days': 'Entre {n} días, de un pago al siguiente',
+    'es': {'day_eb': 'Por día', 'day_sub': 'repartido en todo el mes', 'day_about': 'unos {amount}', 'day_days': 'Entre {n} días, de un pago al siguiente',
            'day_per': '{amount} por día', 'day_round': 'Redondeado',
            'day_close': 'Es un reparto parejo, no lo que tenés hoy. Si un día gastás más, a los otros les toca menos.',
            'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. Tu ahorro de emergencia está en Progreso.',   # v7.66.1 · spec 6p.6; v7.83.1 · spec 6z.3: «está en Progreso.»
@@ -34,7 +34,7 @@ TX = {
            'f_salary': 'Lo que te llega al mes', 'f_payday': 'Día de pago', 'agui_amount': 'Monto del aguinaldo', 'r_change': 'Cambiar', 'save': 'Guardar',
            'eb_until': 'Hasta tu día de pago', 'mn_left_eb': 'Lo que te queda', 'brk_income': 'Te llega al mes', 'set_leave_q': '¿Salir sin guardar?',
            'f_hours_w': 'Horas que trabajás a la semana'},
-    'en': {'day_eb': 'Per day', 'day_sub': 'of the month, evenly', 'day_about': 'about {amount}', 'day_days': 'Over {n} days, payday to payday',
+    'en': {'day_eb': 'Per day', 'day_sub': 'spread over the whole month', 'day_about': 'about {amount}', 'day_days': 'Over {n} days, payday to payday',
            'day_per': '{amount} a day', 'day_round': 'Rounded',
            'day_close': 'This is an even split, not what you have today. If you spend more one day, the others get less.',
            'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. Your emergency savings are in Progress.',   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
