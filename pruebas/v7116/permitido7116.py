@@ -50,7 +50,7 @@ TEXTOS = {
     'sal_range': ('Revisá el salario: tiene que ser lo que te entra al mes, por ejemplo 450.000.',
                   'Check your salary: it should be what you get each month, for example 450,000.', '6bu.11'),
     'wz_budget_all': ('Con ese monto pagás todas tus deudas de una vez.', 'With that amount you pay off all your debts at once.', '6bu.11'),
-    'ins_bad': ('La póliza tiene que ser menos que la cuota.', 'Insurance must be less than the payment.', '6bu.11'),
+    'ins_bad': ('La póliza tiene que ser menos que la cuota.', 'Insurance must be less than the installment.', '6bu.11, 6bu.16 (el inglés, Wil 16 nov 21:31:36Z, 3aa4cd56)'),
     'day_range': ('El día de pago va del 1 al 31.', 'Your payday goes from 1 to 31.', '6bu.11'),
     'rate_bad': ('No entendí esa tasa. Escribila solo con números, por ejemplo 36.', "I couldn't read that rate. Use numbers only, for example 36.", '6bu.11'),
     'hrs_range': ('Las horas a la semana van de 1 a 112.', 'Hours per week go from 1 to 112.', '6bu.11'),

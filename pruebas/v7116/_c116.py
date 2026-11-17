@@ -122,7 +122,7 @@ TX = {
         'rate_big': 'Check the rate: is it {rate}% a year?',
         'sal_range': 'Check your salary: it should be what you get each month, for example 450,000.',
         'wz_budget_all': 'With that amount you pay off all your debts at once.',
-        'ins_bad': 'Insurance must be less than the payment.',
+        'ins_bad': 'Insurance must be less than the installment.',
         'day_range': 'Your payday goes from 1 to 31.',
         'rate_bad': "I couldn't read that rate. Use numbers only, for example 36.",
         'hrs_range': 'Hours per week go from 1 to 112.',
