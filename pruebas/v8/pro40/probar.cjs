@@ -1,8 +1,10 @@
-// pruebas/v8/pro40/probar.cjs · spec 6v8.30 (fila 40): la pantalla «Presupuesto PRO», «Con «Lo que viene»». Copiada de la prueba de la maqueta de Diseño
-// (semana-16nov/pro/probar-pro.js, 16 nov), sin lo de las otras dos propuestas (no votadas), contra la app de esta rama (o APP=).
+// pruebas/v8/pro40/probar.cjs · spec 6v8.32 (fila 42): la pantalla del PRO «en viñetas», «Viñetas con ejemplo corto», sin el rótulo «Un ejemplo».
+// Antes medía la fila 40 (6v8.30). Copiada de la prueba de la maqueta de Diseño (semana-16nov/pro/probar-pro.js, 16 nov) y de la de las viñetas
+// (maqueta-vinetas/sin-rotulo/medir4.js, 17 nov): textos y orden de las viñetas, punto lleno y aro, 12 px entre viñetas; contra la app de esta rama (o APP=).
 // Uso, desde pruebas/:  NODE_PATH=$(npm root -g) CHROME=… node v8/pro40/probar.cjs
-//   SABOTAJE=1 4 px entre el nombre y la barrita · 2 una frase escrita a mano · 3 «de ₡X» en gris apagado · 4 «Lo que viene» en un renglón (se sale a 320)
-//   · 6 «Lo que viene» escondido · 7 la frase de arriba escondida · 8 una clave nueva que no está en la lista aprobada · 9 una frase pintada con CSS
+//   SABOTAJE=1 4 px entre el nombre y la barrita · 2 una frase escrita a mano · 3 «de ₡X» en gris apagado · 4 las viñetas de «Lo que viene» en un renglón (se salen)
+//   · 5 vuelve el rótulo «Un ejemplo» · 6 «Lo que viene» escondido · 7 «Ya está» sin su viñeta · 8 una clave nueva que no está en la lista aprobada
+//   · 9 una frase pintada con CSS · 10 las viñetas de «Lo que viene» en otro orden · 11 viñetas pegadas (2 px) · 12 la viñeta de «Ya está» con aro
 //   MUTANTE=1 la pantalla de antes (sin la capa 60). Todos tienen que salir en rojo.   SOLO=texto corre solo lo que trae ese texto en el nombre.
 // Cómo mide: cajas de los elementos (px de CSS) para lo que cabe y los 8 px; el contraste, con el color de la letra contra el píxel más claro y el más oscuro
 // del fondo real, leído de una foto con la letra escondida (fondo.py, con Pillow). Al final dice «X de Y».
@@ -10,12 +12,14 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
 const { abrirPro, ANCHOS, PROPUESTAS, AQUI } = require('./comun.cjs');
 const SAB = +(process.env.SABOTAJE || 0), SOLO = process.env.SOLO || '';
 const TMP = path.join(require('os').tmpdir(), 'pro40-prueba'); fs.mkdirSync(TMP, { recursive: true });
-const cssSab = { 1: '#sheet .pm-g{row-gap:4px!important}', 3: '#sheet .pm-de{color:#6E7585!important}', 4: '#sheet .pm-next{white-space:nowrap!important}', 5: '#sheet .pm-nada{display:none!important}', 6: '#sheet .pm-viene{display:none!important}', 7: '#sheet .pm-lead{display:none!important}', 9: '#sheet .pf-price::after{content:" Pronto: tus propios escenarios."}' }[SAB] || '';   // 5, 6 y 7 (segunda revisión, 16 nov): esconder una frase que la propuesta promete
+const cssSab = { 1: '#sheet .pm-g{row-gap:4px!important}', 3: '#sheet .pm-de{color:#6E7585!important}', 4: '#sheet .pm-va li{white-space:nowrap!important}', 6: '#sheet .pm-viene{display:none!important}', 7: '#sheet .pm-ya{display:none!important}', 9: '#sheet .pf-price::after{content:" Pronto: tus propios escenarios."}', 11: '#sheet .pm-vin .pm-ul{row-gap:2px!important}', 12: '#sheet .pm-vin .pm-ya>li::before{background:none!important;border:1.5px solid var(--cr-muted)!important}' }[SAB] || '';   // 6 y 7 (segunda revisión, 16 nov): esconder una frase que la propuesta promete
 const SA = { 440: [62, 34], 390: [47, 34], 320: [20, 0] };   // barras del iPhone: arriba y abajo (la hoja suma la de arriba a su barra de «Atrás»); Chromium no las tiene
 // 8 = una clave nueva metida al diccionario fuera de NUEVAS y pintada en la pantalla · 9 = una frase pintada con CSS (::after)
 const jsSab8 = "(function(){ I18N.es.pp_pronto='Pronto: guardá tus planes.'; I18N.en.pp_pronto='Soon: save your plans.'; const iv=setInterval(function(){ const b=document.querySelector('#sheet .pf-price'); if(!b||document.querySelector('#sheet [data-k=pp_pronto]')) return; const p=document.createElement('p'); p.dataset.k='pp_pronto'; p.textContent=I18N[S.lang==='en'?'en':'es'].pp_pronto; b.before(p); },100); setTimeout(function(){clearInterval(iv)},8000); })();";
 // en la app no se cambia el código de la capa: el 2 cambia la frase ya pintada (cada vez que se abre la hoja) y el 8 pinta una clave de más
-const jsSab = SAB === 2 ? "(function(){ const iv=setInterval(function(){ const e=document.querySelector('#sheet [data-k=pp_next_ysi]'); if(e&&e.textContent!=='Pronto: tus propios escenarios.') e.textContent='Pronto: tus propios escenarios.'; },50); setTimeout(function(){clearInterval(iv)},8000); })();" : SAB === 8 ? jsSab8 : null;
+const jsSab5 = "(function(){ const iv=setInterval(function(){ const f=document.querySelector('#sheet .pm-vin>.pm-filas'); if(!f||document.querySelector('#sheet [data-k=pp_ex_t]')) return; const d=document.createElement('div'); d.className='pm-cab'; d.innerHTML='<div class=\\'pm-rot\\' data-k=\\'pp_ex_t\\'>'+I18N[S.lang==='en'?'en':'es'].pp_ex_t+'</div>'; f.before(d); },50); setTimeout(function(){clearInterval(iv)},8000); })();";
+const jsSab10 = "(function(){ const iv=setInterval(function(){ const u=document.querySelector('#sheet .pm-va'); if(!u||u.dataset.sab) return; u.dataset.sab='1'; u.appendChild(u.firstElementChild); },50); setTimeout(function(){clearInterval(iv)},8000); })();";
+const jsSab = SAB === 2 ? "(function(){ const iv=setInterval(function(){ const e=document.querySelector('#sheet [data-k=pp_v_ysi]'); if(e&&e.textContent!=='Pronto: tus propios escenarios.') e.textContent='Pronto: tus propios escenarios.'; },50); setTimeout(function(){clearInterval(iv)},8000); })();" : SAB === 8 ? jsSab8 : SAB === 5 ? jsSab5 : SAB === 10 ? jsSab10 : null;
 const R = [], MED = []; let nOk = 0, nMal = 0;
 const pone = (pantalla, nombre, ok, det) => { R.push({ pantalla, nombre, ok: !!ok, det: ok ? '' : det }); if (ok) nOk++; else { nMal++; console.log('  FALLA · ' + pantalla + ' · ' + nombre + ' · ' + String(det).slice(0, 400)); } };
 const lum = c => { const v = c.slice(0, 3).map(x => x / 255).map(x => (x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4))); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
@@ -28,12 +32,12 @@ function medir() {
   const caja = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top + sh.scrollTop, w: r.width, h: r.height }; };   // y: en el contenido de la hoja, no en la ventana
   // 1 · nada fuera de pantalla
   const fuera = []; for (const e of sh.querySelectorAll('*')) { if (!vis(e)) continue; const r = e.getBoundingClientRect(); if (r.left < -0.5 || r.right > W + 0.5) fuera.push(e.className + ' ' + Math.round(r.left) + '–' + Math.round(r.right)); }
-  const cortado = []; for (const e of sh.querySelectorAll('button, .pm-amt, .pm-de, .pm-rot, .pm-nada, .pm-gn, h3, p')) if (vis(e) && (e.scrollWidth > e.clientWidth + 1 || (e.tagName === 'BUTTON' && e.scrollHeight > e.clientHeight + 1))) cortado.push((e.className || e.tagName) + ' «' + e.textContent.trim().slice(0, 30) + '»');
+  const cortado = []; for (const e of sh.querySelectorAll('button, .pm-amt, .pm-de, .pm-rot, .pm-nada, .pm-gn, .pm-ul > li, h3, p')) if (vis(e) && (e.scrollWidth > e.clientWidth + 1 || (e.tagName === 'BUTTON' && e.scrollHeight > e.clientHeight + 1))) cortado.push((e.className || e.tagName) + ' «' + e.textContent.trim().slice(0, 30) + '»');
   out.fuera = fuera; out.cortado = cortado; out.scrollX = [document.documentElement.scrollWidth, sh.scrollWidth, W];
   // 2 · piezas: textos sueltos, barritas, puntos y botones de abajo (las filas que se tocan son contenedores, no piezas)
   const P = [];
   const add = (e, tipo) => { if (vis(e)) P.push(Object.assign(caja(e), { tipo, que: (e.dataset.k || e.className || e.tagName) + ' «' + e.textContent.trim().slice(0, 24) + '»', fila: (e.closest('.pm-g') ? [...body.querySelectorAll('.pm-g')].indexOf(e.closest('.pm-g')) : -1) })); };
-  for (const e of body.querySelectorAll('h3, p, .pm-rot, .pm-nada, .pm-gn > span[data-k], .pm-amt, .pm-de')) add(e, 'texto');
+  for (const e of body.querySelectorAll('h3, p, .pm-rot, .pm-nada, .pm-ul > li, .pm-gn > span[data-k], .pm-amt, .pm-de')) add(e, 'texto');
   for (const e of body.querySelectorAll('.bg-b')) add(e, 'barra'); for (const e of body.querySelectorAll('.bg-dot')) add(e, 'punto');
   for (const e of body.querySelectorAll('.pf-two button')) add(e, 'boton');
   const atras = sh.querySelector('.full-bar .onb-back'); if (atras && vis(atras)) P.push(Object.assign(caja(atras), { tipo: 'atras', que: 'atras', fila: -1 }));
@@ -52,10 +56,12 @@ function medir() {
     if (/[—–]/.test(I18N.es[k] + I18N.en[k])) mal.push(k + ': trae raya larga'); }
   for (const e of body.querySelectorAll('[data-num]')) if (e.textContent !== pfSigned(+e.dataset.num)) mal.push('cifra: dice «' + e.textContent + '» y debía «' + pfSigned(+e.dataset.num) + '»');
   if (/⟨/.test(body.textContent)) mal.push('hay una clave sin frase');
-  const N = window.__v8Pro40 ? window.__v8Pro40.NUEVAS : { es: { pp_next_t: 1, pp_next_ysi: 1 }, en: {} }, solo = false; for (const k of Object.keys(N.es)) { if (!N.en[k] || N.en[k] === N.es[k]) mal.push(k + ': sin inglés propio'); if (!solo && !claves.has(k)) mal.push(k + ': clave nueva que no se ve'); if (solo && claves.has(k)) mal.push(k + ': texto nuevo en la propuesta que no lleva ninguno'); }
+  const N = window.__v8Pro40 ? window.__v8Pro40.NUEVAS : { es: { pp_all_t: 1, pp_now_t: 1, pp_next_t: 1, pp_v_resp: 1, pp_v_tel: 1, pp_v_par: 1, pp_v_ysi: 1 }, en: {} }, solo = false;
+  for (const k of Object.keys(N.es)) { if (!N.en[k] || (N.en[k] === N.es[k] && k !== 'pp_all_t')) mal.push(k + ': sin inglés propio');   /* pp_all_t es el nombre: igual en los dos (6v8.32) */ if (!solo && !claves.has(k)) mal.push(k + ': clave nueva que no se ve'); if (solo && claves.has(k)) mal.push(k + ': texto nuevo en la propuesta que no lleva ninguno'); }
   // 4b · «sin texto nuevo» se mide contra el diccionario de ANTES de la capa (la capa le agrega claves al I18N en memoria), y contra texto pintado con CSS
-  // 4c · solo las claves aprobadas para esta pantalla (6v8.30): una clave de más, aunque esté en los dos idiomas, es texto sin aprobar
-  const OK = ['pp_off_t', 'pp_off_1', 'pp_ex_t', 'g_casa', 'pf_g_com', 'pf_g_pas', 'g_familia', 'pf_g_gus', 'bg_de', 'bg_over', 'pp_next_t', 'pp_next_ysi', 'pp_off_price', 'pf_on', 'pf_off', 'pp_off_no'];
+  // 4c · solo las claves aprobadas para esta pantalla (6v8.32): una clave de más, aunque esté en los dos idiomas, es texto sin aprobar
+  const OK = ['pp_all_t', 'pp_now_t', 'pp_off_1', 'g_casa', 'pf_g_gus', 'bg_de', 'bg_over', 'pp_next_t', 'pp_v_resp', 'pp_v_tel', 'pp_v_par', 'pp_v_ysi', 'pp_off_price', 'pf_on', 'pf_off', 'pp_off_no'];
+  if (I18N.es.pp_next_ysi !== undefined || I18N.en.pp_next_ysi !== undefined) mal.push('pp_next_ysi: salió con la fila 42 y sigue en el diccionario');
   for (const k of claves) if (!OK.includes(k)) mal.push(k + ': no es de las claves aprobadas para esta pantalla');
   const antes = window.__ANTES_CAPA; if (solo && antes) for (const k of claves) if (!antes.es.includes(k) || !antes.en.includes(k)) mal.push(k + ': se ve y no estaba en el diccionario de la app antes de la capa');
   for (const e of [body, ...body.querySelectorAll('*')]) { if (!vis(e)) continue; for (const ps of ['::before', '::after']) { const c = getComputedStyle(e, ps).content; if (c && c !== 'none' && c !== 'normal' && /[A-Za-zÀ-ÿ]{3,}/.test(c)) suelto.push('CSS ' + ps + ': ' + c.slice(0, 40)); } }
@@ -63,6 +69,13 @@ function medir() {
   // 5 · lo que viene: texto y nada más
   const v = body.querySelector('.pm-viene'); out.viene = v ? { n: v.querySelectorAll('button, a, [data-action], [tabindex], [role=button], .chev').length, txt: v.textContent, cursor: [...v.querySelectorAll('*')].map(e => getComputedStyle(e).cursor).filter(c => c === 'pointer').length } : null;
   out.texto = body.textContent;
+  // 5b · viñetas (6v8.32): las claves de cada lista en su orden, los rótulos en su orden, punto lleno de 8 px en «Ya está», aro en «Lo que viene», 12 px entre viñetas
+  const lis = s => [...body.querySelectorAll(s + ' > li')].filter(vis);
+  const vin = e => { const b = getComputedStyle(e, '::before'); return { w: parseFloat(b.width), h: parseFloat(b.height), fondo: b.backgroundColor, borde: parseFloat(b.borderTopWidth), radio: b.borderTopLeftRadius }; };
+  const entre = L => L.slice(1).map((e, i) => +(e.getBoundingClientRect().top - L[i].getBoundingClientRect().bottom).toFixed(1));
+  const ya = lis('.pm-ya'), va = lis('.pm-va');
+  out.vin = { ya: ya.map(e => (e.querySelector('[data-k]') || {}).dataset ? e.querySelector('[data-k]').dataset.k : '?'), va: va.map(e => (e.querySelector('[data-k]') || {}).dataset ? e.querySelector('[data-k]').dataset.k : '?'),
+    rots: [...body.querySelectorAll('.pm-rot')].filter(vis).map(e => e.dataset.k), puntoYa: ya.map(vin), puntoVa: va.map(vin), entre: entre(ya).concat(entre(va)), sangria: [...ya, ...va].map(e => parseFloat(getComputedStyle(e).paddingLeft)) };
   // 6 · las barritas, del mismo largo; el botón de activar, a la vista
   out.rieles = [...body.querySelectorAll('.pm-riel')].map(e => e.getBoundingClientRect().width);
   const b = body.querySelector('[data-action=pf-toggle]'), rb = b.getBoundingClientRect(); out.activar = { abajo: rb.bottom, alto: H, max: sh.scrollHeight - sh.clientHeight, y: rb.top + sh.scrollTop, hc: sh.clientHeight };
@@ -120,50 +133,57 @@ function ochoPx(m) {
 
 (async () => {
   const br = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}); const t0 = Date.now();
-  console.log('Prueba de «Presupuesto PRO» (6v8.30)' + (process.env.MUTANTE === '1' ? ' · MUTANTE 1' : '') + (SAB ? ' · SABOTAJE ' + SAB : '') + (SOLO ? ' · SOLO ' + SOLO : ''));
+  console.log('Prueba de la pantalla del PRO en viñetas (6v8.32)' + (process.env.MUTANTE === '1' ? ' · MUTANTE 1' : '') + (SAB ? ' · SABOTAJE ' + SAB : '') + (SOLO ? ' · SOLO ' + SOLO : ''));
   // ---- A · cada pantalla: 2 propuestas × 3 anchos × día y noche × español e inglés ----
   for (const [prop, nombreProp] of PROPUESTAS) for (const [w, h] of ANCHOS) for (const tema of ['dark', 'light']) for (const idioma of ['es', 'en']) {
     const pantalla = `${nombreProp} · ${w} · ${tema === 'dark' ? 'noche' : 'día'} · ${idioma}`; if (SOLO && !(prop + ' ' + pantalla).includes(SOLO)) continue;
     const [ctx, pg] = await abrirPro(br, { tema, w, h, propuesta: prop, idioma, cssExtra: cssSab, jsCambia: jsSab });
     const m = await pg.evaluate(medir);
-    const solo = prop === 'solo-lo-de-hoy', toca = prop === 'un-ejemplo-que-se-toca', debe = (toca ? ['sh_whatif_sub', 'bg_hint'] : ['pp_off_1']).concat(solo ? [] : ['pp_next_t', 'pp_next_ysi'], ['pp_off_t', 'pp_ex_t', 'pp_off_price']), faltan = debe.filter(k => !m.claves.includes(k));
-    pone(pantalla, 'la pantalla es la de la propuesta, está en su idioma y se ven sus ' + debe.length + ' frases', m.idioma === idioma && !faltan.length && m.rieles.length === 5, JSON.stringify([m.idioma, 'no se ven: ' + faltan.join(', '), m.rieles.length]));
+    const debe = ['pp_all_t', 'pp_now_t', 'pp_off_1', 'pp_next_t', 'pp_v_resp', 'pp_v_tel', 'pp_v_par', 'pp_v_ysi', 'pp_off_price'], faltan = debe.filter(k => !m.claves.includes(k));
+    pone(pantalla, 'la pantalla es la de las viñetas, está en su idioma y se ven sus ' + debe.length + ' frases, sin «Un ejemplo» ni el título de antes', m.idioma === idioma && !faltan.length && m.rieles.length === 2 && !m.claves.includes('pp_ex_t') && !m.claves.includes('pp_off_t'), JSON.stringify([m.idioma, 'no se ven: ' + faltan.join(', '), m.rieles.length, m.claves.filter(k => k === 'pp_ex_t' || k === 'pp_off_t')]));
+    const V = m.vin, pYa = V.puntoYa, pVa = V.puntoVa, lleno = p => p.w === 8 && p.h === 8 && p.radio === '50%' && !/rgba\(0, 0, 0, 0\)|transparent/.test(p.fondo), aro = p => p.w === 8 && p.h === 8 && p.radio === '50%' && p.borde >= 1 && /rgba\(0, 0, 0, 0\)|transparent/.test(p.fondo);
+    pone(pantalla, 'rótulos «Ya está» y «Lo que viene», en ese orden; «Ya está» con pp_off_1 y «Lo que viene» con sus cuatro viñetas en orden', JSON.stringify(V.rots) === '["pp_now_t","pp_next_t"]' && JSON.stringify(V.ya) === '["pp_off_1"]' && JSON.stringify(V.va) === '["pp_v_resp","pp_v_tel","pp_v_par","pp_v_ysi"]', JSON.stringify([V.rots, V.ya, V.va]));
+    pone(pantalla, 'viñetas: punto lleno de 8 px en «Ya está», aro en «Lo que viene», 24 px de sangría, 12 px entre viñetas', pYa.length === 1 && pYa.every(lleno) && pVa.length === 4 && pVa.every(aro) && V.sangria.every(x => x === 24) && V.entre.length === 3 && V.entre.every(g => Math.abs(g - 12) < 0.6), JSON.stringify([pYa, pVa, V.sangria, V.entre]));
     pone(pantalla, 'nada fuera de pantalla ni cortado', !m.fuera.length && !m.cortado.length && m.scrollX[0] <= m.scrollX[2] && m.scrollX[1] <= m.scrollX[2], JSON.stringify([m.fuera, m.cortado, m.scrollX]));
     pone(pantalla, 'margen de 16 px o más a cada lado', m.lado >= 15.5, m.lado);
     const o = ochoPx(m); pone(pantalla, '8 px o más entre dos cosas', !o.length, o.join(' · '));
     const bt = m.botones.filter(b => b.h < 44 || b.w < 44); pone(pantalla, 'botones de 44 px o más (' + m.botones.length + ')', m.botones.length >= 3 && !bt.length, JSON.stringify(bt));
     pone(pantalla, 'toda frase sale del diccionario, en los dos idiomas', !m.suelto.length && !m.mal.length, JSON.stringify([m.suelto, m.mal]));
-    if (solo) pone(pantalla, 'sin «Lo que viene»', !m.viene, JSON.stringify(m.viene));
-    else pone(pantalla, '«Lo que viene» es solo texto: sin botón, sin flecha, sin fecha', m.viene && m.viene.n === 0 && m.viene.cursor === 0 && !/\d|›|>/.test(m.viene.txt), JSON.stringify(m.viene));
-    pone(pantalla, 'no promete pegar lo del banco ni el respaldo', !/pegar|banco|bank|paste|respaldo|backup|pareja|partner/i.test(m.texto), m.texto.slice(0, 200));
-    pone(pantalla, 'las cinco barritas miden lo mismo', Math.max(...m.rieles) - Math.min(...m.rieles) < 0.6 && Math.min(...m.rieles) >= 80, JSON.stringify(m.rieles));
+    pone(pantalla, '«Lo que viene» es solo texto: sin botón, sin flecha, sin fecha', m.viene && m.viene.n === 0 && m.viene.cursor === 0 && !/\d|›|>/.test(m.viene.txt), JSON.stringify(m.viene));
+    // 6v8.32: «Lo que viene» nombra el respaldo, otro teléfono y la pareja (votado); pegar lo del banco no está votado y no sale
+    pone(pantalla, 'no promete pegar lo del banco', !/pegar|banco|bank|paste/i.test(m.texto), m.texto.slice(0, 200));
+    pone(pantalla, 'las dos barritas miden lo mismo', Math.max(...m.rieles) - Math.min(...m.rieles) < 0.6 && Math.min(...m.rieles) >= 80, JSON.stringify(m.rieles));
     // con las barras del iPhone simuladas en la cuenta: el botón baja lo que mide la barra de arriba y lo visible termina antes de la de abajo
     const conBarras = m.activar.abajo + SA[w][0] <= m.activar.alto - SA[w][1]; MED.push({ pantalla, abajo: Math.round(m.activar.abajo), conBarras: Math.round(m.activar.abajo + SA[w][0]), visible: m.activar.alto - SA[w][1], seVe: conBarras });
-    if (w >= 390 && (solo || w >= 440)) pone(pantalla, '«Activar el PRO» se ve sin bajar, contando las barras del iPhone', conBarras, JSON.stringify(m.activar));
+    if (w >= 390) pone(pantalla, '«Activar el PRO» se ve sin bajar, contando las barras del iPhone', conBarras, JSON.stringify(m.activar));
     else pone(pantalla, '«Activar el PRO» se alcanza bajando la hoja', m.activar.y + 52 <= m.activar.max + m.activar.hc, JSON.stringify(m.activar));
     const c = await contraste(pg, pantalla, h);
     pone(pantalla, 'contraste de 4,5:1 o más en los ' + c.n + ' textos (el más bajo: ' + c.peor.toFixed(2) + ':1)', c.n >= 15 && !c.bajos.length, c.bajos.join(' · '));
     pone(pantalla, 'sin errores de consola', !pg._err.length, pg._err.join(' | '));
     await ctx.close();
   }
-  // ---- B · «Lo de hoy y lo que viene»: el ejemplo no se toca y dice las cifras aprobadas ----
-  if (!SOLO || 'Lo de hoy y lo que viene · casos'.includes(SOLO)) {
-    const pantalla = 'Lo de hoy y lo que viene · casos'; const [ctx, pg] = await abrirPro(br, { tema: 'dark', w: 440, h: 956, propuesta: 'hoy-y-lo-que-viene', cssExtra: cssSab, jsCambia: jsSab });
+  // ---- B · el ejemplo no se toca y dice las cifras aprobadas (dos grupos) ----
+  if (!SOLO || 'Viñetas · casos'.includes(SOLO)) {
+    const pantalla = 'Viñetas · casos'; const [ctx, pg] = await abrirPro(br, { tema: 'dark', w: 440, h: 956, cssExtra: cssSab, jsCambia: jsSab });
     const a = await pg.evaluate(() => { const f = document.querySelector('#sheet .pm-filas'); return { n: f.querySelectorAll('button, a, [data-action], [tabindex], .chev').length, filas: [...f.querySelectorAll('.pm-g')].map(g => g.querySelector('.pm-gn').textContent + '|' + g.querySelector('.pm-amt').textContent + '|' + g.querySelector('.pm-de').textContent + '|' + parseFloat(g.querySelector('.bg-b i').style.width).toFixed(1) + '%|' + g.querySelector('.bg-b').classList.contains('over')), antes: localStorage.getItem('homecoming.v7.proto') }; });
     pone(pantalla, 'las filas del ejemplo no son botones', a.n === 0, a.n);
-    const esp = ['Casa|₡100,000|de ₡300,000|66.7%|false', 'Comida|₡165,000|de ₡250,000|34.0%|false', 'Pasajes o gasolina|₡91,000|de ₡100,000|9.0%|false', 'Familia y salud|₡52,000|de ₡60,000|13.3%|false', 'Gustitos|−₡8,900|te pasaste|100.0%|true'];
-    pone(pantalla, 'las cinco filas dicen lo esperado (Casa y Gustitos, las cifras del 1 nov)', JSON.stringify(a.filas) === JSON.stringify(esp), JSON.stringify(a.filas));
-    await pg.click('#sheet .pm-g:nth-child(2)'); await pg.waitForTimeout(300);
-    const d = await pg.evaluate(() => ({ abierta: sheetOpen(), txt: document.querySelector('#sheet .pm-g:nth-child(2) .pm-amt').textContent, ls: localStorage.getItem('homecoming.v7.proto') }));
-    pone(pantalla, 'tocar una fila no cambia nada ni guarda nada', d.abierta && d.txt === '₡165,000' && d.ls === a.antes, JSON.stringify([d.abierta, d.txt]));
+    const esp = ['Casa|₡100,000|de ₡300,000|66.7%|false', 'Gustitos|−₡8,900|te pasaste|100.0%|true'];
+    pone(pantalla, 'las dos filas dicen lo esperado (Casa y Gustitos, las cifras del 1 nov)', JSON.stringify(a.filas) === JSON.stringify(esp), JSON.stringify(a.filas));
+    await pg.click('#sheet .pm-g:nth-child(1)'); await pg.waitForTimeout(300);
+    const d = await pg.evaluate(() => ({ abierta: sheetOpen(), txt: document.querySelector('#sheet .pm-g:nth-child(1) .pm-amt').textContent, ls: localStorage.getItem('homecoming.v7.proto') }));
+    pone(pantalla, 'tocar una fila no cambia nada ni guarda nada', d.abierta && d.txt === '₡100,000' && d.ls === a.antes, JSON.stringify([d.abierta, d.txt]));
     await pg.click('#sheet [data-action=sheet-back]'); await pg.waitForTimeout(700);
     pone(pantalla, '«Ahora no» cierra la pantalla', !(await pg.evaluate(() => sheetOpen())), 'sigue abierta');
     await pg.evaluate(() => document.querySelector('#view [data-action=pf-pro]').click()); await pg.waitForTimeout(800);
     await pg.click('#sheet [data-action=pf-toggle]'); await pg.waitForTimeout(900);
     pone(pantalla, '«Activar el PRO» prende el PRO, como hoy', await pg.evaluate(() => proOn()), 'no prendió');
     pone(pantalla, 'sin errores de consola', !pg._err.length, pg._err.join(' | ')); await ctx.close();
-    const [c2, p2] = await abrirPro(br, { estado: 'pro', tema: 'dark', w: 440, h: 956, propuesta: 'hoy-y-lo-que-viene', cssExtra: cssSab, jsCambia: jsSab });
+    const [c2, p2] = await abrirPro(br, { estado: 'pro', tema: 'dark', w: 440, h: 956, cssExtra: cssSab, jsCambia: jsSab });
     pone(pantalla, 'con el PRO prendido el botón dice «Apagar el PRO»', (await p2.evaluate(() => document.querySelector('#sheet [data-action=pf-toggle]').textContent)) === 'Apagar el PRO', ''); await c2.close();
+    // en dólares, las mismas cifras entre 500 (6ag): $200 de $600 y −$18
+    const [c3, p3] = await abrirPro(br, { estado: 'dolares', tema: 'dark', w: 440, h: 956, cssExtra: cssSab, jsCambia: jsSab });
+    const f3 = await p3.evaluate(() => [...document.querySelectorAll('#sheet .pm-g')].map(g => g.querySelector('.pm-gn').textContent + '|' + g.querySelector('.pm-amt').textContent + '|' + g.querySelector('.pm-de').textContent));
+    pone(pantalla, 'en dólares: Casa $200 de $600 y Gustitos −$18', JSON.stringify(f3) === JSON.stringify(['Casa|$200|de $600', 'Gustitos|−$18|te pasaste']), JSON.stringify(f3)); await c3.close();
   }
   await br.close();
   const total = nOk + nMal; console.log(`\n${nOk} de ${total} en verde` + (nMal ? ` · ${nMal} en rojo` : '') + ` · ${Math.round((Date.now() - t0) / 1000)} s` + (SAB ? ` · SABOTAJE ${SAB}` : ''));

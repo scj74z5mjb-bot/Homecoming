@@ -1,9 +1,8 @@
-/* spec 6v8.30 (fila 40): la pantalla «Presupuesto PRO», «Con «Lo que viene»». Copiado de la maqueta de Diseño (semana-16nov/pro/maqueta-lineas/pro-capa.css),
-   sin lo de «Un ejemplo que se toca» (no votado). Solo tokens que la hoja oscura de la v8 ya tiene (--cr-ink, --cr-muted, --cr-hair, --cr-block, --cr-ui,
+/* spec 6v8.32 (fila 42): la pantalla del PRO «en viñetas», sin el rótulo «Un ejemplo». Copiado de la maqueta de Diseño (semana-16nov/pro/maqueta-vinetas/pro-capa.css),
+   sin lo de «Un ejemplo que se toca» (no votado). Antes, 6v8.30 (fila 40). Solo tokens que la hoja oscura de la v8 ya tiene (--cr-ink, --cr-muted, --cr-hair, --cr-block, --cr-ui,
    --cr-num, --g-*). Letra 22 · 20 · 17 · 15 · 13 · 12; radios 999 · 24 · 12; espacios de 4 en 4 y nunca menos de 8 entre dos cosas. */
 #sheet #sheetBody:has(>.pm)>h3{margin:4px 0 8px}
 #sheet .pm{margin:0;padding:0 0 8px}
-#sheet .pm-lead{font:400 17px/24px var(--cr-ui);color:var(--cr-ink);margin:0 0 24px}
 /* el rótulo de la v8 (la única voz en mayúscula) */
 #sheet .pm-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px;row-gap:8px;margin:0 0 8px}
 #sheet .pm-rot{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted)}
@@ -25,9 +24,6 @@
 #sheet .pm-de{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 #sheet .pm-de b{font-weight:600;color:var(--cr-ink)}
 
-/* lo que viene: texto, sin caja, sin flecha, sin botón */
-#sheet .pm-next{font:400 17px/24px var(--cr-ui);color:var(--cr-ink);margin:0 0 12px}
-#sheet .pm-next:last-child{margin-bottom:24px}
 #sheet .pm .pf-price{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:0 0 16px}
 #sheet .pm .pf-two{gap:12px}
 #sheet .pm .pf-two .btn{min-height:52px;font:600 17px/24px var(--cr-ui)}
@@ -36,3 +32,14 @@
   #sheet .pm .pf-two{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){#sheet .pm-riel .bg-b i{transition:none}}
+
+/* 6v8.32 · «en viñetas»: «Ya está» con punto lleno de 8 px, «Lo que viene» con aro; 24 px de sangría y 12 px entre viñetas. Solo texto: sin caja, sin flecha, sin botón */
+#sheet .pm-vin .pm-ul{list-style:none;margin:0 0 24px;padding:0;display:grid;row-gap:12px}
+#sheet .pm-vin .pm-ul>li{position:relative;padding-left:24px;font:400 17px/24px var(--cr-ui);color:var(--cr-ink)}
+#sheet .pm-vin .pm-ul>li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;box-sizing:border-box}
+#sheet .pm-vin .pm-ya>li::before{background:var(--cr-ink)}
+#sheet .pm-vin .pm-va>li::before{border:1.5px solid var(--cr-muted)}
+#sheet .pm-vin .pm-filas{margin-bottom:24px}
+#sheet .pm-vin .pm-viene{margin:0}
+#sheet .pm-vin>.pm-cab:first-child{margin-top:16px}
+#sheet .pm-vin .pm-ya-ej{margin-bottom:12px}
