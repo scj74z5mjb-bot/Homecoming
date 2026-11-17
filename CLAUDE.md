@@ -141,7 +141,7 @@ python v7114/agui_paso.py  # v7.114 (spec 6bn.2, 6bn.3, 6bn.5): cada cifra del a
 python v7114/aguinaldo.py  # v7.114 (spec 6bn.2, 6bn.3, 6bn.5): cada cifra del aguinaldo con prueba que puede fallar
 python v7114/c33_centimos.py  # v7.114 (spec 6bn.2, 6bn.3, 6bn.5): cada cifra del aguinaldo con prueba que puede fallar
 python v7114/k023b_color.py  # v7.114 (spec 6t.1, K023b opción 4): el monto de las filas con ✓ en el color normal
-python v7114/onb_k2a.py    # v7.114 (spec 6l K-2 a): pagarle a «Faltan de anotar» no le baja el pago al mes; la plata extra no cuenta
+python v7114/onb_k2a.py    # v7.114 (spec 6l K-2 a): pagarle a «Faltan de anotar» no le baja el pago al mes; la plata extra no cuenta; desde la v7.116 (6bu.8) en la cola su fila de Deudas dice lo que se cobra (₡1,580), no su pago
 python v7114/n3n5.py       # v7.114 (spec 6bs, N3 a N5): compras a cuotas con el mes pagado a medias: «faltan N», «termina en», calendario
 python v7114/k2a_f1.py     # v7.114 (spec 6bo.7 regla 9, punto 10 i): el día que se adelanta una cuota, las pantallas cuentan igual
 python v7114/permitido7114.py  # v7.114: lo que la v7.114 puede mostrar distinto de una versión anterior (lo usan igual7112, igual7113 e igual_color)
