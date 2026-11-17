@@ -103,7 +103,10 @@ async def main():
                 await pg.wait_for_timeout(300)
                 await pg.evaluate(MONTAR, {'theme': tema})
                 await pg.wait_for_timeout(700)
-                await pg.evaluate("()=>{const s=document.getElementById('stkCard');if(s)s.scrollIntoView({block:'center',behavior:'instant'})}")
+                # v8 · spec 6v8.31 (fila 41, Wil 17 nov 04:39Z): «Tus logros» subió arriba de todo de Progreso y ya no se puede centrar con la
+                # página bajada más de 100 px. Se baja la página hasta que la fila quede a 96 px del borde de arriba (debajo de la barra): la
+                # página sigue bajada (el control lo pide) y la fila se puede tocar. Lo que se mide no cambia
+                await pg.evaluate("()=>{const s=document.getElementById('stkCard');if(!s)return;if(document.documentElement.classList.contains('v8-fila41'))window.scrollTo({top:Math.max(0,s.getBoundingClientRect().top+scrollY-96),behavior:'instant'});else s.scrollIntoView({block:'center',behavior:'instant'})}")
                 await pg.wait_for_timeout(500)
                 cdp = await ctx.new_cdp_session(pg)
 

@@ -369,15 +369,18 @@ async def c_historial(S, R):
                 hist = await dic(pg, lang, 'history')
                 fila = await pg.evaluate(r"""(lab)=>{const N=__V.N;for(const b of document.querySelectorAll('#view [data-action=pays]')){const r=b.getBoundingClientRect();
                     if(r.width<1)continue;const t=N(b.innerText);if(t.startsWith(lab))return {t,rest:N(t.slice(lab.length).replace(/›\s*$/,'')),chev:/›$/.test(t),h:r.height,
-                    enTarjeta:!!b.closest('.card')};}return null;}""", hist)
+                    enTarjeta:!!b.closest('.card'),enLogros:!!b.closest('#stkCard.card'),v41:document.documentElement.classList.contains('v8-fila41')};}return null;}""", hist)
+                # v8 · spec 6v8.31 (fila 41, Wil 17 nov 04:39Z): «Historial de pagos» va dentro de la tarjeta de «Tus logros», arriba de todo.
+                # Con la capa 61 prendida se pide eso; apagada, lo de la v7.111 (fila suelta, fuera de toda tarjeta)
+                suelta = fila and (fila['enLogros'] if fila['v41'] else not fila['enTarjeta'])
                 n = len(e['payments'])
-                ok(R, f'fila_con_la_cuenta_{tg}', fila and fila['chev'] and not fila['enTarjeta'] and cifra(fila['rest']) == n and fila['h'] <= 60, {'fila': fila, 'pagos': n})
+                ok(R, f'fila_con_la_cuenta_{tg}', fila and fila['chev'] and suelta and cifra(fila['rest']) == n and fila['h'] <= 60, {'fila': fila, 'pagos': n})
                 undo_ref = await pr.evaluate(r"""()=>{const b=document.querySelector('#view [data-action=undo-pay]');return b?__V.N(b.innerText).replace(/\s*›$/,''):null}""")
                 hv = await abrir(pg, '#view [data-action=pays]')
                 pv = await pg.evaluate(PAGOS, undo_ref or UNDO_ES) if hv else None
                 hr = await abrir(pr, '#view [data-action=pays]')
                 prf = await pr.evaluate(PAGOS, '\u0000') if hr else None
-                ok(R, f'abre_la_hoja_de_todos_los_pagos_{tg}', fila and not fila['enTarjeta'] and hv and hr and hv['title'] == hr['title'] and pv and prf and pv['filas'] == prf['filas'] and pv['n'] == n,
+                ok(R, f'abre_la_hoja_de_todos_los_pagos_{tg}', suelta and hv and hr and hv['title'] == hr['title'] and pv and prf and pv['filas'] == prf['filas'] and pv['n'] == n,
                    {'v7111': hv and hv['title'], 'v7110': hr and hr['title'], 'filas': [pv and pv['n'], prf and prf['n']]})
                 ok(R, f'deshacer_al_final_de_la_hoja_{tg}', undo_ref and (lang == 'en' or undo_ref == UNDO_ES) and pv and pv['undo'] and pv['undo']['t'].startswith(undo_ref)
                    and pv['undo']['ultimo'] and pv['ultima'] is not None and pv['undo']['top'] >= pv['ultima'] - .5,

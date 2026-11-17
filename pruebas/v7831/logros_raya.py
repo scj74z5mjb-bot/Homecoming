@@ -172,7 +172,19 @@ async def main():
                 sin_borde = bool(caja) and bool(door) and not door['caja']['abajo']['visible'] and not caja['caja']['abajo']['visible'] \
                     and not any(z[k]['abajo']['visible'] and z[k]['content'] not in ('none', 'normal') for z in (caja, door) for k in ('antes', 'despues'))
                 R[f'ok_{n}_sin_raya_abajo_estilo'] = sin_borde
-                R[f'ok_{n}_sin_raya_abajo_pixeles'] = bool(r) and not abajo_door[0] and not abajo_caja[0]
+                # v8 · spec 6v8.31 (fila 41, Wil 17 nov 04:29:42Z): «Tus logros» ya no es fila suelta; es la primera fila de una tarjeta arriba de
+                # todo, con «Historial de pagos» debajo y «una raya fina entre las dos». Esa raya (el borde de arriba de #paysRow) y el borde de la
+                # tarjeta ocupan los renglones que 6z.4 pedía limpios: con la capa 61 prendida se pide la raya fina en el estilo, que sea de
+                # #paysRow (la fila de los logros sigue sin borde abajo propio: sin_raya_abajo_estilo) y que la tarjeta lleve las dos filas
+                v41 = await pg.evaluate("()=>document.documentElement.classList.contains('v8-fila41')&&!!document.querySelector('#stkCard.card #paysRow')")
+                if v41:
+                    hist = await pg.evaluate(ESTILO, '#stkCard #paysRow')
+                    info[f'raya_fina_{n}'] = hist
+                    R[f'ok_{n}_raya_fina_entre_las_dos_filas'] = bool(hist) and hist['caja']['arriba']['visible'] and not door['caja']['abajo']['visible']
+                    R[f'ok_{n}_sin_raya_abajo_estilo'] = bool(door) and not door['caja']['abajo']['visible'] \
+                        and not any(door[k]['abajo']['visible'] and door[k]['content'] not in ('none', 'normal') for k in ('antes', 'despues'))
+                else:
+                    R[f'ok_{n}_sin_raya_abajo_pixeles'] = bool(r) and not abajo_door[0] and not abajo_caja[0]
 
                 # ---------------- otra fila .doors: Ajustes
                 await pg.click('[data-action="settings"]')
