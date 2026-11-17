@@ -2468,6 +2468,46 @@ html.v8-fila38 #view #hoyCajitas>.h38-mes+.cajita{border-top:1px solid var(--cr-
 /* spec 6v8.29 (fila 39): los puntos de la tarjeta del recorrido, a 8 px entre sí (venían a 6; la regla de Wil de 8 px como mínimo). Lo único de la
    burbuja que cambia frente a «se queda como en la 7.114». Sin colores, letras ni radios nuevos. */
 .tour .tour-dots{gap:8px}
+
+/* v8 · v8/css/56-pantalla-pro.css */
+/* spec 6v8.30 (fila 40): la pantalla «Presupuesto PRO», «Con «Lo que viene»». Copiado de la maqueta de Diseño (semana-16nov/pro/maqueta-lineas/pro-capa.css),
+   sin lo de «Un ejemplo que se toca» (no votado). Solo tokens que la hoja oscura de la v8 ya tiene (--cr-ink, --cr-muted, --cr-hair, --cr-block, --cr-ui,
+   --cr-num, --g-*). Letra 22 · 20 · 17 · 15 · 13 · 12; radios 999 · 24 · 12; espacios de 4 en 4 y nunca menos de 8 entre dos cosas. */
+#sheet #sheetBody:has(>.pm)>h3{margin:4px 0 8px}
+#sheet .pm{margin:0;padding:0 0 8px}
+#sheet .pm-lead{font:400 17px/24px var(--cr-ui);color:var(--cr-ink);margin:0 0 24px}
+/* el rótulo de la v8 (la única voz en mayúscula) */
+#sheet .pm-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px;row-gap:8px;margin:0 0 8px}
+#sheet .pm-rot{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted)}
+
+/* el ejemplo: una fila por grupo, con lo que le queda, su barrita y «de ₡X» */
+/* las cinco filas comparten las dos columnas (subgrid): así todas las barritas miden lo mismo */
+#sheet .pm-filas{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;margin:0 0 24px}
+#sheet .pm-hoy .pm-filas{background:var(--cr-block);border-radius:24px;padding:4px 20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+#sheet .pm-g{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;row-gap:8px;align-items:center;width:100%;margin:0;padding:12px 0;
+  border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;color:var(--cr-ink);font:400 17px/24px var(--cr-ui);text-align:left}
+#sheet .pm-g:first-child{border-top:0}
+#sheet .pm-gn{display:flex;align-items:center;min-width:0}
+#sheet .pm-gn .bg-dot{margin:0 8px 0 0}
+#sheet .pm-gn>span:last-child{min-width:0;overflow-wrap:anywhere}
+#sheet .pm-amt{font:600 17px/24px var(--cr-num);letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+#sheet .pm-riel{display:block;min-width:0}
+#sheet .pm-riel .bg-b{margin:0;height:6px;border-radius:3px}
+#sheet .pm-riel .bg-b i{border-radius:3px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+#sheet .pm-de{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+#sheet .pm-de b{font-weight:600;color:var(--cr-ink)}
+
+/* lo que viene: texto, sin caja, sin flecha, sin botón */
+#sheet .pm-next{font:400 17px/24px var(--cr-ui);color:var(--cr-ink);margin:0 0 12px}
+#sheet .pm-next:last-child{margin-bottom:24px}
+#sheet .pm .pf-price{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:0 0 16px}
+#sheet .pm .pf-two{gap:12px}
+#sheet .pm .pf-two .btn{min-height:52px;font:600 17px/24px var(--cr-ui)}
+@media (max-width:359px){
+  #sheet .pm-hoy .pm-filas{padding:4px 16px}
+  #sheet .pm .pf-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){#sheet .pm-riel .bg-b i{transition:none}}
 /*v8:css:fin*/
 </style>
 </head>
@@ -8424,6 +8464,57 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     frame0(F.x0-lr.left,F.y0-lr.top,F.x1-lr.left,F.y1-lr.top,W,HL,vuela?{dy:0}:null);
     if(want!=null) c.style.top=(cfx?want:vuela?want+sy:want-lr.top)+'px';
   }
+})();
+
+/* v8 · v8/js/60-pantalla-pro.js */
+/* spec 6v8.30 (fila 40, P147; Wil 16 nov, tarjetas de 23:31:29Z, 23:31:56Z y 23:32:12Z): la pantalla «Presupuesto PRO», «Con «Lo que viene»».
+   Sale de la maqueta de Diseño (semana-16nov/pro/pro-capa.js, la propuesta «Lo de hoy y lo que viene», con una línea). Reemplaza lo que pinta shPro():
+   sin el sello de 72 ni pp_ex_n; el ejemplo con los cinco grupos (fijo, no lee los datos de la persona, 6ag); «Lo que viene» (pp_next_t) con la línea
+   pp_next_ysi, como texto; el precio y los dos botones de antes. Cada texto lleva data-k (su clave) y cada cifra data-num, para que la prueba los compare
+   con el diccionario (pruebas/v8/pro40/probar.cjs). window.__v8Pro40Apagada = true deja la pantalla de antes (pruebas: MUTANTE=1). */
+(function(){
+  if (typeof shPro !== 'function' || typeof openSheet !== 'function' || typeof bgB !== 'function' || typeof pfSigned !== 'function' || typeof BG_DEF !== 'object') return;
+  const NUEVAS = {
+    es: { pp_next_t: 'Lo que viene', pp_next_ysi: 'Guardar más de dos planes de «¿Y si…?»: un viaje, un carro.' },
+    en: { pp_next_t: 'Coming later', pp_next_ysi: 'Save more than two “What if…?” plans: a trip, a car.' }
+  };
+  try { Object.assign(I18N.es, NUEVAS.es); Object.assign(I18N.en, NUEVAS.en); } catch (e) {}
+  // las líneas de «Lo que viene», en orden (más líneas, solo con voto de Wil)
+  const LINEAS = ['pp_next_ysi'];
+  // el ejemplo: [en colones, en otra moneda (los mismos entre 500, 6ag)]. a = lo repartido al grupo; r = lo que le queda. Suman ₡800,000.
+  // Casa y Gustitos traen las cifras aprobadas el 1 nov (₡100,000 de ₡300,000 y −₡8,900)
+  const EJ = [
+    { id: 'casa',    a: [300000, 600], r: [100000, 200] },
+    { id: 'comida',  a: [250000, 500], r: [165000, 330] },
+    { id: 'pasajes', a: [100000, 200], r: [91000, 182] },
+    { id: 'familia', a: [60000, 120],  r: [52000, 104] },
+    { id: 'gustos',  a: [90000, 180],  r: [-8900, -18] }
+  ];
+  const col = () => ((S.cur || '₡') === '₡' ? 0 : 1);
+  const T = (k, v, tag, cls) => `<${tag || 'span'}${cls ? ` class="${cls}"` : ''} data-k="${k}"${v ? ` data-v="${esc(JSON.stringify(v))}"` : ''}>${t(k, v)}</${tag || 'span'}>`;
+  // la barrita es lo gastado: (repartido − queda) ÷ repartido; pasarse la llena y la raya
+  const pct = (a, r) => Math.max(0, Math.min(100, (a - r) / a * 100));
+  function fila(g){
+    const i = col(), a = g.a[i], r = g.r[i], over = r < 0;
+    const de = over ? `<b data-k="bg_over">${t('bg_over')}</b>` : T('bg_de', { amount: money(a) });
+    return `<div class="pm-g" role="listitem"><span class="pm-gn"><span class="bg-dot" style="--c:var(--g-${BG_DEF[g.id]})" aria-hidden="true"></span>${T(BG_NK[g.id])}</span>` +
+      `<span class="pm-amt" data-num="${r}">${pfSigned(r)}</span><span class="pm-riel">${bgB(BG_DEF[g.id], pct(a, r), over)}</span><span class="pm-de">${de}</span></div>`;
+  }
+  function pinta(){
+    const on = proOn();
+    return `${T('pp_off_t', null, 'h3')}<div class="pm pm-hoy">${T('pp_off_1', null, 'p', 'pm-lead')}` +
+      `<div class="pm-cab">${T('pp_ex_t', null, 'div', 'pm-rot')}</div><div class="pm-filas" role="list">${EJ.map(fila).join('')}</div>` +
+      `<div class="pm-viene"><div class="pm-cab">${T('pp_next_t', null, 'div', 'pm-rot')}</div>${LINEAS.map(k => T(k, null, 'p', 'pm-next')).join('')}</div>` +
+      `${T('pp_off_price', null, 'p', 'pf-price')}` +
+      `<div class="pf-two"><button class="btn soft" data-action="pf-toggle" data-k="${on ? 'pf_off' : 'pf_on'}">${t(on ? 'pf_off' : 'pf_on')}</button>` +
+      `<button class="btn soft" data-action="sheet-back" data-k="pp_off_no">${t('pp_off_no')}</button></div></div>`;
+  }
+  const base = shPro;
+  shPro = function(){
+    if (window.__v8Pro40Apagada) return base.apply(this, arguments);
+    openSheet(pinta(), { k: 'pro', f: shPro });
+  };
+  window.__v8Pro40 = { NUEVAS, EJ, LINEAS };
 })();
 /*v8:js:fin*/
 </script>
