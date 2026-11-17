@@ -4830,7 +4830,7 @@ Wilmer aprobó en el hilo de Diseño (2 nov 21:47Z y 3 nov 01:47:36Z), con la p�
 ### 6al.4 · Las horas con propósito (Hoy, cajita «Tu deuda, en horas de trabajo»)
 - Debajo del número de horas sale una línea: **«{n} h menos desde que empezaste»** (sin punto, como las otras líneas de las cajitas) {n} = `hoursFloor()`, el mismo número del tarrito (capital pagado ÷ tu hora de trabajo, hacia abajo), con el formato de las horas (`hrs`).
 - Sale cuando {n} es 1 o más. Sin salario («—») no sale.
-- **Con {n} = 0 (ningún pago, o menos de una hora pagada):** «unos {m} meses de trabajo», con {m} = las horas de la cajita ÷ 173, redondeado (Wilmer, tarjeta «Meses de trabajo», 3 nov 03:54:43Z). Solo sale con {m} de 2 o más: con 0 o 1 la frase no calza («unos 1 meses») y no sale nada; un texto para un mes sería texto nuevo y espera a Wilmer. Sin salario o sin deudas con saldo no sale.
+- **Con {n} = 0 (ningún pago, o menos de una hora pagada):** «unos {m} meses de trabajo», con {m} = las horas de la cajita ÷ 173, redondeado (**desde el 17 nov, 6v8.39: {m} = deuda de la cajita ÷ salario**) (Wilmer, tarjeta «Meses de trabajo», 3 nov 03:54:43Z). Solo sale con {m} de 2 o más: con 0 o 1 la frase no calza («unos 1 meses») y no sale nada; un texto para un mes sería texto nuevo y espera a Wilmer. Sin salario o sin deudas con saldo no sale.
 - Textos nuevos:
   | Clave | ES | EN |
   |---|---|---|
@@ -4842,7 +4842,7 @@ Wilmer aprobó en el hilo de Diseño (2 nov 21:47Z y 3 nov 01:47:36Z), con la p�
 - 6al.1: el texto que se ve en pantalla de cada rótulo es igual al del diccionario (sin mayúsculas puestas por CSS) en las 4 pestañas, a 440, día y noche. Falla con la v7.93.
 - 6al.2: aire arriba y abajo del monto (por tinta, con la letra del contenedor) dentro de 2 px de 16, borde adentro, en «Tu plan», «Debés en total», «Lo que te queda», «Lo básico hasta tu día de pago» y «Ahorro de emergencia»; «Tu próximo pago» parejo dentro de 1 px (`montos.py`). Falla con la v7.93 y con 7 px (13,5).
 - 6al.3: los dos huecos miden 18 px. Falla con la v7.93.
-- 6al.4: con los datos de ejemplo, la línea dice el mismo {n} que el tarrito; sin pagos dice «unos {m} meses de trabajo» con {m} = round(horas ÷ 173) (1,935 h dan 11), y no sale con {m} menor que 2; sin salario no sale; en EN también; a 320 no desborda. Falla con la v7.93.
+- 6al.4: con los datos de ejemplo, la línea dice el mismo {n} que el tarrito; sin pagos dice «unos {m} meses de trabajo» con {m} = round(horas ÷ 173) (1,935 h dan 11; desde 6v8.39, round(deuda ÷ salario)), y no sale con {m} menor que 2; sin salario no sale; en EN también; a 320 no desborda. Falla con la v7.93.
 
 ## 6am, v7.94 (3 nov, borrador) · Pila: dos deudas del mismo tipo llevan dibujos distintos (reemplaza 6ai.4.2)
 
@@ -5878,6 +5878,17 @@ Una sola tarea en «Tus próximos pasos» para todas las deudas con «No la sé�
 - **Sin decidir, no se toca:** los rótulos «Monto (₡)» de la bienvenida y de los pasos 2 y 3 de Armá tu plan siguen igual (quitar «(₡)» cambia un rótulo; se le pregunta a Wil).
 - Dicho en la maqueta, en contra: en Armá tu plan quedan dos líneas grises seguidas; la línea ocupa dos renglones en español a 390, 360 y 320, y en inglés a 360 y 320; la app no da el tipo de cambio.
 - Capa `v8/js/66-moneda.js` y `v8/css/58-moneda.css`; prueba `pruebas/v8/moneda.cjs` (`MUTANTE=1` falla).
+
+### 6v8.39 · Hoy: «unos {m} meses de trabajo» con el salario de la persona (fila 48 a; Wil 17 nov, tarjeta de 13:46:45Z y tarjeta «Decidí si se arregla el redondeo de los meses de trabajo en Hoy», 14:43:18Z, «Sí, deuda ÷ salario en todos» (cmsg_0133ZathTTJuAGqCPyYETvPG5yrC4Q2uWyFLoxqceEN3jv); cambia 6al.4 y 6al.5; MATEMÁTICA NUEVA, P142)
+- **Regla.** {m} = round(deuda de la cajita ÷ salario del mes) (`S.salary`). Antes: round(horas de la cajita ÷ 173). Es lo mismo que horas de la cajita ÷ `S.hours`, porque las horas de la cajita son deuda ÷ (`S.salary` ÷ `S.hours`).
+- **Qué deudas cuentan** (la regla de hoy, 6l D2 y D9; Wil se la mandó a Kimi el 17 nov a las 22:25Z, mensaje cmsg_0133ZathTTJuAGqCPyYETvPG2kPkNAXxC5vw7rVtPRQegc; su sí: «1. Dale», 17 nov 22:32:07Z, mensaje cmsg_0133ZathTTJuAGqCPyYETvPGSWMvWVo1jMXnUSRcQgfEGA, a la pregunta «Si hay al menos una deuda con tasa mayor que 0, las compras a cuotas no cuentan en los meses de trabajo». La pregunta no decía «con saldo»; lo dice la regla que él mandó a Kimi y lo hace la app de hoy (`balance>.005&&apr>0`), y así queda aquí): si hay al menos una deuda con saldo mayor que 0 y tasa mayor que 0, entran todas las tarjetas y préstamos, también los de tasa 0 %, y las compras a cuotas no entran. Si no hay ninguna deuda así, entran todas, también las compras a cuotas. El saldo de una compra a cuotas es cuota × cuotas que faltan.
+- **Redondeo:** al entero más cercano, el medio hacia arriba (3,5 salarios dan 4).
+- Sale solo con {m} de 2 o más, con {n} = 0 de `h_down`, y con salario (como 6al.4). Sin texto nuevo: `h_months` no cambia.
+- **No cambia:** las horas de la cajita, `h_down` y el tarrito (`hoursFloor`), las metas y logros de 8/40/173 h (`MS`, `ach_h173`), la regla de 40 h de `recA`, el motor `simulate` ni `mathcheck.py`.
+- **Ejemplo (fila 48, medido por Diseño en 8b298021):** ₡1,450,000 al mes, misma deuda, sin pagos: antes 11 meses con 40 h por semana, 13 con 48 h y 6 con 20 h; ahora 11 en los tres.
+- **En contra (dicho en la página de Diseño):** a quien trabaja 48 h por semana, Hoy le cuenta los meses con sus 208 h y el logro «Un mes de trabajo» con 173 h.
+- **Antes de construir (P142):** prueba de referencia escrita aparte desde este texto, sin ver el código, y revisión de la matemática por Revisión.
+- 6al.4: la viñeta «Con {n} = 0…» queda reemplazada por esta regla. 6al.5: el caso «{m} = round(horas ÷ 173) (1,935 h dan 11)» pasa a round(deuda ÷ salario).
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
