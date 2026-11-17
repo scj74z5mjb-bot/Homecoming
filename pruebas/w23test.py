@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # W23 (Wilmer, 10 oct: «w23 se arregla ya»; spec «Para la v7.61», 14): el monto de «Tu plan» no lleva raya (ni fondo, ni subrayado) en el paso del recorrido de Deudas;
-# solo la etiqueta «Esto pagás al mes» (forma D, spec 6l J), pase lo que pase con el valor guardado en localStorage 'homecoming.proto.resalte'.
+# sin la etiqueta «Esto pagás al mes» desde la v8 (6v8.29 b; antes forma D, spec 6l J), pase lo que pase con el valor guardado en localStorage 'homecoming.proto.resalte'.
 # Prueba de la rama de Diseño (docs/investigacion/2026-10-10/w23-raya-recorrido/w23test.py), adaptada a la app (v7.61): sin parche (el cambio ya está en app/index.html).
 #
 #   python w23test.py                  prueba ../app (la de esta rama): sale 0 solo si pasa.
@@ -28,7 +28,7 @@ J = """()=>{
  const cs=getComputedStyle(big); if(/underline/.test(cs.textDecorationLine))p.push('subrayado');
  if(parseFloat(cs.borderBottomWidth)>0&&cs.borderBottomStyle!=='none')p.push('borde de abajo');
  const g=big.nextElementSibling, tag=g&&g.classList.contains('tour-tag')?g.textContent.replace(/\\s+/g,' ').trim():null;
- return {p:p, tag:tag, paso:tourI, texto:big.textContent.trim()}}"""
+ return {p:p, tag:tag, tags:document.querySelectorAll('#view .tour-tag').length, fs:big.style.fontSize, fs0:window.__w23fs0, paso:tourI, texto:big.textContent.trim()}}"""
 
 def extraer(ref, destino):
     git = subprocess.run(['git', '-C', RAIZ, 'archive', ref, 'app'], capture_output=True)
@@ -52,13 +52,16 @@ def medir(app):
                     pg.goto('file://' + os.path.join(app, 'index.html')); pg.wait_for_timeout(400)
                     pg.evaluate("loadDemo('base');S.lang='es';S.name='Wilmer';S.toured=true;S.tips={debts:1,progress:1,money:1};save();applyTheme();tab='debts';render()")
                     if una: pg.evaluate("S.debts=S.debts.slice(0,1);save();render()")
-                    pg.wait_for_timeout(400); pg.evaluate("startTour('debts',0)"); pg.wait_for_timeout(1500)
+                    pg.wait_for_timeout(400); pg.evaluate("(()=>{const b=document.querySelector('#planHead .big')||document.querySelector('.card .big');window.__w23fs0=b?b.style.fontSize:null;startTour('debts',0)})()"); pg.wait_for_timeout(1500)
                     r = pg.evaluate(J); casos += 1
                     nom = 'resalte=%s, %d px, %s' % (forma or '(sin valor)', W, 'una deuda' if una else 'varias deudas')
                     pr = list(r['p'])
                     if r.get('paso') != 0: pr.append('el recorrido no esta en el paso 1 (esta en %s)' % r.get('paso'))
                     if not str(r.get('texto', '')).startswith('₡'): pr.append('el monto no se ve: %r' % r.get('texto'))
-                    if r.get('tag') != 'Esto pagás al mes': pr.append('falta la etiqueta D: %r' % r.get('tag'))
+                    # v8, spec 6v8.29 (b) (Wil 16 nov 23:07:26Z): sin el globo «Esto pagás / al mes»; el número vuelve a su tamaño (antes: la etiqueta D, 6l J).
+                    # La regla de W23 (sin raya, fondo ni subrayado) sigue igual. Con 8b298021 (el globo todavía sale) falla.
+                    if r.get('tag') is not None or r.get('tags'): pr.append('sale el globo «Esto pagás / al mes»: %r' % r.get('tag'))
+                    if r.get('fs') != r.get('fs0'): pr.append('el número cambia de tamaño con el recorrido: %s antes, %s en el paso' % (r.get('fs0') or '(sin)', r.get('fs') or '(sin)'))
                     if errs: pr.append('consola: %s' % errs[:1])
                     if pr: mal.append((nom, pr))
                     ctx.close()

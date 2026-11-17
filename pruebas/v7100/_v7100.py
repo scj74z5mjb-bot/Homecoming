@@ -73,6 +73,8 @@ TX = {
         'ct_prog2b_b': 'Tocá para abrir tu álbum y ver cómo se gana cada sticker.',
         'pro_t1_t': 'Tus grupos',
         'pro_t1_b': 'Cada cajita con punto de color es un grupo. El número es lo que te queda hasta tu día de pago.',
+        # v8, spec 6v8.29 (c) (Wil 16 nov 23:08:06Z): el recorrido del PRO es un paso, en la fila «Lo básico» de «Tu mes», con esta frase
+        'rec_pro_b': 'Tus grupos están en «Lo básico». Tocá para verlos y anotar un gasto.',
         'pro_t2_t': 'Anotá un gasto',
         'pro_t2_b': 'Tocá el grupo y escribí cuánto gastaste. Se resta solo.',
         'pro_t3_t': 'Cambiá los montos',
@@ -99,6 +101,7 @@ TX = {
         'ct_prog2b_b': 'Tap to open your album and see how each sticker is earned.',
         'pro_t1_t': 'Your groups',
         'pro_t1_b': 'Each box with a colored dot is a group. The number is what you have left until payday.',
+        'rec_pro_b': 'Your groups are in “Essentials”. Tap to see them and log an expense.',
         'pro_t2_t': 'Log a purchase',
         'pro_t2_b': "Tap the group and type what you spent. It's subtracted for you.",
         'pro_t3_t': 'Change the amounts',
@@ -109,7 +112,7 @@ TX = {
     },
 }
 NUEVAS = ['ct_prog_tl_t', 'ct_prog_tl_b', 'ct_prog_fd_t', 'ct_prog_fd_b', 'ct_prog_fdn_b',
-          'pro_t1_t', 'pro_t1_b', 'pro_t2_t', 'pro_t2_b', 'pro_t3_t', 'pro_t3_b', 'pro_t4_t', 'pro_t4_b']
+          'pro_t1_t', 'pro_t1_b', 'pro_t2_t', 'pro_t2_b', 'pro_t3_t', 'pro_t3_b', 'pro_t4_t', 'pro_t4_b', 'rec_pro_b']
 
 
 def norm(s):
@@ -188,11 +191,15 @@ LEER = r"""()=>{const c=document.getElementById('tour'),L=document.getElementByI
   const q=s=>document.querySelector(s);const h=q('#tourHole');const tx=s=>{const e=q(s);return e?e.textContent.replace(/\s+/g,' ').trim():''};
   const add=q('#view [data-action=fund][data-k=add]'),fc=add?(add.closest('section')||add.closest('.card')):null,fb=add?add.closest('.btnrow')||add.parentElement:null;
   const fe=fc?fc.querySelector('.eyebrow'):null;
+  // la tinta de un elemento: sus renglones de texto y sus dibujos y barritas (v8, 6v8.29 regla 3: una fila del medio se ilumina por su tinta)
+  const TI=e=>{if(!e)return null;let l=1e9,t=1e9,r=-1e9,b=-1e9,n=0;const m=q=>{if(q.width>1&&q.height>1){l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom);n++}};
+    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let x=w.nextNode();x;x=w.nextNode()){if(!x.nodeValue.trim()||!x.parentElement.checkVisibility())continue;const g=document.createRange();g.selectNodeContents(x);[...g.getClientRects()].forEach(m)}
+    e.querySelectorAll('img,svg,canvas,.bar,[class*=riel],[class*=bar]').forEach(x=>{if(x.checkVisibility())m(x.getBoundingClientRect())});return n?{l,t,r,b,w:r-l,h:b-t}:null};
   const hd=q('header'),tb=q('.tabs');
   return {n:tx('#tourN'),t:tx('#tourT'),b:tx('#tourB'),next:tx('#tourNext'),card:R(c),hole:h&&!h.hidden?R(h):null,W:innerWidth,H:innerHeight,
     hdr:hd?hd.getBoundingClientRect().bottom:0,tabs:tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().top:innerHeight,
     obj:{jar:R(q('#jarHero')),int:R(q('#intCard')),tl:R(q('#tuLista')),fund:R(fc),fundRot:R(fe),fundBtns:R(fb),undo:R(q('#view [data-action=undo-pay]')),stk:R(q('#stkCard')),
-      bg:R(q('#bgCard')),comida:R(q('#bgCard [data-g=comida]')),primera:R(q('#bgCard [data-g]')),edit:R(q('#view [data-action=bg-split]')),
+      bg:R(q('#bgCard')),comida:R(q('#bgCard [data-g=comida]')),primera:R(q('#bgCard [data-g]')),edit:R(q('#view [data-action=bg-split]')),ess:R(q('#view #payOrder .row-btn[data-action="ess"]')),essTinta:TI(q('#view #payOrder .row-btn[data-action="ess"]')),
       paste:R(q('#view [data-action=pf-paste]'))}}}"""
 
 

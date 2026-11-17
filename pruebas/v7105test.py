@@ -213,6 +213,10 @@ VIGIA = r"""(()=>{window.__v105={t0:null,que:null,visto:null};
 })();"""
 TOPE_MS = 1500
 CLAVES_PRO = [('pro_t1_t', 'pro_t1_b'), ('pro_t2_t', 'pro_t2_b'), ('pro_t3_t', 'pro_t3_b')]
+# v8, spec 6v8.29 (c) (Wil 16 nov 23:08:06Z): el recorrido del PRO es UN paso: «Tus grupos» con rec_pro_b, en la fila «Lo básico» de «Tu mes»
+# (ya no los grupos de #bgCard, que en la v8 están en esa hoja). Lo demás de 6be (cuándo sale, en 1,5 s, sin hoja, Tu plata después) sigue igual.
+# Con la app de antes de la fila 39 (8b298021, o V7100_INIT con __v8Rec39 en false) pro-a, pro-b, pro-c y pro-d fallan.
+CLAVES_PRO_V8 = [('pro_t1_t', 'rec_pro_b')]
 TITULOS_PRO = lambda lang: {norm(TX[lang][a]) for a, _ in CLAVES_PRO + [('pro_t4_t', 'pro_t4_b')]}
 
 
@@ -252,9 +256,9 @@ async def paso1(pg, lang, tope=TOPE_MS, extra=1500):
     return v, p
 
 
-def paso1_ok(v, p, lang, n=3):
-    return (bool(v) and bool(v.get('visto')) and v['visto']['ms'] <= TOPE_MS and bool(p) and norm(p['t']) == norm(TX[lang]['pro_t1_t'])
-            and norm(p['b']) == norm(TX[lang]['pro_t1_b']) and p['n'] == _v7100.cuenta(lang, 1, n))
+def paso1_ok(v, p, lang, n=len(CLAVES_PRO_V8)):
+    return (bool(v) and bool(v.get('visto')) and v['visto']['ms'] <= TOPE_MS and bool(p) and norm(p['t']) == norm(TX[lang][CLAVES_PRO_V8[0][0]])
+            and norm(p['b']) == norm(TX[lang][CLAVES_PRO_V8[0][1]]) and p['n'] == _v7100.cuenta(lang, 1, n))
 
 
 async def pro_a(b):
@@ -276,11 +280,13 @@ async def pro_a(b):
                     ok(R, f'{k}_vez{vez}_paso1_en_1_5s', paso1_ok(v, p, 'es') and e1['tab'] == 'savings' and not e1['hoja'] and e1['on'],
                        {'vigia': v, 'paso': p and _v7100.resumen([p]), 'estado': e1})
                     if p:
-                        bien, modo = _v7100.ilumina(p, p['obj']['bg'])
-                        ok(R, f'{k}_vez{vez}_ilumina_los_grupos', bien, {'modo': modo, 'marco': p['hole'], 'bgCard': p['obj']['bg']})
+                        # 6v8.29 (c): la fila «Lo básico» (antes #bgCard); regla 3 del ajuste: una fila del medio se ilumina por su tinta (el nombre, la cifra,
+                        # la barrita y el %), y el marco no pasa de la caja de la fila en más de 24 px
+                        bien, modo = _v7100.ilumina(p, p['obj']['essTinta'], p['obj']['ess'])
+                        ok(R, f'{k}_vez{vez}_ilumina_lo_basico', bien, {'modo': modo, 'marco': p['hole'], 'tinta': p['obj']['essTinta'], 'fila': p['obj']['ess']})
                     if como == 'listo' and p:
                         pasos = await _v7100.recorrer(pg, p)
-                        ok(R, f'{k}_vez{vez}_tres_pasos', [norm(x['t']) for x in pasos] == [norm(TX['es'][a]) for a, _ in CLAVES_PRO],
+                        ok(R, f'{k}_vez{vez}_un_paso', [(norm(x['t']), norm(x['b'])) for x in pasos] == [(norm(TX['es'][a]), norm(TX['es'][c])) for a, c in CLAVES_PRO_V8],
                            [x['t'] for x in pasos])
                     elif como == 'saltar' and p:
                         await pg.click('#tourSkip'); await esperar(pg, 600)
@@ -324,7 +330,7 @@ async def pro_b(b):
                 ok(R, f'{k}_guardar_paso1_en_1_5s', paso1_ok(v, p, 'es') and e1['tab'] == 'savings' and e1['grupos'],
                    {'vigia': v, 'paso': p and _v7100.resumen([p]), 'estado': e1})
                 pasos = await _v7100.recorrer(pg, p) if p else []
-                ok(R, f'{k}_tres_pasos', [norm(x['t']) for x in pasos] == [norm(TX['es'][a]) for a, _ in CLAVES_PRO], [x['t'] for x in pasos])
+                ok(R, f'{k}_un_paso', [(norm(x['t']), norm(x['b'])) for x in pasos] == [(norm(TX['es'][a]), norm(TX['es'][c])) for a, c in CLAVES_PRO_V8], [x['t'] for x in pasos])   # 6v8.29 (c)
                 # el de Tu plata sale después, la próxima vez que se llega a Tu plata
                 await _v7100.ir(pg, 'today'); await esperar(pg, 400)
                 await _v7100.ir(pg, 'savings')

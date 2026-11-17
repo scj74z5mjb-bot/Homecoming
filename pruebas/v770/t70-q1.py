@@ -6,13 +6,15 @@ Sin el PRO, o con el PRO sin lo básico, «Tu mes» no la trae y el consejo sigu
 6ad.3 (v7.87, «anotar gratis»): la frase del ✓ y los consejos dependen de que haya tarjeta (salario y lo básico), no del PRO. Sin el PRO pero con
 salario y lo básico (sinpro) va como con el PRO: «Tu mes» la trae y el consejo va sin ella. Con el PRO sin lo básico (sin tarjeta), como antes.
 Se lee el texto que sale de verdad en el recuadro del recorrido (#tour), no solo la clave.
-Falla con 7718b26 (el consejo con el PRO listo todavía dice la frase: sale dos veces). Escrita por quien construye (regla 12): lo esperado sale del spec y de la maqueta de la tanda.
+Falla con 7718b26 (el consejo con el PRO listo todavía dice la frase: sale dos veces) y con 8b298021 (la frase de antes de 6v8.29 d). Escrita por quien construye (regla 12): lo esperado sale del spec y de la maqueta de la tanda.
 """
 import datetime
 from _v770 import solo_este, est_pro, poner, reloj_de
 
 H = datetime.date(2026, 10, 20)
-ESP = {'es': 'Lo que te llega, menos lo que sale, es lo que te queda.', 'en': 'What comes in, minus what goes out, is what you have left.'}
+# v8, spec 6v8.29 (d) (Wil 16 nov 23:08:07Z): la primera frase del consejo es otra (rec_mn2p_b / rec_mn2_b); la regla de 70-Q1 sigue igual: la del ✓ una sola vez.
+# Antes: 'Lo que te llega, menos lo que sale, es lo que te queda.' (ct_mn2p_b). Con la app de antes de la fila 39 (8b298021) esta prueba falla.
+ESP = {'es': 'Lo que te llega y lo que sale cada mes.', 'en': 'What comes in and what goes out each month.'}
 LEE = r"""()=>{const h=document.getElementById('pfOkHint');const tu=document.getElementById('tour');
   return {ready:pfReady(),hint:t('mn_o_hint'),enTuMes:!!h&&h.offsetParent!==null&&h.textContent.trim()===t('mn_o_hint'),
     paso:tourI,tab:tourTab,tour:tu?tu.innerText.replace(/\s+/g,' ').trim():''}}"""

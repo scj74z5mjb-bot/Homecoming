@@ -114,7 +114,9 @@ async def h5(b):
         ok(R, 'pro_sale', es_pro(p) and p['n'].startswith('1 de'), {'paso': p and (p['t'], p['n']), 'estado': s2})
         # terminarlo con «Listo»
         pasos = await _v7100.recorrer(pg, p) if p else []
-        ok(R, 'pro_tres_pasos_y_listo', [norm(x['t']) for x in pasos] == [norm(TX['es'][k]) for k in ('pro_t1_t', 'pro_t2_t', 'pro_t3_t')],
+        # v8, spec 6v8.29 (c) (Wil 16 nov 23:08:06Z): el del PRO es un paso, «Tus grupos» con rec_pro_b, y «Listo» (antes tres: pro_t1_t, pro_t2_t, pro_t3_t).
+        # Falla con 8b298021 (los tres de antes)
+        ok(R, 'pro_un_paso_y_listo', [(norm(x['t']), norm(x['b'])) for x in pasos] == [(norm(TX['es']['pro_t1_t']), norm(TX['es']['rec_pro_b']))],
            [x['t'] for x in pasos])
         await esperar(pg, 1500)
         s3 = await S_(pg)

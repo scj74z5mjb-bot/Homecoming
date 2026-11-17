@@ -955,8 +955,11 @@ async def r17(nueva):
     # v7.70, spec 6q.8 23 A: la frase del ✓ pasa de «Tu mes» al consejo (ct_mn2_b)
     # v7.87, spec 6ad.3 (línea ~4199) y 70-Q1 (27 oct): la frase del ✓ y ct_mn2p_b dependen de que haya tarjeta, no del PRO, y sale una sola vez;
     # con lo básico y el ingreso anotados el paso 2 trae solo la frase corta
-    TXT = {'es': ('Tu mes', 'Lo que te llega, menos lo que sale, es lo que te queda.'),
-           'en': ('Your month', 'What comes in, minus what goes out, is what you have left.')}
+    # v8, spec 6v8.29 (d) (Wil 16 nov 23:08:07Z): la frase del paso 2 es rec_mn2p_b (antes ct_mn2p_b, «Lo que te llega, menos lo que sale, es lo que
+    # te queda.»); y el total de «Tu mes» (#mnTot) ya no se enseña en el recorrido (6v8.29: nada escondido se enseña): las 5 filas dentro del marco y
+    # el total dentro del marco o sin verse. Con 8b298021 los textos fallan
+    TXT = {'es': ('Tu mes', 'Lo que te llega y lo que sale cada mes.'),
+           'en': ('Your month', 'What comes in and what goes out each month.')}
     for W, H, lang in ((390, 844, 'es'), (360, 740, 'es'), (320, 568, 'es'), (390, 844, 'en'), (320, 568, 'en')):
         k = f'{W}x{H}_{lang}'
         ctx, pg, errs = await nueva(W=W, H=H, estado=BASE(lang=lang))
@@ -974,7 +977,8 @@ async def r17(nueva):
         toca = lambda a, m: bool(a) and bool(m) and a[0] < m[2] - 1 and a[2] > m[0] + 1 and a[1] < m[3] - 1 and a[3] > m[1] + 1
         rd = lambda a: [round(x) for x in a] if a else None
         R[k] = {'titulo': q['t'], 'texto': q['b'], 'marco': rd(q['marco']), 'lista': rd(q['lista']), 'total': rd(q['total']), 'numero_arriba': rd(q['numero']), 'iluminado': q['lit']}
-        filas_y_total = len(q['filas']) == 5 and bool(q['total']) and all(dentro(c, q['marco']) for c in q['filas'] + [q['total']])
+        sin_total = not q['total'] or (q['total'][2] - q['total'][0] < 1 and q['total'][3] - q['total'][1] < 1)   # 6v8.29: #mnTot escondido
+        filas_y_total = len(q['filas']) == 5 and all(dentro(c, q['marco']) for c in q['filas'] + ([] if sin_total else [q['total']]))
         R[f'ok_{k}_textos'] = (q['t'], q['b']) == TXT[lang]
         R[f'ok_{k}_ilumina_la_lista_entera'] = q['entera']
         R[f'ok_{k}_no_ilumina_el_numero_de_arriba'] = bool(q['marco']) and not toca(q['numero'], q['marco'])
@@ -1189,7 +1193,10 @@ async def rc7(nueva):
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
     ok_d = await tocar(pg, "document.querySelector('#view [data-action=tour], .brand-bar [data-action=tour]')", 'tour', 1500)
-    q = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba(),m=__rt.marco(),a=c?__rt.caja(c):null;return {t:__rt.N((document.getElementById('tourT')||{}).textContent),dentro:!!a&&!!m&&a[0]>=m[0]-1&&a[1]>=m[1]-1&&a[2]<=m[2]+1&&a[3]<=m[3]+1}})()")
+    # v8, spec 6v8.29 (a), regla 3 del ajuste del marco (Wil 16 nov 23:06:29Z): lo que va de borde a borde (la franja azul) se ilumina por lo que tiene
+    # adentro, no por la caja de #moneyCard (que en la v8 es transparente y baja 8 px más que el azul). Se mide la tinta: cada renglón de texto
+    # de la tarjeta de arriba (el número y sus rótulos) dentro del marco. Con un marco que corta el número o el rótulo, falla
+    q = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba(),m=__rt.marco();const L=[];if(c){const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){if(!n.nodeValue.trim()||!n.parentElement.checkVisibility())continue;const g=document.createRange();g.selectNodeContents(n);for(const x of g.getClientRects())if(x.width>1&&x.height>1)L.push([x.left,x.top,x.right,x.bottom])}}const a=c?__rt.caja(c):null;return {t:__rt.N((document.getElementById('tourT')||{}).textContent),renglones:L.length,caja:a,marco:m,dentro:!!m&&L.length>=2&&L.every(a=>a[0]>=m[0]-1&&a[1]>=m[1]-1&&a[2]<=m[2]+1&&a[3]<=m[3]+1)}})()")
     R['paso1'] = q
     R['ok_paso1_lo_que_te_queda'] = ok_d and q['t'] == 'Lo que te queda' and q['dentro']
     R['errores'] = errs; await ctx.close(); return R

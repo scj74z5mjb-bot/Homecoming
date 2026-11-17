@@ -133,7 +133,8 @@ async def main():
             except Exception: fin=False
             await pg.evaluate("window.__quieto=null")
             m=await pg.evaluate("""(()=>{const c=document.getElementById('tour').getBoundingClientRect(),h=document.getElementById('tourHole'),hr=h.getBoundingClientRect(),s=document.getElementById('tourSkip').getBoundingClientRect(),nx=document.getElementById('tourNext').getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();
-              let libres=0;for(let y=2;y<innerHeight;y+=23)for(let x=3;x<innerWidth;x+=29){if(x>=c.left&&x<=c.right&&y>=c.top&&y<=c.bottom)continue;if(!h.hidden&&x>=hr.left&&x<=hr.right&&y>=hr.top&&y<=hr.bottom)continue;const e=document.elementFromPoint(x,y);if(!e||!/^tourB/.test(e.id))libres++;}
+              // v8 (6v8.29, el ajuste del marco): la tarjeta puede quedar en media fila de píxel (top 163.2); un punto en y=163 da en la tarjeta misma, que tampoco deja tocar la página: cuenta como tapado
+              let libres=0;for(let y=2;y<innerHeight;y+=23)for(let x=3;x<innerWidth;x+=29){if(x>=c.left&&x<=c.right&&y>=c.top&&y<=c.bottom)continue;if(!h.hidden&&x>=hr.left&&x<=hr.right&&y>=hr.top&&y<=hr.bottom)continue;const e=document.elementFromPoint(x,y);if(!e||!(/^tourB/.test(e.id)||e.closest('#tour')))libres++;}
               const gap=c.top>=hr.bottom?c.top-hr.bottom:hr.top-c.bottom;
               return {i:tourI,alto:(t=>{const e=tourEl(),er=e&&e.getBoundingClientRect();return t.dataset.side==='tall'&&t.classList.contains('fx')&&hr.top>=0&&hr.bottom<=c.top+.5&&hr.height>=120&&c.bottom<=tb.top+1&&c.height<=230&&!!er&&er.height+18+10+c.height>tb.top-10-8+.5;})(document.getElementById('tour')),abierta:!h.hidden&&hr.height>=20,pegada:gap>=0&&gap<=24,no_tapa:c.bottom<=hr.top+.5||c.top>=hr.bottom-.5,sobre_pestanas:c.bottom<=tb.top+1,en_pantalla:c.top>=0,lado_a_lado:Math.abs(s.top-nx.top)<2,libres}})()""")
             m['termina']=fin; pasos.append(m)
@@ -146,7 +147,9 @@ async def main():
           # spec 6l G · lo iluminado muy alto («alto»): la tarjeta va fija abajo y el marco cierra justo encima de ella (ronda 2 del adversario: antes seguía por debajo
           # y la tarjeta tapaba una parte; ahora la tarjeta no tapa nunca). Solo si es muy alto de verdad: lo iluminado entero, el espacio y la tarjeta (la compacta, si es
           # la que está) no caben entre el tope y las pestañas; con la tarjeta compacta (230 px como mucho) y al menos 120 px de marco a la vista
-          ok=n==4 and all(x['abierta'] and x['no_tapa'] and (x['pegada'] or x['alto']) and x['sobre_pestanas'] and x['en_pantalla'] and x['lado_a_lado'] and x['libres']==0 and x['termina'] for x in pasos)
+          # v8, spec 6v8.29 (a) (Wil 16 nov 23:06:29Z): Hoy tiene 5 pasos; el 4.º es «Anotar» (an_door) y el último sigue siendo «Tu plan está en Deudas»
+          orden=await pg.evaluate("tourL.map(x=>x.t)")
+          ok=n==5 and orden[3]=='an_door' and orden[4]=='ct_today4_t' and all(x['abierta'] and x['no_tapa'] and (x['pegada'] or x['alto']) and x['sobre_pestanas'] and x['en_pantalla'] and x['lado_a_lado'] and x['libres']==0 and x['termina'] for x in pasos)
           R[f'recorrido_{W}_{tema}']=ok
           if not ok: R[f'recorrido_{W}_{tema}_detalle']=pasos
           # último paso: la pestaña Deudas iluminada termina el recorrido y abre Deudas
@@ -182,7 +185,8 @@ async def main():
       if q: await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(500)
       R['recorrido_toque_iluminado_guarda_siguiente']=bool(q) and await pg.evaluate("tourI<0&&sheetOpen()&&!S.toured&&S.tourStep.i===3")
       await pg.reload(); await pg.wait_for_timeout(1200)
-      R['recorrido_no_repite_el_paso']=await pg.evaluate("tourI===3&&!document.getElementById('tour').hidden&&document.getElementById('tourT').textContent===t('ct_today4_t')")
+      # v8, spec 6v8.29 (a) (Wil 16 nov 23:06:29Z): el paso 4 de Hoy es «Anotar» (an_door), antes de «Tu plan está en Deudas» (antes el 4 era ct_today4_t)
+      R['recorrido_no_repite_el_paso']=await pg.evaluate("tourI===3&&!document.getElementById('tour').hidden&&document.getElementById('tourT').textContent===t('an_door')&&tourL.length===5&&tourL[4].t==='ct_today4_t'")
       await pg.evaluate("window.scrollTo(0,400)"); await pg.click('#tourSkip'); await pg.wait_for_timeout(400)
       R['recorrido_saltar']=await pg.evaluate("tourI<0&&S.toured===true&&!S.tourStep&&scrollY===0")
       await pg.reload(); await pg.wait_for_timeout(1200)
@@ -208,7 +212,11 @@ async def main():
         # Antes: abría la hoja y, al cerrarla tocando el fondo, el recorrido seguía en Hoy
         abre=await pg.evaluate("tab==='savings'&&tourI<0&&!sheetOpen()&&!!S.tourStep&&S.tourStep.i===3")
         await pg.reload(); await pg.wait_for_timeout(1500)
-        sigue=await pg.evaluate("tourI===3&&tab==='today'")
+        sigue=await pg.evaluate("tourI===3&&tab==='today'&&tourL[3].t==='an_door'")
+        # v8, 6v8.29 (a): el paso 4 es «Anotar» (al pie de la letra, tocarlo abre «¿Qué querés anotar?»: lo mide v8/rec39/probar.cjs); aquí se sigue con
+        # «Siguiente» hasta «Tu plan está en Deudas» (el 5) y se toca Deudas, como antes en el 4
+        await pg.click('#tourNext'); await pg.wait_for_timeout(700)
+        sigue=sigue and await pg.evaluate("tourI===4&&tourL[4].t==='ct_today4_t'")
         q=await pg.evaluate("(()=>{const e=tourEl();if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
         consejos=False
         if q:

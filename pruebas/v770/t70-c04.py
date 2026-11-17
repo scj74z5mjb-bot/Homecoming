@@ -67,7 +67,8 @@ async def caso(nueva):
             # 6ad.3: con tarjeta (aunque el PRO esté apagado) la frase del ✓ va en «Tu mes» (antes 23 A: T['hint'] not in a['po'])
             R[f'ok_{p}23a'] = T['ess_s'] not in a['po'] and T['hint'] in a['po'] and T['year_s'] not in a['po']
             # 6ad.3: el consejo «Tu mes» es el del PRO listo, ct_mn2p_b, sin la frase (antes ct_mn2_b, que termina con ella)
-            R[f'ok_{p}23a_recorrido'] = a['tour'][1] == 'ct_mn2p_b' and await pg.evaluate("()=>!t('ct_mn2p_b').includes(t('mn_o_hint'))")
+            # v8, spec 6v8.29 (d): el consejo de «Tu mes» es rec_mn2p_b (antes ct_mn2p_b); la regla de 23a sigue: sin la frase del ✓. Falla con 8b298021
+            R[f'ok_{p}23a_recorrido'] = a['tour'][1] == 'rec_mn2p_b' and await pg.evaluate("()=>!t('rec_mn2p_b').includes(t('mn_o_hint'))")
             R[f'ok_{p}chev'] = a['toca'] == []
             # 25 B como C, en Tu plata y en Hoy (a 320 las cajitas van en columna: no hay parejas)
             fp = await pg.evaluate(PARES)
