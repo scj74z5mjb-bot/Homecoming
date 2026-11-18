@@ -911,3 +911,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 22:32:07Z (cmsg_0133ZathTTJuAGqCPyYETvPGSWMvWVo1jMXnUSRcQgfEGA), respuesta a la directora: «1. Dale 2. no, hazlo de una vez». (1) Aprueba la regla de las cuotas: si hay al menos una deuda con tasa mayor que 0, las compras a cuotas no cuentan en los meses de trabajo (P174); (2) Ajustes «Tus números a la vista» queda en la beta y se construye ya (P170).
 - 23:40:29Z y 23:40:37Z (cmsg_0133ZathTTJuAGqCPyYETvPGGxVXg1kYvrUCkcQF1ARrcb, cmsg_0133ZathTTJuAGqCPyYETvPGHJZBvRXoq22SCPcG42k2Nm), sobre la página del logo y de las maquetas externas: «Está bien no importa a lo del nombre pero si quiero que consejo no esté en una caja» y «Apruebo lo que vi, se ve bien». Cierran P132 y K082; P134 y P137 quedan con lo que falta; el consejo sin caja es P175 (Diseño).
 - 23:42:43Z y 23:43:17Z (cmsg_0133ZathTTJuAGqCPyYETvPGUoTs2erf46Rm5No5p7LabP, cmsg_0133ZathTTJuAGqCPyYETvPGPPQeNsxA4ATC4J1BMoaqV6): «No lo abras pero espera, un cambio pequeño podría ser solo quitar eso que dice el pro y dejar todo activado de una vez no?» y «Si dale y está bien gratis durante la beta». La beta va gratis con todo el PRO prendido y la línea «Gratis durante la beta»; falta el inglés (P176).
+
+## 18 nov
+
+- 00:09:23Z (cmsg_0133ZathTTJuAGqCPyYETvPGEC7tsY7oc96NPhbN3DzUmh), respuesta a la directora: «si dale es minimo el cambio». El PRO viene prendido desde el inicio en la beta; «Gratis durante la beta» / «Free during the beta» arriba de «Lo básico» (P176).
