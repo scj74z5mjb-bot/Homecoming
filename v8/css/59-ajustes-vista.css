@@ -65,7 +65,9 @@ html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view
 @media (max-width:359px){
 html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"]){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dl chev" "val chev";align-items:normal;row-gap:4px;min-height:0;padding:12px 0}
 html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato:not([data-k="sal"])>.val{text-align:left;overflow-wrap:anywhere}
-/* 18 nov (q43, «misma forma»): bajo 360 px, «Lo que te llega» con el mismo relleno que las otras cinco (12 px, no 16). */
-html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]{padding:12px 0}
+/* 18 nov (q43, «misma forma»): bajo 360 px, «Lo que te llega» con la misma forma y el mismo relleno que las otras cinco: rótulo arriba, dato abajo,
+   12 px, sin alto mínimo (con solo el relleno, el rótulo quedaba centrado a 19 px del borde y los demás a 12). */
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dl chev" "val chev";align-items:normal;row-gap:4px;min-height:0;padding:12px 0}
+html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]>.val{text-align:left;overflow-wrap:anywhere}
 }
 @media (prefers-reduced-motion:reduce){html[data-reac] body.set-mode #view .aj-cab,html[data-reac] body.set-mode #view .door{transition:none!important;animation:none!important}}
