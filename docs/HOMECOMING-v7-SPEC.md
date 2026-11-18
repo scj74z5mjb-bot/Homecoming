@@ -5552,7 +5552,7 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 Solo cambia la frase. La hoja, los botones, la regla de la moneda y la matemática no cambian. La frase no nombra la tasa ni los topes: no caben sin mucho texto, y la frase nueva no promete nada falso.
 
 ### 6cd.3 · La v8
-La v8 tiene que llevar esta frase en los dos idiomas (fila en `app/v8-port/plan-port-v7116.md`).
+La v8 tiene que llevar esta frase en los dos idiomas (fila en `/mnt/project-files/app/v8-port/plan-port-v7116.md`, fuera del repo). Esta rama no se vuelve a publicar: beta-prueba queda en la v7.116 de c903c555, con la frase vieja, hasta la v8 (no hay v7.117). Por eso no se sube el caché. Si esta rama se publicara, tiene que subir de versión y de caché antes. No comprobado en la v8 (que pinta la frase con su propio estilo), ni en iPhone ni en Safari.
 
 ### 6cd.4 · La prueba (la escribe otro agente)
 `pruebas/v7116/moneda_frase.py`: abre Ajustes › Moneda en español y en inglés y lee la frase de la hoja, letra por letra contra 6cd.2; falla con ad93abd5. `v764/q23.py` compara `currency_hint` con 6cd.2 en vez de con la v7.63.
