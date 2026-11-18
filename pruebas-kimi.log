@@ -1,0 +1,59 @@
+$ node referencia/horas_ref.js
+60 de 60 casos de horas
+
+$ node referencia/mutantes-horas.js
+mutante 1 mayor_que_2: 17 de 60 casos lo atrapan
+mutante 2 trunca_cociente: 34 de 60 casos lo atrapan
+mutante 3 medio_hacia_abajo: 33 de 60 casos lo atrapan
+mutante 4 cuotas_nunca: 4 de 60 casos lo atrapan
+mutante 5 cuotas_siempre: 4 de 60 casos lo atrapan
+mutante 6 cuotas_sin_exigir_tasa: 1 de 60 casos lo atrapan
+mutante 7 trunca_cada_saldo: 2 de 60 casos lo atrapan
+mutante 8 redondea_saldos_a_colones: 12 de 60 casos lo atrapan
+mutante 9 redondea_suma: 1 de 60 casos lo atrapan
+mutante 10 suma_flotante: 1 de 60 casos lo atrapan
+mutante 11 salario_sin_redondear: 1 de 60 casos lo atrapan
+mutante 12 sin_guarda_salario: 3 de 60 casos lo atrapan
+mutante 13 sin_guarda_horas: 2 de 60 casos lo atrapan
+mutante 14 regla_vieja_173: 6 de 60 casos lo atrapan
+14 de 14 mutantes atrapados
+
+$ node revision-kimi/comprobar.js
+62 de 62 comprobaciones de Ajustes
+151 de 151 comprobaciones del paso a v8
+47 de 47 comprobaciones de inglés
+3 de 3 suites estructurales
+
+$ node --input-type=module -e [verificación de azar]
+1000 de 1000 entradas aleatorias repetibles y válidas
+
+$ SEMBRAR=azar node --input-type=module -e [verificación de azar] (fallo esperado)
+-2 de 1000 entradas aleatorias repetibles y válidas
+
+FALLO ESPERADO CONFIRMADO: sabotaje azar detectado.
+
+$ SEMBRAR=ajustes node revision-kimi/comprobar.js (fallo esperado)
+61 de 62 comprobaciones de Ajustes
+151 de 151 comprobaciones del paso a v8
+47 de 47 comprobaciones de inglés
+2 de 3 suites estructurales
+
+FALLO ESPERADO CONFIRMADO: sabotaje ajustes detectado.
+
+$ SEMBRAR=paso node revision-kimi/comprobar.js (fallo esperado)
+62 de 62 comprobaciones de Ajustes
+142 de 143 comprobaciones del paso a v8
+47 de 47 comprobaciones de inglés
+2 de 3 suites estructurales
+
+FALLO ESPERADO CONFIRMADO: sabotaje paso detectado.
+
+$ SEMBRAR=ingles node revision-kimi/comprobar.js (fallo esperado)
+62 de 62 comprobaciones de Ajustes
+151 de 151 comprobaciones del paso a v8
+46 de 47 comprobaciones de inglés
+2 de 3 suites estructurales
+
+FALLO ESPERADO CONFIRMADO: sabotaje ingles detectado.
+
+RESUMEN: 60 de 60 casos; 14 de 14 mutantes; 62 de 62 Ajustes; 151 de 151 paso; 47 de 47 inglés; 1000 de 1000 azar.
