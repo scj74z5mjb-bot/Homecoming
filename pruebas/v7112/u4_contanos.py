@@ -272,14 +272,35 @@ class Pag:
 
     def accion_de_mas(self, a):
         """Respaldo o «Borrar todo»: en la 7.114 están en la hoja «Más»; en la v8 (fila 24), en el grupo «Tus datos» de Ajustes."""
+        # v8 · spec 6v8.40 (fila 45): con la capa 67 la fila vive en la pantalla de su grupo; se abre con la fila del grupo (.reac-ir), como una persona
+        g = self.ev("(a)=>{const b=document.querySelector('#view .aj-grupo [data-action='+a+']'),g=b&&b.closest('.aj-grupo');return g&&g.querySelector('.reac-ir')?g.dataset.g:null}", a)
+        if g:
+            sc = self.pantalla(g)
+            self.pg.locator(f'{sc} [data-action={a}]').first.click(); return
         v = self.pg.locator(f'#view .aj-grupo [data-action={a}]')
         if v.count():
             v.first.click(); return
         self.pg.locator('#view .set-rows [data-action=more]').click(); self.pg.wait_for_timeout(450)
         self.pg.locator(f'#sheetBody [data-action={a}]').first.click()
 
+    def pantalla(self, g):
+        """v8 · spec 6v8.40 (fila 45): con la capa 67, «Preferencias», «Tus datos» y «Ayuda» son pantallas que se abren con su fila (.reac-ir).
+        Abre la del grupo g y devuelve dónde están sus filas; sin la capa 67 (o con Ajustes como hoja) devuelve '#view' sin tocar nada."""
+        if self.ev("()=>!!document.querySelector('#sheet.open .reac-pant')"):
+            return '#sheet.open .reac-pant'
+        ir = self.pg.locator(f'#view .aj-grupo[data-g={g}] .reac-ir')
+        if not ir.count():
+            return '#view'
+        ir.first.click(); self.pg.wait_for_timeout(600)
+        if not self.ev("()=>__U.abierta()&&!!document.querySelector('#sheet.open .reac-pant')"):
+            raise AssertionError('la pantalla «%s» de Ajustes no se abrió (6v8.40)' % g)
+        return '#sheet.open .reac-pant'
+
     def fila_contanos(self, sc='#view'):
-        """La última fila de Ajustes, si es «Contanos»; None si no."""
+        """La última fila de Ajustes, si es «Contanos»; None si no. En la v8 con la capa 67, la última de la pantalla «Ayuda» (6v8.40 punto 4)."""
+        if sc == '#view':
+            sc = self.pantalla('ayuda')
+        self._sc = sc
         f = self.ev("(s)=>__U.filas(s)", sc) or []
         return f[-1] if f and f[-1]['t'] == tx('fb_door', self.lang) else None
 
@@ -287,7 +308,8 @@ class Pag:
         self.ajustes()
         if not self.fila_contanos():
             raise AssertionError('sin la fila «%s» en Ajustes' % tx('fb_door', self.lang))
-        self.pg.locator(FILAS).last.click(); self.pg.wait_for_timeout(450)
+        sc = self._sc
+        self.pg.locator(FILAS if sc == '#view' else f'{sc} .set-rows > *, {sc} .aj-filas > *').last.click(); self.pg.wait_for_timeout(450)
         if not self.ev("()=>__U.abierta()&&!!document.querySelector('#sheetBody textarea')"):
             raise AssertionError('la hoja de «Contanos» no se abrió')
 
@@ -714,10 +736,11 @@ def caso_7(b, port):
                 c = f'{W}_{tema}_{lang}'
                 p = Pag(b, port, W, H, tema, lang); pags.append(p); pg = p.pg
                 p.ajustes()
-                f = p.ev("(s)=>__U.filas(s)", '#view') or []
+                sc = p.pantalla('ayuda')   # v8 · 6v8.40: con la capa 67, «Contanos» es la última fila de la pantalla «Ayuda»
+                f = p.ev("(s)=>__U.filas(s)", sc) or []
                 orden = len(f) >= 2 and f[-1]['t'] == tx('fb_door', lang) and f[-1]['sub'] == tx('fb_door_sub', lang) and f[-2]['a'] == 'more'
-                fila = p.ev("()=>{const l=document.querySelectorAll('#view .set-rows > *, #view .aj-filas > *');const e=l[l.length-1];if(!e)return null;const a=e.getBoundingClientRect();"
-                            "const sin=a.bottom<=innerHeight+0.5;const t=__U.tocable(e);return {sin_desplazar:sin,...t,fuera:__U.fuera(e,0,innerWidth),doc:document.documentElement.scrollWidth};}")
+                fila = p.ev("(sc)=>{const l=document.querySelectorAll(sc+' .set-rows > *, '+sc+' .aj-filas > *');const e=l[l.length-1];if(!e)return null;const a=e.getBoundingClientRect();"
+                            "const sin=a.bottom<=innerHeight+0.5;const t=__U.tocable(e);return {sin_desplazar:sin,...t,fuera:__U.fuera(e,0,innerWidth),doc:document.documentElement.scrollWidth};}", sc)
                 bien_f = bool(fila and fila['dentro'] and fila['encima'] and not fila['fuera'] and fila['doc'] <= W)
                 ok(R, c + '_fila', orden and bien_f)
                 if not orden or not bien_f:
@@ -725,7 +748,7 @@ def caso_7(b, port):
                 if W == 320 and fila and not fila['sin_desplazar']:
                     R[f'info_{c}_fila_pide_desplazar'] = True
                 try:
-                    pg.locator(FILAS).last.click(); pg.wait_for_timeout(500)
+                    pg.locator(FILAS if sc == '#view' else f'{sc} .set-rows > *, {sc} .aj-filas > *').last.click(); pg.wait_for_timeout(500)
                     abierta = p.ev("()=>__U.abierta()&&!!document.querySelector('#sheetBody textarea')")
                 except Exception:
                     abierta = False
