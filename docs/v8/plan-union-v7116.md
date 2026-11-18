@@ -32,7 +32,7 @@ La v7.116 vive en `proto/v7116` (ad93abd5 a las 04:09Z del 18 nov). App manda el
 
 - **116-Q57 entra en la v8** (Wil, 18 nov 04:43:15Z). Spec 6v8.42 punto 2: antes de construir, el caso medido de App, cuál cuenta manda, prueba de otro agente y revisión de la matemática.
 - **El «₡1 más» de 116-Q57 entra con la unión**, sin trabajo de la v8: está en la base de la v7.116 (`endsNow`, 3580e412; spec 6bu.9, edeccd52). Ninguna capa de `v8/js` nombra `endsNow`, `clears`, `monthEnd`, `simulate`, `wBudget`, `bAmt` ni `wMore5` (grep del 18 nov). El camino (capa 18) copia las filas de `#splitCard` que pinta la base. Después de unir se corren `pruebas/v7116/k104_k105_todo.py` (n2 y u57) y `bu_todo.py` t16 contra la rama unida. Trabajo nuevo de verdad: solo el desacuerdo de fondo entre «Terminás» y `clears` (6v8.42 punto 2).
-- **116-Q54 va después de la beta** (Wil, 18 nov 04:43:15Z), salvo que resulte sumamente raro y casi no cueste. Spec 6v8.42 punto 1.
+- **116-Q54 va después de la beta, siempre** (Wil, 18 nov 05:43:13Z). Spec 6v8.42 punto 1.
 
 ## Lo que no se sabe todavía
 
