@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 66 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 67 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: cerradas con tu «si» (17 nov 21:33Z), sin captura.
@@ -16,6 +16,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 - PRO (16 nov 23:31–23:32Z, PASE-V8 fila 40), constructor v8: P165 la pantalla «Con «Lo que viene»», P166 sus textos ES y EN. P147 (el diseño) quedó hecho. P168 (17 nov 02:01Z): Wil pide repensar cómo se mercadea el PRO; choca con la línea de P166. Diseño.
 - P169 (17 nov 10:35Z): ver la regla 10 del recorrido a 320 («Tu ahorro de emergencia»; spec 6v8.34). Cambio a lo aprobado; no sube sin tu visto.
 - P176 (17 nov 23:43Z): la beta va gratis, con todo el PRO prendido y la línea «Gratis durante la beta» / «Free during the beta» arriba de «Lo básico». Tu «si dale» (18 nov 00:09Z): el constructor v8 la hace, ~1 día.
+- P177 (18 nov 00:11Z): donación sutil en la beta, PayPal y SINPE, «hecho con amor» y «buy me a cafecito». Diseño; textos ES y EN por votar; el lugar al final.
 - P170 (17 nov 13:45Z): Ajustes «Tus números a la vista» (PASE-V8 fila 45, reemplaza la 22). Constructor v8; se construye ya, en la beta (tu «no, hazlo de una vez», 22:32Z).
 - P171 (17 nov 13:46Z): «Por día» dice «repartido en todo el mes» (PASE-V8 fila 46). Constructor v8.
 - P172 y P173 (17 nov 13:46Z): ₡ en los campos y la línea de colones (constructor v8); el rótulo «Monto (₡)» espera a Diseño y a tu visto. P174 y K114 (13:46Z): las horas con las tuyas (Revisión primero, matemática nueva) y el arreglo del paso 4 (constructor v8).

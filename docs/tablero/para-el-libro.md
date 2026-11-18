@@ -915,3 +915,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 ## 18 nov
 
 - 00:09:23Z (cmsg_0133ZathTTJuAGqCPyYETvPGEC7tsY7oc96NPhbN3DzUmh), respuesta a la directora: «si dale es minimo el cambio». El PRO viene prendido desde el inicio en la beta; «Gratis durante la beta» / «Free during the beta» arriba de «Lo básico» (P176).
+- 00:11:55Z (cmsg_0133ZathTTJuAGqCPyYETvPG4TgNXj8xWKgpSudasJvr4g): «los dos, ahí podemos definir al final como ponerlo, quiero que sea sutil y que diga hecho con amor y buy me a cafecito». Donación sutil en la beta, PayPal y SINPE según la directora (P177).
