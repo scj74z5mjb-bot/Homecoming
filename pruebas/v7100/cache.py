@@ -18,8 +18,8 @@ def main():
         s = open(os.path.join(carpeta, 'sw.js'), encoding='utf-8').read()
         todas = sorted(set(re.findall(r'homecoming-v[0-9][0-9a-z.-]*[0-9a-z]', s)))  # 6v8.9: vista previa 1 de la v8 (Wil 13 nov 21:30:26Z), caché homecoming-v8.0-vista1; antes v7.114
         # v7.114 (regla 3: cada versión sube el caché; commit fe399f0f): el caché de hoy es homecoming-v7.114 (antes, homecoming-v7.113)
-        ok(R, 'cache_v7100', 'homecoming-v8.0-vista4' in todas, todas)
-        ok(R, 'una_sola', todas == ['homecoming-v8.0-vista4'], todas)
+        ok(R, 'cache_v7100', 'homecoming-v8.0-vista5' in todas, todas)
+        ok(R, 'una_sola', todas == ['homecoming-v8.0-vista5'], todas)
     malos = [k for k, v in R.items() if k.startswith('ok_') and not v] + (['excepcion'] if 'excepcion' in R else [])
     R['_resultado'] = 'PASA' if not malos else 'FALLA: ' + ', '.join(malos)
     print(json.dumps({'caso': 'cache', 'app': FUENTE, **R}, ensure_ascii=False)); sys.stdout.flush()
