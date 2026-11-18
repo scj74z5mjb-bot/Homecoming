@@ -226,7 +226,8 @@ def caso_servidor(R):
 AJ_TEXTO = "document.getElementById('sheet').innerText+'\\n'+((document.querySelector('#view .aj-grupo')&&document.querySelector('#view .set-scr'))||{innerText:''}).innerText"
 
 # en la 7.114 respaldo, CSV, «Borrar todo» y «Quitar los recordatorios» están en la hoja «Más»; en la v8 (fila 24) en los grupos de Ajustes, y «Más» solo trae los ejemplos
-MAS = "closeSheet(true);shSettings();if(!document.querySelector('#view .aj-grupo'))shMore()"
+# v8 (spec 6v8.40, fila 45): con la capa 67 esas filas viven en la pantalla «Tus datos», que se abre con su fila (.reac-ir), como una persona
+MAS = "closeSheet(true);shSettings();if(!document.querySelector('#view .aj-grupo'))shMore();else{const ir=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(ir)ir.click()}"
 
 class Tel:
     """Un teléfono: contexto propio, reloj fijo, HC_API, registro de lo que va a /api/cal/ y de los webcal://."""
@@ -529,11 +530,11 @@ async def caso_iphone(b, R):
     # respaldo (archivo) y CSV: ni el id ni la llave (punto 5)
     await pg.evaluate(MAS); await pg.wait_for_timeout(350)
     async with pg.expect_download() as dl:
-        await pg.locator('#sheet [data-action=backup], #view .aj-grupo [data-action=backup]').first.click()   # v8 (fila 24): en el grupo «Tus datos»
+        await pg.locator('#sheet [data-action=backup]:visible, #view .aj-grupo [data-action=backup]:visible').first.click()   # v8 (fila 24): en el grupo «Tus datos»
     arch = open(await (await dl.value).path(), encoding='utf-8').read()
     await pg.evaluate(MAS); await pg.wait_for_timeout(350)
     async with pg.expect_download() as dl2:
-        await pg.locator('#sheet [data-action=csv], #view .aj-grupo [data-action=csv]').first.click()
+        await pg.locator('#sheet [data-action=csv]:visible, #view .aj-grupo [data-action=csv]:visible').first.click()
     csv = open(await (await dl2.value).path(), encoding='utf-8').read()
     R['ok_i_respaldo_sin_id_ni_llave'] = len(arch) > 200 and 'Tarjeta Tres' in arch and cid not in arch and (llave or 'x') not in arch and cid not in csv and (llave or 'x') not in csv
     sj = await pg.evaluate("JSON.stringify(S)")
@@ -866,7 +867,7 @@ async def caso_cancelar_en_subida(b, R):
 
 async def borrar_todo(T):
     await T.pg.evaluate(MAS); await T.pg.wait_for_timeout(350)
-    await T.pg.locator('#sheet [data-action=reset], #view .aj-grupo [data-action=reset]').first.click(); await T.pg.wait_for_timeout(400)
+    await T.pg.locator('#sheet [data-action=reset]:visible, #view .aj-grupo [data-action=reset]:visible').first.click(); await T.pg.wait_for_timeout(400)
     await T.pg.click('#confirmYes'); await T.pg.wait_for_timeout(1500)
 
 
