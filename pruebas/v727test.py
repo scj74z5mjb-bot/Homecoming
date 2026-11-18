@@ -2,7 +2,7 @@ import os as _os
 APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
 # v7.27 · spec 6e7: pedidos del 28 de setiembre (usa assert). Reloj fijo en hora de Costa Rica.
-import asyncio,json
+import asyncio,json,re as _re  # v7.116 · _re para demo_no_bank_names (6bx.2)
 from playwright.async_api import async_playwright
 
 HOY='2026-09-28T10:00:00-06:00'
@@ -70,18 +70,30 @@ async def main():
     # v7.52 · ronda 2 de F3: en «Tus deudas», una deuda en ₡0 no dice «toca pagar el {día}» ni su cuota o mínimo; dice «Esta deuda ya está en cero.» (dh_zero). Las que tienen saldo siguen con «toca pagar el {día}» (spec 6l A, G0)
     # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» muestra solo la lista (filas .row-btn de #dList); se quitaron el carrusel (.dcar-card) y el botón «Ver todas en lista» / «Ver de a una».
     # La regla de F3 se lee en la lista tal como sale, sin tocar dList; «c» cuenta lo que quedara del carrusel o de su botón (tiene que ser 0). Antes (v7.64 · 6m.4 c y d) se leían las dos vistas
-    FILAS="(()=>{const f=(sel,sub)=>[...document.querySelectorAll(sel)].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.balance>.005,d.type,b.querySelector(sub).textContent]});render(true);const l=f('#view #dList .row-btn[data-action=dhist]','.name small');const c=document.querySelectorAll('#view #dcar,#view .dcar-card,#view [data-action=dmode]').length;return {l,c}})()"
+    # v7.116 · spec 6bz.2: con la fila del mes de esa deuda pagada («Cuánto va a cada deuda este mes», monthPayments: la misma condición y la misma fecha),
+    # la fila dice paidOn(fecha) en vez de «toca pagar el {día}». Cada fila trae también la fecha del pago que cuenta para este mes (o null)
+    FILAS="(()=>{const mp=monthPayments(),pd=d=>{const x=mp.find(y=>!y.d.gone&&y.d.id===d.id);return x&&x.paid?x.paid.date:null};const f=(sel,sub)=>[...document.querySelectorAll(sel)].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.balance>.005,d.type,b.querySelector(sub).textContent,pd(d)]});render(true);const l=f('#view #dList .row-btn[data-action=dhist]','.name small');const c=document.querySelectorAll('#view #dcar,#view .dcar-card,#view [data-action=dmode]').length;return {l,c}})()"
+    # v7.116 · spec 6bz.2: «pagado el {día}» / «paid on the {día}{ordinal}», escrito aquí (no con paidOn de la app). En estos datos los pagos que cuentan son
+    # de este mes (setiembre); si alguno fuera de otro mes, la prueba lo dice (fila_otro_mes) en vez de adivinar el formato
+    sufijo=lambda n:'th' if 10<=n%100<=20 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')
+    def pagado(fecha,toca):
+      if fecha[:7]!=HOY[:7]: return 'fila_otro_mes'
+      n=int(fecha[8:10]); return f'pagado el {n}' if toca.startswith('toca') else f'paid on the {n}{sufijo(n)}'
     def filas_ok(fs,cero,toca):
       z=[f for f in fs if not f[0]]; v=[f for f in fs if f[0]]
+      # v7.116 · 6bz.2: con saldo, la fila sin pago del mes dice «toca pagar el …» y la que tiene la fila del mes pagada termina en «pagado el {día}» (sin «toca pagar»)
+      bien=lambda f: (toca in f[2]) if not f[3] else (f[2].endswith(' · '+pagado(f[3],toca)) and toca not in f[2])
       # v7.114 · spec 6n.8 c (Wilmer «b», 11 nov): en dh_zero el espacio entre «en» y «cero.» (y entre «at» y «zero.») es un espacio que no parte (U+00A0);
       # «Las palabras no cambian». La fila se compara con la frase del spec leyendo U+00A0 como espacio; cualquier otra diferencia sigue fallando
-      return len(z)>=1 and len(v)>=1 and all(f[2].replace('\u00a0',' ')==cero for f in z) and all(toca in f[2] for f in v)
+      return len(z)>=1 and len(v)>=1 and all(f[2].replace('\u00a0',' ')==cero for f in z) and all(bien(f) for f in v)
     fz=await pg.evaluate(FILAS)
     await pg.evaluate("S.debts.find(d=>d.type==='loan'&&d.balance>.005).balance=0;render()"); await pg.wait_for_timeout(200)
     fz2=await pg.evaluate(FILAS)
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
     fz_en=await pg.evaluate(FILAS)
     R['zero_debt_rows']={'es':fz2,'en':fz_en}
+    # v7.116 · 6bz.2: los datos de ejemplo «small» traen filas con el pago del mes (pagado) y sin él (toca pagar); las dos clases tienen que estar, si no la regla no se mide
+    R['zero_debt_rows_6bz_hay_de_las_dos']=all(any(f[0] and f[3] for f in x['l']) and any(f[0] and not f[3] for f in x['l']) for x in (fz,fz2,fz_en))
     R['zero_debt_row_no_due']=all(filas_ok(fz[v],'Esta deuda ya está en cero.','toca pagar el ') and filas_ok(fz2[v],'Esta deuda ya está en cero.','toca pagar el ') and {f[1] for f in fz2[v] if not f[0]}=={'card','loan'} and not any('toca pagar' in f[2] for f in fz2[v] if not f[0]) for v in ('l',))
     R['debts_solo_lista_6bq5b']=fz['c']==0 and fz2['c']==0 and fz_en['c']==0   # v7.114 · spec 6bq.5b 1 (M1): ni carrusel ni botón del modo, en español y en inglés
     R['zero_debt_row_no_due_en']=all(filas_ok(fz_en[v],'This debt is already at zero.','due on the ') and not any('due on' in f[2] for f in fz_en[v] if not f[0]) for v in ('l',))
@@ -155,7 +167,11 @@ async def main():
     # tasas dentro del tope legal (36,48 %; microcrédito 51,51 %) y sin bancos reales en los escenarios nuevos
     ds=await pg.evaluate("DEMOS.filter(k=>k!=='base').flatMap(k=>demoData(k).debts.map(d=>({k,name:d.name,apr:d.apr})))")
     R['demo_rates_legal']=all(d['apr']<=(51.51 if 'icrocr' in d['name'] else 36.48) for d in ds)
-    R['demo_no_bank_names']=not any(w in d['name'] for d in ds for w in ('BAC','BCR','BN','Credomatic','Popular','Davivienda','Promerica','Lafise'))
+    # v7.116 · spec 6bx.2 (P130): sin marcas en TODOS los escenarios (también `base` y sample()), en los nombres de deudas y de gastos del año; la lista
+    # del spec, cada marca como palabra entera y sin distinguir mayúsculas; «Riteve» se permite. Antes dejaba fuera `base` y no tenía Credix ni Gollo.
+    nombres=await pg.evaluate("[...DEMOS.map(k=>demoData(k)),sample()].flatMap(o=>[...(o.debts||[]),...(o.yearly||[])].map(x=>x.name||''))")
+    marcas=('BAC','BCR','BN','Credomatic','Popular','Davivienda','Promerica','Lafise','Credix','Gollo','Monge','Importadora','Coopenae','Coopeservidores','Walmart','Pequeño Mundo')
+    R['demo_no_bank_names']=bool(nombres) and not any(_re.search(r'(^|[^\w])'+_re.escape(w.casefold())+r'($|[^\w])',n.casefold()) for n in nombres for w in marcas)
     await pg.click('.demo-list [data-k=cards]'); await pg.wait_for_timeout(400)
     R['demo_loaded_cards']=await pg.evaluate("S.demo==='cards'&&tab==='debts'")
     n=await pg.evaluate("S.debts.filter(d=>d.balance>.005).length")

@@ -30,11 +30,13 @@ MUTANTES = [
      [("y cuánto es por día. Tu ahorro de emergencia está en Progreso.\"", "y cuánto es por semana. Tu ahorro de emergencia está en Progreso.\"")]),   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
     ('m06', 't66-ing', 'C32 · el aguinaldo cuenta sin mirar el año (S.aguiYear)',
      [("function aguiOk(){const yr=today().getFullYear();return S.aguinaldo>0&&(S.aguiYear==null?yr:S.aguiYear)===yr;}", "function aguiOk(){return S.aguinaldo>0;}")]),
+    # v7.116: ingSave empieza con fixSnap (6bu.20) y las reglas de 6bu.6 y 6bu.19; el ancla de m07 y m24 es ahora el comentario de 70-Q11 de antes
     ('m07', 't66-guardar', 'K6 · guardar en la hoja suma 1 al salario',
-     [("function ingSave(){if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}", "function ingSave(){if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v+1;}")]),
-    ('m08', 't66-guardar', 'K6 · el día de pago de la hoja sin redondear',
-     [("if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1)); /* las reglas de setSave('sal') y setSave('pay') */",
-       "if(edited('sPay'))S.payday=Math.min(31,Math.max(1,num('sPay')||1)); /* las reglas de setSave('sal') y setSave('pay') */")]),
+     [("/* v7.70 · 70-Q11 · una quincena que no vale no guarda nada: se sacude y «Cambiar» sigue */if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}", "/* v7.70 · 70-Q11 · una quincena que no vale no guarda nada: se sacude y «Cambiar» sigue */if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v+1;}")]),
+    # v7.116 · spec 6bu.19: «15,5» ya no se redondea, se rechaza; el mutante del día sin redondear ya no cambia nada con un día bueno. Se cambia por
+    # la hoja sin la regla del día: con «15,5» guarda 16 y el monto, como la v7.115
+    ('m08', 't66-guardar', '6bu.19 · la hoja «Lo que te llega al mes» guarda un día que no es de 1 o 2 cifras (15,5 → 16)',
+     [("if(edited('sPay')&&!onbDayOk($('sPay').value)){failAt('sPay',t('day_range'));return;} /* v7.116 · 6bu.19 · nada de la hoja se guarda */", "")]),
     # m09 era «Para vos = S.aguinaldo − ahorro − deuda» (sin redondear el aguinaldo): es un mutante equivalente en pantalla, porque money() redondea y
     # Math.round(a − k) = Math.round(a) − k con k entero; ninguna prueba que mire la pantalla puede agarrarlo. Se cambió por uno que sí cambia lo que se ve:
     ('m09', 't66-sug', 'C15 · «Para vos» resta el 70 % del resto aunque la deuda sea más chica (sin el min con el saldo): las filas no suman el aguinaldo',
@@ -58,7 +60,8 @@ MUTANTES = [
     ('m17', 't66-u6b', 'U6 · el tope del borrador sin las horas (recargar con horas malas salta a la revelación)',
      [("(onbData.sal>0?(onbData.hw>0?6:5):4)", "(onbData.sal>0?6:4)")]),
     ('m18', 't66-u6aj', 'U6 · Ajustes guarda siempre al tocar «Guardar» (170 → 173 sin tocar)',
-     [("  else if(k==='hrs'){if(edited('sHrs')){const x=num('sHrs');", "  else if(k==='hrs'){if(true){const x=num('sHrs');")]),
+     # v7.116 · spec 6bu.2 d (T2): la línea ahora lee el texto antes del número; el mutante es el mismo («Guardar» guarda aunque no se tocó), con el ancla más corta
+     [("  else if(k==='hrs'){if(edited('sHrs')){", "  else if(k==='hrs'){if(true){")]),
     ('m19', 't66-u6aj', 'C30 · «0 h» sin salario',
      [("hourly()>0?`<span data-roll=\"${Math.round(th)}\">${hrs(th)}</span> h`:'—'", "true?`<span data-roll=\"${Math.round(th)}\">${hrs(th)}</span> h`:'—'")]),
     ('m20', 't66-u6aj', 'C31 · recortar a 112 al mostrar',
@@ -71,7 +74,11 @@ MUTANTES = [
     ('m23', 't66-ing', '66-Q4 · el paso «Tu aguinaldo» abre la hoja con las cajitas (sin los campos)',
      [("shIng(true,'#sAgui');break;", "shIng(false);break;")]),
     ('m24', 't66-guardar', '6o.2 b · «Guardar» de la hoja no guarda el monto',
-     [("function ingSave(){if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}", "function ingSave(){if(false){const v=num('sSal');if(v>0)S.salary=v;}")]),
+     [("/* v7.70 · 70-Q11 · una quincena que no vale no guarda nada: se sacude y «Cambiar» sigue */if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}", "/* v7.70 · 70-Q11 · una quincena que no vale no guarda nada: se sacude y «Cambiar» sigue */if(false){const v=num('sSal');if(v>0)S.salary=v;}")]),
+    ('m26', 't66-u6a', '6bu.18 · onbFinish no escribe S.startAt (la clave de la v7.116 que la prueba 13 espera)',
+     [("planDone:false,startAt:okStart(S.startAt)?S.startAt:localISO()", "planDone:false")]),
+    ('m27', 't66-u6a', '6bu.18 · onbFinish escribe S.startAt con la hora (toISOString) y no con localISO',
+     [("planDone:false,startAt:okStart(S.startAt)?S.startAt:localISO()", "planDone:false,startAt:new Date().toISOString()")]),
     ('m25', 't66-u6b', 'U6 · «Atrás» de la bienvenida con onbBack, que ya era otra función (la de S.onbGone): desde la revelación no vuelve (el error que se vio construyendo)',
      [("    case 'onb-back':onbPrev();break;", "    case 'onb-back':onbBack();break;")]),
 ]

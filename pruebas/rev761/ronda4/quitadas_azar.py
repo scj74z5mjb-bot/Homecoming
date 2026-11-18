@@ -1,6 +1,6 @@
 # Prueba del revisor, ronda 2 (15 oct; ronda 3: el modelo con 8e.1 B): spec 8d.1, 8d.2 y 8d.5 en estados al azar con deudas quitadas que tienen pagos este mes.
 # Contra modelo.py (escrito desde el spec, con 8d.1 y su piso): los meses de Tu plan y del paso 5, «Lo de más va a» y «Empezás por».
-# F3: pagar justo lo que dice «Cuánto va a cada deuda» no mueve la fecha. F4: el 3 de noviembre la fecha sigue igual.
+# F3: pagar justo lo que dice «Cuánto va a cada deuda» no mueve la fecha. F4: el 3 de noviembre la fecha sigue igual (salvo la excepción N2 de 8e.1 B: 116-Q44).
 # 8d.2: «Me cayó plata extra» sugiere la primera deuda que nombra ¿Y si…?. 8d.5: «Pongo un pago extra» solo falta si ninguna deuda necesita algo después del plan del mes.
 # Estados: 2 a 4 deudas (compras a cuotas, pólizas, mínimos con céntimos), 1 o 2 deudas quitadas con 1 o 2 pagos normales este mes (de ₡5,000 a ₡250,000),
 # a veces un pago «extra» a una quitada o uno del mes pasado (no cuentan), y pagos de este mes a las deudas que quedan (a medias, justos, de más, enteros).
@@ -22,8 +22,14 @@ while True:
     except OSError: continue
 threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http://127.0.0.1:{port}'
 YM = '2026-10'
-NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde', 'Casa Gris']
+NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde', 'Casa Gris']
 def r0(x): return int(D(str(x)).quantize(D(1), rounding='ROUND_HALF_UP'))
+
+def cero_6y2(ds, pagos):
+    """D0 (juicio de Revisión, 14 nov) · spec 6y.2, «al abrir»: una deuda con 0 < saldo < ₡1 (DEUDA_EN_CERO) y algún pago (normal o extra, de cualquier
+    mes) queda en ₡0, como hace la app con ceroFix. Se aplica al estado del modelo; a la app se le pasa el estado tal cual, para que ceroFix quede probado"""
+    return [dict(d, balance=0.0) if 0 < d['balance'] < 1 and any(p['debt'] == d['id'] for p in pagos) else dict(d) for d in ds]
+
 
 def generar(rng):
     n = rng.choice([2, 2, 3, 3, 4]); met = rng.choice(['snowball', 'snowball', 'avalanche']); base = []
@@ -117,18 +123,19 @@ def pagar(c, filas):
 
 async def main():
     rng = random.Random(int(os.environ.get('SEMILLA', '1'))); N = int(os.environ.get('N', '120')); SOLO = {int(x) for x in os.environ.get('SOLO', '').split(',') if x}
-    cuenta = dict(casos=0, fallas=0, g_mayor_que_lo_de_mas=0, escondido=0, f4_probadas=0); fallas = []
+    cuenta = dict(casos=0, fallas=0, g_mayor_que_lo_de_mas=0, escondido=0, f4_probadas=0, n2_f4=0); fallas = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ['CHROME'])
         for k in range(N):
-            c = generar(rng)
+            c_app = generar(rng)
+            c = dict(c_app, hoy=cero_6y2(c_app['hoy'], c_app['ps']))   # D0 · spec 6y.2 al abrir: lo que la app tiene después de abrir; la app recibe c_app tal cual
             if SOLO and k not in SOLO: continue
             e = esperado(c)
             if e['N'] is None: continue
             lang = 'en' if k % 5 == 4 else 'es'; f = []; nombres = [d['name'] for d in c['hoy']]
             cuenta['casos'] += 1; cuenta['g_mayor_que_lo_de_mas'] += e['g'] > max(0, e['extra'])
             # 1. Tu plan, ¿Y si…?, «Me cayó plata extra» y el paso 5 (14 oct)
-            ctx, pg = await abrir(b, estado(c, lang), '2026-10-14')
+            ctx, pg = await abrir(b, estado(c_app, lang), '2026-10-14')
             filas = await pg.evaluate(FILAS); m_oct = await pg.evaluate(MES_FIN)
             await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(300)
             tp = await pg.evaluate("()=>{const e=document.querySelector('#planCard');return e?e.innerText.replace(/\\s+/g,' ').trim():''}")
@@ -172,10 +179,27 @@ async def main():
             hay = any(d['balance'] > .005 for d in c['hoy'])   # sin deudas con saldo, Tu plan no muestra fecha
             sobre = [d['name'] for d in c['hoy'] if any(p['debt'] == d['id'] and not p['extra'] and p['date'].startswith(YM) for p in c['ps']) and pl.get(d['id'], {}).get('paid') and sum(p['total'] for p in c['ps'] if p['debt'] == d['id'] and not p['extra'] and p['date'].startswith(YM)) > pl[d['id']]['amount'] + .5]
             if hay and fo != fp: f.append(f'F3: la fecha pasa de {fo} a {fp} al pagar lo que dice «Cuánto va»')
-            if hay and fp != fn: f.append(f'F4: la fecha pasa de {fp} a {fn} el 3 de noviembre' + (f' (pagado de más que su parte: {sobre})' if sobre else ''))
+            # v7.116 · 116-Q41 (14 nov; spec 6by.2 «Lo que este arreglo no resuelve» y 8e.1 B, «Excepciones: N2»): con 6by.2 el final del mes 1 de una
+            # deuda N2 (la cuota no cubre interés más póliza) sube por lo que el pago no cubrió, y el 1.º del mes siguiente la base es el saldo real, que no
+            # subió: la fecha del 3 nov puede salir antes o después (116-Q44: con bola de nieve, más saldo puede dar menos meses), sin tope de meses. Es la
+            # misma excepción que extras_azar.py: solo con una deuda N2 de 6by.2 pagada y solo si la fecha del 3 nov es igual a la de modelo.terminas_b
+            # para noviembre. Cualquier otro movimiento de F4 sigue siendo falla. (Lo vio el caso 18 de la semilla 1.)
+            # «N2 pagada este mes» es la de 6by.2: la cuota no cubre interés más póliza y sus pagos normales del mes (con el de F3) no tienen capital (F1).
+            def regs_mes(d): return [p_ for p_ in c2['ps'] if p_['debt'] == d['id'] and not p_['extra'] and p_['date'].startswith(YM)]
+            n2_pagadas = [d['name'] for d in c['hoy'] if d['type'] != 'cuotas' and d['balance'] > .005 and
+                          D(str(d['min'])) < M.interes(D(str(d['balance'])), d['apr']) + D(str(d['ins'])) and
+                          regs_mes(d) and sum((M.capital(p_) for p_ in regs_mes(d)), D(0)) <= D('0.005')]
+            # 116-Q44 / 6by.4: con una N2 de 6by.2 pagada, la fecha del 3 nov se compara SIEMPRE con la del modelo para noviembre, se mueva o no.
+            NBn = M.terminas_b([dict(d) for d in c2['hoy']], c2['ps'], '2026-11', c['bud'], c['met']) if hay and n2_pagadas else None
+            fm = mes_abs('2026-11', NBn) if NBn is not None else None
+            n2_f4 = hay and fp != fn and bool(n2_pagadas) and fn == fm
+            if n2_f4: cuenta['n2_f4'] += 1
+            elif hay and n2_pagadas and fn != fm: f.append(f'F4: la fecha pasa de {fp} a {fn} el 3 de noviembre (N2 {n2_pagadas}; el modelo para noviembre dice {fm})')
+            elif hay and fp != fn and not n2_pagadas: f.append(f'F4: la fecha pasa de {fp} a {fn} el 3 de noviembre' + (f' (pagado de más que su parte: {sobre})' if sobre else '') + (f' (N2 {n2_pagadas}; el modelo para noviembre dice {fm})' if n2_pagadas else ''))
             cuenta['f4_probadas'] += 1
             if errs: f.append(f'errores: {errs}')
             out = dict(k=k, lang=lang, met=c['met'], bud=c['bud'], g=e['g'], extra=e['extra'], N=e['N'], fechas=[fo, fp, fn], va=va, modelo=e['nombres'], p5=p5, chips=chips, sug=sug, ysi=(ysi or '')[:160], fallas=f)
+            if n2_f4: out['excepcion'] = f'N2 de F4 (8e.1 B; 116-Q44): {fp} → {fn} el 3 nov con {n2_pagadas} (N2) pagada este mes, igual que el modelo'
             if f: cuenta['fallas'] += 1; fallas.append(dict(out, est=c, filas=filas))
             print(json.dumps(out, ensure_ascii=False), flush=True)
         await b.close()

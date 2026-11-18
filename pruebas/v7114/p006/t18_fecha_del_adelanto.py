@@ -1,9 +1,12 @@
 """t18 · (regla 10 c y f: casos `fecha_fila_de_este_mes` y `mes_en_extra_y_pre`, al final de este texto) 6bo.6 regla 3 y 6bo.7 reglas 3 y 7 · 6bo.13 puntos 17 y 21 · la fecha en la hoja de un adelanto, el `mes` escrito a mano y una fecha futura sin `mes`.
 
   fecha_en_la_hoja     · (17, 6bo.6 regla 3 + decisión de App del 11 nov) el 30 oct, «Sí», la fila de noviembre de una deuda, «Ya pagué»: el campo de fecha (#pDate) tiene `min` = 2026-10-01 y
-                         `max` = 2026-10-30 (`REF.rango_fecha_adelanto`). Una fecha dentro del rango (1 oct, hoy) se guarda tal cual; una fuera (30 sep, 31 oct) `okDate` la cambia por la de HOY (30 oct)
-                         y se guarda, sin texto nuevo. En los cuatro casos el pago lleva `mes` 2026-11 y lo conserva al recargar. Mutante: sin el rango (`okDate` deja pasar el 30 sep): se guarda
-                         con fecha 30 sep y `mes` 2026-11 y al recargar `cleanPays` borra el `mes` (el pago queda de septiembre y la fila de noviembre sigue por pagar).
+                         `max` = 2026-10-30 (`REF.rango_fecha_adelanto`). Una fecha dentro del rango (1 oct, hoy) se guarda tal cual; una fuera que no es de antes del inicio del plan (31 oct;
+                         30 sep con `S.startAt` en agosto) `okDate` la cambia por la de HOY (30 oct) y se guarda, sin texto nuevo. En esos casos el pago lleva `mes` 2026-11 y lo conserva al recargar.
+                         v7.116 (6bu.18, 116-Q19): sin `S.startAt` el inicio del plan es el 1 del mes del pago más viejo (10 oct → 1 oct), así que el 30 sep es de antes del inicio: no se anota,
+                         la hoja sigue abierta con el 30 sep en el campo y el foco en él, y sale `date_before_start` con «1 de octubre de 2026» (nunca se cambia callada a hoy). Con `S.startAt`
+                         en agosto el `min` sigue en el 1 oct (vale el más tardío). Mutantes: sin el rango (`okDate` deja pasar el 30 sep con inicio en agosto): se guarda con fecha 30 sep;
+                         sin `dateEarly` (la v7.115): el 30 sep sin `startAt` se anota con la fecha de hoy.
   mes_escrito_a_mano   · (17) un pago `{date: '2026-09-28', mes: '2026-11'}` escrito a mano en los datos (el mes de su fecha es septiembre: el siguiente es octubre, no noviembre) pierde `mes` al
                          recargar y cuenta por su fecha; uno `{date: '2026-10-30', mes: '2026-11'}` lo conserva. Mutante: `cleanPays` que no valida (`mes` sigue y el pago cuenta en noviembre).
   ctrl_fecha_futura_sin_mes · (21, 6bo.7 regla 3; A6) CONTROL: un pago de fecha futura (20 nov) sin `mes` en un estado del 30 oct cuenta solo en su mes: «Pagos de este mes» de hoy (monto y ✓ de cada fila)
@@ -16,14 +19,34 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _p006 import *  # noqa: F401,F403
 
 
-def estado_oct(extra_pagos=()):
+def estado_oct(extra_pagos=(), inicio=None):
     d = D3()
     pagos = [pago_mes('o1', 'p', '2026-10-10'), pago_mes('o2', 'v', '2026-10-20'), pago_mes('o3', 'c', '2026-10-25')] + list(extra_pagos)
-    return est(d, pagos, payday=30, budget=260000)
+    e = est(d, pagos, payday=30, budget=260000)
+    if inicio:
+        e['startAt'] = inicio
+    return e
 
 
 CAMPO = """()=>{const e=document.getElementById('pDate');return e?{min:e.getAttribute('min'),max:e.getAttribute('max'),v:e.value}:null}"""
 PONER = """(v)=>{const e=document.getElementById('pDate');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}"""
+# lo que se ve después de «Ya pagué»: el aviso (toast), dónde quedó el foco, si la hoja sigue abierta y qué quedó escrito en la fecha
+AVISO = """()=>{const t=document.getElementById('toast'),a=document.activeElement,s=document.getElementById('sheet'),f=document.getElementById('pDate');
+ return {toast:t?t.textContent.replace(/\\u00a0/g,' ').trim():null,foco:a?a.id:null,hoja:!!(s&&s.classList.contains('open')),fecha:f?f.value:null}}"""
+INICIO_1_OCT = '1 de octubre de 2026'   # 6bu.18: el inicio sale del pago más viejo (10 oct) → 1 oct; así lo escribe el ejemplo del spec
+
+
+async def aviso_esperado(pg):
+    """`date_before_start` con {date} = «1 de octubre de 2026» (6bu.11 y 6bu.18)."""
+    t = (await textos_app(pg, 'date_before_start'))[0]
+    return t.replace('{date}', INICIO_1_OCT).replace(' ', ' ') if t else None
+
+
+def no_se_anota(nombre, f, aviso, esperado, nuevos, despues=None):
+    """6bu.18: una fecha de antes del inicio no se anota, la hoja sigue abierta con lo escrito, el foco en la fecha y sale `date_before_start`."""
+    return {f'ok_{nombre}_no_se_anota': nuevos == [] and (despues is None or despues == []),
+            f'ok_{nombre}_avisa_date_before_start_con_el_1_oct': bool(esperado) and aviso['toast'] == esperado,
+            f'ok_{nombre}_hoja_abierta_con_{f}_y_foco_en_la_fecha': aviso['hoja'] and aviso['fecha'] == f and aviso['foco'] == 'pDate'}
 
 
 async def abrir_pago_de_noviembre(pg, id_='p'):
@@ -34,16 +57,18 @@ async def abrir_pago_de_noviembre(pg, id_='p'):
         await det.first.click(); await esperar(pg, 300)
 
 
-async def guardar_con_fecha(nueva, f):
-    """El 30 oct, «Sí», la fila de noviembre del Préstamo, «Ya pagué» con la fecha `f` en el campo; devuelve (campo antes de escribir, pago nuevo, errores)."""
-    ctx, pg, errs = await abrir(nueva, estado_oct(), '2026-10-30')
+async def guardar_con_fecha(nueva, f, inicio=None):
+    """El 30 oct, «Sí», la fila de noviembre del Préstamo, «Ya pagué» con la fecha `f` en el campo; devuelve (campo antes de escribir, pago nuevo, errores, aviso y texto esperado)."""
+    ctx, pg, errs = await abrir(nueva, estado_oct(inicio=inicio), '2026-10-30')
     h = await tocar_si(pg)
     if not h:
-        await ctx.close(); return None, None, errs
+        await ctx.close(); return None, None, errs, None
     await abrir_pago_de_noviembre(pg)
     campo = await pg.evaluate(CAMPO)
     await pg.evaluate(PONER, f); await esperar(pg, 300)
     await pg.locator('#sheet [data-action=pay-confirm]').first.click(); await esperar(pg, 900)
+    aviso = await pg.evaluate(AVISO)
+    esperado = await aviso_esperado(pg)
     si = pg.locator('#sheet [data-action=pay-all][data-v="1"]')
     if await si.count():
         await si.first.click(); await esperar(pg, 800)
@@ -53,26 +78,33 @@ async def guardar_con_fecha(nueva, f):
     s2 = await estado_app(pg)
     despues = [p for p in s2['payments'] if p['debt'] == 'p' and p['id'] != 'o1']
     await ctx.close()
-    return campo, (nuevos, despues), errs
+    return campo, (nuevos, despues), errs, (aviso, esperado)
 
 
 async def fecha_en_la_hoja(nueva):
     """Decisión de App (11 nov): una fecha fuera de rango se trata como todo lo demás en `okDate`: la cambia por la de hoy y se guarda (no hay texto nuevo). Lo que vale:
-    el campo trae min = día 1 del mes de hoy y max = hoy; con una fecha dentro del rango se guarda esa; con una fuera (30 sep, 31 oct) se guarda la de HOY (30 oct); en los tres casos
-    el pago lleva `mes` 2026-11 y al recargar lo conserva (así `cleanPays` nunca lo borra: la fecha y el mes son consistentes)."""
+    el campo trae min = día 1 del mes de hoy y max = hoy; con una fecha dentro del rango se guarda esa; con una fuera (31 oct; 30 sep con el plan empezado en agosto) se guarda la de
+    HOY (30 oct); en esos casos el pago lleva `mes` 2026-11 y al recargar lo conserva (así `cleanPays` nunca lo borra: la fecha y el mes son consistentes).
+    v7.116 (6bu.18): sin `S.startAt` y con el pago más viejo del 10 oct el inicio del plan es el 1 oct; el 30 sep es de antes del inicio: no se anota y sale `date_before_start`."""
     R = {}
     lo, hi = REF.rango_fecha_adelanto(fecha('2026-10-30'))
     errs_todos = []
-    for f, esperada, nombre in (('2026-10-01', '2026-10-01', 'dentro_1_oct'), ('2026-10-30', '2026-10-30', 'dentro_hoy'),
-                                ('2026-09-30', '2026-10-30', 'antes_30_sep'), ('2026-10-31', '2026-10-30', 'despues_31_oct')):
-        campo, pagos, errs = await guardar_con_fecha(nueva, f)
+    for f, esperada, nombre, inicio in (('2026-10-01', '2026-10-01', 'dentro_1_oct', None), ('2026-10-30', '2026-10-30', 'dentro_hoy', None),
+                                        ('2026-09-30', None, 'antes_30_sep', None),
+                                        ('2026-09-30', '2026-10-30', 'antes_30_sep_con_inicio_en_agosto', '2026-08-20'),
+                                        ('2026-10-31', '2026-10-30', 'despues_31_oct', None)):
+        campo, pagos, errs, av = await guardar_con_fecha(nueva, f, inicio)
         errs_todos += errs
         if campo is None:
             R[f'ok_{nombre}_hoja_abre'] = False
             continue
         nuevos, despues = pagos
-        R[f'info_{nombre}'] = {'campo': campo, 'guardado': [(p['date'], p.get('mes')) for p in nuevos], 'tras_recargar': [(p['date'], p.get('mes')) for p in despues]}
+        aviso, esperado = av
+        R[f'info_{nombre}'] = {'campo': campo, 'guardado': [(p['date'], p.get('mes')) for p in nuevos], 'tras_recargar': [(p['date'], p.get('mes')) for p in despues], 'aviso': aviso}
         R[f'ok_{nombre}_campo_min_y_max'] = campo['min'] == lo.isoformat() and campo['max'] == hi.isoformat()
+        if esperada is None:
+            R.update(no_se_anota(nombre, f, aviso, esperado, nuevos, despues))
+            continue
         R[f'ok_{nombre}_guarda_un_pago_con_la_fecha_{esperada}_y_mes_noviembre'] = len(nuevos) == 1 and nuevos[0]['date'] == esperada and nuevos[0].get('mes') == '2026-11'
         R[f'ok_{nombre}_conserva_mes_al_recargar'] = len(despues) == 1 and despues[0].get('mes') == '2026-11' and despues[0]['date'] == esperada
     R['errores'] = sin_errores(errs_todos)
@@ -98,19 +130,27 @@ async def mes_escrito_a_mano(nueva):
     return R
 
 
-def dos_deudas_oct():
-    """Agua vence el 31 (su fila de octubre está en la ventana del 30 oct); Banco vence el 5 (octubre pagado; su fila de noviembre está en la ventana)."""
+def dos_deudas_oct(inicio=None):
+    """Agua vence el 31 (su fila de octubre está en la ventana del 30 oct); Banco vence el 5 (octubre pagado; su fila de noviembre está en la ventana).
+    Sin `inicio` (`S.startAt`), el inicio del plan sale del pago más viejo (5 oct → 1 oct, 6bu.18)."""
     d = [deuda('a', 'Agua', 'loan', 500000, 30000, 31, apr=18), deuda('b', 'Banco', 'card', 300000, 25000, 5, apr=36)]
-    return est(d, [pago_mes('ob', 'b', '2026-10-05')], payday=30, budget=90000)
+    e = est(d, [pago_mes('ob', 'b', '2026-10-05')], payday=30, budget=90000)
+    if inicio:
+        e['startAt'] = inicio
+    return e
 
 
 async def fecha_fila_de_este_mes(nueva):
     """6bo.7 regla 10 c: en la hoja de «¿Ya pagaste?», la fecha de una fila de ESTE mes también va del día 1 a hoy (así ninguna fila cuenta para un mes que no es el suyo). Con la regla 10 d, una fecha
-    fuera de rango se cambia por la de hoy y se guarda; la fila de octubre queda sin `mes` y con la fecha de hoy. Mutante (2a2c7ae4): la fila de este mes sin `min` ni `max`."""
+    fuera de rango se cambia por la de hoy y se guarda; la fila de octubre queda sin `mes` y con la fecha de hoy. Mutante (2a2c7ae4): la fila de este mes sin `min` ni `max` (el 15 sep con el
+    plan empezado en agosto se guarda con esa fecha).
+    v7.116 (6bu.18, 116-Q19): sin `S.startAt` el inicio del plan es el 1 oct (pago más viejo del 5 oct); el 15 sep es de antes del inicio: no se anota, la hoja sigue abierta con el 15 sep
+    y el foco en la fecha, y sale `date_before_start` con «1 de octubre de 2026» (la v7.115 lo anota con la fecha de hoy). Con `S.startAt` en agosto sigue la regla 10 d: se guarda con la de hoy."""
     R = {}
     lo, hi = REF.rango_fecha_adelanto(fecha('2026-10-30'))
-    for f, esperada, nombre in (('2026-10-01', '2026-10-01', 'dentro'), ('2026-09-15', '2026-10-30', 'antes_del_dia_1'), ('2026-10-31', '2026-10-30', 'despues_de_hoy')):
-        ctx, pg, errs = await abrir(nueva, dos_deudas_oct(), '2026-10-30')
+    for f, esperada, nombre, inicio in (('2026-10-01', '2026-10-01', 'dentro', None), ('2026-09-15', None, 'antes_del_dia_1', None),
+                                        ('2026-09-15', '2026-10-30', 'antes_del_dia_1_con_inicio_en_agosto', '2026-08-20'), ('2026-10-31', '2026-10-30', 'despues_de_hoy', None)):
+        ctx, pg, errs = await abrir(nueva, dos_deudas_oct(inicio), '2026-10-30')
         h = await tocar_si(pg)
         if not h:
             R[f'ok_{nombre}_hoja_abre'] = False
@@ -123,14 +163,19 @@ async def fecha_fila_de_este_mes(nueva):
         campo = await pg.evaluate(CAMPO)
         await pg.evaluate(PONER, f); await esperar(pg, 300)
         await pg.locator('#sheet [data-action=pay-confirm]').first.click(); await esperar(pg, 900)
+        aviso = await pg.evaluate(AVISO)
+        esperado = await aviso_esperado(pg)
         si = pg.locator('#sheet [data-action=pay-all][data-v="1"]')
         if await si.count():
             await si.first.click(); await esperar(pg, 800)
         s = await estado_app(pg)
         nuevos = [p for p in s['payments'] if p['debt'] == 'a']
-        R[f'info_{nombre}'] = {'campo': campo, 'guardado': [(p['date'], p.get('mes')) for p in nuevos]}
+        R[f'info_{nombre}'] = {'campo': campo, 'guardado': [(p['date'], p.get('mes')) for p in nuevos], 'aviso': aviso}
         R[f'ok_{nombre}_campo_min_y_max'] = bool(campo) and campo['min'] == lo.isoformat() and campo['max'] == hi.isoformat()
-        R[f'ok_{nombre}_guarda_con_fecha_{esperada}_y_sin_mes'] = len(nuevos) == 1 and nuevos[0]['date'] == esperada and 'mes' not in nuevos[0]
+        if esperada is None:
+            R.update(no_se_anota(nombre, f, aviso, esperado, nuevos))
+        else:
+            R[f'ok_{nombre}_guarda_con_fecha_{esperada}_y_sin_mes'] = len(nuevos) == 1 and nuevos[0]['date'] == esperada and 'mes' not in nuevos[0]
         R[f'errores_{nombre}'] = sin_errores(errs)
         await ctx.close()
     return R

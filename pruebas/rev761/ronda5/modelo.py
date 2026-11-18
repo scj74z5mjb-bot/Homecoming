@@ -3,7 +3,9 @@
 # K078 (13 nov): este archivo es el mismo en pruebas/rev761/ y en ronda2 a ronda5 (cada carpeta importa el suyo); los de la raíz y las rondas 2 a 4 se quedaron
 # sin las reglas que vinieron después (8e.1 B, 8e.5, 8e.7, 8e.9) y sus pruebas daban rojo por el modelo, no por la app. Si cambia uno, cambian los cinco.
 # Las funciones de antes guardan su firma (los argumentos nuevos tienen valor por defecto), así que las pruebas que las llaman siguen corriendo.
-from decimal import Decimal as D, ROUND_HALF_UP, ROUND_CEILING, getcontext
+# v7.116 · 116-Q41 (14 nov): dos reglas más, marcadas con ese comentario: 6by.2 (el final del mes 1 de una deuda N2 con su pago del mes completo,
+# en fin_mes1_b) y 8e.3 H3 con more0 (nombres_b nombra desde el mes 2; more0_b). Lo demás no cambia.
+from decimal import Decimal as D, ROUND_HALF_UP, ROUND_CEILING, ROUND_FLOOR, getcontext
 getcontext().prec = 50
 C = D('0.01')
 def dec(x): return x if isinstance(x, D) else D(str(x))
@@ -57,6 +59,7 @@ def simular(ds, pago, metodo, tope=1200, menos1=0, desde=1, int1=None, orden1=No
         for i, d in enumerate(ds):                       # el mínimo menos la póliza, con los céntimos escritos (C4, aclaración)
             if sal[i] > 0:
                 p = c2(min(sal[i], max(D(0), dec(d['min']) - dec(d.get('ins', 0))), pot)); sal[i] -= p; pot -= p; pm[i] = pm.get(i, D(0)) + p
+        if mes == 1: r['c1'] = dict(pm)                  # 6bh.3: lo que cobra el banco este mes (pólizas y mínimos), antes de lo de más
         po = None
         if mes == 1 and orden1 is not None:                # 8e.9
             po = []
@@ -104,7 +107,19 @@ def partes_mes(base, pago, metodo, gone=D(0), int1=None, orden1=None):
     if gone > 0: pago = max(min(pago, sum(minimo_visible(d, d['balance'], a) for d, a in zip(base, a1))), pago - gone)   # 8d.1: con piso (8e.5: con el interés anotado)
     r = simular(base, pago, metodo, int1=int1, orden1=orden1)
     if r['short'] or not r['pagos']: return None
-    return [r['pagos'][0].get(i, D(0)).quantize(D(1), ROUND_HALF_UP) for i in range(len(base))]
+    # 6bh.3 (K064): hacia abajo, los colones que sobran por los decimales más grandes; ninguna parte baja de c (lo que cobra el banco) hacia arriba,
+    # ni la que termina este mes de lo que le falta hacia arriba; el colón que falta sale de la que recibe más lo de más y no está en su piso; si ninguna, el total sube
+    n = len(base); a = [r['pagos'][0].get(i, D(0)) for i in range(n)]; c = [r['c1'].get(i, D(0)) for i in range(n)]
+    term = [dec(base[i]['balance']) > 0 and r['saldos'][0][i] <= 0 for i in range(n)]
+    lo = [max(techo(c[i]), techo(a[i]) if term[i] else D(0)) for i in range(n)]
+    rr = [max(a[i].to_integral_value(ROUND_FLOOR), lo[i]) for i in range(n)]
+    left = sum(a, D(0)).quantize(D(1), ROUND_HALF_UP) - sum(rr, D(0))
+    if left < 0:
+        for i in sorted([i for i in range(n) if rr[i] > lo[i]], key=lambda i: -(a[i] - c[i])):
+            while left < 0 and rr[i] > lo[i]: rr[i] -= 1; left += 1
+    for i in sorted([i for i in range(n) if a[i] > 0], key=lambda i: -(a[i] - rr[i])):
+        if left > 0: rr[i] += 1; left -= 1
+    return rr
 
 def base_f5a(ds, pagos, ym, pago, metodo, gone=D(0)):
     """F5 A: si los pagos normales de este mes a una deuda pasan su parte, lo que pasa no vuelve a la base; nunca por debajo del saldo de hoy"""
@@ -159,7 +174,13 @@ def fin_mes1_b(ds, pagos, ym, pago, metodo, gone=D(0), con_interes=False):
         falta = max(D(0), pt[i] - pagado); hoy = dec(d['balance'])
         pi = max(D(0), interes(max(B[i]['balance'], D(0)), d['apr']) - rec) if (hoy > 0 or B[i]['balance'] > 0) else D(0)
         it1 += rec
-        if regs and falta <= 0: fin.append(hoy); continue                          # pago del mes completo o de más: como hoy
+        if regs and falta <= 0:                                                       # pago del mes completo o de más: como hoy
+            # v7.116 · 116-Q41 (spec 6by.2, 8e.1 B): si es N2 este mes (sus pagos normales del mes sin capital, F1), termina en el saldo de hoy
+            # más el interés que falta (pi) y la póliza que falta (8e.4), cuando eso es ₡1 o más y el saldo de hoy no es ₡0; ese interés suma al mes 1.
+            if hoy > D('0.005') and sum((capital(p) for p in regs), D(0)) <= D('0.005'):
+                pf = poliza_falta(d, pagos, ym)
+                if pi + pf >= 1: it1 += pi; fin.append(hoy + pi + pf); continue
+            fin.append(hoy); continue
         it1 += pi                                                                     # 8e.1: los intereses del mes 1 son los ya anotados más los que faltan
         if pt[i] <= 0 and not regs: fin.append(hoy + pi); continue                  # sin fila: el interés queda en el saldo
         if cero[i]: fin.append(D(0)); continue                                          # «con esto queda en cero»: ₡0 aunque la fila en colones deje céntimos
@@ -183,9 +204,22 @@ def plan_mes1(ds, pagos, ym, pago, metodo, gone=D(0)):
     base = base_f5a(ds, pagos, ym, pago, metodo, gone)
     return simular(base, pago, metodo, menos1=gone, int1=anotado(ds, pagos, ym), orden1=saldos_inicio(ds, pagos, ym))
 
+def more0_b(ds, pagos, ym, pago, metodo, gone=D(0)):
+    """v7.116 · 116-Q41 (spec 8e.3 H3, 6bv.1 y 6bv.2): el pago al mes es mayor que los mínimos y lo de las deudas quitadas (8d.1) deja el pago del
+    mes 1 en los mínimos de la base. La base es la de F6 (con F5 A). Los mínimos son los de C4 «ya redondeados», sin el interés ya anotado de 8e.5:
+    6bv.1 dice que en el mes 1 «el pago (bud1) es la suma de los mínimos ya redondeados (dueMin)». (Con el interés anotado, 13 de 240 estados de
+    k064_barrido.json cambian de lado: el spec no lo dice con esas palabras en H3; se sigue 6bv.1.)"""
+    if not dec(gone) > 0: return False
+    base = base_f5a(ds, pagos, ym, pago, metodo, gone)
+    m = sum((minimo_visible(d, d['balance']) for d in base), D(0)); pg = dec(pago)
+    return pg > m and max(min(pg, m), pg - dec(gone)) <= m
+
 def nombres_b(ds, pagos, ym, pago, metodo, gone=D(0)):
     """F6 con 8e.1: el mes 1 sale del plan desde la base (con 8d.1, como antes); si ahí lo de más no le llega a una deuda con saldo hoy, los meses siguientes salen del plan de «Terminás» (B)."""
     r = plan_mes1(ds, pagos, ym, pago, metodo, gone)
+    # v7.116 · 116-Q41 (spec 8e.3 H3, 6bv.2): con more0 el mes 1 queda en los mínimos; los céntimos de redondeo que deja no son lo de más, así que
+    # no se nombra desde la lista del mes 1 sino desde el mes 2 del plan de «Terminás» (8e.1 B, con el final del mes 1 de 6by.2), como sigue abajo.
+    if more0_b(ds, pagos, ym, pago, metodo, gone): r = dict(r, hits=[])
     if r['hits']:
         vivos = [i for i in r['hits'][0] if nombrable(ds[i], pagos, ym)]
         if vivos: return vivos

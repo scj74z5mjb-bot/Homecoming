@@ -16,6 +16,9 @@ N21='9'*21   # Number('999…9') con 21 nueves es 1e21, y String(1e21) es «1e+2
 MODOS=('fill','type','paste')
 ANCHOS=(390,320)
 FUND=['fund1','fund2','fund3']
+NUM_BIG='Ese monto es demasiado grande. Revisalo.'   # v7.116 · 6bu.11 (`num_big`, Wil 06:16:45Z): el texto exacto
+TOAST="()=>{const e=document.getElementById('toast');return e&&e.classList.contains('on')?e.textContent.trim():null}"   # v7.116 · 6bu.2 c: el aviso que frena, en el `toast`
+ABIERTA="()=>!!(document.getElementById('sheet')&&document.getElementById('sheet').classList.contains('open'))"
 
 def sin_e(v):
   """El campo trae solo dígitos (y a lo sumo un punto): nada de «1e+21»."""
@@ -63,9 +66,11 @@ async def main():
       for modo in MODOS:
         for W in ANCHOS:
           ctx,pg,errs=await nueva(W=W); await bienvenida(pg)
+          await pg.evaluate("S.essentials=650000;save();render()"); await pg.wait_for_timeout(200)   # v7.116 · 6bu.4: la bienvenida deja lo básico en 0 y la hoja muestra 0 como campo vacío; con un número guardado, el campo tiene que mostrarlo (sin «e») y no perderlo
           await pg.evaluate("shSettings('sEss')"); await pg.wait_for_timeout(300)   # 16a (6l Q): la hoja chica de lo básico
+          antes=await pg.evaluate("S.essentials")   # v7.116 · 6bu.4: 21 nueves pasan el tope al mes (₡50,000,000): no se guarda y queda lo de antes
           await poner(pg,'#sEss',N21,modo); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400)
-          e0=await pg.evaluate("S.essentials")
+          e0=await pg.evaluate("S.essentials"); aviso=await pg.evaluate(TOAST); sigue=await pg.evaluate(ABIERTA)   # v7.116 · 6bu.2 c: `num_big` en el `toast` y la hoja sigue abierta
           await pg.evaluate("closeSheet(true);shSettings('sEss')"); await pg.wait_for_timeout(300)
           campo_aj=await pg.evaluate("$('sEss').value")
           await pg.evaluate("closeSheet(true);shEss()"); await pg.wait_for_timeout(400)
@@ -74,11 +79,12 @@ async def main():
           e1=await pg.evaluate("S.essentials")
           await pg.reload(); await pg.wait_for_timeout(500)
           e2=await pg.evaluate("S.essentials")
-          r={'guardado':e0,'campo_ajustes':campo_aj,'campo_hoja':campo,'tras_guardar_sin_tocar':e1,'tras_recargar':e2,'errores':errs}
+          r={'antes':antes,'guardado':e0,'aviso':aviso,'hoja_abierta':sigue,'campo_ajustes':campo_aj,'campo_hoja':campo,'tras_guardar_sin_tocar':e1,'tras_recargar':e2,'errores':errs}
           res[f'{modo}_{W}']=r
-          assert e0==1e21,r
+          assert e0==antes and aviso==NUM_BIG and sigue,r   # v7.116 · 6bu.4 y 6bu.2 c (antes: e0==1e21)
           assert sin_e(campo_aj) and sin_e(campo),r
-          assert e1==1e21 and e2==1e21,r
+          assert antes==650000 and campo_aj.replace(',','')=='650000' and campo.replace(',','')=='650000',r   # v7.116 · 6bu.4: los dos campos muestran lo guardado (no vacío, no los 21 nueves)
+          assert e1==antes and e2==antes,r   # v7.116 · 6bu.4: lo de antes se queda (antes: 1e21)
           allerr+=errs; await ctx.close()
       R['basico']=res
 
@@ -117,15 +123,16 @@ async def main():
         for W in ANCHOS:
           ctx,pg,errs=await nueva(W=W); await ejemplo(pg)
           await pg.evaluate("closeSheet(true);shBudget()"); await pg.wait_for_timeout(300)
+          antes=await pg.evaluate("S.budget")   # v7.116 · 6bu.4 (116-Q15): lo de más lleva el tope al mes; 21 nueves no se guardan
           await poner(pg,'#bAmt',N21,modo); await pg.click('[data-action=budget-save]'); await pg.wait_for_timeout(400)
-          b1=await pg.evaluate("S.budget")
+          b1=await pg.evaluate("S.budget"); aviso=await pg.evaluate(TOAST); sigue=await pg.evaluate(ABIERTA)   # v7.116 · 6bu.2 c: `num_big` en el `toast`, la hoja sigue abierta
           await pg.evaluate("closeSheet(true);shBudget()"); await pg.wait_for_timeout(300)
           campo=await pg.evaluate("$('bAmt').value")
           await pg.click('[data-action=budget-save]'); await pg.wait_for_timeout(400)
           b2=await pg.evaluate("S.budget")
-          r={'guardado':b1,'campo':campo,'tras_guardar_sin_tocar':b2,'errores':errs}
+          r={'antes':antes,'guardado':b1,'aviso':aviso,'hoja_abierta':sigue,'campo':campo,'tras_guardar_sin_tocar':b2,'errores':errs}
           res[f'{modo}_{W}']=r
-          assert b1>=1e21,r
+          assert b1==antes and aviso==NUM_BIG and sigue,r   # v7.116 · 6bu.4 y 6bu.2 c (antes: b1>=1e21)
           assert sin_e(campo) and cerca(b2,b1),r
           allerr+=errs; await ctx.close()
       R['pago_al_mes']=res
@@ -137,14 +144,19 @@ async def main():
         for W in ANCHOS:
           ctx,pg,errs=await nueva(W=W)
           await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
+          # v7.116 · 6bu.4: «Lo que debés» es un saldo, con tope de ₡5,000,000,000; 21 nueves no pasan: `num_big` en onbErr, no avanza y onbData.debt queda como estaba
+          antes=await pg.evaluate("[onbStep,onbData.debt]")
           await poner(pg,'#onbIn',N21,modo); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
           a=await pg.evaluate("onbData.debt")
-          await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
-          campo=await pg.evaluate("$('onbIn').value")
-          await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
-          r={'guardado':a,'campo_al_volver':campo,'tras_siguiente_sin_tocar':await pg.evaluate("onbData.debt"),'paso':await pg.evaluate("onbStep"),'errores':errs}
+          r={'antes':antes,'guardado':a,'paso_tras_siguiente':await pg.evaluate("onbStep"),'aviso':await pg.evaluate("($('onbErr')||{}).textContent||''"),'campo':await pg.evaluate("$('onbIn').value")}
+          await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)   # «Siguiente» otra vez sin tocar: tampoco pasa
+          r.update({'tras_siguiente_sin_tocar':await pg.evaluate("onbData.debt"),'paso':await pg.evaluate("onbStep"),'sigue_en_la_bienvenida':await pg.evaluate("onb()&&!(S.debts||[]).some(d=>d.balance>=1e21)"),'errores':errs})
           res[f'{modo}_{W}']=r
-          assert a==1e21 and sin_e(campo) and r['tras_siguiente_sin_tocar']==1e21 and r['paso']==3,r
+          # v7.116 · 6bu.4 y 6bu.2 c: «Siguiente» no avanza, avisa `num_big` en onbErr y el campo no trae «e» (antes: avanzaba). onbData.debt no se mira:
+          # es el borrador de lo que dice el campo (R7-04, v7.51: recargar en la bienvenida retoma las respuestas), lo llena el oyente `input` en cada tecla
+          # igual que en la v7.115, y solo llega a S por onbNext, que es lo que frena 6bu.4 (tabla de 6bu.3: «onbNext → onbData.debt»)
+          assert r['paso_tras_siguiente']==antes[0] and r['aviso'].strip()==NUM_BIG and sin_e(r['campo']),r
+          assert r['paso']==antes[0] and r['sigue_en_la_bienvenida'],r   # v7.116 · 6bu.4: «Siguiente» sin tocar tampoco pasa y nada llega a S (antes: paso 3)
           allerr+=errs; await ctx.close()
       R['bienvenida']=res
 
@@ -154,24 +166,32 @@ async def main():
       for modo in MODOS:
         for W in ANCHOS:
           ctx,pg,errs=await nueva(W=W); await ejemplo(pg)
+          # v7.116 · 6bu.4 (116-Q15) y 6bu.3 «Atrás no guarda lo que no pasa»: 21 nueves en lo de más (paso 2) y en el ahorro (paso 3) pasan el tope al mes.
+          # «Siguiente» no avanza y avisa `num_big` (wErr en el paso 2, `toast` en el 3); «Atrás» se queda con lo de antes; al volver, el campo dice lo de antes.
           await al_paso(pg,2)
+          mas0=await pg.evaluate("wiz.more")
           await poner(pg,'#wBudget',N21,modo); await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
-          m1=await pg.evaluate("wiz.more")
+          m1=await pg.evaluate("wiz.more"); pm=await pg.evaluate("wiz.step"); am=await pg.evaluate("($('wErr')||{}).textContent||''")
           await pg.click('#view [data-action=wiz-back]'); await pg.wait_for_timeout(300)
-          cm=await pg.evaluate("$('wBudget').value")
+          mb=await pg.evaluate("wiz.more")
+          await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+          cm=await pg.evaluate("$('wBudget')?$('wBudget').value:null")
           await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
           m2=await pg.evaluate("wiz.more")
           await al_paso(pg,3)
+          fund0=await pg.evaluate("wiz.fund")
           await poner(pg,'#wFund',N21,modo); await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
-          f1=await pg.evaluate("wiz.fund")
+          f1=await pg.evaluate("wiz.fund"); pf=await pg.evaluate("wiz.step"); af=await pg.evaluate(TOAST)
           await pg.click('#view [data-action=wiz-back]'); await pg.wait_for_timeout(300)
-          cf=await pg.evaluate("$('wFund').value")
+          fb=await pg.evaluate("wiz.fund")
+          await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+          cf=await pg.evaluate("$('wFund')?$('wFund').value:null")
           await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
           f2=await pg.evaluate("wiz.fund")
-          r={'mas':[m1,cm,m2],'ahorro':[f1,cf,f2],'errores':errs}
+          r={'mas':[mas0,m1,pm,am,mb,cm,m2],'ahorro':[fund0,f1,pf,af,fb,cf,f2],'errores':errs}
           res[f'{modo}_{W}']=r
-          assert m1==1e21 and sin_e(cm) and m2==1e21,r
-          assert f1==1e21 and sin_e(cf) and f2==1e21,r
+          assert m1==mas0 and pm==2 and am.strip()==NUM_BIG and mb==mas0 and sin_e(cm) and m2==mas0,r   # v7.116 · 6bu.4, 6bu.3 (antes: m1==m2==1e21)
+          assert f1==fund0 and pf==3 and af==NUM_BIG and fb==fund0 and sin_e(cf) and f2==fund0,r   # v7.116 · 6bu.4, 6bu.3 (antes: f1==f2==1e21)
           allerr+=errs; await ctx.close()
       R['arma']=res
 
@@ -187,11 +207,13 @@ async def main():
         dv=await pg.evaluate("(document.querySelector('[data-action=wiz-fund-max]')||{dataset:{}}).dataset.v")
         await pg.click('[data-action=wiz-fund-max]'); await pg.wait_for_timeout(200)
         campo=await pg.evaluate("$('wFund').value")
+        fund0=await pg.evaluate("wiz.fund")
         await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
-        f=await pg.evaluate("wiz.fund")
-        r={'data_v':dv,'campo':campo,'ahorro':f,'errores':errs}
+        f=await pg.evaluate("wiz.fund"); paso=await pg.evaluate("wiz.step"); aviso=await pg.evaluate(TOAST)
+        r={'data_v':dv,'campo':campo,'ahorro_antes':fund0,'ahorro':f,'paso':paso,'aviso':aviso,'errores':errs}
         res[str(W)]=r
-        assert sin_e(dv) and sin_e(campo) and f>4.9e21,r
+        assert sin_e(dv) and sin_e(campo),r
+        assert f==fund0 and paso==3 and aviso==NUM_BIG,r   # v7.116 · 6bu.4 (6bu.15, v750-4 l. 185): el ahorro al mes de ~5e21 pasa el tope al mes: `num_big` y no se guarda (antes: f>4.9e21)
         allerr+=errs; await ctx.close()
       R['arma_max']=res
 

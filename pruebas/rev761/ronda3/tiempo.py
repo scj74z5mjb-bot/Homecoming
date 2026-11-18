@@ -6,7 +6,7 @@ def carga(n):
     s = importlib.util.spec_from_file_location(n, os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py')); m = importlib.util.module_from_spec(s)
     src = open(s.origin, encoding='utf8').read().replace('asyncio.run(main())', ''); exec(compile(src, s.origin, 'exec'), m.__dict__); return m
 F = carga('flujos'); d = F.deuda
-V = d('d0', 'Visa Roja', 'card', 535000, 54000, 24); A = d('d1', 'Banco Azul', 'loan', 400000, 12000, 18); M_ = d('d2', 'Moto Verde', 'card', 403980.0, 25000, 24)
+V = d('d0', 'Tarjeta Roja', 'card', 535000, 54000, 24); A = d('d1', 'Banco Azul', 'loan', 400000, 12000, 18); M_ = d('d2', 'Moto Verde', 'card', 403980.0, 25000, 24)
 pays = [dict(id='g00', debt='q0', name='Quitada 1', date='2026-10-04', total=5000, interest=0, ins=0, extra=False), dict(id='p2', debt='d2', date='2026-10-05', total=105000, interest=9980.0, ins=0, extra=False),
         dict(id='x1', debt='d0', date='2026-10-08', total=30000, interest=0, ins=0, extra=True)]
 MIDE = "async t=>{const r={};for(const tab of ['debts','today','debts']){const t0=performance.now();for(let k=0;k<5;k++){document.querySelector('#nav [data-tab='+tab+']').click();}r[tab]=(performance.now()-t0)/5;}const t1=performance.now();for(let k=0;k<5;k++){shWhatIf('extra');closeSheet(true);}r.ysi=(performance.now()-t1)/5;return r}"

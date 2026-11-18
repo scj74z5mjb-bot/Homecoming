@@ -17,7 +17,8 @@ CLAVES = ['day_eb', 'day_sub', 'day_about', 'day_days', 'day_per', 'day_round', 
           'ing_agui_when', 'ing_quin', 'ing_sug_h', 'ing_sug_fund', 'ing_sug_debt', 'ing_sug_you']
 # frases que pueden decir «semana» porque son de horas de trabajo (U6) o ya lo decían antes de la v7.66 sin hablar de plata
 PERMITIDAS = {'ob_h_q', 'ob_h_label', 'f_hours_w', 'ob_reveal_hint_h', 'tip11', 'ob_h_err', 'ob_h_lead',
-              'pp_off_1', 'px_wk_eb', 'pp_ct_mn1_b'}   # v7.70, spec 6q: «Por semana» vuelve solo con el PRO prendido
+              'pp_off_1', 'px_wk_eb', 'pp_ct_mn1_b',   # v7.70, spec 6q: «Por semana» vuelve solo con el PRO prendido
+              'hrs_range'}   # v7.116 · spec 6bu.2 d y 6bu.11 (T2): «Hours per week go from 1 to 112.», las horas de trabajo de Ajustes, no la plata
 
 # v7.87 · spec 6ad.3: el consejo con tarjeta (pp_ct_mn1_b, spec 6z.3 con lo de «Otros»), tal cual
 PP = {'es': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está en Progreso.',

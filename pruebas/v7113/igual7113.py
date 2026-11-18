@@ -19,6 +19,14 @@ igualdad total con la página nueva. Lo que se parchea en la referencia:
   · el diccionario: una clave nueva por idioma, ing_sug_left («Podés ahorrar» / «You can save»; antes «Lo que sobra» / «The rest»); nada más.
   · APP_V y el caché de sw.js: solo esa palabra (la nueva puede ser 7.113, 7.114 o 7.115).
   · v7.115 (12 nov): además, la clave `paid_on_m` con el texto del spec 6bt.1; nada más.
+  · v7.116 (14 nov): APP_V 7.116 y caché homecoming-v7.116 (regla 3, commit 09759673), y lo de v7116/permitido7116.py, cada permiso con su sección del spec:
+    parches de la referencia de 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.17, 6bu.21 a 6bu.23, 6bv.2 y 6bx.4; `achWait` en lo guardado (6bx.5 c); las claves de 6bu.11, 6cc.3
+    y 6bw.4 con el texto del spec. Por 6bx.4, en la bienvenida Ajustes no abre: el control cuenta «nada» (bienvenida_ajustes_nada) y Contanos no se alcanza
+    desde ahí (contanos_6bx4). IGUAL116_SIN=parche deja uno fuera (la prueba tiene que fallar).
+    · spec 6bu.9 con 116-Q56, 116-Q57 y 116-Q58 (16 nov, permitido7116 F): el renglón «Con ese monto pagás todas tus deudas de una vez.» del paso 2 ya no se
+      compara con la referencia (que sigue con la regla de 116-Q12): se quita de las dos y se comprueba en la pantalla de la nueva, como bu_todo t16: sale si
+      y solo si el campo se cambió, hay algo que pagar (con ₡0 no queda todo en cero, 116-Q58) y con S.budget = piso(mínimos + lo de más) Tu plan dice
+      «Terminás todo este mes.» y cada fila no quitada de #splitCard queda en cero, está pagada o no tiene saldo. aviso_p2 cuenta cada caso.
 Todo lo demás se compara (como en igual7112): plan(), simulate(), planEndQ(), minVsPlan(), monthParts(), monthPayments(), freeCash(), leftNow(), savSug(),
 savNext(); Hoy, Deudas, Tu plata, Progreso y Ajustes enteros; las hojas, ¿Y si…?, el pago extra, el CSV y el .ics; todo localStorage al cargar, después de abrir las
 hojas, después de «Ya pagué» y de un pago extra, y después de tocar el paso «Tu aguinaldo» (con «Atrás»).
@@ -54,6 +62,8 @@ from playwright.async_api import async_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'v7114'))
 import permitido7114 as P  # noqa: E402  (lo aprobado en 6bq, 6bp, 6bo y 6n.8 c, con su sección del spec)
+sys.path.insert(0, os.path.join(AQUI, '..', 'v7116'))
+import permitido7116 as Q  # noqa: E402  (lo aprobado en la v7.116, con su sección del spec)
 REPO = os.path.abspath(os.path.join(AQUI, '..', '..'))
 _h = os.environ.get('IGUAL7113_HTML') or os.environ.get('APP') or os.path.join(REPO, 'app', 'index.html')
 HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)
@@ -69,11 +79,12 @@ CTRL = int(os.environ.get('IGUAL7113_CTRL', '2'))   # el control contra la refer
 DIAS = ['2026-11-06', '2026-12-05', '2026-11-13', '2026-12-21', '2026-10-28', '2026-11-20', '2026-12-20', '2026-11-01', '2026-10-16', '2026-12-31']
 ERRS, TMP = [], []
 APP_V_REF = '7.113'
-VERSIONES_NUEVAS = ('7.113', '7.114', '7.115')
+VERSIONES_NUEVAS = ('7.113', '7.114', '7.115', '7.116')   # 7.116: regla 3 de CLAUDE.md (commit 09759673)
 # Puesta al día (12 nov) · v7.115: regla 3 de CLAUDE.md (APP_V 7.115 y caché homecoming-v7.115, commit ec800975) y spec 6bt.1 (V-1): la única clave nueva del
 # diccionario es `paid_on_m`, con el texto del spec en los dos idiomas. Nada más se permite: una fila pagada que diga el mes («pagado el 15 nov.») sigue haciendo
 # fallar la prueba si un estado la muestra. FALLAS=archivo guarda todos los estados distintos (la salida trae solo 12).
 P.TEXTOS = dict(P.TEXTOS, paid_on_m=('pagado el {day} {month}', 'paid on {month} {day}', '6bt.1'))
+P.TEXTOS = dict(P.TEXTOS, **Q.TEXTOS)   # v7.116 · spec 6bu.11, 6cc.3 (116-Q53) y 6bw.4: las claves nuevas o cambiadas, con el texto del spec
 
 # ---------------------------------------------------------------- lo que dice el spec de 6bn (se escribe aquí desde el texto, no se copia del código)
 # aguiParts de la referencia: 6bn.1 (enteros), 6bn.5 (cents antes de redondear), 6bn.7 (el tope «lo que falta» = wiNeed). igCalc() además da lo de 6bn.9.
@@ -510,6 +521,7 @@ LEER = r"""([wiAmt,xAmt])=>{
  fuera();tab='today';render(true);
  return out;}"""
 LEER = P.enganchar(LEER)   # v7.114 · spec 6bo.8 b y 6bo.9: las dos tarjetas nuevas se leen aparte y se quitan antes de comparar
+LEER = Q.enganchar_p2(LEER)   # v7.116 · spec 6bu.9 (116-Q56, Q57, Q58): los mínimos y si el campo del paso 2 se cambió (permitido7116, F)
 
 
 
@@ -636,7 +648,9 @@ POST = {'w3_queda_0004': .004, 'w4_queda_0006': .006}   # load() redondea los sa
 async def cargar_leer(pg, st, dia, wiAmt, xAmt, F0, nom=None):
     ls0 = await cargar(pg, st, dia, F0)
     if nom in POST:
-        await pg.evaluate("(v)=>{S.debts[0].balance=v;tab='today';render(true);}", POST[nom])
+        # v7.116 · spec 6bx.5 c (116-Q32): la app nueva guarda S 300 ms después de mostrar un logro (achShow); el saldo
+        # puesto solo en memoria se guardaba entonces en la nueva y no en la de referencia. Se guarda en las dos aquí.
+        await pg.evaluate("(v)=>{S.debts[0].balance=v;save(true);tab='today';render(true);}", POST[nom])
     await pg.evaluate(SEMBRAR)
     return {'ls0': ls0, **(await pg.evaluate(LEER, [wiAmt, xAmt]))}
 
@@ -735,10 +749,14 @@ async def main():
     assert vs.count(W_VIEJO) == 1 and vs.count(S_VIEJO) == 1 and vs.count(T_VIEJO) == 1 and vs.count(H_VIEJO) == 1, 'la v7.113 no tiene esto como se esperaba (una sola vez)'
     pv = vs[:i] + G_SPEC + vs[j:]
     pv = pv.replace(W_VIEJO, W_SPEC).replace(S_VIEJO, S_SPEC).replace(H_VIEJO, H_SPEC).replace(T_VIEJO, T_SPEC)   # S y H: spec 6bn.8 b
+    pv_sin6bu9 = Q.parchear(pv, sin=Q.sin_env() | {'6bu9_todo'})   # v7.116 · spec 6bu.9 (116-Q56, Q57, Q58): lo que se ve sin el aviso (permitido7116, F)
+    pv = Q.parchear(pv); vs = Q.parchear(vs)   # v7.116 · spec 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.17, 6bu.21 a 6bu.23, 6bv.2 y 6bx.4 (v7116/permitido7116.py), también en los controles
     viejo = P.parchear_ref(pv).encode('utf-8')   # v7.114 · spec 6bq.5b 1 y 2, 6bq.2
     viejo_crudo = P.parchear_ref(vs).encode('utf-8')   # el control de 6bn: sin los parches de 6bn, con los de 6bq (si no, Hoy daría distinto siempre)
     viejo_sin6bq = pv.encode('utf-8')   # el control de 6bq: con los parches de 6bn, sin los de 6bq
     CU = P.cuenta_nueva()
+    CQ = Q.cuenta_nueva()   # v7.116 · spec 6bx.5 c: achWait
+    CP = Q.cuenta_p2()   # v7.116 · spec 6bu.9 con 116-Q56, Q57 y Q58: el aviso del paso 2
     rng = random.Random(SEMILLA)
     F = fijos(); nf = len(F)
     casos = list(F)
@@ -749,7 +767,7 @@ async def main():
     if os.environ.get('SOLO'):   # depurar: solo los casos cuyo nombre empieza así (los controles pueden fallar)
         casos = [c for c in casos if c[0].startswith(tuple(os.environ['SOLO'].split(',')))]; nf = len([c for c in casos if not c[0].startswith('azar')])
     R = {'resumen': 'igual7113', 'html': HTML, 'ref': REF, 'semilla': SEMILLA, 'casos': 0, 'acciones': 0, 'hojas_leidas': 0,
-         'contanos_hoja': 0, 'noche': 0, 'bienvenida_ajustes_hoja': 0, 'pick_visto': 0, 'pick_ausente_ok': 0, 'pick_falta_menor_que_sobra': 0, 'pick_sobra_menor_que_falta': 0,
+         'contanos_hoja': 0, 'contanos_6bx4': 0, 'noche': 0, 'bienvenida_ajustes_nada': 0, 'pick_visto': 0, 'pick_ausente_ok': 0, 'pick_falta_menor_que_sobra': 0, 'pick_sobra_menor_que_falta': 0,
          'toque_sobra_ok': 0, 'esp_ok': 0, 'esp_n': len([1 for v in ESP.values() if v]), 'con_aguinaldo': 0, 'topes_que_muerden': 0, 'pasos_vistos_primero': 0,
          'control_6bq_n': 0, 'control_6bq_deudas': 0, 'control_6bq_hoy': 0, 'control_6bq2': 0, 'control_n': 0, 'control_agui': 0, 'control_tope': 0, 'control_orden': 0, 'control_wineed': 0, 'control_toque': 0, 'toque_paso_n': 0, 'fallan': []}
     pantalla = None
@@ -758,6 +776,8 @@ async def main():
         pgs = [await abrir(br, nuevo, False, 'nueva', F0), await abrir(br, viejo, True, 'v7.113 (parcheada)', F0)]
         pg_cruda = await abrir(br, viejo_crudo, True, 'v7.113 cruda', F0)
         pg_sin6bq = await abrir(br, viejo_sin6bq, True, 'v7.113 sin 6bq', F0)
+        pg_sin6bu9 = await abrir(br, P.parchear_ref(pv_sin6bu9).encode('utf-8'), True, 'v7.113 sin 6bu9_todo', F0)   # permitido7116, F
+        pg_medir = await abrir(br, nuevo, False, 'nueva (medir el aviso del paso 2)', F0)   # permitido7116, F: aparte, para no tocar la historia de la que se compara
         dic = [json.loads(await pg.evaluate("()=>JSON.stringify({es:I18N.es,en:I18N.en})")) for pg in pgs]
         R['diccionario'] = revisar_diccionario(*dic)   # lo que cambió (para leerlo)
         R['diccionario_malo'] = P.revisar_diccionario(*dic)   # v7.114: solo las claves de permitido7114.TEXTOS, con el texto del spec; save_fail en inglés no
@@ -773,8 +793,11 @@ async def main():
             a = await cargar_leer(pgs[0], st, dia, wiAmt, xAmt, F0, nom)
             b = await cargar_leer(pgs[1], st, dia, wiAmt, xAmt, F0, nom)
             R['hojas_leidas'] += len(a['hojas'])
+            Q.normaliza(a, CQ)   # v7.116 · spec 6bx.5 c: achWait se quita de lo guardado de la nueva y se revisa
             P.normaliza(a, CU); P.normaliza_ref(b)   # v7.114 · spec 6bp.1, 6n.8 c, 6bo.8 a: lo permitido se quita de la nueva y se cuenta
             a6, b6 = copy.deepcopy(a), copy.deepcopy(b)
+            c9 = P.normaliza_ref(await cargar_leer(pg_sin6bu9, st, dia, wiAmt, xAmt, F0, nom)) if Q.p2_ref_si_nueva_no(a, b) else None
+            Q.quitar_aviso_p2(a6, b6, c9, CP)   # v7.116 · spec 6bu.9 (116-Q56, Q57, Q58): el renglón wz_budget_all se revisa aparte, abajo
             m6 = P.permitir_6bs(a6, b6, CU)   # v7.114 · spec 6bs (N3, N4 y N5): las compras a cuotas de las tres clases se comprueban contra el spec y se tapan en copias
             dif, pant = comparar(a6, b6)
             if m6: dif['cuotas_6bs'] = m6
@@ -794,7 +817,7 @@ async def main():
                 if sp['topeMuerde']: R['topes_que_muerden'] += 1
             if re.match(r"\d{4}-(11|12)-", dia) and dia <= '2026-12-20' and 'Tu aguinaldo' in a['tabs']['today'] + b['tabs']['today'] and a['lang'] == 'es':
                 R['pasos_vistos_primero'] += 1
-            if a['ajModo'] == 'hoja': R['bienvenida_ajustes_hoja'] += 1
+            if nom == 'bienvenida' and a['ajModo'] == 'nada' and b['ajModo'] == 'nada': R['bienvenida_ajustes_nada'] += 1   # v7.116 · spec 6bx.4: en la bienvenida, Ajustes no abre
             if a['dark']: R['noche'] += 1
             # el control: la referencia SIN los parches de 6bn
             if k < nf or k % CTRL == 0:
@@ -819,6 +842,7 @@ async def main():
                 if ha and hb and ha['linea'] == hb['linea'].replace(APP_V_REF, vnuevo) and ha['linea'].startswith(f'Homecoming {vnuevo} · 390 × 844 · ') \
                         and ha['txt'] == hb['txt'].replace(APP_V_REF, vnuevo) and ha['h3'] == hb['h3'] and ha['ta'] and hb['ta'] and ha['dark'] == hb['dark']:
                     R['contanos_hoja'] += 1
+                elif ha is None and hb is None and nom == 'bienvenida': R['contanos_6bx4'] += 1   # v7.116 · spec 6bx.4: sin Ajustes en la bienvenida, Contanos no se alcanza
                 else: dif['contanos_hoja'] = {'nueva': ha, 'v7113': hb}
             # guardado después de tocar
             if k < nf or k % ACC == 0:
@@ -828,7 +852,7 @@ async def main():
                 for pg in pgs:
                     await pg.evaluate(SEMBRAR)
                     A.append(await acciones(pg, ch))
-                A[0] = P.normaliza_acciones(A[0], CU); A[1] = P.normaliza_acciones_ref(A[1])   # v7.114 · lo permitido (permitido7114, C)
+                A[0] = P.normaliza_acciones(Q.normaliza_acciones(A[0], CQ), CU); A[1] = P.normaliza_acciones_ref(A[1])   # v7.114 · lo permitido (permitido7114, C); v7.116 · 6bx.5 c
                 m6a = P.permitir_6bs_acciones(A[0], A[1], CU)   # v7.114 · spec 6bs.1 punto 6: la tarjeta de Hoy después de tocar
                 if m6a: dif['cuotas_6bs_despues_de_tocar'] = m6a
                 if A[0] != A[1]:
@@ -844,6 +868,11 @@ async def main():
                 if k < nf: await pgs[0].evaluate("(v)=>{if(v){S.debts[0].balance=v;}}", POST.get(nom))
                 mt = await toque_sobra(pgs[0], b, R)
                 if mt: dif['toque_sobra_6bn9'] = mt
+            # v7.116 · spec 6bu.9 con 116-Q56, 116-Q57 y 116-Q58 (permitido7116, F): el aviso del paso 2 contra la regla, medida en la pantalla de la nueva
+            await cargar(pg_medir, st, dia, F0)
+            if nom in POST: await pg_medir.evaluate("(v)=>{S.debts[0].balance=v;}", POST[nom])
+            mp2 = Q.revisar_p2(a, b, await Q.medir_p2(pg_medir, a), CP, nom)
+            if mp2: dif['aviso_p2_6bu9'] = mp2
             if dif:
                 R['fallan'].append({'caso': nom, 'dia': dia, 'centimos': con, 'que': dif, 'estado': st if len(R['fallan']) < 3 else None})
                 if pantalla is None and pant: pantalla = {'caso': nom, **pant}
@@ -856,18 +885,24 @@ async def main():
     R['ok_permitido_v7114'] = (CU['color_bien'] > 0 and CU['color_raro'] == 0 and CU['filas_color'] > 0 and not CU['fila_en_otro_lado'] and CU['pd30'] > 0
                                and CU['yp'] > 0 and CU['yp_filas_mes'] > 0 and CU['cero_nbsp'] > 0 and R['control_6bq_deudas'] > 0 and R['control_6bq_hoy'] > 0
                                and R['control_6bq2'] > 0)
+    R['permitido_v7116'] = {'achWait': {k: (v[:5] if isinstance(v, list) else v) for k, v in CQ.items()}, 'parches_fuera': sorted(Q.sin_env())}
+    R['ok_permitido_v7116'] = Q.ok_cuenta(CQ)   # v7.116 · spec 6bx.5 c: achWait visto con algo adentro y nunca raro
+    R['aviso_p2'] = {k: (v if not isinstance(v, list) else len(v)) for k, v in CP.items()}   # v7.116 · spec 6bu.9 (116-Q56, Q57, Q58)
+    R['aviso_p2_distintos_primeros'] = CP['p2_distintos_de_la_ref'][:3]
+    R['ok_aviso_p2'] = Q.ok_p2(CP)   # nunca contra la regla, y visto saliendo y no saliendo
     R['ok_todo_igual'] = not R['fallan']
     R['ok_sin_errores'] = not ERRS
     R['ok_sw'] = R['sw_solo_cache']
     nq = lambda x: R[x] > 0
-    R['ok_controles'] = (R['contanos_hoja'] == nf and R['esp_ok'] == R['esp_n'] and all(nq(x) for x in (
-        'acciones', 'noche', 'bienvenida_ajustes_hoja', 'pick_visto', 'pick_ausente_ok', 'pick_falta_menor_que_sobra', 'pick_sobra_menor_que_falta', 'toque_sobra_ok',
+    nb = len([1 for c in casos[:nf] if c[0] == 'bienvenida'])
+    R['ok_controles'] = (R['contanos_hoja'] == nf - nb and R['contanos_6bx4'] == nb and R['bienvenida_ajustes_nada'] == nb and R['esp_ok'] == R['esp_n'] and all(nq(x) for x in (
+        'acciones', 'noche', 'pick_visto', 'pick_ausente_ok', 'pick_falta_menor_que_sobra', 'pick_sobra_menor_que_falta', 'toque_sobra_ok',
         'topes_que_muerden', 'pasos_vistos_primero', 'toque_paso_n', 'control_agui', 'control_tope', 'control_orden', 'control_wineed', 'control_toque')) and R['ok_app_cambios'])
     if os.environ.get('FALLAS'):   # todos los estados distintos, para leerlos uno por uno
-        json.dump({'fallan': R['fallan'], 'errores': ERRS}, open(os.environ['FALLAS'], 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+        json.dump({'fallan': R['fallan'], 'errores': ERRS, 'aviso_p2_distintos': CP['p2_distintos_de_la_ref']}, open(os.environ['FALLAS'], 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     R['fallan_n'] = len(R['fallan']); R['fallan'] = R['fallan'][:12]
     R['pantalla_del_primero'] = pantalla
-    R['pasa'] = R['ok_todo_igual'] and R['ok_sin_errores'] and R['ok_diccionario'] and R['ok_sw'] and R['ok_controles'] and R['ok_permitido_v7114']
+    R['pasa'] = R['ok_todo_igual'] and R['ok_sin_errores'] and R['ok_diccionario'] and R['ok_sw'] and R['ok_controles'] and R['ok_permitido_v7114'] and R['ok_permitido_v7116'] and R['ok_aviso_p2']
     print(json.dumps(R, ensure_ascii=False, indent=1))
     assert R['pasa'], 'igual7113 falla: %d estados distintos de la v7.113 parcheada (el primero: %s); diccionario %s; sw %s; controles %s; permitido v7.114 %s; errores %d' % (
         R['fallan_n'], R['fallan'][0]['caso'] if R['fallan'] else '-', 'bien' if R['ok_diccionario'] else 'MAL: ' + json.dumps(R['diccionario_malo'], ensure_ascii=False),

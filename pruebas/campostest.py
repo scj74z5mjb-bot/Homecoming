@@ -80,9 +80,12 @@ async def main():
       R['a2_normal']={'antes':antes['bal'],'pagado':pagado,'deshacer':vuelta,'recargar':recarga}
       assert pagado==antes['bal']-100000 and vuelta==antes['bal'] and recarga==antes['bal'],R['a2_normal']
       # saldo de 308 nueves en «Cambiar»: no se guarda, y un pago después no deja la deuda en Infinity
+      bal308=await pg.evaluate("S.debts[1].balance")   # v7.116 · 6bu.4: el saldo de antes, que se queda
       await pg.evaluate("shDebt('d2','dBal')"); await pg.wait_for_timeout(300); await pg.fill('#dBal','9'*308); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
-      R['a2_saldo308']=await pg.evaluate("[S.debts[1].balance,isFinite(S.debts[1].balance),JSON.parse(localStorage.getItem(KEY)).debts[1].balance]")
+      R['a2_saldo308']=await pg.evaluate("[S.debts[1].balance,isFinite(S.debts[1].balance),JSON.parse(localStorage.getItem(KEY)).debts[1].balance,($('dErr')||{}).textContent||'']")
       assert R['a2_saldo308'][1] and R['a2_saldo308'][2] is not None,R['a2_saldo308']
+      # v7.116 · 6bu.4 y 6bu.3 (dBal: tope de saldos, aviso en dErr): no se guardaba en silencio (6bk.5); ahora sale `num_big` y el saldo queda igual
+      assert R['a2_saldo308'][0]==bal308 and R['a2_saldo308'][3].strip()=='Ese monto es demasiado grande. Revisalo.',(bal308,R['a2_saldo308'])
       allerr+=errs; await ctx.close()
 
     # a3 · lo que llega de un archivo o del otro teléfono se revisa por rango (g5-A1, g5-A2)
@@ -141,7 +144,11 @@ async def main():
       ctx,pg,errs=await nueva(); await ejemplo(pg)
       vistos={}
       for campo,v in (('sFund','0,01'),('sFund','0,1'),('sFund','1'),('sEss','9'*13)):
+        ess0=await pg.evaluate("S.essentials")   # v7.116 · 6bu.4: lo básico de antes
         await pg.evaluate(f"shSettings('{campo}')"); await pg.wait_for_timeout(300); await pg.fill('#'+campo,v); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400)   # 16a (6l Q): la hoja chica de ese dato (revisión de v7.55, indep 5: el comentario ya no se come la espera)
+        if campo=='sEss':   # v7.116 · 6bu.4 y 6bu.2 c: 13 nueves en lo básico pasan el tope al mes (₡50,000,000): `num_big` en el `toast` y no se guarda
+          vistos['sEss_tope']={'antes':ess0,'despues':await pg.evaluate("S.essentials"),'aviso':await pg.evaluate("(()=>{const e=document.getElementById('toast');return e&&e.classList.contains('on')?e.textContent.trim():null})()")}
+          assert vistos['sEss_tope']['despues']==ess0 and vistos['sEss_tope']['aviso']=='Ese monto es demasiado grande. Revisalo.',vistos['sEss_tope']
         await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(400)
         txt=await pg.evaluate("document.getElementById('view').textContent")
         await pg.reload(); await pg.wait_for_timeout(500); await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)
@@ -149,7 +156,7 @@ async def main():
         import re as _re
         malo=lambda x:('undefined' in x) or ('NaN' in x) or bool(_re.search(r'\b\d{5,}\b(?!,)',x.replace(',','')) and _re.search(r'(enero|febrero|marzo|abril|mayo|junio|julio|agosto|setiembre|octubre|noviembre|diciembre) \d{5,}',x))
         vistos[campo+'='+v]={'malo':malo(txt) or malo(txt2),'mensual':await pg.evaluate("S.fund.monthly")}
-      R['a5']=vistos; assert not any(x['malo'] for x in vistos.values()),vistos
+      R['a5']=vistos; assert not any(x.get('malo') for x in vistos.values()),vistos   # v7.116 · 6bu.4: sEss_tope no lleva «malo»
       allerr+=errs; await ctx.close()
 
     # a6 · nunca «₡-0» (g5-A8)
@@ -281,11 +288,19 @@ async def main():
       allerr+=errs; await ctx.close()
 
     # a14 · el día de pago con decimales se redondea igual en todas partes (R8-05)
+    # v7.116 · 6bu.19 (b1-3): «15,5» ya no se guarda como 16: sale day_range en el toast (6bu.2 c) y el día, el próximo pago y el .ics quedan como antes
     if quiero('a14'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
+      LEER14="()=>[S.payday,paydays().next.getDate(),((remindersICS()||'').match(/DTSTART:[0-9T]+/g)||[]).join(' ')]"
+      antes14=await pg.evaluate(LEER14)
+      for _ in range(40):   # que no quede en el toast el aviso de un logro del ejemplo
+        if not await pg.evaluate("()=>{const e=document.getElementById('toast');return !!(e&&e.classList.contains('on'))}"): break
+        await pg.wait_for_timeout(250)
       await pg.evaluate("shSettings('sPay')"); await pg.wait_for_timeout(300); await pg.fill('#sPay','15,5'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300)
-      R['a14']=await pg.evaluate("[S.payday,paydays().next.getDate(),/DTSTART:\\d{6}16T080000/.test(remindersICS()||'')]")
-      assert R['a14'][0]==16 and R['a14'][1]==16 and R['a14'][2],R['a14']
+      aviso14=await pg.evaluate("()=>{const e=document.getElementById('toast');return e&&e.classList.contains('on')?e.textContent.trim():null}")
+      R['a14']={'antes':antes14,'despues':await pg.evaluate(LEER14),'aviso':aviso14}
+      assert antes14[0]!=16 and antes14[2],R['a14']   # control: el ejemplo no trae ya el 16
+      assert R['a14']['despues']==antes14 and aviso14=='El día de pago va del 1 al 31.',R['a14']
       allerr+=errs; await ctx.close()
 
     R['errores_consola']=allerr

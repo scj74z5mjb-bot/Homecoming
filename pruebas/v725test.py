@@ -291,9 +291,9 @@ async def main():
     await pg.evaluate("shPay('d2',274100)"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','97050'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     rows=await pg.evaluate(M)
     R['rev_due_min']=[r[1] for r in rows]==[30900,274100,215000] and await pg.evaluate("(tab='debts',render(),[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Suman ₡520,000, tu pago del mes'))")
-    # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡305,000»; ahora la que queda en cero este mes (Tarjeta, ₡30,900) no es a quien va lo de más: va a la que sigue en ese plan (Préstamo Popular); los meses, del modelo independiente
+    # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡305,000»; ahora la que queda en cero este mes (Tarjeta, ₡30,900) no es a quien va lo de más: va a la que sigue en ese plan (Préstamo del banco); los meses, del modelo independiente
     ord_=await pg.evaluate("tab='debts';render();document.getElementById('planOrder').textContent"); S_=await pg.evaluate("JSON.parse(JSON.stringify(S))")
-    R['rev_libera_skips_cleared']=ord_==f'Lo de más va a Préstamo Popular. Terminás todo en unos {n_ref(S_,"2026-09-27")} meses.' and 'Tarjeta' not in ord_
+    R['rev_libera_skips_cleared']=ord_==f'Lo de más va a Préstamo del banco. Terminás todo en unos {n_ref(S_,"2026-09-27")} meses.' and 'Tarjeta' not in ord_
     # pagos de este mes de una deuda quitada siguen contando
     await estado(pg,"S.payments.forEach(p=>{if(p.debt==='d1')p.name='Tarjeta'});S.debts=S.debts.filter(d=>d.id!=='d1')")
     rows=await pg.evaluate(M)

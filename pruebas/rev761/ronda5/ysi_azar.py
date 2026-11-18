@@ -26,7 +26,7 @@ while True:
     try: srv = ThreadingHTTPServer(('127.0.0.1', port), functools.partial(H, directory=CARPETA)); break
     except OSError: continue
 threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http://127.0.0.1:{port}'
-YM = '2026-10'; NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde']
+YM = '2026-10'; NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde']
 FILAS = "()=>monthPayments().map(x=>({id:x.d.id,gone:!!x.d.gone,amount:x.amount,paid:!!x.paid}))"
 MES_FIN = "()=>{const P=plan(),e=planEndQ(S.debts,S.budget,S.method,P,monthPayments());return e.m+e.sh}"
 LEER = "k=>localStorage.getItem(k)"
@@ -132,7 +132,7 @@ def chequeo_86(st, filas, partes, todas):
 def mes_abs(ym, m): y, mm = map(int, ym.split('-')); k = mm - 1 + m - 1; return '%04d-%02d' % (y + k // 12, k % 12 + 1)
 def debs(st): return [dict(d, balance=D(str(d['balance']))) for d in st['debts']]
 
-NOMBRE_RE = '(Visa Roja|Banco Azul|Moto Verde)'
+NOMBRE_RE = '(Tarjeta Roja|Banco Azul|Moto Verde)'
 # K078 (13 nov): el lector de antes buscaba las frases largas de antes de las cajitas («Con ₡X quedan pagadas…», «Pagás ₡X menos de intereses»,
 # «Terminás N meses antes», «Esa plata va a»). Desde la v7.65 ¿Y si…? sale con cajitas (spec 6n.11, tabla T5) y ese lector no leía ningún caso:
 # 0 de 59, y la prueba salía con código 0 sin haber comparado nada. Este lee los textos de hoy (T5):

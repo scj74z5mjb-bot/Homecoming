@@ -23,8 +23,12 @@ async def main():
       r=await pg.evaluate("""(()=>{const g=id=>{const e=document.getElementById(id);return e?{inputmode:e.getAttribute('inputmode'),veces:(e.outerHTML.match(/inputmode=/g)||[]).length}:null};
         return {dDue:g('dDue'),dMin:g('dMin'),dBal:g('dBal'),dApr:g('dApr'),dIns:g('dIns')}})()""")
       # guardar sigue redondeando el día (R8-05 no se toca)
+      # v7.116 · 6bu.19 (b1-3): «15,5» ya no se guarda como 16: sale wz_err_due en dErr, la hoja sigue abierta y el día queda como estaba
+      r['due_antes']=await pg.evaluate("S.debts[0].due")
       await pg.fill('#dDue','15,5'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(300)
       r['due_guardado']=await pg.evaluate("S.debts[0].due")
+      r['due_aviso']=await pg.evaluate("[S.lang,(()=>{const e=document.getElementById('dErr');return e&&e.style.display!=='none'?e.textContent.trim():null})(),sheetOpen()]")
+      if await pg.evaluate("sheetOpen()"): await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       # deuda nueva desde Deudas: mismo campo
       await pg.evaluate("shDebt('')"); await pg.wait_for_timeout(300)
       r['nueva_dDue']=await pg.evaluate("document.getElementById('dDue').getAttribute('inputmode')")
@@ -32,7 +36,10 @@ async def main():
       assert r['dDue']['inputmode']=='numeric' and r['dDue']['veces']==1,r
       assert r['nueva_dDue']=='numeric',r
       for k in ('dMin','dBal','dApr','dIns'): assert r[k]['inputmode']=='decimal' and r[k]['veces']==1,r
-      assert r['due_guardado']==16,r
+      # v7.116 · 6bu.19: el día no cambia y el aviso es wz_err_due, el texto exacto de cada idioma
+      WZ_ERR_DUE={'es':'El día que toca pagar va del 1 al 31.','en':'The day the payment is due goes from 1 to 31.'}
+      assert r['due_antes']!=16 and r['due_guardado']==r['due_antes'],r
+      assert r['due_aviso'][0] in WZ_ERR_DUE and r['due_aviso'][1:]==[WZ_ERR_DUE[r['due_aviso'][0]],True],r
       allerr+=errs; await ctx.close()
     R['errores_consola']=allerr
     assert not allerr,allerr

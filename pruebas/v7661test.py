@@ -31,7 +31,7 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
      en los dos idiomas; sin errores (solo de noche)                         falla con ab39654: «… al mes hasta marzo.», 34 de 40 por idioma
   L  6p.9 (Wilmer 21 oct: «quita la línea del fondo»; «A» para el pago marcado): a 390x844 y 440x956, de noche y de día, en las 4 pestañas,
      38 hojas y los 6 pasos de Armá tu plan (datos de ejemplo, reloj fijo): ninguna raya doble (dos rayas a menos de 24 px sin nada entre ellas)
-     ni raya de fondo sin nada debajo hasta el borde de su tarjeta, caja u hoja; el Préstamo Popular abierto desde su pago del 15 de setiembre en
+     ni raya de fondo sin nada debajo hasta el borde de su tarjeta, caja u hoja; el Préstamo del banco abierto desde su pago del 15 de setiembre en
      Progreso y el anillo de «Lo que debés» con cada pedazo tocado: entre filas hay raya, la última no lleva, y la fila marcada tiene fondo
      --accent-soft, sin esquinas redondas ni relleno a los lados (el texto donde el de las otras)
                                      falla con ab39654: doble en Progreso (Carro y «Ver los 5 pagos», 13 px), raya de fondo en «Más» y en el
@@ -307,7 +307,7 @@ async def main():
                     if m.get('ultimos'): info[n] = m['ultimos']
                 await pg.evaluate("wiz=null;setScr=null;closeSheet(true);render()")
                 chk(f'L-{tema}-{w}-rayas', not malos, {'malos': malos, 'nVistas': len(vistas), 'ultimaFilaConRayaInfo': info})
-                # el Préstamo Popular abierto desde su pago del 15 de setiembre en Progreso (como en la captura de Wilmer)
+                # el Préstamo del banco abierto desde su pago del 15 de setiembre en Progreso (como en la captura de Wilmer)
                 await pg.evaluate("closeSheet(true);tab='progress';render()"); await pg.wait_for_timeout(400)
                 # v7.111 · spec 6cb (7) y 6cb.2: el historial ya no es la tarjeta #paysCard: es la fila «Historial de pagos ›», que abre la hoja de todos los
                 # pagos (shPays, #paysList); el pago del 15 de setiembre se toca ahí y abre la misma hoja de la deuda con ese pago marcado

@@ -383,7 +383,7 @@ async def q12(nueva):
 
 async def q13(nueva):
     """(16a) los números, cada uno en su hoja, con la misma validación de antes: salario 0 no se guarda; «1,200,000» sí; horas vacías → 173;
-       día 45 → 31 y 0 → 1; ahorro 75000.6 → 75001; lo básico. Cada uno vuelve a Ajustes con el valor nuevo."""
+       día 45 → 31 y 0 → 1 (v7.116 · 6bu.19: ya no, dicen day_range y el día queda); ahorro 75000.6 → 75001; lo básico. Cada uno vuelve a Ajustes con el valor nuevo."""
     ctx, pg, errs = await nueva(); R = {}
     await inyectar(pg, est_ajustes(hours=160))
     await abrir_ajustes(pg)
@@ -401,13 +401,26 @@ async def q13(nueva):
     R['ok_sal'] = await poner('Lo que te llega al mes', 'sSal', '1,200,000') and await pg.evaluate("S.salary") == 1200000
     R['ok_hrs'] = await poner('Horas que trabajás a la semana', 'sHrs', '') and await pg.evaluate("S.hours") == 173
     R['ok_ess'] = await poner('Lo básico al mes', 'sEss', '500000') and await pg.evaluate("S.essentials") == 500000
-    R['ok_dia45'] = await poner('Día de pago', 'sPay', '45') and await pg.evaluate("S.payday") == 31
-    R['ok_dia0'] = await poner('Día de pago', 'sPay', '0') and await pg.evaluate("S.payday") == 1
+    # v7.116 · 6bu.19 (b1-3): el día de pago va del 1 al 31; «45» y «0» ya no se guardan como 31 y 1: sale `day_range` en el `toast`,
+    # la hoja sigue abierta y el día queda en 24 (el de antes)
+    async def dia_malo(valor):
+        await fila(pg, 'Día de pago')
+        await pg.fill('#sPay', valor); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+        r = await pg.evaluate("()=>{const e=document.getElementById('toast');return [S.payday,sheetOpen(),e&&e.classList.contains('on')?e.textContent.trim():null]}")
+        if await pg.evaluate("sheetOpen()"):
+            await pg.evaluate("closeSheet(true)"); await esperar(pg, 500)
+        if not await pg.evaluate("!!document.querySelector('#view .set-scr')"):
+            await abrir_ajustes(pg)
+        return r
+    R['dia45'] = await dia_malo('45')
+    R['ok_dia45_day_range'] = R['dia45'] == [24, True, 'El día de pago va del 1 al 31.']
+    R['dia0'] = await dia_malo('0')
+    R['ok_dia0_day_range'] = R['dia0'] == [24, True, 'El día de pago va del 1 al 31.']
     R['ok_ahorro'] = await poner('Ahorro al mes', 'sFund', '75000.6') and await pg.evaluate("S.fund.monthly") == 75001
     R['filas'] = (await filas(pg))[:6]
-    R['ok_filas_nuevas'] = R['filas'] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,200,000', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡500,000', 'Día de pago 1', 'Ahorro al mes ₡75,001']
+    R['ok_filas_nuevas'] = R['filas'] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,200,000', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡500,000', 'Día de pago 24', 'Ahorro al mes ₡75,001']   # v7.116 · 6bu.19: el día sigue en 24 (antes «Día de pago 1»)
     await pg.reload(); await esperar(pg, 700)
-    R['ok_guardado'] = await pg.evaluate("[S.salary,S.hours,S.essentials,S.payday,S.fund.monthly]") == [1200000, 173, 500000, 1, 75001]
+    R['ok_guardado'] = await pg.evaluate("[S.salary,S.hours,S.essentials,S.payday,S.fund.monthly]") == [1200000, 173, 500000, 24, 75001]   # v7.116 · 6bu.19: el día sigue en 24 (antes 1)
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -1370,11 +1383,19 @@ async def q46(nueva):
         await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)   # v7.66 · spec 6o.2 b
         await pg.fill('#sSal', '1000000000000000000000')
         await pg.click('#sheetBody [data-action=ing-save]'); await esperar(pg, 700)
-        await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 600)
+        # v7.116 · 6bu.6 (Wil, b2-3, 06:22:15Z): el salario va de ₡10,000 a ₡50,000,000; 22 cifras no se guardan y sale `sal_range` en el `toast` (6bu.2 c)
+        R[f'sal_{W}'] = await pg.evaluate("()=>{const e=document.getElementById('toast');return [S.salary,e&&e.classList.contains('on')?e.textContent.trim():null]}")
+        R[f'ok_{W}_22_cifras_sal_range_y_no_guarda'] = R[f'sal_{W}'] == [1450000, 'Revisá el salario: tiene que ser lo que te entra al mes, por ejemplo 450.000.']
+        # v7.116 · 6bu.10: un salario viejo de 22 cifras (de antes o de un archivo) se sigue mostrando como hoy; las filas se miden con ese dato, puesto por código
+        await pg.evaluate("closeSheet(true);S.salary=1000000000000000000000;save();render()"); await esperar(pg, 400)   # v7.116: la hoja se cierra sin «Atrás» (con lo escrito, «Atrás» podría preguntar «¿Salir sin guardar?»)
+        if not await pg.evaluate("!!document.querySelector('#view .set-scr')"):
+            await abrir_ajustes(pg)
+        await esperar(pg, 600)
         m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#view .set-scr .door')].map(b=>{const d=b.querySelector('.dl').getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
           return {filas:o,sw:[document.documentElement.scrollWidth,document.documentElement.clientWidth]}}""")   # spec 6l T4d
         R[f'w{W}'] = m
         R[f'ok_{W}_rotulos_enteros'] = all(f[1] >= 60 for f in m['filas']) and m['sw'][0] <= m['sw'][1] + 1
+        R[f'ok_control_{W}_se_mide_con_22_cifras'] = await pg.evaluate("S.salary===1e21")   # v7.116 · 6bu.10: las filas se midieron con el salario de 22 cifras
         R['errores_' + str(W)] = errs; await ctx.close()
     return R
 

@@ -12,6 +12,8 @@ que dar lo mismo en cada pantalla:
            mes.» y «Terminás todo en 1 mes.»; en inglés «Everything is paid this month.» y «… in 1 month.»)
   p2       Armá tu plan, paso 2 (con 0 de más): «Pagando {mins} al mes, terminás en {n} meses ({fecha}).» / «este mes ({fecha})» / «en 1 mes ({fecha})»;
            con lo de más y mínimos que no terminan (caso «ends»): «Con eso terminás …»
+           (v7.116, spec 6bu.9: si al escribir 0 el campo cambia y los mínimos ya pagan todo este mes, caso n0_sin, la línea es el aviso
+           «Con ese monto pagás todas tus deudas de una vez.» y no lleva fecha; con la v7.115 sale la frase y el caso falla)
   p4       paso 4: «la ves en cero en {n} meses» de la primera deuda (= en que mes la deuda queda en cero del paso 5, menos el mes de hoy)
   p5       paso 5: debajo de «Terminás» (fecha corta): «en {n} meses», «en 1 mes» o «este mes»; «{deuda} queda en cero en {fecha}»
   tus_int  Progreso › Tus intereses: «terminás en 1 año y 7 meses» con tu plan, y con solo el mínimo (el más largo de los planes de cada
@@ -115,6 +117,10 @@ def frase_p2(n, lang, mins, ends):
     return f'With that you finish {x}.' if ends else f'Paying {mins} a month, you finish {x}.'
 
 
+# v7.116 · spec 6bu.11 (aprobado por Wil): el aviso de 6bu.9, «lo de más que paga todo de una vez»
+WZ_BUDGET_ALL = {'es': 'Con ese monto pagás todas tus deudas de una vez.', 'en': 'With that amount you pay off all your debts at once.'}
+
+
 # ---------------------------------------------------------------- el diseño de cada caso (deudas que terminan en M meses)
 MINS = 15000
 
@@ -194,9 +200,11 @@ async def leer_deudas(pg):
 
 
 async def leer_p2(pg, extra):
+    """(paso, la nota del resultado, lo que el campo traía antes de escribir). v7.116: devuelve también la nota entera (todas las .brk-note)."""
     st = await pg.evaluate(JS_PASO, 2); await pg.wait_for_timeout(400)
+    antes = await pg.evaluate("()=>{const e=document.getElementById('wBudget');return e?e.value:null}")
     await pg.fill('#wBudget', str(extra)); await pg.wait_for_timeout(600)
-    return st, await pg.evaluate("()=>{const e=document.querySelector('#wBudgetR .brk-note');return e?e.innerText:null}")
+    return st, await pg.evaluate("()=>{const e=[...document.querySelectorAll('#wBudgetR .brk-note')];return e.length?e.map(x=>x.innerText).join(' '):null}"), antes
 
 
 async def leer_p4(pg):
@@ -259,13 +267,21 @@ async def un_caso(N, R, tg, M, paga, lang, tema, W, kind='zero'):
     # --- Armá tu plan, paso 2
     nd = None
     if p2_sale:
-        st, nota = await leer_p2(pg, extra if kind == 'ends' else 0)
-        esp2 = frase_p2(nw, lang, money(mins * 100), kind == 'ends')
-        ok(R, f'{tg}_p2', st == 2 and norm(nota) == esp2, {'paso': st, 'visto': norm(nota), 'esperado': esp2})
-        sin_par = re.sub(r'\(.*?\)', '', nota or '')
-        nd = n_de_fecha(nota or '', lang)
-        ok(R, f'{tg}_p2_n_igual_a_su_fecha', nd == nw and n_de_texto(sin_par) == nd,
-           {'N_de_la_fecha': nd, 'N_del_texto': n_de_texto(sin_par), 'esperado': nw})
+        escrito = extra if kind == 'ends' else 0
+        st, nota, antes = await leer_p2(pg, escrito)
+        # v7.116 · spec 6bu.9 (b2-7; 116-Q56 a Q58): si la persona cambió el campo (lo escrito no es lo que traía) y con los mínimos más lo
+        # escrito el plan termina este mes (modelo: Pw de 1 mes; las deudas tienen saldo, así que con ₡0 no termina y no es «sin nada que
+        # pagar»), la línea del resultado es el aviso wz_budget_all (texto de 6bu.11) y no la frase con la fecha.
+        todo = Pw['meses'] == 1 and str(antes) != str(escrito)
+        esp2 = WZ_BUDGET_ALL[lang] if todo else frase_p2(nw, lang, money(mins * 100), kind == 'ends')
+        ok(R, f'{tg}_p2', st == 2 and norm(nota) == esp2, {'paso': st, 'visto': norm(nota), 'esperado': esp2, 'campo_antes': antes, 'escrito': escrito})
+        if todo:
+            R[f'v_{tg}_p2_n'] = 'el aviso de 6bu.9 no lleva fecha: no se compara N'
+        else:
+            sin_par = re.sub(r'\(.*?\)', '', nota or '')
+            nd = n_de_fecha(nota or '', lang)
+            ok(R, f'{tg}_p2_n_igual_a_su_fecha', nd == nw and n_de_texto(sin_par) == nd,
+               {'N_de_la_fecha': nd, 'N_del_texto': n_de_texto(sin_par), 'esperado': nw})
     else:
         R['v_p2'] = 'no se compara: mínimos %d (con el pago) y %d (sin él)' % (mins, mins_sin)
     if kind != 'ends':

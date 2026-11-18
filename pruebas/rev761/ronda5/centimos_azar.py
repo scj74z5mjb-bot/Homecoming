@@ -28,7 +28,7 @@ def servir(app):
 APP = os.path.abspath(os.environ['APP']); APP2 = os.path.abspath(os.environ['APP2']) if os.environ.get('APP2') else None
 MODO = os.environ.get('MODO', 'cero')
 HOY, YM = '2026-10-14', '2026-10'
-NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde', 'Casa Gris']
+NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde', 'Casa Gris']
 def r0(x): return int(D(str(x)).quantize(D(1), rounding='ROUND_HALF_UP'))
 def piso(x): return int(D(str(x)).to_integral_value(ROUND_FLOOR))
 

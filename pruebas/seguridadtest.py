@@ -165,6 +165,8 @@ try:
         # 11) un monto de 400 dígitos no queda infinito
         B.evaluate("shIng(true);$('sSal').value='9'.repeat(400);document.querySelector('[data-action=ing-save]').click()")   # 16a (6l Q): la hoja chica del salario; v7.66 · spec 6o.2 b: sus campos (shIng(true), detrás de «Cambiar») y su «Guardar» (ing-save)
         R['11_monto_infinito'] = B.evaluate("isFinite(S.salary)&&S.salary===1234567")
+        # v7.116 · 6bu.6 (Wil, b2-3): 400 nueves no caben en el rango del salario (₡10,000 a ₡50,000,000): además de no guardarse, sale `sal_range` en el `toast` (6bu.2 c)
+        R['11_sal_range'] = B.evaluate("(()=>{const e=$('toast');return !!e&&e.classList.contains('on')&&e.textContent.trim()==='Revisá el salario: tiene que ser lo que te entra al mes, por ejemplo 450.000.'})()")
         ca.close(); cb.close()
 
         # 10) v7.45 · restaurar un archivo con un idioma que no existe: dice que no es un respaldo y la app sigue (también al recargar)
@@ -227,7 +229,7 @@ print(json.dumps(R, ensure_ascii=False, indent=1))
 malos = [k for k, v in R.items() if k.endswith('_hits') and v] + (['errores_de_pagina'] if R.get('errores_de_pagina') else [])
 if R.get('5_clave_joined'): malos.append('5_clave_joined')   # una clave de rescate con HTML no se acepta
 malos += [k for k in ('1_cur_rechazado_al_conectar','2_id_rechazado','3_fecha_rechazado','4_method_rechazado') if R.get(k) is not True]   # v7.45: el plan malo no se conecta
-malos += [k for k in ('8_proto_no_entra','9_fecha_no_tumba','9_bueno_vuelve_a_entrar','10_dice_que_no_es_respaldo','10_sigue_al_recargar','11_monto_infinito') if R.get(k) is not True]
+malos += [k for k in ('8_proto_no_entra','9_fecha_no_tumba','9_bueno_vuelve_a_entrar','10_dice_que_no_es_respaldo','10_sigue_al_recargar','11_monto_infinito','11_sal_range') if R.get(k) is not True]   # v7.116 · 6bu.6: 11_sal_range
 malos += [k for k in ('8_subio_proto','9_subio_fecha','9_subio_bueno') if R.get(k) != 200]
 malos += [k for k,v in R.items() if k.startswith('13_t1_') and v is not True]
 if R.get('13_validador_ok') is not True: malos.append('13_validador_ok')
