@@ -60,7 +60,10 @@ async def main(R):
       if puerta:   # v8 · spec 6v8.1 fila 24: la fila va en un grupo que entra cerrado; se abre tocando su rótulo, como una persona
         cab=await pg.evaluate("a=>{const b=document.querySelector('#view [data-action='+a+']'),c=b&&b.closest('.aj-cuerpo');return c&&c.hidden?'#'+c.id.replace('ajCuerpo-','ajCab-'):null}",puerta)
         if cab: await pg.click(cab); await w(pg,150)
-        await pg.click(f'#view [data-action={puerta}]'); await w(pg)   # spec 6l T4d: las filas de Ajustes van en la pantalla
+        # v8 · spec 6v8.40 (fila 45): la fila vive en la pantalla de su grupo («Tus datos», «Ayuda»…), que se abre con la fila del grupo; sin la capa 67, en el grupo mismo
+        pant=await pg.evaluate("a=>{const b=document.querySelector('#view .aj-grupo [data-action='+a+']'),g=b&&b.closest('.aj-grupo'),ir=g&&g.querySelector('.reac-ir');if(!ir)return false;ir.click();return true}",puerta)
+        if pant: await w(pg,500); await pg.click(f'#sheet.open [data-action={puerta}]'); await w(pg)
+        else: await pg.click(f'#view [data-action={puerta}]'); await w(pg)   # spec 6l T4d: las filas de Ajustes van en la pantalla
     async def raros(pg):
       out=[]
       for tb in ('today','debts','savings','progress'):
