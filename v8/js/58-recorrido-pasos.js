@@ -10,6 +10,7 @@
        salen los consejos de esa pestaña (tourBack).
    (6) (arreglo del 17 nov, regla 10 de la capa 59) «Tu ahorro de emergencia» de Progreso dice qué parte suya no se puede cortar (keep): la barrita con
        sus marcas y los botones «Agregué» y «Usé», que es lo que su frase nombra. Si el bloque no cabe, el marco se corta por arriba y no por abajo.
+       También dice cuál es su monto (monto: la cifra del ahorro): si hay que cortar, el corte lo deja adentro cuando cabe (Wil, 17 nov 20:33:57Z).
    window.__v8Rec39 = false apaga esta capa y la 59 (pruebas: MUTANTE=1). __v8Rec39Sordo, __v8Rec39NoFila y __v8Rec39SinConsejos apagan un toque cada uno. */
 (function(){
   if (typeof TIPS !== 'object' || typeof tourBack !== 'function' || typeof tourMark !== 'function') return;
@@ -39,7 +40,7 @@
   TIPS.savings = function () { const L = O.savings.apply(this, arguments); if (!on()) return L;
     return L.map(x => x && x.t === 'ct_mn2_t' ? Object.assign({}, x, { b: x.b === 'ct_mn2p_b' ? 'rec_mn2p_b' : 'rec_mn2_b' }) : x).concat([pasoAnotar()]); };
   if (typeof O.progress === 'function') TIPS.progress = function () { const L = O.progress.apply(this, arguments); if (!on()) return L;
-    return L.map(x => x && x.t === 'ct_prog_fd_t' ? Object.assign({}, x, { keep: '.fundbar,.fundmarks,[data-action=fund]' }) : x); };
+    return L.map(x => x && x.t === 'ct_prog_fd_t' ? Object.assign({}, x, { keep: '.fundbar,.fundmarks,[data-action=fund]', monto: '.big' }) : x); };
   TIPS.pro = function () { const L = O.pro.apply(this, arguments); if (!on() || !L.length) return L;
     const f = '#view #payOrder .row-btn[data-action="ess"]'; return [{ sel: f, tap: f, t: 'pro_t1_t', b: 'rec_pro_b', responde: true }]; };
 

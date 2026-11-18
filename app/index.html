@@ -8432,6 +8432,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
        salen los consejos de esa pestaña (tourBack).
    (6) (arreglo del 17 nov, regla 10 de la capa 59) «Tu ahorro de emergencia» de Progreso dice qué parte suya no se puede cortar (keep): la barrita con
        sus marcas y los botones «Agregué» y «Usé», que es lo que su frase nombra. Si el bloque no cabe, el marco se corta por arriba y no por abajo.
+       También dice cuál es su monto (monto: la cifra del ahorro): si hay que cortar, el corte lo deja adentro cuando cabe (Wil, 17 nov 20:33:57Z).
    window.__v8Rec39 = false apaga esta capa y la 59 (pruebas: MUTANTE=1). __v8Rec39Sordo, __v8Rec39NoFila y __v8Rec39SinConsejos apagan un toque cada uno. */
 (function(){
   if (typeof TIPS !== 'object' || typeof tourBack !== 'function' || typeof tourMark !== 'function') return;
@@ -8461,7 +8462,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   TIPS.savings = function () { const L = O.savings.apply(this, arguments); if (!on()) return L;
     return L.map(x => x && x.t === 'ct_mn2_t' ? Object.assign({}, x, { b: x.b === 'ct_mn2p_b' ? 'rec_mn2p_b' : 'rec_mn2_b' }) : x).concat([pasoAnotar()]); };
   if (typeof O.progress === 'function') TIPS.progress = function () { const L = O.progress.apply(this, arguments); if (!on()) return L;
-    return L.map(x => x && x.t === 'ct_prog_fd_t' ? Object.assign({}, x, { keep: '.fundbar,.fundmarks,[data-action=fund]' }) : x); };
+    return L.map(x => x && x.t === 'ct_prog_fd_t' ? Object.assign({}, x, { keep: '.fundbar,.fundmarks,[data-action=fund]', monto: '.big' }) : x); };
   TIPS.pro = function () { const L = O.pro.apply(this, arguments); if (!on() || !L.length) return L;
     const f = '#view #payOrder .row-btn[data-action="ess"]'; return [{ sel: f, tap: f, t: 'pro_t1_t', b: 'rec_pro_b', responde: true }]; };
 
@@ -8516,15 +8517,18 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
         al lugar a donde viaja la página y al borde de arriba del marco. No comprobado en iPhone: en las pruebas la barra es simulada;
      10. (arreglo del 17 nov) un paso puede decir qué parte suya no se puede cortar (keep, un selector; lo pone la capa 58). Si lo iluminado no cabe y
         esa parte está al final, la página viaja hasta dejar el final de lo iluminado sobre la tarjeta y el marco se corta por ARRIBA, entre dos filas
-        enteras (la regla 4 al revés). Si la parte no cabe ni así, el paso se corta por abajo, como siempre.
+        enteras (la regla 4 al revés). Si la parte no cabe ni así, el paso se corta por abajo, como siempre. El corte nunca sube el marco sobre el aire del
+        encabezado (6p.1 c: 48 px en la app instalada o con barra de estado) ni deja asomando el borde de la tarjeta (regla 3). El paso también puede
+        decir cuál es su monto (monto): el corte lo deja adentro cuando cabe, y la tarjeta pasa a la compacta si la de siempre no deja lo iluminado entero
+        debajo del aire (Wil, 17 nov 20:33:57Z: el monto no queda fuera del marco).
    Envuelve tourGeo y tourLay de la base (regla: solo v8/) y vuelve a llamar a tourFrame con la caja nueva. Cuando la página viaja más de 40 px, el
    marco del viaje es el de la app y al llegar pasa al ajustado: con «Siguiente» el viaje va apagado (6l T5, E02), así que no se ve.
    Al abrir con «?» desde otro punto de la página el marco sí se ve subir: va en la página y lleva la caja ajustada desde el primer cuadro (tourtest, tarrito).
-   Las pruebas apagan una regla a la vez con <html data-rec39off="borde|corte|barra|asoma|globo|iphone|parte"> (pruebas/v8/rec39/auditar.cjs, SAB=). Sin colores nuevos. */
+   Las pruebas apagan una regla a la vez con <html data-rec39off="borde|corte|barra|asoma|globo|iphone|parte|aire|pegada|monto|compacta|cenido"> (pruebas/v8/rec39/auditar.cjs, SAB=). Sin colores nuevos. */
 (function(){
   if(typeof tourGeo!=='function'||typeof tourLay!=='function'||typeof tourFrame!=='function'||typeof tourRect!=='function') return;
   const on=()=>window.__v8Rec39!==false;
-  const $i=id=>document.getElementById(id), GAP=12, PAD=9, MIN=8, MINCAJA=50;
+  const $i=id=>document.getElementById(id), GAP=12, PAD=9, MIN=8, MINCAJA=50, MONTO=4;
   const apagado=()=>document.documentElement.dataset.rec39off||'';   // para las pruebas: apaga UN arreglo y se ve fallar su regla (auditar.cjs, SAB=)
   const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
   // regla 9 · el alto de la barra de estado del iPhone, en px: lo que mide una sonda con height:var(--rec39-barra) (55-recorrido.css). Se mide un elemento
@@ -8574,13 +8578,22 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   // regla 10 · la parte del paso que no se puede cortar (keep): su caja, en la pantalla de ahora
   function parteDe(el){ const x=typeof tourL==='object'&&tourL?tourL[tourI]:null, s=x&&x.keep; if(!s||apagado()==='parte') return null; let t=1e9,b=-1e9; const R=[];
     try{ el.querySelectorAll(s).forEach(e=>{ if(vis(e)){ const q=e.getBoundingClientRect(); R.push(q); t=Math.min(t,q.top); b=Math.max(b,q.bottom); } }); }catch(e){ return null; }
-    return b>t?{top:t,bottom:b,R}:null; }
+    if(!(b>t)) return null;
+    // el monto del paso (monto, un selector; lo pone la capa 58): m, dónde empieza su tinta; mAnt, dónde termina la tinta que tiene encima
+    let m=null, mAnt=-1e9; if(x.monto&&apagado()!=='monto') try{ const e=el.querySelector(x.monto), Lm=e&&vis(e)?lineas(e):[];
+      if(Lm.length){ m=Math.min.apply(null,Lm.map(q=>q.top)); lineas(el,p=>e.contains(p)).forEach(q=>{ if(q.bottom<=m+.5) mAnt=Math.max(mAnt,q.bottom); }); } }catch(e){ m=null; }
+    return {top:t,bottom:b,R,m,mAnt}; }
   // regla 10 · el corte por arriba (la regla 4 al revés): el marco empieza entre dos filas enteras, a 8 px o más de la tinta que deja adentro y a 3 px o
-  // más de la que deja afuera, nunca más arriba que techo, y con la parte que no se puede cortar entera adentro. De los cortes que sirven, el más alto
+  // más de la que deja afuera, nunca más arriba que techo, y con la parte que no se puede cortar entera adentro. De los cortes que sirven, el más alto.
+  // Regla 3: el corte no deja asomando el borde de arriba de la tarjeta. Una fila pegada a ese borde (a 32 px o menos, la cuenta de cajaEntera) no puede ser
+  // la primera de adentro: el marco tendría que abrazar el borde y no cabe. El corte baja a la primera fila que no va pegada
   function corteArriba(el,y0,y1,techo,K){ if(y0>=techo-.5) return y0;   // cabe entero: no se corta
-    let mejor=null; const B=bandas(el,K.R), kTop=K.top;
+    let mejor=null; const B=bandas(el,K.R), kTop=K.top, A=apagado()==='pegada'?null:(esTarjeta(el)?el:tarjetaDe(el)), aT=A?A.getBoundingClientRect().top:-1e9;
     B.forEach((u,k)=>{ const ant=B[k-1], lim=ant?(u[2]||ant[2]?ant[1]:ant[1]+3):-1e9, c=Math.max(u[0]-PAD,lim,techo);
-      if(c<=u[0]-(u[2]?0:8)+.01&&c<=kTop-8+.01&&y1-c>=MINCAJA&&(mejor==null||c<mejor)) mejor=c; });
+      if(u[0]-aT>32+.01&&c<=u[0]-(u[2]?0:8)+.01&&c<=kTop-8+.01&&y1-c>=MINCAJA&&(mejor==null||c<mejor)) mejor=c; });
+    // el monto adentro (Wil, 17 nov 20:33:57Z): un corte más, justo encima del monto, aunque el rótulo le quede a menos de 11 px (son dos filas enteras
+    // que la cuenta de bandas junta). El marco empieza a MONTO px o más de la tinta del monto y a 3 px o más de la tinta que deja afuera
+    if(K.m!=null){ const c=Math.max(K.m-PAD,K.mAnt+3,techo); if(K.m-aT>32+.01&&c<=K.m-MONTO+.01&&c<=kTop-8+.01&&y1-c>=MINCAJA&&(mejor==null||c<mejor)) mejor=c; }
     return mejor; }
   function cajaPagina(el,side,corte){
     const vw=document.documentElement.clientWidth; let {x0,y0,x1,y1,modo}=cajaEntera(el), entero=false;
@@ -8616,6 +8629,18 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   // a 17 px o más de la barra (8 del marco a la barra y 9 del marco a lo iluminado). Solo cuando la página viaja; si lo iluminado ya se veía, no se mueve.
   // Regla 10: si lo iluminado no cabe y el paso trae keep, la página viaja hasta dejar el final de lo iluminado sobre la tarjeta (CONS lo recuerda para ajusta)
   let CONS=null;
+  // regla 10 y 6p.1 c · el aire del encabezado (48 px en la app instalada): cuando la página viaja, lo iluminado queda debajo de ese aire y el marco, PAD más
+  // arriba. Es la cuenta de tourFit de la base: el relleno de arriba de .brand-bar (14 px o más) más el relleno del body. Sin barra de estado (inset 0) y sin la app
+  // instalada da 14 y no cambia nada. Con barra de estado (inset mayor que 0) la base también deja los 48 px (su línea 43): ahí da 48 más la barra
+  const aire=()=>{ if(apagado()==='aire') return 0; const hb=document.querySelector('.brand-bar'); return Math.max(14,hb?parseFloat(getComputedStyle(hb).paddingTop)||0:0)+(parseFloat(getComputedStyle(document.body).paddingTop)||0); };
+  // regla 10 y 6l G · la tarjeta compacta. La base la pone cuando la de siempre no cabe con lo iluminado entero, pero su cuenta no sabe del aire del
+  // encabezado ni de la barra de estado. En un paso con keep se cuenta otra vez con ese techo: si la tarjeta de siempre no deja lo iluminado entero
+  // debajo del aire, va la compacta. Con inset 0 y sin la app instalada esta cuenta pide menos que la de la base y no cambia nada
+  if(typeof tourCmp==='function'){ const cmp0=tourCmp;
+    tourCmp=function(el){ const h=cmp0.apply(this,arguments), c=$i('tour'); if(!on()||!el||!c||el.closest('.tabs')||c.classList.contains('cmp')||apagado()==='compacta'||!parteDe(el)) return h;
+      const n=document.querySelector('.tabs'), piso=(n?n.getBoundingClientRect().top:innerHeight)-4, techo=Math.max(barra()+MIN,aire()-PAD);
+      if(tourRect(el).height+2*PAD+GAP+c.offsetHeight<=piso-techo) return h;
+      c.classList.add('cmp'); if(c.clientWidth>=440) c.classList.add('cmp1'); return c.offsetHeight; }; }
   const pisoDe=()=>{ const n=document.querySelector('.tabs'); return (n?n.getBoundingClientRect().top:innerHeight)-4-$i('tour').offsetHeight-GAP; };
   if(typeof tourFit==='function'&&typeof pgY==='function'&&typeof pgH==='function'){ const fit0=tourFit;
     tourFit=function(el){ CONS=null; let sy=fit0.apply(this,arguments); if(!on()||!el||el.closest('.tabs')) return sy;
@@ -8625,10 +8650,17 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
       // ¿la app lo va a dar por «muy alto» después del viaje de siempre? (la misma cuenta de tourLay: ni debajo ni encima cabe la tarjeta)
       const E=cajaEntera(el), piso=pisoDe(), d=y-sy, r=tourRect(el), g=tourGeo(sy), ch=$i('tour').offsetHeight, v0=r.top-9+d, v1=r.bottom+9+d;
       const alta=!(v1+10+ch<=g.bot0)&&!(v0-10-ch>=g.top0)&&!(innerWidth>innerHeight&&v1+10+ch<=g.bot1);
-      if(!alta||E.y1+d-PAD+2<=piso||K.bottom>E.y1+.5) return sy;   // no es muy alto, o cabe con el marco ceñido (regla 8), o la parte no está dentro de la caja
-      const want=Math.max(0,Math.round(y+E.y1-piso)), techo=tourGeo(want).top0-2, sube=E.y1-piso; if(corteArriba(el,E.y0,E.y1,techo+sube,K)==null) return sy;   // la parte no cabe ni cortando por arriba
+      // 6p.1 c: después del viaje la base ya no lo da por «muy alto» (la tarjeta cabe debajo), pero lo iluminado quedó sobre el aire del encabezado (app
+      // instalada, o barra de estado con inset: 48 px). Ahí sigue la regla 10 y el marco se corta por arriba. Con inset 0 y sin la app instalada no cambia nada
+      const tA=aire()-PAD, sobre=tA>g.top0-2+.5&&E.y0+d<tA-.5;
+      if(((!alta||E.y1+d-PAD+2<=piso)&&!sobre)||K.bottom>E.y1+.5) return sy;   // no es muy alto, o cabe con el marco ceñido (regla 8), o la parte no está dentro de la caja
+      let want=Math.max(0,Math.round(y+E.y1-piso)), ce=0; const techo=Math.max(tourGeo(want).top0-2,aire()-PAD), sube=E.y1-piso, c0=corteArriba(el,E.y0,E.y1,techo+sube,K); if(c0==null) return sy;   // la parte no cabe ni cortando por arriba
+      // el monto adentro: si con el marco de siempre el monto queda afuera, se prueba el marco ceñido (regla 8: hasta 2 px del último botón) y la tarjeta
+      // a MIN px del marco (el mínimo de la franja, como en el último recurso de ajusta). Solo se usa si así el monto entra
+      if(K.m!=null&&c0>K.m-MONTO+.01&&apagado()!=='cenido'){ const y1t=K.bottom+2, pisoT=piso+GAP-MIN, wantT=Math.max(0,Math.round(y+y1t-pisoT)), cT=corteArriba(el,E.y0,y1t,Math.max(tourGeo(wantT).top0-2,aire()-PAD)+y1t-pisoT,K);
+        if(cT!=null&&cT<=K.m-MONTO+.01){ want=wantT; ce=1; } }
       const v=$i('view'), max=pgH()-innerHeight; if(want>max&&v){ const pb=parseFloat(getComputedStyle(v).paddingBottom)||0; if(!v.style.paddingBottom) v.dataset.padBase=pb; v.style.paddingBottom=Math.ceil(pb+want-max)+'px'; }   // el relleno de abajo del recorrido, como tourFit
-      CONS={i:tourI,el}; return want; }; }
+      CONS={i:tourI,el,ce}; return want; }; }
 
   tourLay=function(sy,anim,vuelo){
     const r=lay0.apply(this,arguments);
@@ -8647,12 +8679,12 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     const lr=L.getBoundingClientRect(), b=h._b, W=document.documentElement.clientWidth, HL=parseFloat(L.style.height)||document.documentElement.clientHeight;
     const A={x0:b.x+lr.left,y0:b.y+lr.top,x1:b.x+b.w+lr.left,y1:b.y+b.h+lr.top};   // la caja de la app, en la pantalla de ahora
     const ch=c.getBoundingClientRect().height, g=falta?tourGeo(sy):tourGeo(), cfx=c.classList.contains('fx');   // g: la pantalla del final
-    let gap=GAP; const pone=F=>{ let want=null; if(side==='below'||side==='tall') want=F.y1+gap; else if(side==='above'||side==='tab') want=F.y0-gap-ch; return want; };
+    const ce=cons&&CONS.ce?1:0, gap0=ce?MIN:GAP; let gap=gap0; const pone=F=>{ let want=null; if(side==='below'||side==='tall') want=F.y1+gap; else if(side==='above'||side==='tab') want=F.y0-gap-ch; return want; };
     const franja=()=>side==='below'?[F.y1,want]:[want+ch,F.y0];   // la franja de verdad entre el marco y la tarjeta
     let F=null, side=c.dataset.side, want;
     // regla 10: el marco llega hasta el final de lo iluminado y empieza en el corte de arriba; la tarjeta va debajo, a 4 px o más de la barra
-    if(cons){ const E=cajaEntera(el), K=parteDe(el), cut=K?corteArriba(el,E.y0,E.y1,g.top0-2+falta,K):null;
-      if(cut!=null){ F=clamp(Object.assign(E,{y1:Math.min(E.y1,Math.floor(pisoDe()+falta)),cons:1,arriba:cut>E.y0+.5,y0:cut}),W); side='below'; } }
+    if(cons){ const E=cajaEntera(el), K=parteDe(el), y1m=K&&ce?K.bottom+2:E.y1, cut=K?corteArriba(el,E.y0,y1m,Math.max(g.top0-2,aire()-PAD)+falta,K):null;
+      if(cut!=null){ F=clamp(Object.assign(E,{y1:Math.min(y1m,Math.floor(pisoDe()+falta)+GAP-gap0),cons:1,arriba:cut>E.y0+.5,y0:cut}),W); side='below'; } }
     if(!F) F=enBarra?cajaBarra(el):cajaPagina(el,side,side==='tall'?A.y1:null);
     // regla 9: con la barra de estado hay menos alto y pasa más que la app dé por «muy alto» un paso que con el marco ceñido cabe entero (regla 8). Ahí la franja
     // entre el marco y la tarjeta se limpia como en cualquier paso con la tarjeta debajo (regla 3). Sin barra no cambia nada
@@ -8670,7 +8702,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
       // último recurso: dos tarjetas de la página a 10 px una de otra no dejan una franja de 12 limpia. La tarjeta del recorrido se acerca a 8 px
       // (el mínimo) y tapa el borde vecino entero, en vez de dejarlo asomando
       const limpia=()=>{ const s=franja(); return !sucio(el,s[0],s[1],Math.min(F.x0,14),Math.max(F.x1,W-14)); };
-      if(!limpia()){ gap=MIN; want=pone(F); if(!limpia()){ gap=GAP; want=pone(F); } } }
+      if(!limpia()){ gap=MIN; want=pone(F); if(!limpia()){ gap=gap0; want=pone(F); } } }
     document.documentElement.dataset.rec39modo=F.modo+(F.arriba?' arriba':'');
     if(vuela){ F.y0-=dy; F.y1-=dy; if(want!=null) want-=dy; }
     frame0(F.x0-lr.left,F.y0-lr.top,F.x1-lr.left,F.y1-lr.top,W,HL,vuela?{dy:0}:null);
