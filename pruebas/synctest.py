@@ -28,7 +28,7 @@ async def main():
       return ctx,pg
     async def w(pg,ms=300): await pg.wait_for_timeout(ms)
     async def settings(pg): await pg.evaluate("closeSheet(true);shSettings();shSync()"); await w(pg)  # v7.52 · Ajustes B: el respaldo vive detrás de «Tu respaldo ›»
-    async def more(pg): await pg.evaluate("closeSheet(true);shSettings();(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await w(pg)
+    async def more(pg): await pg.evaluate("closeSheet(true);shSettings();(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await w(pg)
     shared="JSON.stringify(shared())"
 
     # 1) teléfono A: activar
@@ -136,7 +136,7 @@ async def main():
     await ce.close()
 
     # 8) borrar todo con respaldo avisa que la copia sigue; borrar la copia del servidor
-    await more(A); await A.click('[data-action=reset]'); await w(A)
+    await more(A); await A.click('#sheet.open [data-action=reset]'); await w(A)
     R['reset_says_copy_stays']='La copia cerrada sigue en el servidor' in await A.evaluate("$('confirmText').textContent")
     await A.click('#confirmNo'); await w(A)
     vid2=await A.evaluate("SYK.vid")

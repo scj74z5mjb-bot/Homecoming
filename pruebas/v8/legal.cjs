@@ -287,6 +287,7 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
     await cab.asElement().click(); await pg.waitForTimeout(400);
     const F = await pg.evaluate(FILA, L), f0 = await pg.evaluate(forma);
     ok('4 «Tus datos» se abre tocando su rótulo', F.abierto, `${k}: ${f0}`);
+    ok('4 «Tus datos» abre su pantalla (fila 45, 6v8.40)', F.pant, `${k}: ${f0}`);
     ok('4 la primera fila de «Tus datos» dice lg_row', F.t0 === L.lg_row, `${k}: «${F.t0}»`);
     ok('4 la fila lleva «›»', F.chev, k);
     ok('4 la fila está encima de «Descargar respaldo»', F.t1 === F.backup && F.encima, `${k}: segunda «${F.t1}» (${F.a1})`);

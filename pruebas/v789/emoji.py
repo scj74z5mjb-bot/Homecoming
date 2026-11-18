@@ -345,7 +345,7 @@ async def e03(b):
     await mas(pg)
     try:
         async with pg.expect_download(timeout=8000) as d:
-            await pg.click('#sheet [data-action=backup], #view [data-action=backup]')
+            await pg.click('#sheet.open [data-action=backup]')
         dl = await d.value
         txt = open(await dl.path(), encoding='utf-8').read()
         j = json.loads(txt)
@@ -581,7 +581,7 @@ async def e06(b):
         ok(R, f'{k}_antes_se_ve_el_emoji', linea_es(c, '🍦', 'Gustitos'), c)
         c = await cajita_plata(pg, 'casa')
         ok(R, f'{k}_antes_se_ve_el_emoji_con_nombre_propio', linea_es(c, '🏠', 'Mi rancho'), c)
-        await mas(pg)
+        await mas(pg, 'ayuda' if k == 'ejemplo' else 'datos')
         if k == 'ejemplo':
             await pg.click('#sheet [data-action=demo-load][data-k=base]'); await esperar(pg, 500); await confirmar(pg); await cerrar_recorrido(pg)
             G = await grp_guardado(pg)

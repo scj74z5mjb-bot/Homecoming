@@ -15,15 +15,23 @@ const quieto = '*,*::before,*::after{animation:none!important;transition:none!im
     await pg.evaluate(th => { loadDemo('base'); S.toured = true; S.theme = th; S.tips = { today: true, debts: true, money: true, progress: true }; S.proTour = 0; save(true); }, th);
     await pg.reload(); await pg.waitForFunction(() => typeof render === 'function', null, { timeout: 20000 }); await pg.waitForTimeout(900);
     await pg.addStyleTag({ content: quieto });
-    const filas = await pg.evaluate(() => { shSettings(); document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b => b.click());
-      return [...document.querySelectorAll('#view .aj-cuerpo [data-action=set-f], #view .aj-cuerpo [data-action=cur-sheet], #view .aj-cuerpo [data-action=fb-sheet]')].map(b => b.dataset.action + (b.dataset.k ? ':' + b.dataset.k : '')); });
+    // fila 45 (spec 6v8.40): arriba los seis datos; «Preferencias», «Tus datos» y «Ayuda» abren su pantalla, y sus filas se tocan ahí, como una persona
+    const SEL = '[data-action=set-f], [data-action=cur-sheet], [data-action=fb-sheet]', nom = b => b.dataset.action + (b.dataset.k ? ':' + b.dataset.k : '');
+    const PANT = g => { const b = document.querySelector(`#view .aj-grupo[data-g="${g}"] .reac-ir`); if (!b) throw new Error(`Ajustes sin la pantalla ${g} (fila 45, 6v8.40)`); b.click(); };
+    const filas = await pg.evaluate(SEL => { shSettings(); if (document.documentElement.dataset.reac !== 'numeros-a-la-vista') throw new Error('Ajustes sin «Tus números a la vista» (fila 45)');
+      return [...document.querySelectorAll('#view .aj-grupo[data-g=num] .reac-dato')].filter(b => b.matches(SEL)).map(b => 'num|' + b.dataset.action + (b.dataset.k ? ':' + b.dataset.k : '')); }, SEL);
+    for (const g of ['app', 'datos', 'ayuda']) { await pg.evaluate(() => shSettings()); await pg.waitForTimeout(300); await pg.evaluate(`(${PANT})('${g}')`); await pg.waitForTimeout(400);
+      filas.push(...await pg.evaluate(([SEL, g]) => [...document.querySelectorAll('#sheet.open .reac-pant ' + SEL.split(', ').join(', #sheet.open .reac-pant '))].map(b => g + '|' + b.dataset.action + (b.dataset.k ? ':' + b.dataset.k : '')), [SEL, g]));
+      await pg.evaluate(() => closeSheet(true)); await pg.waitForTimeout(300); }
+    if (filas.length < 10) fallas.push(`${w} ${th}: pocas filas en Ajustes (${filas.length})`);
     const lista = filas.map(f => ['Ajustes › ' + f, f]).concat([['Pagos de este mes › Ya pagué', 'mes'], ['Hoy › Ya pagué', 'hoy'], ['Hoy › Anotar › Anotar un pago extra', 'extra']]);   // «Contanos» (fb-sheet) y «Anotar un pago extra» son las dos que miró diseño (coordinador, 13 nov 08:57Z)
     for (const [n, f] of lista) { casos++; const k = `${w} ${th} ${n}`;
       try {
         await pg.evaluate(() => { closeSheet(true); setScr = null; tab = 'today'; render(); }); await pg.waitForTimeout(300);
+        if (f.includes('|') && !f.startsWith('num|')) { await pg.evaluate(() => shSettings()); await pg.waitForTimeout(300); await pg.evaluate(`(${PANT})('${f.split('|')[0]}')`); await pg.waitForTimeout(400); }   // fila 45: primero la pantalla del grupo
         await pg.evaluate(f => { if (f === 'mes') { shMonth(); document.querySelector('#sheet.full [data-action=pay]').click(); return; } if (f === 'hoy') { shPay(S.debts[0].id); return; } if (f === 'extra') { document.querySelector('#view [data-action=extra]').click(); return; }   // el botón que toca la fila de «Anotar» (6v8.1 fila 23)
-          shSettings(); document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b => b.click()); const [a, kk] = f.split(':');
-          document.querySelector(`#view [data-action="${a}"]${kk ? `[data-k="${kk}"]` : ''}`).click(); }, f);
+          const [g, r] = f.split('|'), [a, kk] = r.split(':'), q = `[data-action="${a}"]${kk ? `[data-k="${kk}"]` : ''}`;
+          if (g === 'num') { shSettings(); document.querySelector('#view .aj-grupo[data-g=num] .reac-dato' + q).click(); } else document.querySelector('#sheet.open .reac-pant ' + q).click(); }, f);
         await pg.waitForTimeout(900);
         const ok = await pg.evaluate(() => { const s = document.getElementById('sheet'); return s.classList.contains('open') && !s.classList.contains('full'); });
         if (!ok) { fallas.push(`${k}: no abrió una hoja que sube`); continue; }

@@ -20,9 +20,10 @@ async def main():
           # spec 6bq.5b 3 (M3): con las pestañas no hay botón del tema arriba; el tema se cambia en Ajustes › Tema, con clics, y se vuelve a la pestaña
           d0=await pg.evaluate("isDark()")
           await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300)
-          await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('[data-action=set-f][data-k=theme]'); await pg.wait_for_timeout(300)
+          await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=app] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla app (fila 45, 6v8.40)');b.click()})()"); await pg.click('#sheet.open [data-action=set-f][data-k=theme]'); await pg.wait_for_timeout(300)
           await pg.click(f"#sheet [data-action=theme-set][data-t={'light' if d0 else 'dark'}]"); await pg.wait_for_timeout(200)
           await pg.click('#sheet [data-action=set-back]'); await pg.wait_for_timeout(300)
+          await pg.click('#sheet.open .set-back [data-action=sheet-back]'); await pg.wait_for_timeout(300)   # fila 45 (6v8.40): la hoja del tema vuelve a «Preferencias»; su «Atrás», a Ajustes
           await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(300)
           if (await pg.evaluate("isDark()"))==d0: fails.append((label,'Ajustes › Tema no cambió el tema'))
       after=await state()
@@ -85,9 +86,9 @@ async def main():
     # --- settings: no debug line, honest reset, reset returns to welcome
     await pg.evaluate("shSettings()"); await pg.wait_for_timeout(250)
     R['settings_debug_gone']=await pg.evaluate("!document.getElementById('view').textContent.includes('Textos revisados')")   # spec 6l T4d: Ajustes es una pantalla (#view), no una hoja
-    await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await pg.wait_for_timeout(250)  # v7.52 · Ajustes B: «Borrar todo» vive en «Más ›» (sigue siendo hoja)
-    R['reset_label']=await pg.evaluate("document.querySelector('#sheetBody [data-action=reset], #view [data-action=reset]').textContent")
-    await pg.click('#sheetBody [data-action=reset], #view [data-action=reset]'); await pg.wait_for_timeout(200); R['reset_confirm']=await pg.evaluate("document.getElementById('confirm').textContent.trim().slice(0,90)")
+    await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await pg.wait_for_timeout(250)  # v7.52 · Ajustes B: «Borrar todo» vive en «Más ›» (sigue siendo hoja)
+    R['reset_label']=await pg.evaluate("document.querySelector('#sheet.open [data-action=reset]').textContent")
+    await pg.click('#sheet.open [data-action=reset]'); await pg.wait_for_timeout(200); R['reset_confirm']=await pg.evaluate("document.getElementById('confirm').textContent.trim().slice(0,90)")
     await pg.click('#confirmYes'); await pg.wait_for_timeout(400); R['after_reset_welcome']=(await state())['onb']
     await toggle('welcome-after-reset',2)
     await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(300); R['demo_ok']=await pg.evaluate("S.onboarded===true&&S.debts.length===3&&!document.body.classList.contains('onb-mode')")

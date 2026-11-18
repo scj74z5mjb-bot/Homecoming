@@ -34,9 +34,10 @@ async def intento(nueva):
         oscuro = await pg.evaluate("()=>isDark()")
         R['ok_control_sin_boton_del_tema_arriba'] = await pg.evaluate("()=>(e=>!e||e.getClientRects().length===0)(document.querySelector('header [data-action=theme]'))")
         await pg.click('header [data-action=settings]'); await esperar(pg, 500)
-        await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('[data-action=set-f][data-k=theme]'); await esperar(pg, 500)
+        await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=app] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla app (fila 45, 6v8.40)');b.click()})()"); await pg.click('#sheet.open [data-action=set-f][data-k=theme]'); await esperar(pg, 500)
         await pg.click('#sheet [data-action=theme-set][data-t=%s]' % ('light' if oscuro else 'dark')); await esperar(pg, 400)
         await pg.click('#sheet [data-action=set-back]'); await esperar(pg, 500)
+        await pg.click('#sheet.open .set-back [data-action=sheet-back]'); await esperar(pg, 500)   # fila 45 (6v8.40): la hoja del tema vuelve a «Preferencias»; su «Atrás», a Ajustes
         await pg.click('[data-action=set-close]'); await esperar(pg, 1600)
         R['ok_control_el_tema_cambio_y_sigue_en_deudas'] = await pg.evaluate("()=>isDark()") != oscuro and await pg.evaluate("()=>tab==='debts'&&!setScr&&!sheetOpen()")
         t3 = await hora_pagina(pg)

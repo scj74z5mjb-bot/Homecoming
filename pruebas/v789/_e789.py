@@ -178,8 +178,10 @@ async def guardar(pg):
     await pg.click('#sheet [data-action=bg-save]'); await esperar(pg, 700)
 
 
-async def mas(pg):
-    await abrir_ajustes(pg); await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 500)
+async def mas(pg, g='datos'):
+    """Fila 45 (6v8.40): cada grupo de Ajustes abre su pantalla; «datos» tiene el respaldo, «ayuda» tiene «Más ›»."""
+    await abrir_ajustes(pg); await pg.evaluate("(()=>{{const b=document.querySelector('#view .aj-grupo[data-g={g}] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla {g} (fila 45, 6v8.40)');b.click()}})()".format(g=g)); await esperar(pg, 500)
+    if g == 'ayuda': await pg.click('#sheet.open [data-action=more]'); await esperar(pg, 500)
 
 
 async def confirmar(pg):

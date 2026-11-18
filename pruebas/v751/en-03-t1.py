@@ -49,9 +49,10 @@ async def main():
       assert await pg.evaluate("(e=>!e||e.getClientRects().length===0)(document.querySelector('header [data-action=theme]'))"),'con las pestañas el botón del tema no se ve (6bq.5b 3)'
       a=await pg.evaluate("isDark()")
       await pg.click('[data-action=settings]'); await pg.wait_for_timeout(400)
-      await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('[data-action=set-f][data-k=theme]'); await pg.wait_for_timeout(400)
+      await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=app] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla app (fila 45, 6v8.40)');b.click()})()"); await pg.click('#sheet.open [data-action=set-f][data-k=theme]'); await pg.wait_for_timeout(400)
       await pg.click('#sheet [data-action=theme-set][data-t=%s]'%('light' if a else 'dark')); await pg.wait_for_timeout(300)
       await pg.click('#sheet [data-action=set-back]'); await pg.wait_for_timeout(400)
+      await pg.click('#sheet.open .set-back [data-action=sheet-back]'); await pg.wait_for_timeout(400)   # fila 45 (6v8.40): la hoja del tema vuelve a «Preferencias»; su «Atrás», a Ajustes
       await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(500)
       assert await pg.evaluate("isDark()")!=a and not await pg.evaluate("sheetOpen()||!!setScr"),'el tema no cambió o Ajustes sigue abierto'
     calma=lambda pg: pg.wait_for_timeout(2100)  # deja aterrizar los carretes

@@ -477,7 +477,7 @@ async def si_confirma(pg):
 async def a_mas(pg):
     """Ajustes (engranaje del encabezado) › Más."""
     await pg.click('header [data-action=settings]'); await esperar(pg, 600)
-    await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view [data-action=more]'); await esperar(pg, 700)
+    await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=ayuda] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla ayuda (fila 45, 6v8.40)');b.click()})()"); await pg.click('#sheet.open [data-action=more]'); await esperar(pg, 700)
 
 
 async def x_logo(pg, info):

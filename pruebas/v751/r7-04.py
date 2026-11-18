@@ -77,7 +77,7 @@ async def main():
       await pg.click('[data-action=onb-lang][data-l=en]'); await pg.wait_for_timeout(200)
       await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
-      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await pg.wait_for_timeout(300); await pg.click('#sheet.open [data-action=reset]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
       antes=await estado(pg); await recargar(pg); despues=await estado(pg)
       R['b4']={'antes':{k:antes[k] for k in ('onb','step','lang')},'despues':{k:despues[k] for k in ('onb','step','lang','html','langOn','data')}}
       assert antes['onb'] and antes['step']==0 and antes['lang']=='en',R['b4']

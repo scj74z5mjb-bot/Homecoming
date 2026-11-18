@@ -5,16 +5,28 @@
 import asyncio,json,os,sys
 from playwright.async_api import async_playwright
 APP='file://'+os.path.abspath(os.path.join(os.environ.get('APP_DIR') or os.path.join(os.path.dirname(__file__),'..','app'),'index.html'))  # APP_DIR=carpeta prueba otra versión (p. ej. la 7.114)
-MUTANTE=os.environ.get('MUTANTE')  # 1: «Idioma» 24 px más angosta que su grupo; 2: las filas de «Tus números» 24 px más angostas que su grupo. Las dos tienen que fallar
+MUTANTE=os.environ.get('MUTANTE')  # 1: «Idioma» 24 px más angosta que su pantalla; 2: los datos de «Tus números» 24 px más angostos que su grupo. Las dos tienen que fallar (fila 45)
 # v8 (spec 6v8.1 fila 24): Ajustes va en cuatro grupos (.aj-grupo) que se abren y se cierran; al entrar solo «Tus números» está abierto.
 # Antes se medía cada .door contra el margen de #view, y las filas de los grupos cerrados (sin caja, ancho 0) salían todas como «no de borde a borde».
 # Ahora se abren todos los grupos y cada fila (.door, los botones que subieron de «Más» y «Borrar todo») tiene que ir de borde a borde de su grupo
 # (la caja de adentro de .aj-grupo), todas con el mismo borde izquierdo y derecho, y dentro de la pantalla. Sin grupos (la 7.114) el grupo es #view, como antes.
-FILAS=r"""()=>{const v=document.getElementById('view'),W=innerWidth;
+FILAS=r"""(modo)=>{const v=document.getElementById('view'),W=innerWidth;
  const caja=e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return [r.left+parseFloat(cs.borderLeftWidth)+parseFloat(cs.paddingLeft),r.right-parseFloat(cs.borderRightWidth)-parseFloat(cs.paddingRight)];};
- const filas=[...new Set(document.querySelectorAll('#view .set-scr .door,#view .set-scr .aj-filas>*,#view .set-scr .aj-borrar'))];
  const malas=[],bordes=[];
- for(const d of filas){const r=d.getBoundingClientRect(),[L,R]=caja(d.closest('.aj-grupo')||v),n=d.innerText.slice(0,20);
+ /* fila 45 (spec 6v8.40, «Tus números a la vista»): arriba, los seis datos en su rejilla: cada uno dentro de su grupo y la rejilla de borde a borde */
+ if(modo==='arriba'){if(document.documentElement.dataset.reac!=='numeros-a-la-vista')return [['sin «Tus números a la vista»']];
+   const g=document.querySelector('#view .aj-grupo[data-g=num]'),ds=g?[...g.querySelectorAll('.reac-dato')]:[];if(ds.length!==6)return [['datos',ds.length]];
+   const fl=g.querySelector('.aj-filas'),[GL,GR]=caja(g),fr=fl.getBoundingClientRect(),[L,R]=caja(fl);   /* el bloque de los datos, de borde a borde del grupo; los datos, de borde a borde del bloque */
+   if(Math.abs(fr.left-GL)>1.5||Math.abs(GR-fr.right)>1.5)malas.push(['bloque',Math.round(fr.left-GL),Math.round(GR-fr.right)]);
+   for(const d of ds){const r=d.getBoundingClientRect(),n=d.innerText.slice(0,20);if(r.width===0){malas.push([n,'oculta']);continue;}
+     if(r.left<L-1.5||r.right>R+1.5)malas.push([n,'sale',Math.round(r.left-L),Math.round(R-r.right)]);if(r.left<-0.5||r.right>W+0.5)malas.push([n,'fuera']);}
+   const ls=ds.map(d=>d.getBoundingClientRect().left),rs=ds.map(d=>d.getBoundingClientRect().right);
+   if(Math.abs(Math.min(...ls)-L)>1.5||Math.abs(R-Math.max(...rs))>1.5)malas.push(['rejilla',Math.round(Math.min(...ls)-L),Math.round(R-Math.max(...rs))]);
+   return malas;}
+ /* la pantalla de un grupo: cada fila de borde a borde de la pantalla, como antes en su grupo */
+ const p=document.querySelector('#sheet.open .reac-pant');if(!p)return [['sin pantalla']];
+ const filas=[...new Set(p.querySelectorAll('.door,.aj-filas>*,.aj-borrar'))],[L,R]=caja(p.querySelector('.aj-filas')?p:p);
+ for(const d of filas){const r=d.getBoundingClientRect(),n=d.innerText.slice(0,20);
    if(r.width===0){malas.push([n,'oculta']);continue;}
    bordes.push([r.left,r.right]);
    if(Math.abs(r.left-L)>1.5||Math.abs(R-r.right)>1.5)malas.push([n,Math.round(r.left-L),Math.round(R-r.right)]);
@@ -57,7 +69,7 @@ async def main():
         await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render()"%('dark' if tema=='dark' else 'light'))
         # spec 6l T4d: Ajustes es una pantalla dentro de la página (como Armá tu plan), no una hoja; se mide como pantalla (nada fuera, filas de borde a borde)
         # y sus hojas chicas (un dato, Idioma) como hojas
-        vistas=[('pantalla:ajustes',"wiz=null;closeSheet(true);setScr=null;render();shSettings()")]+[('hoja:'+s,"wiz=null;closeSheet(true);setScr=null;render();"+s) for s in SHEETS]+[('wiz:%d'%i,"closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<%d;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}"%i) for i in range(6)]  # cierre de v7.60 (revisor de pantallas, 3): del paso 4 al 5 se elige un camino (wizNext no pasa del 4); antes «wiz:5» medía el paso 4
+        vistas=[('pantalla:ajustes',"wiz=null;closeSheet(true);setScr=null;render();shSettings()")]+[('hoja:ajustes-'+g,"wiz=null;closeSheet(true);setScr=null;render();shSettings()") for g in ('app','datos','ayuda')]+[('hoja:'+s,"wiz=null;closeSheet(true);setScr=null;render();"+s) for s in SHEETS]+[('wiz:%d'%i,"closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<%d;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}"%i) for i in range(6)]  # cierre de v7.60 (revisor de pantallas, 3): del paso 4 al 5 se elige un camino (wizNext no pasa del 4); antes «wiz:5» medía el paso 4
         for n,js in vistas:
           try: await pg.evaluate(js)
           except Exception as e: R[f'{nom}-{tema}-{n}']={'error':str(e)[:100]};continue
@@ -65,10 +77,18 @@ async def main():
           if n.startswith('pantalla'):
             m=await pg.evaluate(MED.replace("const sh=document.getElementById('sheet'),open=sheetOpen(),root=open?sh:document.getElementById('view')","const open=true,root=document.getElementById('view')"))
             # v8 (spec 6v8.1 fila 24): primero lo de siempre con solo «Tus números» abierto (arriba); después se abren todos los grupos y se miden las filas contra su grupo
-            if MUTANTE=='1': await pg.add_style_tag(content="#view .set-scr .door[data-k=lang]{width:calc(100% - 24px)!important}")
+            # fila 45 (spec 6v8.40): arriba los seis datos en su rejilla; «Preferencias», «Tus datos» y «Ayuda» se miden como hojas (hoja:ajustes-…)
             if MUTANTE=='2': await pg.add_style_tag(content="#view .aj-grupo[data-g=num] .aj-filas{margin-right:24px!important}")
-            await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())");await pg.wait_for_timeout(150)
-            m['filas']=await pg.evaluate(FILAS)
+            m['filas']=await pg.evaluate(FILAS,'arriba')
+            if m['filas']: m['anchos']=m['anchos']+[['fila']+f for f in m['filas']]
+          elif n.startswith('hoja:ajustes-'):   # fila 45: se toca la fila del grupo, como una persona, y se mide su pantalla
+            g=n.split('-',1)[1]
+            try: await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=%s] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla %s (fila 45)');b.click()})()"%(g,g))
+            except Exception as e: R[f'{nom}-{tema}-{n}']={'error':str(e)[:100]};continue
+            await pg.wait_for_timeout(450)
+            if MUTANTE=='1': await pg.add_style_tag(content="#sheet .reac-pant .door[data-k=lang]{width:calc(100% - 24px)!important}")
+            m=await pg.evaluate(MED)
+            m['filas']=await pg.evaluate(FILAS,'pantalla')
             if m['filas']: m['anchos']=m['anchos']+[['fila']+f for f in m['filas']]
           elif n.startswith('wiz'):
             m=await pg.evaluate(MED.replace("const sh=document.getElementById('sheet'),open=sheetOpen(),root=open?sh:document.getElementById('view')","const open=true,root=document.querySelector('.wiz')||document.getElementById('view')"))

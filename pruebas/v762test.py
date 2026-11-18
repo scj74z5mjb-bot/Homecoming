@@ -286,9 +286,9 @@ async def descarga(pg, accion):
         return None, 'sin descarga: ' + type(ex).__name__
 
 
-async def mas(pg):
+async def mas(pg, g='datos'):
     """Ajustes › «Más ›» (la hoja con Descargar respaldo, Restaurar, CSV y Borrar todo; existe desde v7.52)."""
-    await abrir_ajustes(pg); await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 500)
+    await abrir_ajustes(pg); await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=%s] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla %s (fila 45, 6v8.40)');b.click()})()" % (g, g)); await esperar(pg, 500)
 
 
 async def confirmar(pg, si=True):
@@ -323,10 +323,14 @@ async def u1_4(nueva):
                 R[f'ok_u1_4_{k}_hoy_sin_los_tres'] = all([await texto_visible(pg, 'set_sync_door') is False, await texto_visible(pg, 'ob_join') is False,
                                                           await texto_visible(pg, 'sy_install', True) is False])
                 await abrir_ajustes(pg)
+                # fila 45 (spec 6v8.40): «Tu respaldo» iría en la pantalla «Tus datos» y «Datos de ejemplo» (antes «Más») está en la pantalla «Ayuda»
+                await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await esperar(pg, 500)
                 R[f'ok_u1_4_{k}_ajustes_sin_tu_respaldo'] = await texto_visible(pg, 'set_sync_door') is False
                 R[f'ok_u1_4_{k}_ajustes_sin_sy_install'] = await texto_visible(pg, 'sy_install', True) is False
+                await pg.click('#sheet.open .set-back [data-action=sheet-back]'); await esperar(pg, 500)
+                await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=ayuda] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla ayuda (fila 45, 6v8.40)');b.click()})()"); await esperar(pg, 500)
                 R[f'ok_u1_4_{k}_ajustes_sigue_mas'] = await texto_visible(pg, 'set_more', True) is True   # «Más ›» sigue (lo que queda: archivo)
-                await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view [data-action=more], #sheet [data-action=more]'); await esperar(pg, 500)
+                await pg.click('#sheet.open [data-action=more]'); await esperar(pg, 500)
                 R[f'ok_u1_4_{k}_mas_sin_los_tres'] = all([await texto_visible(pg, 'set_sync_door') is False, await texto_visible(pg, 'sy_install', True) is False,
                                                           await texto_visible(pg, 'ob_join') is False])
                 R[f'ok_u1_4_{k}_mas_sigue_descargar_y_restaurar'] = await texto_visible(pg, 'backup', True) is True and await texto_visible(pg, 'restore', True) is True
@@ -339,8 +343,9 @@ async def u1_4(nueva):
         R[f'ok_control_u1_4_{lang}_encendido_ob_join_se_ve'] = await texto_visible(pg, 'ob_join') is True
         await con_estado(pg, est(lang=lang))
         await abrir_ajustes(pg)
+        await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await esperar(pg, 500)   # fila 45 (spec 6v8.40): «Tu respaldo» está en la pantalla «Tus datos»
         R[f'ok_control_u1_4_{lang}_encendido_tu_respaldo_se_ve'] = await texto_visible(pg, 'set_sync_door') is True
-        await pg.click('[data-action=sync-sheet]'); await esperar(pg, 500)
+        await pg.click('#sheet.open [data-action=sync-sheet]'); await esperar(pg, 500)
         R[f'ok_control_u1_4_{lang}_encendido_sy_install_se_ve'] = await texto_visible(pg, 'sy_install', True) is True
         R[f'errores_u1_4_control_{lang}'] = errs; await ctx.close()
     return R
@@ -426,7 +431,7 @@ async def u1_4b(nueva):
         R['u1_4b_parte2_pedidos_antes_de_borrar'] = list(pedidos)
         R['ok_u1_4b_parte2_cero_pedidos_antes_de_borrar'] = len(pedidos) == 0
         R['ok_control_u1_4b_parte2_clave_estaba'] = await pg.evaluate("(k)=>localStorage.getItem(k)", sk) is not None
-        await mas(pg); await pg.click('#sheet [data-action=reset], #view [data-action=reset]'); await esperar(pg, 500)
+        await mas(pg); await pg.click('#sheet.open [data-action=reset]'); await esperar(pg, 500)
         R['info_u1_4b_parte2_confirmo'] = await confirmar(pg)
         del pedidos[:]
         await pg.evaluate("()=>{document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('online'))}")
@@ -675,7 +680,7 @@ async def u3_5(nueva):
     R['ok_u3_5_guardar_la_esconde'] = not await sale(pg, 'bk_card')
     g = await estado_guardado(pg); R['ok_u3_5_guardar_queda_guardado'] = es_dia((g or {}).get('bkAt'), HOY) and es_dia(nudge_de((g or {}).get('nudge'), 'bk'), HOY)
     await mas(pg)
-    nom2, txt2 = await descarga(pg, lambda: pg.click('#sheet [data-action=backup], #view [data-action=backup]'))
+    nom2, txt2 = await descarga(pg, lambda: pg.click('#sheet.open [data-action=backup]'))
     try:
         a, b_ = json.loads(txt_), json.loads(txt2)
         dif = sorted(k for k in set(a) | set(b_) if a.get(k) != b_.get(k))
@@ -687,14 +692,14 @@ async def u3_5(nueva):
     # «Descargar respaldo» de Ajustes también los pone; el CSV no
     ctx, pg, errs = await nueva()
     await con_estado(pg, est(bkAt=fecha(-10))); await mas(pg)
-    nom, _ = await descarga(pg, lambda: pg.click('#sheet [data-action=backup], #view [data-action=backup]'))
+    nom, _ = await descarga(pg, lambda: pg.click('#sheet.open [data-action=backup]'))
     R['ok_control_u3_5_ajustes_bajo'] = bool(nom)
     R['ok_u3_5_ajustes_pone_bkAt_hoy'] = es_dia(await S(pg, 'bkAt'), HOY)
     R['ok_u3_5_ajustes_pone_nudge_bk_hoy'] = es_dia(nudge_de(await S(pg, 'nudge'), 'bk'), HOY)
     R['errores_u3_5_ajustes'] = errs; await ctx.close()
     ctx, pg, errs = await nueva()
     await con_estado(pg, est(bkAt=fecha(-10))); await mas(pg)
-    nom, _ = await descarga(pg, lambda: pg.click('#sheet [data-action=csv], #view [data-action=csv]'))
+    nom, _ = await descarga(pg, lambda: pg.click('#sheet.open [data-action=csv]'))
     R['ok_control_u3_5_csv_bajo'] = bool(nom) and nom.endswith('.csv')
     R['ok_u3_5_csv_no_cuenta'] = await S(pg, 'bkAt') == fecha(-10) and nudge_de(await S(pg, 'nudge'), 'bk') is None
     R['errores_u3_5_csv'] = errs; await ctx.close()
@@ -792,7 +797,7 @@ async def u3_6(nueva):
     ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
     await con_estado(pg, est(bkAt=fecha(-43))); await a_hoy(pg)
     R['ok_control_u3_6_recorrido_antes_sale'] = await sale(pg, 'inst_card')
-    await mas(pg); await pg.click('#sheet [data-action=tour], #view [data-action=tour]'); await esperar(pg, 1200)   # «Ver el recorrido otra vez» (Más): el recorrido de Hoy
+    await mas(pg, 'ayuda'); await pg.click('#sheet.open [data-action=tour]'); await esperar(pg, 1200)   # «Ver el recorrido otra vez» (Más): el recorrido de Hoy
     R['info_u3_6_recorrido_abierto'] = await pg.evaluate("()=>{const e=document.getElementById('tour');return !!e&&!e.hidden&&e.getBoundingClientRect().height>0}")
     d1, d2 = await tarjeta(pg, 'inst_card'), await tarjeta(pg, 'bk_card')
     R['ok_u3_6_recorrido_ninguna_encima'] = R['info_u3_6_recorrido_abierto'] and not d1.get('encima') and not d2.get('encima')
@@ -821,7 +826,7 @@ async def u3_7(nueva):
     ctx, pg, errs = await nueva()
     await con_estado(pg, est(bkAt='2026-09-15', nudge={'inst': '2026-09-20', 'bk': '2026-09-15'}))
     await mas(pg)
-    nom, txt_ = await descarga(pg, lambda: pg.click('#sheet [data-action=backup], #view [data-action=backup]'))
+    nom, txt_ = await descarga(pg, lambda: pg.click('#sheet.open [data-action=backup]'))
     R['info_u3_7_archivo'] = nom
     base = json.loads(txt_) if nom else None
     R['ok_u3_7_el_archivo_trae_bkAt_y_nudge'] = bool(base) and es_fecha_iso(base.get('bkAt')) and isinstance(base.get('nudge'), dict)
@@ -890,7 +895,7 @@ async def u3_7b(nueva):
     FUT, AYER = fecha(365), fecha(-1)
     ctx, pg, errs = await nueva()
     await con_estado(pg, est(bkAt=AYER)); await mas(pg)
-    nom, txt_ = await descarga(pg, lambda: pg.click('#sheet [data-action=backup], #view [data-action=backup]'))
+    nom, txt_ = await descarga(pg, lambda: pg.click('#sheet.open [data-action=backup]'))
     base = json.loads(txt_) if nom else None
     R['ok_u3_7b_archivo_base'] = bool(base)
     R['errores_u3_7b_bajar'] = errs; await ctx.close()
@@ -1026,7 +1031,7 @@ async def u3_9(nueva):
     ctx, pg, errs = await nueva()
     await con_estado(pg, est(bkAt='2026-09-15', nudge={'inst': '2026-09-20', 'bk': '2026-09-15'})); await a_hoy(pg)
     R['ok_control_u3_9_antes_estan'] = await S(pg, 'bkAt') == '2026-09-15' and nudge_de(await S(pg, 'nudge'), 'bk') == '2026-09-15'
-    await mas(pg); await pg.click('#sheet [data-action=reset], #view [data-action=reset]'); await esperar(pg, 500)
+    await mas(pg); await pg.click('#sheet.open [data-action=reset]'); await esperar(pg, 500)
     R['info_u3_9_confirmo'] = await confirmar(pg)
     R['ok_control_u3_9_borro'] = await pg.evaluate("()=>typeof onb==='function'?onb():!S.onboarded")
     aus = lambda v: v in ('__ausente__', None)  # noqa: E731

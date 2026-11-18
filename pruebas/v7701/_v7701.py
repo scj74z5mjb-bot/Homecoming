@@ -332,7 +332,7 @@ async def reposo(pg, demo, ref):
 async def recorrido_otra_vez(pg):
     """Ajustes › Más › «Ver el recorrido otra vez» (lo que ya existía). Devuelve True si se abrió la tarjeta (el recorrido de Hoy)."""
     await pg.click('header [data-action=settings]'); await esperar(pg, 650)
-    await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view [data-action=more]'); await esperar(pg, 650)
+    await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=ayuda] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla ayuda (fila 45, 6v8.40)');b.click()})()"); await pg.click('#sheet.open [data-action=more]'); await esperar(pg, 650)
     ok = await tocar_texto(pg, await tx_app(pg, 'tour_btn'), 'igual', 'doc', 50)
     return ok and await tarjeta_quieta(pg)
 

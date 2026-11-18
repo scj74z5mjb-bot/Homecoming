@@ -71,9 +71,9 @@ async def corregir_saldo(pg, did, saldo):
 async def restaurar_si(pg, ruta):
     """Como restaurar(), pero si el archivo no se acepta (no sale la pregunta) no toca «Sí»."""
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
-    await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 450)
+    await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await esperar(pg, 450)
     async with pg.expect_file_chooser() as fc:
-        await pg.click('[data-action=restore]')
+        await pg.click('#sheet.open [data-action=restore]')
     ch = await fc.value
     await ch.set_files(ruta); await esperar(pg, 600)
     if await pg.evaluate("askOpen()") and await pg.locator('#confirmYes').is_visible():
@@ -250,8 +250,8 @@ async def q09(nueva):
     malo = os.path.join(TMP, 'q09-malo.json'); json.dump(malo_d, open(malo, 'w'))
     # borrar todo
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
-    await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 450)
-    await pg.click('[data-action=reset]'); await esperar(pg, 400); await pg.click('#confirmYes'); await esperar(pg, 800)
+    await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await esperar(pg, 450)
+    await pg.click('#sheet.open [data-action=reset]'); await esperar(pg, 400); await pg.click('#confirmYes'); await esperar(pg, 800)
     e2 = await estado(pg)
     R['ok_borrar_todo_lo_quita'] = 'onbGone' not in e2['S'] and 'onbGone' not in (e2['LS'] or {})
     # otra vez a la app con un plan cualquiera y restaurar el archivo malo: no entra
@@ -323,16 +323,55 @@ async def abrir_ajustes(pg):
     await pg.click('header [data-action=settings]'); await esperar(pg, 500)
 
 
+VISTA45 = "(()=>{if(document.documentElement.dataset.reac!=='numeros-a-la-vista')throw new Error('Ajustes sin «Tus números a la vista» (fila 45, 6v8.40)')})()"
+PANT45 = "(g=>{const b=document.querySelector('#view .aj-grupo[data-g='+g+'] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla '+g+' (fila 45, 6v8.40)');b.click()})"
+PANTALLAS45 = ('app', 'datos', 'ayuda')   # «Preferencias», «Tus datos», «Ayuda», en el orden de Ajustes
+FILAS45 = r"""(raiz=>[...document.querySelectorAll(raiz)].filter(b=>b.getClientRects().length).map(b=>b.innerText.replace(/\s+/g,' ').replace('›','').trim()))"""
+
+
 async def abrir_grupos(pg):
-    """v8 (spec 6v8.1 fila 24): Ajustes va en cuatro grupos y al entrar solo «Tus números» está abierto. Se abren los cerrados tocando su rótulo, como una persona."""
-    for cab in await pg.query_selector_all('#view .aj-cab[aria-expanded=false]'):
-        await cab.click()
-    if await pg.query_selector('#view .aj-cab[aria-expanded=false]'): raise AssertionError('un grupo de Ajustes no se abrió al tocar su rótulo')
+    """Fila 45 (spec 6v8.40, «Tus números a la vista»): los seis datos están siempre arriba y «Preferencias», «Tus datos» y «Ayuda» abren cada una
+       su pantalla. Ya no hay grupos que se abran en su lugar (fila 24). Sin la capa, falla."""
+    await pg.evaluate(VISTA45)
+
+
+async def pantalla(pg, g):
+    """Toca la fila del grupo en Ajustes, como una persona, y espera su pantalla."""
+    await pg.evaluate(PANT45 + "('%s')" % g); await pg.wait_for_selector('#sheet.open .reac-pant[data-g=%s]' % g); await esperar(pg, 300)
+
+
+async def atras_a_ajustes(pg):
+    await pg.click('#sheet.open .set-back [data-action=sheet-back]'); await esperar(pg, 500)
+
+
+async def a_ajustes(pg):
+    """Desde una hoja abierta en Ajustes, de vuelta a Ajustes: una hoja chica vuelve a su pantalla tocando el fondo; la pantalla, con «Atrás»."""
+    for _ in range(3):
+        if not await pg.evaluate("sheetOpen()"): return
+        if await pg.locator('#sheet.open .reac-pant').count(): await atras_a_ajustes(pg)
+        else: await pg.click('#shade', position={'x': 195, 'y': 8}); await esperar(pg, 500)
+    raise AssertionError('no se pudo volver a Ajustes')
 
 
 async def filas(pg):
+    """Las filas de Ajustes como las ve una persona: las seis de arriba y, después, las de cada pantalla (se abre y se vuelve con «Atrás»)."""
     await abrir_grupos(pg)
-    return await pg.evaluate("""[...document.querySelectorAll('#view .set-scr .door')].map(b=>b.innerText.replace(/\s+/g,' ').replace('›','').trim())""")   # spec 6l T4d: Ajustes es una pantalla (#view)
+    await a_ajustes(pg)
+    o = await pg.evaluate(FILAS45 + "('#view .set-scr .door')")   # spec 6l T4d: Ajustes es una pantalla (#view)
+    for g in PANTALLAS45:
+        await pantalla(pg, g)
+        o += await pg.evaluate(FILAS45 + "('#sheet.open .reac-pant .door')")
+        await atras_a_ajustes(pg)
+    return o
+
+
+async def flechas45(pg):
+    """Cada fila visible lleva «›» (menos «Borrar todo»): las de arriba y las de cada pantalla (fila 45)."""
+    J = "(raiz=>[...document.querySelectorAll(raiz)].filter(b=>b.getClientRects().length).every(b=>b.querySelector('.chev')))"
+    ok = await pg.evaluate(J + "('#view .set-scr .door:not(.aj-borrar)')")
+    for g in PANTALLAS45:
+        await pantalla(pg, g); ok = ok and await pg.evaluate(J + "('#sheet.open .reac-pant .door:not(.aj-borrar)')"); await atras_a_ajustes(pg)
+    return ok
 
 
 async def titulo(pg):
@@ -345,8 +384,20 @@ def de(lista, rotulo):
 
 
 async def fila(pg, texto):
+    """Toca la fila que dice «texto»: arriba si está ahí; si no, en la pantalla abierta o en la primera pantalla que la tenga (fila 45, 6v8.40)."""
     await abrir_grupos(pg)
-    await pg.click(f'#view .set-scr .door:has-text("{texto}")'); await esperar(pg, 500)   # spec 6l T4d
+    if await pg.evaluate("sheetOpen()"):
+        if await pg.locator(f'#sheet.open .reac-pant .door:has-text("{texto}")').count():
+            await pg.click(f'#sheet.open .reac-pant .door:has-text("{texto}")'); await esperar(pg, 500); return
+        await a_ajustes(pg)
+    if await pg.locator(f'#view .set-scr .door:visible:has-text("{texto}")').count():
+        await pg.click(f'#view .set-scr .door:visible:has-text("{texto}")'); await esperar(pg, 500); return   # spec 6l T4d
+    for g in PANTALLAS45:
+        await pantalla(pg, g)
+        if await pg.locator(f'#sheet.open .reac-pant .door:has-text("{texto}")').count():
+            await pg.click(f'#sheet.open .reac-pant .door:has-text("{texto}")'); await esperar(pg, 500); return
+        await atras_a_ajustes(pg)
+    raise AssertionError('no hay fila «%s» en Ajustes ni en sus pantallas' % texto)
 
 
 async def q11(nueva):
@@ -359,15 +410,16 @@ async def q11(nueva):
     # v8 · spec 6v8.1 fila 24: cuatro grupos en este orden: «Tus números» (salario, día de pago, horas, lo básico, ahorro), «Preferencias» (nombre, idioma,
     # tema, moneda), «Tus datos» (respaldo, …, «Borrar todo» en rojo al final; «Privacidad y términos» primera, 6v8.10) y «Ayuda» («Datos de ejemplo», la fila que
     # antes decía «Más», y «Contanos»). «Ver el recorrido otra vez», «Descargar respaldo», «Exportar» y «Restaurar» son botones, no filas.
-    R['ok_filas'] = R['filas'][:9] == ['Lo que te llega al mes ₡1,450,000', 'Día de pago 24', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡800,000',
-                                       'Ahorro al mes ₡60,000', 'Cómo te llamo —', 'Idioma Español', 'Tema Claro', 'Moneda ₡']
+    # fila 45 (spec 6v8.40): arriba los seis datos en el orden votado (salario, lo básico, ahorro, horas, día de pago, nombre); después «Preferencias»
+    R['ok_filas'] = R['filas'][:9] == ['Lo que te llega al mes ₡1,450,000', 'Lo básico al mes ₡800,000', 'Ahorro al mes ₡60,000', 'Horas que trabajás a la semana 40',
+                                       'Día de pago 24', 'Cómo te llamo —', 'Idioma Español', 'Tema Claro', 'Moneda ₡']
     # v7.64 · spec 6m.13 b y c: «Moneda ₡ ›» (con el símbolo elegido a la derecha) va justo encima de «Más», con el aspecto de Idioma y Tema
     # v7.112 · spec U4: con BETA=true, «Contanos ›» con la bajada «¿Algo no se entiende? Escribinos.» va de última, debajo de «Más ›»; con BETA=false no se dibuja
     R['info_beta'] = await pg.evaluate("typeof BETA!=='undefined'&&BETA===true")
     cola = ['Contanos ¿Algo no se entiende? Escribinos.'] if R['info_beta'] else []
     R['ok_respaldo_y_mas'] = R['filas'][9:] == ['Privacidad y términos', 'Tu respaldo', 'Borrar todo y empezar de cero', 'Datos de ejemplo'] + cola   # v8 fila 24 (antes «Tu respaldo», «Moneda», «Más»); 6v8.10 punto 4: «Privacidad y términos», primera de «Tus datos»
     R['ok_sin_campos'] = await pg.evaluate("document.querySelectorAll('#view input').length") == 0 and not await pg.evaluate("sheetOpen()")   # spec 6l T4d
-    R['ok_flechas'] = await pg.evaluate("[...document.querySelectorAll('#view .set-scr .door:not(.aj-borrar)')].every(b=>b.querySelector('.chev'))")   # v8 fila 24: «Borrar todo» es una fila roja sin «›»
+    R['ok_flechas'] = await flechas45(pg)   # v8 fila 24: «Borrar todo» es una fila roja sin «›»
     await pg.evaluate("S.theme='dark';save();applyTheme();shSettings()"); await esperar(pg, 400)
     R['ok_noche_tema_oscuro'] = de(await filas(pg), 'Tema') == 'Tema Oscuro'
     R['errores'] = errs; await ctx.close(); return R
@@ -428,7 +480,7 @@ async def q13(nueva):
     R['ok_dia1'] = await poner('Día de pago', 'sPay', '1') and await pg.evaluate("S.payday") == 1
     R['ok_ahorro'] = await poner('Ahorro al mes', 'sFund', '75000.6') and await pg.evaluate("S.fund.monthly") == 75001
     R['filas'] = (await filas(pg))[:6]
-    R['ok_filas_nuevas'] = R['filas'] == ['Lo que te llega al mes ₡1,200,000', 'Día de pago 1', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡500,000', 'Ahorro al mes ₡75,001', 'Cómo te llamo —']   # v8 fila 24: orden de los grupos
+    R['ok_filas_nuevas'] = R['filas'] == ['Lo que te llega al mes ₡1,200,000', 'Lo básico al mes ₡500,000', 'Ahorro al mes ₡75,001', 'Horas que trabajás a la semana 40', 'Día de pago 1', 'Cómo te llamo —']   # fila 45: orden votado   # v8 fila 24: orden de los grupos
     await pg.reload(); await esperar(pg, 700)
     R['ok_guardado'] = await pg.evaluate("[S.salary,S.hours,S.essentials,S.payday,S.fund.monthly]") == [1200000, 173, 500000, 1, 75001]
     R['errores'] = errs; await ctx.close(); return R
@@ -461,14 +513,14 @@ async def q15(nueva):
     await pg.click('#sheetBody [data-action=theme-set][data-t=dark]'); await esperar(pg, 400)
     R['ok_tema_puesto'] = await pg.evaluate("S.theme") == 'dark' and await titulo(pg) == 'Tema'
     await pg.click('#shade', position={'x': 195, 'y': 8}); await esperar(pg, 500)
-    R['ok_vuelve_tema'] = await titulo(pg) == 'Ajustes' and de(await filas(pg), 'Tema') == 'Tema Oscuro'
-    await fila(pg, 'Idioma')
+    R['ok_vuelve_tema'] = await titulo(pg) == 'Preferencias' and de(await filas(pg), 'Tema') == 'Tema Oscuro'   # fila 45: la hoja vuelve a «Preferencias»
+    await pantalla(pg, 'app'); await fila(pg, 'Idioma')   # fila 45: se entra por «Preferencias»
     R['ok_idioma_hoja'] = await titulo(pg) == 'Idioma' and await pg.locator('#sheetBody [data-action=lang]').count() == 2
     await pg.click('#sheetBody [data-action=lang][data-l=en]'); await esperar(pg, 400)
     R['ok_hoja_en_ingles'] = await titulo(pg) == 'Language'
     await pg.click('#shade', position={'x': 195, 'y': 8}); await esperar(pg, 500)
-    R['vuelve'] = [await titulo(pg), (await filas(pg))[6:8]]   # v8 fila 24: en «Preferencias», Idioma y Tema son la 7.ª y la 8.ª fila
-    R['ok_ajustes_en_ingles'] = R['vuelve'] == ['Settings', ['Language English', 'Theme Dark']]
+    R['vuelve'] = [await titulo(pg), (await filas(pg))[6:8]]   # en «Preferencias», Idioma y Tema son la 7.ª y la 8.ª fila; fila 45: la hoja vuelve a esa pantalla
+    R['ok_ajustes_en_ingles'] = R['vuelve'] == ['Preferences', ['Language English', 'Theme Dark']]
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -490,10 +542,13 @@ async def q16(nueva):
         for th in ('light', 'dark'):
             ctx, pg, e2 = await nueva(W=W); errs += e2
             await inyectar(pg, est_ajustes(name='Fulanita de Tal Menganita Zeta', salary=123456789, essentials=98765432, theme=th, lang='es'))
-            await abrir_ajustes(pg); await abrir_grupos(pg)   # v8 fila 24: se mide cada fila, también las de los grupos que entran cerrados
-            mal = await pg.evaluate("""(()=>{const W=innerWidth,o=[];document.querySelectorAll('#view .set-scr .door').forEach(b=>{const r=b.getBoundingClientRect();
-              b.querySelectorAll('.dl,.val,.chev').forEach(x=>{const q=x.getBoundingClientRect();if(q.right>W-15.5||q.left<15.5||x.scrollWidth>x.clientWidth+1)o.push(b.innerText.slice(0,30)+' '+x.className);});});
-              const s=document.documentElement;if(s.scrollWidth>s.clientWidth+1)o.push('page scroll');return o})()""")   # spec 6l T4d: Ajustes es una pantalla
+            await abrir_ajustes(pg); await abrir_grupos(pg)   # fila 45 (6v8.40): se mide cada fila visible, arriba y en cada pantalla
+            MID = """(raiz=>{const W=innerWidth,o=[];document.querySelectorAll(raiz).forEach(b=>{if(!b.getClientRects().length)return;
+              b.querySelectorAll('.dl,.val,.chev').forEach(x=>{if(!x.getClientRects().length)return;const q=x.getBoundingClientRect();if(q.right>W-15.5||q.left<15.5||x.scrollWidth>x.clientWidth+1)o.push(b.innerText.slice(0,30)+' '+x.className);});});
+              const s=document.documentElement;if(s.scrollWidth>s.clientWidth+1)o.push('page scroll');return o})"""   # spec 6l T4d: Ajustes es una pantalla
+            mal = await pg.evaluate(MID + "('#view .set-scr .door')")
+            for g in PANTALLAS45:
+                await pantalla(pg, g); mal += [g + ': ' + x for x in await pg.evaluate(MID + "('#sheet.open .reac-pant .door')")]; await atras_a_ajustes(pg)
             R[f'ok_{W}_{th}'] = mal == []
             if mal: R[f'mal_{W}_{th}'] = mal
             await ctx.close()
@@ -1151,9 +1206,9 @@ async def q37(nueva):
     R['ls'] = onb_guardadas((await estado(pg))['LS'])
     R['respaldo'] = onb_guardadas(await pg.evaluate("shared()"))
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
-    await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 450)
+    await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await esperar(pg, 450)
     async with pg.expect_download() as dl:
-        await pg.click('[data-action=backup]')
+        await pg.click('#sheet.open [data-action=backup]')
     R['archivo'] = onb_guardadas(json.loads(open(await (await dl.value).path(), encoding='utf-8').read()))
     await cerrar_hoja(pg)
     R['ok_lo_que_sale_lo_reconoce_v754'] = all(len(R[k]) == 1 and R[k][0].lower() in NOMBRES_V754 for k in ('ls', 'respaldo', 'archivo'))
@@ -1328,20 +1383,24 @@ async def q43(nueva):
     R = {}
     # v8 · spec 6v8.1 fila 24: Ajustes va en grupos, sin el dibujo de la llave. Se mide lo mismo en cada grupo de solo filas («Tus números» y «Preferencias»):
     # de la raya de arriba del grupo al texto, la primera fila queda igual que las demás; y el dibujo no se ve (antes: no cruzaba la raya).
+    # fila 45 (spec 6v8.40): «Tus números» es un bloque de seis casillas (dos columnas desde 360) y «Preferencias» es una pantalla. En el bloque se mide,
+    # en cada casilla, de su borde de arriba al texto (la primera igual que las demás); en la pantalla «Preferencias», lo mismo que antes, de la raya al texto.
     J = """()=>{const art=document.querySelector('#view .set-scr .card-art');const o={arte_visible:!!art&&art.getClientRects().length>0&&art.getBoundingClientRect().height>0,grupos:{}};
-      for(const k of ['num','app']){const d=document.querySelector('#view .aj-grupo[data-g='+k+'] .aj-filas');if(!d){o.grupos[k]=null;continue;}const rd=d.getBoundingClientRect();let prev=rd.top+1;
-        o.grupos[k]=[...d.querySelectorAll(':scope > .door')].map(x=>{const r=x.getBoundingClientRect(),t=x.querySelector('.dl').getBoundingClientRect();const v=Math.round(t.top-prev);prev=r.bottom+1;return v;});}
+      o.grupos.num=[...document.querySelectorAll('#view .aj-grupo[data-g=num] .aj-filas > .reac-dato')].filter(x=>x.checkVisibility()).map(x=>Math.round(x.querySelector('.dl').getBoundingClientRect().top-x.getBoundingClientRect().top));
+      if(o.grupos.num.length!==6)o.grupos.num=null;
+      const d=document.querySelector('#sheet.open .reac-pant[data-g=app] .aj-filas');if(!d){o.grupos.app=null;return o;}const rd=d.getBoundingClientRect();let prev=rd.top+1;
+      o.grupos.app=[...d.querySelectorAll(':scope > .door')].map(x=>{const r=x.getBoundingClientRect(),t=x.querySelector('.dl').getBoundingClientRect();const v=Math.round(t.top-prev);prev=r.bottom+1;return v;});
       return o;}"""
     malos = []
     for nom in IPHONES:
         for tema in ('light', 'dark'):
             ctx, pg, errs = await nueva_iphone(nueva, nom, tema)
             await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render();shSettings()" % tema); await esperar(pg, 600)
-            await abrir_grupos(pg); await esperar(pg, 200)
+            await abrir_grupos(pg); await pantalla(pg, 'app'); await esperar(pg, 200)   # fila 45: «Preferencias» se mide en su pantalla
             m = await pg.evaluate(J)
             R[f'{nom}_{tema}'] = m
             g = m['grupos']
-            if m['arte_visible'] or any(not g[k] or len(g[k]) < 2 or abs(g[k][0] - g[k][1]) > 3 for k in ('num', 'app')):
+            if m['arte_visible'] or any(not g[k] or len(g[k]) < 2 or max(g[k]) - min(g[k]) > 3 if k == 'num' else not g[k] or len(g[k]) < 2 or abs(g[k][0] - g[k][1]) > 3 for k in ('num', 'app')):
                 malos.append(f'{nom}_{tema}')
             R['errores_' + nom + tema] = errs; await ctx.close()
     R['malos'] = malos
@@ -1405,10 +1464,10 @@ async def q46(nueva):
         await pg.fill('#sSal', '1000000000000000000000')
         await pg.click('#sheetBody [data-action=ing-save]'); await esperar(pg, 700)
         await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 600); await abrir_grupos(pg)   # v8 fila 24
-        m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#view .set-scr .door')].map(b=>{const d=(b.querySelector('.dl')||b).getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
-          return {filas:o,sw:[document.documentElement.scrollWidth,document.documentElement.clientWidth]}}""")   # spec 6l T4d
+        m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#view .set-scr .door')].filter(b=>b.checkVisibility()).map(b=>{const d=(b.querySelector('.dl')||b).getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height),b.dataset.k||'']});
+          return {filas:o,sw:[document.documentElement.scrollWidth,document.documentElement.clientWidth]}}""")   # spec 6l T4d; fila 45: solo las filas a la vista (las de las tres pantallas quedan escondidas en Ajustes)
         R[f'w{W}'] = m
-        R[f'ok_{W}_rotulos_enteros'] = all(f[1] >= 60 for f in m['filas']) and m['sw'][0] <= m['sw'][1] + 1
+        R[f'ok_{W}_rotulos_enteros'] = any(f[3] == 'sal' for f in m['filas']) and all(f[1] >= 60 for f in m['filas']) and m['sw'][0] <= m['sw'][1] + 1
         R['errores_' + str(W)] = errs; await ctx.close()
     return R
 
