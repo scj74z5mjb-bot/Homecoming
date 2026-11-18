@@ -9,7 +9,7 @@
 // de ₡0.004, sin horas, y saldos que se redondean uno por uno al céntimo.
 // Qué NO mide: el número de horas de la cajita, el ancho a 320, el tema, Safari/WebKit.
 //
-// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/horas48.cjs
+// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/horas48.cjs   (TODAS=1 imprime todas las fallas, no solo 25)
 //   APP=otra/index.html · N=200 (al azar; 0 = solo los casos) · SEMILLA=48
 //   CONTROL=viejo: compara la app contra la regla de antes (6al.4: round(horas de la cajita ÷ 173)). Sirve para ver que la prueba
 //   lee bien la app de hoy: con 8cd91631 tiene que pasar, y con la regla nueva construida tiene que fallar.
@@ -135,7 +135,8 @@ function deudasApp(deudas) {
   const modo = CONTROL === 'viejo' ? 'CONTROL=viejo (regla ÷173)' : REF_MUTANTE ? `REF_MUTANTE=${REF_MUTANTE}` : 'regla nueva (Kimi)';
   console.log(`app ${APP}`);
   console.log(`modo: ${modo} · ${entradas.length} entradas × 2 idiomas · con línea según Kimi: ${conLinea} · justo en k,5: ${borde}`);
-  fallas.slice(0, 25).forEach(f => console.log('  ✗ ' + f)); if (fallas.length > 25) console.log(`  … y ${fallas.length - 25} más`);
+  const VER = process.env.TODAS ? fallas.length : 25;   // TODAS=1 imprime todas las fallas
+  fallas.slice(0, VER).forEach(f => console.log('  ✗ ' + f)); if (fallas.length > VER) console.log(`  … y ${fallas.length - 25} más`);
   console.log(`${iguales} de ${total} iguales`);
   if (fallas.length) process.exitCode = 1;
 })().catch(e => { console.error(e); process.exit(1); });
