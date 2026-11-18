@@ -120,7 +120,7 @@ async def bajar_csv(pg):
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(450)
     await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await pg.wait_for_timeout(450)
     async with pg.expect_download() as dl:
-        await pg.click('#sheet [data-action=csv], #view [data-action=csv]')
+        await pg.click('#sheet.open [data-action=csv]')   # fila 45 (6v8.40): en la pantalla «Tus datos»
     d = await dl.value
     return d.suggested_filename, open(await d.path(), encoding='utf-8', newline='').read()
 

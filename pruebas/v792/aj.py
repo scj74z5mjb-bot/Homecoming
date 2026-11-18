@@ -485,8 +485,10 @@ async def x_logo(pg, info):
 
 
 async def x_borrar(pg, info):
-    await a_mas(pg)
-    await pg.click('#sheet [data-action=reset]'); await esperar(pg, 500)
+    # fila 45 (spec 6v8.40): «Borrar todo y empezar de cero» está en la pantalla «Tus datos» de Ajustes
+    await pg.click('header [data-action=settings]'); await esperar(pg, 600)
+    await pg.evaluate("(()=>{const b=document.querySelector('#view .aj-grupo[data-g=datos] .reac-ir');if(!b)throw new Error('Ajustes sin la pantalla datos (fila 45, 6v8.40)');b.click()})()"); await esperar(pg, 600)
+    await pg.click('#sheet.open [data-action=reset]'); await esperar(pg, 500)
     info['confirmo'] = await si_confirma(pg)
 
 
