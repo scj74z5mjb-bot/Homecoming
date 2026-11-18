@@ -47,7 +47,7 @@ Ya existen y se usan sin cambio: `pp_add`, `r_change`, `f_payday`, `wz_err_due`,
 
 ## 6. La bienvenida: el campo «Día de pago»
 - En el paso «¿Cuánto te llega al mes?» (`onbStep === 4`), junto a `#onbIn`, un `<input>` con `<label for>` cuyo texto es `I18N[lang].f_payday` («Día de pago» / «Payday») **[acordar el id; la prueba lo encuentra por el rótulo]**. No filtra lo que se escribe (la prueba escribe «-5», «1e1», « 7 », «15,5» y mira lo que quedó en el campo).
-- Vale `/^[0-9]{1,2}$/` y 1 a 31 (sin `num()`); si no, `#onbErr` dice `wz_err_due` y `onbStep` sigue en 4; con el monto mal también, sale primero `ob_err`.
+- Vale `/^[0-9]{1,2}$/` y 1 a 31 (sin `num()`); si no, `#onbErr` dice `day_range` («El día de pago va del 1 al 31.»; desde la v7.116, 6bu.19 y 116-Q26; antes `wz_err_due`) y `onbStep` sigue en 4; con el monto mal también, sale primero `ob_err`.
 - El día va al borrador (`localStorage[KEY+'.onb']`, `d.day` **[acordar]** como número). Recargar retoma el día; un día fuera de 1 a 31 o que no es número en el borrador se descarta y vuelve al paso del monto con el campo vacío.
 
 ## 7. Cambios por la revisión del spec 6bo (11 nov; de 346f4e39 a 065f95a3): lo que las pruebas nuevas esperan
@@ -55,7 +55,7 @@ Escrito desde el spec, sin ver el código. Lo marcado **[acordar]** no lo fija e
 | Qué | Lo que se espera | Spec | Prueba |
 |---|---|---|---|
 | La deuda de la bienvenida | Una deuda con `d.onb === true` (la que guarda pagos con `pre`) **no tiene fila del mes siguiente**: ni en la tarjeta ni en la hoja de «Sí». Su fila del mes de hoy sí sale. Un pago `pre` nunca lleva `mes`. | 6bo.3 r7 | `t20`, `t06` |
-| La fecha de la hoja de un adelanto | En la hoja «Ya pagué» abierta desde una fila del mes siguiente, `#pDate` trae `min` = día 1 del mes de hoy y `max` = hoy (`AAAA-MM-DD`); `okDate` rechaza lo de fuera (no se guarda el pago). En una fila del mes de hoy el campo no cambia. **[acordar: que sean los atributos `min` y `max` del `<input type=date>`; el spec dice «`min` y `max` del campo»]** | 6bo.6 r3 | `t18` |
+| La fecha de la hoja de un adelanto | En la hoja «Ya pagué» abierta desde una fila del mes siguiente, `#pDate` trae `min` = día 1 del mes de hoy y `max` = hoy (`AAAA-MM-DD`); `okDate` cambia lo de fuera por la fecha de hoy y lo guarda (decisión de App del 11 nov, 6bo.7 r10 d); desde la v7.116 una fecha de antes del inicio del plan no se anota y sale `date_before_start` (6bu.18, 116-Q19). La fila del mes de hoy lleva el mismo rango (6bo.7 r10 c). **[acordar: que sean los atributos `min` y `max` del `<input type=date>`; el spec dice «`min` y `max` del campo»]** | 6bo.6 r3 | `t18` |
 | `mes` que no cuadra | `cleanPays` borra `mes` si no es `AAAA-MM`, si no es el mes siguiente al de la fecha del pago, o si el pago es «extra»; el pago queda y cuenta por su fecha. No rechaza el archivo ni el estado. Corre en cada `load()`. | 6bo.7 r7 | `t18`, `t13` |
 | `mesDe(p)` | `p.mes \|\| p.date.slice(0,7)` en los lugares de la tabla de 6bo.7 r2. Lo que las pruebas miran por fuera: `onTimeStreak()` y `ACH` (`ontime1`…`ontime12`), las filas de `shMonth()`, las líneas de plan de las cuatro pestañas, `S.payments`. | 6bo.7 r2 | `t07`, `t17`, `t19` |
 | La base del mes | Un pago normal cuenta en la base del mes M si su `mesDe` es M o si lleva `mes` posterior a M; uno sin `mes` cuenta solo en el mes de su fecha, aunque sea futura (`REF.cuenta_en_la_base`). | 6bo.7 r3 | `t18` (`ctrl_fecha_futura_sin_mes`), `t07` |

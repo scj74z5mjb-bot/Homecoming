@@ -1,7 +1,8 @@
 """t10 · 6bo.13 punto 10 · BIENVENIDA: el campo «Día de pago» (6bo.8 a, D4 «3bA»).
 
 Va en la pantalla «¿Cuánto te llega al mes?», al lado del monto, en una fila de dos campos, con el rótulo `f_payday` («Día de pago» / «Payday»). Vale un número entero de 1 a 31 escrito con
-dígitos (`/^[0-9]{1,2}$/`, sin espacios de los lados; «07» vale 7; no se lee con `num()`). Si no vale, la bienvenida no avanza y sale `wz_err_due` («El día que toca pagar va del 1 al 31.»).
+dígitos (`/^[0-9]{1,2}$/`, sin espacios de los lados; «07» vale 7; no se lee con `num()`). Si no vale, la bienvenida no avanza y sale `day_range` («El día de pago va del 1 al 31.»; desde la v7.116,
+6bu.19 y 116-Q26: antes era `wz_err_due`, «El día que toca pagar va del 1 al 31.», que queda para el día de una deuda).
 Con el monto y el día mal, primero sale el error del monto (`ob_err`). `onbFinish` guarda `payday` con ese día (antes guardaba 30 para todos) y `S.diaOk = true`, y guarda la marca de
 «¿Ya pagaste?» con el día nuevo (`yp` = el siguiente día de pago): la tarjeta no sale en ese período (Y15). Recargar en la bienvenida retoma el día; un día raro en el borrador se
 descarta y se vuelve a esa pantalla. Desde el primer día «Hasta tu día de pago», «Por día» y la quincena usan ese día (se mira `paydays()`).
@@ -81,7 +82,7 @@ async def valores(nueva):
         avanzo = (await paso(pg)) != 4
         err = await error_visible(pg)
         esp = REF.dia_valido(real)
-        wz = (await textos_app(pg, 'wz_err_due'))[0]
+        wz = (await textos_app(pg, 'day_range'))[0]   # v7.116 · 6bu.19, 116-Q26: la bienvenida dice `day_range` (la v7.115 decía `wz_err_due`)
         ok = (avanzo == (esp is not None)) and (avanzo or (wz and err == wz.replace(' ', ' ')))
         if not ok:
             malos.append({'valor': v, 'campo_quedo': real, 'esperado_valido': esp, 'avanzo': avanzo, 'error': err})
@@ -99,7 +100,7 @@ async def valores(nueva):
 
 
 async def monto_primero(nueva):
-    """Con el monto y el día mal, primero el error del monto (`ob_err`), no `wz_err_due`."""
+    """Con el monto y el día mal, primero el error del monto (`ob_err`), no el del día (`day_range` desde la v7.116; `wz_err_due` antes)."""
     ctx, pg, errs = await nueva_bienvenida(nueva)
     await hasta_sal(pg)
     R = {}
@@ -112,8 +113,8 @@ async def monto_primero(nueva):
     await llenar_dia(pg, '99')
     await pg.click('[data-action=onb-next]'); await esperar(pg, 500)
     err = await error_visible(pg)
-    ob, wz = await textos_app(pg, 'ob_err', 'wz_err_due')
-    R['ok_error_del_monto_primero'] = err == (ob or '?').replace(' ', ' ') and err != (wz or '').replace(' ', ' ')
+    ob, wz, dr = await textos_app(pg, 'ob_err', 'wz_err_due', 'day_range')
+    R['ok_error_del_monto_primero'] = err == (ob or '?').replace(' ', ' ') and err != (wz or '').replace(' ', ' ') and err != (dr or '').replace(' ', ' ')
     R['ok_no_avanza'] = (await paso(pg)) == 4
     R['errores'] = sin_errores(errs)
     await ctx.close()
