@@ -1,0 +1,106 @@
+[
+  {
+    "clave": "plan_poliza",
+    "es": "En {name}, la póliza ({ins}) es más que la cuota ({min}). La póliza viene dentro de la cuota. Revisá esos dos datos.",
+    "en_hoy": "On {name}, the insurance ({ins}) is more than the installment ({min}). Insurance is included in the installment. Check those two amounts.",
+    "en_propuesto": "For {name}, insurance ({ins}) is more than the installment ({min}). It comes out of that installment. Check both amounts.",
+    "por_que": "PROPUESTA, sin aprobar. For es natural al hablar de una deuda; la segunda frase aclara que la póliza sale de esa misma cuota y evita repetir insurance.",
+    "tipo": "arreglo"
+  },
+  {
+    "clave": "rec_mn2_b",
+    "es": "Lo que te llega y lo que sale cada mes. El ✓ aparece solo cuando anotás el pago o lo que apartaste.",
+    "en_hoy": "What comes in and what goes out each month. The ✓ appears only when you record the payment or what you set aside.",
+    "en_propuesto": "What comes in and goes out each month. The ✓ appears only when you log the payment or savings.",
+    "por_que": "PROPUESTA, sin aprobar. Más corto para 320 px y log mantiene el término aprobado para Anotar; savings comunica lo apartado sin una construcción larga.",
+    "tipo": "arreglo"
+  },
+  {
+    "clave": "pp_now_t",
+    "es": "Ya está",
+    "en_hoy": "Ready now",
+    "en_propuesto": "Available now",
+    "por_que": "PROPUESTA, sin aprobar. Ya está presenta una función disponible, no solo preparada. Available now supera 1,5 veces el largo del brevísimo español porque inglés necesita las dos palabras; sigue siendo corto para 320 px.",
+    "tipo": "arreglo"
+  },
+  {
+    "clave": "pp_v_par",
+    "es": "Las cuentas en pareja: los dos ven y cambian el mismo plan.",
+    "en_hoy": "Shared with your partner: you both see and change the same plan.",
+    "en_propuesto": "For couples: you both see and change the same plan.",
+    "por_que": "PROPUESTA, sin aprobar. For couples conserva explícitamente la idea de cuentas en pareja; Shared with your partner podía entenderse como compartir cualquier objeto.",
+    "tipo": "arreglo"
+  },
+  {
+    "clave": "st_rate_t1",
+    "es": "No has puesto la tasa de una deuda",
+    "en_hoy": "You have not entered one debt's rate",
+    "en_propuesto": "You haven't entered a rate for one debt",
+    "por_que": "PROPUESTA, sin aprobar. La construcción actual es rígida y ambigua; la propuesta es natural, cercana y distingue una deuda sin asignarle posesión innecesaria.",
+    "tipo": "arreglo"
+  },
+  {
+    "clave": "st_rate_tn",
+    "es": "No has puesto la tasa de tus deudas",
+    "en_hoy": "You have not entered your debts' rates",
+    "en_propuesto": "You haven't entered rates for your debts",
+    "por_que": "PROPUESTA, sin aprobar. Evita la cadena posesiva debts' rates y usa un tono más conversacional sin cambiar el significado.",
+    "tipo": "arreglo"
+  },
+  {
+    "clave": "st_rate_bn",
+    "es": "Usan el máximo legal porque no sabías la tasa. Con la real, tu plan es más exacto.",
+    "en_hoy": "They use the legal maximum because you did not know the rate. With the real one, your plan is more accurate.",
+    "en_propuesto": "They use the legal maximum because you did not know the rate. With your actual rates, your plan is more accurate.",
+    "por_que": "PROPUESTA, sin aprobar. El aviso es de dos o más deudas; actual rates evita el singular real one y deja claro que cada tasa real mejora el plan.",
+    "tipo": "arreglo"
+  },
+  {
+    "clave": "donacion_1_enlace",
+    "es": "Hecho con amor. Invitame un cafecito ›",
+    "en_hoy": null,
+    "en_propuesto": "Made with love. Buy me a cafecito ›",
+    "por_que": "PROPUESTA, sin aprobar. Opción 1, enlace directo y cálido; abre los datos solo al tocarlo.",
+    "tipo": "propuesta"
+  },
+  {
+    "clave": "donacion_1_titulo",
+    "es": "Apoyá Homecoming",
+    "en_hoy": null,
+    "en_propuesto": "Support Homecoming",
+    "por_que": "PROPUESTA, sin aprobar. Título breve de la hoja o pantalla de la opción 1.",
+    "tipo": "propuesta"
+  },
+  {
+    "clave": "donacion_2_enlace",
+    "es": "¿Te sirve Homecoming? Un cafecito ›",
+    "en_hoy": null,
+    "en_propuesto": "Is Homecoming helping? Buy me a cafecito ›",
+    "por_que": "PROPUESTA, sin aprobar. Opción 2, vincula la donación con la utilidad sin presión ni cuenta regresiva.",
+    "tipo": "propuesta"
+  },
+  {
+    "clave": "donacion_2_titulo",
+    "es": "Hecho con amor",
+    "en_hoy": null,
+    "en_propuesto": "Made with love",
+    "por_que": "PROPUESTA, sin aprobar. Título de la opción 2; el detalle permanece oculto hasta el toque.",
+    "tipo": "propuesta"
+  },
+  {
+    "clave": "donacion_3_enlace",
+    "es": "Un cafecito para este proyecto ›",
+    "en_hoy": null,
+    "en_propuesto": "A little coffee for this project ›",
+    "por_que": "PROPUESTA, sin aprobar. Opción 3, la más discreta: nombra el proyecto y no habla de pagos ni deudas.",
+    "tipo": "propuesta"
+  },
+  {
+    "clave": "donacion_3_titulo",
+    "es": "Gracias por acompañar",
+    "en_hoy": null,
+    "en_propuesto": "Thanks for being here",
+    "por_que": "PROPUESTA, sin aprobar. Título cercano de la opción 3, sin agradecer una donación antes de que ocurra.",
+    "tipo": "propuesta"
+  }
+]
