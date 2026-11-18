@@ -47,7 +47,7 @@ Ya existen y se usan sin cambio: `pp_add`, `r_change`, `f_payday`, `wz_err_due`,
 
 ## 6. La bienvenida: el campo «Día de pago»
 - En el paso «¿Cuánto te llega al mes?» (`onbStep === 4`), junto a `#onbIn`, un `<input>` con `<label for>` cuyo texto es `I18N[lang].f_payday` («Día de pago» / «Payday») **[acordar el id; la prueba lo encuentra por el rótulo]**. No filtra lo que se escribe (la prueba escribe «-5», «1e1», « 7 », «15,5» y mira lo que quedó en el campo).
-- Vale `/^[0-9]{1,2}$/` y 1 a 31 (sin `num()`); si no, `#onbErr` dice `wz_err_due` y `onbStep` sigue en 4; con el monto mal también, sale primero `ob_err`.
+- Vale `/^[0-9]{1,2}$/` y 1 a 31 (sin `num()`); si no, `#onbErr` dice `day_range` («El día de pago va del 1 al 31.»; desde la v7.116, 6bu.19 y 116-Q26; antes `wz_err_due`) y `onbStep` sigue en 4; con el monto mal también, sale primero `ob_err`.
 - El día va al borrador (`localStorage[KEY+'.onb']`, `d.day` **[acordar]** como número). Recargar retoma el día; un día fuera de 1 a 31 o que no es número en el borrador se descarta y vuelve al paso del monto con el campo vacío.
 
 ## 7. Cambios por la revisión del spec 6bo (11 nov; de 346f4e39 a 065f95a3): lo que las pruebas nuevas esperan
