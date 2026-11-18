@@ -5539,6 +5539,24 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6cd, v7.116 (18 nov) · La frase de la moneda dice qué hacer (tarjeta 3; Wil, 18 nov 09:21:32Z, opción 3)
+
+### 6cd.1 · Por qué
+`currency_hint`, debajo de las cinco monedas en Ajustes › Moneda (6m.13 b), decía «Solo cambia el símbolo. No se convierte nada.» / «Only the symbol changes. Nothing is converted.». La primera mitad no es cierta: con otra moneda cambian también la tasa de «No la sé» para deudas nuevas (`capRate`, 6l U2 regla 7), los topes de los campos (`TOPES`, 6bu.4) y el redondeo (ver 6ca.3). Wil, 09:07:35Z: «si pero no pongas demasiado texto, me enseñas que pones». La primera propuesta («Tus montos no se convierten. La app los toma como montos en esa moneda.») no se entendió (09:14:05Z: «reescribe por que no entendi, dame 3 mas consulta con fable»). Las 3 nuevas las escribió Fable; Wil eligió la 3 en la tarjeta (09:21:32Z). Fable y App recomendaban la 1.
+
+### 6cd.2 · El texto (texto nuevo, aprobado)
+| Clave | Español | Inglés |
+|---|---|---|
+| `currency_hint` | Elegí la moneda en que están tus deudas. Cambiarla no convierte lo que ya escribiste. | Pick the currency your debts are in. Switching won't convert what you've already entered. |
+
+Solo cambia la frase. La hoja, los botones, la regla de la moneda y la matemática no cambian. La frase no nombra la tasa ni los topes: no caben sin mucho texto, y la frase nueva no promete nada falso.
+
+### 6cd.3 · La v8
+La v8 tiene que llevar esta frase en los dos idiomas (fila en `app/v8-port/plan-port-v7116.md`).
+
+### 6cd.4 · La prueba (la escribe otro agente)
+`pruebas/v7116/moneda_frase.py`: abre Ajustes › Moneda en español y en inglés y lee la frase de la hoja, letra por letra contra 6cd.2; falla con ad93abd5. `v764/q23.py` compara `currency_hint` con 6cd.2 en vez de con la v7.63.
+
 ## 6cc, v7.116 (14 nov) · Lo guardado que no se puede leer nunca se pisa (A1 de Tiendas)
 
 Pedido de la coordinación (10:24Z), hallazgo A1 de `/mnt/project-files/tiendas/guardado-PLAN.md`. Reproducido con agentes, igual en la v7.115 (4aacf93d) y en la v7.116; prueba escrita y revisada aparte. Hoy no hay ninguna regla para esto: 6e solo dice «Primera apertura (nada guardado): bienvenida», y 6bq.1 no avisa al arrancar.
@@ -5583,7 +5601,7 @@ Pedido de Diseño por la coordinación (10:36Z): con «$» la tasa de «No la s�
 ### 6ca.3 · El arreglo (decisión de App)
 - Al editar en Armá tu plan una deuda que ya era «No la sé» y tiene una tasa válida guardada, `wizRead` conserva su `d.apr`. Una deuda nueva, o una que pasa a «No la sé» en esa edición, usa `capRate()` como hoy.
 - La pista de «No la sé» en ese paso (`wUnkH`) dice la tasa que se va a usar: la guardada al editar una deuda «No la sé», `capRate()` en los demás casos. Sin texto nuevo: es la misma frase con la cifra cierta (hoy, editando en $, dice «30.11%» de una deuda que guarda 36.48). Se le cuenta a Wilmer al entregar.
-- La frase de Ajustes «Solo cambia el símbolo. No se convierte nada.» (`currency_hint`) queda corta: con $ cambian también la tasa de «No la sé» para deudas nuevas, el redondeo a céntimos, topes y pasos. Cambiarla es texto nuevo: va a Wilmer, no entra en este arreglo.
+- La frase de Ajustes «Solo cambia el símbolo. No se convierte nada.» (`currency_hint`) queda corta: con $ cambian también la tasa de «No la sé» para deudas nuevas, el redondeo a céntimos, topes y pasos. Cambiarla es texto nuevo: va a Wilmer, no entra en este arreglo. **Al día (18 nov):** Wil eligió la frase nueva en 6cd.
 
 ### 6ca.4 · La prueba (la escribe otro agente, desde este texto)
 1. Crear por la interfaz una deuda «No la sé» en ₡: guarda 36.48.
@@ -6381,7 +6399,7 @@ Esto cambia una línea de 6l M: «Lo pegado, dictado o sugerido se lee entero, c
 | **Saldos y gastos del año** | ₡5,000,000,000 | el saldo de una deuda (bienvenida, Armá tu plan, hoja de la deuda) y el monto de un gasto del año |
 
 - Se guarda hasta el tope exacto (₡50,000,000.00; ₡5,000,000,000.00). Desde un céntimo más no se guarda nada de esa hoja o ese paso, sale `num_big` (6bu.2 c) y el foco vuelve al campo.
-- **En las otras monedas (Wil, T4, 07:26:02Z, «Ajustados por moneda»).** La moneda solo cambia el símbolo y no convierte nada (`currency_hint`), así que cada una necesita su tope:
+- **En las otras monedas (Wil, T4, 07:26:02Z, «Ajustados por moneda»).** La moneda no convierte nada de lo escrito (`currency_hint`, 6cd), así que cada una necesita su tope:
 
   | Moneda | Al mes | Saldos y gastos del año | Rango del salario (6bu.6) |
   |---|---|---|---|
