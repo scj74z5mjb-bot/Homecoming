@@ -5,7 +5,8 @@
 //
 // Qué mide: en la cajita «Tu deuda, en horas de trabajo» (#hoursCard), si sale la línea de los meses y qué número dice, ES y EN,
 // para los 42 casos de Kimi más N entradas al azar (azar(SEMILLA, N) de Kimi). Sin pagos: S.payments = [].
-// Y cinco casos a mano de la Revisión (hallazgo 11, 18 nov): céntimos en el empate, un pago, un saldo de ₡0.004 o ₡0.01 y salario 0.
+// Y once casos a mano de la Revisión (hallazgos 11 y 13, 18 nov): céntimos en el empate, un pago, saldos de ₡0.004, ₡0.006 o ₡0.01, salario 0 o
+// de ₡0.004, sin horas, y saldos que se redondean uno por uno al céntimo.
 // Qué NO mide: el número de horas de la cajita, el ancho a 320, el tema, Safari/WebKit.
 //
 // Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/horas48.cjs
@@ -90,8 +91,9 @@ function deudasApp(deudas) {
       if (ok) iguales++;
       else fallas.push(`${et}: espero ${esp.sale ? `«${espTexto}»` : 'sin línea'}; la app dice ${mm ? `«${mm[0]}»` : menos ? '«… h menos…» (¿hay pagos?)' : 'sin línea'} · cajita: «${leido.slice(0, 90)}»`);
     }
-    // Revisión, hallazgo 11 (informe revision/2026-11-17-v8-fila48a-cd1f624d.md): cuatro casos a mano, con lo esperado escrito desde el spec 6v8.39
-    // («los montos cuentan al céntimo»), no desde una referencia: céntimos en el empate, un pago, un saldo casi en 0 y salario 0.
+    // Revisión, hallazgo 11 (revision/2026-11-17-v8-fila48a-cd1f624d.md) y hallazgo 13 (revision/2026-11-18-v8-fila48a-a3f12d2e.md): casos a mano,
+    // con lo esperado escrito desde el spec 6v8.39 («los montos cuentan al céntimo»), no desde una referencia: céntimos en el empate, un pago,
+    // un saldo casi en 0, salario 0 o de menos de medio céntimo, sin horas, y saldos que hay que redondear uno por uno (no cortar ni pasar a colones).
     const tc = (bal, apr) => ({ id: 'm0', name: 'Tarjeta 1', type: 'card', balance: bal, apr, min: 1000, due: 15, ins: 0 });
     const MANO = [
       { nombre: 'mano1: ₡450,000.60 ÷ ₡300,000.40 = 1,5 justo → unos 2', sal: 300000.40, deb: [tc(450000.60, 24)], pagos: [], m: 2 },
@@ -102,17 +104,24 @@ function deudasApp(deudas) {
       { nombre: 'mano3b: con ₡0.01 la tarjeta sí es saldo; las cuotas no entran → sin línea', sal: 200000,
         deb: [tc(0.01, 36), { id: 'm1', name: 'Cuotas 2', type: 'cuotas', balance: 500000, apr: 0, min: 50000, due: 15, ins: 0 }], pagos: [], m: null },
       { nombre: 'mano4: salario 0 con deuda → ninguna línea con meses', sal: 0, deb: [tc(450000, 24)], pagos: [], m: null, nada: true },
+      { nombre: 'mano5: ₡150,000.27 ÷ ₡100,000.18 = 1,5 justo → unos 2 (cortar el saldo daría 1)', sal: 100000.18, deb: [tc(150000.27, 24)], pagos: [], m: 2 },
+      { nombre: 'mano6: ₡449,999.50 ÷ ₡300,000 → sin línea (en colones enteros daría 2)', sal: 300000, deb: [tc(449999.50, 24)], pagos: [], m: null },
+      { nombre: 'mano7: ₡449,999.98 + ₡0.006 + ₡0.006 = ₡450,000.00 al céntimo ÷ ₡300,000 → unos 2 (redondear la suma daría 1)', sal: 300000,
+        deb: [tc(449999.98, 24), { ...tc(0.006, 24), id: 'm1', name: 'Tarjeta 2' }, { ...tc(0.006, 24), id: 'm2', name: 'Tarjeta 3' }], pagos: [], m: 2 },
+      { nombre: 'mano8: salario ₡0.004 (menos de medio céntimo) con deuda → ninguna línea con meses', sal: 0.004, deb: [tc(450000, 24)], pagos: [], m: null, nada: true },
+      { nombre: 'mano9: salario ₡300,000 sin horas (null) → sin línea de meses', sal: 300000, horas: null, deb: [tc(900000, 24)], pagos: [], m: null, nada: true },
+      { nombre: 'mano9b: salario ₡300,000 con 0 horas → sin línea de meses', sal: 300000, horas: 0, deb: [tc(900000, 24)], pagos: [], m: null, nada: true },
     ];
     for (const c of MANO) {
-      const leido = await pg.evaluate(([l, sal, deb, pagos]) => {
+      const leido = await pg.evaluate(([l, sal, deb, pagos, horas]) => {
         loadDemo('base'); S.onboarded = true; S.toured = true; S.lang = l; S.tips = { today: 1, debts: 1, savings: 1, progress: 1 };
-        S.salary = sal; S.hours = 173; S.debts = deb; S.payments = pagos; save(true); tab = 'today'; render();
+        S.salary = sal; S.hours = horas; S.debts = deb; S.payments = pagos; save(true); tab = 'today'; render();
         const hc = document.querySelector('#view #hoursCard');
         return hc ? hc.textContent.replace(/\s+/g, ' ').trim() : null;
-      }, [lang, c.sal, c.deb, c.pagos]);
+      }, [lang, c.sal, c.deb, c.pagos, 'horas' in c ? c.horas : 173]);
       total++;
       const et = `${lang} ${c.nombre}`;
-      if (leido === null) { if (c.nada) iguales++; else fallas.push(`${et}: no encontré la cajita de las horas`); continue; }
+      if (leido === null) { fallas.push(`${et}: no encontré la cajita de las horas`); continue; }   // hallazgo 13: sin cajita no es «bien»
       const mm = leido.match(lang === 'es' ? /unos ([\d,.]+) meses de trabajo/ : /about ([\d,.]+) months of work/);
       const menos = lang === 'es' ? / h menos desde que empezaste/.test(leido) : / h down since you started/.test(leido);
       const txt = c.m ? (lang === 'es' ? `unos ${c.m} meses de trabajo` : `about ${c.m} months of work`) : null;
