@@ -1,14 +1,14 @@
-# Filas abiertas por dueño (18 nov 2026, 00:13Z)
+# Filas abiertas por dueño (18 nov 2026, 05:50Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 67 filas abiertas o en curso.
+Total: 72 filas abiertas o en curso.
 
 ## App (24)
 
+- K122: 116-Q50: «Lo de más va a» por ₡0.55
 - P010: Plan «PRO primero»: v7.72 y v7.74 (en curso)
 - P038: Textos de error nuevos de la v7.50
 - K040: Pago del 31 cae en la quincena de noviembre
-- K067: Restos del arreglo de los céntimos
 - K069: Código muerto: achMissText
 - K072: Sacar del sitio la función del respaldo
 - K073: Sacar del sitio el presupuesto viejo
@@ -45,7 +45,7 @@ Total: 67 filas abiertas o en curso.
 - P175: El consejo de Hoy, sin caja
 - P177: Donación sutil: «hecho con amor» y cafecito
 
-## App · constructor v8 (24)
+## App · constructor v8 (23)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -68,7 +68,6 @@ Total: 67 filas abiertas o en curso.
 - P170: Ajustes «Tus números a la vista»
 - P171: «Por día»: «repartido en todo el mes»
 - P172: La moneda: ₡ en los campos y una línea
-- K114: Paso 4: «menos de una semana» con 40 h fijas
 - P152: Aviso: plan de más de 1200 meses
 - P176: Beta gratis con todo el PRO prendido
 
@@ -96,6 +95,12 @@ Total: 67 filas abiertas o en curso.
 
 - P112: Mensaje: ahorrar, pagar menos intereses, vivir mejor
 
-## Revisión + App (1)
+## Kimi (7)
 
-- P174: Hoy: meses de trabajo con tus horas
+- K115: P3: el pago se reparte con céntimos
+- K116: E2: paso 5 dice «pagos distintos» sin serlo
+- K117: H6: 400 nueves dicen «mayor que cero»
+- K118: H7: ₡60 millones de más traban el paso
+- K119: H8: lo de más recortado no vuelve
+- K120: H9: «Más al mes» no da por ₡1
+- K121: ₡0.006 nunca da «pagás todas»
