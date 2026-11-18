@@ -43,6 +43,33 @@ const TEXTOS = sel => { const N = s => String(s || '').replace(/[  ]/g, ' ').rep
   return out; };
 function multiset(a) { const m = new Map(); a.forEach(x => m.set(x, (m.get(x) || 0) + 1)); return m; }
 function resta(a, b) { const A = multiset(a), B = multiset(b), o = []; for (const [k, n] of A) { const d = n - (B.get(k) || 0); for (let i = 0; i < d; i++) o.push(k); } return o; }
+// hallazgo 16 de Revisión (18 nov): cinco reglas del 6v8.40 que la prueba no vigilaba. Escritas por el constructor desde el spec, sin copiar las sondas de Revisión.
+// 6v8.40 punto 1: «Tus números» es un rótulo, no un botón
+const ROTULO = () => { const g = document.querySelector('#view .aj-grupo[data-g="num"]'); if (!g) return { error: 'sin el grupo num' };
+  const vis = e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().height > 1;
+  const r = g.querySelector('.aj-rot'), rots = r ? [...r.querySelectorAll('*'), r].filter(e => vis(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) : [];
+  const botones = r ? [...r.querySelectorAll('button,[role=button],[data-action],a[href]')].filter(vis).length : -1;
+  return { texto: rots.map(e => e.textContent.trim()).join('|'), botones, enBoton: rots.some(e => !!e.closest('button,[role=button],[data-action]')), esperado: t('aj_num') }; };
+// 6v8.40 punto 2: los seis datos con la misma letra (20/26, peso 500)
+const LETRA = () => [...document.querySelectorAll('#view .aj-grupo[data-g="num"] .reac-dato')].filter(e => e.checkVisibility()).map(e => { const v = e.querySelector('.val'), c = v && getComputedStyle(v);
+  return { k: e.dataset.k, f: c ? c.fontSize + '/' + c.lineHeight + ' ' + c.fontWeight : 'sin .val' }; });
+// 6v8.40 punto 3: una pareja en dos columnas tiene su rótulo y su dato en un renglón cada uno, sin salirse; si no cabe, va apilada
+const PAREJAS = () => { const d = k => document.querySelector(`#view .aj-grupo[data-g="num"] .reac-dato[data-k="${k}"]`), out = [];
+  const renglones = e => { const c = getComputedStyle(e); return Math.round(e.getBoundingClientRect().height / parseFloat(c.lineHeight)); };
+  for (const [a, b] of [['ess', 'fund'], ['pay', 'name']]) { const A = d(a), B = d(b); if (!A || !B) { out.push(a + '/' + b + ': falta'); continue; }
+    const ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect(), juntas = Math.abs(ra.top - rb.top) < 1 && ra.right <= rb.left + 1;
+    if (!juntas) continue; // apilada: una casilla por renglón
+    for (const e of [A, B]) for (const p of ['.dl', '.val']) { const x = e.querySelector(p); if (!x) { out.push(e.dataset.k + p + ': falta'); continue; }
+      const n = renglones(x), sale = x.scrollWidth > x.clientWidth + 1; if (n > 1 || sale) out.push(`${e.dataset.k}${p} «${x.textContent.trim().slice(0, 24)}» ${n} renglones${sale ? ', se sale' : ''}`); } }
+  return out; };
+// 6v8.40 punto 4: «Borrar todo y empezar de cero» en rojo en «Tus datos». El color se lee de la regla del CSS de la capa (no se escribe en la prueba)
+// y tiene que ser un rojo (el canal rojo 60 o más por encima de los otros dos) y distinto del de las otras filas
+const BORRAR = () => { const b = document.querySelector('#sheet.open .reac-pant > .aj-borrar'); if (!b || !b.checkVisibility()) return { error: 'sin «Borrar todo» a la vista' };
+  const cx = document.createElement('canvas').getContext('2d'); const rgb = c => { cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); return [...cx.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  let regla = null; for (const ss of document.styleSheets) { let rs; try { rs = ss.cssRules; } catch (e) { continue; } for (const r of rs) if (r.selectorText && /\.reac-pant\s*>\s*\.aj-borrar$/.test(r.selectorText.split(',').pop().trim()) && r.style.color) regla = r.style.color; }
+  const otra = document.querySelector('#sheet.open .reac-pant .aj-filas > .door .dl, #sheet.open .reac-pant .aj-filas > .door');
+  const c = rgb(getComputedStyle(b).color), o = otra ? rgb(getComputedStyle(otra).color) : null;
+  return { color: c, regla, reglaRgb: regla ? rgb(regla) : null, otra: o }; };
 const fallas = [], cuenta = {}; const ok = (regla, bien, que) => { cuenta[regla] = cuenta[regla] || { si: 0, total: 0 }; cuenta[regla].total++; if (bien) cuenta[regla].si++; else fallas.push(regla + ' · ' + que); };
 
 // ---------------------------------------------------------------- sabotajes: uno por regla (CSS, o JS con «js:»)
@@ -149,6 +176,10 @@ const INFO = sel => { const e = document.querySelector(sel); const R = e.getBoun
             } else {
               if (vista === 'raiz') { const m = await pg.evaluate(() => ({ alto: document.documentElement.scrollHeight, vh: innerHeight, datos: [...document.querySelectorAll('#view .reac-dato')].filter(e => e.checkVisibility()).map(e => e.dataset.k).join(','), grupos: [...document.querySelectorAll('#view .aj-cab.reac-ir')].filter(e => e.checkVisibility()).length }));
                 if (!ES_VAR(prop)) ok('seis-datos-y-tres-filas', m.datos === 'sal,ess,fund,hrs,pay,name' && m.grupos === 3, id + ' ' + JSON.stringify(m));
+                if (!ES_VAR(prop)) { // hallazgo 16 (Revisión, 18 nov): puntos 1, 2 y 3 del 6v8.40
+                  const ro = await pg.evaluate(ROTULO); ok('rotulo-no-es-boton', !ro.error && ro.texto === ro.esperado && ro.botones === 0 && !ro.enBoton, id + ' ' + JSON.stringify(ro));
+                  if (EXTRA.includes('parejo')) { const le = await pg.evaluate(LETRA); ok('seis-datos-20-26-500', le.length === 6 && le.every(x => x.f === '20px/26px 500'), id + ' ' + JSON.stringify(le)); }
+                  const pa = await pg.evaluate(PAREJAS); ok('pareja-sin-partir', !pa.length, id + ' ' + pa.join(' | ')); }
                 else { // variante: seis datos, las tres preferencias a la vista con su dato y del alto de fila (52 o 53), dos puertas del mismo alto
                   const pv = await pg.evaluate(() => { const fila = e => ({ k: e.dataset.k || e.dataset.action, val: (e.querySelector('.val') || { textContent: '' }).textContent.trim(), a: Math.round(e.getBoundingClientRect().height), ve: e.checkVisibility(), lineas: Math.round(e.getBoundingClientRect().height / 26) });
                     return { pref: [...document.querySelectorAll('#view .aj-grupo[data-g="app"] .aj-filas > .door')].map(fila), puertas: [...document.querySelectorAll('#view .aj-cab.reac-ir')].filter(e => e.checkVisibility()).map(e => ({ g: e.closest('.aj-grupo').dataset.g, a: Math.round(e.getBoundingClientRect().height) })), rot: [...document.querySelectorAll('#view .aj-grupo[data-g="app"] .aj-rot, #view .aj-grupo[data-g="app"] .aj-cab')].filter(e => e.checkVisibility()).length }; });
@@ -162,7 +193,25 @@ const INFO = sel => { const e = document.querySelector(sel); const R = e.getBoun
                 if (w === 440) ok('una-pantalla-440x956', m.alto <= m.vh, id + ` alto ${m.alto} > ${m.vh}`);
                 if (ES_VAR(prop) && w === 390) ok('una-pantalla-390x844', m.alto <= m.vh, id + ` alto ${m.alto} > ${m.vh}`);
                 textosDespues.push(...await pg.evaluate(TEXTOS, '#view')); }
-              else { textosDespues.push(...(await pg.evaluate(TEXTOS, '#sheetBody')).filter((t, i) => !(i === 0 && /^(Preferencias|Tus datos|Ayuda|Preferences|Your data|Help)$/.test(t)))); // el título de la pantalla (ya contado en la fila de la raíz) se comprueba en «abre-su-pantalla»
+              else {
+                if (vista === 'datos') { const bo = await pg.evaluate(BORRAR); const rojo = c => !!c && c[0] - Math.max(c[1], c[2]) >= 60;
+                  ok('borrar-en-rojo', !bo.error && !!bo.regla && bo.color.join() === bo.reglaRgb.join() && rojo(bo.color) && (!bo.otra || bo.otra.join() !== bo.color.join()), id + ' ' + JSON.stringify(bo)); }
+                if (vista === 'app') { // al volver de la hoja chica de Tema o de Idioma, «Preferencias» dice lo nuevo; después se deja como estaba
+                  const sombra = async () => { await pg.click('#shade', { position: { x: Math.round(w / 2), y: 8 } }); await pg.waitForTimeout(450); };
+                  const leer = () => pg.evaluate(() => ({ k: SHCUR ? SHCUR.k : '', tema: ((document.querySelector('#sheet.open .reac-pant .door[data-k="theme"] .val') || {}).textContent || '').trim(), idioma: ((document.querySelector('#sheet.open .reac-pant .door[data-k="lang"] .val') || {}).textContent || '').trim(), titulo: ((document.querySelector('#sheet.open #sheetBody h3') || {}).textContent || '').trim(), th: S.theme, lang: S.lang, aj_app: t('aj_app') }));
+                  const elegir = async (fila, sel) => { await pg.click(`#sheet.open .reac-pant .door[data-k="${fila}"]`); await pg.waitForTimeout(450); await pg.click(`#sheet.open ${sel}`); await pg.waitForTimeout(300); await sombra(); return leer(); };
+                  const th0 = await pg.evaluate(() => S.theme), th1 = th0 === 'dark' ? 'light' : 'dark';
+                  const a = await elegir('theme', `[data-action="theme-set"][data-t="${th1}"]`), aEsp = await pg.evaluate(x => t('th_' + x), th1);
+                  ok('vuelve-con-lo-nuevo', a.k === 'settings:app' && a.th === th1 && a.tema === aEsp, id + ' Tema ' + JSON.stringify(a) + ' espera «' + aEsp + '»');
+                  const a2 = await elegir('theme', `[data-action="theme-set"][data-t="${th0}"]`), a2Esp = await pg.evaluate(x => t('th_' + x), th0);
+                  ok('vuelve-con-lo-nuevo', a2.k === 'settings:app' && a2.tema === a2Esp, id + ' Tema de vuelta ' + JSON.stringify(a2));
+                  const l0 = await pg.evaluate(() => S.lang), l1 = l0 === 'en' ? 'es' : 'en', nombre = { es: 'Español', en: 'English' };
+                  const b = await elegir('lang', `[data-action="lang"][data-l="${l1}"]`);
+                  ok('vuelve-con-lo-nuevo', b.k === 'settings:app' && b.lang === l1 && b.idioma === nombre[l1] && b.titulo === b.aj_app, id + ' Idioma ' + JSON.stringify(b));
+                  const b2 = await elegir('lang', `[data-action="lang"][data-l="${l0}"]`);
+                  ok('vuelve-con-lo-nuevo', b2.k === 'settings:app' && b2.idioma === nombre[l0] && b2.titulo === b2.aj_app, id + ' Idioma de vuelta ' + JSON.stringify(b2));
+                  if (!(await pg.evaluate(() => sheetOpen() && SHCUR && SHCUR.k === 'settings:app'))) { await h.entrar(pg); await pg.waitForTimeout(120); await pg.click('#view .aj-grupo[data-g="app"] .aj-cab'); await pg.waitForTimeout(350); } }
+                textosDespues.push(...(await pg.evaluate(TEXTOS, '#sheetBody')).filter((t, i) => !(i === 0 && /^(Preferencias|Tus datos|Ayuda|Preferences|Your data|Help)$/.test(t)))); // el título de la pantalla (ya contado en la fila de la raíz) se comprueba en «abre-su-pantalla»
                 await pg.click('#fullBar button'); await pg.waitForTimeout(300);
                 const v = await pg.evaluate(() => ({ hoja: sheetOpen(), aj: !!setScr, datos: document.querySelectorAll('#view .reac-dato').length })); ok('atras-vuelve-a-ajustes', !v.hoja && v.aj && v.datos === 6, id + ' ' + JSON.stringify(v));
                 if (!v.aj) { await h.entrar(pg); await pg.waitForTimeout(120); } } // si «atrás» sacó de Ajustes (falla ya anotada), se vuelve a entrar para medir lo que sigue

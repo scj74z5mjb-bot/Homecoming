@@ -302,6 +302,31 @@ const ACCIONES = (saltar) => {
   });
   return out;
 };
+// fila 45 (6v8.40, «Tus números a la vista»): en la v8, Ajustes muestra arriba sus seis datos y lleva «Preferencias», «Tus datos» y «Ayuda» a una
+// pantalla cada una. Cuando una ruta termina en Ajustes, se tocan esas tres filas como una persona, se lee cada pantalla y se vuelve con su «Atrás»
+// de abajo. Lo que la v7 tenía en Ajustes y está en una de esas pantallas se anota en «permitido» con el nombre de la pantalla, no como pérdida.
+// Si una fila no abre su pantalla o el «Atrás» no vuelve a Ajustes, es pérdida («pant45»).
+// FALLA45=1 esconde «Idioma» en «Preferencias»; FALLA45=2 esconde las tres filas que abren las pantallas. Las dos tienen que fallar.
+const FALLA45 = process.env.FALLA45 || '', PANT45 = { app: 'Preferencias', datos: 'Tus datos', ayuda: 'Ayuda' };
+async function leerPant45(pg) {
+  const hay = await pg.evaluate(() => document.documentElement.dataset.reac === 'numeros-a-la-vista' && !document.querySelector('#sheet.open,#confirm.open') && !!document.querySelector('#view .aj-grupo .reac-ir'));
+  if (!hay) return null;
+  if (FALLA45 === '1') await pg.addStyleTag({ content: '#sheet .reac-pant .door[data-k=lang]{display:none!important}' });
+  if (FALLA45 === '2') await pg.addStyleTag({ content: '#view .reac-ir{display:none!important}' });
+  const out = { g: {}, mal: [] };
+  for (const g of Object.keys(PANT45)) {
+    const ok = await pg.evaluate(g => { const b = document.querySelector('#view .aj-grupo[data-g=' + g + '] .reac-ir'); if (!b || !b.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false; b.click(); return true; }, g);
+    if (!ok) { out.mal.push(`«${PANT45[g]}»: no se ve la fila que abre su pantalla`); continue; }
+    await pg.waitForTimeout(500);
+    if (!await pg.evaluate(g => !!document.querySelector('#sheet.open .reac-pant[data-g=' + g + ']'), g)) { out.mal.push(`«${PANT45[g]}»: la fila no abre su pantalla`); await pg.evaluate(() => { try { closeSheet(); } catch (e) {} }); await pg.waitForTimeout(400); continue; }
+    const l = await pg.evaluate(LEER);
+    out.g[g] = { T: cuenta(l.T), C: cuenta(l.C), D: cuenta(l.D) };
+    const atras = await pg.evaluate(() => { const b = document.querySelector('#sheet.open .set-back [data-action=sheet-back]'); if (!b) return false; b.click(); return true; });
+    await pg.waitForTimeout(500);
+    if (!atras || !await pg.evaluate(() => !document.querySelector('#sheet.open') && !!document.querySelector('#view .aj-grupo .reac-ir'))) { out.mal.push(`«${PANT45[g]}»: el «Atrás» de abajo no vuelve a Ajustes`); break; }
+  }
+  return out;
+}
 async function tocar(pg, paso) {
   if (paso.js) return pg.evaluate(js => { try { (0, eval)(js); return true; } catch (e) { return false; } }, paso.js);
   return pg.evaluate(p => { const l = document.querySelectorAll(p.sel); const e = l[p.i]; if (!e) return false;
@@ -373,6 +398,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
           const [l7, l8] = await Promise.all([p7.evaluate(LEER), faltaToque ? null : p8.evaluate(LEER)]);
           if (MODO === 'igual' && !faltaToque) { const [e7, e8] = await Promise.all([p7.evaluate(ESTILO), p8.evaluate(ESTILO)]); const a = comparar(e7, e8), b = comparar(e8, e7); if (a.length || b.length) { l8.__estilo = { soloMaqueta: a.slice(0, 15), soloApp: b.slice(0, 15), n: [a.length, b.length] }; } }
           await Promise.all([medirPixeles(p7, l7), faltaToque ? null : medirPixeles(p8, l8)]); // después de leer el estilo: medir mueve el scroll
+          const pant45 = faltaToque ? null : await leerPant45(p8); // fila 45: las tres pantallas de Ajustes (después de medir: abrirlas mueve la página)
           if (process.env.DBG) console.log(nombre, JSON.stringify(l7.abierto), shv.join(','), await p7.evaluate(() => [tab, sheetOpen(), document.querySelectorAll('#view [data-action]').length]));
           rutasConf++; informe.rutas++;
           const hojaN = shv.length ? shv[shv.length - 1] : (l7.abierto.hoja ? '?' : 'pantalla:' + tab);
@@ -434,6 +460,11 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
             if (ult === 'settings') quita('textos', x => /^(Más|More|Ejemplos, archivos y recorrido|Examples, files and tour)  ⟨more⟩$/.test(x.replace(/ ×\d+$/, '')), 'fila 24 (la fila «Más» pasa a «Datos de ejemplo», mismo toque)');
             // 6v8.8 diferencia 1: la ventana del recorrido de Tu plata va de borde a borde (0 a W); las piezas de los costados quedan fuera de la pantalla porque no hay costado que tapar
             if (ruta.some(p => p.a === 'tour')) quita('controles', x => /^div\|\|tourB[23]\|data-action=tour-nudge\|  \[recortado\]$/.test(x.replace(/ ×\d+$/, '')), '6v8.8 diferencia 1 (ventana de borde a borde)');
+            if (pant45) { // fila 45: lo que está en una de las tres pantallas de Ajustes, con la misma cantidad
+              if (pant45.mal.length) P.pant45 = pant45.mal;
+              const base = x => x.replace(/  \[[^\]]*\]$/, '').replace(/ ×\d+$/, ''), veces = x => +((x.replace(/  \[[^\]]*\]$/, '').match(/ ×(\d+)$/) || [0, 1])[1]);
+              for (const [g, m] of Object.entries(pant45.g)) for (const [lst, k] of [['textos', 'T'], ['cifras', 'T'], ['movidos', 'T'], ['controles', 'C'], ['dibujos', 'D']])
+                quita(lst, x => (m[k].get(base(x)) || 0) >= veces(x), `fila 45 (en la pantalla «${PANT45[g]}» de Ajustes)`); }
             if (hojaN === 'shMore') { quita('textos', x => MAS_A_AJUSTES.test(sinCtx(x).trim()), 'fila 24 (en los grupos de Ajustes)'); quita('movidos', x => MAS_A_AJUSTES.test(sinCtx(x).trim()), 'fila 24 (en los grupos de Ajustes)'); quita('controles', x => MAS_CONTROLES.test(x), 'fila 24 (en los grupos de Ajustes)'); }
             // 6v8.22: «Contanos» sin «Quitar esta línea» (la línea técnica va siempre en el mensaje). Solo en su hoja y solo ese texto y ese toque
             if (hojaN === 'shFb') { quita('textos', x => /^(Quitar esta línea|Remove this line)  ⟨fb-off⟩$/.test(x.replace(/ ×\d+$/, '')), '6v8.22 («Contanos» sin «Quitar esta línea»)');
@@ -453,7 +484,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
             if (!perm.length) delete P.permitido;
           }
           if (l8 && l8.__estilo) P.estilo = l8.__estilo;
-          const perdida = P.contraste || P.estilo || P.toqueQueFalta || P.seAbre || P.textos || P.cifras || P.cifrasNuevas || P.controles || P.dibujos;
+          const perdida = P.contraste || P.estilo || P.toqueQueFalta || P.seAbre || P.pant45 || P.textos || P.cifras || P.cifrasNuevas || P.controles || P.dibujos;
           if (process.env.DBGPX && l8 && l8.dbg) console.log(nombre, JSON.stringify(l8.dbg.filter(d => d.ra < 1.5)).slice(0, 600));
           if (perdida) { informe.conPerdida++; H.conPerdida++; informe.perdidas.push(P); }
           else if (P.movidos) informe.perdidas.push(P);
