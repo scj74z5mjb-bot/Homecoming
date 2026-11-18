@@ -60,7 +60,10 @@ function deudasApp(deudas) {
   console.log(`referencia de Kimi contra sus casos: ${propios} de ${casos.length}`);
   if (propios !== casos.length) process.exitCode = 1;
 
-  const entradas = casos.map(c => ({ nombre: c.nombre, e: c.entrada })).concat(azar(SEMILLA, N).map((e, i) => ({ nombre: `azar_${SEMILLA}_${i}`, e })));
+  // los 60 casos de la versión 2 de Kimi (externo/kimi f7fd6aff, referencia/casos-horas-v2.json; copia igual byte a byte). Se comparan contra su propio
+  // «esperado», que Revisión comprobó contra el spec 6v8.39 (60 de 60; informe revision/2026-11-18-kimi-tanda2/INFORME.md §2 y §3). No caen en H1, H2 ni H3.
+  const casos2 = JSON.parse(fs.readFileSync(path.join(DIR, 'casos-horas-v2.json'), 'utf8'));
+  const entradas = casos.map(c => ({ nombre: c.nombre, e: c.entrada })).concat(casos2.map(c => ({ nombre: 'v2_' + c.nombre, e: c.entrada, v2: c.esperado }))).concat(azar(SEMILLA, N).map((e, i) => ({ nombre: `azar_${SEMILLA}_${i}`, e })));
   const br = await chromium.launch({ executablePath: CHROME });
   const fallas = []; let total = 0, iguales = 0, conLinea = 0, borde = 0;
   for (const lang of ['es', 'en']) {
@@ -68,8 +71,8 @@ function deudasApp(deudas) {
     const err = []; pg.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
     await pg.clock.setFixedTime(new Date('2026-11-17T10:00:00-06:00'));
     await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof loadDemo === 'function');
-    for (const { nombre, e } of entradas) {
-      const ref = lineaMeses(e);
+    for (const { nombre, e, v2 } of entradas) {
+      const ref = v2 ? { deudaCajita: v2.deudaCajita, m: v2.m, sale: v2.sale } : lineaMeses(e);
       const esp = CONTROL === 'viejo' ? viejo(ref, e) : REF_MUTANTE ? mutante(ref, e) : { sale: ref.sale, m: ref.m };
       const hMes = Math.round(Math.round(e.horasSemana) * 52 / 12); // S.hours, spec 6o.3 e
       const leido = await pg.evaluate(([l, sal, h, deb]) => {
