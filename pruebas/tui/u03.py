@@ -14,6 +14,26 @@ TEXT_EN_HOJA = """()=>{const b=document.getElementById('sheetBody');if(!b)return
 DATOS = [('f_myname', 'sName'), ('f_salary', 'sSal'), ('f_hours_w', 'sHrs'), ('f_ess', 'sEss'), ('f_payday', 'sPay'), ('f_fundm', 'sFund')]
 CONTROLES = ['set_lang', 'set_theme']
 
+# v8 · spec 6v8.40 (fila 45), punto 4: Idioma y Tema viven en la pantalla «Preferencias», que se abre con su fila; los seis datos quedan a la vista.
+# Si la fila no se ve en Ajustes y su grupo tiene la fila de su pantalla (.reac-ir), se toca esa fila y después la del dato, como una persona.
+# Sin la capa 67 (window.__v8AjVista=false) no hay .reac-ir y se sigue por tocar_fila_ajuste, como antes.
+PANT_DE = """(r)=>{const N=x=>x.textContent.replace(/\\s+/g,' ').trim();if([...document.querySelectorAll('#view button')].some(x=>x.getClientRects().length&&N(x).startsWith(r)))return null;
+  const b=[...document.querySelectorAll('#view .aj-grupo button')].find(x=>N(x).startsWith(r)),g=b&&b.closest('.aj-grupo'),ir=g&&g.querySelector('.reac-ir');return ir?g.dataset.g:null}"""
+
+
+async def tocar_dato(pg, tit):
+    g = await pg.evaluate(PANT_DE, tit)
+    if g:
+        await pg.click(f'#view .aj-grupo[data-g={g}] .reac-ir'); await esperar(pg, 600)
+        if not await pg.evaluate("()=>sheetOpen()&&!!document.querySelector('#sheet.open .reac-pant')"):
+            return False, g
+    return await tocar_fila_ajuste(pg, tit), g
+
+
+# ¿Volvió a donde se tocó la fila? A Ajustes (en la v8 con la capa 67 «Tus números» es un rótulo y no un botón, 6v8.40 punto 1) o a la pantalla del grupo.
+DONDE = """(g)=>{const ab=sheetOpen(),p=document.querySelector('#sheet.open .reac-pant');if(g)return !!p&&!!document.querySelector('#view .aj-grupo[data-g='+g+'] .reac-ir');
+  const n=document.querySelector('#view .aj-grupo[data-g=num] .aj-rot');return !ab&&!!n&&n.getClientRects().length>0}"""
+
 
 async def caso(nueva, motor):
     R = {}
@@ -25,7 +45,7 @@ async def caso(nueva, motor):
         for k, cid in DATOS + [(c, None) for c in CONTROLES]:
             tit = await pg.evaluate("(k)=>I18N.es[k]", k)
             await ajustes_abrir(pg)
-            ok = await tocar_fila_ajuste(pg, tit)
+            ok, grupo = await tocar_dato(pg, tit)
             if k == 'f_salary' and ok:   # v7.66 · spec 6o.2 b: la hoja del ingreso abre con cajitas; sus campos, «Guardar» y su «Atrás» están detrás de «Cambiar»
                 await pg.click('#sheet [data-action=ing-edit]'); await esperar(pg, 500)
             d = await dato(pg, tit)
@@ -54,6 +74,9 @@ async def caso(nueva, motor):
                     await pg.click('#sheet [data-action=sheet-back]'); await esperar(pg, 600)
                 v = await pg.evaluate("(id)=>{const e=id&&document.getElementById(id);const c=document.getElementById('confirm');return {campo:!!e&&e.getClientRects().length>0,confirm:!!c&&c.classList.contains('open')}}", cid)
                 mas = await fila_ajuste(pg, await pg.evaluate("I18N.es.aj_num||I18N.es.set_more"))   # v8 · spec 6v8.1 fila 24: Ajustes se reconoce por el rótulo «Tus números» (la fila «Más» ya no existe)
+                if not mas and await pg.evaluate("()=>!!document.querySelector('#view .reac-ir')"):   # v8 · 6v8.40: con la capa 67, Ajustes o la pantalla de donde salió la fila
+                    mas = await pg.evaluate(DONDE, grupo)
+                R[f'{tema}_{k}_vuelve'] = {'pantalla': grupo, 'ok': bool(mas)}
                 if v['campo'] or v['confirm'] or not mas:
                     malos_vuelve.append(k)
             await limpiar(pg)
