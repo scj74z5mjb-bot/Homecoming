@@ -1,11 +1,10 @@
 # Filas abiertas por dueño (18 nov 2026, 05:50Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 72 filas abiertas o en curso.
+Total: 71 filas abiertas o en curso.
 
-## App (24)
+## App (23)
 
-- K122: 116-Q50: «Lo de más va a» por ₡0.55
 - P010: Plan «PRO primero»: v7.72 y v7.74 (en curso)
 - P038: Textos de error nuevos de la v7.50
 - K040: Pago del 31 cae en la quincena de noviembre
