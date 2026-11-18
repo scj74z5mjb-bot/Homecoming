@@ -137,7 +137,14 @@ function medirEnPagina() {
     const filas = () => [...el.querySelectorAll('button,.row-btn,.sw-row,li,.cajita')].filter(vis).filter(u => u.getBoundingClientRect().height < 220).map(tintaU);
     // arreglo del 17 nov (regla 10 de la capa 59) · el corte por arriba: si hay tinta de lo iluminado encima del marco, el filo de arriba tampoco parte una fila ni queda a menos de 5 px de la tinta
     const arriba = lineas(el).filter(q => q.b < H.y + 2);
-    if (arriba.length) { const y = H.y + 1.5; corteArr = { y: H.y, unidadPartida: filas().filter(b => b && b.top < y - 2 && b.bottom > y + 2).length, tinta: lineas(el).filter(q => q.b > y - 4.5 && q.y < y + 6.5).map(q => q.t), fuera: arriba.length }; }
+    // 6v8.34 b (18 nov, regla 8 «el monto adentro»): por arriba se mide la TINTA de cada renglón (lo pintado de las letras, con measureText), no su caja.
+    // La caja de un número grande lleva aire encima de las cifras: entre el rótulo y «₡1,800,000» hay 9 px de caja y ningún corte cabría con 3 + 8.
+    // Por abajo (corte) sigue la caja, como antes.
+    const cv = (window.__rec39cv = window.__rec39cv || document.createElement('canvas').getContext('2d'));
+    const tintaDe = q => { const cs = getComputedStyle(q.p); cv.font = cs.font; const t = (q.p.textContent || q.t).trim(), mt = cv.measureText(t);
+      if (!mt.fontBoundingBoxAscent) return q; const arr = Math.max(0, mt.fontBoundingBoxAscent - mt.actualBoundingBoxAscent), aba = Math.max(0, mt.fontBoundingBoxDescent - mt.actualBoundingBoxDescent);
+      return { ...q, y: q.y + arr, b: q.b - aba }; };
+    if (arriba.length) { const y = H.y + 1.5; corteArr = { y: H.y, unidadPartida: filas().filter(b => b && b.top < y - 2 && b.bottom > y + 2).length, tinta: lineas(el).map(tintaDe).filter(q => q.b > y - 4.5 && q.y < y + 6.5).map(q => q.t), fuera: arriba.length }; }
     if (fuera.length) {
       const y = H.b - 1.5;
       const unidades = filas().filter(b => b && b.top < y - 2 && b.bottom > y + 2);
