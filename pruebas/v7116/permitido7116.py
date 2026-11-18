@@ -14,6 +14,8 @@ A. Parches de la referencia (parchear): la referencia muestra lo aprobado y desp
      permitirse en pantalla, como la fila de 6bt.1 desde la v7.115 («pagado el 15 nov.»): si un estado lo muestra, la prueba falla y lo nombra.
    · spec 6bu.8 (b2-13, 116-Q16): en la fila de tarjetas, préstamos y «Faltan de anotar» de Deudas, `minUp(d)` pasa a `dueMin(d)` (sin el interés anotado).
    · spec 6bw.4: `mn_o_debts_done` dice «Pagadas ✓» / «Paid ✓» (se cambia el texto en el diccionario de la referencia; abajo se exige el del spec).
+   · spec 6cd.2 (18 nov, commit 50710dc5): `currency_hint` (Ajustes › Moneda) dice la frase nueva en los dos idiomas (se cambia el texto en el
+     diccionario de la referencia, como 6bw.4; abajo, en TEXTOS, se exige el del spec letra por letra).
    · spec 6bu.9 (116-Q12, Q13): el paso 2 de Armá tu plan, con el campo cambiado y mínimos + lo de más ≥ «lo que se debe» (el monto entero más chico con
      el que simulate deja todo en cero en el mes 1), dice «Con ese monto pagás todas tus deudas de una vez.» y, si también va, «¿Escribiste el total?»
      debajo.
@@ -64,6 +66,9 @@ TEXTOS = {
                  "I couldn't read your saved data. I saved it separately so it isn't lost. If you have a backup, restore it.", '6cc.3, 116-Q53'),
     # spec 6bw.4 (opción 13; el inglés, Wil 13 nov 22:30:26Z)
     'mn_o_debts_done': ('Pagadas ✓', 'Paid ✓', '6bw.4'),
+    # spec 6cd.2 (Wil, 18 nov 09:21:32Z, opción 3; commit 50710dc5): la frase de Ajustes › Moneda
+    'currency_hint': ('Elegí la moneda en que están tus deudas. Cambiarla no convierte lo que ya escribiste.',
+                      "Pick the currency your debts are in. Switching won't convert what you've already entered.", '6cd.2'),
 }
 
 # ---------------------------------------------------------------- A. parches de la referencia (desde el spec)
@@ -112,6 +117,10 @@ PARCHES = [
      "{amount:money(dueMin(d))})+' · '+t('dv_apr_v',{apr:esc(d.apr)}):t(payKey('min_mo',d),{min:money(dueMin(d)),apr:esc(d.apr)})}"),
     ('6bw4_rotulo', '6bw.4', 'mn_o_debts_done:"Pagadas este mes ✓"', 'mn_o_debts_done:"Pagadas ✓"'),
     ('6bw4_rotulo', '6bw.4', 'mn_o_debts_done:"Paid this month ✓"', 'mn_o_debts_done:"Paid ✓"'),
+    ('6cd2_moneda', '6cd.2', 'currency_hint:"Solo cambia el símbolo. No se convierte nada."',
+     'currency_hint:"Elegí la moneda en que están tus deudas. Cambiarla no convierte lo que ya escribiste."'),
+    ('6cd2_moneda', '6cd.2', 'currency_hint:"Only the symbol changes. Nothing is converted."',
+     'currency_hint:"Pick the currency your debts are in. Switching won\'t convert what you\'ve already entered."'),
     ('6bu9_todo', '6bu.9', "  if(need>0)x=wizNeedHtml(need);",
      "  const _e116=$('wBudget'),_X116=!!_e116&&edited('wBudget')&&!(_e116.dataset.nt!=null&&_e116.value===_e116.dataset.nt)?_owed116(W,m+v,mt):null;\n"
      "  if(_X116!=null&&m+v>=_X116)x=`<p class=\"brk-note\">${_t116('wz_budget_all')}</p>`+(m>0&&v>=m?`<p class=\"brk-note\">${t('wz2_total_q',{mins:M})}</p>`:'');\n"

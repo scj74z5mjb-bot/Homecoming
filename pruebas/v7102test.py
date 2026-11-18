@@ -287,6 +287,9 @@ TEXTOS_V7116 = {
 CLAVES_DESPUES |= set(TEXTOS_V7116)
 # v7.116 · spec 6bw.4 (opción 13): mn_o_debts_done pasa a «Pagadas ✓» (Wil) / «Paid ✓» (Wil, 13 nov 22:30:26Z)
 CAMBIOS_DESPUES['mn_o_debts_done'] = {'spec': '6bw.4 (v7.116)', 'es': 'Pagadas ✓', 'en': 'Paid ✓', 'sec': '### 6bw.4'}
+# v7.116 · spec 6cd.2 (Wil, 18 nov 09:21:32Z, opción 3; commit 50710dc5): currency_hint (Ajustes › Moneda) cambia a propósito
+CAMBIOS_DESPUES['currency_hint'] = {'spec': '6cd.2 (v7.116)', 'es': 'Elegí la moneda en que están tus deudas. Cambiarla no convierte lo que ya escribiste.',
+                                    'en': "Pick the currency your debts are in. Switching won't convert what you've already entered.", 'sec': '### 6cd.2'}
 
 
 def _seccion_del_spec(titulo):
@@ -296,7 +299,7 @@ def _seccion_del_spec(titulo):
     return s[i:j if j > 0 else len(s)]
 
 
-for _k, (_es, _en, _sec) in list(TEXTOS_V7116.items()) + [('mn_o_debts_done', (CAMBIOS_DESPUES['mn_o_debts_done']['es'], CAMBIOS_DESPUES['mn_o_debts_done']['en'], '### 6bw.4'))]:
+for _k, (_es, _en, _sec) in list(TEXTOS_V7116.items()) + [(_c, (CAMBIOS_DESPUES[_c]['es'], CAMBIOS_DESPUES[_c]['en'], CAMBIOS_DESPUES[_c]['sec'])) for _c in ('mn_o_debts_done', 'currency_hint')]:
     _t = _seccion_del_spec(_sec)
     assert _es in _t and _en in _t, ('el texto de la prueba no está en el spec', _k, _sec)
 # spec 6bq.1 (H): «No se pudo guardar en este teléfono.» está aprobado en español. El inglés NO: «Inglés: «Couldn't save on this phone.» Wilmer aprobó el
