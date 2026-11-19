@@ -921,3 +921,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 04:43:15Z (cmsg_0133ZathTTJuAGqCPyYETvPGUom2q5xYM1vccCaPoDwt4J): «1. después pero solo si es algo sumamente raro 2. si dale me habías dicho que es pequeño. 3. el zip de kimi lo paso con el md? 4. dame esto en inglés casual para el texto de agradecimiento…» (el resto trae un dato privado, no se copia). (1) 116-Q54 después, con condición (K123).
 - 05:43:13Z (cmsg_0133ZathTTJuAGqCPyYETvPG32MDdgD57QNK6dn4Go2XCt): «si todo se lo mandamos a kimi, el de noventa billones nadie va a usar esa cantidad dejemoslo ir / 116-q50 dale / pasame todo lo que pueda ir con kimi, todo». K067 descartada; K115–K121 a Kimi; 116-Q50 «dale» (K122).
 - 05:53:10Z (cmsg_0133ZathTTJuAGqCPyYETvPGMJ1doZCt4L3Yu6HhScdwxf): «ok dale luego de la beta». 116-Q50 después de la beta (K122).
+
+## 19 nov
+
+- 02:57:48Z (cmsg_0133ZathTTJuAGqCPyYETvPGHX6d3Ys6XQGVjTRMyDk9tR): «Si dale» a que Kimi quite el código muerto achMissText y arregle las 2 pruebas viejas (K069).

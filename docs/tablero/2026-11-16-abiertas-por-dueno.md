@@ -1,14 +1,13 @@
-# Filas abiertas por dueño (18 nov 2026, 05:50Z)
+# Filas abiertas por dueño (19 nov 2026, 03:00Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
 Total: 71 filas abiertas o en curso.
 
-## App (23)
+## App (22)
 
 - P010: Plan «PRO primero»: v7.72 y v7.74 (en curso)
 - P038: Textos de error nuevos de la v7.50
 - K040: Pago del 31 cae en la quincena de noviembre
-- K069: Código muerto: achMissText
 - K072: Sacar del sitio la función del respaldo
 - K073: Sacar del sitio el presupuesto viejo
 - K074: ronda2test: 5 rojas por «Va a…»
@@ -94,7 +93,7 @@ Total: 71 filas abiertas o en curso.
 
 - P112: Mensaje: ahorrar, pagar menos intereses, vivir mejor
 
-## Kimi (7)
+## Kimi (8)
 
 - K115: P3: el pago se reparte con céntimos
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
@@ -103,3 +102,4 @@ Total: 71 filas abiertas o en curso.
 - K119: H8: lo de más recortado no vuelve
 - K120: H9: «Más al mes» no da por ₡1
 - K121: ₡0.006 nunca da «pagás todas»
+- K069: Código muerto: achMissText
