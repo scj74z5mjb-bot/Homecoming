@@ -16,8 +16,9 @@ const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linu
 const MIE = '2026-11-11T10:00:00-06:00';
 const ES = { t1: 'No has puesto la tasa de una deuda', tn: 'No has puesto la tasa de tus deudas',
   bn: 'Usan el máximo legal porque no sabías la tasa. Con la real, tu plan es más exacto.' };
-const EN = { t1: "You have not entered one debt's rate", tn: "You have not entered your debts' rates",
-  bn: 'They use the legal maximum because you did not know the rate. With the real one, your plan is more accurate.' };
+// 6v8.44 (Wil 19 nov 17:57:49Z, «Solo los tres de la tasa»): el inglés nuevo de los tres textos
+const EN = { t1: "You haven't entered a rate for one debt", tn: "You haven't entered rates for your debts",
+  bn: 'They use the legal maximum because you did not know the rate. With the real ones, your plan is more accurate.' };
 const fallas = [], renglones = {}; let casos = 0;
 const ok = (c, m) => { casos++; if (!c) fallas.push(m); };
 
