@@ -2620,6 +2620,15 @@ html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view
 html[data-reac="numeros-a-la-vista"][data-reac-sal="parejo"] body.set-mode #view .aj-grupo[data-g="num"] .aj-filas>.door.reac-dato[data-k="sal"]>.val{text-align:left;overflow-wrap:anywhere}
 }
 @media (prefers-reduced-motion:reduce){html[data-reac] body.set-mode #view .aj-cab,html[data-reac] body.set-mode #view .door{transition:none!important;animation:none!important}}
+
+/* v8 · v8/css/60-consejo-sin-caja.css */
+/* spec 6v8.43 (PASE-V8 de Diseño, fila 50; Wil 17 nov 23:40:29Z: «si quiero que consejo no esté en una caja») · el consejo del día de Hoy va sin caja, como en la
+   v7.114 (6bq.5b 4, M4; Wil lo aprobó el 11 nov, 04:47:55Z: «El resto estoy de acuerdo M1 2 3 4 y 5-2»): sin fondo, sin borde, sin sombra y sin relleno.
+   El texto queda al ras del borde de los bloques. Los !important son para ganarle a «#view .cr-vid» (v8/css/02-vidrio.css, dos reglas con !important):
+   v8/js/01-corredor.js le pone cr-vid a toda .card que empieza a menos de 200 px del final de la franja, y #dayTip es una .card.
+   Los márgenes de arriba y de abajo no cambian (v8/css/01-corredor.css). El consejo de después de pagar (#tipCard, la tarjeta de la taza) no cambia.
+   Sin texto nuevo y sin color nuevo. Para las pruebas: <html class="v8-consejo-caja"> apaga esta capa (pruebas/v8/consejo43.cjs con MUTANTE=1). */
+html:not(.v8-consejo-caja) #view .cr-hoja #dayTip{background:transparent!important;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0}
 /*v8:css:fin*/
 </style>
 </head>
