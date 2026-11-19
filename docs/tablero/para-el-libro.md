@@ -930,3 +930,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 17:57:41Z, toque en tarjeta («Sí, así»), relayado por la directora: el consejo de Hoy va sin caja; lo integra el constructor v8 (P175).
 - 17:57:46Z, toque en tarjeta (relayado por la directora): Ajustes «Oscuro de día, como está»; se cierra el voto de familia de Ajustes (P170).
 - 17:57:49Z, toque en tarjeta (relayado por la directora): inglés de la tanda 2, «Solo los tres de la tasa» (st_rate_t1, st_rate_tn, st_rate_bn); rec_mn2_b, rec_mn2p_b y pp_v_par quedan como están (P159).
+- (18 nov 02:37:32Z y 02:39:35Z, anotado el 19 nov) «No, tiene que quedar entre el 25 y 27» y, dos minutos después, «…lo podemos mantener tentativamente de fechas del 26 al 28, diría yo». La meta tentativa de la beta es del 26 al 28 nov (P010).
