@@ -925,3 +925,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 ## 19 nov
 
 - 02:57:48Z (cmsg_0133ZathTTJuAGqCPyYETvPGHX6d3Ys6XQGVjTRMyDk9tR): «Si dale» a que Kimi quite el código muerto achMissText y arregle las 2 pruebas viejas (K069).
+- (18 nov, hilo de Diseño, anotado el 19 nov) P177: solo Ko-fi («quitemos el sinpe, la verdad voy a poner ko-fi y listo», 04:41:03Z); botón «Abrir Ko-fi», enlace escrito en el código, y la política dice que Homecoming no guarda datos de quien dona («eso solo vive en kofi con sus políticas», 06:11:41Z; párrafo aprobado 06:14:02Z).
