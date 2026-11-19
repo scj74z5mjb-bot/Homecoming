@@ -5936,6 +5936,27 @@ Las dos vienen del spec de la v7.116 (rama `proto/v7116`, 6bu.13), que las manda
 2. **116-Q57, «Terminás» contra `clears`** (Wil, tarjeta 16 nov 20:46:05Z, opción A «Dejarla»): **entra en la v8**. Hoy, con un interés anotado mayor que el pago o con céntimos, «Terminás» puede decir «este mes» mientras una fila de «Cuánto va a cada deuda este mes» no dice «queda en cero». En la v7.116 el aviso de 6bu.9 toma la condición más estricta y puede guardar ₡1 más (₡2,228,075 en vez de ₡2,228,074, caso de Revisión). Antes de construir hace falta: (a) el caso medido de App y dónde se separan las dos cuentas; (b) cuál de las dos manda, escrito aquí y llevado a Wil si cambia lo que se ve; (c) prueba de referencia de otro agente desde este texto, sin ver el código; (d) revisión de la matemática (P142) y `mathcheck.py` igual a `simulate`. Sin texto nuevo previsto.
 - Las dos van en el plan de la unión, `docs/v8/plan-union-v7116.md`.
 
+### 6v8.43 · Hoy: el consejo del día sin caja (PASE-V8 de Diseño, fila 50; Wil 17 nov 23:40:29Z en el chat del proyecto, «si quiero que consejo no esté en una caja»; aprobado al ver las fotos, tarjeta «¿Así querés el consejo de Hoy, sin caja?», 19 nov 17:57:41Z, «Sí, así», cmsg_0133ZathTTJuAGqCPyYETvPG4uSw2Z3dWffzcZV8aWsB2F)
+Vuelve la regla de 6bq.5b punto 4 (M4, aprobada por Wil el 11 nov a las 04:47:55Z), que la v8 había dejado atrás: `v8/css/01-corredor.css` le pone a `#dayTip` fondo de bloque, radio 24 y relleno de 20 px, y `v8/css/02-vidrio.css` el vidrio y la sombra.
+1. El consejo del día al final de Hoy (`#dayTip`) lleva el mismo rótulo y el mismo texto, sin fondo, sin borde, sin radio, sin sombra, sin desenfoque y sin relleno. El texto empieza al ras del borde de los bloques.
+2. Tampoco lleva el vidrio cuando queda cerca del final de la franja (`v8/js/01-corredor.js` le pone `cr-vid` a toda `.card` que empieza a menos de 200 px del final, y `#dayTip` es una `.card`), también con «menos transparencia».
+3. **No cambia:** los márgenes de arriba y de abajo (32 px arriba), el consejo de después de pagar (`#tipCard`, la taza), los textos y los colores. Sin texto nuevo.
+4. Diferencia con la v7.114: allá la caja conservaba su relleno de arriba y de abajo; aquí el relleno es 0 en los cuatro lados y la separación la dan los márgenes de la v8.
+- Capa `v8/css/60-consejo-sin-caja.css` (de Diseño, `diseno/v8-piloto/semana-16nov/consejo/`); `<html class="v8-consejo-caja">` la apaga, solo para pruebas. Prueba `pruebas/v8/consejo43.cjs` (de Diseño, `consejo41.cjs`; `MUTANTE=1` la apaga y tiene que fallar). Medido por Diseño en Chromium sobre 86808b06: 168 de 168. No visto en iPhone ni en Safari.
+
+### 6v8.44 · El inglés de la tarea de la tasa (cambia la tabla de 6v8.35; Wil, tarjeta del inglés de la tanda 2, 19 nov 17:57:49Z, «Solo los tres de la tasa»; propuesta de Revisión, `revision/2026-11-18-kimi-tanda2/INFORME.md` §7, y de Kimi, `externo/kimi` daeb0782 `revision-kimi/ingles.json`; tabla en `diseno/pendientes-wil-19nov/PENDIENTES-DE-WIL.md` §3)
+El español no cambia. En inglés:
+
+| Clave | Antes | Ahora |
+|---|---|---|
+| `st_rate_t1` | You have not entered one debt's rate | You haven't entered a rate for one debt |
+| `st_rate_tn` | You have not entered your debts' rates | You haven't entered rates for your debts |
+| `st_rate_bn` | They use the legal maximum because you did not know the rate. With the real one, your plan is more accurate. | They use the legal maximum because you did not know the rate. With the real ones, your plan is more accurate. |
+
+- `st_rate_bn` es la variante de Revisión; la de Kimi («With your actual rates») agregaba un renglón a 320.
+- **No cambian** (mismo voto): `rec_mn2_b`, `rec_mn2p_b` y `pp_v_par`.
+- Capa `v8/js/63-tasa-titulo.js`; prueba `pruebas/v8/tasatitulo.cjs` (los textos esperados y los renglones del título).
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
