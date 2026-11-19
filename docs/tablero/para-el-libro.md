@@ -931,3 +931,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 17:57:46Z, toque en tarjeta (relayado por la directora): Ajustes «Oscuro de día, como está»; se cierra el voto de familia de Ajustes (P170).
 - 17:57:49Z, toque en tarjeta (relayado por la directora): inglés de la tanda 2, «Solo los tres de la tasa» (st_rate_t1, st_rate_tn, st_rate_bn); rec_mn2_b, rec_mn2p_b y pp_v_par quedan como están (P159).
 - (18 nov 02:37:32Z y 02:39:35Z, anotado el 19 nov) «No, tiene que quedar entre el 25 y 27» y, dos minutos después, «…lo podemos mantener tentativamente de fechas del 26 al 28, diría yo». La meta tentativa de la beta es del 26 al 28 nov (P010).
+- 23:25:56Z, toque en tarjeta («Sí, con el número»), relayado por la directora: con el PRO prendido y sin grupos, «Lo básico» muestra el número y la barra (P178).
+- 23:25:34Z, según la directora: Wil avisó que Kimi terminó la tanda 3 y arrancó la 4.
+- 23:26:24Z (cmsg_0133ZathTTJuAGqCPyYETvPGWUtsYUgKwfo3Q4cSYgj1Bf): «recordá que ya el PRO como tal no existe, no voy a cobrar solo quiero que me donen y ya. no mas gratis durante la beta ni nada.» Filas marcadas como candidatas a descartar (sin cerrar, esperan la lista del constructor v8): P165, P166, P168, P078, P167 y el texto de P176. Siguen pero cambian: P163, K061, K027, P010, P119, P031 (abogado), P177.
