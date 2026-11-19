@@ -1,4 +1,4 @@
-# Filas abiertas por dueño (19 nov 2026, 03:00Z)
+# Filas abiertas por dueño (19 nov 2026, 18:00Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
 Total: 71 filas abiertas o en curso.
@@ -28,7 +28,7 @@ Total: 71 filas abiertas o en curso.
 - P141: Arreglar recorrido nuevo y seguridad
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (12)
+## Diseño (11)
 
 - P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
 - P127: Rediseño completo para la v8 (Financy)
@@ -40,10 +40,9 @@ Total: 71 filas abiertas o en curso.
 - P168: Repensar cómo se mercadea el PRO
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - P169: Ver la regla 10 del recorrido a 320
-- P175: El consejo de Hoy, sin caja
 - P177: Donación sutil: «hecho con amor» y cafecito
 
-## App · constructor v8 (23)
+## App · constructor v8 (24)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -68,6 +67,7 @@ Total: 71 filas abiertas o en curso.
 - P172: La moneda: ₡ en los campos y una línea
 - P152: Aviso: plan de más de 1200 meses
 - P176: Beta gratis con todo el PRO prendido
+- P175: El consejo de Hoy, sin caja
 
 ## App + Revisión (1)
 
