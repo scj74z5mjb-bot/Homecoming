@@ -8,7 +8,8 @@ Qué mide:
      ₡650,000 y ₡1,000,000: 400 h. Con 40, el número de la v7.65 (÷ 173).
   11. Con S.hours = 260: Hoy, el centro de «Debés en total» (dos deudas, reparto por resto mayor), el historial de una deuda y la columna de horas
      del CSV salen con 260 (modelo aparte); ninguno con 173.
-  13. Después de la bienvenida, las claves de S son las de la v7.65 más las dos que la v7.114 aprobó guardar al terminar la bienvenida (ninguna otra):
+  13. Después de la bienvenida, las claves de S son las de la v7.65 más las dos que la v7.114 aprobó guardar al terminar la bienvenida, más «pro» (con on = true)
+     y «proTour» de la capa 69 (spec 6v8.45 punto 1, 20 nov) (ninguna otra):
      «diaOk» = true (spec 6bo.8 a.4: el día de pago se contesta en la bienvenida) y «nudge» = {yp: el próximo día de pago} (spec 6bo.2 regla 8: la marca
      de «¿Ya pagaste?»; la tarjeta no sale en ese período). Con la v7.113 falla: no guarda ninguna de las dos.
 Sin cubrir aquí (dicho en el informe): ¿Y si…? y Armá tu plan con 260 (la regla de 40 horas no tiene un caso armado).
@@ -24,6 +25,8 @@ TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress'
 CLAVES_V765 = sorted(['aguinaldo', 'budget', 'cur', 'debts', 'essentials', 'fund', 'hours', 'lang', 'method', 'name', 'nameAsked', 'onboarded', 'payday',
                       'payments', 'planDone', 'salary', 'theme', 'yearly'])
 CLAVES_V7114 = sorted(CLAVES_V765 + ['diaOk', 'nudge'])   # spec 6bo.8 a.4 y 6bo.2 regla 8 (v7.114)
+# 20 nov (spec 6v8.45 punto 1, sin PRO): la capa 69 prende el PRO para todos y lo guarda: S.pro (con on = true) y S.proTour. Ninguna otra. «proBeta» ya no se escribe.
+CLAVES_V8 = sorted(CLAVES_V7114 + ['pro', 'proTour'])
 
 
 def marca_yp_bien(S, hoy='2026-10-02'):
@@ -93,7 +96,8 @@ async def caso(nueva):
             if not (rev == esp and hoy == esp and S and S.get('hours') == hm):
                 malos2.append(f'{debt}_{sal}_{h}')
             if debt == 1000000 and h == '40':
-                R['ok_13_claves'] = bool(S) and sorted(k for k in S if k not in ('tips', 'toured')) == CLAVES_V7114
+                R['ok_13_claves'] = bool(S) and sorted(k for k in S if k not in ('tips', 'toured')) == CLAVES_V8
+                R['ok_13_pro_prendido'] = bool(S) and isinstance(S.get('pro'), dict) and S['pro'].get('on') is True   # 6v8.45 punto 1
                 R['ok_13_diaOk_y_marca'] = bool(S) and S.get('diaOk') is True and marca_yp_bien(S)   # spec 6bo.8 a.4 y 6bo.2 regla 8
                 R['info_13_claves'] = S and sorted(S)
                 R['info_13_marca'] = S and {'diaOk': S.get('diaOk'), 'nudge': S.get('nudge'), 'payday': S.get('payday')}
