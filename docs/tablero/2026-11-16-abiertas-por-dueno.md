@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (19 nov 2026, 18:00Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 80 filas abiertas o en curso.
+Total: 81 filas abiertas o en curso.
 
 ## App (22)
 
@@ -78,9 +78,10 @@ Total: 80 filas abiertas o en curso.
 - P185: «Borrar todo» deja la copia 8 días
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 
-## App + Revisión (1)
+## App + Revisión (2)
 
 - K063: Garantía: toda cifra visible tiene su prueba
+- P187: Cifrado fuerte y prueba de penetración del respaldo
 
 ## App · constructor v8 + Directora (1)
 

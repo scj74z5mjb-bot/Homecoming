@@ -953,3 +953,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 08:22:20Z, hilo del constructor v8 (cmsg_0133ZathTTJuAGqCPyYETvPG4VvXWwtHbAMJRZZbiVZjc5): «revisa que las tarjetas del tour estén combinando con el lenguaje de diseño de vidrio» (P186).
 - 09:35:38Z (relayado por la directora): Revisión revisa aparte el servidor del respaldo (P182).
 - 09:36:05Z, toque en tarjeta (relayado por la directora): la política del respaldo agrega «y el día en que se usó por última vez» (P184).
+- 17:54:43Z (cmsg_0133ZathTTJuAGqCPyYETvPGMBzW7JkzSoLytR8MhY7Jpa): «Ahora bien, vamos a encriptar esto con altos niveles de seguridad, verdad? necesito que en su momento hagamos un pen test para ver que funcione y no hayan vulnerabilidades» (P187).
