@@ -1,0 +1,103 @@
+# Pruebas rápidas en cada push (Wil 20 nov 19:20Z: «si dale me sirve siempre y cuando lo administrés»).
+# Solo lee el código y corre pruebas; no publica nada, no toca main ni Netlify.
+#   - servidor: el respaldo cifrado (boveda49), la política contra el código, y los minutos del mes.
+#   - matematica: mathcheck.py (el motor contra la cuenta aparte) e invariantes.py.
+# Con «[ci mutante]» en el mensaje del commit, cada prueba corre contra un error a propósito
+# y la corrida TIENE que salir en rojo: así se ve que las pruebas pueden fallar.
+name: Pruebas
+
+on:
+  push:
+    branches:
+      - claude/project-thread-lni42k
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  MUTANTE_CI: ${{ contains(github.event.head_commit.message, '[ci mutante]') && '1' || '' }}
+  PYTHONWARNINGS: ignore
+
+jobs:
+  servidor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            app
+            pruebas/v8/boveda49.mjs
+            pruebas/politica_vs_codigo.py
+            servidor
+            netlify
+            herramientas/minutos_actions.py
+            package.json
+            package-lock.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --no-audit --no-fund
+      - name: Respaldo cifrado (boveda49)
+        working-directory: pruebas
+        run: |
+          if [ -n "$MUTANTE_CI" ]; then export MUTANTE=18; echo "MUTANTE=18: el GET sin b (H8); tiene que fallar"; fi
+          node v8/boveda49.mjs
+      - name: La política contra el código
+        if: always()
+        working-directory: pruebas
+        run: |
+          if [ -n "$MUTANTE_CI" ]; then sed -i 's/r.data.b <= hoy/r.data.b < hoy/' ../servidor/boveda.mjs; echo "mutante: b < hoy; tiene que fallar"; fi
+          python3 politica_vs_codigo.py
+      - name: La cuenta de los minutos
+        if: always()
+        run: python3 herramientas/minutos_actions.py --prueba
+      - name: Minutos de Actions del mes
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 herramientas/minutos_actions.py
+
+  matematica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            app
+            pruebas/mathcheck.py
+            pruebas/fechaquieta_ref.py
+            pruebas/invariantes.py
+            pruebas/ci
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Playwright y Chromium
+        run: |
+          pip install --quiet playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: mathcheck.py (el motor contra la cuenta aparte)
+        working-directory: pruebas
+        run: |
+          if [ -n "$MUTANTE_CI" ]; then python3 ci/mutar_app.py interes /tmp/mutante.html; export APP_HTML=/tmp/mutante.html; fi
+          python3 mathcheck.py > /tmp/math.out 2>&1 && r=0 || r=$?
+          grep -v 'const WEBP=' /tmp/math.out | tail -c 3000
+          exit $r
+      - name: invariantes.py
+        if: always()
+        working-directory: pruebas
+        run: |
+          if [ -n "$MUTANTE_CI" ]; then python3 ci/mutar_app.py reparto /tmp/mutante2.html; export APP_HTML=/tmp/mutante2.html; fi
+          python3 invariantes.py > /tmp/inv.out 2>&1 || true
+          grep -v 'const WEBP=' /tmp/inv.out | tail -c 3000
+          python3 ci/leer_invariantes.py /tmp/inv.out

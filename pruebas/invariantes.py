@@ -1,5 +1,5 @@
 import os as _os
-APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+APP='file://'+_os.path.abspath(_os.environ.get('APP_HTML') or _os.path.join(_os.path.dirname(__file__),'..','app','index.html'))   # APP_HTML=ruta: otra copia (la usa .github/workflows/pruebas.yml con un mutante)
 CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
