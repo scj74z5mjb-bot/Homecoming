@@ -5970,6 +5970,16 @@ Reemplaza 6v8.41. Cambia en parte 6ad.1 (el precio), 6ad.3 (las puertas al PRO),
 - Prueba: `pruebas/v8/sinpro.cjs`.
 - **Para la unión de la tanda 4:** la Parte G, paso 5, le pide a Kimi una nota en `CLAUDE.md` que dice que «el PRO sigue sin cobrarse». Con 6v8.45 no hay PRO: esa nota se corrige al unir.
 
+### 6v8.46 · «Lo que viene» en Ajustes › Tus datos (parte de 6v8.45; Wil, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG58MKKQNKpv13Ce9M8UCKJP, 20 nov 00:40:02Z, «En Tus datos»; propuesta de Diseño, cmsg_0133ZathTTJuAGqCPyYETvPGVpUmn2tEAg4sKRfJyoBjsY, 20 nov 00:30Z; maqueta `diseno/v8-piloto/semana-16nov/viene/maqueta/maqueta.js`, fotos en `…/viene/img/`)
+Antes: «Lo que viene» vivía en la hoja del PRO (6v8.32), que desde 6v8.45 no tiene entrada (voto 00:06:50Z: «se queda en otro lugar»).
+1. **Dónde:** en la pantalla «Tus datos» de Ajustes (capa 67, `settings:datos`), debajo de sus filas y arriba de «Atrás».
+2. **Qué:** el rótulo `pp_next_t` («Lo que viene» / «Coming later») y tres viñetas, en este orden: `pp_v_resp`, `pp_v_tel`, `pp_v_par`. Sin `pp_v_ysi` (el «¿Y si…?» más profundo), sin precio, sin «PRO» y sin fecha. Ningún texto nuevo: las cuatro claves ya existen (capa 60).
+3. **Es texto, no un botón:** no se toca, no lleva `data-action` ni foco.
+4. **Forma (la de la maqueta, que copia «Lo que viene» de la hoja del PRO, 56-pantalla-pro.css):** 32 px de aire arriba y 32 px entre la última viñeta y «Atrás»; el rótulo en 600 12/16 con espaciado .08em, mayúsculas y `--cr-muted`, 12 px sobre la lista; cada viñeta en 400 17/24 `--cr-ink`, 12 px entre viñetas, con un aro de 8 px (borde 1,5 px `--cr-muted`) a la izquierda y 24 px de sangría. Día y noche con los tokens de la hoja. Nada fuera de la pantalla a 320.
+5. **Lo que se sabe en contra (de Diseño):** queda cerca de «Descargar respaldo», y alguien puede creer que el respaldo automático ya existe; en un teléfono pequeño hay que deslizar para verlo entero.
+- Capa `v8/js/71-lo-que-viene.js` y `v8/css/62-lo-que-viene.css` (no toca la capa 67). Si algún día sale la capa 60, las cuatro claves pasan a esta capa. `window.__v8LoQueViene = false` la apaga (solo pruebas).
+- Prueba: `pruebas/v8/loqueviene.cjs`.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
