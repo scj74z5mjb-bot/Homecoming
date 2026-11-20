@@ -1,7 +1,8 @@
 // Arreglo de un error (16 nov; K109, lo halló Diseño, NOTAS-pro.md hallazgo aparte 2; K110): «Cuánto va a cada grupo», la hoja que se abre al
 // tocar «Activar el PRO», cortaba los nombres de los grupos («C», «C…», «Gu…»). El spec 6aw.2 d pide el nombre como texto gris, sin caja (sin
 // borde y sin fondo); la regla general de campos de la v8 le puso caja y relleno, y bgNameFit mide solo el texto (+2 px): faltaban 34 px.
-// Qué mide, entrando por el camino de verdad (Tu plata › el PRO › «Activar el PRO»), a 440, 390 y 320, de día y de noche, ES y EN:
+// Qué mide, entrando por el camino de verdad, a 440, 390 y 320, de día y de noche, ES y EN. Desde 6v8.45 (20 nov, sin PRO) el camino es Tu plata ›
+// «Lo básico» › «Repartí lo básico en grupos ›» (antes: Tu plata › el PRO › «Activar el PRO», que ya no existe):
 //  · 6aw.2 d: sin foco, el nombre va sin borde y sin fondo (texto gris);
 //  · cada nombre de fábrica cabe entero: el ancho del campo ≥ texto (con la misma letra) + relleno + borde;
 //  · el lápiz queda a la derecha del campo, sin taparlo, y el campo no se sale de su fila;
@@ -44,9 +45,11 @@ const MEDIR = () => [...document.querySelectorAll('#sheetBody .bg-name')].map(e 
       if (m === '2') { const f = bgNameFit; bgNameFit = function (el) { const r = f.apply(this, arguments); if (el && el.style.width && document.activeElement !== el) el.style.width = (parseFloat(el.style.width) + 35) + 'px'; return r; }; }
     }, process.env.MUTANTE);
     await pg.evaluate(([l, th]) => { loadDemo('base'); S.onboarded = true; S.toured = true; S.lang = l; S.theme = th;
-      S.tips = { today: 1, debts: 1, savings: 1, money: 1, progress: 1 }; delete S.pro; save(true); tab = 'savings'; render(); shPro(); }, [lang, tema]);
+      S.tips = { today: 1, debts: 1, savings: 1, money: 1, progress: 1 }; delete S.pro; save(true); tab = 'savings'; render(); }, [lang, tema]);
     await pg.waitForTimeout(600);
-    await pg.click('#sheet [data-action=pf-toggle]');   // «Activar el PRO»
+    await pg.evaluate(() => { const t = document.getElementById('toast'); if (t) t.style.display = 'none'; });
+    await pg.click('#view [data-action="ess"]'); await pg.waitForTimeout(700);   // la fila «Lo básico» de Tu plata
+    await pg.click('#sheetBody [data-tp-src*="bg-split"]');   // «Repartí lo básico en grupos ›» (6v8.45)
     await pg.waitForFunction(() => document.querySelectorAll('#sheetBody .bg-name').length === 5, null, { timeout: 4000 }).catch(() => {});
     await pg.waitForTimeout(700);
     const L = await pg.evaluate(MEDIR); R[et] = L;
