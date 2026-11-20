@@ -183,7 +183,8 @@ async def una(nueva, lang, W, R, pref):
     R[f'ok_{pref}quin'] = (Q is not None and a['qeb'] is None and a['qph'] is None and a['quin'] == [
         f"{Tt['qn1'] if Q['h'] == 1 else Tt['qn2']} {sg(hoy_q)} {Tt['qfalta'] if hoy_q < 0 else Tt['qqueda']} ›"] and (
         (Q['move'] is not None and money(Q['move'], cur) in (a['qfrase'] or '')) or (Q['move'] is None and Q['short'] is None and not a['qfrase'])))
-    R[f'ok_{pref}filas'] = a['hand'] and any(Tt['pro'] in d and Tt['act'] in d for d in a['doors']) and a['seal'] is None
+    # 20 nov (spec 6v8.45 punto 3, sin PRO): la fila «Presupuesto PRO · Activo» salió de Tu plata; antes se pedía que estuviera
+    R[f'ok_{pref}filas'] = a['hand'] and not any(Tt['pro'] in d for d in a['doors']) and a['seal'] is None
     R[f'ok_{pref}recorrido'] = a['tour'] == 'pp_ct_mn1_b'
     R[f'ok_{pref}sin_desborde'] = a['ox'] <= 0
     # sin grupos guardados (B0). 6ad.2 y 6ad.3 (cambian 80-Q6 y B1d; antes «solo la puerta y nada se resta»): la tarjeta tiene el número
@@ -248,12 +249,12 @@ async def una(nueva, lang, W, R, pref):
                               and o['okh'] is not None and o['hand'] and o['ids'][0] == 'mnDay'
                               and o['queda'] == money(qo, cur) and money(M.por_dia(parts, mo['G'], H, est['payday']), cur) in o['cajitas'][0]
                               and o['tour'] == 'pp_ct_mn1_b')
-    # R13 / B1b: sin lo básico, solo la fila «Presupuesto PRO · Activo»
+    # R13 / B1b: sin lo básico, nada del PRO (20 nov, spec 6v8.45 punto 3: antes quedaba solo la fila «Presupuesto PRO · Activo», que salió)
     await pg.evaluate("()=>{S.pro.on=true;S.essentials=0;save();render();}"); await pg.wait_for_timeout(500)
     z = await pg.evaluate(LEE)
     R[f'info_{pref}r13'] = z['doors']
     R[f'ok_{pref}r13'] = (not z['paste'] and z['card'] is None and z['more'] is None and not z['quin'] and not z['hand'] and 'mnWeek' not in z['ids']
-                          and any(Tt['pro'] in d and Tt['act'] in d for d in z['doors']))
+                          and not any(Tt['pro'] in d for d in z['doors']))
     await ctx.close()
     return errs
 
