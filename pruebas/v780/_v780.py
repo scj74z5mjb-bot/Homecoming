@@ -116,7 +116,10 @@ def modelo(est, hoy, mp):
     Devuelve lo que 6u.2 manda, con la regla de 6ad.2 (v7.87, «anotar gratis»): hay tarjeta con inc > 0 y ess > 0, con el PRO prendido o apagado;
     sin grupos válidos la cuenta es la de B5 a B7 con un solo grupo del tamaño de lo básico."""
     pro = est.get('pro') if isinstance(est.get('pro'), dict) else {}
-    on = pro.get('on') is True
+    # 20 nov (spec 6v8.45 punto 1, sin PRO): la capa 69 prende el PRO para todos, también si el estado lo traía apagado. El modelo lo da por prendido;
+    # 'guardado_apagado' dice si el estado lo traía apagado, para que c02 compruebe que esos estados salen como prendidos.
+    on = True
+    guardado_apagado = pro.get('on') is not True
     inc, ess = mp['inc'], mp['ess']
     free = inc - ess - mp['debt'] - mp['fund'] - mp['yr']
     L, N, dias = periodo(hoy, est.get('payday', 1))
@@ -127,7 +130,7 @@ def modelo(est, hoy, mp):
     card = inc > 0 and ess > 0                       # 6ad.2: «Hay tarjeta cuando inc > 0 y ess > 0, con el PRO prendido o apagado»
     valida = grp_valida(grp)
     ok = bool(hay and valida and sum(x['a'] for x in grp) == ess)   # B0 · 6ad.2: ok = el PRO prendido y grupos válidos, igual que hoy
-    m = {'on': on, 'hay': hay, 'card': card, 'ok': ok, 'inc': inc, 'ess': ess, 'free': free, 'L': L, 'N': N, 'dias': dias, 'cur': cur, 'st': st,
+    m = {'on': on, 'guardado_apagado': guardado_apagado, 'hay': hay, 'card': card, 'ok': ok, 'inc': inc, 'ess': ess, 'free': free, 'L': L, 'N': N, 'dias': dias, 'cur': cur, 'st': st,
          'b0': bool(hay and not ok), 'b1b': bool(on and not hay),
          'singrp': bool(card and not ok)}            # 6ad.2: «en cualquier otro caso con tarjeta» (PRO apagado, o prendido sin grupos válidos)
     gastos = pro.get('g') if isinstance(pro.get('g'), list) else []

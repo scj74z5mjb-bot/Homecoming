@@ -10,6 +10,8 @@ la cuenta que cuadra, sin barras), y que en B1b (sin salario o sin lo básico) n
 6ad.2 (v7.87, «anotar gratis»; reemplaza B1d y 6u.6 «con ok falso, G = 0»): con el PRO apagado o en B0, si hay salario y lo básico, hay tarjeta
 de un solo número (X = ess − Sg, la barra azul, «Lo que anotaste ›») y G = máx(0, Sg − ess) + O resta de «Lo que te queda», «Por día», Hoy y «Tu mes».
 Además exige cobertura: que el azar haya tocado de verdad cada rama (si no, el caso falla por «cobertura», no pasa en vacío).
+20 nov (spec 6v8.45, sin PRO): la app prende el PRO para todos; los estados guardados con el PRO apagado (cobertura «pro_apagado», ≥ 40) se comparan
+con el modelo prendido. La rama «sin grupos con tarjeta» la cubren los de B0.
 Con la v7.70.4 falla: «bgState no existe».
 """
 import os, sys, collections
@@ -34,8 +36,8 @@ async def caso(nueva):
     for i, (est, reloj, hoy) in enumerate(lote(SEMILLA, N)):
         dif, m, rd = await revisar(pg, est, reloj, D, etiqueta=f'[#{i} {reloj[:10]} pago {est["payday"]} {est["cur"]} {est["lang"]}] ')
         cob['estados'] += 1
-        if not m['on']: cob['pro_apagado'] += 1
-        elif m['b1b']: cob['B1b'] += 1
+        if m['guardado_apagado']: cob['pro_apagado'] += 1   # 6v8.45: guardado apagado; la app lo prende y el estado sigue por las ramas de abajo
+        if m['b1b']: cob['B1b'] += 1
         elif m['b0']: cob['B0'] += 1
         else:
             cob['tarjeta'] += 1

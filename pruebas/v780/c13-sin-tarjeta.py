@@ -74,7 +74,8 @@ async def caso(nueva):
         e = est_base(grp=grp_de(G800), gastos=gastos, **kw)
         m, rd = await mira(nombre, e)
         R[f'ok_{nombre}_sin_tarjeta'] = rd['card'] is None
-        R[f'ok_{nombre}_queda_la_fila_Presupuesto_PRO_Activo'] = len(rd['filaPro']) == 1 and hay('Activo', rd['filaPro'][0])
+        # 20 nov (spec 6v8.45 punto 3, sin PRO): la fila «Presupuesto PRO · Activo» salió de Tu plata; antes se pedía que quedara
+        R[f'ok_{nombre}_sin_la_fila_Presupuesto_PRO'] = len(rd['filaPro']) == 0
         R[f'ok_{nombre}_sin_otros_ni_fila_de_G'] = rd['otros'] is None and (rd['mes'] is None or rd['mes']['bgMore'] is None)
         bs = rd['bgState']
         R[f'ok_{nombre}_G_es_cero'] = (not isinstance(bs, dict)) or (bs.get('ok') is False and bs.get('G', 0) == 0)
