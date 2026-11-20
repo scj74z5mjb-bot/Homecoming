@@ -23,7 +23,7 @@ export async function limpiar(tienda, ahora = Date.now()) {
       const r = await tienda.get(k); if (!r) continue;
       if (!r.data.u) { await tienda.set(k, { ...r.data, u: hoy }, { onlyIfMatch: r.etag }); continue; }
       if (r.data.u < limite) { await borrar(k, r); continue; }
-      if (r.data.b && r.data.b < hoy) await borrar(k, r);   // 6v8.49 2 g: marcada por «Borrar todo»; se borra el día después de b, así quedan 8 días completos (Wil 20 nov, R4)
+      if (r.data.b && r.data.b <= hoy) await borrar(k, r);   // 6v8.49 2 g: marcada por «Borrar todo»; se borra el día b, que es hoy + 9, así quedan 8 días completos (Wil 20 nov, R4)
     } catch (e) { errores++; }
   }
   for (const k of await tienda.list('p/')) { try { const r = await tienda.get(k); if (r && !(r.data.vence > ahora)) { await tienda.del(k); borrados++; } } catch (e) { errores++; } }
@@ -139,7 +139,7 @@ export async function manejar(req, tienda, ahora = Date.now(), op = {}) {
   if (req.method === 'POST') {      // 6v8.49 2 g: «Borrar todo» la marca para borrarse en 8 días (b); subir otra vez quita la marca
     if (!r) return json({ error: 'no' }, 404);
     if (r.data.b) return json({ b: r.data.b });   // ya marcada: la fecha no se corre
-    const b = dia(ahora + DIAS_BORRAR * 864e5);
+    const b = dia(ahora + (DIAS_BORRAR + 1) * 864e5);   // b es el día en que se borra (Revisión 20 nov, segundo seguimiento)
     const w = await tienda.set(clave, { ...r.data, b, u: hoy }, { onlyIfMatch: r.etag });   // Revisión 20 nov R7: marcar también es usarla
     return (await escrito(tienda, clave, w, r.etag, null)) ? json({ b }) : json({ error: 'cambio' }, 409);
   }

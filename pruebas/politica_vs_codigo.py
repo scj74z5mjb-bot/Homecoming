@@ -73,7 +73,7 @@ m = re.search(r"\n  if \(req\.method === 'PUT'\) \{(.*?)\n  \}", bov, re.S)
 sets = re.findall(r"tienda\.set\(clave, \{([^}]*)\}", m.group(1)) if m else []
 chk(len(sets) == 2 and all('u: hoy' in x for x in sets), 'subir la copia ya no renueva el plazo de 90 dias')
 chk(re.search(r"DIAS_SIN_USO = 90;", bov) and 'if (r.data.u < limite) { await borrar(k, r)' in bov, 'cambio el plazo de 90 dias o la limpieza no borra lo viejo')
-chk(re.search(r"DIAS_BORRAR = 8;", bov) and 'if (r.data.b && r.data.b < hoy) await borrar(k, r)' in bov and 'if (c && c.etag === r.etag) { await tienda.del(k)' in bov, 'cambio el plazo de 8 dias completos de «Borrar todo» (se borra el dia despues de b; Wil 20 nov, R4)')
+chk(re.search(r"DIAS_BORRAR = 8;", bov) and 'if (r.data.b && r.data.b <= hoy) await borrar(k, r)' in bov and 'const b = dia(ahora + (DIAS_BORRAR + 1) * 864e5);' in bov and 'if (c && c.etag === r.etag) { await tienda.del(k)' in bov, 'cambio el plazo de 8 dias completos de «Borrar todo» (b = hoy + 9 y se borra el dia b; Wil 20 nov, R4)')
 chk(os.path.exists(os.path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs')), 'falta la limpieza diaria (netlify/functions/sync-limpiar.mjs)')
 # 3i. La pagina de privacidad nombra lo que el servidor guarda de mas: el dia del ultimo uso (u; Wil 20 nov 09:36:05Z, tarjeta
 #     cmsg_0133ZathTTJuAGqCPyYETvPGJMKL4bzUQFuuA8G8ZtueBB) y la fecha de borrado tras «Borrar todo» (b)
