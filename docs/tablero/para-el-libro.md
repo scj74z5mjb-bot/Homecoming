@@ -955,3 +955,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 09:36:05Z, toque en tarjeta (relayado por la directora): la política del respaldo agrega «y el día en que se usó por última vez» (P184).
 - 17:54:43Z (cmsg_0133ZathTTJuAGqCPyYETvPGMBzW7JkzSoLytR8MhY7Jpa): «Ahora bien, vamos a encriptar esto con altos niveles de seguridad, verdad? necesito que en su momento hagamos un pen test para ver que funcione y no hayan vulnerabilidades» (P187).
 - 18:15:43Z (cmsg_0133ZathTTJuAGqCPyYETvPGCRdfKA5BiLpcJWHMJbqFdN): «Ok dale, en token cuanto estimamos por que tenemos el usage aquí en 86%». Aprueba el orden de P187: tanda 4, beta-prueba, prueba de penetración ahí, y gente real solo con resultado limpio.
+- 19:02:12Z (cmsg_0133ZathTTJuAGqCPyYETvPG4RSjstNMDJMpNxXgRe3tkT): «Ok si cuando ya estemos listos y afinando detalles». La prueba de seguridad (P187) va en beta-prueba con la v8 completa; corrige el paso 2 del orden de las 18:15Z.
