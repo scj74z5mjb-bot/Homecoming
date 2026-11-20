@@ -1,41 +1,55 @@
-/* La beta con el PRO prendido desde el inicio (spec 6v8.41, P176; Wil 17 nov 23:43:17Z y 18 nov 00:09:23Z).
-   1. Sin la marca S.proBeta, el PRO se prende como con «Activar el PRO» (pfToggle): S.pro.on = true y su recorrido queda pendiente
-      (S.proTour = 1). No abre hojas ni cambia de pestaña. Se mira después de cada render(): primera vez, quien ya usaba la app y «Borrar todo».
-   2. Con la marca, nunca más: si la persona lo apaga, queda apagado. La marca va con los datos (también en el archivo), no en SH_KEYS: «Borrar todo», datos de ejemplo o un archivo de antes la quitan y el PRO se prende otra vez.
-   3. Arriba de la hoja «Lo básico» con el PRO (k 'tpbg', capa 52), debajo del título: «Gratis durante la beta» (pro_beta_free) en letra de ayuda.
+/* Sin PRO: lo que era del PRO es de todos y la palabra «PRO» no sale (spec 6v8.45; Wil 19 nov 23:26:24Z y 23:26:42Z; votos del 20 nov).
+   Reemplaza 6v8.41 (el PRO prendido una vez y «Gratis durante la beta»). El archivo conserva su nombre para no mover el orden de las capas.
+   1. Siempre prendido: después de cada render(), si S.pro.on no es true, se prende como con pfToggle (S.pro.on = true y, si estaba apagado,
+      S.proTour = 1). Sin abrir hojas ni cambiar de pestaña. La marca S.proBeta ya no se lee: también se prende para quien lo había apagado.
+   2. «Gratis durante la beta» sale (6v8.41 punto 4 ya no va).
+   3. Tu plata: sale la fila «Presupuesto PRO · Activo ›» (pf-pro); si su bloque de puertas queda vacío, sale entero.
+   4. La hoja corta «Lo básico» (shEss): la puerta «Presupuesto por grupo ›» sale solo si lleva a la hoja de lo básico (bg-go); la que iba a la
+      hoja del PRO (pf-pro) se quita. La hoja del PRO (shPro, capa 60) queda sin entrada; su código y «Lo que viene» se quedan (voto 00:06:50Z).
    window.__v8ProBeta = false la apaga (solo pruebas). */
 (function () {
   if (typeof proS !== 'function' || typeof proOn !== 'function' || typeof t !== 'function') return;
-  Object.assign(I18N.es, { pro_beta_free: 'Gratis durante la beta' });
-  Object.assign(I18N.en, { pro_beta_free: 'Free during the beta' });
   const apagada = () => window.__v8ProBeta === false;
+  const $i = id => document.getElementById(id);
 
   function prender() {
-    if (apagada() || !S || S.proBeta === 1) return false;
+    if (apagada() || !S || proOn()) return false;
     const P = proS(), was = P.on === true;
-    P.on = true; S.proBeta = 1;
-    if (!was && S.proTour !== 1) S.proTour = 1;   // como pfToggle: el recorrido del PRO pendiente hasta verse
-    save(); return !was;
+    P.on = true;
+    if (!was && S.proTour !== 1) S.proTour = 1;   // como pfToggle: el recorrido de los grupos pendiente hasta verse
+    save(); return true;
   }
 
-  function linea() {
-    if (apagada() || !proOn()) return;
-    const body = document.getElementById('sheetBody'), sh = document.getElementById('sheet');
+  // 3. la fila del final de Tu plata
+  function sinFila() {
+    if (apagada()) return;
+    document.querySelectorAll('#view [data-action="pf-pro"]').forEach(b => {
+      const caja = b.closest('.doors'); b.remove();
+      if (caja && !caja.querySelector('button,a,[data-action]')) caja.remove();
+    });
+  }
+
+  function enHoja() {
+    if (apagada()) return;
+    const body = $i('sheetBody'), sh = $i('sheet');
     if (!body || !sh || !sh.classList.contains('open')) return;
     const k = typeof SHCUR !== 'undefined' && SHCUR ? SHCUR.k : null;
-    if (k !== 'tpbg' || body.querySelector('.pro-beta')) return;
-    const h3 = body.querySelector('h3'); if (!h3) return;
-    const p = document.createElement('p'); p.className = 'hint pro-beta'; p.dataset.k = 'pro_beta_free'; p.textContent = t('pro_beta_free');
-    h3.after(p);
+    // 4. la hoja corta de lo básico: sin la puerta a la hoja del PRO
+    body.querySelectorAll('[data-action="pf-pro"]').forEach(b => {
+      const caja = b.closest('.doors'); b.remove();
+      if (caja && !caja.querySelector('button,a,[data-action]')) caja.remove();
+    });
   }
 
   let pintando = false;
   (window.__v8runs = window.__v8runs || []).push(() => {
     if (pintando) return;
     if (prender()) { pintando = true; try { render(); } finally { pintando = false; } }
+    sinFila();
   });
-  const mo = new MutationObserver(() => { try { linea(); } catch (e) { setTimeout(() => { throw e; }); } });
-  const arrancar = () => { const b = document.getElementById('sheetBody'); if (b) mo.observe(b, { childList: true }); else setTimeout(arrancar, 200); };
+  const mo = new MutationObserver(() => { try { enHoja(); } catch (e) { setTimeout(() => { throw e; }); } });
+  const arrancar = () => { const b = $i('sheetBody'); if (b) mo.observe(b, { childList: true }); else setTimeout(arrancar, 200); };
   arrancar();
   if (prender() && typeof render === 'function') render();
+  sinFila();
 })();
