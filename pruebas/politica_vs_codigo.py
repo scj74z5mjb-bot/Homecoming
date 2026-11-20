@@ -3,7 +3,8 @@ Uso: python3 -I politica_vs_codigo.py <index.html> <encuesta.html> <raiz del rep
 La raiz del repo da servidor/boveda.mjs y netlify/functions/sync.mjs (respaldo cifrado, politica del 20 nov 2026).
 Falla (exit 1) si aparece una salida de red nueva o si cambian las condiciones que la politica describe.
 Sin argumentos (desde pruebas/, como las demas de CLAUDE.md): ../app/index.html, ../app/encuesta.html y la raiz de esta copia (spec 6v8.10 punto 5).
-Viene de /mnt/project-files/legal/politica_vs_codigo.py (20 nov 07:23Z, hilo de terminos); solo se agrego lo de correr sin argumentos."""
+Viene de /mnt/project-files/legal/politica_vs_codigo.py (20 nov 07:23Z, hilo de terminos); se agrego lo de correr sin argumentos y,
+el 20 nov (constructor, a pedido de la directora), 3d con u y b, y 3h: GET y PUT renuevan el plazo de 90 dias."""
 import re, sys, os
 if len(sys.argv) < 4:
     _raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -37,18 +38,30 @@ chk(not claves & {'name', 'nombre', 'lang', 'theme', 'tema'}, f'el respaldo sube
 puts = re.findall(r"syncReq\('PUT'.*?,K\.tok\)", idx, re.S)
 chk(puts, 'no encontre subidas a la boveda')
 chk(all('/v/' in x and 'seal(' in x for x in puts), 'una subida a la boveda no va cerrada con seal()')
-# 3c. «Borrar todo» NO borra la copia; «Borrar mi copia del servidor» si
+# 3c. «Borrar todo» NO borra la copia; «Borrar mi copia del servidor» si. Cuando el cliente mande la marca de 8 dias (2 g, despues de la union
+#     de la tanda 4) esta comprobacion pide ademas el POST a /v/ en case 'reset' (lo pidio el hilo de terminos).
 m = re.search(r"case 'reset':(.*?)case '", idx, re.S)
 chk(m is not None and 'DELETE' not in m.group(1), '«Borrar todo» ahora borra la copia del servidor: la politica dice que no')
 m = re.search(r"case 'sync-del':(.*?)case '", idx, re.S)
 chk(m is not None and "syncReq('DELETE','/v/'" in m.group(1), '«Borrar mi copia del servidor» ya no borra la boveda')
-# 3d. Lo que guarda el servidor: copia cerrada, version, huella de la contrasena e ids de subida (h, ver, ct, iv, ws); el codigo de 10 min (vence)
-permitidas = {'h', 'ver', 'ct', 'iv', 'vence', '...conIds(1)', '...conIds(ver)'}
+# 3d. Lo que guarda el servidor: copia cerrada, version, huella de la contrasena e ids de subida (h, ver, ct, iv, ws); el codigo de 10 min (vence);
+#     el dia del ultimo uso (u, 90 dias, spec 6v8.49 2 h) y la fecha de borrado tras «Borrar todo» (b, 2 g). «...r.data» reescribe lo que ya estaba.
+permitidas = {'h', 'ver', 'ct', 'iv', 'vence', '...conIds(1)', '...conIds(ver)', 'u', 'b', '...r.data'}
 for lit in re.findall(r"tienda\.set\(clave,\s*\{([^}]*)\}", bov):
     ks = {(x.split(':')[0]).strip() for x in lit.split(',') if x.strip()}
     chk(ks <= permitidas, f'el servidor guarda campos nuevos: {ks - permitidas}')
 m = re.search(r"const conIds = ver => \((.*?)\);", bov)
 chk(m is not None and set(re.findall(r"(\w+):", m.group(1))) <= {'ws', 'w', 'ver'}, 'conIds guarda algo mas que ws {w, ver}')
+# 3h. «90 dias sin que ningun telefono la use» (Wil 20 nov 08:02:44Z: leer o escribir la boveda renueva el plazo): GET y PUT escriben u = hoy,
+#     la limpieza borra con u de hace mas de 90 dias, y «Borrar todo» (b) a los 8 dias
+m = re.search(r"\n  if \(req\.method === 'GET'\) \{(.*?)\n  \}", bov, re.S)
+chk(m is not None and re.search(r"tienda\.set\(clave, \{ \.\.\.r\.data, u: hoy \}", m.group(1)), 'leer la copia ya no renueva el plazo de 90 dias')
+m = re.search(r"\n  if \(req\.method === 'PUT'\) \{(.*?)\n  \}", bov, re.S)
+sets = re.findall(r"tienda\.set\(clave, \{([^}]*)\}", m.group(1)) if m else []
+chk(len(sets) == 2 and all('u: hoy' in x for x in sets), 'subir la copia ya no renueva el plazo de 90 dias')
+chk(re.search(r"DIAS_SIN_USO = 90;", bov) and 'if (r.data.u < limite) { await tienda.del(k)' in bov, 'cambio el plazo de 90 dias o la limpieza no borra lo viejo')
+chk(re.search(r"DIAS_BORRAR = 8;", bov) and 'if (r.data.b && r.data.b <= hoy) { await tienda.del(k)' in bov, 'cambio el plazo de 8 dias de «Borrar todo»')
+chk(os.path.exists(os.path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs')), 'falta la limpieza diaria (netlify/functions/sync-limpiar.mjs)')
 # 3e. Estados Unidos: la tienda no elige region (us-east-2 por defecto, segun Netlify)
 chk('getStore' in syn and 'region' not in syn, 'la boveda eligio una region: revisar «Estados Unidos» en la politica')
 # 3f. «para eso nosotros no guardamos tu IP»: tope solo con rateLimit de Netlify; el codigo no lee la IP

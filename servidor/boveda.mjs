@@ -1,10 +1,40 @@
 // Servidor del respaldo cifrado (spec 6j). Guarda paquetes cerrados: nunca ve números ni nombres.
-// Bóveda: v/<id> → { h: huella SHA-256 de la contraseña, ver, ct, iv }. Código para otro teléfono: p/<id> → { ct, iv, vence }.
+// Bóveda: v/<id> → { h: huella SHA-256 de la contraseña, ver, ct, iv, ws (2 b), u: día del último uso (2 h), b: día en que se borra (2 g) }. Código para otro teléfono: p/<id> → { ct, iv, vence }.
 // La lógica no depende de Netlify: recibe una tienda con get(clave) → {data, etag}|null, set(clave, data, cond) → {modified, etag}, del(clave).
 // Spec 6v8.49 (beta, solo tu teléfono): los códigos (p/) responden 404 salvo con op.codigos; una escritura vale solo si se confirma (2 a);
 // cada subida puede traer un id al azar (w) y, si llega dos veces, se contesta lo mismo sin escribir otra vez (2 b).
 const HEX32 = /^[0-9a-f]{32}$/;
 const RECUERDA = 8;               // 6v8.49 2 b: cuántos ids de subida recuerda la bóveda
+export const DIAS_SIN_USO = 90;  // 6v8.49 2 h (Wil 20 nov 07:22:07Z): la copia se borra a los 3 meses sin uso
+export const DIAS_BORRAR = 8;    // 6v8.49 2 g (Wil 20 nov 07:24:51Z): después de «Borrar todo» la copia queda 8 días
+const dia = t => new Date(t).toISOString().slice(0, 10);
+
+// 6v8.49 2 h: borra las bóvedas sin uso en más de DIAS_SIN_USO días, los códigos vencidos (hallazgo 12) y las marcas de días pasados.
+// Una bóveda de antes de esta regla (sin «u») toma el día de hoy: no se borra de una vez. La corren sync-limpiar.mjs (@daily) y alDia().
+export async function limpiar(tienda, ahora = Date.now()) {
+  if (typeof tienda.list !== 'function') return 0;
+  const hoy = dia(ahora), limite = dia(ahora - DIAS_SIN_USO * 864e5);
+  let borrados = 0;
+  for (const k of await tienda.list('v/')) {
+    const r = await tienda.get(k); if (!r) continue;
+    if (!r.data.u) { await tienda.set(k, { ...r.data, u: hoy }, { onlyIfMatch: r.etag }); continue; }
+    if (r.data.u < limite) { await tienda.del(k); borrados++; continue; }
+    if (r.data.b && r.data.b <= hoy) { await tienda.del(k); borrados++; }   // 6v8.49 2 g: marcada por «Borrar todo» y ya pasaron los 8 días
+  }
+  for (const k of await tienda.list('p/')) { const r = await tienda.get(k); if (r && !(r.data.vence > ahora)) { await tienda.del(k); borrados++; } }
+  for (const k of await tienda.list('l/')) if (k.slice(2) < hoy) await tienda.del(k);
+  return borrados;
+}
+// El primer pedido del día (por instancia del servidor, y una sola vez por día en la tienda con l/<día>) corre limpiar(): por si en una
+// rama de Netlify no corre la función programada.
+let diaLimpio = '';
+async function alDia(tienda, ahora) {
+  const hoy = dia(ahora);
+  if (diaLimpio === hoy || typeof tienda.list !== 'function') return;
+  diaLimpio = hoy;
+  try { const w = await tienda.set('l/' + hoy, { t: ahora }, { onlyIfNew: true }); if (w && w.modified && w.etag !== '') await limpiar(tienda, ahora); } catch (e) {}
+}
+export function _olvidarDia() { diaLimpio = ''; }   // solo pruebas
 const MAX = 1024 * 1024;          // un paquete no pasa de 1 MB
 const VIDA_CODIGO = 10 * 60 * 1000;
 
@@ -47,6 +77,8 @@ export async function manejar(req, tienda, ahora = Date.now(), op = {}) {
   const m = new URL(req.url).pathname.match(/\/api\/sync\/(v|p)\/([^/]+)$/);
   if (!m || !HEX32.test(m[2])) return json({ error: 'ruta' }, 404);
   const [, tipo, id] = m, clave = `${tipo}/${id}`;
+  if (op.limpiar !== false) await alDia(tienda, ahora);
+  const hoy = dia(ahora);
 
   if (tipo === 'p') {               // código de un solo uso para conectar otro teléfono
     if (!op.codigos) return json({ error: 'ruta' }, 404);   // 6v8.49 2 e: en la beta no hay códigos
@@ -73,6 +105,7 @@ export async function manejar(req, tienda, ahora = Date.now(), op = {}) {
 
   if (req.method === 'GET') {
     if (!r) return json({ error: 'no' }, 404);
+    if (r.data.u !== hoy) { try { await tienda.set(clave, { ...r.data, u: hoy }, { onlyIfMatch: r.etag }); } catch (e) {} }   // 6v8.49 2 h: leerla es usarla (una escritura por día)
     return json({ ver: r.data.ver, ct: r.data.ct, iv: r.data.iv });
   }
   if (req.method === 'PUT') {
@@ -88,13 +121,20 @@ export async function manejar(req, tienda, ahora = Date.now(), op = {}) {
     const conIds = ver => (wid ? { ws: [...ws, { w: wid, ver }].slice(-RECUERDA) } : ws.length ? { ws } : {});
     if (!r) {
       if (base !== null) return json({ error: 'no' }, 404);
-      const w = await tienda.set(clave, { h, ver: 1, ct: o.ct, iv: o.iv, ...conIds(1) }, { onlyIfNew: true });
+      const w = await tienda.set(clave, { h, ver: 1, ct: o.ct, iv: o.iv, u: hoy, ...conIds(1) }, { onlyIfNew: true });
       return (await escrito(tienda, clave, w, null, wid)) ? json({ ver: 1 }) : json({ error: 'cambio' }, 409);
     }
     if (base !== r.data.ver) return json({ error: 'cambio', ver: r.data.ver }, 409);
     const ver = r.data.ver + 1;
-    const w = await tienda.set(clave, { h, ver, ct: o.ct, iv: o.iv, ...conIds(ver) }, { onlyIfMatch: r.etag });
+    const w = await tienda.set(clave, { h, ver, ct: o.ct, iv: o.iv, u: hoy, ...conIds(ver) }, { onlyIfMatch: r.etag });
     return (await escrito(tienda, clave, w, r.etag, wid)) ? json({ ver }) : json({ error: 'cambio', ver: r.data.ver }, 409);
+  }
+  if (req.method === 'POST') {      // 6v8.49 2 g: «Borrar todo» la marca para borrarse en 8 días (b); subir otra vez quita la marca
+    if (!r) return json({ error: 'no' }, 404);
+    if (r.data.b) return json({ b: r.data.b });   // ya marcada: la fecha no se corre
+    const b = dia(ahora + DIAS_BORRAR * 864e5);
+    const w = await tienda.set(clave, { ...r.data, b }, { onlyIfMatch: r.etag });
+    return (await escrito(tienda, clave, w, r.etag, null)) ? json({ b }) : json({ error: 'cambio' }, 409);
   }
   if (req.method === 'DELETE') {
     if (r) await tienda.del(clave);

@@ -19,6 +19,7 @@ export function tienda(nombre) {
     async get(k) { return (await s.getWithMetadata(k, { type: 'json' })) || null; },
     async set(k, data, c) { return s.setJSON(k, data, c); },   // 6v8.49 2 a: boveda.mjs confirma con el etag y leyendo otra vez
     async del(k) { await s.delete(k); },
+    async list(prefix) { const { blobs } = await s.list({ prefix }); return blobs.map(b => b.key); },   // 6v8.49 2 h (limpiar)
   };
 }
 

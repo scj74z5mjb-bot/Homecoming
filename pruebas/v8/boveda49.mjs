@@ -1,7 +1,9 @@
 // Spec 6v8.49 (respaldo en la beta, solo tu teléfono), puntos 1 y 2 a, b, d, e: el servidor de la bóveda, sin navegador ni red.
 // Correr desde pruebas/: node v8/boveda49.mjs   (la parte de la función necesita node_modules con @netlify/blobs en la raíz del repo)
 // BOVEDA=ruta prueba otro servidor/boveda.mjs (la versión de antes, 4e03d6da, tiene que fallar). MUTANTE=1 quita la lectura de
-// confirmación de 2 a; MUTANTE=2 quita la respuesta repetida de 2 b; MUTANTE=3 deja los códigos abiertos. Sale con 1 si algo falla.
+// confirmación de 2 a; MUTANTE=2 quita la respuesta repetida de 2 b; MUTANTE=3 deja los códigos abiertos; MUTANTE=4 leer no cuenta como uso;
+// MUTANTE=5 no borra lo viejo (2 h); MUTANTE=6 no borra lo marcado por «Borrar todo», 7 corre la fecha al marcar otra vez y 8 deja la
+// marca al subir (2 g). Sale con 1 si algo falla.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,9 +17,14 @@ function cambia(a, b) { if (!fuente.includes(a)) throw new Error('MUTANTE ' + M 
 if (M === '1') cambia('const c = await tienda.get(clave);', 'return true; const c = await tienda.get(clave);');
 if (M === '2') cambia('if (x) return json({ ver: x.ver });', '');
 if (M === '3') cambia("if (!op.codigos) return json({ error: 'ruta' }, 404);", '');
+if (M === '4') cambia('if (r.data.u !== hoy) { try {', 'if (false) { try {');
+if (M === '5') cambia('if (r.data.u < limite) { await tienda.del(k); borrados++; continue; }', '');
+if (M === '6') cambia('if (r.data.b && r.data.b <= hoy) { await tienda.del(k); borrados++; }', '');
+if (M === '7') cambia('if (r.data.b) return json({ b: r.data.b });', '');
+if (M === '8') cambia('const w = await tienda.set(clave, { h, ver, ct: o.ct, iv: o.iv, u: hoy, ...conIds(ver) }', 'const w = await tienda.set(clave, { ...r.data, h, ver, ct: o.ct, iv: o.iv, u: hoy, ...conIds(ver) }');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'boveda49-'));
 fs.writeFileSync(path.join(tmp, 'boveda.mjs'), fuente);
-const { manejar, tiendaMemoria } = await import(pathToFileURL(path.join(tmp, 'boveda.mjs')).href);
+const { manejar, tiendaMemoria, limpiar, _olvidarDia } = await import(pathToFileURL(path.join(tmp, 'boveda.mjs')).href);
 
 const ID = '0123456789abcdef0123456789abcdef', TOK = 'ab'.repeat(32), W1 = 'c'.repeat(32), W2 = 'd'.repeat(32);
 const URLV = 'https://x.netlify.app/api/sync/v/' + ID, URLP = 'https://x.netlify.app/api/sync/p/' + ID;
@@ -114,12 +121,122 @@ await caso('2e PUT y GET de un código dan 404 y no tocan la tienda', async () =
   const a = await res(await manejar(pedir('PUT', URLP, paquete(), null), T));
   const b = await res(await manejar(pedir('GET', URLP, null, null), T));
   assert.deepEqual([a.s, b.s], [404, 404]);
-  assert.equal(T.M.size, 0);
+  assert.deepEqual([...T.M.keys()].filter(k => !k.startsWith('l/')), []);
 });
 await caso('2e con op.codigos siguen como antes (control para después de la beta)', async () => {
   const T = tiendaMemoria();
   assert.equal((await manejar(pedir('PUT', URLP, paquete(), null), T, Date.now(), { codigos: true })).status, 201);
   assert.equal((await manejar(pedir('GET', URLP, null, null), T, Date.now(), { codigos: true })).status, 200);
+});
+
+// ---- 2 h: la copia se borra a los 90 días sin uso; leerla o subirle algo es usarla
+const DIA = 864e5, T0 = Date.parse('2026-11-20T12:00:00Z');
+const leeU = T => JSON.parse(T.M.get('v/' + ID).d).u;
+await caso('2h subir anota el día de uso', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  assert.equal(leeU(T), '2026-11-20');
+  await manejar(pedir('PUT', URLV, paquete({ base: 1 })), T, T0 + 10 * DIA);
+  assert.equal(leeU(T), '2026-11-30');
+});
+await caso('2h leer también es usar (una vez por día)', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  const g = await res(await manejar(pedir('GET', URLV), T, T0 + 40 * DIA));
+  assert.equal(g.s, 200); assert.equal(g.b.ver, 1);
+  assert.equal(leeU(T), '2026-12-30');
+  const e = T.M.get('v/' + ID).e;
+  await manejar(pedir('GET', URLV), T, T0 + 40 * DIA + 3600e3);
+  assert.equal(T.M.get('v/' + ID).e, e, 'leer dos veces el mismo día escribió dos veces');
+});
+await caso('2h a los 90 días sin uso se borra; a los 89 no', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  assert.equal(await limpiar(T, T0 + 89 * DIA), 0);
+  assert.ok(T.M.has('v/' + ID), 'se borró a los 89 días');
+  assert.equal(await limpiar(T, T0 + 91 * DIA), 1);
+  assert.ok(!T.M.has('v/' + ID), 'sigue a los 91 días');
+});
+await caso('2h quien solo lee no la pierde', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  await manejar(pedir('GET', URLV), T, T0 + 80 * DIA);
+  assert.equal(await limpiar(T, T0 + 150 * DIA), 0);
+  assert.ok(T.M.has('v/' + ID));
+});
+await caso('2h una bóveda de antes (sin u) no se borra de una vez', async () => {
+  const T = tiendaMemoria();
+  await T.set('v/' + ID, { h: 'x', ver: 3, ct: 'a', iv: 'b' }, {});
+  assert.equal(await limpiar(T, T0), 0);
+  assert.equal(leeU(T), '2026-11-20');
+  assert.equal(await limpiar(T, T0 + 91 * DIA), 1);
+});
+await caso('2h códigos vencidos y marcas de días pasados se borran', async () => {
+  const T = tiendaMemoria();
+  await T.set('p/' + ID, { ct: 'a', iv: 'b', vence: T0 - 1 }, {});
+  await T.set('p/' + 'f'.repeat(32), { ct: 'a', iv: 'b', vence: T0 + 60e3 }, {});
+  await T.set('l/2026-11-19', { t: 1 }, {}); await T.set('l/2026-11-20', { t: 1 }, {});
+  assert.equal(await limpiar(T, T0), 1);
+  assert.deepEqual([...T.M.keys()].sort(), ['l/2026-11-20', 'p/' + 'f'.repeat(32)]);
+});
+await caso('2h el primer pedido del día limpia, una sola vez', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  _olvidarDia();
+  const otro = 'https://x.netlify.app/api/sync/v/' + 'a'.repeat(32);
+  await manejar(pedir('GET', otro), T, T0 + 91 * DIA);
+  assert.ok(!T.M.has('v/' + ID), 'el primer pedido del día no limpió');
+  assert.ok(T.M.has('l/' + new Date(T0 + 91 * DIA).toISOString().slice(0, 10)));
+  await manejar(pedir('PUT', URLV, paquete()), T, T0 + 91 * DIA);
+  _olvidarDia();   // otra instancia el mismo día: la marca l/<día> ya está y no limpia otra vez
+  const n = T.M.size; await manejar(pedir('GET', otro), T, T0 + 91 * DIA + 60e3);
+  assert.equal(T.M.size, n);
+});
+
+// ---- 2 g: «Borrar todo» marca la copia (POST); se puede traer 8 días; subir otra vez quita la marca
+const leeB = T => (T.M.has('v/' + ID) ? JSON.parse(T.M.get('v/' + ID).d).b : 'sin bóveda');
+await caso('2g marcar deja la fecha de borrado a 8 días y la copia se sigue trayendo', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  const p = await res(await manejar(pedir('POST', URLV), T, T0));
+  assert.deepEqual([p.s, p.b], [200, { b: '2026-11-28' }]);
+  const g = await res(await manejar(pedir('GET', URLV), T, T0 + 3 * DIA));
+  assert.deepEqual([g.s, g.b && g.b.ver, g.b && g.b.ct], [200, 1, paquete().ct]);
+  assert.equal(leeB(T), '2026-11-28', 'leer quitó la marca');
+});
+await caso('2g marcar otra vez no corre la fecha', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  await manejar(pedir('POST', URLV), T, T0);
+  const p = await res(await manejar(pedir('POST', URLV), T, T0 + 5 * DIA));
+  assert.deepEqual([p.s, p.b], [200, { b: '2026-11-28' }]);
+});
+await caso('2g la limpieza la borra el día 8, no antes', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  await manejar(pedir('POST', URLV), T, T0);
+  assert.equal(await limpiar(T, T0 + 7 * DIA), 0);
+  assert.ok(T.M.has('v/' + ID), 'se borró antes de los 8 días');
+  assert.equal(await limpiar(T, T0 + 8 * DIA), 1);
+  assert.ok(!T.M.has('v/' + ID), 'sigue a los 8 días');
+});
+await caso('2g subir otra vez quita la marca y ya no se borra a los 8 días', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  await manejar(pedir('POST', URLV), T, T0);
+  const u = await res(await manejar(pedir('PUT', URLV, paquete({ base: 1 })), T, T0 + 2 * DIA));
+  assert.deepEqual([u.s, u.b], [200, { ver: 2 }]);
+  assert.equal(leeB(T), undefined, 'la marca sigue después de subir');
+  assert.equal(await limpiar(T, T0 + 9 * DIA), 0);
+  assert.ok(T.M.has('v/' + ID));
+});
+await caso('2g marcar pide la clave (401) y la bóveda (404)', async () => {
+  const T = tiendaMemoria();
+  assert.equal((await manejar(pedir('POST', URLV), T, T0)).status, 404);
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  assert.equal((await manejar(pedir('POST', URLV, undefined, 'ef'.repeat(32)), T, T0)).status, 401);
+  assert.equal((await manejar(pedir('POST', URLV, undefined, null), T, T0)).status, 401);
+  assert.equal(leeB(T), undefined, 'otra clave la marcó');
 });
 
 // ---- 1 y 2 d: la función de Netlify (sin red: Blobs con contexto falso y un fetch que anota)
@@ -135,6 +252,11 @@ else {
     assert.equal(f.config.path, '/api/sync/*');
     assert.equal(typeof f.default, 'function');
     assert.ok(!fs.existsSync(path.join(raiz, 'servidor', 'pausa', 'sync.mjs')), 'sigue la copia en servidor/pausa');
+  });
+  await caso('2h la función programada limpia cada día', async () => {
+    const l = await import(pathToFileURL(path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs')).href);
+    assert.equal(l.config.schedule, '@daily');
+    assert.equal(typeof l.default, 'function');
   });
   await caso('2d tope de pedidos por IP como el calendario', async () => {
     const cal = await import(pathToFileURL(path.join(raiz, 'netlify', 'functions', 'cal.mjs')).href);
