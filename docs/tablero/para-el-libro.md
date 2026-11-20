@@ -947,3 +947,5 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:39:43Z, toque en tarjeta del constructor (relayado por la directora): «Solo tu teléfono». En la beta: respaldo cifrado y recuperar con la clave, servidor confiable y código nuevo. Otro teléfono y pareja, después de la beta. La matemática sigue congelada. Filas: P182, P031, K072.
 - 06:48:46Z (cmsg_0133ZathTTJuAGqCPyYETvPGNFvDCBrdmzM4ooy84yxAVL): «Datos de ejemplo ya tiene que morir, por que era solo para mis tests, ya cuando esté la PWA lo dejamos ir» (P183).
 - 06:50:34Z (cmsg_0133ZathTTJuAGqCPyYETvPGVKWJZsUziefyX8EZC37zHw): «salen de la beta publica, en la que yo voy a tener, siempre van a vivir, pero esa la mandamos a otro link dentro del servidor» (P183).
+- 07:21:06Z (relayado por la directora): aprobó la política «como está» (P139).
+- 07:21:33Z (cmsg_0133ZathTTJuAGqCPyYETvPGTWnxgm1cconGuQcLX2CtvD): «la copia se borra al mes por higiene y costos de espacio»; 07:22:07Z (cmsg_0133ZathTTJuAGqCPyYETvPGRVA42GG9726dWNsVCHoKUV): «ah no no entonces 3 meses, pensé que era el respaldo». La copia cerrada del respaldo se borra a los 3 meses (P184).

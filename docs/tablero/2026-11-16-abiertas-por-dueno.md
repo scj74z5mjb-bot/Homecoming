@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (19 nov 2026, 18:00Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 77 filas abiertas o en curso.
+Total: 78 filas abiertas o en curso.
 
 ## App (22)
 
@@ -42,7 +42,7 @@ Total: 77 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 
-## App · constructor v8 (30)
+## App · constructor v8 (31)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -74,6 +74,7 @@ Total: 77 filas abiertas o en curso.
 - P181: Sin PRO: guía, sección 6 «Grupos y quincena»
 - P182: Respaldo cifrado en la beta, solo tu teléfono
 - P183: «Datos de ejemplo» fuera de la beta pública (quedan en el enlace de Wil)
+- P184: La copia del respaldo se borra a los 3 meses
 
 ## App + Revisión (1)
 
