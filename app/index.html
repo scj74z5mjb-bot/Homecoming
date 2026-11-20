@@ -3358,7 +3358,7 @@ en:{
   ob_demo:"Explore with sample data", set_demo_h:"Sample data", set_demo_hint_own:"Loading a sample replaces your data: first tap “Download backup”, below. With “Restore a backup” you get yours back.", set_demo_hint:"You are looking at sample data. Pick another case to see how the plan changes. Whatever you changed in the sample is replaced.", demo_loaded:"We loaded the “{name}” sample.", demo_confirm:"This replaces everything you have now (debts, payments, savings and yearly costs) with the “{name}” sample. It cannot be undone.", demo_confirm_ok:"Load the sample",
   demo_base:"Card, loan and car", demo_base_b:"The smallest is also the most expensive.", demo_cards:"Expensive card", demo_cards_b:"A card at 36% and an interest-free loan: most expensive first.", demo_small:"Many small debts", demo_small_b:"Five small debts: smallest first gives quick wins.", demo_house:"Mortgage, car and microloan", demo_house_b:"With insurance and a microloan at 51.5%.", demo_tight:"Tight payment", demo_tight_b:"It barely covers the payments.", demo_split:"Two different orders", demo_split_b:"The order changes which one falls first. See it in “Review my plan”.",
   demo_cuotas:"Installment purchases", demo_cuotas_b:"A card at 36% and four interest-free installment purchases.",
-  ob_privacy:"No account required. Your financial entries stay on this phone.",
+  ob_privacy:"No account required. Your financial data stays with you.",
   ob_lang_pill:"Español",
   ob_back:"Back",
   set_leave_q:"Leave without saving?",set_leave:"Leave",set_stay:"Stay", /* spec 6l T4b */
@@ -7945,15 +7945,15 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     Object.assign(I18N.es, {
       lg_onb: `Al empezar, aceptás los ${LINK('terminos.html', 'Términos de uso')} y la ${LINK('privacidad.html', 'Política de privacidad')}.`,
       lg_row: 'Privacidad y términos',
-      lg_p1: 'Lo que anotás se queda en tu teléfono. No hay cuentas y no tenemos copia.',
-      lg_p2: 'Lo que anotás solo sale del teléfono si encendés los recordatorios del calendario o si nos escribís por WhatsApp.',
+      lg_p1: 'Lo que anotás se queda en tu teléfono. No hay cuentas. Si encendés el respaldo, sale una copia cerrada que no podemos abrir.',
+      lg_p2: 'Lo que anotás solo sale del teléfono si encendés el respaldo o los recordatorios del calendario, o si nos escribís por WhatsApp.',
       lg_p3: 'Homecoming no es un banco ni da asesoría. Los números son estimaciones y las decisiones son tuyas.',
       lg_read_priv: 'Leer la política de privacidad', lg_read_terms: 'Leer los términos', lg_ver: 'Versión del {date}' });
     Object.assign(I18N.en, {
       lg_onb: `By starting, you agree to the ${LINK('terminos.html', 'Terms of Use')} and the ${LINK('privacidad.html', 'Privacy Policy')}.`,
       lg_row: 'Privacy and terms',
-      lg_p1: 'What you enter stays on your phone. There are no accounts and we keep no copy.',
-      lg_p2: 'What you enter only leaves your phone if you turn on calendar reminders or write to us on WhatsApp.',
+      lg_p1: 'What you enter stays on your phone. There are no accounts. If you turn on backup, a locked copy goes out that we cannot open.',
+      lg_p2: 'What you enter only leaves your phone if you turn on backup or calendar reminders, or write to us on WhatsApp.',
       lg_p3: 'Homecoming is not a bank and does not give advice. The numbers are estimates and the decisions are yours.',
       lg_read_priv: 'Read the privacy policy', lg_read_terms: 'Read the terms', lg_ver: 'Version dated {date}' });
   } catch (e) {}
@@ -9190,7 +9190,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   function aqui() {
     if (apagada()) return true;
     const h = String(window.__v8EjHost != null ? window.__v8EjHost : location.hostname || '').toLowerCase();
-    const proto = window.__v8EjHost != null ? 'https:' : location.protocol;
+    const proto = window.__v8EjHost != null ? '' : location.protocol;   // con el host de prueba, nunca file:
     if (proto === 'file:' || h === '' || h === 'localhost' || h === '127.0.0.1') return true;
     return h.indexOf('beta-prueba--') === 0;
   }

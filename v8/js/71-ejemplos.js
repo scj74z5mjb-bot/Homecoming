@@ -12,7 +12,7 @@
   function aqui() {
     if (apagada()) return true;
     const h = String(window.__v8EjHost != null ? window.__v8EjHost : location.hostname || '').toLowerCase();
-    const proto = window.__v8EjHost != null ? 'https:' : location.protocol;
+    const proto = window.__v8EjHost != null ? '' : location.protocol;   // con el host de prueba, nunca file:
     if (proto === 'file:' || h === '' || h === 'localhost' || h === '127.0.0.1') return true;
     return h.indexOf('beta-prueba--') === 0;
   }

@@ -13,15 +13,15 @@
     Object.assign(I18N.es, {
       lg_onb: `Al empezar, aceptás los ${LINK('terminos.html', 'Términos de uso')} y la ${LINK('privacidad.html', 'Política de privacidad')}.`,
       lg_row: 'Privacidad y términos',
-      lg_p1: 'Lo que anotás se queda en tu teléfono. No hay cuentas y no tenemos copia.',
-      lg_p2: 'Lo que anotás solo sale del teléfono si encendés los recordatorios del calendario o si nos escribís por WhatsApp.',
+      lg_p1: 'Lo que anotás se queda en tu teléfono. No hay cuentas. Si encendés el respaldo, sale una copia cerrada que no podemos abrir.',
+      lg_p2: 'Lo que anotás solo sale del teléfono si encendés el respaldo o los recordatorios del calendario, o si nos escribís por WhatsApp.',
       lg_p3: 'Homecoming no es un banco ni da asesoría. Los números son estimaciones y las decisiones son tuyas.',
       lg_read_priv: 'Leer la política de privacidad', lg_read_terms: 'Leer los términos', lg_ver: 'Versión del {date}' });
     Object.assign(I18N.en, {
       lg_onb: `By starting, you agree to the ${LINK('terminos.html', 'Terms of Use')} and the ${LINK('privacidad.html', 'Privacy Policy')}.`,
       lg_row: 'Privacy and terms',
-      lg_p1: 'What you enter stays on your phone. There are no accounts and we keep no copy.',
-      lg_p2: 'What you enter only leaves your phone if you turn on calendar reminders or write to us on WhatsApp.',
+      lg_p1: 'What you enter stays on your phone. There are no accounts. If you turn on backup, a locked copy goes out that we cannot open.',
+      lg_p2: 'What you enter only leaves your phone if you turn on backup or calendar reminders, or write to us on WhatsApp.',
       lg_p3: 'Homecoming is not a bank and does not give advice. The numbers are estimates and the decisions are yours.',
       lg_read_priv: 'Read the privacy policy', lg_read_terms: 'Read the terms', lg_ver: 'Version dated {date}' });
   } catch (e) {}
