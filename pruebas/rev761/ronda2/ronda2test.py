@@ -148,13 +148,15 @@ async def leer_fecha(b, st, cuando):
 async def leer_nombres(b, st, monto):
     """Tu plan «Lo de más va a», ¿Y si…? con el monto, la deuda marcada en «Me cayó plata extra» y el paso 5 «Empezás por»."""
     ctx, pg, errs = await abrir(b, st, HOY); r = {}
-    tp = await pg.evaluate("()=>{const t=document.querySelector('#planCard');return t?t.innerText.replace(/\\s+/g,' ').trim():''}")
+    # v8 (spec 6v8.1 fila 31): «Lo de más va a X.» queda en #planOrder dentro de span.rc-fuera (escondido), así que se lee el textContent, como v760test (decfc7fb)
+    tp = await pg.evaluate("()=>{const t=document.querySelector('#planCard');return t?t.textContent.replace(/\\s+/g,' ').trim():''}")
     ms = [x.group(1) for x in re.finditer(r'(?:Lo de más va a|What you add on top goes to) (.+?)\. ', tp + ' ') if x.group(1) not in ('una sola deuda a la vez', 'one debt at a time')]
     r['tuplan'] = ms[-1] if ms else None
     r['sug'] = await pg.evaluate("()=>{try{shExtra();const s=document.querySelector('#xDebt');const v=s?s.options[s.selectedIndex].text:null;closeSheet(true);return v}catch(e){return 'error '+e}}")
     await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(300); await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
     r['ysi'] = await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
-    m = re.search(r'(?:Esa plata va a|That money goes to) (.+?)\.', r['ysi']); r['ysi_va'] = m.group(1) if m else None
+    # v8 (spec 6v8.1 fila 33, «Deslizar y ver»): la respuesta va en cajitas, «Va a {name}.» (wi_goes); antes «Esa plata va a {name}.»
+    m = re.search(r'(?:Esa plata va a|That money goes to|(?:^|\. )Va a|(?:^|\. )It goes to) (.+?)\.', r['ysi']); r['ysi_va'] = m.group(1) if m else None
     await pg.evaluate("()=>closeSheet(true)")
     await pg.evaluate(JS_PASO, 5); await pg.wait_for_timeout(300)
     r['paso5'] = await pg.evaluate("()=>{const e=document.querySelector('.wz-starts .wz-v');return e?e.textContent.replace(/\\s+/g,' ').trim():null}")
@@ -163,7 +165,10 @@ async def leer_nombres(b, st, monto):
 def numero_ysi(txt):
     """«Terminás N mes(es) antes» y «Pagás ₡X menos de intereses» (o en inglés), como números; el signo se conserva."""
     m = re.search(r'(?:Terminás|You finish) (\d+) (?:mes|meses|month|months) (?:antes|sooner)', txt); antes = int(m.group(1)) if m else 0
-    i = re.search(r'(?:[Pp]agás|pay) ₡(-?[\d,]+) (?:menos de intereses|less in interest)', txt)
+    # v8 (fila 33): cajitas «Terminás antes N mes(es)» / «Terminás después N» (wi_sooner, wi_later) y «Menos intereses ₡X» (wi_int)
+    c = re.search(r'(Terminás antes|You finish sooner|Terminás después|You finish later) (\d+) (?:mes|meses|month|months)', txt)
+    if c: antes = int(c.group(2)) * (1 if c.group(1) in ('Terminás antes', 'You finish sooner') else -1)
+    i = re.search(r'(?:[Pp]agás|pay) ₡(-?[\d,]+) (?:menos de intereses|less in interest)', txt) or re.search(r'(?:Menos intereses|Less interest) ₡(-?[\d,]+)', txt)
     return antes, (int(i.group(1).replace(',', '')) if i else None)
 
 def pagar(debts, pays, rows):
@@ -299,7 +304,7 @@ async def caso_h2(b, nombre, debts, pays, bud, met, monto, lang='es', esperado=N
         if r['ysi_va'] != quien: f.append(f'¿Y si…? «Esa plata va a {r["ysi_va"]}» y el modelo {quien}')
         if antes != mod['meses_antes']: f.append(f'H2: ¿Y si…? dice {antes} meses antes y el modelo (planes desde la base, 8e.1) {mod["meses_antes"]}')
         if ahorro is None or abs(ahorro - mod['ahorro']) > 1: f.append(f'H2: ¿Y si…? dice ₡{ahorro} menos de intereses y el modelo (planes desde la base, 8e.1) ₡{mod["ahorro"]}')
-    if e9506e3 and r['ysi'] != e9506e3: f.append(f'control: ¿Y si…? cambió respecto de e9506e3: «{e9506e3}» -> «{r["ysi"]}»')
+    if e9506e3 and r['ysi'] not in (e9506e3 if isinstance(e9506e3, tuple) else (e9506e3,)): f.append(f'control: ¿Y si…? cambió respecto de e9506e3: «{e9506e3}» -> «{r["ysi"]}»')
     if r['errs']: f.append(f'errores de la página: {r["errs"]}')
     anota(nombre, f, regla='8e.2', ysi=r['ysi'], leido=dict(meses_antes=antes, ahorro=ahorro), modelo=mod)
 
@@ -384,7 +389,8 @@ async def main():
             await caso_h2(b, 'h2-594 · nombres.py caso 594 (inglés), ¿Y si…? ₡60,000', d594, p594, 53001, 'snowball', 60000, lang='en')
         if corre('c3-34-sin-pagos'):   # control: sin pagos este mes nada cambia (texto de e9506e3, salida del revisor)
             await caso_h2(b, 'c3 · control: caso 34 sin pagos este mes', [V34, A34, M34], [], 241000, 'snowball', 15000, esperado=('Moto Verde', 0, 1727),
-                          e9506e3='Esa plata va a Moto Verde. Pagás ₡1,727 menos de intereses. El mes en que terminás todo no cambia.')
+                          e9506e3=('Esa plata va a Moto Verde. Pagás ₡1,727 menos de intereses. El mes en que terminás todo no cambia.',
+                                   'Va a Moto Verde. Menos intereses ₡1,727 El mes en que terminás todo no cambia.'))   # v8 (fila 33): las mismas cifras en cajitas
         # ---------------- H3 (8e.3)
         if corre('h3-34'):
             await caso_h3(b, 'h3-34 · caso 34 con la quitada: las cuatro nombran la de F6', [V34, A34, M34], Q34 + [PM34], 241000, 'snowball', 15000)
