@@ -950,3 +950,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:21:06Z (relayado por la directora): aprobó la política «como está» (P139).
 - 07:21:33Z (cmsg_0133ZathTTJuAGqCPyYETvPGTWnxgm1cconGuQcLX2CtvD): «la copia se borra al mes por higiene y costos de espacio»; 07:22:07Z (cmsg_0133ZathTTJuAGqCPyYETvPGRVA42GG9726dWNsVCHoKUV): «ah no no entonces 3 meses, pensé que era el respaldo». La copia cerrada del respaldo se borra a los 3 meses (P184).
 - 07:24:51Z (cmsg_0133ZathTTJuAGqCPyYETvPG4VvFGTDocCUXhWpDBw5ScT): «la de borrar si la A y pues quedamos listos no?». A = «Se borra en 8 días»: «Borrar todo» deja la copia del servidor 8 días, recuperable con la clave de rescate (P185).
+- 08:22:20Z, hilo del constructor v8 (cmsg_0133ZathTTJuAGqCPyYETvPG4VvXWwtHbAMJRZZbiVZjc5): «revisa que las tarjetas del tour estén combinando con el lenguaje de diseño de vidrio» (P186).
