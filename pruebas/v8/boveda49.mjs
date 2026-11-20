@@ -4,7 +4,8 @@
 // confirmación de 2 a; MUTANTE=2 quita la respuesta repetida de 2 b; MUTANTE=3 deja los códigos abiertos; MUTANTE=4 leer no cuenta como uso;
 // MUTANTE=5 no borra lo viejo (2 h); MUTANTE=6 no borra lo marcado por «Borrar todo», 7 corre la fecha al marcar otra vez y 8 deja la
 // marca al subir (2 g). Revisión 20 nov: MUTANTE=9 borra sin leer otra vez (R6), 10 un error corta la limpieza (R7), 11 marcar no
-// escribe u (R7), 12 la limpieza del primer pedido falla sin rastro (R5), 13 la función programada limpia solo «boveda» (R3).
+// escribe u (R7), 12 la limpieza del primer pedido falla sin rastro (R5), 13 la función programada limpia solo «boveda» (R3), 14 sin el try por
+// bóveda en la función y 15 con su catch mudo (H7 de Revisión).
 // Sale con 1 si algo falla.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -288,6 +289,19 @@ await caso('2h R5 si la limpieza del primer pedido falla, contesta igual y queda
   assert.deepEqual(l, ['limpieza del respaldo: falló (TypeError)']);
 });
 
+// La función programada que se mide: la de la rama, o con MUTANTE=13 (solo «boveda»), 14 (sin el try por bóveda) o 15 (catch mudo).
+function rutaLimpiar() {
+  const orig = path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs');
+  const cambios = { 13: ["['boveda', 'boveda-beta', 'boveda-prueba']", "['boveda']"],
+    14: ["try { n += await limpiar(tienda(nombre)); } catch (e) { console.error('limpieza del respaldo: falló en ' + nombre + ' (' + (e && e.name) + ')'); }", 'n += await limpiar(tienda(nombre));'],
+    15: ["catch (e) { console.error('limpieza del respaldo: falló en ' + nombre + ' (' + (e && e.name) + ')'); }", 'catch (e) {}'] }[M];
+  if (!cambios) return orig;
+  let t = fs.readFileSync(orig, 'utf8'); if (!t.includes(cambios[0])) throw new Error('MUTANTE ' + M + ': no encuentro ' + cambios[0]);
+  t = t.replace(cambios[0], cambios[1]).replace("'./sync.mjs'", "'" + pathToFileURL(path.join(raiz, 'netlify', 'functions', 'sync.mjs')).href + "'")
+    .replace("'../../servidor/boveda.mjs'", "'" + pathToFileURL(path.join(raiz, 'servidor', 'boveda.mjs')).href + "'");
+  const ruta = path.join(tmp, 'sync-limpiar-m' + M + '.mjs'); fs.writeFileSync(ruta, t); return ruta;
+}
+
 // ---- 1 y 2 d: la función de Netlify (sin red: Blobs con contexto falso y un fetch que anota)
 const mods = path.join(raiz, 'node_modules', '@netlify', 'blobs');
 if (!fs.existsSync(mods)) { salida['función (1, 2 d, 2 e)'] = 'SIN CORRER: falta node_modules/@netlify/blobs en la raíz'; fallas.push('función sin correr'); }
@@ -320,13 +334,7 @@ else {
     assert.equal(typeof l.default, 'function');
   });
   await caso('2h R3 la función programada limpia las tres bóvedas por su nombre, sin contexto', async () => {
-    let ruta = path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs');
-    if (M === '13') { let t = fs.readFileSync(ruta, 'utf8'); const a = "['boveda', 'boveda-beta', 'boveda-prueba']";
-      if (!t.includes(a)) throw new Error('MUTANTE 13: no encuentro ' + a);
-      t = t.replace(a, "['boveda']").replace("'./sync.mjs'", "'" + pathToFileURL(path.join(raiz, 'netlify', 'functions', 'sync.mjs')).href + "'")
-        .replace("'../../servidor/boveda.mjs'", "'" + pathToFileURL(path.join(raiz, 'servidor', 'boveda.mjs')).href + "'");
-      ruta = path.join(tmp, 'sync-limpiar-m13.mjs'); fs.writeFileSync(ruta, t); }
-    const l = await import(pathToFileURL(ruta).href);
+    const l = await import(pathToFileURL(rutaLimpiar()).href);
     pedidos.length = 0;
     const r = await l.default(new Request('https://nacatamal.netlify.app/.netlify/functions/sync-limpiar', { method: 'POST' }));
     assert.equal(r.status, 200);
@@ -334,6 +342,16 @@ else {
     assert.deepEqual([...tiendas].sort(), ['boveda', 'boveda-beta', 'boveda-prueba']);
     const salen = new Set(nombresTodos.map(([, c, u]) => f.nombreBoveda(c, u)));
     assert.deepEqual([...salen].sort(), [...tiendas].sort(), 'nombreBoveda da una bóveda que la limpieza no recorre');
+  });
+  await caso('2h R3 R5 R7 si una bóveda da error, la función sigue con las otras y deja un renglón (H7 de Revisión, anexo a aa2e2179)', async () => {
+    const l = await import(pathToFileURL(rutaLimpiar()).href), f0 = globalThis.fetch, vistos = [];
+    globalThis.fetch = async u => { const t = decodeURIComponent(String(u)); vistos.push(t); return new Response(null, { status: /site:boveda[/?]/.test(t) ? 500 : 404 }); };
+    let r = null; const lin = await consola(async () => { try { r = await l.default(new Request('https://nacatamal.netlify.app/.netlify/functions/sync-limpiar', { method: 'POST' })); } finally { globalThis.fetch = f0; } });
+    assert.equal(r && r.status, 200);
+    const tiendas = new Set(vistos.map(p => p.match(/site:([^/?]+)/)?.[1]));
+    assert.ok(tiendas.has('boveda-beta') && tiendas.has('boveda-prueba'), 'no siguió con las otras: ' + [...tiendas].join(', '));
+    assert.equal(lin.length, 1, 'renglones: ' + JSON.stringify(lin));
+    assert.match(lin[0], /^limpieza del respaldo: falló en boveda \(\w+\)$/);
   });
   await caso('2d tope de pedidos por IP como el calendario', async () => {
     const cal = await import(pathToFileURL(path.join(raiz, 'netlify', 'functions', 'cal.mjs')).href);
