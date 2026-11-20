@@ -35,8 +35,8 @@ async def caso(nueva):
                 R[f'info_{k}'] = a
                 frase = a['hint']
                 R[f'ok_control_{k}_paso_2_de_tu_plata'] = a['paso'] == 1 and a['tab'] == 'savings'
-                if modo == 'sinpro':
-                    R[f'ok_control_{k}_pro_no_listo'] = a['ready'] is False
+                if modo == 'sinpro':   # 20 nov (spec 6v8.45 punto 1, sin PRO): guardado apagado, la app lo prende; antes se pedía que no estuviera listo
+                    R[f'ok_control_{k}_sinpro_queda_listo'] = a['ready'] is True
                 if modo in ('pro', 'sinpro'):   # 6ad.3: con tarjeta, con el PRO o sin él (antes sinpro iba con pro_sin_basico)
                     if modo == 'pro':
                         R[f'ok_control_{k}_pro_listo'] = a['ready'] is True

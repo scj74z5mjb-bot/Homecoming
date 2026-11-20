@@ -3,7 +3,7 @@
   - Cargar un ejemplo con el PRO prendido: la lista vacía, la quincena sin anotar y prendido; con el PRO apagado o sin S.pro, sigue apagado.
   - H8: con gastos anotados y los datos del ejemplo sin cambiar (demoSig = dataSig), «Datos de ejemplo» pregunta antes; sin gastos, no pregunta.
   - dataSig no cambia al anotar un gasto (S.pro no está en dataSig, 70-Q14).
-  - «Borrar todo»: sin gastos y apagado.
+  - «Borrar todo»: sin gastos y apagado (desde el 20 nov, spec 6v8.45: sin gastos y prendido).
   - Prender y apagar el PRO no cambia freeCash(), las horas de Hoy ni monthParts() (R6).
 Al día con 6u (v7.80):
   - B1c: cargar un ejemplo con el PRO prendido deja los nombres y los colores de los grupos y pone los montos en 0 (B0: la tarjeta vuelve a pedir repartir);
@@ -82,7 +82,8 @@ async def caso(nueva):
         await pg.click('#sheet.open [data-action=reset]'); await esperar(pg, 500)
         await pg.click('[data-action=confirm-yes]'); await esperar(pg, 1500)
         R['info_borrar'] = await pg.evaluate("()=>[proOn(),proList().length,(()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v.pro===undefined?'sin':v.pro;}catch(e){return 'x';}})()]")
-        R['ok_borrar'] = R['info_borrar'][:2] == [False, 0] and (R['info_borrar'][2] == 'sin' or R['info_borrar'][2].get('g') == [])
+        # 20 nov (spec 6v8.45 punto 1, sin PRO): después de «Borrar todo» el PRO vuelve prendido y sin gastos; antes se pedía apagado
+        R['ok_borrar'] = R['info_borrar'][:2] == [True, 0] and (R['info_borrar'][2] == 'sin' or R['info_borrar'][2].get('g') == [])
     R['errores'] = errs
     await ctx.close()
     return R
