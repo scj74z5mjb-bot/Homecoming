@@ -14,7 +14,7 @@ http.createServer(async (q, s) => {
   const trozos = []; for await (const c of q) trozos.push(c);
   const cuerpo = Buffer.concat(trozos);
   const req = new Request(u, { method: q.method, headers: q.headers, body: ['GET', 'HEAD', 'DELETE'].includes(q.method) ? undefined : cuerpo });
-  const r = u.pathname.startsWith('/api/cal/') ? await manejarCal(req, TC, { sinTope: process.env.CAL_TOPE !== '1' }) : await manejar(req, T, Date.now() + reloj);
+  const r = u.pathname.startsWith('/api/cal/') ? await manejarCal(req, TC, { sinTope: process.env.CAL_TOPE !== '1' }) : await manejar(req, T, Date.now() + reloj, { codigos: process.env.CODIGOS === '1' });   // 6v8.49 2 e: sin códigos, como en la beta; CODIGOS=1 los prende
   s.writeHead(r.status, { ...Object.fromEntries(r.headers), ...cors });
   s.end(Buffer.from(await r.arrayBuffer()));
 }).listen(P, () => console.log('listo ' + P));

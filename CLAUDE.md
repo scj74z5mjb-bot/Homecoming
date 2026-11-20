@@ -17,7 +17,7 @@ Prueba la app en su iPhone y manda capturas o grabaciones; leelas cuadro por cua
 - `docs/` — spec y decisiones.
 - `arte/aprobadas/` — las 20 ilustraciones finales (resolución completa). `arte/referencias-stickers/` — referencias de los stickers (las de Astra, 01–08; los 09–26 se hicieron con Weave).
 - `pruebas/` — scripts Playwright (ver abajo).
-- `servidor/boveda.mjs` — el servidor del respaldo cifrado (spec 6j): solo guarda paquetes cerrados. `servidor/pausa/sync.mjs` lo publicaba en Netlify con Netlify Blobs; desde la v7.113 (spec 6bl.5) está fuera del sitio hasta que se encienda el respaldo (`package.json` en la raíz solo trae `@netlify/blobs`). `servidor/local.mjs` es la misma lógica en memoria para las pruebas.
+- `servidor/boveda.mjs` — el servidor del respaldo cifrado (spec 6j): solo guarda paquetes cerrados. `netlify/functions/sync.mjs` lo publica en Netlify con Netlify Blobs (estuvo fuera del sitio desde la v7.113, spec 6bl.5; vuelve con 6v8.49, Wil 20 nov: «Solo tu teléfono»; sin códigos, `CODIGOS=1` los prende en `servidor/local.mjs`). Prueba del servidor: `node v8/boveda49.mjs` desde `pruebas/` (necesita `npm i @netlify/blobs@11.1.1` en la raíz, sin subir `node_modules`; `MUTANTE=1..3` y `BOVEDA=` la versión de 4e03d6da fallan). `servidor/local.mjs` es la misma lógica en memoria para las pruebas.
 
 ## Reglas que no se rompen
 1. **El spec se actualiza antes que el código.** Todo cambio visual o de comportamiento se propone y Wilmer lo aprueba.
