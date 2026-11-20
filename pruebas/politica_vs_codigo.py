@@ -46,6 +46,15 @@ chk(m is not None and 'DELETE' not in m.group(1), '«Borrar todo» ahora borra l
 #     reintento del DELETE de «Crear una clave nueva» (2 f), y la app todavia no los hace. Mientras falte ese cliente el respaldo sigue escondido.
 #     Cuando llegue (despues de la union de la tanda 4), esta comprobacion se cambia por: POST a /v/ en case 'reset' y el reintento del DELETE.
 chk('const SW_RESPALDO=window.HC_RESPALDO===true' in idx, 'el respaldo se puede prender y la app todavia no hace lo que promete la politica (2 f y 2 g): el interruptor tiene que seguir escondido')
+#     Y ningun archivo de app/ le da valor a HC_RESPALDO (un <script> en el head lo prenderia; la CSP deja scripts en linea; anexo de Revision a aa2e2179).
+#     Los comentarios /* */ y // no cuentan.
+_app = os.path.dirname(os.path.abspath(sys.argv[1]))
+for _r, _ds, _fs in os.walk(_app):
+    for _f in _fs:
+        if not _f.endswith(('.html', '.js', '.mjs', '.webmanifest')): continue
+        _t = '\n'.join(l for l in open(os.path.join(_r, _f), encoding='utf-8', errors='replace').read().split('\n') if 'const WEBP=' not in l)
+        _t = re.sub(r'/\*.*?\*/', '', _t, flags=re.S); _t = re.sub(r'(^|[^:])//[^\n]*', r'\1', _t)
+        chk(not re.search(r'HC_RESPALDO\s*=(?!=)|\[\s*[\'"]HC_RESPALDO[\'"]\s*\]\s*=(?!=)', _t), f'{os.path.relpath(os.path.join(_r, _f), _app)} le da valor a HC_RESPALDO: el respaldo se prenderia')
 m = re.search(r"case 'sync-del':(.*?)case '", idx, re.S)
 chk(m is not None and "syncReq('DELETE','/v/'" in m.group(1), '«Borrar mi copia del servidor» ya no borra la boveda')
 # 3d. Lo que guarda el servidor: copia cerrada, version, huella de la contrasena e ids de subida (h, ver, ct, iv, ws); el codigo de 10 min (vence);
