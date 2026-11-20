@@ -28,7 +28,8 @@ Total: 75 filas abiertas o en curso.
 - P141: Arreglar recorrido nuevo y seguridad
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (11)
+## Diseño (12)
+- P180: Sin PRO: dónde va «Lo que viene»
 
 - P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
 - P127: Rediseño completo para la v8 (Financy)
@@ -42,7 +43,7 @@ Total: 75 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 
-## App · constructor v8 (28)
+## App · constructor v8 (27)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -70,7 +71,6 @@ Total: 75 filas abiertas o en curso.
 - P175: El consejo de Hoy, sin caja
 - P178: «Lo básico» sin grupos: número y barra
 - P179: Sin PRO: quitar «Presupuesto PRO · Activo»
-- P180: Sin PRO: «Lo que viene» en Tus datos
 - P181: Sin PRO: guía, sección 6 «Grupos y quincena»
 
 ## App + Revisión (1)

@@ -940,3 +940,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 ## 20 nov
 
 - Votos del sin PRO, relayados por la directora 00:40:56Z: 00:09:59Z «perfecto» a quitar la fila «Presupuesto PRO · Activo», después de ver la foto (P179); 00:06:50Z «Lo que viene» en otro lugar y 00:40:02Z «En Tus datos» (P180); 00:07:04Z el «Precio» de los términos queda como está (P139); 00:07:37Z la sección 6 de la guía se reescribe como parte gratis y 00:40:05Z «Aprobar el texto», «6. Grupos y quincena» (P181).
+- 00:41:34Z y 00:42:07Z, hilo de Diseño: «y si lo ponemos al final con una flechita colapsable? solo ese texto debajo de todo? en ajustes» y «o dentro de donar tal vez? un incentivo silencioso». P180 se vuelve a abrir y pasa a Diseño; «En Tus datos» deja de valer.
