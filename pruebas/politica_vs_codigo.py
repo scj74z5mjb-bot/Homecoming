@@ -4,7 +4,7 @@ La raiz del repo da servidor/boveda.mjs y netlify/functions/sync.mjs (respaldo c
 Falla (exit 1) si aparece una salida de red nueva o si cambian las condiciones que la politica describe.
 Sin argumentos (desde pruebas/, como las demas de CLAUDE.md): ../app/index.html, ../app/encuesta.html y la raiz de esta copia (spec 6v8.10 punto 5).
 Viene de /mnt/project-files/legal/politica_vs_codigo.py (20 nov 07:23Z, hilo de terminos); se agrego lo de correr sin argumentos y,
-el 20 nov (constructor, a pedido de la directora), 3d con u y b, y 3h: GET y PUT renuevan el plazo de 90 dias."""
+el 20 nov (constructor, a pedido de la directora), 3d con u y b, 3h: GET y PUT renuevan el plazo de 90 dias, y 3i: la pagina de privacidad nombra u y b."""
 import re, sys, os
 if len(sys.argv) < 4:
     _raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -62,6 +62,13 @@ chk(len(sets) == 2 and all('u: hoy' in x for x in sets), 'subir la copia ya no r
 chk(re.search(r"DIAS_SIN_USO = 90;", bov) and 'if (r.data.u < limite) { await tienda.del(k)' in bov, 'cambio el plazo de 90 dias o la limpieza no borra lo viejo')
 chk(re.search(r"DIAS_BORRAR = 8;", bov) and 'if (r.data.b && r.data.b <= hoy) { await tienda.del(k)' in bov, 'cambio el plazo de 8 dias de «Borrar todo»')
 chk(os.path.exists(os.path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs')), 'falta la limpieza diaria (netlify/functions/sync-limpiar.mjs)')
+# 3i. La pagina de privacidad nombra lo que el servidor guarda de mas: el dia del ultimo uso (u; Wil 20 nov 09:36:05Z, tarjeta
+#     cmsg_0133ZathTTJuAGqCPyYETvPGJMKL4bzUQFuuA8G8ZtueBB) y la fecha de borrado tras «Borrar todo» (b)
+_pp = os.path.join(raiz, 'app', 'privacidad.html')
+priv = open(_pp, encoding='utf-8').read() if os.path.exists(_pp) else ''
+chk(priv, 'no encontre app/privacidad.html')
+if 'u: hoy' in bov: chk('el día en que se usó por última vez' in priv, 'el servidor guarda el dia del ultimo uso (u) y la politica no lo dice')
+if re.search(r"\{ \.\.\.r\.data, b \}", bov): chk('la fecha en que se borra' in priv, 'el servidor guarda la fecha de borrado (b) y la politica no lo dice')
 # 3e. Estados Unidos: la tienda no elige region (us-east-2 por defecto, segun Netlify)
 chk('getStore' in syn and 'region' not in syn, 'la boveda eligio una region: revisar «Estados Unidos» en la politica')
 # 3f. «para eso nosotros no guardamos tu IP»: tope solo con rateLimit de Netlify; el codigo no lee la IP
