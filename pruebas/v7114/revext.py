@@ -181,9 +181,11 @@ def caso_h(lang, que):
 
 
 async def caso_arranque(nueva):
-    # El estado va guardado de antes; el guion rompe setItem solo si ya hay estado, o sea desde que arranca la app. Nadie toca nada.
-    guion = "if(localStorage.getItem('homecoming.v7.proto')){Storage.prototype.setItem=function(){throw new DOMException('lleno','QuotaExceededError')}}"
-    ctx, pg, errs = await nueva(390, 844, est=estado([deuda('d1', 'Tarjeta', 'card', 600000, 40000, 5), deuda('d2', 'Carro', 'loan', 3000000, 90000, 20)]), init=[guion])
+    # El estado va guardado de antes; el guion rompe setItem solo si el estado guardado trae la marca de la prueba, o sea desde que arranca la app con ese estado. Nadie toca nada.
+    # 20 nov (spec 6v8.45, sin PRO; la idea es de Kimi, tanda 3 Parte IV, y Revisión la dio por buena): antes la marca era «ya hay estado». Desde la capa 69 la app guarda
+    # al abrirse la primera vez (prende el PRO), así que la página de en medio ya no podía escribir el estado de la prueba. La marca propia no depende del PRO.
+    guion = "if((localStorage.getItem('homecoming.v7.proto')||'').indexOf('__revext_arranque')>=0){Storage.prototype.setItem=function(){throw new DOMException('lleno','QuotaExceededError')}}"
+    ctx, pg, errs = await nueva(390, 844, est=estado([deuda('d1', 'Tarjeta', 'card', 600000, 40000, 5), deuda('d2', 'Carro', 'loan', 3000000, 90000, 20)], __revext_arranque=1), init=[guion])
     # observador lo más temprano que se puede (la app ya cargó; si el aviso hubiera salido al arrancar, sigue a la vista un rato)
     visto_al_cargar = await pg.evaluate("()=>{const t=document.getElementById('toast');return t.classList.contains('on')?t.textContent.trim():null}")
     roto = await pg.evaluate("()=>{try{localStorage.setItem('x','y');return false}catch(e){return true}}")
