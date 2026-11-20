@@ -113,7 +113,7 @@ export async function manejar(req, tienda, ahora = Date.now(), op = {}) {
   if (req.method === 'GET') {
     if (!r) return json({ error: 'no' }, 404);
     if (r.data.u !== hoy) { try { await tienda.set(clave, { ...r.data, u: hoy }, { onlyIfMatch: r.etag }); } catch (e) {} }   // 6v8.49 2 h: leerla es usarla (una escritura por día)
-    return json({ ver: r.data.ver, ct: r.data.ct, iv: r.data.iv });
+    return json(r.data.b ? { ver: r.data.ver, ct: r.data.ct, iv: r.data.iv, b: r.data.b } : { ver: r.data.ver, ct: r.data.ct, iv: r.data.iv });   // 6v8.49 2 g (Wil 20 nov, H8): marcada, contesta b y el otro teléfono la sube una vez
   }
   if (req.method === 'PUT') {
     const o = await leerCuerpo(req);

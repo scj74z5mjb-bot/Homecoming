@@ -24,6 +24,7 @@ if (M === '4') cambia('if (r.data.u !== hoy) { try {', 'if (false) { try {');
 if (M === '5') cambia('if (r.data.u < limite) { await borrar(k, r); continue; }', '');
 if (M === '6') cambia('if (r.data.b && r.data.b <= hoy) await borrar(k, r);', '');
 if (M === '16') cambia('(DIAS_BORRAR + 1) * 864e5', 'DIAS_BORRAR * 864e5');   // la regla de antes de R4: b = hoy + 8 y se borra ese día, entre 7 y 8 días
+if (M === '18') cambia('return json(r.data.b ? { ver: r.data.ver, ct: r.data.ct, iv: r.data.iv, b: r.data.b } :', 'return json(false ? 0 :');   // el GET no contesta b (H8)
 if (M === '17') cambia('r.data.b <= hoy', 'r.data.b < hoy');   // un día tarde: entre 9 y 10 días, y b ya no es el día en que se borra
 if (M === '9') cambia('const c = await tienda.get(k); if (c && c.etag === r.etag) { await tienda.del(k); borrados++; }', 'await tienda.del(k); borrados++;');
 if (M === '10') cambia('    } catch (e) { errores++; }\n  }\n  for (const k of await tienda.list(\'p/\'))', '    } finally {}\n  }\n  for (const k of await tienda.list(\'p/\'))');
@@ -212,6 +213,21 @@ await caso('2g marcar deja el día de borrado (hoy + 9: 8 días completos) y la 
   const g = await res(await manejar(pedir('GET', URLV), T, T0 + 3 * DIA));
   assert.deepEqual([g.s, g.b && g.b.ver, g.b && g.b.ct], [200, 1, paquete().ct]);
   assert.equal(leeB(T), '2026-11-29', 'leer quitó la marca');
+});
+await caso('2g H8 el GET contesta b solo si está marcada, y el otro teléfono que sube una vez la salva (Wil 20 nov)', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  const g0 = await res(await manejar(pedir('GET', URLV), T, T0 + DIA));
+  assert.deepEqual(Object.keys(g0.b).sort(), ['ct', 'iv', 'ver'], 'sin marca contesta algo más');
+  await manejar(pedir('POST', URLV), T, T0 + DIA);
+  const g = await res(await manejar(pedir('GET', URLV), T, T0 + 2 * DIA));
+  assert.deepEqual([g.b.ver, g.b.b], [1, '2026-11-30']);
+  const u = await res(await manejar(pedir('PUT', URLV, paquete({ base: g.b.ver })), T, T0 + 2 * DIA));   // lo que hace el teléfono: subir tal cual con base = ver
+  assert.deepEqual([u.s, u.b], [200, { ver: 2 }]);
+  const g2 = await res(await manejar(pedir('GET', URLV), T, T0 + 3 * DIA));
+  assert.equal(g2.b.b, undefined, 'sigue contestando b después de subir');
+  for (let i = 4; i <= 12; i++) await limpiar(T, T0 + i * DIA);
+  assert.ok(T.M.has('v/' + ID), 'se borró aunque el otro teléfono la subió');
 });
 await caso('2g marcar otra vez no corre la fecha', async () => {
   const T = tiendaMemoria();
