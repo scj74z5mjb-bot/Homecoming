@@ -73,7 +73,7 @@ Total: 77 filas abiertas o en curso.
 - P180: Sin PRO: «Lo que viene» al pie de Ajustes, con flechita (después de la capa 82)
 - P181: Sin PRO: guía, sección 6 «Grupos y quincena»
 - P182: Respaldo cifrado en la beta, solo tu teléfono
-- P183: Quitar «Datos de ejemplo»
+- P183: «Datos de ejemplo» fuera de la beta pública (quedan en el enlace de Wil)
 
 ## App + Revisión (1)
 
