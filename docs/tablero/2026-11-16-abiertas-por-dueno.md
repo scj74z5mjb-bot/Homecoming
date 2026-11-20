@@ -72,7 +72,7 @@ Total: 76 filas abiertas o en curso.
 - P179: Sin PRO: quitar «Presupuesto PRO · Activo»
 - P180: Sin PRO: «Lo que viene» al pie de Ajustes, con flechita (después de la capa 82)
 - P181: Sin PRO: guía, sección 6 «Grupos y quincena»
-- P182: «Lo que viene» con archivo, sin servidor
+- P182: «Lo que viene» con el respaldo cifrado (6j), para la beta
 
 ## App + Revisión (1)
 
