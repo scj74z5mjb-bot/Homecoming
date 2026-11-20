@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (19 nov 2026, 18:00Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 81 filas abiertas o en curso.
+Total: 82 filas abiertas o en curso.
 
 ## App (22)
 
@@ -42,7 +42,7 @@ Total: 81 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 
-## App · constructor v8 (33)
+## App · constructor v8 (34)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -77,6 +77,7 @@ Total: 81 filas abiertas o en curso.
 - P184: La copia del respaldo se borra a los 3 meses
 - P185: «Borrar todo» deja la copia 8 días
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
+- P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 
 ## App + Revisión (2)
 
