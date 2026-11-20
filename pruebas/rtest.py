@@ -1100,7 +1100,10 @@ async def rc1(nueva):
     b = await fila(pg, r'^Lo básico$')
     R['ok_lo_basico_800000'] = bool(b) and b['monto'] == 800000
     ab = await tocar(pg, fila_js(r'^Lo básico$'), 'b')
-    R['ok_lo_basico_abre_su_hoja'] = ab and await pg.evaluate("__rt.abierta()") and await pg.locator('#sheetBody input').count() == 1
+    # 20 nov (spec 6v8.45 y P178): sin PRO, el PRO está siempre prendido y la fila «Lo básico» abre la hoja «Lo básico hasta tu día de pago» (fila 35);
+    # sin grupos trae el número de la tarjeta (pfSigned(X) de bgState()). Antes: la hoja corta con un campo (#eEss), que solo salía con el PRO apagado.
+    R['hoja_lo_basico'] = await pg.evaluate("(()=>{const b=document.getElementById('sheetBody'),n=b&&b.querySelector('.tp-num .big');return {h3:__rt.N((b&&b.querySelector('h3')||{}).textContent),num:n?__rt.N(n.textContent):null,esperado:pfSigned(bgState().X)}})()")
+    R['ok_lo_basico_abre_su_hoja'] = ab and await pg.evaluate("__rt.abierta()") and R['hoja_lo_basico']['h3'] == 'Lo básico hasta tu día de pago' and R['hoja_lo_basico']['num'] == R['hoja_lo_basico']['esperado']
     await cerrar_hoja(pg)
     y = await fila(pg, r'^Gastos del año$')
     R['ok_gastos_28708'] = bool(y) and y['monto'] == 28708
