@@ -4,7 +4,7 @@ La raiz del repo da servidor/boveda.mjs y netlify/functions/sync.mjs (respaldo c
 Falla (exit 1) si aparece una salida de red nueva o si cambian las condiciones que la politica describe.
 Sin argumentos (desde pruebas/, como las demas de CLAUDE.md): ../app/index.html, ../app/encuesta.html y la raiz de esta copia (spec 6v8.10 punto 5).
 Viene de /mnt/project-files/legal/politica_vs_codigo.py (20 nov 07:23Z, hilo de terminos); se agrego lo de correr sin argumentos y,
-el 20 nov (constructor, a pedido de la directora), 3d con u y b, 3h: GET y PUT renuevan el plazo de 90 dias, y 3i: la pagina de privacidad nombra u y b."""
+el 20 nov (constructor, a pedido de la directora), 3d con u y b, 3h: GET y PUT renuevan el plazo de 90 dias, 3i: la pagina de privacidad nombra u y b, y 3j: el interruptor escondido mientras falte el cliente de 2 f y 2 g (Revision R2)."""
 import re, sys, os
 if len(sys.argv) < 4:
     _raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -42,6 +42,10 @@ chk(all('/v/' in x and 'seal(' in x for x in puts), 'una subida a la boveda no v
 #     de la tanda 4) esta comprobacion pide ademas el POST a /v/ en case 'reset' (lo pidio el hilo de terminos).
 m = re.search(r"case 'reset':(.*?)case '", idx, re.S)
 chk(m is not None and 'DELETE' not in m.group(1), '«Borrar todo» ahora borra la copia del servidor: la politica dice que no')
+# 3j. Interruptor escondido (spec 6v8.49 punto 8; Revision 20 nov, R2): la politica ya promete la marca de 8 dias de «Borrar todo» (2 g) y el
+#     reintento del DELETE de «Crear una clave nueva» (2 f), y la app todavia no los hace. Mientras falte ese cliente el respaldo sigue escondido.
+#     Cuando llegue (despues de la union de la tanda 4), esta comprobacion se cambia por: POST a /v/ en case 'reset' y el reintento del DELETE.
+chk('const SW_RESPALDO=window.HC_RESPALDO===true' in idx, 'el respaldo se puede prender y la app todavia no hace lo que promete la politica (2 f y 2 g): el interruptor tiene que seguir escondido')
 m = re.search(r"case 'sync-del':(.*?)case '", idx, re.S)
 chk(m is not None and "syncReq('DELETE','/v/'" in m.group(1), '«Borrar mi copia del servidor» ya no borra la boveda')
 # 3d. Lo que guarda el servidor: copia cerrada, version, huella de la contrasena e ids de subida (h, ver, ct, iv, ws); el codigo de 10 min (vence);
