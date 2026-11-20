@@ -6,7 +6,9 @@
    3. Tu plata: sale la fila «Presupuesto PRO · Activo ›» (pf-pro); si su bloque de puertas queda vacío, sale entero.
    4. La hoja corta «Lo básico» (shEss): la puerta «Presupuesto por grupo ›» sale solo si lleva a la hoja de lo básico (bg-go); la que iba a la
       hoja del PRO (pf-pro) se quita. La hoja del PRO (shPro, capa 60) queda sin entrada; su código y «Lo que viene» se quedan (voto 00:06:50Z).
-   window.__v8ProBeta = false la apaga (solo pruebas). */
+   5. P178: la hoja «Lo básico hasta tu día de pago» (k 'tpbg', capa 52) sin grupos válidos trae, debajo del título, el número, la línea
+      «te quedan de / te pasaste de» y la barra de #bgCard (6ad.3). Con grupos no cambia. Copias de nodos de la app: ni texto ni cifra nuevos.
+   window.__v8ProBeta = false la apaga entera; window.__v8LoBasicoNum = false apaga solo el punto 5 (las dos, solo pruebas). */
 (function () {
   if (typeof proS !== 'function' || typeof proOn !== 'function' || typeof t !== 'function') return;
   const apagada = () => window.__v8ProBeta === false;
@@ -39,6 +41,15 @@
       const caja = b.closest('.doors'); b.remove();
       if (caja && !caja.querySelector('button,a,[data-action]')) caja.remove();
     });
+    // 5. P178: la hoja de lo básico sin grupos, con el número y la barra
+    if (k !== 'tpbg' || window.__v8LoBasicoNum === false || body.querySelector('.tp-num')) return;
+    if (typeof bgState !== 'function' || bgState().ok) return;
+    const bc = $i('bgCard'), h3 = body.querySelector('h3'); if (!bc || !h3) return;
+    const w = document.createElement('div'); w.className = 'tp-num';
+    ['.big', 'p.money', '.bar.bg-big'].forEach(sel => { const o = bc.querySelector(':scope > ' + sel); if (o) { const c = o.cloneNode(true); c.removeAttribute('id'); w.appendChild(c); } });
+    if (!w.children.length) return;
+    const hint = h3.nextElementSibling && h3.nextElementSibling.classList.contains('bg-hint') ? h3.nextElementSibling : null;
+    (hint || h3).after(w);
   }
 
   let pintando = false;

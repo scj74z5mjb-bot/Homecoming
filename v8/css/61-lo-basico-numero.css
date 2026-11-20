@@ -1,0 +1,8 @@
+/* spec 6v8.45 punto 6 (P178): la hoja «Lo básico hasta tu día de pago» sin grupos, con el número, la línea y la barra de #bgCard (6ad.3).
+   Los nodos los copia la capa v8/js/69-pro-beta.js; aquí solo su forma en la hoja, con los tokens de la hoja de la v8 (como .mx-hero). */
+#sheet .tp-num{margin:0 0 8px}
+#sheet .tp-num .big{display:block;font:700 28px/32px var(--cr-num)!important;letter-spacing:-.02em;color:var(--cr-ink);margin:0!important;white-space:nowrap}
+#sheet .tp-num .money{display:block;font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:4px 0 0}
+#sheet .tp-num .bar.bg-big{height:8px;margin:12px 0 0}
+#sheet .tp-num .bar.bg-big i{background:var(--cta)}
+@media (prefers-reduced-motion:reduce){#sheet .tp-num .bar.bg-big i{transition:none}}
