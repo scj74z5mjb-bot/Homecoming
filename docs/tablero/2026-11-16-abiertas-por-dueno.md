@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (19 nov 2026, 18:00Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 75 filas abiertas o en curso.
+Total: 76 filas abiertas o en curso.
 
 ## App (22)
 
@@ -42,7 +42,7 @@ Total: 75 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 
-## App · constructor v8 (28)
+## App · constructor v8 (29)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -72,6 +72,7 @@ Total: 75 filas abiertas o en curso.
 - P179: Sin PRO: quitar «Presupuesto PRO · Activo»
 - P180: Sin PRO: «Lo que viene» al pie de Ajustes, con flechita (después de la capa 82)
 - P181: Sin PRO: guía, sección 6 «Grupos y quincena»
+- P182: «Lo que viene» con archivo, sin servidor
 
 ## App + Revisión (1)
 
