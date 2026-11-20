@@ -75,12 +75,14 @@ const hasta = async (pg, titulo) => { for (let k = 0; k < 8; k++) { const e = aw
     // 18 nov (spec 6v8.41, capa 69): el PRO viene prendido. La fila «Lo básico» toca el botón de Tu plata (fila 26) y con el PRO ese botón abre la hoja
     // de los grupos (fila 35, k 'tpbg', título bg_title «Lo básico hasta tu día de pago»); sin el PRO, la hoja «Lo básico». Se prueban los dos: `sinPro`
     // es alguien que apagó el PRO (S.proBeta = 1, S.pro.on = false, como dice 6v8.41).
+    // 20 nov (spec 6v8.45, sin PRO): a quien lo apagó la capa 69 se lo prende otra vez en el siguiente render(); el caso «-sin-pro» espera ahora la
+    // hoja de los grupos, como los demás (antes esperaba la hoja «Lo básico»).
     for (const [fila, pest, h3fijo, lento, sinPro] of [['add', 'progress', 'Agregué a mi ahorro', 600], ['ess', 'savings', null, 600], ['add', 'progress', 'Agregué a mi ahorro', 3000], ['ess', 'savings', null, 3000], ['ess', 'savings', null, 600, true], ['pay', 'today', 'Ya pagué', 600]]) {
       const cu = (lento > 600 ? '-con-3-s-en-la-hoja' : '') + (sinPro ? '-sin-pro' : '');
       const [ctx, pg] = await L.abrirCapa(br, { estado: 'base', tema: 'dark', w, h: L.ALTO[w], capa });
       if (FALLA === 'fila') await pg.evaluate(() => { window.__v8Rec39NoFila = true; });
       if (FALLA === 'consejos') await pg.evaluate(() => { window.__v8Rec39SinConsejos = true; });
-      if (sinPro) await pg.evaluate(() => { S.proBeta = 1; proS().on = false; save(true); });
+      if (sinPro) await pg.evaluate(() => { S.proBeta = 1; proS().on = false; save(true); render(); });   // 6v8.45: render() lo vuelve a prender
       const h3 = h3fijo || await pg.evaluate(() => proOn() ? t('bg_title') : 'Lo básico');
       await L.iniciar(pg, 'entrar'); const a = await hasta(pg, 'Anotar');
       await clicEn(pg, '#nav [data-lg-anotar]'); await espera(pg, e => e.hoja, 3000); await pg.waitForTimeout(500);
