@@ -5980,6 +5980,17 @@ Antes: «Lo que viene» vivía en la hoja del PRO (6v8.32), que desde 6v8.45 no 
 - Capa `v8/js/71-lo-que-viene.js` y `v8/css/62-lo-que-viene.css` (no toca la capa 67). Si algún día sale la capa 60, las cuatro claves pasan a esta capa. `window.__v8LoQueViene = false` la apaga (solo pruebas).
 - Prueba: `pruebas/v8/loqueviene.cjs`.
 
+### 6v8.47 · La guía de la beta, sección 6: «Grupos y quincena» (parte de 6v8.45; Wil 20 nov 00:07:37Z, cmsg_0133ZathTTJuAGqCPyYETvPGCpbPHZjuLJkwE4BYVc5aXu, «que la guía lo incluya pero de gratis»; texto de Diseño aprobado en la tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG2XNAw1Sv8zz4Drp5XMLz8x, 20 nov 00:40:05Z; fuente `diseno/v8-piloto/semana-16nov/viene/maqueta/guia-textos.json`, foto `…/viene/img/guia-seccion-6.png`)
+En `app/guia.html`, la tarjeta «6. Si ves «PRO»» («En la beta no se cobra nada, aunque la app diga «Precio en colones: por definir».») pasa a:
+> **6. Grupos y quincena**
+> Cuando ya anotaste lo básico, podés repartirlo en grupos: en Tu plata, tocá **Lo básico** y después **Repartí lo básico en grupos**.
+> Si te pagan por quincena: **Ajustes → Lo que te llega al mes → Cambiar → Por quincena**.
+> Si Hoy pregunta **¿Te pagan el 30?**, tocá **Sí**. Si te pagan otro día, tocá **Cambiar**.
+> *(en gris, `p.muted`)* Todo esto viene con la app y es gratis.
+- Sale en la misma versión que 6v8.45: el texto solo es cierto con el PRO siempre prendido (`pfReady()` y `pd30On()` dependen de `proOn()`).
+- La guía existe solo en español. El inglés de Diseño queda aprobado, pero no se crea una guía en inglés sin preguntar.
+- `app/guia.html` está en el `CORE` del service worker: la caché sube con la versión que lo publique.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
