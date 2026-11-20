@@ -3,7 +3,9 @@
 // BOVEDA=ruta prueba otro servidor/boveda.mjs (la versión de antes, 4e03d6da, tiene que fallar). MUTANTE=1 quita la lectura de
 // confirmación de 2 a; MUTANTE=2 quita la respuesta repetida de 2 b; MUTANTE=3 deja los códigos abiertos; MUTANTE=4 leer no cuenta como uso;
 // MUTANTE=5 no borra lo viejo (2 h); MUTANTE=6 no borra lo marcado por «Borrar todo», 7 corre la fecha al marcar otra vez y 8 deja la
-// marca al subir (2 g). Sale con 1 si algo falla.
+// marca al subir (2 g). Revisión 20 nov: MUTANTE=9 borra sin leer otra vez (R6), 10 un error corta la limpieza (R7), 11 marcar no
+// escribe u (R7), 12 la limpieza del primer pedido falla sin rastro (R5), 13 la función programada limpia solo «boveda» (R3).
+// Sale con 1 si algo falla.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,8 +20,12 @@ if (M === '1') cambia('const c = await tienda.get(clave);', 'return true; const 
 if (M === '2') cambia('if (x) return json({ ver: x.ver });', '');
 if (M === '3') cambia("if (!op.codigos) return json({ error: 'ruta' }, 404);", '');
 if (M === '4') cambia('if (r.data.u !== hoy) { try {', 'if (false) { try {');
-if (M === '5') cambia('if (r.data.u < limite) { await tienda.del(k); borrados++; continue; }', '');
-if (M === '6') cambia('if (r.data.b && r.data.b <= hoy) { await tienda.del(k); borrados++; }', '');
+if (M === '5') cambia('if (r.data.u < limite) { await borrar(k, r); continue; }', '');
+if (M === '6') cambia('if (r.data.b && r.data.b <= hoy) await borrar(k, r);', '');
+if (M === '9') cambia('const c = await tienda.get(k); if (c && c.etag === r.etag) { await tienda.del(k); borrados++; }', 'await tienda.del(k); borrados++;');
+if (M === '10') cambia('    } catch (e) { errores++; }\n  }\n  for (const k of await tienda.list(\'p/\'))', '    } finally {}\n  }\n  for (const k of await tienda.list(\'p/\'))');
+if (M === '11') cambia('{ ...r.data, b, u: hoy }', '{ ...r.data, b }');
+if (M === '12') cambia("catch (e) { console.error('limpieza del respaldo: falló (' + (e && e.name) + ')'); }", 'catch (e) {}');
 if (M === '7') cambia('if (r.data.b) return json({ b: r.data.b });', '');
 if (M === '8') cambia('const w = await tienda.set(clave, { h, ver, ct: o.ct, iv: o.iv, u: hoy, ...conIds(ver) }', 'const w = await tienda.set(clave, { ...r.data, h, ver, ct: o.ct, iv: o.iv, u: hoy, ...conIds(ver) }');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'boveda49-'));
@@ -239,6 +245,49 @@ await caso('2g marcar pide la clave (401) y la bóveda (404)', async () => {
   assert.equal(leeB(T), undefined, 'otra clave la marcó');
 });
 
+// ---- Revisión 20 nov (R5, R6, R7): cómo limpia
+const consola = async f => { const l = [], e0 = console.error; console.error = (...a) => l.push(a.map(String).join(' ')); try { await f(); } finally { console.error = e0; } return l; };
+await caso('2h R6 una subida que llega entre la lectura y el borrado no se pierde', async () => {
+  const T = tiendaMemoria(), get0 = T.get;
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  await manejar(pedir('POST', URLV), T, T0);
+  let subio = null, una = true;
+  T.get = async k => { const v = await get0(k); if (una && k === 'v/' + ID) { una = false; subio = await res(await manejar(pedir('PUT', URLV, paquete({ base: 1, ct: 'bnVldm8=' })), { ...T, get: get0 }, T0 + 8 * DIA, { limpiar: false })); } return v; };
+  await limpiar(T, T0 + 8 * DIA);
+  assert.deepEqual([subio && subio.s, subio && subio.b], [200, { ver: 2 }]);
+  assert.ok(T.M.has('v/' + ID), 'la limpieza borró la copia que acababa de subir');
+  assert.equal(JSON.parse(T.M.get('v/' + ID).d).ct, 'bnVldm8=');
+});
+await caso('2h R7 si borrar una bóveda falla, la limpieza sigue con las demás y deja un renglón fijo', async () => {
+  const T = tiendaMemoria(), del0 = T.del, ID2 = 'b'.repeat(32);
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  await manejar(pedir('PUT', 'https://x.netlify.app/api/sync/v/' + ID2, paquete(), 'cd'.repeat(32)), T, T0);
+  T.del = async k => { if (k === 'v/' + ID) throw new Error('Blobs contestó 500 con ' + ID); return del0(k); };
+  let n = -1; const l = await consola(async () => { n = await limpiar(T, T0 + 91 * DIA); });
+  assert.ok(!T.M.has('v/' + ID2), 'la otra bóveda vencida quedó');
+  assert.equal(n, 1);
+  assert.deepEqual(l, ['limpieza del respaldo: 1 sin limpiar']);
+});
+await caso('2g R7 marcar también es usarla: con u de 85 días no se borra antes de los 8', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  await manejar(pedir('POST', URLV), T, T0 + 85 * DIA);
+  assert.equal(JSON.parse(T.M.get('v/' + ID).d).u, '2027-02-13');
+  for (let i = 1; i <= 7; i++) await limpiar(T, T0 + (85 + i) * DIA);
+  assert.ok(T.M.has('v/' + ID), 'se borró antes del día b');
+  await limpiar(T, T0 + 93 * DIA);
+  assert.ok(!T.M.has('v/' + ID), 'sigue el día b');
+});
+await caso('2h R5 si la limpieza del primer pedido falla, contesta igual y queda un renglón fijo sin el mensaje', async () => {
+  const T = tiendaMemoria();
+  await manejar(pedir('PUT', URLV, paquete()), T, T0);
+  const R = { ...T, async list() { throw new TypeError('Blobs contestó 500 con ' + ID); } };
+  _olvidarDia(); let s = 0;
+  const l = await consola(async () => { s = (await manejar(pedir('GET', URLV), R, T0 + 3 * DIA)).status; });
+  assert.equal(s, 200);
+  assert.deepEqual(l, ['limpieza del respaldo: falló (TypeError)']);
+});
+
 // ---- 1 y 2 d: la función de Netlify (sin red: Blobs con contexto falso y un fetch que anota)
 const mods = path.join(raiz, 'node_modules', '@netlify', 'blobs');
 if (!fs.existsSync(mods)) { salida['función (1, 2 d, 2 e)'] = 'SIN CORRER: falta node_modules/@netlify/blobs en la raíz'; fallas.push('función sin correr'); }
@@ -248,23 +297,8 @@ else {
   const pedidos = [];
   globalThis.fetch = async (u) => { pedidos.push(String(u)); return new Response(null, { status: 404 }); };
   const f = await import(pathToFileURL(path.join(raiz, 'netlify', 'functions', 'sync.mjs')).href);
-  await caso('1 la función está en netlify/functions y atiende /api/sync/*', async () => {
-    assert.equal(f.config.path, '/api/sync/*');
-    assert.equal(typeof f.default, 'function');
-    assert.ok(!fs.existsSync(path.join(raiz, 'servidor', 'pausa', 'sync.mjs')), 'sigue la copia en servidor/pausa');
-  });
-  await caso('2h la función programada limpia cada día', async () => {
-    const l = await import(pathToFileURL(path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs')).href);
-    assert.equal(l.config.schedule, '@daily');
-    assert.equal(typeof l.default, 'function');
-  });
-  await caso('2d tope de pedidos por IP como el calendario', async () => {
-    const cal = await import(pathToFileURL(path.join(raiz, 'netlify', 'functions', 'cal.mjs')).href);
-    assert.deepEqual(f.config.rateLimit, cal.config.rateLimit);
-    assert.ok(f.config.rateLimit && f.config.rateLimit.aggregateBy.includes('ip'));
-  });
   const ctx = c => ({ deploy: { context: c } });
-  const nombres = [
+  const nombresTodos = [
     ['producción', ctx('production'), 'https://nacatamal.netlify.app/api/sync/v/x', 'boveda'],
     ['producción con host beta--', ctx('production'), 'https://beta--nacatamal.netlify.app/api/sync/v/x', 'boveda'],
     ['rama beta', ctx('branch-deploy'), 'https://beta--nacatamal.netlify.app/api/sync/v/x', 'boveda-beta'],
@@ -275,6 +309,38 @@ else {
     ['url rota', ctx('branch-deploy'), 'no es una url', 'boveda-prueba'],
     ['host xbeta-- no es beta', ctx('branch-deploy'), 'https://xbeta--nacatamal.netlify.app/api/sync/v/x', 'boveda-prueba'],
   ];
+  await caso('1 la función está en netlify/functions y atiende /api/sync/*', async () => {
+    assert.equal(f.config.path, '/api/sync/*');
+    assert.equal(typeof f.default, 'function');
+    assert.ok(!fs.existsSync(path.join(raiz, 'servidor', 'pausa', 'sync.mjs')), 'sigue la copia en servidor/pausa');
+  });
+  await caso('2h la función programada limpia cada día', async () => {
+    const l = await import(pathToFileURL(path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs')).href);
+    assert.equal(l.config.schedule, '@daily');
+    assert.equal(typeof l.default, 'function');
+  });
+  await caso('2h R3 la función programada limpia las tres bóvedas por su nombre, sin contexto', async () => {
+    let ruta = path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs');
+    if (M === '13') { let t = fs.readFileSync(ruta, 'utf8'); const a = "['boveda', 'boveda-beta', 'boveda-prueba']";
+      if (!t.includes(a)) throw new Error('MUTANTE 13: no encuentro ' + a);
+      t = t.replace(a, "['boveda']").replace("'./sync.mjs'", "'" + pathToFileURL(path.join(raiz, 'netlify', 'functions', 'sync.mjs')).href + "'")
+        .replace("'../../servidor/boveda.mjs'", "'" + pathToFileURL(path.join(raiz, 'servidor', 'boveda.mjs')).href + "'");
+      ruta = path.join(tmp, 'sync-limpiar-m13.mjs'); fs.writeFileSync(ruta, t); }
+    const l = await import(pathToFileURL(ruta).href);
+    pedidos.length = 0;
+    const r = await l.default(new Request('https://nacatamal.netlify.app/.netlify/functions/sync-limpiar', { method: 'POST' }));
+    assert.equal(r.status, 200);
+    const tiendas = new Set(pedidos.map(p => decodeURIComponent(p).match(/site:([^/?]+)/)?.[1]));
+    assert.deepEqual([...tiendas].sort(), ['boveda', 'boveda-beta', 'boveda-prueba']);
+    const salen = new Set(nombresTodos.map(([, c, u]) => f.nombreBoveda(c, u)));
+    assert.deepEqual([...salen].sort(), [...tiendas].sort(), 'nombreBoveda da una bóveda que la limpieza no recorre');
+  });
+  await caso('2d tope de pedidos por IP como el calendario', async () => {
+    const cal = await import(pathToFileURL(path.join(raiz, 'netlify', 'functions', 'cal.mjs')).href);
+    assert.deepEqual(f.config.rateLimit, cal.config.rateLimit);
+    assert.ok(f.config.rateLimit && f.config.rateLimit.aggregateBy.includes('ip'));
+  });
+  const nombres = nombresTodos;
   for (const [n, c, u, e] of nombres) await caso('1 bóveda: ' + n, async () => assert.equal(f.nombreBoveda(c, u), e));
   for (const [n, c, base, e] of [['producción', ctx('production'), 'https://nacatamal.netlify.app', 'boveda'],
     ['rama beta', ctx('branch-deploy'), 'https://beta--nacatamal.netlify.app', 'boveda-beta'],
