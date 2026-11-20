@@ -268,8 +268,11 @@ def con_yp(n=None):
 
 
 def est(**k):
-    """Una deuda, plan hecho, sin tarjeta del nombre (nameAsked), sin recorrido ni consejos, y con «¿Ya pagaste?» ya contestada (6bo.9 punto 3)."""
+    """Una deuda, plan hecho, sin tarjeta del nombre (nameAsked), sin recorrido ni consejos, y con «¿Ya pagaste?» ya contestada (6bo.9 punto 3).
+    20 nov (spec 6v8.45, sin PRO): también con «¿Te pagan el 30?» contestada (diaOk, como deja la bienvenida desde la v7.114, 6bo.8 a.4). El PRO está
+    prendido para todos y con el día 30 sin diaOk sale esa pregunta, y mientras sale, instalar y copia esperan (6bo.9 punto 3, 6bo.8 b.3)."""
     k['nudge'] = con_yp(k.get('nudge')) if isinstance(k.get('nudge'), dict) or k.get('nudge') is None else k['nudge']
+    k.setdefault('diaOk', True)
     return estado(UNA, **k)
 
 
