@@ -83,9 +83,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Playwright y Chromium
+        timeout-minutes: 8
         run: |
           pip install --quiet playwright==1.49.1
-          python -m playwright install --with-deps chromium
+          # La corrida 44802286950 se quedó más de 5 min aquí (la anterior tardó 21 s): cada intento con su tope y un reintento.
+          for i in 1 2; do timeout 180 python -m playwright install --with-deps chromium && break; echo "intento $i sin terminar"; [ $i = 2 ] && exit 1; done
       - name: mathcheck.py (el motor contra la cuenta aparte)
         working-directory: pruebas
         run: |
