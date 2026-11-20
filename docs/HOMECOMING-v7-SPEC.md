@@ -6003,6 +6003,34 @@ En `app/guia.html`, la tarjeta «6. Si ves «PRO»» («En la beta no se cobra n
 - **Cuándo:** depende de la línea de donar de la capa 82, así que se construye después de unir el trabajo de la tanda 4 de Kimi. No toca la capa 67: va en una capa propia que mira la pantalla de Ajustes.
 - **Lo que no se comprobó (Diseño):** iPhone, Safari, lector de pantalla y teclado.
 
+### 6v8.49 · Respaldo cifrado en la beta: solo tu teléfono (Wil 20 nov 06:39:43Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGNWVAs45wydkh1mBHh92nRD, «Solo tu teléfono»; reemplaza P182 «Terminar el cifrado para la beta», 02:29:30Z; parte de 6j)
+
+**Qué entra en la beta.** El respaldo automático cifrado de 6j para **un solo teléfono**: activarlo con la clave de rescate, que se respalde solo, y recuperar los datos en un teléfono nuevo con esa clave. **No entran:** «Conectar otro teléfono», los códigos de 10 caracteres ni la pareja; quedan para después de la beta (siguen en «Lo que viene»). La matemática sigue congelada (P142): el saldo derivado (síntesis 7, 18 y 26) no entra.
+Ojo: recuperar en un teléfono nuevo con la clave deja **dos teléfonos con la misma bóveda** si el viejo sigue vivo (robo, cambio de teléfono). Por eso se queda «Sacar a los otros teléfonos» (crea una clave nueva; el viejo deja de recibir cambios), con texto nuevo.
+
+**Puntos (cada uno con su prueba que falla antes):**
+1. **El sitio vuelve a publicar la función.** `servidor/pausa/sync.mjs` vuelve a `netlify/functions/sync.mjs` (deshace 6bl.5 punto 1 y K072; Wil eligió el respaldo para la beta). La bóveda según dónde corre, como dice 6j «Beta y bóveda»: la rama `beta` → `boveda-beta`; producción → `boveda`.
+2. **Servidor confiable** (síntesis, paquete 3):
+   a. Una escritura se da por buena solo si el almacén devuelve un `etag` nuevo; si no, 409 (srv-1, hallazgo 4). Antes de abrir la beta se prueba en Netlify de verdad: dos PUT con la misma base dan un 200 y un 409.
+   b. Subida que se puede repetir: cada PUT lleva un id al azar; si llega dos veces, el servidor contesta lo mismo y no cuenta dos veces (syn-02, hallazgo 8; también con un solo teléfono: un «Deshacer» ya no se revierte solo).
+   c. El teléfono no acepta una versión más vieja que la última que vio (cri-04, hallazgo 10).
+   d. Tope de pedidos por IP en `/api/sync/*`, como el del calendario (`rateLimit` de Netlify; cri-08, hallazgo 23).
+   e. Los pedidos de códigos (`/api/sync/pair/*`) responden 404 en la beta: no hay códigos.
+3. **Pantallas** (6j «Pantallas», con estos cambios): sin «Conectar otro teléfono»; «Tengo un código o una clave» y «Ya uso Homecoming en otro teléfono» llevan a «Traer tus datos» y aceptan solo la clave de rescate. Errores de la síntesis sin texto nuevo: sin internet dice `sy_err_net`, no «clave mala» (ui-01, 9); al activar sin internet, el aviso dice `sy_st_off` (ui-09, 34); dos toques en «Seguir» no muestran un error (ui-08, 33); «Entendido» vuelve a Ajustes (ui-15, 31); «Respaldado hoy a las 1:19 a. m.» sin doble punto (ui-06, 29).
+4. **Textos nuevos (provisionales hasta el sí de Wil; ES y EN):**
+   - `sy_off_hint`: «Tus números se guardan cerrados en nuestro servidor, con una llave que solo tiene tu teléfono. Nosotros no la podemos abrir. Sirve si perdés o cambiás el teléfono.» (hoy habla de dos teléfonos y pareja).
+   - `sy_join_btn`: «Tengo una clave de rescate». `sy_join_l`: «Clave de rescate». `sy_err_fmt`: «Eso no parece una clave. La clave tiene 32 caracteres.»
+   - Bienvenida: «Ya uso Homecoming en otro teléfono» se queda (sirve para el teléfono nuevo).
+   - `sy_rot_btn`: «Crear una clave nueva». `sy_rot_confirm`: «Se crea una clave nueva. Si tu respaldo está abierto en otro teléfono (por ejemplo, uno que perdiste), ese deja de recibir cambios. Lo que ya tiene se queda en ese teléfono.»
+   - `sy_del_confirm`: «Se borra la copia cerrada del servidor y se apaga el respaldo. Tus datos siguen en este teléfono.»
+5. **Decisiones de Wil antes de construir** (síntesis, sección 4): con el respaldo encendido, «Datos de ejemplo» (los ejemplos se subirían encima de tus datos) y restaurar un archivo. Propuesta: con el respaldo encendido, «Datos de ejemplo» no sale y restaurar un archivo pregunta antes con el texto de `sy_join_replace`.
+6. **«Lo que viene» (6v8.48):** la línea del respaldo (`pp_v_resp`) sale el mismo día que el respaldo se prende (punto 8), no antes: mientras esté escondido, sigue siendo algo que viene. Quedan otro teléfono y pareja. Revisado por P180 (20 nov): el rótulo es «Lo que viene» / «Coming later» y ninguna de las tres viñetas dice que ya esté («Respaldo automático…», «El mismo plan en más de un teléfono.», «Las cuentas en pareja: los dos ven y cambian el mismo plan.»); las viñetas solo se ven debajo del rótulo, porque la lista empieza cerrada (6v8.48 punto 4).
+7. **Política de privacidad:** hoy dice «No tenemos copia». Con el respaldo encendido sí hay una copia cerrada en Netlify. El texto nuevo lo escribe el hilo de términos y lo aprueba Wil; `politica_vs_codigo.py` se pone al día con él. Sin ese texto el respaldo no se prende en la beta. La pregunta de la ley de datos (Ley 8968) con la copia cerrada en Estados Unidos es para el abogado (síntesis, sección 4, punto 8).
+8. **Escondido hasta que todo esté:** `SW_RESPALDO` sigue en `window.HC_RESPALDO===true` hasta que pasen los puntos 1 a 7, la revisión y la prueba en iPhone de Wil; después se prende para la beta con su sí.
+
+**Qué no cambia:** el cifrado (clave de 20 bytes, HKDF, AES-GCM), lo que se comparte, la fusión de tres vías, la matemática.
+**Pruebas:** `synctest.py`, `syncfix.py` y `seguridadtest.py` al día (sin los casos de códigos, que se marcan para después de la beta con el sí de Wil); una prueba nueva por punto 2 a–e y 3 con `servidor/local.mjs`; la de 2 a también contra Netlify de verdad.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
