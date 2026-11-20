@@ -39,7 +39,9 @@ async def caso(nueva):
     R = {}
     for W, H, lang in ((390, 844, 'es'), (375, 667, 'en'), (320, 568, 'es')):
         k0 = f'{W}_{lang}'
-        ctx, pg, errs = await nueva(W=W, H=H, est=EST(lang=lang))
+        # 20 nov (spec 6v8.45, sin PRO): con «¿Te pagan el 30?» contestada (diaOk, como deja la bienvenida desde la v7.114). Con el PRO prendido para todos,
+        # el día 30 sin diaOk saca esa pregunta arriba de Tu plata (6bo.8 b.1) y «Tu mes» baja de la pantalla a 375×667 y 320×568.
+        ctx, pg, errs = await nueva(W=W, H=H, est=EST(lang=lang, diaOk=True))
         if await tocar(pg, R, k0 + '_horas', 'eb_hours'):
             R[f'ok_{k0}_horas_abre_deuda_por_deuda'] = await abierta(pg) and (await titulo_hoja(pg)) == await t(pg, 'tot_title')
             R[f'info_{k0}_horas_titulo'] = await titulo_hoja(pg)
