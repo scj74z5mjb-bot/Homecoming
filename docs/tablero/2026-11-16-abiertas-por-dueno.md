@@ -29,7 +29,6 @@ Total: 75 filas abiertas o en curso.
 - P144: Día de pago con el selector del iPhone
 
 ## Diseño (12)
-- P180: Sin PRO: dónde va «Lo que viene»
 
 - P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
 - P127: Rediseño completo para la v8 (Financy)
@@ -42,6 +41,7 @@ Total: 75 filas abiertas o en curso.
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
+- P180: Sin PRO: dónde va «Lo que viene»
 
 ## App · constructor v8 (27)
 
