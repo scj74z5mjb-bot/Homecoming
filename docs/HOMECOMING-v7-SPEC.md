@@ -6017,7 +6017,7 @@ Ojo: recuperar en un teléfono nuevo con la clave deja **dos teléfonos con la m
    d. Tope de pedidos por IP en `/api/sync/*`, como el del calendario (`rateLimit` de Netlify; cri-08, hallazgo 23).
    e. Los pedidos de códigos (`/api/sync/pair/*`) responden 404 en la beta: no hay códigos.
 3. **Pantallas** (6j «Pantallas», con estos cambios): sin «Conectar otro teléfono»; «Tengo un código o una clave» y «Ya uso Homecoming en otro teléfono» llevan a «Traer tus datos» y aceptan solo la clave de rescate. Errores de la síntesis sin texto nuevo: sin internet dice `sy_err_net`, no «clave mala» (ui-01, 9); al activar sin internet, el aviso dice `sy_st_off` (ui-09, 34); dos toques en «Seguir» no muestran un error (ui-08, 33); «Entendido» vuelve a Ajustes (ui-15, 31); «Respaldado hoy a las 1:19 a. m.» sin doble punto (ui-06, 29).
-4. **Textos nuevos (provisionales hasta el sí de Wil; ES y EN):**
+4. **Textos nuevos (ES y EN; aprobados por Wil, 20 nov 06:47:52Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGN7EsXLWMqhbMKjXNcUT2vk, «Sí, como están»):**
    - `sy_off_hint`: «Tus números se guardan cerrados en nuestro servidor, con una llave que solo tiene tu teléfono. Nosotros no la podemos abrir. Sirve si perdés o cambiás el teléfono.» (hoy habla de dos teléfonos y pareja).
    - `sy_join_btn`: «Tengo una clave de rescate». `sy_join_l`: «Clave de rescate». `sy_err_fmt`: «Eso no parece una clave. La clave tiene 32 caracteres.»
    - Bienvenida: «Ya uso Homecoming en otro teléfono» se queda (sirve para el teléfono nuevo).
