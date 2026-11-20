@@ -2,7 +2,7 @@
 # Solo lee el código y corre pruebas; no publica nada, no toca main ni Netlify.
 #   - servidor: el respaldo cifrado (boveda49), la política contra el código, y los minutos del mes.
 #   - matematica: mathcheck.py (el motor contra la cuenta aparte) e invariantes.py.
-# Con «[ci mutante]» en el mensaje del commit, cada prueba corre contra un error a propósito
+# Con el mensaje del commit que EMPIEZA con «[ci mutante]», cada prueba corre contra un error a propósito
 # y la corrida TIENE que salir en rojo: así se ve que las pruebas pueden fallar.
 name: Pruebas
 
@@ -20,7 +20,7 @@ permissions:
   actions: read
 
 env:
-  MUTANTE_CI: ${{ contains(github.event.head_commit.message, '[ci mutante]') && '1' || '' }}
+  MUTANTE_CI: ${{ startsWith(github.event.head_commit.message, '[ci mutante]') && '1' || '' }}
   PYTHONWARNINGS: ignore
 
 jobs:
@@ -43,7 +43,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm ci --no-audit --no-fund
       - name: Respaldo cifrado (boveda49)
         working-directory: pruebas
@@ -89,7 +89,7 @@ jobs:
       - name: mathcheck.py (el motor contra la cuenta aparte)
         working-directory: pruebas
         run: |
-          if [ -n "$MUTANTE_CI" ]; then python3 ci/mutar_app.py interes /tmp/mutante.html; export APP_HTML=/tmp/mutante.html; fi
+          if [ -n "$MUTANTE_CI" ]; then python3 ci/mutar_app.py interes ../app/mutante.html; export APP_HTML=../app/mutante.html; fi
           python3 mathcheck.py > /tmp/math.out 2>&1 && r=0 || r=$?
           grep -v 'const WEBP=' /tmp/math.out | tail -c 3000
           exit $r
@@ -97,7 +97,7 @@ jobs:
         if: always()
         working-directory: pruebas
         run: |
-          if [ -n "$MUTANTE_CI" ]; then python3 ci/mutar_app.py reparto /tmp/mutante2.html; export APP_HTML=/tmp/mutante2.html; fi
+          if [ -n "$MUTANTE_CI" ]; then python3 ci/mutar_app.py reparto ../app/mutante2.html; export APP_HTML=../app/mutante2.html; fi
           python3 invariantes.py > /tmp/inv.out 2>&1 || true
           grep -v 'const WEBP=' /tmp/inv.out | tail -c 3000
           python3 ci/leer_invariantes.py /tmp/inv.out
