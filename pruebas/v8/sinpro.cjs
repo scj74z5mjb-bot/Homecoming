@@ -3,6 +3,7 @@
 // Qué mide, a 440, 390 y 320, de día y de noche, ES y EN:
 //  A · siempre prendido: datos nuevos, quien lo apagó (S.proBeta = 1 y S.pro.on = false), apagado sin marca y un archivo con el PRO apagado
 //      (restIn): después de render() el PRO está prendido; si estaba apagado, el recorrido de los grupos queda pendiente (S.proTour = 1).
+//      En la bienvenida (nada guardado) se prende sin guardar y onbFinish() lo guarda prendido (Revisión 20 nov, H2; falla con 8c117ece).
 //  B · sin «PRO»: en las cuatro pestañas y en las hojas «Lo básico» (la corta y la de los grupos) no se ve «PRO», «US$» ni «beta»;
 //      Tu plata no tiene la fila pf-pro; la hoja corta sin lo básico no tiene la puerta a la hoja del PRO y con lo básico sí tiene «Presupuesto
 //      por grupo ›» (bg-go, control); la clave pro_beta_free no está en ningún idioma.
@@ -71,6 +72,18 @@ const GRUPOS = () => { const e = S.essentials, ids = ['casa', 'comida', 'pasajes
       ok('A-siempre', r.on === true, `${et} ${nom}: el PRO no quedó prendido (${JSON.stringify(r)})`);
       ok('A-recorrido', r.tour === 1, `${et} ${nom}: el recorrido de los grupos no quedó pendiente (S.proTour ${r.tour})`);
       ok('A-consola', !err.length, `${et} ${nom}: errores ${JSON.stringify(err)}`);
+      await ctx.close();
+    }
+    // A en la bienvenida (Revisión 20 nov, H2; v751 r2-08 caso 8): con nada guardado, la capa prende el PRO en S pero no guarda;
+    // al terminar la bienvenida (onbFinish) queda guardado prendido.
+    {
+      const { ctx, pg, err } = await nueva(W, tema, lang);
+      await pg.waitForTimeout(250);
+      const r0 = await pg.evaluate(() => ({ onb: onb(), on: proOn(), guardado: !!localStorage.getItem(KEY) }));
+      ok('A-bienvenida', r0.onb === true && r0.on === true && r0.guardado === false, `${et} bienvenida: ${JSON.stringify(r0)} (se esperaba onb, prendido y nada guardado)`);
+      const r1 = await pg.evaluate(() => { onbFinish(); const d = JSON.parse(localStorage.getItem(KEY) || 'null'); return { on: d && d.pro ? d.pro.on : null, onb: d ? d.onboarded : null }; });
+      ok('A-bienvenida', r1.on === true, `${et} al terminar la bienvenida: ${JSON.stringify(r1)} (se esperaba pro.on guardado en true)`);
+      ok('A-consola', !err.length, `${et} bienvenida: errores ${JSON.stringify(err)}`);
       await ctx.close();
     }
     // A con un archivo de respaldo con el PRO apagado (lo que entra por restIn)

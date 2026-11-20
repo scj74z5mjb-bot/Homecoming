@@ -2,6 +2,7 @@
    Reemplaza 6v8.41 (el PRO prendido una vez y «Gratis durante la beta»). El archivo conserva su nombre para no mover el orden de las capas.
    1. Siempre prendido: después de cada render(), si S.pro.on no es true, se prende como con pfToggle (S.pro.on = true y, si estaba apagado,
       S.proTour = 1). Sin abrir hojas ni cambiar de pestaña. La marca S.proBeta ya no se lee: también se prende para quien lo había apagado.
+      Durante la bienvenida (onb()) se prende sin guardar: lo guarda onbFinish() (Revisión 20 nov, H2).
    2. «Gratis durante la beta» sale (6v8.41 punto 4 ya no va).
    3. Tu plata: sale la fila «Presupuesto PRO · Activo ›» (pf-pro); si su bloque de puertas queda vacío, sale entero.
    4. La hoja corta «Lo básico» (shEss): la puerta «Presupuesto por grupo ›» sale solo si lleva a la hoja de lo básico (bg-go); la que iba a la
@@ -19,7 +20,8 @@
     const P = proS(), was = P.on === true;
     P.on = true;
     if (!was && S.proTour !== 1) S.proTour = 1;   // como pfToggle: el recorrido de los grupos pendiente hasta verse
-    save(); return true;
+    if (!onb()) save();   // en la bienvenida no se guarda nada (v751 r2-08 caso 8, Revisión 20 nov H2): queda en S y onbFinish() lo guarda
+    return true;
   }
 
   // 3. la fila del final de Tu plata
