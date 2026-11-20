@@ -439,7 +439,8 @@ async def uno_fijo(b, R, nombre, F, W, H, tema, lang, reloj=RELOJ, ajuste_pg=Non
         D = None if Dh is None else Dh + x['mr']
         ok(R, f'control_{k}_D_hoy', D == F['D'], {'D_hoy': D, 'tabla': F['D'], 'hoy': hx})
         ok(R, f'control_{k}_D_igual_app', D is not None and abs(D - (x['ln'] + x['mr'])) < 0.5, {'D_hoy': D, 'leftNow+m': x['ln'] + x['mr']})
-        ok(R, f'control_{k}_datos', (x['e'], x['f'], x['m']) == (F['e'], F['f'], F['m']) and not x['pro'], x)
+        # 20 nov (spec 6v8.45, sin PRO): el PRO está siempre prendido; antes se pedía apagado. Sin grupos la cuenta es la misma (6ad.2, invariante).
+        ok(R, f'control_{k}_datos', (x['e'], x['f'], x['m']) == (F['e'], F['f'], F['m']) and x['pro'], x)
         r = sugerencia(x['e'], x['f'], x['mr'], D if D is not None else F['D'], cur, hoy, ess=x['er'], m_raw=x['m'])
         R[f'info_{k}_ref'] = r
         esp = esperado_de(r, lang, cur)
@@ -522,7 +523,8 @@ async def anotar_otros(pg, lang, monto_=60000):
     await pg.click('#sheet [data-action=pf-hand-add]'); await esperar(pg, 900)
     await A.cerrar_todo(pg)
     g = await pg.evaluate("()=>(S.pro&&S.pro.g||[]).map(x=>({a:x.a,k:x.k,d:x.d}))")
-    return g == [{'a': monto_, 'k': 'otros', 'd': '2026-11-06'}] and not await pg.evaluate("()=>proOn()")
+    # 20 nov (spec 6v8.45, sin PRO): el PRO está siempre prendido; sin grupos la cuenta es la misma (6ad.2, invariante), así que ya no se pide «sin el PRO».
+    return g == [{'a': monto_, 'k': 'otros', 'd': '2026-11-06'}]
 
 
 def hacer_fijo(nombre):
