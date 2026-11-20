@@ -4,7 +4,7 @@
 // confirmación de 2 a; MUTANTE=2 quita la respuesta repetida de 2 b; MUTANTE=3 deja los códigos abiertos; MUTANTE=4 leer no cuenta como uso;
 // MUTANTE=5 no borra lo viejo (2 h); MUTANTE=6 no borra lo marcado por «Borrar todo», 7 corre la fecha al marcar otra vez y 8 deja la
 // marca al subir (2 g). Revisión 20 nov: MUTANTE=9 borra sin leer otra vez (R6), 10 un error corta la limpieza (R7), 11 marcar no
-// escribe u (R7), 12 la limpieza del primer pedido falla sin rastro (R5), 13 la función programada limpia solo «boveda» (R3), 14 sin el try por
+// escribe u (R7), 12 la limpieza del primer pedido falla sin rastro (R5), 16 la borra el día b (R4, entre 7 y 8 días), 13 la función programada limpia solo «boveda» (R3), 14 sin el try por
 // bóveda en la función y 15 con su catch mudo (H7 de Revisión).
 // Sale con 1 si algo falla.
 import assert from 'node:assert/strict';
@@ -22,7 +22,8 @@ if (M === '2') cambia('if (x) return json({ ver: x.ver });', '');
 if (M === '3') cambia("if (!op.codigos) return json({ error: 'ruta' }, 404);", '');
 if (M === '4') cambia('if (r.data.u !== hoy) { try {', 'if (false) { try {');
 if (M === '5') cambia('if (r.data.u < limite) { await borrar(k, r); continue; }', '');
-if (M === '6') cambia('if (r.data.b && r.data.b <= hoy) await borrar(k, r);', '');
+if (M === '6') cambia('if (r.data.b && r.data.b < hoy) await borrar(k, r);', '');
+if (M === '16') cambia('r.data.b < hoy', 'r.data.b <= hoy');   // la regla de antes de R4: el día b, entre 7 y 8 días
 if (M === '9') cambia('const c = await tienda.get(k); if (c && c.etag === r.etag) { await tienda.del(k); borrados++; }', 'await tienda.del(k); borrados++;');
 if (M === '10') cambia('    } catch (e) { errores++; }\n  }\n  for (const k of await tienda.list(\'p/\'))', '    } finally {}\n  }\n  for (const k of await tienda.list(\'p/\'))');
 if (M === '11') cambia('{ ...r.data, b, u: hoy }', '{ ...r.data, b }');
@@ -218,14 +219,25 @@ await caso('2g marcar otra vez no corre la fecha', async () => {
   const p = await res(await manejar(pedir('POST', URLV), T, T0 + 5 * DIA));
   assert.deepEqual([p.s, p.b], [200, { b: '2026-11-28' }]);
 });
-await caso('2g la limpieza la borra el día 8, no antes', async () => {
+await caso('2g la limpieza la borra el día después de b, no antes', async () => {
   const T = tiendaMemoria();
   await manejar(pedir('PUT', URLV, paquete()), T, T0);
   await manejar(pedir('POST', URLV), T, T0);
-  assert.equal(await limpiar(T, T0 + 7 * DIA), 0);
-  assert.ok(T.M.has('v/' + ID), 'se borró antes de los 8 días');
-  assert.equal(await limpiar(T, T0 + 8 * DIA), 1);
-  assert.ok(!T.M.has('v/' + ID), 'sigue a los 8 días');
+  assert.equal(await limpiar(T, T0 + 8 * DIA), 0);
+  assert.ok(T.M.has('v/' + ID), 'se borró el día b');
+  assert.equal(await limpiar(T, T0 + 9 * DIA), 1);
+  assert.ok(!T.M.has('v/' + ID), 'sigue el día después de b');
+});
+await caso('2g R4 la copia queda 8 días completos sea la hora que sea (Wil 20 nov, «El código cumple 8 días»)', async () => {
+  const quedo = [];
+  for (const h of [0, 6, 12, 18, 23.99]) {   // hora UTC de «Borrar todo»; 23.99 UTC = 5:59 p. m. en Costa Rica
+    const T = tiendaMemoria(), t = Date.UTC(2026, 10, 20) + h * 3600e3;
+    await manejar(pedir('PUT', URLV, paquete()), T, t, { limpiar: false });
+    await manejar(pedir('POST', URLV), T, t, { limpiar: false });
+    let tt = Date.UTC(2026, 10, 21); while (T.M.has('v/' + ID) && tt < t + 20 * DIA) { await limpiar(T, tt); if (T.M.has('v/' + ID)) tt += 3600e3; }   // la limpieza cada hora
+    quedo.push(+((tt - t) / DIA).toFixed(3));
+  }
+  assert.ok(quedo.every(x => x >= 8 && x <= 9), 'días que quedó (0, 6, 12, 18 y 23:59 UTC): ' + quedo.join(', '));
 });
 await caso('2g subir otra vez quita la marca y ya no se borra a los 8 días', async () => {
   const T = tiendaMemoria();
@@ -274,10 +286,10 @@ await caso('2g R7 marcar también es usarla: con u de 85 días no se borra antes
   await manejar(pedir('PUT', URLV, paquete()), T, T0);
   await manejar(pedir('POST', URLV), T, T0 + 85 * DIA);
   assert.equal(JSON.parse(T.M.get('v/' + ID).d).u, '2027-02-13');
-  for (let i = 1; i <= 7; i++) await limpiar(T, T0 + (85 + i) * DIA);
-  assert.ok(T.M.has('v/' + ID), 'se borró antes del día b');
-  await limpiar(T, T0 + 93 * DIA);
-  assert.ok(!T.M.has('v/' + ID), 'sigue el día b');
+  for (let i = 1; i <= 8; i++) await limpiar(T, T0 + (85 + i) * DIA);   // hasta el día b (R4: se borra el día después)
+  assert.ok(T.M.has('v/' + ID), 'se borró antes de los 8 días completos');
+  await limpiar(T, T0 + 94 * DIA);
+  assert.ok(!T.M.has('v/' + ID), 'sigue el día después de b');
 });
 await caso('2h R5 si la limpieza del primer pedido falla, contesta igual y queda un renglón fijo sin el mensaje', async () => {
   const T = tiendaMemoria();

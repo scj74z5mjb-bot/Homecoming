@@ -23,7 +23,7 @@ export async function limpiar(tienda, ahora = Date.now()) {
       const r = await tienda.get(k); if (!r) continue;
       if (!r.data.u) { await tienda.set(k, { ...r.data, u: hoy }, { onlyIfMatch: r.etag }); continue; }
       if (r.data.u < limite) { await borrar(k, r); continue; }
-      if (r.data.b && r.data.b <= hoy) await borrar(k, r);   // 6v8.49 2 g: marcada por «Borrar todo» y ya pasaron los 8 días
+      if (r.data.b && r.data.b < hoy) await borrar(k, r);   // 6v8.49 2 g: marcada por «Borrar todo»; se borra el día después de b, así quedan 8 días completos (Wil 20 nov, R4)
     } catch (e) { errores++; }
   }
   for (const k of await tienda.list('p/')) { try { const r = await tienda.get(k); if (r && !(r.data.vence > ahora)) { await tienda.del(k); borrados++; } } catch (e) { errores++; } }
