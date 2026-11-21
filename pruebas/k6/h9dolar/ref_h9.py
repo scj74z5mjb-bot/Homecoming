@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ref_h9.py · Referencia aparte de ¿Y si…? › «Me entra más» (spec 6bu.22, commit 356de614).
+"""ref_h9.py · Referencia aparte de ¿Y si…? › «Me entra más» (spec 6bu.22, commit 806fc426).
 
 Escrita solo desde el spec y el anexo H9. No lee ni corre el código de la app.
 
@@ -94,7 +94,7 @@ MD5_COPIA = '31f5a71237a0e072ee5176c25a406116'   # md5 de los renglones 7 a 73 d
 
 # ---------------------------------------------------------------------------
 # De aquí para abajo, todo es de esta referencia, escrito desde el spec.
-# Los «l. N» son renglones del spec en el commit 356de614.
+# Los «l. N» son renglones del spec en el commit 806fc426 (hasta l. 7666, iguales a los de 356de614).
 # ---------------------------------------------------------------------------
 
 MUTANTE = os.environ.get('REF_H9_MUTANTE', '').strip()
@@ -110,17 +110,21 @@ MUTANTES = {
     '9': 'deja fuera el 100',
     '10': 'M con floor (corta los decimales)',
     '11': 'el aviso del porcentaje antes que wi_short',
+    '12': 'wi_no_plan solo con !R.ok (el plan de hoy que no termina no cuenta)',
+    '13': 'sin «Terminás después»: wiSame() cuando el plan termina más tarde',
 }
 SEMILLA = 356
 HOY = '2026-11-13'   # el de casos_entrada.json; esta referencia no lo usa (simulate no mira la fecha)
 
-# Textos que da el spec. None = el spec no da el texto: se devuelve solo la clave.
+# Textos que da el spec. None = el spec no escribe el texto: es el del diccionario, sin cambio (P4, l. 7672),
+# y se compara la clave y el número.
 TEXTOS = {
     # T3, l. 2672
     'wi_more': {'es': 'Más al mes', 'en': 'More a month'},
     'wi_plan': {'es': 'Va al plan', 'en': 'Goes to the plan'},
     'wi_yours': {'es': 'Para vos', 'en': 'For you'},
     'wi_sooner': {'es': 'Terminás antes', 'en': 'You finish sooner'},
+    'wi_later': {'es': 'Terminás después', 'en': 'You finish later'},
     'wi_same': {'es': 'El mes en que terminás todo no cambia.',
                 'en': 'The month you finish everything stays the same.'},
     # 6bd.1, l. 5212
@@ -128,9 +132,9 @@ TEXTOS = {
                    'en': "With your current payment, the debt won't start going down. You need to raise your payment first."},
     # tabla de claves nuevas de 6bu, l. 7258
     'wi_raise_hint': {'es': 'Escribí un porcentaje entre 1 y 100.', 'en': 'Enter a percentage from 1 to 100.'},
-    # el texto de hoy no está en el spec (l. 2593 lo corta: «Primero hay que cubrir tus pagos…»)
+    # el texto no está escrito en el spec (l. 2593 lo corta); es el del diccionario (P4, l. 7672)
     'wi_short': {'es': None, 'en': None},
-    # T5, «Meses», l. 2678: en español «1 mes» y «{n} meses»; en inglés el spec no los da
+    # T5, «Meses», l. 2678: en español «1 mes» y «{n} meses»; en inglés, los del diccionario (P4, l. 7672)
     'month_one': {'es': '1 mes', 'en': None},
     'wi_months': {'es': '{n} meses', 'en': None},
 }
@@ -236,16 +240,17 @@ def me_entra_mas(estado, porcentaje, idioma, regla='plan'):
         'sumado_al_pago': None, 'pago_simulado': None,
         'meses_plan_hoy': hoy['meses'], 'plan_hoy_termina': hoy['termina'], 'plan_hoy_corto': hoy['corto'],
         'meses_con_aumento': None, 'con_aumento_termina': None,
-        'diferencia_meses': None, 'n': None,
+        'diferencia_meses': None, 'n': None, 'tarde': None,
         'resultado': None, 'mensaje': None,
         'cajitas': [],
         'sale_terminas_antes': False, 'terminas_antes': None,
+        'sale_terminas_despues': False, 'terminas_despues': None,
         'sale_wi_same': False, 'wi_same': None,
         'sale_wi_no_plan': False,
         'v8': None,
     }
     if pct is not None:
-        amt = salary * pct / 100                    # l. 7683: money(1450000*12.125/100), en ese orden
+        amt = salary * pct / 100                    # l. 7689: money(1450000*12.125/100), en ese orden
         M = redondear_M(amt)
         plan, tuyo = repartir(M)
         r.update(amt=amt, M=M, plan=plan, tuyo=tuyo)
@@ -268,17 +273,18 @@ def me_entra_mas(estado, porcentaje, idioma, regla='plan'):
     con = simular(debts, budget + sumado, method)    # l. 7666: simulate(S.debts, S.budget + plan, S.method)
     r.update(sumado_al_pago=sumado, pago_simulado=budget + sumado,
              meses_con_aumento=con['meses'], con_aumento_termina=con['termina'])
-    if not con['termina']:
-        return solo('wi_no_plan')                   # l. 7666 (sale de la misma simulación); sola, en su caja (l. 7619)
-    if not hoy['termina']:
-        r['resultado'] = 'sin_regla'                # pregunta abierta: el plan de hoy no termina y con el aumento sí
-        r['mensaje'] = {'clave': None, 'texto': None,
-                        'por_que': 'el plan de hoy no termina y con el aumento sí; el spec no dice qué sale'}
+    # l. 7666 y P2 (l. 7670): tienen que terminar los dos (!P.ok || !R.ok); si no, solo wi_no_plan, en su caja (l. 7619)
+    if not con['termina'] or (MUTANTE != '12' and not hoy['termina']):
+        return solo('wi_no_plan')
+    if not hoy['termina']:                          # solo con el mutante 12: la lectura vieja de esta referencia
+        r['resultado'] = 'sin_regla'
+        r['mensaje'] = {'clave': None, 'texto': None}
         return r
 
     dif = hoy['meses'] - con['meses']
-    n = dif if MUTANTE == '4' else max(0, dif)
-    r.update(diferencia_meses=dif, n=n)
+    n = dif if MUTANTE == '4' else max(0, dif)                 # los meses de «Terminás antes»
+    tarde = 0 if MUTANTE == '13' else max(0, con['meses'] - hoy['meses'])   # P1 (l. 7669): los de «Terminás después»
+    r.update(diferencia_meses=dif, n=n, tarde=tarde)
 
     def cajita(clave, valor):
         return {'clave': clave, 'rotulo': TEXTOS[clave][idioma], 'valor': valor, 'texto': money(valor, cur)}
@@ -291,13 +297,20 @@ def me_entra_mas(estado, porcentaje, idioma, regla='plan'):
                     'texto': tm['texto'], 'clave_del_texto': tm['clave']})
         r['sale_terminas_antes'] = True
         r['terminas_antes'] = tm
-    same = n == 0 or MUTANTE == '6'                                                                   # «si son 0 meses»
+    despues = not antes and tarde > 0     # P1 (l. 7669): «Terminás después» con wiMo(R − P), en el lugar de «Terminás antes»
+    if despues:
+        tm = meses_cajita(tarde, idioma)
+        caj.append({'clave': 'wi_later', 'rotulo': TEXTOS['wi_later'][idioma], 'valor': tarde,
+                    'texto': tm['texto'], 'clave_del_texto': tm['clave']})
+        r['sale_terminas_despues'] = True
+        r['terminas_despues'] = tm
+    same = (n == 0 and tarde == 0) or MUTANTE == '6'                 # «si son 0 meses» (T5); P1: wiSame() solo si R = P
     if same:
         r['sale_wi_same'] = True
         r['wi_same'] = {'clave': 'wi_same', 'texto': TEXTOS['wi_same'][idioma]}
     r['cajitas'] = caj
     r['resultado'] = 'cajitas'
-    grande = 'wi_sooner' if antes else caj[0]['clave']                                                # PASE fila 33, l. 5405
+    grande = 'wi_sooner' if antes else ('wi_later' if despues else caj[0]['clave'])                  # PASE fila 33, l. 5405
     r['v8'] = {'grande': grande, 'filas': [c['clave'] for c in caj if c['clave'] != grande],
                'abajo': ['wi_same'] if same else []}
     return r
@@ -310,6 +323,7 @@ def pantalla(r):
         'mensaje': (r['mensaje'] or {}).get('clave'),
         'cajitas': [(c['clave'], c['texto'], c['valor']) for c in r['cajitas']],
         'terminas_antes': r['terminas_antes'],
+        'terminas_despues': r['terminas_despues'],
         'wi_same': r['sale_wi_same'],
     }, ensure_ascii=False, sort_keys=True)
 
@@ -348,16 +362,17 @@ def _sin_pct(c):
 
 
 TARJETA = _sin_pct(CASOS_DOLARES[0])
-# Para la tabla de 6bu.22 (salario ₡1,450,000, l. 7670): las cajitas no dependen de la deuda; esta la pone la referencia.
+# Para la tabla de 6bu.22 (salario ₡1,450,000, l. 7676): las cajitas no dependen de la deuda; esta la pone la referencia.
 ESTADO_TABLA = {'cur': '₡', 'salary': 1450000, 'budget': 300000, 'method': 'snowball',
                 'debts': [{'id': 'a', 'name': 'Tarjeta', 'type': 'card', 'balance': 3000000, 'apr': 36, 'min': 120000, 'due': 5, 'ins': 0}]}
 # Pago bajo los mínimos: wi_short antes que todo (l. 7621, 7637, 7649).
 ESTADO_CORTO = {'cur': '₡', 'salary': 600000, 'budget': 40000, 'method': 'snowball',
                 'debts': [{'id': 'a', 'name': 'Tarjeta', 'type': 'card', 'balance': 1000000, 'apr': 24, 'min': 50000, 'due': 5, 'ins': 0}]}
-# El interés (₡90,000) pasa al pago: con «1» el plan sigue sin bajar (wi_no_plan); con «5» el plan de hoy no termina y con el aumento sí.
+# El interés (₡90,000) pasa al pago: con «1» los dos planes no terminan; con «5» el de hoy no termina y con el aumento sí (P2, l. 7670). Los dos: wi_no_plan.
 ESTADO_SIN_PLAN = {'cur': '₡', 'salary': 500000, 'budget': 80000, 'method': 'snowball',
                    'debts': [{'id': 'a', 'name': 'Tarjeta', 'type': 'card', 'balance': 3000000, 'apr': 36, 'min': 80000, 'due': 5, 'ins': 0}]}
 # Bola de nieve donde poner más plata hace terminar MÁS TARDE (la diferencia de meses da negativa). Los halló esta referencia buscando.
+# P1 (l. 7669, decidió Wil el 21 nov, 18:30:48Z): sale «Terminás después» con los meses de más (₡ 21 → 22, $ 40 → 42).
 ESTADO_MAS_TARDE_CRC = {'cur': '₡', 'salary': 1250000, 'budget': 712500, 'method': 'snowball', 'debts': [
     {'id': 'a', 'name': 'Tarjeta A', 'type': 'card', 'balance': 517000, 'apr': 24, 'min': 39000, 'due': 5, 'ins': 0},
     {'id': 'b', 'name': 'Préstamo B', 'type': 'loan', 'balance': 5991000, 'apr': 1, 'min': 36500, 'due': 12, 'ins': 0},
@@ -367,10 +382,10 @@ ESTADO_MAS_TARDE_USD = {'cur': '$', 'salary': 1500, 'budget': 1009, 'method': 's
     {'id': 'b', 'name': 'Préstamo B', 'type': 'loan', 'balance': 15312, 'apr': 2, 'min': 94, 'due': 12, 'ins': 0},
     {'id': 'c', 'name': 'Tarjeta C', 'type': 'card', 'balance': 16334, 'apr': 30, 'min': 652, 'due': 20, 'ins': 0}]}
 
-# Reparto (l. 7668): M → (Va al plan, Para vos)
+# Reparto (l. 7674): M → (Va al plan, Para vos)
 REPARTO = [('₡', 100001, 50000, 50001), ('₡', 175813, 87906, 87907), ('₡', 100003, 50001, 50002),
            ('₡', 181250, 90625, 90625), ('$', 101, 50, 51), ('$', 5, 2, 3), ('₡', 15002, 7501, 7501)]
-# Tabla de 6bu.22 (l. 7672 a 7678 y l. 7683 a 7686): lo escrito → (M, plan, tuyo) o None = aviso
+# Tabla de 6bu.22 (l. 7678 a 7684 y l. 7689 a 7692): lo escrito → (M, plan, tuyo) o None = aviso
 TABLA = [('12,125', 175813, 87906, 87907), ('12.125', 175813, 87906, 87907), ('100', 1450000, 725000, 725000),
          ('12,5', 181250, 90625, 90625), ('12.5', 181250, 90625, 90625), ('10 %', 145000, 72500, 72500),
          ('10%', 145000, 72500, 72500), ('1', 14500, 7250, 7250), ('10', 145000, 72500, 72500),
@@ -415,22 +430,23 @@ def estado_al_azar(rnd):
 
 def categoria(r):
     if r['resultado'] == 'cajitas':
-        return 'antes' if r['sale_terminas_antes'] else 'igual'
+        return 'antes' if r['sale_terminas_antes'] else ('despues' if r['sale_terminas_despues'] else 'igual')
     return r['resultado']
 
 
-def controles(semilla=SEMILLA, cuantos=20):
+def controles(semilla=SEMILLA, cuantos=20, minimo=10000):
     """20 estados en colones, con semilla fija, para comparar la regla nueva (plan) con la vieja (amt/2).
     Se eligen por lo que muestra la regla nueva, con cupos, y solo si plan != amt/2 (si son iguales, el control no mide nada);
     nunca por si las dos reglas dan lo mismo.
-    Devuelve los casos y la cuenta de todo lo sorteado (cuántos estados mostraban otra cosa con la regla vieja)."""
+    Se sortean siempre al menos `minimo` estados, aunque los 20 lleguen antes, para contar en todos cuántos mostraban
+    otra cosa con la regla vieja. Devuelve los casos y esa cuenta."""
     rnd = random.Random(semilla)
     cupo = {'antes': 14, 'igual': 5, 'wi_no_plan': 1}
     tengo = {k: 0 for k in cupo}
     casos = []
-    sorteo = {'estados': 0, 'distintos': 0, 'sin_regla': 0, 'wi_short': 0, 'mas_tarde': 0, 'plan_igual_a_la_mitad': 0,
-              'otro': 0, 'cupo_lleno': 0, 'ejemplos_distintos': []}
-    while len(casos) < cuantos and sorteo['estados'] < 20000:
+    sorteo = {'estados': 0, 'distintos': 0, 'hoy_no_termina_con_aumento_si': 0, 'wi_short': 0, 'mas_tarde': 0,
+              'plan_igual_a_la_mitad': 0, 'otro': 0, 'cupo_lleno': 0, 'ejemplos_distintos': []}
+    while (len(casos) < cuantos or sorteo['estados'] < minimo) and sorteo['estados'] < 20000:
         e, pct = estado_al_azar(rnd)
         sorteo['estados'] += 1
         nuevo, viejo = me_entra_mas(e, pct, 'es', 'plan'), me_entra_mas(e, pct, 'es', 'mitad')
@@ -439,9 +455,11 @@ def controles(semilla=SEMILLA, cuantos=20):
             if len(sorteo['ejemplos_distintos']) < 3:
                 sorteo['ejemplos_distintos'].append({'estado': e, 'pct': pct})
         if nuevo['diferencia_meses'] is not None and nuevo['diferencia_meses'] < 0:
-            sorteo['mas_tarde'] += 1                  # pregunta abierta 1: no se deja fuera, se cuenta
+            sorteo['mas_tarde'] += 1                  # P1: no se deja fuera, se cuenta
+        if nuevo['plan_hoy_termina'] is False and nuevo['con_aumento_termina'] is True:
+            sorteo['hoy_no_termina_con_aumento_si'] += 1   # P2: sale wi_no_plan; se cuenta
         cat = categoria(nuevo)
-        if cat in ('sin_regla', 'wi_short'):
+        if cat == 'wi_short':
             sorteo[cat] += 1
             continue
         if cat not in cupo:                         # con un mutante puede salir otra cosa (p. ej. el aviso del porcentaje)
@@ -484,7 +502,7 @@ def _caso(nombre, estado, pct, origen, con_vieja=True, nota=None):
 
 def armar_casos():
     out = {
-        'que_es': 'Casos de ¿Y si…? › «Me entra más» con la regla de 6bu.22 (spec, commit 356de614). Los genera ref_h9.py --casos.',
+        'que_es': 'Casos de ¿Y si…? › «Me entra más» con la regla de 6bu.22 (spec, commit 806fc426). Los genera ref_h9.py --casos.',
         'semilla_controles': SEMILLA,
         'como_leer': {
             'entrada': 'lo que usa «Me entra más»: hoy (no lo usa la cuenta), cur, salary, pct tal como se escribe en el campo, budget (S.budget), method y debts (S.debts).',
@@ -498,42 +516,41 @@ def armar_casos():
             'meses_con_aumento': 'meses de simulate(S.debts, S.budget + plan, S.method); null si no termina.',
             'diferencia_meses': 'meses_plan_hoy - meses_con_aumento, sin tope.',
             'n': 'max(0, diferencia_meses): los meses de «Terminás antes».',
-            'resultado': 'cajitas | wi_short | wi_raise_hint | wi_no_plan | sin_regla (el spec no dice qué sale).',
-            'cajitas': 'en su orden (T5): clave, rótulo, valor y texto del número. En inglés el texto de los meses es null: el spec no lo da (ver clave_del_texto y valor).',
+            'tarde': 'max(0, -diferencia_meses): los meses de «Terminás después» (P1, l. 7669).',
+            'terminas_antes / terminas_despues': 'la cajita de los meses: clave del texto (month_one o wi_months), n y texto; sale una sola de las dos, o ninguna si los meses son iguales (entonces sale wi_same).',
+            'resultado': 'cajitas | wi_short | wi_raise_hint | wi_no_plan (este también cuando el plan de hoy no termina, P2).',
+            'cajitas': 'en su orden (T5): clave, rótulo, valor y texto del número. En inglés el texto de los meses es null: es el del diccionario, sin cambio (P4); se comparan clave_del_texto y valor.',
             'v8': 'la respuesta de la v8 (PASE fila 33): la cajita grande, las filas y lo que va debajo.',
-            'texto null': 'el spec no da ese texto; se compara la clave y el número.',
+            'texto null': 'el spec no escribe ese texto: es el del diccionario, sin cambio (P4, l. 7672); se compara la clave y el número.',
         },
         'dolares': [],
         'spec_ejemplos': [],
         'controles_colones': [],
-        'sin_respuesta_del_spec': [],
     }
     for c in CASOS_DOLARES:
         out['dolares'].append(_caso(c['nombre'], _sin_pct(c), c['pct'], 'casos_entrada.json (anexo H9)'))
     se = out['spec_ejemplos']
     se.append(_caso('tarjeta_2pct', TARJETA, '2', 'la tarjeta de l. 7666 con «2»: «Terminás antes» con 1 mes (T5, l. 2678)'))
     for i, (txt, _m, _p, _t) in enumerate(TABLA):
-        se.append(_caso('tabla_%02d' % (i + 1), ESTADO_TABLA, txt, '6bu.22, tabla de l. 7672 y prueba de l. 7683 a 7686', con_vieja=False))
+        se.append(_caso('tabla_%02d' % (i + 1), ESTADO_TABLA, txt, '6bu.22, tabla de l. 7678 y prueba de l. 7689 a 7692', con_vieja=False))
     for cur, M, _p, _t in REPARTO:
         est = {'cur': cur, 'salary': M, 'budget': 300000 if cur == '₡' else 600, 'method': 'snowball',
                'debts': [{'id': 'a', 'name': 'Tarjeta', 'type': 'card', 'balance': 3000000 if cur == '₡' else 6000,
                           'apr': 24, 'min': 120000 if cur == '₡' else 240, 'due': 5, 'ins': 0}]}
         se.append(_caso('reparto_%s%d' % ('crc' if cur == '₡' else 'usd', M), est, '100',
-                        'reparto de l. 7668: con «100», «Más al mes» = el salario', con_vieja=False))
+                        'reparto de l. 7674: con «100», «Más al mes» = el salario', con_vieja=False))
     for txt in ('5', '150', ''):
         se.append(_caso('corto_%s' % (txt or 'vacio'), ESTADO_CORTO, txt, 'pago bajo los mínimos: wi_short primero (l. 7621, 7637, 7649)', con_vieja=False))
     se.append(_caso('sin_plan', ESTADO_SIN_PLAN, '1', 'wi_no_plan sale de simulate(S.debts, S.budget + plan, S.method) (l. 7666), sola (l. 7619)'))
+    se.append(_caso('hoy_no_termina', ESTADO_SIN_PLAN, '5', 'P2 (l. 7670): el plan de hoy no termina y con el aumento sí: wi_no_plan, como hoy'))
+    se.append(_caso('mas_tarde_colones', ESTADO_MAS_TARDE_CRC, '2',
+                    'P1 (l. 7669; Wil, 21 nov 18:30:48Z): con el aumento termina más tarde, 21 → 22 meses: «Terminás después 1 mes»'))
+    se.append(_caso('mas_tarde_dolares', ESTADO_MAS_TARDE_USD, '2',
+                    'P1 (l. 7669; Wil, 21 nov 18:30:48Z): con el aumento termina más tarde, 40 → 42 meses: «Terminás después 2 meses»'))
     casos, sorteo = controles()
     for c in casos:
         out['controles_colones'].append(_caso(c['nombre'], c['estado'], c['pct'], 'al azar, semilla %d' % SEMILLA))
     out['sorteo_controles'] = sorteo
-    sr = out['sin_respuesta_del_spec']
-    sr.append(_caso('mas_tarde_colones', ESTADO_MAS_TARDE_CRC, '2', 'hallado por esta referencia',
-                    nota='Con el aumento el plan termina MÁS TARDE (bola de nieve). Lectura: n = max(0, …) y sale wi_same, que aquí no es cierto. Pregunta abierta 1.'))
-    sr.append(_caso('mas_tarde_dolares', ESTADO_MAS_TARDE_USD, '2', 'hallado por esta referencia',
-                    nota='Igual que el anterior, en dólares. Pregunta abierta 1.'))
-    sr.append(_caso('sin_regla', ESTADO_SIN_PLAN, '5', 'hallado por esta referencia',
-                    nota='El plan de hoy no termina y con el aumento sí. El spec no dice qué sale. Pregunta abierta 2.'))
     return out
 
 
@@ -599,7 +616,7 @@ def autoprueba():
     k.ver('A2_un_mes_en_clave', re_['terminas_antes'] == {'clave': 'month_one', 'n': 1, 'texto': None}, re_['terminas_antes'])
     k.ver('A2_meses_cuenta_aparte', meses_una_deuda(2031, 24, 150 + r['plan']) == r['meses_con_aumento'])
 
-    # B. Reparto (l. 7664 y 7668)
+    # B. Reparto (l. 7664 y 7674)
     for cur, M, p, t in REPARTO:
         k.ver('B_repartir_%s%d' % (cur, M), repartir(M) == (p, t), repartir(M))
         est = {'cur': cur, 'salary': M, 'budget': 300000 if cur == '₡' else 600, 'method': 'snowball',
@@ -612,7 +629,7 @@ def autoprueba():
                   [c['texto'] for c in r['cajitas'][:3]])
     k.ver('B_money_formato', (money(175812.5, '₡'), money(1450000, '₡'), money(8, '$')) == ('₡175,813', '₡1,450,000', '$8'))
 
-    # C. La tabla de 6bu.22 (l. 7672 a 7678) y sus pruebas (l. 7683 a 7686)
+    # C. La tabla de 6bu.22 (l. 7678 a 7684) y sus pruebas (l. 7689 a 7692)
     for txt, M, p, t in TABLA:
         for lang in ('es', 'en'):
             r = me_entra_mas(ESTADO_TABLA, txt, lang)
@@ -627,7 +644,7 @@ def autoprueba():
     k.ver('C_12125_es_money_de_la_cuenta', r['amt'] == 1450000 * 12.125 / 100 and r['cajitas'][0]['texto'] == money(1450000 * 12.125 / 100, '₡') == '₡175,813')
     k.ver('C_numero_en_vez_de_texto', leer_pct(12.125) == 12.125 and leer_pct(100) == 100.0 and leer_pct(0.5) is None and leer_pct(True) is None)
 
-    # D. plan = 0 (l. 7666): los meses del plan de hoy y wiSame()
+    # D. plan = 0 (l. 7666): los meses del plan de hoy y wiSame(), que es wi_same (P3, l. 7671)
     est = _sin_pct(CASOS_DOLARES[3])
     for lang in ('es', 'en'):
         r = me_entra_mas(est, '1', lang)
@@ -638,7 +655,7 @@ def autoprueba():
     k.ver('D_plan_cero_distingue_la_regla_vieja', v['n'] is not None and v['n'] > 0, v['n'])
     k.ver('D_plan_cero_meses_cuenta_aparte', meses_una_deuda(1000, 0, 10) == me_entra_mas(est, '1', 'es')['meses_plan_hoy'])
 
-    # E. Los otros dos de dólares (anexo H9 y conteos de l. 7666): «uno más» y «dos menos»
+    # E. Los otros dos de dólares (anexo H9 y l. 7666: con la regla nueva «Terminás antes» sube 1 en 22 y baja 2 en 3)
     for c, delta in ((CASOS_DOLARES[1], +1), (CASOS_DOLARES[2], -2)):
         e = _sin_pct(c)
         nv, vj = me_entra_mas(e, c['pct'], 'es'), me_entra_mas(e, c['pct'], 'es', 'mitad')
@@ -665,7 +682,7 @@ def autoprueba():
 
     # G. Reglas que valen en todo caso (l. 7664, 7666, T5)
     todos = [(e, p) for e, p in [(_sin_pct(c), c['pct']) for c in CASOS_DOLARES]] + [(c['estado'], c['pct']) for c in casos] + \
-            [(TARJETA, '2'), (ESTADO_MAS_TARDE_CRC, '2'), (ESTADO_MAS_TARDE_USD, '2'), (ESTADO_SIN_PLAN, '1')]
+            [(TARJETA, '2'), (ESTADO_MAS_TARDE_CRC, '2'), (ESTADO_MAS_TARDE_USD, '2'), (ESTADO_SIN_PLAN, '1'), (ESTADO_SIN_PLAN, '5')]
     for i, (e, p) in enumerate(todos):
         antes = copy.deepcopy(e)
         for lang in ('es', 'en'):
@@ -674,10 +691,12 @@ def autoprueba():
             k.ver(g + '_suma_M', r['plan'] + r['tuyo'] == r['M'] and r['plan'] == r['M'] // 2)
             k.ver(g + '_simula_con_plan', r['sumado_al_pago'] == r['plan'])
             if r['resultado'] == 'cajitas':
-                k.ver(g + '_n_no_negativo', r['n'] >= 0, r['n'])
-                k.ver(g + '_antes_si_n_mayor_0', r['sale_terminas_antes'] == (r['n'] > 0))
-                k.ver(g + '_wi_same_si_n_0', r['sale_wi_same'] == (r['n'] == 0))
-            k.ver(g + '_wi_no_plan_si_no_termina', r['sale_wi_no_plan'] == (r['con_aumento_termina'] is False))
+                P_, R_ = r['meses_plan_hoy'], r['meses_con_aumento']
+                k.ver(g + '_n_y_tarde', r['n'] == max(0, P_ - R_) and r['tarde'] == max(0, R_ - P_), (r['n'], r['tarde']))
+                k.ver(g + '_antes_si_R_menor', r['sale_terminas_antes'] == (R_ < P_))
+                k.ver(g + '_despues_si_R_mayor', r['sale_terminas_despues'] == (R_ > P_))
+                k.ver(g + '_wi_same_si_R_igual', r['sale_wi_same'] == (R_ == P_))
+            k.ver(g + '_wi_no_plan_si_alguno_no_termina', r['sale_wi_no_plan'] == (r['con_aumento_termina'] is False or r['plan_hoy_termina'] is False))
         k.ver('G_%02d_no_toca_el_estado' % i, e == antes)
 
     # H. wi_short primero (l. 7621, 7637, 7649), con un porcentaje bueno, uno malo y vacío
@@ -686,19 +705,34 @@ def autoprueba():
             r = me_entra_mas(ESTADO_CORTO, txt, lang)
             k.ver('H_corto_%r_%s' % (txt, lang), r['resultado'] == 'wi_short' and r['cajitas'] == [] and r['mensaje']['clave'] == 'wi_short', r['resultado'])
 
-    # I. wi_no_plan sola, de la simulación con plan (l. 7666, 7619)
+    # I. wi_no_plan sola, si alguno de los dos planes no termina (l. 7666, 7619; P2, l. 7670)
     for lang in ('es', 'en'):
         r = me_entra_mas(ESTADO_SIN_PLAN, '1', lang)
         k.ver('I_sin_plan_%s' % lang, r['resultado'] == 'wi_no_plan' and r['cajitas'] == [] and r['mensaje']['texto'] == T['wi_no_plan'][lang]
               and r['con_aumento_termina'] is False, r['resultado'])
-    r = me_entra_mas(ESTADO_SIN_PLAN, '5', 'es')
-    k.ver('I_sin_regla_marcado', r['resultado'] == 'sin_regla' and r['cajitas'] == [], r['resultado'])
+    for lang in ('es', 'en'):
+        r = me_entra_mas(ESTADO_SIN_PLAN, '5', lang)
+        k.ver('I_P2_hoy_no_termina_%s' % lang, r['resultado'] == 'wi_no_plan' and r['cajitas'] == [] and not r['sale_terminas_antes']
+              and not r['sale_wi_same'] and r['mensaje']['texto'] == T['wi_no_plan'][lang]
+              and r['plan_hoy_termina'] is False and r['con_aumento_termina'] is True, r['resultado'])
 
-    # J. Lectura del encargo: n = max(0, …). Con el aumento el plan termina más tarde: n = 0 y wi_same (pregunta abierta 1)
-    for nom, e in (('crc', ESTADO_MAS_TARDE_CRC), ('usd', ESTADO_MAS_TARDE_USD)):
-        r = me_entra_mas(e, '2', 'es')
-        k.ver('J_mas_tarde_%s_diferencia_negativa' % nom, r['diferencia_meses'] is not None and r['diferencia_meses'] < 0, r['diferencia_meses'])
-        k.ver('J_mas_tarde_%s_n_0_y_wi_same' % nom, r['n'] == 0 and r['sale_wi_same'] and not r['sale_terminas_antes'], (r['n'], r['sale_wi_same']))
+    # J. P1 (l. 7669; Wil, 21 nov 18:30:48Z): si R > P, «Terminás después» con wiMo(R − P), en el lugar de «Terminás antes»
+    #    (en la v8, la grande); wiSame() solo si R = P. Los meses son los de l. 7669: ₡ 21 → 22 y $ 40 → 42.
+    for nom, e, hoy_m, con_m, texto_es in (('crc', ESTADO_MAS_TARDE_CRC, 21, 22, '1 mes'), ('usd', ESTADO_MAS_TARDE_USD, 40, 42, '2 meses')):
+        tarde = con_m - hoy_m
+        for lang in ('es', 'en'):
+            r = me_entra_mas(e, '2', lang)
+            j = 'J_mas_tarde_%s_%s' % (nom, lang)
+            k.ver(j + '_meses_de_l7669', (r['meses_plan_hoy'], r['meses_con_aumento']) == (hoy_m, con_m), (r['meses_plan_hoy'], r['meses_con_aumento']))
+            k.ver(j + '_n_0_tarde', r['n'] == 0 and r['tarde'] == tarde, (r['n'], r['tarde']))
+            k.ver(j + '_cajitas', [c['clave'] for c in r['cajitas']] == ['wi_more', 'wi_plan', 'wi_yours', 'wi_later']
+                  and r['cajitas'][3]['rotulo'] == T['wi_later'][lang] and r['cajitas'][3]['valor'] == tarde,
+                  [c['clave'] for c in r['cajitas']])
+            k.ver(j + '_texto_meses', r['terminas_despues'] == {'clave': 'month_one' if tarde == 1 else 'wi_months', 'n': tarde,
+                                                                 'texto': texto_es if lang == 'es' else None}, r['terminas_despues'])
+            k.ver(j + '_sin_wi_same_ni_antes', r['sale_terminas_despues'] and not r['sale_wi_same'] and not r['sale_terminas_antes'])
+            k.ver(j + '_v8_grande', r['v8'] == {'grande': 'wi_later', 'filas': ['wi_more', 'wi_plan', 'wi_yours'], 'abajo': []}, r['v8'])
+    k.ver('J_texto_wi_later', (T['wi_later']['es'], T['wi_later']['en']) == ('Terminás después', 'You finish later'))
 
     # K. Paridad de los textos: cada clave tiene los dos idiomas o le faltan los dos al spec, salvo los meses en inglés
     for clave, d in T.items():
@@ -752,8 +786,8 @@ def main(argv):
         with open(ruta, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
             f.write('\n')
-        print('casos.json: %d de dólares, %d del spec, %d controles, %d sin respuesta del spec' % (
-            len(out['dolares']), len(out['spec_ejemplos']), len(out['controles_colones']), len(out['sin_respuesta_del_spec'])))
+        print('casos.json: %d de dólares, %d del spec, %d controles' % (
+            len(out['dolares']), len(out['spec_ejemplos']), len(out['controles_colones'])))
         return 0
     k = autoprueba()
     return 0 if k.ok == k.total else 1
