@@ -8724,7 +8724,7 @@ El español no cambia. Inglés nuevo (propuesta en `/mnt/project-files/app/k005-
 3. **El lector de pantalla no pierde la moneda** (aviso de Diseño): la moneda sigue en el rótulo, escondida a la vista con la clase `.sr`, así que el nombre del campo para el lector sigue siendo el de hoy, «Monto (₡)». No es texto nuevo: es el rótulo que ya estaba.
 4. Sin cambio en lo que se guarda, en el campo ni en las demás pantallas (`f_amount` de las hojas ya decía «Monto», sin símbolo).
 
-### 6v8.54 · «El saldo baja dos veces» (116-Q54, K123): al terminar Armá tu plan, preguntar si ya pagaste · PROPUESTA, espera el sí de Wil a los textos y a la regla
+### 6v8.54 · «El saldo baja dos veces» (116-Q54, K123): al terminar Armá tu plan, preguntar si ya pagaste · APROBADO (Wil, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGG4sRv5sEdVsX1vyTh8LzSY, 21 nov 17:00:56Z, «Aprobar como está»: la hoja, la regla y los textos; visto en `/mnt/project-files/constructor/2026-11-21-q54/q54-es-en.png`). Lo construye Kimi en la tanda 6 (`docs/v8/kimi/tanda6/k123.md`)
 Wil, tarjeta de Revisión cmsg_0133ZathTTJuAGqCPyYETvPGQh67pPFUzhxxrPEiBSLyxE, 21 nov 16:33:58Z, «Antes de la beta». Eso cambia 6v8.42 punto 1 («después de la beta, siempre»), que queda así: 116-Q54 entra en la v8 con este punto. Es la opción A del 14 nov 16:35:27Z, «Preguntar al final del plan». Es una excepción a la matemática congelada, así que lleva una prueba de otro agente y la revisión de la matemática en xhigh antes de unir. Lo medido: `/mnt/project-files/revision/2026-11-21-once-filas/` (en f368f892, Hoy pide «Ya pagué» en 25 de 56 combinaciones de día de armar y día de pago; ₡440,000 baja a ₡407,200).
 
 **El error.** La persona escribe en Armá tu plan el saldo de hoy, que ya tiene restado el pago de este mes. Si ese pago tocaba antes de hoy, Hoy dice «Tocaba pagar el {date}.» con «Ya pagué», y al tocarlo el saldo baja otra vez.
@@ -8752,7 +8752,7 @@ Wil, tarjeta de Revisión cmsg_0133ZathTTJuAGqCPyYETvPGQh67pPFUzhxxrPEiBSLyxE, 2
    - agregar una deuda con «+ Agregar» en Deudas, que tiene el mismo error;
    - el monto distinto del mínimo (si pagó otra cosa, la persona lo corrige en el historial);
    - un pago de este mes con fecha de hoy o futura.
-7. **Textos nuevos (ES y EN), para el sí de Wil:**
+7. **Textos nuevos (ES y EN), aprobados por Wil (17:00:56Z):**
    - `q54_t`: «¿Ya pagaste alguna de estas este mes?» / «Did you already pay any of these this month?»
    - `q54_lead`: «Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia.» / «They were due before today. Check the ones you already paid and I won't ask for them again. The balance you entered stays the same.»
 8. **Pruebas:**
