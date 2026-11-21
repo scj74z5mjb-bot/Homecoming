@@ -5935,7 +5935,7 @@ Antes: el PRO ya no cobraba en la beta; se prendía con «Activar el PRO» (`pfT
 
 ### 6v8.42 · Del paso de la v7.116 a la v8: 116-Q54 y 116-Q57 (Wil, 18 nov 04:43:15Z, cmsg_0133ZathTTJuAGqCPyYETvPGUom2q5xYM1vccCaPoDwt4J, «1. después pero solo si es algo sumamente raro» y «2. si dale me habías dicho que es pequeño», a la pregunta de la directora sobre el informe `revision/2026-11-18-kimi-tanda2/INFORME.md` §7; que el 1 es 116-Q54 y el 2 es 116-Q57 es lectura de la directora)
 Las dos vienen del spec de la v7.116 (rama `proto/v7116`, 6bu.13), que las manda a la v8.
-1. **116-Q54, «El saldo baja dos veces»** (Wil, tarjeta 14 nov 16:35:27Z, opción A «Preguntar al final del plan»; excepción a la matemática congelada): va **después de la beta**, siempre (Wil, 18 nov 05:43:13Z, cmsg_0133ZathTTJuAGqCPyYETvPG32MDdgD57QNK6dn4Go2XCt; corrige la primera lectura de este punto, que lo dejaba entrar antes si era sumamente raro). Nada se construye hasta su spec propio (cómo se elige la deuda y el monto, como D1), prueba de otro agente y revisión de la matemática.
+1. **116-Q54, «El saldo baja dos veces»** (Wil, tarjeta 14 nov 16:35:27Z, opción A «Preguntar al final del plan»; excepción a la matemática congelada): va **después de la beta**, siempre (Wil, 18 nov 05:43:13Z, cmsg_0133ZathTTJuAGqCPyYETvPG32MDdgD57QNK6dn4Go2XCt; corrige la primera lectura de este punto, que lo dejaba entrar antes si era sumamente raro). Nada se construye hasta su spec propio (cómo se elige la deuda y el monto, como D1), prueba de otro agente y revisión de la matemática. *(Cambia el 21 nov: Wil eligió «Antes de la beta», 16:33:58Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGQh67pPFUzhxxrPEiBSLyxE; el spec propio es 6v8.54.)*
 2. **116-Q57, «Terminás» contra `clears`** (Wil, tarjeta 16 nov 20:46:05Z, opción A «Dejarla»): **entra en la v8**. Hoy, con un interés anotado mayor que el pago o con céntimos, «Terminás» puede decir «este mes» mientras una fila de «Cuánto va a cada deuda este mes» no dice «queda en cero». En la v7.116 el aviso de 6bu.9 toma la condición más estricta y puede guardar ₡1 más (₡2,228,075 en vez de ₡2,228,074, caso de Revisión). Antes de construir hace falta: (a) el caso medido de App y dónde se separan las dos cuentas; (b) cuál de las dos manda, escrito aquí y llevado a Wil si cambia lo que se ve; (c) prueba de referencia de otro agente desde este texto, sin ver el código; (d) revisión de la matemática (P142) y `mathcheck.py` igual a `simulate`. Sin texto nuevo previsto.
 - Las dos van en el plan de la unión, `docs/v8/plan-union-v7116.md`.
 
@@ -8715,3 +8715,39 @@ El español no cambia. Inglés nuevo (propuesta en `/mnt/project-files/app/k005-
 2. **Qué cambia:** a la vista dicen solo `ob_amount` («Monto» / «Amount»). Desde 6v8.38 el símbolo va dentro del campo, y se esconde del lector de pantalla (`aria-hidden`).
 3. **El lector de pantalla no pierde la moneda** (aviso de Diseño): la moneda sigue en el rótulo, escondida a la vista con la clase `.sr`, así que el nombre del campo para el lector sigue siendo el de hoy, «Monto (₡)». No es texto nuevo: es el rótulo que ya estaba.
 4. Sin cambio en lo que se guarda, en el campo ni en las demás pantallas (`f_amount` de las hojas ya decía «Monto», sin símbolo).
+
+### 6v8.54 · «El saldo baja dos veces» (116-Q54, K123): al terminar Armá tu plan, preguntar si ya pagaste · PROPUESTA, espera el sí de Wil a los textos y a la regla
+Wil, tarjeta de Revisión cmsg_0133ZathTTJuAGqCPyYETvPGQh67pPFUzhxxrPEiBSLyxE, 21 nov 16:33:58Z, «Antes de la beta». Eso cambia 6v8.42 punto 1 («después de la beta, siempre»), que queda así: 116-Q54 entra en la v8 con este punto. Es la opción A del 14 nov 16:35:27Z, «Preguntar al final del plan». Es una excepción a la matemática congelada, así que lleva una prueba de otro agente y la revisión de la matemática en xhigh antes de unir. Lo medido: `/mnt/project-files/revision/2026-11-21-once-filas/` (en f368f892, Hoy pide «Ya pagué» en 25 de 56 combinaciones de día de armar y día de pago; ₡440,000 baja a ₡407,200).
+
+**El error.** La persona escribe en Armá tu plan el saldo de hoy, que ya tiene restado el pago de este mes. Si ese pago tocaba antes de hoy, Hoy dice «Tocaba pagar el {date}.» con «Ya pagué», y al tocarlo el saldo baja otra vez.
+
+1. **Cuándo sale.** Al tocar «Empezar mi plan» (`wiz_finish`), antes de cerrar Armá tu plan. Mira las deudas que se anotaron en esta pasada (no estaban en `S.debts` al abrir), y en cada una pide las tres cosas siguientes:
+   - saldo de más de ₡0;
+   - un día de este mes ya pasado (`dueThisMonth(d)` menor que el día de hoy);
+   - ningún pago regular (no «extra») anotado este mes.
+   Las compras a cuotas cuentan igual. «Faltan de anotar» no cuenta. Si ninguna deuda cumple, no sale nada y todo sigue como hoy.
+2. **La hoja.** Título `q54_t`. Debajo, la frase `q54_lead`. Después, una fila por deuda, en el orden de su día. Cada fila tiene una casilla, el nombre (con `esc()`) y debajo, en chico, `focus_body_late` («Tocaba pagar el {date}.», que ya existe), con la fecha de este mes. Las casillas empiezan **sin marcar**. Abajo va `save` («Guardar»). Cerrar la hoja o tocar atrás vale como «ninguna», y el plan queda guardado igual. Medidas: las de las hojas con campos de la v8, a 320, 390 y 440, de día y de noche.
+3. **Lo que guarda una casilla marcada.** Un pago regular de este mes a esa deuda, con la marca `antes: 1`:
+   - **monto (`total`):** `dueMin(d)`, lo que cobra el banco ese mes (la cuota en un préstamo o en una compra a cuotas). No se pregunta el monto.
+   - **fecha:** el día de la deuda en este mes, `dueThisMonth(d)`. Es la única excepción a 6bu.18 («Esa fecha es de antes de tu plan»): un pago con `antes: 1` puede tener fecha anterior a `S.startAt`, pero no de otro mes.
+   - **póliza (`ins`):** la de la deuda, en un préstamo; si no, 0.
+   - **intereses (`interest`):** en una compra a cuotas, 0. En lo demás, `estInterest(S0, d.apr, S.cur)`, con S0 = (B + total − ins) ÷ (1 + apr ÷ 1200). B es el saldo que se escribió. S0 es el saldo de inicio de mes: así, S0 menos el capital del pago da B (6l U2: el interés del mes sale del saldo de inicio).
+   - **saldo:** no se toca. `d.balance` sigue en B.
+4. **Lo que cambia en pantalla con eso.** La fila del mes de esa deuda sale pagada («pagado el {N}», 6bz), y Hoy no dice «Tocaba pagar» por ella. Si la deuda es la que recibe lo de más, la fila queda a medias y pide solo lo que falta (6l S, pago a medias). Eso es cierto, porque el plan pide más que el mínimo. «Terminás» y «Cuánto va a cada deuda» salen del motor de siempre, con el saldo de inicio = B + el capital del pago (`monthPayments`, `payInt`). No hay cuenta nueva.
+5. **Lo que no hace un pago `antes`:**
+   - no da logros ni el aviso de las horas, porque pasó antes del plan;
+   - no sale como «Logro nuevo»;
+   - al borrarlo del historial («Deshacer» o quitarlo), el saldo no sube, porque nunca bajó.
+
+   En el historial, el CSV y las horas cuenta como un pago más. El respaldo y un archivo lo aceptan con `antes: 1` y con la fecha del punto 3. Todo lo demás se rechaza como hoy (`okShared`, `okFile`).
+6. **Fuera de este punto** (sigue abierto, para después):
+   - agregar una deuda con «+ Agregar» en Deudas, que tiene el mismo error;
+   - el monto distinto del mínimo (si pagó otra cosa, la persona lo corrige en el historial);
+   - un pago de este mes con fecha de hoy o futura.
+7. **Textos nuevos (ES y EN), para el sí de Wil:**
+   - `q54_t`: «¿Ya pagaste alguna de estas este mes?» / «Did you already pay any of these this month?»
+   - `q54_lead`: «Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia.» / «They were due before today. Check the ones you already paid and I won't ask for them again. The balance you entered stays the same.»
+8. **Pruebas:**
+   - una de otro agente, escrita desde este texto: los casos de Revisión (₡440,000 queda en ₡440,000; 25 de 56), cuotas, préstamo con póliza, dólares, lo de más, deshacer, respaldo y archivo, ES y EN;
+   - una referencia aparte de la cuenta del punto 3, escrita en un contexto nuevo;
+   - `mathcheck.py`, `v7116/bu_fechas.py` (6bu.18 sigue igual para todo lo que no es `antes`) y `v7702test.py`.
