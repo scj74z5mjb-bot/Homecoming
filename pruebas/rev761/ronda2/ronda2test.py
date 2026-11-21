@@ -173,8 +173,9 @@ async def leer_nombres(b, st, monto):
 # se lee como ahorro negativo (el signo se conserva, como antes). Lo que se mide no cambia: la misma deuda, los mismos meses y el mismo ahorro del modelo.
 # Igual que el arreglo de pruebas/rev761/sueltos.py (51374e09).
 def numero_ysi(txt):
-    """Las cajitas «Terminás antes» → N mes(es) y «Menos intereses» → ₡X (o «Más intereses», o en inglés), como números; el signo se conserva."""
-    m = re.search(r'(?:Terminás antes|You finish sooner) (\d+) (?:mes|meses|month|months)\b', txt); antes = int(m.group(1)) if m else 0
+    """Las cajitas «Terminás antes» → N mes(es) (o «Terminás después», negativo) y «Menos intereses» → ₡X (o «Más intereses», negativo; o en inglés), como números."""
+    m = re.search(r'(Terminás antes|You finish sooner|Terminás después|You finish later) (\d+) (?:mes|meses|month|months)\b', txt)
+    antes = (-int(m.group(2)) if m.group(1) in ('Terminás después', 'You finish later') else int(m.group(2))) if m else 0   # wi_later (Revisión, cierre de la tanda 4): después = meses antes negativos
     i = re.search(r'(Menos intereses|Less interest|Más intereses|More interest) ₡(-?[\d,]+)', txt)
     if not i: return antes, None
     x = int(i.group(2).replace(',', '')); return antes, (-x if i.group(1) in ('Más intereses', 'More interest') else x)
@@ -335,6 +336,15 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
         def corre(k): return not SOLO or k in SOLO
+        if corre('lee-ysi'):   # Revisión, cierre de la tanda 4: numero_ysi lee también «Terminás después» (wi_later) y «Más intereses», con los textos de la app
+            f = []; html = open(APP, encoding='utf-8').read()
+            for x in ('Terminás antes', 'Terminás después', 'You finish sooner', 'You finish later', 'Menos intereses', 'Más intereses', 'Less interest', 'More interest'):
+                if '"' + x + '"' not in html and "'" + x + "'" not in html: f.append(f'la app ya no tiene el texto «{x}»: numero_ysi no lo leería')
+            for txt, esp in (('Va a A. Terminás antes 2 meses Menos intereses ₡1,200', (2, 1200)), ('Va a A. Terminás después 3 meses Más intereses ₡500', (-3, -500)),
+                             ('It goes to A. You finish later 1 month More interest ₡40', (-1, -40)), ('It goes to A. You finish sooner 4 months Less interest ₡9', (4, 9)),
+                             ('Va a A. Menos intereses ₡10 El mes en que terminás todo no cambia.', (0, 10))):
+                if numero_ysi(txt) != esp: f.append(f'numero_ysi(«{txt}») da {numero_ysi(txt)} y tiene que dar {esp}')
+            anota('lee-ysi · numero_ysi con «Terminás después» y «Más intereses»', f)
         # ---------------- H1 (8e.1)
         if corre('h1-12'):   # el ejemplo de la revisión (spec 8e.1): ₡317,000 al 30 %, «Ya pagué» ₡26,000 el 5 (interés ₡7,925) y ₡70,000 extra el 8
             V = deuda('d0', 'Tarjeta Roja', 'card', 228925, 16000, 30)
