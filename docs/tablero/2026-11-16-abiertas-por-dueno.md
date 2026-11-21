@@ -1,7 +1,7 @@
-# Filas abiertas por dueño (19 nov 2026, 18:00Z)
+# Filas abiertas por dueño (21 nov 2026, 07:45Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 80 filas abiertas o en curso.
+Total: 63 filas abiertas o en curso.
 
 ## App (22)
 
@@ -41,41 +41,23 @@ Total: 80 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 
-## App · constructor v8 (33)
+## App · constructor v8 (15)
 
 - K106: Punto blanco en «Tu lista»
-- P143: Quitar el dominó de los íconos
 - P149: Doble toque en «No, me falta pagar»
-- P151: Aviso: póliza mayor que la cuota
-- P154: Tu plata: quitar el «Anotar lo básico» repetido
 - P155: Progreso: «Anotar lo básico» como fila del ahorro
-- P156: Hoy ordenado: los pagos del mes en el bloque de las horas
-- P157: «Tocaba pagar el {date}.» con el día pasado
-- P158: «Hasta tu día de pago» abre Tu plata arriba
-- K112: «Revisá una tasa»: dos errores posibles
-- K108: Póliza mayor que la cuota: no guardar y avisar
 - P159: Tasa que no se sabe: un día arriba, después en los pasos
-- P161: Recorrido de hoy, con el paso «Anotar»
-- P162: Recorrido: quitar el globo «Esto pagás al mes»
-- P163: Recorrido del PRO: un paso en «Lo básico»
-- P164: Recorrido: cinco frases nuevas
 - P170: Ajustes «Tus números a la vista»
-- P171: «Por día»: «repartido en todo el mes»
-- P172: La moneda: ₡ en los campos y una línea
-- P152: Aviso: plan de más de 1200 meses
 - P176: Beta gratis con todo el PRO prendido
 - P175: El consejo de Hoy, sin caja
 - P178: «Lo básico» sin grupos: número y barra
-- P179: Sin PRO: quitar «Presupuesto PRO · Activo»
 - P180: Sin PRO: «Lo que viene» al pie de Ajustes, con flechita (después de la capa 82)
-- P181: Sin PRO: guía, sección 6 «Grupos y quincena»
 - P182: Respaldo cifrado en la beta, solo tu teléfono
 - P183: «Datos de ejemplo» fuera de la beta pública (quedan en el enlace de Wil)
 - P184: La copia del respaldo se borra a los 3 meses
 - P185: «Borrar todo» deja la copia 8 días
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
-- P189: La política de privacidad en inglés
 
 ## App + Revisión (2)
 
@@ -97,6 +79,10 @@ Total: 80 filas abiertas o en curso.
 ## Directora + Tablero (1)
 
 - P047: Cerrar lo que dejaron abierto los hilos (en curso)
+
+## Wil (1)
+
+- P190: Probar la v8 en el iPhone, una sola pasada
 
 ## Narrativa (1)
 

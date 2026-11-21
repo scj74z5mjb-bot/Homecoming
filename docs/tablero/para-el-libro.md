@@ -967,3 +967,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 
 - P189 (política en inglés): construida en lni42k (6 commits comprobados con git); pasa a «en curso» hasta la revisión de Revisión.
 - P143 (sin dominó): Revisión la revisó y cumple (21 nov 07:24Z). Sigue en curso hasta verla en el iPhone.
+- 21 nov 07:35:32Z: Wil cambió la regla de «hecho» de la v8 a «Construida y revisada» (tarjeta CM6Hvy). 18 filas pasan a hecho con informe de Revisión; la prueba en iPhone queda en una sola fila, P190. P178 sigue en curso por el H4; P170 y P175 esperan revisión. 07:35:36Z: 6bw-2 «Después de la beta» (K127). Quedan 63 de 317.
