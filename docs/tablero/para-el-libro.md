@@ -966,3 +966,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:02:25Z, toque en tarjeta (relayado): la política de privacidad también en inglés, «Sí, en la beta» (P189).
 
 - P189 (política en inglés): construida en lni42k (6 commits comprobados con git); pasa a «en curso» hasta la revisión de Revisión.
+- P143 (sin dominó): Revisión la revisó y cumple (21 nov 07:24Z). Sigue en curso hasta verla en el iPhone.
