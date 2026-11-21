@@ -20,7 +20,7 @@ Hola, Kimi. Esta es la tanda 6 de la app de finanzas personales de Costa Rica. E
 
 ## Archivos
 
-**Tuyos:** `v8/js/60-pantalla-pro.js`, `v8/js/69-pro-beta.js`, una capa nueva `v8/js/83-lo-que-viene.js` con su `v8/css/83-lo-que-viene.css`, el código base de `app/index.html`, `app/index.html` armado, y en `pruebas/`: las carpetas nuevas que abras (`k6/`, `k6pro/`, `v8/respaldo49/`), `v8/k101.cjs`, `v8/k106.cjs`, `v8/viene48.cjs`, `rev761/ronda3|4|5/ysi_azar.py`, `h9_mas.py`, `v765/t65-wi.py`, `v8/sinpro.cjs`, `v760test.py` (solo m-02), `qtest.py` (solo K076) y las demás que nombre una pieza. Informes en `kimi-h/`.
+**Tuyos:** `v8/js/60-pantalla-pro.js`, `v8/js/69-pro-beta.js`, una capa nueva `v8/js/83-lo-que-viene.js` con su `v8/css/83-lo-que-viene.css`, el código base de `app/index.html`, `app/index.html` armado, y en `pruebas/`: las carpetas nuevas que abras (`k6/`, `k6pro/`, `v8/respaldo49/`), `v8/k101.cjs`, `v8/k106.cjs`, `v8/viene48.cjs`, `rev761/ronda3|4|5/ysi_azar.py`, `v7116/h9_mas.py`, `v765/t65-wi.py`, `v8/sinpro.cjs`, `v760test.py` (solo m-02), `qtest.py` (solo K076) y las demás que nombre una pieza. Informes en `kimi-h/`.
 
 **Del constructor (no se tocan):** `docs/` (el spec), `CLAUDE.md`, `app/sw.js`, `app/privacidad.html`, `app/privacy.html`, `servidor/`, `netlify/`, y en `v8/js/` y `v8/css/` todo lo que no está en «Tuyos». En especial `51-legal.js`, `72-respaldo-textos.js`, las capas nuevas del respaldo que salgan esta semana, `05-recorrido-franja.js`, `58-recorrido-pasos.js`, `59-recorrido-ajuste.js`, `67-ajustes-vista.js` y `82-donar.js`.
 
@@ -30,7 +30,7 @@ Revisión miró la unión (21 nov 16:23Z). El informe completo va a `/mnt/projec
 
 - **0a.** `pruebas/v8/k101.cjs` y `pruebas/v8/k106.cjs` no están en ninguna rama. Solo existen como parches: `kimi-f/cierre3/k101.parche.diff` y `kimi-b/k106/parche.diff`. Traelas como archivos y corré cada una normal y con `MUTANTE=1`, con «X de Y».
 - **0b.** `pruebas/rev761/ronda3/ysi_azar.py`, `ronda4/ysi_azar.py` y `ronda5/ysi_azar.py` siguen guardando seguido con 150 ms en la misma página. Es el mismo problema que tu F4 arregló en los otros 6 archivos: aplicá el mismo arreglo y mostrá corridas verdes seguidas.
-- **0c.** `h9_mas.py` solo tiene montos enteros o con ,5, y así no atrapa dos errores posibles: M con `Math.ceil`, y «Para vos» con la mitad hacia arriba. Agregá casos como ₡1,000,004 al 10 %, ₡450,000.50 al 3 %, $1,000.12 al 10 % y ₡1,000,049 al 1 %, con la cuenta hecha desde el spec. Agregá también dos mutantes (`Math.ceil` y la mitad hacia arriba) que tienen que fallar.
+- **0c.** `pruebas/v7116/h9_mas.py` solo tiene montos enteros o con ,5, y así no atrapa dos errores posibles: M con `Math.ceil`, y «Para vos» con la mitad hacia arriba. Agregá casos como ₡1,000,004 al 10 %, ₡450,000.50 al 3 %, $1,000.12 al 10 % y ₡1,000,049 al 1 %, con la cuenta hecha desde el spec. Agregá también dos mutantes (`Math.ceil` y la mitad hacia arriba) que tienen que fallar.
 
 Informe `kimi-h/0.md`.
 
