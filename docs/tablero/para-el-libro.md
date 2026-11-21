@@ -963,3 +963,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:55:27Z, toque en tarjeta de Revisión (relayado por la directora): «Después de la beta» para 6by-2, 6bv2-3 y E4 de la Parte F (K124, K125, K126).
 - 06:59:16Z, toque en tarjeta (relayado por la directora): inglés de la frase de la política, «...the date it will be deleted, and the day it was last used.» (P184).
 - 06:59:21Z, toque en tarjeta (relayado por la directora): reels «Después de la beta» (P096).
+- 07:02:25Z, toque en tarjeta (relayado): la política de privacidad también en inglés, «Sí, en la beta» (P189).
