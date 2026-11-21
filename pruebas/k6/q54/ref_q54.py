@@ -7,10 +7,10 @@ veces»), punto 3 («Lo que guarda una casilla marcada»), con lo que los puntos
 
 Escrita solo desde el spec (docs/HOMECOMING-v7-SPEC.md) y el anexo K123 de la
 tanda 6 (k123.md), sin ver el código de la app ni sus pruebas.
-Los renglones citados («spec:NNNN») son los de ese archivo en c36f11c5. Los
-renglones 1 a 8761 son los mismos que en 5eb33526, salvo el 8739 (el monto,
-con la decisión de P3); los 8762 a 8767 son el punto 9 (las respuestas a las
-preguntas de esta referencia).
+Los renglones citados («spec:NNNN») son los de ese archivo en 9e565781. Los
+renglones 1 a 8761 son los mismos que en 5eb33526, salvo el 7664 (H9, que no
+toca esta cuenta) y el 8739 (el monto, con la decisión de P3); los 8762 a 8769
+son el punto 9 (las respuestas a las preguntas de esta referencia).
 
 Montos exactos: todo se cuenta con fractions.Fraction. Se redondea solo donde
 el spec lo dice, y con la regla que dice:
@@ -20,8 +20,11 @@ el spec lo dice, y con la regla que dice:
   - interés del motor (mes del plan): al céntimo (spec:1279, spec:1281, spec:7208);
   - dueMin: hacia arriba, ceil(cDue − 0.005), en unidades enteras de la moneda
     (spec:1282, spec:7205);
-  - el monto con B menor que el mínimo: d.min tal cual, sin redondear
-    (spec:8739, spec:8765).
+  - el monto de un pago antes: en tarjeta o préstamo ceil(d.min − 0.005),
+    con B menor o mayor que el mínimo; en compra a cuotas cents(d.min)
+    (spec:8767);
+  - el interés topado por la regla 3 de U2: total − ins tal cual, sin
+    redondear al colón (spec:8768).
 
 Se importa (`from ref_q54 import pago_antes, ...`) o se corre solo:
     python3 -I ref_q54.py              autoprueba, imprime «X de Y»
@@ -59,6 +62,9 @@ MUTANTES = {
     12: "con B menor que el mínimo, el monto es dueMin(d) recortado a B",
     13: "el archivo exige que el día del pago sea el de la deuda hoy",
     14: "las horas no cuentan el capital de un pago antes",
+    15: "con B menor que el mínimo, el monto es d.min tal cual (sin hacia arriba)",
+    16: "en una compra a cuotas, el monto se redondea hacia arriba",
+    17: "el interés topado se redondea al colón",
 }
 
 COLONES = "₡"
@@ -308,21 +314,29 @@ def due_min(deuda: dict) -> Fraction:
 
 
 def monto_pago_antes(deuda: dict) -> Fraction:
-    """El monto (`total`) de un pago antes (spec:8739, con P3 en spec:8765).
-    - Si B es menor que el mínimo o la cuota (`d.min`; en un préstamo con la
-      póliza adentro; en una compra a cuotas, la cuota): el monto es `d.min`,
-      no dueMin(d) recortado a B. Decidió Wil, «La cuota de la deuda»
-      (21 nov 17:35:17Z, spec:8765). Se toma `d.min` tal cual, con sus
-      céntimos: el spec nombra el campo y no dice que se redondee (LEEME,
-      pregunta 15).
-    - Si no: dueMin(d) (spec:8739), que con B ≥ d.min es d.min hacia arriba."""
+    """El monto (`total`) de un pago antes (spec:8739; P3 en spec:8765;
+    P15 y P16 en spec:8767).
+    - Tarjeta o préstamo: ceil(d.min − 0.005), en unidades enteras de la
+      moneda (C4, spec:1282), con B menor o mayor que el mínimo. Es lo que da
+      dueMin(d) cuando B + interés + póliza alcanza el mínimo; con B menor
+      que el mínimo, P3 (Wil, «La cuota de la deuda», 21 nov 17:35:17Z) pide
+      el mínimo o la cuota y no dueMin(d) recortado a B. En un préstamo,
+      d.min trae la póliza adentro. Con ₡46,000.40 el pago es ₡46,001 siempre.
+    - Compra a cuotas: la cuota con sus céntimos, cents(d.min) (spec:8767,
+      spec:7747), también con B menor que la cuota."""
     if MUTANTE == 12:
         return due_min(deuda)
     B = _fr(_campo(deuda, "saldo"))
     minimo = _fr(_campo(deuda, "minimo"))
-    if B < minimo:
+    if MUTANTE == 7:
         return minimo
-    return due_min(deuda)
+    if tipo_de(deuda) == "cuotas":
+        if MUTANTE == 16:
+            return hacia_arriba(centimos(minimo))
+        return centimos(minimo)
+    if MUTANTE == 15 and B < minimo:
+        return minimo
+    return hacia_arriba(minimo)
 
 
 def interes_topado(interes, total, ins) -> Fraction:
@@ -331,7 +345,9 @@ def interes_topado(interes, total, ins) -> Fraction:
       - disponible ≤ 0: interés 0 (esa fila se mira primero, spec:1579);
       - interés ≥ disponible: interés = disponible, capital 0 (spec:1582, 1583);
       - si no: el interés como viene.
-    Así un pago antes nunca trae interés mayor que total − póliza."""
+    Así un pago antes nunca trae interés mayor que total − póliza.
+    El disponible va tal cual, con céntimos si la póliza los tiene: no se
+    redondea al colón (spec:8768, P17)."""
     interes = _fr(interes)
     if MUTANTE == 11:
         return interes
@@ -339,6 +355,8 @@ def interes_topado(interes, total, ins) -> Fraction:
     if disponible <= 0:
         return Fraction(0)
     if interes >= disponible:
+        if MUTANTE == 17:
+            return mitad_arriba(disponible)
         return disponible
     return interes
 
@@ -461,7 +479,7 @@ def calcular_pago_antes(deuda: dict, hoy, moneda: str = COLONES,
     B = _fr(_campo(deuda, "saldo"))
     apr = _fr(_campo(deuda, "tasa", 0))
 
-    # monto: dueMin(d); con B menor que d.min, d.min. spec:8739, spec:8765
+    # monto: ceil(d.min − 0.005); en cuotas cents(d.min). spec:8739, 8765, 8767
     total = monto_pago_antes(deuda)
     # póliza: la de la deuda en un préstamo; si no, 0. spec:8741
     ins = poliza_de(deuda)
@@ -508,10 +526,10 @@ def pago_antes(deuda: dict, hoy, moneda: str = COLONES,
     este mes a esa deuda, sin «extra», con:
       'deuda'    el id de la deuda;
       'fecha'    «AAAA-MM-DD», el día de la deuda en este mes (dueThisMonth);
-      'total'    dueMin(d); con B menor que d.min, d.min (spec:8739, 8765)
-                 (Decimal);
+      'total'    ceil(d.min − 0.005) en tarjeta o préstamo; cents(d.min) en
+                 compra a cuotas (spec:8739, 8765, 8767) (Decimal);
       'interest' 0 en compras a cuotas; si no, estInterest(S0, d.apr, moneda),
-                 sin pasar de total − ins (spec:8742, 8764);
+                 sin pasar de total − ins (spec:8742, 8764, 8768);
       'ins'      la póliza en un préstamo; si no, 0;
       'antes'    1."""
     return calcular_pago_antes(deuda, hoy, moneda, dia_de_pago)["pago"]
@@ -877,14 +895,14 @@ def _casos():
     chk("cuotas: saldo no se toca", "8743", r["saldo_queda"], _D("240000"))
     chk("cuotas: inicio de mes", "8744", r["saldo_inicio_mes"], _D("280000"))
     # Cuota con céntimos: ₡33,333.33 × 3 = ₡99,999.99, vence el 1.
-    # c = cents(33,333.33) = 33,333.33 (spec:7747); total = ceil(33,333.325) = 33,334.
-    # capital 33,334; inicio 99,999.99 + 33,334 = 133,333.99.
+    # total = la cuota con sus céntimos, cents(33,333.33) = 33,333.33 (spec:8767, spec:7747).
+    # capital 33,333.33; inicio 99,999.99 + 33,333.33 = 133,333.32.
     cu2 = {"id": "tele", "tipo": "cuotas", "saldo": "99999.99", "tasa": "0",
            "minimo": "33333.33", "dia": 1}
     r = calcular_pago_antes(cu2, HOY)
-    chk("cuotas céntimos: total hacia arriba", "8739/7205", r["pago"]["total"], _D("33334"))
+    chk("cuotas céntimos: total = cents(d.min)", "8767", r["pago"]["total"], _D("33333.33"))
     chk("cuotas céntimos: interest 0", "8742", r["pago"]["interest"], _D("0"))
-    chk("cuotas céntimos: inicio de mes", "8744", r["saldo_inicio_mes"], _D("133333.99"))
+    chk("cuotas céntimos: inicio de mes", "8744/8767", r["saldo_inicio_mes"], _D("133333.32"))
 
     # --- 5. Dólares con céntimos (spec:1568: al céntimo; spec:1282: dueMin a dólares enteros) ----
     # Tarjeta $2,450.75, mínimo $73.52, 24 % (2 % al mes), vence el 3.
@@ -933,7 +951,7 @@ def _casos():
     chk("empate: interest mitad arriba", "1568/1657", r["pago"]["interest"], _D("1235"))
     chk("empate: inicio de mes", "8744", r["saldo_inicio_mes"], _D("123449.50"))
 
-    # --- 8. Los dos bordes que decidió el punto 9 (spec:8764 P2, spec:8765 P3) ----
+    # --- 8. Los bordes que decidió el punto 9 (spec:8764 P2, 8765 P3, 8767 P15 y P16, 8768 P17) ----
     # 8a. La cuota no cubre el interés (P2, regla 3 de U2: spec:8764, tabla spec:1575 a 1583).
     # B ₡1,000,000, mínimo ₡20,000, 36 %, vence el 2. total 20,000 (B ≥ mínimo: dueMin).
     # S0 = 1,020,000 ÷ 1.03 = 990,291.262…; interés del punto 3 29,708.737… → 29,709.
@@ -971,15 +989,20 @@ def _casos():
     chk("saldo menor que el mínimo: interest", "8742/8765", r["pago"]["interest"], _D("1631"))
     chk("saldo menor que el mínimo: inicio de mes", "8744", r["saldo_inicio_mes"], _D("54369"))
     chk("saldo menor que el mínimo: saldo queda", "8743/8765", r["saldo_queda"], _D("10000"))
-    # 8c. Lo mismo con un mínimo con céntimos: B ₡20,000, mínimo ₡46,000.40, 36 %, vence el 5.
-    # total = d.min tal cual = 46,000.40 (spec:8739 nombra el campo; LEEME, pregunta 15).
-    # S0 = 66,000.40 ÷ 1.03 = 64,078.058…; interés 1,922.341… → 1,922; capital 44,078.40.
+    # 8c. Mínimo con céntimos (P15 y P16, spec:8767): B ₡20,000, mínimo ₡46,000.40, 36 %, vence el 5.
+    # total = ceil(46,000.40 − 0.005) = 46,001, con B menor o mayor que el mínimo.
+    # S0 = (20,000 + 46,001) ÷ 1.03 = 64,078.640…; interés 1,922.359… → 1,922.
+    # capital = 46,001 − 1,922 = 44,079; inicio 64,079.
     chc = {"id": "chicac", "tipo": "tarjeta", "saldo": "20000", "tasa": "36",
            "minimo": "46000.40", "dia": 5}
     r = calcular_pago_antes(chc, HOY)
-    chk("saldo menor que el mínimo con céntimos: total = d.min", "8739", r["pago"]["total"], _D("46000.40"))
-    chk("saldo menor que el mínimo con céntimos: interest y capital", "8742",
-        (r["pago"]["interest"], r["capital"]), (_D("1922"), _D("44078.40")))
+    chk("mínimo con céntimos, B menor: total 46,001", "8767", r["pago"]["total"], _D("46001"))
+    chk("mínimo con céntimos, B menor: interest, capital, inicio", "8742/8767",
+        (r["pago"]["interest"], r["capital"], r["saldo_inicio_mes"]),
+        (_D("1922"), _D("44079"), _D("64079")))
+    # La misma deuda con B ₡500,000 (mayor que el mínimo): también 46,001 («siempre», spec:8767).
+    chk("mínimo con céntimos, B mayor: total 46,001", "8767",
+        pago_antes(dict(chc, saldo="500000"), HOY)["total"], _D("46001"))
     # 8d. Préstamo con B menor que la cuota: B ₡100,000, cuota ₡135,000 (póliza ₡12,500 adentro), 18 %.
     # total = 135,000 (spec:8765: «en un préstamo con la póliza adentro»).
     # S0 = (100,000 + 135,000 − 12,500) ÷ 1.015 = 219,211.822…; interés 3,288.177… → 3,288.
@@ -994,9 +1017,27 @@ def _casos():
     # total = la cuota = 40,000 (spec:8765); interés 0; capital 40,000; inicio 70,000.
     cuc = dict(cu, id="cel2", saldo="30000")
     r = calcular_pago_antes(cuc, HOY)
-    chk("cuotas con B menor que la cuota: total = la cuota", "8765",
+    chk("cuotas con B menor que la cuota: total = la cuota", "8765/8767",
         (r["pago"]["total"], r["pago"]["interest"], r["saldo_inicio_mes"]),
         (_D("40000"), _D("0"), _D("70000")))
+    # 8f. Compra a cuotas con B menor que la cuota y cuota con céntimos: B ₡20,000, cuota ₡33,333.33.
+    # total = cents(33,333.33) = 33,333.33 (spec:8767), no 20,000 ni 33,334; inicio 53,333.33.
+    cuf = dict(cu2, id="tele2", saldo="20000")
+    r = calcular_pago_antes(cuf, HOY)
+    chk("cuotas con B menor y céntimos: total = cents(d.min)", "8767",
+        (r["pago"]["total"], r["saldo_inicio_mes"]), (_D("33333.33"), _D("53333.33")))
+    # 8g. Póliza con céntimos y P2 (P17, spec:8768). Préstamo B ₡3,000,000, cuota ₡50,000,
+    # póliza ₡10,517.33, 36 %, vence el 2. total = 50,000; disponible = 50,000 − 10,517.33 = 39,482.67.
+    # S0 = (3,000,000 + 50,000 − 10,517.33) ÷ 1.03 = 2,950,954.048…; interés 88,528.621… → 88,529.
+    # 88,529 ≥ 39,482.67 → interest = 39,482.67 tal cual (no 39,483); capital 0; inicio 3,000,000.
+    p17 = {"id": "p17", "tipo": "prestamo", "saldo": "3000000", "tasa": "36",
+           "minimo": "50000", "poliza": "10517.33", "dia": 2}
+    r = calcular_pago_antes(p17, HOY)
+    chk("póliza con céntimos y P2: interest = total − ins con céntimos", "8768",
+        (r["pago"]["total"], r["pago"]["ins"], r["pago"]["interest"]),
+        (_D("50000"), _D("10517.33"), _D("39482.67")))
+    chk("póliza con céntimos y P2: capital 0, inicio = B", "8764/8768",
+        (r["capital"], r["saldo_inicio_mes"]), (_D("0"), _D("3000000")))
 
     # --- 9. Punto 1: cuándo sale (spec:8732–8736) ---------------------------
     chk("sale: vence el 20, hoy 20 → no", "8734",
