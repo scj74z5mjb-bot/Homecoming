@@ -7661,7 +7661,7 @@ Controles:
 
 Con más de dos decimales, la cuenta usa todos, y `money` redondea lo que se muestra, como hoy. Esto vale solo para este campo: `num()` y `numS()` no cambian (6bu.12).
 
-**Reparto de lo mostrado (Wil y revisión independiente, 21 nov, H9):** `M` es el número que muestra «Más al mes» (`Math.round(amt)`, igual que `money(amt)`). «Va al plan» es `Math.floor(M/2)` y «Para vos» es `M − Math.floor(M/2)`. Las dos son unidades enteras, también en dólares; el sobrante va siempre a «Para vos» y las dos cifras suman `M`. La simulación sigue usando la mitad exacta `amt/2`, sin cambios.
+**Reparto de lo mostrado (decisión de Wil, tarjeta «¿Cómo partimos «Me entra más»…», 21 nov 05:53Z, «Partir lo que se ve»; H9):** `M` es el número que muestra «Más al mes» (`Math.round(amt)`, igual que `money(amt)`). «Va al plan» es `Math.floor(M/2)` y «Para vos» es `M − Math.floor(M/2)`. Las dos son unidades enteras, también en dólares; el sobrante va siempre a «Para vos» y las dos cifras suman `M`. La simulación sigue usando la mitad exacta `amt/2`, sin cambios.
 
 Ejemplos: ₡100,001 → ₡50,000 + ₡50,001; ₡175,813 → ₡87,906 + ₡87,907; ₡100,003 → ₡50,001 + ₡50,002; ₡181,250 → ₡90,625 + ₡90,625; $101 → $50 + $51; $5 → $2 + $3; ₡15,002 → ₡7,501 + ₡7,501.
 
