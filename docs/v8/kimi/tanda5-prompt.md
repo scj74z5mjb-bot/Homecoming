@@ -4,14 +4,15 @@ Hola, Kimi. Esta es la tanda 5 de la app de finanzas personales de Costa Rica. E
 
 **Te queda poco uso.** Por eso la tanda va en piezas cerradas, de la más importante a la menos. Terminá una pieza, hacé su commit y su push, y recién entonces empezá la siguiente. Si se corta a la mitad, lo que ya subiste sirve igual. La pieza que quede a medias lleva «INCOMPLETO» en la primera línea de su informe y dice qué falta.
 
-Son dos partes:
+Son tres partes:
 
 - **Parte A · La garantía en la v8 (K063).** Toda cifra que la app enseña tiene una prueba en verde que falla si la cifra se rompe. Es una condición para abrir la beta.
 - **Parte B · Dos pruebas con fallas abiertas de tu tanda 4.** Separar las fallas viejas de las que trajo la unión. Solo medir.
+- **Parte C · Las sondas viejas de `pruebas/rev761/` (K078).** Que vuelvan a correr y a medir.
 
 ## Reglas de toda la tanda
 
-1. **No cambiés nada de la app ni del spec.** No tocás `app/`, `v8/`, `docs/`, `CLAUDE.md`, `netlify/` ni `servidor/`. Tampoco cambiás las pruebas que ya existen. Todo lo tuyo va en carpetas nuevas: `pruebas/k063v8/` (las pruebas) y `kimi-g/` (los informes). Si una prueba vieja necesita un cambio, lo dejás como `kimi-g/parches/<nombre>.diff`, sin aplicar, y lo explicás.
+1. **No cambiés nada de la app ni del spec.** No tocás `app/`, `v8/`, `docs/`, `CLAUDE.md`, `netlify/` ni `servidor/`. Tampoco cambiás las pruebas que ya existen. Todo lo tuyo va en carpetas nuevas: `pruebas/k063v8/` (las pruebas) y `kimi-g/` (los informes). Si una prueba vieja necesita un cambio, lo dejás como `kimi-g/parches/<nombre>.diff`, sin aplicar, y lo explicás. La única excepción son las sondas de la Parte C.
 2. **Los mutantes van en una copia.** Para romper una cifra, copiás `app/index.html` a `app/mutante-<algo>.html`, cambiás la copia y le corrés la prueba. La copia se borra al terminar, aunque la prueba falle (`finally`). La copia va dentro de `app/` para que encuentre el arte y el `sw.js`. Nunca cambiás `app/index.html`.
 3. **La matemática no se toca.** Si hallás una cifra mala, no la arreglás: la anotás con el caso, lo que dice el spec (línea) y lo que muestra la app.
 4. **Cada prueba nueva tiene que poder fallar.** Mostrás el control (la app sin cambio, en verde) y al menos un mutante que la pone en rojo. «X de Y» en cada corrida, con las Y nombradas. «Todas pasan» no sirve.
@@ -55,6 +56,20 @@ Tu informe de la tanda 4 deja dos pruebas con muchas fallas: `pruebas/v765/t65-w
 - **B2 · `sinperdidas.cjs`.** Lo mismo. Ojo: esa prueba compara contra la v7.114 (`V7=`), y el `CLAUDE.md` explica qué perdona por regla. Esta prueba no la cambiás (regla 2 de la tanda 4: es del constructor).
 
 `kimi-g/fallas/INFORME.md`: por prueba, «X de Y» en las dos versiones, los grupos y cuáles son nuevos de la tanda 4. No arreglás nada.
+
+# Parte C · Las sondas viejas de `pruebas/rev761/` (K078)
+
+Empezá la Parte C solo si la Parte B quedó entera.
+
+Las sondas `nombres.py` y `quitadas_azar.py` de `pruebas/rev761/ronda2/` a `ronda5/` (ocho archivos) se caen con «este mes»: esperan textos de antes y no tienen `assert`. Vigilan que la app nombre bien las deudas que reciben lo de más (8e.3 H3) con deudas quitadas.
+
+- Que lean los textos de hoy. Buscá cada texto en el diccionario de la app (`I18N`), no lo escribás a mano.
+- Que fallen de verdad: `assert` o salida con código 1, y «X de Y».
+- Sin bajar la vara: lo que medían antes lo siguen midiendo. Si algo ya no se puede medir, decí por qué.
+- Un mutante por archivo, que la ponga en rojo. Por ejemplo, que «Lo de más va a…» nombre una sola deuda cuando son varias.
+- Estos ocho archivos son los únicos de la tanda que cambiás aunque ya existan. Un commit por ronda.
+
+`kimi-g/k078/INFORME.md`: por archivo, qué cambiaste, «X de Y» antes y después, y el mutante.
 
 # Cómo subís
 
