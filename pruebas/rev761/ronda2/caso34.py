@@ -7,7 +7,7 @@ def carga(n):
     s = importlib.util.spec_from_file_location(n, os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py')); m = importlib.util.module_from_spec(s)
     src = open(s.origin, encoding='utf8').read().replace('asyncio.run(main())', ''); exec(compile(src, s.origin, 'exec'), m.__dict__); return m
 F = carga('flujos'); d = F.deuda
-V = d('d0', 'Visa Roja', 'card', 535000, 54000, 24); A = d('d1', 'Banco Azul', 'loan', 400000, 12000, 18); M_ = d('d2', 'Moto Verde', 'card', 403980.0, 25000, 24)
+V = d('d0', 'Tarjeta Roja', 'card', 535000, 54000, 24); A = d('d1', 'Banco Azul', 'loan', 400000, 12000, 18); M_ = d('d2', 'Moto Verde', 'card', 403980.0, 25000, 24)
 pm = dict(id='p2', debt='d2', date='2026-10-05', total=105000, interest=9980.0, ins=0, extra=False)
 q = [dict(id='g00', debt='q0', name='Quitada 1', date='2026-10-04', total=5000, interest=0, ins=0, extra=False), dict(id='g01', debt='q0', name='Quitada 1', date='2026-10-08', total=250000, interest=0, ins=0, extra=False)]
 LEE = """async()=>{const r={};const tp=document.querySelector('#planCard');r.tuplan=tp?tp.innerText.replace(/\\s+/g,' ').trim():'';

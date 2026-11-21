@@ -7,6 +7,7 @@ Escrita desde el texto de «## 6v, v7.81» del spec, SIN leer app/index.html (re
 No se suponen clases ni ids de la franja: el botón se busca por su texto y la franja es su ancestro más chico que trae el título.
 
 Casos (SOLO=c03 o SOLO=c03,c06 corre algunos; también con el nombre largo):
+  (v7.116, spec 6bx.4: Ajustes ya no abre como hoja dentro de Armá tu plan; quedan 19 variantes, y c01 comprueba que shSettings() ahí no abre nada)
   c01_abren          las 15 (con bgl comida/otros, debt cambiar/nueva, whatif extra/job/raise/surprise): `full`, rect 0 a 956 (±1) y ancho 440, franja con «‹ Atrás»
                      y título, el título = el primer h3 que tenía la hoja (se lee con PANT vacío: la misma hoja sin `full`), ningún h3 visible afuera de la franja con ese
                      texto, `.tabs` sin verse (oculta o tapada por la pantalla), franja arriba (top ≤ 2)
@@ -114,7 +115,9 @@ VARIANTES = {
     'debt_nueva': ("shDebt()", 'debt'),
     'ing_campos': ("shIng(true)", 'ing'),
     'more': ("shMore()", 'more'),
-    'settings': ("shSettings()", 'settings'),     # antes: wizOpen()
+    # 'settings' (shSettings() durante wizOpen()) ya no es variante: v7.116 · spec 6bx.4 (K099) quitó esa hoja; dentro de Armá tu plan
+    # shSettings() sin campo no abre nada. Ajustes sigue en PANT (c07) y fuera del armado es la pantalla de #view. Lo que queda de ella
+    # se mide en c01 como `settings_en_arma_tu_plan_no_abre` (falla con la v7.115, que abría la hoja «Ajustes»).
     'hist': ("shHist('k1')", 'hist'),
     'whatif_extra': ("shWhatIf('extra')", 'whatif'),
     'whatif_job': ("shWhatIf('job')", 'whatif'),
@@ -329,6 +332,20 @@ async def c01_abren(b):
             ok = ok and res[v]['ok']
         finally:
             await ctx.close()
+    # v7.116 · spec 6bx.4 (K099): en Armá tu plan shSettings() no abre ninguna hoja, no deja el título de Ajustes en #sheet y no cambia de paso
+    ctx, pg, e = await nueva(b); errs += e
+    try:
+        await pg.evaluate("()=>wizOpen()"); await pg.wait_for_timeout(400)
+        p0 = await pg.evaluate("()=>wiz?wiz.step:null")
+        await pg.evaluate("()=>{shSettings()}"); await pg.wait_for_timeout(ESPERA)
+        m = await leer(pg)
+        q = await pg.evaluate("()=>{const sh=document.getElementById('sheet');return {titulo:!!(sh&&String(sh.innerText||'').includes(t('sh_settings_h'))),wiz:!!wiz,paso:wiz?wiz.step:null}}")
+        pasa = not m['abierta'] and not q['titulo'] and q['wiz'] and q['paso'] == p0
+        res['settings_en_arma_tu_plan_no_abre'] = {'ok': pasa, 'abierta': m['abierta'], 'full': m['full'], 'titulo_de_ajustes_en_la_hoja': q['titulo'],
+                                                   'sigue_en_arma_tu_plan': q['wiz'], 'paso_antes': p0, 'paso_despues': q['paso']}
+        ok = ok and pasa
+    finally:
+        await ctx.close()
     return caso('c01_abren', ok, res, errs)
 
 

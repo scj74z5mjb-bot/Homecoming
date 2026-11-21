@@ -500,6 +500,8 @@ async def c6(nueva):
     e = await estado(pg)
     guardada = any(d['name'] == 'Desborde' for d in e['S']['debts'])
     R['ok_precondicion_el_desborde_no_se_guarda'] = not guardada                      # si esto falla, el caso no prueba lo que dice
+    # v7.116 · 6bu.4 y 6bu.3 (dBal, tope de saldos ₡5,000,000,000, aviso en dErr): antes no se guardaba en silencio (6bk.5); ahora dice `num_big`
+    R['ok_desborde_dice_num_big'] = await pg.evaluate("(()=>{const e=document.getElementById('dErr');return !!e&&e.textContent.trim()})()") == 'Ese monto es demasiado grande. Revisalo.'
     R['ok_desborde_no_quita_la_de_la_bienvenida'] = nombres(e['S']) == ['Todas mis deudas'] and e['S']['debts'][0].get('onb') is True
     await cerrar_hoja(pg)
     R['ok_sola_al_final'] = await nombres_ui(pg) == ['Todas mis deudas']

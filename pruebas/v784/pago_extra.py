@@ -194,7 +194,7 @@ def aviso_esperado(lang, nombres, elegida, rep, monto):
 # ---------------------------------------------------------------- las deudas de la prueba
 def deudas(b1=50000, b2=120000.75, b3=300000):
     return [{'id': 'd1', 'name': 'Tarjeta BAC', 'type': 'card', 'balance': b1, 'apr': 36, 'min': 5500, 'due': 5, 'ins': 0},
-            {'id': 'd2', 'name': 'Préstamo Popular', 'type': 'loan', 'balance': b2, 'apr': 18, 'min': 16500, 'due': 15, 'ins': 0},
+            {'id': 'd2', 'name': 'Préstamo del banco', 'type': 'loan', 'balance': b2, 'apr': 18, 'min': 16500, 'due': 15, 'ins': 0},
             {'id': 'd3', 'name': 'Carro', 'type': 'loan', 'balance': b3, 'apr': 11.5, 'min': 21500, 'due': 20, 'ins': 0}]
 
 

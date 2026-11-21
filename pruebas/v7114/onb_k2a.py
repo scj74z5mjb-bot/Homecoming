@@ -36,6 +36,8 @@ Casos (SOLO=a_colones corre uno; SOLO=a_colones,b_dolares varios):
                Después, en con_p0, «Ya pagué» de su fila con toques: su pago no cambia.
 
   e_cola     · «la cola» (detalle 1), estado a mano y el pago con toques: a «Faltan de anotar» le quedan ₡5,000 (menos de dos pagos de ₡3,529).
+               (v7.116, spec 6bu.8: después del pago su fila de Deudas dice lo que se cobra, ₡1,554 + interés del mes = ₡1,580, y no ₡3,529;
+               su pago guardado sigue en ₡3,529. Con la v7.115 la fila dice ₡3,529 y falla)
                Al pagarle su fila le quedan ₡1,554, pero su pago del mes sigue en ₡3,529 (tope: los ₡5,000 con que empezó el mes), Visa sigue en
                ₡35,000 y las filas suman ₡78,529. FALLA con 5cb675c4 (su pago ₡1,554, Visa ₡36,975, filas ₡80,504).
   f_deshacer · detalle 3, toques reales: como b_colones (pagar ₡60,000 antes, Armá tu plan con ₡800,000: ₡4,167 y ₡311) y después Progreso ›
@@ -209,11 +211,12 @@ async def ya_pague_faltan(pg):
     return t[:40]
 
 
-def revisar_a(R, antes, despues, dic, pago, filas, total, tol):
-    """Lo mismo para ₡ y $: su pago no cambia, las filas de las otras no cambian, y todo suma el pago del mes."""
+def revisar_a(R, antes, despues, dic, pago, filas, total, tol, fila_despues=None):
+    """Lo mismo para ₡ y $: su pago no cambia, las filas de las otras no cambian, y todo suma el pago del mes.
+    fila_despues (v7.116, spec 6bu.8): lo que dice su fila de Deudas después del pago, si no es su pago (la cola: dueMin, lo que se cobra)."""
     igual = lambda a, b: a is not None and b is not None and abs(a - b) <= tol
     R['ok_antes_su_pago'] = igual(antes['guardado'][1], pago) and igual(antes['fila_tus_deudas'], pago)
-    R['ok_despues_su_pago_no_cambia'] = igual(despues['guardado'][1], pago) and igual(despues['fila_tus_deudas'], pago)
+    R['ok_despues_su_pago_no_cambia'] = igual(despues['guardado'][1], pago) and igual(despues['fila_tus_deudas'], pago if fila_despues is None else fila_despues)
     R['ok_despues_bajo_su_saldo'] = despues['guardado'][0] < antes['guardado'][0] - tol     # control: el pago sí se anotó
     R['ok_antes_filas'] = antes['filas'] is not None and all(igual(antes['filas'].get(k), v) for k, v in filas.items())
     R['ok_despues_filas_iguales'] = despues['filas'] is not None and all(igual(despues['filas'].get(k), v) for k, v in filas.items())
@@ -375,7 +378,12 @@ async def e_cola(b, base):
     if cap is not None:
         s2, p2 = pago_k2a(O0, M0, 800000, antes_ps + [{'total': PAGO, 'interest': pagado[0][2]}], '₡', p0=0, este_mes=cap)
         R['esperado_despues'] = {'su_saldo': s2, 'su_pago': p2}; R['ok_esperado_despues_3529'] = p2 == PAGO and abs(despues['guardado'][0] - s2) < .5
-    revisar_a(R, antes, despues, None, PAGO, {FALTAN: PAGO, 'Visa': 15000 + MAS, 'Carro': 40000}, TOTAL, .5)
+    # v7.116 · spec 6bu.8 (b2-13, 116-Q16): la fila de «Faltan de anotar» en Deudas dice dueMin, lo que se cobra este mes con el saldo de ahora
+    # (saldo + interés del mes, cents, hacia arriba al colón), cuando el mínimo pasa de eso; apenas se anota el pago. Su pago guardado no cambia.
+    s_d = despues['guardado'][0] if despues['guardado'] else None
+    fila_d = None if s_d is None else min(PAGO, math.ceil(cents(s_d + cents(s_d * 20 / 1200)) - .005))
+    R['esperado_fila_despues_6bu8'] = fila_d
+    revisar_a(R, antes, despues, None, PAGO, {FALTAN: PAGO, 'Visa': 15000 + MAS, 'Carro': 40000}, TOTAL, .5, fila_despues=fila_d)
     R['errores'] = errs; R['ok_consola'] = not errs; await ctx.close(); return R
 
 

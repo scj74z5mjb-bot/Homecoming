@@ -195,12 +195,19 @@ async def main():
       assert R['control_color']['11']=={'load':11,'otro':11,'otro_acepta':True,'archivo':11,'la_otra':0},R['control_color']
       assert R['control_color']['12']=={'load':1,'otro':1,'otro_acepta':True,'archivo':1,'la_otra':0},R['control_color']
       # restaurar de verdad un archivo bueno: entra igual, byte por byte
-      base=await pg.evaluate("JSON.stringify(S)")
+      # v7.116 · spec 6bx.5 c (116-Q32, 116-Q39) y 116-Q55 e: achWait es de este teléfono; no va en el archivo ni vuelve de él. El archivo lleva un
+      # achWait bueno (un logro ganado que espera) y al restaurar S.achWait queda vacío o sin la clave (achWait_no_vuelve). Lo demás entra igual,
+      # byte por byte, comparado sin achWait de los dos lados (control_archivo_igual). Con la v7.115, que se queda con lo que trae el archivo, falla
+      base=await pg.evaluate("(()=>{const o=JSON.parse(JSON.stringify(S));const e=(o.earned||[]).filter(x=>typeof x==='string');o.achWait=e.length?[e[0]]:['pay1'];if(!e.length)o.earned=['pay1'];return JSON.stringify(o)})()")
+      R['info_archivo_achWait']=json.loads(base).get('achWait')
       f=tempfile.NamedTemporaryFile('w',suffix='.json',delete=False); f.write(base); f.close()
       await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300)
       await pg.set_input_files('#restoreFile',f.name); await pg.wait_for_timeout(400); await pg.click('#confirmYes'); await pg.wait_for_timeout(450); _os.unlink(f.name)
-      R['control_archivo_igual']=await pg.evaluate("b=>JSON.stringify(Object.assign(sample(),JSON.parse(b)))===JSON.stringify(S)",base)
-      assert R['control_archivo_igual']
+      R['control_archivo_igual']=await pg.evaluate("b=>{const sin=o=>{const x=Object.assign({},o);delete x.achWait;return JSON.stringify(x)};return sin(Object.assign(sample(),JSON.parse(b)))===sin(S)}",base)
+      R['achWait_no_vuelve']=await pg.evaluate("(()=>{const w=S.achWait;const g=JSON.parse(localStorage.getItem(KEY)||'{}').achWait;return (w===undefined||(Array.isArray(w)&&!w.length))&&(g===undefined||(Array.isArray(g)&&!g.length))})()")
+      R['info_achWait_despues']=await pg.evaluate("[S.achWait===undefined?'(sin clave)':S.achWait,JSON.parse(localStorage.getItem(KEY)||'{}').achWait]")
+      assert R['control_archivo_igual'],R['info_archivo_achWait']
+      assert R['achWait_no_vuelve'],R['info_achWait_despues']
       allerr+=errs; await ctx.close()
 
     R['errores']=allerr

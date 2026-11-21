@@ -79,7 +79,7 @@ for (const [m, i, e] of [[145000, 1000000, '15 %'], [144999, 1000000, '14 %'], [
   if (pctEsp(m, i) !== e) { console.log('la cuenta de la prueba está mal', m, i, pctEsp(m, i), e); process.exit(1); }
 
 // ---------- estados (como h.js de la maqueta, más los de la fila 35) ----------
-const BASE = (st, th, lang) => { loadDemo('base'); S.theme = th; S.lang = lang || 'es'; S.toured = true; S.tips = { today: 1, debts: 1, money: 1, savings: 1, progress: 1 }; S.proTour = 2; S.swHint = true;
+const BASE = (st, th, lang) => { loadDemo('base'); S.theme = th; S.lang = lang || 'es'; S.toured = true; S.tips = { today: 1, debts: 1, money: 1, savings: 1, progress: 1 }; S.proTour = 2; S.swHint = true; S.proBeta = 1;
   if (!/^pro/.test(st)) S.pro = { on: false, g: [], q: { on: false, a: 0 } };
   if (/^pro/.test(st)) { const e = S.essentials, ids = ['casa', 'comida', 'pasajes', 'familia', 'gustos'], par = [0.4, 0.25, 0.15, 0.1, 0.1];
     const a = ids.map((id, i) => Math.round(e * par[i])); a[0] += e - a.reduce((u, x) => u + x, 0);

@@ -1,5 +1,6 @@
 """v7113/k040_pagadas.py · K040 (fila de fable-cierre/decisiones.md): «Pagadas este mes ✓» de «Tu mes» (Tu plata) cuando ya no hay deudas con saldo.
 La cuenta sigue la regla escrita y esta prueba la fija; el RÓTULO («Pagadas este mes») NO se toca aquí: lo decide Wilmer (tanda 3 del cierre).
+v7.116 · 6bw.4 (opción 13): Wil decidió «Pagadas ✓» / «Paid ✓»; la prueba fija ese texto exacto (ROTULO) y falla con la v7.115.
 
 La regla escrita (spec):
   · 6l R6 a / 6n.4 a / 6y.1 (línea 985 del spec): «Sin deudas con saldo dice lo pagado con «Pagadas este mes ✓»… y abre «Historial de pagos»… Si la última se
@@ -40,6 +41,7 @@ from _comun import deuda, estado, pago  # noqa: E402
 PAGO = 50000
 SAL, ESS, BUDGET = 900000, 400000, 100000
 FECHA_LARGA = {'es': '31 de octubre', 'en': 'October 31'}
+ROTULO = {'es': 'Pagadas ✓', 'en': 'Paid ✓'}   # v7.116 · 6bw.4 (opción 13): Wil decidió el rótulo; «Pagadas este mes ✓» / «Paid this month ✓» ya no
 RELOJES = ['2026-10-31', '2026-11-02', '2026-11-20', '2026-11-30']
 
 LEER_JS = r"""()=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
@@ -95,7 +97,7 @@ async def caso(b, payday):
             if E['fila']:
                 f = V['fila']
                 ok(R, f'{pre}_hay_fila', f is not None, V['vista'][:200])
-                ok(R, f'{pre}_fila_Pagadas_este_mes_con_visto', f is not None and f['chica'] == T['done'] and T['done'].endswith('✓'), f)
+                ok(R, f'{pre}_fila_Pagadas_este_mes_con_visto', f is not None and f['chica'] == T['done'] == ROTULO[lang], f)   # v7.116 · 6bw.4: el texto exacto, no solo el de la clave
                 ok(R, f'{pre}_fila_Tus_deudas', f is not None and f['nombre'] == T['debts'], f)
                 ok(R, f'{pre}_fila_menos_50000', f is not None and f['monto'] == '−' + plata(PAGO), f)
                 ok(R, f'{pre}_sin_la_linea_de_ya_no_tenes_deudas', V['libre'] is None, V['libre'])
@@ -107,7 +109,7 @@ async def caso(b, payday):
                 ok(R, f'{pre}_hoja_abre', H is not None and H['abierta'] and H['titulo'] in H['texto'], H and H['texto'][:80])
                 ok(R, f'{pre}_hoja_un_pago_Visa_31_oct_50000', H is not None and H['filas'] == [{'nombre': 'Visa', 'fecha': FECHA_LARGA[lang], 'monto': plata(PAGO)}], H and H['filas'])
             else:
-                ok(R, f'{pre}_sin_la_fila_Tus_deudas', V['fila'] is None and T['done'] not in V['vista'], V['fila'])
+                ok(R, f'{pre}_sin_la_fila_Tus_deudas', V['fila'] is None and T['done'] not in V['vista'] and ROTULO[lang] not in V['vista'], V['fila'])   # v7.116 · 6bw.4
                 ok(R, f'{pre}_sale_la_linea_Ya_no_tenes_deudas_con_100000', V['libre'] is not None and V['libre'].startswith(T['libre'][0].strip()) and plata(BUDGET) in V['libre'], V['libre'])
                 ok(R, f'{pre}_lo_que_te_queda_500000', cifra(V['queda']) == E['queda'] == 500000, V['queda'])
                 await ir(pg, 'progress')

@@ -148,10 +148,15 @@ async def leer_fecha(b, st, cuando):
 async def leer_nombres(b, st, monto):
     """Tu plan «Lo de más va a», ¿Y si…? con el monto, la deuda marcada en «Me cayó plata extra» y el paso 5 «Empezás por»."""
     ctx, pg, errs = await abrir(b, st, HOY); r = {}
-    # v8 (spec 6v8.1 fila 31): «Lo de más va a X.» queda en #planOrder dentro de span.rc-fuera (escondido), así que se lee el textContent, como v760test (decfc7fb)
+    # v8 (spec 6v8.1 fila 31): «Lo de más va a X.» queda en #planOrder dentro de span.rc-fuera (escondido), así que se lee el textContent, como v760test (decfc7fb);
+    # con el camino («El camino a casa») las paradas que reciben lo de más van en .rc-va .rc-nombre (tanda 4 de Kimi, K074)
     tp = await pg.evaluate("()=>{const t=document.querySelector('#planCard');return t?t.textContent.replace(/\\s+/g,' ').trim():''}")
-    ms = [x.group(1) for x in re.finditer(r'(?:Lo de más va a|What you add on top goes to) (.+?)\. ', tp + ' ') if x.group(1) not in ('una sola deuda a la vez', 'one debt at a time')]
-    r['tuplan'] = ms[-1] if ms else None
+    paradas = await pg.evaluate("()=>[...document.querySelectorAll('#planCard .rc-va .rc-nombre')].map(e=>e.textContent.trim())")
+    if paradas:
+        r['tuplan'] = ' y '.join(paradas)
+    else:
+        ms = [x.group(1) for x in re.finditer(r'(?:Lo de más va a|What you add on top goes to) (.+?)\. ', tp + ' ') if x.group(1) not in ('una sola deuda a la vez', 'one debt at a time')]
+        r['tuplan'] = ms[-1] if ms else None
     r['sug'] = await pg.evaluate("()=>{try{shExtra();const s=document.querySelector('#xDebt');const v=s?s.options[s.selectedIndex].text:null;closeSheet(true);return v}catch(e){return 'error '+e}}")
     await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(300); await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
     r['ysi'] = await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
@@ -162,14 +167,17 @@ async def leer_nombres(b, st, monto):
     r['paso5'] = await pg.evaluate("()=>{const e=document.querySelector('.wz-starts .wz-v');return e?e.textContent.replace(/\\s+/g,' ').trim():null}")
     r['errs'] = errs; await ctx.close(); return r
 
+# Puesta al día (12 nov) · spec 6n (v7.65), T3 y T5: ¿Y si…? va con una línea y cajitas. La línea `wi_goes` es «Va a {name}.» / «It goes to {name}.»
+# (antes «Esa plata va a {name}.» / «That money goes to {name}.»); los meses van en la cajita «Terminás antes» → «1 mes» / «{n} meses» («You finish
+# sooner»), y los intereses en «Menos intereses» → ₡X («Less interest») o, si suben (8e.8), «Más intereses» → ₡X sin signo («More interest»), que aquí
+# se lee como ahorro negativo (el signo se conserva, como antes). Lo que se mide no cambia: la misma deuda, los mismos meses y el mismo ahorro del modelo.
+# Igual que el arreglo de pruebas/rev761/sueltos.py (51374e09).
 def numero_ysi(txt):
-    """«Terminás N mes(es) antes» y «Pagás ₡X menos de intereses» (o en inglés), como números; el signo se conserva."""
-    m = re.search(r'(?:Terminás|You finish) (\d+) (?:mes|meses|month|months) (?:antes|sooner)', txt); antes = int(m.group(1)) if m else 0
-    # v8 (fila 33): cajitas «Terminás antes N mes(es)» / «Terminás después N» (wi_sooner, wi_later) y «Menos intereses ₡X» (wi_int)
-    c = re.search(r'(Terminás antes|You finish sooner|Terminás después|You finish later) (\d+) (?:mes|meses|month|months)', txt)
-    if c: antes = int(c.group(2)) * (1 if c.group(1) in ('Terminás antes', 'You finish sooner') else -1)
-    i = re.search(r'(?:[Pp]agás|pay) ₡(-?[\d,]+) (?:menos de intereses|less in interest)', txt) or re.search(r'(?:Menos intereses|Less interest) ₡(-?[\d,]+)', txt)
-    return antes, (int(i.group(1).replace(',', '')) if i else None)
+    """Las cajitas «Terminás antes» → N mes(es) y «Menos intereses» → ₡X (o «Más intereses», o en inglés), como números; el signo se conserva."""
+    m = re.search(r'(?:Terminás antes|You finish sooner) (\d+) (?:mes|meses|month|months)\b', txt); antes = int(m.group(1)) if m else 0
+    i = re.search(r'(Menos intereses|Less interest|Más intereses|More interest) ₡(-?[\d,]+)', txt)
+    if not i: return antes, None
+    x = int(i.group(2).replace(',', '')); return antes, (-x if i.group(1) in ('Más intereses', 'More interest') else x)
 
 def pagar(debts, pays, rows):
     """«Ya pagué» con lo que pide «Cuánto va a cada deuda» (las filas sin pagar), anotado como la hoja (F._anotar)."""
@@ -286,7 +294,7 @@ async def caso_poliza_mitades(b, nombre, debts, bud, met, esperado):
           fechas=[r0['fecha'], r1['fecha'], r2['fecha']], modelo=oct_m)
 
 # caso 34 del revisor (quitadas_azar.py, semilla 2): bola de nieve, ₡241,000 al mes
-V34 = deuda('d0', 'Visa Roja', 'card', 535000, 54000, 24); A34 = deuda('d1', 'Banco Azul', 'loan', 400000, 12000, 18); M34 = deuda('d2', 'Moto Verde', 'card', 403980, 25000, 24)
+V34 = deuda('d0', 'Tarjeta Roja', 'card', 535000, 54000, 24); A34 = deuda('d1', 'Banco Azul', 'loan', 400000, 12000, 18); M34 = deuda('d2', 'Moto Verde', 'card', 403980, 25000, 24)
 PM34 = pago('p2', 'd2', '2026-10-05', 105000, 9980)          # Moto Verde pagada de más (su parte era ₡25,000); base F1 499,000
 Q34 = [pago('g00', 'q0', '2026-10-04', 5000, name='Quitada 1'), pago('g01', 'q0', '2026-10-08', 250000, name='Quitada 1')]
 
@@ -301,7 +309,7 @@ async def caso_h2(b, nombre, debts, pays, bud, met, monto, lang='es', esperado=N
         quien, m_antes, m_ahorro = esperado
         mod = ysi_modelo(debts, pays, bud, met, monto, next(d['id'] for d in debts if d['name'] == quien))
         if (mod['meses_antes'], mod['ahorro']) != (m_antes, m_ahorro): f.append(f'[modelo] el modelo da {mod} y el caso espera {(m_antes, m_ahorro)}')
-        if r['ysi_va'] != quien: f.append(f'¿Y si…? «Esa plata va a {r["ysi_va"]}» y el modelo {quien}')
+        if r['ysi_va'] != quien: f.append(f'¿Y si…? «Va a {r["ysi_va"]}» y el modelo {quien}')
         if antes != mod['meses_antes']: f.append(f'H2: ¿Y si…? dice {antes} meses antes y el modelo (planes desde la base, 8e.1) {mod["meses_antes"]}')
         if ahorro is None or abs(ahorro - mod['ahorro']) > 1: f.append(f'H2: ¿Y si…? dice ₡{ahorro} menos de intereses y el modelo (planes desde la base, 8e.1) ₡{mod["ahorro"]}')
     if e9506e3 and r['ysi'] not in (e9506e3 if isinstance(e9506e3, tuple) else (e9506e3,)): f.append(f'control: ¿Y si…? cambió respecto de e9506e3: «{e9506e3}» -> «{r["ysi"]}»')
@@ -317,7 +325,7 @@ async def caso_h3(b, nombre, debts, pays, bud, met, monto, disparo=True):
     if dispara != disparo: f.append(f'[modelo] la regla 8e.3 {"se dispara" if dispara else "no se dispara"} (pago {bud}, mínimos {mins}, quitadas {g}, mes 1 {pago1}) y el caso dice lo contrario')
     f6 = nombre_f6(debts, pays, bud, met)
     r = await leer_nombres(b, estado(debts, pays, bud, met), monto)
-    vistos = {'Tu plan «Lo de más va a»': r['tuplan'], '«Me cayó plata extra» marca': r['sug'], '¿Y si…? «Esa plata va a»': r['ysi_va'], 'paso 5 «Empezás por»': r['paso5']}
+    vistos = {'Tu plan «Lo de más va a»': r['tuplan'], '«Me cayó plata extra» marca': r['sug'], '¿Y si…? «Va a»': r['ysi_va'], 'paso 5 «Empezás por»': r['paso5']}
     for k, v in vistos.items():
         if v != f6: f.append(f'H3: {k} {v} y la de F6 (modelo) es {f6}')
     if r['errs']: f.append(f'errores de la página: {r["errs"]}')
@@ -329,7 +337,7 @@ async def main():
         def corre(k): return not SOLO or k in SOLO
         # ---------------- H1 (8e.1)
         if corre('h1-12'):   # el ejemplo de la revisión (spec 8e.1): ₡317,000 al 30 %, «Ya pagué» ₡26,000 el 5 (interés ₡7,925) y ₡70,000 extra el 8
-            V = deuda('d0', 'Visa Roja', 'card', 228925, 16000, 30)
+            V = deuda('d0', 'Tarjeta Roja', 'card', 228925, 16000, 30)
             await caso_h1(b, 'h1-12 · caso 12: una tarjeta, pago normal y ₡70,000 de plata extra', [V], [pago('p1', 'd0', '2026-10-05', 26000, 7925), pago('p2', 'd0', '2026-10-08', 70000, extra=True)], 26000, 'snowball', '2027-09')
         if corre('h1-a'):    # dos deudas, bola de nieve: los pagos del mes enteros el 5 y ₡120,000 de plata extra a la Tarjeta el 9
             ds, ps = armar([deuda('t', 'Tarjeta', 'card', 400000, 20000, 36), deuda('p', 'Préstamo', 'loan', 800000, 35000, 24)], 70000, 'snowball',
@@ -347,20 +355,20 @@ async def main():
             await caso_h1(b, 'h1-d · avalancha, una deuda pagada de más y la otra justo', ds, ps, 80000, 'avalanche', '2027-08')
         # ---------------- H1 con una deuda quitada y una deuda pagada de más (8e.1 B; la regla A rompe F4 en el modelo)
         if corre('h1-q1'):   # bola de nieve, ₡153,000; ₡5,000 a una deuda quitada el 9; dos pagos a medias y Moto Verde pagada de más (₡32,000, su parte ₡27,000)
-            ds, ps = armar([deuda('d0', 'Visa Roja', 'card', 537000, 27000, 18), deuda('d1', 'Banco Azul', 'card', 740000, 59000, 36.48), deuda('d2', 'Moto Verde', 'loan', 539000, 27000, 24)], 153000, 'snowball',
+            ds, ps = armar([deuda('d0', 'Tarjeta Roja', 'card', 537000, 27000, 18), deuda('d1', 'Banco Azul', 'card', 740000, 59000, 36.48), deuda('d2', 'Moto Verde', 'loan', 539000, 27000, 24)], 153000, 'snowball',
                            [('d0', 31000, False, '2026-10-05'), ('d1', 29500, False, '2026-10-05'), ('d2', 32000, False, '2026-10-05')])
             ps = [pago('g1', 'q0', '2026-10-09', 5000, name='Préstamo Chico')] + ps
             await caso_h1(b, 'h1-q1 · quitada (₡5,000) + Moto Verde pagada de más + dos a medias', ds, ps, 153000, 'snowball', '2027-12', distinta_de=('antes', 'A'))
-        if corre('h1-q2'):   # bola de nieve, ₡101,000; ₡25,000 a una quitada (el 2 y el 11); Moto Verde pagada de más (₡30,000, su parte ₡10,000) y ₡100,000 de plata extra a Visa Roja
-            ds, ps = armar([deuda('d0', 'Visa Roja', 'card', 449000, 36000, 18), deuda('d1', 'Banco Azul', 'loan', 486000, 15000, 18), deuda('d2', 'Moto Verde', 'card', 323000, 10000, 36)], 101000, 'snowball',
+        if corre('h1-q2'):   # bola de nieve, ₡101,000; ₡25,000 a una quitada (el 2 y el 11); Moto Verde pagada de más (₡30,000, su parte ₡10,000) y ₡100,000 de plata extra a Tarjeta Roja
+            ds, ps = armar([deuda('d0', 'Tarjeta Roja', 'card', 449000, 36000, 18), deuda('d1', 'Banco Azul', 'loan', 486000, 15000, 18), deuda('d2', 'Moto Verde', 'card', 323000, 10000, 36)], 101000, 'snowball',
                            [('d0', 36000, False, '2026-10-05'), ('d1', 15000, False, '2026-10-05'), ('d2', 30000, False, '2026-10-05'), ('d0', 100000, True, '2026-10-08')])
             ps = [pago('g1', 'q0', '2026-10-02', 5000, name='Préstamo Chico'), pago('g2', 'q0', '2026-10-11', 20000, name='Préstamo Chico')] + ps
             await caso_h1(b, 'h1-q2 · quitada (₡25,000) + Moto Verde pagada de más + plata extra', ds, ps, 101000, 'snowball', '2027-11', distinta_de=('antes', 'A'))
-        if corre('h1-q72'):  # quitadas_azar.py semilla 2, caso 72: Visa Roja pagada entera (₡571,650) y ₡150,000 a una quitada
-            await caso_h1(b, 'h1-q72 · quitadas_azar caso 72 (la app con la regla A rompía F4)', [deuda('d0', 'Visa Roja', 'loan', 0.0, 17000, 36), deuda('d1', 'Banco Azul', 'card', 152000.0, 7000, 0)],
+        if corre('h1-q72'):  # quitadas_azar.py semilla 2, caso 72: Tarjeta Roja pagada entera (₡571,650) y ₡150,000 a una quitada
+            await caso_h1(b, 'h1-q72 · quitadas_azar caso 72 (la app con la regla A rompía F4)', [deuda('d0', 'Tarjeta Roja', 'loan', 0.0, 17000, 36), deuda('d1', 'Banco Azul', 'card', 152000.0, 7000, 0)],
                           [pago('g00', 'q0', '2026-10-10', 150000, name='Quitada 1'), pago('p1', 'd0', '2026-10-05', 571650, 16650.0), pago('p2', 'd1', '2026-10-05', 72000, 0.0)], 84000, 'snowball', '2026-12', distinta_de=())
         if corre('h1-q80'):  # quitadas_azar.py semilla 2, caso 80: Banco Azul (póliza ₡1,500) pagada entera (₡303,420) y ₡150,000 a una quitada
-            await caso_h1(b, 'h1-q80 · quitadas_azar caso 80 (la app con la regla A rompía F4)', [deuda('d0', 'Visa Roja', 'loan', 332000, 17000, 36, ins=1500), deuda('d1', 'Banco Azul', 'loan', 0.0, 30000, 24, ins=1500),
+            await caso_h1(b, 'h1-q80 · quitadas_azar caso 80 (la app con la regla A rompía F4)', [deuda('d0', 'Tarjeta Roja', 'loan', 332000, 17000, 36, ins=1500), deuda('d1', 'Banco Azul', 'loan', 0.0, 30000, 24, ins=1500),
                           deuda('d2', 'Moto Verde', 'card', 320000, 32000, 36.48)], [pago('g00', 'q0', '2026-10-07', 150000, name='Quitada 1'), pago('p1', 'd1', '2026-10-05', 303420, 5920.0, 1500)], 139000, 'snowball', '2027-03', distinta_de=())
         # ---------------- N2 y F3 (8e.1 B corregida) y 8e.4
         if corre('n2-f3'):   # el ejemplo de la revisión del código: Tarjeta A al 45 % (el mínimo no cubre el interés), cuotas, Tarjeta B; ₡326,000, bola de nieve
@@ -375,7 +383,7 @@ async def main():
             await caso_h1(b, 'c1 · control: dos deudas sin pagos este mes', [deuda('t', 'Tarjeta', 'card', 400000, 20000, 36), deuda('p', 'Préstamo', 'loan', 800000, 35000, 24)], [], 70000, 'snowball',
                           '2028-07', control=True, e9506e3='2028-07')
         if corre('c2-solo-extra'):
-            await caso_h1(b, 'c2 · control: solo plata extra (₡70,000), sin pago normal', [deuda('d0', 'Visa Roja', 'card', 247000, 16000, 30)], [pago('p2', 'd0', '2026-10-08', 70000, extra=True)], 26000, 'snowball',
+            await caso_h1(b, 'c2 · control: solo plata extra (₡70,000), sin pago normal', [deuda('d0', 'Tarjeta Roja', 'card', 247000, 16000, 30)], [pago('p2', 'd0', '2026-10-08', 70000, extra=True)], 26000, 'snowball',
                           '2027-08', control=True, e9506e3='2027-08')
         # ---------------- H2 (8e.2)
         if corre('h2-34'):   # con la quitada: va a Moto Verde (la de F6, 8e.3); el mes no cambia; ahorro del modelo ₡1,810
@@ -383,11 +391,14 @@ async def main():
         if corre('h2-34s'):  # sin la quitada (fuera de 8e.3): va a Banco Azul, 1 mes antes, ahorro del modelo ₡1,692
             await caso_h2(b, 'h2-34s · caso 34 sin la quitada, ¿Y si…? ₡15,000', [V34, A34, M34], [PM34], 241000, 'snowball', 15000, esperado=('Banco Azul', 1, 1692))
         if corre('h2-594'):  # nombres.py, N=1000, SEMILLA=20261015, caso 594 (inglés): e9506e3 decía «₡-28,518»
-            d594 = [deuda('d0', 'Visa Roja', 'card', 17674.0, 5000.45, 30), deuda('d1', 'Banco Azul', 'card', 410000, 12000, 0), deuda('d2', 'Moto Verde', 'card', 409440.0, 21000, 24),
+            d594 = [deuda('d0', 'Tarjeta Roja', 'card', 17674.0, 5000.45, 30), deuda('d1', 'Banco Azul', 'card', 410000, 12000, 0), deuda('d2', 'Moto Verde', 'card', 409440.0, 21000, 24),
                     deuda('d3', 'Casa Gris', 'cuotas', 60000, 10000, 0)]
             p594 = [pago('p0', 'd0', '2026-10-05', 10001, 675.0), pago('p1', 'd1', '2026-09-20', 12000), pago('p2', 'd2', '2026-10-05', 21000, 8440.0), pago('p3', 'd3', '2026-10-08', 30000, extra=True)]
             await caso_h2(b, 'h2-594 · nombres.py caso 594 (inglés), ¿Y si…? ₡60,000', d594, p594, 53001, 'snowball', 60000, lang='en')
         if corre('c3-34-sin-pagos'):   # control: sin pagos este mes nada cambia (texto de e9506e3, salida del revisor)
+            # Puesta al día (12 nov) · spec 6n, T5, fila «Pago extra que no termina ninguna deuda»: línea «Va a {name}.», cajita «Menos intereses» → {di} y,
+            # con {dm} = 0, abajo «El mes en que terminás todo no cambia.». e9506e3 decía lo mismo en una frase: «Esa plata va a Moto Verde. Pagás ₡1,727
+            # menos de intereses. El mes en que terminás todo no cambia.». La deuda, el número y la frase del mes son los de e9506e3.
             await caso_h2(b, 'c3 · control: caso 34 sin pagos este mes', [V34, A34, M34], [], 241000, 'snowball', 15000, esperado=('Moto Verde', 0, 1727),
                           e9506e3=('Esa plata va a Moto Verde. Pagás ₡1,727 menos de intereses. El mes en que terminás todo no cambia.',
                                    'Va a Moto Verde. Menos intereses ₡1,727 El mes en que terminás todo no cambia.'))   # v8 (fila 33): las mismas cifras en cajitas

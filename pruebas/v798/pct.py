@@ -1,6 +1,7 @@
 """v798/pct.py · prueba de lo que SE VE: ningún porcentaje lleva espacio antes del «%» (spec 6n.2 a y la nota del 4 nov, d102043e).
-En español y en inglés el porcentaje va pegado al número: «36%», nunca «36 %» (ni con espacio duro, fino o angosto). La única excepción es el rótulo
-f_apr «Tasa anual %» / «Annual rate %», que no tiene número.
+En español y en inglés el porcentaje va pegado al número: «36%», nunca «36 %» (ni con espacio duro, fino o angosto). Las excepciones son el rótulo
+f_apr «Tasa anual %» / «Annual rate %», que no tiene número, y los `.tp-pct` de Tu plata en español: 6v8.1 fila 35 aprueba «{pct} %» y «<1 %».
+Esos nodos se quitan de esta lectura solo en español; `v8/tuplata.cjs` comprueba su formato y su cuenta. En inglés siguen prohibidos con espacio.
 
 Complementa a v765/t65-p31.py, que revisa el diccionario I18N: esta lee la pantalla ya dibujada (document.body.innerText, el texto de los <text> de los SVG
 y aria-label/title/placeholder), así que también agarra porcentajes armados en el código (pctTxt del anillo, way_pct, la barra del progreso, etc.).
@@ -47,6 +48,10 @@ def estado(lang):
 async def leer(pg, R, nombre, ctl=None):
     """Lee la pantalla; ok_<nombre> = sin «\\d %»; anota si trae «\\d%»."""
     txt = await pg.evaluate(LEE_JS)
+    if nombre.startswith('es_'):
+        permitidos = await pg.evaluate("()=>[...document.querySelectorAll('.tp-pct')].filter(e=>e.checkVisibility()).map(e=>e.textContent||'')")
+        for texto in permitidos:
+            txt = txt.replace(texto, '', 1)
     malos = [txt[max(0, m.start() - 25):m.end() + 12].replace('\n', ' ') for m in MAL.finditer(txt)]
     buenos = len(BIEN.findall(txt))
     ok(R, nombre, not malos, malos[:4])

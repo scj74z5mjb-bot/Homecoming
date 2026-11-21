@@ -16,6 +16,8 @@ Casos (SOLO=1,4,numero corre esos; un SOLO que no nombra ningún caso, o que nom
           a pantalla completa ni en la hoja de Ajustes desde la bienvenida y desde Armá tu plan, en ES y EN, servida en 127.0.0.1,
           homecoming.test y beta.homecoming.test; su acción no abre nada. Control en la misma corrida: con BETA=true la fila sí está en las tres
           direcciones (también en la que parece `main`). Así se rompe si la fila se decide por la dirección.
+          v7.116 · spec 6bx.4 (K099): la hoja de Ajustes de la bienvenida y de Armá tu plan ya no existe (shSettings() ahí no abre nada), así
+          que no hay fila que buscar: en esas dos pantallas se comprueba que Ajustes no abre (con BETA=false y con BETA=true; falla con la v7.115).
   3       La versión que se ve en la línea técnica es la de `CACHE` en sw.js (homecoming-v7.112 → «Homecoming 7.112 · …»).
   4       Desde la v8 (spec 6v8.22, Wil 14 nov): no hay «Quitar esta línea»; la frase y la línea se ven, y la URL y lo copiado llevan la línea
           (también si algo llama a fbOffNow()); al abrir la hoja otra vez, sigue. Antes (v7.112) probaba que el botón la quitaba.
@@ -295,6 +297,10 @@ class Pag:
         if not self.ev("()=>__U.abierta()&&!!document.querySelector('#sheet.open .reac-pant')"):
             raise AssertionError('la pantalla «%s» de Ajustes no se abrió (6v8.40)' % g)
         return '#sheet.open .reac-pant'
+    def ajustes_no_abre(self):
+        """v7.116 · spec 6bx.4: en la bienvenida y en Armá tu plan, lo que hace el engranaje (shSettings()) no abre hoja ni pantalla de Ajustes."""
+        self.ev("()=>shSettings()"); self.pg.wait_for_timeout(600)
+        return not self.ev("()=>__U.abierta()||!!document.querySelector('#view .set-scr')||!!document.querySelector('#sheetBody .set-rows')")
 
     def fila_contanos(self, sc='#view'):
         """La última fila de Ajustes, si es «Contanos»; None si no. En la v8 con la capa 67, la última de la pantalla «Ayuda» (6v8.40 punto 4)."""
@@ -504,24 +510,21 @@ def caso_2(b, port):
             p.pg.locator('#u4x').click(); p.pg.wait_for_timeout(500)
             ok(R, f'main_{h}_{lang}_accion_no_abre', not p.ev("()=>__U.abierta()||!!document.querySelector('textarea')"))
             p.cerrar()
-            # la hoja de Ajustes desde la bienvenida
-            p = Pag(b, pm, host=h, lang=lang, st=bienv(lang)); pags.append(p); p.ajustes()
-            f = p.ev("(s)=>__U.filas(s)", '#sheetBody') or []
-            ok(R, f'main_{h}_{lang}_bienvenida_sin_fila', p.ev("()=>__U.abierta()") and len(f) > 3 and f[-1]['t'] != nombre and not any(x['a'] == accion for x in f),
-               [x['t'] for x in f[-2:]])
+            # v7.116 · spec 6bx.4: desde la bienvenida Ajustes no abre (antes era una hoja con sus filas); sin Ajustes no hay fila
+            p = Pag(b, pm, host=h, lang=lang, st=bienv(lang)); pags.append(p)
+            ok(R, f'main_{h}_{lang}_bienvenida_ajustes_no_abre', p.ajustes_no_abre())
             p.cerrar()
-        # desde Armá tu plan (ES)
+        # desde Armá tu plan (ES): igual (6bx.4)
         p = Pag(b, pm, host=h); pags.append(p)
-        p.ev("()=>wizOpen()"); p.pg.wait_for_timeout(500); p.ajustes()
-        f = p.ev("(s)=>__U.filas(s)", '#sheetBody') or []
-        ok(R, f'main_{h}_arma_sin_fila', p.ev("()=>__U.abierta()") and len(f) > 3 and f[-1]['t'] != tx('fb_door', 'es'), [x['t'] for x in f[-2:]])
+        p.ev("()=>wizOpen()"); p.pg.wait_for_timeout(500)
+        ok(R, f'main_{h}_arma_ajustes_no_abre', p.ajustes_no_abre())
         p.cerrar()
-    # control: con BETA=true la hoja desde la bienvenida sí la trae
-    p = Pag(b, port, st=bienv()); pags.append(p); p.ajustes()
-    ok(R, 'control_beta_bienvenida_con_fila', p.fila_contanos('#sheetBody') is not None)
+    # con BETA=true tampoco se abre Ajustes en la bienvenida ni en Armá tu plan (6bx.4; antes eran los controles «con fila»)
+    p = Pag(b, port, st=bienv()); pags.append(p)
+    ok(R, 'beta_bienvenida_ajustes_no_abre', p.ajustes_no_abre())
     p.cerrar()
-    p = Pag(b, port); pags.append(p); p.ev("()=>wizOpen()"); p.pg.wait_for_timeout(500); p.ajustes()
-    ok(R, 'control_beta_arma_con_fila', p.fila_contanos('#sheetBody') is not None)
+    p = Pag(b, port); pags.append(p); p.ev("()=>wizOpen()"); p.pg.wait_for_timeout(500)
+    ok(R, 'beta_arma_ajustes_no_abre', p.ajustes_no_abre())
     p.cerrar()
     # control: el mismo botón puesto a mano sí abre la hoja con BETA=true (así «no abre nada» con BETA=false dice algo)
     p = Pag(b, port); pags.append(p); p.ajustes()

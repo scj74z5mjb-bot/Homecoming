@@ -1079,7 +1079,8 @@ async def u3_10(nueva):
     """U3 prueba 10 · reglas 2, 4 y 7 (ESTADO §7b, §9): a 320×568, 360 y 390, de día y de noche, en español y en inglés: «Ya pagué» visible sin desplazar
     con la tarjeta de instalar puesta y, por separado, con la de copia, las dos sin la tarjeta del nombre (nameAsked true); en la misma corrida, el control
     sin tarjeta, donde «Ya pagué» también está visible. Nada se sale ni se corta (tarjeta y hoja de «Cómo»). La de Android a 320×568 (ES y EN).
-    Paridad ES/EN de las claves nuevas, con las frases del spec tal cual (menos inst_s1–inst_s3, provisionales), y ninguna clave empieza con «ins_».
+    Paridad ES/EN de las claves nuevas, con las frases del spec tal cual (menos inst_s1–inst_s3, provisionales), y ninguna clave empieza con «ins_»
+    salvo `ins_bad` (v7.116, spec 6bu.16 y 6bu.11, con su texto).
     Se rompe si… se usa «ins_», un texto se sale solo en inglés, o la tarjeta empuja «Ya pagué» fuera de la pantalla a 320."""
     R = {}
     ctx, pg, errs = await nueva()
@@ -1093,7 +1094,12 @@ async def u3_10(nueva):
         malos = [k for k, v in ESPERADOS[L].items() if (d[L].get(k) if k in d[L] else dd.get(k)) != v]
         R[f'ok_u3_10_textos_del_spec_{L}'] = malos == []
         R[f'u3_10_textos_distintos_{L}'] = malos
-    R['ok_u3_10_ninguna_clave_ins_'] = d['ins'] == []
+    # v7.116 · spec 6bu.16 (b2-5, Wil 13 nov) y 6bu.11: `ins_bad` es la única clave «ins_» aprobada, con su texto en los dos idiomas; cualquier otra sigue
+    # haciendo fallar la prueba
+    R['ok_u3_10_ninguna_clave_ins_'] = sorted(d['ins']) == ['ins_bad', 'ins_bad']
+    R['info_u3_10_claves_ins_'] = sorted(set(d['ins']))
+    ib = await pg.evaluate("()=>[I18N.es.ins_bad,I18N.en.ins_bad]")
+    R['ok_u3_10_ins_bad_texto_del_spec'] = ib == ['La póliza tiene que ser menos que la cuota.', 'Insurance must be less than the installment.']
     R['errores_u3_10_textos'] = errs; await ctx.close()
     for W, H in ((320, 568), (360, 740), (390, 844)):
         for tema in ('light', 'dark'):

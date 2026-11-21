@@ -26,7 +26,7 @@ while True:
     try: srv = ThreadingHTTPServer(('127.0.0.1', port), functools.partial(H, directory=CARPETA)); break
     except OSError: continue
 threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http://127.0.0.1:{port}'
-YM = '2026-10'; NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde']
+YM = '2026-10'; NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde']
 FILAS = "()=>monthPayments().map(x=>({id:x.d.id,gone:!!x.d.gone,amount:x.amount,paid:!!x.paid}))"
 MES_FIN = "()=>{const P=plan(),e=planEndQ(S.debts,S.budget,S.method,P,monthPayments());return e.m+e.sh}"
 LEER = "k=>localStorage.getItem(k)"
@@ -62,13 +62,24 @@ async def ya_pague(pg, did, monto):
     """«Ya pagué» con la hoja de la app: el monto escrito; intereses y póliza los que trae la hoja. Devuelve la póliza que trajo."""
     await pg.evaluate("([i,a])=>{closeSheet(true);shPay(i,a)}", [did, int(monto)]); await pg.wait_for_timeout(120)
     pol = await pg.evaluate("()=>{const e=document.querySelector('#pIns');return e?e.value:null}")
+    n0 = await pg.evaluate("()=>S.payments.length")
     await pg.evaluate("()=>document.querySelector('[data-action=pay-confirm]').click()"); await pg.wait_for_timeout(150)
+    if await pg.query_selector('#sheet.open [data-action=pay-all]'):
+        await pg.wait_for_timeout(800)  # la respuesta también tiene el freno de 700 ms
+        await pg.evaluate("()=>document.querySelector('#sheet.open [data-action=pay-all][data-v=\"0\"]').click()"); await pg.wait_for_timeout(150)
+    n1 = await pg.evaluate("()=>S.payments.length")
+    if n1 != n0 + 1: raise AssertionError(f'Ya pagué no guardó {did}: {n0} → {n1}')
+    await pg.wait_for_timeout(800)  # la capa 26 no acepta el mismo guardar antes de 700 ms
     await pg.evaluate("()=>closeSheet(true)"); return pol
 
 async def extra(pg, did, monto):
     await pg.evaluate("()=>{closeSheet(true);shExtra()}"); await pg.wait_for_timeout(120)
     await pg.select_option('#xDebt', did); await pg.fill('#xAmt', str(int(monto))); await pg.wait_for_timeout(60)
+    n0 = await pg.evaluate("()=>S.payments.length")
     await pg.evaluate("()=>document.querySelector('[data-action=extra-confirm]').click()"); await pg.wait_for_timeout(150)
+    n1 = await pg.evaluate("()=>S.payments.length")
+    if n1 != n0 + 1: raise AssertionError(f'Pago extra no guardó {did}: {n0} → {n1}')
+    await pg.wait_for_timeout(800)  # la capa 26 no acepta el mismo guardar antes de 700 ms
     await pg.evaluate("()=>closeSheet(true)")
 
 def mes_abs(ym, m): y, mm = map(int, ym.split('-')); k = mm - 1 + m - 1; return '%04d-%02d' % (y + k // 12, k % 12 + 1)
@@ -164,4 +175,7 @@ async def main():
         await b.close()
     print('RESUMEN', json.dumps(cuenta, ensure_ascii=False))
     if os.environ.get('FALLAS'): json.dump(fallas, open(os.environ['FALLAS'], 'w'), ensure_ascii=False, indent=1)
+    # K078 (13 nov): antes salía con código 0 aunque hubiera fallas.
+    assert cuenta['casos'] > 0, 'ronda5/medias_extra.py: no corrió ningún caso'
+    assert not fallas, 'ronda5/medias_extra.py: ' + str(len(fallas)) + ' casos con fallas: ' + ', '.join(str(x['k']) for x in fallas)
 asyncio.run(main())

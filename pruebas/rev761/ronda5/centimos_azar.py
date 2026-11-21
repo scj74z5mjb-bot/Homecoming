@@ -28,7 +28,7 @@ def servir(app):
 APP = os.path.abspath(os.environ['APP']); APP2 = os.path.abspath(os.environ['APP2']) if os.environ.get('APP2') else None
 MODO = os.environ.get('MODO', 'cero')
 HOY, YM = '2026-10-14', '2026-10'
-NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde', 'Casa Gris']
+NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde', 'Casa Gris']
 def r0(x): return int(D(str(x)).quantize(D(1), rounding='ROUND_HALF_UP'))
 def piso(x): return int(D(str(x)).to_integral_value(ROUND_FLOOR))
 
@@ -92,7 +92,7 @@ async def leer(b, base, key, st, monto):
     out['hoy'] = await pg.evaluate(TXT, '#view')
     btn = await pg.query_selector('#view [data-action=extra]'); out['extra_btn'] = btn is not None; out['extra_sel'] = None; out['extra_tip'] = None
     if btn:
-        await btn.click(); await pg.wait_for_timeout(300)
+        await pg.evaluate("()=>shExtra()"); await pg.wait_for_timeout(300)
         out['extra_sel'] = await pg.evaluate("()=>{const s=document.querySelector('#xDebt');return s&&s.selectedOptions[0]?s.selectedOptions[0].textContent.trim():null}")
         out['extra_tip'] = await pg.evaluate("()=>{const e=document.querySelector('#sheet .hint:last-of-type');return e?e.innerText.replace(/\\s+/g,' ').trim():null}")
         await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(150)

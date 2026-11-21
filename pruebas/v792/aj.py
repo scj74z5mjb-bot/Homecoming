@@ -688,7 +688,7 @@ async def c_desde(b):
             if mismo_mes:
                 ok(R, f'desde_{pref}_mismo_mes_hay_fila_tus_deudas', bool(fila), m.get('filas'))
                 if lang == 'es':
-                    ok(R, f'desde_{pref}_mismo_mes_fila_pagadas_este_mes', bool(fila) and 'Pagadas este mes ✓' in fila, fila)
+                    ok(R, f'desde_{pref}_mismo_mes_fila_pagadas_este_mes', bool(fila) and 'Pagadas ✓' in fila, fila)   # v7.116 · 6bw.4 (opción 13): «Pagadas ✓» (antes «Pagadas este mes ✓»)
                 ok(R, f'desde_{pref}_mismo_mes_sin_linea', m['hay'] and m['linea'] is None, m.get('linea'))
                 if etiqueta == '21oct':
                     ok(R, f'desde_{pref}_mismo_mes_te_queda_41292', digitos(m.get('total')) == 41292, m.get('total'))

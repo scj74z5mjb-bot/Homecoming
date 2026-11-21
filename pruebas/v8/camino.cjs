@@ -22,6 +22,15 @@ const N = +(process.env.N || 30);
 const OCHO = [['Tarjeta azul', 'card', 11620000, 36, 148000, 5], ['Tarjeta de la tienda', 'card', 900000, 34, 45000, 8], ['Préstamo personal', 'loan', 3200000, 22, 98000, 12],
   ['Préstamo de la asociación', 'loan', 1800000, 9, 63000, 15], ['Carro', 'loan', 6400000, 12, 190000, 22], ['Celular a plazos', 'loan', 420000, 0, 35000, 3],
   ['Préstamo de mamá', 'loan', 600000, 0, 50000, 28], ['Tarjeta verde', 'card', 2300000, 30, 92000, 18]];
+const K064 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'v7116', 'k064_estados.json'), 'utf8'));
+const N2 = [
+  { k: 'caso14', budget: 23000, debts: [['d0', 'Tarjeta Roja', 'loan', 607000, 36, 18000, 15, 1500], ['d1', 'Banco Azul', 'card', 66000, 24, 5000, 20, 0]], payments: [['p1', 'd1', 5000, 1520, 0], ['p2', 'd1', 5000, 0, 0, true], ['p3', 'd0', 9000, 7500, 1500], ['p4', 'd0', 9000, 9000, 0]] },
+  { k: 't2_entero', budget: 30000, debts: [['d0', 'Banco Azul', 'card', 38000, 24, 5000, 20, 0], ['n2', 'Tarjeta Roja', 'card', 616500, 36, 18000, 15, 0]], payments: [['p1', 'd0', 12000, 1000, 0], ['p2', 'n2', 18000, 18000, 0]] },
+  { k: 'nopf_poliza', budget: 23000, debts: [['d0', 'Préstamo Rojo', 'loan', 607000, 36, 18000, 15, 1500], ['d1', 'Banco Azul', 'card', 71000, 24, 5000, 20, 0]], payments: [['p1', 'd1', 5000, 1520, 0], ['p2', 'd0', 18000, 18000, 0]] },
+  { k: 'sie_todo', budget: 50000, debts: [['d0', 'Tarjeta Roja', 'card', 700000, 36, 18000, 15, 0], ['d1', 'Banco Azul', 'card', 880000, 12, 20000, 20, 0]], payments: [['p1', 'd1', 20000, 9000, 0], ['p2', 'd0', 18000, 18000, 0]] },
+  { k: 'c8_cero_n2_extra', budget: 20000, debts: [['d0', 'Préstamo Azul', 'loan', 0, 24, 5000, 15, 1500], ['d1', 'Tarjeta Roja', 'card', 300000, 36, 15000, 20, 0]], payments: [['p1', 'd0', 1000, 1000, 0], ['p2', 'd0', 50000, 0, 0, true]] },
+  { k: 'c9b_centimos_n2', budget: 16002, debts: [['d0', 'Banco Azul', 'card', 50123, 24, 1002, 20, 0], ['d1', 'Tarjeta Roja', 'card', 300000, 36, 15000, 15, 0]], payments: [['p1', 'd0', 1002, 1002, 0]] }
+];
 const fallas = []; const res = {}; const ok = (k, c, d) => { res[k] = res[k] || { bien: 0, de: 0 }; res[k].de++; if (c) res[k].bien++; else if (fallas.filter(f => f.startsWith(k)).length < 3) fallas.push(k + ': ' + JSON.stringify(d).slice(0, 300)); };
 const DEUDAS = () => { const p = document.querySelector('nav [data-action=tab][data-tab=debts]'); if (p) p.click(); else { tab = 'debts'; render(); } };
 const ESP = () => { const ce = S.debts.filter(d => !(d.balance > .005) && d.type !== 'cuotas').map(d => d.id);
@@ -63,6 +72,17 @@ const PARADAS = () => [...document.querySelectorAll('#view .rc-ruta .rc-parada:n
       await poner(pg, "loadDemo(arg[0]); S.method = arg[1]; const d = S.debts.find(x => x.type !== 'cuotas' && x.balance > .005); if (d) d.balance = 0;", [k, m]); await caso(k + '|' + m + '|una en ₡0'); }
     await poner(pg, "loadDemo('split'); S.method = 'avalanche';", 0); await caso('empate');
     ok('A el empate tiene dos deudas con el mismo mes', await pg.evaluate(() => { const m = tlData().live.map(x => x.m); return new Set(m).size < m.length; }), {});
+    await pg.clock.setFixedTime(new Date('2026-10-14T10:00:00-06:00'));
+    for (const [k, c] of Object.entries(K064)) {
+      await poner(pg, "loadDemo('base'); S.debts = arg.hoy; S.payments = arg.ps; S.budget = arg.bud; S.method = arg.met; fixCols(S);", c);
+      await caso('k064-' + k);
+    }
+    for (const c of N2) {
+      const arg = { budget: c.budget, debts: c.debts.map(([id, name, type, balance, apr, min, due, ins]) => ({ id, name, type, balance, apr, min, due, ins, onb: false })),
+        payments: c.payments.map(([id, debt, total, interest, ins, extra], i) => ({ id, debt, total, interest, ins, extra: !!extra, date: '2026-10-15' })) };
+      await poner(pg, "loadDemo('base'); S.debts = arg.debts; S.payments = arg.payments; S.budget = arg.budget; S.method = 'snowball'; fixCols(S);", arg);
+      await caso('n2-' + c.k);
+    }
     for (let k = 0; k < N; k++) {
       await poner(pg, "let s = 7919 * (arg + 1) + 20261114; const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296, ri = (a, b) => Math.round(a + rnd() * (b - a)); const n = ri(2, 9); loadDemo('base'); S.debts = Array.from({ length: n }, (_, i) => { const card = rnd() < .5, bal = ri(1, 80) * 100000, apr = card ? ri(20, 36) : ri(0, 30); return { id: 'z' + (i + 1), name: 'Deuda ' + (i + 1), type: card ? 'card' : 'loan', balance: bal, apr, min: Math.max(10000, Math.round(bal * (card ? .04 : (.015 + rnd() * .04)) / 500) * 500), due: ri(1, 28), ins: 0 }; }); S.payments = []; S.budget = S.debts.reduce((a, d) => a + d.min, 0) + ri(0, 30) * 10000; S.method = rnd() < .5 ? 'snowball' : 'avalanche'; fixCols(S);", k);
       await caso('azar-' + k); }

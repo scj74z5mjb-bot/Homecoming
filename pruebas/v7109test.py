@@ -42,6 +42,8 @@ Lo que mide (6bh.4, puntos 1 a 6):
          una». Todo lo demás de Deudas (antes de «Tus deudas» y desde «+ Agregar una deuda»), renglón por renglón, igual que la base.
        · El porcentaje del camino (6bl.2: igual al de la base o uno menos) se lee en Progreso, donde sigue (6bq.5b 2: «las cifras
          quitadas siguen en Progreso»), y el de la base en Progreso tiene que ser el que la base decía en Hoy.
+       · v7.116 · spec 6bz.2: en «Tus deudas», la deuda cuya fila de «Pagos de este mes» está ✓ con «pagado el …» dice eso mismo en vez de
+         «toca pagar el N» (y la base, «toca pagar el N»); las demás, «toca pagar el N». Lo demás de cada deuda se compara igual (deudas_6bz).
      Medido el 11 nov con 138b78d0: pasa. Falla con la v7.113 (eb7fd82d: Hoy trae las dos cajitas y Deudas el carrusel), con la v7.108
      como app nueva (₡47,110) y con un mutante de la v7.114 que suma ₡1 al saldo de cada fila de «Tus deudas».
   6. e124 (mínimo de ₡67,089.25 que solo paga su mínimo) pide ₡67,090 en la fila y en «Ya pagué»; el ejemplo de 6bd.3 (₡200.50
@@ -49,6 +51,8 @@ Lo que mide (6bh.4, puntos 1 a 6):
   0. p0_pago_se_anota: tocar «Anotar el pago» con lo que pide la app, con lo exacto del banco, o con un monto cuyo interés y póliza
      (los que puso la hoja) suman ese monto o menos, anota el pago. Si no, la persona no puede pagar lo que se le pide. Los demás
      rechazos (pago a medias menor que la póliza) se imprimen en info_pago_no_se_anota.
+     v7.116 · spec 6bu.17 y 116-Q25: un monto de menos de ₡1 (que no es el saldo exacto de una deuda de menos de ₡1) NO se anota:
+     p0b_menos_de_un_colon_no_se_anota (sale con «banco» cuando lo del mes ya está pagado: lo que cobra el banco queda en ₡0.01).
   0b. nadie_queda_debiendo (la condición de Wilmer para aprobar la regla, 6 nov; hace fallar): cada mes de cada estado, quien paga
      justo lo que pide la fila en «Ya pagué» (o, después de un pago a medias y «No» a «¿Pagaste todo?», justo lo que dice «Faltan»)
      (a) le paga a esa deuda este mes por lo menos c, al céntimo, y (b) si el motor la deja en cero este mes, queda en ₡0.00. Si la
@@ -317,7 +321,7 @@ LEER = r"""()=>{
  cerrar();try{shMonth();}catch(e){o.monthErr=e.message;}
  if(sheetOpen()&&document.getElementById('mpHero')){const h=document.getElementById('mpHero');
    o.month={lab:N((h.querySelector('.mx-lab')||{}).innerText),big:N((h.querySelector('.big')||{}).innerText),hint:N((h.querySelector('.hint')||{}).innerText),
-     rows:[...document.querySelectorAll('#payList .mp-row')].map(r=>({id:r.getAttribute('data-id'),done:r.classList.contains('done'),amt:N(r.querySelector('.mp-r .amt').innerText),sm:N(r.querySelector('.mp-r small').innerText)})),
+     rows:[...document.querySelectorAll('#payList .mp-row')].map(r=>({id:r.getAttribute('data-id'),done:r.classList.contains('done'),amt:N(r.querySelector('.mp-r .amt').innerText),sm:N(r.querySelector('.mp-r small').innerText),txt:N(r.innerText)})), /* v7.116 · 6bz.2: txt, la fila entera (trae «pagado el …» si está pagada) */
      pay:(b=>b?{id:b.getAttribute('data-id'),a:b.getAttribute('data-amount')}:null)(document.getElementById('mpPay')),text:hoja()};
    const b=document.getElementById('mpPay');if(b){b.click();const f=document.getElementById('pTotal');o.yapague=f?{id:b.getAttribute('data-id'),v:f.value}:null;}}
  cerrar();try{shPerDay();o.perday=hoja();}catch(e){o.perday=null;}
@@ -820,6 +824,10 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
                 mt = R.get('v') if R.get('v') is not None else float(str(R.get('v0') or 0).replace(',', ''))
                 ip = sum(float(str(z).replace(',', '') or 0) for z in (R.get('int'), R.get('ins')) if z not in (None, ''))
                 nom0 = 'p0_pago_se_anota' if acc in ('propuesto', 'banco', 'parcial_faltan') or ip <= mt + 0.005 else 'info_pago_no_se_anota'
+                # v7.116 · spec 6bu.17 (Wil, «Sí, mínimo ₡1») y 116-Q25: un monto mayor que 0 y menor que ₡1 no se anota (sale ob_err), salvo que sea
+                # justo el saldo de una deuda de menos de ₡1. Pasa con «banco» cuando lo de este mes ya está pagado (banco = ₡0.01): ahí no anotar es lo correcto
+                menos1 = 0 < mt < 1 and not (dd and abs(mt - dd['balance']) < 0.005)
+                if menos1: nom0 = 'p0b_menos_de_un_colon_no_se_anota'
                 if not nuevos and nom0 == 'p0_pago_se_anota':
                     ins0 = float(str(R.get('ins') or 0).replace(',', '') or 0)
                     tipo = ('saldo_menor_que_lo_pedido' if re.search(r'debe ₡|owes ₡', R.get('txt') or '') else 'poliza_mayor_que_el_monto' if ins0 > mt + 0.005
@@ -827,7 +835,7 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
                     serie['p0_tipos'][tipo] = serie['p0_tipos'].get(tipo, 0) + 1
                 if len(nuevos) == 1 and not R.get('pregunta'):
                     await ver_caja(pg, P, R, r['id'], Sy, dia, {**ej, 'acc': acc})
-                P.cumple(nom0, bool(nuevos), 0, {**ej, 'deuda': r['id'], 'acc': acc, 'monto': mt, 'int': R.get('int'), 'ins': R.get('ins'), 'hoja': R.get('txt')})
+                P.cumple(nom0, (not nuevos) if menos1 else bool(nuevos), 0, {**ej, 'deuda': r['id'], 'acc': acc, 'monto': mt, 'int': R.get('int'), 'ins': R.get('ins'), 'hoja': R.get('txt')})
                 # números que se arrastran: pagar lo que pide la app en una deuda que el motor deja en cero este mes no la deja en ₡0
                 fr = next((f for f in rf['filas'] if f['id'] == r['id']), None)
                 dy = next((z for z in Sy['debts'] if z['id'] == r['id']), None)
@@ -904,7 +912,12 @@ CAJITAS_QUITADAS = ('Ahorro de emergencia', 'Emergency fund', 'Se va primero', '
 YP_TITULO = re.compile(r'^(¿Ya pagaste|Did you pay)')
 YP_BOTONES = ('Sí', 'Recordame', 'Todavía no', 'Yes', 'Remind me', 'Not yet')
 PCT_PAGADO = re.compile(r'^\d+% (pagado|paid)$')
-TOCA = re.compile(r'(toca pagar el \d+|due the \d+\w*)$')
+TOCA = re.compile(r'(toca pagar el \d+|due on the \d+\w*|pagado el \d+(?: \w+\.)?|paid on (?:the \d+\w*|\w+ \d+))$')
+# v7.116 · spec 6bz.2: con la fila del mes de esa deuda pagada, la fila de Deudas dice paidOn(fecha) («pagado el 5», «pagado el 28 oct.»,
+# «paid on the 5th», «paid on Oct 28») en vez de «toca pagar el {día}»; «la misma condición y la misma fecha» que «Cuánto va a cada deuda este mes»
+PAGADO_6BZ = re.compile(r'^(pagado el \d+(?: \w+\.)?|paid on (?:the \d+\w*|\w+ \d+))$')
+PAGADO_EN_FILA = re.compile(r'(?:^| )(pagado el \d+(?: [a-z]+\.)?|paid on (?:the \d+(?:st|nd|rd|th)|[A-Z][a-z]+ \d+))(?= |$)')
+SOLO_TOCA = re.compile(r'^(toca pagar el \d+|due on the \d+\w*)$')
 VISTAS = ('Ver todas en lista', 'Ver de a una', 'See all as a list', 'See one at a time')
 
 
@@ -958,7 +971,31 @@ def tus_deudas_lista(L):
     return L[:i + 1], [(d['nombre'], d['saldo'], d['toca']) for d in deudas], L[j:], otros
 
 
-def comparar_hoy_deudas(V, Vb, nums):
+def deudas_6bz(nueva, base, V, debts):
+    """v7.116 · spec 6bz.2. Para cada deuda de «Tus deudas» de la app nueva: si su fila de «Pagos de este mes» está ✓ y dice paidOn (6bt.2),
+    la fila de Deudas tiene que decir exactamente eso (y la base, de antes de 6bz, «toca pagar el N»); si no, «toca pagar el N». Devuelve
+    (la lista nueva con lo de 6bz cambiado por lo que dice la base, para compararla igual que antes; lo que falla; las filas de 6bz)."""
+    ids = {d['name']: d['id'] for d in debts}
+    filas = {r['id']: r for r in ((V.get('month') or {}).get('rows') or [])}
+    out, malos, hechas = [], [], []
+    for k, (nm, sal, toca) in enumerate(nueva):
+        r = filas.get(ids.get(nm))
+        m = PAGADO_EN_FILA.search(((r or {}).get('txt') or '').replace('\n', ' ')) if r and r['done'] else None
+        esp = m.group(1) if m else None
+        tb = base[k][2] if k < len(base) else None
+        if esp:
+            hechas.append({'deuda': nm, 'fila_deudas': toca, 'pagos_del_mes': esp, 'base': tb})
+            if toca != esp or not SOLO_TOCA.match(tb or ''):
+                malos.append({'deuda': nm, 'fila_deudas': toca, 'tenia_que_decir': esp, 'base': tb})
+            out.append((nm, sal, tb))
+        else:
+            if not SOLO_TOCA.match(toca or ''):
+                malos.append({'deuda': nm, 'fila_deudas': toca, 'tenia_que_decir': 'toca pagar el …', 'fila_pagos_del_mes': r})
+            out.append((nm, sal, toca))
+    return out, malos, hechas
+
+
+def comparar_hoy_deudas(V, Vb, nums, debts=()):
     """Lo que cambia en Hoy y Deudas contra la base además de lo que 6bq.5b 1 y 2 y 6bo.1 mandan. Devuelve (lista de lo que falla, información)."""
     otros, info = [], {}
     T = lambda L: [tapar(x, nums) for x in L]
@@ -984,7 +1021,12 @@ def comparar_hoy_deudas(V, Vb, nums):
     else:
         info['deudas'] = {'nueva': dn[1], 'base': db[1]}
         if dn[3]: otros.append('deudas_trae_algo_que_6bq5b1_quito'); info['deudas_de_mas'] = dn[3]
-        if not dn[1] or dn[1] != db[1] or any(None in d for d in dn[1]): otros.append('tab_debts_tus_deudas')
+        # v7.116 · 6bz.2: «pagado el …» donde la fila del mes está pagada (y en ningún otro lado); lo demás de cada deuda, igual que la base
+        n6, m6, h6 = deudas_6bz(dn[1], db[1], V, debts)
+        info['deudas_6bz'] = h6
+        if m6: otros.append('deudas_6bz'); info['deudas_6bz_mal'] = m6
+        if not h6: otros.append('deudas_6bz_sin_ninguna_pagada')   # el montaje: en azar18 hay filas del mes pagadas; si no, 6bz no se mide
+        if not dn[1] or n6 != db[1] or any(None in d for d in n6): otros.append('tab_debts_tus_deudas')
         if T(dn[0]) != T(db[0]) or T(dn[2]) != T(db[2]):
             otros.append('tab_debts'); info['dif_debts'] = [x for x in T(dn[0] + dn[2]) if x not in T(db[0] + db[2])][:6] + ['···'] + [x for x in T(db[0] + db[2]) if x not in T(dn[0] + dn[2])][:6]
     return otros, info
@@ -1136,7 +1178,7 @@ async def fijos_correr(pg, pgb, P, R):
             if t == 'progress': continue   # v7.111 · spec 6cb: Progreso «Y2» cambia contra la v7.108 por su lado (las cifras de abajo sí se comparan)
             if t in ('today', 'debts'): continue   # v7.114 · spec 6bq.5b 1, 2 y 7: se comparan abajo, con lo que M1 y M2 quitaron apartado
             if tapar(V['tabs'][t], nums) != tapar(Vb['tabs'][t], nums): otros.append('tab_' + t)
-        o2, i2 = comparar_hoy_deudas(V, Vb, nums)
+        o2, i2 = comparar_hoy_deudas(V, Vb, nums, S.get('debts') or [])
         otros += o2; f5['hoy_y_deudas'] = i2
         for t in V['texts']:
             if tapar(V['texts'][t] or '', nums) != tapar(Vb['texts'][t] or '', nums): otros.append('hoja_' + t)
@@ -1308,7 +1350,7 @@ async def main():
                                  'casos_fijos': {k: v['ok'] for k, v in R['nadie_queda_debiendo_fijos'].items()}}
     R['errores'] = ERRS[:10]
     puntos = {
-        '0': ['p0_pago_se_anota', 'nadie_queda_debiendo', 'm1_pregunta_sin_faltar', 'm2_quincena_mitad1_filas', 'm2_quincena_mitad2_filas',
+        '0': ['p0_pago_se_anota', 'p0b_menos_de_un_colon_no_se_anota', 'nadie_queda_debiendo', 'm1_pregunta_sin_faltar', 'm2_quincena_mitad1_filas', 'm2_quincena_mitad2_filas',
               'b4_caja_baja_vs_historial', 'b4_caja_horas_vs_historial'],
         'ref': [k for k in P.d if k.startswith('ref_')],
         '1': ['p1_falta_banco', 'p1_ok_banco'],

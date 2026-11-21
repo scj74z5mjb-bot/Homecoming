@@ -12,6 +12,7 @@ Qué mide:
      y «proTour» de la capa 69 (spec 6v8.45 punto 1, 20 nov) (ninguna otra):
      «diaOk» = true (spec 6bo.8 a.4: el día de pago se contesta en la bienvenida) y «nudge» = {yp: el próximo día de pago} (spec 6bo.2 regla 8: la marca
      de «¿Ya pagaste?»; la tarjeta no sale en ese período). Con la v7.113 falla: no guarda ninguna de las dos.
+     Desde la v7.116 también «startAt» = el día de hoy (spec 6bu.18, 116-Q19: se escribe una vez al terminar la bienvenida). Con la v7.115 falla.
 Sin cubrir aquí (dicho en el informe): ¿Y si…? y Armá tu plan con 260 (la regla de 40 horas no tiene un caso armado).
 Con la v7.65 falla: no hay «Horas que trabajás a la semana» ni pregunta de horas; la revelación divide entre 173.
 Mutantes: 4,33 o 4 en vez de 52 ÷ 12; floor; la revelación con 173; onbFinish con 173.
@@ -25,8 +26,9 @@ TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress'
 CLAVES_V765 = sorted(['aguinaldo', 'budget', 'cur', 'debts', 'essentials', 'fund', 'hours', 'lang', 'method', 'name', 'nameAsked', 'onboarded', 'payday',
                       'payments', 'planDone', 'salary', 'theme', 'yearly'])
 CLAVES_V7114 = sorted(CLAVES_V765 + ['diaOk', 'nudge'])   # spec 6bo.8 a.4 y 6bo.2 regla 8 (v7.114)
+CLAVES_V7116 = sorted(CLAVES_V7114 + ['startAt'])   # spec 6bu.18 (116-Q19): S.startAt se escribe una vez al terminar la bienvenida (onbFinish)
 # 20 nov (spec 6v8.45 punto 1, sin PRO): la capa 69 prende el PRO para todos y lo guarda: S.pro (con on = true) y S.proTour. Ninguna otra. «proBeta» ya no se escribe.
-CLAVES_V8 = sorted(CLAVES_V7114 + ['pro', 'proTour'])
+CLAVES_V8 = sorted(CLAVES_V7116 + ['pro', 'proTour'])
 
 
 def marca_yp_bien(S, hoy='2026-10-02'):
@@ -98,6 +100,7 @@ async def caso(nueva):
             if debt == 1000000 and h == '40':
                 R['ok_13_claves'] = bool(S) and sorted(k for k in S if k not in ('tips', 'toured')) == CLAVES_V8
                 R['ok_13_pro_prendido'] = bool(S) and isinstance(S.get('pro'), dict) and S['pro'].get('on') is True   # 6v8.45 punto 1
+                R['ok_13_startAt_hoy'] = bool(S) and S.get('startAt') == '2026-10-02'   # spec 6bu.18: AAAA-MM-DD con localISO, el día del reloj fijo
                 R['ok_13_diaOk_y_marca'] = bool(S) and S.get('diaOk') is True and marca_yp_bien(S)   # spec 6bo.8 a.4 y 6bo.2 regla 8
                 R['info_13_claves'] = S and sorted(S)
                 R['info_13_marca'] = S and {'diaOk': S.get('diaOk'), 'nudge': S.get('nudge'), 'payday': S.get('payday')}

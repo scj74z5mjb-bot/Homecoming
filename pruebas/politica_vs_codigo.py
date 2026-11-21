@@ -24,9 +24,12 @@ apis = re.findall(r'(fetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource
 fetch_targets = set(re.findall(r'fetch\(\s*([A-Za-z_]+)', idx))
 chk(fetch_targets <= {'CAL_API', 'API'}, f'fetch a destinos nuevos: {fetch_targets}')
 chk(not [a for a in apis if a != 'fetch('], f'otras APIs de red: {set(apis)}')
-# 2. Ningun dominio externo cargado (fuentes, analitica, anuncios); solo xmlns de SVG y wa.me
+# 2. Ningun dominio externo cargado (fuentes, analitica, anuncios); solo xmlns de SVG, wa.me y el enlace aprobado de la capa 82
 urls = set(re.findall(r'https?://([a-zA-Z0-9.-]+)', idx))
-chk(urls <= {'www.w3.org', 'wa.me'}, f'dominios externos en la app: {urls - {"www.w3.org", "wa.me"}}')
+kofi = "const KOFI = 'https://ko-fi.com/homecomingcr';"
+enlaces_kofi = re.findall(r'https?://ko-fi\.com[^\'"`\s<]*', idx)
+chk(urls <= {'www.w3.org', 'wa.me', 'ko-fi.com'} and (not enlaces_kofi or (enlaces_kofi == ['https://ko-fi.com/homecomingcr'] and idx.count(kofi) == 1)),
+    f'dominios externos en la app: {urls - {"www.w3.org", "wa.me", "ko-fi.com"}} o Ko-fi fuera de la capa 82')
 chk(not re.search(r'document\.cookie\s*=', idx), 'la app escribe cookies')
 # 3. Respaldo cifrado (politica aprobada por Wil el 20 nov 2026, 07:21Z). Reemplaza «el respaldo sigue apagado».
 # 3a. «menos tu nombre, el idioma y el tema»
@@ -125,6 +128,37 @@ chk(m is not None, 'no encontre remindersICS')
 titulos = re.findall(r'title=(t\([^;]*?\))[,;]', cuerpo)
 chk(sorted(set(titulos)) == ["t('rem_pay_title')", "t('rem_title',{name:d.name})"], f'el titulo del calendario cambio: {titulos}')
 chk(all(x in ("'SUMMARY:'+icsEsc(title)",) for x in re.findall(r"'SUMMARY:'\+[^,]*", cuerpo)), 'el SUMMARY del calendario cambio')
+# 9 y 10 (spec 6v8.11 g, S2): lo que el servidor del calendario guarda. Se lee de la misma copia: ../servidor/calendario.mjs y ../app/privacidad.html
+_raiz = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), '..')
+_cal, _pol = os.path.join(_raiz, 'servidor', 'calendario.mjs'), os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'privacidad.html')
+cal = open(_cal, encoding='utf-8').read() if os.path.exists(_cal) else ''
+pol = re.sub(r'<[^>]+>', '', open(_pol, encoding='utf-8').read()) if os.path.exists(_pol) else ''
+chk(cal and pol, 'no encontre servidor/calendario.mjs o app/privacidad.html junto a la app')
+chk('Ko-fi' in pol, 'la política no nombra Ko-fi y la capa 82 sí enlaza a ese sitio')
+# 9. Los días sin uso: si el servidor borra solo, la política dice el mismo número; si la política lo dice, el servidor lo hace
+m = re.search(r'diasSinUso:\s*(\d+)', cal); n_srv = m.group(1) if m else None
+m = re.search(r'(\d+) días sin que', pol); n_pol = m.group(1) if m else None
+chk(n_srv == n_pol, f'días sin uso: el servidor dice {n_srv}, la política dice {n_pol}')
+if n_srv: chk(re.search(r'tienda\.del\(k\)', cal) and 'r.data.u < limite' in cal, 'el servidor ya no borra los calendarios sin uso')
+# 10. El IP: el servidor solo guarda su huella, la borra a más tardar al día siguiente, y la política lo dice
+usa_ip = re.search(r'\bop\.ip\b|\bcontext\.ip\b|\bip\b', cal)
+if usa_ip:
+    usos = [l.strip() for l in cal.split('\n') if re.search(r'\bip\b', l) and not l.strip().startswith('//')]
+    # el IP solo entra a la huella (SHA-256 o HMAC con sal) o pasa de una función a otra; nunca va a la tienda ni a una clave tal cual
+    # (desde 8842212f la huella es crypto.subtle.sign('HMAC', llave, …ip…) con la sal del día)
+    # se quitan de cada renglón los usos permitidos (y el comentario); si todavía queda «ip», es un uso fuera de la huella
+    PERMITIDOS = [r"subtle\.sign\('HMAC', \w+, new TextEncoder\(\)\.encode\('ip:' \+ \(ip \|\| '[^']*'\)\)\)", r"\b(huella|hmac|HMAC|firma)\w*\([^()]*\)", r"^\s*(async\s+)?function \w+\([^)]*\)", r"\b\w+\(tienda, op\.ip, ahora\)"]
+    def resto(u):
+        u = re.sub(r"//.*$", '', u)
+        for x in PERMITIDOS: u = re.sub(x, '', u)
+        return u
+    raros = [u for u in usos if re.search(r'\bip\b', resto(u))]
+    chk(not raros, f'el servidor usa el IP fuera de la huella: {raros}')
+    chk(not re.search(r"tienda\.set\([^;]*\bip\b", cal), 'el servidor guarda el IP en la tienda')
+    chk("for (const k of await tienda.list('n/h/')) if (k.slice(4, 17) < hh) await tienda.del(k);" in cal and "schedule: '@daily'" in open(os.path.join(_raiz, 'netlify', 'functions', 'cal-limpiar.mjs'), encoding='utf-8').read(), 'las huellas del IP ya no se borran cada día')
+chk(bool(usa_ip) == ('huella de tu IP' in pol), 'la política y el servidor no dicen lo mismo de la huella del IP')
+# la limpieza corre una vez al día (medianoche UTC): una huella puede vivir hasta unas 48 h; la política dice «en menos de dos días»
+if usa_ip: chk('La borra en menos de dos días' in pol, 'la política no dice cuánto vive la huella del IP («La borra en menos de dos días»)')
 if fallas:
     print('FALLA:'); [print(' -', f) for f in fallas]; sys.exit(1)
 print('OK: la politica coincide con el codigo (8 grupos; el 3 es el respaldo cifrado)')

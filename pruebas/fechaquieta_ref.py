@@ -1273,13 +1273,13 @@ def pruebas_8e9(semilla=89, n=1500):
     El orden del reparto del mes 1 sale de los saldos con que empezó el mes (base F1 + capital de la plata extra)."""
     print('== 8e.9 H8: la plata extra a otra deuda no cambia la deuda del mes ==')
     hoy = '2026-10-14'
-    # (a) El ejemplo del spec (ysi_azar.py, semilla 41, caso 97): bola de nieve, ₡152,001 al mes. Visa Roja ₡181,000 al 12 % y
-    #   Banco Azul ₡268,000 al 30 % (cuota ₡27,000). El spec no da el mínimo de Visa Roja: le pongo ₡9,050 (5 %); con cualquier
-    #   mínimo menor que ₡125,001 el mes pide ₡125,001 a Visa Roja (la más chica después de mínimos) y ₡27,000 a Banco Azul.
-    #   Se pagan las dos el 14 (interés del mes: Visa 1,810; Banco 6,700) y después ₡100,000 de plata extra a Banco Azul.
-    #   Hoy: Visa 181,000 + 1,810 - 125,001 = 57,809; Banco 268,000 + 6,700 - 27,000 - 100,000 = 147,700.
-    #   Base F1: Visa 181,000; Banco 147,700 + 20,300 = 168,000 (más chica que Visa: sin la regla pasa a ser la deuda del mes).
-    #   Con la regla se ordena con 168,000 + 100,000 = 268,000: Visa sigue primero y las partes suman ₡152,001.
+    # (a) El ejemplo del spec (ysi_azar.py, semilla 41, caso 97): bola de nieve, ₡152,001 al mes. Tarjeta Roja ₡181,000 al 12 % y
+    #   Banco Azul ₡268,000 al 30 % (cuota ₡27,000). El spec no da el mínimo de Tarjeta Roja: le pongo ₡9,050 (5 %); con cualquier
+    #   mínimo menor que ₡125,001 el mes pide ₡125,001 a Tarjeta Roja (la más chica después de mínimos) y ₡27,000 a Banco Azul.
+    #   Se pagan las dos el 14 (interés del mes: Tarjeta 1,810; Banco 6,700) y después ₡100,000 de plata extra a Banco Azul.
+    #   Hoy: Tarjeta 181,000 + 1,810 - 125,001 = 57,809; Banco 268,000 + 6,700 - 27,000 - 100,000 = 147,700.
+    #   Base F1: Tarjeta 181,000; Banco 147,700 + 20,300 = 168,000 (más chica que Tarjeta: sin la regla pasa a ser la deuda del mes).
+    #   Con la regla se ordena con 168,000 + 100,000 = 268,000: Tarjeta sigue primero y las partes suman ₡152,001.
     V = deuda('v', 57809, 12, 9050); B = deuda('b', 147700, 30, 27000)
     ps = [pago_normal('v', '2026-10-14', 125001, 1810), pago_normal('b', '2026-10-14', 27000, 6700),
           pago_normal('b', '2026-10-14', 100000, extra=True)]
@@ -1292,7 +1292,7 @@ def pruebas_8e9(semilla=89, n=1500):
     assert con == {'v': D(125001), 'b': D(27000)}, con
     assert sin != con and sin['b'] > 27000, sin    # sin la regla Banco Azul vuelve a pedir lo de más: la prueba puede fallar
     r, _ = terminas([V, B], ps, hoy, 152001, 'snowball', h4=True, h8=True, detalle=True)
-    assert r['hits'][0] == ['v'], r['hits'][0]     # el mes 1 de «Lo de más va a» (F6): Visa Roja
+    assert r['hits'][0] == ['v'], r['hits'][0]     # el mes 1 de «Lo de más va a» (F6): Tarjeta Roja
     print('  (a) ejemplo del spec ok: partes', {k: int(v) for k, v in con.items()}, '(sin la regla:', {k: int(v) for k, v in sin.items()}, ')')
     # (b) Al azar: pagos de este mes (nada, a medias, justo y a veces de más) y después plata extra a una deuda (la plata extra
     #   baja la base F1 de esa deuda, que no la cuenta). Con la regla:

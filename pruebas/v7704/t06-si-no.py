@@ -75,7 +75,13 @@ async def caso(nueva):
             P = await estado_pantalla(pg); g = await guardado(pg)
             R[f'info_{k}_despues'] = P
             R[f'ok_{k}_nada_guardado'] = registros(g) == [] and saldo(g, 't') == 1000000
-            R[f'ok_{k}_sin_aviso'] = not P.get('aviso')
+            # Puesta al día (12 nov) · spec 6br.2, v7.115 (B-1, K087): «Un logro a la vista se va siempre al abrir una hoja o una confirmación y vuelve
+            # cuando no queda nada abierto». El estado gana «Tu plan armado» al cargar; con la v7.114 ese aviso se quedaba encima del formulario
+            # (tenía menos de 300 ms) y se iba solo; con la v7.115 se va a la fila y vuelve al cerrar el formulario. Lo que se mide sigue igual:
+            # cerrar el formulario sin anotar no deja NINGÚN aviso que no sea un logro (ni «Pago anotado…» ni otro).
+            logro = await pg.evaluate("()=>t('ach_new',{name:'\u0001'}).split('\u0001')[0]")
+            R[f'info_{k}_avisos_que_no_son_logro'] = [a for a in ([P.get('aviso')] + list(P.get('avisos', []))) if a and not (logro and a.startswith(logro))]
+            R[f'ok_{k}_sin_aviso'] = bool(logro) and not R[f'info_{k}_avisos_que_no_son_logro']
             R[f'ok_{k}_se_cierra'] = not P.get('hoja_abierta')
         R[f'errores_{k}'] = errs
         await ctx.close()

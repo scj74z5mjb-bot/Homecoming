@@ -163,7 +163,12 @@ async def tarjeta_espera(pg, ms=1500):
 
 
 async def clic_tarjeta(pg, texto):
-    loc = pg.locator('#view .card.nudge').get_by_role('button', name=texto, exact=True)
+    acciones = {'Sí': 'yp-yes', 'Yes': 'yp-yes', 'Anotar': 'yp-log', 'Log': 'yp-log',
+                'Recordame': 'yp-later', 'Remind me': 'yp-later', 'Todavía no': 'yp-not', 'Not yet': 'yp-not'}
+    if texto in acciones:
+        loc = pg.locator(f'#view .card.nudge [data-action={acciones[texto]}]')
+    else:
+        loc = pg.locator('#view .card.nudge').get_by_role('button', name=texto, exact=True)
     if not await loc.count():
         return False
     await loc.first.scroll_into_view_if_needed()
@@ -405,6 +410,7 @@ def sin_fechas(s):
     s = re.sub(r'\b\d{1,2} de (?:%s)\b' % '|'.join(MESES_ES), 'FECHA', s)
     s = re.sub(r'\b(?:%s)\.? \d{4}\b' % '|'.join(m[:3] for m in MESES_ES + ['sept']), 'MES', s, flags=re.I)
     s = re.sub(r'\b(?:lunes|martes|miércoles|jueves|viernes|sábado|domingo) \d{1,2}\b', 'DIA', s)
+    s = re.sub(r'\bpagado el \d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|set|sept|oct|nov|dic)\.', 'FECHA', s)   # v7.115 · spec 6bt.1 (V-1): un pago de otro mes dice el mes («pagado el 30 oct.»); el adelanto del 30 oct lo muestra a propósito
     s = re.sub(r'\b(?:pagado el|toca pagar el|vence el|el) \d{1,2}\b', 'FECHA', s)
     return s
 

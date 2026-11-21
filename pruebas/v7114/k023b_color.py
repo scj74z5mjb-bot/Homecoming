@@ -102,8 +102,8 @@ ESPERA = {
     'medias': dict(filas=[F_INC, F_ESS, ('Tus deudas', 'Pagado ✓', '−₡20,000', True), ('Tus deudas', 'Por pagar', '−₡80,000', False)] + F_AH_MEDIAS + [F_YR],
                    queda='₡362,500', con_ok=2),
     # todo pagado y todo apartado: una fila por renglón, las dos con ✓
-    'lleno': dict(filas=[F_INC, F_ESS, ('Tus deudas', 'Pagadas este mes ✓', '−₡100,000', True), ('Ahorro de emergencia', 'Apartado ✓', '−₡20,000', True), F_YR],
-                  queda='₡362,500', con_ok=2),
+    'lleno': dict(filas=[F_INC, F_ESS, ('Tus deudas', 'Pagadas ✓', '−₡100,000', True), ('Ahorro de emergencia', 'Apartado ✓', '−₡20,000', True), F_YR],
+                  queda='₡362,500', con_ok=2),   # v7.116 · 6bw.4 (opción 13): la fila de deudas dice «Pagadas ✓»
 }
 
 # ---------------------------------------------------------------- leer la pantalla
@@ -250,7 +250,8 @@ def revisar(clave, N, V):
     R['ok_menos'] = bool(oks) and all(f['monto'].startswith(MENOS + '₡') for f in oks)
     # 5 · las cifras: iguales a la versión anterior y a las escritas a mano
     R['cifras'] = cifras(N)
-    R['ok_cifras_igual_anterior'] = cifras(N) == cifras(V)
+    # v7.116 · 6bw.4 (opción 13): la versión anterior dice «Pagadas este mes ✓»; la v7.116 dice «Pagadas ✓». Solo ese rótulo se traduce; lo demás, igual
+    R['ok_cifras_igual_anterior'] = cifras(N) == [tuple('Pagadas ✓' if x == 'Pagadas este mes ✓' else x for x in f) for f in cifras(V)]
     R['ok_cifras_a_mano'] = [(f['nombre'], f['chica'], f['monto'], f['ok']) for f in N['filas']] == E['filas'] and N['total']['monto'] == E['queda'] \
         and N['total']['nombre'] == 'Lo que te queda'
     if not R['ok_cifras_igual_anterior']:

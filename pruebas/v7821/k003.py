@@ -117,13 +117,13 @@ CASOS = {
     'k3_sin_pagos': (U(), [], [('Por pagar −₡30,634', False)], 469366),
     'k3_a_pagada': (U(), [('Tarjeta A', None, None)], [('Pagado ✓ −₡10,300', True), ('Por pagar −₡20,334', False)], 469366),
     'k3_b_a_medias': (U(), [('Tarjeta A', None, None), ('Préstamo B', 10000, False)], [('Pagado ✓ −₡20,300', True), ('Por pagar −₡10,334', False)], 469366),
-    'k3_b_marca': (U(), [('Tarjeta A', None, None), ('Préstamo B', 15000, True)], [('Pagadas este mes ✓ −₡25,300', True)], 474700),
-    'k3_las_dos': (U(), [('Tarjeta A', None, None), ('Préstamo B', None, None)], [('Pagadas este mes ✓ −₡30,634', True)], 469366),
+    'k3_b_marca': (U(), [('Tarjeta A', None, None), ('Préstamo B', 15000, True)], [('Pagadas ✓ −₡25,300', True)], 474700),   # v7.116 · 6bw.4 (opción 13): «Pagadas ✓»
+    'k3_las_dos': (U(), [('Tarjeta A', None, None), ('Préstamo B', None, None)], [('Pagadas ✓ −₡30,634', True)], 469366),   # v7.116 · 6bw.4 (opción 13): «Pagadas ✓»
     'k3_solo_cuotas': (estado([TELE()]), [], [('Por pagar −₡20,000', False)], 480000),
-    'k3_solo_cuotas_pagada': (estado([TELE()]), [('Tele', None, None)], [('Pagadas este mes ✓ −₡20,000', True)], 480000),
+    'k3_solo_cuotas_pagada': (estado([TELE()]), [('Tele', None, None)], [('Pagadas ✓ −₡20,000', True)], 480000),   # v7.116 · 6bw.4 (opción 13): «Pagadas ✓»
     'k3_tarjeta_y_cuotas': (estado([deuda('a', 'Tarjeta A', 'card', 5000, 2000, 5, apr=36), TELE()]), [], [('Por pagar −₡25,150', False)], 474850),
     'k3_cubierto': (CUBIERTO(), [], [('Pagado ✓ −₡95,000', True), ('Por pagar −₡10,000', False)], 395000),
-    'k3_cubierto_tele_pagada': (CUBIERTO(), [('Tele', None, None)], [('Pagadas este mes ✓ −₡105,000', True)], 395000),
+    'k3_cubierto_tele_pagada': (CUBIERTO(), [('Tele', None, None)], [('Pagadas ✓ −₡105,000', True)], 395000),   # v7.116 · 6bw.4 (opción 13): «Pagadas ✓»
     'k3_quitada_grande': (QUITADA(), [], [('Pagado ✓ −₡95,000', True), ('Por pagar −₡25,000', False)], 380000),
     'k3_corto': (estado([deuda('a', 'Tarjeta A', 'card', 500000, 60000, 5, apr=36), deuda('b', 'Préstamo B', 'loan', 500000, 60000, 15, apr=20)]), [],
                  [('Por pagar −₡120,000', False)], 380000),

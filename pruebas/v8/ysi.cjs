@@ -319,7 +319,7 @@ const J = x => JSON.stringify(x), ord = a => J([...a].map(J).sort());
       ok('A al cambiar de pregunta la respuesta entra con un fundido que sube ≤8 px', q1.length > 0 && q1.some(f => f.op < 0.9) && q1.some(f => f.ty > 0.5) && q1.every(f => f.ty <= 8.5) && fin && fin.op > 0.99 && Math.abs(fin.ty) < 0.5, { n: q1.length, minOp: Math.min(...q1.map(f => f.op)), maxTy: Math.max(...q1.map(f => f.ty)), fin });
       ok('A el fundido dura ~220 ms', (durs.some(d => typeof d === 'number' && Math.abs(d - 220) <= 20) || q1.some(f => /0\.22s|220ms/.test(f.td))) && (!mov.length || mov[mov.length - 1].t <= 330), { durs, td: q1[0] && q1[0].td, ultimo: mov.length && mov[mov.length - 1].t });
       await pg.waitForTimeout(300);
-      const q2 = await cuadros("const i = document.getElementById('wAmt'); i.value = '450000'; i.dispatchEvent(new Event('input', { bubbles: true }));");
+      const q2 = await cuadros("const i = document.getElementById('wAmt'); i.value = '15'; i.dispatchEvent(new Event('input', { bubbles: true }));");
       ok('A al escribir el monto, sin fundido', q2.length > 0 && q2.every(f => f.op > 0.99 && Math.abs(f.ty) < 0.5), { mov: q2.filter(f => f.op <= 0.99 || Math.abs(f.ty) >= 0.5).slice(0, 3) });
       const q3 = await cuadros("const r = document.querySelector('#sheet .ys-rango'); if (r) { r.value = String(+r.step * 3); r.dispatchEvent(new Event('input', { bubbles: true })); }");
       ok('A al mover el deslizador, sin fundido', q3.length > 0 && q3.every(f => f.op > 0.99 && Math.abs(f.ty) < 0.5), { mov: q3.filter(f => f.op <= 0.99 || Math.abs(f.ty) >= 0.5).slice(0, 3) });

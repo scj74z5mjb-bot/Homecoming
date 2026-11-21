@@ -174,6 +174,12 @@ async def main(R):
       await A.fill('#dName','Préstamo del carro'); await A.click('#dType [data-v=loan]'); await A.fill('#dBal','4200000'); await A.fill('#dApr','14'); await A.fill('#dMin','95000'); await A.select_option('#dDue','')
       if await A.is_visible('#dIns'): await A.fill('#dIns','12000')
       await A.click('[data-action=debt-save]'); await w(A,400)
+      # v7.116 · 6bu.19 (b1-3): con el día vacío la hoja de la deuda ya no guarda el día 1: sale wz_err_due en dErr, no se anota y la hoja
+      # sigue abierta; con «1» (lo que guardaba la v7.115) se anota y lo de abajo sigue igual
+      WZ_ERR_DUE={'es':'El día que toca pagar va del 1 al 31.','en':'The day the payment is due goes from 1 to 31.'}
+      R['3_dia_vacio']=await A.evaluate("()=>{const e=document.getElementById('dErr');return [S.lang,e&&e.style.display!=='none'?e.textContent.trim():null,S.debts.some(d=>d.name==='Préstamo del carro'),sheetOpen()]}")
+      assert R['3_dia_vacio'][0] in WZ_ERR_DUE and R['3_dia_vacio'][1:]==[WZ_ERR_DUE[R['3_dia_vacio'][0]],False,True],R['3_dia_vacio']
+      await A.fill('#dDue','1'); await A.click('[data-action=debt-save]'); await w(A,400)
       bu['deuda_nueva']=await A.evaluate(ok)
       for nm,ins in (('Tarjeta BCR',None),('Préstamo del carro','12000')):
         did=await A.evaluate("n=>S.debts.find(d=>d.name===n).id",nm)

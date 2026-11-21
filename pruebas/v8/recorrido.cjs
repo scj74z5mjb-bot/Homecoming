@@ -79,6 +79,10 @@ const CORRER = async tb => {
 const TOCABA = (tb, t, s, txt) => { if (tb !== 'today' || t !== 'ct_today2_t') return false;
   let m = /^toca pagar el (.+)$/.exec(s); if (m) return txt.includes('tocaba pagar el ' + m[1]);
   m = /^due on (.+)$/.exec(s); return !!m && txt.includes('it was due on ' + m[1]); };
+// 6v8.36 (fila 46, Wil 17 nov): solo la línea chica de «Por día» cambia al texto nuevo aprobado.
+const POR_DIA_OK = (tb, t, s, txt) => tb === 'savings' && t === 'ct_mn1_t'
+  && ((s === 'del mes, parejo' && txt.includes('repartido en todo el mes'))
+    || (s === 'of the month, evenly' && txt.includes('spread over the whole month')));
 // 6v8.1 fila 39 (6v8.29, Wil 16 nov 23:06:29Z, 23:07:26Z y 23:08:06Z): el recorrido «con Anotar». Se perdona, y solo así:
 //  · el paso nuevo an_door («Anotar» de la barra): en Hoy justo antes de ct_today4_t, en Tu plata de último; en ningún otro recorrido;
 //  · el del PRO: un solo paso, pro_t1_t, sobre la fila «Lo básico» de «Tu mes»; sin pro_t2_t, pro_t3_t ni pro_t4_t;
@@ -123,7 +127,7 @@ const CAMINO_SALE = (tb, t, s, todo, rc, txt, txt7) => { if (tb !== 'debts' || !
       if (!ANOTAR_OK(tb, t8)) f.push('«Anotar» en un lugar que la fila 39 no pide: ' + t8.join(' > '));
       if (t7.join() === t8.join() || !f.length) { if (t7.filter(t => t8.includes(t)).join() !== t8.filter(t => t7.includes(t)).join()) f.push('otro orden: ' + t8.join(' > ')); }
       // lo que la v7 ilumina en un paso tiene que estar dentro de lo que la versión nueva ilumina en ese paso (sin mayúsculas)
-      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const todo = p.txt.join(' '); const falta = q.txt.filter(s => !p.txt.includes(s) && !todo.includes(s) && !(p.ac && p.ac.includes(s)) && !(p.mn && p.mn.includes(s)) && !CAMINO_SALE(tb, p.t, s, todo, p.rc, p.txt, q.txt) && !TOCABA(tb, p.t, s, p.txt) && !FILA39(tb, p, q, s));
+      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const todo = p.txt.join(' '); const falta = q.txt.filter(s => !p.txt.includes(s) && !todo.includes(s) && !(p.ac && p.ac.includes(s)) && !(p.mn && p.mn.includes(s)) && !CAMINO_SALE(tb, p.t, s, todo, p.rc, p.txt, q.txt) && !TOCABA(tb, p.t, s, p.txt) && !POR_DIA_OK(tb, p.t, s, todo + ' ' + (p.mn || '')) && !FILA39(tb, p, q, s));
         // p.mn: Tu plata, paso «Lo que te queda» (diseño, 13 nov 00:30Z, opción a): ilumina la franja con el monto; «Por día» y «Hasta tu
         // día de pago» siguen en #mnTop, justo debajo, sin iluminar. Es una diferencia anotada para que Wilmer la vea con la familia del recorrido.
         if (falta.length) f.push(`paso ${p.t}: ilumina sin ${falta.slice(0, 4).map(s => '«' + s.slice(0, 40) + '»').join(', ')}`); }
