@@ -24,11 +24,19 @@ Pasa a simular con `plan`, el número que muestra «Va al plan»:
 const R=simulate(S.debts,S.budget+plan,S.method);
 ```
 
-`plan` ya está en la misma línea: `Math.floor(Math.round(amt)/2)`. Es lo único que cambia. Si `half` queda sin uso, lo quitás de esa línea. Actualizá el comentario del final de la línea: hoy dice «simulate conserva half».
+`plan` ya está en la misma línea: `Math.floor(Math.round(amt)/2)`.
+
+**Y en la misma línea, «Terminás después»** (spec 6bu.22, pregunta 1 de la referencia; Wil, 21 nov 18:30:48Z, «Sí, antes de la beta»): si `R.months` es mayor que `P.months`, en lugar de `wiSame()` va la cajita `[t('wi_later'), wiMo(R.months − P.months)]`, en el mismo lugar que `wi_sooner`. `wiSame()` sale solo cuando son iguales. Así quedó en la imagen que vio Wil (`/mnt/project-files/constructor/2026-11-21-h9-tarde/`):
+
+```js
+const R=simulate(S.debts,S.budget+plan,S.method);const n=Math.max(0,P.months-R.months),tarde=Math.max(0,R.months-P.months);out=!P.ok||!R.ok?t('wi_no_plan'):C([[t('wi_more'),money(amt)],[t('wi_plan'),money(plan)],[t('wi_yours'),money(tuyo)],...(n>0?[[t('wi_sooner'),wiMo(n)]]:tarde>0?[[t('wi_later'),wiMo(tarde)]]:[])])+(n>0||tarde>0?'':wiSame());
+```
+
+Esas dos cosas son lo único que cambia. Si `half` queda sin uso, lo quitás de esa línea. Actualizá el comentario del final de la línea: hoy dice «simulate conserva half».
 
 - Va en el código base de `app/index.html`, que en esta tanda es tuyo. Después rearmá con `herramientas/armar_v8.py` y comprobá con `--comprobar`.
 - `simulate`, `rank`, `monthPayments`, `payInt`, «Más al mes», «Va al plan» y «Para vos» **no se cambian**.
-- No hay texto nuevo: «Terminás antes» (`wi_sooner`), `wiSame()` y `wi_no_plan` ya existen.
+- No hay texto nuevo: «Terminás antes» (`wi_sooner`), «Terminás después» (`wi_later`), `wiSame()` y `wi_no_plan` ya existen.
 
 ## Pruebas (regla 6: cada una tiene que poder fallar)
 
@@ -39,9 +47,10 @@ const R=simulate(S.debts,S.budget+plan,S.method);
      - el de la tarjeta: salario $1,700, 1 %, una tarjeta de $2,031 al 24 %, pago al mes $150 → «Más al mes» $17, «Va al plan» $8, «Para vos» $9 y «El mes en que terminás todo no cambia.», sin «Terminás antes»;
      - un caso en dólares donde `plan` da un mes **más** que `amt/2` (de los 22 de `salidas/realistas-99.txt`) y uno con 2 meses de diferencia (de los 3);
      - `plan` = 0 («Más al mes» $1): los meses del plan de hoy y `wiSame()`;
+     - con el aumento el plan termina más tarde: `mas_tarde_colones` (21 → 22 meses, «Terminás después 1 mes») y `mas_tarde_dolares` (40 → 42, «Terminás después 2 meses») de la referencia;
      - colones: 20 casos al azar que dan lo mismo que antes del cambio (control);
      - ES y EN.
-   - Mutante que tiene que fallar: una copia con `S.budget+half` otra vez.
+   - Mutantes que tienen que fallar: una copia con `S.budget+half` otra vez, y una sin «Terminás después» (`wiSame()` cuando el plan termina más tarde).
 2. **Pruebas que leen «Terminás antes» con un aumento** (Revisión las nombra; no las comprobó una por una): `v7116/h9_mas.py`, `v765/t65-wi.py`, `rev761/ronda3|4|5/ysi_azar.py` (tuyas en esta tanda) y `v8/ysi.cjs` (del constructor: si falla por este cambio, no la tocás; dejás el cambio como `kimi-h/parches/ysi-h9.diff` y lo explicás). Corrélas antes y después y dá «X de Y». Si un esperado cambia, citá el renglón del spec que lo cambia.
 3. **Sin bajar la vara** (regla 7): `mathcheck.py` e `invariantes.py`, «X de Y» antes y después.
 
