@@ -8709,3 +8709,9 @@ El español no cambia. Inglés nuevo (propuesta en `/mnt/project-files/app/k005-
 - **La pregunta:** ¿«Pagado ✓» de Tu mes pasa a ser el «Pagaste» de «Pagos de este mes», la suma de lo que muestra cada fila? Es la idea de 6bd.4, ahora medida. Cambia solo esas dos filas, solo donde hoy no cuadran (2.2 % de los estados realistas, siempre ₡1). No mueve ningún otro número. Con céntimos, «Pagado» puede quedar ₡1 arriba o abajo de tus pagos sumados y redondeados una vez.
 - **La otra forma (C1, «céntimos exactos»):** «Pagado» sería siempre tus pagos redondeados una vez, pero «Lo que te queda» se mueve ₡1 en 1.5 % de los estados realistas, y aparecen «Faltan ₡0» y filas que no cuadran con Hoy (6bg.6).
 - **Aparte (viene de antes, no lo toca esto):** una cuota o un mínimo con céntimos menores de .50, pagado exacto, puede quedar «Faltan ₡1». Lo que le toca se redondea hacia arriba (`dueMin`) y la regla de estados pide que falten ₡0.50 o menos. Es la raíz de A2 y del contraejemplo 1. Arreglarlo cambia estados: es otra decisión.
+
+### 6v8.53 · El rótulo «Monto», sin «(₡)» (P173; Wil, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGVndB3QhPxrjqPySdeg4cXG, 21 nov 16:30:57Z, «Monto»; EN «Amount»)
+1. **Dónde:** los tres rótulos que hoy dicen «Monto (₡)» / «Amount (₡)»: la bienvenida, pasos 2, 3 y 4 (deuda, pago y salario, `onbIn`), y Armá tu plan, paso 2 (`wBudget`) y paso 3 (`wFund`). Cinco pantallas.
+2. **Qué cambia:** a la vista dicen solo `ob_amount` («Monto» / «Amount»). Desde 6v8.38 el símbolo va dentro del campo, y se esconde del lector de pantalla (`aria-hidden`).
+3. **El lector de pantalla no pierde la moneda** (aviso de Diseño): la moneda sigue en el rótulo, escondida a la vista con la clase `.sr`, así que el nombre del campo para el lector sigue siendo el de hoy, «Monto (₡)». No es texto nuevo: es el rótulo que ya estaba.
+4. Sin cambio en lo que se guarda, en el campo ni en las demás pantallas (`f_amount` de las hojas ya decía «Monto», sin símbolo).
