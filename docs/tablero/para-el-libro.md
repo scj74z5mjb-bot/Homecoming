@@ -970,3 +970,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 21 nov 07:35:32Z: Wil cambió la regla de «hecho» de la v8 a «Construida y revisada» (tarjeta CM6Hvy). 18 filas pasan a hecho con informe de Revisión; la prueba en iPhone queda en una sola fila, P190. P178 sigue en curso por el H4; P170 y P175 esperan revisión. 07:35:36Z: 6bw-2 «Después de la beta» (K127). Quedan 63 de 317.
 - 21 nov 15:28Z: Kimi reporta la tanda 4 completa (A–I). K069, K101, K106 y K115–K121 pasan a «en curso»: construida, en revisión. Tablero no ve la rama de Kimi.
 - 21 nov 15:40:16Z, Wil: «ya el lunes con el reset, quiero que ambos trabajen al mismo tiempo en sus tandas» (P191).
+- 21 nov 16:22Z: la tanda 4 de Kimi está unida a la v8 (cfb8a11e). 19 filas en curso hasta la revisión de Revisión; caché vista7.
