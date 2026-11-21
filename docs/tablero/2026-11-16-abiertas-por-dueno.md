@@ -27,18 +27,18 @@ Total: 59 filas abiertas o en curso.
 - P141: Arreglar recorrido nuevo y seguridad
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (7)
+## Diseño (6)
 
 - P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
 - P133: Bienvenida con objetos flotando y más íconos
 - P134: Preguntas y puerta de la bienvenida en Vidrio
 - P139: Términos y condiciones
-- P173: ¿«Monto (₡)» pasa a «Monto»?
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 
-## App · constructor v8 (15)
+## App · constructor v8 (16)
 
+- P173: ¿«Monto (₡)» pasa a «Monto»?
 - K106: Punto blanco en «Tu lista»
 - P149: Doble toque en «No, me falta pagar»
 - P155: Progreso: «Anotar lo básico» como fila del ahorro

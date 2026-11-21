@@ -972,3 +972,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 21 nov 15:40:16Z, Wil: «ya el lunes con el reset, quiero que ambos trabajen al mismo tiempo en sus tandas» (P191).
 - 21 nov 16:22Z: la tanda 4 de Kimi está unida a la v8 (cfb8a11e). 19 filas en curso hasta la revisión de Revisión; caché vista7.
 - 21 nov 16:29:42Z, Wil: «Cerrar las 6». P127, P045, P047 y P010 cerradas; P145 y P146 unidas a P155; la fecha de la beta pasa a P192. 16:29:39Z: «Aprobar los tres como están» (donar en la política; P177 en curso). Quedan 59 de 319.
+- 21 nov 16:30:57Z, Wil: «Monto» (P173; pasa al constructor).
