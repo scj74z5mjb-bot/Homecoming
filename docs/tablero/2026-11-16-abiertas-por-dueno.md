@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (21 nov 2026, 16:35Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 59 filas abiertas o en curso.
+Total: 57 filas abiertas o en curso.
 
 ## App (21)
 
@@ -27,9 +27,8 @@ Total: 59 filas abiertas o en curso.
 - P141: Arreglar recorrido nuevo y seguridad
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (6)
+## Diseño (5)
 
-- P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
 - P133: Bienvenida con objetos flotando y más íconos
 - P134: Preguntas y puerta de la bienvenida en Vidrio
 - P139: Términos y condiciones
@@ -76,10 +75,6 @@ Total: 59 filas abiertas o en curso.
 ## Wil (1)
 
 - P190: Probar la v8 en el iPhone, una sola pasada
-
-## Narrativa (1)
-
-- P112: Mensaje: ahorrar, pagar menos intereses, vivir mejor
 
 ## Kimi (8)
 
