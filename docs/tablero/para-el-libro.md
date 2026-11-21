@@ -957,3 +957,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 18:15:43Z (cmsg_0133ZathTTJuAGqCPyYETvPGCRdfKA5BiLpcJWHMJbqFdN): «Ok dale, en token cuanto estimamos por que tenemos el usage aquí en 86%». Aprueba el orden de P187: tanda 4, beta-prueba, prueba de penetración ahí, y gente real solo con resultado limpio.
 - 19:02:12Z (cmsg_0133ZathTTJuAGqCPyYETvPG4RSjstNMDJMpNxXgRe3tkT): «Ok si cuando ya estemos listos y afinando detalles». La prueba de seguridad (P187) va en beta-prueba con la v8 completa; corrige el paso 2 del orden de las 18:15Z.
 - 19:20:56Z (cmsg_0133ZathTTJuAGqCPyYETvPG1jRiaTLhYgzCXvoNur4VWt): «si dale me sirve siempre y cuando lo administrés y quede bien durante los próximos días». GitHub Actions con las pruebas de la matemática y del servidor en cada push; la regresión completa a mano (P188).
+
+## 21 nov
+- 05:53Z, toque en tarjeta de Revisión (relayado por la directora): H9 «Partir lo que se ve» (K120).
+- 06:55:27Z, toque en tarjeta de Revisión (relayado por la directora): «Después de la beta» para 6by-2, 6bv2-3 y E4 de la Parte F (K124, K125, K126).
