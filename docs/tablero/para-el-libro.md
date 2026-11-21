@@ -975,3 +975,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 21 nov 16:30:57Z, Wil: «Monto» (P173; pasa al constructor).
 - 21 nov 16:31:39Z, Wil: «si quitalos y manten 112 como nota de marketing y referencia y listo». P104 cerrada; P112 después, como nota de marketing.
 - 21 nov 16:33:58Z, Wil: «Antes de la beta» para K123 (el saldo baja dos veces). Vuelve a abierta, dueño App.
+- 21 nov 16:54Z, Wil: «Nunca cortada» para la línea de donar en Ajustes (P193).
