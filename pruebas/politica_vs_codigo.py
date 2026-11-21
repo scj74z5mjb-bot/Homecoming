@@ -85,6 +85,13 @@ priv = open(_pp, encoding='utf-8').read() if os.path.exists(_pp) else ''
 chk(priv, 'no encontre app/privacidad.html')
 if 'u: hoy' in bov: chk('el día en que se usó por última vez' in priv, 'el servidor guarda el dia del ultimo uso (u) y la politica no lo dice')
 if re.search(r"\{ \.\.\.r\.data, b[ ,]", bov): chk('la fecha en que se borra' in priv, 'el servidor guarda la fecha de borrado (b) y la politica no lo dice')
+#     y la pagina en ingles dice lo mismo (spec 6v8.51, Wil 21 nov 07:02:25Z; P184 en ingles, 06:59:16Z)
+_pe = os.path.join(raiz, 'app', 'privacy.html')
+prive = open(_pe, encoding='utf-8').read() if os.path.exists(_pe) else ''
+chk(prive, 'no encontre app/privacy.html (la politica en ingles, spec 6v8.51)')
+if 'u: hoy' in bov: chk('the day it was last used' in prive, 'el servidor guarda el dia del ultimo uso (u) y la politica en ingles no lo dice')
+if re.search(r"\{ \.\.\.r\.data, b[ ,]", bov): chk('the date it will be deleted' in prive, 'el servidor guarda la fecha de borrado (b) y la politica en ingles no lo dice')
+chk(priv.count('<h3>') == prive.count('<h3>') == 6, 'las dos paginas de la politica no tienen los mismos 6 puntos')
 # 3e. Estados Unidos: la tienda no elige region (us-east-2 por defecto, segun Netlify)
 chk('getStore' in syn and 'region' not in syn, 'la boveda eligio una region: revisar «Estados Unidos» en la politica')
 # 3f. «para eso nosotros no guardamos tu IP»: tope solo con rateLimit de Netlify; el codigo no lee la IP
