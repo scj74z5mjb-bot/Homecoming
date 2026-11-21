@@ -135,6 +135,10 @@ cal = open(_cal, encoding='utf-8').read() if os.path.exists(_cal) else ''
 pol = re.sub(r'<[^>]+>', '', open(_pol, encoding='utf-8').read()) if os.path.exists(_pol) else ''
 chk(cal and pol, 'no encontre servidor/calendario.mjs o app/privacidad.html junto a la app')
 chk('Ko-fi' in pol, 'la política no nombra Ko-fi y la capa 82 sí enlaza a ese sitio')
+# spec 6v8.52 f (Wil 21 nov 16:29:39Z): la página en inglés también dice donar, y las dos dicen que no guardamos esos datos
+_pen = re.sub(r'<[^>]+>', '', prive)
+chk('Ko-fi' in _pen, 'la política en inglés no nombra Ko-fi y la capa 82 sí enlaza a ese sitio')
+chk('Homecoming no guarda ningún dato de quien dona' in pol and 'Homecoming does not keep any data about people who donate' in _pen, 'una de las dos políticas ya no dice que Homecoming no guarda los datos de quien dona')
 # 9. Los días sin uso: si el servidor borra solo, la política dice el mismo número; si la política lo dice, el servidor lo hace
 m = re.search(r'diasSinUso:\s*(\d+)', cal); n_srv = m.group(1) if m else None
 m = re.search(r'(\d+) días sin que', pol); n_pol = m.group(1) if m else None
