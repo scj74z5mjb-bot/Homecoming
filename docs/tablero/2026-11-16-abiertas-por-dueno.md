@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (21 nov 2026, 16:35Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 57 filas abiertas o en curso.
+Total: 58 filas abiertas o en curso.
 
 ## App (21)
 
@@ -35,8 +35,9 @@ Total: 57 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 
-## App · constructor v8 (16)
+## App · constructor v8 (17)
 
+- K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - K106: Punto blanco en «Tu lista»
 - P149: Doble toque en «No, me falta pagar»

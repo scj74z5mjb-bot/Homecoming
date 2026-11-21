@@ -974,3 +974,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 21 nov 16:29:42Z, Wil: «Cerrar las 6». P127, P045, P047 y P010 cerradas; P145 y P146 unidas a P155; la fecha de la beta pasa a P192. 16:29:39Z: «Aprobar los tres como están» (donar en la política; P177 en curso). Quedan 59 de 319.
 - 21 nov 16:30:57Z, Wil: «Monto» (P173; pasa al constructor).
 - 21 nov 16:31:39Z, Wil: «si quitalos y manten 112 como nota de marketing y referencia y listo». P104 cerrada; P112 después, como nota de marketing.
+- 21 nov 16:33:58Z, Wil: «Antes de la beta» para K123 (el saldo baja dos veces). Vuelve a abierta, dueño App.
