@@ -1,11 +1,10 @@
-# Filas abiertas por dueño (21 nov 2026, 15:45Z)
+# Filas abiertas por dueño (21 nov 2026, 16:35Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 64 filas abiertas o en curso.
+Total: 59 filas abiertas o en curso.
 
-## App (22)
+## App (21)
 
-- P010: Plan «PRO primero»: v7.72 y v7.74 (en curso)
 - P038: Textos de error nuevos de la v7.50
 - K040: Pago del 31 cae en la quincena de noviembre
 - K072: Sacar del sitio la función del respaldo
@@ -28,15 +27,12 @@ Total: 64 filas abiertas o en curso.
 - P141: Arreglar recorrido nuevo y seguridad
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (10)
+## Diseño (7)
 
 - P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
-- P127: Rediseño completo para la v8 (Financy)
 - P133: Bienvenida con objetos flotando y más íconos
 - P134: Preguntas y puerta de la bienvenida en Vidrio
 - P139: Términos y condiciones
-- P145: Tres «Anotar» en Tu plata
-- P146: Centrar el botón del ahorro en cero
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
@@ -68,21 +64,14 @@ Total: 64 filas abiertas o en curso.
 
 - P137: Logo con pellizco e íconos nuevos
 
-## App · constructor v8 + Diseño (1)
-
-- P045: Navegación «Pequeña o grande» (en curso)
-
 ## App · constructor v8 + Narrativa (1)
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (1)
+## Directora (2)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
-
-## Directora + Tablero (1)
-
-- P047: Cerrar lo que dejaron abierto los hilos (en curso)
+- P192: La fecha de la beta
 
 ## Wil (1)
 
