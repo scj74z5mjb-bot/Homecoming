@@ -7941,6 +7941,8 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   if (typeof render !== 'function' || typeof openSheet !== 'function') return;
   const LEGAL_FECHA = '[fecha]';   // la pone Wil el día que se publica (spec 6v8.10); hasta entonces va marcada
   const LINK = (h, x) => `<a href="${h}" target="_blank" rel="noopener">${x}</a>`;
+  // spec 6v8.51 (Wil, 21 nov 07:02:25Z): la política sigue al idioma de la app; en inglés, privacy.html. Los términos, solo en español.
+  const POLITICA = () => (typeof S === 'object' && S && S.lang === 'en') ? 'privacy.html' : 'privacidad.html';
   try {
     Object.assign(I18N.es, {
       lg_onb: `Al empezar, aceptás los ${LINK('terminos.html', 'Términos de uso')} y la ${LINK('privacidad.html', 'Política de privacidad')}.`,
@@ -7950,7 +7952,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
       lg_p3: 'Homecoming no es un banco ni da asesoría. Los números son estimaciones y las decisiones son tuyas.',
       lg_read_priv: 'Leer la política de privacidad', lg_read_terms: 'Leer los términos', lg_ver: 'Versión del {date}' });
     Object.assign(I18N.en, {
-      lg_onb: `By starting, you agree to the ${LINK('terminos.html', 'Terms of Use')} and the ${LINK('privacidad.html', 'Privacy Policy')}.`,
+      lg_onb: `By starting, you agree to the ${LINK('terminos.html', 'Terms of Use')} and the ${LINK('privacy.html', 'Privacy Policy')}.`,
       lg_row: 'Privacy and terms',
       lg_p1: 'What you enter stays on your phone. There are no accounts. If you turn on backup, a locked copy goes out that we cannot open.',
       lg_p2: 'What you enter only leaves your phone if you turn on backup or calendar reminders, or write to us on WhatsApp.',
@@ -7980,7 +7982,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
 
   function hoja(){
     openSheet(`<h3>${t('lg_row')}</h3><p class="body lg-p">${t('lg_p1')}</p><p class="body lg-p">${t('lg_p2')}</p><p class="body lg-p">${t('lg_p3')}</p>
-      <div class="btnrow lg-leer"><a class="btn wide" style="text-decoration:none" href="privacidad.html" target="_blank" rel="noopener">${t('lg_read_priv')}</a></div>
+      <div class="btnrow lg-leer"><a class="btn wide" style="text-decoration:none" href="${POLITICA()}" target="_blank" rel="noopener">${t('lg_read_priv')}</a></div>
       <div class="btnrow lg-leer"><a class="btn soft wide" style="text-decoration:none" href="terminos.html" target="_blank" rel="noopener">${t('lg_read_terms')}</a></div>
       <p class="hint lg-ver">${t('lg_ver', { date: LEGAL_FECHA })}</p>
       <div class="btnrow set-back"><button class="btn soft wide" data-action="sheet-back">${t('ob_back')}</button></div>`, { k: 'legal', f: hoja });
