@@ -7665,6 +7665,12 @@ Con más de dos decimales, la cuenta usa todos, y `money` redondea lo que se mue
 
 **La simulación usa lo que se ve (Wil, tarjeta de Revisión «¿Cambiamos «Terminás antes» para que cuente los dólares que se ven?», cmsg_0133ZathTTJuAGqCPyYETvPGEDC5CVv7Utp3KgRLihBF3r, 21 nov 17:48:44Z, «Antes de la beta»):** «Terminás antes» y `wi_no_plan` salen de `simulate(S.debts, S.budget + plan, S.method)`, con `plan` = `Math.floor(M/2)`, el mismo número que muestra «Va al plan». Ya no de la mitad exacta `amt/2`. Vale en todas las monedas. En colones `plan` y `amt/2` difieren en menos de ₡1 y Revisión no halló ningún caso con otros meses (0 de 1,903); en dólares cambia el mes en 241 de 5,548 casos al azar: con la regla nueva, «Terminás antes» baja 1 mes en 216, sube 1 en 22 y baja 2 en 3. Ejemplo de la tarjeta: salario $1,700, 1 %, una tarjeta de $2,031 al 24 %, pago al mes $150: «Más al mes» $17, «Va al plan» $8, «Para vos» $9. Antes decía «Terminás antes 1 mes» (simulaba $8.50); con $8 sale «El mes en que terminás todo no cambia.» Con `plan` = 0 (por ejemplo, «Más al mes» $1) los meses son los del plan de hoy y sale `wiSame()`. ¿Y si…? no guarda nada: no cambia saldos, pagos ni el plan.
 
+**Preguntas de la referencia de Revisión** (rama `claude/project-thread-3j3xwz`, 6b886f93, `pruebas/k6/h9dolar/LEEME.md`; pasan igual con `amt/2`, no vienen de H9):
+- **P1, con el aumento el plan termina más tarde** (bola de nieve: lo de más pasa a un préstamo al 1 % mientras una tarjeta al 36 % sigue; ₡ 21 → 22 meses, $ 40 → 42; 0 de 13,966 al azar). Hoy sale `wiSame()`, «El mes en que terminás todo no cambia.», que ahí es falso. Espera la decisión de Wil; hasta entonces se construye como hoy (`n = max(0, …)` y `wiSame()`).
+- **P2, el plan de hoy no termina y con el aumento sí:** sale `wi_no_plan`, como hoy: el código pide que terminen los dos (`!P.ok || !R.ok`). Es lo que hace la app; no cambia.
+- **P3, `wiSame()`:** es el texto de `wi_same`.
+- **P4, `wi_short` y los meses en inglés (`wi_months`, `month_one`):** los textos que ya están en el diccionario, sin cambio. La referencia compara la clave y el número.
+
 Ejemplos: ₡100,001 → ₡50,000 + ₡50,001; ₡175,813 → ₡87,906 + ₡87,907; ₡100,003 → ₡50,001 + ₡50,002; ₡181,250 → ₡90,625 + ₡90,625; $101 → $50 + $51; $5 → $2 + $3; ₡15,002 → ₡7,501 + ₡7,501.
 
 **Ejemplo con cifras (salario ₡1,450,000, el de la foto):**
