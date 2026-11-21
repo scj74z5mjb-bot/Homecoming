@@ -40,6 +40,7 @@ async function nuevo(br, w, h, cual, op = {}) {
     });
   }
   const pg = await ctx.newPage();
+  if (op.area) { const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 62, topMax: 62, left: 0, right: 0, bottom: 34, bottomMax: 34 } }); } // 21 nov, 6v8.52 g: el área segura del iPhone 17 Pro Max simulada (solo Chromium)
   pg._err = []; pg.on('console', m => { if (m.type() === 'error') pg._err.push(m.text()); }); pg.on('pageerror', e => pg._err.push(String(e)));
   pg._r4 = []; pg.on('response', r => { if (r.status() >= 400) pg._r4.push(r.status() + ' ' + new URL(r.url()).pathname.slice(0, 9)); }); // solo el estado y el inicio de la ruta: el número de la bóveda no se guarda
   await pg.clock.setFixedTime(RELOJ);

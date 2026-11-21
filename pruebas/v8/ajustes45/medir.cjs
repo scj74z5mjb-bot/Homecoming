@@ -51,6 +51,12 @@ const ROTULO = () => { const g = document.querySelector('#view .aj-grupo[data-g=
   const botones = r ? [...r.querySelectorAll('button,[role=button],[data-action],a[href]')].filter(vis).length : -1;
   return { texto: rots.map(e => e.textContent.trim()).join('|'), botones, enBoton: rots.some(e => !!e.closest('button,[role=button],[data-action]')), esperado: t('aj_num') }; };
 // 6v8.40 punto 2: los seis datos con la misma letra (20/26, peso 500)
+// 6v8.52 g punto 3 («Nunca cortada», Wil 21 nov 16:54:20Z): al llegar, el renglón de donar se ve entero y termina a 16 px o más del área segura
+// de abajo, o empieza en el borde de abajo o más abajo. El área se mide aparte con env(), no con el relleno de la línea. Reemplaza «una-pantalla-440x956».
+const DONAR = () => { const p = document.querySelector('#view .dn-pie'); if (!p) return { ok: false, error: 'sin la línea de donar' };
+  const d = document.createElement('div'); d.style.cssText = 'position:fixed;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px)'; document.body.appendChild(d); const area = d.getBoundingClientRect().height; d.remove();
+  const r = p.querySelector('.dn-amor').getBoundingClientRect(), ini = r.top + scrollY, fin = r.bottom + scrollY, aire = Math.round((innerHeight - area - fin) * 10) / 10;
+  return { ok: p.parentElement.lastElementChild === p && scrollY === 0 && (aire >= 15.5 || ini >= innerHeight - 0.5), lugar: ini >= innerHeight - 0.5 ? 'debajo' : 'a la vista', ini, fin, aire, area, vh: innerHeight, sy: scrollY }; };
 const LETRA = () => [...document.querySelectorAll('#view .aj-grupo[data-g="num"] .reac-dato')].filter(e => e.checkVisibility()).map(e => { const v = e.querySelector('.val'), c = v && getComputedStyle(v);
   return { k: e.dataset.k, f: c ? c.fontSize + '/' + c.lineHeight + ' ' + c.fontWeight : 'sin .val' }; });
 // 6v8.40 punto 3: una pareja en dos columnas tiene su rótulo y su dato en un renglón cada uno, sin salirse; si no cabe, va apilada
@@ -190,7 +196,7 @@ const INFO = sel => { const e = document.querySelector(sel); const R = e.getBoun
                 if (!ES_VAR(prop) && EXTRA.includes('parejo') && w < 360) { // 17 nov: sin número grande, las SEIS casillas con la misma forma bajo 360
                   const fo = await pg.evaluate(() => [...document.querySelectorAll('#view .reac-dato')].map(e => { const d = e.querySelector('.dl').getBoundingClientRect(), v = e.querySelector('.val').getBoundingClientRect(), r = e.getBoundingClientRect(); return { k: e.dataset.k, debajo: v.top >= d.bottom - 0.5, izq: Math.abs(v.left - d.left) < 0.6, x: Math.round(r.left), w: Math.round(r.width) }; }));
                   const una = new Set(fo.map(x => [x.debajo, x.izq, x.x, x.w].join('|'))); ok('misma-forma-bajo-360', fo.length === 6 && una.size === 1 && fo.every(x => x.debajo && x.izq), id + ' ' + JSON.stringify(fo.map(x => [x.k, x.debajo, x.izq, x.x, x.w]))); }
-                if (w === 440) ok('una-pantalla-440x956', m.alto <= m.vh, id + ` alto ${m.alto} > ${m.vh}`);
+                if (!ES_VAR(prop)) { const dn = await pg.evaluate(DONAR); ok('donar-nunca-cortada', dn.ok, id + ' ' + JSON.stringify(dn)); } // antes «una-pantalla-440x956» (6v8.40), medida desde el 21 nov
                 if (ES_VAR(prop) && w === 390) ok('una-pantalla-390x844', m.alto <= m.vh, id + ` alto ${m.alto} > ${m.vh}`);
                 textosDespues.push(...await pg.evaluate(TEXTOS, '#view')); }
               else {
@@ -230,6 +236,12 @@ const INFO = sel => { const e = document.querySelector(sel); const R = e.getBoun
         await pg.context().close();
       }
     }
+    if ((w === 440 || w === 390) && !PROPS.some(ES_VAR)) { // 6v8.52 g: lo mismo con el área segura del iPhone simulada (62 arriba, 34 abajo)
+      const [ctx, pg] = await h.nuevo(br, w, ALTO(w), 'v8', { reduce: true, area: true }); await h.estado(pg, 'base', 'light'); await h.capa(pg, PROPS[0]); if (FALLA) await sabotear(pg);
+      for (const th of TEMAS) for (const st of ESTADOS.filter(s => s !== 'respaldo')) { await h.estado(pg, st, th); await h.entrar(pg); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(120);
+        const dn = await pg.evaluate(DONAR); ok('donar-nunca-cortada-con-area', dn.ok && dn.area === 34, `${st}·${th}·${w}·área ` + JSON.stringify(dn)); }
+      ok('consola', !pg._err.length, `área ${w}: ` + pg._err.slice(0, 2).join(' | '));
+      await ctx.close(); }
     process.stderr.write(`ancho ${w} listo\n`);
     fs.writeFileSync(path.join(TANDAS, `medir-${w}.json`), JSON.stringify({ cuenta, fallas }));
   }

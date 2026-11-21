@@ -9419,10 +9419,18 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
 
   const q = (s, r) => (r || document).querySelector(s);
   // la línea: última cosa de Ajustes. Si Ajustes no llena la pantalla, baja hasta PIE px del borde; si la llena, queda con el margen de arriba del CSS debajo de «Ayuda».
+  // 6v8.52 g punto 3 («Nunca cortada», Wil 21 nov 16:54:20Z): al llegar (la página arriba), el renglón se ve entero y termina AIRE px o más
+  // por encima del área segura; si no, la línea baja hasta que su caja empieza en el borde de abajo. El área segura sale del relleno de abajo
+  // de la línea (13 px + el área, 70-donar.css), sin meter nada en la página.
+  const AIRE = 16;
   function colocar(p) {
     p.style.marginTop = '';
     const falta = innerHeight - PIE - (p.getBoundingClientRect().bottom + scrollY);
     if (falta > 0.5) p.style.marginTop = ((parseFloat(getComputedStyle(p).marginTop) || 0) + falta) + 'px';
+    const a = q('.dn-amor', p); if (!a) return;
+    const area = Math.max(0, (parseFloat(getComputedStyle(p).paddingBottom) || 0) - 13), ra = a.getBoundingClientRect();
+    const ini = ra.top + scrollY, fin = ra.bottom + scrollY, top = p.getBoundingClientRect().top + scrollY;
+    if (ini < innerHeight && fin > innerHeight - area - AIRE) p.style.marginTop = ((parseFloat(getComputedStyle(p).marginTop) || 0) + (innerHeight - top)) + 'px';
   }
   function linea() {
     const scr = q('#view .set-scr[data-aj]'); if (!scr) return;
@@ -9448,7 +9456,10 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   (window.__v8runs = window.__v8runs || []).push(correr);   // 06-render-al-momento.js lo corre al terminar render()
   new MutationObserver(() => { const scr = q('#view .set-scr[data-aj]'); if (scr && (scr.lastElementChild === null || !scr.lastElementChild.classList.contains('dn-pie'))) correr(); })
     .observe(document.body, { childList: true, subtree: true });
-  addEventListener('resize', correr);
+  // 6v8.52 g punto 4: un cambio de solo el alto (la barra de Safari al deslizar) no mueve la línea; un cambio de ancho, o un resize sin cambio
+  // (el que manda la capa de «Lo que viene» para pedir que se coloque otra vez, 6v8.48 punto 5), sí.
+  let vw = innerWidth, vh = innerHeight;
+  addEventListener('resize', () => { const soloAlto = innerWidth === vw && innerHeight !== vh; vw = innerWidth; vh = innerHeight; if (!soloAlto) correr(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(correr);
   correr();
 })();
