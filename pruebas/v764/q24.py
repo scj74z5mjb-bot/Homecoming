@@ -102,6 +102,8 @@ async def caso(nueva):
     appv = re.search(r"const APP_V='([^']+)'", html).group(1)
     R['ok_control_sw_se_baja'] = sw.ok and 'homecoming-v' in swt
     R['ok_cache_de_esta_version'] = "'homecoming-v" + appv + "'" in swt   # regla 3: APP_V y la caché coinciden; los nombres v7.N y v8.N son válidos
+    sys.path.insert(0, os.path.dirname(AQUI)); from cache_hoy import CACHE_HOY
+    R['ok_cache_nombre_fijo'] = re.findall(r"const CACHE='([^']+)'", swt) == [CACHE_HOY]   # cache_hoy.py: si nadie sube el caché ni APP_V, esto lo ve
     raiz = await pg.evaluate(js(RAIZ_JS))
     base = json.load(open(os.path.join(AQUI, 'raiz_v763.json'), encoding='utf-8'))['tokens']
     R['ok_control_raiz'] = len(raiz) > 20

@@ -877,6 +877,8 @@ async def p19(nueva, mo):
     # v7.114 (regla 3: cada versión sube el caché; commit fe399f0f «v7.114: caché homecoming-v7.114 y APP_V 7.114»): el caché de hoy es homecoming-v7.114 (antes, homecoming-v7.113)
     appv = re.search(r"const APP_V='([^']+)'", open(os.path.join(os.path.dirname(ruta), 'index.html'), encoding='utf-8').read()).group(1)
     R['ok_sw_cache_v7_58'] = R['info_cache_const'] == ['homecoming-v' + appv] and 'homecoming-v7.57' not in s
+    from cache_hoy import CACHE_HOY
+    R['ok_cache_nombre_fijo'] = R['info_cache_const'] == [CACHE_HOY]   # cache_hoy.py: el nombre de hoy, fijo
     return R
 
 

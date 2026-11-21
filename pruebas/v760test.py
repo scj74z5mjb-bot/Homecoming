@@ -1246,6 +1246,8 @@ async def s_01(E, o):
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
     appv = re.search(r"const APP_V='([^']+)'", open(os.path.join(CARPETA, 'index.html'), encoding='utf8').read()).group(1)
     o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v' + appv])   # regla 3: APP_V y la caché coinciden; los nombres v7.N y v8.N son válidos
+    from cache_hoy import CACHE_HOY
+    o.eq('sw.js · el nombre fijo de cache_hoy.py', nombres, [CACHE_HOY])
 
 
 # ================================================================= corredor

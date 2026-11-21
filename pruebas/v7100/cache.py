@@ -7,6 +7,8 @@ Lee el sw.js de la carpeta de la app (el primer argumento, APP_DIR o APP; sin na
 import asyncio, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7100 import FUENTE, ok  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from cache_hoy import CACHE_HOY  # noqa: E402
 
 
 def main():
@@ -22,6 +24,7 @@ def main():
         esperada = 'homecoming-v' + appv
         ok(R, 'cache_v7100', esperada in todas, todas)
         ok(R, 'una_sola', todas == [esperada], todas)
+        ok(R, 'nombre_fijo', esperada == CACHE_HOY, [esperada, CACHE_HOY])  # cache_hoy.py: si nadie sube el caché ni APP_V, esto lo ve
     malos = [k for k, v in R.items() if k.startswith('ok_') and not v] + (['excepcion'] if 'excepcion' in R else [])
     R['_resultado'] = 'PASA' if not malos else 'FALLA: ' + ', '.join(malos)
     print(json.dumps({'caso': 'cache', 'app': FUENTE, **R}, ensure_ascii=False)); sys.stdout.flush()

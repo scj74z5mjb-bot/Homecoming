@@ -1082,6 +1082,8 @@ async def t3_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     appv = re.search(r"const APP_V='([^']+)'", open(os.path.join(CARPETA, 'index.html'), encoding='utf8').read()).group(1)
     o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v' + appv])   # regla 3: APP_V y la caché coinciden; los nombres v7.N y v8.N son válidos
+    from cache_hoy import CACHE_HOY
+    o.eq('app/sw.js · CACHE es el nombre fijo de cache_hoy.py', re.findall(r"const CACHE='([^']+)'", sw), [CACHE_HOY])
 
 
 @caso('t3-02', 'Regla 5 de CLAUDE.md · nada de expresiones regulares con lookbehind «(?<» en app/index.html (rompen Safari viejo) · control: pasa con la base')
