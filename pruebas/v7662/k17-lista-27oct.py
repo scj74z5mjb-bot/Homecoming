@@ -40,7 +40,7 @@ RAYAS = r"""()=>{const rs=[...document.querySelectorAll('#payList .mp-row')];con
   return {i,sel:r.classList.contains('sel'),antes_sel:i>0&&rs[i-1].classList.contains('sel'),ve,alto:parseFloat(q.height),hair:q.backgroundColor===hair,
    en_hueco:pb===null?null:(y>=pb-.01&&y+parseFloat(q.height)<=b.top+.01),izq:Math.round((b.left+parseFloat(getComputedStyle(r).borderLeftWidth)+parseFloat(q.left)-tx)*10)/10,
    ve_after:getComputedStyle(r,'::after').content!=='none'&&getComputedStyle(r,'::after').content!=='normal'}})}"""
-DIEZ = """()=>{loadDemo('base');const N=['Tarjeta BAC','Préstamo Popular','Carro','Tarjeta Promerica','Préstamo Coopenae','Tarjeta Davivienda','Celular a cuotas','Préstamo del BN','Tarjeta Scotia','Refri a cuotas'];
+DIEZ = """()=>{loadDemo('base');const N=['Tarjeta BAC','Préstamo del banco','Carro','Tarjeta Promerica','Préstamo Coopenae','Tarjeta Davivienda','Celular a cuotas','Préstamo del BN','Tarjeta Scotia','Refri a cuotas'];
  const base=S.debts[0];S.debts=N.map((n,i)=>Object.assign({},base,{id:'x'+i,name:n,balance:300000+i*150000,min:20000+i*7000,due:((i*3)%28)+1,type:n.startsWith('Préstamo')?'loan':(n.includes('cuotas')?'cuotas':'card'),apr:n.includes('cuotas')?0:24,ins:0,left:n.includes('cuotas')?6:undefined}));
  const hoy=localISO();S.payments=[0,1,2].map(i=>({id:'pp'+i,debt:'x'+i,date:hoy.slice(0,8)+String(Math.min(27,1+i*3)).padStart(2,'0'),total:20000+i*7000,interest:0,ins:0}));
  S.budget=S.debts.reduce((a,d)=>a+d.min,0)+50000;S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);render()}"""

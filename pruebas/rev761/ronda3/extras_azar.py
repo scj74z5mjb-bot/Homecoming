@@ -4,7 +4,7 @@
 # plata extra antes o después del pago normal, o solo plata extra. Después:
 #   (1) «Terminás» contra modelo.py (terminas_b, escrito desde el spec);
 #   (2) F3: pagar con «Ya pagué» lo que falta de «Cuánto va a cada deuda» no mueve la fecha;
-#   (3) F4: el 3 nov la fecha es la misma;
+#   (3) F4: el 3 nov la fecha es la misma, salvo la excepción N2 de 8e.1 B (spec 6by.4 y 116-Q44: una deuda N2 de 6by.2 pagada este mes y la fecha del 3 nov igual a la de modelo.terminas_b para noviembre, antes o después);
 #   (4) 8e.2: ¿Y si…? nunca dice un ahorro negativo;
 #   (5) 8e.4: en el segundo pago normal del mes a un préstamo con póliza, la hoja trae la póliza que falta.
 # Uso: CHROME=... APP=/ruta/index.html N=60 SEMILLA=1 python3 extras_azar.py   (opcional SOLO=3,17)
@@ -24,9 +24,11 @@ while True:
     try: srv = ThreadingHTTPServer(('127.0.0.1', port), functools.partial(H, directory=CARPETA)); break
     except OSError: continue
 threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http://127.0.0.1:{port}'
-YM = '2026-10'; NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde']
+YM = '2026-10'; NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde']
 FILAS = "()=>monthPayments().map(x=>({id:x.d.id,gone:!!x.d.gone,amount:x.amount,paid:!!x.paid}))"
 MES_FIN = "()=>{const P=plan(),e=planEndQ(S.debts,S.budget,S.method,P,monthPayments());return e.m+e.sh}"
+# v7.116 · spec 6by.4 punto 5: también se anotan los intereses del plan y el final del mes 1 (solo se imprimen; n4_f3.py los compara con la v7.115)
+NUMS = "()=>{const P=plan(),e=planEndQ(S.debts,S.budget,S.method,P,monthPayments());return {m:e.m+e.sh,q:!!e.q,int:e.R&&e.R.interest!=null?Math.round(e.R.interest*100)/100:null,F:e.F?{bal:e.F.bal,int:e.F.int,fee:e.F.fee}:null}}"
 LEER = "k=>localStorage.getItem(k)"
 
 def estado(debts, pays, bud, met, lang='es'):
@@ -60,13 +62,24 @@ async def ya_pague(pg, did, monto):
     """«Ya pagué» con la hoja de la app: el monto escrito; intereses y póliza los que trae la hoja. Devuelve la póliza que trajo."""
     await pg.evaluate("([i,a])=>{closeSheet(true);shPay(i,a)}", [did, int(monto)]); await pg.wait_for_timeout(120)
     pol = await pg.evaluate("()=>{const e=document.querySelector('#pIns');return e?e.value:null}")
+    n0 = await pg.evaluate("()=>S.payments.length")
     await pg.evaluate("()=>document.querySelector('[data-action=pay-confirm]').click()"); await pg.wait_for_timeout(150)
+    if await pg.query_selector('#sheet.open [data-action=pay-all]'):
+        await pg.wait_for_timeout(800)  # la respuesta también tiene el freno de 700 ms
+        await pg.evaluate("()=>document.querySelector('#sheet.open [data-action=pay-all][data-v=\"0\"]').click()"); await pg.wait_for_timeout(150)
+    n1 = await pg.evaluate("()=>S.payments.length")
+    if n1 != n0 + 1: raise AssertionError(f'Ya pagué no guardó {did}: {n0} → {n1}')
+    await pg.wait_for_timeout(800)  # la capa 26 no acepta el mismo guardar antes de 700 ms
     await pg.evaluate("()=>closeSheet(true)"); return pol
 
 async def extra(pg, did, monto):
     await pg.evaluate("()=>{closeSheet(true);shExtra()}"); await pg.wait_for_timeout(120)
     await pg.select_option('#xDebt', did); await pg.fill('#xAmt', str(int(monto))); await pg.wait_for_timeout(60)
+    n0 = await pg.evaluate("()=>S.payments.length")
     await pg.evaluate("()=>document.querySelector('[data-action=extra-confirm]').click()"); await pg.wait_for_timeout(150)
+    n1 = await pg.evaluate("()=>S.payments.length")
+    if n1 != n0 + 1: raise AssertionError(f'Pago extra no guardó {did}: {n0} → {n1}')
+    await pg.wait_for_timeout(800)  # la capa 26 no acepta el mismo guardar antes de 700 ms
     await pg.evaluate("()=>closeSheet(true)")
 
 def mes_abs(ym, m): y, mm = map(int, ym.split('-')); k = mm - 1 + m - 1; return '%04d-%02d' % (y + k // 12, k % 12 + 1)
@@ -74,7 +87,7 @@ def debs(st): return [dict(d, balance=D(str(d['balance']))) for d in st['debts']
 
 async def main():
     rng = random.Random(int(os.environ.get('SEMILLA', '1'))); N = int(os.environ.get('N', '60')); SOLO = {int(x) for x in os.environ.get('SOLO', '').split(',') if x}
-    cuenta = dict(casos=0, fallas=0, n2=0, f3=0, f4=0, modelo=0, negativo=0, poliza=0, polizas_probadas=0); fallas = []
+    cuenta = dict(casos=0, fallas=0, n2=0, f3=0, f4=0, modelo=0, negativo=0, poliza=0, polizas_probadas=0, n2_f4=0); fallas = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ['CHROME'])
         for k in range(N):
@@ -106,7 +119,7 @@ async def main():
             st = json.loads(await pg.evaluate(LEER, KEY))
             if not any(d['balance'] > .005 for d in st['debts']): await ctx.close(); continue
             cuenta['casos'] += 1
-            m_oct = await pg.evaluate(MES_FIN); q = await pg.evaluate("()=>planEndQ(S.debts,S.budget,S.method,plan(),monthPayments()).q")
+            n_oct = await pg.evaluate(NUMS); m_oct = await pg.evaluate(MES_FIN); q = await pg.evaluate("()=>planEndQ(S.debts,S.budget,S.method,plan(),monthPayments()).q")
             # N2: un mínimo que no cubre interés más póliza (la app no suma al saldo lo que el pago no cubre: F4 puede fallar, F3 no)
             n2 = any(d['type'] != 'cuotas' and D(str(d['min'])) < M.interes(D(str(d['balance'])), d['apr']) + D(str(d['ins'])) for d in st['debts'] if d['balance'] > .005)
             cuenta['n2'] += n2
@@ -116,14 +129,31 @@ async def main():
             if q and NB is not None and NB != m_oct: f.append(f'Terminás: la app {m_oct} meses y el modelo {NB}'); cuenta['modelo'] += 1
             # (4) ¿Y si…?
             ysi = None
-            if await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]') is None:
-                await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(200)
+            # v7.116 (17 nov): esperas robustas, con el selector de la v8 tanto en la tarjeta como en las acciones del corredor.
+            for _i in range(3):
+                if await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'): break
+                await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await pg.wait_for_timeout(300)
+                await pg.click('#nav [data-tab=debts]')
+                try: await pg.wait_for_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]', timeout=4000)
+                except Exception:
+                    cuenta['ysi_sin_tarjeta'] = cuenta.get('ysi_sin_tarjeta', 0) + 1
+                    cuenta.setdefault('ysi_diag', []).append([k, _i, await pg.evaluate("()=>{const sh=document.getElementById('sheet'),h=sh&&sh.querySelector('h2,h3');return {tab:typeof tab!=='undefined'?tab:null,hoja:!!(sh&&sh.classList.contains('open')),h:h?h.textContent.slice(0,40):null,ask:typeof askOpen==='function'?askOpen():null,plan:!!document.getElementById('planCard'),wiz:typeof wiz!=='undefined'&&!!wiz}}")])
             if await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'):
-                await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(250)
+                await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]')
+                try: await pg.wait_for_selector('#wAmt', timeout=8000)
+                except Exception: cuenta['ysi_sin_hoja'] = cuenta.get('ysi_sin_hoja', 0) + 1
                 if await pg.query_selector('#wAmt'):
                     chips = await pg.evaluate("()=>[...document.querySelectorAll('[data-action=whatif][data-k]')].map(b=>b.dataset.k)")
+                    if 'extra' not in chips:
+                        cuenta['ysi_sin_extra'] = cuenta.get('ysi_sin_extra', 0) + 1
                     if 'extra' in chips:
-                        await pg.fill('#wAmt', str(c['monto'])); await pg.wait_for_timeout(200)
+                        # v7.116 · pedido de App (14 nov): con la máquina cargada, una espera fija de 200 a 250 ms a veces leía «» (n4_f3, barrido). Se espera
+                        # a que #wRes traiga texto (hasta 8 s); si no llega, se lee lo que haya y queda «» como antes (el caso lo dice en ysi)
+                        await pg.fill('#wAmt', str(c['monto']))
+                        try:
+                            await pg.wait_for_function("()=>{const e=document.querySelector('#wRes');return !!e&&e.innerText.replace(/\\s+/g,' ').trim().length>0}", timeout=8000)
+                        except Exception:
+                            cuenta['ysi_sin_texto'] = cuenta.get('ysi_sin_texto', 0) + 1
                         ysi = await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
                 await pg.evaluate("()=>closeSheet(true)")
             if ysi and re.search(r'₡-\d', ysi): f.append(f'¿Y si…? dice un ahorro negativo: {ysi[:120]}'); cuenta['negativo'] += 1
@@ -131,17 +161,43 @@ async def main():
             for x in await pg.evaluate(FILAS):
                 if x['gone'] or x['paid'] or x['amount'] <= 0: continue
                 await ya_pague(pg, x['id'], x['amount'])
-            m_pag = await pg.evaluate(MES_FIN); st_pag = await pg.evaluate(LEER, KEY); errs = list(pg.errs); await ctx.close()
+            n_pag = await pg.evaluate(NUMS); m_pag = await pg.evaluate(MES_FIN); st_pag = await pg.evaluate(LEER, KEY); errs = list(pg.errs); await ctx.close()
             # (3) F4: el 3 nov
-            ctx, pg = await abrir(b, json.loads(st_pag), '2026-11-03'); m_nov = await pg.evaluate(MES_FIN); errs += pg.errs; await ctx.close()
+            ctx, pg = await abrir(b, json.loads(st_pag), '2026-11-03'); m_nov = await pg.evaluate(MES_FIN); n_nov = await pg.evaluate(NUMS); errs += pg.errs; await ctx.close()
             fo, fp, fn = mes_abs('2026-10', m_oct), mes_abs('2026-10', m_pag), mes_abs('2026-11', m_nov)
             if fo != fp: f.append(f'F3: {fo} → {fp} al pagar lo que falta de «Cuánto va»' + (' (N2)' if n2 else '')); cuenta['f3'] += 1
-            if fp != fn: f.append(f'F4: {fp} → {fn} el 3 nov' + (' (N2)' if n2 else '')); cuenta['f4'] += 1
+            # v7.116 · spec 6by.4 (14 nov): la excepción N4 de F3 ya no existe (6by.2 la arregla). F4 con N2 sigue siendo excepción (8e.1 B, «Excepciones: N2»):
+            # el 1.º del mes siguiente la base es el saldo real, que no subió por lo que el pago no cubrió. Solo cuenta si se cumple todo: una deuda N2
+            # (la cuota no cubre interés más póliza) con un pago normal este mes y la fecha antes el 3 nov. Cualquier otro movimiento de F4 sigue siendo falla.
+            # v7.116 · 116-Q44 (14 nov; antes 116-Q41): la excepción vale en las dos direcciones y sin tope de meses (con bola de nieve, más saldo puede
+            # dar menos meses: semilla 29, caso 8, un mes después), pero solo si hay una deuda N2 de 6by.2 pagada y la fecha del 3 nov es igual a la de
+            # modelo.terminas_b para noviembre (los saldos y pagos que guardó la app, sin pagos de noviembre). Así la excepción todavía puede fallar.
+            # «N2 pagada este mes» es la de 6by.2: además de la cuota que no cubre interés más póliza, sus pagos normales del mes (con el de F3) no
+            # tienen capital (F1). Si alguno bajó capital, 6by.2 no la toca y F4 se tiene que cumplir.
+            pagos_pag = json.loads(st_pag)['payments']
+            def regs_mes(y): return [q_ for q_ in pagos_pag if q_['debt'] == y['id'] and not q_.get('extra') and str(q_.get('date', '')).startswith(YM)]
+            n2_pagadas = [y['name'] for y in st['debts'] if y['type'] != 'cuotas' and y['balance'] > .005 and
+                          D(str(y['min'])) < M.interes(D(str(y['balance'])), y['apr']) + D(str(y['ins'])) and
+                          regs_mes(y) and sum((M.capital(q_) for q_ in regs_mes(y)), D(0)) <= D('0.005')]
+            # 116-Q44 / 6by.4: con una N2 de 6by.2 pagada, la fecha del 3 nov se compara SIEMPRE con la del modelo para noviembre, se mueva o no
+            # (si no, una app que corre la fecha un mes contra el mes real de la N2 dejaría la fecha igual a la de octubre y pasaría).
+            NBn = M.terminas_b(debs(json.loads(st_pag)), pagos_pag, '2026-11', c['bud'], c['met'], gone=D(0)) if n2_pagadas else None
+            fm = mes_abs('2026-11', NBn) if NBn is not None else None
+            n2_f4 = fp != fn and bool(n2_pagadas) and fn == fm
+            if n2_f4: cuenta['n2_f4'] += 1
+            elif n2_pagadas and fn != fm: f.append(f'F4: {fp} → {fn} el 3 nov (N2 {n2_pagadas}; el modelo para noviembre dice {fm})'); cuenta['f4'] += 1
+            elif fp != fn and not n2_pagadas: f.append(f'F4: {fp} → {fn} el 3 nov' + (f' (N2 {n2_pagadas}; el modelo para noviembre dice {fm})' if n2_pagadas else ' (N2)' if n2 else '')); cuenta['f4'] += 1
             if errs: f.append(f'errores: {errs[:2]}')
-            out = dict(k=k, lang=lang, met=c['met'], bud=c['bud'], modos=c['modos'], quitada=bool(c['gone']), q=q, n2=n2, N=m_oct, modelo=NB, fechas=[fo, fp, fn], ysi=(ysi or '')[:140], fallas=f)
+            out = dict(k=k, lang=lang, met=c['met'], bud=c['bud'], modos=c['modos'], quitada=bool(c['gone']), q=q, n2=n2, N=m_oct, modelo=NB, fechas=[fo, fp, fn], nums=[n_oct, n_pag, n_nov], ysi=(ysi or '')[:140], fallas=f)
+            if n2_f4: out['excepcion'] = f'N2 de F4 (8e.1 B; spec 6by.4 y 116-Q44): {fp} → {fn} el 3 nov con {n2_pagadas} (N2) pagada este mes, igual que el modelo'
             print(json.dumps(out, ensure_ascii=False), flush=True)
             if f: cuenta['fallas'] += 1; fallas.append(dict(out, inicio=c, est=json.loads(st_pag)))
         await b.close()
     print('RESUMEN', json.dumps(cuenta, ensure_ascii=False))
     if os.environ.get('FALLAS'): json.dump(fallas, open(os.environ['FALLAS'], 'w'), ensure_ascii=False, indent=1)
+    # K078 (13 nov): antes salía con código 0 aunque hubiera fallas.
+    assert cuenta['casos'] > 0, 'ronda3/extras_azar.py: no corrió ningún caso'
+    for k in ('ysi_sin_tarjeta', 'ysi_sin_hoja', 'ysi_sin_extra', 'ysi_sin_texto'):
+        assert cuenta.get(k, 0) == 0, 'ronda3/extras_azar.py: ' + k + '=' + str(cuenta.get(k, 0))
+    assert not fallas, 'ronda3/extras_azar.py: ' + str(len(fallas)) + ' casos con fallas: ' + ', '.join(str(x['k']) for x in fallas)
 asyncio.run(main())

@@ -9,6 +9,7 @@ const PROPUESTAS = [['vinetas-corto-sin', 'Viñetas con ejemplo corto']];   // 6
 async function abrirPro(br, o) {
   const [ctx, pg] = await abrir(br, { estado: o.estado || 'base', tema: o.tema, w: o.w, h: o.h, reduce: !!o.reduce, cambia: o.idioma === 'en' ? d => { d.lang = 'en'; } : null });
   if (process.env.MUTANTE === '1') await pg.evaluate(() => { window.__v8Pro40Apagada = true; });
+  if (o.apagado) await pg.evaluate(() => { S.pro = Object.assign({}, S.pro || {}, { on: false }); S.proBeta = 1; save(true); render(); });
   if (o.cssExtra) await pg.addStyleTag({ content: o.cssExtra });
   if (o.jsCambia) await pg.evaluate(o.jsCambia);
   await pestana(pg, 'savings');

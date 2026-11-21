@@ -216,7 +216,7 @@ def P(id, debt, date, total, interest=0, ins=0, **k):
 # Datos de ejemplo: S=sample() de la app con el reloj en 2026-11-06 12:00 (America/Costa_Rica); S.debts, S.budget, S.method, S.payments.
 EJEMPLO = {
     'debts': [{'id': 'd1', 'name': 'Tarjeta', 'type': 'card', 'balance': 620000, 'apr': 36, 'min': 55500, 'due': 5, 'ins': 0},
-              {'id': 'd2', 'name': 'Préstamo Popular', 'type': 'loan', 'balance': 6400000, 'apr': 18, 'min': 165000, 'due': 15, 'ins': 0},
+              {'id': 'd2', 'name': 'Préstamo del banco', 'type': 'loan', 'balance': 6400000, 'apr': 18, 'min': 165000, 'due': 15, 'ins': 0},
               {'id': 'd3', 'name': 'Carro', 'type': 'loan', 'balance': 9200000, 'apr': 11.5, 'min': 215000, 'due': 20, 'ins': 18000}],
     'budget': 520000, 'method': 'snowball',
     'payments': [{'id': 'p1', 'debt': 'd2', 'date': '2026-08-15', 'total': 165000, 'interest': 98024, 'ins': 0},

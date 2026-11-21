@@ -19,6 +19,9 @@ from _v764 import AQUI, TX, solo_este  # noqa: E402
 
 # v7.66 (spec 6o.1 d, 6o.2 a y 6o.7): estas claves de la v7.63 se borran a propósito; pueden faltar, pero si están tienen que decir lo de la v7.63
 BORRADAS_V766 = {'mn_week', 'sal_hint', 'agui_t', 'agui_sub', 'agui_plan'}
+# v7.116 · spec 6cd.2: la frase de la moneda
+CURRENCY_HINT_6CD = {'es': 'Elegí la moneda en que están tus deudas. Cambiarla no convierte lo que ya escribiste.',
+                     'en': "Pick the currency your debts are in. Switching won't convert what you've already entered."}
 
 
 async def caso(nueva):
@@ -36,6 +39,8 @@ async def caso(nueva):
             # (U+00A0); «Las palabras no cambian». Solo en esa clave se lee U+00A0 como espacio antes de comparar con la v7.63: si cambia una palabra,
             # o si otra clave gana un espacio duro, sigue fallando. Dónde caen los renglones lo mide v765/t65-p32.py
             visto = lambda k: (d[lang].get(k) or '').replace('\u00a0', ' ') if k == 'dh_zero' and d[lang].get(k) is not None else d[lang].get(k)
+            # v7.116 · spec 6cd (Wil, 18 nov 09:21:32Z, opción 3): currency_hint cambia a propósito; se compara con 6cd.2, no con la v7.63
+            base = dict(base, currency_hint=CURRENCY_HINT_6CD[lang])
             cambiados = {k: [v, d[lang].get(k)] for k, v in base.items() if visto(k) != v and not (k in BORRADAS_V766 and k not in d[lang])}
             R[f'info_{lang}_sin_cambio_distintos'] = cambiados
             R[f'ok_{lang}_sin_cambio_iguales_a_la_v763'] = not cambiados

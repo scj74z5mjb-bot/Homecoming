@@ -44,7 +44,7 @@ const MEDIR = () => [...document.querySelectorAll('#sheetBody .bg-name')].map(e 
       if (m === '2') { const f = bgNameFit; bgNameFit = function (el) { const r = f.apply(this, arguments); if (el && el.style.width && document.activeElement !== el) el.style.width = (parseFloat(el.style.width) + 35) + 'px'; return r; }; }
     }, process.env.MUTANTE);
     await pg.evaluate(([l, th]) => { loadDemo('base'); S.onboarded = true; S.toured = true; S.lang = l; S.theme = th;
-      S.tips = { today: 1, debts: 1, savings: 1, money: 1, progress: 1 }; delete S.pro; save(true); tab = 'savings'; render(); shPro(); }, [lang, tema]);
+      S.tips = { today: 1, debts: 1, savings: 1, money: 1, progress: 1 }; S.pro = { on: false }; S.proBeta = 1; save(true); tab = 'savings'; render(); shPro(); }, [lang, tema]);
     await pg.waitForTimeout(600);
     await pg.click('#sheet [data-action=pf-toggle]');   // «Activar el PRO»
     await pg.waitForFunction(() => document.querySelectorAll('#sheetBody .bg-name').length === 5, null, { timeout: 4000 }).catch(() => {});

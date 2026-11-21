@@ -182,11 +182,12 @@ async def caso(nueva):
     R['info_tres_basicos_app'] = await pg.evaluate("({fundMonths:typeof fundMonths==='function'?fundMonths():null,cociente:S.fund.balance/S.essentials,tres:3*S.essentials})")
     R['info_tres_basicos_sin_tira'] = not d['figs']  # v7.82 · 6w.8: sin tira; queda como información
     R['errores_tres_basicos'] = errs; await ctx.close()
-    # en inglés «to go» no se parte (revisión de la v7.65.1: a 320 la tira dejaba «go» solo en otro renglón); con c3bd8db falla
+    # K069: las claves ach_miss_* ya no existen; el control de inglés usa el texto vigente de Progreso, con espacio duro antes de «h»
     ctx, pg, errs = await nueva(320, 568, est=dict(est('base'), lang='en'))
-    R['info_en_to_go'] = await pg.evaluate("Object.keys(I18N.en).filter(k=>k.startsWith('ach_miss_')).map(k=>[k,I18N.en[k]])")
-    R['ok_en_to_go_junto'] = len(R['info_en_to_go']) == 7 and all(v.endswith('to\u00a0go') and ' to go' not in v for _, v in R['info_en_to_go'])
-    R['errores_en_to_go'] = errs; await ctx.close()
+    R['info_en_progreso'] = await pg.evaluate("({key:'ach_prog_h',value:I18N.en.ach_prog_h})")
+    v = R['info_en_progreso']['value']
+    R['ok_en_progreso_sin_corte'] = bool(v) and v.endswith('\u00a0h') and ' h' not in v
+    R['errores_en_progreso'] = errs; await ctx.close()
     return R
 
 

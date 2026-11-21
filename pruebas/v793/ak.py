@@ -96,7 +96,7 @@ def n(s):
 
 
 # ---------------------------------------------------------------- estados: sample() de la app como datos propios
-TRES = ['Tarjeta', 'Préstamo Popular', 'Carro']   # los nombres de sample() (d1 el 5, d2 el 15, d3 el 20); se comprueba en cada montaje
+TRES = ['Tarjeta', 'Préstamo del banco', 'Carro']   # los nombres de sample() (d1 el 5, d2 el 15, d3 el 20); se comprueba en cada montaje
 OCT = [('d1', '2026-10-05', 140000), ('d2', '2026-10-15', 165000), ('d3', '2026-10-20', 215000)]
 NOV = [('d1', '2026-11-05', 140000), ('d2', '2026-11-15', 165000), ('d3', '2026-11-20', 215000)]
 _MUESTRA = {}
@@ -274,7 +274,7 @@ async def nombres_filas_deudas(pg):
 
 
 def una_sola(e):
-    """Préstamo Popular y Carro con octubre anotado: falta solo la Tarjeta."""
+    """Préstamo del banco y Carro con octubre anotado: falta solo la Tarjeta."""
     return pagos(e, OCT[1:])
 
 
@@ -405,9 +405,9 @@ EXCLUIDAS = [   # (clave, mods, nombres esperados en el aviso; [] = no sale)
     ('nueva_sin_pagos', m_nueva_sin_pagos, TRES),
     ('nueva_pago_solo_noviembre', m_nueva_pago_nov, TRES),
     ('prestamo_con_octubre', m_d2_oct, ['Tarjeta', 'Carro']),
-    ('tarjeta_pago_31oct', m_d1_31oct, ['Préstamo Popular', 'Carro']),
+    ('tarjeta_pago_31oct', m_d1_31oct, ['Préstamo del banco', 'Carro']),
     ('tarjeta_30sep_y_1nov_sin_octubre', m_d1_30sep_y_1nov, TRES),
-    ('carro_saldo_0_99', m_d3_099, ['Tarjeta', 'Préstamo Popular']),
+    ('carro_saldo_0_99', m_d3_099, ['Tarjeta', 'Préstamo del banco']),
     ('carro_saldo_1', m_d3_1, TRES),
     ('tarjeta_octubre_solo_extra', m_d1_extra_oct, TRES),
     ('todo_octubre_anotado', m_todo_oct, []),

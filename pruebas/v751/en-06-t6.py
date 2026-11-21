@@ -31,7 +31,7 @@ async def main():
       r=await pg.evaluate("""(()=>{const g=id=>{const e=document.getElementById(id);return e?{inputmode:e.getAttribute('inputmode'),veces:(e.outerHTML.match(/inputmode=/g)||[]).length}:null};
         return {dMin:g('dMin'),dBal:g('dBal'),dApr:g('dApr'),dIns:g('dIns')}})()""")
       r['dDue']=await pg.evaluate(LISTA+"('dDue')")
-      # elegir 15 en la lista guarda 15
+      # La lista nativa de la v8 ofrece solo días válidos: elegir 15 guarda 15.
       if r['dDue'] and r['dDue']['tag']=='SELECT': await pg.select_option('#dDue','15')
       await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(300)
       r['due_guardado']=await pg.evaluate("S.debts[0].due")

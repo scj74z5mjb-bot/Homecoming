@@ -8,10 +8,11 @@ Qué mide (a 320×568, 390×844 y 440×956, de día y de noche, español, datos 
          con alto y ancho) empieza a 24 px o menos debajo de la barra (`#fullBar`, su borde de abajo).
      Pantallas: «Pagos de este mes» (shMonth), «Tus cuotas» (shCuotas), «Debés en total» (shTotal; el título que pinta es
      «Lo que debés, deuda por deuda»), «Entradas y salidas» del ahorro (shFundLog), ¿Y si…? (shWhatIf) y Ajustes.
+     v7.116 · spec 6bx.4 (K099): Ajustes ya nunca abre como hoja; la medida (a) de abajo pasa a comprobar que dentro de Armá tu plan
+     shSettings() no abre nada y deja el mismo paso (`ok_*_ajustes_en_arma_tu_plan_no_abre_hoja`; falla con la v7.115).
      OJO con Ajustes: en la app, fuera de la bienvenida y de Armá tu plan, Ajustes NO es un `#sheet.full` sino una página (`.set-scr`
-     dentro de `#view`, con su propio «‹ Atrás», su `.card-art` y un `h1`). Como `#sheet.full` solo sale mientras se arma el plan,
-     la prueba mide Ajustes de las dos maneras: (a) `ok_*_ajustes_*`: como `#sheet.full`, abierta dentro de Armá tu plan (wizOpen()
-     y después shSettings()); (b) `obs_*_ajustes_pagina_*`: la página que ve la persona, que solo se informa y no cuenta en el
+     dentro de `#view`, con su propio «‹ Atrás», su `.card-art` y un `h1`). Dentro de Armá tu plan ya no abre una hoja:
+     los `ok_*_ajustes_*` comprueban justo eso. `obs_*_ajustes_pagina_*` informa la página que ve la persona y no cuenta en el
      resultado, salvo con `AJUSTES_PAGINA=1` (entonces pasan a `ok_` y cuentan). Ver «Supuestos y dudas» en el informe.
   2. En dos hojas de abajo con dibujo (sin `.full`): «Anotar un pago extra» (shExtra) y «Lo básico» (shEss), el dibujo sigue visible:
      `display` distinto de none, `visibility` visible, ancho y alto > 0 y dentro de la pantalla.
@@ -220,13 +221,20 @@ async def main():
                     R[f'ok_{k}_dibujo_dentro_de_la_pantalla'] = bool(a) and a['x'] >= 0 and a['r'] <= W + 0.5 and a['y'] >= 0 and a['b'] <= TAM[W] + 0.5
                     await cerrar(pg)
 
-                # Ajustes como #sheet.full: la app solo lo abre así mientras se arma el plan o la bienvenida (si no, es página)
+                # Ajustes como #sheet.full dentro de Armá tu plan: hasta la v7.115 la app la abría así (la rama vieja de shSettings()).
+                # v7.116 · spec 6bx.4 (K099): esa rama se quitó; dentro de Armá tu plan shSettings() sin campo no abre nada y no cambia de
+                # pantalla. Ya no hay hoja de Ajustes que medir: se comprueba que no se abre (falla con la v7.115, que abre la hoja «Ajustes»).
                 await pg.evaluate(MONTAR, {'theme': tema})
                 await pg.wait_for_timeout(400)
                 en_wiz = await pg.evaluate("()=>{try{wizOpen()}catch(e){return false}return !!wiz}")
                 await pg.wait_for_timeout(800)
                 R[f'ok_control_{n}_ajustes_en_hoja_dentro_de_arma_tu_plan'] = bool(en_wiz)
-                await pantalla('ajustes', 'shSettings()', 'sh_settings_h')
+                paso0 = await pg.evaluate("()=>wiz?wiz.step:null")
+                await abrir(pg, 'shSettings()')
+                Q = await pg.evaluate("""(h)=>{const sh=document.getElementById('sheet');return {abierta:!!(sh&&sh.classList.contains('open')),
+                  titulo:!!(sh&&h&&String(sh.innerText||'').includes(h)),wiz:!!wiz,paso:wiz?wiz.step:null}}""", await pg.evaluate("()=>t('sh_settings_h')"))
+                info[f'{n}_ajustes_en_arma_tu_plan'] = Q
+                R[f'ok_{n}_ajustes_en_arma_tu_plan_no_abre_hoja'] = not Q['abierta'] and not Q['titulo'] and Q['wiz'] and Q['paso'] == paso0
 
                 R[f'ok_control_{n}_sin_errores_de_consola'] = len(errs) == e0
                 await ctx.close()

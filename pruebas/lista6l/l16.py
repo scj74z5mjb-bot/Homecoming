@@ -6,7 +6,7 @@ El caso de la imagen D9: lo que te llega 750,000 (₡4,335 la hora) y solo compr
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _comun import *
 
-CUOTAS = [deuda('c1', 'Celular en Gollo', 'cuotas', 360000, 40000, 5), deuda('c2', 'Refri', 'cuotas', 245000, 35000, 5),
+CUOTAS = [deuda('c1', 'Celular', 'cuotas', 360000, 40000, 5), deuda('c2', 'Refri', 'cuotas', 245000, 35000, 5),
           deuda('c3', 'Lentes', 'cuotas', 100000, 25000, 20), deuda('c4', 'Zapatos', 'cuotas', 15000, 15000, 28)]
 
 

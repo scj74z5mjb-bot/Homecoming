@@ -1006,8 +1006,51 @@ TEXTOS_V7114 = {
     'yp_sheet': ('Pagos hasta el {date}', 'Payments due by {date}', '6bo texto 6'), 'pd30_q': ('¿Te pagan el 30?', 'Is your payday the 30th?', '6bo texto 7'),
     # spec 6bq.1 (H): español aprobado; inglés aprobado por Wilmer el 11 nov 19:20:06Z («si a la traduccion»)
     'save_fail': ('No se pudo guardar en este teléfono.', "Couldn't save on this phone.", '6bq.1'),
+    # v7.115 · spec 6bt.1 (V-1): español R2 (Wilmer, 12 nov 17:12:16Z) e inglés (Wilmer, 12 nov 18:56:09Z)
+    'paid_on_m': ('pagado el {day} {month}', 'paid on {month} {day}', '6bt.1'),
 }
 CLAVES_DESPUES |= set(TEXTOS_V7114)
+
+# v7.116 (17 nov): las claves nuevas de la v7.116 con el texto exacto del spec en los dos idiomas (es, en, sección). Al cargar se comprueba que cada
+# texto está tal cual en su sección del spec (una copia mal hecha no pasa callada).
+#   6bu.11 (P038, «Aprobados por Wil», 13 nov): doce avisos de los campos; ins_bad en inglés con «installment» (Wil, tarjeta de Diseño 16 nov
+#   21:31:36Z; antes «…less than the payment.»). date_before_start: 6bu.18 (Wil, 13 nov 08:08:10Z, «Explicar con la fecha»; la tabla de 6bu.11
+#   date_before_start ya está aprobado en 6bu.15 y 6bu.18; el encabezado «Propuesto por App» de la tabla quedó viejo). bad_data: 116-Q53 (Wil, 14 nov 16:35:06Z).
+TEXTOS_V7116 = {
+    'num_bad': ('No entendí ese monto. Escribilo solo con números, por ejemplo 150.000.', "I couldn't read that amount. Use numbers only, for example 150,000.", '### 6bu.11'),
+    'num_big': ('Ese monto es demasiado grande. Revisalo.', 'That amount is too large. Please check it.', '### 6bu.11'),
+    'rate_big': ('Revisá la tasa: ¿es {rate}% al año?', 'Check the rate: is it {rate}% a year?', '### 6bu.11'),
+    'sal_range': ('Revisá el salario: tiene que ser lo que te entra al mes, por ejemplo 450.000.', 'Check your salary: it should be what you get each month, for example 450,000.', '### 6bu.11'),
+    'wz_budget_all': ('Con ese monto pagás todas tus deudas de una vez.', 'With that amount you pay off all your debts at once.', '### 6bu.11'),
+    'ins_bad': ('La póliza tiene que ser menos que la cuota.', 'Insurance must be less than the installment.', '### 6bu.11'),
+    'day_range': ('El día de pago va del 1 al 31.', 'Your payday goes from 1 to 31.', '### 6bu.11'),
+    'rate_bad': ('No entendí esa tasa. Escribila solo con números, por ejemplo 36.', "I couldn't read that rate. Use numbers only, for example 36.", '### 6bu.11'),
+    'hrs_range': ('Las horas a la semana van de 1 a 112.', 'Hours per week go from 1 to 112.', '### 6bu.11'),
+    'wi_amt_hint': ('Escribí un monto, solo números.', 'Enter an amount, numbers only.', '### 6bu.11'),
+    'wi_raise_hint': ('Escribí un porcentaje entre 1 y 100.', 'Enter a percentage from 1 to 100.', '### 6bu.11'),
+    'wi_surprise_never': ('Con un gasto así, el plan no termina con tu pago de ahora.', "With an expense like that, the plan won't finish at your current payment.", '### 6bu.11'),
+    'date_before_start': ('Esa fecha es de antes de tu plan. Elegí una desde el {date}.', 'That date is before your plan started. Pick one from {date} on.', '### 6bu.18'),
+    'bad_data': ('No pude leer tus datos guardados. Los guardé aparte para no perderlos. Si tenés un respaldo, restauralo.',
+                 "I couldn't read your saved data. I saved it separately so it isn't lost. If you have a backup, restore it.", '### 6bu.13'),
+}
+CLAVES_DESPUES |= set(TEXTOS_V7116)
+# v7.116 · spec 6bw.4 (opción 13): mn_o_debts_done pasa a «Pagadas ✓» (Wil) / «Paid ✓» (Wil, 13 nov 22:30:26Z)
+CAMBIOS_DESPUES['mn_o_debts_done'] = {'spec': '6bw.4 (v7.116)', 'es': 'Pagadas ✓', 'en': 'Paid ✓', 'sec': '### 6bw.4'}
+# v7.116 · spec 6cd.2 (Wil, 18 nov 09:21:32Z, opción 3; commit 50710dc5): currency_hint (Ajustes › Moneda) cambia a propósito
+CAMBIOS_DESPUES['currency_hint'] = {'spec': '6cd.2 (v7.116)', 'es': 'Elegí la moneda en que están tus deudas. Cambiarla no convierte lo que ya escribiste.',
+                                    'en': "Pick the currency your debts are in. Switching won't convert what you've already entered.", 'sec': '### 6cd.2'}
+
+
+def _seccion_del_spec(titulo):
+    s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'HOMECOMING-v7-SPEC.md'), encoding='utf-8').read()
+    i = s.index(titulo + ' ')
+    j = s.find('\n### ', i + 1)
+    return s[i:j if j > 0 else len(s)]
+
+
+for _k, (_es, _en, _sec) in list(TEXTOS_V7116.items()) + [(_c, (CAMBIOS_DESPUES[_c]['es'], CAMBIOS_DESPUES[_c]['en'], CAMBIOS_DESPUES[_c]['sec'])) for _c in ('mn_o_debts_done', 'currency_hint')]:
+    _t = _seccion_del_spec(_sec)
+    assert _es in _t and _en in _t, ('el texto de la prueba no está en el spec', _k, _sec)
 # spec 6bq.1 (H): «No se pudo guardar en este teléfono.» está aprobado en español. El inglés NO: «Inglés: «Couldn't save on this phone.» Wilmer aprobó el
 # español; el inglés va con foto para su sí.» Por eso save_fail NO está en CLAVES_DESPUES: la prueba sigue roja por esa sola clave hasta que el spec
 # diga que Wilmer dio el sí al inglés (entonces se pasa a TEXTOS_V7114 con la cita). El español se comprueba igual.
@@ -1032,6 +1075,8 @@ async def c_idioma(S, R):
     ok(R, 'textos_v7114_del_spec', all((a['es'].get(k), a['en'].get(k)) == v[:2] for k, v in TEXTOS_V7114.items()),
        {k: (a['es'].get(k), a['en'].get(k)) for k, v in TEXTOS_V7114.items() if (a['es'].get(k), a['en'].get(k)) != v[:2]})   # 6bp.2, 6bp.4, 6bn.9, 6bo
     ok(R, 'save_fail_es_del_spec', a['es'].get('save_fail') == SAVE_FAIL_ES, a['es'].get('save_fail'))   # 6bq.1
+    ok(R, 'textos_v7116_del_spec', all((a['es'].get(k), a['en'].get(k)) == v[:2] for k, v in TEXTOS_V7116.items()),
+       {k: (a['es'].get(k), a['en'].get(k)) for k, v in TEXTOS_V7116.items() if (a['es'].get(k), a['en'].get(k)) != v[:2]})   # 6bu.11, 6bu.18, 116-Q53
     if 'save_fail' in a['en'] and 'save_fail' not in b['en']:
         R['info_save_fail_en'] = 'sin el sí de Wilmer al inglés (spec 6bq.1: «el inglés va con foto para su sí»): ' + repr(a['en']['save_fail'])
     ok(R, 'ninguna_clave_nueva', set(a['es']) - set(b['es']) - CLAVES_DESPUES == {'bg_de_total'} and set(a['en']) - set(b['en']) - CLAVES_DESPUES == {'bg_de_total'} and not set(b['es']) - set(a['es']), {'sin_spec': sorted(set(a['es']) - set(b['es']) - CLAVES_DESPUES - {'bg_de_total'}), 'nuevas': sorted(set(a['es']) - set(b['es']))[:10], 'quitadas': sorted(set(b['es']) - set(a['es']))[:10]})

@@ -1,0 +1,11 @@
+/* Forma de donar (82-donar.js; spec 6v8.43). La línea al pie de Ajustes y la hoja que abre.
+   Colores y letra: los de Ajustes y sus hojas (--cr-muted, --cr-indigo, --cr-hair, --cr-ui), que son los mismos de día y de noche. */
+/* El enlace mide 44 px de alto de toque (18 + 13 + 13). Esos 13 px de arriba y de abajo van DENTRO de la caja de la línea (relleno), para que el alto de la
+   página no dependa de dónde quedó la línea: si sobresalieran, cerrar un grupo de Ajustes con la página abajo la movería 13 px (pruebas/v8/ajustes.cjs).
+   27 + 13 = 40 px entre «Ayuda» y el texto. */
+#view .set-scr .dn-pie{margin:27px 0 0;padding:13px 0 calc(13px + env(safe-area-inset-bottom,0px));text-align:center;font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+#view .set-scr .dn-link{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:8px;margin:-13px 0;padding:13px 2px;font:600 13px/18px var(--cr-ui);color:var(--cr-indigo);text-decoration:underline;text-underline-offset:3px;cursor:pointer} /* 18 + 13 + 13 = 44 px de toque */
+#sheet .dn-filas{margin:20px 0 24px}
+#sheet .dn-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 0;border-top:1px solid var(--cr-hair);border-bottom:1px solid var(--cr-hair);text-decoration:none}
+#sheet .dn-acc{font:500 17px/24px var(--cr-ui);font-variant-ligatures:none;color:var(--cr-indigo)} /* sin ligadura: «Ko-fi» es un nombre y la «fi» no se junta */
+#sheet .dn-chev{font:500 22px/22px var(--cr-ui);color:var(--cr-indigo)}

@@ -7,7 +7,7 @@ const { chromium } = require('playwright'); const path = require('path');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
 const ALTO = { 320: 568, 360: 780, 375: 812, 390: 844, 393: 852, 402: 874, 414: 896, 430: 932, 440: 956 };
 const ANCHOS = (process.env.ANCHOS || '360,375,390,393,402,414,430,440').split(',').map(Number);
-const PANT = ["tab='today';render()", "tab='debts';render()", "tab='savings';render()", "tab='progress';render()", 'shTotal()', "shHist(S.debts[0].id)", 'shPays()', 'typeof shCuotas==="function"&&shCuotas()',
+const PANT = ["tab='today';render()", "tab='debts';render()", "tab='savings';render()", "tab='progress';render()", 'shTotal()', "shHist(S.debts[0].id)", 'shPays()', "S.payments[0].date='2026-10-15';shPays()", 'typeof shCuotas==="function"&&shCuotas()',
   // «Ya pagué» después de escribir un monto: la app vuelve a escribir #ypSum y sus partes tienen que volver (revisión de entrega, punto 7); se escribe 300 ms después de abrir, como una persona
   "shPay(S.debts[0].id);setTimeout(()=>{const i=document.getElementById('pTotal');i.value='150000';i.dispatchEvent(new Event('input',{bubbles:true}))},300)"];
 const MEDIR = () => {
@@ -22,7 +22,7 @@ const MEDIR = () => {
     if (n > 1 && p.getBoundingClientRect().width < col - 1) out.malas.push(`«${p.textContent}» en ${n} renglones (cabe: ${Math.round(p.scrollWidth)} de ${Math.round(col)} px)`); });
   // líneas con «·» que quedaron sin partes (las de solo texto deben tenerlas)
   document.querySelectorAll(raiz + ' small').forEach(s => { if (vis(s) && s.textContent.includes(' · ') && ![...s.childNodes].some(n => n.nodeType !== 3) ) out.malas.push(`«${s.textContent.slice(0, 40)}» sin partes`); });
-  const RX = /\b\d{1,2} de [a-záéíóúñ]+(?: de \d{4})?|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}(?:, \d{4})?/g;
+  const RX = /\b\d{1,2} de [a-záéíóúñ]+(?: de \d{4})?|\b\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|set|oct|nov|dic)\.|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}(?:, \d{4})?/g;
   const tw = document.createTreeWalker(document.querySelector(raiz), NodeFilter.SHOW_TEXT);
   for (let n; (n = tw.nextNode());) { if (!n.parentElement || !vis(n.parentElement)) continue; let m; RX.lastIndex = 0;
     while ((m = RX.exec(n.data))) { out.fechas++; const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);

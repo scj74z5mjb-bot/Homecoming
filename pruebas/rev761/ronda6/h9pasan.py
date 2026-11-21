@@ -23,31 +23,31 @@ def pago(i, d, fecha, total, interes=0, extra=False): return dict(id='p%d' % i, 
 CASOS = [
     # H9, causa nueva (8e.9): Moto Verde empezó el mes con ₡160,000 por ₡70,000 de plata extra del 8; el mes 1 del motor deja a Banco Azul de segunda
     dict(id='tail1', monto=10000, budget=48000, method='snowball',
-         debts=[deuda(0, 'Visa Roja', 'card', 15000, 24, 5000), deuda(1, 'Banco Azul', 'card', 100000, 24, 5000), deuda(2, 'Moto Verde', 'card', 90000, 24, 8000)],
+         debts=[deuda(0, 'Tarjeta Roja', 'card', 15000, 24, 5000), deuda(1, 'Banco Azul', 'card', 100000, 24, 5000), deuda(2, 'Moto Verde', 'card', 90000, 24, 8000)],
          payments=[pago(0, 'd2', '2026-10-08', 70000, extra=True)],
-         esperado=dict(tuplan=['Visa Roja', 'Banco Azul'], ysi='Banco Azul', marca='Banco Azul', empieza='Visa Roja',
-                       cajita=dict(nombre='Visa Roja', mes='octubre de 2026', monto=35000, sig='Banco Azul'),
-                       filas={'Visa Roja': 15300, 'Banco Azul': 24700, 'Moto Verde': 8000})),
+         esperado=dict(tuplan=['Tarjeta Roja', 'Banco Azul'], ysi='Banco Azul', marca='Banco Azul', empieza='Tarjeta Roja',
+                       cajita=dict(nombre='Tarjeta Roja', mes='octubre de 2026', monto=35000, sig='Banco Azul'),
+                       filas={'Tarjeta Roja': 15300, 'Banco Azul': 24700, 'Moto Verde': 8000})),
     # H9, causa vieja: sin pagos; Banco Azul (36 %) y Moto Verde (12 %) cambian de lugar con el interés y el mínimo del mes; Moto Verde queda con ₡92,010 < ₡100,000
     dict(id='tail2', monto=10000, budget=48000, method='snowball',
-         debts=[deuda(0, 'Visa Roja', 'card', 15000, 24, 5000), deuda(1, 'Banco Azul', 'card', 100000, 36, 3000), deuda(2, 'Moto Verde', 'card', 101000, 12, 10000)],
+         debts=[deuda(0, 'Tarjeta Roja', 'card', 15000, 24, 5000), deuda(1, 'Banco Azul', 'card', 100000, 36, 3000), deuda(2, 'Moto Verde', 'card', 101000, 12, 10000)],
          payments=[],
-         esperado=dict(tuplan=['Visa Roja', 'Moto Verde'], ysi='Moto Verde', marca='Moto Verde', empieza='Visa Roja',
-                       cajita=dict(nombre='Visa Roja', mes='octubre de 2026', monto=35000, sig='Moto Verde'),
-                       filas={'Visa Roja': 15300, 'Banco Azul': 3000, 'Moto Verde': 29700})),
-    # pasan, de menos: la deuda de este mes (Visa Roja) ya quedó en ₡0; Banco Azul recibe ₡182,000 (205,000 − 23,000) en noviembre y cae en diciembre; el informe: «₡8,000» debe ser «₡182,000»
+         esperado=dict(tuplan=['Tarjeta Roja', 'Moto Verde'], ysi='Moto Verde', marca='Moto Verde', empieza='Tarjeta Roja',
+                       cajita=dict(nombre='Tarjeta Roja', mes='octubre de 2026', monto=35000, sig='Moto Verde'),
+                       filas={'Tarjeta Roja': 15300, 'Banco Azul': 3000, 'Moto Verde': 29700})),
+    # pasan, de menos: la deuda de este mes (Tarjeta Roja) ya quedó en ₡0; Banco Azul recibe ₡182,000 (205,000 − 23,000) en noviembre y cae en diciembre; el informe: «₡8,000» debe ser «₡182,000»
     dict(id='pasan26', monto=1000, budget=205000, method='avalanche',
-         debts=[deuda(0, 'Visa Roja', 'card', 0.0, 36, 24000), deuda(1, 'Banco Azul', 'loan', 268000, 24, 8000), deuda(2, 'Moto Verde', 'loan', 458000, 0, 23000)],
+         debts=[deuda(0, 'Tarjeta Roja', 'card', 0.0, 36, 24000), deuda(1, 'Banco Azul', 'loan', 268000, 24, 8000), deuda(2, 'Moto Verde', 'loan', 458000, 0, 23000)],
          payments=[pago(0, 'd0', '2026-10-05', 492340, interes=14340.0), pago(1, 'd1', '2026-09-20', 8000)],
          esperado=dict(tuplan=['Banco Azul'], ysi='Banco Azul', marca='Banco Azul', empieza='Banco Azul',
                        cajita=dict(nombre='Banco Azul', mes='diciembre de 2026', monto=182000, sig='Moto Verde'),
-                       filas={'Visa Roja': 492340, 'Banco Azul': 8000, 'Moto Verde': 23000})),
-    # pasan, 8e.9: Banco Azul pagó de más el 5 y la deuda de este mes pasó a ser Visa Roja; en noviembre le tocan ₡25,000 (40,000 − 5,000 − 10,000); el informe: «₡5,000» debe ser «₡25,000»
+                       filas={'Tarjeta Roja': 492340, 'Banco Azul': 8000, 'Moto Verde': 23000})),
+    # pasan, 8e.9: Banco Azul pagó de más el 5 y la deuda de este mes pasó a ser Tarjeta Roja; en noviembre le tocan ₡25,000 (40,000 − 5,000 − 10,000); el informe: «₡5,000» debe ser «₡25,000»
     dict(id='sobre1', monto=1000, budget=40000, method='snowball',
-         debts=[deuda(0, 'Visa Roja', 'card', 50000, 24, 5000), deuda(1, 'Banco Azul', 'card', 21600, 24, 5000), deuda(2, 'Moto Verde', 'card', 200000, 24, 10000)],
+         debts=[deuda(0, 'Tarjeta Roja', 'card', 50000, 24, 5000), deuda(1, 'Banco Azul', 'card', 21600, 24, 5000), deuda(2, 'Moto Verde', 'card', 200000, 24, 10000)],
          payments=[pago(0, 'd1', '2026-10-05', 60000, interes=1600)],
-         esperado=dict(cajita=dict(nombre='Banco Azul', mes='noviembre de 2026', monto=25000, sig='Visa Roja'),
-                       filas={'Visa Roja': 25000, 'Banco Azul': 60000, 'Moto Verde': 10000})),
+         esperado=dict(cajita=dict(nombre='Banco Azul', mes='noviembre de 2026', monto=25000, sig='Tarjeta Roja'),
+                       filas={'Tarjeta Roja': 25000, 'Banco Azul': 60000, 'Moto Verde': 10000})),
 ]
 
 CARPETA = tempfile.mkdtemp(prefix='h9pasan-'); shutil.copytree(APP, CARPETA, dirs_exist_ok=True)
@@ -87,7 +87,9 @@ def analizar(c, r):
     """lo que dicen las pantallas, en datos"""
     ms = [m.group(1) for m in re.finditer(r'Lo de más va a (.+?)\. ', r['tuplan'] + ' ') if m.group(1) != 'una sola deuda a la vez']
     va = re.split(r' y |, ', ms[-1]) if ms else None
-    y = re.match(r'Esa plata va a (.+?)\.', r['ysi'] or '')
+    # Puesta al día (12 nov) · spec 6n (v7.65), T3 y T5: `wi_goes` «Va a {name}.» es la primera línea de ¿Y si…? (antes «Esa plata va a {name}.»).
+    # Lo que se mide (H9: la misma deuda que la última de Tu plan y la marcada en «Me cayó plata extra») no cambia. Igual que rev761/sueltos.py (51374e09).
+    y = re.match(r'Va a (.+?)\.', r['ysi'] or '')
     k = re.match(r'(.+?) queda en cero en (.+?) ₡([\d,]+) pasan a (.+)$', r['cajita'] or '')
     return dict(tuplan=va, ysi=y.group(1) if y else None, marca=r['marca'], empieza=r['empieza'], paso=r['paso'],
                 cajita=dict(nombre=k.group(1), mes=k.group(2), monto=int(k.group(3).replace(',', '')), sig=k.group(4)) if k else None,
@@ -109,10 +111,10 @@ with sync_playwright() as p:
             for campo in ('nombre', 'mes', 'sig'):
                 if a['cajita'][campo] != e['cajita'][campo]: f.append('[control] cajita del paso 5: %s es %r y debía ser %r' % (campo, a['cajita'][campo], e['cajita'][campo]))
         if r['marca'] is None: f.append('[control] «Me cayó plata extra» no abrió o no marcó ninguna deuda')
-        if not r['ysi'] or not a['ysi']: f.append('[control] no se leyó «Esa plata va a» en ¿Y si…?: %r' % r['ysi'])
+        if not r['ysi'] or not a['ysi']: f.append('[control] no se leyó «Va a» en ¿Y si…?: %r' % r['ysi'])
         # lo que se arregla
         if 'tuplan' in e:   # H9: ¿Y si…? y «Me cayó plata extra» = la última que nombra Tu plan (y la esperada del informe)
-            if a['ysi'] != e['ysi']: f.append('[H9] ¿Y si…? dice «Esa plata va a %s» y debía decir %s' % (a['ysi'], e['ysi']))
+            if a['ysi'] != e['ysi']: f.append('[H9] ¿Y si…? dice «Va a %s» y debía decir %s' % (a['ysi'], e['ysi']))
             if a['marca'] != e['marca']: f.append('[H9] «Me cayó plata extra» marca %s y debía marcar %s' % (a['marca'], e['marca']))
             if a['tuplan'] and a['ysi'] != a['tuplan'][-1]: f.append('[H9] ¿Y si…? nombra %s y Tu plan nombra al final %s' % (a['ysi'], a['tuplan'][-1]))
             if a['tuplan'] and a['marca'] != a['tuplan'][-1]: f.append('[H9] «Me cayó plata extra» marca %s y Tu plan nombra al final %s' % (a['marca'], a['tuplan'][-1]))

@@ -172,6 +172,9 @@ async def p11(nueva):
             R[f'ok_p11_cero_pegar_{pegado}_{pos}'] = v == queda
     # un texto sin ningún número no borra el 0
     v = await pegar_en(pg, ctx, sel, '0', 'abc'); R['ok_control_p11_cero_pegar_abc'] = v == '0'
+    # v7.116 · 6bu.2 b y c (Wil, b1-1 y b2-1, «No guardar y avisar»): lo pegado sin número no entra (el campo sigue en «0») y ahora avisa `num_bad` en el `toast` (sEss no tiene línea de error)
+    R['p11_cero_pegar_abc_aviso'] = await pg.evaluate("()=>{const e=document.getElementById('toast');return e&&e.classList.contains('on')?e.textContent.trim():null}")
+    R['ok_p11_cero_pegar_abc_num_bad'] = R['p11_cero_pegar_abc_aviso'] == 'No entendí ese monto. Escribilo solo con números, por ejemplo 150.000.'
     # con el 0 seleccionado, ya reemplazaba
     v = await pegar_en(pg, ctx, sel, '0', '5000', seleccion=True); R['ok_control_p11_cero_seleccionado'] = v == '5,000'
     # controles: lo que NO cambia

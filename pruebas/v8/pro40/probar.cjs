@@ -164,7 +164,7 @@ function ochoPx(m) {
   }
   // ---- B · el ejemplo no se toca y dice las cifras aprobadas (dos grupos) ----
   if (!SOLO || 'Viñetas · casos'.includes(SOLO)) {
-    const pantalla = 'Viñetas · casos'; const [ctx, pg] = await abrirPro(br, { tema: 'dark', w: 440, h: 956, cssExtra: cssSab, jsCambia: jsSab });
+    const pantalla = 'Viñetas · casos'; const [ctx, pg] = await abrirPro(br, { tema: 'dark', w: 440, h: 956, apagado: true, cssExtra: cssSab, jsCambia: jsSab });
     const a = await pg.evaluate(() => { const f = document.querySelector('#sheet .pm-filas'); return { n: f.querySelectorAll('button, a, [data-action], [tabindex], .chev').length, filas: [...f.querySelectorAll('.pm-g')].map(g => g.querySelector('.pm-gn').textContent + '|' + g.querySelector('.pm-amt').textContent + '|' + g.querySelector('.pm-de').textContent + '|' + parseFloat(g.querySelector('.bg-b i').style.width).toFixed(1) + '%|' + g.querySelector('.bg-b').classList.contains('over')), antes: localStorage.getItem('homecoming.v7.proto') }; });
     pone(pantalla, 'las filas del ejemplo no son botones', a.n === 0, a.n);
     const esp = ['Casa|₡100,000|de ₡300,000|66.7%|false', 'Gustitos|−₡8,900|te pasaste|100.0%|true'];

@@ -18,9 +18,12 @@ apis = re.findall(r'(fetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource
 fetch_targets = set(re.findall(r'fetch\(\s*([A-Za-z_]+)', idx))
 chk(fetch_targets <= {'CAL_API', 'API'}, f'fetch a destinos nuevos: {fetch_targets}')
 chk(not [a for a in apis if a != 'fetch('], f'otras APIs de red: {set(apis)}')
-# 2. Ningun dominio externo cargado (fuentes, analitica, anuncios); solo xmlns de SVG y wa.me
+# 2. Ningun dominio externo cargado (fuentes, analitica, anuncios); solo xmlns de SVG, wa.me y el enlace aprobado de la capa 82
 urls = set(re.findall(r'https?://([a-zA-Z0-9.-]+)', idx))
-chk(urls <= {'www.w3.org', 'wa.me'}, f'dominios externos en la app: {urls - {"www.w3.org", "wa.me"}}')
+kofi = "const KOFI = 'https://ko-fi.com/homecomingcr';"
+enlaces_kofi = re.findall(r'https?://ko-fi\.com[^\'"`\s<]*', idx)
+chk(urls <= {'www.w3.org', 'wa.me', 'ko-fi.com'} and (not enlaces_kofi or (enlaces_kofi == ['https://ko-fi.com/homecomingcr'] and idx.count(kofi) == 1)),
+    f'dominios externos en la app: {urls - {"www.w3.org", "wa.me", "ko-fi.com"}} o Ko-fi fuera de la capa 82')
 chk(not re.search(r'document\.cookie\s*=', idx), 'la app escribe cookies')
 # 3. El respaldo con servidor sigue apagado por defecto
 chk('const SW_RESPALDO=window.HC_RESPALDO===true' in idx, 'el interruptor del respaldo cambio')
@@ -51,6 +54,7 @@ _cal, _pol = os.path.join(_raiz, 'servidor', 'calendario.mjs'), os.path.join(os.
 cal = open(_cal, encoding='utf-8').read() if os.path.exists(_cal) else ''
 pol = re.sub(r'<[^>]+>', '', open(_pol, encoding='utf-8').read()) if os.path.exists(_pol) else ''
 chk(cal and pol, 'no encontre servidor/calendario.mjs o app/privacidad.html junto a la app')
+chk('Ko-fi' in pol, 'la política no nombra Ko-fi y la capa 82 sí enlaza a ese sitio')
 # 9. Los días sin uso: si el servidor borra solo, la política dice el mismo número; si la política lo dice, el servidor lo hace
 m = re.search(r'diasSinUso:\s*(\d+)', cal); n_srv = m.group(1) if m else None
 m = re.search(r'(\d+) días sin que', pol); n_pol = m.group(1) if m else None

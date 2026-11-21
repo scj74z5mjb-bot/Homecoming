@@ -1,7 +1,7 @@
 // spec 6v8.23 (Wil, tarjeta G): el día del mes es una lista del 1 al 31 (en el iPhone, la rueda) en la bienvenida, Ajustes,
 // la hoja de una deuda y Armá tu plan. Mide a 9 anchos, de día y de noche (ES):
 //  1. bienvenida: #onbDay es una lista; vacía al llegar; mismo alto que el monto; dentro de la pantalla; elegir 15 y seguir
-//     guarda «15»; sin elegir, sale el error de siempre (wz_err_due) y no avanza;
+//     guarda «15»; sin elegir, sale day_range (6bu.19, antes wz_err_due) y no avanza;
 //  2. Ajustes › «Día de pago»: lista sin fila vacía con el día guardado; guardar sin tocar no cambia; elegir 5 guarda 5;
 //  3. hoja de una deuda: lista con fila vacía y el día de la deuda; elegir 12 y guardar deja due 12;
 //  4. Armá tu plan: #wDue es una lista con fila vacía, dentro de la pantalla.
@@ -32,7 +32,7 @@ const INFO = id => { const e = document.getElementById(id); if (!e) return null;
     ver(`${k} bienvenida: lista vacía al llegar`, d && d.tag === 'SELECT' && d.v === '' && d.vacia && d.n === 32, d);
     ver(`${k} bienvenida: mismo alto que el monto y dentro de la pantalla`, d && m && Math.abs(d.h - m.h) <= 1 && dentro(d) && d.vis, { d, m });
     let r = await p.evaluate(() => { onbNext(); return { paso: onbStep, err: ($('onbErr') || {}).textContent || '' }; });
-    ver(`${k} bienvenida: sin elegir, el error de siempre y no avanza`, r.paso === 4 && r.err === (await p.evaluate(() => t('wz_err_due'))), r);
+    ver(`${k} bienvenida: sin elegir, el error de siempre y no avanza`, r.paso === 4 && r.err === (await p.evaluate(() => t('day_range'))), r);
     if (d && d.tag === 'SELECT') await p.selectOption('#onbDay', '15'); else await p.fill('#onbDay', '15');
     r = await p.evaluate(() => { onbNext(); return { paso: onbStep, dia: onbData.day }; });
     ver(`${k} bienvenida: elegir 15 guarda «15» y sigue`, r.dia === '15' && r.paso !== 4, r);

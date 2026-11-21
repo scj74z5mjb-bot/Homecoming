@@ -8,7 +8,7 @@ sin ver el código ni la prueba de quien construye. De la app se usa solo lo que
   · la hoja de la pregunta: se reconoce por su título de 6t.4 («¿Pagaste todo lo de {nombre} este mes?») y sus botones por su texto
     («Sí, era todo», «No, me falta pagar»; en la v7.70.3 son data-action="pay-all" data-v="1"/"0");
   · #shade (tocar afuera), #sheet (arrastrar con un dedo de verdad por CDP; abrir/cerrar por su clase open), history.back() (el gesto o el
-    botón de atrás), la tecla Escape, #toast (el aviso), «Deshacer el último pago» de Progreso (data-action=undo-pay con #confirmYes);
+    botón de atrás), la tecla Escape, #toast (el aviso), «Deshacer el último pago» (data-action=undo-pay con #confirmYes; desde la v7.111, spec 6cb, al final de la hoja «Historial de pagos», que abre la fila #paysRow de Progreso);
   · lo guardado (el JSON de localStorage) y, para simular el otro teléfono, shared()/okShared()/applyShared()/save(true)/render(true), que es
     lo que hace syncNow al recibir un cambio (ver v751/v750-6.py).
 Lo que se espera sale del texto: el pago que se guarda al cerrar es EL MISMO que guarda «No, me falta pagar» en la misma app (se corre «No»
@@ -232,15 +232,24 @@ async def revisar_como_no(R, k, pg, nueva, esc, est, P=None):
 async def deshacer(R, k, pg, est, esc):
     """«Deshacer el último pago» (Progreso, con su confirmación) quita el pago que guardó el cierre: lo guardado y «Tu mes» vuelven a lo de antes."""
     E = ESC[esc]
+    # Puesta al día (12 nov) · spec 6cb, v7.111 (Progreso «Y», Wil 6 nov 16:41:47Z): «"Deshacer el último pago": hoy solo está en la tarjeta del
+    # historial de Progreso. En Y pasa al final de la hoja "Historial de pagos" (shPays), debajo de la lista, con el mismo botón y la misma
+    # confirmación.» Se entra por la fila «Historial de pagos ›» de Progreso (6cb punto 7). En Progreso ya no hay botón, y se comprueba.
+    # Al final se cierra la hoja (6bj.2: sin pagos se cierra sola; con pagos queda abierta y al día).
     await cerrar_hoja(pg)
     await ir(pg, 'progress')
-    ub = pg.locator('#view [data-action=undo-pay]')
+    R[f'ok_{k}_deshacer_ya_no_en_progreso_6cb'] = await pg.locator('#view [data-action=undo-pay]').count() == 0
+    fila = pg.locator('#view #paysRow [data-action=pays]')
+    if await fila.count():
+        await fila.scroll_into_view_if_needed(); await fila.click(); await esperar(pg, 600)
+    ub = pg.locator('#sheet.open [data-action=undo-pay]')
     hay = await ub.count() == 1
     R[f'ok_{k}_hay_deshacer'] = hay
     if hay:
         await ub.scroll_into_view_if_needed(); await ub.click(); await esperar(pg, 500)
         if await pg.locator('#confirmYes').count() and await pg.locator('#confirmYes').is_visible():
             await pg.click('#confirmYes'); await esperar(pg, 900)
+    await cerrar_hoja(pg)
     g = await guardado(pg)
     R[f'info_{k}_guardado_despues_de_deshacer'] = registros(g)
     R[f'ok_{k}_deshacer_quita_el_pago'] = hay and registros(g) == [] and saldo(g, E['did']) == E['saldo0']

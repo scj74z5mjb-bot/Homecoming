@@ -20,7 +20,7 @@ FONTCONFIG_FILE=$PWD/letra-angosta.conf python v793/ak.py     # las medidas, con
 ```
 
 Relojes fijos (America/Costa_Rica): 1, 2, 15 y 30 nov y 1 dic de 2026 para el aviso; 2 nov y 21 oct para «Toca pagar». Para cambiar de día en
-el mismo teléfono se cambia el reloj y se recarga (el localStorage queda). Datos: `sample()` de la app (Tarjeta BAC el 5, Préstamo Popular el
+el mismo teléfono se cambia el reloj y se recarga (el localStorage queda). Datos: `sample()` de la app (Tarjeta BAC el 5, Préstamo del banco el
 15, Carro el 20; pagos en agosto y setiembre, ninguno en octubre), con los pagos que cada caso agrega o quita. 390×844 salvo en `medidas` y en el
 recorrido (320×568 también). Cada caso imprime un JSON con lo que falla (los `ok_*` que pasan solo se cuentan) y termina con un assert.
 `ok_control_*` pasan con la v7.92 y con la v7.93 (prueban el montaje); los demás `ok_*` son lo nuevo y fallan con la v7.92. Los «no sale» se
@@ -28,7 +28,7 @@ piden junto con el «sí sale» del mismo montaje sin la condición: si no, pasa
 
 | Caso | Qué comprueba |
 |---|---|
-| `varias` | 1 nov, las tres deudas sin octubre: k36_n exacto (ES «Tarjeta BAC, Préstamo Popular y Carro», EN con «and» y «October»), botones «Ver las deudas» y «Entendido», el aviso arriba de la tarjeta del pago y con `.card.nudge`. El 2 nov y el 15 nov, sin cerrarlo, sigue («hasta que lo cerrás»). «Ver las deudas» lleva a Deudas, guarda `S.nudge.k36` = hoy, y en Hoy ya no está; el 30 nov tampoco. ES y EN. |
+| `varias` | 1 nov, las tres deudas sin octubre: k36_n exacto (ES «Tarjeta BAC, Préstamo del banco y Carro», EN con «and» y «October»), botones «Ver las deudas» y «Entendido», el aviso arriba de la tarjeta del pago y con `.card.nudge`. El 2 nov y el 15 nov, sin cerrarlo, sigue («hasta que lo cerrás»). «Ver las deudas» lleva a Deudas, guarda `S.nudge.k36` = hoy, y en Hoy ya no está; el 30 nov tampoco. ES y EN. |
 | `una` | Solo la Tarjeta BAC sin octubre: k36_1 exacto, botones «Ver la deuda» y «Entendido»; «Ver la deuda» abre la misma hoja (título y texto) que su fila en Deudas, guarda k36 y al cerrar la hoja el aviso no está; al recargar tampoco. ES y EN. |
 | `entendido` | «Entendido» lo cierra y guarda k36 = 1 nov (en `S` y en localStorage); no vuelve al recargar ni el 2, 15 o 30 nov. El 1 dic, con noviembre sin anotar, vuelve con «noviembre» / «November» y las tres. El 1 dic con noviembre anotado en las tres: no sale. ES y EN. |
 | `excluidas` | Sobre las tres sin octubre: una deuda nueva sin pagos, o con un pago solo el 1 nov, no sale; el préstamo con octubre anotado no sale; la tarjeta con un pago el 31 oct no sale; la tarjeta con pagos el 30 set y el 1 nov, sin octubre, sí; el carro con saldo ₡0.99 no sale, con ₡1 sí; la tarjeta con octubre solo en un pago «extra» sí sale (6ak.2 b: «sin extra»). Con octubre anotado en las tres (también con una deuda nueva): no sale. |
@@ -87,7 +87,7 @@ Las comprobaciones de los recorridos y de los 7 días, agregadas el 3 nov, se vi
 - Saldo menor que ₡1: ₡0.99 se lee como 0 al cargar desde la v7.92; la regla (a) no se pudo probar sola por el localStorage.
 - Que `S.nudge.k36` no viaja por el respaldo ni entra al restaurar un archivo no se prueba aquí.
 - 320×568: el spec avisa que «Ya pagué» puede quedar debajo de la primera pantalla ese mes; no se mide.
-- Lo de EN con tres nombres sigue `list_and` de la v7.92: «Tarjeta BAC, Préstamo Popular and Carro», sin coma antes de «and». El spec no da el
+- Lo de EN con tres nombres sigue `list_and` de la v7.92: «Tarjeta BAC, Préstamo del banco and Carro», sin coma antes de «and». El spec no da el
   ejemplo en inglés.
 - El 31 en noviembre («el 30 de noviembre», «November 30th») sale de la lectura de `dueThisMonth` en el spec; pasa con la v7.93.
 - No comprobado en iPhone ni con la letra de Apple.

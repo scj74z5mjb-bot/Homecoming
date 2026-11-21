@@ -75,6 +75,8 @@ function revisar(caso, filas, lang, sinPago) {
     await ctx.close();
   }
   await br.close();
+  const fuente = fs.readFileSync(process.env.CAPA || path.join(__dirname, '..', '..', 'v8', 'js', '19-cuotas-pagado.js'), 'utf8');
+  ok(!/const pagoDe\b/.test(fuente), 'la capa conserva una copia de paidOn en vez de llamar a la función de la base');
   console.log(`${casos - fallas.length} de ${casos} · hoja «Tus cuotas»: «pagado el N» con la cuota del mes anotada (fila 32)`);
   for (const f of fallas.slice(0, 20)) console.log(' ✗ ' + f);
   process.exit(fallas.length ? 1 : 0);

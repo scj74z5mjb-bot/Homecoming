@@ -96,6 +96,34 @@ const nombres = d => d ? d.debts.map(x => x.name) : [];
   const g6 = await guardado(A);
   ok(nombres(g6).includes('Otra de A'), `al terminar Armá tu plan en B, la deuda que agregó A se perdió (${nombres(g6).join(', ')})`);
   ok(!A.__err.length && !B.__err.length, `errores de consola: ${A.__err.concat(B.__err).slice(0, 3).join(' | ')}`);
+
+  // 7 · un texto dañado en A no lo puede pisar B con un guardado sano
+  await A.evaluate(k => { localStorage.setItem(k, '{"debts":[]}'); }, KEY);
+  await B.waitForTimeout(400);
+  await B.evaluate(() => { S.theme = 'light'; save(); });
+  await B.waitForTimeout(200);
+  const crudo = await A.evaluate(k => localStorage.getItem(k), KEY);
+  ok(crudo === '{"debts":[]}', `B pisó el texto dañado con un guardado sano (${crudo})`);
+  const copia = await A.evaluate(k => localStorage.getItem(k + '.danado'), KEY);
+  ok(copia === '{"debts":[]}', `la copia .danado no conserva el texto exacto (${copia})`);
+
+  // 8 · terminar la bienvenida es una reparación consciente: el plan nuevo sí reemplaza el texto dañado
+  const C = await abrir(ctx);
+  await C.evaluate(() => { S.onboarded = true; save(); });
+  const reparada = await guardado(C);
+  ok(reparada && reparada.onboarded === true, 'terminar la bienvenida no guardó el plan nuevo por conservar el texto dañado');
+  ok(await C.evaluate(k => localStorage.getItem(k + '.danado') === '{"debts":[]}', KEY), 'la reparación por bienvenida perdió la copia dañada');
+  await C.close();
+
+  // 9 · restaurar un respaldo (save(true, 1) en la app) también repara conscientemente
+  await A.evaluate(k => { localStorage.setItem(k, '{"debts":[]}'); }, KEY);
+  const D = await abrir(ctx);
+  await D.evaluate(() => { S.onboarded = true; save(true, 1); });
+  const restaurada = await guardado(D);
+  ok(restaurada && restaurada.onboarded === true, 'restaurar un respaldo no reemplazó el texto dañado');
+  ok(await D.evaluate(k => localStorage.getItem(k + '.danado') === '{"debts":[]}', KEY), 'restaurar perdió la copia dañada');
+  await D.close();
+
   await br.close();
   console.log(`${casos - fallas.length} de ${casos} · dos copias abiertas no se pisan (spec 6v8.15)`);
   for (const f of fallas.slice(0, 20)) console.log(' ✗ ' + f);
