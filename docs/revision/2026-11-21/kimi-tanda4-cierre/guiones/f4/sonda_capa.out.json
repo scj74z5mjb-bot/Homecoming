@@ -1,0 +1,222 @@
+{
+ "E0_perfnow_500ms": 507,
+ "E0_capa": true,
+ "E1_ya_viejo_capa_prendida": {
+  "pagos_nuevos": 1,
+  "toques": [
+   {
+    "a": "pay-confirm",
+    "t": 1537,
+    "pasa": true
+   },
+   {
+    "a": "pay-confirm",
+    "t": 1858,
+    "pasa": false
+   }
+  ]
+ },
+ "E1_ya_viejo_capa_apagada": {
+  "pagos_nuevos": 2,
+  "toques": [
+   {
+    "a": "pay-confirm",
+    "t": 1464,
+    "pasa": true
+   },
+   {
+    "a": "pay-confirm",
+    "t": 1783,
+    "pasa": true
+   }
+  ]
+ },
+ "E2_extra_viejo": {
+  "pagos_nuevos": 1,
+  "toques": [
+   {
+    "a": "extra-confirm",
+    "t": 1636,
+    "pasa": true
+   },
+   {
+    "a": "extra-confirm",
+    "t": 2092,
+    "pasa": false
+   }
+  ]
+ },
+ "E3_depurar": {
+  "antes": 1,
+  "despues_150ms": 1,
+  "botones_pregunta": [
+   "1:Sí, era todo",
+   "0:No, me falta pagar"
+  ],
+  "despues_de_cerrar": 2,
+  "ultimo": {
+   "debt": "d1",
+   "total": 93299,
+   "all": 0
+  },
+  "toques": [
+   {
+    "a": "extra-confirm",
+    "t": 1666,
+    "pasa": true
+   },
+   {
+    "a": "pay-confirm",
+    "t": 2631,
+    "pasa": true
+   }
+  ],
+  "errs": []
+ },
+ "E3b_caso1_orden_real_viejo": {
+  "filas_F3": [
+   {
+    "id": "d0",
+    "gone": false,
+    "amount": 26791,
+    "paid": false
+   },
+   {
+    "id": "d1",
+    "gone": false,
+    "amount": 30912,
+    "paid": false
+   }
+  ],
+  "pagos_F3": 1,
+  "pendientes": [
+   {
+    "id": "d1",
+    "gone": false,
+    "amount": 30912,
+    "paid": false
+   }
+  ],
+  "toques": [
+   {
+    "a": "pay-confirm",
+    "t": 1381,
+    "pasa": true
+   },
+   {
+    "a": "extra-confirm",
+    "t": 1933,
+    "pasa": true
+   },
+   {
+    "a": "pay-confirm",
+    "t": 2297,
+    "pasa": true
+   },
+   {
+    "a": "pay-confirm",
+    "t": 2689,
+    "pasa": false
+   }
+  ]
+ },
+ "E4a": "no falló",
+ "E4b": "AssertionError: Ya pagué no guardó d1: 1 → 1 (pregunta=True)",
+ "E4b_toques": [
+  {
+   "a": "extra-confirm",
+   "t": 1610,
+   "pasa": true
+  },
+  {
+   "a": "pay-confirm",
+   "t": 2733,
+   "pasa": true
+  },
+  {
+   "a": "pay-all",
+   "t": 3210,
+   "pasa": false
+  }
+ ],
+ "E4c": "pasó (pregunta=True)",
+ "E5_caso25_nuevo": {
+  "m": [
+   41,
+   41,
+   40
+  ],
+  "F_oct": [
+   555932.8,
+   290846,
+   155160
+  ],
+  "filas_F3": [
+   {
+    "id": "d0",
+    "gone": false,
+    "amount": 18000,
+    "paid": false
+   },
+   {
+    "id": "d1",
+    "gone": false,
+    "amount": 9000,
+    "paid": true
+   },
+   {
+    "id": "d2",
+    "gone": false,
+    "amount": 17000,
+    "paid": true
+   }
+  ],
+  "saldos": [
+   [
+    "d0",
+    555933
+   ],
+   [
+    "d1",
+    290846
+   ],
+   [
+    "d2",
+    155160
+   ]
+  ],
+  "pagos": [
+   [
+    "d1",
+    9000,
+    8846,
+    false
+   ],
+   [
+    "d2",
+    17000,
+    5160,
+    false
+   ],
+   [
+    "d0",
+    30000,
+    0,
+    true
+   ],
+   [
+    "d2",
+    5000,
+    0,
+    true
+   ],
+   [
+    "d0",
+    18000,
+    16933,
+    false
+   ]
+  ],
+  "errs": []
+ }
+}

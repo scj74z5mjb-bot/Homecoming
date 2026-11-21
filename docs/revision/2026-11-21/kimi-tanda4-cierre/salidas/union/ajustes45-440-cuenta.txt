@@ -1,0 +1,17 @@
+440 unión (9027bdda): 460 de 462, fallas 2
+  fuera-cortado 56 de 56
+  espacio-8px 56 de 56
+  toques-44 56 de 56
+  seis-datos-y-tres-filas 14 de 14
+  rotulo-no-es-boton 14 de 14
+  seis-datos-20-26-500 14 de 14
+  pareja-sin-partir 14 de 14
+  una-pantalla-440x956 12 de 14
+  consola 56 de 56
+  abre-su-pantalla 42 de 42
+  vuelve-con-lo-nuevo 56 de 56
+  atras-vuelve-a-ajustes 42 de 42
+  borrar-en-rojo 14 de 14
+  no-se-pierde 14 de 14
+  una-pantalla-440x956 · numeros-a-la-vista·largo·light·440·raiz alto 958 > 956
+  una-pantalla-440x956 · numeros-a-la-vista·largo·dark·440·raiz alto 958 > 956

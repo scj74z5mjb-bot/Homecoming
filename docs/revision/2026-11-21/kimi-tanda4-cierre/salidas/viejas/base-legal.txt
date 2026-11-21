@@ -1,0 +1,78 @@
+(nota) la encuesta tiene campos nuevos que no estaban en 567352ea~1: citar, ndecir, npiensa, nsabe, pareja (el hilo de la encuesta la reescribe aparte; no se juzgan aquí)
+OK 1 la página existe: 2 de 2
+OK 1 sin «[provincia]», «[operador]» ni «[correo]» en el archivo: 2 de 2
+OK 1 sin scripts, hojas, letras ni @import de afuera en el archivo: 2 de 2
+OK 1 «[fecha]» marcado (fondo distinto al del texto): 16 de 16
+OK 1 de día, «[fecha]» en durazno #F8DCC8: 8 de 8
+OK 1 colores: papel y tinta de día, #1A1E29 y #F6F1E7 de noche: 16 de 16
+OK 1 contraste de todo texto ≥ 4,5:1: 16 de 16
+OK 1 sin desbordes: 12 de 12
+OK 1 16 px a los lados: 12 de 12
+OK 1 ninguna URL http(s) cargada: 16 de 16
+OK 7 sin errores de consola: 42 de 42
+OK 1 lang="es-CR": 2 de 2
+OK 1 título de la página y h1: 2 de 2
+OK 1 viewport con width=device-width: 2 de 2
+FALLA 1 cada párrafo del .frag.html, tal cual y en orden: 1 de 2
+      privacidad light 390: faltan o cambian 8: Tu nombre, salario, día de pago, deudas, tasas, pagos, gastos y ahorro / «Descargar respaldo» crea un archivo que vos guardás donde querás. «Bo
+FALLA 1 nada más que el título y el texto aprobado a la vista: 1 de 2
+      privacidad light 390: sobra o falta {"hay":"solo en tu teléfono. No hay cuentas. No tenemos copia. No ha","esp":"en tu teléfono. No hay cuentas. No hay analítica, publicidad"}
+OK 1 «San José» a la vista: 2 de 2
+OK 1 «[fecha]» una vez: 2 de 2
+OK 1 una columna de 560 px como máximo: 4 de 4
+OK 1 las páginas no están en CORE de sw.js: 1 de 1
+OK 2 lg_onb: el texto del spec sin etiquetas: 2 de 2
+OK 2 lg_onb: dos enlaces adentro, alrededor de los nombres: 2 de 2
+OK 2 claves con el texto exacto del spec: 14 de 14
+OK 2 {date} en lg_ver en los dos idiomas: 1 de 1
+OK 2 la constante LEGAL_FECHA es «[fecha]»: 1 de 1
+OK 3 la app recién abierta (contexto sin nada guardado) en la primera pantalla: 16 de 16
+OK 3 la línea lg_onb a la vista: 16 de 16
+OK 3 la línea debajo de ob_privacy, a 4 px (±1): 16 de 16
+OK 3 ob_privacy debajo de «Empezar» y «Ver con datos de ejemplo»: 16 de 16
+OK 3 misma letra que ob_privacy (tamaño, alto, peso, familia, color, centrada): 16 de 16
+OK 3 la letra es 13/18 centrada: 16 de 16
+OK 3 dos enlaces: Términos → terminos.html y Política → privacidad.html: 16 de 16
+OK 3 los enlaces abren aparte (target="_blank"): 16 de 16
+OK 3 los enlaces subrayados: 16 de 16
+OK 3 cada enlace con 44 px o más de alto de toque: 16 de 16
+OK 3 nada de la pantalla fuera de ella: 16 de 16
+OK 3 nada encimado: 16 de 16
+OK 3 tocar el enlace abre su página en otra ventana: 32 de 32
+OK 3 la bienvenida sigue en la primera pantalla después de tocar los enlaces: 16 de 16
+OK 3 cambiar el idioma cambia la línea: 8 de 8
+OK 3 la línea solo en la primera pantalla (no en el nombre ni en las preguntas): 6 de 6
+OK 4 «Tus datos» se abre tocando su rótulo: 8 de 8
+OK 4 «Tus datos» abre su pantalla (fila 45, 6v8.40): 8 de 8
+OK 4 la primera fila de «Tus datos» dice lg_row: 8 de 8
+OK 4 la fila lleva «›»: 8 de 8
+OK 4 la fila está encima de «Descargar respaldo»: 8 de 8
+OK 4 la fila con el mismo alto y estilo que sus vecinas: 8 de 8
+OK 4 toques de 44 px o más en «Tus datos»: 8 de 8
+OK 4 Ajustes: nada fuera de la pantalla: 8 de 8
+OK 4 tocar la fila abre la hoja: 16 de 16
+OK 4 la hoja: título lg_row: 8 de 8
+OK 4 la hoja: lg_p1, lg_p2 y lg_p3: 8 de 8
+OK 4 la hoja: frases, política, términos, pie y Atrás en ese orden: 8 de 8
+OK 4 «Leer la política de privacidad» apunta a privacidad.html con target _blank: 8 de 8
+OK 4 «Leer los términos» apunta a terminos.html con target _blank: 8 de 8
+OK 4 la política botón lleno, los términos botón suave: 8 de 8
+OK 4 el pie «Versión del [fecha]» en la letra de ayuda: 8 de 8
+OK 4 «Atrás» al final de la hoja: 8 de 8
+OK 4 la hoja: nada fuera de la pantalla: 8 de 8
+OK 4 la hoja: toques de 44 px o más: 8 de 8
+OK 4 Atrás cierra la hoja y vuelve a la pantalla «Tus datos» como estaba: 8 de 8
+OK 4 history.back() cierra la hoja y vuelve a la pantalla «Tus datos» como estaba: 8 de 8
+OK 4 tocar el botón abre la página en otra ventana: 4 de 4
+OK 5 de los campos de antes faltan exactamente pago, rebajo y bancos: 1 de 1
+OK 5 sin campos name=pago|rebajo|bancos: 1 de 1
+OK 5 sin los textos de las tres preguntas ni sus rótulos: 1 de 1
+OK 5 a la vista no pregunta pago, rebajos ni bancos: 1 de 1
+OK 5 «Copiar las respuestas» arma el mensaje: 1 de 1
+OK 5 el mensaje no lleva pago, rebajos ni bancos: 1 de 1
+OK 5 las demás preguntas de antes siguen en el mensaje, con su rótulo de antes: 1 de 1
+OK 5 lo que sale por WhatsApp es lo mismo, sin pago, rebajos ni bancos: 1 de 1
+OK 6 pruebas/politica_vs_codigo.py existe: 1 de 1
+OK 6 politica_vs_codigo.py pasa sin argumentos: 1 de 1
+625 de 627 comprobaciones · 71 de 73 reglas bien
+salida 1

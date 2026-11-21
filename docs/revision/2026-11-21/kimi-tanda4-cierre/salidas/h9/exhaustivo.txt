@@ -1,0 +1,5 @@
+iguales: 10592209 de 10592209
+
+real	0m17.534s
+user	0m17.276s
+sys	0m0.032s

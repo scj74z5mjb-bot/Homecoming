@@ -1,0 +1,198 @@
+{
+ "app": "mut_floorHalf",
+ "ok": "28 de 36",
+ "fallas": [
+  {
+   "caso": "m_usd_15",
+   "lang": "es",
+   "want": [
+    "$2",
+    "$1",
+    "$1"
+   ],
+   "got": [
+    "$2",
+    "$0",
+    "$2"
+   ],
+   "txt": "Más al mes $2 Va al plan $0 Para vos $2 El mes en que terminás todo no cambia.",
+   "errs": [],
+   "rv": {
+    "amt": 1.5,
+    "half": 0.75,
+    "D": 2,
+    "plan": 0,
+    "vos": 2,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_usd_15",
+   "lang": "en",
+   "want": [
+    "$2",
+    "$1",
+    "$1"
+   ],
+   "got": [
+    "$2",
+    "$0",
+    "$2"
+   ],
+   "txt": "More a month $2 Goes to the plan $0 For you $2 The month you finish everything stays the same.",
+   "errs": [],
+   "rv": {
+    "amt": 1.5,
+    "half": 0.75,
+    "D": 2,
+    "plan": 0,
+    "vos": 2,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_usd_coma",
+   "lang": "es",
+   "want": [
+    "$2",
+    "$1",
+    "$1"
+   ],
+   "got": [
+    "$2",
+    "$0",
+    "$2"
+   ],
+   "txt": "Más al mes $2 Va al plan $0 Para vos $2 El mes en que terminás todo no cambia.",
+   "errs": [],
+   "rv": {
+    "amt": 1.5,
+    "half": 0.75,
+    "D": 2,
+    "plan": 0,
+    "vos": 2,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_usd_coma",
+   "lang": "en",
+   "want": [
+    "$2",
+    "$1",
+    "$1"
+   ],
+   "got": [
+    "$2",
+    "$0",
+    "$2"
+   ],
+   "txt": "More a month $2 Goes to the plan $0 For you $2 The month you finish everything stays the same.",
+   "errs": [],
+   "rv": {
+    "amt": 1.5,
+    "half": 0.75,
+    "D": 2,
+    "plan": 0,
+    "vos": 2,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_tercios",
+   "lang": "es",
+   "want": [
+    "₡111,110",
+    "₡55,555",
+    "₡55,555"
+   ],
+   "got": [
+    "₡111,110",
+    "₡55,554",
+    "₡55,556"
+   ],
+   "txt": "Más al mes ₡111,110 Va al plan ₡55,554 Para vos ₡55,556 Terminás antes 4 meses",
+   "errs": [],
+   "rv": {
+    "amt": 111109.88888999999,
+    "half": 55554.944444999994,
+    "D": 111110,
+    "plan": 55554,
+    "vos": 55556,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_tercios",
+   "lang": "en",
+   "want": [
+    "₡111,110",
+    "₡55,555",
+    "₡55,555"
+   ],
+   "got": [
+    "₡111,110",
+    "₡55,554",
+    "₡55,556"
+   ],
+   "txt": "More a month ₡111,110 Goes to the plan ₡55,554 For you ₡55,556 You finish sooner 4 months",
+   "errs": [],
+   "rv": {
+    "amt": 111109.88888999999,
+    "half": 55554.944444999994,
+    "D": 111110,
+    "plan": 55554,
+    "vos": 55556,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_casi_tope",
+   "lang": "es",
+   "want": [
+    "₡49,995,000",
+    "₡24,997,500",
+    "₡24,997,500"
+   ],
+   "got": [
+    "₡49,995,000",
+    "₡24,997,499",
+    "₡24,997,501"
+   ],
+   "txt": "Más al mes ₡49,995,000 Va al plan ₡24,997,499 Para vos ₡24,997,501 Terminás antes 7 meses",
+   "errs": [],
+   "rv": {
+    "amt": 49994999.990001,
+    "half": 24997499.9950005,
+    "D": 49995000,
+    "plan": 24997499,
+    "vos": 24997501,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_casi_tope",
+   "lang": "en",
+   "want": [
+    "₡49,995,000",
+    "₡24,997,500",
+    "₡24,997,500"
+   ],
+   "got": [
+    "₡49,995,000",
+    "₡24,997,499",
+    "₡24,997,501"
+   ],
+   "txt": "More a month ₡49,995,000 Goes to the plan ₡24,997,499 For you ₡24,997,501 You finish sooner 7 months",
+   "errs": [],
+   "rv": {
+    "amt": 49994999.990001,
+    "half": 24997499.9950005,
+    "D": 49995000,
+    "plan": 24997499,
+    "vos": 24997501,
+    "budget": 60000
+   }
+  }
+ ]
+}

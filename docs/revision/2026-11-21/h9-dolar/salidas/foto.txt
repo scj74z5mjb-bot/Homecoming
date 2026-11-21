@@ -1,0 +1,3 @@
+app: <rev>/app de 9027bdda, index.html md5 e018d23009c9a742f8315c8cd469e188 · prueba: la misma con simulate(S.budget+plan), md5 794b1336afd10080a26cdea40d4c911e · node foto.cjs <app> <prueba> fotos
+{"amt":17,"half":8.5,"D":17,"pl":8,"res":[{"bal":2031,"P":16,"n1":1,"n2":0},{"bal":2032,"P":16,"n1":1,"n2":0},{"bal":2033,"P":16,"n1":1,"n2":0},{"bal":2034,"P":16,"n1":1,"n2":0},{"bal":2035,"P":16,"n1":1,"n2":0}],"cuantos":416,"de":3001}
+{"bal":2031,"pantallas":{"hoy":{"texto":"Terminás antes 1 mes Más al mes $17 Va al plan $8 Para vos $9","errores":[]},"prueba":{"texto":"Más al mes $17 Va al plan $8 Para vos $9 El mes en que terminás todo no cambia.","errores":[]}}}

@@ -1,0 +1,54 @@
+{
+ "app": "mut_floorHalf",
+ "ok": "12 de 14",
+ "fallas": [
+  {
+   "caso": "crc_par_tras_redondeo",
+   "lang": "es",
+   "want": [
+    "₡15,002",
+    "₡7,501",
+    "₡7,501"
+   ],
+   "got": [
+    "₡15,002",
+    "₡7,500",
+    "₡7,502"
+   ],
+   "txt": "Más al mes ₡15,002 Va al plan ₡7,500 Para vos ₡7,502 Terminás antes 1 mes",
+   "errs": [],
+   "rv": {
+    "amt": 15001.5,
+    "half": 7500.75,
+    "D": 15002,
+    "plan": 7500,
+    "vos": 7502,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "crc_par_tras_redondeo",
+   "lang": "en",
+   "want": [
+    "₡15,002",
+    "₡7,501",
+    "₡7,501"
+   ],
+   "got": [
+    "₡15,002",
+    "₡7,500",
+    "₡7,502"
+   ],
+   "txt": "More a month ₡15,002 Goes to the plan ₡7,500 For you ₡7,502 You finish sooner 1 month",
+   "errs": [],
+   "rv": {
+    "amt": 15001.5,
+    "half": 7500.75,
+    "D": 15002,
+    "plan": 7500,
+    "vos": 7502,
+    "budget": 60000
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+sinperdidas.cjs hoja por hoja (lo arma guiones/viejas/hojas.py). Columnas: la app y la referencia V7 de cada corrida.
+base116 = 0e1dd9fe contra v7.116 · kimi116_19nov = corrida de Kimi del 19 nov (app vista6) contra v7.116 · union116 = 9027bdda contra v7.116 · base114 = 0e1dd9fe contra v7.114 · v8sola114 = f368f892 contra v7.114 · union114 = 9027bdda contra v7.114
+
+hoja	base116 (rutas/con pérdida)	kimi116_19nov (rutas/con pérdida)	union116 (rutas/con pérdida)	base114 (rutas/con pérdida)	v8sola114 (rutas/con pérdida)	union114 (rutas/con pérdida)
+pantalla:debts	44/34	44/18	44/18	44/18	44/18	44/34
+pantalla:progress	27/6	27/0	27/0	27/0	27/0	27/6
+pantalla:savings	28/18	28/18	28/18	28/18	28/18	28/18
+pantalla:today	45/35	45/35	45/35	45/35	45/35	45/35
+shAhorrar	9/0	9/0	9/0	9/0	9/0	9/0
+shAlbum	9/0	9/0	9/0	9/0	9/0	9/0
+shBgColor	9/0	9/0	9/0	9/0	9/0	9/0
+shBgSplit	2/1	2/1	1/0	2/1	1/0	1/0
+shBudget	8/0	8/0	8/0	8/0	8/0	8/0
+shCal	3/0	3/0	3/0	3/0	3/0	3/0
+shCuotas	1/1	1/0	1/0	1/1	1/1	1/1
+shCurrency	10/9	10/0	10/0	10/0	10/0	10/9
+shDCol	15/2	15/0	15/0	15/0	15/0	15/2
+shDebt	8/0	8/0	8/0	8/0	8/0	8/0
+shEss	13/9	13/9	13/13	13/9	13/13	13/13
+shExtra	10/1	10/0	10/0	10/0	10/0	10/1
+shFb	6/4	6/4	6/4	6/4	6/4	6/4
+shFund	23/0	23/0	23/0	23/0	23/0	23/0
+shFundLog	8/0	8/0	8/0	8/0	8/0	8/0
+shHand	15/0	15/0	15/0	15/0	15/0	15/0
+shHist	67/13	67/8	67/8	67/8	67/8	67/13
+shIng	26/0	26/0	26/0	26/0	26/0	26/0
+shInst	2/0	2/0	2/0	2/0	2/0	2/0
+shInt	8/3	8/0	8/0	8/0	8/0	8/3
+shMonth	30/11	30/0	30/0	30/0	30/0	30/11
+shMore	14/8	14/2	14/2	14/2	14/2	14/8
+shMove	1/0	1/0	1/0	1/0	1/0	1/0
+shPay	13/1	13/0	13/0	13/0	13/0	13/1
+shPayAll	4/0	4/0	4/0	4/0	4/0	4/0
+shPays	10/4	10/1	10/1	10/1	10/1	10/4
+shPerDay	7/0	7/0	7/0	7/0	7/0	7/0
+shPro	10/10	10/10	10/10	10/10	10/10	10/10
+shSavNext	8/0	8/0	8/0	8/0	8/0	8/0
+shSetField	32/2	32/2	32/2	32/2	32/2	32/2
+shStk	26/0	26/0	26/0	26/0	26/0	26/0
+shTotal	15/5	15/0	15/0	15/0	15/0	15/5
+shWay	9/0	9/0	9/0	9/0	9/0	9/0
+shWhatIf	8/1	8/0	8/0	8/0	8/0	8/1
+shWhy	5/5	5/5	5/5	5/5	5/5	5/5
+shYearly	13/2	13/2	13/2	13/2	13/2	13/2
+shYearlyAgain	4/0	4/0	4/0	4/0	4/0	4/0
+shYearlyView	3/0	3/0	3/0	3/0	3/0	3/0
+shYearlyWhich	5/0	5/0	5/0	5/0	5/0	5/0
+shYp	6/2	6/0	6/0	6/0	6/0	6/2
+shYrList	7/0	7/0	7/0	7/0	7/0	7/0
+hojas con pérdida / rutas / rutas con pérdida	24 de 45 / 626 / 187	13 de 45 / 626 / 115	12 de 45 / 625 / 118	14 de 45 / 626 / 116	13 de 45 / 625 / 119	23 de 45 / 625 / 190

@@ -1,0 +1,19 @@
+Archivos cambiados de los dos lados (base 0e1dd9fe, v8 c0f501e9, tanda 39db05b5, unión cfb8a11e)
+CLAUDE.md	con choque; arreglo a mano revisado
+app/index.html	con choque; arreglo a mano revisado
+app/privacidad.html	con choque; arreglo a mano revisado
+app/sw.js	con choque; arreglo a mano revisado
+docs/HOMECOMING-v7-SPEC.md	con choque; arreglo a mano revisado
+pruebas/politica_vs_codigo.py	con choque; arreglo a mano revisado
+pruebas/rev761/ronda2/ronda2test.py	con choque; arreglo a mano revisado
+pruebas/rtest.py	se juntan solos y la unión es igual
+pruebas/v7100/cache.py	con choque; arreglo a mano revisado
+pruebas/v7112/u4_contanos.py	con choque; arreglo a mano revisado
+pruebas/v751/v750-7.py	se juntan solos y la unión es igual
+pruebas/v758test.py	con choque; arreglo a mano revisado
+pruebas/v760b.py	con choque; arreglo a mano revisado
+pruebas/v760test.py	con choque; arreglo a mano revisado
+pruebas/v762test.py	se juntan solos y la unión es igual
+pruebas/v764/q24.py	con choque; arreglo a mano revisado
+pruebas/v766/t66-u6a.py	con choque; arreglo a mano revisado
+pruebas/v8/nombre-grupo.cjs	con choque; arreglo a mano revisado

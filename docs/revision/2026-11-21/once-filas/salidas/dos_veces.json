@@ -1,0 +1,29 @@
+{
+ "dia": "2026-11-20",
+ "vence": 5,
+ "antes": {
+  "tocaba": true,
+  "yaPague": true,
+  "linea": "Tocaba pagar el 5 de noviembre.",
+  "saldo": 440000
+ },
+ "boton": {
+  "accion": "pay",
+  "texto": "Ya pagué"
+ },
+ "hoja": {
+  "monto": "46,000",
+  "texto": "Ya pagué\n\nTarjeta\n\nTOTAL PAGADO\n₡\nBAJÓ LA DEUDA\n₡32,800\nHORAS A CASA\n3 h\n\nLo que pagás por encima de los intereses baja tu deuda y trae horas a casa.\n\nCambiar intereses o fecha\nIntereses ₡13,200 · 20 de noviembre de 2026\n›\nAnotar el pago\n\nHomecoming nunca mueve plata, solo anota."
+ },
+ "pregunta": null,
+ "despues": {
+  "saldo": 407200,
+  "pagos": [
+   {
+    "fecha": "2026-11-20",
+    "total": 46000,
+    "interes": 13200
+   }
+  ]
+ }
+}

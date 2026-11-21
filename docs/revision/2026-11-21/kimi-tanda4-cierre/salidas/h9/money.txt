@@ -1,0 +1,1 @@
+Math.round y toLocaleString('en-US') iguales a Python: 33060 de 33060

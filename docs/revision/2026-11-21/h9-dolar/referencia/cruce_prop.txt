@@ -1,0 +1,307 @@
+app: copia de prueba de la unión con simulate(S.budget+plan), index.html md5 794b1336afd10080a26cdea40d4c911e · casos.json md5 5bdef36d · node cruce.cjs <app> casos.json cruce_prop
+{
+ "app": "<sp>/h9card/prop/app",
+ "cual": "esperado",
+ "total": 118,
+ "bien": 110,
+ "meses_bien": 96,
+ "fallas": [
+  {
+   "grupo": "spec",
+   "caso": "tabla_10",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_10",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_11",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_11",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_12",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_12",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_13",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_13",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_14",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_14",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_15",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_15",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_16",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_16",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_17",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_17",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_18",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_18",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_19",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_19",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_20",
+   "L": "es",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  },
+  {
+   "grupo": "spec",
+   "caso": "tabla_20",
+   "L": "en",
+   "meses_app": {
+    "P": 13,
+    "R": 13
+   },
+   "meses_ref": [
+    13,
+    null
+   ]
+  }
+ ],
+ "sin_comparar": [
+  "corto_5/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_5/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short.",
+  "corto_150/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_150/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short.",
+  "corto_vacio/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_vacio/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short.",
+  "sin_regla/es: sin_regla sin texto · pantalla: Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago.",
+  "sin_regla/en: sin_regla sin texto · pantalla: With your current payment, the debt won't start going down. You need to raise your payment first."
+ ]
+}
+prop exit 0

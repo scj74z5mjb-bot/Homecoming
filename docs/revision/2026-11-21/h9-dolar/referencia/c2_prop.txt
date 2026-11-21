@@ -1,0 +1,50 @@
+app: copia de la unión con solo S.budget+plan, sin wi_later, index.html md5 794b1336afd10080a26cdea40d4c911e · casos.json md5 1c207dd1 · node cruce.cjs <app> casos.json esperado
+{
+ "app": "<sp>/h9card/prop/app",
+ "cual": "esperado",
+ "total": 118,
+ "bien": 108,
+ "meses_bien": 118,
+ "fallas": [
+  {
+   "grupo": "spec",
+   "caso": "mas_tarde_colones",
+   "L": "es",
+   "pantalla": "Más al mes ₡25,000 Va al plan ₡12,500 Para vos ₡12,500 El mes en que terminás todo no cambia.",
+   "esperado": "/^Terminás después\\s*1 mes\\s*Más al mes\\s*₡25,000\\s*Va al plan\\s*₡12,500\\s*Para vos\\s*₡12,500$/",
+   "errs": []
+  },
+  {
+   "grupo": "spec",
+   "caso": "mas_tarde_colones",
+   "L": "en",
+   "pantalla": "More a month ₡25,000 Goes to the plan ₡12,500 For you ₡12,500 The month you finish everything stays the same.",
+   "esperado": "/^You finish later\\s*1 [A-Za-z]+\\s*More a month\\s*₡25,000\\s*Goes to the plan\\s*₡12,500\\s*For you\\s*₡12,500$/",
+   "errs": []
+  },
+  {
+   "grupo": "spec",
+   "caso": "mas_tarde_dolares",
+   "L": "es",
+   "pantalla": "Más al mes $30 Va al plan $15 Para vos $15 El mes en que terminás todo no cambia.",
+   "esperado": "/^Terminás después\\s*2 meses\\s*Más al mes\\s*\\$30\\s*Va al plan\\s*\\$15\\s*Para vos\\s*\\$15$/",
+   "errs": []
+  },
+  {
+   "grupo": "spec",
+   "caso": "mas_tarde_dolares",
+   "L": "en",
+   "pantalla": "More a month $30 Goes to the plan $15 For you $15 The month you finish everything stays the same.",
+   "esperado": "/^You finish later\\s*2 [A-Za-z]+\\s*More a month\\s*\\$30\\s*Goes to the plan\\s*\\$15\\s*For you\\s*\\$15$/",
+   "errs": []
+  }
+ ],
+ "sin_comparar": [
+  "corto_5/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_5/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short.",
+  "corto_150/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_150/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short.",
+  "corto_vacio/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_vacio/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short."
+ ]
+}

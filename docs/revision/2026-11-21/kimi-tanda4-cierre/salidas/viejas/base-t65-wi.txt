@@ -1,0 +1,3646 @@
+{
+ "caso": "t65-wi",
+ "app": "<sp>/t4/base/pruebas/lista6l/../../app",
+ "letra": "la del contenedor",
+ "info_es_va_meses_v764": {
+  "fin": "wi_extra_r",
+  "frase": "Esa plata va a Visa Roja. Terminás 36 meses antes y pagás ₡161,717 menos de intereses.",
+  "esperado": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "36 meses",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡161,717",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_es_va_meses_320_hoja_abierta": true,
+ "ok_es_va_meses_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_meses_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_meses_320_nombres_como_texto": true,
+ "ok_es_va_meses_320_nombres_en_strong": true,
+ "ok_es_va_meses_320_cajitas_del_mismo_ancho": true,
+ "ok_es_va_meses_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_meses_320_numeros_sin_cortar": true,
+ "ok_es_va_meses_320_en_columna_debajo_de_360": true,
+ "errores_es_va_meses_320": [],
+ "ok_control_es_va_meses_390_hoja_abierta": true,
+ "info_es_va_meses_390": {
+  "seq": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "p",
+    "Terminás antes36 mesesMenos intereses₡161,717"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "36 meses",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡161,717",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_va_meses_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_meses_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_meses_390_nombres_como_texto": true,
+ "ok_es_va_meses_390_nombres_en_strong": true,
+ "ok_es_va_meses_390_cajitas_del_mismo_ancho": true,
+ "ok_es_va_meses_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_meses_390_numeros_sin_cortar": true,
+ "ok_es_va_meses_390_dos_por_fila": false,
+ "errores_es_va_meses_390": [],
+ "ok_control_es_va_meses_440_hoja_abierta": true,
+ "ok_es_va_meses_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_meses_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_meses_440_nombres_como_texto": true,
+ "ok_es_va_meses_440_nombres_en_strong": true,
+ "ok_es_va_meses_440_cajitas_del_mismo_ancho": true,
+ "ok_es_va_meses_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_meses_440_numeros_sin_cortar": true,
+ "ok_es_va_meses_440_dos_por_fila": false,
+ "errores_es_va_meses_440": [],
+ "info_es_va_un_mes_v764": {
+  "fin": "wi_extra_r",
+  "frase": "Esa plata va a Visa Roja. Terminás 1 mes antes y pagás ₡32,690 menos de intereses.",
+  "esperado": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡32,690",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_es_va_un_mes_320_hoja_abierta": true,
+ "ok_es_va_un_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_un_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_un_mes_320_nombres_como_texto": true,
+ "ok_es_va_un_mes_320_nombres_en_strong": true,
+ "ok_es_va_un_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_es_va_un_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_un_mes_320_numeros_sin_cortar": true,
+ "ok_es_va_un_mes_320_en_columna_debajo_de_360": true,
+ "errores_es_va_un_mes_320": [],
+ "ok_control_es_va_un_mes_390_hoja_abierta": true,
+ "info_es_va_un_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "p",
+    "Terminás antes1 mesMenos intereses₡32,690"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡32,690",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_va_un_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_un_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_un_mes_390_nombres_como_texto": true,
+ "ok_es_va_un_mes_390_nombres_en_strong": true,
+ "ok_es_va_un_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_es_va_un_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_un_mes_390_numeros_sin_cortar": true,
+ "ok_es_va_un_mes_390_dos_por_fila": false,
+ "errores_es_va_un_mes_390": [],
+ "ok_control_es_va_un_mes_440_hoja_abierta": true,
+ "ok_es_va_un_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_un_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_un_mes_440_nombres_como_texto": true,
+ "ok_es_va_un_mes_440_nombres_en_strong": true,
+ "ok_es_va_un_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_es_va_un_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_un_mes_440_numeros_sin_cortar": true,
+ "ok_es_va_un_mes_440_dos_por_fila": false,
+ "errores_es_va_un_mes_440": [],
+ "info_es_va_mismo_mes_v764": {
+  "fin": "wi_extra_none",
+  "frase": "Esa plata va a Visa Roja. Pagás ₡2,343 menos de intereses. El mes en que terminás todo no cambia.",
+  "esperado": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Menos intereses",
+      "₡2,343",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ]
+ },
+ "ok_control_es_va_mismo_mes_320_hoja_abierta": true,
+ "ok_es_va_mismo_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_mismo_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_mismo_mes_320_nombres_como_texto": true,
+ "ok_es_va_mismo_mes_320_nombres_en_strong": true,
+ "ok_es_va_mismo_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_es_va_mismo_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_mismo_mes_320_numeros_sin_cortar": true,
+ "ok_es_va_mismo_mes_320_una_sola_a_todo_el_ancho": false,
+ "ok_es_va_mismo_mes_320_en_columna_debajo_de_360": true,
+ "errores_es_va_mismo_mes_320": [],
+ "ok_control_es_va_mismo_mes_390_hoja_abierta": true,
+ "info_es_va_mismo_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "p",
+    "Menos intereses₡2,343"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Menos intereses",
+      "₡2,343",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_va_mismo_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_mismo_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_mismo_mes_390_nombres_como_texto": true,
+ "ok_es_va_mismo_mes_390_nombres_en_strong": true,
+ "ok_es_va_mismo_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_es_va_mismo_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_mismo_mes_390_numeros_sin_cortar": true,
+ "ok_es_va_mismo_mes_390_una_sola_a_todo_el_ancho": false,
+ "errores_es_va_mismo_mes_390": [],
+ "ok_control_es_va_mismo_mes_440_hoja_abierta": true,
+ "ok_es_va_mismo_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_mismo_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_mismo_mes_440_nombres_como_texto": true,
+ "ok_es_va_mismo_mes_440_nombres_en_strong": true,
+ "ok_es_va_mismo_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_es_va_mismo_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_mismo_mes_440_numeros_sin_cortar": true,
+ "ok_es_va_mismo_mes_440_una_sola_a_todo_el_ancho": false,
+ "errores_es_va_mismo_mes_440": [],
+ "info_es_va_mas_int_v764": {
+  "fin": "wi_extra_none_more",
+  "frase": "Esa plata va a Visa Roja. Pagás ₡7,744 más de intereses. El mes en que terminás todo no cambia.",
+  "esperado": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Más intereses",
+      "₡7,744",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ]
+ },
+ "ok_control_es_va_mas_int_320_hoja_abierta": true,
+ "ok_es_va_mas_int_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_mas_int_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_mas_int_320_nombres_como_texto": true,
+ "ok_es_va_mas_int_320_nombres_en_strong": true,
+ "ok_es_va_mas_int_320_cajitas_del_mismo_ancho": true,
+ "ok_es_va_mas_int_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_mas_int_320_numeros_sin_cortar": true,
+ "ok_es_va_mas_int_320_una_sola_a_todo_el_ancho": false,
+ "ok_es_va_mas_int_320_en_columna_debajo_de_360": true,
+ "errores_es_va_mas_int_320": [],
+ "ok_control_es_va_mas_int_390_hoja_abierta": true,
+ "info_es_va_mas_int_390": {
+  "seq": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "p",
+    "Más intereses₡7,744"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Más intereses",
+      "₡7,744",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_va_mas_int_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_mas_int_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_mas_int_390_nombres_como_texto": true,
+ "ok_es_va_mas_int_390_nombres_en_strong": true,
+ "ok_es_va_mas_int_390_cajitas_del_mismo_ancho": true,
+ "ok_es_va_mas_int_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_mas_int_390_numeros_sin_cortar": true,
+ "ok_es_va_mas_int_390_una_sola_a_todo_el_ancho": false,
+ "errores_es_va_mas_int_390": [],
+ "ok_control_es_va_mas_int_440_hoja_abierta": true,
+ "ok_es_va_mas_int_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_va_mas_int_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_va_mas_int_440_nombres_como_texto": true,
+ "ok_es_va_mas_int_440_nombres_en_strong": true,
+ "ok_es_va_mas_int_440_cajitas_del_mismo_ancho": true,
+ "ok_es_va_mas_int_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_va_mas_int_440_numeros_sin_cortar": true,
+ "ok_es_va_mas_int_440_una_sola_a_todo_el_ancho": false,
+ "errores_es_va_mas_int_440": [],
+ "info_es_tasa_0_v764": {
+  "fin": "wi_extra_r",
+  "frase": "Esa plata va a Visa Roja. Terminás 1 mes antes y pagás ₡0 menos de intereses.",
+  "esperado": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_es_tasa_0_320_hoja_abierta": true,
+ "ok_es_tasa_0_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_tasa_0_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_tasa_0_320_nombres_como_texto": true,
+ "ok_es_tasa_0_320_nombres_en_strong": true,
+ "ok_es_tasa_0_320_cajitas_del_mismo_ancho": true,
+ "ok_es_tasa_0_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_tasa_0_320_numeros_sin_cortar": true,
+ "ok_es_tasa_0_320_una_sola_a_todo_el_ancho": false,
+ "ok_es_tasa_0_320_en_columna_debajo_de_360": true,
+ "errores_es_tasa_0_320": [],
+ "ok_control_es_tasa_0_390_hoja_abierta": true,
+ "info_es_tasa_0_390": {
+  "seq": [
+   [
+    "p",
+    "Va a Visa Roja."
+   ],
+   [
+    "p",
+    "Terminás antes1 mes"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_tasa_0_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_tasa_0_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_tasa_0_390_nombres_como_texto": true,
+ "ok_es_tasa_0_390_nombres_en_strong": true,
+ "ok_es_tasa_0_390_cajitas_del_mismo_ancho": true,
+ "ok_es_tasa_0_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_tasa_0_390_numeros_sin_cortar": true,
+ "ok_es_tasa_0_390_una_sola_a_todo_el_ancho": false,
+ "errores_es_tasa_0_390": [],
+ "ok_control_es_tasa_0_440_hoja_abierta": true,
+ "ok_es_tasa_0_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_tasa_0_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_tasa_0_440_nombres_como_texto": true,
+ "ok_es_tasa_0_440_nombres_en_strong": true,
+ "ok_es_tasa_0_440_cajitas_del_mismo_ancho": true,
+ "ok_es_tasa_0_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_tasa_0_440_numeros_sin_cortar": true,
+ "ok_es_tasa_0_440_una_sola_a_todo_el_ancho": false,
+ "errores_es_tasa_0_440": [],
+ "info_es_cuotas_meses_v764": {
+  "fin": "gain:wi_extra_gain",
+  "frase": "Terminás 2 meses antes y pagás ₡0 menos de intereses.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "2 meses",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_es_cuotas_meses_320_hoja_abierta": true,
+ "ok_es_cuotas_meses_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_cuotas_meses_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_cuotas_meses_320_nombres_como_texto": true,
+ "ok_es_cuotas_meses_320_cajitas_del_mismo_ancho": true,
+ "ok_es_cuotas_meses_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_cuotas_meses_320_numeros_sin_cortar": true,
+ "ok_es_cuotas_meses_320_una_sola_a_todo_el_ancho": false,
+ "ok_es_cuotas_meses_320_en_columna_debajo_de_360": true,
+ "errores_es_cuotas_meses_320": [],
+ "ok_control_es_cuotas_meses_390_hoja_abierta": true,
+ "info_es_cuotas_meses_390": {
+  "seq": [
+   [
+    "p",
+    "Terminás antes2 meses"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "2 meses",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_cuotas_meses_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_cuotas_meses_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_cuotas_meses_390_nombres_como_texto": true,
+ "ok_es_cuotas_meses_390_cajitas_del_mismo_ancho": true,
+ "ok_es_cuotas_meses_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_cuotas_meses_390_numeros_sin_cortar": true,
+ "ok_es_cuotas_meses_390_una_sola_a_todo_el_ancho": false,
+ "errores_es_cuotas_meses_390": [],
+ "ok_control_es_cuotas_meses_440_hoja_abierta": true,
+ "ok_es_cuotas_meses_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_cuotas_meses_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_cuotas_meses_440_nombres_como_texto": true,
+ "ok_es_cuotas_meses_440_cajitas_del_mismo_ancho": true,
+ "ok_es_cuotas_meses_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_cuotas_meses_440_numeros_sin_cortar": true,
+ "ok_es_cuotas_meses_440_una_sola_a_todo_el_ancho": false,
+ "errores_es_cuotas_meses_440": [],
+ "info_es_cuotas_mismo_mes_v764": {
+  "fin": "gain:wi_extra_gain_same",
+  "frase": "Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia.",
+  "esperado": [
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ]
+ },
+ "ok_control_es_cuotas_mismo_mes_320_hoja_abierta": true,
+ "ok_es_cuotas_mismo_mes_320_linea_cajitas_y_abajo_como_T5": true,
+ "ok_es_cuotas_mismo_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_cuotas_mismo_mes_320_nombres_como_texto": true,
+ "errores_es_cuotas_mismo_mes_320": [],
+ "ok_control_es_cuotas_mismo_mes_390_hoja_abierta": true,
+ "info_es_cuotas_mismo_mes_390": {
+  "seq": [
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_cuotas_mismo_mes_390_linea_cajitas_y_abajo_como_T5": true,
+ "ok_es_cuotas_mismo_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_cuotas_mismo_mes_390_nombres_como_texto": true,
+ "errores_es_cuotas_mismo_mes_390": [],
+ "ok_control_es_cuotas_mismo_mes_440_hoja_abierta": true,
+ "ok_es_cuotas_mismo_mes_440_linea_cajitas_y_abajo_como_T5": true,
+ "ok_es_cuotas_mismo_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_cuotas_mismo_mes_440_nombres_como_texto": true,
+ "errores_es_cuotas_mismo_mes_440": [],
+ "info_es_paga_1_v764": {
+  "fin": "wi_extra_paid1",
+  "frase": "Con ₡30,000, Visa Roja queda pagada. Terminás 1 mes antes y pagás ₡4,654 menos de intereses.Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡30,000 a Visa Roja.",
+  "esperado": [
+   [
+    "p",
+    "Visa Roja queda pagada."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡4,654",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡30,000 a Visa Roja."
+   ]
+  ]
+ },
+ "ok_control_es_paga_1_320_hoja_abierta": true,
+ "ok_es_paga_1_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_320_nombres_como_texto": true,
+ "ok_es_paga_1_320_nombres_en_strong": true,
+ "ok_es_paga_1_320_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_320_numeros_sin_cortar": true,
+ "ok_es_paga_1_320_en_columna_debajo_de_360": true,
+ "errores_es_paga_1_320": [],
+ "ok_control_es_paga_1_390_hoja_abierta": true,
+ "info_es_paga_1_390": {
+  "seq": [
+   [
+    "p",
+    "Visa Roja queda pagada."
+   ],
+   [
+    "p",
+    "Terminás antes1 mesMenos intereses₡4,654"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡4,654",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡30,000 a Visa Roja."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_paga_1_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_390_nombres_como_texto": true,
+ "ok_es_paga_1_390_nombres_en_strong": true,
+ "ok_es_paga_1_390_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_390_numeros_sin_cortar": true,
+ "ok_es_paga_1_390_dos_por_fila": false,
+ "errores_es_paga_1_390": [],
+ "ok_control_es_paga_1_440_hoja_abierta": true,
+ "ok_es_paga_1_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_440_nombres_como_texto": true,
+ "ok_es_paga_1_440_nombres_en_strong": true,
+ "ok_es_paga_1_440_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_440_numeros_sin_cortar": true,
+ "ok_es_paga_1_440_dos_por_fila": false,
+ "errores_es_paga_1_440": [],
+ "info_es_paga_1_sobra_v764": {
+  "fin": "wi_extra_spill",
+  "frase": "Con ₡92,000, Visa Roja queda pagada. Los otros ₡112,000 van a Banco Azul. Terminás 16 meses antes y pagás ₡37,454 menos de intereses.Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡92,000 a Visa Roja y ₡112,000 a Banco Azul.",
+  "esperado": [
+   [
+    "p",
+    "Visa Roja queda pagada. Los otros ₡112,000 van a Banco Azul."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "16 meses",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡37,454",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡92,000 a Visa Roja y ₡112,000 a Banco Azul."
+   ]
+  ]
+ },
+ "ok_control_es_paga_1_sobra_320_hoja_abierta": true,
+ "ok_es_paga_1_sobra_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_sobra_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_sobra_320_nombres_como_texto": true,
+ "ok_es_paga_1_sobra_320_nombres_en_strong": true,
+ "ok_es_paga_1_sobra_320_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_sobra_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_sobra_320_numeros_sin_cortar": true,
+ "ok_es_paga_1_sobra_320_en_columna_debajo_de_360": true,
+ "errores_es_paga_1_sobra_320": [],
+ "ok_control_es_paga_1_sobra_390_hoja_abierta": true,
+ "info_es_paga_1_sobra_390": {
+  "seq": [
+   [
+    "p",
+    "Visa Roja queda pagada. Los otros ₡112,000 van a Banco Azul."
+   ],
+   [
+    "p",
+    "Terminás antes16 mesesMenos intereses₡37,454"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "16 meses",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡37,454",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡92,000 a Visa Roja y ₡112,000 a Banco Azul."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_paga_1_sobra_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_sobra_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_sobra_390_nombres_como_texto": true,
+ "ok_es_paga_1_sobra_390_nombres_en_strong": true,
+ "ok_es_paga_1_sobra_390_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_sobra_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_sobra_390_numeros_sin_cortar": true,
+ "ok_es_paga_1_sobra_390_dos_por_fila": false,
+ "errores_es_paga_1_sobra_390": [],
+ "ok_control_es_paga_1_sobra_440_hoja_abierta": true,
+ "ok_es_paga_1_sobra_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_sobra_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_sobra_440_nombres_como_texto": true,
+ "ok_es_paga_1_sobra_440_nombres_en_strong": true,
+ "ok_es_paga_1_sobra_440_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_sobra_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_sobra_440_numeros_sin_cortar": true,
+ "ok_es_paga_1_sobra_440_dos_por_fila": false,
+ "errores_es_paga_1_sobra_440": [],
+ "info_es_paga_1_sobra_un_mes_v764": {
+  "fin": "wi_extra_spill",
+  "frase": "Con ₡54,000, Visa Roja queda pagada. Los otros ₡6,000 van a Banco Azul. Terminás 1 mes antes y pagás ₡11,889 menos de intereses.Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡54,000 a Visa Roja y ₡6,000 a Banco Azul.",
+  "esperado": [
+   [
+    "p",
+    "Visa Roja queda pagada. Los otros ₡6,000 van a Banco Azul."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡11,889",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡54,000 a Visa Roja y ₡6,000 a Banco Azul."
+   ]
+  ]
+ },
+ "ok_control_es_paga_1_sobra_un_mes_320_hoja_abierta": true,
+ "ok_es_paga_1_sobra_un_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_sobra_un_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_sobra_un_mes_320_nombres_como_texto": true,
+ "ok_es_paga_1_sobra_un_mes_320_nombres_en_strong": true,
+ "ok_es_paga_1_sobra_un_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_sobra_un_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_sobra_un_mes_320_numeros_sin_cortar": true,
+ "ok_es_paga_1_sobra_un_mes_320_en_columna_debajo_de_360": true,
+ "errores_es_paga_1_sobra_un_mes_320": [],
+ "ok_control_es_paga_1_sobra_un_mes_390_hoja_abierta": true,
+ "info_es_paga_1_sobra_un_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Visa Roja queda pagada. Los otros ₡6,000 van a Banco Azul."
+   ],
+   [
+    "p",
+    "Terminás antes1 mesMenos intereses₡11,889"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡11,889",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡54,000 a Visa Roja y ₡6,000 a Banco Azul."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_paga_1_sobra_un_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_sobra_un_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_sobra_un_mes_390_nombres_como_texto": true,
+ "ok_es_paga_1_sobra_un_mes_390_nombres_en_strong": true,
+ "ok_es_paga_1_sobra_un_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_sobra_un_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_sobra_un_mes_390_numeros_sin_cortar": true,
+ "ok_es_paga_1_sobra_un_mes_390_dos_por_fila": false,
+ "errores_es_paga_1_sobra_un_mes_390": [],
+ "ok_control_es_paga_1_sobra_un_mes_440_hoja_abierta": true,
+ "ok_es_paga_1_sobra_un_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_sobra_un_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_sobra_un_mes_440_nombres_como_texto": true,
+ "ok_es_paga_1_sobra_un_mes_440_nombres_en_strong": true,
+ "ok_es_paga_1_sobra_un_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_sobra_un_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_sobra_un_mes_440_numeros_sin_cortar": true,
+ "ok_es_paga_1_sobra_un_mes_440_dos_por_fila": false,
+ "errores_es_paga_1_sobra_un_mes_440": [],
+ "info_es_paga_1_sobra_mismo_mes_v764": {
+  "fin": "wi_extra_spill_same",
+  "frase": "Con ₡5,750, Banco Azul queda pagada. Los otros ₡9,250 van a Visa Roja. Pagás ₡2,355 menos de intereses. El mes en que terminás todo no cambia.Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡5,750 a Banco Azul y ₡9,250 a Visa Roja.",
+  "esperado": [
+   [
+    "p",
+    "Banco Azul queda pagada. Los otros ₡9,250 van a Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Menos intereses",
+      "₡2,355",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡5,750 a Banco Azul y ₡9,250 a Visa Roja."
+   ]
+  ]
+ },
+ "ok_control_es_paga_1_sobra_mismo_mes_320_hoja_abierta": true,
+ "ok_es_paga_1_sobra_mismo_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_sobra_mismo_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_sobra_mismo_mes_320_nombres_como_texto": true,
+ "ok_es_paga_1_sobra_mismo_mes_320_nombres_en_strong": true,
+ "ok_es_paga_1_sobra_mismo_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_sobra_mismo_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_sobra_mismo_mes_320_numeros_sin_cortar": true,
+ "ok_es_paga_1_sobra_mismo_mes_320_una_sola_a_todo_el_ancho": false,
+ "ok_es_paga_1_sobra_mismo_mes_320_en_columna_debajo_de_360": true,
+ "errores_es_paga_1_sobra_mismo_mes_320": [],
+ "ok_control_es_paga_1_sobra_mismo_mes_390_hoja_abierta": true,
+ "info_es_paga_1_sobra_mismo_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Banco Azul queda pagada. Los otros ₡9,250 van a Visa Roja."
+   ],
+   [
+    "p",
+    "Menos intereses₡2,355"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Menos intereses",
+      "₡2,355",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡5,750 a Banco Azul y ₡9,250 a Visa Roja."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_paga_1_sobra_mismo_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_sobra_mismo_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_sobra_mismo_mes_390_nombres_como_texto": true,
+ "ok_es_paga_1_sobra_mismo_mes_390_nombres_en_strong": true,
+ "ok_es_paga_1_sobra_mismo_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_sobra_mismo_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_sobra_mismo_mes_390_numeros_sin_cortar": true,
+ "ok_es_paga_1_sobra_mismo_mes_390_una_sola_a_todo_el_ancho": false,
+ "errores_es_paga_1_sobra_mismo_mes_390": [],
+ "ok_control_es_paga_1_sobra_mismo_mes_440_hoja_abierta": true,
+ "ok_es_paga_1_sobra_mismo_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_paga_1_sobra_mismo_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_paga_1_sobra_mismo_mes_440_nombres_como_texto": true,
+ "ok_es_paga_1_sobra_mismo_mes_440_nombres_en_strong": true,
+ "ok_es_paga_1_sobra_mismo_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_es_paga_1_sobra_mismo_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_paga_1_sobra_mismo_mes_440_numeros_sin_cortar": true,
+ "ok_es_paga_1_sobra_mismo_mes_440_una_sola_a_todo_el_ancho": false,
+ "errores_es_paga_1_sobra_mismo_mes_440": [],
+ "info_es_pagan_sobra_v764": {
+  "fin": "wi_extra_spill_n",
+  "frase": "Con ₡229,800 quedan pagadas Mamá &lt;b&gt;&amp;&lt;/b&gt; y Moto Verde. Los otros ₡70,200 van a Banco Azul. Terminás 15 meses antes y pagás ₡159,502 menos de intereses.Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡111,000 a Mamá &lt;b&gt;&amp;&lt;/b&gt;, ₡118,800 a Moto Verde y ₡70,200 a Banco Azul.",
+  "esperado": [
+   [
+    "p",
+    "Quedan pagadas Mamá <b>&</b> y Moto Verde. Los otros ₡70,200 van a Banco Azul."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "15 meses",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡159,502",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡111,000 a Mamá <b>&</b>, ₡118,800 a Moto Verde y ₡70,200 a Banco Azul."
+   ]
+  ]
+ },
+ "ok_control_es_pagan_sobra_320_hoja_abierta": true,
+ "ok_es_pagan_sobra_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_pagan_sobra_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_pagan_sobra_320_nombres_como_texto": true,
+ "ok_es_pagan_sobra_320_nombres_en_strong": true,
+ "ok_es_pagan_sobra_320_cajitas_del_mismo_ancho": true,
+ "ok_es_pagan_sobra_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_pagan_sobra_320_numeros_sin_cortar": true,
+ "ok_es_pagan_sobra_320_en_columna_debajo_de_360": true,
+ "errores_es_pagan_sobra_320": [],
+ "ok_control_es_pagan_sobra_390_hoja_abierta": true,
+ "info_es_pagan_sobra_390": {
+  "seq": [
+   [
+    "p",
+    "Quedan pagadas Mamá <b>&</b> y Moto Verde. Los otros ₡70,200 van a Banco Azul."
+   ],
+   [
+    "p",
+    "Terminás antes15 mesesMenos intereses₡159,502"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "15 meses",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡159,502",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡111,000 a Mamá <b>&</b>, ₡118,800 a Moto Verde y ₡70,200 a Banco Azul."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_pagan_sobra_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_pagan_sobra_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_pagan_sobra_390_nombres_como_texto": true,
+ "ok_es_pagan_sobra_390_nombres_en_strong": true,
+ "ok_es_pagan_sobra_390_cajitas_del_mismo_ancho": true,
+ "ok_es_pagan_sobra_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_pagan_sobra_390_numeros_sin_cortar": true,
+ "ok_es_pagan_sobra_390_dos_por_fila": false,
+ "errores_es_pagan_sobra_390": [],
+ "ok_control_es_pagan_sobra_440_hoja_abierta": true,
+ "ok_es_pagan_sobra_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_pagan_sobra_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_pagan_sobra_440_nombres_como_texto": true,
+ "ok_es_pagan_sobra_440_nombres_en_strong": true,
+ "ok_es_pagan_sobra_440_cajitas_del_mismo_ancho": true,
+ "ok_es_pagan_sobra_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_pagan_sobra_440_numeros_sin_cortar": true,
+ "ok_es_pagan_sobra_440_dos_por_fila": false,
+ "errores_es_pagan_sobra_440": [],
+ "info_es_todas_sobra_v764": {
+  "fin": "wi_extra_all",
+  "frase": "Con ₡104,000 quedan pagadas todas tus deudas. Los otros ₡196,000 son tuyos: ponelos en tu ahorro.Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡104,000 a Visa Roja.",
+  "esperado": [
+   [
+    "p",
+    "Quedan pagadas todas tus deudas. Los otros ₡196,000 son tuyos: ponelos en tu ahorro."
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡104,000 a Visa Roja."
+   ]
+  ]
+ },
+ "ok_control_es_todas_sobra_320_hoja_abierta": true,
+ "ok_es_todas_sobra_320_linea_cajitas_y_abajo_como_T5": true,
+ "ok_es_todas_sobra_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_todas_sobra_320_nombres_como_texto": true,
+ "errores_es_todas_sobra_320": [],
+ "ok_control_es_todas_sobra_390_hoja_abierta": true,
+ "info_es_todas_sobra_390": {
+  "seq": [
+   [
+    "p",
+    "Quedan pagadas todas tus deudas. Los otros ₡196,000 son tuyos: ponelos en tu ahorro."
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡104,000 a Visa Roja."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_todas_sobra_390_linea_cajitas_y_abajo_como_T5": true,
+ "ok_es_todas_sobra_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_todas_sobra_390_nombres_como_texto": true,
+ "errores_es_todas_sobra_390": [],
+ "ok_control_es_todas_sobra_440_hoja_abierta": true,
+ "ok_es_todas_sobra_440_linea_cajitas_y_abajo_como_T5": true,
+ "ok_es_todas_sobra_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_todas_sobra_440_nombres_como_texto": true,
+ "errores_es_todas_sobra_440": [],
+ "info_es_mas_meses_v764": {
+  "fin": "wi_raise_r",
+  "frase": "Un 5% son ₡45,000 más al mes. Si la mitad va al plan (₡22,500), terminás 3 meses antes. La otra mitad es tuya.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Más al mes",
+      "₡45,000",
+      ""
+     ],
+     [
+      "Va al plan",
+      "₡22,500",
+      ""
+     ],
+     [
+      "Para vos",
+      "₡22,500",
+      ""
+     ],
+     [
+      "Terminás antes",
+      "3 meses",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_es_mas_meses_320_hoja_abierta": true,
+ "ok_es_mas_meses_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_mas_meses_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_mas_meses_320_nombres_como_texto": true,
+ "ok_es_mas_meses_320_cajitas_del_mismo_ancho": true,
+ "ok_es_mas_meses_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_mas_meses_320_numeros_sin_cortar": true,
+ "ok_es_mas_meses_320_en_columna_debajo_de_360": true,
+ "errores_es_mas_meses_320": [],
+ "ok_control_es_mas_meses_390_hoja_abierta": true,
+ "info_es_mas_meses_390": {
+  "seq": [
+   [
+    "p",
+    "Terminás antes3 mesesMás al mes₡45,000Va al plan₡22,500Para vos₡22,500"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Más al mes",
+      "₡45,000",
+      ""
+     ],
+     [
+      "Va al plan",
+      "₡22,500",
+      ""
+     ],
+     [
+      "Para vos",
+      "₡22,500",
+      ""
+     ],
+     [
+      "Terminás antes",
+      "3 meses",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_mas_meses_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_mas_meses_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_mas_meses_390_nombres_como_texto": true,
+ "ok_es_mas_meses_390_cajitas_del_mismo_ancho": true,
+ "ok_es_mas_meses_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_mas_meses_390_numeros_sin_cortar": true,
+ "ok_es_mas_meses_390_dos_por_fila": false,
+ "errores_es_mas_meses_390": [],
+ "ok_control_es_mas_meses_440_hoja_abierta": true,
+ "ok_es_mas_meses_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_mas_meses_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_mas_meses_440_nombres_como_texto": true,
+ "ok_es_mas_meses_440_cajitas_del_mismo_ancho": true,
+ "ok_es_mas_meses_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_mas_meses_440_numeros_sin_cortar": true,
+ "ok_es_mas_meses_440_dos_por_fila": false,
+ "errores_es_mas_meses_440": [],
+ "info_es_mas_un_mes_v764": {
+  "fin": "wi_raise_r",
+  "frase": "Un 2% son ₡18,000 más al mes. Si la mitad va al plan (₡9,000), terminás 1 mes antes. La otra mitad es tuya.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Más al mes",
+      "₡18,000",
+      ""
+     ],
+     [
+      "Va al plan",
+      "₡9,000",
+      ""
+     ],
+     [
+      "Para vos",
+      "₡9,000",
+      ""
+     ],
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_es_mas_un_mes_320_hoja_abierta": true,
+ "ok_es_mas_un_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_mas_un_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_mas_un_mes_320_nombres_como_texto": true,
+ "ok_es_mas_un_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_es_mas_un_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_mas_un_mes_320_numeros_sin_cortar": true,
+ "ok_es_mas_un_mes_320_en_columna_debajo_de_360": true,
+ "errores_es_mas_un_mes_320": [],
+ "ok_control_es_mas_un_mes_390_hoja_abierta": true,
+ "info_es_mas_un_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Terminás antes1 mesMás al mes₡18,000Va al plan₡9,000Para vos₡9,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Más al mes",
+      "₡18,000",
+      ""
+     ],
+     [
+      "Va al plan",
+      "₡9,000",
+      ""
+     ],
+     [
+      "Para vos",
+      "₡9,000",
+      ""
+     ],
+     [
+      "Terminás antes",
+      "1 mes",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_mas_un_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_mas_un_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_mas_un_mes_390_nombres_como_texto": true,
+ "ok_es_mas_un_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_es_mas_un_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_mas_un_mes_390_numeros_sin_cortar": true,
+ "ok_es_mas_un_mes_390_dos_por_fila": false,
+ "errores_es_mas_un_mes_390": [],
+ "ok_control_es_mas_un_mes_440_hoja_abierta": true,
+ "ok_es_mas_un_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_mas_un_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_mas_un_mes_440_nombres_como_texto": true,
+ "ok_es_mas_un_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_es_mas_un_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_mas_un_mes_440_numeros_sin_cortar": true,
+ "ok_es_mas_un_mes_440_dos_por_fila": false,
+ "errores_es_mas_un_mes_440": [],
+ "info_es_mas_cero_meses_v764": {
+  "fin": "wi_raise_r",
+  "frase": "Un 10% son ₡90,000 más al mes. Si la mitad va al plan (₡45,000), terminás 0 meses antes. La otra mitad es tuya.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Más al mes",
+      "₡90,000",
+      ""
+     ],
+     [
+      "Va al plan",
+      "₡45,000",
+      ""
+     ],
+     [
+      "Para vos",
+      "₡45,000",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ]
+ },
+ "ok_control_es_mas_cero_meses_320_hoja_abierta": true,
+ "ok_es_mas_cero_meses_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_mas_cero_meses_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_mas_cero_meses_320_nombres_como_texto": true,
+ "ok_es_mas_cero_meses_320_cajitas_del_mismo_ancho": true,
+ "ok_es_mas_cero_meses_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_mas_cero_meses_320_numeros_sin_cortar": true,
+ "ok_es_mas_cero_meses_320_en_columna_debajo_de_360": true,
+ "errores_es_mas_cero_meses_320": [],
+ "ok_control_es_mas_cero_meses_390_hoja_abierta": true,
+ "info_es_mas_cero_meses_390": {
+  "seq": [
+   [
+    "p",
+    "Más al mes₡90,000Va al plan₡45,000Para vos₡45,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Más al mes",
+      "₡90,000",
+      ""
+     ],
+     [
+      "Va al plan",
+      "₡45,000",
+      ""
+     ],
+     [
+      "Para vos",
+      "₡45,000",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_mas_cero_meses_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_mas_cero_meses_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_mas_cero_meses_390_nombres_como_texto": true,
+ "ok_es_mas_cero_meses_390_cajitas_del_mismo_ancho": true,
+ "ok_es_mas_cero_meses_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_mas_cero_meses_390_numeros_sin_cortar": true,
+ "ok_es_mas_cero_meses_390_dos_por_fila": false,
+ "errores_es_mas_cero_meses_390": [],
+ "ok_control_es_mas_cero_meses_440_hoja_abierta": true,
+ "ok_es_mas_cero_meses_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_mas_cero_meses_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_mas_cero_meses_440_nombres_como_texto": true,
+ "ok_es_mas_cero_meses_440_cajitas_del_mismo_ancho": true,
+ "ok_es_mas_cero_meses_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_mas_cero_meses_440_numeros_sin_cortar": true,
+ "ok_es_mas_cero_meses_440_dos_por_fila": false,
+ "errores_es_mas_cero_meses_440": [],
+ "info_es_sorpresa_cubre_v764": {
+  "fin": "wi_surprise_cover",
+  "frase": "Tu ahorro de emergencia lo cubre completo. Te quedan ₡450,000 (1.5 meses de lo básico) y el plan no se mueve.",
+  "esperado": [
+   [
+    "p",
+    "Tu ahorro lo cubre entero. El plan no se mueve."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Te quedan",
+      "₡450,000",
+      ""
+     ],
+     [
+      "Alcanzan para",
+      "1.5 meses",
+      "de lo básico"
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_es_sorpresa_cubre_320_hoja_abierta": true,
+ "ok_es_sorpresa_cubre_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_cubre_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_cubre_320_nombres_como_texto": true,
+ "ok_es_sorpresa_cubre_320_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_cubre_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_cubre_320_numeros_sin_cortar": true,
+ "ok_es_sorpresa_cubre_320_en_columna_debajo_de_360": true,
+ "errores_es_sorpresa_cubre_320": [],
+ "ok_control_es_sorpresa_cubre_390_hoja_abierta": true,
+ "info_es_sorpresa_cubre_390": {
+  "seq": [
+   [
+    "p",
+    "Tu ahorro lo cubre entero. El plan no se mueve."
+   ],
+   [
+    "p",
+    "Te quedan₡450,000Alcanzan parade lo básico1.5 meses"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Te quedan",
+      "₡450,000",
+      ""
+     ],
+     [
+      "Alcanzan para",
+      "1.5 meses",
+      "de lo básico"
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_sorpresa_cubre_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_cubre_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_cubre_390_nombres_como_texto": true,
+ "ok_es_sorpresa_cubre_390_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_cubre_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_cubre_390_numeros_sin_cortar": true,
+ "ok_es_sorpresa_cubre_390_dos_por_fila": false,
+ "errores_es_sorpresa_cubre_390": [],
+ "ok_control_es_sorpresa_cubre_440_hoja_abierta": true,
+ "ok_es_sorpresa_cubre_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_cubre_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_cubre_440_nombres_como_texto": true,
+ "ok_es_sorpresa_cubre_440_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_cubre_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_cubre_440_numeros_sin_cortar": true,
+ "ok_es_sorpresa_cubre_440_dos_por_fila": false,
+ "errores_es_sorpresa_cubre_440": [],
+ "info_es_sorpresa_media_v764": {
+  "fin": "wi_surprise_part",
+  "frase": "Tu ahorro cubre ₡100,000. Los otros ₡350,000 salen de lo que pagás a tus deudas: unos 3 meses más al final. Para eso está el ahorro.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Tu ahorro cubre",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Sale de tus pagos",
+      "₡350,000",
+      ""
+     ],
+     [
+      "Terminás después",
+      "3 meses",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_es_sorpresa_media_320_hoja_abierta": true,
+ "ok_es_sorpresa_media_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_media_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_media_320_nombres_como_texto": true,
+ "ok_es_sorpresa_media_320_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_media_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_media_320_numeros_sin_cortar": true,
+ "ok_es_sorpresa_media_320_en_columna_debajo_de_360": true,
+ "errores_es_sorpresa_media_320": [],
+ "ok_control_es_sorpresa_media_390_hoja_abierta": true,
+ "info_es_sorpresa_media_390": {
+  "seq": [
+   [
+    "p",
+    "Terminás después3 mesesTu ahorro cubre₡100,000Sale de tus pagos₡350,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Tu ahorro cubre",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Sale de tus pagos",
+      "₡350,000",
+      ""
+     ],
+     [
+      "Terminás después",
+      "3 meses",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_sorpresa_media_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_media_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_media_390_nombres_como_texto": true,
+ "ok_es_sorpresa_media_390_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_media_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_media_390_numeros_sin_cortar": true,
+ "ok_es_sorpresa_media_390_dos_por_fila": false,
+ "errores_es_sorpresa_media_390": [],
+ "ok_control_es_sorpresa_media_440_hoja_abierta": true,
+ "ok_es_sorpresa_media_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_media_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_media_440_nombres_como_texto": true,
+ "ok_es_sorpresa_media_440_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_media_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_media_440_numeros_sin_cortar": true,
+ "ok_es_sorpresa_media_440_dos_por_fila": false,
+ "errores_es_sorpresa_media_440": [],
+ "info_es_sorpresa_media_un_mes_v764": {
+  "fin": "wi_surprise_part",
+  "frase": "Tu ahorro cubre ₡100,000. Los otros ₡50,000 salen de lo que pagás a tus deudas: 1 mes más al final. Para eso está el ahorro.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Tu ahorro cubre",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Sale de tus pagos",
+      "₡50,000",
+      ""
+     ],
+     [
+      "Terminás después",
+      "1 mes",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_es_sorpresa_media_un_mes_320_hoja_abierta": true,
+ "ok_es_sorpresa_media_un_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_media_un_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_media_un_mes_320_nombres_como_texto": true,
+ "ok_es_sorpresa_media_un_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_media_un_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_media_un_mes_320_numeros_sin_cortar": true,
+ "ok_es_sorpresa_media_un_mes_320_en_columna_debajo_de_360": true,
+ "errores_es_sorpresa_media_un_mes_320": [],
+ "ok_control_es_sorpresa_media_un_mes_390_hoja_abierta": true,
+ "info_es_sorpresa_media_un_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Terminás después1 mesTu ahorro cubre₡100,000Sale de tus pagos₡50,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Tu ahorro cubre",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Sale de tus pagos",
+      "₡50,000",
+      ""
+     ],
+     [
+      "Terminás después",
+      "1 mes",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_sorpresa_media_un_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_media_un_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_media_un_mes_390_nombres_como_texto": true,
+ "ok_es_sorpresa_media_un_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_media_un_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_media_un_mes_390_numeros_sin_cortar": true,
+ "ok_es_sorpresa_media_un_mes_390_dos_por_fila": false,
+ "errores_es_sorpresa_media_un_mes_390": [],
+ "ok_control_es_sorpresa_media_un_mes_440_hoja_abierta": true,
+ "ok_es_sorpresa_media_un_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_media_un_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_media_un_mes_440_nombres_como_texto": true,
+ "ok_es_sorpresa_media_un_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_media_un_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_media_un_mes_440_numeros_sin_cortar": true,
+ "ok_es_sorpresa_media_un_mes_440_dos_por_fila": false,
+ "errores_es_sorpresa_media_un_mes_440": [],
+ "info_es_sorpresa_media_mismo_mes_v764": {
+  "fin": "wi_surprise_same",
+  "frase": "Tu ahorro cubre ₡100,000. Los otros ₡50,000 salen de lo que pagás a tus deudas, pero no cambia el mes en que terminás.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Tu ahorro cubre",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Sale de tus pagos",
+      "₡50,000",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ]
+ },
+ "ok_control_es_sorpresa_media_mismo_mes_320_hoja_abierta": true,
+ "ok_es_sorpresa_media_mismo_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_media_mismo_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_media_mismo_mes_320_nombres_como_texto": true,
+ "ok_es_sorpresa_media_mismo_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_media_mismo_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_media_mismo_mes_320_numeros_sin_cortar": true,
+ "ok_es_sorpresa_media_mismo_mes_320_en_columna_debajo_de_360": true,
+ "errores_es_sorpresa_media_mismo_mes_320": [],
+ "ok_control_es_sorpresa_media_mismo_mes_390_hoja_abierta": true,
+ "info_es_sorpresa_media_mismo_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Tu ahorro cubre₡100,000Sale de tus pagos₡50,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Tu ahorro cubre",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Sale de tus pagos",
+      "₡50,000",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "El mes en que terminás todo no cambia."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_sorpresa_media_mismo_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_media_mismo_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_media_mismo_mes_390_nombres_como_texto": true,
+ "ok_es_sorpresa_media_mismo_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_media_mismo_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_media_mismo_mes_390_numeros_sin_cortar": true,
+ "ok_es_sorpresa_media_mismo_mes_390_dos_por_fila": false,
+ "errores_es_sorpresa_media_mismo_mes_390": [],
+ "ok_control_es_sorpresa_media_mismo_mes_440_hoja_abierta": true,
+ "ok_es_sorpresa_media_mismo_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sorpresa_media_mismo_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_sorpresa_media_mismo_mes_440_nombres_como_texto": true,
+ "ok_es_sorpresa_media_mismo_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_es_sorpresa_media_mismo_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sorpresa_media_mismo_mes_440_numeros_sin_cortar": true,
+ "ok_es_sorpresa_media_mismo_mes_440_dos_por_fila": false,
+ "errores_es_sorpresa_media_mismo_mes_440": [],
+ "info_es_pagan_v764": {
+  "fin": "wi_extra_paidn",
+  "frase": "Con ₡150,300 quedan pagadas Moto Verde y Banco Azul. Terminás 6 meses antes y pagás ₡31,455 menos de intereses.Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡37,500 a Moto Verde y ₡112,800 a Banco Azul.",
+  "esperado": [
+   [
+    "p",
+    "Quedan pagadas Moto Verde y Banco Azul."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "6 meses",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡31,455",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡37,500 a Moto Verde y ₡112,800 a Banco Azul."
+   ]
+  ]
+ },
+ "ok_control_es_pagan_320_hoja_abierta": true,
+ "ok_es_pagan_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_pagan_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_pagan_320_nombres_como_texto": true,
+ "ok_es_pagan_320_nombres_en_strong": true,
+ "ok_es_pagan_320_cajitas_del_mismo_ancho": true,
+ "ok_es_pagan_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_pagan_320_numeros_sin_cortar": true,
+ "ok_es_pagan_320_en_columna_debajo_de_360": true,
+ "errores_es_pagan_320": [],
+ "ok_control_es_pagan_390_hoja_abierta": true,
+ "info_es_pagan_390": {
+  "seq": [
+   [
+    "p",
+    "Quedan pagadas Moto Verde y Banco Azul."
+   ],
+   [
+    "p",
+    "Terminás antes6 mesesMenos intereses₡31,455"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Terminás antes",
+      "6 meses",
+      ""
+     ],
+     [
+      "Menos intereses",
+      "₡31,455",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡37,500 a Moto Verde y ₡112,800 a Banco Azul."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_pagan_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_pagan_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_pagan_390_nombres_como_texto": true,
+ "ok_es_pagan_390_nombres_en_strong": true,
+ "ok_es_pagan_390_cajitas_del_mismo_ancho": true,
+ "ok_es_pagan_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_pagan_390_numeros_sin_cortar": true,
+ "ok_es_pagan_390_dos_por_fila": false,
+ "errores_es_pagan_390": [],
+ "ok_control_es_pagan_440_hoja_abierta": true,
+ "ok_es_pagan_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_pagan_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_pagan_440_nombres_como_texto": true,
+ "ok_es_pagan_440_nombres_en_strong": true,
+ "ok_es_pagan_440_cajitas_del_mismo_ancho": true,
+ "ok_es_pagan_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_pagan_440_numeros_sin_cortar": true,
+ "ok_es_pagan_440_dos_por_fila": false,
+ "errores_es_pagan_440": [],
+ "info_es_todas_exacto_v764": {
+  "fin": "wi_extra_all_exact",
+  "frase": "Con ₡265,500 quedan pagadas todas tus deudas.Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡37,500 a Moto Verde, ₡112,800 a Banco Azul y ₡115,200 a Visa Roja.",
+  "esperado": [
+   [
+    "p",
+    "Quedan pagadas todas tus deudas."
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡37,500 a Moto Verde, ₡112,800 a Banco Azul y ₡115,200 a Visa Roja."
+   ]
+  ]
+ },
+ "ok_control_es_todas_exacto_320_hoja_abierta": true,
+ "ok_es_todas_exacto_320_linea_cajitas_y_abajo_como_T5": true,
+ "ok_es_todas_exacto_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_todas_exacto_320_nombres_como_texto": true,
+ "errores_es_todas_exacto_320": [],
+ "ok_control_es_todas_exacto_390_hoja_abierta": true,
+ "info_es_todas_exacto_390": {
+  "seq": [
+   [
+    "p",
+    "Quedan pagadas todas tus deudas."
+   ],
+   [
+    "p",
+    "Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡37,500 a Moto Verde, ₡112,800 a Banco Azul y ₡115,200 a Visa Roja."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_todas_exacto_390_linea_cajitas_y_abajo_como_T5": true,
+ "ok_es_todas_exacto_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_todas_exacto_390_nombres_como_texto": true,
+ "errores_es_todas_exacto_390": [],
+ "ok_control_es_todas_exacto_440_hoja_abierta": true,
+ "ok_es_todas_exacto_440_linea_cajitas_y_abajo_como_T5": true,
+ "ok_es_todas_exacto_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_todas_exacto_440_nombres_como_texto": true,
+ "errores_es_todas_exacto_440": [],
+ "info_es_sin_ingreso_v764": {
+  "fin": "wi_job_r",
+  "frase": "Sin ingreso, tu ahorro de emergencia cubre lo básico y tus pagos por 1.5 meses. Mientras tanto pagás solo eso, sin nada de más, y nada de lo que trajiste a casa se pierde. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Tu ahorro cubre",
+      "1.5 meses",
+      "lo básico y tus pagos"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones."
+   ]
+  ]
+ },
+ "ok_control_es_sin_ingreso_320_hoja_abierta": true,
+ "ok_es_sin_ingreso_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sin_ingreso_320_sin_1_meses_ni_0_meses": true,
+ "ok_es_sin_ingreso_320_nombres_como_texto": true,
+ "ok_es_sin_ingreso_320_cajitas_del_mismo_ancho": true,
+ "ok_es_sin_ingreso_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sin_ingreso_320_numeros_sin_cortar": true,
+ "ok_es_sin_ingreso_320_una_sola_a_todo_el_ancho": false,
+ "ok_es_sin_ingreso_320_en_columna_debajo_de_360": true,
+ "errores_es_sin_ingreso_320": [],
+ "ok_control_es_sin_ingreso_390_hoja_abierta": true,
+ "info_es_sin_ingreso_390": {
+  "seq": [
+   [
+    "p",
+    "Tu ahorro cubre1.5 meseslo básico y tus pagos"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Tu ahorro cubre",
+      "1.5 meses",
+      "lo básico y tus pagos"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_es_sin_ingreso_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sin_ingreso_390_sin_1_meses_ni_0_meses": true,
+ "ok_es_sin_ingreso_390_nombres_como_texto": true,
+ "ok_es_sin_ingreso_390_cajitas_del_mismo_ancho": true,
+ "ok_es_sin_ingreso_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sin_ingreso_390_numeros_sin_cortar": true,
+ "ok_es_sin_ingreso_390_una_sola_a_todo_el_ancho": false,
+ "errores_es_sin_ingreso_390": [],
+ "ok_control_es_sin_ingreso_440_hoja_abierta": true,
+ "ok_es_sin_ingreso_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_es_sin_ingreso_440_sin_1_meses_ni_0_meses": true,
+ "ok_es_sin_ingreso_440_nombres_como_texto": true,
+ "ok_es_sin_ingreso_440_cajitas_del_mismo_ancho": true,
+ "ok_es_sin_ingreso_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_es_sin_ingreso_440_numeros_sin_cortar": true,
+ "ok_es_sin_ingreso_440_una_sola_a_todo_el_ancho": false,
+ "errores_es_sin_ingreso_440": [],
+ "info_en_va_meses_v764": {
+  "fin": "wi_extra_r",
+  "frase": "That money goes to Visa Roja. You finish 36 months sooner and pay ₡161,717 less in interest.",
+  "esperado": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "36 months",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡161,717",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_en_va_meses_320_hoja_abierta": true,
+ "ok_en_va_meses_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_meses_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_meses_320_nombres_como_texto": true,
+ "ok_en_va_meses_320_nombres_en_strong": true,
+ "ok_en_va_meses_320_cajitas_del_mismo_ancho": true,
+ "ok_en_va_meses_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_meses_320_numeros_sin_cortar": true,
+ "ok_en_va_meses_320_en_columna_debajo_de_360": true,
+ "errores_en_va_meses_320": [],
+ "ok_control_en_va_meses_390_hoja_abierta": true,
+ "info_en_va_meses_390": {
+  "seq": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "p",
+    "You finish sooner36 monthsLess interest₡161,717"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "36 months",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡161,717",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_va_meses_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_meses_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_meses_390_nombres_como_texto": true,
+ "ok_en_va_meses_390_nombres_en_strong": true,
+ "ok_en_va_meses_390_cajitas_del_mismo_ancho": true,
+ "ok_en_va_meses_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_meses_390_numeros_sin_cortar": true,
+ "ok_en_va_meses_390_dos_por_fila": false,
+ "errores_en_va_meses_390": [],
+ "ok_control_en_va_meses_440_hoja_abierta": true,
+ "ok_en_va_meses_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_meses_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_meses_440_nombres_como_texto": true,
+ "ok_en_va_meses_440_nombres_en_strong": true,
+ "ok_en_va_meses_440_cajitas_del_mismo_ancho": true,
+ "ok_en_va_meses_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_meses_440_numeros_sin_cortar": true,
+ "ok_en_va_meses_440_dos_por_fila": false,
+ "errores_en_va_meses_440": [],
+ "info_en_va_un_mes_v764": {
+  "fin": "wi_extra_r",
+  "frase": "That money goes to Visa Roja. You finish 1 month sooner and pay ₡32,690 less in interest.",
+  "esperado": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡32,690",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_en_va_un_mes_320_hoja_abierta": true,
+ "ok_en_va_un_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_un_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_un_mes_320_nombres_como_texto": true,
+ "ok_en_va_un_mes_320_nombres_en_strong": true,
+ "ok_en_va_un_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_en_va_un_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_un_mes_320_numeros_sin_cortar": true,
+ "ok_en_va_un_mes_320_en_columna_debajo_de_360": true,
+ "errores_en_va_un_mes_320": [],
+ "ok_control_en_va_un_mes_390_hoja_abierta": true,
+ "info_en_va_un_mes_390": {
+  "seq": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "p",
+    "You finish sooner1 monthLess interest₡32,690"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡32,690",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_va_un_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_un_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_un_mes_390_nombres_como_texto": true,
+ "ok_en_va_un_mes_390_nombres_en_strong": true,
+ "ok_en_va_un_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_en_va_un_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_un_mes_390_numeros_sin_cortar": true,
+ "ok_en_va_un_mes_390_dos_por_fila": false,
+ "errores_en_va_un_mes_390": [],
+ "ok_control_en_va_un_mes_440_hoja_abierta": true,
+ "ok_en_va_un_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_un_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_un_mes_440_nombres_como_texto": true,
+ "ok_en_va_un_mes_440_nombres_en_strong": true,
+ "ok_en_va_un_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_en_va_un_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_un_mes_440_numeros_sin_cortar": true,
+ "ok_en_va_un_mes_440_dos_por_fila": false,
+ "errores_en_va_un_mes_440": [],
+ "info_en_va_mismo_mes_v764": {
+  "fin": "wi_extra_none",
+  "frase": "That money goes to Visa Roja. You pay ₡2,343 less in interest. The month you finish everything stays the same.",
+  "esperado": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Less interest",
+      "₡2,343",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ]
+ },
+ "ok_control_en_va_mismo_mes_320_hoja_abierta": true,
+ "ok_en_va_mismo_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_mismo_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_mismo_mes_320_nombres_como_texto": true,
+ "ok_en_va_mismo_mes_320_nombres_en_strong": true,
+ "ok_en_va_mismo_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_en_va_mismo_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_mismo_mes_320_numeros_sin_cortar": true,
+ "ok_en_va_mismo_mes_320_una_sola_a_todo_el_ancho": false,
+ "ok_en_va_mismo_mes_320_en_columna_debajo_de_360": true,
+ "errores_en_va_mismo_mes_320": [],
+ "ok_control_en_va_mismo_mes_390_hoja_abierta": true,
+ "info_en_va_mismo_mes_390": {
+  "seq": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "p",
+    "Less interest₡2,343"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Less interest",
+      "₡2,343",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_va_mismo_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_mismo_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_mismo_mes_390_nombres_como_texto": true,
+ "ok_en_va_mismo_mes_390_nombres_en_strong": true,
+ "ok_en_va_mismo_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_en_va_mismo_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_mismo_mes_390_numeros_sin_cortar": true,
+ "ok_en_va_mismo_mes_390_una_sola_a_todo_el_ancho": false,
+ "errores_en_va_mismo_mes_390": [],
+ "ok_control_en_va_mismo_mes_440_hoja_abierta": true,
+ "ok_en_va_mismo_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_mismo_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_mismo_mes_440_nombres_como_texto": true,
+ "ok_en_va_mismo_mes_440_nombres_en_strong": true,
+ "ok_en_va_mismo_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_en_va_mismo_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_mismo_mes_440_numeros_sin_cortar": true,
+ "ok_en_va_mismo_mes_440_una_sola_a_todo_el_ancho": false,
+ "errores_en_va_mismo_mes_440": [],
+ "info_en_va_mas_int_v764": {
+  "fin": "wi_extra_none_more",
+  "frase": "That money goes to Visa Roja. You pay ₡7,744 more in interest. The month you finish everything stays the same.",
+  "esperado": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "More interest",
+      "₡7,744",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ]
+ },
+ "ok_control_en_va_mas_int_320_hoja_abierta": true,
+ "ok_en_va_mas_int_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_mas_int_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_mas_int_320_nombres_como_texto": true,
+ "ok_en_va_mas_int_320_nombres_en_strong": true,
+ "ok_en_va_mas_int_320_cajitas_del_mismo_ancho": true,
+ "ok_en_va_mas_int_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_mas_int_320_numeros_sin_cortar": true,
+ "ok_en_va_mas_int_320_una_sola_a_todo_el_ancho": false,
+ "ok_en_va_mas_int_320_en_columna_debajo_de_360": true,
+ "errores_en_va_mas_int_320": [],
+ "ok_control_en_va_mas_int_390_hoja_abierta": true,
+ "info_en_va_mas_int_390": {
+  "seq": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "p",
+    "More interest₡7,744"
+   ],
+   [
+    "caj",
+    [
+     [
+      "More interest",
+      "₡7,744",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_va_mas_int_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_mas_int_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_mas_int_390_nombres_como_texto": true,
+ "ok_en_va_mas_int_390_nombres_en_strong": true,
+ "ok_en_va_mas_int_390_cajitas_del_mismo_ancho": true,
+ "ok_en_va_mas_int_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_mas_int_390_numeros_sin_cortar": true,
+ "ok_en_va_mas_int_390_una_sola_a_todo_el_ancho": false,
+ "errores_en_va_mas_int_390": [],
+ "ok_control_en_va_mas_int_440_hoja_abierta": true,
+ "ok_en_va_mas_int_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_va_mas_int_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_va_mas_int_440_nombres_como_texto": true,
+ "ok_en_va_mas_int_440_nombres_en_strong": true,
+ "ok_en_va_mas_int_440_cajitas_del_mismo_ancho": true,
+ "ok_en_va_mas_int_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_va_mas_int_440_numeros_sin_cortar": true,
+ "ok_en_va_mas_int_440_una_sola_a_todo_el_ancho": false,
+ "errores_en_va_mas_int_440": [],
+ "info_en_tasa_0_v764": {
+  "fin": "wi_extra_r",
+  "frase": "That money goes to Visa Roja. You finish 1 month sooner and pay ₡0 less in interest.",
+  "esperado": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_en_tasa_0_320_hoja_abierta": true,
+ "ok_en_tasa_0_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_tasa_0_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_tasa_0_320_nombres_como_texto": true,
+ "ok_en_tasa_0_320_nombres_en_strong": true,
+ "ok_en_tasa_0_320_cajitas_del_mismo_ancho": true,
+ "ok_en_tasa_0_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_tasa_0_320_numeros_sin_cortar": true,
+ "ok_en_tasa_0_320_una_sola_a_todo_el_ancho": false,
+ "ok_en_tasa_0_320_en_columna_debajo_de_360": true,
+ "errores_en_tasa_0_320": [],
+ "ok_control_en_tasa_0_390_hoja_abierta": true,
+ "info_en_tasa_0_390": {
+  "seq": [
+   [
+    "p",
+    "It goes to Visa Roja."
+   ],
+   [
+    "p",
+    "You finish sooner1 month"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_tasa_0_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_tasa_0_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_tasa_0_390_nombres_como_texto": true,
+ "ok_en_tasa_0_390_nombres_en_strong": true,
+ "ok_en_tasa_0_390_cajitas_del_mismo_ancho": true,
+ "ok_en_tasa_0_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_tasa_0_390_numeros_sin_cortar": true,
+ "ok_en_tasa_0_390_una_sola_a_todo_el_ancho": false,
+ "errores_en_tasa_0_390": [],
+ "ok_control_en_tasa_0_440_hoja_abierta": true,
+ "ok_en_tasa_0_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_tasa_0_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_tasa_0_440_nombres_como_texto": true,
+ "ok_en_tasa_0_440_nombres_en_strong": true,
+ "ok_en_tasa_0_440_cajitas_del_mismo_ancho": true,
+ "ok_en_tasa_0_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_tasa_0_440_numeros_sin_cortar": true,
+ "ok_en_tasa_0_440_una_sola_a_todo_el_ancho": false,
+ "errores_en_tasa_0_440": [],
+ "info_en_cuotas_meses_v764": {
+  "fin": "gain:wi_extra_gain",
+  "frase": "You finish 2 months sooner and pay ₡0 less in interest.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "2 months",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_en_cuotas_meses_320_hoja_abierta": true,
+ "ok_en_cuotas_meses_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_cuotas_meses_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_cuotas_meses_320_nombres_como_texto": true,
+ "ok_en_cuotas_meses_320_cajitas_del_mismo_ancho": true,
+ "ok_en_cuotas_meses_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_cuotas_meses_320_numeros_sin_cortar": true,
+ "ok_en_cuotas_meses_320_una_sola_a_todo_el_ancho": false,
+ "ok_en_cuotas_meses_320_en_columna_debajo_de_360": true,
+ "errores_en_cuotas_meses_320": [],
+ "ok_control_en_cuotas_meses_390_hoja_abierta": true,
+ "info_en_cuotas_meses_390": {
+  "seq": [
+   [
+    "p",
+    "You finish sooner2 months"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "2 months",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_cuotas_meses_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_cuotas_meses_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_cuotas_meses_390_nombres_como_texto": true,
+ "ok_en_cuotas_meses_390_cajitas_del_mismo_ancho": true,
+ "ok_en_cuotas_meses_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_cuotas_meses_390_numeros_sin_cortar": true,
+ "ok_en_cuotas_meses_390_una_sola_a_todo_el_ancho": false,
+ "errores_en_cuotas_meses_390": [],
+ "ok_control_en_cuotas_meses_440_hoja_abierta": true,
+ "ok_en_cuotas_meses_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_cuotas_meses_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_cuotas_meses_440_nombres_como_texto": true,
+ "ok_en_cuotas_meses_440_cajitas_del_mismo_ancho": true,
+ "ok_en_cuotas_meses_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_cuotas_meses_440_numeros_sin_cortar": true,
+ "ok_en_cuotas_meses_440_una_sola_a_todo_el_ancho": false,
+ "errores_en_cuotas_meses_440": [],
+ "info_en_cuotas_mismo_mes_v764": {
+  "fin": "gain:wi_extra_gain_same",
+  "frase": "You pay ₡0 less in interest. The month you finish everything stays the same.",
+  "esperado": [
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ]
+ },
+ "ok_control_en_cuotas_mismo_mes_320_hoja_abierta": true,
+ "ok_en_cuotas_mismo_mes_320_linea_cajitas_y_abajo_como_T5": true,
+ "ok_en_cuotas_mismo_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_cuotas_mismo_mes_320_nombres_como_texto": true,
+ "errores_en_cuotas_mismo_mes_320": [],
+ "ok_control_en_cuotas_mismo_mes_390_hoja_abierta": true,
+ "info_en_cuotas_mismo_mes_390": {
+  "seq": [
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_cuotas_mismo_mes_390_linea_cajitas_y_abajo_como_T5": true,
+ "ok_en_cuotas_mismo_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_cuotas_mismo_mes_390_nombres_como_texto": true,
+ "errores_en_cuotas_mismo_mes_390": [],
+ "ok_control_en_cuotas_mismo_mes_440_hoja_abierta": true,
+ "ok_en_cuotas_mismo_mes_440_linea_cajitas_y_abajo_como_T5": true,
+ "ok_en_cuotas_mismo_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_cuotas_mismo_mes_440_nombres_como_texto": true,
+ "errores_en_cuotas_mismo_mes_440": [],
+ "info_en_paga_1_v764": {
+  "fin": "wi_extra_paid1",
+  "frase": "With ₡30,000, Visa Roja is paid off. You finish 1 month sooner and pay ₡4,654 less in interest.If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡30,000 to Visa Roja.",
+  "esperado": [
+   [
+    "p",
+    "Visa Roja gets paid off."
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡4,654",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡30,000 to Visa Roja."
+   ]
+  ]
+ },
+ "ok_control_en_paga_1_320_hoja_abierta": true,
+ "ok_en_paga_1_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_320_nombres_como_texto": true,
+ "ok_en_paga_1_320_nombres_en_strong": true,
+ "ok_en_paga_1_320_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_320_numeros_sin_cortar": true,
+ "ok_en_paga_1_320_en_columna_debajo_de_360": true,
+ "errores_en_paga_1_320": [],
+ "ok_control_en_paga_1_390_hoja_abierta": true,
+ "info_en_paga_1_390": {
+  "seq": [
+   [
+    "p",
+    "Visa Roja gets paid off."
+   ],
+   [
+    "p",
+    "You finish sooner1 monthLess interest₡4,654"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡4,654",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡30,000 to Visa Roja."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_paga_1_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_390_nombres_como_texto": true,
+ "ok_en_paga_1_390_nombres_en_strong": true,
+ "ok_en_paga_1_390_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_390_numeros_sin_cortar": true,
+ "ok_en_paga_1_390_dos_por_fila": false,
+ "errores_en_paga_1_390": [],
+ "ok_control_en_paga_1_440_hoja_abierta": true,
+ "ok_en_paga_1_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_440_nombres_como_texto": true,
+ "ok_en_paga_1_440_nombres_en_strong": true,
+ "ok_en_paga_1_440_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_440_numeros_sin_cortar": true,
+ "ok_en_paga_1_440_dos_por_fila": false,
+ "errores_en_paga_1_440": [],
+ "info_en_paga_1_sobra_v764": {
+  "fin": "wi_extra_spill",
+  "frase": "With ₡92,000, Visa Roja is paid off. The other ₡112,000 goes to Banco Azul. You finish 16 months sooner and pay ₡37,454 less in interest.If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡92,000 to Visa Roja and ₡112,000 to Banco Azul.",
+  "esperado": [
+   [
+    "p",
+    "Visa Roja gets paid off. The other ₡112,000 goes to Banco Azul."
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "16 months",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡37,454",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡92,000 to Visa Roja and ₡112,000 to Banco Azul."
+   ]
+  ]
+ },
+ "ok_control_en_paga_1_sobra_320_hoja_abierta": true,
+ "ok_en_paga_1_sobra_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_sobra_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_sobra_320_nombres_como_texto": true,
+ "ok_en_paga_1_sobra_320_nombres_en_strong": true,
+ "ok_en_paga_1_sobra_320_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_sobra_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_sobra_320_numeros_sin_cortar": true,
+ "ok_en_paga_1_sobra_320_en_columna_debajo_de_360": true,
+ "errores_en_paga_1_sobra_320": [],
+ "ok_control_en_paga_1_sobra_390_hoja_abierta": true,
+ "info_en_paga_1_sobra_390": {
+  "seq": [
+   [
+    "p",
+    "Visa Roja gets paid off. The other ₡112,000 goes to Banco Azul."
+   ],
+   [
+    "p",
+    "You finish sooner16 monthsLess interest₡37,454"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "16 months",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡37,454",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡92,000 to Visa Roja and ₡112,000 to Banco Azul."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_paga_1_sobra_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_sobra_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_sobra_390_nombres_como_texto": true,
+ "ok_en_paga_1_sobra_390_nombres_en_strong": true,
+ "ok_en_paga_1_sobra_390_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_sobra_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_sobra_390_numeros_sin_cortar": true,
+ "ok_en_paga_1_sobra_390_dos_por_fila": false,
+ "errores_en_paga_1_sobra_390": [],
+ "ok_control_en_paga_1_sobra_440_hoja_abierta": true,
+ "ok_en_paga_1_sobra_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_sobra_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_sobra_440_nombres_como_texto": true,
+ "ok_en_paga_1_sobra_440_nombres_en_strong": true,
+ "ok_en_paga_1_sobra_440_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_sobra_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_sobra_440_numeros_sin_cortar": true,
+ "ok_en_paga_1_sobra_440_dos_por_fila": false,
+ "errores_en_paga_1_sobra_440": [],
+ "info_en_paga_1_sobra_un_mes_v764": {
+  "fin": "wi_extra_spill",
+  "frase": "With ₡54,000, Visa Roja is paid off. The other ₡6,000 goes to Banco Azul. You finish 1 month sooner and pay ₡11,889 less in interest.If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡54,000 to Visa Roja and ₡6,000 to Banco Azul.",
+  "esperado": [
+   [
+    "p",
+    "Visa Roja gets paid off. The other ₡6,000 goes to Banco Azul."
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡11,889",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡54,000 to Visa Roja and ₡6,000 to Banco Azul."
+   ]
+  ]
+ },
+ "ok_control_en_paga_1_sobra_un_mes_320_hoja_abierta": true,
+ "ok_en_paga_1_sobra_un_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_sobra_un_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_sobra_un_mes_320_nombres_como_texto": true,
+ "ok_en_paga_1_sobra_un_mes_320_nombres_en_strong": true,
+ "ok_en_paga_1_sobra_un_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_sobra_un_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_sobra_un_mes_320_numeros_sin_cortar": true,
+ "ok_en_paga_1_sobra_un_mes_320_en_columna_debajo_de_360": true,
+ "errores_en_paga_1_sobra_un_mes_320": [],
+ "ok_control_en_paga_1_sobra_un_mes_390_hoja_abierta": true,
+ "info_en_paga_1_sobra_un_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Visa Roja gets paid off. The other ₡6,000 goes to Banco Azul."
+   ],
+   [
+    "p",
+    "You finish sooner1 monthLess interest₡11,889"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡11,889",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡54,000 to Visa Roja and ₡6,000 to Banco Azul."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_paga_1_sobra_un_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_sobra_un_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_sobra_un_mes_390_nombres_como_texto": true,
+ "ok_en_paga_1_sobra_un_mes_390_nombres_en_strong": true,
+ "ok_en_paga_1_sobra_un_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_sobra_un_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_sobra_un_mes_390_numeros_sin_cortar": true,
+ "ok_en_paga_1_sobra_un_mes_390_dos_por_fila": false,
+ "errores_en_paga_1_sobra_un_mes_390": [],
+ "ok_control_en_paga_1_sobra_un_mes_440_hoja_abierta": true,
+ "ok_en_paga_1_sobra_un_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_sobra_un_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_sobra_un_mes_440_nombres_como_texto": true,
+ "ok_en_paga_1_sobra_un_mes_440_nombres_en_strong": true,
+ "ok_en_paga_1_sobra_un_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_sobra_un_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_sobra_un_mes_440_numeros_sin_cortar": true,
+ "ok_en_paga_1_sobra_un_mes_440_dos_por_fila": false,
+ "errores_en_paga_1_sobra_un_mes_440": [],
+ "info_en_paga_1_sobra_mismo_mes_v764": {
+  "fin": "wi_extra_spill_same",
+  "frase": "With ₡5,750, Banco Azul is paid off. The other ₡9,250 goes to Visa Roja. You pay ₡2,355 less in interest. The month you finish everything stays the same.If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡5,750 to Banco Azul and ₡9,250 to Visa Roja.",
+  "esperado": [
+   [
+    "p",
+    "Banco Azul gets paid off. The other ₡9,250 goes to Visa Roja."
+   ],
+   [
+    "caj",
+    [
+     [
+      "Less interest",
+      "₡2,355",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡5,750 to Banco Azul and ₡9,250 to Visa Roja."
+   ]
+  ]
+ },
+ "ok_control_en_paga_1_sobra_mismo_mes_320_hoja_abierta": true,
+ "ok_en_paga_1_sobra_mismo_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_sobra_mismo_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_sobra_mismo_mes_320_nombres_como_texto": true,
+ "ok_en_paga_1_sobra_mismo_mes_320_nombres_en_strong": true,
+ "ok_en_paga_1_sobra_mismo_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_sobra_mismo_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_sobra_mismo_mes_320_numeros_sin_cortar": true,
+ "ok_en_paga_1_sobra_mismo_mes_320_una_sola_a_todo_el_ancho": false,
+ "ok_en_paga_1_sobra_mismo_mes_320_en_columna_debajo_de_360": true,
+ "errores_en_paga_1_sobra_mismo_mes_320": [],
+ "ok_control_en_paga_1_sobra_mismo_mes_390_hoja_abierta": true,
+ "info_en_paga_1_sobra_mismo_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Banco Azul gets paid off. The other ₡9,250 goes to Visa Roja."
+   ],
+   [
+    "p",
+    "Less interest₡2,355"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Less interest",
+      "₡2,355",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡5,750 to Banco Azul and ₡9,250 to Visa Roja."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_paga_1_sobra_mismo_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_sobra_mismo_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_sobra_mismo_mes_390_nombres_como_texto": true,
+ "ok_en_paga_1_sobra_mismo_mes_390_nombres_en_strong": true,
+ "ok_en_paga_1_sobra_mismo_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_sobra_mismo_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_sobra_mismo_mes_390_numeros_sin_cortar": true,
+ "ok_en_paga_1_sobra_mismo_mes_390_una_sola_a_todo_el_ancho": false,
+ "errores_en_paga_1_sobra_mismo_mes_390": [],
+ "ok_control_en_paga_1_sobra_mismo_mes_440_hoja_abierta": true,
+ "ok_en_paga_1_sobra_mismo_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_paga_1_sobra_mismo_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_paga_1_sobra_mismo_mes_440_nombres_como_texto": true,
+ "ok_en_paga_1_sobra_mismo_mes_440_nombres_en_strong": true,
+ "ok_en_paga_1_sobra_mismo_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_en_paga_1_sobra_mismo_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_paga_1_sobra_mismo_mes_440_numeros_sin_cortar": true,
+ "ok_en_paga_1_sobra_mismo_mes_440_una_sola_a_todo_el_ancho": false,
+ "errores_en_paga_1_sobra_mismo_mes_440": [],
+ "info_en_pagan_sobra_v764": {
+  "fin": "wi_extra_spill_n",
+  "frase": "With ₡229,800, Mamá &lt;b&gt;&amp;&lt;/b&gt; and Moto Verde are paid off. The other ₡70,200 goes to Banco Azul. You finish 15 months sooner and pay ₡159,502 less in interest.If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡111,000 to Mamá &lt;b&gt;&amp;&lt;/b&gt;, ₡118,800 to Moto Verde and ₡70,200 to Banco Azul.",
+  "esperado": [
+   [
+    "p",
+    "Mamá <b>&</b> and Moto Verde get paid off. The other ₡70,200 goes to Banco Azul."
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "15 months",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡159,502",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡111,000 to Mamá <b>&</b>, ₡118,800 to Moto Verde and ₡70,200 to Banco Azul."
+   ]
+  ]
+ },
+ "ok_control_en_pagan_sobra_320_hoja_abierta": true,
+ "ok_en_pagan_sobra_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_pagan_sobra_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_pagan_sobra_320_nombres_como_texto": true,
+ "ok_en_pagan_sobra_320_nombres_en_strong": true,
+ "ok_en_pagan_sobra_320_cajitas_del_mismo_ancho": true,
+ "ok_en_pagan_sobra_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_pagan_sobra_320_numeros_sin_cortar": true,
+ "ok_en_pagan_sobra_320_en_columna_debajo_de_360": true,
+ "errores_en_pagan_sobra_320": [],
+ "ok_control_en_pagan_sobra_390_hoja_abierta": true,
+ "info_en_pagan_sobra_390": {
+  "seq": [
+   [
+    "p",
+    "Mamá <b>&</b> and Moto Verde get paid off. The other ₡70,200 goes to Banco Azul."
+   ],
+   [
+    "p",
+    "You finish sooner15 monthsLess interest₡159,502"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "15 months",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡159,502",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡111,000 to Mamá <b>&</b>, ₡118,800 to Moto Verde and ₡70,200 to Banco Azul."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_pagan_sobra_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_pagan_sobra_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_pagan_sobra_390_nombres_como_texto": true,
+ "ok_en_pagan_sobra_390_nombres_en_strong": true,
+ "ok_en_pagan_sobra_390_cajitas_del_mismo_ancho": true,
+ "ok_en_pagan_sobra_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_pagan_sobra_390_numeros_sin_cortar": true,
+ "ok_en_pagan_sobra_390_dos_por_fila": false,
+ "errores_en_pagan_sobra_390": [],
+ "ok_control_en_pagan_sobra_440_hoja_abierta": true,
+ "ok_en_pagan_sobra_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_pagan_sobra_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_pagan_sobra_440_nombres_como_texto": true,
+ "ok_en_pagan_sobra_440_nombres_en_strong": true,
+ "ok_en_pagan_sobra_440_cajitas_del_mismo_ancho": true,
+ "ok_en_pagan_sobra_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_pagan_sobra_440_numeros_sin_cortar": true,
+ "ok_en_pagan_sobra_440_dos_por_fila": false,
+ "errores_en_pagan_sobra_440": [],
+ "info_en_todas_sobra_v764": {
+  "fin": "wi_extra_all",
+  "frase": "With ₡104,000 all your debts are paid off. The other ₡196,000 is yours: put it in your savings.If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡104,000 to Visa Roja.",
+  "esperado": [
+   [
+    "p",
+    "All your debts get paid off. The other ₡196,000 is yours: put it in your savings."
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡104,000 to Visa Roja."
+   ]
+  ]
+ },
+ "ok_control_en_todas_sobra_320_hoja_abierta": true,
+ "ok_en_todas_sobra_320_linea_cajitas_y_abajo_como_T5": true,
+ "ok_en_todas_sobra_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_todas_sobra_320_nombres_como_texto": true,
+ "errores_en_todas_sobra_320": [],
+ "ok_control_en_todas_sobra_390_hoja_abierta": true,
+ "info_en_todas_sobra_390": {
+  "seq": [
+   [
+    "p",
+    "All your debts get paid off. The other ₡196,000 is yours: put it in your savings."
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡104,000 to Visa Roja."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_todas_sobra_390_linea_cajitas_y_abajo_como_T5": true,
+ "ok_en_todas_sobra_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_todas_sobra_390_nombres_como_texto": true,
+ "errores_en_todas_sobra_390": [],
+ "ok_control_en_todas_sobra_440_hoja_abierta": true,
+ "ok_en_todas_sobra_440_linea_cajitas_y_abajo_como_T5": true,
+ "ok_en_todas_sobra_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_todas_sobra_440_nombres_como_texto": true,
+ "errores_en_todas_sobra_440": [],
+ "info_en_mas_meses_v764": {
+  "fin": "wi_raise_r",
+  "frase": "5% is ₡45,000 more a month. If half goes to the plan (₡22,500), you finish 3 months sooner. The other half is yours.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "More a month",
+      "₡45,000",
+      ""
+     ],
+     [
+      "Goes to the plan",
+      "₡22,500",
+      ""
+     ],
+     [
+      "For you",
+      "₡22,500",
+      ""
+     ],
+     [
+      "You finish sooner",
+      "3 months",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_en_mas_meses_320_hoja_abierta": true,
+ "ok_en_mas_meses_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_mas_meses_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_mas_meses_320_nombres_como_texto": true,
+ "ok_en_mas_meses_320_cajitas_del_mismo_ancho": true,
+ "ok_en_mas_meses_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_mas_meses_320_numeros_sin_cortar": true,
+ "ok_en_mas_meses_320_en_columna_debajo_de_360": true,
+ "errores_en_mas_meses_320": [],
+ "ok_control_en_mas_meses_390_hoja_abierta": true,
+ "info_en_mas_meses_390": {
+  "seq": [
+   [
+    "p",
+    "You finish sooner3 monthsMore a month₡45,000Goes to the plan₡22,500For you₡22,500"
+   ],
+   [
+    "caj",
+    [
+     [
+      "More a month",
+      "₡45,000",
+      ""
+     ],
+     [
+      "Goes to the plan",
+      "₡22,500",
+      ""
+     ],
+     [
+      "For you",
+      "₡22,500",
+      ""
+     ],
+     [
+      "You finish sooner",
+      "3 months",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_mas_meses_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_mas_meses_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_mas_meses_390_nombres_como_texto": true,
+ "ok_en_mas_meses_390_cajitas_del_mismo_ancho": true,
+ "ok_en_mas_meses_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_mas_meses_390_numeros_sin_cortar": true,
+ "ok_en_mas_meses_390_dos_por_fila": false,
+ "errores_en_mas_meses_390": [],
+ "ok_control_en_mas_meses_440_hoja_abierta": true,
+ "ok_en_mas_meses_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_mas_meses_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_mas_meses_440_nombres_como_texto": true,
+ "ok_en_mas_meses_440_cajitas_del_mismo_ancho": true,
+ "ok_en_mas_meses_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_mas_meses_440_numeros_sin_cortar": true,
+ "ok_en_mas_meses_440_dos_por_fila": false,
+ "errores_en_mas_meses_440": [],
+ "info_en_mas_un_mes_v764": {
+  "fin": "wi_raise_r",
+  "frase": "2% is ₡18,000 more a month. If half goes to the plan (₡9,000), you finish 1 month sooner. The other half is yours.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "More a month",
+      "₡18,000",
+      ""
+     ],
+     [
+      "Goes to the plan",
+      "₡9,000",
+      ""
+     ],
+     [
+      "For you",
+      "₡9,000",
+      ""
+     ],
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_en_mas_un_mes_320_hoja_abierta": true,
+ "ok_en_mas_un_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_mas_un_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_mas_un_mes_320_nombres_como_texto": true,
+ "ok_en_mas_un_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_en_mas_un_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_mas_un_mes_320_numeros_sin_cortar": true,
+ "ok_en_mas_un_mes_320_en_columna_debajo_de_360": true,
+ "errores_en_mas_un_mes_320": [],
+ "ok_control_en_mas_un_mes_390_hoja_abierta": true,
+ "info_en_mas_un_mes_390": {
+  "seq": [
+   [
+    "p",
+    "You finish sooner1 monthMore a month₡18,000Goes to the plan₡9,000For you₡9,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "More a month",
+      "₡18,000",
+      ""
+     ],
+     [
+      "Goes to the plan",
+      "₡9,000",
+      ""
+     ],
+     [
+      "For you",
+      "₡9,000",
+      ""
+     ],
+     [
+      "You finish sooner",
+      "1 month",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_mas_un_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_mas_un_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_mas_un_mes_390_nombres_como_texto": true,
+ "ok_en_mas_un_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_en_mas_un_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_mas_un_mes_390_numeros_sin_cortar": true,
+ "ok_en_mas_un_mes_390_dos_por_fila": false,
+ "errores_en_mas_un_mes_390": [],
+ "ok_control_en_mas_un_mes_440_hoja_abierta": true,
+ "ok_en_mas_un_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_mas_un_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_mas_un_mes_440_nombres_como_texto": true,
+ "ok_en_mas_un_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_en_mas_un_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_mas_un_mes_440_numeros_sin_cortar": true,
+ "ok_en_mas_un_mes_440_dos_por_fila": false,
+ "errores_en_mas_un_mes_440": [],
+ "info_en_mas_cero_meses_v764": {
+  "fin": "wi_raise_r",
+  "frase": "10% is ₡90,000 more a month. If half goes to the plan (₡45,000), you finish 0 months sooner. The other half is yours.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "More a month",
+      "₡90,000",
+      ""
+     ],
+     [
+      "Goes to the plan",
+      "₡45,000",
+      ""
+     ],
+     [
+      "For you",
+      "₡45,000",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ]
+ },
+ "ok_control_en_mas_cero_meses_320_hoja_abierta": true,
+ "ok_en_mas_cero_meses_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_mas_cero_meses_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_mas_cero_meses_320_nombres_como_texto": true,
+ "ok_en_mas_cero_meses_320_cajitas_del_mismo_ancho": true,
+ "ok_en_mas_cero_meses_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_mas_cero_meses_320_numeros_sin_cortar": true,
+ "ok_en_mas_cero_meses_320_en_columna_debajo_de_360": true,
+ "errores_en_mas_cero_meses_320": [],
+ "ok_control_en_mas_cero_meses_390_hoja_abierta": true,
+ "info_en_mas_cero_meses_390": {
+  "seq": [
+   [
+    "p",
+    "More a month₡90,000Goes to the plan₡45,000For you₡45,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "More a month",
+      "₡90,000",
+      ""
+     ],
+     [
+      "Goes to the plan",
+      "₡45,000",
+      ""
+     ],
+     [
+      "For you",
+      "₡45,000",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_mas_cero_meses_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_mas_cero_meses_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_mas_cero_meses_390_nombres_como_texto": true,
+ "ok_en_mas_cero_meses_390_cajitas_del_mismo_ancho": true,
+ "ok_en_mas_cero_meses_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_mas_cero_meses_390_numeros_sin_cortar": true,
+ "ok_en_mas_cero_meses_390_dos_por_fila": false,
+ "errores_en_mas_cero_meses_390": [],
+ "ok_control_en_mas_cero_meses_440_hoja_abierta": true,
+ "ok_en_mas_cero_meses_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_mas_cero_meses_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_mas_cero_meses_440_nombres_como_texto": true,
+ "ok_en_mas_cero_meses_440_cajitas_del_mismo_ancho": true,
+ "ok_en_mas_cero_meses_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_mas_cero_meses_440_numeros_sin_cortar": true,
+ "ok_en_mas_cero_meses_440_dos_por_fila": false,
+ "errores_en_mas_cero_meses_440": [],
+ "info_en_sorpresa_cubre_v764": {
+  "fin": "wi_surprise_cover",
+  "frase": "Your emergency savings cover it completely. You keep ₡450,000 (1.5 months of essentials) and the plan does not move.",
+  "esperado": [
+   [
+    "p",
+    "Your savings cover it all. The plan does not move."
+   ],
+   [
+    "caj",
+    [
+     [
+      "You have left",
+      "₡450,000",
+      ""
+     ],
+     [
+      "Enough for",
+      "1.5 months",
+      "of essentials"
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_en_sorpresa_cubre_320_hoja_abierta": true,
+ "ok_en_sorpresa_cubre_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_cubre_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_cubre_320_nombres_como_texto": true,
+ "ok_en_sorpresa_cubre_320_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_cubre_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_cubre_320_numeros_sin_cortar": true,
+ "ok_en_sorpresa_cubre_320_en_columna_debajo_de_360": true,
+ "errores_en_sorpresa_cubre_320": [],
+ "ok_control_en_sorpresa_cubre_390_hoja_abierta": true,
+ "info_en_sorpresa_cubre_390": {
+  "seq": [
+   [
+    "p",
+    "Your savings cover it all. The plan does not move."
+   ],
+   [
+    "p",
+    "You have left₡450,000Enough forof essentials1.5 months"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You have left",
+      "₡450,000",
+      ""
+     ],
+     [
+      "Enough for",
+      "1.5 months",
+      "of essentials"
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_sorpresa_cubre_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_cubre_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_cubre_390_nombres_como_texto": true,
+ "ok_en_sorpresa_cubre_390_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_cubre_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_cubre_390_numeros_sin_cortar": true,
+ "ok_en_sorpresa_cubre_390_dos_por_fila": false,
+ "errores_en_sorpresa_cubre_390": [],
+ "ok_control_en_sorpresa_cubre_440_hoja_abierta": true,
+ "ok_en_sorpresa_cubre_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_cubre_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_cubre_440_nombres_como_texto": true,
+ "ok_en_sorpresa_cubre_440_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_cubre_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_cubre_440_numeros_sin_cortar": true,
+ "ok_en_sorpresa_cubre_440_dos_por_fila": false,
+ "errores_en_sorpresa_cubre_440": [],
+ "info_en_sorpresa_media_v764": {
+  "fin": "wi_surprise_part",
+  "frase": "Your savings cover ₡100,000. The other ₡350,000 comes out of what you pay toward your debts: about 3 more months at the end. This is what savings are for.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Your savings cover",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Comes out of your payments",
+      "₡350,000",
+      ""
+     ],
+     [
+      "You finish later",
+      "3 months",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_en_sorpresa_media_320_hoja_abierta": true,
+ "ok_en_sorpresa_media_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_media_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_media_320_nombres_como_texto": true,
+ "ok_en_sorpresa_media_320_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_media_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_media_320_numeros_sin_cortar": true,
+ "ok_en_sorpresa_media_320_en_columna_debajo_de_360": true,
+ "errores_en_sorpresa_media_320": [],
+ "ok_control_en_sorpresa_media_390_hoja_abierta": true,
+ "info_en_sorpresa_media_390": {
+  "seq": [
+   [
+    "p",
+    "You finish later3 monthsYour savings cover₡100,000Comes out of your payments₡350,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Your savings cover",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Comes out of your payments",
+      "₡350,000",
+      ""
+     ],
+     [
+      "You finish later",
+      "3 months",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_sorpresa_media_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_media_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_media_390_nombres_como_texto": true,
+ "ok_en_sorpresa_media_390_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_media_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_media_390_numeros_sin_cortar": true,
+ "ok_en_sorpresa_media_390_dos_por_fila": false,
+ "errores_en_sorpresa_media_390": [],
+ "ok_control_en_sorpresa_media_440_hoja_abierta": true,
+ "ok_en_sorpresa_media_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_media_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_media_440_nombres_como_texto": true,
+ "ok_en_sorpresa_media_440_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_media_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_media_440_numeros_sin_cortar": true,
+ "ok_en_sorpresa_media_440_dos_por_fila": false,
+ "errores_en_sorpresa_media_440": [],
+ "info_en_sorpresa_media_un_mes_v764": {
+  "fin": "wi_surprise_part",
+  "frase": "Your savings cover ₡100,000. The other ₡50,000 comes out of what you pay toward your debts: about 1 more month at the end. This is what savings are for.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Your savings cover",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Comes out of your payments",
+      "₡50,000",
+      ""
+     ],
+     [
+      "You finish later",
+      "1 month",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "ok_control_en_sorpresa_media_un_mes_320_hoja_abierta": true,
+ "ok_en_sorpresa_media_un_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_media_un_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_media_un_mes_320_nombres_como_texto": true,
+ "ok_en_sorpresa_media_un_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_media_un_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_media_un_mes_320_numeros_sin_cortar": true,
+ "ok_en_sorpresa_media_un_mes_320_en_columna_debajo_de_360": true,
+ "errores_en_sorpresa_media_un_mes_320": [],
+ "ok_control_en_sorpresa_media_un_mes_390_hoja_abierta": true,
+ "info_en_sorpresa_media_un_mes_390": {
+  "seq": [
+   [
+    "p",
+    "You finish later1 monthYour savings cover₡100,000Comes out of your payments₡50,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Your savings cover",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Comes out of your payments",
+      "₡50,000",
+      ""
+     ],
+     [
+      "You finish later",
+      "1 month",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_sorpresa_media_un_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_media_un_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_media_un_mes_390_nombres_como_texto": true,
+ "ok_en_sorpresa_media_un_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_media_un_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_media_un_mes_390_numeros_sin_cortar": true,
+ "ok_en_sorpresa_media_un_mes_390_dos_por_fila": false,
+ "errores_en_sorpresa_media_un_mes_390": [],
+ "ok_control_en_sorpresa_media_un_mes_440_hoja_abierta": true,
+ "ok_en_sorpresa_media_un_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_media_un_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_media_un_mes_440_nombres_como_texto": true,
+ "ok_en_sorpresa_media_un_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_media_un_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_media_un_mes_440_numeros_sin_cortar": true,
+ "ok_en_sorpresa_media_un_mes_440_dos_por_fila": false,
+ "errores_en_sorpresa_media_un_mes_440": [],
+ "info_en_sorpresa_media_mismo_mes_v764": {
+  "fin": "wi_surprise_same",
+  "frase": "Your savings cover ₡100,000. The other ₡50,000 comes out of what you pay toward your debts, but the month you finish does not change.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Your savings cover",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Comes out of your payments",
+      "₡50,000",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ]
+ },
+ "ok_control_en_sorpresa_media_mismo_mes_320_hoja_abierta": true,
+ "ok_en_sorpresa_media_mismo_mes_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_media_mismo_mes_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_media_mismo_mes_320_nombres_como_texto": true,
+ "ok_en_sorpresa_media_mismo_mes_320_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_media_mismo_mes_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_media_mismo_mes_320_numeros_sin_cortar": true,
+ "ok_en_sorpresa_media_mismo_mes_320_en_columna_debajo_de_360": true,
+ "errores_en_sorpresa_media_mismo_mes_320": [],
+ "ok_control_en_sorpresa_media_mismo_mes_390_hoja_abierta": true,
+ "info_en_sorpresa_media_mismo_mes_390": {
+  "seq": [
+   [
+    "p",
+    "Your savings cover₡100,000Comes out of your payments₡50,000"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Your savings cover",
+      "₡100,000",
+      ""
+     ],
+     [
+      "Comes out of your payments",
+      "₡50,000",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The month you finish everything stays the same."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_sorpresa_media_mismo_mes_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_media_mismo_mes_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_media_mismo_mes_390_nombres_como_texto": true,
+ "ok_en_sorpresa_media_mismo_mes_390_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_media_mismo_mes_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_media_mismo_mes_390_numeros_sin_cortar": true,
+ "ok_en_sorpresa_media_mismo_mes_390_dos_por_fila": false,
+ "errores_en_sorpresa_media_mismo_mes_390": [],
+ "ok_control_en_sorpresa_media_mismo_mes_440_hoja_abierta": true,
+ "ok_en_sorpresa_media_mismo_mes_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sorpresa_media_mismo_mes_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_sorpresa_media_mismo_mes_440_nombres_como_texto": true,
+ "ok_en_sorpresa_media_mismo_mes_440_cajitas_del_mismo_ancho": true,
+ "ok_en_sorpresa_media_mismo_mes_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sorpresa_media_mismo_mes_440_numeros_sin_cortar": true,
+ "ok_en_sorpresa_media_mismo_mes_440_dos_por_fila": false,
+ "errores_en_sorpresa_media_mismo_mes_440": [],
+ "info_en_pagan_v764": {
+  "fin": "wi_extra_paidn",
+  "frase": "With ₡150,300, Moto Verde and Banco Azul are paid off. You finish 6 months sooner and pay ₡31,455 less in interest.If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡37,500 to Moto Verde and ₡112,800 to Banco Azul.",
+  "esperado": [
+   [
+    "p",
+    "Moto Verde and Banco Azul get paid off."
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "6 months",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡31,455",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡37,500 to Moto Verde and ₡112,800 to Banco Azul."
+   ]
+  ]
+ },
+ "ok_control_en_pagan_320_hoja_abierta": true,
+ "ok_en_pagan_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_pagan_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_pagan_320_nombres_como_texto": true,
+ "ok_en_pagan_320_nombres_en_strong": true,
+ "ok_en_pagan_320_cajitas_del_mismo_ancho": true,
+ "ok_en_pagan_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_pagan_320_numeros_sin_cortar": true,
+ "ok_en_pagan_320_en_columna_debajo_de_360": true,
+ "errores_en_pagan_320": [],
+ "ok_control_en_pagan_390_hoja_abierta": true,
+ "info_en_pagan_390": {
+  "seq": [
+   [
+    "p",
+    "Moto Verde and Banco Azul get paid off."
+   ],
+   [
+    "p",
+    "You finish sooner6 monthsLess interest₡31,455"
+   ],
+   [
+    "caj",
+    [
+     [
+      "You finish sooner",
+      "6 months",
+      ""
+     ],
+     [
+      "Less interest",
+      "₡31,455",
+      ""
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡37,500 to Moto Verde and ₡112,800 to Banco Azul."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_pagan_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_pagan_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_pagan_390_nombres_como_texto": true,
+ "ok_en_pagan_390_nombres_en_strong": true,
+ "ok_en_pagan_390_cajitas_del_mismo_ancho": true,
+ "ok_en_pagan_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_pagan_390_numeros_sin_cortar": true,
+ "ok_en_pagan_390_dos_por_fila": false,
+ "errores_en_pagan_390": [],
+ "ok_control_en_pagan_440_hoja_abierta": true,
+ "ok_en_pagan_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_pagan_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_pagan_440_nombres_como_texto": true,
+ "ok_en_pagan_440_nombres_en_strong": true,
+ "ok_en_pagan_440_cajitas_del_mismo_ancho": true,
+ "ok_en_pagan_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_pagan_440_numeros_sin_cortar": true,
+ "ok_en_pagan_440_dos_por_fila": false,
+ "errores_en_pagan_440": [],
+ "info_en_todas_exacto_v764": {
+  "fin": "wi_extra_all_exact",
+  "frase": "With ₡265,500 all your debts are paid off.If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡37,500 to Moto Verde, ₡112,800 to Banco Azul and ₡115,200 to Visa Roja.",
+  "esperado": [
+   [
+    "p",
+    "All your debts get paid off."
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡37,500 to Moto Verde, ₡112,800 to Banco Azul and ₡115,200 to Visa Roja."
+   ]
+  ]
+ },
+ "ok_control_en_todas_exacto_320_hoja_abierta": true,
+ "ok_en_todas_exacto_320_linea_cajitas_y_abajo_como_T5": true,
+ "ok_en_todas_exacto_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_todas_exacto_320_nombres_como_texto": true,
+ "errores_en_todas_exacto_320": [],
+ "ok_control_en_todas_exacto_390_hoja_abierta": true,
+ "info_en_todas_exacto_390": {
+  "seq": [
+   [
+    "p",
+    "All your debts get paid off."
+   ],
+   [
+    "p",
+    "Log it on Today, in “Log an extra payment”, once per debt: ₡37,500 to Moto Verde, ₡112,800 to Banco Azul and ₡115,200 to Visa Roja."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_todas_exacto_390_linea_cajitas_y_abajo_como_T5": true,
+ "ok_en_todas_exacto_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_todas_exacto_390_nombres_como_texto": true,
+ "errores_en_todas_exacto_390": [],
+ "ok_control_en_todas_exacto_440_hoja_abierta": true,
+ "ok_en_todas_exacto_440_linea_cajitas_y_abajo_como_T5": true,
+ "ok_en_todas_exacto_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_todas_exacto_440_nombres_como_texto": true,
+ "errores_en_todas_exacto_440": [],
+ "info_en_sin_ingreso_v764": {
+  "fin": "wi_job_r",
+  "frase": "With no income, your emergency savings cover essentials and your payments for 1.5 months. Meanwhile you pay only that, nothing on top, and nothing you brought home is lost. Talk to your bank before missing a payment: there are almost always more options.",
+  "esperado": [
+   [
+    "caj",
+    [
+     [
+      "Your savings cover",
+      "1.5 months",
+      "essentials and your payments"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "You pay only essentials and your payments, nothing extra. Talk to your bank before you miss a payment: there are almost always more options."
+   ]
+  ]
+ },
+ "ok_control_en_sin_ingreso_320_hoja_abierta": true,
+ "ok_en_sin_ingreso_320_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sin_ingreso_320_sin_1_meses_ni_0_meses": true,
+ "ok_en_sin_ingreso_320_nombres_como_texto": true,
+ "ok_en_sin_ingreso_320_cajitas_del_mismo_ancho": true,
+ "ok_en_sin_ingreso_320_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sin_ingreso_320_numeros_sin_cortar": true,
+ "ok_en_sin_ingreso_320_una_sola_a_todo_el_ancho": false,
+ "ok_en_sin_ingreso_320_en_columna_debajo_de_360": true,
+ "errores_en_sin_ingreso_320": [],
+ "ok_control_en_sin_ingreso_390_hoja_abierta": true,
+ "info_en_sin_ingreso_390": {
+  "seq": [
+   [
+    "p",
+    "Your savings cover1.5 monthsessentials and your payments"
+   ],
+   [
+    "caj",
+    [
+     [
+      "Your savings cover",
+      "1.5 months",
+      "essentials and your payments"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "You pay only essentials and your payments, nothing extra. Talk to your bank before you miss a payment: there are almost always more options."
+   ]
+  ],
+  "suelto": ""
+ },
+ "ok_en_sin_ingreso_390_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sin_ingreso_390_sin_1_meses_ni_0_meses": true,
+ "ok_en_sin_ingreso_390_nombres_como_texto": true,
+ "ok_en_sin_ingreso_390_cajitas_del_mismo_ancho": true,
+ "ok_en_sin_ingreso_390_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sin_ingreso_390_numeros_sin_cortar": true,
+ "ok_en_sin_ingreso_390_una_sola_a_todo_el_ancho": false,
+ "errores_en_sin_ingreso_390": [],
+ "ok_control_en_sin_ingreso_440_hoja_abierta": true,
+ "ok_en_sin_ingreso_440_linea_cajitas_y_abajo_como_T5": false,
+ "ok_en_sin_ingreso_440_sin_1_meses_ni_0_meses": true,
+ "ok_en_sin_ingreso_440_nombres_como_texto": true,
+ "ok_en_sin_ingreso_440_cajitas_del_mismo_ancho": true,
+ "ok_en_sin_ingreso_440_cajitas_dentro_de_la_pantalla": true,
+ "ok_en_sin_ingreso_440_numeros_sin_cortar": true,
+ "ok_en_sin_ingreso_440_una_sola_a_todo_el_ancho": false,
+ "errores_en_sin_ingreso_440": [],
+ "info_filas": [
+  "gain:wi_extra_gain",
+  "gain:wi_extra_gain_same",
+  "wi_extra_all",
+  "wi_extra_all_exact",
+  "wi_extra_none",
+  "wi_extra_none_more",
+  "wi_extra_paid1",
+  "wi_extra_paidn",
+  "wi_extra_r",
+  "wi_extra_spill",
+  "wi_extra_spill_n",
+  "wi_extra_spill_same",
+  "wi_job_r",
+  "wi_raise_r",
+  "wi_surprise_cover",
+  "wi_surprise_part",
+  "wi_surprise_same"
+ ],
+ "ok_control_todas_las_filas_de_T5": true,
+ "_resultado": "FALLA: ok_es_va_meses_320_linea_cajitas_y_abajo_como_T5, ok_es_va_meses_390_linea_cajitas_y_abajo_como_T5, ok_es_va_meses_390_dos_por_fila, ok_es_va_meses_440_linea_cajitas_y_abajo_como_T5, ok_es_va_meses_440_dos_por_fila, ok_es_va_un_mes_320_linea_cajitas_y_abajo_como_T5, ok_es_va_un_mes_390_linea_cajitas_y_abajo_como_T5, ok_es_va_un_mes_390_dos_por_fila, ok_es_va_un_mes_440_linea_cajitas_y_abajo_como_T5, ok_es_va_un_mes_440_dos_por_fila, ok_es_va_mismo_mes_320_linea_cajitas_y_abajo_como_T5, ok_es_va_mismo_mes_320_una_sola_a_todo_el_ancho, ok_es_va_mismo_mes_390_linea_cajitas_y_abajo_como_T5, ok_es_va_mismo_mes_390_una_sola_a_todo_el_ancho (y 198 más)"
+}
+{"resumen": "t65-wi", "fallan": ["t65-wi"]}
+Traceback (most recent call last):
+  File "<sp>/t4/base/pruebas/v765/t65-wi.py", line 227, in <module>
+    solo_este('t65-wi', generar if os.environ.get('GENERAR') else caso)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sp>/t4/base/pruebas/v765/../v764/_v764.py", line 422, in solo_este
+    asyncio.run(correr_casos([(nombre, fn)], nombre))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<sp>/t4/base/pruebas/v765/../v764/_v764.py", line 418, in correr_casos
+    assert not fallan, quien + ' falla: ' + ', '.join(fallan)
+           ^^^^^^^^^^
+AssertionError: t65-wi falla: t65-wi
+salida 1

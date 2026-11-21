@@ -1,0 +1,58 @@
+día del plan	día de pago	Hoy dice	botón	tarjeta	el día de pago este mes
+1	1	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+1	5	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+1	10	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+1	15	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+1	20	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+1	25	Toca pagar	Ya pagué	-	no ha pasado
+1	28	Toca pagar	Ya pagué	-	no ha pasado
+4	1	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+4	5	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+4	10	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+4	15	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+4	20	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+4	25	Toca pagar	Ya pagué	-	no ha pasado
+4	28	Toca pagar	Ya pagué	-	no ha pasado
+8	1	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+8	5	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+8	10	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+8	15	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+8	20	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+8	25	Toca pagar	Ya pagué	-	no ha pasado
+8	28	Toca pagar	Ya pagué	-	no ha pasado
+12	1	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+12	5	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+12	10	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+12	15	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+12	20	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+12	25	Toca pagar	Ya pagué	-	no ha pasado
+12	28	Toca pagar	Ya pagué	-	no ha pasado
+16	1	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+16	5	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+16	10	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+16	15	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+16	20	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+16	25	Toca pagar	Ya pagué	-	no ha pasado
+16	28	Toca pagar	Ya pagué	-	no ha pasado
+20	1	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+20	5	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+20	10	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+20	15	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+20	20	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+20	25	Toca pagar	Ya pagué	-	no ha pasado
+20	28	Toca pagar	Ya pagué	-	no ha pasado
+24	1	Tocaba pagar	Ya pagué	-	ya pasó
+24	5	Tocaba pagar	Ya pagué	-	ya pasó
+24	10	Tocaba pagar	Ya pagué	-	ya pasó
+24	15	Tocaba pagar	Ya pagué	-	ya pasó
+24	20	Tocaba pagar	Ya pagué	-	ya pasó
+24	25	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+24	28	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+28	1	Tocaba pagar	Ya pagué	-	ya pasó
+28	5	Tocaba pagar	Ya pagué	-	ya pasó
+28	10	Tocaba pagar	Ya pagué	-	ya pasó
+28	15	Tocaba pagar	Ya pagué	-	ya pasó
+28	20	Tocaba pagar	Ya pagué	-	ya pasó
+28	25	Tocaba pagar	Ya pagué	¿Ya pagaste?	ya pasó
+28	28	Toca pagar	Ya pagué	¿Ya pagaste?	no ha pasado
+«Tocaba pagar» con el botón «Ya pagué»: 25 de 56 combinaciones · «Tocaba pagar» sin el botón: 0 · con la tarjeta «¿Ya pagaste?»: 15 de 25

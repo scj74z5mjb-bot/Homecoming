@@ -1,0 +1,114 @@
+app: unión 9027bdda, sin el cambio, index.html md5 e018d23009c9a742f8315c8cd469e188 · casos.json md5 1c207dd1 · node cruce.cjs <app> casos.json esperado
+{
+ "app": "<sp>/u9027/app",
+ "cual": "esperado",
+ "total": 118,
+ "bien": 100,
+ "meses_bien": 118,
+ "fallas": [
+  {
+   "grupo": "dolares",
+   "caso": "tarjeta",
+   "L": "es",
+   "pantalla": "Terminás antes 1 mes Más al mes $17 Va al plan $8 Para vos $9",
+   "esperado": "/^Más al mes\\s*\\$17\\s*Va al plan\\s*\\$8\\s*Para vos\\s*\\$9\\s*El mes en que terminás todo no cambia\\.$/",
+   "errs": []
+  },
+  {
+   "grupo": "dolares",
+   "caso": "tarjeta",
+   "L": "en",
+   "pantalla": "You finish sooner 1 month More a month $17 Goes to the plan $8 For you $9",
+   "esperado": "/^More a month\\s*\\$17\\s*Goes to the plan\\s*\\$8\\s*For you\\s*\\$9\\s*The month you finish everything stays the same\\.$/",
+   "errs": []
+  },
+  {
+   "grupo": "dolares",
+   "caso": "un_mes_mas",
+   "L": "es",
+   "pantalla": "Terminás antes 3 meses Más al mes $58 Va al plan $29 Para vos $29",
+   "esperado": "/^Terminás antes\\s*4 meses\\s*Más al mes\\s*\\$58\\s*Va al plan\\s*\\$29\\s*Para vos\\s*\\$29$/",
+   "errs": []
+  },
+  {
+   "grupo": "dolares",
+   "caso": "un_mes_mas",
+   "L": "en",
+   "pantalla": "You finish sooner 3 months More a month $58 Goes to the plan $29 For you $29",
+   "esperado": "/^You finish sooner\\s*4 [A-Za-z]+\\s*More a month\\s*\\$58\\s*Goes to the plan\\s*\\$29\\s*For you\\s*\\$29$/",
+   "errs": []
+  },
+  {
+   "grupo": "dolares",
+   "caso": "dos_meses",
+   "L": "es",
+   "pantalla": "Terminás antes 12 meses Más al mes $7 Va al plan $3 Para vos $4",
+   "esperado": "/^Terminás antes\\s*10 meses\\s*Más al mes\\s*\\$7\\s*Va al plan\\s*\\$3\\s*Para vos\\s*\\$4$/",
+   "errs": []
+  },
+  {
+   "grupo": "dolares",
+   "caso": "dos_meses",
+   "L": "en",
+   "pantalla": "You finish sooner 12 months More a month $7 Goes to the plan $3 For you $4",
+   "esperado": "/^You finish sooner\\s*10 [A-Za-z]+\\s*More a month\\s*\\$7\\s*Goes to the plan\\s*\\$3\\s*For you\\s*\\$4$/",
+   "errs": []
+  },
+  {
+   "grupo": "dolares",
+   "caso": "plan_cero",
+   "L": "es",
+   "pantalla": "Terminás antes 2 meses Más al mes $1 Va al plan $0 Para vos $1",
+   "esperado": "/^Más al mes\\s*\\$1\\s*Va al plan\\s*\\$0\\s*Para vos\\s*\\$1\\s*El mes en que terminás todo no cambia\\.$/",
+   "errs": []
+  },
+  {
+   "grupo": "dolares",
+   "caso": "plan_cero",
+   "L": "en",
+   "pantalla": "You finish sooner 2 months More a month $1 Goes to the plan $0 For you $1",
+   "esperado": "/^More a month\\s*\\$1\\s*Goes to the plan\\s*\\$0\\s*For you\\s*\\$1\\s*The month you finish everything stays the same\\.$/",
+   "errs": []
+  },
+  {
+   "grupo": "spec",
+   "caso": "mas_tarde_colones",
+   "L": "es",
+   "pantalla": "Más al mes ₡25,000 Va al plan ₡12,500 Para vos ₡12,500 El mes en que terminás todo no cambia.",
+   "esperado": "/^Terminás después\\s*1 mes\\s*Más al mes\\s*₡25,000\\s*Va al plan\\s*₡12,500\\s*Para vos\\s*₡12,500$/",
+   "errs": []
+  },
+  {
+   "grupo": "spec",
+   "caso": "mas_tarde_colones",
+   "L": "en",
+   "pantalla": "More a month ₡25,000 Goes to the plan ₡12,500 For you ₡12,500 The month you finish everything stays the same.",
+   "esperado": "/^You finish later\\s*1 [A-Za-z]+\\s*More a month\\s*₡25,000\\s*Goes to the plan\\s*₡12,500\\s*For you\\s*₡12,500$/",
+   "errs": []
+  },
+  {
+   "grupo": "spec",
+   "caso": "mas_tarde_dolares",
+   "L": "es",
+   "pantalla": "Más al mes $30 Va al plan $15 Para vos $15 El mes en que terminás todo no cambia.",
+   "esperado": "/^Terminás después\\s*2 meses\\s*Más al mes\\s*\\$30\\s*Va al plan\\s*\\$15\\s*Para vos\\s*\\$15$/",
+   "errs": []
+  },
+  {
+   "grupo": "spec",
+   "caso": "mas_tarde_dolares",
+   "L": "en",
+   "pantalla": "More a month $30 Goes to the plan $15 For you $15 The month you finish everything stays the same.",
+   "esperado": "/^You finish later\\s*2 [A-Za-z]+\\s*More a month\\s*\\$30\\s*Goes to the plan\\s*\\$15\\s*For you\\s*\\$15$/",
+   "errs": []
+  }
+ ],
+ "sin_comparar": [
+  "corto_5/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_5/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short.",
+  "corto_150/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_150/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short.",
+  "corto_vacio/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_vacio/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short."
+ ]
+}

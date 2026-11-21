@@ -1,0 +1,294 @@
+{
+ "app": "mut_ceilD",
+ "ok": "24 de 36",
+ "fallas": [
+  {
+   "caso": "m_crc_frac04",
+   "lang": "es",
+   "want": [
+    "₡100,000",
+    "₡50,000",
+    "₡50,000"
+   ],
+   "got": [
+    "₡100,000",
+    "₡50,000",
+    "₡50,001"
+   ],
+   "txt": "Más al mes ₡100,000 Va al plan ₡50,000 Para vos ₡50,001 Terminás antes 4 meses",
+   "errs": [],
+   "rv": {
+    "amt": 100000.4,
+    "half": 50000.2,
+    "D": 100001,
+    "plan": 50000,
+    "vos": 50001,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_frac04",
+   "lang": "en",
+   "want": [
+    "₡100,000",
+    "₡50,000",
+    "₡50,000"
+   ],
+   "got": [
+    "₡100,000",
+    "₡50,000",
+    "₡50,001"
+   ],
+   "txt": "More a month ₡100,000 Goes to the plan ₡50,000 For you ₡50,001 You finish sooner 4 months",
+   "errs": [],
+   "rv": {
+    "amt": 100000.4,
+    "half": 50000.2,
+    "D": 100001,
+    "plan": 50000,
+    "vos": 50001,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_centimos",
+   "lang": "es",
+   "want": [
+    "₡13,500",
+    "₡6,750",
+    "₡6,750"
+   ],
+   "got": [
+    "₡13,500",
+    "₡6,750",
+    "₡6,751"
+   ],
+   "txt": "Más al mes ₡13,500 Va al plan ₡6,750 Para vos ₡6,751 Terminás antes 1 mes",
+   "errs": [],
+   "rv": {
+    "amt": 13500.015,
+    "half": 6750.0075,
+    "D": 13501,
+    "plan": 6750,
+    "vos": 6751,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_centimos",
+   "lang": "en",
+   "want": [
+    "₡13,500",
+    "₡6,750",
+    "₡6,750"
+   ],
+   "got": [
+    "₡13,500",
+    "₡6,750",
+    "₡6,751"
+   ],
+   "txt": "More a month ₡13,500 Goes to the plan ₡6,750 For you ₡6,751 You finish sooner 1 month",
+   "errs": [],
+   "rv": {
+    "amt": 13500.015,
+    "half": 6750.0075,
+    "D": 13501,
+    "plan": 6750,
+    "vos": 6751,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_usd_centavos",
+   "lang": "es",
+   "want": [
+    "$100",
+    "$50",
+    "$50"
+   ],
+   "got": [
+    "$100",
+    "$50",
+    "$51"
+   ],
+   "txt": "Más al mes $100 Va al plan $50 Para vos $51 El mes en que terminás todo no cambia.",
+   "errs": [],
+   "rv": {
+    "amt": 100.012,
+    "half": 50.006,
+    "D": 101,
+    "plan": 50,
+    "vos": 51,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_usd_centavos",
+   "lang": "en",
+   "want": [
+    "$100",
+    "$50",
+    "$50"
+   ],
+   "got": [
+    "$100",
+    "$50",
+    "$51"
+   ],
+   "txt": "More a month $100 Goes to the plan $50 For you $51 The month you finish everything stays the same.",
+   "errs": [],
+   "rv": {
+    "amt": 100.012,
+    "half": 50.006,
+    "D": 101,
+    "plan": 50,
+    "vos": 51,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_usd_cero",
+   "lang": "es",
+   "want": [
+    "$0",
+    "$0",
+    "$0"
+   ],
+   "got": [
+    "$0",
+    "$0",
+    "$1"
+   ],
+   "txt": "Más al mes $0 Va al plan $0 Para vos $1 El mes en que terminás todo no cambia.",
+   "errs": [],
+   "rv": {
+    "amt": 0.2,
+    "half": 0.1,
+    "D": 1,
+    "plan": 0,
+    "vos": 1,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_usd_cero",
+   "lang": "en",
+   "want": [
+    "$0",
+    "$0",
+    "$0"
+   ],
+   "got": [
+    "$0",
+    "$0",
+    "$1"
+   ],
+   "txt": "More a month $0 Goes to the plan $0 For you $1 The month you finish everything stays the same.",
+   "errs": [],
+   "rv": {
+    "amt": 0.2,
+    "half": 0.1,
+    "D": 1,
+    "plan": 0,
+    "vos": 1,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_min1",
+   "lang": "es",
+   "want": [
+    "₡100",
+    "₡50",
+    "₡50"
+   ],
+   "got": [
+    "₡100",
+    "₡50",
+    "₡51"
+   ],
+   "txt": "Más al mes ₡100 Va al plan ₡50 Para vos ₡51 El mes en que terminás todo no cambia.",
+   "errs": [],
+   "rv": {
+    "amt": 100.01,
+    "half": 50.005,
+    "D": 101,
+    "plan": 50,
+    "vos": 51,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_min1",
+   "lang": "en",
+   "want": [
+    "₡100",
+    "₡50",
+    "₡50"
+   ],
+   "got": [
+    "₡100",
+    "₡50",
+    "₡51"
+   ],
+   "txt": "More a month ₡100 Goes to the plan ₡50 For you ₡51 The month you finish everything stays the same.",
+   "errs": [],
+   "rv": {
+    "amt": 100.01,
+    "half": 50.005,
+    "D": 101,
+    "plan": 50,
+    "vos": 51,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_049",
+   "lang": "es",
+   "want": [
+    "₡10,000",
+    "₡5,000",
+    "₡5,000"
+   ],
+   "got": [
+    "₡10,000",
+    "₡5,000",
+    "₡5,001"
+   ],
+   "txt": "Más al mes ₡10,000 Va al plan ₡5,000 Para vos ₡5,001 Terminás antes 1 mes",
+   "errs": [],
+   "rv": {
+    "amt": 10000.49,
+    "half": 5000.245,
+    "D": 10001,
+    "plan": 5000,
+    "vos": 5001,
+    "budget": 60000
+   }
+  },
+  {
+   "caso": "m_crc_049",
+   "lang": "en",
+   "want": [
+    "₡10,000",
+    "₡5,000",
+    "₡5,000"
+   ],
+   "got": [
+    "₡10,000",
+    "₡5,000",
+    "₡5,001"
+   ],
+   "txt": "More a month ₡10,000 Goes to the plan ₡5,000 For you ₡5,001 You finish sooner 1 month",
+   "errs": [],
+   "rv": {
+    "amt": 10000.49,
+    "half": 5000.245,
+    "D": 10001,
+    "plan": 5000,
+    "vos": 5001,
+    "budget": 60000
+   }
+  }
+ ]
+}

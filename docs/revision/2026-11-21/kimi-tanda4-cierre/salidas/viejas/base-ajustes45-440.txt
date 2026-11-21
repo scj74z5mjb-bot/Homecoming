@@ -1,0 +1,3 @@
+ancho 440 listo
+tanda 440: 0 fallas
+salida 0

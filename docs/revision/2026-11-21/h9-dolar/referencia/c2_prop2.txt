@@ -1,0 +1,17 @@
+app: copia de la unión con la línea del anexo 806fc426 (plan y wi_later), index.html md5 64f691735ac55e8713762809dc5c17f3 · casos.json md5 1c207dd1 · node cruce.cjs <app> casos.json esperado
+{
+ "app": "<sp>/h9card/prop2/app",
+ "cual": "esperado",
+ "total": 118,
+ "bien": 112,
+ "meses_bien": 118,
+ "fallas": [],
+ "sin_comparar": [
+  "corto_5/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_5/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short.",
+  "corto_150/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_150/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short.",
+  "corto_vacio/es: wi_short sin texto · pantalla: Primero hay que cubrir tus pagos: faltan ₡10,000.",
+  "corto_vacio/en: wi_short sin texto · pantalla: First your payments have to be covered: ₡10,000 short."
+ ]
+}

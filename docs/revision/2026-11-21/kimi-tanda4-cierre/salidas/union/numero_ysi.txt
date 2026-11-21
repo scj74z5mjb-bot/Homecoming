@@ -1,0 +1,4 @@
+v8=(2, 1727)  unión=(2, 1727)  ← Va a Moto Verde. Terminás antes 2 meses Menos intereses ₡1,727
+v8=(-2, 1727)  unión=(0, 1727)  ← Va a Moto Verde. Terminás después 2 meses Menos intereses ₡1,727
+v8=(0, None)  unión=(0, -50)  ← Va a Moto Verde. Más intereses ₡50 El mes en que terminás todo no cambia.
+v8=(-1, 10)  unión=(0, 10)  ← It goes to Moto Verde. You finish later 1 month Less interest ₡10

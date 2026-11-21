@@ -1,0 +1,18 @@
+saldos viejos desde el inicio: d0 555933 d1 290846 d2 172000
+octubre viejo {} 41 2030-02
+noviembre viejo {} 41 2030-03
+octubre viejo {'h4': True, 'h8': True} 41 2030-02
+noviembre viejo {'h4': True, 'h8': True} 41 2030-03
+partes octubre (viejo, base): {'d0': '18000', 'd1': '9000', 'd2': '17000'}
+noviembre mes 1: meses 41
+  d0 saldo 555933 interes 16900.36 pago 18000 final 554833.36
+  d1 saldo 290846 interes 8841.72 pago 9000 final 290687.72
+  d2 saldo 172000 interes 5160.00 pago 17000 final 160160.00
+interés d2 sobre 172000: 5160.00 | sobre 167000: 5010.00
+d2 con el orden de la prueba (normal y después extra): 155160 | fórmula del informe 172,000 − 5,000 + 5,010 − 17,000 = 155010
+octubre corregido {} 41 2030-02
+noviembre corregido {} 40 2030-02 calendario 39
+octubre corregido {'h4': True, 'h8': True} 41 2030-02
+noviembre corregido {'h4': True, 'h8': True} 40 2030-02 calendario 39
+final del mes 1 (octubre, corregido): {'d0': '555933', 'd1': '290846', 'd2': '155160'}
+mes_abs nov 40 = 2030-02 | nov 41 = 2030-03 | oct 41 = 2030-02
