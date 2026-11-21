@@ -1,7 +1,7 @@
-# Filas abiertas por dueño (21 nov 2026, 16:35Z)
+# Filas abiertas por dueño (21 nov 2026, 19:20Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 59 filas abiertas o en curso.
+Total: 60 filas abiertas o en curso.
 
 ## App (21)
 
@@ -78,8 +78,9 @@ Total: 59 filas abiertas o en curso.
 
 - P190: Probar la v8 en el iPhone, una sola pasada
 
-## Kimi (8)
+## Kimi (9)
 
+- K128: H9 en dólares: lo que se ve y «Terminás después»
 - K115: P3: el pago se reparte con céntimos
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K117: H6: 400 nueves dicen «mayor que cero»
