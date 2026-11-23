@@ -48,6 +48,12 @@ async def hoja(pg, k, valor=None):
     return {'t': C.norm(r['t']), 'caj': r['caj']} if r else None
 
 
+def igual(a, v):
+    """v8 · fila 33 («¿Y si…?» «Deslizar y ver», Wil): la respuesta va arriba y las cajitas se ordenan según el alto, así que el orden de #wRes no es el de
+    la v7.115. Igual = el mismo número de cajitas y las mismas palabras y cifras, cada una las mismas veces, sin importar el orden."""
+    return bool(a) and bool(v) and a['caj'] == v['caj'] and sorted(a['t'].split()) == sorted(v['t'].split())
+
+
 async def c_vacio(b):
     R = {}
     for lang in ('es', 'en'):
@@ -100,7 +106,7 @@ async def c_iguales(b):
     R = {}
     o = await comparar(b, K.base(), [('extra', '1'), ('extra', '300,000')])
     for (k, x) in [('extra', '1'), ('extra', '300,000')]:
-        C.ok(R, f'control_{k}_{x}_igual_a_la_v7115', o[(k, x)]['app'] == o[(k, x)]['v115'] and o[(k, x)]['app'] is not None, o[(k, x)])
+        C.ok(R, f'control_{k}_{x}_igual_a_la_v7115', igual(o[(k, x)]['app'], o[(k, x)]['v115']), o[(k, x)])
     return R
 
 
@@ -168,7 +174,7 @@ async def c_raise_iguales(b):
     xs = ['1', '10', '12,5', '12.5', '10 %', '100']
     o = await comparar(b, foto(), [('raise', x) for x in xs])
     for x in xs:
-        C.ok(R, f'control_{x}_igual_a_la_v7115', o[('raise', x)]['app'] == o[('raise', x)]['v115'] and o[('raise', x)]['app'] is not None, o[('raise', x)])
+        C.ok(R, f'control_{x}_igual_a_la_v7115', igual(o[('raise', x)]['app'], o[('raise', x)]['v115']), o[('raise', x)])
     return R
 
 
@@ -190,13 +196,13 @@ async def c_nunca(b):
 async def c_sorpresa_iguales(b):
     R = {}
     o = await comparar(b, foto(), [('surprise', '1,000,000')])
-    C.ok(R, 'control_gasto_con_el_que_termina_igual', o[('surprise', '1,000,000')]['app'] == o[('surprise', '1,000,000')]['v115'], o[('surprise', '1,000,000')])
+    C.ok(R, 'control_gasto_con_el_que_termina_igual', igual(o[('surprise', '1,000,000')]['app'], o[('surprise', '1,000,000')]['v115']), o[('surprise', '1,000,000')])
     no_termina = C.estado([C.deuda('g', 'Préstamo Grande', 'loan', 10000000, 100000, 20, apr=36)], budget=100000, salary=1450000, essentials=400000)
     o = await comparar(b, no_termina, [('surprise', '450,000')])
     ap = o[('surprise', '450,000')]
-    C.ok(R, 'control_plan_que_no_termina_sigue_wi_no_plan', ap['app'] == ap['v115'] and ap['app'] and C.norm(await _txt(b, 'wi_no_plan')) in ap['app']['t'], ap)
+    C.ok(R, 'control_plan_que_no_termina_sigue_wi_no_plan', igual(ap['app'], ap['v115']) and C.norm(await _txt(b, 'wi_no_plan')) in ap['app']['t'], ap)
     o = await comparar(b, foto(fund={'balance': 1000000, 'monthly': 0}), [('surprise', '500,000')])
-    C.ok(R, 'control_ahorro_que_cubre_igual', o[('surprise', '500,000')]['app'] == o[('surprise', '500,000')]['v115'], o[('surprise', '500,000')])
+    C.ok(R, 'control_ahorro_que_cubre_igual', igual(o[('surprise', '500,000')]['app'], o[('surprise', '500,000')]['v115']), o[('surprise', '500,000')])
     return R
 
 

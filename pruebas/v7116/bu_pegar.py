@@ -138,6 +138,16 @@ def sin_achwait(t):
     return json.dumps(o, ensure_ascii=False), w
 
 
+def sin_pro_v8(t):
+    """v8 · spec 6v8.45 («Sin PRO»): el PRO queda siempre prendido y se guarda como S.pro = {on: true, g: [], q: {on: false, a: 0}} con
+    S.proTour = 1 en un teléfono nuevo. Se quitan antes de comparar con la v7.115 solo si tienen exactamente esa forma; si no, quedan y la
+    comparación falla."""
+    o = json.loads(t)
+    if o.get('pro') == {'on': True, 'g': [], 'q': {'on': False, 'a': 0}} and o.get('proTour', 1) == 1:
+        del o['pro']; o.pop('proTour', None)
+    return json.dumps(o, ensure_ascii=False)
+
+
 async def c18_montos(b):
     R = {}
     for nm in ('sEss', 'dBal'):
@@ -146,6 +156,7 @@ async def c18_montos(b):
             va, sa, aa, ea = await pegar_y_guardar(b, C.APPDIR, nm, x)
             vv, sv, avv, ev = await pegar_y_guardar(b, C.v115(), nm, x)
             sa, wa = sin_achwait(sa); sv, wv = sin_achwait(sv)   # v7.116 · 6bx.5 c: achWait (la v7.115 no la tiene)
+            sa = sin_pro_v8(sa)   # v8 · 6v8.45 «Sin PRO» (Wil 19 nov 23:26Z): la app guarda el PRO prendido; la v7.115 no lo tiene
             R[f'info_{nm}_{k}_achWait'] = {'app': wa, 'v115': wv}
             C.ok(R, f'control_{nm}_{k}_S_igual_a_la_v7115', sa == sv, {'campo_app': va, 'campo_v115': vv})
             C.ok(R, f'control_{nm}_{k}_sin_num_bad', not tiene(aa, C.tx('num_bad')), aa)
