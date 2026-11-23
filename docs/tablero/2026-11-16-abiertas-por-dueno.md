@@ -1,9 +1,9 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 59 filas abiertas o en curso.
+Total: 58 filas abiertas o en curso.
 
-## App (21)
+## App (20)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
 - K040: Pago del 31 cae en la quincena de noviembre
@@ -24,7 +24,6 @@ Total: 59 filas abiertas o en curso.
 - K104: «Todas de una vez» y faltan ₡8,240
 - K105: Aviso falso con pago a deuda quitada
 - P130: Quitar nombres de marca (BCR)
-- P141: Arreglar recorrido nuevo y seguridad (en curso)
 - P144: Día de pago con el selector del iPhone
 
 ## Diseño (5)
