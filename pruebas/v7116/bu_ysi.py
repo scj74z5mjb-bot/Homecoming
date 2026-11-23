@@ -62,7 +62,7 @@ def igual(a, v):
     palabras = bool(a) and bool(v) and a['caj'] == v['caj'] and sorted(a['t'].split()) == sorted(v['t'].split())
     # igual3 (Revisión, 23 nov): las mismas parejas rótulo|cifra|línea sin importar el orden, y el texto de afuera igual y en orden;
     # sin esto una cifra en el rótulo equivocado pasaba (mutante m1 de Revisión, abdb918e)
-    pares = a['caj'] == v['caj'] and bool(a['pares']) == bool(v['pares']) and a['pares'] == v['pares'] and a['fuera'] == v['fuera']
+    pares = palabras and a['caj'] == v['caj'] and bool(a['pares']) == bool(v['pares']) and a['pares'] == v['pares'] and a['fuera'] == v['fuera']
     return palabras and pares
 
 
