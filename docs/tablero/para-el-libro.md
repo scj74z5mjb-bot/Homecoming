@@ -981,3 +981,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 ## 23 nov
 - 15:21:46Z, Wil, en una tarjeta: «Apagado, se enciende después». La beta sale con el respaldo apagado; se enciende después de P187 (pasa a después). Fecha (P192): martes 1 dic, límite viernes 4 dic (lectura de la directora sobre el costo del constructor).
 - P183, P173, P193, P149 y P144 tienen commit en la v8 (comprobado con git): en curso hasta Revisión.
+- 15:19:32Z, Wil: P186 «A. Tarjeta y botones». Construida en defe8d74; en curso hasta Revisión.
