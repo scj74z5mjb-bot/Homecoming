@@ -2648,6 +2648,14 @@ html:not(.v8-consejo-caja) #view .cr-hoja #dayTip{background:transparent!importa
 html[data-v8="vidrio"]:not([data-rec186="no"]) .tour{background:var(--vd-glass-solid);border-color:transparent;border-radius:24px;box-shadow:inset 0 0 0 1px var(--vd-glass-line),var(--vd-glass-shadow)}
 html[data-v8="vidrio"]:not([data-rec186="no"]) .tour .btnrow .btn{border-radius:999px}
 
+/* v8 · v8/css/63-cajita-centro.css */
+/* v8 · Wil 23 nov 19:03:57Z («esto sigue sin estar centrado», captura de Hoy, «Tu deuda, en horas de trabajo · 190 h ›»):
+   en las filas de cajitas (#view .cr-hoja .cajita) el número y la flecha ocupan dos renglones de la grilla y el rótulo solo el
+   primero, pensado para la línea chica de abajo (.sub). Sin .sub, el rótulo quedaba 12 px arriba del centro del número.
+   Sin .sub el rótulo ocupa los dos renglones y queda centrado con el número. Con .sub no cambia nada. Ninguna cifra ni texto cambia.
+   html[data-cajita-centro="no"] la apaga (MUTANTE=1 de pruebas/v8/centro.cjs). */
+html:not([data-cajita-centro="no"]) #view .cr-hoja .cajita:not(:has(>.sub)) > .eyebrow{grid-row:1 / span 2}
+
 /* v8 · v8/css/70-donar.css */
 /* Forma de donar (82-donar.js; spec 6v8.52). La línea al pie de Ajustes y la hoja que abre.
    Colores y letra: los de Ajustes y sus hojas (--cr-muted, --cr-indigo, --cr-hair, --cr-ui), que son los mismos de día y de noche. */
