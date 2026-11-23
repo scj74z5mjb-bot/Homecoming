@@ -102,7 +102,10 @@ jobs:
         run: |
           pip install --quiet playwright==1.49.1
           # La corrida 44802286950 se quedó más de 5 min aquí (la anterior tardó 21 s): cada intento con su tope y un reintento.
-          for i in 1 2; do timeout 180 python -m playwright install --with-deps chromium && break; echo "intento $i sin terminar"; [ $i = 2 ] && exit 1; done
+          # Sin --with-deps (P188, 23 nov): la corrida 45216829385 se cayó bajando 9 paquetes de letras con apt (no hacen falta
+          # para mathcheck ni invariantes; las librerías de Chromium ya vienen en ubuntu-latest), y el apt-get que dejó el tope
+          # tenía el candado, así que el reintento falló también. Ahora solo baja Chromium.
+          for i in 1 2; do timeout 180 python -m playwright install chromium && break; echo "intento $i sin terminar"; [ $i = 2 ] && exit 1; done
       - name: mathcheck.py (el motor contra la cuenta aparte)
         working-directory: pruebas
         run: |
