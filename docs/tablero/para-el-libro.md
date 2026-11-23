@@ -987,3 +987,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 20:32Z: P194 nueva (Constructor): fecha al pie de la política y sus frases ES/EN, de la nota de Revisión del 21 nov 07:33Z. P119: el texto del 14 nov está aprobado y no trae PRO; falta construirlo y revisar nombres contra la v8.
 - 20:53Z, Wil en dos tarjetas del constructor (P194): la fecha de la política es «La del día que sale la beta» y en inglés «"Version of" en las dos».
 - 21:03:02Z, Wil: «solo traducilos y ponelos, sin mi aprobación, no hay necesidad». P195 nueva: términos de uso en inglés (constructor; con Revisión).
+- 21:11Z, el constructor: P195 construida (98002113), P194 «Version of» (a6ddf034), P141 la franja con pausa (287a2976) y un arreglo nuevo: a 320 px los dibujos de la bienvenida se cortaban después de cambiar el tema (0068f1a3, 6v8.58). P141 y P195 en curso hasta Revisión. La tarjeta de H4 (P178) espera a Wil.

@@ -24,7 +24,7 @@ Total: 60 filas abiertas o en curso.
 - K104: «Todas de una vez» y faltan ₡8,240
 - K105: Aviso falso con pago a deuda quitada
 - P130: Quitar nombres de marca (BCR)
-- P141: Arreglar recorrido nuevo y seguridad
+- P141: Arreglar recorrido nuevo y seguridad (en curso)
 - P144: Día de pago con el selector del iPhone
 
 ## Diseño (5)
@@ -39,7 +39,7 @@ Total: 60 filas abiertas o en curso.
 
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
-- P195: Términos de uso en inglés
+- P195: Términos de uso en inglés (en curso)
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - K106: Punto blanco en «Tu lista»
