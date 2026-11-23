@@ -8847,3 +8847,11 @@ Prueba: `v8/franja-pausa.cjs` (194 comprobaciones: 440/390/360/320, día y noche
 - **Regla:** un cuadro después de armarse, si el ancho o el alto del cielo ya no es el que se usó, los dibujos se acomodan otra vez. Es la misma cuenta de siempre; no cambia ningún dibujo, tamaño, orden ni velocidad.
 - Sin texto nuevo; ninguna cifra cambia. Capa `v8/js/15-bienvenida-flotando.js`; `window.__v8FlotaReAlto = false` apaga el arreglo (solo pruebas).
 - Prueba `v8/flota-alto.cjs`: 320×568, 360×780, 390×844 y 440×956, día y noche, al cambiar el tema y el idioma; en 12 lecturas durante 1,2 s ningún dibujo a la vista sale de la franja, y el tamaño es el de una carga nueva. 48 de 48; `MUTANTE=1` falla con 40 de 48.
+
+### 6v8.59 · Los términos de uso en inglés (P195; Wil 23 nov 21:03:02Z: «solo traducilos y ponelos, sin mi aprobación, no hay necesidad»)
+- **Qué pasaba:** con la app en inglés, «Terms of Use» de la bienvenida (`lg_onb`) y «Read the terms» de la hoja «Privacy and terms» abrían `terminos.html`, en español. La política ya seguía al idioma desde 6v8.51.
+- **Regla:** página nueva `app/terms.html`, la traducción de `terminos.html` sección por sección (las mismas 9 secciones, los mismos 11 párrafos, el mismo estilo de página, de día y de noche). El punto 8 dice «If this translation and the Spanish version differ, the Spanish version applies.», con la misma frase de `privacy.html`. El pie es «Version of [date]» (P194: la fecha se pone el día que sale la beta).
+- Los términos siguen al idioma de la app, como la política: en inglés, el enlace de `lg_onb` y «Read the terms» abren `terms.html`; en español, `terminos.html`. También al cambiar el idioma con la app abierta.
+- Sin texto nuevo en la app (las claves no cambian salvo el enlace de `lg_onb` en inglés); la traducción no pasa por Wil, por su mensaje. Revisión independiente revisa la traducción contra `terminos.html` antes de cerrar P195.
+- Cada cambio futuro de los términos va en las dos páginas.
+- Capa `v8/js/51-legal.js`. Pruebas: `v8/legal.cjs` y `v8/privacy-en.cjs` piden `terms.html` en inglés; `v8/terms-en.cjs` compara las dos páginas (secciones, párrafos, correo, 18 años, Ley 7472, MEIC, pie con «[date]», idioma `en`, sin palabras en español fuera de los nombres propios).

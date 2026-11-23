@@ -5,7 +5,7 @@
 //      aprobación y con la coma después de «(not the password)», como dice 6v8.51 punto 1); lang="en".
 //  B · cada nombre entre “…” que cita la página existe en el diccionario en inglés de la app.
 //  C · la bienvenida (lg_onb) y la hoja «Privacy and terms» abren privacy.html en inglés y privacidad.html en español,
-//      también después de cambiar el idioma con la app abierta; los términos siguen en terminos.html.
+//      también después de cambiar el idioma con la app abierta; desde 6v8.59 los términos también: terms.html en inglés.
 //  D · la página a 320, 390 y 440, de día y de noche: nada más ancho que la pantalla, fondo y letra distintos de día
 //      y de noche (el mismo estilo que privacidad.html) y sin errores.
 // Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/privacy-en.cjs · PRIV_MD= otra ruta del .md
@@ -74,12 +74,12 @@ function esperado() {
       const hoja = () => pg.evaluate(() => { closeSheet && closeSheet(true); const b = document.createElement('button'); b.dataset.action = 'lg-legal';
         document.body.appendChild(b); b.click(); b.remove();
         return [...document.querySelectorAll('.lg-leer a')].map(a => a.getAttribute('href')); });
-      for (const [l, pol] of [['es', 'privacidad.html'], ['en', 'privacy.html'], ['es', 'privacidad.html'], ['en', 'privacy.html']]) {
+      for (const [l, pol, ter] of [['es', 'privacidad.html', 'terminos.html'], ['en', 'privacy.html', 'terms.html'], ['es', 'privacidad.html', 'terminos.html'], ['en', 'privacy.html', 'terms.html']]) {   // 6v8.59: los términos también siguen al idioma
         await pg.evaluate(l => { S.lang = l; render(); }, l); await pg.waitForTimeout(250);
         const o = await onb();
-        ok('C bienvenida', JSON.stringify(o) === JSON.stringify(['terminos.html', pol]), `${W} ${l}: ${JSON.stringify(o)}`);
+        ok('C bienvenida', JSON.stringify(o) === JSON.stringify([ter, pol]), `${W} ${l}: ${JSON.stringify(o)}`);
         const h = await hoja(); await pg.waitForTimeout(150);
-        ok('C hoja', JSON.stringify(h) === JSON.stringify([pol, 'terminos.html']), `${W} ${l}: ${JSON.stringify(h)}`);
+        ok('C hoja', JSON.stringify(h) === JSON.stringify([pol, ter]), `${W} ${l}: ${JSON.stringify(h)}`);
       }
       // con datos y en Ajustes, como la persona: la fila abre la hoja con el idioma de ahora
       await pg.evaluate(() => { closeSheet && closeSheet(true); loadDemo('base'); S.demo = null; S.onboarded = true; S.toured = true; S.swHint = true;

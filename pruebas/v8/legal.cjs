@@ -57,7 +57,7 @@ const MUTANTES = {
   9: ['privacidad.html de noche con texto de poco contraste', d => cambia(path.join(d, 'privacidad.html'), /<\/head>/i, '<style>@media (prefers-color-scheme:dark){p{color:#4a5060!important}}</style></head>')],
   10: ['sw.js: terminos.html en CORE', d => cambia(path.join(d, 'sw.js'), 'const CORE=["./guia.html",', 'const CORE=["./terminos.html","./guia.html",')],
   11: ['index.html con un fetch a otro destino (politica_vs_codigo.py)', d => cambia(path.join(d, 'index.html'), /<\/body>/i, '<script>function nuncaLlamada(){return fetch(OTRO_DESTINO);}</script></body>')],
-  12: ['lg_onb (EN) sin los dos enlaces', d => cambia(path.join(d, 'index.html'), "${LINK('terminos.html', 'Terms of Use')} and the ${LINK('privacy.html', 'Privacy Policy')}", 'Terms of Use and the Privacy Policy')],
+  12: ['lg_onb (EN) sin los dos enlaces', d => cambia(path.join(d, 'index.html'), "${LINK('terms.html', 'Terms of Use')} and the ${LINK('privacy.html', 'Privacy Policy')}", 'Terms of Use and the Privacy Policy')],
 };
 // los mutantes de código (13 en adelante) se escribieron después de tener la prueba, leyendo el código del constructor
 const IDX = d => path.join(d, 'index.html');
@@ -78,8 +78,9 @@ if (process.env.MUTANTE) { const M = MUTANTES[process.env.MUTANTE]; if (!M) thro
   APP = path.join(TMP, 'app', 'index.html'); M[1](path.join(TMP, 'app')); console.log(`MUTANTE ${process.env.MUTANTE}: ${M[0]}`);
   process.on('exit', () => { try { fs.rmSync(TMP, { recursive: true, force: true }); } catch (e) {} }); }
 const DIR = path.dirname(APP), URL_DE = f => 'file://' + path.join(DIR, f);
-// spec 6v8.51 (Wil 21 nov 07:02:25Z): la política sigue al idioma de la app; en inglés abre privacy.html. Los términos, siempre terminos.html.
+// spec 6v8.51 (Wil 21 nov 07:02:25Z): la política sigue al idioma de la app; en inglés abre privacy.html. Los términos también desde 6v8.59: terms.html en inglés.
 const POL = l => l === 'en' ? 'privacy.html' : 'privacidad.html';
+const TER = l => l === 'en' ? 'terms.html' : 'terminos.html';   // 6v8.59 (P195, Wil 23 nov 21:03:02Z): los términos siguen al idioma
 
 // ---------- registro: «OK/FALLA nombre: X de Y» ----------
 const res = {}, det = {};
@@ -206,7 +207,7 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
       fuera: fueraDe(dedup, innerWidth, innerHeight), enc: encimados(dedup), sx: document.documentElement.scrollWidth, W: innerWidth, lang: S.lang,
       paso: typeof onbStep === 'number' ? onbStep : 0 }; };
   const SOLO_UNA = L => { const { N, vis } = window.__lg; const v = document.getElementById('view') || document.body;
-    return { linea: [...document.body.querySelectorAll('*')].some(e => vis(e) && N(e.textContent).includes(L.onb)), enlaces: [...document.querySelectorAll('a[href$="terminos.html"], a[href$="privacidad.html"], a[href$="privacy.html"]')].filter(vis).length, paso: typeof onbStep === 'number' ? onbStep : null, h1: N((v.querySelector('h1') || {}).textContent) }; };
+    return { linea: [...document.body.querySelectorAll('*')].some(e => vis(e) && N(e.textContent).includes(L.onb)), enlaces: [...document.querySelectorAll('a[href$="terminos.html"], a[href$="terms.html"], a[href$="privacidad.html"], a[href$="privacy.html"]')].filter(vis).length, paso: typeof onbStep === 'number' ? onbStep : null, h1: N((v.querySelector('h1') || {}).textContent) }; };
   for (const [w, h] of PANT) for (const th of ['light', 'dark']) for (const lang of ['es', 'en']) { const k = `bienvenida ${w}×${h} ${th} ${lang}`; const L = TXT(lang);
     const [ctx, pg] = await nueva({ w, h, th }); try { await abrirApp(pg); await pg.waitForTimeout(1500);
     if (lang === 'en') { const b = await pg.$('[data-action=onb-lang][data-l=en]') || await pg.$('[data-action=onb-lang]'); if (b) await b.click().catch(() => {}); await pg.waitForTimeout(700);
@@ -219,8 +220,8 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
       ok('3 ob_privacy debajo de «Empezar» y «Ver con datos de ejemplo»', x.rn && x.rd && x.rp.t >= Math.max(x.rn.b, x.rd.b) - .5, `${k}: ${JSON.stringify([x.rn, x.rd, x.rp])}`);
       ok('3 misma letra que ob_privacy (tamaño, alto, peso, familia, color, centrada)', JSON.stringify(x.el) === JSON.stringify(x.ep), `${k}: línea ${JSON.stringify(x.el)} frase ${JSON.stringify(x.ep)}`);
       ok('3 la letra es 13/18 centrada', x.el.fs === '13px' && x.el.lh === '18px' && x.el.ta === 'center', `${k}: ${JSON.stringify(x.el)}`);
-      const hr = x.enl.map(e => decodeURI(e.abs)), qu = ['terminos.html', POL(lang)].map(f => decodeURI(URL_DE(f)));
-      ok('3 dos enlaces: Términos → terminos.html y Política → privacidad.html (privacy.html en inglés, 6v8.51)', x.enl.length === 2 && hr[0] === qu[0] && hr[1] === qu[1], `${k}: ${JSON.stringify(x.enl.map(e => [e.tx, e.href]))}`);
+      const hr = x.enl.map(e => decodeURI(e.abs)), qu = [TER(lang), POL(lang)].map(f => decodeURI(URL_DE(f)));
+      ok('3 dos enlaces: Términos → terminos.html y Política → privacidad.html (en inglés terms.html, 6v8.59, y privacy.html, 6v8.51)', x.enl.length === 2 && hr[0] === qu[0] && hr[1] === qu[1], `${k}: ${JSON.stringify(x.enl.map(e => [e.tx, e.href]))}`);
       ok('3 los enlaces abren aparte (target="_blank")', x.enl.length === 2 && x.enl.every(e => e.target === '_blank'), `${k}: ${JSON.stringify(x.enl.map(e => e.target))}`);
       ok('3 los enlaces subrayados', x.enl.length === 2 && x.enl.every(e => /underline/.test(e.sub)), `${k}: ${JSON.stringify(x.enl.map(e => e.sub))}`);
       ok('3 cada enlace con 44 px o más de alto de toque', x.enl.length === 2 && x.enl.every(e => e.h >= 44), `${k}: ${JSON.stringify(x.enl.map(e => ({ tx: e.tx, h: e.h, w: e.w, tapado: e.tapado })))}`); }
@@ -228,7 +229,7 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
     ok('3 nada de la pantalla fuera de ella', !x.fuera.length && x.sx <= x.W, `${k}: ${x.fuera.slice(0, 3).join(' | ')} ancho ${x.sx}`);
     ok('3 nada encimado', !x.enc.length, `${k}: ${x.enc.slice(0, 3).join(' | ')}`);
     { // tocar cada enlace (el centro de su pedazo más ancho, con el ratón) abre su página aparte
-      for (const f of ['terminos.html', POL(lang)]) { const c = await pg.evaluate(f => { const a = [...document.querySelectorAll(`a[href$="${f}"]`)].find(window.__lg.vis); if (!a) return null;
+      for (const f of [TER(lang), POL(lang)]) { const c = await pg.evaluate(f => { const a = [...document.querySelectorAll(`a[href$="${f}"]`)].find(window.__lg.vis); if (!a) return null;
           const r = [...a.getClientRects()].filter(r => r.width > 0).sort((x, y) => y.width - x.width)[0]; return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, f); let u = null;
         if (c) { const [np] = await Promise.all([ctx.waitForEvent('page', { timeout: 4000 }).catch(() => null), pg.mouse.click(c.x, c.y)]); if (np) { await np.waitForLoadState().catch(() => {}); u = np.url(); await np.close(); } }
         ok('3 tocar el enlace abre su página en otra ventana', !!u && decodeURI(u) === decodeURI(URL_DE(f)), `${k} ${f}: abrió ${u}`); }
@@ -310,15 +311,15 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
         ok('4 la hoja: título lg_row', H.titulo, `${k}: ${JSON.stringify(H.h3)}`);
         ok('4 la hoja: lg_p1, lg_p2 y lg_p3', H.ps.every(Boolean), `${k}: ${JSON.stringify(H.ps)}`);
         ok('4 la hoja: frases, política, términos, pie y Atrás en ese orden', H.enOrden, `${k}: ${JSON.stringify(H.tops)}`);
-        const pq = decodeURI(URL_DE(POL(lang))), tq = decodeURI(URL_DE('terminos.html'));
+        const pq = decodeURI(URL_DE(POL(lang))), tq = decodeURI(URL_DE(TER(lang)));
         ok('4 «Leer la política de privacidad» apunta a privacidad.html (privacy.html en inglés, 6v8.51) con target _blank', !!H.pr && H.pr.tag === 'A' && !!H.pr.abs && decodeURI(H.pr.abs) === pq && H.pr.target === '_blank', `${k}: ${JSON.stringify(H.pr)}`);
-        ok('4 «Leer los términos» apunta a terminos.html con target _blank', !!H.te && H.te.tag === 'A' && !!H.te.abs && decodeURI(H.te.abs) === tq && H.te.target === '_blank', `${k}: ${JSON.stringify(H.te)}`);
+        ok('4 «Leer los términos» apunta a terminos.html (terms.html en inglés) con target _blank', !!H.te && H.te.tag === 'A' && !!H.te.abs && decodeURI(H.te.abs) === tq && H.te.target === '_blank', `${k}: ${JSON.stringify(H.te)}`);
         ok('4 la política botón lleno, los términos botón suave', !!H.pr && !!H.te && /\bbtn\b/.test(H.pr.cls) && !/\bsoft\b/.test(H.pr.cls) && /\bbtn\b/.test(H.te.cls) && /\bsoft\b/.test(H.te.cls), `${k}: «${H.pr && H.pr.cls}» / «${H.te && H.te.cls}»`);
         ok('4 el pie «Versión del [fecha]» en la letra de ayuda', H.ver && H.letraAyuda, `${k}: pie ${H.ver}, letra ${H.letraAyuda}`);
         ok('4 «Atrás» al final de la hoja', H.atras >= 1 && H.atrasUlt, `${k}: ${H.atras}`);
         ok('4 la hoja: nada fuera de la pantalla', !H.fuera.length, `${k}: ${H.fuera.slice(0, 3).join(' | ')}`);
         ok('4 la hoja: toques de 44 px o más', !H.toques.length, `${k}: ${H.toques.join(', ')}`);
-        if (w === 440 && th === 'light') for (const [txt, f] of [[L.lg_read_priv, POL(lang)], [L.lg_read_terms, 'terminos.html']]) {
+        if (w === 440 && th === 'light') for (const [txt, f] of [[L.lg_read_priv, POL(lang)], [L.lg_read_terms, TER(lang)]]) {
           const b = (await pg.evaluateHandle(tx => { const e = window.__lg.hondo(document.querySelector('#sheet.open') || document.body, tx); return e && (e.closest('a, button') || e); }, txt)).asElement(); let u = null;
           if (b) { const [np] = await Promise.all([ctx.waitForEvent('page', { timeout: 4000 }).catch(() => null), b.click().catch(() => {})]); if (np) { await np.waitForLoadState().catch(() => {}); u = np.url(); await np.close(); } }
           ok('4 tocar el botón abre la página en otra ventana', !!u && decodeURI(u) === decodeURI(URL_DE(f)), `${k} ${f}: ${u}`); } }
