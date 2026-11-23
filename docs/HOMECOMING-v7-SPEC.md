@@ -8775,3 +8775,17 @@ Wil, tarjeta de Revisión cmsg_0133ZathTTJuAGqCPyYETvPGQh67pPFUzhxxrPEiBSLyxE, 2
    - **P15 y P16, mínimo con céntimos** (referencia df2e27aa, `LEEME.md`). En una tarjeta o un préstamo, `total` = `ceil(d.min − 0.005)` en unidades enteras de la moneda (C4), con B menor o mayor que el mínimo. Es lo mismo que da `dueMin(d)` cuando B + interés + póliza alcanza el mínimo, así que no hay redondeo nuevo y la condición «B menor que el mínimo» deja de importar: con ₡46,000.40, el pago es ₡46,001 siempre. En una compra a cuotas, la cuota con sus céntimos (`cents(d.min)`), como hoy.
    - **P17, póliza con céntimos y P2.** El interés topado es `total` − `ins` tal cual, con céntimos si la póliza los tiene, igual que la regla 3 de U2 en «Ya pagué». No se redondea al colón.
    - Las demás preguntas (4 a 11, 13 y 14) quedan como las leyó la referencia. Si Revisión o Kimi encuentran que una cambia una cifra visible, se trae aquí antes de construir.
+
+### 6v8.55 · La tarjeta del recorrido con el lenguaje Vidrio (P186; Wil 20 nov 08:22:20Z: «revisa que las tarjetas del tour estén combinando con el lenguaje de diseño de vidrio») · PROPUESTA, espera el sí de Wil
+
+**Revisión (23 nov, medida en Chromium a 440 × 956, día y noche, Hoy y Deudas):** la tarjeta del recorrido (`.tour`) sigue con la forma de la 7.x. Los colores y la letra ya son los de Vidrio (el fondo es casi el mismo: día `#FBF8F1` contra `--vd-glass-solid` `#FBF8F3`; noche `#272E3D` igual). Lo que no combina:
+1. **El borde.** La tarjeta lleva una raya gris de 1 px (`--hair`: día `#D3CEC4`, noche `#3A4356`) y ninguna sombra. Las tarjetas de Vidrio no llevan raya: llevan un filo de luz por dentro y una sombra suave (`inset 0 0 0 1px var(--vd-glass-line), var(--vd-glass-shadow)`).
+2. **La esquina.** 22 px; Vidrio usa 24 px.
+3. **Los botones.** «Saltar» y «Siguiente» son rectángulos de esquina 13 px. Los botones principales de Vidrio son píldoras (`border-radius: 999px`): «Ya pagué», «Armá tu plan», la bienvenida y los de las hojas oscuras.
+Sin cambio: textos, letra, colores, los puntos (6v8.29: 8 px), el marco que ilumina (P161 y P169), dónde se pone la tarjeta y sus medidas (la tarjeta queda 2 px más baja por quitar la raya). El anillo negro que se ve en «Siguiente» en Chromium es el foco que pone el navegador al abrir el recorrido sin dedo; con el dedo en el iPhone no sale y no se toca.
+
+**Opciones (imagen lado a lado: `/mnt/project-files/constructor/p186-tarjeta-recorrido.png`):**
+- **A (recomendada):** la tarjeta con el filo y la sombra de Vidrio, esquina 24, y los dos botones en píldora.
+- **B:** solo la tarjeta (filo, sombra y esquina); los botones quedan como están.
+- **C:** dejarla como está.
+**Cómo se construye (A):** una capa CSS nueva, solo con `html[data-v8="vidrio"]`: `.tour{background:var(--vd-glass-solid);border:0;border-radius:24px;box-shadow:inset 0 0 0 1px var(--vd-glass-line),var(--vd-glass-shadow)}` y `.tour .btnrow .btn{border-radius:999px}`. Prueba: la tarjeta mide igual de ancho y el texto no cambia de lugar a 440/390/320, día y noche, ES y EN; `v8/rec39/auditar.cjs` sigue pasando; un mutante sin la capa falla.
