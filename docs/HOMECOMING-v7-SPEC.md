@@ -8855,3 +8855,13 @@ Prueba: `v8/franja-pausa.cjs` (194 comprobaciones: 440/390/360/320, día y noche
 - Sin texto nuevo en la app (las claves no cambian salvo el enlace de `lg_onb` en inglés); la traducción no pasa por Wil, por su mensaje. Revisión independiente revisa la traducción contra `terminos.html` antes de cerrar P195.
 - Cada cambio futuro de los términos va en las dos páginas.
 - Capa `v8/js/51-legal.js`. Pruebas: `v8/legal.cjs` y `v8/privacy-en.cjs` piden `terms.html` en inglés; `v8/terms-en.cjs` compara las dos páginas (secciones, párrafos, correo, 18 años, Ley 7472, MEIC, pie con «[date]», idioma `en`, sin palabras en español fuera de los nombres propios).
+
+### 6v8.60 · «Otros» en su propia fila en la hoja de lo básico sin grupos (P178 H4; Wil 23 nov 21:36:29Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG2SgmWFnoUzZpJERUg1TugE, «A. Dos filas»)
+- **Qué pasaba (Revisión 20 nov, H4):** en la hoja «Lo básico hasta tu día de pago» sin grupos (P178, `k:'tpbg'`), con ₡90,000 de casa y ₡120,000 de «Otros», decía «₡710,000 · te quedan de ₡800,000» y debajo «Lo que anotaste ₡210,000». La cifra es correcta (6ad.2: «Otros» no sale de lo básico), pero 800,000 − 210,000 no da 710,000 a la vista.
+- **Regla:** sin grupos (`bgState().ok` falso) y con «Otros» en el período (`B.O > 0`), la fila «Lo que anotaste {Sg + O}» se cambia por dos filas, en este orden:
+  1. «De lo básico» / «From the basics», con `B.Sg`. Tocarla abre la lista de lo anotado del período que no es de «Otros» (`bgList('basico')`: las claves de `BG_IDS`, las mismas que suman `Sg`), con el título «De lo básico» y la cabecera de las listas de un grupo («Lo gastado {Sg}», «de {Sg + O} que gastaste en total», barra gris).
+  2. «Otros» / «Other» (la clave `bg_other` que ya existe), con `B.O`, y debajo la línea chica «No sale de lo básico; baja lo que te queda.» / «Not part of the basics; it lowers what you have left.». Tocarla abre la lista de «Otros» (`bgList('otros')`), como la fila «Otros» de la tarjeta con grupos.
+- Con `B.O = 0` la fila «Lo que anotaste» se queda como hoy. Con grupos (`ok`) no cambia nada: ahí ya están «Otros, hasta tu día de pago» y «Lo que anotaste».
+- Ninguna cifra cambia: el número grande, «te quedan de», la barra, «Lo que te queda» y Hoy siguen saliendo de `bgState()`.
+- Textos nuevos: dos claves (`bg_basic_row`, `bg_other_note`) en ES y EN. El español lo aprobó Wil en la tarjeta; el inglés es la traducción del constructor.
+- Capa `v8/js/88-otros-dos-filas.js`; `window.__v8Otros178 = false` la apaga (solo pruebas). Prueba: `v8/otros178.cjs` (`MUTANTE=1` apaga la capa y tiene que fallar).
