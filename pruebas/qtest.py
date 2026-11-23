@@ -1623,7 +1623,7 @@ CASOS_Q.update({'q50': q50})
 
 
 async def q51(nueva):
-    """(revisor Sonnet 5, mutante m10: el error de dedo con cualquier corrección) bienvenida 100 000 / 20 000; Tarjeta 80 000 y Préstamo 40 000 («Faltan de anotar»
+    """(revisor 5, mutante m10: el error de dedo con cualquier corrección) bienvenida 100 000 / 20 000; Tarjeta 80 000 y Préstamo 40 000 («Faltan de anotar»
        se va sola); Quitar el Préstamo (no vuelve, 6l N 1 b); Tarjeta › Cambiar › 81 000 (sube): tampoco vuelve, sin aviso, total 81 000 (spec 6l Q, arreglos: subir
        un saldo no puede hacer que vuelva a faltar plata). Si el error de dedo mirara cualquier corrección, volvía con 19 000. Es solo una prueba: el código ya lo hace."""
     ctx, pg, errs = await nueva(); R = {}
@@ -1644,7 +1644,7 @@ CASOS_Q.update({'q51': q51})
 
 
 async def q52(nueva):
-    """(revisor Sonnet 5 y 7, mutante m11: sin la subida de lo que pagás al mes en los pasos 4 y 5) el plan de q23 hasta el paso 5 (₡90,000: pagos 50 000 + lo de más
+    """(revisores 5 y 7, mutante m11: sin la subida de lo que pagás al mes en los pasos 4 y 5) el plan de q23 hasta el paso 5 (₡90,000: pagos 50 000 + lo de más
        40 000); con Armá tu plan abierto llega del otro teléfono un pago de 100 000 para «Faltan de anotar» (lo cambiaron en su hoja; con el respaldo llega con
        applyShared, que es lo que se usa aquí para prepararlo) y los pagos pasan a 125 000, más que lo del borrador. «‹ Atrás» › la sugerida › paso 5: el plan se
        ve con los pagos nuevos más lo de más (₡165,000), con «Empezar mi plan»; nunca «Con ₡0 al mes ya empieza a bajar» ni «Usar ₡0»; se guarda lo que dice.

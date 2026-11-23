@@ -1,4 +1,4 @@
-"""Escrita por Revisión (Opus xhigh, 2 nov 2026; /mnt/project-files/revision/v790-montos-pruebas/teclado.py), adaptada a pruebas/v790 sin cambiar los casos.
+"""Escrita por Revisión (xhigh, 2 nov 2026; /mnt/project-files/revision/v790-montos-pruebas/teclado.py), adaptada a pruebas/v790 sin cambiar los casos.
 Revisión · v7.90 · un teclado que entrega «36.» de una vez (insertText, o composición por CDP) en un campo de monto real («Lo básico», #eEss). Antes (a41a34d5) y después (303d89e8).
 Uso: cd pruebas && CHROME=... python3 v790/teclado.py [carpeta de la app, por defecto ../app]. Falla (assert) si un caso no da lo de la v7.89."""
 import asyncio, os, sys, json
