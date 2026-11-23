@@ -5,7 +5,7 @@ Total: 59 filas abiertas o en curso.
 
 ## App (21)
 
-- P038: Textos de error nuevos de la v7.50
+- P038: Textos de error nuevos de la v7.50 (en curso)
 - K040: Pago del 31 cae en la quincena de noviembre
 - K072: Sacar del sitio la función del respaldo
 - K073: Sacar del sitio el presupuesto viejo
