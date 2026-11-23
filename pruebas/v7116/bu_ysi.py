@@ -30,7 +30,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _c116 as C  # noqa: E402
 import _campos as K  # noqa: E402
 
-RES = "()=>{const r=document.getElementById('wRes');return r?{t:r.innerText,caj:r.querySelectorAll('.wi-caj,.cajita').length}:null}"
+# Revisión 23 nov (informe 2026-11-23-p038-p141, igual3.py): además de las palabras, cada rótulo con su cifra («rótulo | cifra | línea»)
+RES = r"""()=>{const r=document.getElementById('wRes');if(!r)return null;
+const vis=e=>e.getClientRects().length>0, tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():'', PS='.cajita,.ys-g,.runway';
+const pares=[...r.querySelectorAll(PS)].filter(vis).map(e=>{const sub=e.querySelector('.sub,.ys-s,.mx-sub');
+ const lab=e.querySelector('.eyebrow')||e.querySelector(':scope>span'); let l=tx(lab); if(sub&&lab&&lab.contains(sub)) l=l.replace(tx(sub),'').trim();
+ return [l,tx(e.querySelector('.num,.ys-n,:scope>strong')),tx(sub)].join(' | ')});
+const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),f=[];let n;
+while(n=w.nextNode()){const el=n.parentElement;if(el&&vis(el)&&!el.closest(PS))f.push(n.nodeValue)}
+return {t:r.innerText,caj:r.querySelectorAll('.wi-caj,.cajita').length,pares:pares,fuera:f.join(' ')}}"""
 
 
 def foto(**k):   # 6bu.23: el plan termina con ₡520,000 (lo comprueba la página)
@@ -45,13 +53,17 @@ async def hoja(pg, k, valor=None):
     if valor is not None:
         await pg.fill('#wAmt', valor); await C.esperar(pg, 400)
     r = await pg.evaluate(RES)
-    return {'t': C.norm(r['t']), 'caj': r['caj']} if r else None
+    return {'t': C.norm(r['t']), 'caj': r['caj'], 'pares': sorted(C.norm(x) for x in r['pares']), 'fuera': C.norm(r['fuera'])} if r else None
 
 
 def igual(a, v):
     """v8 · fila 33 («¿Y si…?» «Deslizar y ver», Wil): la respuesta va arriba y las cajitas se ordenan según el alto, así que el orden de #wRes no es el de
     la v7.115. Igual = el mismo número de cajitas y las mismas palabras y cifras, cada una las mismas veces, sin importar el orden."""
-    return bool(a) and bool(v) and a['caj'] == v['caj'] and sorted(a['t'].split()) == sorted(v['t'].split())
+    palabras = bool(a) and bool(v) and a['caj'] == v['caj'] and sorted(a['t'].split()) == sorted(v['t'].split())
+    # igual3 (Revisión, 23 nov): las mismas parejas rótulo|cifra|línea sin importar el orden, y el texto de afuera igual y en orden;
+    # sin esto una cifra en el rótulo equivocado pasaba (mutante m1 de Revisión, abdb918e)
+    pares = a['caj'] == v['caj'] and bool(a['pares']) == bool(v['pares']) and a['pares'] == v['pares'] and a['fuera'] == v['fuera']
+    return palabras and pares
 
 
 async def c_vacio(b):
