@@ -990,3 +990,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 21:11Z, el constructor: P195 construida (98002113), P194 «Version of» (a6ddf034), P141 la franja con pausa (287a2976) y un arreglo nuevo: a 320 px los dibujos de la bienvenida se cortaban después de cambiar el tema (0068f1a3, 6v8.58). P141 y P195 en curso hasta Revisión. La tarjeta de H4 (P178) espera a Wil.
 - 21:21Z: P195 hecha (98002113 + 92ee00cc), con informe de Revisión: la traducción dice lo mismo en las 9 secciones. Wil no la aprueba, por sus palabras de las 21:03:02Z.
 - 21:27Z: P038 en curso. Los textos de error de la v7.50 llegaron a la v8 (pruebas bu_*); dos controles al día en 679ce461. Espera a Revisión.
+- 22:00Z, informe de Revisión de P038, P141 y P195. P195: 92ee00cc bien. P038: el control de «¿Y si…?» quedó flojo; sigue en curso. P141: la pausa funciona, pero el cambio a 320 px en la línea de términos necesita el visto bueno de Wil (tarjeta del constructor).
