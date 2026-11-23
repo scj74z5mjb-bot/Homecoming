@@ -2641,6 +2641,13 @@ html:not(.v8-consejo-caja) #view .cr-hoja #dayTip{background:transparent!importa
 #sheet .tp-num .bar.bg-big i{background:var(--cta)}
 @media (prefers-reduced-motion:reduce){#sheet .tp-num .bar.bg-big i{transition:none}}
 
+/* v8 · v8/css/62-recorrido-vidrio.css */
+/* spec 6v8.55 (P186), opción A: la tarjeta del recorrido con el lenguaje Vidrio. Sin la raya gris: el filo de luz y la sombra de las tarjetas de
+   Vidrio, la esquina de 24 px, y «Saltar» y «Siguiente» en píldora, como «Ya pagué». Sin cambio de textos, letra, colores, puntos ni lugar.
+   html[data-rec186="no"] la apaga (solo pruebas). */
+html[data-v8="vidrio"]:not([data-rec186="no"]) .tour{background:var(--vd-glass-solid);border-color:transparent;border-radius:24px;box-shadow:inset 0 0 0 1px var(--vd-glass-line),var(--vd-glass-shadow)}
+html[data-v8="vidrio"]:not([data-rec186="no"]) .tour .btnrow .btn{border-radius:999px}
+
 /* v8 · v8/css/70-donar.css */
 /* Forma de donar (82-donar.js; spec 6v8.52). La línea al pie de Ajustes y la hoja que abre.
    Colores y letra: los de Ajustes y sus hojas (--cr-muted, --cr-indigo, --cr-hair, --cr-ui), que son los mismos de día y de noche. */
