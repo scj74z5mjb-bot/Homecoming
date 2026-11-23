@@ -6,7 +6,7 @@ import { manejar as manejarCal } from './calendario.mjs';   // spec 6ab.2
 const TC = tiendaMemoria(), T = tiendaMemoria(), P = +(process.argv[2] || 8787);
 // spec 6v8.11 g: las pruebas de la app crean decenas de calendarios desde la misma máquina; el tope se prueba aparte (pruebas/v8/calendario-tope.cjs). CAL_TOPE=1 lo prende aquí.
 let reloj = 0;   // /reloj/<ms> adelanta el reloj del servidor (para probar que los códigos vencen)
-const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,HEAD,PUT,DELETE,OPTIONS', 'access-control-allow-headers': 'authorization,content-type' };
+const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,HEAD,PUT,POST,DELETE,OPTIONS', 'access-control-allow-headers': 'authorization,content-type' };
 http.createServer(async (q, s) => {
   if (q.method === 'OPTIONS') { s.writeHead(204, cors); return s.end(); }
   const u = new URL(q.url, `http://localhost:${P}`);
