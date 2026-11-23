@@ -17,10 +17,11 @@ const PORT = 8795, API = 'http://127.0.0.1:' + PORT;
     const ctx = await br.newContext({ serviceWorkers: 'block', locale: 'es-CR', timezoneId: 'America/Costa_Rica' });
     await ctx.addInitScript(`window.HC_RESPALDO=true;window.HC_API='${API}';${process.env.MUTANTE === '1' ? 'window.__v8Resp49=false;' : ''}`);
     const pg = await ctx.newPage(); const err = []; pg.on('pageerror', e => err.push(e.message));
-    let cortar = false, viejo = null; const puts = [];
+    let cortar = false, viejo = null, cortarDel = 0; const puts = [];
     await pg.route(API + '/api/sync/v/**', async route => {
       const q = route.request();
       if (q.method() === 'PUT') { try { puts.push(JSON.parse(q.postData()).w); } catch (e) { puts.push(undefined); } }
+      if (q.method() === 'DELETE' && cortarDel) { cortarDel--; return route.abort('failed'); }   // 2 f: el borrado no sale
       if (q.method() === 'PUT' && cortar) { cortar = false; await route.fetch(); return route.abort('failed'); }   // entra al servidor, la respuesta no llega
       if (q.method() === 'GET' && viejo) return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(viejo) });
       return route.continue();
@@ -65,6 +66,22 @@ const PORT = 8795, API = 'http://127.0.0.1:' + PORT;
     await pg.evaluate(async q => { await syncNow(); eval(q); }, quieto);
     s = await servidor();
     ok(s.plan.hours === 160 && s.plan.salary === 600000, '2 c: con el servidor bien, la vuelta siguiente sube lo de aquí');
+    // 2 f: «Crear una clave nueva» con el DELETE de la bóveda vieja cortado tres veces
+    const vieja = await pg.evaluate(async () => { const K = await syncKeys(SY.r); return { vid: K.vid, tok: K.tok, r: SY.r }; });
+    const existe = async x => (await fetch(API + '/api/sync/v/' + x.vid, { headers: { authorization: 'Bearer ' + x.tok } })).status;
+    cortarDel = 3;   // el DELETE de syncConfirm, el de la vuelta que corre al final de syncConfirm y el de la vuelta siguiente
+    await pg.evaluate(async q => { syncPend = { r: b32(rnd(20)), old: SY.r }; shSyncConf(); document.getElementById('syConf').value = syncPend.r.slice(-4); await syncConfirm(); eval(q); }, quieto);
+    ok(await existe(vieja) === 200, '2 f: con el borrado cortado la bóveda vieja sigue (control de la prueba)');
+    const d1 = await pg.evaluate(() => (SY.del || []).map(x => x.vid));
+    ok(d1.length === 1 && d1[0] === vieja.vid, '2 f: el teléfono guarda la bóveda vieja por borrar (' + JSON.stringify(d1) + ')');
+    ok(!(await pg.evaluate(() => localStorage.getItem(SYNC_KEY))).includes(vieja.r), '2 f: la clave vieja no se guarda en el teléfono (solo el vid y el permiso)');
+    await pg.evaluate(async q => { await syncNow(); eval(q); }, quieto);   // sigue cortado (3.er corte)
+    ok(await existe(vieja) === 200 && (await pg.evaluate(() => (SY.del || []).length)) === 1, '2 f: si el borrado vuelve a fallar, queda pendiente');
+    await pg.evaluate(async q => { S.hours = 150; save(); eval(q); await syncNow(); eval(q); }, quieto);
+    ok(await existe(vieja) === 404, '2 f: la vuelta siguiente borra la bóveda vieja (' + await existe(vieja) + ')');
+    ok(await pg.evaluate(() => !SY.del), '2 f: no queda nada por borrar');
+    s = await servidor();
+    ok(s.plan.salary === 600000 && s.plan.hours === 150, '2 f: la bóveda nueva tiene lo de aquí');
     ok(!err.length, 'consola: ' + err.join(' | '));
   } finally { await br.close(); srv.kill(); }
   console.log(JSON.stringify({ total: `${n - fallas.length} de ${n}`, fallas, mutante: process.env.MUTANTE || null }, null, 1));
