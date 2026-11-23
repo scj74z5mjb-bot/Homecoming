@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 59 filas abiertas o en curso.
+Total: 58 filas abiertas o en curso.
 
 ## App (21)
 
@@ -68,10 +68,9 @@ Total: 59 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (2)
+## Directora (1)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
-- P192: La fecha de la beta
 
 ## Wil (1)
 

@@ -983,3 +983,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - P183, P173, P193, P149 y P144 tienen commit en la v8 (comprobado con git): en curso hasta Revisión.
 - 15:19:32Z, Wil: P186 «A. Tarjeta y botones». Construida en defe8d74; en curso hasta Revisión.
 - K100 y P155 ya estaban construidas (cfb8a11e y e4611ea3): en curso hasta Revisión. Respaldo: arreglos A y B en d4802d55 y 47039b0d; el b espera a Wil (6v8.49 punto 9).
+- 20:29:42Z, Wil, en una tarjeta: «Sí, 1 dic con límite 4 dic». P192 cerrada: beta martes 1 dic, límite viernes 4 dic (relayado por la directora; Tablero no vio la tarjeta).
