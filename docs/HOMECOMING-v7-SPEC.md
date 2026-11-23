@@ -8797,7 +8797,7 @@ Sin cambio: textos, letra, colores, los puntos (6v8.29: 8 px), el marco que ilum
 - **C:** dejarla como está.
 **Cómo se construye (A):** una capa CSS nueva, solo con `html[data-v8="vidrio"]`: `.tour{background:var(--vd-glass-solid);border-color:transparent;border-radius:24px;box-shadow:inset 0 0 0 1px var(--vd-glass-line),var(--vd-glass-shadow)}` y `.tour .btnrow .btn{border-radius:999px}`. Prueba: la tarjeta mide igual de ancho y el texto no cambia de lugar a 440/390/320, día y noche, ES y EN; `v8/rec39/auditar.cjs` sigue pasando; un mutante sin la capa falla.
 
-### 6v8.56 · La deuda de la bienvenida sin fecha hasta que la anotés (P141, persona nueva punto 5) · PROPUESTA, espera el voto de Wil (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGNw1UdqKSCb2j8pcvA75tKF; Wil eligió el 23 nov 18:33:48Z que este arreglo entra antes de la beta, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGGR4KYQmQXNPjPKN1Ep5KUo)
+### 6v8.56 · La deuda de la bienvenida sin fecha hasta que la anotés (P141, persona nueva punto 5) · DECIDIDO: B (Wil 23 nov 19:04:02Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGNw1UdqKSCb2j8pcvA75tKF, «B. Sin fecha hasta que anotés»; Wil eligió el 23 nov 18:33:48Z que este arreglo entra antes de la beta, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGGR4KYQmQXNPjPKN1Ep5KUo)
 
 **Qué pasa hoy (medido el 23 nov en Chromium a 440 px, persona nueva con día de pago 30):** `onbFinish()` guarda «Todas mis deudas» con `due:15` fijo; la bienvenida nunca pregunta ese día. El mismo 23 nov, Hoy dice «Todas mis deudas / Tocaba pagar el 15 de noviembre.» y Deudas «₡50,000 al mes · 20% · toca pagar el 15». La persona lee que va atrasada con un pago que la app inventó (informe de persona nueva del 14 nov, punto 5, perfil E). Imagen: `/mnt/project-files/constructor/2026-11-23-p141/dia15-lado-a-lado.png`.
 
@@ -8810,12 +8810,17 @@ Sin cambio: textos, letra, colores, los puntos (6v8.29: 8 px), el marco que ilum
 4. El calendario (.ics) no pone recordatorio para esa deuda; el del día de pago sigue.
 5. Si su pago del mes ya está anotado, «pagado el {day}» sí sale, como en cualquier deuda: es un dato de la persona.
 6. Deja de ser «sin día» cuando la persona guarda su día en la hoja de la deuda o en Armá tu plan (se guarda `dueOk: true`), o cuando deja de ser la de la bienvenida (le cambia el nombre o el saldo, 6l K).
+7. En su hoja, el campo «Día que toca pagar» sale vacío, sin el 15 inventado (la lista del día ya trae la fila vacía, 6v8.23). Guardar la hoja con el campo vacío no cambia el día ni pone `dueOk`; elegir un día, aunque sea el 15, sí. (Agregado al construir, 23 nov: se lo digo a Wil con la tarjeta; si no lo quiere, se quita sin tocar lo demás.)
+
+**Cómo está construido (23 nov):** el código de base pregunta `sinDia(d)` en los seis lugares (que de base dice siempre «no»); la capa `v8/js/87-sin-dia.js` pone la regla. Armá tu plan ya guarda la deuda como tuya (`onb:false`), así que ahí no hace falta `dueOk`. `window.__v8SinDia=false` apaga la capa.
 
 **Sin cambio:** la matemática. `due:15` se sigue guardando, así que el orden de «Pagos de este mes», el plan, las cifras y lo guardado son los mismos. Ningún texto nuevo: solo se quitan pedazos.
 
 **Prueba (`v8/dia15.cjs`):** persona nueva por `onbFinish()` el 23 nov con día de pago 30 y con día de pago 15: en Hoy, Deudas, «Pagos de este mes» y el .ics no sale el 15 de esa deuda, y las cifras de Hoy y Deudas son las mismas que con la capa apagada; al guardar el día 20 en su hoja sale «toca pagar el 20»; con un pago anotado sale «pagado el …»; control con una deuda anotada en Armá tu plan, que sigue con su día. ES y EN, 440 y 320. `MUTANTE=1` (la capa apagada) falla.
 
 ### 6v8.57 · La franja de dibujos de la bienvenida para sola a los 5 s (P141, revisión de seguridad y accesibilidad A3) · PROPUESTA, espera el voto de Wil (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGUxoWz1fAgpmSpq6uxoZF38)
+
+**Voto de Wil (23 nov 19:04:41Z, en el hilo, sobre la tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGUxoWz1fAgpmSpq6uxoZF38):** «B boton para pausar, pero para verlo». Elige el botón para pausar, después de ver la maqueta (`/mnt/project-files/constructor/2026-11-23-p141/franja-pausar-440.png` y `franja-pausar-320-noche.png`; tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8PG3cq2p4pobVqKzgFPF7w). Mientras tanto la capa 86 (para sola a los 5 s) sigue en la rama; se cambia cuando Wil apruebe la maqueta.
 
 **Qué pasa hoy:** en la primera pantalla de la bienvenida (fila 28, «Objetos flotando») la franja se desliza sin fin (`fl-desliza … linear infinite`, una vuelta de unos 218 s a 440 px) y cada dibujo se mece sin fin (`fl-vaiven`). Falla WCAG 2.2.2 (nivel A): lo que se mueve solo más de 5 s, al lado de otro contenido, necesita poder pararse. «Reducir movimiento» del sistema ya lo apaga, pero no cuenta para 2.2.2. Imagen: `/mnt/project-files/constructor/2026-11-23-p141/franja-lado-a-lado.png`.
 
