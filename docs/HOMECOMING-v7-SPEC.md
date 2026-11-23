@@ -8796,3 +8796,33 @@ Sin cambio: textos, letra, colores, los puntos (6v8.29: 8 px), el marco que ilum
 - **B:** solo la tarjeta (filo, sombra y esquina); los botones quedan como están.
 - **C:** dejarla como está.
 **Cómo se construye (A):** una capa CSS nueva, solo con `html[data-v8="vidrio"]`: `.tour{background:var(--vd-glass-solid);border-color:transparent;border-radius:24px;box-shadow:inset 0 0 0 1px var(--vd-glass-line),var(--vd-glass-shadow)}` y `.tour .btnrow .btn{border-radius:999px}`. Prueba: la tarjeta mide igual de ancho y el texto no cambia de lugar a 440/390/320, día y noche, ES y EN; `v8/rec39/auditar.cjs` sigue pasando; un mutante sin la capa falla.
+
+### 6v8.56 · La deuda de la bienvenida sin fecha hasta que la anotés (P141, persona nueva punto 5) · PROPUESTA, espera el voto de Wil (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGNw1UdqKSCb2j8pcvA75tKF; Wil eligió el 23 nov 18:33:48Z que este arreglo entra antes de la beta, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGGR4KYQmQXNPjPKN1Ep5KUo)
+
+**Qué pasa hoy (medido el 23 nov en Chromium a 440 px, persona nueva con día de pago 30):** `onbFinish()` guarda «Todas mis deudas» con `due:15` fijo; la bienvenida nunca pregunta ese día. El mismo 23 nov, Hoy dice «Todas mis deudas / Tocaba pagar el 15 de noviembre.» y Deudas «₡50,000 al mes · 20% · toca pagar el 15». La persona lee que va atrasada con un pago que la app inventó (informe de persona nueva del 14 nov, punto 5, perfil E). Imagen: `/mnt/project-files/constructor/2026-11-23-p141/dia15-lado-a-lado.png`.
+
+**Opciones:** **B (recomendada):** sin fecha hasta que la anotés. **A:** la deuda toma el día de pago de la persona (sigue diciendo «Tocaba pagar» si ese día ya pasó este mes). **C:** sin cambio.
+
+**Regla (B).** Una deuda «sin día» es la de la bienvenida (`isOnbDebt(d)`, también cuando ya se llama «Faltan de anotar») a la que nadie le escribió el día. Mientras sea «sin día»:
+1. Hoy, tarjeta «Tu próximo pago»: queda el nombre y se quita el renglón «Toca pagar el {date}.» / «Tocaba pagar el {date}.».
+2. Deudas, su fila: se quita «· toca pagar el {day}»; queda «{amount} al mes · {apr}%».
+3. «Pagos de este mes» y «Cuánto va a cada deuda este mes»: se quita «· toca pagar el {day}» de su fila.
+4. El calendario (.ics) no pone recordatorio para esa deuda; el del día de pago sigue.
+5. Si su pago del mes ya está anotado, «pagado el {day}» sí sale, como en cualquier deuda: es un dato de la persona.
+6. Deja de ser «sin día» cuando la persona guarda su día en la hoja de la deuda o en Armá tu plan (se guarda `dueOk: true`), o cuando deja de ser la de la bienvenida (le cambia el nombre o el saldo, 6l K).
+
+**Sin cambio:** la matemática. `due:15` se sigue guardando, así que el orden de «Pagos de este mes», el plan, las cifras y lo guardado son los mismos. Ningún texto nuevo: solo se quitan pedazos.
+
+**Prueba (`v8/dia15.cjs`):** persona nueva por `onbFinish()` el 23 nov con día de pago 30 y con día de pago 15: en Hoy, Deudas, «Pagos de este mes» y el .ics no sale el 15 de esa deuda, y las cifras de Hoy y Deudas son las mismas que con la capa apagada; al guardar el día 20 en su hoja sale «toca pagar el 20»; con un pago anotado sale «pagado el …»; control con una deuda anotada en Armá tu plan, que sigue con su día. ES y EN, 440 y 320. `MUTANTE=1` (la capa apagada) falla.
+
+### 6v8.57 · La franja de dibujos de la bienvenida para sola a los 5 s (P141, revisión de seguridad y accesibilidad A3) · PROPUESTA, espera el voto de Wil (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGUxoWz1fAgpmSpq6uxoZF38)
+
+**Qué pasa hoy:** en la primera pantalla de la bienvenida (fila 28, «Objetos flotando») la franja se desliza sin fin (`fl-desliza … linear infinite`, una vuelta de unos 218 s a 440 px) y cada dibujo se mece sin fin (`fl-vaiven`). Falla WCAG 2.2.2 (nivel A): lo que se mueve solo más de 5 s, al lado de otro contenido, necesita poder pararse. «Reducir movimiento» del sistema ya lo apaga, pero no cuenta para 2.2.2. Imagen: `/mnt/project-files/constructor/2026-11-23-p141/franja-lado-a-lado.png`.
+
+**Opciones:** **A (recomendada):** se mueve 5 s, se frena en el último medio segundo y queda quieta, deslizamiento y vaivén. **B:** un botón «Pausar». **C:** sin cambio.
+
+**Regla (A).** Desde que la franja empieza a moverse, a los 5 s todas sus animaciones quedan quietas donde están, sin salto. No vuelven a moverse en esa pantalla. Volver a la pantalla (Atrás desde el nombre, girar el teléfono, cambiar el tema o el idioma) empieza otros 5 s. La salida («Empezar», las dos cortinas) sigue igual. Con «Reducir movimiento», como hoy: no se mueve.
+
+**Sin cambio:** los dibujos, su orden, su tamaño y dónde arrancan; textos y botones.
+
+**Prueba (`v8/franja5.cjs`):** a los 4,5 s la franja todavía se mueve; desde los 5,1 s ninguna animación de la franja cambia de lugar (dos medidas a 1 s de distancia); la salida sigue funcionando; reducir movimiento como antes; 440 y 320, día y noche. `MUTANTE=1` (la capa apagada) falla.
