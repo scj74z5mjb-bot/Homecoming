@@ -18,6 +18,7 @@ const GRUPOS = () => { const e = S.essentials, ids = ['casa', 'comida', 'pasajes
   const a = ids.map((id, i) => Math.round(e * par[i])); a[0] += e - a.reduce((u, x) => u + x, 0);
   return ids.map((id, i) => ({ id, n: '', a: a[i], c: ['dorado', 'verde', 'celeste', 'rosado', 'violeta'][i] })); };
 const num = s => +String(s).replace(/[^\d.]/g, '');
+const money0 = n => '₡' + n.toLocaleString('en-US');
 
 (async () => {
   if (!fs.existsSync(APP)) { console.log('no está ' + APP); process.exit(1); }
@@ -91,6 +92,49 @@ const num = s => +String(s).replace(/[^\d.]/g, '');
       ok('cifras iguales con la capa apagada', on.big === off.big && on.money === off.money && on.bar === off.bar && off.filas.length === 1 && off.filas[0].amt === r.allMoney, `${et} ${on.big}/${off.big} ${on.bar}/${off.bar}`);
       ok('Tu plata igual con la capa apagada', vOn === vOff, `${et}`);
       ok('consola sin errores', err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 4 · punto 4: solo «Otros» (Sg = 0): «De lo básico ₡0» sin toque, sin «›» visible, monto calzado con el de «Otros»
+    { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { gastos: [['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+      const c = await pg.evaluate(() => { const f = [...document.querySelectorAll('#sheetBody .tp-rows > .row-btn')];
+        const a = f.map(e => e.querySelector('.amt').getBoundingClientRect().right), ch = f[0] && f[0].querySelector('.chev');
+        return { n: f.length, tag: f[0] && f[0].tagName, act: f[0] && f[0].getAttribute('data-action'), dis: !!(f[0] && f[0].disabled), nombre: f[0] && f[0].querySelector('.name').textContent,
+          amt: f[0] && f[0].querySelector('.amt').textContent, cero: money(0), chevVis: ch ? getComputedStyle(ch).visibility : 'no', calza: a.length === 2 && Math.abs(a[0] - a[1]) <= 1 }; });
+      ok('Sg 0: fila sin toque', c.n === 2 && c.tag === 'BUTTON' && c.dis && !c.act && c.nombre === T.b && c.amt === c.cero, `${et} ${JSON.stringify(c)}`);
+      ok('Sg 0: sin «›» visible y monto calzado', c.chevVis === 'hidden' && c.calza, `${et} ${JSON.stringify(c)}`);
+      if (c.n) { await pg.click('#sheetBody .tp-rows > .row-btn:first-child', { timeout: 3000 }).catch(() => {}); await pg.waitForTimeout(500); }
+      const sigue = await pg.evaluate(() => ({ k: SHCUR && SHCUR.k, abierta: document.getElementById('sheet').classList.contains('open') }));
+      ok('Sg 0: tocarla no cierra la hoja', sigue.k === 'tpbg' && sigue.abierta, `${et} ${JSON.stringify(sigue)}`);
+      ok('consola sin errores (Sg 0)', err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 5 · punto 5: quitar el último gasto de una lista abierta desde la hoja; al volver, las filas dicen lo de bgState (sin y con grupos)
+    for (const grupos of [0, 1]) { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { grupos, gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+      const sel = grupos ? '#sheetBody .tp-rows [data-tp-src="#bgOther"]' : '#sheetBody .tp-rows .row-btn[data-l="otros"]';
+      const b = await pg.$(sel); if (b) { await b.click(); await pg.waitForTimeout(700); }
+      try { await pg.click('#bgList .row-btn', { timeout: 3000 }); await pg.waitForTimeout(700);
+        await pg.click('#sheetBody [data-action="pf-rm"]', { timeout: 3000 }); await pg.waitForTimeout(300); await pg.click('#confirmYes', { timeout: 3000 }); await pg.waitForTimeout(1200); } catch (e) { /* sin la fila: los ok de abajo fallan */ }
+      const v = await pg.evaluate(() => { const B = bgState(); return { k: SHCUR && SHCUR.k, O: B.O, Sg: B.Sg, big: (document.querySelector('#sheetBody .big') || {}).textContent, X: pfSigned(B.X),
+        filas: [...document.querySelectorAll('#sheetBody .tp-rows > .row-btn:not(.tp-g):not(.tp-edit)')].map(e => [(e.querySelector('.name').firstChild || {}).nodeValue || e.querySelector('.name').textContent, e.querySelector('.amt') && e.querySelector('.amt').textContent]),
+        sg: money(B.Sg), sgo: money(B.Sg + B.O) }; });
+      const montos = v.filas.map(f => f[1]);
+      ok('quitar el último: vuelve a la hoja', !!b && v.k === 'tpbg' && v.O === 0 && v.Sg === 90000, `${et} g${grupos} ${JSON.stringify(v)}`);
+      ok('quitar el último: filas al día', !montos.includes(money0(120000, lang)) && !montos.includes(money0(210000, lang)) && montos.includes(v.sgo) && !v.filas.some(f => /Otros|Other/.test(f[0])), `${et} g${grupos} ${JSON.stringify(v.filas)}`);
+      if (!grupos) ok('quitar el último: número al día', v.big && v.big.replace(/\s+/g, '') === v.X.replace(/\s+/g, ''), `${et} g${grupos} ${v.big} ${v.X}`);
+      ok('consola sin errores (quitar)', err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 6 · punto 6: con el teclado, Escape desde la lista devuelve el foco a la fila que la abrió
+    if (tema === 'light') { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+      for (const l of ['basico', 'otros']) {
+        const fb = await pg.$(`#sheetBody .tp-rows .row-btn[data-l="${l}"]`); if (!fb) { ok('Escape: el foco vuelve a la fila', false, `${et} ${l} sin la fila`); continue; }
+        await fb.focus(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(700);
+        const enLista = await pg.evaluate(() => SHCUR && SHCUR.k);
+        await pg.keyboard.press('Escape'); await pg.waitForTimeout(700);
+        const f = await pg.evaluate(() => { const a = document.activeElement; return { k: SHCUR && SHCUR.k, l: a && a.dataset ? a.dataset.l || null : null, id: a && a.id }; });
+        ok('Escape: el foco vuelve a la fila', enLista === 'bgl:' + l && f.k === 'tpbg' && f.l === l, `${et} ${l} ${enLista} ${JSON.stringify(f)}`);
+      }
+      ok('consola sin errores (teclado)', err.length === 0, `${et} ${err.join(' | ')}`);
       await ctx.close(); }
     // ---- 2 · control: sin «Otros», la fila de siempre
     { const { ctx, pg, err } = await nueva(W, tema);

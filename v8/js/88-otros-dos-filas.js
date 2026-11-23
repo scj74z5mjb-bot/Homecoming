@@ -24,18 +24,16 @@
   function fila(l, nombre, monto) {
     return `<button class="row-btn ot178" data-action="bg-list" data-l="${l}"><div class="name">${nombre}</div><div class="amt">${money(monto)}</div><span class="chev">›</span></button>`;
   }
-  function enHoja() {
-    if (apagada()) return;
-    const body = document.getElementById('sheetBody'), sh = document.getElementById('sheet');
-    if (!body || !sh || !sh.classList.contains('open')) return;
-    const k = typeof SHCUR !== 'undefined' && SHCUR ? SHCUR.k : null;
-    if (k !== 'tpbg' || body.querySelector('.ot178')) return;
-    const B = bgState(); if (B.ok || !(B.O > 0)) return;
-    const todo = body.querySelector('.tp-rows [data-tp-src="#bgAll"]'); if (!todo) return;
-    todo.insertAdjacentHTML('beforebegin', fila('basico', t('bg_basic_row'), B.Sg) + fila('otros', `${t('bg_other')}<small>${t('bg_other_note')}</small>`, B.O));
-    todo.remove();
+  // 6v8.60 punto 4 (Revisión 23 nov, H4-1; opción A recomendada, espera el voto de Wil): con Sg = 0 «De lo básico» no tiene lista
+  // (shBgList cerraría la hoja); va sin «›» y sin toque (botón apagado, para que la raya entre filas sea la de siempre)
+  function filaCero() {
+    return `<button class="row-btn ot178 ot178-cero" disabled><div class="name">${t('bg_basic_row')}</div><div class="amt">${money(0)}</div><span class="chev" aria-hidden="true">›</span></button>`;
   }
-  const mo = new MutationObserver(() => { try { enHoja(); } catch (e) { setTimeout(() => { throw e; }); } });
-  const arrancar = () => { const b = document.getElementById('sheetBody'); if (b) mo.observe(b, { childList: true }); else setTimeout(arrancar, 200); };
-  arrancar();
+  // las filas van dentro del armado de la hoja (52-tu-plata.js, hojaBasico), no después con un observador: así closeSheet()
+  // encuentra la fila que abrió la lista para devolverle el foco (Revisión 23 nov, H4-3)
+  window.__v8Otros178Filas = function () {
+    if (apagada()) return null;
+    const B = bgState(); if (B.ok || !(B.O > 0)) return null;
+    return (B.Sg > 0 ? fila('basico', t('bg_basic_row'), B.Sg) : filaCero()) + fila('otros', `${t('bg_other')}<small>${t('bg_other_note')}</small>`, B.O);
+  };
 })();

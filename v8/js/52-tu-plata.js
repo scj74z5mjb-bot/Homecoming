@@ -164,7 +164,7 @@
       if (subTxt && !igual) debajo += `<small>${subTxt}</small>`;
       filas += fila('#' + c.id, `<span class="tp-gn">${eb ? eb.innerHTML : ''}</span>`, num ? num.innerHTML : '', gid ? 'tp-g' : 'tp-edit', debajo);
     });
-    ['#bgOther', '#bgAll'].forEach(sel => { const o = bc.querySelector(sel); if (!o) return; const k = o.cloneNode(true); k.removeAttribute('id'); k.removeAttribute('data-action'); k.setAttribute('data-tp-src', sel); filas += k.outerHTML; });
+    ['#bgOther', '#bgAll'].forEach(sel => { if (sel === '#bgAll' && typeof window.__v8Otros178Filas === 'function') { const dos = window.__v8Otros178Filas(); if (dos) { filas += dos; return; } } /* 6v8.60: «De lo básico» y «Otros» (capa 88) */ const o = bc.querySelector(sel); if (!o) return; const k = o.cloneNode(true); k.removeAttribute('id'); k.removeAttribute('data-action'); k.setAttribute('data-tp-src', sel); filas += k.outerHTML; });
     if (filas) h += `<div class="tp-rows">${filas}</div>`;
     const dz = bc.querySelector('.doors'); if (dz) { const k = dz.cloneNode(true); k.querySelectorAll('[data-action]').forEach(b => { b.setAttribute('data-tp-src', '#bgCard .doors [data-action="' + b.dataset.action + '"]'); b.removeAttribute('data-action'); }); h += k.outerHTML; }
     openSheet(h, { k: 'tpbg', f: hojaBasico });

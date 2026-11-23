@@ -2671,6 +2671,11 @@ body.onb-barrio #view section.onb-barrio>.fl-pausa.fl-pausa-on i{width:0;height:
 @media (max-width:359px){body.onb-barrio #view section.onb-barrio:has(>.fl-pausa) .onb-priv.lg-onb{padding-inline:40px}}
 @media (prefers-reduced-motion:reduce){body.onb-barrio #view section.onb-barrio:has(>.fl-pausa) .onb-priv.lg-onb{padding-inline:0}}
 
+/* v8 · v8/css/65-otros178.css */
+/* v8 · spec 6v8.60 punto 4: «De lo básico ₡0» sin toque; la «›» queda escondida para que el monto calce con el de «Otros» */
+#sheet .tp-rows .ot178-cero .chev{visibility:hidden}
+#sheet .tp-rows .ot178-cero{cursor:default;opacity:1;color:inherit}
+
 /* v8 · v8/css/70-donar.css */
 /* Forma de donar (82-donar.js; spec 6v8.52). La línea al pie de Ajustes y la hoja que abre.
    Colores y letra: los de Ajustes y sus hojas (--cr-muted, --cr-indigo, --cr-hair, --cr-ui), que son los mismos de día y de noche. */
@@ -4447,7 +4452,7 @@ function shGasto(id){const x=pfFind(id);if(!x){closeSheet();return;}
   <div class="pf-grid">${PF_K.map(k=>`<button class="chip${x.k===k?' on':''}" data-action="pf-k" data-id="${esc(x.id)}" data-k="${k}" aria-pressed="${x.k===k}">${bgKName(k)}</button>`).join('')}</div>
   <p class="hint pf-ghint">${t(x.k!=='otros'?'pf_a_hint_g':'pf_a_hint')}</p><div class="pf-two"><button class="btn soft" data-action="pf-rm" data-id="${esc(x.id)}" aria-label="${t('pp_rm_aria',{amount:money(x.a)})}">${t('remove_short')}</button><button class="btn" data-action="sheet-back">${t('tour_done')}</button></div>`,{k:'pfg:'+x.id,f:()=>shGasto(id)});}
 function pfSetK(id,k){const x=(S.pro&&Array.isArray(S.pro.g)?S.pro.g:[]).find(y=>y&&y.id===id);if(!x)return;x.k=x.k===k?'otros':k;x.g=proGrp(x.k);save();render(true);shGasto(id);} /* v7.80 · spec 6u.3 · tocar el marcado lo deja en «Otros» (antes, Sin grupo) */
-function pfRemove(id){const x=pfFind(id);if(!x)return;ask(t('pp_rm_q',{amount:money(x.a)}),t('remove_short'),true).then(y=>{if(!y)return;S.pro.g=S.pro.g.filter(z=>!(z&&z.id===id));save();closeSheet();render(true);});}
+function pfRemove(id){const x=pfFind(id);if(!x)return;ask(t('pp_rm_q',{amount:money(x.a)}),t('remove_short'),true).then(y=>{if(!y)return;S.pro.g=S.pro.g.filter(z=>!(z&&z.id===id));save();render(true);closeSheet();});} /* v8 · 6v8.60 punto 5 (Revisión 23 nov, H4-2): render antes de cerrar, así la hoja de abajo (lo básico) se vuelve a armar con #bgCard al día */
 /* 6q.4 6 (T17 A) · «Anotar a mano»: el monto (el campo de toda la app), los grupos 2 × 2 y «Anotar». Se abre sola con el aviso cuando no se lee el aviso o la app no está en colones (R2, R2b) */
 let pfHandK='';
 function shHand(msg){pfHandK='';openSheet(`<h3>${t('pf_hand')}</h3>${msg?`<p class="body pf-warn" id="pfMsg">${t(msg)}</p>`:''}${field('pfAmt',t('pf_hand_q'),'','data-amt')}<div class="eyebrow" style="margin-top:14px">${t('pf_grp')}</div>
@@ -8353,7 +8358,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
       if (subTxt && !igual) debajo += `<small>${subTxt}</small>`;
       filas += fila('#' + c.id, `<span class="tp-gn">${eb ? eb.innerHTML : ''}</span>`, num ? num.innerHTML : '', gid ? 'tp-g' : 'tp-edit', debajo);
     });
-    ['#bgOther', '#bgAll'].forEach(sel => { const o = bc.querySelector(sel); if (!o) return; const k = o.cloneNode(true); k.removeAttribute('id'); k.removeAttribute('data-action'); k.setAttribute('data-tp-src', sel); filas += k.outerHTML; });
+    ['#bgOther', '#bgAll'].forEach(sel => { if (sel === '#bgAll' && typeof window.__v8Otros178Filas === 'function') { const dos = window.__v8Otros178Filas(); if (dos) { filas += dos; return; } } /* 6v8.60: «De lo básico» y «Otros» (capa 88) */ const o = bc.querySelector(sel); if (!o) return; const k = o.cloneNode(true); k.removeAttribute('id'); k.removeAttribute('data-action'); k.setAttribute('data-tp-src', sel); filas += k.outerHTML; });
     if (filas) h += `<div class="tp-rows">${filas}</div>`;
     const dz = bc.querySelector('.doors'); if (dz) { const k = dz.cloneNode(true); k.querySelectorAll('[data-action]').forEach(b => { b.setAttribute('data-tp-src', '#bgCard .doors [data-action="' + b.dataset.action + '"]'); b.removeAttribute('data-action'); }); h += k.outerHTML; }
     openSheet(h, { k: 'tpbg', f: hojaBasico });
@@ -9804,20 +9809,18 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   function fila(l, nombre, monto) {
     return `<button class="row-btn ot178" data-action="bg-list" data-l="${l}"><div class="name">${nombre}</div><div class="amt">${money(monto)}</div><span class="chev">›</span></button>`;
   }
-  function enHoja() {
-    if (apagada()) return;
-    const body = document.getElementById('sheetBody'), sh = document.getElementById('sheet');
-    if (!body || !sh || !sh.classList.contains('open')) return;
-    const k = typeof SHCUR !== 'undefined' && SHCUR ? SHCUR.k : null;
-    if (k !== 'tpbg' || body.querySelector('.ot178')) return;
-    const B = bgState(); if (B.ok || !(B.O > 0)) return;
-    const todo = body.querySelector('.tp-rows [data-tp-src="#bgAll"]'); if (!todo) return;
-    todo.insertAdjacentHTML('beforebegin', fila('basico', t('bg_basic_row'), B.Sg) + fila('otros', `${t('bg_other')}<small>${t('bg_other_note')}</small>`, B.O));
-    todo.remove();
+  // 6v8.60 punto 4 (Revisión 23 nov, H4-1; opción A recomendada, espera el voto de Wil): con Sg = 0 «De lo básico» no tiene lista
+  // (shBgList cerraría la hoja); va sin «›» y sin toque (botón apagado, para que la raya entre filas sea la de siempre)
+  function filaCero() {
+    return `<button class="row-btn ot178 ot178-cero" disabled><div class="name">${t('bg_basic_row')}</div><div class="amt">${money(0)}</div><span class="chev" aria-hidden="true">›</span></button>`;
   }
-  const mo = new MutationObserver(() => { try { enHoja(); } catch (e) { setTimeout(() => { throw e; }); } });
-  const arrancar = () => { const b = document.getElementById('sheetBody'); if (b) mo.observe(b, { childList: true }); else setTimeout(arrancar, 200); };
-  arrancar();
+  // las filas van dentro del armado de la hoja (52-tu-plata.js, hojaBasico), no después con un observador: así closeSheet()
+  // encuentra la fila que abrió la lista para devolverle el foco (Revisión 23 nov, H4-3)
+  window.__v8Otros178Filas = function () {
+    if (apagada()) return null;
+    const B = bgState(); if (B.ok || !(B.O > 0)) return null;
+    return (B.Sg > 0 ? fila('basico', t('bg_basic_row'), B.Sg) : filaCero()) + fila('otros', `${t('bg_other')}<small>${t('bg_other_note')}</small>`, B.O);
+  };
 })();
 /*v8:js:fin*/
 </script>

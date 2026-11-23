@@ -1,0 +1,3 @@
+/* v8 · spec 6v8.60 punto 4: «De lo básico ₡0» sin toque; la «›» queda escondida para que el monto calce con el de «Otros» */
+#sheet .tp-rows .ot178-cero .chev{visibility:hidden}
+#sheet .tp-rows .ot178-cero{cursor:default;opacity:1;color:inherit}
