@@ -33,7 +33,7 @@ const SPEC = {
     lg_p1: 'What you enter stays on your phone. There are no accounts. If you turn on backup, a locked copy goes out that we cannot open.',
     lg_p2: 'What you enter only leaves your phone if you turn on backup or calendar reminders, or write to us on WhatsApp.',
     lg_p3: 'Homecoming is not a bank and does not give advice. The numbers are estimates and the decisions are yours.',
-    lg_read_priv: 'Read the privacy policy', lg_read_terms: 'Read the terms', lg_ver: 'Version dated {date}' } };
+    lg_read_priv: 'Read the privacy policy', lg_read_terms: 'Read the terms', lg_ver: 'Version of {date}' } };
 const FECHA = '[fecha]';
 const sinEtiquetas = s => s.replace(/<[^>]*>/g, '');
 const TXT = l => ({ ...SPEC[l], onb: sinEtiquetas(SPEC[l].lg_onb), ver: SPEC[l].lg_ver.replace('{date}', FECHA) });
