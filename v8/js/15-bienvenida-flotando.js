@@ -86,6 +86,7 @@
   function flotar(cielo) {
     if (!cielo || !cielo.isConnected || saliendo) return;
     var W = cielo.clientWidth, H = cielo.clientHeight; if (!W || !H) return;
+    cielo.__flW = W; cielo.__flH = H;
     var uno = H < 150, pos = {}, ORD = orden();
     var sube = 0, baja = 0, dyMax = Math.max.apply(null, DY_LINEA);
     Object.keys(PUESTO).forEach(function (t) { var c = cajaGirada(PUESTO[t].w, PUESTO[t].h, 5)[1] / 2 + 9 + dyMax; sube = Math.max(sube, c); baja = Math.max(baja, c); });
@@ -175,6 +176,9 @@
     if (!s || !Object.keys(ARTE).length) return;
     var cielo = montar(s);
     flotar(cielo);
+    /* render() puede cambiar el alto del cielo dos veces en la misma tarea (otras capas agregan líneas después): el ResizeObserver no ve
+       cambio neto y los dibujos quedaban acomodados a un alto que ya no es (a 320 × 568, cortados abajo). Un cuadro después se mira otra vez. window.__v8FlotaReAlto = false lo apaga (solo pruebas). */
+    requestAnimationFrame(function () { if (window.__v8FlotaReAlto !== false && cielo.isConnected && (cielo.clientWidth !== cielo.__flW || cielo.clientHeight !== cielo.__flH)) flotar(cielo); });
   }
   (window.__v8runs = window.__v8runs || []).push(correr);
   correr();

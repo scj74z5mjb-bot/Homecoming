@@ -8841,3 +8841,9 @@ Prueba: `v8/franja-pausa.cjs` (194 comprobaciones: 440/390/360/320, día y noche
 **Sin cambio:** los dibujos, su orden, su tamaño y dónde arrancan; textos y botones.
 
 **Prueba (`v8/franja5.cjs`):** a los 4,5 s la franja todavía se mueve; desde los 5,1 s ninguna animación de la franja cambia de lugar (dos medidas a 1 s de distancia); la salida sigue funcionando; reducir movimiento como antes; 440 y 320, día y noche. `MUTANTE=1` (la capa apagada) falla.
+
+### 6v8.58 · Los dibujos de la bienvenida no se cortan después de cambiar el tema o el idioma (arreglo de error, 23 nov; lo encontró el constructor al medir 6v8.57 a 320 px)
+- **Qué pasaba:** la franja (fila 28) acomoda el tamaño de los dibujos al alto del cielo. Al cambiar el tema o el idioma, `render()` arma la pantalla otra vez. La franja se acomodaba antes de que otras capas agregaran sus líneas (la de términos, el botón de pausa). El cielo bajaba de alto, pero en la misma tarea, y el `ResizeObserver` no veía ningún cambio. A 320 × 568, los dibujos quedaban medidos para 175 px en un cielo de 101 px y se cortaban abajo. Pasaba también sin el botón de pausa: con la app de 287a2976 sin la capa 86, un dibujo salía 22 px.
+- **Regla:** un cuadro después de armarse, si el ancho o el alto del cielo ya no es el que se usó, los dibujos se acomodan otra vez. Es la misma cuenta de siempre; no cambia ningún dibujo, tamaño, orden ni velocidad.
+- Sin texto nuevo; ninguna cifra cambia. Capa `v8/js/15-bienvenida-flotando.js`; `window.__v8FlotaReAlto = false` apaga el arreglo (solo pruebas).
+- Prueba `v8/flota-alto.cjs`: 320×568, 360×780, 390×844 y 440×956, día y noche, al cambiar el tema y el idioma; en 12 lecturas durante 1,2 s ningún dibujo a la vista sale de la franja, y el tamaño es el de una carga nueva. 48 de 48; `MUTANTE=1` falla con 40 de 48.
