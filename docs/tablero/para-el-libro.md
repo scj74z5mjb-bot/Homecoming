@@ -977,3 +977,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 21 nov 16:33:58Z, Wil: «Antes de la beta» para K123 (el saldo baja dos veces). Vuelve a abierta, dueño App.
 - 21 nov 16:54Z, Wil: «Nunca cortada» para la línea de donar en Ajustes (P193).
 - 21 nov 17:35:17Z, Wil: K123 P3 «La cuota de la deuda». 17:48:44Z: H9 en dólares «Antes de la beta» (K128, no la recomendada). 18:30:48Z: «Terminás después», «Sí, antes de la beta» (K128).
+
+## 23 nov
+- 15:21:46Z, Wil, en una tarjeta: «Apagado, se enciende después». La beta sale con el respaldo apagado; se enciende después de P187 (pasa a después). Fecha (P192): martes 1 dic, límite viernes 4 dic (lectura de la directora sobre el costo del constructor).
+- P183, P173, P193, P149 y P144 tienen commit en la v8 (comprobado con git): en curso hasta Revisión.

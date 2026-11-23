@@ -1,7 +1,7 @@
-# Filas abiertas por dueño (21 nov 2026, 19:20Z)
+# Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 60 filas abiertas o en curso.
+Total: 59 filas abiertas o en curso.
 
 ## App (21)
 
@@ -56,10 +56,9 @@ Total: 60 filas abiertas o en curso.
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 
-## App + Revisión (2)
+## App + Revisión (1)
 
 - K063: Garantía: toda cifra visible tiene su prueba
-- P187: Cifrado fuerte y prueba de penetración del respaldo
 
 ## App · constructor v8 + Directora (1)
 
