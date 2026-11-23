@@ -1,0 +1,13 @@
+/* v8 · spec 6v8.57 (Wil 23 nov 20:26:27Z «Sí, así»): la pausa de la franja de la bienvenida, chica y abajo a la derecha.
+   Se toca en 44 × 44 px; se ve un círculo de 28 px, blanco al 22 % con filo al 35 %; ícono ⏸ (dos rayas) y ▶ en pausa. Capa 86. */
+body.onb-barrio #view section.onb-barrio>.fl-pausa{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:30;
+  width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;display:grid;place-items:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body.onb-barrio #view section.onb-barrio>.fl-pausa::before{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+body.onb-barrio #view section.onb-barrio>.fl-pausa:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+body.onb-barrio #view section.onb-barrio>.fl-pausa i{position:relative;display:block;width:8px;height:10px;box-sizing:border-box;border:0;border-left:3px solid #fff;border-right:3px solid #fff}
+body.onb-barrio #view section.onb-barrio>.fl-pausa.fl-pausa-on i{width:0;height:0;border:0;border-left:9px solid #fff;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;margin-left:2px}
+@media (prefers-reduced-motion:reduce){body.onb-barrio #view section.onb-barrio>.fl-pausa{display:none}}
+/* La línea de términos no se mete bajo el botón (a 320 px «Términos de uso» caía en su esquina): debajo de 360 px, mismo aire a los dos lados para que siga centrada; de 360 en adelante no hace falta. */
+@media (max-width:359px){body.onb-barrio #view section.onb-barrio:has(>.fl-pausa) .onb-priv.lg-onb{padding-inline:40px}}
+@media (prefers-reduced-motion:reduce){body.onb-barrio #view section.onb-barrio:has(>.fl-pausa) .onb-priv.lg-onb{padding-inline:0}}

@@ -8818,9 +8818,19 @@ Sin cambio: textos, letra, colores, los puntos (6v8.29: 8 px), el marco que ilum
 
 **Prueba (`v8/dia15.cjs`):** persona nueva por `onbFinish()` el 23 nov con día de pago 30 y con día de pago 15: en Hoy, Deudas, «Pagos de este mes» y el .ics no sale el 15 de esa deuda, y las cifras de Hoy y Deudas son las mismas que con la capa apagada; al guardar el día 20 en su hoja sale «toca pagar el 20»; con un pago anotado sale «pagado el …»; control con una deuda anotada en Armá tu plan, que sigue con su día. ES y EN, 440 y 320. `MUTANTE=1` (la capa apagada) falla.
 
-### 6v8.57 · La franja de dibujos de la bienvenida para sola a los 5 s (P141, revisión de seguridad y accesibilidad A3) · PROPUESTA, espera el voto de Wil (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGUxoWz1fAgpmSpq6uxoZF38)
+### 6v8.57 · La franja de dibujos de la bienvenida para sola a los 5 s (P141, revisión de seguridad y accesibilidad A3) · DECIDIDO: botón de pausa chico abajo a la derecha (Wil 23 nov 20:26:27Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG7JchXnqWFAh5qXENnrXqiy, «Sí, así»). La parada sola a los 5 s queda descartada
 
 **Voto de Wil (23 nov 19:04:41Z, en el hilo, sobre la tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGUxoWz1fAgpmSpq6uxoZF38):** «B boton para pausar, pero para verlo». Elige el botón para pausar, después de ver la maqueta (`/mnt/project-files/constructor/2026-11-23-p141/franja-pausar-440.png` y `franja-pausar-320-noche.png`; tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8PG3cq2p4pobVqKzgFPF7w). Mientras tanto la capa 86 (para sola a los 5 s) sigue en la rama; se cambia cuando Wil apruebe la maqueta.
+
+**Lo decidido (23 nov, maquetas `franja-pausar-v2-440.png` y `franja-pausar-v2-320-noche.png` en `/mnt/project-files/constructor/2026-11-23-p141/`; Wil pidió en su comentario de las 20:23:12Z «mejor ponerlo aqui y pequeño», en la esquina de abajo a la derecha):**
+1. En la primera pantalla de la bienvenida, mientras la franja se mueve, hay un botón redondo fijo en la esquina de abajo a la derecha: 12 px del borde, o el área segura del iPhone si es mayor. Se toca en 44 × 44 px. Se ve un círculo de 28 px, blanco al 22 % con un filo blanco al 35 %, y el ícono blanco: ⏸ mientras se mueve y ▶ cuando está en pausa. No lleva texto a la vista.
+2. Tocarlo pausa la franja: los dibujos quedan donde están, sin salto. Tocarlo otra vez la sigue desde ahí.
+3. La pausa dura mientras la app esté abierta. Si la franja se arma otra vez (Atrás, girar, tema, idioma), sigue en pausa. Al recargar la app vuelve a moverse. No se guarda nada.
+4. El lector de pantalla lo dice: `fl_pause` «Pausar» / «Pause» y `fl_play` «Seguir» / «Play» (claves nuevas en I18N, ES y EN). Lleva `aria-pressed` («true» cuando está en pausa).
+5. Con «Reducir movimiento» la franja no se mueve y el botón no sale. Fuera de esa pantalla no sale.
+6. «Empezar» y la salida de los dibujos no cambian, en pausa o no. El botón no tapa ningún texto ni botón a 320–440 px.
+7. Para cumplir el punto 6, mientras el botón está, la línea de términos de abajo («Al empezar, aceptás…», `.lg-onb`) lleva 40 px de aire a cada lado y sigue centrada, solo en pantallas de menos de 360 px. A 320 px «Términos de uso» caía en la esquina del botón. A 320 px la línea pasa de 2 a 3 renglones y la franja de dibujos queda 18 px más baja (los dibujos se acomodan solos al alto, sin cortarse); de 360 px en adelante no cambia nada. Con «Reducir movimiento» no hay botón ni aire (foto `/mnt/project-files/constructor/2026-11-23-p141/franja-pausa-320-terminos.png`).
+Prueba: `v8/franja-pausa.cjs` (194 comprobaciones: 440/390/360/320, día y noche, y en inglés a 440 y 320); `MUTANTE=1` (sin el botón) falla con 74 de 164.
 
 **Qué pasa hoy:** en la primera pantalla de la bienvenida (fila 28, «Objetos flotando») la franja se desliza sin fin (`fl-desliza … linear infinite`, una vuelta de unos 218 s a 440 px) y cada dibujo se mece sin fin (`fl-vaiven`). Falla WCAG 2.2.2 (nivel A): lo que se mueve solo más de 5 s, al lado de otro contenido, necesita poder pararse. «Reducir movimiento» del sistema ya lo apaga, pero no cuenta para 2.2.2. Imagen: `/mnt/project-files/constructor/2026-11-23-p141/franja-lado-a-lado.png`.
 

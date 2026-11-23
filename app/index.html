@@ -2656,6 +2656,21 @@ html[data-v8="vidrio"]:not([data-rec186="no"]) .tour .btnrow .btn{border-radius:
    html[data-cajita-centro="no"] la apaga (MUTANTE=1 de pruebas/v8/centro.cjs). */
 html:not([data-cajita-centro="no"]) #view .cr-hoja .cajita:not(:has(>.sub)) > .eyebrow{grid-row:1 / span 2}
 
+/* v8 · v8/css/64-franja-pausa.css */
+/* v8 · spec 6v8.57 (Wil 23 nov 20:26:27Z «Sí, así»): la pausa de la franja de la bienvenida, chica y abajo a la derecha.
+   Se toca en 44 × 44 px; se ve un círculo de 28 px, blanco al 22 % con filo al 35 %; ícono ⏸ (dos rayas) y ▶ en pausa. Capa 86. */
+body.onb-barrio #view section.onb-barrio>.fl-pausa{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:30;
+  width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;display:grid;place-items:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body.onb-barrio #view section.onb-barrio>.fl-pausa::before{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+body.onb-barrio #view section.onb-barrio>.fl-pausa:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+body.onb-barrio #view section.onb-barrio>.fl-pausa i{position:relative;display:block;width:8px;height:10px;box-sizing:border-box;border:0;border-left:3px solid #fff;border-right:3px solid #fff}
+body.onb-barrio #view section.onb-barrio>.fl-pausa.fl-pausa-on i{width:0;height:0;border:0;border-left:9px solid #fff;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;margin-left:2px}
+@media (prefers-reduced-motion:reduce){body.onb-barrio #view section.onb-barrio>.fl-pausa{display:none}}
+/* La línea de términos no se mete bajo el botón (a 320 px «Términos de uso» caía en su esquina): debajo de 360 px, mismo aire a los dos lados para que siga centrada; de 360 en adelante no hace falta. */
+@media (max-width:359px){body.onb-barrio #view section.onb-barrio:has(>.fl-pausa) .onb-priv.lg-onb{padding-inline:40px}}
+@media (prefers-reduced-motion:reduce){body.onb-barrio #view section.onb-barrio:has(>.fl-pausa) .onb-priv.lg-onb{padding-inline:0}}
+
 /* v8 · v8/css/70-donar.css */
 /* Forma de donar (82-donar.js; spec 6v8.52). La línea al pie de Ajustes y la hoja que abre.
    Colores y letra: los de Ajustes y sus hojas (--cr-muted, --cr-indigo, --cr-hair, --cr-ui), que son los mismos de día y de noche. */
@@ -9693,34 +9708,51 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   correr();
 })();
 
-/* v8 · v8/js/86-franja-cinco.js */
-/* v8 · spec 6v8.57 (P141, revisión de seguridad y accesibilidad A3; WCAG 2.2.2): la franja de dibujos de la bienvenida
-   («Objetos flotando», fila 28) se mueve 5 s y queda quieta. En el último medio segundo se frena (playbackRate baja a 0)
-   y a los 5 s cada animación sin fin de la franja queda en pausa donde está, sin salto. La salida («Empezar», las cortinas)
-   usa animaciones con fin: no se tocan. Si la app vuelve a armar la franja (Atrás, girar, tema, idioma), son animaciones
-   nuevas y cuentan otros 5 s. Con «Reducir movimiento» la franja ya no se mueve: no hay nada que parar.
-   window.__v8Franja5 === false apaga la capa (así se mide contra la franja de antes). */
+/* v8 · v8/js/86-franja-pausa.js */
+/* v8 · spec 6v8.57 (P141, WCAG 2.2.2; Wil 23 nov 20:26:27Z «Sí, así», tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG7JchXnqWFAh5qXENnrXqiy):
+   la franja de dibujos de la bienvenida («Objetos flotando», fila 28) se mueve hasta que la persona toca la pausa: un botón
+   redondo chico, fijo abajo a la derecha (forma en v8/css/64-franja-pausa.css), ⏸ mientras se mueve y ▶ en pausa, sin texto a la
+   vista; el lector dice fl_pause / fl_play. Pausa = cada animación sin fin de la franja en pausa donde está, sin salto. La pausa
+   dura mientras la app esté abierta: si la franja se arma otra vez (Atrás, girar, tema, idioma) sigue en pausa; al recargar vuelve
+   a moverse; no se guarda nada. Con «Reducir movimiento» no hay botón. La salida de «Empezar» usa animaciones con fin: no se tocan.
+   window.__v8FranjaPausa === false apaga la capa (MUTANTE=1 de pruebas/v8/franja-pausa.cjs). Reemplaza la parada sola a los 5 s. */
 (function () {
-  var MUEVE = 5000, FRENA = 500, visto = new WeakMap();
-  function sinFin(a) { var e = a.effect; return e && e.getTiming && e.getTiming().iterations === Infinity; }
-  function mirar() {
-    if (window.__v8Franja5 === false) return;
-    var cielos = document.querySelectorAll('.fl-cielo');
-    if (!cielos.length) return;
-    var ahora = performance.now();
-    [].forEach.call(cielos, function (c) {
-      if (!c.getAnimations) return;
-      c.getAnimations({ subtree: true }).forEach(function (a) {
-        if (!sinFin(a) || a.playState === 'paused') return;
-        if (!visto.has(a)) visto.set(a, ahora);
-        var t = ahora - visto.get(a);
-        if (t >= MUEVE) { a.pause(); a.playbackRate = 1; return; }
-        if (t >= MUEVE - FRENA) a.playbackRate = Math.max(0.05, (MUEVE - t) / FRENA);
-      });
-    });
+  try {
+    Object.assign(I18N.es, { fl_pause: 'Pausar', fl_play: 'Seguir' });
+    Object.assign(I18N.en, { fl_pause: 'Pause', fl_play: 'Play' });
+  } catch (e) {}
+  let pausada = false;
+  const quieto = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  const sinFin = a => { const e = a.effect; return !!(e && e.getTiming && e.getTiming().iterations === Infinity); };
+  function aplicar(c) {
+    if (!c || !c.getAnimations) return;
+    c.getAnimations({ subtree: true }).forEach(a => { if (!sinFin(a)) return; if (pausada && a.playState !== 'paused') a.pause(); else if (!pausada && a.playState === 'paused') a.play(); });
   }
-  setInterval(mirar, 50);
-  window.__v8Franja5Mirar = mirar;
+  function pintar(b) {
+    const k = pausada ? 'fl_play' : 'fl_pause';
+    b.setAttribute('aria-label', t(k)); b.setAttribute('aria-pressed', pausada ? 'true' : 'false');
+    b.classList.toggle('fl-pausa-on', pausada);
+  }
+  function mirar() {
+    if (window.__v8FranjaPausa === false) return;
+    const sec = document.querySelector('#view section.onb-barrio'), c = sec && sec.querySelector(':scope>.fl-cielo');
+    let b = document.querySelector('#view .fl-pausa');
+    if (!sec || !c || quieto()) { if (b) b.remove(); return; }
+    if (!b || b.parentNode !== sec) {
+      if (b) b.remove();
+      b = document.createElement('button'); b.type = 'button'; b.className = 'fl-pausa';
+      b.innerHTML = '<i aria-hidden="true"></i>';
+      b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pausada = !pausada; pintar(b); aplicar(document.querySelector('#view .fl-cielo')); });
+      sec.appendChild(b);
+    }
+    pintar(b);
+    if (sec.querySelector('.fl-obj[data-salida]')) return;   // saliendo con «Empezar»: no se toca nada
+    aplicar(c);
+  }
+  window.__v8FranjaPausaMirar = mirar;
+  (window.__v8runs = window.__v8runs || []).push(mirar);   // 06-render-al-momento.js lo corre al terminar render()
+  const arrancar = () => { const v = document.getElementById('view'); if (v) new MutationObserver(mirar).observe(v, { childList: true, subtree: true }); mirar(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar); else arrancar();
 })();
 
 /* v8 · v8/js/87-sin-dia.js */
