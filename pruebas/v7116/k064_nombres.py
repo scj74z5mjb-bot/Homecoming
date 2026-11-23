@@ -79,7 +79,11 @@ PRECOND = r"""()=>{const ds=S.debts,budget=S.budget,method=S.method,h=[],g=goneS
   const nm=L=>(L||[]).filter(i=>ds[i]&&liveName(ds[i])).map(i=>ds[i].name);
   return {more0:more0(E,budget,g),g,mes1:(h[0]||[]).map(i=>ds[i]&&ds[i].name),mes1_nombrables:nm(h[0]),mes2_nombrables:nm(h[1])}}"""
 PLAN = r"""()=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();const c=document.getElementById('planCard'),o=document.getElementById('planOrder');
-  return {card:c&&c.checkVisibility()?N(c.innerText):'',orden:o&&o.checkVisibility()?N(o.innerText):''}}"""
+  /* v8 (fila 31, «El camino a casa»; 23 nov): #planOrder solo muestra «Terminás…» y la frase «Lo de más va a…» queda en el texto escondido;
+     lo que se ve son las paradas resaltadas (.rc-va). Con el camino se lee la frase de textContent y aparte las paradas a la vista. */
+  const ruta=document.querySelector('#view .rc-ruta');
+  const va=ruta?[...ruta.querySelectorAll('.rc-va .rc-nombre')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>N(e.innerText)):null;
+  return {card:c&&c.checkVisibility()?N(c.innerText):'',orden:o&&o.checkVisibility()?N(ruta?o.textContent:o.innerText):'',va}}"""
 VISTA = r"""()=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();const v=document.getElementById('view');return N(v?v.innerText:'')}"""
 JS_PASO = ("n=>{closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<n;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose][data-m='+S.method+']')"
            "||document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}return wiz&&wiz.step}")
@@ -136,6 +140,9 @@ def c_frase(k):
         R['info_precondicion'] = pre
         C.ok(R, 'control_sigue_siendo_el_caso_more0_y_una_sola_nombrable_en_el_mes_1', pre['more0'] is True and len(pre['mes1_nombrables']) == 1, pre)
         C.ok(R, f'tu_plan_dice_{nueva}', frase(p['orden']) == nueva, p['orden'])
+        if p['va'] is not None:   # v8: las paradas resaltadas del camino son las mismas que nombra la frase
+            quiere = re.split(r', | y ', nueva[len('Lo de más va a '):-1])
+            C.ok(R, 'v8_las_paradas_resaltadas_son_' + ', '.join(quiere), sorted(p['va']) == sorted(quiere), p['va'])
         R['errores'] = errs
         pv, ppv, ev = await leer_plan(b, c, C.v115())
         C.ok(R, 'control_la_v7115_dice_la_otra_columna', frase(ppv['orden']) == vieja, ppv['orden'])
