@@ -98,7 +98,9 @@
   // 2 g · sube la copia tal cual (lo último juntado), con un w nuevo: quita la marca b. Si no sale, la vuelta siguiente lo intenta otra vez.
   async function subirIgual(sy) {
     const t0 = Date.now(); while (syncBusy && Date.now() - t0 < 10000) await new Promise(r => setTimeout(r, 50));
-    if (SY !== sy || syncBusy || borrando || sy.ver == null || !sy.base) return;
+    // Revisión 23 nov (A): con una subida pendiente no sube la copia; si no, su PUT pisa sy.pend y el 409 lo borra (vuelve syn-02 y el saldo
+    // cuenta un pago dos veces). La vuelta siguiente manda primero la pendiente. Con una copia dañada (6cc.2.3) no sube nada.
+    if (SY !== sy || syncBusy || borrando || sy.ver == null || !sy.base || sy.pend || hasBadCopy()) return;
     syncBusy = true;
     try {
       const K = await syncKeys(sy.r), plan = JSON.parse(sy.base);
