@@ -307,6 +307,7 @@ async def m_01(E, o):
         await P.cerrar()
 
 PRESUPUESTO_SHA256 = 'd25ed42fd8dc08369e811243270add4d8109f85fa36aa1e38a6d7391207c0240'   # app/presupuesto.html en 46f5f1d
+PRESUPUESTO_BOR_SHA256 = '08a9edb6cd279cc0e87575fb5935f0a67b08cd43180b826525803a1fd47ab9d6'   # borradores/presupuesto.html en 667b86e8 (K077)
 
 
 # (nombre, JS que abre la hoja, selector del campo, número que trae al abrir o None si viene vacío)
@@ -435,7 +436,13 @@ async def m_02(E, o):
     if os.path.exists(ruta_pres):
         o.eq('app/presupuesto.html no cambia', hashlib.sha256(open(ruta_pres, 'rb').read()).hexdigest(), PRESUPUESTO_SHA256)
     else:
-        print('            (m-02: no hay app/presupuesto.html en esta app, se omite la revisión de su sha256)'); sys.stdout.flush()
+        # K077 (23 nov): desde la v7.113 (spec 6bl.5, 667b86e8) el borrador vive en borradores/presupuesto.html, fuera del sitio. Se vigila ahí,
+        # con el sha256 del archivo de 667b86e8 (lo cambiaron a propósito ab648260, e809796b y 5abde4b7, antes de moverlo).
+        ruta_bor = os.path.join(CARPETA, '..', 'borradores', 'presupuesto.html')
+        if os.path.exists(ruta_bor):
+            o.eq('borradores/presupuesto.html no cambia (desde 667b86e8)', hashlib.sha256(open(ruta_bor, 'rb').read()).hexdigest(), PRESUPUESTO_BOR_SHA256)
+        else:
+            print('            (m-02: no hay presupuesto.html ni en app/ ni en borradores/, se omite la revisión de su sha256)'); sys.stdout.flush()
 
 
 # ---------------------------------------------------------------- dónde se prueban las reglas de escritura (decimales, P8 b, borrar, cursor, pegar)
