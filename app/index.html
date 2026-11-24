@@ -9912,6 +9912,9 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   function poner(id, mirar) {
     const e = $i('wErr'), i = id && $i(id);
     if (off() || !e || !i || !enPaso() || !conTexto(e)) return;
+    // 6v8.66 punto 8 (hallazgo 1 de Revisión, 24 nov): con el campo escondido (en «compra a cuotas» no se ven el saldo, la tasa ni la póliza),
+    // el aviso se queda donde estaba antes de P199, sin borde
+    if (window.__v8ErrCampoMal !== 'escondido' && !i.getClientRects().length) { if (campo) soltar(); return; }   // __v8ErrCampoMal: solo la prueba (MUTANTE=2)
     document.querySelectorAll('.p199-err').forEach(x => { if (x !== i) x.classList.remove('p199-err'); });
     if (!marca || !marca.isConnected) { marca = document.createComment('p199'); e.before(marca); }
     fila(i).after(e); e.classList.add('p199-bajo'); i.classList.add('p199-err'); campo = id;
@@ -9943,6 +9946,9 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     if (!conTexto(e) || !enPaso()) { soltar(); return; }
     if (!$i(campo) || !e.classList.contains('p199-bajo')) poner(campo, false);
   }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+
+  // 6v8.66 punto 8: al cambiar el tipo con el aviso abierto, si su campo se esconde, el aviso vuelve a su lugar
+  if (typeof wizTypeUI === 'function') { const baseT = wizTypeUI; wizTypeUI = function () { const r = baseT.apply(this, arguments); const i = campo && $i(campo); if (window.__v8ErrCampoMal !== 'escondido' && i && !i.getClientRects().length) soltar(); return r; }; }
 
   // 2. «Anotar un pago extra»
   function extra() {
