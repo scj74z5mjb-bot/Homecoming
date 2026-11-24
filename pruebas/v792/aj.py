@@ -40,21 +40,21 @@ def sin_etiquetas(s):
     return re.sub(r'<[^>]+>', '', s)
 
 
-PLAN_EQ = {   # 6aj.1.4, tal cual, con {pay} y {interest}
-    'es': {'plan_eq': 'Con <strong>{pay}</strong> al mes, los intereses (unos <strong>{interest}</strong>) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con el banco cambia eso.',
-           'plan_eq_ins': 'Con <strong>{pay}</strong> al mes, los intereses y las pólizas (unos <strong>{interest}</strong>) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con el banco cambia eso.',
+PLAN_EQ = {   # 6aj.1.4, con {interest}; desde 6v8.76 (Wil 24 nov 19:00:47Z, «Los tres cambios») sin «Con {pay} al mes,» y con «quien te prestó»
+    'es': {'plan_eq': 'Los intereses (unos <strong>{interest}</strong> al mes) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con quien te prestó cambia eso.',
+           'plan_eq_ins': 'Los intereses y las pólizas (unos <strong>{interest}</strong> al mes) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con quien te prestó cambia eso.',
            'warn': 'así la deuda no baja.', 'st_t': 'Tu pago solo cubre los intereses', 'st_b': 'Así la deuda no baja. Mirá tu plan.'},
-    'en': {'plan_eq': 'With <strong>{pay}</strong> a month, the interest (about <strong>{interest}</strong>) takes all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to the bank changes that.',
-           'plan_eq_ins': 'With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) take all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to the bank changes that.',
+    'en': {'plan_eq': 'The interest (about <strong>{interest}</strong> a month) takes all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to whoever lent you the money changes that.',
+           'plan_eq_ins': 'The interest and insurance (about <strong>{interest}</strong> a month) take all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to whoever lent you the money changes that.',
            'warn': 'this way the debt does not go down.', 'st_t': 'Your payment only covers the interest', 'st_b': 'This way the debt does not go down. See your plan.'},
 }
-# lo que la v7.91 ya decía y sigue diciendo con el pago menor (v7.91, I18N plan_under / st_under_*), para los controles
+# lo que la v7.91 ya decía y sigue diciendo con el pago menor (v7.91, I18N plan_under / st_under_*), para los controles; desde 6v8.76, plan_under y plan_under_ins con el texto nuevo (sin {pay}, «quien te prestó»)
 PLAN_UNDER = {
-    'es': {'plan_under': 'Con <strong>{pay}</strong> al mes, los intereses (unos <strong>{interest}</strong>) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con el banco cambia eso.',
-           'plan_under_ins': 'Con <strong>{pay}</strong> al mes, los intereses y las pólizas (unos <strong>{interest}</strong>) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con el banco cambia eso.',
+    'es': {'plan_under': 'Los intereses (unos <strong>{interest}</strong> al mes) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con quien te prestó cambia eso.',
+           'plan_under_ins': 'Los intereses y las pólizas (unos <strong>{interest}</strong> al mes) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con quien te prestó cambia eso.',
            'st_t': 'Tu pago no cubre los intereses', 'st_b': 'Así la deuda crece. Mirá tu plan.'},
-    'en': {'plan_under': 'With <strong>{pay}</strong> a month, the interest (about <strong>{interest}</strong>) is more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.',
-           'plan_under_ins': 'With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) are more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.',
+    'en': {'plan_under': 'The interest (about <strong>{interest}</strong> a month) is more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to whoever lent you the money changes that.',
+           'plan_under_ins': 'The interest and insurance (about <strong>{interest}</strong> a month) are more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to whoever lent you the money changes that.',
            'st_t': 'Your payment does not cover the interest', 'st_b': 'This way the debt grows. See your plan.'},
 }
 MN_FREE = {'es': 'Ya no tenés deudas: te quedan {amount} más cada mes. Te sugiero apartar una parte.',   # 6aj.2.3
@@ -158,7 +158,7 @@ async def leer_k016(b, W, H, tema, lang, clave, debts, pago, esperado, R, pref):
         p = d['primero']
         ok(R, f'{pref}_deudas_texto_exacto', bool(p) and n(p['texto']) == esp, [n(p['texto']) if p else None, esp])
         ok(R, f'{pref}_deudas_warn', bool(p) and n(p['warn']) == PLAN_EQ[lang]['warn'], p and p['warn'])
-        ok(R, f'{pref}_deudas_dos_montos_en_negrita', bool(p) and p['strongs'] == [pay, inter], p and p['strongs'])
+        ok(R, f'{pref}_deudas_monto_en_negrita', bool(p) and p['strongs'] == [inter], p and p['strongs'])   # desde 6v8.76 (Wil 24 nov 19:00:47Z): {pay} ya no va en la frase; antes [pay, inter]
         ok(R, f'{pref}_deudas_una_sola_frase', d['n'] == 1, d['n'])
         ok(R, f'{pref}_hoy_titulo', h.get('hay') and n(h['titulo']) == PLAN_EQ[lang]['st_t'], [h.get('titulo'), PLAN_EQ[lang]['st_t']])
         ok(R, f'{pref}_hoy_texto', h.get('hay') and n(h['cuerpo']) == PLAN_EQ[lang]['st_b'], [h.get('cuerpo'), PLAN_EQ[lang]['st_b']])

@@ -37,6 +37,7 @@ from _v764 import con_estado  # noqa: E402
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FIX = os.path.join(AQUI, 'wi_v764.json')
 
+# job_t: desde 6v8.76 (Wil 24 nov 19:00:47Z, «Los tres cambios») dice «quien te prestó» / «whoever lent you the money» en vez de «el banco»
 TX = {'es': dict(goes='Va a {name}.', paid1='{name} queda pagada.', paidn='Quedan pagadas {names}.', all='Quedan pagadas todas tus deudas.',
                  c_paid1_next='{name} queda pagada. Los otros {rest} van a {next}.', c_paidn_next='Quedan pagadas {names}. Los otros {rest} van a {next}.',
                  c_all_fund='Quedan pagadas todas tus deudas. Los otros {rest} son tuyos: ponelos en tu ahorro.',
@@ -44,7 +45,7 @@ TX = {'es': dict(goes='Va a {name}.', paid1='{name} queda pagada.', paidn='Queda
                  more='Más al mes', plan='Va al plan', yours='Para vos', cover='Tu ahorro cubre', rest='Sale de tus pagos', later='Terminás después',
                  left='Te quedan', lasts='Alcanzan para', of_ess='de lo básico', cover_t='Tu ahorro lo cubre entero. El plan no se mueve.',
                  job_sub='lo básico y tus pagos',
-                 job_t='Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones.',
+                 job_t='Pagás solo lo básico y tus pagos, sin nada de más. Hablá con quien te prestó antes de fallar un pago: casi siempre quedan más opciones.',
                  how='Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: {parts}.',
                  m1='1 mes', mn='{n} meses', ess=r'\((.+?) de lo básico\)'),
       'en': dict(goes='It goes to {name}.', paid1='{name} gets paid off.', paidn='{names} get paid off.', all='All your debts get paid off.',
@@ -54,7 +55,7 @@ TX = {'es': dict(goes='Va a {name}.', paid1='{name} queda pagada.', paidn='Queda
                  more='More a month', plan='Goes to the plan', yours='For you', cover='Your savings cover', rest='Comes out of your payments', later='You finish later',
                  left='You have left', lasts='Enough for', of_ess='of essentials', cover_t='Your savings cover it all. The plan does not move.',
                  job_sub='essentials and your payments',
-                 job_t='You pay only essentials and your payments, nothing extra. Talk to your bank before you miss a payment: there are almost always more options.',
+                 job_t='You pay only essentials and your payments, nothing extra. Talk to whoever lent you the money before you miss a payment: there are almost always more options.',
                  how='Log it on Today, in “Log an extra payment”, once per debt: {parts}.',
                  m1='1 month', mn='{n} months', ess=r'\((.+?) of essentials\)')}
 NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde', 'Tienda']
