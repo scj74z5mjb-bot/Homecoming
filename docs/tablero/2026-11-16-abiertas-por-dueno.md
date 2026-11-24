@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 70 filas abiertas o en curso.
+Total: 71 filas abiertas o en curso.
 
 ## App (20)
 
@@ -34,7 +34,6 @@ Total: 70 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P197: Revisar la interfaz con Mobbin
-- P199: El mensaje de error sale lejos del campo
 - P200: Los mismos datos se llaman distinto en dos pantallas
 - P201: El número grande lleva su rótulo debajo y en letra chica
 - P202: Cada deuda trae tres datos y una suma en un renglón chico
@@ -43,13 +42,15 @@ Total: 70 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P206: «Lo que te queda» necesita una explicación larga
 - P207: Una frase que no se entiende a la primera
+- P208: Bienvenida: números más grandes
 
-## App · constructor v8 (21)
+## App · constructor v8 (22)
 
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - P198: «Borrar» no se ve como una acción que no se deshace (en curso)
+- P199: El mensaje de error sale lejos del campo (en curso)
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - K106: Punto blanco en «Tu lista»
