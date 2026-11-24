@@ -8924,3 +8924,13 @@ Comprobado en la app el 24 nov (constructor, `esscamino.cjs` en el scratchpad, p
 1. En la pregunta «¿Borrar todo?» (`reset_confirm`, y `reset_confirm_sync` con el respaldo encendido) el botón «Borrar» (`erase`) va en el rojo de «Quitar» (`.btn.danger`, `--red`), como la pregunta de quitar una deuda.
 2. Ningún texto cambia. «Cancelar» y lo que hace cada botón quedan igual.
 3. Interruptor: `window.__v8BorrarRojo = false` (capa 91). Prueba: `v8/borrarrojo.cjs`, que mide también el contraste del rojo con su letra de día y de noche (CLAUDE.md, «Contraste»: 2,4:1 de noche antes de la v7.65).
+
+### 6v8.66 · P199: el error debajo de su campo (Wil 24 nov 04:14Z, 10:14 p. m. de Costa Rica, «Sí, así» en la tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8V5wEqSUtYETiZLbvsXWtd del hilo de Diseño; hallazgo 2, parte A, de la revisión con Mobbin)
+Cambia, solo en estos dos lugares, «nada cambia de lugar» de 6v8.1 (filas 18 y 22), «en el mismo lugar» de 6r.4 b y «nada visual nuevo» de 116-Q14. Ningún texto cambia y no hay texto nuevo.
+1. Armá tu plan, pasos 1 y 2 (`wiz.step` 1 y 2): cuando el aviso de `#wErr` es de un campo (`failAt(id, …)` con `ERR_AT[id] === 'wErr'`, o `wizErr(m, f)` con campo; los avisos del paso 1 que no traen campo en el código se leen por su texto: «Falta cuánto debés.» `wz_err_bal` → `wBal`, también al tocar «Agregar» con todo vacío como en la maqueta de Diseño; `wz_err_rate` → `wApr`; `wz_err_min` → `wMin`; `wz_err_due` → `wDue`; `wz_err_left` → `wLeft`; el foco no cambia), el aviso sale debajo de ese campo, o debajo de su fila si el campo va en una fila de dos (`.two`), a 8 px. El campo lleva el borde en el rojo del aviso. La letra y el color del aviso no cambian.
+2. Un aviso de `#wErr` sin campo (por ejemplo «Anotá al menos una deuda.», `wz_err_none`) se queda donde estaba, encima del botón. Si antes hubo un aviso de campo, `#wErr` vuelve a ese lugar. Cuando el aviso se borra (la persona escribe), el borde rojo se quita.
+3. Si la pantalla se vuelve a dibujar con el aviso abierto (tema, idioma), el aviso sigue debajo de su campo.
+4. «Anotar un pago extra»: el aviso de pasarse de todas las deudas (`#xPrev.warn`) sale debajo de «Monto» (`xAmt`), a 8 px. El borde rojo de `xAmt` ya existía. La sugerencia de a dónde va lo que sobra (`#xPrev.hint`, 6aa.1) no es un error y se queda donde está.
+5. No entra: la hoja de una deuda (`dErr`), «Agregué» y «Saqué» (`fErr`), los avisos de abajo (`toast`), la pregunta de la tasa, la sugerencia de 6aa y «Ya pagué».
+6. Dicho a Wil por Diseño antes del voto: en Armá tu plan la pantalla sube hasta el campo y el botón puede quedar fuera de la vista.
+7. Interruptor: `window.__v8ErrCampo = false` (capa 92). Prueba: `v8/errcampo.cjs`.

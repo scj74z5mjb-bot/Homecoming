@@ -1,0 +1,4 @@
+/* spec 6v8.66 (P199): el error debajo de su campo, a 8 px; el campo con el borde en el rojo del aviso */
+#view>section.wiz .onb-err.p199-bajo{margin:8px 0 0}
+#view>section.wiz .p199-err{border-color:var(--cr-red)!important}
+#sheet #xPrev.p199-bajo{margin:8px 0 0}

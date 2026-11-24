@@ -2681,6 +2681,12 @@ body.onb-barrio #view section.onb-barrio>.fl-pausa.fl-pausa-on i{width:0;height:
 #sheet .tp-rows .p196-eye{margin:0;padding:0 0 2px}
 #sheet .tp-rows div.p196-fija{border-bottom:1px solid var(--hair);text-align:left} /* Revisión 24 nov, punto 4: la fila sin toque es un div; lleva la raya de .row-btn como el botón */
 
+/* v8 · v8/css/66-error-campo.css */
+/* spec 6v8.66 (P199): el error debajo de su campo, a 8 px; el campo con el borde en el rojo del aviso */
+#view>section.wiz .onb-err.p199-bajo{margin:8px 0 0}
+#view>section.wiz .p199-err{border-color:var(--cr-red)!important}
+#sheet #xPrev.p199-bajo{margin:8px 0 0}
+
 /* v8 · v8/css/70-donar.css */
 /* Forma de donar (82-donar.js; spec 6v8.52). La línea al pie de Ajustes y la hoja que abre.
    Colores y letra: los de Ajustes y sus hojas (--cr-muted, --cr-indigo, --cr-hair, --cr-ui), que son los mismos de día y de noche. */
@@ -9870,6 +9876,81 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     if (window.__v8BorrarRojo !== false && !danger && (msg === t('reset_confirm') || msg === t('reset_confirm_sync'))) danger = true;
     return base.call(this, msg, ok, danger, no);
   };
+})();
+
+/* v8 · v8/js/92-error-campo.js */
+/* spec 6v8.66 (P199; Wil 24 nov 04:14Z, «Sí, así», hallazgo 2 parte A de Diseño): el error debajo de su campo.
+   1. Armá tu plan, pasos 1 y 2: si el aviso de #wErr es de un campo (failAt con ERR_AT[id] === 'wErr', o wizErr(m, f)), #wErr pasa debajo
+      del campo (o de su fila de dos, .two) y el campo lleva el borde rojo (.p199-err). Un aviso sin campo devuelve #wErr a su lugar.
+      Al borrarse el aviso (la persona escribe) se quita el borde y #wErr vuelve. Si la pantalla se dibuja otra vez, se pone de nuevo.
+   2. «Anotar un pago extra»: #xPrev con .warn (pasarse de todas las deudas) va debajo de «Monto»; con .hint (la sugerencia, 6aa.1) vuelve.
+   Sin texto nuevo. window.__v8ErrCampo = false la apaga (MUTANTE=1 de pruebas/v8/errcampo.cjs). */
+(function () {
+  if (typeof failAt !== 'function' || typeof wizErr !== 'function' || typeof ERR_AT !== 'object') return;
+  const off = () => window.__v8ErrCampo === false;
+  const $i = id => document.getElementById(id);
+  const fila = i => i.closest('.two') || i.closest('.mn-amt') || i;
+  const enPaso = () => typeof wiz === 'object' && wiz && (wiz.step === 1 || wiz.step === 2) && !!document.querySelector('#view > section.wiz');
+  const conTexto = e => !!e && !!e.textContent.trim() && !e.querySelector('.sr');
+  let campo = null, marca = null;
+
+  function soltar() {
+    const e = $i('wErr');
+    document.querySelectorAll('.p199-err').forEach(x => x.classList.remove('p199-err'));
+    if (e && marca && marca.isConnected) marca.replaceWith(e); else if (marca && marca.isConnected) marca.remove();
+    if (e) e.classList.remove('p199-bajo');
+    marca = null; campo = null;
+  }
+  function poner(id, mirar) {
+    const e = $i('wErr'), i = id && $i(id);
+    if (off() || !e || !i || !enPaso() || !conTexto(e)) return;
+    document.querySelectorAll('.p199-err').forEach(x => { if (x !== i) x.classList.remove('p199-err'); });
+    if (!marca || !marca.isConnected) { marca = document.createComment('p199'); e.before(marca); }
+    fila(i).after(e); e.classList.add('p199-bajo'); i.classList.add('p199-err'); campo = id;
+    if (mirar) e.scrollIntoView({ block: 'center' });
+  }
+
+  const baseFail = failAt;
+  failAt = function (id) {
+    const r = baseFail.apply(this, arguments);
+    if (!off() && ERR_AT[id] === 'wErr') poner(id, true);
+    return r;
+  };
+  // los avisos viejos del paso 1 no traen campo (wizRead da f = ''): el campo sale de la clave del texto. Sin cambiar el foco.
+  const DE = { wz_err_bal: 'wBal', wz_err_rate: 'wApr', wz_err_min: 'wMin', wz_err_due: 'wDue', wz_err_left: 'wLeft' };
+  const deTexto = m => { if (typeof t !== 'function') return ''; const k = Object.keys(DE).find(k => t(k) === m); return k ? DE[k] : ''; };
+  const baseWiz = wizErr;
+  wizErr = function (m, f) {
+    const id = off() ? '' : (f || deTexto(m));
+    if (!off() && !id && campo) soltar();
+    const r = baseWiz.apply(this, arguments);
+    if (id) poner(id, true);
+    return r;
+  };
+
+  // el aviso se borra (la persona escribe) o la pantalla se dibuja otra vez
+  new MutationObserver(() => {
+    if (!campo) return;
+    const e = $i('wErr');
+    if (!conTexto(e) || !enPaso()) { soltar(); return; }
+    if (!$i(campo) || !e.classList.contains('p199-bajo')) poner(campo, false);
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+
+  // 2. «Anotar un pago extra»
+  function extra() {
+    const p = $i('xPrev'), i = $i('xAmt'), w = $i('xRestW'); if (!p || !i) return;
+    const abajo = !off() && p.classList.contains('warn') && p.textContent.trim() !== '';
+    if (abajo) { if (!p.classList.contains('p199-bajo')) { fila(i).after(p); p.classList.add('p199-bajo'); } }
+    else if (p.classList.contains('p199-bajo')) { p.classList.remove('p199-bajo'); if (w) w.before(p); }
+  }
+  if (typeof shExtra === 'function') {
+    const baseX = shExtra;
+    shExtra = function () {
+      const r = baseX.apply(this, arguments);
+      const p = $i('xPrev'); if (p) new MutationObserver(extra).observe(p, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true, characterData: true });
+      return r;
+    };
+  }
 })();
 /*v8:js:fin*/
 </script>
