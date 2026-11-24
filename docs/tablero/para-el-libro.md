@@ -1032,3 +1032,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 22:12:22Z (4:12 p. m. CR): P210, lo del mes que no alcanza para la póliza de un préstamo, «Guardar lo que alcanza» (va primero a la póliza; lo que falte queda pendiente del mes). Matemática congelada (P142).
 - 22:13Z, Wil: «con lo de la poliza hay que hacer un cambio, en costa rica una vez que la aceptas es parte de la cuota total». La regla de la póliza de P210 vuelve a revisión; «Guardar lo que alcanza» puede cambiar.
 - 22:13:46Z, Wil, idea (no voto): «simplificar mate y quitar póliza y que sea solo un valor contable para asuntos de control pero no más allá». El constructor mide los dos caminos y trae tarjeta.
+- 22:14:57Z (4:14 p. m. CR): la póliza, «Parte de la cuota, como hoy». No cambia la cuenta; la idea de quitarla queda descartada.
