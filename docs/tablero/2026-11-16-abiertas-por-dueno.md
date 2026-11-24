@@ -26,7 +26,7 @@ Total: 71 filas abiertas o en curso.
 - P130: Quitar nombres de marca (BCR)
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (15)
+## Diseño (14)
 
 - P133: Bienvenida con objetos flotando y más íconos
 - P134: Preguntas y puerta de la bienvenida en Vidrio
@@ -42,15 +42,15 @@ Total: 71 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P206: «Lo que te queda» necesita una explicación larga
 - P207: Una frase que no se entiende a la primera
-- P208: Bienvenida: números más grandes
 
-## App · constructor v8 (22)
+## App · constructor v8 (23)
 
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - P198: «Borrar» no se ve como una acción que no se deshace (en curso)
 - P199: El mensaje de error sale lejos del campo (en curso)
+- P208: Bienvenida: números más grandes
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - K106: Punto blanco en «Tu lista»
