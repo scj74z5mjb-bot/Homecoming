@@ -998,3 +998,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 00:40:32Z, Wil: «revisa con mobbin que podemos mejorar de nuestra interfaz y usabilidad … el diseño de vidrio es bueno pero hay cosas como esta … que no están al nivel esperado». P197 nueva (Diseño), después de P196.
 - 00:42:35Z, Wil en una tarjeta (P197): «Revisar antes; mejoras por voto». Cada hallazgo va marcado antes o después de la beta, y la beta no espera a los que no elija.
 - 01:32Z, Wil en una tarjeta de Diseño (P196): «La cuenta a la vista». «Te quedan» arriba del número, los días y la barra con lo que queda; «Fuera de lo básico» / «Outside the basics»; se va la nota de «Otros» (la «A. Dos filas» de P178). Pasa al constructor.
+- 01:56Z, Wil en una tarjeta de Diseño (P196): «Con lo que queda». Las barras de los grupos llenan con lo que queda. Un grupo pasado queda vacío con borde fino, sin rayas. Cambia lo del 28 oct (2B, D5, B6).
