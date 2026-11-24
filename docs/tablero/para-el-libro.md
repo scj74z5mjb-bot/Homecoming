@@ -1015,3 +1015,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 08:54Z, Revisión: que un pago «extra» no baje «Lo que te queda» es a propósito (K039 A, 2 nov). Pero la guía de quienes prueban y otros textos mandan anotar ahí plata del bolsillo. P210 nueva (Diseño, espera a Wil). K097 ya estaba decidido el 13 nov; la tarjeta D5 solo pregunta por el título.
 - 09:17Z, el constructor: P204 «Te falta repartir» construida (494e86fa). En curso hasta Revisión.
 - 09:22Z: dos errores con el teléfono sin poder guardar. K130: «Descargar respaldo» muestra el aviso de que no se pudo guardar; lo arregla el constructor. K131: tocar el tema saca el aviso; lo decide Wil.
+- 09:38Z: K130 arreglada en fcc7e4f0; espera a Revisión.

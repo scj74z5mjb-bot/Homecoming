@@ -52,7 +52,7 @@ Total: 75 filas abiertas o en curso.
 - P199: El mensaje de error sale lejos del campo (en curso)
 - P208: Bienvenida: números más grandes (en curso)
 - P209: Aplicar la auditoría de las instrucciones (en curso)
-- K130: «Descargar respaldo» dice que no se pudo guardar
+- K130: «Descargar respaldo» dice que no se pudo guardar (en curso)
 - K131: Tocar el tema saca el aviso «No se pudo guardar»
 - P204: Al repartir lo básico en grupos, no se ve cuánto falta (en curso)
 - K123: 116-Q54: el saldo baja dos veces
