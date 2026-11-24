@@ -8881,7 +8881,7 @@ Prueba: `v8/franja-pausa.cjs` (194 comprobaciones: 440/390/360/320, día y noche
 - **Debajo, con algo anotado en el período (`Sg + O > 0`):**
   5. El renglón «Lo básico» / «Essentials» (`mn_o_ess`, que ya existe) con `money(M)`. No se toca y no lleva «›» a la vista.
   6. El renglón «Lo gastado» / «Spent» (`pp_spent_k`, que ya existe) con `−money(Sg)`, sin raya debajo. Al tocarlo abre la lista de lo anotado que no es de «Otros» (`bgList('basico')`, las claves de `BG_IDS`), con el título «Lo básico» (`mn_o_ess`). Esto es decisión del constructor: la maqueta no dice el título. Hoy, sin «Otros», abre «Lo que anotaste», que es la misma lista.
-  7. Con `Sg = 0` y «Otros» anotado (**PROPUESTA**, la maqueta no lo dibuja; espera el voto de Wil): «Lo gastado ₡0», sin «−», sin «›» a la vista y sin toque. La raya entre renglones es la de siempre.
+  7. Con `Sg = 0` y «Otros» anotado (la maqueta no lo dibuja; **decidido por Wil el 24 nov 02:28:19Z, 8:28 p. m. de Costa Rica, opción A de la tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGMrK9E3TYxa8LA2HB1sgruf**; la B era quitar la fila hasta el primer gasto): «Lo gastado ₡0», sin «−», sin «›» a la vista y sin toque. La raya entre renglones es la de siempre.
   8. Con «Otros» en el período (`O > 0`), un bloque aparte, 20 px más abajo. Lleva el rótulo «Fuera de lo básico» / «Outside the basics» (clave nueva `bg_outside`, con la clase `eyebrow` de los rótulos de Tu plata) y debajo la fila «Otros» / «Other» (`bg_other`) con `money(O)`, sin línea chica. Al tocarla abre `bgList('otros')`, como hoy. Sin «Otros», ese bloque no sale.
 - **Sin nada anotado:** no hay renglones. Solo cambian los puntos 1 a 4.
 - «Repartí lo básico en grupos ›» queda abajo, como hoy.

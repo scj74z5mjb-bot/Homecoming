@@ -4,7 +4,7 @@
 //  con n y payday iguales a la cajita «Hasta tu día de pago» de Tu plata, la barra llena con X ÷ M (vacía si te pasaste);
 //  abajo: «Lo básico {M}» sin toque ni «›» a la vista, «Lo gastado −{Sg}» que abre la lista de lo básico, «Fuera de lo básico» y «Otros {O}»
 //  sin línea chica, 44 px, dentro y sin cortar, la resta M − Sg = número a la vista; los casos «te pasaste», «sin Otros» (sin el bloque),
-//  «nada anotado» (sin renglones) y Sg = 0 («Lo gastado ₡0» sin toque, PROPUESTA); con la capa apagada el número y Tu plata iguales;
+//  «nada anotado» (sin renglones) y Sg = 0 («Lo gastado ₡0» sin toque, voto A de Wil del 24 nov 02:28:19Z); con la capa apagada el número y Tu plata iguales;
 //  controles con grupos (sin cambio); quitar el último gasto deja la hoja al día (6v8.60 punto 5) y Escape devuelve el foco (punto 6).
 //  440/390/320, día y noche, ES y EN; consola sin errores. MUTANTE=1 (window.__v8Cuenta196 = false) y MUTANTE=2 («Lo básico» con toque y «›»)
 //  tienen que fallar. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/cuenta196.cjs
