@@ -88,13 +88,62 @@ def volcar(R, dif, prefijo):
         R[f'info_{prefijo}_{asp}_primeras'] = lst[:3]
 
 
+# K134 (24 nov) · Sin PRO (spec 6v8.45; Wil 19 nov 23:26Z «ya el PRO como tal no existe»; la coordinadora lo pasó a prueba el 24 nov 14:18Z): el eje
+# «PRO prendido / apagado» ya no existe. Un estado guardado con pro.on false (o sin S.pro) se ve prendido: el modelo toma on = true siempre, y la fila
+# «Presupuesto PRO · Activo ›» / «Presupuesto por grupo ›» de Tu plata se mide como ausente. Ninguna cifra cambia: G, X, M, Sg y O ya no dependían de on
+# salvo por «ok», que ahora sale de los grupos solos. SIN_PRO = False vuelve a la prueba de la v7.87 (para correrla contra una app de antes de la capa 69).
+SIN_PRO = os.environ.get('SIN_PRO', '1') != '0'
+
+
+# K134 · los toques de la v8 por donde la persona llega (o, si no hay camino, como en el recorrido del PRO, el precedente de K110 en _v780.leer)
+async def como_en_el_recorrido(pg):
+    """Fila 35: deja #bgCard y «Pegar lo del banco» como se ven en el recorrido del PRO (sin .tp-fuera) hasta el próximo render. None si no estaban fuera."""
+    return await pg.evaluate("""()=>{const b=document.getElementById('bgCard');if(!b||!b.classList.contains('tp-fuera'))return null;
+      const p=b.nextElementSibling&&b.nextElementSibling.classList.contains('pf-paste')?b.nextElementSibling:null;const junto=!p||p.classList.contains('tp-fuera');
+      b.classList.remove('tp-fuera');if(p)p.classList.remove('tp-fuera');return {junto}}""")
+
+
+async def anotar_un_gasto(pg):
+    """Fila 26 (6v8.1): «Anotar a mano» salió de Tu plata (lg-oculto); la persona llega por «Anotar» de la barra › «Anotar un gasto». True si abrió la hoja de anotar."""
+    if not await pg.evaluate("()=>!!document.querySelector('#nav [data-lg-anotar]')"):
+        return await U.tocar(pg, 'Anotar a mano', exacto=False, dentro='#view')
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}}"); await esperar(pg, 250)
+    await pg.click('#nav [data-lg-anotar]'); await esperar(pg, 500)
+    f = pg.locator('#sheet .an-fila[data-an=hand]')
+    if await f.count() != 1:
+        return False
+    await f.click(); await esperar(pg, 900)
+    return await pg.evaluate("()=>sheetOpen()&&SHCUR&&SHCUR.k!=='anotar'")
+
+
+async def tocar_pegar(pg):
+    """«Pegar lo del banco» (escondido en la beta, 6az.8; las pruebas lo encienden con HC_PEGAR). Con la fila 35 se va de la pantalla con la tarjeta y no tiene
+    otra entrada (lo anotó K110 en v780/c06 para Diseño): se toca como en el recorrido del PRO."""
+    await como_en_el_recorrido(pg)
+    return await U.tocar(pg, 'Pegar lo del banco', exacto=False, dentro='#view')
+
+
+async def tocar_lo_anotado(pg):
+    """«Lo que anotaste ›» (#bgAll). Con la fila 35, la fila que lo copia en la hoja «Lo básico» si está (con grupos); si no (sin grupos la hoja trae
+    «Lo gastado» y «Otros», 6v8.60), como en el recorrido del PRO."""
+    if await U.tarjeta_fuera(pg):
+        await U.abrir_lo_basico(pg)
+        f = pg.locator('#sheetBody [data-tp-src="#bgCard #bgAll"]')
+        if await f.count() == 1:
+            await f.scroll_into_view_if_needed(); await f.click(); await esperar(pg, 600)
+            return True
+        await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}}"); await esperar(pg, 250)
+        await como_en_el_recorrido(pg)
+    return await U.tocar(pg, 'Lo que anotaste', exacto=False, dentro='#view')
+
+
 # ---------------------------------------------------------------- el modelo (6ad.2, 6u.2 B0 a B9)
 def modelo87(est, hoy, mp):
     """6ad.2: hay tarjeta con inc > 0 y ess > 0, con el PRO prendido o apagado. Con el PRO prendido y grupos válidos (B0) todo igual a 6u;
     en cualquier otro caso con tarjeta, un solo grupo del tamaño de lo básico: M = ess, Sg = Σ a de los 5 grupos, O = Σ a de «Otros»,
     X = M − Sg, G = máx(0, Sg − M) + O. Sin tarjeta, G = 0."""
     pro = est.get('pro') if isinstance(est.get('pro'), dict) else {}
-    on = pro.get('on') is True
+    on = True if SIN_PRO else pro.get('on') is True      # K134 · Sin PRO (spec 6v8.45; Wil 19 nov 23:26Z): la capa 69 prende el PRO de todos, también al que lo guardó apagado
     inc, ess = mp['inc'], mp['ess']
     free = inc - ess - mp['debt'] - mp['fund'] - mp['yr']
     L, N, dias = periodo(hoy, est.get('payday', 1))
@@ -217,7 +266,11 @@ LEER2_JS = r"""()=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').repl
  const R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};
  const vis=e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};
  const v=document.getElementById('view'),bc=document.getElementById('bgCard');
- const btns=v?[...v.querySelectorAll('button,[data-action]')].filter(vis).map(b=>({t:N(b.textContent),a:b.getAttribute('data-action'),r:R(b),en:bc?bc.contains(b):false})):[];
+ /* K134 · v8, fila 35 (spec 6v8.1; como _v780.leer, K110): #bgCard y «Pegar lo del banco» de debajo salen de la pantalla (.tp-fuera) salvo en el recorrido
+    del PRO. Se leen como se ven ahí y se vuelven a esconder; junto: los dos se esconden juntos */
+ const pe=bc&&bc.nextElementSibling&&bc.nextElementSibling.classList.contains('pf-paste')?bc.nextElementSibling:null,v8f=!!bc&&bc.classList.contains('tp-fuera'),junto=!v8f||!pe||pe.classList.contains('tp-fuera');
+ if(v8f){bc.classList.remove('tp-fuera');if(pe)pe.classList.remove('tp-fuera')}
+ const btns=v?[...v.querySelectorAll('button,[data-action]')].filter(b=>vis(b)||b.matches('[data-action=pf-hand].lg-oculto')).map(b=>({t:N(b.textContent),a:b.getAttribute('data-action'),r:R(b),en:bc?bc.contains(b):false,oc:b.classList.contains('lg-oculto')})):[]; /* K134 · fila 26: «Anotar a mano» sigue en la página, escondido (lg-oculto); su entrada es «Anotar» de la barra */
  const q=document.getElementById('pfQuin');
  const bar=bc?bc.querySelector('.bg-big'):null;
  const vista=v?N(v.innerText):'';
@@ -226,7 +279,9 @@ LEER2_JS = r"""()=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').repl
  if(q){fuera=N(q.textContent);frase='';const abrio=!sheetOpen();if(abrio)shQuin();
    if(abrio||document.getElementById('pfQB1')){const ph=document.querySelector('#sheetBody p.body');frase=ph?N(ph.textContent):''}
    if(abrio)closeSheet(true)}
- return {btns,frase,fuera,barra:bar?R(bar):null,card:bc?R(bc):null,vista}}"""
+ const out={btns,frase,fuera,barra:bar?R(bar):null,card:bc?R(bc):null,vista,v8f,junto};
+ if(v8f){bc.classList.add('tp-fuera');if(pe)pe.classList.add('tp-fuera')}
+ return out}"""
 
 
 async def leer2(pg):
@@ -339,13 +394,19 @@ def comparar87(dif, m, Q, rd, r2, hoy_rd, D, lang, e=''):
             dif.verifica('botones', pegar[0]['r'][1] >= r2['card'][3] - 1, f'{e}«Pegar lo del banco» no está debajo de la tarjeta')
         mano = en_vista(T('pf_hand'))
         dif.verifica('botones', len(mano) == 1, lambda: f'{e}«{T("pf_hand")}» sale {len(mano)} veces')
-        if mano and pegar:
+        if mano and pegar and not mano[0].get('oc'):      # K134 · con la fila 26 «Anotar a mano» no se ve en Tu plata: no hay orden que medir
             dif.verifica('botones', mano[0]['r'][1] > pegar[0]['r'][1], f'{e}«Anotar a mano» no está al final (debajo de lo pegado)')
         # la frase del ✓ debajo del total de «Tu mes»
         mes = rd['mes']
         dif.verifica('tumes', mes is not None and mes['hint'] is not None, f'{e}falta la frase del ✓ de «Tu mes» con tarjeta (6ad.3)')
     # la fila del PRO al final de Tu plata (apagado: «Presupuesto por grupo ›»; prendido: «Presupuesto PRO · Activo ›»)
-    if m['on']:
+    if SIN_PRO:
+        # K134 · Sin PRO (6v8.45 punto 3): la fila del PRO sale de Tu plata; ni «Presupuesto PRO · Activo ›» ni «Presupuesto por grupo ›» que lleve a la hoja del PRO
+        f = [b for b in btns if b['a'] == 'pf-pro' or T('pp_off_t').casefold() in b['t'].casefold()]   # «Presupuesto PRO» / «PRO budget» (pf_active solo, «On», cae dentro de «month»)
+        dif.verifica('filaPro', not f, lambda: f"{e}sin el PRO sigue la fila del PRO: {[b['t'] for b in f]}")
+        dif.verifica('filaPro', not any('Anotá lo que gastás' in b['t'] or 'Log what you spend' in b['t'] for b in btns), f'{e}sigue la fila vieja «Anotá lo que gastás»')
+        dif.verifica('fila35', r2.get('junto', True), f'{e}fila 35: #bgCard salió de la pantalla y «Pegar lo del banco» no salió con ella')
+    elif m['on']:
         f = [b for b in btns if b['a'] == 'pf-pro' or T('pp_off_t').casefold() in b['t'].casefold()]
         dif.verifica('filaPro', any(T('pf_active').casefold() in b['t'].casefold() and T('pp_off_t').casefold() in b['t'].casefold() for b in f),
                      lambda: f"{e}PRO prendido y falta «{T('pp_off_t')} · {T('pf_active')} ›»: {[b['t'] for b in f]}")

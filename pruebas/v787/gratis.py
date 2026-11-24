@@ -127,7 +127,8 @@ async def g01(nueva):
                 m = modelo87(e, hoy, mp)
                 bs = await pg.evaluate("()=>bgState()")
                 lq = await pg.evaluate("()=>({left:leftNow(),free:freeCash()})")
-                for k, esp in (('on', on), ('ok', on and grpv and ess == 800000 and inc > 0), ('card', inc > 0 and ess > 0), ('M', 800000 if ess else 0),
+                # K134 · Sin PRO (6v8.45): on es true aunque se haya guardado apagado, y ok sale solo de los grupos; las cifras no cambian
+                for k, esp in (('on', True if SIN_PRO else on), ('ok', (SIN_PRO or on) and grpv and ess == 800000 and inc > 0), ('card', inc > 0 and ess > 0), ('M', 800000 if ess else 0),
                                ('Sg', 150000), ('O', 30000), ('X', (800000 if ess else 0) - 150000), ('G', 30000 if (inc > 0 and ess > 0) else 0)):
                     # los números del lado derecho están escritos a mano en la prueba (arriba); el modelo debe estar de acuerdo
                     ok(R, 'bgState_a_mano', bs.get(k) == esp and type(bs.get(k)) is type(esp), lambda k=k, esp=esp, bs=bs: f"{etq}{k}: {bs.get(k)!r} ≠ {esp!r}")
@@ -201,7 +202,7 @@ async def g02(nueva):
     ok(R, 'B0_botones', any('Anotar a mano' in b['t'] for b in r2['btns']) and any('Pegar lo del banco' in b['t'] for b in r2['btns']), lambda: [b['t'] for b in r2['btns']])
 
     async def anotar(grupo, monto):
-        a = await U.tocar(pg, 'Anotar a mano', exacto=False, dentro='#view')
+        a = await anotar_un_gasto(pg)
         b = await U.tocar(pg, grupo, dentro='#sheet')
         c = await U.escribir(pg, 0, str(monto))
         d = await U.tocar(pg, 'Anotar', dentro='#sheet')
@@ -212,7 +213,7 @@ async def g02(nueva):
     ok(R, 'B1_anotar_comida', await anotar('Comida', 150000))
     s = await S_(pg)
     ok(R, 'B1_guardado', isinstance(s.get('pro'), dict) and len(gs_(s)) == 1 and gs_(s)[0]['a'] == 150000 and gs_(s)[0]['k'] == 'comida'
-       and s['pro'].get('on') is not True, lambda: s.get('pro'))
+       and (s['pro'].get('on') is True if SIN_PRO else s['pro'].get('on') is not True), lambda: s.get('pro'))   # K134 · Sin PRO: la capa 69 lo dejó prendido; antes, anotar no lo prendía
     dif, m, Q, rd, r2, hoy_rd = await rev(None, 'B1 ', aplicar=False)
     ok(R, 'B1_tarjeta_baja', card_de(rd)['big'] == '₡650,000' and rd['queda']['big'] == '₡250,000', lambda: f"{card_de(rd)['big']} {rd['queda']}")
     ok(R, 'B1_lo_anotaste', any('Lo que anotaste' in b['t'] and '₡150,000' in b['t'] for b in r2['btns']), lambda: [b['t'] for b in r2['btns']])
@@ -226,7 +227,7 @@ async def g02(nueva):
 
     # -- pegar lo del banco: un comercio nuevo cae en «Otros» (6ad.1 «lo anotado en Otros») y «Otros» no mueve el número grande de la tarjeta (X = M − Sg)
     big_antes = card_de(rd)['big']
-    await U.tocar(pg, 'Pegar lo del banco', exacto=False, dentro='#view')
+    await tocar_pegar(pg)
     await U.escribir(pg, 0, 'BAC: compra por ₡15,250 en AUTOMERCADO')
     await U.tocar(pg, 'Anotar', dentro='#sheet')
     await esperar(pg, 400)
@@ -246,7 +247,7 @@ async def g02(nueva):
     e = est6ad(gastos=gs)
     dif, m, Q, rd, r2, hoy_rd = await rev(e, 'C0 ')
     ok(R, 'C0_fila', any('Lo que anotaste' in b['t'] and '₡110,000' in b['t'] for b in r2['btns']), lambda: [b['t'] for b in r2['btns']])
-    ok(R, 'C1_abre_lista', await U.tocar(pg, 'Lo que anotaste', exacto=False, dentro='#view'))
+    ok(R, 'C1_abre_lista', await tocar_lo_anotado(pg))
     h = await U.hoja(pg)
     esp = sorted(m['cuenta'], key=lambda x: x['d'], reverse=True)
     ok(R, 'C1_titulo', 'Lo que anotaste' in h.get('titulo', '') and '₡110,000' in h.get('texto', ''), lambda: h.get('texto'))
@@ -277,7 +278,7 @@ async def g02(nueva):
     # -- regla 6 (esc): nombres con HTML en «Lo que anotaste ›» (lista «all») y en la hoja del gasto: se ven como texto y no se ejecutan
     e = est6ad(on=False, gastos=gastos_hostiles())
     dif, m, Q, rd, r2, hoy_rd = await rev(e, 'X0 ')
-    ok(R, 'X1_abre_lista', await U.tocar(pg, 'Lo que anotaste', exacto=False, dentro='#view'))
+    ok(R, 'X1_abre_lista', await tocar_lo_anotado(pg))
     v = await leer_xss(pg)
     ok(R, 'X1_lista_como_texto_y_sin_ejecutar', xss_ok(v), lambda: f'lista «all»: {v}')
     for nom, frag, ver_img, ver_b in (('img', 'onerror', True, False), ('b', '<b>x</b>', False, True)):
@@ -287,7 +288,7 @@ async def g02(nueva):
         await U.tocar(pg, 'Listo', exacto=False, dentro='#sheet')        # vuelve a la lista de donde se abrió
         await esperar(pg, 300)
         if not (await U.hoja(pg)).get('abierta') or 'Lo que anotaste' not in (await U.hoja(pg)).get('titulo', ''):
-            await cerrar(pg); await U.tocar(pg, 'Lo que anotaste', exacto=False, dentro='#view')
+            await cerrar(pg); await tocar_lo_anotado(pg)
     await cerrar(pg)
 
     R['errores'] = errs
@@ -308,21 +309,23 @@ async def g03(nueva):
         dif, m, Q, rd, r2, hoy_rd, _ = await revisar87(pg, e, reloj, D, etiqueta=etq)
         volcar(R, dif, 'g03')
         c = cob
-        for k in (('card' if m['card'] else 'sin_tarjeta'), ('on' if m['on'] else 'off'), ('ok' if m['ok'] else 'sin_grupos_validos'), ('sin_S.pro' if 'pro' not in e else 'con_S.pro'),
+        # K134 · Sin PRO: el modelo dice on siempre; la cobertura de «apagado» cuenta los estados GUARDADOS apagados (o sin S.pro), que la app ahora prende
+        on_g = (isinstance(e.get('pro'), dict) and e['pro'].get('on') is True) if SIN_PRO else m['on']
+        for k in (('card' if m['card'] else 'sin_tarjeta'), ('on' if on_g else 'off'), ('ok' if m['ok'] else 'sin_grupos_validos'), ('sin_S.pro' if 'pro' not in e else 'con_S.pro'),
                   ('G>0' if m['G'] > 0 else 'G=0'), ('O>0' if m['O'] > 0 else 'O=0'), ('X<0' if m['X'] < 0 else 'X>=0'), ('queda<0' if m['queda'] < 0 else 'queda>=0'),
                   ('quincena' if Q else 'sin_quincena'), ('dolar' if m['cur'] == '$' else 'colon'), e['lang'], ('con_deudas' if e['debts'] else 'sin_deudas')):
             c[k] = c.get(k, 0) + 1
-        if m['card'] and not m['ok'] and m['on']:
+        if m['card'] and not m['ok'] and on_g:
             c['PRO_sin_grupos'] = c.get('PRO_sin_grupos', 0) + 1
-        if m['card'] and not m['on']:
+        if m['card'] and not on_g:
             c['PRO_apagado_con_tarjeta'] = c.get('PRO_apagado_con_tarjeta', 0) + 1
-        if m['card'] and not m['on'] and m['G'] > 0:
+        if m['card'] and not on_g and m['G'] > 0:
             c['PRO_apagado_con_G'] = c.get('PRO_apagado_con_G', 0) + 1
         if Q and Q['exacta'] and Q['move'] is not None:
             c['frase_pasa'] = c.get('frase_pasa', 0) + 1
         if Q and Q['exacta'] and Q['short'] is not None:
             c['frase_no_alcanza'] = c.get('frase_no_alcanza', 0) + 1
-        if Q and not m['on']:
+        if Q and not on_g:
             c['quincena_con_PRO_apagado'] = c.get('quincena_con_PRO_apagado', 0) + 1
     R['info_cobertura'] = cob
     minimo = 3 if N_AZAR >= 100 else 0
@@ -359,9 +362,16 @@ async def g04(nueva):
         f1, f2 = firma(rd1, r21, h1), firma(rd2, r22, h2)
         ok(R, 'iguales_prendido_y_apagado', f1 == f2, lambda: f'{etq}prendido {f1} ≠ apagado {f2}')
         ok(R, 'el_modelo_tambien_los_iguala', all(m1[k] == m2[k] for k in ('G', 'queda', 'pordia')), lambda: f"{etq}{m1['G']} {m2['G']}")
-        ok(R, 'prendido_es_ok_y_apagado_no', m1['ok'] and not m2['ok'] and rd1['bgState']['ok'] is True and rd2['bgState']['ok'] is False, lambda: f'{etq}{rd1["bgState"]["ok"]} {rd2["bgState"]["ok"]}')
-        ok(R, 'prendido_con_cajitas', bool(rd1['card'] and card_de(rd1)['cajas']), f'{etq}falta la tarjeta con cajitas con el PRO prendido')
-        ok(R, 'apagado_con_tarjeta_sin_cajitas', rd2['card'] is not None and not rd2['card']['cajas'], f'{etq}con el PRO apagado debe haber tarjeta sin cajitas')
+        if SIN_PRO:
+            # K134 · Sin PRO (6v8.45; la coordinadora, 24 nov 14:18Z: «g04 becomes on:false = on:true»): guardado apagado se ve prendido, así que los dos son ok
+            # y los dos tienen cajitas; antes «prendido_es_ok_y_apagado_no» y «apagado_con_tarjeta_sin_cajitas». La firma igual (arriba) sigue siendo la del invariante.
+            ok(R, 'guardado_apagado_tambien_es_ok', m1['ok'] and m2['ok'] and rd1['bgState']['ok'] is True and rd2['bgState']['ok'] is True, lambda: f'{etq}{rd1["bgState"]["ok"]} {rd2["bgState"]["ok"]}')
+            ok(R, 'prendido_con_cajitas', bool(rd1['card'] and card_de(rd1)['cajas']), f'{etq}falta la tarjeta con cajitas con el PRO prendido')
+            ok(R, 'guardado_apagado_con_las_mismas_cajitas', bool(rd2['card'] and card_de(rd2)['cajas']) and card_de(rd2)['cajas'] == card_de(rd1)['cajas'], f'{etq}guardado apagado, las cajitas no son las de prendido')
+        else:
+            ok(R, 'prendido_es_ok_y_apagado_no', m1['ok'] and not m2['ok'] and rd1['bgState']['ok'] is True and rd2['bgState']['ok'] is False, lambda: f'{etq}{rd1["bgState"]["ok"]} {rd2["bgState"]["ok"]}')
+            ok(R, 'prendido_con_cajitas', bool(rd1['card'] and card_de(rd1)['cajas']), f'{etq}falta la tarjeta con cajitas con el PRO prendido')
+            ok(R, 'apagado_con_tarjeta_sin_cajitas', rd2['card'] is not None and not rd2['card']['cajas'], f'{etq}con el PRO apagado debe haber tarjeta sin cajitas')
         dias.add(hoy)
         n_q += 1 if Q1 else 0
         n_G += 1 if m1['G'] > 0 else 0
@@ -490,6 +500,16 @@ async def g05(nueva):
 
 
 # ================================================================ g06
+# K134 (24 nov) · fila 35 (spec 6v8.1) con «Sin PRO» (6v8.45): «Repartí lo básico en grupos ›» vive en la hoja «Lo básico hasta tu día de pago» (k 'tpbg'),
+# que se abre con la fila «Lo básico» de «Tu mes». U.abrir_lo_basico pide filas de grupos (.tp-rows), que sin grupos válidos no hay; por eso aquí se exige
+# la hoja 'tpbg' y después la puerta. True solo si las dos se tocaron.
+async def repartir_por_toques(pg, T):
+    await U.abrir_lo_basico(pg)
+    if await pg.evaluate("()=>!(sheetOpen()&&SHCUR&&SHCUR.k==='tpbg')"):
+        return False
+    return await U.tocar(pg, T('bg_start'), exacto=False, dentro='#sheet')
+
+
 async def g06(nueva):
     R = {}
     gs = [gasto(1, '2026-10-26', 120000, 'casa'), gasto(2, '2026-10-26', 30000, 'comida'), gasto(3, '2026-10-27', 45000, 'otros', 'cosa')]
@@ -506,8 +526,10 @@ async def g06(nueva):
     ok(R, 'tarjeta_con_lo_anotado', any('Lo que anotaste' in b['t'] and '₡195,000' in b['t'] for b in r2['btns']), lambda: [b['t'] for b in r2['btns']])
     ok(R, 'no_sale_vacia', c is not None and tokens(c['texto']) != [], lambda: c and c['texto'])
     ok(R, 'queda_baja_por_otros', rd['queda']['big'] == '₡205,000', lambda: rd['queda'])
+    # K134 (24 nov): con la fila 35 (v8) #bgCard no se ve y la puerta ya no estaba en '#view': la prueba caía en «Locator.fill». Se toca donde la ve la
+    # persona (repartir_por_toques: Tu plata › «Lo básico» › la hoja 'tpbg' › «Repartí lo básico en grupos ›»).
     # la puerta abre «Cuánto va a cada grupo»; desde 6v8.68 (P204) la frase de arriba es «Te falta repartir {x} de {ess}.» y no «Hoy tenés {ess} de lo básico.»
-    ok(R, 'puerta_abre', await U.tocar(pg, T('bg_start'), exacto=False, dentro='#view'))
+    ok(R, 'puerta_abre', await repartir_por_toques(pg, T))
     h = await U.hoja(pg)
     ok(R, 'hoja_cuanto_va', T('bg_split_t') in h.get('texto', '') and 'Te falta repartir' in h.get('texto', '') and 'de ₡800,000.' in h.get('texto', ''), lambda: h.get('texto'))
     await cerrar(pg)
@@ -518,7 +540,7 @@ async def g06(nueva):
     volcar(R, dif, 'g06')
     antes = firma(rd, r2, hoy_rd)
     ok(R, 'antes_de_guardar_sin_cajitas', rd['card'] is not None and not card_de(rd)['cajas'] and rd['bgState']['ok'] is False and rd['bgState']['M'] == 800000, lambda: rd['bgState'])
-    ok(R, 'guardar_abre', await U.tocar(pg, T('bg_start'), exacto=False, dentro='#view'))
+    ok(R, 'guardar_abre', await repartir_por_toques(pg, T))
     campos = pg.locator('#sheet input[data-amt]')
     n_campos = await campos.count()
     ok(R, 'cinco_campos', n_campos == 5, f'{n_campos} campos de monto')
@@ -537,7 +559,7 @@ async def g06(nueva):
     ok(R, 'guardar_lo_basico_igual', est['essentials'] == 800000, est['essentials'])
     # montos que NO suman lo básico: Guardar cambia lo básico (B8), el modelo recalcula
     await aplicar_estado(pg, e2, RELOJ, tab='savings')
-    await U.tocar(pg, T('bg_start'), exacto=False, dentro='#view')
+    await repartir_por_toques(pg, T)
     campos = pg.locator('#sheet input[data-amt]')
     for i, v in enumerate((300000, 200000, 100000, 50000, 50000)):
         await campos.nth(i).fill(str(v))
@@ -561,12 +583,20 @@ async def g07(nueva):
     D = await diccionario(pg)
     T = lambda k, **v: tx6(D, 'es', k, **v)   # noqa: E731
 
+    async def hoja_tpbg(etq, clave, con_repartir=False):
+        """K134 · fila 35 (6v8.1) con el PRO prendido: «Lo básico» abre «Lo básico hasta tu día de pago» (k 'tpbg') con lo de la tarjeta; sin grupos, con «Repartí»."""
+        v = await pg.evaluate("()=>({k:sheetOpen()&&SHCUR?SHCUR.k:null,t:document.getElementById('sheetBody').innerText})")
+        ok(R, clave, v['k'] == 'tpbg' and (not con_repartir or T('bg_start') in v['t']), lambda: f"{etq}{v}")
+
     async def hoja_ess(etq):
         h = await U.hoja(pg)
         tt = h.get('texto', '')
         ok(R, 'ess_hoja_corta', h.get('abierta') and h.get('titulo') == T('st_ess_t') and any(c['id'] == 'eEss' for c in h['campos']), lambda: f'{etq}{h.get("titulo")!r} {tt!r}')
         ok(R, 'ess_guardar', 'Guardar' in [b['texto'] for b in h.get('botones', [])], lambda: f'{etq}{[b["texto"] for b in h.get("botones", [])]}')
-        ok(R, 'ess_puerta_pf_row', T('pf_row') in tt, lambda: f'{etq}{tt!r}')
+        if SIN_PRO:   # K134 · 6v8.45 punto 4: en la hoja corta la puerta «Presupuesto por grupo ›» solo va si lleva a lo básico (bg-go); la que iba a la hoja del PRO sale
+            ok(R, 'ess_puerta_pf_row', not (await pg.evaluate("()=>!!document.querySelector('#sheetBody [data-action=pf-pro]')")) and (T('pf_row') not in tt or await pg.evaluate("()=>!!document.querySelector('#sheetBody [data-action=bg-go]')")), lambda: f'{etq}{tt!r}')
+        else:
+            ok(R, 'ess_puerta_pf_row', T('pf_row') in tt, lambda: f'{etq}{tt!r}')
         R.setdefault('info_trae_Cambiar', {})[etq] = 'Cambiar' in tt
         return h
 
@@ -576,30 +606,50 @@ async def g07(nueva):
     n_ess = await pg.evaluate("()=>[...document.querySelectorAll('#view [data-action=ess]')].length")
     ok(R, 'puerta_en_tu_mes', n_ess >= 1, f'{n_ess} puertas ess en Tu plata')
     await pg.click('#view [data-action=ess]'); await esperar(pg, 600)
-    await hoja_ess('[PRO no, Tu mes] ')
-    # la puerta de abajo abre la hoja del PRO (sin el PRO)
-    ok(R, 'puerta_abre_hoja_pro', await U.tocar(pg, T('pf_row'), exacto=False, dentro='#sheet'))
-    h = await U.hoja(pg)
-    ok(R, 'hoja_pro', T('pp_off_t') in h.get('titulo', '') or T('pp_off_t') in h.get('texto', ''), lambda: h.get('texto'))
-    await cerrar(pg)
+    if SIN_PRO:
+        # K134 · Sin PRO: guardado apagado se ve prendido, así que «Lo básico» abre la hoja de la fila 35 (antes, la hoja corta con la puerta a la hoja del PRO).
+        # La hoja corta se sigue midiendo abajo (lo básico en 0); la puerta a la hoja del PRO y la hoja del PRO se miden como ausentes.
+        await hoja_tpbg('[guardado apagado, Tu mes] ', 'puerta_abre_hoja_pro')     # antes: tocar «Presupuesto por grupo» abría la hoja del PRO
+        await cerrar(pg)
+        await pg.evaluate("()=>shEss()"); await esperar(pg, 500)
+        await hoja_ess('[guardado apagado, hoja corta] ')
+        ok(R, 'hoja_pro', not await pg.evaluate("()=>!!document.querySelector('#view [data-action=pf-pro],#sheetBody [data-action=pf-pro],[data-action=pf-toggle]')"))
+        await cerrar(pg)
+    else:
+        await hoja_ess('[PRO no, Tu mes] ')
+        # la puerta de abajo abre la hoja del PRO (sin el PRO)
+        ok(R, 'puerta_abre_hoja_pro', await U.tocar(pg, T('pf_row'), exacto=False, dentro='#sheet'))
+        h = await U.hoja(pg)
+        ok(R, 'hoja_pro', T('pp_off_t') in h.get('titulo', '') or T('pp_off_t') in h.get('texto', ''), lambda: h.get('texto'))
+        await cerrar(pg)
     # PRO prendido: la puerta de Tu mes lleva a la tarjeta, no abre la hoja corta
     e = est6ad(on=True, grp=G800, gastos=[gasto(1, '2026-10-26', 20000, 'comida')])
     await aplicar_estado(pg, e, RELOJ, tab='savings')
     await pg.click('#view [data-action=ess]'); await esperar(pg, 700)
     h = await U.hoja(pg)
-    ok(R, 'pro_lleva_a_la_tarjeta', not h.get('abierta') and await pg.evaluate("()=>{const c=document.getElementById('bgCard');if(!c)return false;const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}"), lambda: h.get('texto'))
+    if SIN_PRO:   # K134 · fila 35: «la tarjeta» es la hoja «Lo básico» (antes bajaba a #bgCard, que ya no se ve)
+        await hoja_tpbg('[PRO, grupos] ', 'pro_lleva_a_la_tarjeta')
+    else:
+        ok(R, 'pro_lleva_a_la_tarjeta', not h.get('abierta') and await pg.evaluate("()=>{const c=document.getElementById('bgCard');if(!c)return false;const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}"), lambda: h.get('texto'))
     # PRO prendido SIN grupos: igual, a la tarjeta
     e = est6ad(on=True, grp=None)
     await aplicar_estado(pg, e, RELOJ, tab='savings')
     await pg.click('#view [data-action=ess]'); await esperar(pg, 700)
     h = await U.hoja(pg)
-    ok(R, 'pro_sin_grupos_lleva_a_la_tarjeta', not h.get('abierta'), lambda: h.get('texto'))
+    if SIN_PRO:
+        await hoja_tpbg('[PRO, sin grupos] ', 'pro_sin_grupos_lleva_a_la_tarjeta', con_repartir=True)
+        await cerrar(pg)
+    else:
+        ok(R, 'pro_sin_grupos_lleva_a_la_tarjeta', not h.get('abierta'), lambda: h.get('texto'))
     # la hoja corta con el PRO prendido: su puerta lleva a la tarjeta
     await pg.evaluate("()=>shEss()"); await esperar(pg, 500)
     ok(R, 'hoja_corta_pro_puerta', await U.tocar(pg, T('pf_row'), exacto=False, dentro='#sheet'))
     await esperar(pg, 600)
     h = await U.hoja(pg)
-    ok(R, 'hoja_corta_pro_puerta_va_a_tarjeta', not h.get('abierta') or T('bg_split_t') in h.get('texto', ''), lambda: h.get('texto'))
+    if SIN_PRO:   # K134 · fila 35: bg-go abre la hoja «Lo básico» (capa 52), no baja a la tarjeta
+        await hoja_tpbg('[hoja corta, PRO] ', 'hoja_corta_pro_puerta_va_a_tarjeta')
+    else:
+        ok(R, 'hoja_corta_pro_puerta_va_a_tarjeta', not h.get('abierta') or T('bg_split_t') in h.get('texto', ''), lambda: h.get('texto'))
     await cerrar(pg)
     # lo básico en 0 y sin el PRO: en las 4 pestañas, la puerta abre la hoja corta
     for tb in ('today', 'savings', 'progress', 'debts'):
@@ -632,22 +682,32 @@ async def g08(nueva):
     d1, m1, Q1, rd1, r21, h1, _ = await revisar87(pg, e, RELOJ, D, etiqueta='[PRO prendido, quincena] ')
     volcar(R, d1, 'g08_a')
     ok(R, 'a_antes_cajitas', rd1['quin'] is not None, 'no hay cajitas antes de apagar')
-    await U.tocar(pg, T('pp_off_t'), exacto=False, dentro='#view'); await esperar(pg, 500)
-    ok(R, 'a_apagar', await U.tocar(pg, T('pf_off'), exacto=False, dentro='#sheet'))
-    await esperar(pg, 600)
-    await cerrar(pg)
-    s = await S_(pg)
-    sp = s.get('pro') or {}
-    ok(R, 'a_apagado', sp.get('on') is False, sp.get('on'))
+    if SIN_PRO:
+        # K134 · Sin PRO (6v8.45; la coordinadora, 24 nov 14:18Z: «Activar» / «Apagar» se miden como ausentes): no hay fila del PRO ni «Apagar»; el PRO sigue prendido
+        ok(R, 'a_apagar', not await pg.evaluate("()=>!!document.querySelector('#view [data-action=pf-pro],[data-action=pf-toggle]')") and not await U.tocar(pg, T('pp_off_t'), exacto=False, dentro='#view'))
+        s = await S_(pg)
+        sp = s.get('pro') or {}
+        ok(R, 'a_apagado', sp.get('on') is True, sp.get('on'))      # antes: is False después de «Apagar»
+    else:
+        await U.tocar(pg, T('pp_off_t'), exacto=False, dentro='#view'); await esperar(pg, 500)
+        ok(R, 'a_apagar', await U.tocar(pg, T('pf_off'), exacto=False, dentro='#sheet'))
+        await esperar(pg, 600)
+        await cerrar(pg)
+        s = await S_(pg)
+        sp = s.get('pro') or {}
+        ok(R, 'a_apagado', sp.get('on') is False, sp.get('on'))
     ok(R, 'a_q_on_sigue', (sp.get('q') or {}).get('on') is True and len(sp.get('grp') or []) == 5 and len(sp.get('g') or []) == 2, lambda: sp)   # apagar no borra grupos, gastos ni la quincena (6ad.6/7)
     d2, m2, Q2, rd2, r22, h2, _ = await revisar87(pg, None, RELOJ, D, etiqueta='[PRO apagado con la quincena de antes] ', aplicar=False)
     volcar(R, d2, 'g08_a')
     ok(R, 'a_cajitas_siguen', rd2['quin'] is not None and Q2 is not None, f'cajitas: {rd2["quin"]}')
     ok(R, 'a_mismo_numero_que_prendido', firma(rd1, r21, h1) == firma(rd2, r22, h2), lambda: f'{firma(rd1, r21, h1)} ≠ {firma(rd2, r22, h2)}')
     # -- b. prender el PRO desde apagado, sin grupos: abre «Cuánto va a cada grupo»; cerrarla deja la tarjeta con la puerta
-    ok(R, 'b_prender', await U.tocar(pg, T('pf_row'), exacto=False, dentro='#view'))
-    await esperar(pg, 400)
-    await U.tocar(pg, T('pf_on'), exacto=False, dentro='#sheet'); await esperar(pg, 900)
+    if SIN_PRO:   # K134 · no hay «Presupuesto por grupo ›» que lleve a «Activar»
+        ok(R, 'b_prender', not await pg.evaluate("()=>!!document.querySelector('#view [data-action=pf-pro],[data-action=pf-toggle]')"))
+    else:
+        ok(R, 'b_prender', await U.tocar(pg, T('pf_row'), exacto=False, dentro='#view'))
+        await esperar(pg, 400)
+        await U.tocar(pg, T('pf_on'), exacto=False, dentro='#sheet'); await esperar(pg, 900)
     h = await U.hoja(pg)
     s = await S_(pg)
     ok(R, 'b_prendido', (s.get('pro') or {}).get('on') is True)
@@ -683,10 +743,15 @@ async def g08(nueva):
     # hoja de la fila del PRO sin S.pro
     e = est6ad(pro=False)
     await aplicar_estado(pg, e, RELOJ, tab='savings')
-    ok(R, 'c_hoja_pro_sin_pro', await U.tocar(pg, T('pf_row'), exacto=False, dentro='#view'))
-    h = await U.hoja(pg)
-    ok(R, 'c_hoja_pro_abre', T('pp_off_t') in h.get('texto', ''), lambda: h.get('texto'))
-    await cerrar(pg)
+    if SIN_PRO:   # K134 · sin S.pro la capa 69 lo crea prendido; no hay fila del PRO ni su hoja
+        ok(R, 'c_hoja_pro_sin_pro', not await pg.evaluate("()=>!!document.querySelector('#view [data-action=pf-pro],[data-action=pf-toggle]')"))
+        s = await S_(pg)
+        ok(R, 'c_hoja_pro_abre', isinstance(s.get('pro'), dict) and s['pro'].get('on') is True, lambda: s.get('pro'))
+    else:
+        ok(R, 'c_hoja_pro_sin_pro', await U.tocar(pg, T('pf_row'), exacto=False, dentro='#view'))
+        h = await U.hoja(pg)
+        ok(R, 'c_hoja_pro_abre', T('pp_off_t') in h.get('texto', ''), lambda: h.get('texto'))
+        await cerrar(pg)
     # -- d. la hoja del salario sin S.pro: pregunta «¿Cada cuánto te pagan?» a todos y guarda la quincena (pfQDirty, pfQSave sin S.pro)
     for lbl, e in (('sin S.pro, PRO apagado', est6ad(pro=False)), ('S.pro apagado', est6ad(on=False)), ('S.pro prendido', est6ad(on=True, grp=G800))):
         await aplicar_estado(pg, e, RELOJ, tab='savings')
@@ -720,7 +785,7 @@ async def g08(nueva):
         dif, m, Q, rd, r2, hoy_rd, _ = await revisar87(pg, None, RELOJ, D, etiqueta=f'[{lbl}, quincena guardada] ', aplicar=False)
         volcar(R, dif, 'g08_d')
         ok(R, f'd_{lbl}_cajitas', rd['quin'] is not None, lambda: f'{lbl}: no hay cajitas de la quincena después de guardarla')
-        on_antes = bool((e.get('pro') or {}).get('on') is True) if isinstance(e.get('pro'), dict) else False
+        on_antes = True if SIN_PRO else (bool((e.get('pro') or {}).get('on') is True) if isinstance(e.get('pro'), dict) else False)   # K134 · Sin PRO: prendido siempre
         ok(R, f'd_{lbl}_el_PRO_sigue_como_estaba', ((s.get('pro') or {}).get('on') is True) == on_antes, lambda: f'{lbl}: on {(s.get("pro") or {}).get("on")}')
     # -- e. los consejos de Tu plata (6ad.3): dependen de que haya tarjeta, no del PRO
     casos = [('PRO apagado con tarjeta', est6ad(on=False), 'pp_ct_mn1_b', 'ct_mn2p_b'), ('PRO prendido con tarjeta', est6ad(on=True, grp=G800), 'pp_ct_mn1_b', 'ct_mn2p_b'),
@@ -730,6 +795,8 @@ async def g08(nueva):
     for lbl, e, k1, k2 in casos:
         await aplicar_estado(pg, e, RELOJ, tab='savings')
         b = await pg.query_selector('#view [data-action=tour]')
+        if not b:   # K134 · v8: «¿Cómo funciona esta pantalla?» es el «?» de la barra de arriba, fuera de #view (como t70-t01)
+            b = await pg.query_selector('[data-action=tour][data-tt=savings]:not([hidden])')
         if not b:
             ok(R, 'e_hay_recorrido', False, f'{lbl}: no hay «¿Cómo funciona esta pantalla?»'); continue
         await b.scroll_into_view_if_needed(); await b.click(); await esperar(pg, 900)
@@ -737,7 +804,12 @@ async def g08(nueva):
         ok(R, 'e_consejo_1', t1 == tx(D, 'es', k1), lambda: f'{lbl}: {t1!r} ≠ {k1}')
         sig = await U.tocar(pg, 'Siguiente', exacto=False, dentro='body', espera=800)
         t2 = norm(await pg.evaluate("()=>(document.getElementById('tourB')||{}).textContent||''"))
-        ok(R, 'e_consejo_2', sig and t2 == tx(D, 'es', k2), lambda: f'{lbl}: {t2!r} ≠ {k2}')
+        # K134 · v8 (spec 6v8.29, capa 58): el paso «Tu mes» del recorrido dice rec_mn2p_b / rec_mn2_b en lugar de
+        # ct_mn2p_b / ct_mn2_b; la regla de 6ad.3 sigue igual: con tarjeta la «p», sin tarjeta la otra.
+        k2v = {'ct_mn2p_b': 'rec_mn2p_b', 'ct_mn2_b': 'rec_mn2_b'}.get(k2, k2)
+        if tx(D, 'es', k2v) in (None, '', k2v):
+            k2v = k2
+        ok(R, 'e_consejo_2', sig and t2 == tx(D, 'es', k2v), lambda: f'{lbl}: {t2!r} ≠ {k2v}')
         await pg.evaluate("()=>{try{endTour&&endTour()}catch(_){}}")
         await aplicar_estado(pg, e, RELOJ, tab='savings')
     R['errores'] = errs
@@ -753,29 +825,46 @@ async def g09(nueva):
     R = {}
     ctx, pg, errs = await nueva(W, H, est6ad())
     D = await diccionario(pg)
+    # K134 · Sin PRO: el precio del PRO (pp_off_price) salió del diccionario con 6v8.63; se mide que no esté en ningún idioma
+    FUERA_6V8 = {'pp_off_price'} if SIN_PRO else set()
     for k, (es, en) in TEXTOS_6AD5.items():
+        if k in FUERA_6V8:
+            ok(R, 'es_' + k, k not in D['es'], lambda: f'{k} ES sigue: {D["es"].get(k)!r}')
+            ok(R, 'en_' + k, k not in D['en'], lambda: f'{k} EN sigue: {D["en"].get(k)!r}')
+            continue
         ok(R, 'es_' + k, D['es'].get(k) == es, lambda: f'{k} ES: {D["es"].get(k)!r} ≠ {es!r}')
         ok(R, 'en_' + k, D['en'].get(k) == en, lambda: f'{k} EN: {D["en"].get(k)!r} ≠ {en!r}')
     ok(R, 'paridad_claves', set(D['es']) == set(D['en']), lambda: (sorted(set(D['es']) ^ set(D['en']))[:10]))
     import re as _re
     marc = lambda s: sorted(_re.findall(r'\{[a-zA-Z0-9_]+\}', s or ''))   # noqa: E731
     ok(R, 'paridad_marcadores', all(marc(D['es'][k]) == marc(D['en'][k]) for k in D['es'] if k in D['en']), lambda: [k for k in D['es'] if k in D['en'] and marc(D['es'][k]) != marc(D['en'][k])][:6])
-    ok(R, 'no_hay_vacios_en_6ad5', all(D['es'].get(k) and D['en'].get(k) for k in TEXTOS_6AD5))
+    ok(R, 'no_hay_vacios_en_6ad5', all(D['es'].get(k) and D['en'].get(k) for k in TEXTOS_6AD5 if k not in FUERA_6V8))
     gs = [gasto(1, '2026-10-26', 20000, 'comida'), gasto(2, '2026-10-27', 10000, 'otros')]
     for lang, i in (('es', 0), ('en', 1)):
         T = lambda k, **v: tx6(D, lang, k, **v)   # noqa: E731
         # PRO apagado: la fila del PRO, la fila «Lo que anotaste», la hoja del PRO
         e = est6ad(on=False, gastos=gs, lang=lang)
         await aplicar_estado(pg, e, RELOJ, tab='savings')
-        vista = norm(await pg.evaluate("()=>document.getElementById('view').innerText"))
-        ok(R, f'{lang}_fila_pro', T('pf_row') in vista, lambda: f'{lang}: {vista[-300:]!r}')
-        ok(R, f'{lang}_lo_que_anotaste', T('bg_all_row') in vista, lambda: f'{lang}: falta «{T("bg_all_row")}»')
-        ok(R, f'{lang}_sin_textos_viejos_en_tu_plata', not any(v in vista for v in VIEJOS), lambda: [v for v in VIEJOS if v in vista])
-        await U.tocar(pg, T('pf_row'), exacto=False, dentro='#view')
-        h = await U.hoja(pg); tt = norm(h.get('texto', ''))
-        ok(R, f'{lang}_hoja_pro', T('pp_off_1') in tt and T('pp_off_price') in tt and T('pp_off_t') in tt, lambda: f'{lang}: {tt!r}')
-        ok(R, f'{lang}_hoja_pro_sin_viejos', not any(v in tt for v in VIEJOS), lambda: [v for v in VIEJOS if v in tt])
-        await cerrar(pg)
+        if SIN_PRO:
+            # K134 · Sin PRO (6v8.45 puntos 3 y 4): la fila del PRO y su hoja no tienen entrada; «Lo que anotaste» está en #bgCard, que la fila 35 saca de la
+            # pantalla: se lee como en el recorrido del PRO (K110)
+            await como_en_el_recorrido(pg)
+            vista = norm(await pg.evaluate("()=>document.getElementById('view').innerText"))
+            ok(R, f'{lang}_fila_pro', not await pg.evaluate("()=>!!document.querySelector('#view [data-action=pf-pro]')") and T('pp_off_t') not in vista, lambda: f'{lang}: {vista[-300:]!r}')
+            ok(R, f'{lang}_lo_que_anotaste', T('bg_all_row') in vista, lambda: f'{lang}: falta «{T("bg_all_row")}»')
+            ok(R, f'{lang}_sin_textos_viejos_en_tu_plata', not any(v in vista for v in VIEJOS), lambda: [v for v in VIEJOS if v in vista])
+            ok(R, f'{lang}_hoja_pro', not await pg.evaluate("()=>!!document.querySelector('[data-action=pf-pro],[data-action=pf-toggle]')"))
+            await pg.evaluate("()=>render(true)")
+        else:
+            vista = norm(await pg.evaluate("()=>document.getElementById('view').innerText"))
+            ok(R, f'{lang}_fila_pro', T('pf_row') in vista, lambda: f'{lang}: {vista[-300:]!r}')
+            ok(R, f'{lang}_lo_que_anotaste', T('bg_all_row') in vista, lambda: f'{lang}: falta «{T("bg_all_row")}»')
+            ok(R, f'{lang}_sin_textos_viejos_en_tu_plata', not any(v in vista for v in VIEJOS), lambda: [v for v in VIEJOS if v in vista])
+            await U.tocar(pg, T('pf_row'), exacto=False, dentro='#view')
+            h = await U.hoja(pg); tt = norm(h.get('texto', ''))
+            ok(R, f'{lang}_hoja_pro', T('pp_off_1') in tt and T('pp_off_price') in tt and T('pp_off_t') in tt, lambda: f'{lang}: {tt!r}')
+            ok(R, f'{lang}_hoja_pro_sin_viejos', not any(v in tt for v in VIEJOS), lambda: [v for v in VIEJOS if v in tt])
+            await cerrar(pg)
         # la hoja corta de lo básico: su puerta dice el texto nuevo de pf_row
         await pg.evaluate("()=>shEss()"); await esperar(pg, 500)
         h = await U.hoja(pg); tt = norm(h.get('texto', ''))
@@ -785,7 +874,10 @@ async def g09(nueva):
         e = est6ad(on=True, grp=G800, gastos=gs, lang=lang)
         await aplicar_estado(pg, e, RELOJ, tab='savings')
         vista = norm(await pg.evaluate("()=>document.getElementById('view').innerText"))
-        ok(R, f'{lang}_pro_activo', T('pp_off_t') in vista and T('pf_active') in vista, lambda: f'{lang}: {vista[-200:]!r}')
+        if SIN_PRO:   # K134 · la fila «Presupuesto PRO · Activo ›» salió (6v8.45 punto 3)
+            ok(R, f'{lang}_pro_activo', T('pp_off_t') not in vista and not await pg.evaluate("()=>!!document.querySelector('#view [data-action=pf-pro]')"), lambda: f'{lang}: {vista[-200:]!r}')
+        else:
+            ok(R, f'{lang}_pro_activo', T('pp_off_t') in vista and T('pf_active') in vista, lambda: f'{lang}: {vista[-200:]!r}')
         # ninguna pantalla trae «undefined», «NaN» ni {marcador}
         for tb in ('savings', 'today', 'progress', 'debts'):
             for on in (False, True):
@@ -868,14 +960,18 @@ async def g10(nueva):
         e = copy.deepcopy(estados['gratis-quincena']); e['theme'] = tema
         await aplicar_estado(pg, e, RELOJ, tab='savings')
         T = lambda k, **v: tx6(D, 'es', k, **v)   # noqa: E731
-        hojas = [('lo-que-anotaste', lambda: U.tocar(pg, 'Lo que anotaste', exacto=False, dentro='#view')),
+        hojas = [('lo-que-anotaste', lambda: tocar_lo_anotado(pg)),
                  ('pro', lambda: U.tocar(pg, T('pf_row'), exacto=False, dentro='#view')),
                  ('quincena', lambda: pg.click('#pfQNow', timeout=3000)),   # v7.95 · spec 6an
                  ('lo-basico', lambda: pg.evaluate("()=>{shEss();return true}")),
-                 ('anotar-a-mano', lambda: U.tocar(pg, 'Anotar a mano', exacto=False, dentro='#view')),
-                 ('pegar', lambda: U.tocar(pg, 'Pegar lo del banco', exacto=False, dentro='#view'))]
+                 ('anotar-a-mano', lambda: anotar_un_gasto(pg)),
+                 ('pegar', lambda: tocar_pegar(pg))]
         for nom, f in hojas:
             await aplicar_estado(pg, e, RELOJ, tab='savings')
+            if nom == 'pro' and SIN_PRO:
+                # K134 · Sin PRO (6v8.45 punto 4): la hoja del PRO queda sin entrada; se mide que no haya fila que la abra ni «Activar»
+                ok(R, 'hoja_abre_' + nom, not await pg.evaluate("()=>!!document.querySelector('#view [data-action=pf-pro],[data-action=pf-toggle]')"), f'[{nom} {tn}] sigue la fila del PRO')
+                continue
             try:
                 await f()
             except Exception as ex:
