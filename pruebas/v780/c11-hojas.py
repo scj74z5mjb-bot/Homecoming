@@ -412,11 +412,12 @@ async def caso(nueva):
     # 80-Q10 y 6u.6 (29 oct): en esta hoja el botón de color es `.bg-cbtn`, un círculo de 48 px
     cb = await pg.evaluate("""()=>[...document.querySelectorAll('#sheet .bg-cbtn')].filter(e=>e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return {w:Math.round(r.width*10)/10,h:Math.round(r.height*10)/10,radio:parseFloat(q.borderTopLeftRadius),tag:e.tagName}})""")
     R['ok_repartir_80Q10_cinco_bg_cbtn_circulos_de_48_px'] = len(cb) == 5 and all(abs(c['w'] - 48) < 1.6 and abs(c['h'] - 48) < 1.6 and c['radio'] >= 23 for c in cb)
-    R['ok_repartir_suma_a_la_vista'] = hay(T('f_ess'), h.get('texto', '')) and '₡800,000' in h.get('texto', '')
+    # 6v8.68 (P204, Wil 24 nov 07:25:57Z): sin la fila «Lo básico al mes»; la frase de arriba lleva la cuenta (antes: f_ess y ₡800,000 abajo)
+    R['ok_repartir_suma_a_la_vista'] = hay('Te falta repartir ₡0 de ₡800,000.', h.get('texto', ''))
     R['ok_repartir_hay_Guardar'] = any(hay('Guardar', b) for b in nombres_)
     await escribir(pg, [c['amt'] for c in h['campos']].index(True), '100000')
     h = await hoja(pg)
-    R['ok_repartir_la_suma_se_mueve_mientras_escribis'] = '₡600,000' in h.get('texto', '') and '₡800,000' not in h.get('texto', '')
+    R['ok_repartir_la_suma_se_mueve_mientras_escribis'] = hay('Te falta repartir ₡200,000 de ₡800,000.', h.get('texto', ''))   # 6v8.68: 800,000 − 600,000
     # renombrar
     # el campo de nombre ya está a la vista (80-Q9): se escribe en él sin tocar nada antes
     nuevo_campo = [c for c in h.get('campos', []) if not c['amt']]
@@ -579,7 +580,7 @@ async def caso(nueva):
     h = await hoja(pg)
     valores = [a_num('₡' + c['valor']) if c['valor'] else None for c in h.get('campos', []) if c['amt']]
     R['ok_desde_B0_montos_guardados_ya_escritos'] = valores == [300000, 200000, 0, 0, 0] or valores == [300000, 200000, None, None, None]
-    R['ok_desde_B0_frase_Hoy_tenes'] = hay(T('bg_now', amount='₡800,000'), h.get('texto', ''))
+    R['ok_desde_B0_frase_Hoy_tenes'] = hay('Te falta repartir ₡300,000 de ₡800,000.', h.get('texto', ''))   # 6v8.68 (antes bg_now «Hoy tenés ₡800,000 de lo básico.»): 800,000 − 500,000
     await cerrar_todo(pg)
 
     # ---------------- puertas (6)

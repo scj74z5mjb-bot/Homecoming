@@ -1,0 +1,12 @@
+/* spec 6v8.68 (P204, «Te falta repartir»): en «Cuánto va a cada grupo» la frase de arriba lleva la cuenta y, al bajar la lista,
+   queda pegada debajo de la barra de «‹ Atrás», de lado a lado, con el fondo de la hoja. El fondo y el desvanecido van solo mientras
+   está pegada (sin pegar, la frase es transparente y no tapa el anillo del foco del nombre de abajo, v799/aw-d). El brillo de la esquina
+   se corre lo que la frase está debajo del borde de arriba de la hoja (--n204-y), así calza con el de la hoja sin
+   background-attachment:fixed (Safari). Con la frase pegada, el desvanecido de 14 px pasa de la barra a la frase. Solo en esta hoja (:has). Capa 94. */
+#sheet.full #sheetBody p.bg-now.n204{position:sticky;top:var(--n204-top,0px);z-index:3;margin:0 calc(-1 * var(--cr-hoja-lado,24px)) 2px;padding:6px var(--cr-hoja-lado,24px) 16px}
+#sheet.full #sheetBody p.bg-now.n204.n204-pegada{background-color:var(--vd-sheet-full);background-image:radial-gradient(ellipse 80% 300px at 100% 0%,var(--vd-sheet-warm),rgba(241,179,140,0) 100%);background-repeat:no-repeat;
+  background-size:100% calc(100% + var(--n204-y,0px));background-position:0 calc(-1 * var(--n204-y,0px));
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent)}
+#sheet.full #sheetBody p.bg-now.n204 .n204-x{font-weight:700}
+#sheet.full:has(p.bg-now.n204-pegada) .full-bar{-webkit-mask-image:none!important;mask-image:none!important}
+html[data-fondo="hoja-lisa"] #sheet.full #sheetBody p.bg-now.n204,html[data-fondo="luz-detras-del-dato"] #sheet.full #sheetBody p.bg-now.n204{background-image:none}

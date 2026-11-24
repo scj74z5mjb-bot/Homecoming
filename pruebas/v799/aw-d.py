@@ -243,15 +243,15 @@ async def caso(b):
             hay_p, donde_p = await franja_de_puntos(pg, pe)
             await pg.evaluate("()=>{const s=document.getElementById('__v799puntos');if(s)s.remove()}"); await esperar(pg, 150)
             ok(R, f'control_{k}_detector_ve_puntos', hay_p, donde_p)
-            # controles de la foto: la caja del monto (sin foco) tiene sus 4 orillas; el renglón «Lo básico al mes» no las tiene
+            # controles de la foto: la caja del monto (sin foco) tiene sus 4 orillas; un renglón de texto no las tiene (desde 6v8.68, P204, la ayuda de arriba: la fila «Lo básico al mes» ya no existe)
             await pg.evaluate("()=>document.activeElement&&document.activeElement.blur()"); await esperar(pg, 200)
             mo = await pg.evaluate(ESTILO, 'bgA_casa'); await esperar(pg, 100)
             mo = await pg.evaluate(ESTILO, 'bgA_casa')
             om = await borde_en_la_foto(pg, mo)
             ok(R, f'control_{k}_foto_ve_la_caja_del_monto', all(om.values()), om)
-            fila = await pg.evaluate("()=>{const s=document.getElementById('bgSum');const f=s&&(s.closest('div')||s);if(!f)return null;f.scrollIntoView({block:'center'});const r=f.getBoundingClientRect();return {left:r.left+40,top:r.top,width:Math.max(10,r.width-80),height:r.height}}")
+            fila = await pg.evaluate("()=>{const f=document.querySelector('#sheetBody p.hint');if(!f)return null;f.scrollIntoView({block:'center'});const r=f.getBoundingClientRect();return {left:r.left+40,top:r.top,width:Math.max(10,r.width-80),height:r.height}}")
             await esperar(pg, 150)
-            fila = await pg.evaluate("()=>{const s=document.getElementById('bgSum');const f=s&&(s.closest('div')||s);if(!f)return null;const r=f.getBoundingClientRect();return {left:r.left+40,top:r.top,width:Math.max(10,r.width-80),height:r.height}}")
+            fila = await pg.evaluate("()=>{const f=document.querySelector('#sheetBody p.hint');if(!f)return null;const r=f.getBoundingClientRect();return {left:r.left+40,top:r.top,width:Math.max(10,r.width-80),height:r.height}}")
             of = await borde_en_la_foto(pg, fila) if fila else None
             ok(R, f'control_{k}_foto_no_ve_orillas_en_un_renglon', bool(of) and not all(of.values()), of)
             # escribir y «Guardar» (como hoy)

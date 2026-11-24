@@ -74,7 +74,8 @@ async def hoja_dividir(pg, R, k, D, ess_hoy):
     if not h.get('abierta'):
         return None
     R[f'ok_{k}_hoja_titulo'] = hay(tx(D, 'es', 'bg_split_t'), h['titulo'])
-    R[f'ok_{k}_hoja_dice_hoy_tenes'] = hay(tx(D, 'es', 'bg_now', amount=din(ess_hoy)), h['texto'])
+    # 6v8.68 (P204): la frase de arriba lleva la cuenta contra lo básico de hoy (antes bg_now «Hoy tenés {amount} de lo básico.»)
+    R[f'ok_{k}_hoja_dice_hoy_tenes'] = (hay('Te falta repartir', h['texto']) and hay('de ' + din(ess_hoy) + '.', h['texto'])) or hay('más que lo básico', h['texto'])
     return h
 
 
@@ -133,7 +134,7 @@ async def caso(nueva):
     if h.get('abierta'):
         await escribir(pg, [c['amt'] for c in h['campos']].index(True), '123456')
         h2 = await hoja(pg)
-        R['ok_cerrar_la_suma_se_mueve_mientras_escribis'] = 'Lo básico al mes' in h2['texto'] and din(123456 + 500000) in h2['texto']
+        R['ok_cerrar_la_suma_se_mueve_mientras_escribis'] = hay('Te falta repartir ' + din(d0['M'] - (123456 + 500000)) + ' de ' + din(d0['M']) + '.', h2['texto'])   # 6v8.68 (antes «Lo básico al mes» con la suma abajo)
         await afuera(pg)
     st = await estado_s(pg)
     d1 = await pg.evaluate("()=>bgState()")
