@@ -5,7 +5,7 @@
 // la línea chica entera (sin cortar), filas de 44 px o más dentro de la hoja, cada toque abre su lista (solo casa / solo «Otros»),
 // las cifras de la hoja y la pantalla de Tu plata iguales con la capa apagada, y tres controles: sin «Otros» la fila de siempre,
 // con grupos las filas de siempre, y la lista «all» igual que antes. 440/390/320, día y noche, ES y EN; consola sin errores.
-// MUTANTE=1 (window.__v8Otros178 = false) tiene que fallar. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/otros178.cjs
+// MUTANTE=1 (window.__v8Otros178 = false) tiene que fallar; MUTANTE=2 (la fila ₡0 con toque) también. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/otros178.cjs
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const APP = process.env.APP || path.resolve(__dirname, '../../app/index.html');
@@ -102,9 +102,15 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
           amt: f[0] && f[0].querySelector('.amt').textContent, cero: money(0), chevVis: ch ? getComputedStyle(ch).visibility : 'no', calza: a.length === 2 && Math.abs(a[0] - a[1]) <= 1 }; });
       ok('Sg 0: fila sin toque', c.n === 2 && c.tag === 'BUTTON' && c.dis && !c.act && c.nombre === T.b && c.amt === c.cero, `${et} ${JSON.stringify(c)}`);
       ok('Sg 0: sin «›» visible y monto calzado', c.chevVis === 'hidden' && c.calza, `${et} ${JSON.stringify(c)}`);
-      if (c.n) { await pg.click('#sheetBody .tp-rows > .row-btn:first-child', { timeout: 3000 }).catch(() => {}); await pg.waitForTimeout(500); }
+      // un toque de verdad al centro de la fila (Revisión 24 nov: pg.click esperaba a que el botón se habilitara y no tocaba nada);
+      // MUTANTE=2 la habilita como fila de lista justo antes del toque, y entonces tiene que fallar
+      let llega = false;
+      if (c.n) { if (process.env.MUTANTE === '2') await pg.evaluate(() => { const b = document.querySelector('#sheetBody .tp-rows > .row-btn:first-child'); b.disabled = false; b.setAttribute('data-action', 'bg-list'); b.setAttribute('data-l', 'basico'); });
+        const r = await (await pg.$('#sheetBody .tp-rows > .row-btn:first-child')).boundingBox();
+        llega = await pg.evaluate(([x, y]) => { const b = document.querySelector('#sheetBody .tp-rows > .row-btn:first-child'), e = document.elementFromPoint(x, y); return !!(e && b.contains(e)); }, [r.x + r.width / 2, r.y + r.height / 2]);
+        await pg.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await pg.waitForTimeout(600); }
       const sigue = await pg.evaluate(() => ({ k: SHCUR && SHCUR.k, abierta: document.getElementById('sheet').classList.contains('open') }));
-      ok('Sg 0: tocarla no cierra la hoja', sigue.k === 'tpbg' && sigue.abierta, `${et} ${JSON.stringify(sigue)}`);
+      ok('Sg 0: tocarla no cierra la hoja', llega && sigue.k === 'tpbg' && sigue.abierta, `${et} llega=${llega} ${JSON.stringify(sigue)}`);
       ok('consola sin errores (Sg 0)', err.length === 0, `${et} ${err.join(' | ')}`);
       await ctx.close(); }
     // ---- 5 · punto 5: quitar el último gasto de una lista abierta desde la hoja; al volver, las filas dicen lo de bgState (sin y con grupos)
