@@ -1,0 +1,4 @@
+/* spec 6v8.67 (P208, Wil 24 nov 06:20:31Z, «Números a 36»): en la bienvenida el número de #onbIn en 36/700 y el campo de 64 px;
+   «Día de pago» (#onbDay) del mismo alto, con su letra de 20. La capa 93 baja la letra si el número no cabe y pone html[data-numeros36]. */
+html[data-numeros36="si"] body.onb-first #view .bv-bloque input#onbIn{height:64px;min-height:64px;font-size:36px;line-height:44px}
+html[data-numeros36="si"] body.onb-first #view .bv-bloque .two #onbDay{height:64px;min-height:64px}

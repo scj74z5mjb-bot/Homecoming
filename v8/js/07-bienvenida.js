@@ -31,6 +31,8 @@
   // lo que se escribe: un monto en 20 si cabe, si no 17; el nombre en 17 si cabe, si no 15, si no 13 (30 letras sin espacio a 320; tamaños del sistema)
   function ajustarCampo(inp){
     if (!inp || !inp.closest('.bv-bloque')) return;
+    // spec 6v8.67 (P208): el número de #onbIn lo ajusta la capa 93 (36, 32, 28, 24, 20 y 17), salvo con la capa apagada
+    if (inp.id === 'onbIn' && window.__v8Numeros36 !== false && window.__v8Numeros36Info) { window.__v8Numeros36Info.ajustar(); return; }
     const tam = inp.id === 'onbName' ? [17, 15, 13] : [20, 17];
     inp.style.fontSize = ''; const cs = getComputedStyle(inp);
     const libre = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
