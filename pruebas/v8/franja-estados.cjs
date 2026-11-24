@@ -1,7 +1,7 @@
 // 6v8.8 diferencia 11 · la franja en los estados sin maqueta: Hoy con todo el mes pagado, Tu plata cuando no alcanza y Tu plata sin lo básico.
 // 9 anchos, día y noche, español (inglés a 320, 390 y 440). Mide:
 //  a. cada texto de la franja (menos el botón, que tiene su fondo) contra el fondo que tiene detrás en la captura: 4,5:1 o más;
-//  b. el orden de arriba abajo: el dato (título o cifra), el rótulo, la frase, el botón;
+//  b. el orden de arriba abajo: el rótulo, el dato (título o cifra), la frase, el botón (6v8.79, punto 4; antes el dato iba arriba: ROT_ABAJO=1 lo mide así);
 //  c. nada se sale de la pantalla y la frase no queda cortada; sin errores de consola.
 // Uso (desde pruebas/): node v8/franja-estados.cjs   (APP=ruta; ANCHOS=320,390; FALLA=1 vuelve la tinta oscura y el orden de la v7 → falla)
 const { chromium } = require('playwright'); const path = require('path');
@@ -9,6 +9,7 @@ const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.ht
 const ALTO = { 320: 568, 360: 780, 375: 812, 390: 844, 393: 852, 402: 874, 414: 896, 430: 932, 440: 956 };
 const ANCHOS = (process.env.ANCHOS || '320,360,375,390,393,402,414,430,440').split(',').map(Number);
 const FALLA = process.env.FALLA ? '#view .cr-heroe .focus-body,#view .cr-heroe .fr-body>p.body{color:#252B3A!important;order:0!important}#view .cr-heroe .focus-title{order:0!important}' : '';
+const ROT_ABAJO = !!process.env.ROT_ABAJO;   // 6v8.79: <html data-rot-abajo> apaga la capa 72 (el rótulo arriba)
 const BASE = "S.toured=true;S.tips={today:true,debts:true,money:true,progress:true};S.proTour=0;";
 const EST = { 'hoy-todo-pagado': ["loadDemo('base');", 'today', 'focus_done_t'], 'plata-no-alcanza': ["loadDemo('base');S.salary=Math.round(S.salary*0.3);", 'savings', 'mn_short'], 'plata-sin-basico': ["loadDemo('base');S.essentials=0;", 'savings', 'until_need_ess'] };
 const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
@@ -31,13 +32,16 @@ const FONDO = png => new Promise(res => { const im = new Image(); im.onload = ()
         await pg.evaluate(([js, th, lang]) => { (0, eval)(js + "S.toured=true;S.tips={today:true,debts:true,money:true,progress:true};S.proTour=0;"); S.theme = th; S.lang = lang; save(true); }, [js, th, lang]);
         await pg.reload(); await pg.waitForFunction(() => typeof render === 'function'); await pg.waitForTimeout(500);
         await pg.addStyleTag({ content: '#toast{display:none!important}' + FALLA });
+        if (ROT_ABAJO) await pg.evaluate(() => document.documentElement.setAttribute('data-rot-abajo', ''));
         if (nom === 'hoy-todo-pagado') for (let i = 0; i < 8; i++) { if (!(await pg.locator('#view .focus-card [data-action=pay]').count())) break;
           await pg.click('#view .focus-card [data-action=pay]'); await pg.waitForTimeout(700); await pg.click('[data-action=pay-confirm]'); await pg.waitForTimeout(900); await pg.evaluate(() => closeSheet(true)); await pg.waitForTimeout(500); }
         await pg.evaluate(t => { tab = t; render(); }, tb); await pg.waitForTimeout(1500);
         await pg.evaluate(() => { try { document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); } catch (e) {} });
         const esperado = await pg.evaluate(c => t(c), clave); const L = await pg.evaluate(LEER);
         if (!L) { fallas.push(`${k}: no hay franja`); continue; }
-        if (!L.some(e => esperado.startsWith(e.t) || e.t.startsWith(esperado.slice(0, 20)))) fallas.push(`${k}: no es el estado (falta «${esperado.slice(0, 30)}»)`);
+        // desde el punto 4 c de Wil (14 nov), cuando no alcanza «No alcanza por» va en la línea de la franja (.cr-franja > p.lead, fuera de .cr-heroe) y el rótulo se esconde
+        const lead = await pg.evaluate(() => { const p = document.querySelector('#view .cr-franja > p.lead'); return p && getComputedStyle(p).display !== 'none' ? p.textContent.trim() : ''; });
+        if (!L.some(e => esperado.startsWith(e.t) || e.t.startsWith(esperado.slice(0, 20))) && !(lead && lead.startsWith(esperado.slice(0, 20)))) fallas.push(`${k}: no es el estado (falta «${esperado.slice(0, 30)}»)`);
         for (const e of L) { if (e.fuera) fallas.push(`${k}: «${e.t}» se sale de la pantalla`); if (e.cortado) fallas.push(`${k}: «${e.t}» cortado`);
           if (e.rol === 'boton') continue;
           await pg.evaluate(y => scrollTo(0, Math.max(0, y - 100)), e.y); await pg.waitForTimeout(80); const sy = await pg.evaluate(() => scrollY);
@@ -45,7 +49,8 @@ const FONDO = png => new Promise(res => { const im = new Image(); im.onload = ()
           const fondo = await pg.evaluate(FONDO, png.toString('base64')); const r = ratio(e.c, fondo); peor = Math.min(peor, r);
           if (r < 4.5) fallas.push(`${k}: «${e.t}» a ${r.toFixed(2)}:1 de su fondo (rgb ${e.c} sobre ${fondo})`); }
         const pos = rol => { const x = L.filter(e => e.rol === rol); return x.length ? Math.min(...x.map(e => e.y)) : null; };
-        const orden = ['dato', 'rotulo', 'frase', 'boton'].map(r => [r, pos(r)]).filter(([, y]) => y !== null);
+        // 6v8.79 (punto 4, 24 nov): el rótulo va arriba del dato; con ROT_ABAJO=1 (la capa 72 apagada) se mide el orden de antes
+        const orden = (ROT_ABAJO ? ['dato', 'rotulo', 'frase', 'boton'] : ['rotulo', 'dato', 'frase', 'boton']).map(r => [r, pos(r)]).filter(([, y]) => y !== null);
         for (let i = 1; i < orden.length; i++) if (orden[i][1] < orden[i - 1][1]) fallas.push(`${k}: «${orden[i][0]}» queda arriba de «${orden[i - 1][0]}»`);
         if (!orden.some(([r]) => r === 'frase') && nom !== 'plata-no-alcanza') fallas.push(`${k}: no se halló la frase`);
       } catch (e) { fallas.push(`${k}: no se pudo medir: ${String(e.message).split('\n')[0]}`); }
