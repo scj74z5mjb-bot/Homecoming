@@ -1030,3 +1030,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 22:02Z (4:02 p. m. CR): P210, «Aviso debajo de la pregunta». Aprueba «Elegí de dónde salió esta plata.» y los tres textos de la pregunta, ES y EN. La regla de cómo se guarda (6v8.78) espera otra tarjeta.
 - 22:04Z, Wil: «4 5 6 propuestas me gustaron». 22:12Z (4:12 p. m. CR), toque: «Los tres después de la beta». P201, P202 y P203 quedan aprobadas y pasan a «después»; la app llega a la beta como está. Quedan 71.
 - 22:12:22Z (4:12 p. m. CR): P210, lo del mes que no alcanza para la póliza de un préstamo, «Guardar lo que alcanza» (va primero a la póliza; lo que falte queda pendiente del mes). Matemática congelada (P142).
+- 22:13Z, Wil: «con lo de la poliza hay que hacer un cambio, en costa rica una vez que la aceptas es parte de la cuota total». La regla de la póliza de P210 vuelve a revisión; «Guardar lo que alcanza» puede cambiar.
