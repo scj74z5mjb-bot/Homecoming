@@ -8918,3 +8918,8 @@ El hallazgo: en la hoja «Lo básico» (`shEss`), la puerta «Presupuesto por gr
 Comprobado en la app el 24 nov (constructor, `esscamino.cjs` en el scratchpad, por los toques de las cuatro pestañas): con `pfReady()` verdadero, «Lo básico» abre siempre la hoja `tpbg` (capa 52) y nunca `shEss`; `shEss` solo abre con `pfReady()` falso (sin lo básico o sin salario), y entonces su puerta es `pf-pro`, que la capa 69 quita (6v8.45 punto 4). Guardar lo básico en `shEss` cierra la hoja. La puerta del hallazgo solo se ve llamando `shEss()` a mano.
 1. No se construye nada: el camino de la persona ya es «Lo básico» › «Lo básico hasta tu día de pago» › «Repartí lo básico en grupos ›», un solo nombre.
 2. El voto A queda anotado; si las maquetas de Diseño con Mobbin vuelven a poner una puerta de grupos en `shEss`, se mira otra vez.
+
+### 6v8.65 · «Borrar» de «¿Borrar todo?» en rojo (Wil 24 nov 02:38:39Z, 8:38 p. m. de Costa Rica, «1. Si» al hallazgo 1 de la revisión con Mobbin de Diseño)
+1. En la pregunta «¿Borrar todo?» (`reset_confirm`, y `reset_confirm_sync` con el respaldo encendido) el botón «Borrar» (`erase`) va en el rojo de «Quitar» (`.btn.danger`, `--red`), como la pregunta de quitar una deuda.
+2. Ningún texto cambia. «Cancelar» y lo que hace cada botón quedan igual.
+3. Interruptor: `window.__v8BorrarRojo = false` (capa 91). Prueba: `v8/borrarrojo.cjs`, que mide también el contraste del rojo con su letra de día y de noche (CLAUDE.md, «Contraste»: 2,4:1 de noche antes de la v7.65).
