@@ -8975,3 +8975,9 @@ Con el teléfono sin poder guardar, «Descargar respaldo» bajaba bien el archiv
 2. No cambia: el archivo (lleva todo lo de la memoria), la fecha de la copia cuando el guardado funciona, y el aviso `save_fail` de cualquier otro guardado que falle (por ejemplo «Agregué»).
 3. Tocar el tema con el teléfono sin poder guardar también saca `save_fail` (K131): eso lo decide Wil y no entra aquí.
 4. Interruptor: `window.__v8DescargaAviso = false` (capa 96). Prueba: `v8/descargaaviso.cjs` (`MUTANTE=1` falla).
+
+### 6v8.71 · K132: sin punto suelto en la fila de «Faltan de anotar» en Deudas (arreglo de error; hallazgo de Diseño del 24 nov, pasado por el coordinador; fila K132 de Tablero, pariente de K101)
+1. En Deudas («El camino a casa», fila 31), la fila de la deuda de la bienvenida sin día guardado (`sinDia`, 6v8.56) y sin lo de más decía «Este mes ₡32,456 ·» / «This month ₡32,456 ·», con un punto suelto al final. Causa: `payWord` da vacío para esa deuda cuando el pago no pasa del mínimo, `sinDia` quita «toca pagar el …», y la capa 18 (`v8/js/18-camino.js`) siempre agregaba « ·». Pasa en los tres anchos, en los dos idiomas y con o sin lo de más en el plan.
+2. Si después de «Este mes {amt}» no queda nada en la línea, no va el « ·». Sin texto nuevo: la línea es `rc_month_amt` sola. Las demás filas no cambian, y la fila de la bienvenida con un día guardado (`dueOk`) sigue con « · toca pagar el …».
+3. Nota de Tablero: como en K101, la regla de Wil del 6 nov pide preguntarle antes de tratar algo como error; esta fila no tiene su palabra. El arreglo queda en la rama con su interruptor hasta que el coordinador o Wil digan.
+4. Interruptor: `window.__v8PuntoSuelto = false` (capa 18). Prueba: `v8/puntosuelto.cjs` (`MUTANTE=1` falla).

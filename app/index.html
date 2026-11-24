@@ -7558,8 +7558,10 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
         if (sm && sm2) { fuera(sm); sm2.removeAttribute('style'); sm2.classList.add('rc-linea-chica'); nm.appendChild(sm2); }
         if (st && sm2) { // «Este mes ₡140,000 ·» primero: una sola frase del diccionario con la cifra de la fila, copiada
           const s = document.createElement('span'); s.className = 'pt rc-este-mes'; const [a, b] = t('rc_month_amt', { amt: '\u0001' }).split('\u0001');
+          // spec 6v8.71 (K132): sin nada después (la deuda de la bienvenida sin día y sin lo de más: payWord vacío y sin día), sin « ·» suelto
+          const nada = window.__v8PuntoSuelto !== false && !sm2.textContent.trim();
           const pt = document.createElement('span'); pt.className = 'rc-pt'; pt.textContent = ' ·';
-          s.append(a || '', st, b || '', pt); sm2.prepend(s, ' '); }
+          if (nada) { s.append(a || '', st, b || ''); sm2.prepend(s); } else { s.append(a || '', st, b || '', pt); sm2.prepend(s, ' '); } }
         if (d && !q('.sw-pay', f) && d.balance > .005) rb.classList.add('rc-pagada'); // pagada este mes: lo dice su línea
       }
       if (d && !(d.balance > .005)) rb.classList.add('rc-cero');
