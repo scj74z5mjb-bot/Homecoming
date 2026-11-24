@@ -1005,3 +1005,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 05:39:39Z, Wil: «es tontera, dejemos toda la bienvenida con vidrio a como estaba pero si quiero ojalá números más grandes, quita las tarjetas decisión final, me muestras los números entonces». La bienvenida queda con vidrio. Se anulan los votos de las 04:15Z y las 05:37Z, y se retira la tarjeta del nombre (según el coordinador). Pide números más grandes: P208. P199 parte A en 35367985. Arreglos de P196 en f637b05d.
 - 05:41:37Z, Wil, sobre la parte A de P199 (el error debajo de su campo): «ok listo así sale me parece».
 - 06:20Z, Wil en una tarjeta de Diseño (P208): «Números a 36». El número de la bienvenida pasa de 20 a 36. Lo construye el constructor.
+- 06:41Z, el constructor: error en la v8. Con el teclado abierto en «Cuánto va a cada grupo», el total de abajo se ve transparente (K129). Espera el sí de Wil al arreglo.
