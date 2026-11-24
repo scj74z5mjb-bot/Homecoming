@@ -52,7 +52,7 @@ Total: 73 filas abiertas o en curso.
 - P199: El mensaje de error sale lejos del campo (en curso)
 - P208: Bienvenida: números más grandes (en curso)
 - P209: Aplicar la auditoría de las instrucciones (en curso)
-- P204: Al repartir lo básico en grupos, no se ve cuánto falta
+- P204: Al repartir lo básico en grupos, no se ve cuánto falta (en curso)
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - K106: Punto blanco en «Tu lista»
