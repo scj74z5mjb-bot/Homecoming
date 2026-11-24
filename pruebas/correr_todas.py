@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Corre la lista completa de pruebas de CLAUDE.md (sección «Pruebas») en N tandas a la vez y reporta «X de Y».
+"""Corre la lista completa de pruebas de pruebas/LEEME.md (sección «Lista de pruebas»; antes del 24 nov, P209 H3, estaba en CLAUDE.md) en N tandas a la vez y reporta «X de Y».
 
 Uso (desde pruebas/):
   python3 correr_todas.py                 # 3 tandas, todas las pruebas de la lista
@@ -18,13 +18,13 @@ import os, re, sys, json, time, subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-CLAUDE = os.path.join(AQUI, '..', 'CLAUDE.md')
+CLAUDE = os.path.join(AQUI, 'LEEME.md')  # P209 H3: la lista pasó de CLAUDE.md a pruebas/LEEME.md
 MEDIDAS = ['achtest.py', 'etiquetadtest.py', 'rtest.py', 'botonestest.py', 'margenestest.py', 'v710.py', 'tuitest.py']
 
 
 def lista():
     s = open(CLAUDE, encoding='utf-8').read()
-    i = s.index('## Pruebas'); a = s.index('```', i); b = s.index('```', a + 3)
+    i = s.index('## Lista de pruebas'); a = s.index('```', i); b = s.index('```', a + 3)
     out = []
     for l in s[a:b].splitlines():
         m = re.match(r'^python3? (\S+\.py)', l.strip())
