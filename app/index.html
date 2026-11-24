@@ -4371,9 +4371,11 @@ function pfSeal(px){return px===44?`<span class="pf-seal pf-seal-44">${t('pf_tag
 /* v7.80 · spec 6u.4 · la tarjeta de lo básico (pantalla 1): número X, barra azul, 5 cajitas de papel en 2 × 3 con su punto y su barrita, la sexta «Lo básico al mes», la fila de «Otros» y «Pegar lo del banco» debajo. Sin grupos (B0), solo «Repartí lo básico en grupos ›» */
 function bgPct(n,d){return d>0?Math.max(0,Math.min(100,n/d*100)):100;}
 function bgB(c,w,o){return `<span class="bg-b${o?' over':''}" aria-hidden="true" style="--c:var(--g-${c})"><i style="width:${w.toFixed(1)}%"></i></span>`;}
+function bgBq(g){return bgB(g.c,g.a>0?bgPct(g.s,g.a):g.s>0?100:0,g.s>g.a);} /* la barrita de un grupo (cajita y hoja del grupo); la capa 89 la cambia a «Con lo que queda» (spec 6v8.62) */
+function bgMuestra(){return 0;} /* el ancho de la barrita de la muestra de «Color y emoji»; la capa 89 lo cambia (6v8.62) */
 function bgCaj(g){const lab=`${bgMark(g.c,g.e)}${bgName(g)}`; /* v7.89 · spec 6ac */
   const num=g.a>0?pfSigned(g.r):g.s>0?pfSigned(-g.s):t('bg_none'),sub=g.a>0?(g.r<0?`<b>${t('bg_over')}</b>`:t('bg_de',{amount:money(g.a)})):g.s>0?t('bg_none'):'';
-  return cajita('bgC_'+g.id,'bg-g',` data-g="${g.id}"`,lab,num,sub+bgB(g.c,g.a>0?bgPct(g.s,g.a):g.s>0?100:0,g.s>g.a),g.a>0||g.s>0?'':'txt');}
+  return cajita('bgC_'+g.id,'bg-g',` data-g="${g.id}"`,lab,num,sub+bgBq(g),g.a>0||g.s>0?'':'txt');}
 function bgCard(){const B=bgState(),paste=SW_PEGAR?`<button class="btn soft wide pf-paste" data-action="pf-paste">${t('pf_paste')}</button>`:'' /* v7.100 · spec 6az.8 */;if(!B.card)return '';
   if(!B.ok)return `<section class="card" id="bgCard"><div class="eyebrow">${t('bg_title')}</div><div class="big">${pfSigned(B.X)}</div><p class="money">${t(B.X<0?'bg_over_of':'bg_of',{amount:money(B.M)})}</p><div class="bar bg-big" aria-hidden="true"><i style="width:${bgPct(B.Sg,B.M).toFixed(1)}%"></i></div>
   ${B.Sg+B.O>0?`<button id="bgAll" class="row-btn" data-action="bg-list" data-l="all"><div class="name">${t('bg_all_row')}</div><div class="amt">${money(B.Sg+B.O)}</div><span class="chev">›</span></button>`:''}${B.on?`<div class="doors">${door('bg-split',t('bg_start'))}</div>`:''}</section>${paste}`; /* v7.87 · spec 6ad.3 · sin grupos: un número, la barra azul, «Lo que anotaste ›» y, con el PRO prendido, «Repartí lo básico en grupos ›» */
@@ -4385,7 +4387,7 @@ function bgGo(){if(sheetOpen())closeSheet(true);tab='savings';render();const el=
 function bgList(k){const a=localISO(paydays().last),b=localISO();return proList().map((x,i)=>({x,i})).filter(o=>(k==='all'||o.x.k===k)&& /* v7.87 · 6ad.3 · «all»: todo lo anotado del período */o.x.d>=a&&o.x.d<=b).sort((u,v)=>v.x.d.localeCompare(u.x.d)||v.i-u.i).map(o=>o.x);}
 function bgRow(x){return `<button class="row-btn" data-action="pf-g" data-id="${esc(x.id)}"><div class="name">${x.m?esc(x.m):bgKName(x.k)}<small>${dateWords(x.d)}</small></div><div class="amt">${money(x.a)}</div><span class="chev">›</span></button>`;}
 function shBgGroup(id){const B=bgState(),g=B.grp.find(x=>x.id===id);if(!B.ok||!g){closeSheet();return;}const L=bgList(id),nm=bgName(g);
-  openSheet(`<h3 class="bg-h">${bgMark(g.c,g.e)}${nm}</h3><p class="body bg-left">${g.a>0?(g.r>=0?t('bg_left_of',{left:`<strong>${money(g.r)}</strong>`,amount:money(g.a)}):`<strong>${pfSigned(g.r)}</strong> ${t('bg_over_of',{amount:money(g.a)})}`):t('bg_none')}</p>${bgB(g.c,g.a>0?bgPct(g.s,g.a):g.s>0?100:0,g.s>g.a)}
+  openSheet(`<h3 class="bg-h">${bgMark(g.c,g.e)}${nm}</h3><p class="body bg-left">${g.a>0?(g.r>=0?t('bg_left_of',{left:`<strong>${money(g.r)}</strong>`,amount:money(g.a)}):`<strong>${pfSigned(g.r)}</strong> ${t('bg_over_of',{amount:money(g.a)})}`):t('bg_none')}</p>${bgBq(g)}
   ${field('bgAmt',t('pf_hand_q'),'','data-amt')}<div class="btnrow"><button class="btn wide" data-action="bg-log" data-g="${g.id}">${t('bg_log',{group:nm})}</button></div>
   ${L.length?`<div class="eyebrow bg-last">${t('bg_last')}</div>${L.slice(0,2).map(bgRow).join('')}${L.length>2?`<div class="doors">${door('bg-list',t('bg_all',{n:L.length}),'',` data-l="${g.id}"`)}</div>`:'' /* 1A (Wilmer 29 oct 08:14:42Z): con 1 o 2 gastos ya están todos en «Lo último» */}`:''}`,{k:'bg:'+id,f:()=>shBgGroup(id)});}
 function bgLog(id){const f=$('bgAmt'),v=f?Math.round(numS(f.value)):0;if(!BG_IDS.includes(id))return;if(!(v>=1&&v<1e12)){if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.focus();}return;} /* N1, R15, R16 */
@@ -4406,7 +4408,7 @@ function shBgColor(id){const g=bgDraft&&bgDraft.find(x=>x.id===id);if(!g)return;
   openSheet(`<h3>${t('bg_color_t',{group:nm})}</h3><p class="hint">${t('bg_color_b')}</p><div class="bg-cs" role="group" aria-label="${t('bg_color_t',{group:nm})}">${BG_C.map(k=>`<button class="bg-c${k===c?' on':''}" data-action="bg-c" data-c="${k}" aria-pressed="${k===c}"><span class="bg-ci${ciE(k)==='?'?' q':''}" style="--c:var(--g-${k})" aria-hidden="true">${ciE(k)==='?'?'?':esc(ciE(k))}</span><span>${t('c_'+k)}</span>${(u=>u.length?`<span class="bg-cu" aria-hidden="true">${t('bg_in',{group:u.join(', ')})}</span><span class="sr">${t('bg_in',{group:u.join(', ')})}</span>`:'')(bgDraft.filter(x=>x.id!==id&&x.c===k).map(x=>x.n?esc(x.n):t(BG_NK[x.id])))}</button>`).join('')}</div>
   <div class="bg-el"><span>${t('bg_emo_l')}</span><button class="bg-eo" id="bgEO" aria-expanded="false" aria-controls="bgEF">${t('bg_emo_otro')}</button></div><div class="bg-ef" id="bgEF"><input id="bgEI" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" aria-label="${t('bg_emo_otro')}"><p class="hint">${t('bg_emo_f')}</p></div>
   <div class="bg-pk" style="--c:var(--g-${c})"><span class="bg-pkw" aria-hidden="true"></span><div class="bg-pr" id="bgPR" role="group" aria-label="${t('bg_emo_l')}"><span class="bg-pp" aria-hidden="true"></span>${['',...(e&&!BG_EMO.includes(e)?[e]:[]),...BG_EMO].map((x,i)=>`<button class="bg-pe${x?'':' q'}" data-i="${i}" data-e="${esc(x)}" aria-label="${x?esc(x):t('bg_emo_no')}" aria-pressed="${x===e}"${x===e?'':' tabindex="-1"'}>${x?esc(x):'?'}</button>`).join('') /* 6ac · un emoji de «Otro emoji» entra a la fila después del «?» */}<span class="bg-pp" aria-hidden="true"></span></div></div>
-  <div class="cajitas papel uno bg-caj" id="bgCSample">${cajita('','','',`<span id="bgCSm">${bgMark(c,e)}</span>${nm}`,money(v),(v>0?t('bg_de',{amount:money(v)}):'')+bgB(c,0))}</div><div class="btnrow"><button class="btn wide" data-action="bg-c-ok">${t('tour_done')}</button></div>`,{k:'bgc:'+id,f:()=>shBgColor(id)});fitCu($('sheetBody'));bgPkInit();}
+  <div class="cajitas papel uno bg-caj" id="bgCSample">${cajita('','','',`<span id="bgCSm">${bgMark(c,e)}</span>${nm}`,money(v),(v>0?t('bg_de',{amount:money(v)}):'')+bgB(c,bgMuestra()))}</div><div class="btnrow"><button class="btn wide" data-action="bg-c-ok">${t('tour_done')}</button></div>`,{k:'bgc:'+id,f:()=>shBgColor(id)});fitCu($('sheetBody'));bgPkInit();}
 /* v7.81.1 · spec 6x.2: la marca «en {grupo}» en 2 renglones como máximo, cortada por palabras con «…» (el corte de CSS partía palabras). Se mide al abrir y al cambiar el ancho */
 function fitCu(root){if(!root)return;root.querySelectorAll('.bg-cu').forEach(e=>{if(e.__full==null)e.__full=e.textContent;e.textContent=e.__full;if(!e.clientWidth)return;const lh=parseFloat(getComputedStyle(e).lineHeight)||15,ok=()=>e.scrollHeight<=lh*2+1&&e.scrollWidth<=e.clientWidth+1;if(ok())return;
   const w=e.__full.split(' ');while(w.length>1){w.pop();e.textContent=w.join(' ').replace(/[,;:]+$/,'')+'…';if(ok())return;}});}
@@ -8967,8 +8969,9 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   ];
   const col = () => ((S.cur || '₡') === '₡' ? 0 : 1);
   const T = (k, v, tag, cls) => `<${tag || 'span'}${cls ? ` class="${cls}"` : ''} data-k="${k}"${v ? ` data-v="${esc(JSON.stringify(v))}"` : ''}>${t(k, v)}</${tag || 'span'}>`;
-  // la barrita es lo gastado: (repartido − queda) ÷ repartido; pasarse la llena y la raya
-  const pct = (a, r) => Math.max(0, Math.min(100, (a - r) / a * 100));
+  // spec 6v8.62 (P196, «Con lo que queda»): la barrita es lo que queda, queda ÷ repartido; pasarse la deja vacía con el borde fino.
+  // Con window.__v8Barras196 = false, como antes: lo gastado, (repartido − queda) ÷ repartido, y pasarse la llena y la raya.
+  const pct = (a, r) => window.__v8Barras196 === false ? Math.max(0, Math.min(100, (a - r) / a * 100)) : (r < 0 ? 0 : Math.max(0, Math.min(100, r / a * 100)));
   function fila(g){
     const i = col(), a = g.a[i], r = g.r[i], over = r < 0;
     const de = over ? `<b data-k="bg_over">${t('bg_over')}</b>` : T('bg_de', { amount: money(a) });
@@ -9837,6 +9840,23 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     if (pm) { const n = daysToPayday(); pm.textContent = t(n === 1 ? 'bg_day1_left' : 'bg_days_left', { n, payday: ordDay(paydays().next.getDate()) }); }
     if (bar) bar.style.width = (B.M > 0 ? Math.max(0, Math.min(100, B.X / B.M * 100)) : 0).toFixed(1) + '%';
   };
+})();
+
+/* v8 · v8/js/89-barras-queda.js */
+/* v8 · spec 6v8.62 (P196, «Con lo que queda»; Wil 24 nov 01:56:40Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGLDZDJL7sJumziW4vSjyFCR):
+   la barrita de cada grupo llena con lo que le queda, r ÷ a, en la hoja «Lo básico hasta tu día de pago» con grupos y en la hoja de un grupo.
+   Sin gastos, llena. En cero, vacía sin borde. Pasado (r < 0), vacía con el borde fino de .over (2B). Sin monto (a = 0), como antes.
+   La muestra de «Color y emoji» va llena: a un grupo nuevo le queda todo. Ninguna cifra cambia.
+   window.__v8Barras196 === false la apaga (MUTANTE=1 de pruebas/v8/barras196.cjs). */
+(function () {
+  if (typeof bgBq !== 'function' || typeof bgB !== 'function' || typeof bgPct !== 'function') return;
+  const base = bgBq, muestraBase = bgMuestra;
+  const apagada = () => window.__v8Barras196 === false;
+  bgBq = function (g) {
+    if (apagada() || !(g.a > 0)) return base(g);
+    return g.r < 0 ? bgB(g.c, 0, true) : bgB(g.c, bgPct(g.r, g.a));
+  };
+  bgMuestra = function () { return apagada() ? muestraBase() : 100; };
 })();
 /*v8:js:fin*/
 </script>

@@ -725,7 +725,9 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
                     dif.verifica('colores', rd['cta'] not in c['fondos'] or False, f'{e}{i}: usa el azul --cta (solo es de la barra grande)')
                 if con_barras:
                     bs_ = c['barras']
-                    esperado = (min(1.0, s / a) if a > 0 else (1.0 if s > 0 else 0.0))
+                    # al día con la v8 (spec 6v8.62, voto de Wil del 24 nov 01:56:40Z, «Con lo que queda»): con a > 0 la barrita es lo que queda,
+                    # max(0, r) ÷ a (pasado = vacía, con el borde fino); con a = 0, como decía D5. Antes: min(1, s ÷ a), lo gastado.
+                    esperado = (max(0.0, r) / a if a > 0 else (1.0 if s > 0 else 0.0))
                     if not bs_:
                         dif.mal('barras', f'{e}{i}: no encontré la barrita (alto 3–24 px, sin texto)')
                     else:
@@ -733,7 +735,7 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
                         dif.verifica('barras', b['ratio'] is not None and abs(b['ratio'] - esperado) <= 0.013, lambda b=b, esperado=esperado: f"{e}{i}: barrita {b['ratio']} ≠ {esperado:.3f}")
                         if col and (esperado > 0):
                             dif.verifica('barras', b.get('color') == _rgb_de_hex(COLOR_HEX[col][1 if rd['oscuro'] else 0]), lambda b=b, col=col: f"{e}{i}: color de la barrita {b.get('color')} ≠ {col}")
-                        if r < 0 or (a == 0 and s > 0):
+                        if a == 0 and s > 0:   # 6v8.62: el pasado (r < 0) ya no va lleno; sin monto con gastos, sí
                             dif.verifica('barras', b['ratio'] is not None and b['ratio'] >= 0.987, lambda b=b: f"{e}{i}: te pasaste y la barrita no está llena ({b['ratio']})")
                         dif.verifica('barras', b.get('rayada') == (r < 0 or (a == 0 and s > 0)), lambda b=b, r=r, a=a, s=s: f"{e}{i}: rayada {b.get('rayada')} con r={r} a={a} s={s} (2B)")
                         if b.get('rayada') and (r < 0 or (a == 0 and s > 0)):

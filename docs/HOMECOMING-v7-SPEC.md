@@ -8889,3 +8889,19 @@ Prueba: `v8/franja-pausa.cjs` (194 comprobaciones: 440/390/360/320, día y noche
 - Textos nuevos: `bg_days_left`, `bg_day1_left` y `bg_outside`, en ES y EN. Salen `bg_basic_row` y `bg_other_note`. Wil vio el español y el inglés de «Fuera de lo básico» en la maqueta. Diseño anotó que el inglés mezcla «Basics» y «Essentials»: queda como lo votó Wil.
 - Medido por Diseño en la maqueta: a 320 × 400 la hoja no cabe y hay que bajarla. A 440 la hoja crece 106 px. No está comprobado en iPhone.
 - Capa `v8/js/88-otros-dos-filas.js` (reescrita; conserva el nombre para no mover el orden de las capas) y `v8/css/65-otros178.css`. La capa 69 llama a `window.__v8P196Arriba` después de poner el número. `window.__v8Cuenta196 = false` la apaga (solo pruebas): la hoja vuelve a ser la de P178 con «Lo que anotaste». La prueba es `v8/cuenta196.cjs`. `v8/otros178.cjs` queda VIEJA en la v8: medía las filas de 6v8.60, que este voto reemplaza. `v8/sinpro.cjs` mide P178 con `window.__v8Cuenta196 = false`.
+
+### 6v8.62 · Las barritas de los grupos «Con lo que queda» (P196; Wil 24 nov 01:56:40Z, 7:56 p. m. de Costa Rica, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGLDZDJL7sJumziW4vSjyFCR del hilo de Diseño)
+Va junto con 6v8.61: arriba, la barra de la hoja sin grupos ya llena con lo que queda (`X ÷ M`); con este voto las barritas de los grupos dicen lo mismo. Maqueta de Diseño: `/mnt/project-files/diseno/v8-piloto/semana-16nov/basico-queda/maqueta/grupos.cjs` (opción «queda»). Ninguna cifra cambia: solo el ancho de la barrita y cuándo lleva borde.
+1. **La regla.** Con `a_i > 0` la barrita llena con `r_i ÷ a_i` (de 0 a 100 %), en el color del grupo, lisa.
+   - Sin gastos (`s_i = 0`): llena.
+   - En cero (`r_i = 0`): vacía, sin borde.
+   - Pasado (`r_i < 0`): vacía, con el borde fino de 1,5 px en el color del grupo (la clase `.over` de 2B). No va llena ni rayada: con el ancho en 0 las rayas no se ven.
+   - Sin monto (`a_i = 0`): igual que hoy (vacía sin gastos; llena, rayada y con borde con gastos).
+2. **Dónde.** En la hoja «Lo básico hasta tu día de pago» con grupos (cada fila de grupo) y en la hoja de un grupo (`shBgGroup`). Las dos salen de la cajita de `#bgCard` (`bgCaj`) y de `shBgGroup`, que ahora llaman a `bgBq(g)`.
+3. **También cambia, sin dibujo de Diseño:**
+   - La muestra de «Color y emoji» (`shBgColor`): la barrita del grupo nuevo va llena (antes vacía), porque sin gastos le queda todo (`bgMuestra()`).
+   - El ejemplo de la capa 60 (la hoja del PRO, hoy sin entrada desde 6v8.45): «Casa ₡100,000 de ₡300,000» llena un tercio y «Gustitos −₡8,900» queda vacía con borde.
+   - El ejemplo `proEx` del `shPro` de la base no se ve en la v8 (la capa 60 lo reemplaza) y no se toca.
+4. **No cambia:** «Tu mes», la lista de gastos de un grupo (`shBgList`), la barra grande azul de `#bgCard` con grupos (`Sg ÷ M`, B6) y cualquier cifra o texto.
+5. **Reemplaza** en 2B, D5 y B6 (28 y 29 oct) la barrita con `s_i ÷ a_i` y la barrita llena y rayada del grupo pasado; con `a_i = 0` sigue como decía D5.
+6. **Interruptor:** `window.__v8Barras196 = false` deja las barritas como antes (capa 89). La prueba es `v8/barras196.cjs`.

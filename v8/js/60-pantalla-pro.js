@@ -30,8 +30,9 @@
   ];
   const col = () => ((S.cur || '₡') === '₡' ? 0 : 1);
   const T = (k, v, tag, cls) => `<${tag || 'span'}${cls ? ` class="${cls}"` : ''} data-k="${k}"${v ? ` data-v="${esc(JSON.stringify(v))}"` : ''}>${t(k, v)}</${tag || 'span'}>`;
-  // la barrita es lo gastado: (repartido − queda) ÷ repartido; pasarse la llena y la raya
-  const pct = (a, r) => Math.max(0, Math.min(100, (a - r) / a * 100));
+  // spec 6v8.62 (P196, «Con lo que queda»): la barrita es lo que queda, queda ÷ repartido; pasarse la deja vacía con el borde fino.
+  // Con window.__v8Barras196 = false, como antes: lo gastado, (repartido − queda) ÷ repartido, y pasarse la llena y la raya.
+  const pct = (a, r) => window.__v8Barras196 === false ? Math.max(0, Math.min(100, (a - r) / a * 100)) : (r < 0 ? 0 : Math.max(0, Math.min(100, r / a * 100)));
   function fila(g){
     const i = col(), a = g.a[i], r = g.r[i], over = r < 0;
     const de = over ? `<b data-k="bg_over">${t('bg_over')}</b>` : T('bg_de', { amount: money(a) });
