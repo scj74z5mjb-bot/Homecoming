@@ -1010,3 +1010,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:58:50Z, Wil (K129, el total transparente): «Junto con el punto 7». Se decide junto con P204.
 - 07:12:38Z, Wil, sobre la auditoría de las instrucciones: «ok estoy de acuerdo. corrije.». P209 nueva (constructor, en lni42k).
 - 07:27:19Z, Wil: «no tengo prueba por que la v8 no ha sido subida». El punto del teclado en «Otro número» (P208, a15211a7) va a P190, la pasada única en el iPhone.
+- 07:25:57Z, Wil en una tarjeta de Diseño (P204): «Te falta repartir». La frase va pegada arriba y la fila de abajo se quita. Con eso, K129 queda descartada. H11 de la auditoría está en 92976aca (P209).
