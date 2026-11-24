@@ -41,6 +41,8 @@ const GRUPOS = () => { const e = S.essentials, ids = ['casa', 'comida', 'pasajes
   const nueva = async (W, tema, lang) => {
     const ctx = await br.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 900 }, colorScheme: tema }); const pg = await ctx.newPage();
     const err = []; pg.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
+    // spec 6v8.61 (P196): la hoja de lo básico sin grupos cambió arriba y abajo; esta prueba mide P178 de 6v8.45 con P196 apagada (la mide v8/cuenta196.cjs)
+    if (process.env.CUENTA196 !== '1') await pg.addInitScript(() => { window.__v8Cuenta196 = false; });
     if (process.env.MUTANTE === '1') await pg.addInitScript(() => { window.__v8ProBeta = false; });
     if (process.env.MUTANTE === '2') await pg.addInitScript(() => { window.__v8LoBasicoNum = false; });
     await pg.clock.setFixedTime(new Date('2026-11-19T10:00:00-06:00'));

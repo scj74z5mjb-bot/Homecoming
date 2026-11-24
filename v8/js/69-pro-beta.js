@@ -52,6 +52,7 @@
     if (!w.children.length) return;
     const hint = h3.nextElementSibling && h3.nextElementSibling.classList.contains('bg-hint') ? h3.nextElementSibling : null;
     (hint || h3).after(w);
+    if (typeof window.__v8P196Arriba === 'function') window.__v8P196Arriba(w);   // spec 6v8.61 (P196): «Te quedan», los días y la barra con lo que queda
   }
 
   let pintando = false;

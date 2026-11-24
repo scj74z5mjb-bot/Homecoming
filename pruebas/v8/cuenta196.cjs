@@ -1,0 +1,174 @@
+// spec 6v8.61 (P196; Wil 24 nov 01:32:39Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGFVzbQFVDFGCcd7LWiReXRH, «La cuenta a la vista»): la hoja
+// «Lo básico hasta tu día de pago» sin grupos. Mide, con ₡90,000 de casa y ₡120,000 de «Otros» sobre lo básico de ₡800,000:
+//  arriba: «Te quedan» (o «Lo que te pasaste») encima del número, el número = pfSigned(X) a 40 px sin cortar, «{n} días · hasta el {payday}»
+//  con n y payday iguales a la cajita «Hasta tu día de pago» de Tu plata, la barra llena con X ÷ M (vacía si te pasaste);
+//  abajo: «Lo básico {M}» sin toque ni «›» a la vista, «Lo gastado −{Sg}» que abre la lista de lo básico, «Fuera de lo básico» y «Otros {O}»
+//  sin línea chica, 44 px, dentro y sin cortar, la resta M − Sg = número a la vista; los casos «te pasaste», «sin Otros» (sin el bloque),
+//  «nada anotado» (sin renglones) y Sg = 0 («Lo gastado ₡0» sin toque, PROPUESTA); con la capa apagada el número y Tu plata iguales;
+//  controles con grupos (sin cambio); quitar el último gasto deja la hoja al día (6v8.60 punto 5) y Escape devuelve el foco (punto 6).
+//  440/390/320, día y noche, ES y EN; consola sin errores. MUTANTE=1 (window.__v8Cuenta196 = false) y MUTANTE=2 («Lo básico» con toque y «›»)
+//  tienen que fallar. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/cuenta196.cjs
+const { chromium } = require('playwright');
+const path = require('path'), fs = require('fs');
+const APP = process.env.APP || path.resolve(__dirname, '../../app/index.html');
+const CHROME = process.env.CHROME;
+const fallas = []; const cuenta = {}; let casos = 0;
+const ok = (regla, c, m) => { casos++; cuenta[regla] = cuenta[regla] || [0, 0]; cuenta[regla][1]++; if (c) cuenta[regla][0]++; else fallas.push(regla + ' · ' + m); };
+const GRUPOS = () => { const e = S.essentials, ids = ['casa', 'comida', 'pasajes', 'familia', 'gustos'], par = [0.4, 0.25, 0.15, 0.1, 0.1];
+  const a = ids.map((id, i) => Math.round(e * par[i])); a[0] += e - a.reduce((u, x) => u + x, 0);
+  return ids.map((id, i) => ({ id, n: '', a: a[i], c: ['dorado', 'verde', 'celeste', 'rosado', 'violeta'][i] })); };
+const num = s => +String(s).replace(/[^\d.]/g, '');
+const money0 = n => '₡' + n.toLocaleString('en-US');
+
+(async () => {
+  if (!fs.existsSync(APP)) { console.log('no está ' + APP); process.exit(1); }
+  const br = await chromium.launch({ executablePath: CHROME });
+  const nueva = async (W, tema) => {
+    const ctx = await br.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 900 }, colorScheme: tema }); const pg = await ctx.newPage();
+    const err = []; pg.on('pageerror', e => err.push(String(e.message).slice(0, 160))); pg.on('console', m => { if (m.type() === 'error') err.push(m.text().slice(0, 160)); });
+    if (process.env.MUTANTE === '1') await pg.addInitScript(() => { window.__v8Cuenta196 = false; });
+    await pg.clock.setFixedTime(new Date('2026-11-19T10:00:00-06:00'));
+    await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof loadDemo === 'function' && typeof bgState === 'function');
+    return { ctx, pg, err };
+  };
+  const prep = (pg, lang, tema, como) => pg.evaluate(([l, th, como, G]) => {
+    loadDemo('base'); S.onboarded = true; S.toured = true; S.lang = l; S.theme = th; S.swHint = true;
+    S.tips = { today: 1, debts: 1, savings: 1, money: 1, progress: 1, pro: 1 }; S.proTour = 2;
+    if (como.grupos) proS().grp = eval('(' + G + ')')();
+    proS().g.push(...como.gastos.map((x, i) => ({ id: 'sp' + i, d: localISO(), a: x[1], k: x[0], src: 'mano' })));
+    save(true); if (typeof applyTheme === 'function') applyTheme(); tab = 'savings'; render(); window.scrollTo(0, 0);
+  }, [lang, tema, como, GRUPOS.toString()]);
+  const abrir = async pg => { if (await pg.evaluate(() => typeof sheetOpen === 'function' && sheetOpen())) { await pg.evaluate(() => closeSheet(true)); await pg.waitForTimeout(400); }
+    await pg.click('#view [data-action="ess"]'); await pg.waitForTimeout(800); };
+
+  const T = l => ({ rot: l === 'es' ? 'Te quedan' : 'You have left', over: l === 'es' ? 'Lo que te pasaste' : 'What you went over', bas: l === 'es' ? 'Lo básico' : 'Essentials',
+    gas: l === 'es' ? 'Lo gastado' : 'Spent', fuera: l === 'es' ? 'Fuera de lo básico' : 'Outside the basics', otros: l === 'es' ? 'Otros' : 'Other',
+    dias: (n, d) => l === 'es' ? `${n} días · hasta el ${d}` : `${n} days · until the ${d}th` });
+  const leer = pg => pg.evaluate(() => {
+    const b = document.getElementById('sheetBody'), sh = document.getElementById('sheet').getBoundingClientRect(), B = bgState(), w = b.querySelector('.tp-num');
+    const big = w && w.querySelector('.big'), rot = w && w.querySelector('.p196-rot'), pm = w && w.querySelector('p.money'), bar = w && w.querySelector('.bar'), bi = bar && bar.querySelector('i');
+    const bloques = [...b.querySelectorAll('.tp-rows')].map(g => ({ eye: (g.querySelector(':scope > .eyebrow') || {}).textContent || null,
+      filas: [...g.querySelectorAll(':scope > .row-btn')].map(e => { const r = e.getBoundingClientRect(), n = e.querySelector('.name'), ch = e.querySelector('.chev');
+        return { nombre: n.textContent.trim(), small: !!n.querySelector('small'), amt: (e.querySelector('.amt') || {}).textContent, l: e.dataset.l || null, dis: e.disabled, act: e.getAttribute('data-action'),
+          chev: ch ? getComputedStyle(ch).visibility : 'no', h: r.height, x0: r.left, x1: r.right, cortado: n.scrollWidth > n.clientWidth + 1 }; }) }));
+    const md = document.querySelector('#view #mnDays'), mdt = md ? [...md.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).filter(Boolean) : [];
+    return { k: SHCUR && SHCUR.k, B: { ok: B.ok, M: B.M, X: B.X, Sg: B.Sg, O: B.O }, rot: rot ? rot.textContent : null, rotAntes: !!(rot && big && (rot.compareDocumentPosition(big) & 4)),
+      big: big ? big.textContent : null, fs: big ? getComputedStyle(big).fontSize : null, bigCabe: big ? big.scrollWidth <= big.clientWidth + 0.5 : null,
+      pm: pm ? pm.textContent : null, barPct: bar && bi ? bi.getBoundingClientRect().width / bar.getBoundingClientRect().width * 100 : null,
+      esp: { big: pfSigned(B.X), pct: B.M > 0 ? Math.max(0, Math.min(100, B.X / B.M * 100)) : 0, M: money(B.M), Sg: '−' + money(B.Sg), O: money(B.O), cero: money(0) },
+      mnDays: mdt, bloques, shL: sh.left, shR: sh.right, smalls: b.querySelectorAll('.tp-rows small').length };
+  });
+  const lista = async (pg, l) => {
+    const b = await pg.$(`#sheetBody .tp-rows .row-btn[data-l="${l}"]`); if (!b) return { k: null, h3: null, filas: [] };
+    await b.click(); await pg.waitForTimeout(700);
+    return pg.evaluate(() => ({ k: SHCUR && SHCUR.k, h3: (document.querySelector('#sheetBody h3') || {}).textContent,
+      filas: [...document.querySelectorAll('#bgList .row-btn .amt')].map(e => e.textContent) }));
+  };
+  // toque de verdad al centro de una fila; MUTANTE=2 la deja con toque y «›» justo antes
+  const tocarFija = async (pg, nombre) => {
+    if (process.env.MUTANTE === '2') await pg.evaluate(n => { const b = [...document.querySelectorAll('#sheetBody .p196-fija')].find(x => x.querySelector('.name').textContent.trim() === n); if (b) { b.disabled = false; b.classList.remove('p196-fija'); b.setAttribute('data-action', 'bg-list'); b.setAttribute('data-l', 'basico'); } }, nombre);
+    const h = await pg.evaluateHandle(n => [...document.querySelectorAll('#sheetBody .tp-rows .row-btn')].find(x => x.querySelector('.name').textContent.trim() === n) || null, nombre);
+    const el = h.asElement(); if (!el) return { llega: false, k: null };
+    const r = await el.boundingBox(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+    const llega = await pg.evaluate(([x, y, n]) => { const e = document.elementFromPoint(x, y), b = e && e.closest('.row-btn'); return !!b && b.querySelector('.name').textContent.trim() === n; }, [cx, cy, nombre]);
+    await pg.mouse.click(cx, cy); await pg.waitForTimeout(600);
+    const s = await pg.evaluate(() => ({ k: SHCUR && SHCUR.k, abierta: document.getElementById('sheet').classList.contains('open') }));
+    return { llega, ...s };
+  };
+  const fila44 = (r, f) => f.h >= 44 && f.x0 >= r.shL - 0.5 && f.x1 <= r.shR + 0.5 && !f.cortado;
+
+  for (const lang of ['es', 'en']) for (const W of [440, 390, 320]) for (const tema of ['light', 'dark']) {
+    const et = `${lang}_${W}_${tema}`, X = T(lang);
+    // ---- 1 · con «Otros» y sin grupos
+    { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300);
+      const vOn = await pg.evaluate(() => document.getElementById('view').innerText);
+      await abrir(pg); const r = await leer(pg);
+      ok('hoja tpbg sin grupos y cifras del escenario', r.k === 'tpbg' && !r.B.ok && r.B.M === 800000 && r.B.Sg === 90000 && r.B.O === 120000 && r.B.X === 710000, `${et} ${r.k} ${JSON.stringify(r.B)}`);
+      ok('arriba: «Te quedan» encima del número', r.rot === X.rot && r.rotAntes, `${et} ${r.rot} ${r.rotAntes}`);
+      ok('arriba: el número = pfSigned(X), 40 px, sin cortar', r.big === r.esp.big && r.fs === '40px' && r.bigCabe, `${et} ${r.big}/${r.esp.big} ${r.fs} ${r.bigCabe}`);
+      const dias = r.mnDays[1] && r.mnDays[1].match(/\d+/), hasta = r.mnDays[2] && r.mnDays[2].match(/\d+/);
+      ok('arriba: los días como la cajita de Tu plata', !!dias && !!hasta && r.pm === X.dias(dias[0], hasta[0]), `${et} «${r.pm}» ${JSON.stringify(r.mnDays)}`);
+      ok('arriba: la barra llena con lo que queda', r.barPct != null && Math.abs(r.barPct - r.esp.pct) <= 1, `${et} ${r.barPct} / ${r.esp.pct}`);
+      const [g1, g2] = r.bloques, f1 = g1 ? g1.filas : [], f2 = g2 ? g2.filas : [];
+      ok('renglones: «Lo básico» y «Lo gastado» en su orden', r.bloques.length === 2 && f1.length === 2 && f1[0].nombre === X.bas && f1[1].nombre === X.gas, `${et} ${JSON.stringify(r.bloques.map(g => g.filas.map(f => f.nombre)))}`);
+      ok('renglones: montos M y −Sg', f1.length === 2 && f1[0].amt === r.esp.M && f1[1].amt === r.esp.Sg, `${et} ${f1.map(f => f.amt)}`);
+      ok('la resta a la vista', f1.length === 2 && num(f1[0].amt) - num(f1[1].amt) === num(r.big), `${et} ${f1.map(f => f.amt)} ${r.big}`);
+      ok('«Lo básico» sin toque ni «›» a la vista', f1.length && f1[0].dis && !f1[0].act && f1[0].chev === 'hidden', `${et} ${JSON.stringify(f1[0])}`);
+      ok('«Lo gastado» con toque y «›»', f1.length === 2 && !f1[1].dis && f1[1].act === 'bg-list' && f1[1].l === 'basico' && f1[1].chev === 'visible', `${et} ${JSON.stringify(f1[1])}`);
+      ok('«Fuera de lo básico» y «Otros» aparte', g2 && g2.eye === X.fuera && f2.length === 1 && f2[0].nombre === X.otros && f2[0].amt === r.esp.O && f2[0].l === 'otros', `${et} ${JSON.stringify(g2)}`);
+      ok('sin la línea chica', r.smalls === 0, `${et} ${r.smalls}`);
+      ok('44 px, dentro, sin cortar', [...f1, ...f2].length === 3 && [...f1, ...f2].every(f => fila44(r, f)), `${et} ${JSON.stringify([...f1, ...f2].map(f => [f.h, f.x0, f.x1, f.cortado]))}`);
+      const t1 = await tocarFija(pg, X.bas);
+      ok('tocar «Lo básico» no hace nada', t1.llega && t1.k === 'tpbg' && t1.abierta, `${et} ${JSON.stringify(t1)}`);
+      const l1 = await lista(pg, 'basico');
+      ok('«Lo gastado» abre la lista de lo básico', l1.k === 'bgl:basico' && l1.h3 === X.bas && l1.filas.length === 1 && num(l1.filas[0]) === 90000, `${et} ${JSON.stringify(l1)}`);
+      await abrir(pg); const l2 = await lista(pg, 'otros');
+      ok('«Otros» abre su lista', l2.k === 'bgl:otros' && l2.h3 === X.otros && l2.filas.length === 1 && num(l2.filas[0]) === 120000, `${et} ${JSON.stringify(l2)}`);
+      const all = await pg.evaluate(() => { closeSheet(true); shBgList('all'); return { k: SHCUR && SHCUR.k, n: document.querySelectorAll('#bgList .row-btn').length, pfk: PF_K.join() }; });
+      ok('control: «all» y PF_K iguales', all.k === 'bgl:all' && all.n === 2 && all.pfk === 'casa,comida,pasajes,familia,gustos,otros', `${et} ${JSON.stringify(all)}`);
+      await pg.evaluate(() => closeSheet(true)); await pg.waitForTimeout(400);
+      await pg.evaluate(() => { window.__v8Cuenta196 = false; }); await abrir(pg); const off = await leer(pg); await pg.evaluate(() => closeSheet(true)); await pg.waitForTimeout(400);
+      const vOff = await pg.evaluate(() => document.getElementById('view').innerText);
+      ok('capa apagada: mismo número, sin «Te quedan» y Tu plata igual', off.big === r.big && off.rot === null && vOn === vOff, `${et} ${off.big}/${r.big} ${off.rot} ${vOn === vOff}`);
+      ok('consola sin errores', err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 2 · te pasaste, sin «Otros», nada anotado, solo «Otros» (Sg = 0)
+    for (const [nom, gastos] of [['pasado', [['casa', 900000], ['otros', 120000]]], ['sin-otros', [['casa', 90000]]], ['nada', []], ['sg0', [['otros', 120000]]]]) {
+      const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { gastos }); await pg.waitForTimeout(300); await abrir(pg); const r = await leer(pg);
+      const nombres = r.bloques.map(g => g.filas.map(f => f.nombre));
+      ok(`${nom}: número, barra y días`, r.k === 'tpbg' && r.big === r.esp.big && r.fs === '40px' && r.bigCabe && Math.abs(r.barPct - r.esp.pct) <= 1 && /·/.test(r.pm || ''), `${et} ${r.big} ${r.fs} ${r.barPct}/${r.esp.pct} ${r.pm}`);
+      if (nom === 'pasado') ok('pasado: «Lo que te pasaste» y barra vacía', r.rot === X.over && r.B.X < 0 && r.barPct < 0.5 && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas], [X.otros]]), `${et} ${r.rot} ${r.barPct} ${JSON.stringify(nombres)}`);
+      if (nom === 'sin-otros') ok('sin «Otros»: sin el bloque de afuera', r.rot === X.rot && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas]]) && r.bloques[0].eye === null, `${et} ${JSON.stringify(r.bloques)}`);
+      if (nom === 'nada') ok('nada anotado: sin renglones', r.rot === X.rot && r.bloques.length === 0, `${et} ${JSON.stringify(r.bloques)}`);
+      if (nom === 'sg0') {
+        const g = r.bloques[0] ? r.bloques[0].filas : [];
+        ok('Sg 0: «Lo gastado ₡0» sin toque ni «›»', JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas], [X.otros]]) && g[1].amt === r.esp.cero && g[1].dis && !g[1].act && g[1].chev === 'hidden', `${et} ${JSON.stringify(g[1])}`);
+        const tt = await tocarFija(pg, X.gas);
+        ok('Sg 0: tocarla no cierra la hoja', tt.llega && tt.k === 'tpbg' && tt.abierta, `${et} ${JSON.stringify(tt)}`);
+      }
+      ok(`consola sin errores (${nom})`, err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 3 · quitar el último gasto de «Otros» desde la lista (6v8.60 punto 5), sin y con grupos
+    for (const grupos of [0, 1]) { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { grupos, gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+      const sel = grupos ? '#sheetBody .tp-rows [data-tp-src="#bgOther"]' : '#sheetBody .tp-rows .row-btn[data-l="otros"]';
+      const b = await pg.$(sel); if (b) { await b.click(); await pg.waitForTimeout(700); }
+      try { await pg.click('#bgList .row-btn', { timeout: 3000 }); await pg.waitForTimeout(700);
+        await pg.click('#sheetBody [data-action="pf-rm"]', { timeout: 3000 }); await pg.waitForTimeout(300); await pg.click('#confirmYes', { timeout: 3000 }); await pg.waitForTimeout(1200); } catch (e) { /* sin la fila: los ok de abajo fallan */ }
+      const v = await pg.evaluate(() => { const B = bgState(); return { k: SHCUR && SHCUR.k, O: B.O, Sg: B.Sg, eye: document.querySelectorAll('#sheetBody .p196-eye').length,
+        filas: [...document.querySelectorAll('#sheetBody .tp-rows > .row-btn:not(.tp-g):not(.tp-edit)')].map(e => [e.querySelector('.name').textContent.trim(), (e.querySelector('.amt') || {}).textContent]) }; });
+      ok('quitar el último: vuelve a la hoja al día', !!b && v.k === 'tpbg' && v.O === 0 && v.Sg === 90000 && v.eye === 0 && !v.filas.some(f => /^(Otros|Other)/.test(f[0])), `${et} g${grupos} ${JSON.stringify(v)}`);
+      ok('consola sin errores (quitar)', err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 4 · con el teclado, Escape desde la lista devuelve el foco a la fila que la abrió (6v8.60 punto 6)
+    if (tema === 'light') { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+      for (const l of ['basico', 'otros']) {
+        const fb = await pg.$(`#sheetBody .tp-rows .row-btn[data-l="${l}"]`); if (!fb) { ok('Escape: el foco vuelve a la fila', false, `${et} ${l} sin la fila`); continue; }
+        await fb.focus(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(700);
+        const enLista = await pg.evaluate(() => SHCUR && SHCUR.k);
+        await pg.keyboard.press('Escape'); await pg.waitForTimeout(700);
+        const f = await pg.evaluate(() => { const a = document.activeElement; return { k: SHCUR && SHCUR.k, l: a && a.dataset ? a.dataset.l || null : null }; });
+        ok('Escape: el foco vuelve a la fila', enLista === 'bgl:' + l && f.k === 'tpbg' && f.l === l, `${et} ${l} ${enLista} ${JSON.stringify(f)}`);
+      }
+      ok('consola sin errores (teclado)', err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 5 · control: con grupos, la hoja como con la capa apagada
+    { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { grupos: 1, gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+      const on = await pg.evaluate(() => ({ ok: bgState().ok, p: document.querySelectorAll('#sheetBody .p196, #sheetBody .p196-rot, #sheetBody .p196-eye').length, txt: document.getElementById('sheetBody').innerText }));
+      await pg.evaluate(() => { closeSheet(true); window.__v8Cuenta196 = false; }); await pg.waitForTimeout(400); await abrir(pg);
+      const off = await pg.evaluate(() => document.getElementById('sheetBody').innerText);
+      ok('control con grupos: sin cambio', on.ok && on.p === 0 && on.txt === off, `${et} ok=${on.ok} p=${on.p} ${on.txt === off}`);
+      ok('consola sin errores (grupos)', err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+  }
+  await br.close();
+  const pasan = casos - fallas.length;
+  for (const [k, [a, b]] of Object.entries(cuenta)) console.log(`${a === b ? 'ok  ' : 'FALLA'} ${k}: ${a} de ${b}`);
+  fallas.slice(0, 30).forEach(f => console.log('  · ' + f));
+  console.log(`cuenta196: ${pasan} de ${casos}`);
+  process.exit(fallas.length ? 1 : 0);
+})();

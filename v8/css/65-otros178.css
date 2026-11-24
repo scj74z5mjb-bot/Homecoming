@@ -1,3 +1,7 @@
-/* v8 · spec 6v8.60 punto 4: «De lo básico ₡0» sin toque; la «›» queda escondida para que el monto calce con el de «Otros» */
-#sheet .tp-rows .ot178-cero .chev{visibility:hidden}
-#sheet .tp-rows .ot178-cero{cursor:default;opacity:1;color:inherit}
+/* v8 · spec 6v8.61 (P196, «La cuenta a la vista»): la hoja de lo básico sin grupos; medidas de la maqueta de Diseño (maqueta.cjs, sobre c5fc37db) */
+#sheet .tp-num .p196-rot{font:400 17px/24px var(--cr-ui,inherit);color:inherit;margin:0 0 2px}
+#sheet .tp-rows .p196-fija{cursor:default;opacity:1;color:inherit}
+#sheet .tp-rows .p196-fija .chev{visibility:hidden}
+#sheet .tp-rows .p196-gas{border-bottom:0!important}
+#sheet .tp-rows.p196-fuera{margin-top:20px!important}
+#sheet .tp-rows .p196-eye{margin:0;padding:0 0 2px}
