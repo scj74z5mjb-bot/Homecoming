@@ -80,6 +80,10 @@
     const ruta = document.createElement('div'); ruta.className = 'rc-ruta'; ruta.style.setProperty('--n', ids.length);
     q('#planHead', pc).after(ruta); ruta.appendChild(dl);
     const cuo = q('.cuo-blk', blk); if (cuo) ruta.appendChild(cuo);
+    // spec 6v8.72 (K133, Wil 24 nov 17:12:42Z «Los dos son errores»): una sola compra a cuotas va en .cuo-blk, sin punto del camino. Su nombre era
+    // texto suelto en la columna de 28 px del punto («Ref» / «ri») y la línea chica salía corrida: el nombre va en .rc-nombre y la fila sin esa columna
+    if (cuo && window.__v8CuoNombre !== false) qa('.row-btn', cuo).forEach(rb => { const nm = q('.name', rb); if (!nm || q('.ring-dot', rb)) return; rb.classList.add('rc-cuo');
+      if (!q('.rc-nombre', nm)) { const w = document.createElement('span'); w.className = 'rc-nombre'; [...nm.childNodes].filter(n => n.nodeType === 3).forEach(n => w.appendChild(n)); nm.prepend(w); } });
     const hint = q('#swHint', blk); if (hint) ruta.before(hint);
     if (po) { // «Lo de más va a X.» sale (lo dice la parada resaltada); «Terminás todo en unos N meses.» se queda junto a la marca
       const st = q('strong', po);
