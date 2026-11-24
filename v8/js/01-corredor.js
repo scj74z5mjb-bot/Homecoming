@@ -72,7 +72,7 @@
       return;
     }
     // hoja de una deuda: datos en un bloque; el historial (cifra, segmentos, filas) en otro
-    const hero=b.querySelector('#dhHero'), sec=b.querySelector('.mx-sec');
+    const hero=b.querySelector('#dhHero'), sec=b.querySelector('.mx-sec:not(#dvMesT)'); // #dvMesT: el título «Este mes» de 6v8.80 (74-fila-sin-suma.js), que va antes del historial
     if(hero && sec && !b.querySelector('.cr-bloque')){
       const B=document.createElement('div'); B.className='cr-bloque';
       const rest=[]; let n=sec.nextSibling; while(n){ rest.push(n); n=n.nextSibling; }

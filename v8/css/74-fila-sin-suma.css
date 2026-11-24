@@ -1,0 +1,4 @@
+/* spec 6v8.80 (punto 5): el bloque «Este mes» de la hoja de una deuda, con la forma de «Sus datos» (#dvRows) */
+#sheet #dvMesT{display:flex;justify-content:space-between;align-items:baseline}
+#sheet #dvMesT .dvmes-amt{font-size:17px!important;letter-spacing:0!important;color:inherit!important}
+#sheet #dvMes .runway:first-child{border-top:0}
