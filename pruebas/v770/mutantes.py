@@ -142,8 +142,6 @@ MUTANTES = [
      [("Gh=bgState().G", "Gh=bgState().G-bgState().O")]),   # K134 (24 nov): Gh sin lo de «Otros»
     ('b18', 't70-r10b', 'B9 · la de hoy cuenta Gustitos entero (como en 6q) y no contra la mitad de lo básico',
      [("Gh=bgState().G", "Gh=Math.max(0,Bh-bs.gustos-eh)+Qh+bs.gustos")]),   # K134 (24 nov): Gh con Gustitos entero (6q)
-    ('b22', 't70-r10b', 'N7 · la de hoy cuenta desde el día de pago si es después del 1 o el 16 (no desde I)',
-     [("bs=bgSums(I,hoy)", "bs=bgSums(I>localISO(paydays().last)?I:localISO(paydays().last),hoy)")]),
     # ----- las pantallas de 6u.4: c05
     ('b23', 't70-c05', '6u.4 1 · la tarjeta de lo básico en una sola columna',
      [("#sheet .tp-rows .row-btn{width:100%}", "#sheet .tp-rows .row-btn{width:100%}#sheet .tp-rows{display:grid;grid-template-columns:1fr 1fr}")]),   # K134 (24 nov): fila 35: la tarjeta salió de Tu plata y sus seis son filas en la hoja «Lo básico»; el mutante las pone en dos columnas
@@ -154,6 +152,8 @@ MUTANTES = [
 
 # K134 (24 nov): mutantes cuyo código ya no existe y que su prueba ya declaró fuera; no se corren, se listan en el resumen con el porqué.
 RETIRADOS = [
+    ('b22', 't70-r10b', 'N7 · la de hoy cuenta desde el día de pago si es después del 1 o el 16 (no desde I)',
+     'equivalente (Revisión, 24 nov, informe revision/2026-11-24-d832): solo cambia Bh y Qh de proQuin, y nadie los lee (grep de .Bh, .Qh y de su desestructuración en app/index.html: 0); desde 6ad.2 la cajita de hoy usa Gh=bgState().G'),
     ('m40', 't70-p8', 'P8 · la tira sin margen («faltan ₡1»)',
      'la tira y achMissText salieron con K069; t70-p8 lo dice en su encabezado («m40 medía la tira eliminada: ya no aplica») y sigue agarrando m39 y m41'),
 ]
