@@ -1033,3 +1033,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 22:13Z, Wil: «con lo de la poliza hay que hacer un cambio, en costa rica una vez que la aceptas es parte de la cuota total». La regla de la póliza de P210 vuelve a revisión; «Guardar lo que alcanza» puede cambiar.
 - 22:13:46Z, Wil, idea (no voto): «simplificar mate y quitar póliza y que sea solo un valor contable para asuntos de control pero no más allá». El constructor mide los dos caminos y trae tarjeta.
 - 22:14:57Z (4:14 p. m. CR): la póliza, «Parte de la cuota, como hoy». No cambia la cuenta; la idea de quitarla queda descartada.
+- 22:25Z (4:25 p. m. CR), Wil: «tomemos el riesgo, démosle antes de la beta y vamos viendo». P201, P202 y P203 vuelven a «antes de la beta»; reemplaza el toque de las 22:12Z. Vuelven a ser 74.
