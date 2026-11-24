@@ -1006,3 +1006,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 05:41:37Z, Wil, sobre la parte A de P199 (el error debajo de su campo): «ok listo así sale me parece».
 - 06:20Z, Wil en una tarjeta de Diseño (P208): «Números a 36». El número de la bienvenida pasa de 20 a 36. Lo construye el constructor.
 - 06:41Z, el constructor: error en la v8. Con el teclado abierto en «Cuánto va a cada grupo», el total de abajo se ve transparente (K129). Espera el sí de Wil al arreglo.
+- 06:48:49Z, Wil sobre el punto 7 (P204, cuánto falta repartir): «mejor arriba y quitamos la línea de abajo esta del screenshot y que donde dice hoy tenés x monto, que ese monto se vaya moviendo dinámicamente conforme se asignan los montos a los grupos, ponélo en negrita el monto».
