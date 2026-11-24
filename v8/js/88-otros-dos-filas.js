@@ -23,7 +23,8 @@
   };
 
   const fila = (l, nombre, monto, cls) => `<button class="row-btn p196 ${cls || ''}" data-action="bg-list" data-l="${l}"><div class="name">${nombre}</div><div class="amt">${monto}</div><span class="chev">›</span></button>`;
-  const fija = (nombre, monto, cls) => `<button class="row-btn p196 p196-fija ${cls || ''}" disabled><div class="name">${nombre}</div><div class="amt">${monto}</div><span class="chev" aria-hidden="true">›</span></button>`;
+  // Revisión 24 nov, punto 4: la fila sin toque no es un botón apagado (el lector de pantalla decía «botón, no disponible» y Tab la saltaba); se ve igual
+  const fija = (nombre, monto, cls) => `<div class="row-btn p196 p196-fija ${cls || ''}"><div class="name">${nombre}</div><div class="amt">${monto}</div><span class="chev" aria-hidden="true">›</span></div>`;
 
   // 5 a 8: los renglones; van dentro del armado de la hoja (hojaBasico) para que closeSheet() devuelva el foco a la fila que abrió la lista
   window.__v8Otros178Filas = function () {

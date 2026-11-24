@@ -9,7 +9,9 @@ const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), { execSync } = require('child_process');
 let APP = process.env.APP || path.resolve(__dirname, '../../app/index.html');
 if (process.env.MUTANTE === '1') { const tmp = path.join(require('os').tmpdir(), 'sinprecio-97ab9ffc.html');
-  fs.writeFileSync(tmp, execSync('git show 97ab9ffc:app/index.html', { cwd: path.resolve(__dirname, '../..'), maxBuffer: 64 << 20 })); APP = tmp; }
+  // con <base> a la carpeta app/, para que los íconos y stickers carguen y la consola no se llene de errores (Revisión 24 nov, punto 3)
+  const viejo = execSync('git show 97ab9ffc:app/index.html', { cwd: path.resolve(__dirname, '../..'), maxBuffer: 64 << 20 }).toString('utf8');
+  fs.writeFileSync(tmp, viejo.replace('<head>', `<head><base href="file://${path.resolve(__dirname, '../../app')}/">`)); APP = tmp; }
 const fallas = []; const cuenta = {}; let casos = 0;
 const ok = (regla, c, m) => { casos++; cuenta[regla] = cuenta[regla] || [0, 0]; cuenta[regla][1]++; if (c) cuenta[regla][0]++; else fallas.push(regla + ' · ' + m); };
 (async () => {

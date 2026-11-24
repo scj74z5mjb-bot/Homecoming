@@ -5,3 +5,4 @@
 #sheet .tp-rows .p196-gas{border-bottom:0!important}
 #sheet .tp-rows.p196-fuera{margin-top:20px!important}
 #sheet .tp-rows .p196-eye{margin:0;padding:0 0 2px}
+#sheet .tp-rows div.p196-fija{border-bottom:1px solid var(--hair);text-align:left} /* Revisión 24 nov, punto 4: la fila sin toque es un div; lleva la raya de .row-btn como el botón */

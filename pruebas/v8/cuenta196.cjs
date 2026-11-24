@@ -27,6 +27,10 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
     const ctx = await br.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 900 }, colorScheme: tema }); const pg = await ctx.newPage();
     const err = []; pg.on('pageerror', e => err.push(String(e.message).slice(0, 160))); pg.on('console', m => { if (m.type() === 'error') err.push(m.text().slice(0, 160)); });
     if (process.env.MUTANTE === '1') await pg.addInitScript(() => { window.__v8Cuenta196 = false; });
+    // MUTANTE=2 (Revisión 24 nov, punto 5): cada fila sin toque nace como botón con toque y «›», antes de que la prueba la lea
+    if (process.env.MUTANTE === '2') await pg.addInitScript(() => { new MutationObserver(() => { document.querySelectorAll('#sheetBody .p196-fija').forEach(d => {
+      const b = document.createElement('button'); b.className = d.className.replace('p196-fija', ''); b.innerHTML = d.innerHTML; b.setAttribute('data-action', 'bg-list'); b.setAttribute('data-l', 'basico'); d.replaceWith(b); }); })
+      .observe(document, { childList: true, subtree: true }); });
     await pg.clock.setFixedTime(new Date('2026-11-19T10:00:00-06:00'));
     await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof loadDemo === 'function' && typeof bgState === 'function');
     return { ctx, pg, err };
@@ -49,7 +53,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
     const big = w && w.querySelector('.big'), rot = w && w.querySelector('.p196-rot'), pm = w && w.querySelector('p.money'), bar = w && w.querySelector('.bar'), bi = bar && bar.querySelector('i');
     const bloques = [...b.querySelectorAll('.tp-rows')].map(g => ({ eye: (g.querySelector(':scope > .eyebrow') || {}).textContent || null,
       filas: [...g.querySelectorAll(':scope > .row-btn')].map(e => { const r = e.getBoundingClientRect(), n = e.querySelector('.name'), ch = e.querySelector('.chev');
-        return { nombre: n.textContent.trim(), small: !!n.querySelector('small'), amt: (e.querySelector('.amt') || {}).textContent, l: e.dataset.l || null, dis: e.disabled, act: e.getAttribute('data-action'),
+        return { nombre: n.textContent.trim(), small: !!n.querySelector('small'), amt: (e.querySelector('.amt') || {}).textContent, l: e.dataset.l || null, dis: e.tagName !== 'BUTTON' && !e.hasAttribute('tabindex') && !e.hasAttribute('role') && !e.disabled, act: e.getAttribute('data-action'),
           chev: ch ? getComputedStyle(ch).visibility : 'no', h: r.height, x0: r.left, x1: r.right, cortado: n.scrollWidth > n.clientWidth + 1 }; }) }));
     const md = document.querySelector('#view #mnDays'), mdt = md ? [...md.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).filter(Boolean) : [];
     return { k: SHCUR && SHCUR.k, B: { ok: B.ok, M: B.M, X: B.X, Sg: B.Sg, O: B.O }, rot: rot ? rot.textContent : null, rotAntes: !!(rot && big && (rot.compareDocumentPosition(big) & 4)),
@@ -64,9 +68,8 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
     return pg.evaluate(() => ({ k: SHCUR && SHCUR.k, h3: (document.querySelector('#sheetBody h3') || {}).textContent,
       filas: [...document.querySelectorAll('#bgList .row-btn .amt')].map(e => e.textContent) }));
   };
-  // toque de verdad al centro de una fila; MUTANTE=2 la deja con toque y «›» justo antes
+  // toque de verdad al centro de una fila
   const tocarFija = async (pg, nombre) => {
-    if (process.env.MUTANTE === '2') await pg.evaluate(n => { const b = [...document.querySelectorAll('#sheetBody .p196-fija')].find(x => x.querySelector('.name').textContent.trim() === n); if (b) { b.disabled = false; b.classList.remove('p196-fija'); b.setAttribute('data-action', 'bg-list'); b.setAttribute('data-l', 'basico'); } }, nombre);
     const h = await pg.evaluateHandle(n => [...document.querySelectorAll('#sheetBody .tp-rows .row-btn')].find(x => x.querySelector('.name').textContent.trim() === n) || null, nombre);
     const el = h.asElement(); if (!el) return { llega: false, k: null };
     const r = await el.boundingBox(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
@@ -94,7 +97,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('renglones: «Lo básico» y «Lo gastado» en su orden', r.bloques.length === 2 && f1.length === 2 && f1[0].nombre === X.bas && f1[1].nombre === X.gas, `${et} ${JSON.stringify(r.bloques.map(g => g.filas.map(f => f.nombre)))}`);
       ok('renglones: montos M y −Sg', f1.length === 2 && f1[0].amt === r.esp.M && f1[1].amt === r.esp.Sg, `${et} ${f1.map(f => f.amt)}`);
       ok('la resta a la vista', f1.length === 2 && num(f1[0].amt) - num(f1[1].amt) === num(r.big), `${et} ${f1.map(f => f.amt)} ${r.big}`);
-      ok('«Lo básico» sin toque ni «›» a la vista', f1.length && f1[0].dis && !f1[0].act && f1[0].chev === 'hidden', `${et} ${JSON.stringify(f1[0])}`);
+      ok('«Lo básico» sin toque ni «›» a la vista, y no es un botón (Revisión 24 nov, punto 4)', f1.length && f1[0].dis && !f1[0].act && f1[0].chev === 'hidden', `${et} ${JSON.stringify(f1[0])}`);
       ok('«Lo gastado» con toque y «›»', f1.length === 2 && !f1[1].dis && f1[1].act === 'bg-list' && f1[1].l === 'basico' && f1[1].chev === 'visible', `${et} ${JSON.stringify(f1[1])}`);
       ok('«Fuera de lo básico» y «Otros» aparte', g2 && g2.eye === X.fuera && f2.length === 1 && f2[0].nombre === X.otros && f2[0].amt === r.esp.O && f2[0].l === 'otros', `${et} ${JSON.stringify(g2)}`);
       ok('sin la línea chica', r.smalls === 0, `${et} ${r.smalls}`);
@@ -124,7 +127,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       if (nom === 'nada') ok('nada anotado: sin renglones', r.rot === X.rot && r.bloques.length === 0, `${et} ${JSON.stringify(r.bloques)}`);
       if (nom === 'sg0') {
         const g = r.bloques[0] ? r.bloques[0].filas : [];
-        ok('Sg 0: «Lo gastado ₡0» sin toque ni «›»', JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas], [X.otros]]) && g[1].amt === r.esp.cero && g[1].dis && !g[1].act && g[1].chev === 'hidden', `${et} ${JSON.stringify(g[1])}`);
+        ok('Sg 0: «Lo gastado ₡0» sin toque ni «›», y no es un botón', JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas], [X.otros]]) && g[1].amt === r.esp.cero && g[1].dis && !g[1].act && g[1].chev === 'hidden', `${et} ${JSON.stringify(g[1])}`);
         const tt = await tocarFija(pg, X.gas);
         ok('Sg 0: tocarla no cierra la hoja', tt.llega && tt.k === 'tpbg' && tt.abierta, `${et} ${JSON.stringify(tt)}`);
       }

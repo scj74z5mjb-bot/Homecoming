@@ -737,8 +737,10 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
                             dif.verifica('barras', b.get('color') == _rgb_de_hex(COLOR_HEX[col][1 if rd['oscuro'] else 0]), lambda b=b, col=col: f"{e}{i}: color de la barrita {b.get('color')} ≠ {col}")
                         if a == 0 and s > 0:   # 6v8.62: el pasado (r < 0) ya no va lleno; sin monto con gastos, sí
                             dif.verifica('barras', b['ratio'] is not None and b['ratio'] >= 0.987, lambda b=b: f"{e}{i}: te pasaste y la barrita no está llena ({b['ratio']})")
-                        dif.verifica('barras', b.get('rayada') == (r < 0 or (a == 0 and s > 0)), lambda b=b, r=r, a=a, s=s: f"{e}{i}: rayada {b.get('rayada')} con r={r} a={a} s={s} (2B)")
-                        if b.get('rayada') and (r < 0 or (a == 0 and s > 0)):
+                        # 6v8.62 (Revisión 24 nov, punto 5): el pasado va vacío con el borde fino; las rayas solo se ven sin monto con gastos
+                        if a == 0 or r >= 0:
+                            dif.verifica('barras', b.get('rayada') == (a == 0 and s > 0), lambda b=b, r=r, a=a, s=s: f"{e}{i}: rayada {b.get('rayada')} con r={r} a={a} s={s} (2B, 6v8.62)")
+                        if a == 0 and s > 0 and b.get('rayada'):
                             # D5 / 2B: rayas a 135°, 6 px de color y 4 px de fondo (período 10 px), borde de 1,5 px en el color del grupo, sin rojo.
                             # El spec no dice en qué elemento va el borde (.bg-b o su relleno): se acepta cualquiera de los dos.
                             img = b.get('img') or ''
@@ -751,6 +753,11 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
                                 bordes = [x for x in (b.get('bb'), b.get('bi'), b.get('ob'), b.get('oi')) if x and x[2] != 'none' and x[0] == '1.5px' and x[1] == rgbc]
                                 sombras = [x for x in (b.get('sb'), b.get('si')) if x and x != 'none' and rgbc in x and '1.5px' in x]
                                 dif.verifica('barras', bool(bordes or sombras), lambda b=b, rgbc=rgbc: f"{e}{i}: ni .bg-b ni su relleno llevan un borde de 1.5px en {rgbc}: border {b.get('bb')} / {b.get('bi')}, sombra {b.get('sb')!r} / {b.get('si')!r} (D5, 2B)")
+                        if r < 0 and a > 0 and col:   # 6v8.62: el pasado, vacío y con el borde fino de 1,5 px en el color del grupo
+                            rgbc = _rgb_de_hex(COLOR_HEX[col][1 if rd['oscuro'] else 0])
+                            bordes = [x for x in (b.get('bb'), b.get('bi'), b.get('ob'), b.get('oi')) if x and x[2] != 'none' and x[0] == '1.5px' and x[1] == rgbc]
+                            sombras = [x for x in (b.get('sb'), b.get('si')) if x and x != 'none' and rgbc in x and '1.5px' in x]
+                            dif.verifica('barras', bool(bordes or sombras), lambda b=b, rgbc=rgbc: f"{e}{i}: te pasaste y la barrita no lleva el borde de 1.5px en {rgbc}: border {b.get('bb')} / {b.get('bi')}, sombra {b.get('sb')!r} / {b.get('si')!r} (6v8.62)")
             # la barra grande
             if con_barras:
                 bg = card['barras_grande']

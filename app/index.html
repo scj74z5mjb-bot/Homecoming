@@ -2679,6 +2679,7 @@ body.onb-barrio #view section.onb-barrio>.fl-pausa.fl-pausa-on i{width:0;height:
 #sheet .tp-rows .p196-gas{border-bottom:0!important}
 #sheet .tp-rows.p196-fuera{margin-top:20px!important}
 #sheet .tp-rows .p196-eye{margin:0;padding:0 0 2px}
+#sheet .tp-rows div.p196-fija{border-bottom:1px solid var(--hair);text-align:left} /* Revisión 24 nov, punto 4: la fila sin toque es un div; lleva la raya de .row-btn como el botón */
 
 /* v8 · v8/css/70-donar.css */
 /* Forma de donar (82-donar.js; spec 6v8.52). La línea al pie de Ajustes y la hoja que abre.
@@ -9814,7 +9815,8 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   };
 
   const fila = (l, nombre, monto, cls) => `<button class="row-btn p196 ${cls || ''}" data-action="bg-list" data-l="${l}"><div class="name">${nombre}</div><div class="amt">${monto}</div><span class="chev">›</span></button>`;
-  const fija = (nombre, monto, cls) => `<button class="row-btn p196 p196-fija ${cls || ''}" disabled><div class="name">${nombre}</div><div class="amt">${monto}</div><span class="chev" aria-hidden="true">›</span></button>`;
+  // Revisión 24 nov, punto 4: la fila sin toque no es un botón apagado (el lector de pantalla decía «botón, no disponible» y Tab la saltaba); se ve igual
+  const fija = (nombre, monto, cls) => `<div class="row-btn p196 p196-fija ${cls || ''}"><div class="name">${nombre}</div><div class="amt">${monto}</div><span class="chev" aria-hidden="true">›</span></div>`;
 
   // 5 a 8: los renglones; van dentro del armado de la hoja (hojaBasico) para que closeSheet() devuelva el foco a la fila que abrió la lista
   window.__v8Otros178Filas = function () {

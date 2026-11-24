@@ -42,7 +42,7 @@ const GRUPOS = () => { const e = S.essentials, ids = ['casa', 'comida', 'pasajes
     const ctx = await br.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 900 }, colorScheme: tema }); const pg = await ctx.newPage();
     const err = []; pg.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
     // spec 6v8.61 (P196): la hoja de lo básico sin grupos cambió arriba y abajo; esta prueba mide P178 de 6v8.45 con P196 apagada (la mide v8/cuenta196.cjs)
-    if (process.env.CUENTA196 !== '1') await pg.addInitScript(() => { window.__v8Cuenta196 = false; });
+    if (process.env.CUENTA196 === '0') await pg.addInitScript(() => { window.__v8Cuenta196 = false; });   // desde el 24 nov (Revisión, punto 2) corre con la hoja real
     if (process.env.MUTANTE === '1') await pg.addInitScript(() => { window.__v8ProBeta = false; });
     if (process.env.MUTANTE === '2') await pg.addInitScript(() => { window.__v8LoBasicoNum = false; });
     await pg.clock.setFixedTime(new Date('2026-11-19T10:00:00-06:00'));
@@ -148,7 +148,12 @@ const GRUPOS = () => { const e = S.essentials, ids = ['casa', 'comida', 'pasajes
       const r = await pg.evaluate(() => {
         const B = bgState(), body = document.getElementById('sheetBody'), sh = document.getElementById('sheet'), w = body.querySelector('.tp-num');
         const R = { k: typeof SHCUR !== 'undefined' && SHCUR ? SHCUR.k : null, ok: B.ok, hay: !!w };
-        R.esperado = { big: pfSigned(B.X), linea: t(B.X < 0 ? 'bg_over_of' : 'bg_of', { amount: money(B.M) }), pct: +bgPct(B.Sg, B.M).toFixed(1) };
+        // 6v8.61 (P196, desde el 24 nov la hoja real): la línea dice los días hasta el pago y la barra llena con lo que queda (X ÷ M);
+        // con CUENTA196=0 (la capa 88 apagada) se mide P178 de 6v8.45 como antes: «te quedan de {M}» y la barra con lo gastado (Sg ÷ M)
+        const p196 = window.__v8Cuenta196 !== false, n = daysToPayday();
+        R.esperado = { big: pfSigned(B.X),
+          linea: p196 ? t(n === 1 ? 'bg_day1_left' : 'bg_days_left', { n, payday: ordDay(paydays().next.getDate()) }) : t(B.X < 0 ? 'bg_over_of' : 'bg_of', { amount: money(B.M) }),
+          pct: p196 ? +(B.M > 0 ? Math.max(0, Math.min(100, B.X / B.M * 100)) : 0).toFixed(1) : +bgPct(B.Sg, B.M).toFixed(1) };
         if (w) {
           const big = w.querySelector('.big'), lin = w.querySelector('.money'), bar = w.querySelector('.bar'), i = bar && bar.querySelector('i');
           R.big = big && big.textContent.trim(); R.linea = lin && lin.textContent.trim();

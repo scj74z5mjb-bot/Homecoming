@@ -75,20 +75,18 @@ CAMBIAN_EN = {
     'pf_a_hint': "If you don't pick a group, it goes to Other.",
 }
 # 6ad.5 (v7.87, «anotar gratis»; regla 7): los otros textos que cambian y el nuevo, copiados tal cual de la tabla del spec. pp_off_1 está arriba, en CAMBIAN.
-CAMBIAN_6AD_ES = {
+CAMBIAN_6AD_ES = {   # pp_off_price salió del diccionario con 6v8.63 (24 nov: no se cobra)
     'pf_row': 'Presupuesto por grupo',                                        # antes «Anotá lo que gastás»
-    'pp_off_price': 'US$4.99 al mes o US$29.99 al año. En la beta es gratis.',  # antes «Precio en colones: por definir»
     'pp_off_t': 'Presupuesto PRO',                                            # «(igual)»
 }
 CAMBIAN_6AD_EN = {
     'pf_row': 'Budget by group',
-    'pp_off_price': 'US$4.99 a month or US$29.99 a year. Free during the beta.',
 }
 NUEVOS_6AD_ES = {'bg_all_row': 'Lo que anotaste'}
 NUEVOS_6AD_EN = {'bg_all_row': 'What you logged'}
 # 6u.3 · «Textos que salen (se borran en ES y EN): pp_s2a_n, pf_g_rec, «Sin grupo», y los de «Por semana» y «Esta semana»». Solo dos tienen clave en el spec.
 # 6u.1, última línea de «Decidido» (1A, 29 oct 08:14:42Z): `bg_all_one` sale del diccionario, en ES y EN
-SALEN_CLAVES = ['pp_s2a_n', 'pf_g_rec', 'bg_all_one']
+SALEN_CLAVES = ['pp_s2a_n', 'pf_g_rec', 'bg_all_one', 'pp_off_price']   # pp_off_price: 6v8.63 (24 nov)
 # los otros se nombran por lo que dicen (ES y EN de la v7.70.4)
 SALEN_FRASES_ES = ['Sin grupo', 'Esta semana', 'Por semana']
 SALEN_FRASES_EN = ['No group', 'This week', 'Per week']
