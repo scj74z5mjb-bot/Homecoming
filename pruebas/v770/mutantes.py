@@ -16,8 +16,6 @@ RUNNER = os.path.join(AQUI, '..', 'v770test.py')
 
 # (id, prueba que lo agarra, qué rompe, [(texto viejo, texto nuevo)])
 MUTANTES = [
-    ('m08', 't70-r10', 'N6 · sin mín(debt, …) (M29)',
-     [("const dA=Math.min(p.debt,Math.round(w+prev)),", "const dA=Math.round(w+prev),")]),   # K134 (24 nov): desde 6bw.3 (K040) dA suma prev; la misma regla (dA ≤ debt). t70-r10 NO lo agarra desde 6bw.3 (24 nov, N=40), ni v7116/k040_quincena.py (control_5_igual falla igual con la app sin tocar). Puede ser equivalente: lo revisa Revisión; no se quita
     ('m09', 't70-r10', 'N6 · sin deudas con saldo, dA = 0 (M50)',
      [("let w=0,prev=0;if(p.debt>0){", "let w=0,prev=0;if(p.debt>0&&p.live){")]),   # K134 (24 nov): el bloque de w ahora abre con prev (6bw.3); mismo corte: sin deudas con saldo no cuenta nada
     ('m11', 't70-r10', 'N6 · K5: en una fila pagada, plan = lo pagado',
@@ -152,6 +150,8 @@ MUTANTES = [
 
 # K134 (24 nov): mutantes cuyo código ya no existe y que su prueba ya declaró fuera; no se corren, se listan en el resumen con el porqué.
 RETIRADOS = [
+    ('m08', 't70-r10', 'N6 · sin mín(debt, …) (M29)',
+     'no es equivalente (Revisión, 24 nov: cambia «Esta quincena» en 7 de 300 estados), pero desde 6bw.3 ninguna prueba de v770 lo agarra (tampoco g05, c10, k001 ni t09: revision/2026-11-24-d832/ANEXO-m08.md). Lo agarra v8/quincena-da.cjs con MUTANTE=1, que aplica este mismo cambio (24 de 48); este archivo solo corre v770test, por eso sale de aquí'),
     ('b22', 't70-r10b', 'N7 · la de hoy cuenta desde el día de pago si es después del 1 o el 16 (no desde I)',
      'equivalente (Revisión, 24 nov, informe revision/2026-11-24-d832): solo cambia Bh y Qh de proQuin, y nadie los lee (grep de .Bh, .Qh y de su desestructuración en app/index.html: 0); desde 6ad.2 la cajita de hoy usa Gh=bgState().G'),
     ('m40', 't70-p8', 'P8 · la tira sin margen («faltan ₡1»)',
