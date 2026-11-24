@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 58 filas abiertas o en curso.
+Total: 59 filas abiertas o en curso.
 
 ## App (20)
 
@@ -26,13 +26,14 @@ Total: 58 filas abiertas o en curso.
 - P130: Quitar nombres de marca (BCR)
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (5)
+## Diseño (6)
 
 - P133: Bienvenida con objetos flotando y más íconos
 - P134: Preguntas y puerta de la bienvenida en Vidrio
 - P139: Términos y condiciones
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
+- P196: Lo básico: que se entienda cuánto queda
 
 ## App · constructor v8 (19)
 

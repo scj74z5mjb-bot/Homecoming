@@ -992,3 +992,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 21:27Z: P038 en curso. Los textos de error de la v7.50 llegaron a la v8 (pruebas bu_*); dos controles al día en 679ce461. Espera a Revisión.
 - 22:00Z, informe de Revisión de P038, P141 y P195. P195: 92ee00cc bien. P038: el control de «¿Y si…?» quedó flojo; sigue en curso. P141: la pausa funciona, pero el cambio a 320 px en la línea de términos necesita el visto bueno de Wil (tarjeta del constructor).
 - 22:28Z: P141 hecha. Wil vio la foto de los 3 renglones a 320 px y dijo «Así está bien» (22:17:11Z, según el coordinador y el spec en d3fef0f5). P178 H4: opción A construida en 92353e38; espera a Revisión.
+
+## 24 nov
+- 00:34:19Z, Wil, sobre la hoja «Lo básico»: «Quiero que puedan entender CUANTO QUEDA … esto está cero user friendly»; 00:39:23Z: «Use Mobbin for this». P196 nueva (Diseño, después App). Las tarjetas abiertas de P178 de esa hoja quedan en espera.
