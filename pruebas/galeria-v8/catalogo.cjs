@@ -51,9 +51,12 @@ hoja('perday', 'Por día', 'shPerDay()', { aplica: 'S.essentials>0&&dayAmount()>
 hoja('move', 'Qué podés mover', 'shMove()', { cubre: ['shMove'] });
 hoja('ess', 'Lo básico', 'shEss()', { cubre: ['shEss'] });
 hoja('way', 'Cuánto llevás del camino', 'shWay()', { cubre: ['shWay'] });
-hoja('pay', 'Ya pagué (la deuda que sigue)', `shPay(${D0}.id)`, { aplica: D0, cubre: ['shPay'] });
-hoja('pay-tarjeta', 'Ya pagué una tarjeta', "shPay(S.debts.find(d=>d.balance>.005&&d.type==='card').id)", { aplica: "S.debts.some(d=>d.balance>.005&&d.type==='card')" });
-hoja('pay-cuotas', 'Ya pagué una compra a cuotas', "shPay(S.debts.find(d=>d.balance>.005&&d.type==='cuotas').id)", { aplica: "S.debts.some(d=>d.balance>.005&&d.type==='cuotas')" });
+// «Ya pagué» como lo abre la app: todo botón data-action="pay" lleva data-amount (y a veces data-mes); sin monto la foto salía con el campo vacío,
+// que la app no muestra (Diseño, 23 nov). PAGO(id) toma el botón de esa deuda en la pantalla; si no hay, abre sin monto como antes.
+const PAGO = id => `(id=>{const b=document.querySelector('#view [data-action="pay"][data-id="'+id+'"]');shPay(id,b?b.dataset.amount:undefined,b?b.dataset.mes:undefined)})(${id})`;
+hoja('pay', 'Ya pagué (la deuda que sigue)', "(b=>shPay(b.dataset.id,b.dataset.amount,b.dataset.mes))(document.querySelector('#view [data-action=\"pay\"]'))", { aplica: D0, cubre: ['shPay'] });
+hoja('pay-tarjeta', 'Ya pagué una tarjeta', PAGO("S.debts.find(d=>d.balance>.005&&d.type==='card').id"), { en: 'debts', aplica: "S.debts.some(d=>d.balance>.005&&d.type==='card')" });
+hoja('pay-cuotas', 'Ya pagué una compra a cuotas', PAGO("S.debts.find(d=>d.balance>.005&&d.type==='cuotas').id"), { en: 'debts', aplica: "S.debts.some(d=>d.balance>.005&&d.type==='cuotas')" });
 hoja('payall', '«¿Pagaste todo lo de … este mes?» (Ya pagué con menos del pago del mes)', '', { cubre: ['shPayAll'],
   // payAsk (app): pregunta si lo anotado está entre el mínimo y el pago del plan de este mes; se anota el plan menos ₡1 en la deuda que recibe lo de más
   aplica: "monthPayments().some(r=>!r.paid&&!r.d.gone&&r.d.type!=='cuotas'&&r.plan-r.d.min>=2)",
@@ -109,12 +112,12 @@ hoja('album', 'Tu álbum', 'shAlbum()', { en: 'progress', cubre: ['shAlbum', 'pa
 hoja('stk', 'Un sticker de cerca', 'shStk((achievements().find(a=>a.done)||achievements()[0]).id)', { en: 'progress', cubre: ['shStk'] });
 // Ajustes (pantalla) y sus hojas
 hoja('settings', 'Ajustes', 'shSettings()', { grupo: 'Ajustes', espera: 'ajustes', cubre: ['shSettings', 'pant:settings'] });
-hoja('settings-todo', 'Ajustes con todos los grupos abiertos', '', { grupo: 'Ajustes', espera: 'ajustes', pasos: async (pg) => {
-  await pg.evaluate(() => shSettings()); await pg.waitForTimeout(400);
-  // 6v8 fila 22: grupos que se abren y se cierran; se abren los cerrados
-  const n = await pg.evaluate(() => { let n = 0; document.querySelectorAll('#view [aria-expanded=false]').forEach(b => { b.click(); n++; }); return n; });
-  await pg.waitForTimeout(400); return n > 0 || 'no hay grupos cerrados en Ajustes';
-} });
+// 6v8.40 (fila 45): Ajustes ya no tiene grupos que se abren; «Tus números a la vista» arriba y tres pantallas propias. settings-todo salió
+for (const [k, n] of [['app', 'Preferencias'], ['datos', 'Tus datos'], ['ayuda', 'Ayuda']])
+  hoja('settings-' + k, 'Ajustes › ' + n, '', { grupo: 'Ajustes', cubre: ['settings:' + k], pasos: async (pg) => {
+    await pg.evaluate(() => shSettings()); await pg.waitForTimeout(400);
+    const b = await pg.$(`#view [data-g="${k}"] .reac-ir`); if (!b) return 'no está la fila de ' + n + ' en Ajustes';
+    await b.click(); await pg.waitForTimeout(500); return true; } });
 for (const [k, n] of [['name', 'Tu nombre'], ['hrs', 'Horas de trabajo'], ['ess', 'Lo básico (Ajustes)'], ['pay', 'Día de pago'], ['fund', 'Ahorro al mes'], ['lang', 'Idioma'], ['theme', 'Tema']])
   hoja('set-' + k, 'Ajustes › ' + n, `shSettings();shSetField('${k}')`, { grupo: 'Ajustes', cubre: ['set:' + k].concat(k === 'name' ? ['shSetField'] : []) });
 hoja('currency', 'Ajustes › Moneda', 'shSettings();shCurrency()', { grupo: 'Ajustes', cubre: ['shCurrency'] });
@@ -177,7 +180,7 @@ V.push({ id: 'wiz-err', grupo: 'Armá tu plan', nombre: 'Armá tu plan, error: �
 
 // Recorridos (consejos por pestaña y el del PRO): cada paso
 // n = los pasos más largos que se vieron (14 nov); el paso n+1 es centinela: si alguna vez sale, comprobar.cjs pide agregarlo
-for (const [tb, nm, n] of [['today', 'Hoy', 4], ['debts', 'Deudas', 3], ['savings', 'Tu plata', 3], ['progress', 'Progreso', 5], ['pro', 'PRO', 3]])
+for (const [tb, nm, n] of [['today', 'Hoy', 5], ['debts', 'Deudas', 3], ['savings', 'Tu plata', 3], ['progress', 'Progreso', 5], ['pro', 'PRO', 1]] /* 6v8.29 (17 nov): Hoy 5 pasos y el del PRO 1 */)
   for (let i = 1; i <= n + 1; i++) V.push({ id: `tour-${tb}-${i}`, centinela: i === n + 1, grupo: 'Recorridos', nombre: `Recorrido de ${nm}, paso ${i}`, en: 'today', espera: 'recorrido',
     // con el PRO listo, el recorrido de Tu plata sigue con el del PRO: su paso 3 es el paso 1 del PRO
     idEs: tb === 'savings' && i === 3 ? /^recorrido:(savings:2|pro:0)$/ : new RegExp(`^recorrido:${tb}:${i - 1}$`), cubre: i === 1 ? ['tour:' + tb] : [],
@@ -209,7 +212,8 @@ const correrToques = async (pg, lista) => {
     try {
       if (k === 'b') await pg.getByRole('button', { name: v, exact: true }).first().click({ timeout: 4000 });
       else if (k === 'c') await pg.locator(v).first().click({ timeout: 4000 });
-      else if (k === 'f') { const [sel, val] = v.split('='); await pg.fill(sel, val, { timeout: 4000 }); }
+      else if (k === 'f') { const [sel, val] = v.split('='); // #onbDay es una lista nativa desde 6v8.23: se elige, no se escribe
+        if (await pg.$eval(sel, e => e.tagName === 'SELECT').catch(() => false)) await pg.selectOption(sel, val, { timeout: 4000 }); else await pg.fill(sel, val, { timeout: 4000 }); }
       else if (k === 'w') { await pg.waitForTimeout(+v); continue; }
     } catch (e) { return `no pude «${p}»: ${String(e.message || e).split('\n')[0].slice(0, 120)}`; }
     await pg.waitForTimeout(550);
