@@ -53,17 +53,17 @@ VIEJA_ORACION = {'es': 'Tu ahorro de emergencia está abajo', 'en': 'Your emerge
 PREFIJO = {
     'es': {'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día.',
            'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda del mes y por día.',
-           'pp_ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste.'},
+           'pp_ct_mn1_b': 'Es lo que te llega, menos lo que sale.'},
     'en': {'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day.',
            'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day.',
-           'pp_ct_mn1_b': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over.'}}
+           'pp_ct_mn1_b': 'It is what comes in, minus what goes out.'}}
 LLAVES = ('ct_mn1_b', 'ct_mn1n_b', 'pp_ct_mn1_b')
 # v7.87 · spec 6ad.3 (línea ~4199): la tarjeta de «Tu mes» sale con salario y lo básico, con el PRO o sin él (bgState().card), así que con lo básico y el
 # salario el consejo de la pantalla es pp_ct_mn1_b, también sin el PRO; ct_mn1_b solo sale con lo básico y SIN salario (sin tarjeta).
 # (llave que se espera en pantalla, forma de la pantalla). Antes: {'ct_mn1_b': 'basico', 'ct_mn1n_b': 'sin_basico', 'pp_ct_mn1_b': 'pro'}
 PANTALLAS = (('pp_ct_mn1_b', 'basico'), ('ct_mn1n_b', 'sin_basico'), ('pp_ct_mn1_b', 'pro'), ('ct_mn1_b', 'sin_salario'))
-MARCA = {'es': {'ct_mn1_b': 'cuánto es por día', 'ct_mn1n_b': 'Anotá lo básico', 'pp_ct_mn1_b': '«Otros»'},
-         'en': {'ct_mn1_b': 'how much that is per day', 'ct_mn1n_b': 'Add your essentials', 'pp_ct_mn1_b': 'logged in Other'}}
+MARCA = {'es': {'ct_mn1_b': 'cuánto es por día', 'ct_mn1n_b': 'Anotá lo básico', 'pp_ct_mn1_b': 'menos lo que sale'},   # 6v8.69: antes «Otros»
+         'en': {'ct_mn1_b': 'how much that is per day', 'ct_mn1n_b': 'Add your essentials', 'pp_ct_mn1_b': 'minus what goes out'}}   # 6v8.69: antes «logged in Other»
 
 
 class _Callado(http.server.SimpleHTTPRequestHandler):

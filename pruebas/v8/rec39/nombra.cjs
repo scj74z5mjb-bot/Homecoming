@@ -23,7 +23,7 @@ const NOMBRA = {
   'En la lista, deslizá una deuda a la izquierda y tocá «Ya pagué». Deslizar solo no anota nada.': [{ n: 'la primera fila de la lista', fn: `() => [...document.querySelectorAll('#view #dList .sw-row')].slice(0, 1)` }],
   // Tu plata
   'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. Tu ahorro de emergencia está en Progreso.': [{ n: 'la cifra «Lo que te queda»', sel: '#view .cr-franja .big' }, { n: '«Por día»', fn: `() => [...document.querySelectorAll('#view *')].filter(e => !e.children.length && /^por d[ií]a$/i.test(e.textContent.trim()))` }],
-  'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está en Progreso.': [{ n: 'la cifra «Lo que te queda»', sel: '#view .cr-franja .big' }],
+  'Es lo que te llega, menos lo que sale. Tu ahorro de emergencia está en Progreso.': [{ n: 'la cifra «Lo que te queda»', sel: '#view .cr-franja .big' }],
   'Anotá lo básico y te decimos cuánto te queda del mes y por día. Tu ahorro de emergencia está en Progreso.': [{ n: '«Anotar lo básico» de la franja', sel: '#view .cr-franja .fr-body' }],
   'Lo que te llega, menos lo que sale, es lo que te queda.': [llega, sale, queda],
   'Lo que te llega, menos lo que sale, es lo que te queda. El ✓ aparece solo cuando anotás el pago o lo que apartaste.': [llega, sale, queda],

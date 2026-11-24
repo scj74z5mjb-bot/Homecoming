@@ -21,8 +21,8 @@ PERMITIDAS = {'ob_h_q', 'ob_h_label', 'f_hours_w', 'ob_reveal_hint_h', 'tip11', 
               'hrs_range'}   # v7.116 · spec 6bu.2 d y 6bu.11 (T2): «Hours per week go from 1 to 112.», las horas de trabajo de Ajustes, no la plata
 
 # v7.87 · spec 6ad.3: el consejo con tarjeta (pp_ct_mn1_b, spec 6z.3 con lo de «Otros»), tal cual
-PP = {'es': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está en Progreso.',
-      'en': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. Your emergency savings are in Progress.'}
+PP = {'es': 'Es lo que te llega, menos lo que sale. Tu ahorro de emergencia está en Progreso.',
+      'en': 'It is what comes in, minus what goes out. Your emergency savings are in Progress.'}
 
 
 async def caso(nueva):

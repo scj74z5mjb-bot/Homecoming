@@ -66,12 +66,12 @@ NUEVOS_EN = {
 }
 CAMBIAN_ES = {
     'pp_off_1': 'Repartí lo básico en grupos y mirá cuánto te queda en cada uno.',   # 6ad.5 (v7.87): antes «Anotá lo que gastás y mirá cuánto te queda en cada grupo.» (6u.3)
-    'pp_ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está en Progreso.',   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
+    'pp_ct_mn1_b': 'Es lo que te llega, menos lo que sale. Tu ahorro de emergencia está en Progreso.',   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
     'pf_a_hint': 'Si no elegís grupo, va a «Otros».',
 }
 CAMBIAN_EN = {
     'pp_off_1': "Split your basics into groups and see what's left in each.",   # 6ad.5 (v7.87): antes «Log what you spend and see what's left in each group.» (6u.3)
-    'pp_ct_mn1_b': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. Your emergency savings are in Progress.',   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
+    'pp_ct_mn1_b': 'It is what comes in, minus what goes out. Your emergency savings are in Progress.',   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
     'pf_a_hint': "If you don't pick a group, it goes to Other.",
 }
 # 6ad.5 (v7.87, «anotar gratis»; regla 7): los otros textos que cambian y el nuevo, copiados tal cual de la tabla del spec. pp_off_1 está arriba, en CAMBIAN.

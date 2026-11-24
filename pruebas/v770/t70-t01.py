@@ -17,8 +17,8 @@ from _v765 import diccionario
 H = datetime.date(2026, 10, 20)
 FIN = {'es': 'Tu ahorro de emergencia está en Progreso.', 'en': 'Your emergency savings are in Progress.'}   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
 # 6u.3, «Textos que cambian» (copiados del spec, no de la app)
-PP = {'es': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. ' + FIN['es'],
-      'en': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. ' + FIN['en']}
+PP = {'es': 'Es lo que te llega, menos lo que sale. ' + FIN['es'],
+      'en': 'It is what comes in, minus what goes out. ' + FIN['en']}
 VIEJO = {'es': 'sigue aquí, más abajo', 'en': 'still here, further down'}
 SEMANA = {'es': 'por semana', 'en': 'per week'}   # 6u.3: «Por semana» sale
 AYUDA = {'es': '¿Cómo funciona esta pantalla?', 'en': 'How does this screen work?'}
