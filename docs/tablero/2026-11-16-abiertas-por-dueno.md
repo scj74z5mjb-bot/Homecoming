@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 74 filas abiertas o en curso.
+Total: 71 filas abiertas o en curso.
 
 ## App (20)
 
@@ -26,7 +26,7 @@ Total: 74 filas abiertas o en curso.
 - P130: Quitar nombres de marca (BCR)
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (14)
+## Diseño (11)
 
 - P133: Bienvenida con objetos flotando y más íconos
 - P134: Preguntas y puerta de la bienvenida en Vidrio
@@ -35,9 +35,6 @@ Total: 74 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P197: Revisar la interfaz con Mobbin
 - P200: Los mismos datos se llaman distinto en dos pantallas
-- P201: El número grande lleva su rótulo debajo y en letra chica
-- P202: Cada deuda trae tres datos y una suma en un renglón chico
-- P203: Armá tu plan pide seis datos en una sola pantalla
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera

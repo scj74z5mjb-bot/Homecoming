@@ -1028,3 +1028,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 18:46Z (12:46 p. m. CR): P205, «La caja se queda». La línea «Si cerrás la app ahora…» va aprobada con el toque de las 17:10:47Z (según el coordinador: iba en la opción).
 - 19:00Z (1:00 p. m. CR), dos votos de Wil en P207: frases tanda 3, «Los tres cambios» (paso 4, avisos sin monto repetido, «quien te prestó» en vez de «el banco»; cambia textos aprobados el 26 sep, el 2 nov y en 6n.9); tanda 4, «Mismas frases, otro orden» (cal_ask; toca lo aprobado el 31 oct en 6ab.2).
 - 22:02Z (4:02 p. m. CR): P210, «Aviso debajo de la pregunta». Aprueba «Elegí de dónde salió esta plata.» y los tres textos de la pregunta, ES y EN. La regla de cómo se guarda (6v8.78) espera otra tarjeta.
+- 22:04Z, Wil: «4 5 6 propuestas me gustaron». 22:12Z (4:12 p. m. CR), toque: «Los tres después de la beta». P201, P202 y P203 quedan aprobadas y pasan a «después»; la app llega a la beta como está. Quedan 71.
