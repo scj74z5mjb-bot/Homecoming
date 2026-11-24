@@ -40,10 +40,16 @@ async def caso(nueva):
                       budget=50000, payday=30, salary=900000, essentials=400000, lang=L)
         await poner(pg, est)
         await a_pestana(pg, 'savings')
-        await tocar_texto(pg, AYUDA[L], 'igual', 'view', 900)
+        # v8 (K134, «Sin PRO» y la barra de la v8): «¿Cómo funciona esta pantalla?» ya no es una fila con texto; es el «?» de la barra de Tu plata
+        # ([data-action=tour][data-tt=savings], en la barra de arriba y no dentro de #view). Se toca ese botón; antes se tocaba el texto AYUDA.
+        await pg.locator('[data-action=tour][data-tt=savings]').filter(visible=True).first.click(); await pg.wait_for_timeout(1200)
         tour = plano(await pg.evaluate("()=>{const c=document.getElementById('tour');return c&&!c.hidden?c.innerText:''}"))
         R[f'info_{L}_recorrido'] = tour[:260]
-        R[f'ok_control_{L}_es_el_del_pro'] = ('«Otros»' if L == 'es' else 'logged in Other') in tour
+        # control: el consejo que sale es el del PRO y no el de sin PRO. Antes se buscaba «Otros», que estaba solo en el texto del PRO; desde 6v8.69
+        # el texto del PRO ya no lo dice, así que el control es que el consejo sale y no es ct_mn1_b (el de sin PRO), leído del diccionario de la app
+        ct = (d.get(L, {}).get('ct_mn1_b') or '').split('. ')[0]
+        R[f'info_{L}_ct_mn1_b'] = ct
+        R[f'ok_control_{L}_es_el_del_pro'] = bool(tour) and bool(ct) and ct not in tour
         R[f'ok_{L}_recorrido'] = PP[L] in tour and VIEJO[L] not in tour and SEMANA[L] not in tour
         R[f'errores_{L}'] = errs; await ctx.close()
     return R
