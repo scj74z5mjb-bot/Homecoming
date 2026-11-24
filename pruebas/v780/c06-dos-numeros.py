@@ -22,7 +22,25 @@ import os, sys, json, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v780 import *  # noqa: E402,F401,F403
 from _rev780 import aplicar_estado, revisar_actual  # noqa: E402
-from _ui780 import hoja, tocar, escribir, afuera, confirmar, estado_s  # noqa: E402
+from _ui780 import hoja, tocar, escribir, afuera, confirmar, estado_s, abrir_lo_basico  # noqa: E402
+
+# K134 (24 nov) · Sin PRO (spec 6v8.45; Wil 19 nov 23:26Z «ya el PRO como tal no existe»; la coordinadora lo pasó a prueba el 24 nov 14:18Z): la capa 69
+# prende el PRO de todos y ya no hay «Activar el PRO». Lo que estos casos medían al tocar «Activar» (que se abre «Cuánto va a cada grupo» en B0, con su título,
+# la cuenta de arriba y los montos guardados o en blanco) se mide igual, abriendo la hoja por donde llega la persona: Tu plata › «Lo básico» (la hoja de la
+# fila 35) › «Repartí lo básico en grupos ›». Y se mide al revés lo que «Sin PRO» cambió: guardado apagado, se ve prendido; nada se abre solo; no hay «Activar».
+
+
+async def repartir_por_toques(pg, T):
+    """Tu plata › «Lo básico» › la hoja 'tpbg' › «Repartí lo básico en grupos ›». True solo si se tocaron las dos."""
+    await abrir_lo_basico(pg)
+    if await pg.evaluate("()=>!(sheetOpen()&&SHCUR&&SHCUR.k==='tpbg')"):
+        return False
+    return await tocar(pg, T('bg_start'), exacto=False, dentro='#sheet')
+
+
+async def sin_activar(pg):
+    """Sin PRO: ni la fila del PRO en Tu plata ni «Activar» en ninguna hoja que se abra desde ahí; el PRO prendido y ninguna hoja abierta sola."""
+    return await pg.evaluate("()=>{tab='savings';render(true);return proOn()&&!document.getElementById('sheet').classList.contains('open')&&!document.querySelector('#view [data-action=pf-pro],[data-action=pf-toggle]')}")
 
 SUMA_ANTES = {'casa': 300000, 'comida': 250000, 'pasajes': 100000, 'familia': 60000, 'gustos': 90000}
 
@@ -96,14 +114,14 @@ async def caso(nueva):
     await pg.fill('#sEss', '750000')
     await pg.click('[data-action=set-save][data-k=ess]'); await esperar(pg, 600)
     st = await estado_s(pg)
-    R['ok_ajustes_con_PRO_apagado_cambia_lo_basico'] = st['ess'] == 750000 and st['pro']['on'] is False
+    R['ok_ajustes_con_PRO_apagado_cambia_lo_basico'] = st['ess'] == 750000 and st['pro']['on'] is True   # K134 · guardado apagado, la capa 69 lo prende (antes: is False)
     dif, m, rd, est = await revisar_actual(pg, RELOJ, D, etiqueta='[ajustes apagado] ')
     # 6ad.2 (antes: sin tarjeta y sin resta con el PRO apagado, B1d): con el PRO apagado hay tarjeta de un solo número, sin cajitas ni puerta, y la tele
     # de ₡300,000 en «Otros» resta: G = máx(0, ₡520,900 − ₡750,000) + ₡300,000 = ₡300,000
     R['ok_ajustes_apagado_tarjeta_sin_grupos_y_resta_G'] = (rd['card'] is not None and not rd['card']['cajas'] and m['G'] == 300000
                                                             and rd['queda']['big'] == din(abs(m['free'] - m['G'])) and bool((rd['mes'] or {}).get('bgMore')) and not dif.d)
-    await pg.evaluate("()=>{tab='savings';render(true);shPro()}"); await esperar(pg, 500)
-    R['ok_ajustes_hoja_del_PRO_con_activar'] = await tocar(pg, T('pf_on'), exacto=True)
+    R['ok_ajustes_sin_activar'] = await sin_activar(pg)   # K134 · antes ok_ajustes_hoja_del_PRO_con_activar: «Activar» en la hoja del PRO
+    R['ok_ajustes_repartir_por_toques'] = await repartir_por_toques(pg, T)
     h = await hoja_dividir(pg, R, 'ajustes', D, 750000)
     if h:
         R['ok_ajustes_hoja_con_los_montos_guardados'] = [c['valor'].replace(',', '') for c in h['campos'] if c['amt']] == [str(SUMA_ANTES[i]) for i in IDS]
@@ -117,8 +135,8 @@ async def caso(nueva):
     await pg.click('[data-action=ess-save]'); await esperar(pg, 600)
     st = await estado_s(pg)
     R['ok_hoja_basico_cambia_lo_basico'] = st['ess'] == 700000
-    await pg.evaluate("()=>{tab='savings';render(true);shPro()}"); await esperar(pg, 500)
-    await tocar(pg, T('pf_on'), exacto=True)
+    R['ok_hoja_basico_sin_activar'] = await sin_activar(pg)   # K134 · antes se tocaba «Activar» en la hoja del PRO
+    R['ok_hoja_basico_repartir_por_toques'] = await repartir_por_toques(pg, T)
     h = await hoja_dividir(pg, R, 'hoja_basico', D, 700000)
     if h:
         await afuera(pg)
@@ -147,10 +165,12 @@ async def caso(nueva):
     # ---- activar: prender el PRO la primera vez (sin grupos guardados)
     e = est_base(on=False, gastos=gastos_de(MAQUETA_S, '2026-10-26'))
     await aplicar_estado(pg, e, RELOJ)
-    await pg.evaluate("()=>{shPro()}"); await esperar(pg, 500)
-    await tocar(pg, T('pf_on'), exacto=True)
+    # K134 · Sin PRO: prenderlo ya no abre la hoja (lo prende la capa 69 sin abrir nada; 6v8.45 punto 1). Antes ok_activar_se_abre_la_hoja_sola; ahora al revés,
+    # y la hoja se abre por los toques de la persona con los montos en blanco
+    R['ok_activar_nada_se_abre_solo'] = await sin_activar(pg)
+    R['ok_activar_repartir_por_toques'] = await repartir_por_toques(pg, T)
     h = await hoja_dividir(pg, R, 'activar', D, 800000)
-    R['ok_activar_se_abre_la_hoja_sola'] = bool(h)
+    R['ok_activar_se_abre_la_hoja'] = bool(h)
     if h:
         R['ok_activar_montos_en_blanco'] = all(c['valor'] in ('', '0') for c in h['campos'] if c['amt']) and len([c for c in h['campos'] if c['amt']]) == 5
         await afuera(pg)
