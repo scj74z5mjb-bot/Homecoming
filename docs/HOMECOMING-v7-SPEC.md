@@ -8967,3 +8967,10 @@ Cambia la fila de `pp_ct_mn1_b` en la tabla de 6u.5 (v7.80, «Textos que cambian
 2. No cambian: `ct_mn1_b` (sin tarjeta) y `ct_mn1n_b` (sin lo básico), que no están votadas (van en la segunda tanda de Diseño), y `sh_extra_sub` de «Anotar un pago extra»: Wil eligió «Como está» (07:55:45Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGEQA68jKv4cK3o7pffqRBMu).
 3. Lo que Wil leyó en contra en la tarjeta (no cambia la cuenta): un pago anotado como extra no se resta de «Lo que te queda» (`monthParts` deja fuera `p.extra`), «lo que sale» incluye lo que aún no se pagó, y la frase queda casi igual al paso 2 (`ct_mn2p_b`).
 4. Interruptor: `window.__v8FraseMn1 = false` (capa 95). Prueba: `v8/frasemn1.cjs`. Las pruebas que copiaban la frase vieja la tienen ahora nueva: `v7661test.py`, `v7831/consejo.py`, `v766/t66-semana.py`, `v770/t70-t01.py` (y su mutante b24 en `v770/mutantes.py`), `v780/_textos780.py` y `v8/rec39/nombra.cjs`.
+
+### 6v8.70 · K130: «Descargar respaldo» dice «Archivo listo» aunque el teléfono no pueda guardar (arreglo de error; hallazgo de Diseño del 24 nov, `/mnt/project-files/diseno/v8-piloto/semana-16nov/aviso/maqueta/descarga.log`; fila K130 de Tablero)
+Con el teléfono sin poder guardar, «Descargar respaldo» bajaba bien el archivo (con lo que no se guardó), pero el aviso decía «No se pudo guardar en este teléfono.» (`save_fail`) encima de «Archivo listo. Guardalo donde lo encontrés.» (`backup_done`): `downloadFile` pone `backup_done` y después `bkDownload` guarda la fecha de la copia con `save(true)`, que falla y llama `saveFail()`.
+1. Ese guardado de la fecha dice su propio aviso (`nf`, como restaurar): queda `backup_done`. Ningún texto nuevo y ningún texto cambia.
+2. No cambia: el archivo (lleva todo lo de la memoria), la fecha de la copia cuando el guardado funciona, y el aviso `save_fail` de cualquier otro guardado que falle (por ejemplo «Agregué»).
+3. Tocar el tema con el teléfono sin poder guardar también saca `save_fail` (K131): eso lo decide Wil y no entra aquí.
+4. Interruptor: `window.__v8DescargaAviso = false` (capa 96). Prueba: `v8/descargaaviso.cjs` (`MUTANTE=1` falla).
