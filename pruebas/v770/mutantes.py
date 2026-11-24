@@ -150,7 +150,7 @@ MUTANTES = [
     ('b23', 't70-c05', '6u.4 1 · la tarjeta de lo básico en una sola columna',
      [("#bgCard .bg-caj{margin:0}", "#bgCard .bg-caj{margin:0;grid-template-columns:1fr}")]),
     ('b24', 't70-t01', '6u.3 · el consejo de Tu plata con el PRO sigue hablando de la semana',
-     [("Es lo que te llega, menos lo que sale.", "Es lo que te llega, y cuánto es por semana con lo que anotaste.")]  # desde 6v8.69 la frase vive en la capa 95),
+     [("I18N.es.pp_ct_mn1_b = 'Es lo que te llega, menos lo que sale.", "I18N.es.pp_ct_mn1_b = 'Es lo que te llega, y cuánto es por semana con lo que anotaste.")]),  # desde 6v8.69 la frase vive en la capa 95 (arreglo de Revisión, 24 nov: el texto una sola vez)
 
 ]
 

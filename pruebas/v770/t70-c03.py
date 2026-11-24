@@ -68,7 +68,7 @@ async def caso(nueva):
     # 6u.4 pantalla 5 (B0): al activar sin grupos guardados se abre «Cuánto va a cada grupo» con «Hoy tenés {ess} de lo básico.» (6u.5, copiado del spec)
     R['info_prende'] = {'h3': b['h3'], 'txt': b['txt'][:160], 'tab': b['tab'], 'on': b['pro']['on']}
     R['ok_prende'] = b['pro']['on'] is True and b['tab'] == 'savings' and len(b['pro']['g']) == 1 and 'grp' not in b['pro']
-    R['ok_prende_abre_los_grupos'] = b['open'] and b['h3'] == 'Cuánto va a cada grupo' and 'Hoy tenés ' + money(400000) + ' de lo básico.' in b['txt']
+    R['ok_prende_abre_los_grupos'] = b['open'] and b['h3'] == 'Cuánto va a cada grupo' and 'Te falta repartir' in b['txt'] and 'de ' + money(400000) + '.' in b['txt']  # 6v8.68 (P204): antes «Hoy tenés {ess} de lo básico.»
     await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
     await tocar(pg, '#view [data-action=pf-pro]')
     c = await pg.evaluate(HOJA)

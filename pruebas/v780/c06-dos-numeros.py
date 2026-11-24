@@ -75,7 +75,9 @@ async def hoja_dividir(pg, R, k, D, ess_hoy):
         return None
     R[f'ok_{k}_hoja_titulo'] = hay(tx(D, 'es', 'bg_split_t'), h['titulo'])
     # 6v8.68 (P204): la frase de arriba lleva la cuenta contra lo básico de hoy (antes bg_now «Hoy tenés {amount} de lo básico.»)
-    R[f'ok_{k}_hoja_dice_hoy_tenes'] = (hay('Te falta repartir', h['texto']) and hay('de ' + din(ess_hoy) + '.', h['texto'])) or hay('más que lo básico', h['texto'])
+    # la rama «Son {x} más que lo básico.» también con su monto: lo escrito en los campos menos lo básico de hoy (H4 de Revisión, 24 nov)
+    suma = await pg.evaluate("()=>[...document.querySelectorAll('#sheetBody input[id^=bgA_]')].reduce((a,i)=>a+(Math.round(Number(String(i.value).replace(/,/g,'')))||0),0)")
+    R[f'ok_{k}_hoja_dice_hoy_tenes'] = (hay('Te falta repartir', h['texto']) and hay('de ' + din(ess_hoy) + '.', h['texto'])) or (suma > ess_hoy and hay('Son ' + din(suma - ess_hoy) + ' más que lo básico.', h['texto']))
     return h
 
 

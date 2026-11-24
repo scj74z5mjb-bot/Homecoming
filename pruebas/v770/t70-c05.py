@@ -180,7 +180,7 @@ async def caso(nueva):
                 await pg.click('#view [data-action=pf-pro]'); await pg.wait_for_timeout(650)
                 await pg.click('#sheetBody [data-action=pf-toggle]'); await pg.wait_for_timeout(900)
                 f0 = await pg.evaluate(FUERA, '#sheet')
-                R[f'ok_{p}c_repartir_al_activar'] = limpio(f0) and await pg.evaluate("()=>document.getElementById('sheet').classList.contains('open')&&!!document.getElementById('bgSum')")
+                R[f'ok_{p}c_repartir_al_activar'] = limpio(f0) and await pg.evaluate("()=>document.getElementById('sheet').classList.contains('open')&&!!document.querySelector('#sheetBody p.bg-now')")  # 6v8.68 (P204): la fila #bgSum salió; la cuenta va en la frase de arriba
                 # los montos, por bgSave (6u.6) con lo básico del ejemplo repartido 35/25/15/10 % y el resto en Gustitos
                 await pg.evaluate("""()=>{closeSheet(true);const e=S.essentials,a={casa:Math.floor(e*.35),comida:Math.floor(e*.25),pasajes:Math.floor(e*.15),familia:Math.floor(e*.10)};
                   a.gustos=e-a.casa-a.comida-a.pasajes-a.familia;bgSave(a);save();render();}""")

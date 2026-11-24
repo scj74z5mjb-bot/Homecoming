@@ -506,10 +506,10 @@ async def g06(nueva):
     ok(R, 'tarjeta_con_lo_anotado', any('Lo que anotaste' in b['t'] and '₡195,000' in b['t'] for b in r2['btns']), lambda: [b['t'] for b in r2['btns']])
     ok(R, 'no_sale_vacia', c is not None and tokens(c['texto']) != [], lambda: c and c['texto'])
     ok(R, 'queda_baja_por_otros', rd['queda']['big'] == '₡205,000', lambda: rd['queda'])
-    # la puerta abre «Cuánto va a cada grupo» con «Hoy tenés {ess} de lo básico.»
+    # la puerta abre «Cuánto va a cada grupo»; desde 6v8.68 (P204) la frase de arriba es «Te falta repartir {x} de {ess}.» y no «Hoy tenés {ess} de lo básico.»
     ok(R, 'puerta_abre', await U.tocar(pg, T('bg_start'), exacto=False, dentro='#view'))
     h = await U.hoja(pg)
-    ok(R, 'hoja_cuanto_va', T('bg_split_t') in h.get('texto', '') and T('bg_now', amount='₡800,000') in h.get('texto', ''), lambda: h.get('texto'))
+    ok(R, 'hoja_cuanto_va', T('bg_split_t') in h.get('texto', '') and 'Te falta repartir' in h.get('texto', '') and 'de ₡800,000.' in h.get('texto', ''), lambda: h.get('texto'))
     await cerrar(pg)
 
     # -- «Guardar»: ANTES de tocarlo, el PRO prendido con grupos válidos y sin ellos dan lo mismo (comparado en g04); aquí se toca
