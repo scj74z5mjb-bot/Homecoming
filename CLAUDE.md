@@ -9,7 +9,7 @@ App de finanzas personales (PWA) para Costa Rica. Muestra la deuda en horas de v
 Wilmer, dueño del producto. Escribile en español de Costa Rica con voseo, frases cortas, sin relleno. Quiere:
 - honestidad directa: decí cuando algo está mal, cuando no sabés, y cuando él se equivoca;
 - fuentes listadas y evaluadas cuando consultes algo externo;
-- al final de cada respuesta, una sección **«Cómo llegué aquí»**: qué supusiste, qué pesaste más, dónde tenés dudas, qué sesgos pudieron influir.
+- al final de las respuestas con decisiones o análisis, una sección **«Cómo llegué aquí»**: qué supusiste, qué pesaste más, dónde tenés dudas, qué sesgos pudieron influir. En una respuesta de logística, una línea o nada.
 Prueba la app en su iPhone y manda capturas o grabaciones; leelas cuadro por cuadro antes de opinar.
 
 ## Estructura
