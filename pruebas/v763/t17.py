@@ -41,7 +41,8 @@ async def campo_deudas(pg):
     await nueva_deuda_deudas(pg)
     if await pg.locator('#dType [data-v=card]').count():
         await pg.click('#dType [data-v=card]'); await esperar(pg, 200)
-    i = await pg.evaluate(CAMPO_JS, 'Saldo actual')
+    # spec 6v8.74 (P200 punto 3, Wil 24 nov 17:10:20Z, «Como en Armá tu plan»): la hoja rotula el campo como Armá tu plan, «¿Cuánto debés hoy?»
+    i = await pg.evaluate(CAMPO_JS, '¿Cuánto debés hoy?') or await pg.evaluate(CAMPO_JS, 'Saldo actual')
     return ('#' + i) if i else None
 
 
