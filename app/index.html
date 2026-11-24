@@ -2730,6 +2730,15 @@ html[data-fondo="hoja-lisa"] #sheet.full #sheetBody p.bg-now.n204,html[data-fond
 #sheet .dn-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 0;border-top:1px solid var(--cr-hair);border-bottom:1px solid var(--cr-hair);text-decoration:none}
 #sheet .dn-acc{font:500 17px/24px var(--cr-ui);font-variant-ligatures:none;color:var(--cr-indigo)} /* sin ligadura: «Ko-fi» es un nombre y la «fi» no se junta */
 #sheet .dn-chev{font:500 22px/22px var(--cr-ui);color:var(--cr-indigo)}
+
+/* v8 · v8/css/71-caja-guardar.css */
+/* spec 6v8.75 (P205, punto 8): la caja roja de «No se pudo guardar» que se queda, con su segunda línea, la «×» y «Descargar respaldo». La forma de la maqueta de Diseño (despues.cjs, OPCION=queda). */
+#toast.cg-caja{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px;width:calc(100vw - 32px);max-width:calc(100vw - 32px);box-sizing:border-box;padding:14px 4px 14px 18px;
+  font-size:var(--t-titulo);font-weight:600;line-height:1.3;border-radius:14px;text-align:left;background:var(--red);color:#fff;pointer-events:auto;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#toast.cg-caja .cg-t{flex:1;min-width:0;align-self:center}
+#toast.cg-caja .cg-2{display:block;font-size:var(--t-lectura);font-weight:400;line-height:1.35;margin-top:4px}
+#toast.cg-caja .cg-x{flex:none;width:44px;height:44px;margin:-9px 0;border:0;background:none;color:inherit;font:400 26px/1 var(--ui);padding:0;cursor:pointer}
+#toast.cg-caja .cg-b{flex:0 0 calc(100% - 14px);display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;border:0;border-radius:13px;background:#fff;color:var(--red);font:600 1rem/1.4 var(--ui);padding:10px 14px;cursor:pointer}
 /*v8:css:fin*/
 </style>
 </head>
@@ -10172,6 +10181,56 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   shDebt = function () { const r = orig.apply(this, arguments); try { ajustar(); } catch (e) {} return r; };
   // al tocar otro tipo la app vuelve a poner f_min_card o f_min_loan: se cambia otra vez (este oyente va después del de la app)
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#sheet [data-action=dtype]')) try { ajustar(); } catch (er) {} });
+})();
+
+/* v8 · v8/js/99-caja-guardar.js */
+/* spec 6v8.75 (P205, punto 8; Wil 24 nov 17:10:47Z «Dice qué pasa y qué hacer» y 18:46:49Z «La caja se queda»): cuando el teléfono no pudo guardar,
+   el aviso es una caja roja que se queda: save_fail, la línea save_fail_l2, la «×» y «Descargar respaldo» (bkDownload). Después de bajar un archivo,
+   la segunda línea dice el aviso de la descarga (backup_done); con otra falla vuelve save_fail_l2. Se va con la «×» o cuando un guardado funciona.
+   Al abrir una hoja se esconde y vuelve igual (6bq.3). window.__v8CajaGuardar = false la apaga. */
+(function () {
+  if (window.__v8CajaGuardar === false || typeof toast !== 'function' || typeof save !== 'function' || typeof saveFail !== 'function') return;
+  try { I18N.es.save_fail_l2 = 'Si cerrás la app ahora, lo que acabás de hacer se pierde.';
+        I18N.en.save_fail_l2 = "If you close the app now, you'll lose what you just did."; } catch (e) {}
+  const E = () => document.getElementById('toast');
+  let activa = false, L2 = null, nueva = false, enDescarga = false;
+  function clases(on) { const e = E(); if (e) ['cg-caja'].forEach(c => e.classList.toggle(c, on)); }
+  function pintar() {
+    const e = E(); if (!e) return;
+    e.textContent = ''; clases(true); e.classList.remove('ach'); e._ach = null; e._stick = null;
+    const tx = document.createElement('span'); tx.className = 'cg-t'; tx.append(t('save_fail'));
+    const l = document.createElement('span'); l.className = 'cg-2'; l.textContent = L2 || t('save_fail_l2'); tx.appendChild(l); e.appendChild(tx);
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'cg-x'; x.setAttribute('aria-label', t('ach_zoom_close')); x.textContent = '×';
+    x.addEventListener('click', ev => { ev.stopPropagation(); activa = false; clearTimeout(e._t); e.classList.remove('on'); });
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cg-b'; b.textContent = t('backup');
+    b.addEventListener('click', ev => { ev.stopPropagation(); bkDownload(); });
+    e.append(x, b);
+    e._at = Date.now(); clearTimeout(e._t); e.classList.add('on'); activa = true;
+  }
+  function quitar() { const e = E(); if (!e) return; clases(false); clearTimeout(e._t); e.classList.remove('on'); activa = false; L2 = null; }
+
+  const baseToast = toast;
+  toast = function (m, ach) {
+    if (!ach && m === t('save_fail')) {
+      const r = baseToast.apply(this, arguments); const e = E();
+      if (e && e.classList.contains('on') && e.textContent === t('save_fail')) { if (nueva || !L2) L2 = t('save_fail_l2'); pintar(); }
+      return r;
+    }
+    if (activa) {
+      if (enDescarga && !ach) { L2 = m; pintar(); return; } // 6v8.75 punto 2: la descarga con la caja a la vista
+      if (!ach) return;                                     // punto 4: la caja no la reemplaza un aviso que no viene de guardar
+    }
+    clases(false);
+    return baseToast.apply(this, arguments);
+  };
+  const baseFail = saveFail;
+  saveFail = function () { nueva = true; try { return baseFail.apply(this, arguments); } finally { nueva = false; } };
+  const baseSave = save;
+  save = function () { const ok = baseSave.apply(this, arguments); if (ok && activa) quitar(); return ok; };  // punto 4: el teléfono volvió a guardar
+  if (typeof downloadFile === 'function') { const baseDl = downloadFile;
+    downloadFile = function () { enDescarga = true; try { return baseDl.apply(this, arguments); } finally { enDescarga = false; } }; }
+  if (typeof toastAway === 'function') { const baseAway = toastAway;
+    toastAway = function () { const e = E(); if (activa && e && e.classList.contains('cg-caja')) { if (e.classList.contains('on')) { clearTimeout(e._t); e.classList.remove('on'); SFBACK = true; } return; } return baseAway.apply(this, arguments); }; }
 })();
 /*v8:js:fin*/
 </script>
