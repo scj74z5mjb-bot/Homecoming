@@ -39,7 +39,8 @@ Hay dos paletas y no se mezclan:
 
 Logo 01: la «h» con la puerta (en el arte). El ícono de la pantalla de inicio es, desde la v7.81, la marca del encabezado sobre papel (ICONO-A, Wilmer 29 oct 21:49:22Z; spec 6v.7). Todo funciona en claro y oscuro. Formularios: filas de dos campos alineadas abajo, nada fuera de pantalla a 390, 360 y 320 px. Tocar el tema o recargar nunca saca al usuario de la bienvenida ni del armado del plan. Transiciones: pasos que se deslizan, fundido entre pestañas, números que ruedan en carretes (0,9–1,8 s), hojas que se cierran arrastrando.
 
-## Pruebas (correr después de cada cambio)
+## Pruebas
+Después de cada cambio, las que miden lo que cambiaste. La lista entera, antes de subir a `beta-prueba`. Ninguna prueba sale de la lista.
 ```
 pip install playwright Pillow && python -m playwright install chromium
 cd pruebas
