@@ -42,14 +42,17 @@ async def caso(nueva):
         await a_pestana(pg, 'savings')
         # v8 (K134, «Sin PRO» y la barra de la v8): «¿Cómo funciona esta pantalla?» ya no es una fila con texto; es el «?» de la barra de Tu plata
         # ([data-action=tour][data-tt=savings], en la barra de arriba y no dentro de #view). Se toca ese botón; antes se tocaba el texto AYUDA.
+        # control por la clave (24 nov, frases tanda 2, 6v8.73): desde 0e99504d ct_mn1_b dice lo mismo que pp_ct_mn1_b, así que el texto ya no distingue
+        # los dos consejos. Se envuelve t() justo antes de abrir el recorrido y se anota qué claves pide; el consejo tiene que salir de pp_ct_mn1_b y no de ct_mn1_b
+        await pg.evaluate("()=>{window.__t01=[];const o=window.t;window.t=function(k){window.__t01.push(k);return o.apply(this,arguments)}}")
         await pg.locator('[data-action=tour][data-tt=savings]').filter(visible=True).first.click(); await pg.wait_for_timeout(1200)
+        claves = await pg.evaluate("()=>window.__t01||[]")
         tour = plano(await pg.evaluate("()=>{const c=document.getElementById('tour');return c&&!c.hidden?c.innerText:''}"))
         R[f'info_{L}_recorrido'] = tour[:260]
-        # control: el consejo que sale es el del PRO y no el de sin PRO. Antes se buscaba «Otros», que estaba solo en el texto del PRO; desde 6v8.69
-        # el texto del PRO ya no lo dice, así que el control es que el consejo sale y no es ct_mn1_b (el de sin PRO), leído del diccionario de la app
-        ct = (d.get(L, {}).get('ct_mn1_b') or '').split('. ')[0]
-        R[f'info_{L}_ct_mn1_b'] = ct
-        R[f'ok_control_{L}_es_el_del_pro'] = bool(tour) and bool(ct) and ct not in tour
+        # control: el consejo que sale es el del PRO y no el de sin PRO. Antes se buscaba «Otros» (solo en el texto del PRO) y, desde 6v8.69, que el
+        # texto no fuera ct_mn1_b; desde 6v8.73 los dos textos son iguales, así que se mira la clave que pidió el recorrido (arriba)
+        R[f'info_{L}_claves_mn1'] = [k for k in claves if 'ct_mn1' in k]
+        R[f'ok_control_{L}_es_el_del_pro'] = bool(tour) and 'pp_ct_mn1_b' in claves and 'ct_mn1_b' not in claves and 'ct_mn1n_b' not in claves
         R[f'ok_{L}_recorrido'] = PP[L] in tour and VIEJO[L] not in tour and SEMANA[L] not in tour
         R[f'errores_{L}'] = errs; await ctx.close()
     return R
