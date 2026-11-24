@@ -1014,3 +1014,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:55Z, Wil en dos tarjetas de Diseño (frases). «Lo que te queda» en el recorrido de Tu plata pasa a «Es lo que te llega, menos lo que sale.» (P206). «Anotar un pago extra» queda como está (P207).
 - 08:54Z, Revisión: que un pago «extra» no baje «Lo que te queda» es a propósito (K039 A, 2 nov). Pero la guía de quienes prueban y otros textos mandan anotar ahí plata del bolsillo. P210 nueva (Diseño, espera a Wil). K097 ya estaba decidido el 13 nov; la tarjeta D5 solo pregunta por el título.
 - 09:17Z, el constructor: P204 «Te falta repartir» construida (494e86fa). En curso hasta Revisión.
+- 09:22Z: dos errores con el teléfono sin poder guardar. K130: «Descargar respaldo» muestra el aviso de que no se pudo guardar; lo arregla el constructor. K131: tocar el tema saca el aviso; lo decide Wil.
