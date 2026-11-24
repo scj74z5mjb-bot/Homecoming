@@ -1021,3 +1021,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 12:03Z: fila nueva K132, el punto suelto en «Faltan de anotar» («Este mes ₡32,456 ·»). Error de la capa 18; lo arregla el constructor sin texto nuevo. Vuelven a ser 75 abiertas.
 - 12:18Z: K132 arreglada en f0d9f4ac; en curso hasta Revisión.
 - 13:21Z: K132 y P204 hechas con informes de Revisión (K132 sigue sin la palabra de Wil de que es error). Fila nueva K133: una sola compra a cuotas parte el nombre en Deudas; espera el voto de Wil. Quedan 74.
+- 13:23Z: fila nueva K134, las pruebas viejas que rompió «Sin PRO», a nombre del constructor. Vuelven a ser 75.

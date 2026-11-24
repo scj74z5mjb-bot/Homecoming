@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 74 filas abiertas o en curso.
+Total: 75 filas abiertas o en curso.
 
 ## App (20)
 
@@ -43,7 +43,7 @@ Total: 74 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (26)
+## App · constructor v8 (27)
 
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
@@ -54,6 +54,7 @@ Total: 74 filas abiertas o en curso.
 - P209: Aplicar la auditoría de las instrucciones (en curso)
 - K131: Tocar el tema saca el aviso «No se pudo guardar»
 - K133: Una sola compra a cuotas: el nombre se parte en dos renglones
+- K134: Pruebas viejas que rompió «Sin PRO»
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
 - K106: Punto blanco en «Tu lista»
