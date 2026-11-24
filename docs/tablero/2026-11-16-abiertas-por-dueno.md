@@ -39,7 +39,7 @@ Total: 75 filas abiertas o en curso.
 - P202: Cada deuda trae tres datos y una suma en un renglón chico
 - P203: Armá tu plan pide seis datos en una sola pantalla
 - P205: El aviso «No se pudo guardar» no dice qué hacer
-- P206: «Lo que te queda» necesita una explicación larga
+- P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
@@ -60,7 +60,7 @@ Total: 75 filas abiertas o en curso.
 - K106: Punto blanco en «Tu lista»
 - P149: Doble toque en «No, me falta pagar»
 - P155: Progreso: «Anotar lo básico» como fila del ahorro
-- P159: Tasa que no se sabe: un día arriba, después en los pasos
+- P159: Tasa que no se sabe: un día arriba, después en los pasos (en curso)
 - P170: Ajustes «Tus números a la vista»
 - P176: Beta gratis con todo el PRO prendido
 - P175: El consejo de Hoy, sin caja
