@@ -22,7 +22,7 @@ Prueba la app en su iPhone y manda capturas o grabaciones; leelas cuadro por cua
 ## Reglas que no se rompen
 1. **El spec se actualiza antes que el código.** Todo cambio visual o de comportamiento se propone y Wilmer lo aprueba.
 2. **Nunca borrar ni sobreescribir lo que funciona.** Cambios pequeños, un commit por cambio, mensaje claro en español.
-3. **Cada versión sube el caché** en `app/sw.js` (`homecoming-v7.N`), si no los teléfonos siguen mostrando la versión vieja.
+3. **Cada versión sube el caché** en `app/sw.js` (el nombre `homecoming-v…` que tiene el archivo; en la v8, `homecoming-v8.N`), si no los teléfonos siguen mostrando la versión vieja.
 4. **Ediciones exactas:** al modificar `index.html`, el texto a reemplazar tiene que aparecer una sola vez; si no, parar y revisar.
 5. **Nada de expresiones regulares con lookbehind `(?<`** — rompen Safari viejo y tumban toda la app.
 6. **Todo texto que escribe el usuario se escapa con `esc()` antes de ir a pantalla como HTML** (nombres de deudas, gastos anuales, tu nombre). No en CSV, calendario ni `textContent`.
