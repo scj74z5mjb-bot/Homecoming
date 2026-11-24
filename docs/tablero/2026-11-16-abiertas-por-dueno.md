@@ -53,7 +53,7 @@ Total: 75 filas abiertas o en curso.
 - P208: Bienvenida: números más grandes (en curso)
 - P209: Aplicar la auditoría de las instrucciones (en curso)
 - K131: Tocar el tema saca el aviso «No se pudo guardar»
-- K132: Punto suelto en «Faltan de anotar»: «Este mes ₡32,456 ·»
+- K132: Punto suelto en «Faltan de anotar»: «Este mes ₡32,456 ·» (en curso)
 - P204: Al repartir lo básico en grupos, no se ve cuánto falta (en curso)
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?

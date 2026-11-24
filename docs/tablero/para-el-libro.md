@@ -1019,3 +1019,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 09:45Z: P159 y P206 pasan a «en curso» con commits comprobados en lni42k (665f8aac, d8e37545). Siguen abiertas para la puerta: 75.
 - 10:21Z: K130 hecha (fcc7e4f0 + informe de Revisión sin hallazgos). P204 y pp_ct_mn1_b tuvieron hallazgos, arreglados en 0eb8a11f y 725b26bb; esperan que Revisión los compruebe. Quedan 74 abiertas.
 - 12:03Z: fila nueva K132, el punto suelto en «Faltan de anotar» («Este mes ₡32,456 ·»). Error de la capa 18; lo arregla el constructor sin texto nuevo. Vuelven a ser 75 abiertas.
+- 12:18Z: K132 arreglada en f0d9f4ac; en curso hasta Revisión.
