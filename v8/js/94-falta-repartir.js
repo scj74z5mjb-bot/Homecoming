@@ -26,6 +26,9 @@
     const abajo = bar && bar.getClientRects().length ? bar.getBoundingClientRect().bottom : tope;
     sh.style.setProperty('--n204-top', Math.max(0, Math.round(abajo - tope)) + 'px');
     sh.style.setProperty('--n204-y', Math.max(0, Math.round(p.getBoundingClientRect().top - tope)) + 'px');
+    // con el teclado, el campo con el foco se corre hasta debajo de la frase y no debajo de la barra (hallazgo H1 de Revisión, 24 nov; 6v8.68 punto 9)
+    if (window.__v8FaltaFoco === false) sh.style.removeProperty('--n204-foco');   // solo la prueba (MUTANTE=1 de falta204-foco.cjs)
+    else sh.style.setProperty('--n204-foco', Math.round(Math.max(0, abajo - tope) + p.getBoundingClientRect().height + 16) + 'px');
     p.classList.toggle('n204-pegada', sh.scrollTop > 0 && p.getBoundingClientRect().top <= abajo + 0.5);
   }
   const base = shBgSplit;
@@ -42,7 +45,7 @@
     return r;
   };
   // después del manejador de la app que pone g.v (registrado antes): la cuenta con lo que se acaba de escribir
-  document.addEventListener('input', e => { if (e.target && /^bgA_/.test(e.target.id || '')) cuenta(); });
+  document.addEventListener('input', e => { if (e.target && /^bgA_/.test(e.target.id || '')) { cuenta(); pegar(); } });   // pegar: la frase puede pasar a dos renglones
   document.addEventListener('scroll', () => pegar(), true);
   addEventListener('resize', () => requestAnimationFrame(pegar));
   window.__v8FaltaInfo = { NUEVAS, cuenta, pegar };

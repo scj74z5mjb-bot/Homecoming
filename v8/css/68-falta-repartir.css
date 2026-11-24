@@ -10,3 +10,6 @@
 #sheet.full #sheetBody p.bg-now.n204 .n204-x{font-weight:700}
 #sheet.full:has(p.bg-now.n204-pegada) .full-bar{-webkit-mask-image:none!important;mask-image:none!important}
 html[data-fondo="hoja-lisa"] #sheet.full #sheetBody p.bg-now.n204,html[data-fondo="luz-detras-del-dato"] #sheet.full #sheetBody p.bg-now.n204{background-image:none}
+/* 6v8.68 punto 9 (H1 de Revisión, 24 nov): con el teclado, el margen de arriba del campo con el foco cuenta la frase (--n204-foco lo pone pegar():
+   barra + frase + 16); sin la frase sigue el de la app, 72 px. Antes, a 320, el campo de arriba quedaba debajo de la frase pegada. */
+#sheet.kb #sheetBody:has(p.bg-now.n204) :is(input,textarea,select){scroll-margin-top:var(--n204-foco,72px)}

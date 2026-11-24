@@ -2706,6 +2706,9 @@ html[data-numeros36="si"] body.onb-first #view .bv-bloque .two #onbDay{height:64
 #sheet.full #sheetBody p.bg-now.n204 .n204-x{font-weight:700}
 #sheet.full:has(p.bg-now.n204-pegada) .full-bar{-webkit-mask-image:none!important;mask-image:none!important}
 html[data-fondo="hoja-lisa"] #sheet.full #sheetBody p.bg-now.n204,html[data-fondo="luz-detras-del-dato"] #sheet.full #sheetBody p.bg-now.n204{background-image:none}
+/* 6v8.68 punto 9 (H1 de Revisión, 24 nov): con el teclado, el margen de arriba del campo con el foco cuenta la frase (--n204-foco lo pone pegar():
+   barra + frase + 16); sin la frase sigue el de la app, 72 px. Antes, a 320, el campo de arriba quedaba debajo de la frase pegada. */
+#sheet.kb #sheetBody:has(p.bg-now.n204) :is(input,textarea,select){scroll-margin-top:var(--n204-foco,72px)}
 
 /* v8 · v8/css/70-donar.css */
 /* Forma de donar (82-donar.js; spec 6v8.52). La línea al pie de Ajustes y la hoja que abre.
@@ -10058,6 +10061,9 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     const abajo = bar && bar.getClientRects().length ? bar.getBoundingClientRect().bottom : tope;
     sh.style.setProperty('--n204-top', Math.max(0, Math.round(abajo - tope)) + 'px');
     sh.style.setProperty('--n204-y', Math.max(0, Math.round(p.getBoundingClientRect().top - tope)) + 'px');
+    // con el teclado, el campo con el foco se corre hasta debajo de la frase y no debajo de la barra (hallazgo H1 de Revisión, 24 nov; 6v8.68 punto 9)
+    if (window.__v8FaltaFoco === false) sh.style.removeProperty('--n204-foco');   // solo la prueba (MUTANTE=1 de falta204-foco.cjs)
+    else sh.style.setProperty('--n204-foco', Math.round(Math.max(0, abajo - tope) + p.getBoundingClientRect().height + 16) + 'px');
     p.classList.toggle('n204-pegada', sh.scrollTop > 0 && p.getBoundingClientRect().top <= abajo + 0.5);
   }
   const base = shBgSplit;
@@ -10074,7 +10080,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     return r;
   };
   // después del manejador de la app que pone g.v (registrado antes): la cuenta con lo que se acaba de escribir
-  document.addEventListener('input', e => { if (e.target && /^bgA_/.test(e.target.id || '')) cuenta(); });
+  document.addEventListener('input', e => { if (e.target && /^bgA_/.test(e.target.id || '')) { cuenta(); pegar(); } });   // pegar: la frase puede pasar a dos renglones
   document.addEventListener('scroll', () => pegar(), true);
   addEventListener('resize', () => requestAnimationFrame(pegar));
   window.__v8FaltaInfo = { NUEVAS, cuenta, pegar };
