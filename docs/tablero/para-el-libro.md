@@ -1017,3 +1017,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 09:22Z: dos errores con el teléfono sin poder guardar. K130: «Descargar respaldo» muestra el aviso de que no se pudo guardar; lo arregla el constructor. K131: tocar el tema saca el aviso; lo decide Wil.
 - 09:38Z: K130 arreglada en fcc7e4f0; espera a Revisión.
 - 09:45Z: P159 y P206 pasan a «en curso» con commits comprobados en lni42k (665f8aac, d8e37545). Siguen abiertas para la puerta: 75.
+- 10:21Z: K130 hecha (fcc7e4f0 + informe de Revisión sin hallazgos). P204 y pp_ct_mn1_b tuvieron hallazgos, arreglados en 0eb8a11f y 725b26bb; esperan que Revisión los compruebe. Quedan 74 abiertas.
