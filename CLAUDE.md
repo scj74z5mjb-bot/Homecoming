@@ -1,6 +1,6 @@
 # Homecoming — instrucciones para Claude
 
-Leé este archivo completo antes de tocar nada. Después leé `docs/HOMECOMING-v7-SPEC.md`: es la fuente de verdad del producto.
+Leé este archivo completo antes de tocar nada. `docs/HOMECOMING-v7-SPEC.md` es la fuente de verdad del producto; es demasiado largo para leerlo entero: buscá la sección que toca tu tarea (por número, por ejemplo «6v8.49») y leé esa.
 
 ## Qué es
 App de finanzas personales (PWA) para Costa Rica. Muestra la deuda en horas de vida (deuda ÷ (salario ÷ 173)), arma un plan para pagarla (bola de nieve o avalancha) y un ahorro de emergencia. Público: personas sin educación financiera. **La simpleza es el secreto del producto.** Todo vive en el teléfono del usuario (localStorage); no hay servidor ni cuentas.
