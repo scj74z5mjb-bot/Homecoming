@@ -1,5 +1,9 @@
 """t70-c05 · la forma de las cajitas del PRO (spec 6q.4 8 y 10, 70-Q3, 70-Q4; 6m.2), al día con 6u.4 y 6u.6 (v7.80), con los datos de ejemplo de la app y el PRO prendido
 desde la pantalla (Ajustes › Datos de ejemplo «base», Tu plata › «Anotá lo que gastás» › «Activar el PRO», «Cuánto va a cada grupo», el ingreso › «Cambiar» › «Por quincena»).
+Sin PRO (spec 6v8.45, K134, 24 nov): ya no hay «Activar el PRO»; el PRO está prendido solo, y «Cuánto va a cada grupo» se abre por Tu plata › «Lo básico» ›
+«Repartí lo básico en grupos ›» (ok_*c_repartir_por_toques, antes ok_*c_repartir_al_activar); ok_*prendido_sin_hoja mide que nada se abrió solo.
+Con la v8, además (estaban tapadas por la excepción de «Activar»): (b) se mide en la hoja de la fila 35 (filas, no 2 × 3; ver FILAS_TP) y en Tu plata las cajitas van en
+columna a todo ancho (el corredor, CORREDOR). Ninguna regla quitada: cada llave mide lo mismo en el lugar nuevo.
 A 320, 375, 390 y 440 px, de día y de noche, en español y en inglés. Correrla con las dos letras (la del contenedor y FONTCONFIG_FILE=letra-angosta.conf).
 
   (a) La hoja del ingreso con la quincena: 4 filas (#ingRows .runway: «Cada mes», «Día de pago», «Del 1 al 15», «Aguinaldo», en ese orden), una debajo de otra, todas a todo el ancho del
@@ -46,6 +50,20 @@ FILAS = r"""(sel)=>{const root=document.querySelector(sel);if(!root)return null;
   return [{id:'ingRows',l:+G.left.toFixed(1),r:+G.right.toFixed(1),w:+G.width.toFixed(1),esp:[t('ing_month'),t('f_payday'),t('pp_q1'),t('ing_agui')],esp3:[t('ing_month'),t('f_payday'),t('ing_agui')],
     c:[...g.querySelectorAll('.runway')].map(c=>{const R=c.getBoundingClientRect(),sp=c.firstElementChild.cloneNode(true),st=c.querySelector('strong');sp.querySelectorAll('.mx-sub').forEach(x=>x.remove());
       return {t:n(sp.textContent),l:+R.left.toFixed(1),r:+R.right.toFixed(1),w:+R.width.toFixed(1),top:+R.top.toFixed(1),h:+R.height.toFixed(1),numR:+st.getBoundingClientRect().right.toFixed(1)};})}];}"""
+
+# K134 (24 nov) · fila 35 (spec 6v8.1, capa 52): #bgCard ya no se ve en Tu plata; sus seis cajitas (los 5 grupos y «Lo básico al mes») salen como filas en la hoja
+# «Lo básico hasta tu día de pago» (SHCUR.k 'tpbg'), que se abre tocando «Lo básico». Lo que (b) medía de la tarjeta se mide ahí: las seis, en el orden de los
+# grupos (bgName) y al final t('f_ess'); una debajo de otra, a todo el ancho de .tp-rows; los montos en la misma columna; cada nombre en 1 o 2 renglones y
+# sin una palabra partida (70-Q7 y 25 B).
+FILAS_TP = r"""()=>{const root=document.querySelector('#sheetBody .tp-rows');if(!root||root.offsetParent===null)return null;const G=root.getBoundingClientRect();
+  const lines=e=>{if(!e)return 0;const T=[],w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);
+    [...r.getClientRects()].forEach(x=>{if(x.width<1)return;if(!T.some(y=>Math.abs(y-x.top)<3))T.push(x.top);});}return T.length;};
+  const rotas=e=>{if(!e)return 0;let k=0;const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const tx=n.textContent;const re=/\S+/g;let m;
+    while((m=re.exec(tx))){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const T=[];[...r.getClientRects()].forEach(x=>{if(x.width<1)return;if(!T.some(y=>Math.abs(y-x.top)<3))T.push(x.top);});if(T.length>1)k++;}}return k;};
+  const n=s=>String(s||'').replace(/\s+/g,' ').trim();
+  return {l:+G.left.toFixed(1),r:+G.right.toFixed(1),w:+G.width.toFixed(1),esp:[...bgState().grp.map(g=>n(bgName(g))),n(t('f_ess'))],
+    c:[...root.querySelectorAll(':scope > .tp-g, :scope > .tp-edit')].filter(x=>x.offsetParent!==null).map(c=>{const R=c.getBoundingClientRect(),e=c.querySelector('.tp-gn'),a=c.querySelector('.amt');
+      return {t:n(e&&e.textContent),l:+R.left.toFixed(1),r:+R.right.toFixed(1),w:+R.width.toFixed(1),top:+R.top.toFixed(1),h:+R.height.toFixed(1),numR:+a.getBoundingClientRect().right.toFixed(1),n:lines(e),rotas:rotas(e)};})};}"""
 
 # nada fuera de la pantalla ni cortado (como botonestest): todo lo que se ve dentro de la raíz, de lado; un elemento que recorta (overflow no
 # visible) con contenido más ancho; un número, botón, rótulo o chip cuyo texto no cabe; texto de una cajita o de un botón que se sale de su caja
@@ -117,17 +135,10 @@ def rotulos_ok(gs):
     return renglones_ok(gs) and all(x.get('rotas', 0) == 0 for g in gs or [] for x in g['c'])
 
 
-def ok_tarjeta(gs, W):
-    """(b) La tarjeta de lo básico (#bgCard .bg-caj): 6 cajitas, 2 × 3 pareja, o (solo a 320) una columna. Devuelve (ok, columnas)."""
-    g = next((g for g in gs or [] if 'bg-caj' in (g.get('cls') or '') and g['id'] == ''), None)
-    if not g or len(g['c']) != 6:
-        return False, None
-    c = g['c']
-    dos = (all(fila_pareja(c[i], c[i + 1], g) for i in (0, 2, 4)) and c[2]['top'] > c[0]['top'] + c[0]['h'] - 1 and c[4]['top'] > c[2]['top'] + c[2]['h'] - 1
-           and iguales(c[0]['w'], c[2]['w']) and iguales(c[2]['w'], c[4]['w']) and iguales(c[0]['l'], c[4]['l']))
-    if W >= 360:
-        return dos, 2
-    return (dos or en_columna(g)), 2 if dos else 1
+def ok_tarjeta(g):
+    """(b) Lo básico en grupos (fila 35: la hoja 'tpbg', ya no #bgCard en 2 × 3): las 6 (5 grupos y «Lo básico al mes»), en orden, una debajo de otra, a todo el
+    ancho y con los montos en la misma columna (las mismas reglas que (a) para las filas del ingreso). Antes: 2 × 3 parejo, o una columna a 320."""
+    return bool(g) and len(g['c']) == 6 and filas_ok(g, g['esp'])
 
 
 def ok_pares_vista(gs, W):
@@ -137,7 +148,7 @@ def ok_pares_vista(gs, W):
         c = g['c']
         if len(c) < 2 or 'bg-caj' in (g.get('cls') or ''):      # la tarjeta de lo básico (6u.4) se mide en (b)
             continue
-        if W < 360:
+        if W < 360 or CORREDOR:      # K134 · el corredor de la v8 (v8/css/01-corredor.css: «filas de tabla, nunca cajas gemelas»): en columna a todo ancho
             if not en_columna(g):
                 malos.append(g['id'] or [x['t'] for x in c])
             continue
@@ -145,6 +156,9 @@ def ok_pares_vista(gs, W):
             if not fila_pareja(c[i], c[i + 1], g):
                 malos.append([x['t'] for x in c[i:i + 2]])
     return malos
+
+
+CORREDOR = True   # v8: en Tu plata las cajitas van en columna a cualquier ancho; antes, en pares a 360 o más (6q.4)
 
 
 def freeCash_ok(est):
@@ -175,12 +189,15 @@ async def caso(nueva):
                 await cargar_ejemplo(pg, 'base')
                 if not await pg.evaluate("()=>typeof shPro==='function'"):
                     R['ok_hay_pro'] = False; await ctx.close(); return R
-                # el PRO, prendido desde la pantalla: sin grupos guardados se abre «Cuánto va a cada grupo» (6u.4 pantalla 5, B0)
+                # Sin PRO (spec 6v8.45, capa 69): el PRO ya está prendido sin tocar nada y sin abrir hojas; ya no hay «Activar el PRO» (pf-pro, pf-toggle).
+                # Antes (6u.4 pantalla 5, B0) se medía «Cuánto va a cada grupo» al activar; ahora se mide la misma hoja por el camino que queda sin grupos
+                # guardados: Tu plata › «Lo básico» (fila 35: la hoja 'tpbg') › «Repartí lo básico en grupos ›».
                 await a_pestana(pg, 'savings')
-                await pg.click('#view [data-action=pf-pro]'); await pg.wait_for_timeout(650)
-                await pg.click('#sheetBody [data-action=pf-toggle]'); await pg.wait_for_timeout(900)
+                R[f'ok_{p}prendido_sin_hoja'] = await pg.evaluate("()=>proOn()&&pfReady()&&!bgState().ok&&!document.getElementById('sheet').classList.contains('open')&&!document.querySelector('#view [data-action=pf-pro]')")
+                await pg.click('#view #payOrder [data-action=ess]'); await pg.wait_for_timeout(800)
+                await pg.click('#sheetBody [data-tp-src*=bg-split]'); await pg.wait_for_timeout(900)
                 f0 = await pg.evaluate(FUERA, '#sheet')
-                R[f'ok_{p}c_repartir_al_activar'] = limpio(f0) and await pg.evaluate("()=>document.getElementById('sheet').classList.contains('open')&&!!document.querySelector('#sheetBody p.bg-now')")  # 6v8.68 (P204): la fila #bgSum salió; la cuenta va en la frase de arriba
+                R[f'ok_{p}c_repartir_por_toques'] = limpio(f0) and await pg.evaluate("()=>document.getElementById('sheet').classList.contains('open')&&!!document.querySelector('#sheetBody p.bg-now')")  # 6v8.68 (P204): la fila #bgSum salió; la cuenta va en la frase de arriba
                 # los montos, por bgSave (6u.6) con lo básico del ejemplo repartido 35/25/15/10 % y el resto en Gustitos
                 await pg.evaluate("""()=>{closeSheet(true);const e=S.essentials,a={casa:Math.floor(e*.35),comida:Math.floor(e*.25),pasajes:Math.floor(e*.15),familia:Math.floor(e*.10)};
                   a.gustos=e-a.casa-a.comida-a.pasajes-a.familia;bgSave(a);save();render();}""")
@@ -211,14 +228,15 @@ async def caso(nueva):
                 R[f'ok_{p}c_tuplata_pares'] = mv == [] and any(len(g['c']) == 1 and g['c'][0]['id'] == 'pfQNow' and 0 <= g['c'][0]['l'] and g['c'][0]['r'] <= W for g in gv)   # v7.95 · spec 6an: la quincena es una sola cajita (#pfQNow), no un par (#pfQ1, #pfQ2)
                 if mv:
                     R[f'info_{p}c_tuplata_pares'] = mv
-                # (b) la tarjeta de lo básico: 5 grupos y la sexta en 2 × 3 pareja (a 320 se mide si caben 2 columnas)
-                ok_t, cols = ok_tarjeta(gv, W)
-                R[f'ok_{p}b_tarjeta'] = ok_t
-                R[f'info_{p}b_columnas'] = cols
-                R[f'ok_{p}b_rotulos'] = rotulos_ok([g for g in gv if 'bg-caj' in (g.get('cls') or '') and g['id'] == ''])
-                R[f'info_{p}b_tarjeta'] = [[(x['t'], x['l'], x['w'], x['top'], x['h'], x['n'], x['rotas']) for x in gg['c']] for gg in gv if 'bg-caj' in (gg.get('cls') or '')]
-                R[f'ok_{p}b_pasado_en_negrita'] = await pg.evaluate("()=>!![...document.querySelectorAll('#bgCard [data-g] b,#bgCard [data-g] strong')].some(x=>x.textContent.trim()===t('bg_over'))")
-                f1 = await pg.evaluate(FUERA, '#bgCard')
+                # (b) lo básico en grupos: con la fila 35 (K134) en la hoja «Lo básico hasta tu día de pago», abierta tocando «Lo básico» en «Tu mes»
+                await pg.click('#view #payOrder [data-action=ess]'); await pg.wait_for_timeout(800)
+                gt = await pg.evaluate(FILAS_TP)
+                R[f'ok_{p}b_tarjeta'] = ok_tarjeta(gt) and await pg.evaluate("()=>SHCUR&&SHCUR.k==='tpbg'")
+                R[f'info_{p}b_columnas'] = 1
+                R[f'ok_{p}b_rotulos'] = bool(gt) and len(gt['c']) == 6 and all(x['n'] in (1, 2) and x['rotas'] == 0 for x in gt['c'])
+                R[f'info_{p}b_tarjeta'] = gt and [(x['t'], x['l'], x['w'], x['top'], x['h'], x['numR'], x['n'], x['rotas']) for x in gt['c']]
+                R[f'ok_{p}b_pasado_en_negrita'] = await pg.evaluate("()=>!![...document.querySelectorAll('#sheetBody .tp-g b,#sheetBody .tp-g strong')].some(x=>x.textContent.trim()===t('bg_over'))")
+                f1 = await pg.evaluate(FUERA, '#sheet')
                 R[f'ok_{p}b_tarjeta_dentro'] = limpio(f1)
                 if not limpio(f1):
                     R[f'info_{p}b_tarjeta_dentro'] = f1
