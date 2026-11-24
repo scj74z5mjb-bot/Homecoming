@@ -1022,3 +1022,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 12:18Z: K132 arreglada en f0d9f4ac; en curso hasta Revisión.
 - 13:21Z: K132 y P204 hechas con informes de Revisión (K132 sigue sin la palabra de Wil de que es error). Fila nueva K133: una sola compra a cuotas parte el nombre en Deudas; espera el voto de Wil. Quedan 74.
 - 13:23Z: fila nueva K134, las pruebas viejas que rompió «Sin PRO», a nombre del constructor. Vuelven a ser 75.
+- 17:10–17:11Z (11:10–11:11 a. m. CR), cuatro votos de Wil por tarjeta: nombres de «Nueva deuda» «Como en Armá tu plan» (P200); título del paso 4 al tocar el otro camino «A · «Tu plan empieza por...»» (K097); aviso «No se pudo guardar» «Dice qué pasa y qué hacer» (P205); avisar al cambiar el tema sin guardar «A · Como está» (K131, descartada). Quedan 74.
