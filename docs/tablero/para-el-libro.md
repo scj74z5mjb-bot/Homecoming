@@ -995,3 +995,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 
 ## 24 nov
 - 00:34:19Z, Wil, sobre la hoja «Lo básico»: «Quiero que puedan entender CUANTO QUEDA … esto está cero user friendly»; 00:39:23Z: «Use Mobbin for this». P196 nueva (Diseño, después App). Las tarjetas abiertas de P178 de esa hoja quedan en espera.
+- 00:40:32Z, Wil: «revisa con mobbin que podemos mejorar de nuestra interfaz y usabilidad … el diseño de vidrio es bueno pero hay cosas como esta … que no están al nivel esperado». P197 nueva (Diseño), después de P196.
