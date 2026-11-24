@@ -1008,3 +1008,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:41Z, el constructor: error en la v8. Con el teclado abierto en «Cuánto va a cada grupo», el total de abajo se ve transparente (K129). Espera el sí de Wil al arreglo.
 - 06:48:49Z, Wil sobre el punto 7 (P204, cuánto falta repartir): «mejor arriba y quitamos la línea de abajo esta del screenshot y que donde dice hoy tenés x monto, que ese monto se vaya moviendo dinámicamente conforme se asignan los montos a los grupos, ponélo en negrita el monto».
 - 06:58:50Z, Wil (K129, el total transparente): «Junto con el punto 7». Se decide junto con P204.
+- 07:12:38Z, Wil, sobre la auditoría de las instrucciones: «ok estoy de acuerdo. corrije.». P209 nueva (constructor, en lni42k).
