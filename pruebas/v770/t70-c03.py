@@ -50,6 +50,18 @@ async def llenar(pg, sel, v):
 
 
 async def caso(nueva):
+    # K134 (24 nov, «Sin PRO», spec 6v8.45, Wil 19 nov 23:26Z): la app ya no tiene la fila «Presupuesto PRO» ni una manera de prender o apagar el PRO;
+    # queda prendido para todos y la hoja del PRO no tiene entrada ni botón «Activar». Las comprobaciones de activar y apagar pasan a las reglas que las
+    # reemplazan, con la app como sale (capa 69 prendida):
+    #   ok_pro_hoja, ok_lo_basico_apagado  -> ok_sin_fila_pro (punto 3) y ok_lo_basico_sin_puerta_pro (punto 4): no hay entrada a la hoja del PRO
+    #   ok_prende, ok_prende_abre_los_grupos -> ok_prendido_solo (punto 1): lo guardado con el PRO apagado se prende al dibujar, se guarda, deja Tu plata,
+    #                                          no abre hojas (B0 de 6u.4 ya no tiene cuándo pasar) y los gastos se quedan
+    #   ok_dice_apagar, ok_apaga_guarda      -> ok_no_se_apaga: no hay cómo apagarlo y los gastos siguen guardados
+    # Lo demás (la puerta de «Lo básico», «Por semana», el ingreso con la quincena y la hoja de la quincena) se mide igual que antes.
+    return await cuerpo(nueva, True)
+
+
+async def cuerpo(nueva, capa69):
     R = {}
     del PERDIDOS[:]
     ctx, pg, errs = await nueva(390, 844, reloj=reloj_de(H))
@@ -58,29 +70,27 @@ async def caso(nueva):
     if not await pg.evaluate("()=>typeof shPro==='function'"):
         R['ok_hay'] = False; await ctx.close(); return R
     await pg.evaluate("()=>{tab='savings';render();}"); await pg.wait_for_timeout(500)
-    await tocar(pg, '#view [data-action=pf-pro]')
-    a = await pg.evaluate(HOJA)
-    R['info_pro'] = a['btns']
-    R['ok_pro_hoja'] = (a['seal'] and a['h3'] == a['T']['t'] and [x[0] for x in a['btns']] == [a['T']['on'], a['T']['no']]
-                        and a['btns'][0][1:3] == a['btns'][1][1:3] and a['btns'][0][3] == a['btns'][1][3])
-    await tocar(pg, '#sheetBody [data-action=pf-toggle]', 800)
-    b = await pg.evaluate(HOJA)
-    # 6u.4 pantalla 5 (B0): al activar sin grupos guardados se abre «Cuánto va a cada grupo» con «Hoy tenés {ess} de lo básico.» (6u.5, copiado del spec)
-    R['info_prende'] = {'h3': b['h3'], 'txt': b['txt'][:160], 'tab': b['tab'], 'on': b['pro']['on']}
-    R['ok_prende'] = b['pro']['on'] is True and b['tab'] == 'savings' and len(b['pro']['g']) == 1 and 'grp' not in b['pro']
-    R['ok_prende_abre_los_grupos'] = b['open'] and b['h3'] == 'Cuánto va a cada grupo' and 'Te falta repartir' in b['txt'] and 'de ' + money(400000) + '.' in b['txt']  # 6v8.68 (P204): antes «Hoy tenés {ess} de lo básico.»
-    await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
-    await tocar(pg, '#view [data-action=pf-pro]')
-    c = await pg.evaluate(HOJA)
-    R['ok_dice_apagar'] = c['btns'][0][0] == c['T']['off']
-    await tocar(pg, '[data-action=sheet-back]', 500)
-    # con el PRO apagado «Lo básico» sigue abriendo la hoja del PRO (6u.4 pantalla 6: «todo queda como hoy»)
-    await pg.evaluate("()=>{S.pro.on=false;save();render();}"); await pg.wait_for_timeout(400)
-    await pg.evaluate("()=>shEss()"); await pg.wait_for_timeout(500)
-    await tocar(pg, '#sheetBody [data-action=pf-pro]')
-    d = await pg.evaluate(HOJA)
-    R['ok_lo_basico_apagado'] = d['open'] and d['h3'] == d['T']['t']
-    await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
+    if capa69:
+        # 6v8.45 punto 1: lo guardado con el PRO apagado se prende al dibujar, sin abrir hojas ni cambiar de pestaña, y los gastos se quedan
+        z = await pg.evaluate("()=>({on:S.pro.on,g:S.pro.g.length,sheet:document.getElementById('sheet').classList.contains('open'),tab,"
+                              "fila:!!document.querySelector('#view [data-action=pf-pro]'),guardado:JSON.parse(localStorage.getItem('homecoming.v7.proto')).pro.on})")
+        R['info_prendido'] = z
+        R['ok_prendido_solo'] = z['on'] is True and z['guardado'] is True and z['g'] == 1 and not z['sheet'] and z['tab'] == 'savings'
+        R['ok_sin_fila_pro'] = not z['fila']          # 6v8.45 punto 3
+        await pg.evaluate("()=>shEss()"); await pg.wait_for_timeout(500)
+        R['ok_lo_basico_sin_puerta_pro'] = await pg.evaluate("()=>document.getElementById('sheet').classList.contains('open')&&!document.querySelector('#sheetBody [data-action=pf-pro]')")   # punto 4
+        await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
+        await pg.evaluate("()=>{S.pro.on=true;save();}")
+    await resto(pg, R, capa69)
+    R['ok_toques'] = PERDIDOS == []
+    if PERDIDOS:
+        R['info_toques_perdidos'] = PERDIDOS[:6]
+    R['errores'] = errs
+    await ctx.close()
+    return R
+
+
+async def resto(pg, R, capa69):
     # con el PRO prendido y lo básico repartido (bgSave de 6u.6), la puerta de la hoja «Lo básico» y la fila «Lo básico» de «Tu mes» llevan a la tarjeta (80-Q5)
     await pg.evaluate("()=>{S.pro.on=true;bgSave({casa:150000,comida:100000,pasajes:50000,familia:40000,gustos:60000});save();tab='savings';render();}"); await pg.wait_for_timeout(500)
     puertas = {}
@@ -91,10 +101,13 @@ async def caso(nueva):
         # («Saltar», #tourSkip) y después se toca la fila. No cambia lo que se mide.
         await cerrar_recorrido(pg)
         await tocar(pg, sel, 900)
-        puertas[nom] = await pg.evaluate("()=>({sheet:document.getElementById('sheet').classList.contains('open'),tab,card:!!document.getElementById('bgCard'),ess:S.essentials})")
+        puertas[nom] = await pg.evaluate("()=>({sheet:document.getElementById('sheet').classList.contains('open'),tab,card:!!document.getElementById('bgCard'),ess:S.essentials,"
+                                         "k:typeof SHCUR!=='undefined'&&SHCUR?SHCUR.k:null,grupos:document.querySelectorAll('#sheet.open #sheetBody .tp-rows .tp-g').length})")
         await pg.evaluate("()=>{closeSheet(true);tab='today';render();}"); await pg.wait_for_timeout(400)
     R['info_puertas'] = puertas
-    R['ok_lo_basico_prendido'] = all((not v['sheet']) and v['tab'] == 'savings' and v['card'] and v['ess'] == 400000 for v in puertas.values())
+    # v8, fila 35 (P045, «Barritas con porcentaje», votada 14 nov): la tarjeta #bgCard ya no se ve en Tu plata; la puerta y la fila abren la hoja
+    # «Lo básico hasta tu día de pago» (SHCUR.k 'tpbg', capa 52) con las filas de la tarjeta, una por grupo. Antes: la hoja se cerraba y se bajaba a #bgCard.
+    R['ok_lo_basico_prendido'] = all(v['sheet'] and v['k'] == 'tpbg' and v['grupos'] == 5 and v['tab'] == 'savings' and v['card'] and v['ess'] == 400000 for v in puertas.values())
     await pg.evaluate("()=>{tab='savings';render();}"); await pg.wait_for_timeout(400)
     R['ok_sin_por_semana'] = await pg.evaluate("()=>!document.querySelector('#view [data-action=pf-week],#view [data-action=pf-wk],#mnWeek')")
     # el ingreso
@@ -105,7 +118,7 @@ async def caso(nueva):
     malos = []
     for v in ('0', '1000000', '1500000'):
         await llenar(pg, '#sQ1', v)
-        await tocar(pg, '#sheetBody [data-action=ing-save]', 400)
+        await tocar(pg, '#sheetBody [data-action=ing-save]', 800)   # v8 6v8.19: el mismo «Guardar» antes de 700 ms no se acepta; una persona tarda más en escribir
         x = await pg.evaluate(HOJA)
         if not (x['open'] and x['shake'] and x['pro']['q']['on'] is False):
             malos.append(v)
@@ -134,17 +147,9 @@ async def caso(nueva):
     # v7.95 · spec 6an: afuera queda una sola cajita, la de la quincena de hoy (el 10, la primera); las dos siguen en la hoja
     R['ok_quin'] = (len(q) == 2 and all(sum(r[:-1]) == r[-1] for r in q) and cj == [q[0][-1]] and len(q[0]) == 4 and len(q[1]) == 3
                     and q[0][2] == -35000)      # B9: hoy 10, lo gastado desde el 1 = «Otros» ₡35,000 (los grupos, 0): «Lo gastado −₡35,000»
-    # apagar deja los gastos
     await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(300)
-    await tocar(pg, '#view [data-action=pf-pro]'); await tocar(pg, '#sheetBody [data-action=pf-toggle]', 700)
-    k = await pg.evaluate(HOJA)
-    R['ok_apaga_guarda'] = k['pro']['on'] is False and len(k['pro']['g']) == 1
-    R['ok_toques'] = PERDIDOS == []
-    if PERDIDOS:
-        R['info_toques_perdidos'] = PERDIDOS[:6]
-    R['errores'] = errs
-    await ctx.close()
-    return R
+    # 6v8.45: no hay cómo apagarlo; la fila sigue sin estar y los gastos siguen guardados (antes: apagar deja los gastos, R14)
+    R['ok_no_se_apaga'] = await pg.evaluate("()=>!document.querySelector('#view [data-action=pf-pro]')&&S.pro.on===true&&S.pro.g.length===1")
 
 
 if __name__ == '__main__':
