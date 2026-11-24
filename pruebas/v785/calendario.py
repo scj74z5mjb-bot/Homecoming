@@ -59,8 +59,8 @@ HEX64 = re.compile(r'^[0-9a-f]{64}$')
 # ---- textos del spec 6ab.2 (ES / EN) ----
 TX = {
     'cal_ask_h': ('Tus pagos en el calendario', 'Your payments in your calendar'),
-    'cal_ask': ('Para que tu calendario se actualice solo, guardamos en nuestro servidor el nombre de cada deuda y el día que vence. Los montos no salen de tu teléfono. Quien tenga el enlace puede verlos. «Borrar todo» los borra.',
-                'So your calendar updates by itself, we keep the name of each debt and its due day on our server. Amounts never leave your phone. Anyone with the link can see them. “Erase everything” removes them.'),
+    'cal_ask': ('Para que tu calendario se actualice solo, guardamos en nuestro servidor el nombre de cada deuda y el día que vence. Quien tenga el enlace puede verlos. «Borrar todo» los borra. Los montos no salen de tu teléfono.',   # spec 6v8.77 (Wil 24 nov 19:00:52Z, «Mismas frases, otro orden»): la frase de los montos al final
+                'So your calendar updates by itself, we keep the name of each debt and its due day on our server. Anyone with the link can see them. “Erase everything” removes them. Amounts never leave your phone.'),
     'cal_ask_ok': ('Agregar a mi calendario', 'Add to my calendar'),
     'cal_desc': ('Anotalo en Homecoming cuando lo hagás.', 'Record it in Homecoming when you do.'),
     'cal_on_hint': ('Ya están en tu calendario. Si cambiás tus deudas, se actualizan solos.', "They're in your calendar. If you change your debts, they update by themselves."),
