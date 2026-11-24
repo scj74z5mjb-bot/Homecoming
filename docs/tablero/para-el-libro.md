@@ -1009,3 +1009,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:48:49Z, Wil sobre el punto 7 (P204, cuánto falta repartir): «mejor arriba y quitamos la línea de abajo esta del screenshot y que donde dice hoy tenés x monto, que ese monto se vaya moviendo dinámicamente conforme se asignan los montos a los grupos, ponélo en negrita el monto».
 - 06:58:50Z, Wil (K129, el total transparente): «Junto con el punto 7». Se decide junto con P204.
 - 07:12:38Z, Wil, sobre la auditoría de las instrucciones: «ok estoy de acuerdo. corrije.». P209 nueva (constructor, en lni42k).
+- 07:27:19Z, Wil: «no tengo prueba por que la v8 no ha sido subida». El punto del teclado en «Otro número» (P208, a15211a7) va a P190, la pasada única en el iPhone.

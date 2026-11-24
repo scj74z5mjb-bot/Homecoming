@@ -50,7 +50,7 @@ Total: 73 filas abiertas o en curso.
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - P198: «Borrar» no se ve como una acción que no se deshace (en curso)
 - P199: El mensaje de error sale lejos del campo (en curso)
-- P208: Bienvenida: números más grandes
+- P208: Bienvenida: números más grandes (en curso)
 - K129: Total transparente con el teclado en «Cuánto va a cada grupo»
 - P209: Aplicar la auditoría de las instrucciones
 - K123: 116-Q54: el saldo baja dos veces
