@@ -2,7 +2,7 @@
    «Viñetas con ejemplo corto», sin el rótulo «Un ejemplo». Reemplaza la forma de la fila 40 (6v8.30 a y b). Sale de la maqueta de Diseño
    (semana-16nov/pro/maqueta-vinetas/sin-rotulo/pro-capa.js, PRO_MAQUETA='vinetas-corto-sin'). Reemplaza lo que pinta shPro():
    el título pp_all_t; el rótulo pp_now_t con una viñeta (pp_off_1); sin rótulo, el ejemplo con dos grupos (Casa y Gustitos, fijo, no lee los datos
-   de la persona, 6ag); «Lo que viene» (pp_next_t) con cuatro viñetas; el precio y los dos botones de antes. Cada texto lleva data-k (su clave)
+   de la persona, 6ag); «Lo que viene» (pp_next_t) con cuatro viñetas; desde 6v8.63, sin el precio ni «Apagar el PRO»: solo «Volver». Cada texto lleva data-k (su clave)
    y cada cifra data-num, para que la prueba los compare con el diccionario (pruebas/v8/pro40/probar.cjs).
    window.__v8Pro40Apagada = true deja la pantalla de antes de la v8 (pruebas: MUTANTE=1). */
 (function(){
@@ -40,14 +40,12 @@
       `<span class="pm-amt" data-num="${r}">${pfSigned(r)}</span><span class="pm-riel">${bgB(BG_DEF[g.id], pct(a, r), over)}</span><span class="pm-de">${de}</span></div>`;
   }
   function pinta(){
-    const on = proOn();
     return `${T('pp_all_t', null, 'h3')}<div class="pm pm-hoy pm-vin">` +
       `<div class="pm-cab">${T('pp_now_t', null, 'div', 'pm-rot')}</div><ul class="pm-ul pm-ya pm-ya-ej"><li>${T('pp_off_1')}</li></ul>` +
       `<div class="pm-filas" role="list">${EJ.map(fila).join('')}</div>` +
       `<div class="pm-viene"><div class="pm-cab">${T('pp_next_t', null, 'div', 'pm-rot')}</div><ul class="pm-ul pm-va">${VIENE.map(k => `<li>${T(k)}</li>`).join('')}</ul></div>` +
-      `${T('pp_off_price', null, 'p', 'pf-price')}` +
-      `<div class="pf-two"><button class="btn soft" data-action="pf-toggle" data-k="${on ? 'pf_off' : 'pf_on'}">${t(on ? 'pf_off' : 'pf_on')}</button>` +
-      `<button class="btn soft" data-action="sheet-back" data-k="pp_off_no">${t('pp_off_no')}</button></div></div>`;
+      // spec 6v8.63: sin el precio ni el botón que prende y apaga el PRO (no se cobra, Wil 19 nov); queda «Volver»
+      `<div class="pf-two"><button class="btn soft" data-action="sheet-back" data-k="pp_off_no">${t('pp_off_no')}</button></div></div>`;
   }
   const base = shPro;
   shPro = function(){

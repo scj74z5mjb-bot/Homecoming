@@ -12,5 +12,5 @@
     pa_q: 'Is that all for {name} this month?',
     yv_which_prev: 'The last one'
   });
-  if (I18N.es.pp_off_price === 'US$4,99 al mes o US$29,99 al año. En la beta es gratis.') I18N.es.pp_off_price = 'US$4.99 al mes o US$29.99 al año. En la beta es gratis.';
+  // spec 6v8.63: pp_off_price (el precio del PRO) salió del diccionario; su corrección de 6v8.11 b ya no hace falta
 })();

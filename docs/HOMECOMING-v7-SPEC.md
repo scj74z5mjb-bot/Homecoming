@@ -8905,3 +8905,16 @@ Va junto con 6v8.61: arriba, la barra de la hoja sin grupos ya llena con lo que 
 4. **No cambia:** «Tu mes», la lista de gastos de un grupo (`shBgList`), la barra grande azul de `#bgCard` con grupos (`Sg ÷ M`, B6) y cualquier cifra o texto.
 5. **Reemplaza** en 2B, D5 y B6 (28 y 29 oct) la barrita con `s_i ÷ a_i` y la barrita llena y rayada del grupo pasado; con `a_i = 0` sigue como decía D5.
 6. **Interruptor:** `window.__v8Barras196 = false` deja las barritas como antes (capa 89). La prueba es `v8/barras196.cjs`.
+
+### 6v8.63 · Sin precio en la hoja del PRO (Sin PRO, 6v8.45; Wil 19 nov 23:26:24Z, «no voy a cobrar»; pedido de la directora del 24 nov 02:37Z por el hallazgo PRO-X de Diseño)
+La hoja del PRO (`shPro`, capa 60) no tiene entrada desde 6v8.45, pero su código pintaba todavía «US$4.99 al mes o US$29.99 al año. En la beta es gratis.» y el botón «Apagar el PRO». No cambia nada visible: nadie llega a esa hoja.
+1. La capa 60 no pinta el precio (`pp_off_price`) ni el botón que prende y apaga (`pf-toggle`). Queda el botón «Volver» (`pp_off_no`), solo, en la misma fila.
+2. La clave `pp_off_price` sale del diccionario en español y en inglés (la paridad se mantiene) y la `shPro` de la base deja de pintarla. La corrección de la coma de la capa 20 (6v8.11 b) sale con ella.
+3. Se quedan, como votó Wil el 20 nov 00:06:50Z: el código de la hoja, «Ya está», el ejemplo y «Lo que viene».
+4. Prueba: `v8/sinprecio.cjs`. `v8/ingles.cjs` pide ahora que `pp_off_price` no esté en ningún idioma (los otros seis textos siguen). En `sinperdidas.cjs` el perdón de 6v8.11 b ya no se usa: la v8 no llega a esa hoja.
+
+### 6v8.64 · ESS-1: la puerta de grupos de la hoja «Lo básico» — NO SE CONSTRUYE: nadie la ve (Wil 24 nov 02:40:04Z, 8:40 p. m. de Costa Rica, «por ahora opción A»; tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGHsgtwgehyQXTY77ELEKx4i; hallazgo de Diseño en la revisión con Mobbin)
+El hallazgo: en la hoja «Lo básico» (`shEss`), la puerta «Presupuesto por grupo ›» (`pf_row`, `bg-go`) abre «Lo básico hasta tu día de pago», que sin grupos trae al final «Repartí lo básico en grupos ›».
+Comprobado en la app el 24 nov (constructor, `esscamino.cjs` en el scratchpad, por los toques de las cuatro pestañas): con `pfReady()` verdadero, «Lo básico» abre siempre la hoja `tpbg` (capa 52) y nunca `shEss`; `shEss` solo abre con `pfReady()` falso (sin lo básico o sin salario), y entonces su puerta es `pf-pro`, que la capa 69 quita (6v8.45 punto 4). Guardar lo básico en `shEss` cierra la hoja. La puerta del hallazgo solo se ve llamando `shEss()` a mano.
+1. No se construye nada: el camino de la persona ya es «Lo básico» › «Lo básico hasta tu día de pago» › «Repartí lo básico en grupos ›», un solo nombre.
+2. El voto A queda anotado; si las maquetas de Diseño con Mobbin vuelven a poner una puerta de grupos en `shEss`, se mira otra vez.

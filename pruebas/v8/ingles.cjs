@@ -22,8 +22,9 @@ const VIEJO = ['due on the', 'payments this month', 'What comes in each month', 
   await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof loadDemo === 'function');
   const d = await pg.evaluate(() => ({ en: I18N.en, es: I18N.es }));
   for (const k in EN) { ok(d.en[k] === EN[k], `en.${k} = «${d.en[k]}», tenía que ser «${EN[k]}»`); ok(d.es[k] === ES_IGUAL[k], `es.${k} cambió: «${d.es[k]}»`); }
-  ok(d.es.pp_off_price === 'US$4.99 al mes o US$29.99 al año. En la beta es gratis.', `es.pp_off_price = «${d.es.pp_off_price}»`);
-  ok(d.en.pp_off_price === 'US$4.99 a month or US$29.99 a year. Free during the beta.', `en.pp_off_price cambió: «${d.en.pp_off_price}»`);
+  // spec 6v8.63 (24 nov): el precio del PRO salió del diccionario (no se cobra; Wil 19 nov). Antes: «US$4.99 al mes o…» con punto (6v8.11 b)
+  ok(!('pp_off_price' in d.es), `es.pp_off_price sigue: «${d.es.pp_off_price}»`);
+  ok(!('pp_off_price' in d.en), `en.pp_off_price sigue: «${d.en.pp_off_price}»`);
   ok(Object.keys(d.es).length === Object.keys(d.en).length, 'la paridad ES/EN cambió');
   // pantallas en inglés
   const vistas = await pg.evaluate(async () => { const espera = ms => new Promise(r => setTimeout(r, ms)), o = {};
@@ -37,7 +38,7 @@ const VIEJO = ['due on the', 'payments this month', 'What comes in each month', 
   for (const v of VIEJO) for (const tb in vistas) ok(!vistas[tb].includes(v), `${tb} en inglés todavía dice «${v}»`);
   ok(!err.length, `errores de consola: ${err.slice(0, 3).join(' | ')}`);
   await br.close();
-  console.log(`${casos - fallas.length} de ${casos} · siete textos en inglés y US$4.99 (spec 6v8.11 a y b)`);
+  console.log(`${casos - fallas.length} de ${casos} · siete textos en inglés, sin el precio (spec 6v8.11 a y 6v8.63)`);
   for (const f of fallas.slice(0, 20)) console.log(' ✗ ' + f);
   process.exit(fallas.length ? 1 : 0);
 })();
