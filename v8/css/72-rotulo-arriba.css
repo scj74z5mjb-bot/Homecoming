@@ -1,0 +1,5 @@
+/* spec 6v8.79 (punto 4 de la revisión de la v8; Wil 24 nov: «4 5 6 propuestas me gustaron» y «tomemos el riesgo, démosle antes de la beta»): el rótulo del número grande
+   va arriba del número en las cuatro pestañas. La regla de la maqueta de Diseño (puntos-456/maqueta2/m4.cjs), tal cual: mismas palabras, letra y número; 12 px del
+   rótulo al número; el alto del bloque no cambia. Si el rótulo no se ve (Tu plata cuando no alcanza: tp-oculto) el número queda como estaba. Cambia 6v8.8 diferencia 11 («el rótulo debajo»). <html data-rot-abajo> la apaga (solo para pruebas). */
+:root:not([data-rot-abajo]) .pila-body>.eyebrow,:root:not([data-rot-abajo]) .fr-body>.eyebrow,:root:not([data-rot-abajo]) #jarHero>.big+.body{order:0!important;margin-bottom:12px!important}
+:root:not([data-rot-abajo]) #view#view#view .pila-body:has(>.eyebrow:not(.tp-oculto))>.big,:root:not([data-rot-abajo]) #view#view#view .fr-body:has(>.eyebrow:not(.tp-oculto))>.big,:root:not([data-rot-abajo]) #view#view#view #jarHero>.big{margin-bottom:16px!important}
