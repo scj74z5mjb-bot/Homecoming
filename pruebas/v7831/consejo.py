@@ -51,11 +51,11 @@ FIN = {'es': 'Tu ahorro de emergencia está en Progreso.', 'en': 'Your emergency
 VIEJA = {'es': 'está abajo', 'en': 'further down'}
 VIEJA_ORACION = {'es': 'Tu ahorro de emergencia está abajo', 'en': 'Your emergency savings are further down'}
 PREFIJO = {
-    'es': {'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día.',
-           'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda del mes y por día.',
+    'es': {'ct_mn1_b': 'Es lo que te llega, menos lo que sale.',
+           'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda.',
            'pp_ct_mn1_b': 'Es lo que te llega, menos lo que sale.'},
-    'en': {'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day.',
-           'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day.',
+    'en': {'ct_mn1_b': 'It is what comes in, minus what goes out.',
+           'ct_mn1n_b': 'Add your essentials and we will tell you what is left.',
            'pp_ct_mn1_b': 'It is what comes in, minus what goes out.'}}
 LLAVES = ('ct_mn1_b', 'ct_mn1n_b', 'pp_ct_mn1_b')
 # v7.87 · spec 6ad.3 (línea ~4199): la tarjeta de «Tu mes» sale con salario y lo básico, con el PRO o sin él (bgState().card), así que con lo básico y el

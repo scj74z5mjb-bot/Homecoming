@@ -38,12 +38,12 @@ TX = {
     'es': {'set_more_sub': 'Ejemplos, archivos y recorrido', 'mp_left': 'Faltan {amount}', 'f2_list': 'Ver todas en lista', 'f2_one': 'Ver de a una',
            'e3_pct': '{pct}% pagado', 'days_n': '{n} días', 'days_one': '1 día', 'until_day': 'hasta el {payday}', 'mp_to_pay': 'Por pagar',
            'mn_paid_nm': 'Pagadas {n} de {m}', 'sav_next_eb': 'Siguiente paso', 'tot_center_h': '{hours} h de trabajo',
-           'tot_center_pct': '{pct} de lo que debés', 'ct_today3_b': 'Es un cálculo: lo que te queda hasta tu día de pago.',
+           'tot_center_pct': '{pct} de lo que debés', 'ct_today3_b': 'Es un cálculo: lo que te llega, menos lo que sale.',
            'mp_pick_row': 'Elegir {name} para anotar el pago', 'mp_open_debt': 'Abrir {name}'},
     'en': {'set_more_sub': 'Samples, files and tour', 'mp_left': '{amount} to go', 'f2_list': 'See all as a list', 'f2_one': 'See one at a time',
            'e3_pct': '{pct}% paid', 'days_n': '{n} days', 'days_one': '1 day', 'until_day': 'until the {payday}', 'mp_to_pay': 'To pay',
            'mn_paid_nm': 'Paid {n} of {m}', 'sav_next_eb': 'Next step', 'tot_center_h': '{hours} h of work',
-           'tot_center_pct': '{pct} of what you owe', 'ct_today3_b': 'It is an estimate: what you have left until your payday.',
+           'tot_center_pct': '{pct} of what you owe', 'ct_today3_b': 'It is an estimate: what comes in, minus what goes out.',
            'mp_pick_row': 'Choose {name} to record the payment', 'mp_open_debt': 'Open {name}'},
 }
 

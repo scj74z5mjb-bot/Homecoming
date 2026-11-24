@@ -293,7 +293,7 @@ D3 = [
     ('mn_order_eb', ('==', 'El día de pago, en este orden'), ('==', 'On payday, in this order')),
     ('sav_lead', ('==', 'Lo que te queda este mes.'), ('==', 'What you have left this month.')),   # v7.70, spec 6q.8 4 A; v7.83 · spec 6z.1 (tarjeta de Wilmer 30 oct 20:06:03Z)
     ('sav_goal_nomo', ('in', 'El día de pago, apartá lo que puedas.'), ('in', 'On payday, set aside what you can.')),
-    ('ct_today3_b', ('in', 'lo que te queda hasta tu día de pago'), ('in', 'what you have left until your payday')),
+    ('ct_today3_b', ('in', 'lo que te llega, menos lo que sale'), ('in', 'what comes in, minus what goes out')),
     ('focus_done_b', ('in', 'hasta tu día de pago, el {payday}'), ('in', 'until payday on the {payday}')),
     ('rem_pay_title', ('==', 'Día de pago'), ('==', 'Payday')),
     ('rem_hint', ('in', 'y otro el día de pago'), ('in', 'and one on payday')),

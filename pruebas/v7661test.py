@@ -119,12 +119,12 @@ async def tema_(pg, t):
 SOLO = set(os.environ.get('SOLO', '').replace(' ', '').split(',')) - {''}
 def quiere(g): return not SOLO or g in SOLO
 FRASE_AHORRO = {'es': 'Tu ahorro de emergencia está en Progreso.', 'en': 'Your emergency savings are in Progress.'}   # 6p.6: la frase, en un solo lugar; v7.83.1 · spec 6z.3: «está en Progreso.»
-AHORRO = {'es': {'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. ' + FRASE_AHORRO['es'],   # sin la tarjeta del presupuesto
+AHORRO = {'es': {'ct_mn1_b': 'Es lo que te llega, menos lo que sale. ' + FRASE_AHORRO['es'],   # sin la tarjeta del presupuesto
                  'pp_ct_mn1_b': 'Es lo que te llega, menos lo que sale. ' + FRASE_AHORRO['es'],  # con la tarjeta del presupuesto (bgState().card); desde el 24 nov, spec 6v8.69 (Wil 07:55:34Z); antes v7.80, 6u: «…menos lo que anotaste en «Otros» y lo que te pasaste.»
-                 'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda del mes y por día. ' + FRASE_AHORRO['es']},
-          'en': {'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. ' + FRASE_AHORRO['en'],
+                 'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda. ' + FRASE_AHORRO['es']},
+          'en': {'ct_mn1_b': 'It is what comes in, minus what goes out. ' + FRASE_AHORRO['en'],
                  'pp_ct_mn1_b': 'It is what comes in, minus what goes out. ' + FRASE_AHORRO['en'],  # spec 6v8.69 (antes v7.80, 6u)
-                 'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day. ' + FRASE_AHORRO['en']}}
+                 'ct_mn1n_b': 'Add your essentials and we will tell you what is left. ' + FRASE_AHORRO['en']}}
 CONSEJO = r"""()=>{if(tourI<0)return null;const c=document.getElementById('tour'),b=document.getElementById('tourB'),r=c.getBoundingClientRect(),rb=b.getBoundingClientRect();
  const enc=document.elementFromPoint((rb.left+rb.right)/2,(rb.top+rb.bottom)/2);
  return {texto:b.textContent,tarjeta:[r.left,r.top,r.right,r.bottom].map(Math.round),adentro:r.top>=0&&r.left>=0&&r.right<=innerWidth+0.5&&r.bottom<=innerHeight+0.5,

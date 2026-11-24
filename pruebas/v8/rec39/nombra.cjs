@@ -13,18 +13,18 @@ const NOMBRA = {
   // Hoy
   'Lo que debés, dividido entre lo que ganás por hora. Cada pago trae horas de vuelta a casa.': [{ n: 'tus horas', sel: '#hoursCard' }],
   'La app no ve tu banco. Así baja tu deuda aquí.': [pago],
-  'Es un cálculo: lo que te queda hasta tu día de pago.': [{ n: '«Hasta tu día de pago»', sel: '#untilCard' }],
+  'Es un cálculo: lo que te llega, menos lo que sale.': [{ n: '«Hasta tu día de pago»', sel: '#untilCard' }],
   'Anotá lo básico y te decimos cuánto te queda hasta tu día de pago.': [{ n: '«Hasta tu día de pago»', sel: '#untilCard' }],
-  'Abajo están las 4 pantallas. En «Deudas» ves a cuál le toca primero y cuándo terminás.': [{ n: '«Deudas» en la barra', sel: '.tabs [data-tab=debts]' }],
+  'En «Deudas» ves a cuál le toca primero y cuándo terminás.': [{ n: '«Deudas» en la barra', sel: '.tabs [data-tab=debts]' }],
   // Deudas
   'Cuánto pagás al mes, si seguís así.': [{ n: 'el monto al mes', sel: '#planHead .big' }],
   'Todas reciben sus pagos. Cuando una se termina, va a la siguiente.': [{ n: 'la primera deuda del camino', fn: `() => [...document.querySelectorAll('#view .rc-ruta .row-btn, #planOrder li')].slice(0, 1)` }, { n: 'la deuda que sigue', fn: `() => [...document.querySelectorAll('#view .rc-ruta .row-btn, #planOrder li')].slice(1, 2)` }],
   'Mirá qué pasa si te entra más o tenés un gasto sorpresa. No se guarda nada.': [{ n: '«¿Y si…?»', sel: '#view [data-action=whatif]' }],
   'En la lista, deslizá una deuda a la izquierda y tocá «Ya pagué». Deslizar solo no anota nada.': [{ n: 'la primera fila de la lista', fn: `() => [...document.querySelectorAll('#view #dList .sw-row')].slice(0, 1)` }],
   // Tu plata
-  'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. Tu ahorro de emergencia está en Progreso.': [{ n: 'la cifra «Lo que te queda»', sel: '#view .cr-franja .big' }, { n: '«Por día»', fn: `() => [...document.querySelectorAll('#view *')].filter(e => !e.children.length && /^por d[ií]a$/i.test(e.textContent.trim()))` }],
+  // 6v8.73 (Wil 24 nov 17:12:30Z, «Cambiar cuatro»): ct_mn1_b dice lo mismo que pp_ct_mn1_b (sin «por día»): la línea de abajo nombra las dos
   'Es lo que te llega, menos lo que sale. Tu ahorro de emergencia está en Progreso.': [{ n: 'la cifra «Lo que te queda»', sel: '#view .cr-franja .big' }],
-  'Anotá lo básico y te decimos cuánto te queda del mes y por día. Tu ahorro de emergencia está en Progreso.': [{ n: '«Anotar lo básico» de la franja', sel: '#view .cr-franja .fr-body' }],
+  'Anotá lo básico y te decimos cuánto te queda. Tu ahorro de emergencia está en Progreso.': [{ n: '«Anotar lo básico» de la franja', sel: '#view .cr-franja .fr-body' }],
   'Lo que te llega, menos lo que sale, es lo que te queda.': [llega, sale, queda],
   'Lo que te llega, menos lo que sale, es lo que te queda. El ✓ aparece solo cuando anotás el pago o lo que apartaste.': [llega, sale, queda],
   // Progreso
