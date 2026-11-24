@@ -30,7 +30,7 @@ Prueba la app en su iPhone y manda capturas o grabaciones; leelas cuadro por cua
 8. **El código no dibuja ilustraciones.** El arte lo genera un modelo de imagen (ChatGPT o Weave) con prompt y referencias; el código solo integra, convierte a noche y verifica. Lo aprendimos en ocho rondas.
 9. **No copiar el contorno de las etiquetas de Chiquita** (marca registrada). Stickers: formas propias estilo Frutopia.
 10. **La matemática es lo más importante.** El motor `simulate` tiene que coincidir con `pruebas/mathcheck.py`.
-11. **Los skills se usan.** Wilmer los subió para eso. Antes de cada entregable (página, informe, revisión, gráfico, documento) revisá la lista de skills disponibles y cargá los que apliquen; al entregar, decí cuáles usaste y cuáles no aplicaban. No se cargan solos: hay que pedirlos. Si un skill aplica solo a medias, se usa igual y se dice qué parte se dejó fuera (decisión de Wilmer, 2026-10-01).
+11. **Skills:** leé una skill solo si aplica a la tarea. Al entregar no hace falta nombrar cuáles usaste ni cuáles no, porque ninguna falla registrada vino de no usarlas (Wil 24 nov 07:12Z, auditoría H6; antes, decisión del 1 oct: cargarlas y nombrarlas en cada entrega).
 
 ## Diseño (no cambiar sin aprobación)
 Hay dos paletas y no se mezclan:
