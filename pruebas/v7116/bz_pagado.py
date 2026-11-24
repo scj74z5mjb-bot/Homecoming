@@ -289,6 +289,12 @@ async def revisar(pg, R, lang, espera, medir=(), tag=''):
                 R[f'dif_{pre}_resto'] = {'lee': resto, 'espera': r0}
         elif m.get('camino'):
             resto_cu = partes(c['texto'])[0] if c and not c.get('falta') else None
+            # spec 6v8.80 (punto 5, 24 nov): la fila del camino ya no trae la suma («mínimo ₡X + ₡Y», «cuota … + …», «… + …») ni la palabra sola
+            # («mínimo», «cuota»); «Cuánto va a cada deuda este mes» (escondido) sí. El resto se compara sin ese pedazo
+            if resto_cu:
+                import re
+                suma = re.compile(r'^((mínimo|cuota|minimum|installment) )?[₡$][\d,.]+ \+ [₡$][\d,.]+$|^(mínimo|cuota|minimum|installment)$')
+                resto_cu = ' · '.join(x for x in resto_cu.split(' · ') if not suma.match(x.strip()))
             esperado = None if not c or resto_cu is None else ('Este mes' if lang == 'es' else 'This month') + ' ' + c['monto'] + ((' ' + resto_cu) if resto_cu else '')
             R[f'ok_{pre}_resto_igual'] = resto == esperado
             if resto != esperado:
