@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 76 filas abiertas o en curso.
+Total: 77 filas abiertas o en curso.
 
 ## App (20)
 
@@ -26,8 +26,9 @@ Total: 76 filas abiertas o en curso.
 - P130: Quitar nombres de marca (BCR)
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (11)
+## Diseño (12)
 
+- K139: Revisión de Fable antes de beta-prueba
 - P133: Bienvenida con objetos flotando y más íconos
 - P134: Preguntas y puerta de la bienvenida en Vidrio
 - P139: Términos y condiciones
@@ -37,10 +38,10 @@ Total: 76 filas abiertas o en curso.
 - P200: Los mismos datos se llaman distinto en dos pantallas
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
-- P207: Una frase que no se entiende a la primera
+- P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (29)
+## App · constructor v8 (28)
 
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
@@ -51,8 +52,7 @@ Total: 76 filas abiertas o en curso.
 - P209: Aplicar la auditoría de las instrucciones (en curso)
 - K133: Una sola compra a cuotas: el nombre se parte en dos renglones
 - K134: Pruebas viejas que rompió «Sin PRO»
-- P201: El número grande lleva su rótulo debajo y en letra chica
-- P202: Cada deuda trae tres datos y una suma en un renglón chico
+- K137: El constructor une las tandas 6 a 9 de Kimi
 - P203: Armá tu plan pide seis datos en una sola pantalla
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
@@ -72,8 +72,9 @@ Total: 76 filas abiertas o en curso.
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 
-## App + Revisión (1)
+## App + Revisión (2)
 
+- K138: Galería entera de la v8, de día y de noche
 - K063: Garantía: toda cifra visible tiene su prueba
 
 ## App · constructor v8 + Directora (1)
