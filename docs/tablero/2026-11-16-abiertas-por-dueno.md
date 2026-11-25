@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 76 filas abiertas o en curso.
+Total: 75 filas abiertas o en curso.
 
 ## App (20)
 
@@ -105,6 +105,5 @@ Total: 76 filas abiertas o en curso.
 - K121: ₡0.006 nunca da «pagás todas»
 - K069: Código muerto: achMissText
 
-## Revisión (1)
+## Revisión (0)
 
-- K135: Revisión lee las tandas 6 a 9 de Kimi antes de la unión
