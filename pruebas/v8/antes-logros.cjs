@@ -5,21 +5,29 @@
 // Camino: Armá tu plan en el paso 5 con deudas nuevas, toque en «Listo», toque en la casilla y toque en «Guardar».
 // Los casos son los de la sonda de Revisión (revision/2026-11-24-kimi-t6a9/sondas/logros-antes.cjs): con la app sin el
 // arreglo dan pay1, ontime1, s_early, s_dec, h8 y s_double.
+// Al recargar con el pago de antes ya guardado, el primer render() del arranque tampoco gana logros (Revisión, 25 nov: salían pay1 y
+// ontime1 con «Logro nuevo», porque la envoltura estaba en la capa 84, que corre después del arranque; ahora va en la base).
 // Controles: con «Ya pagué» de verdad después, pay1 sí se gana; sin marcar ninguna, nada cambia.
-// MUTANTE=1 (los logros ven los pagos de antes) y MUTANTE=2 (sin la guarda del doble clic) tienen que fallar.
+// MUTANTE=1 (los logros ven los pagos de antes), MUTANTE=2 (sin la guarda del doble clic) y MUTANTE=3 (la envoltura después del arranque,
+// como estaba en c9033198) tienen que fallar.
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
 let APP = process.env.APP || path.join(__dirname, '../../app/index.html');
+const ENV = "ACH.forEach(a=>{const f=a.done;if(typeof f!=='function'||f.__sinAntes)return;", FIN = 'a.done.__sinAntes=true;});';
 const MUT = {
-  1: ['if (typeof ACH !== \'undefined\' && Array.isArray(ACH)) ACH.forEach(a => {', 'if (false) ACH.forEach(a => {'],
-  2: ['if (guardado) return; guardado = true;', ''],
+  1: [[ENV, 'if(false)' + ENV]],
+  2: [['if (guardado) return; guardado = true;', '']],
+  3: [[ENV, "addEventListener('load',()=>" + ENV], [FIN, 'a.done.__sinAntes=true;}));']],
 };
 if (process.env.MUTANTE) {
-  const [a, b] = MUT[process.env.MUTANTE]; const src = fs.readFileSync(APP, 'utf8');
-  if (src.split(a).length !== 2) { console.error('el texto del mutante no aparece una sola vez'); process.exit(2); }
+  let src = fs.readFileSync(APP, 'utf8');
+  for (const [a, b] of MUT[process.env.MUTANTE]) {
+    if (src.split(a).length !== 2) { console.error('el texto del mutante no aparece una sola vez'); process.exit(2); }
+    src = src.replace(a, b);
+  }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'antes-')), orig = path.dirname(APP);
   for (const f of fs.readdirSync(orig)) if (f !== 'index.html') fs.symlinkSync(path.join(orig, f), path.join(dir, f));
-  fs.writeFileSync(path.join(dir, 'index.html'), src.replace(a, b)); APP = path.join(dir, 'index.html');
+  fs.writeFileSync(path.join(dir, 'index.html'), src); APP = path.join(dir, 'index.html');
   console.log('MUTANTE ' + process.env.MUTANTE);
 }
 const CASOS = [
@@ -71,6 +79,13 @@ const deudas = dias => dias.map((due, i) => ({ id: 'd' + i, name: 'Tarjeta ' + (
       // el álbum, por la pantalla: Progreso › «Tus logros» sin «Primer pago anotado» hecho
       const pay1 = await pg.evaluate(() => { const a = achievements().find(z => z.id === 'pay1'); return !!(a && a.ok); });
       ok(!pay1, nm + ': «Primer pago» sin ganar en achievements()', pay1);
+      // recargar con el pago de antes ya guardado: el arranque no gana logros ni los pone en la fila de «Logro nuevo»
+      await pg.reload(); await pg.waitForFunction(() => typeof render === 'function'); await pg.waitForTimeout(1200);
+      const r0 = await pg.evaluate(() => ({ pagos: S.payments.filter(p => p.antes === 1).length, earned: [...(S.earned || [])], wait: [...(S.achWait || [])],
+        toast: (document.getElementById('toast') || {}).textContent || '', pay1: !!(achievements().find(z => z.id === 'pay1') || {}).ok }));
+      const nuevosR = r0.earned.filter(id => !antes.earned.includes(id)), esperaR = r0.wait.filter(id => !antes.wait.includes(id));
+      ok(r0.pagos === npagos, nm + ': al recargar siguen los pagos de antes', r0);
+      ok(nuevosR.length === 0 && esperaR.length === 0 && !r0.pay1, nm + ': al recargar, ningún logro nuevo ni en la fila', { nuevosR, esperaR, r0 });
       if (como === 'clic') {
         // control: un pago de verdad con «Ya pagué» sí da el primer pago
         await pg.evaluate(() => { closeSheet(true); tab = 'today'; render(true); });

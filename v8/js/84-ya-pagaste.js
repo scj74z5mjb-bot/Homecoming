@@ -43,18 +43,7 @@
       save(true); closeSheet(true); render(true);
     });
   }
-  // 6v8.54 punto 5 y P12: un pago de antes (antes: 1) no da logros. Ningún logro lo ve: ni al ganarse (checkAchievements, el álbum),
-  // ni al deshacer, ni los de horas, ni en «gave» de un pago de verdad después (K123; voto de Wil «El Constructor, al unir», 25 nov).
-  if (typeof ACH !== 'undefined' && Array.isArray(ACH)) ACH.forEach(a => {
-    const f = a.done; if (typeof f !== 'function' || f.__sinAntes) return;
-    a.done = function () {
-      const P = S && Array.isArray(S.payments) ? S.payments : null;
-      if (!P || !P.some(p => p && p.antes)) return f.apply(this, arguments);
-      S.payments = P.filter(p => !(p && p.antes));
-      try { return f.apply(this, arguments); } finally { S.payments = P; }
-    };
-    a.done.__sinAntes = true;
-  });
+  // 6v8.54 punto 5 y P12: los logros sin los pagos de antes van en la base, junto a achievements(), para que valga desde el primer render() del arranque.
   const terminar = wizFinish;
   wizFinish = function () {
     if (!wiz || !Array.isArray(wiz.debts)) return terminar.apply(this, arguments);
