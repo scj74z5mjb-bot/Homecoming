@@ -2772,7 +2772,8 @@ html[data-fondo="hoja-lisa"] #sheet.full #sheetBody p.bg-now.n204,html[data-fond
 /* spec 6v8.54 · filas de la hoja de pagos anteriores */
 #sheet .q54-filas{margin:12px 0 20px}
 #sheet .q54-fila{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 0;border-bottom:1px solid var(--hair);cursor:pointer}
-#sheet .q54-fila input{flex:0 0 24px;width:24px;height:24px;margin:0}
+/* una casilla de 24 px como la maqueta aprobada (q54-es-light.png, 21 nov) y como .wz-check: sin el alto, el relleno ni el borde de los campos de las hojas (Revisión, galería del 25 nov, V1) */
+#sheet .q54-fila input{flex:0 0 24px;width:24px!important;height:24px;min-height:0;margin:0;padding:0;accent-color:var(--cr-indigo)}
 #sheet .q54-fila span{min-width:0;overflow-wrap:anywhere}
 #sheet .q54-fila small{display:block;margin-top:3px;color:var(--muted)}
 

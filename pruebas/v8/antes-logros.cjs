@@ -9,7 +9,7 @@
 // ontime1 con «Logro nuevo», porque la envoltura estaba en la capa 84, que corre después del arranque; ahora va en la base).
 // Controles: con «Ya pagué» de verdad después, pay1 sí se gana; sin marcar ninguna, nada cambia.
 // MUTANTE=1 (los logros ven los pagos de antes), MUTANTE=2 (sin la guarda del doble clic) y MUTANTE=3 (la envoltura después del arranque,
-// como estaba en c9033198) tienen que fallar.
+// como estaba en c9033198) y MUTANTE=4 (la casilla sin su estilo, de 28 × 56) tienen que fallar.
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
 let APP = process.env.APP || path.join(__dirname, '../../app/index.html');
@@ -18,6 +18,7 @@ const MUT = {
   1: [[ENV, 'if(false)' + ENV]],
   2: [['if (guardado) return; guardado = true;', '']],
   3: [[ENV, "addEventListener('load',()=>" + ENV], [FIN, 'a.done.__sinAntes=true;}));']],
+  4: [['#sheet .q54-fila input{flex:0 0 24px;width:24px!important;height:24px;min-height:0;margin:0;padding:0;accent-color:var(--cr-indigo)}', '#sheet .q54-fila input{flex:0 0 24px;width:24px;height:24px;margin:0}']],
 };
 if (process.env.MUTANTE) {
   let src = fs.readFileSync(APP, 'utf8');
@@ -60,6 +61,9 @@ const deudas = dias => dias.map((due, i) => ({ id: 'd' + i, name: 'Tarjeta ' + (
       await pg.locator('#view [data-action=wiz-finish]:visible').first().click(); await pg.waitForTimeout(700);
       const antes = await pg.evaluate(() => ({ earned: [...(S.earned || [])], wait: [...(S.achWait || [])], filas: document.querySelectorAll('#sheet.open .q54-fila').length }));
       ok(antes.filas === c.dias.length, nm + ': la hoja sale con una fila por deuda', antes);
+      // la casilla es un solo cuadro de 24 px, como la maqueta aprobada (Revisión, galería del 25 nov, V1: salía de 28 × 56 con dos bordes)
+      const cas = await pg.evaluate(() => [...document.querySelectorAll('#sheet.open [data-q54]')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+      ok(cas.length > 0 && cas.every(([w, h]) => Math.abs(w - 24) <= 1 && Math.abs(h - 24) <= 1), nm + ': cada casilla mide 24 × 24', cas);
       if (como !== 'ninguna') for (let i = 0; i < c.dias.length; i++) await pg.locator(`#sheet.open [data-q54="d${i}"]`).check();
       const btn = pg.locator('#sheet.open #q54Save');
       if (como === 'doble') await btn.dblclick();
