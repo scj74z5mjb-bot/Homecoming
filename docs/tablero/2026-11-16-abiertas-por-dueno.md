@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 88 filas abiertas o en curso.
+Total: 89 filas abiertas o en curso.
 
 ## App (20)
 
@@ -43,8 +43,6 @@ Total: 88 filas abiertas o en curso.
 ## App · constructor v8 (41)
 
 - K142: Galería: G1 a G4, vistas que la app no abre así
-- K143: A1: la hoja del color dice «toca pagar el 15»
-- K144: V1: la casilla de la hoja de K123 con dos bordes
 - K145: A2: sin deudas, textos de plan y ₡0
 - K146: A3: todo pagado, textos de plan y ₡0
 - K147: A4: «En 5 deudas» cuenta una en ₡0
@@ -55,6 +53,8 @@ Total: 88 filas abiertas o en curso.
 - K152: T2: «Todas mis deudas» a media frase
 - K153: A6: «¿Y si…?» en dólares arranca en $300,000
 - K154: A7: el ejemplo «cuotas» no suma el ahorro
+- K155: A10: «Te quedan» junto a «No alcanza»
+- K156: Subir el caché de sw.js antes de publicar la v8
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
@@ -118,5 +118,7 @@ Total: 88 filas abiertas o en curso.
 - K121: ₡0.006 nunca da «pagás todas»
 - K069: Código muerto: achMissText
 
-## Revisión (0)
+## Revisión (1)
+
+- K157: Los 106 bajos de la galería, sin comprobar
 

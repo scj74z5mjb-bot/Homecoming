@@ -340,5 +340,8 @@
  "K151": "T1: «toca pagar el 5» con el 5 pasado",
  "K152": "T2: «Todas mis deudas» a media frase",
  "K153": "A6: «¿Y si…?» en dólares arranca en $300,000",
- "K154": "A7: el ejemplo «cuotas» no suma el ahorro"
+ "K154": "A7: el ejemplo «cuotas» no suma el ahorro",
+ "K155": "A10: «Te quedan» junto a «No alcanza»",
+ "K156": "Subir el caché de sw.js antes de publicar la v8",
+ "K157": "Los 106 bajos de la galería, sin comprobar"
 }
