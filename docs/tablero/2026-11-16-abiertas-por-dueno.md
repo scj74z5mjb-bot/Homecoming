@@ -53,7 +53,7 @@ Total: 78 filas abiertas o en curso.
 - K133: Una sola compra a cuotas: el nombre se parte en dos renglones
 - K134: Pruebas viejas que rompió «Sin PRO»
 - K137: El constructor une las tandas 6 a 9 de Kimi
-- K141: Prueba: ningún resto del PRO se ve en la app
+- K141: Prueba: ningún resto del PRO se ve en la app (en curso)
 - P203: Armá tu plan pide seis datos en una sola pantalla
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
