@@ -84,6 +84,7 @@
       setN('xB', K == null ? '—' : money(K)); setN('xH', K == null ? '—' : hrs(hoursNew(K, dt)) + ' h');
       btn.textContent = t(pass ? 'confirm_extra_pass' : 'confirm_pay'); return;
     }
+    if (!m) { setN('xB', '—'); setN('xH', '—'); } // sin contestar, «—» en las dos (Wil 25 nov 02:32:33Z, «Raya hasta contestar»)
     if (btn.textContent !== t('confirm_extra_pass')) btn.textContent = t(m === 'otro' ? 'confirm_extra' : 'confirm_pay');
   }
 

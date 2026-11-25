@@ -20,7 +20,7 @@
 //    rojo por dentro de la caja; elegir una opción lo quita. Sin monto, nada.
 //  · Punto 7: el botón se alcanza deslizando la hoja a 320, 360 y 390, día y noche, ES y EN; la pregunta y sus dos botones caben sin salirse.
 // Uso (desde pruebas/): NODE_PATH=$(npm root -g) CHROME=… node v8/pago-del-mes.cjs   (SOLO=D1,G9 · N=40 casos al azar, 0 sin ellos · SEMILLA=210 ·
-//   RAPIDO=1 sin la parte de medidas · APP=otra/index.html · MUTANTE=1…13 cambia la app en una copia y tiene que fallar). Sale con 1 si algo falla.
+//   RAPIDO=1 sin la parte de medidas · APP=otra/index.html · MUTANTE=1…14 cambia la app en una copia y tiene que fallar). Sale con 1 si algo falla.
 const path = require('path'), fs = require('fs'), os = require('os'), { execFileSync } = require('child_process');
 const MUT = process.env.MUTANTE ? +process.env.MUTANTE : 0;
 // ---- mutantes: cambian una cosa en una copia de la app (cada texto aparece una sola vez) ----
@@ -36,6 +36,7 @@ const MUTANTES = {
   9: ['los céntimos de más fuera de red', 'cu=pr-k>.005&&(debtType(d)===\'cuotas\'||pr-k<1-1e-9)', 'cu=pr-k>.005&&debtType(d)===\'cuotas\''],
   10: ['la forma del texto siempre «Con intereses»', "return F.some(f => f[1] > .005) ? base + '_ip' : F.some(f => f[0] > .005) ? base + '_i' : base; }", "return base + '_i'; }"],
   11: ['sin contestar guarda como «del mes»', "const m = modo();\n    if (!m) {", "const m = modo() || 'mes';\n    if (!m) {"],
+  14: ['cifras antes de contestar', "if (!m) { setN('xB', '—'); setN('xH', '—'); }", "if (!m) {}"],
   13: ['el doble clic contesta la pregunta', "(ultimo === 'pay-confirm' || ultimo === 'extra-confirm')", "ultimo === 'pay-confirm'"],
   12: ['la capa apagada', 'window.__v8PagoDelMes = window.__v8PagoDelMes !== false;', 'window.__v8PagoDelMes = false;'],
 };
@@ -316,7 +317,8 @@ const cerca = (a, b) => a != null && b != null && Math.abs(a - b) < .0051;
     ok(on0 === 0, `sin-${lang}: nada viene marcado (${on0})`); ok(btn0 === L[lang].confirm_pay, `sin-${lang}: el botón dice «${btn0}» sin contestar`);
     await pg.click('#xBtn'); await pg.waitForTimeout(250);
     ok(!(await pg.$('#xFromErr')), `sin-${lang}: sin monto no sale el aviso de la pregunta`);
-    await pg.fill('#xAmt', '30000'); await pg.waitForTimeout(750); /* el mismo botón antes de 700 ms no cuenta (6v8.19) */ const a0 = await pg.evaluate(LEER_S); await pg.click('#xBtn'); await pg.waitForTimeout(350);
+    await pg.fill('#xAmt', '30000'); await pg.waitForTimeout(750);
+    const r0 = await pg.evaluate(LEER_HOJA); ok(r0.B === '—' && r0.H === '—', `sin-${lang}: con monto y sin contestar las cajitas dicen «—» (${r0.B}, ${r0.H}; Wil 25 nov «Raya hasta contestar»)`); /* el mismo botón antes de 700 ms no cuenta (6v8.19) */ const a0 = await pg.evaluate(LEER_S); await pg.click('#xBtn'); await pg.waitForTimeout(350);
     const m = await pg.evaluate(() => { const e = document.getElementById('xFromErr'), s = document.getElementById('xFromSeg'); if (!e) return null; const a = s.getBoundingClientRect(), b = e.getBoundingClientRect();
       return { txt: e.textContent, gap: b.top - a.bottom, sombra: getComputedStyle(s).boxShadow, color: getComputedStyle(e).color, rojo: getComputedStyle(document.documentElement).getPropertyValue('--red-text') }; });
     const a1 = await pg.evaluate(LEER_S);
@@ -326,6 +328,7 @@ const cerca = (a, b) => a != null && b != null && Math.abs(a - b) < .0051;
     ok(m && /inset/.test(m.sombra) && m.sombra !== 'none', `sin-${lang}: filo rojo por dentro de la caja (${m && m.sombra})`);
     ok(await pg.evaluate(() => !!document.querySelector('#sheet.open #xAmt')), `sin-${lang}: la hoja sigue abierta`);
     await pg.click('#xFromSeg button[data-v=mes]'); await pg.waitForTimeout(150);
+    const r1 = await pg.evaluate(LEER_HOJA); ok(r1.B === await pg.evaluate(() => money(27000)), `sin-${lang}: al contestar «del mes» la cajita dice ${r1.B} (₡27,000: ₡30,000 menos ₡3,000 de interés)`);
     ok(!(await pg.$('#xFromErr')) && !(await pg.evaluate(() => document.getElementById('xFromSeg').classList.contains('xfrom-mal'))), `sin-${lang}: elegir una opción quita el aviso y el filo`);
     ok(await pg.evaluate(() => document.querySelector('#xFromSeg button[data-v=mes]').getAttribute('aria-pressed') === 'true' && document.querySelector('#xFromSeg button[data-v=otro]').getAttribute('aria-pressed') === 'false'), `sin-${lang}: aria-pressed sigue a la opción`);
     // cambiar de «del mes» a «De otro lado»: el botón y el aviso se rehacen
