@@ -1,5 +1,5 @@
 /* spec 6v8.74 (P200 punto 3; Wil 24 nov 17:10:20Z, «Como en Armá tu plan», decisión cmsg_0133ZathTTJuAGqCPyYETvPG8Kcv7wMuqpifaynHSErhhF del hilo de Diseño;
-   página https://claude.ai/artifact/4155XCaLXChxGjX8w13F9E, maqueta en /mnt/project-files/diseno/v8-piloto/semana-16nov/nombres/):
+   página del artefacto 4155XCaLXChxGjX8w13F9E de claude, maqueta en /mnt/project-files/diseno/v8-piloto/semana-16nov/nombres/):
    la hoja de una deuda (shDebt: «Nueva deuda» y «Cambiar») usa los nombres de Armá tu plan, paso 1: wz_bal_l, wz_rate_l, wz_min_card_l y wz_min_loan_l
    en lugar de f_balance, f_apr, f_min_card y f_min_loan; y «Tipo» va antes de «Nombre», como en Armá tu plan. Sin texto nuevo.
    No toca «Sus datos» (dv_*), f_min_onb (la deuda de la bienvenida), la compra a cuotas (wz_cuo_*) ni el día de pago.

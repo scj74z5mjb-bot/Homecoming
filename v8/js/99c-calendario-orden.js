@@ -1,5 +1,5 @@
 /* spec 6v8.77 (frases, cuarta tanda de Diseño; Wil 24 nov 19:00:52Z, «Mismas frases, otro orden», decisión cmsg_0133ZathTTJuAGqCPyYETvPGTbV9HAVEnNXg2UXiEb9Sz7;
-   página https://claude.ai/artifact/9qWdqmbssCDmTYFaWDZv4D): cal_ask con las mismas cuatro frases y la de los montos al final.
+   página del artefacto 9qWdqmbssCDmTYFaWDZv4D de claude): cal_ask con las mismas cuatro frases y la de los montos al final.
    window.__v8CalOrden = false la apaga. */
 (function () {
   if (window.__v8CalOrden === false || typeof I18N !== 'object') return;

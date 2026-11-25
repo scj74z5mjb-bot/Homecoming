@@ -1,5 +1,5 @@
 /* spec 6v8.76 (frases, tercera tanda de Diseño; Wil 24 nov 19:00:47Z, «Los tres cambios», decisión cmsg_0133ZathTTJuAGqCPyYETvPGPkMUWLRqZQfoFM7B69Gw2e;
-   página https://claude.ai/artifact/CuCePG8TA7QYXmjGCd6ZNT; textos de /mnt/project-files/diseno/v8-piloto/semana-16nov/frases/tanda3/maqueta3/,
+   página del artefacto CuCePG8TA7QYXmjGCd6ZNT de claude; textos de /mnt/project-files/diseno/v8-piloto/semana-16nov/frases/tanda3/maqueta3/,
    prop.json con "cambia": true y monto-banco.json con "propuesta": true más wz3_gap_tight, wi_job_t y wi_job_zero): 24 claves.
    14 del paso 4 sin «Empezar por»; 7 avisos de Tu plan sin el monto repetido; «quien te prestó» en vez de «el banco».
    plan_budget_min y plan_budget_min_cuo no se tocan. window.__v8Frases3 = false la apaga. */
