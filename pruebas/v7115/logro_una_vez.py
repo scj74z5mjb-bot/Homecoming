@@ -82,6 +82,7 @@ from m2_logro_adelanto import para_diciembre, adelantar  # noqa: E402
 
 LOGRO_ES = 'Logro nuevo: Dos meses al día'          # el aviso del 1 dic (B-1, M-2)
 NO_GUARDO = {'es': 'No se pudo guardar en este teléfono.', 'en': "Couldn't save on this phone."}   # spec 6bq.1, tal cual
+NO_GUARDO_L2 = {'es': 'Si cerrás la app ahora, lo que acabás de hacer se pierde.', 'en': "If you close the app now, you'll lose what you just did."}   # spec 6v8.75, tal cual
 ESPERA_NO_VUELVE = 7000                             # el aviso dura 4 s; la fila lo saca ~0,35 s después de cerrar
 
 # el vigía: cada cambio del aviso queda en window.__lg como {ms, on, tx, hoja, conf}
@@ -902,10 +903,13 @@ async def ctrl_no_guardo(nueva):
         await pg.evaluate("()=>{save();return 0}")                        # un guardado cualquiera, que falla
         await pg.wait_for_timeout(450)
         a = await pg.evaluate(AHORA)
-        tx = NO_GUARDO[lang]
+        # desde la v8 (6v8.75, Wil 24 nov 17:10:47Z y 18:46:49Z) el aviso es la caja que se queda: save_fail, save_fail_l2, la «×» y
+        # «Descargar respaldo». Empieza con la frase de 6bq.1 tal cual y sigue con la segunda línea; lo que se esconde y vuelve es la caja entera.
+        L2 = NO_GUARDO_L2[lang]
+        tx = a['tx'] if a['tx'].startswith(NO_GUARDO[lang] + L2) else NO_GUARDO[lang]
         R[f'info_{lang}_aviso'] = a
         R[f'ok_{lang}_setItem_fallo'] = await pg.evaluate("()=>window.__tiros") >= 1
-        R[f'ok_{lang}_sale_no_se_pudo_guardar'] = a['on'] and a['tx'] == tx
+        R[f'ok_{lang}_sale_no_se_pudo_guardar'] = a['on'] and a['tx'].startswith(NO_GUARDO[lang] + L2)
         for n, cosa in enumerate(('extra', 'total', 'conf') if lang == 'es' else ('total',), 1):
             Q = {}
             m = await esconder(pg, Q, n, cosa, tx)
