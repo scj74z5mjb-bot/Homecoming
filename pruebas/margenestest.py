@@ -5,7 +5,7 @@
 import asyncio,json,os,sys
 from playwright.async_api import async_playwright
 APP='file://'+os.path.abspath(os.path.join(os.environ.get('APP_DIR') or os.path.join(os.path.dirname(__file__),'..','app'),'index.html'))  # APP_DIR=carpeta prueba otra versión (p. ej. la 7.114)
-MUTANTE=os.environ.get('MUTANTE')  # 1: «Idioma» 24 px más angosta que su pantalla; 2: los datos de «Tus números» 24 px más angostos que su grupo. Las dos tienen que fallar (fila 45)
+MUTANTE=os.environ.get('MUTANTE')  # 1: «Idioma» 24 px más angosta que su pantalla; 2: los datos de «Tus números» 24 px más angostos que su grupo. Las dos tienen que fallar (fila 45); 3: la fila del paso 1 (#v8Par, 6v8.81) con columnas disparejas; 4: esa fila 24 px antes del borde. Las dos tienen que fallar a 390 y 430
 # v8 (spec 6v8.1 fila 24): Ajustes va en cuatro grupos (.aj-grupo) que se abren y se cierran; al entrar solo «Tus números» está abierto.
 # Antes se medía cada .door contra el margen de #view, y las filas de los grupos cerrados (sin caja, ancho 0) salían todas como «no de borde a borde».
 # Ahora se abren todos los grupos y cada fila (.door, los botones que subieron de «Más» y «Borrar todo») tiene que ir de borde a borde de su grupo
@@ -44,11 +44,12 @@ MED=r"""()=>{const sh=document.getElementById('sheet'),open=sheetOpen(),root=ope
  if(!open)return d;
  /* elementos de ancho completo: campos, botones anchos, segmentados, filas de cuentas, bloques .two */
  const big=e=>!!e.closest('.yp-amt'); /* v7.65 · 6n.10 (yp-3, maqueta Q, LENGUAJE 24): el monto grande de «Ya pagué» va centrado con su «₡» y mide 68 px; no es un campo de borde a borde */
- const full=[...root.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.btn.wide,.seg,.brk,.two,.chips.order')].filter(vis).filter(e=>!big(e));
+ const full=[...root.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.btn.wide,.seg,.brk,.two,.chips.order,#v8Par')].filter(vis).filter(e=>!big(e));
  for(const e0 of full){const e=(e0.classList.contains('brk')&&e0.closest('.wz-card'))||e0; /* v7.60.2 · el recibo del paso 5 va dentro de su cajita (.wz-card, 15 px de borde y relleno por lado): de borde a borde tiene que ir la cajita */
+   const par=e.closest('#v8Par');if(par&&e!==par&&getComputedStyle(par).display==='grid')continue; /* spec 6v8.81 (punto 6): desde 390 el saldo y la tasa del paso 1 van en una fila (#v8Par, grid de dos columnas); se mide como un .two: la fila de borde a borde y sus dos campos parejos */
    if(e.closest('.two')&&e.tagName!=='DIV'||e.closest('.two')&&!e.classList.contains('two'))continue;const r=e.getBoundingClientRect();const dl=r.left-L,dr=R-r.right;
    if(Math.abs(dl)>1.5||Math.abs(dr)>1.5)d.anchos.push([(e.id||e.className||e.tagName).toString().slice(0,30),Math.round(dl),Math.round(dr)]);}
- for(const t of [...root.querySelectorAll('.two')].filter(vis)){const ins=[...t.querySelectorAll('input,select')].filter(vis);if(ins.length<2)continue;const r=ins.map(i=>i.getBoundingClientRect());
+ for(const t of [...root.querySelectorAll('.two,#v8Par')].filter(vis).filter(t=>t.id!=='v8Par'||getComputedStyle(t).display==='grid')){const ins=[...t.querySelectorAll('input:not([type=checkbox]):not([type=radio]),select')].filter(vis);if(ins.length<2)continue;const r=ins.map(i=>i.getBoundingClientRect());
    const db=Math.max(...r.map(x=>x.bottom))-Math.min(...r.map(x=>x.bottom)),dw=Math.max(...r.map(x=>x.width))-Math.min(...r.map(x=>x.width)),dh=Math.max(...r.map(x=>x.height))-Math.min(...r.map(x=>x.height));
    if(db>1.5||dw>1.5||dh>1.5)d.dos.push([ins.map(i=>i.id).join('+'),Math.round(db),Math.round(dw),Math.round(dh)]);}
  for(const i of [...root.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),select')].filter(vis).filter(e=>!big(e))){const h=Math.round(i.getBoundingClientRect().height);d.alturas[h]=(d.alturas[h]||0)+1;}
@@ -91,6 +92,8 @@ async def main():
             m['filas']=await pg.evaluate(FILAS,'pantalla')
             if m['filas']: m['anchos']=m['anchos']+[['fila']+f for f in m['filas']]
           elif n.startswith('wiz'):
+            if MUTANTE=='3': await pg.add_style_tag(content="#v8Par{grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important}")  # 6v8.81: la fila del paso 1 con columnas disparejas
+            if MUTANTE=='4': await pg.add_style_tag(content="#v8Par{margin-right:24px!important}")  # 6v8.81: la fila del paso 1 sin llegar al borde
             m=await pg.evaluate(MED.replace("const sh=document.getElementById('sheet'),open=sheetOpen(),root=open?sh:document.getElementById('view')","const open=true,root=document.querySelector('.wiz')||document.getElementById('view')"))
             m['paso']=await pg.evaluate("wiz?wiz.step:null");m['paso_esperado']=int(n.split(':')[1])  # la vista tiene que estar en su paso
           else: m=await pg.evaluate(MED)
