@@ -20,7 +20,7 @@
 //    rojo por dentro de la caja; elegir una opción lo quita. Sin monto, nada.
 //  · Punto 7: el botón se alcanza deslizando la hoja a 320, 360 y 390, día y noche, ES y EN; la pregunta y sus dos botones caben sin salirse.
 // Uso (desde pruebas/): NODE_PATH=$(npm root -g) CHROME=… node v8/pago-del-mes.cjs   (SOLO=D1,G9 · N=40 casos al azar, 0 sin ellos · SEMILLA=210 ·
-//   RAPIDO=1 sin la parte de medidas · APP=otra/index.html · MUTANTE=1…14 cambia la app en una copia y tiene que fallar). Sale con 1 si algo falla.
+//   RAPIDO=1 sin la parte de medidas · APP=otra/index.html · MUTANTE=1…15 cambia la app en una copia y tiene que fallar). Sale con 1 si algo falla.
 const path = require('path'), fs = require('fs'), os = require('os'), { execFileSync } = require('child_process');
 const MUT = process.env.MUTANTE ? +process.env.MUTANTE : 0;
 // ---- mutantes: cambian una cosa en una copia de la app (cada texto aparece una sola vez) ----
@@ -338,10 +338,13 @@ const cerca = (a, b) => a != null && b != null && Math.abs(a - b) < .0051;
     ok(b1.B !== b2.B && b2.B === await pg.evaluate(() => money(150000)), `sin-${lang}: al cambiar a «De otro lado» las cajitas pasan de ${b1.B} a ${b2.B} (₡150,000)`);
     ok(b2.btn === L[lang].confirm_extra_pass, `sin-${lang}: con «De otro lado» y ₡150,000 el botón es «${b2.btn}»`);
     // el aviso antes de contestar (Wil 25 nov 04:44:44Z, «Aviso hasta contestar»): con un monto que se pasa (₡150,000) o que se pasa de todo (₡500,000)
+    // el token --red-text se lee en el mismo campo (dentro de #sheet vale otro que en :root; Revisión, anexo 8e563835, punto 1)
+    const BORDE_ROJO = () => { const e = document.getElementById('xAmt'), r = getComputedStyle(e).getPropertyValue('--red-text').trim(); const c = document.createElement('i'); c.style.color = r; e.parentNode.append(c); const rc = getComputedStyle(c).color; c.remove(); return getComputedStyle(e).borderTopColor === rc; };
+    let rojosVistos = 0;
     for (const monto of ['150000', '500000']) {
       await ponerEstado(pg, S0); await anotarExtra(pg, { elegida: 'A', monto: '', modo: null }, { tocarModo: false });
       await pg.fill('#xAmt', monto); await pg.waitForTimeout(200); await pg.selectOption('#xDebt', 'A'); await pg.waitForTimeout(200);
-      const h = await pg.evaluate(LEER_HOJA), rojo = await pg.evaluate(() => { const r = getComputedStyle(document.documentElement).getPropertyValue('--red-text').trim(), e = document.getElementById('xAmt'); const c = document.createElement('i'); c.style.color = r; document.body.append(c); const rc = getComputedStyle(c).color; c.remove(); return getComputedStyle(e).borderTopColor === rc; });
+      const h = await pg.evaluate(LEER_HOJA), rojo = await pg.evaluate(BORDE_ROJO);
       const e2 = `sin-${lang} ${monto}`;
       ok(h.prev === '' && !h.prevWarn && !h.prevHint, `${e2}: sin contestar no sale el aviso (${JSON.stringify(h.prev)})`);
       ok(!h.restVisible, `${e2}: sin contestar no sale «¿A dónde va lo que sobra?»`);
@@ -353,7 +356,9 @@ const cerca = (a, b) => a != null && b != null && Math.abs(a - b) < .0051;
       if (monto === '150000') ok(o.restVisible && o.btn === L[lang].confirm_extra_pass, `${e2}: con «De otro lado» sale «¿A dónde va lo que sobra?» y «${o.btn}»`);
       await pg.click('#xFromSeg button[data-v=mes]'); await pg.waitForTimeout(200); const q = await pg.evaluate(LEER_HOJA);
       ok(q.prev !== '' && q.prev !== o.prev, `${e2}: con «del mes» sale el aviso de 4 d, otro que el de «De otro lado»`);
+      if (q.prevWarn) { rojosVistos++; ok(await pg.evaluate(BORDE_ROJO), `${e2}: control, con el aviso en rojo el monto sí tiene el borde rojo`); }
     }
+    ok(rojosVistos > 0, `sin-${lang}: hubo al menos un control del borde rojo (${rojosVistos})`);
   }
   // 5 b · un doble clic en «Anotar el pago» con «del mes» no contesta «¿Pagaste todo?» (6v8.19 b con el punto 3)
   if (!SOLO || SOLO.includes('doble')) {
