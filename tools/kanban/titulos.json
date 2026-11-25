@@ -343,5 +343,7 @@
  "K154": "A7: el ejemplo «cuotas» no suma el ahorro",
  "K155": "A10: «Te quedan» junto a «No alcanza»",
  "K156": "Subir el caché de sw.js antes de publicar la v8",
- "K157": "Los 106 bajos de la galería, sin comprobar"
+ "K157": "Los 106 bajos de la galería, sin comprobar",
+ "K158": "Reducir movimiento: doble toque en «Guardar» abre otra hoja",
+ "K159": "logro_una_vez.py con el texto viejo del aviso"
 }

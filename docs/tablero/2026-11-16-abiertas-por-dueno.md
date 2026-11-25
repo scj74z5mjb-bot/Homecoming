@@ -40,9 +40,8 @@ Total: 89 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (41)
+## App · constructor v8 (42)
 
-- K142: Galería: G1 a G4, vistas que la app no abre así (en curso)
 - K145: A2: sin deudas, textos de plan y ₡0
 - K146: A3: todo pagado, textos de plan y ₡0
 - K147: A4: «En 5 deudas» cuenta una en ₡0
@@ -55,6 +54,8 @@ Total: 89 filas abiertas o en curso.
 - K154: A7: el ejemplo «cuotas» no suma el ahorro
 - K155: A10: «Te quedan» junto a «No alcanza»
 - K156: Subir el caché de sw.js antes de publicar la v8
+- K158: Reducir movimiento: doble toque en «Guardar» abre otra hoja
+- K159: logro_una_vez.py con el texto viejo del aviso
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
@@ -84,9 +85,8 @@ Total: 89 filas abiertas o en curso.
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 
-## App + Revisión (2)
+## App + Revisión (1)
 
-- K138: Galería entera de la v8, de día y de noche
 - K063: Garantía: toda cifra visible tiene su prueba
 
 ## App · constructor v8 + Directora (1)
