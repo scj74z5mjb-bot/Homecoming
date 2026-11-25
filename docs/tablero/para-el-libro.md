@@ -1048,3 +1048,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 02:36Z (8:36 p. m. CR del 24), toque de Wil: «Dos hojas»; «No la sé» y «¿Dónde la encuentro?» abren cada uno su hoja, sin texto nuevo (P203). Probar «Descargar respaldo» en el iPhone entra en P190.
 - 04:44Z (10:44 p. m. CR del 24), tres votos de Wil: P210 «Aviso hasta contestar»; la Parte B de la tanda 6 (código del PRO), «Después de la beta, siempre y cuando no aparezca en el app» (P211 después; la condición es K141, antes de la beta); K123, «El Constructor, al unir». Quedan 78.
 - 05:23Z: K141 en curso (84f327b4, pro-galeria.cjs, 4818 de 4818 según el constructor); espera a Revisión.
+- 05:52Z, filas de Diseño (regla 2): P197 hecha (los 10 hallazgos tienen fila); P200, P203, P133, P134 y P139 en curso con commits en lni42k; P133 y P134 esperan que Wil las vea en P190. Quedan 77.
