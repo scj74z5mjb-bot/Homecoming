@@ -1039,3 +1039,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 00:58Z (6:58 p. m. CR del 24), Wil: «Mejor el donde la encuentro para todas las opciones y ya, punto. Y ahí adentro que venga especificado.» Anotado en P203 hasta que Diseño confirme la pantalla.
 - 00:57Z (6:57 p. m. CR del 24): P210 punto 4 d, «Decir los intereses»; aprueba ocho textos nuevos ES y EN. P210 queda lista para construir.
 - 01:18Z (7:18 p. m. CR del 24), Wil: «el 390 me parece bien» (P203, el paso 1 en una fila desde 390) y no quiere el texto largo de «No la sé» en un espacio tan pequeño. El texto dentro de «¿Dónde la encuentro?» espera tarjeta de Diseño. Corrección: ese texto no es P159.
+- 02:21Z (8:21 p. m. CR del 24), toque de Wil: «Las dos cosas». K135, Revisión lee las tandas 6 a 9 de Kimi antes de la unión; K136, Kimi hace diagnóstico solo de pruebas. De las 01:50Z: «No la sé» abre una hoja y el paso 1 no gana texto (P203). Quedan 76.

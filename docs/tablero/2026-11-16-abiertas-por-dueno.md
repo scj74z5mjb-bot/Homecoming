@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 74 filas abiertas o en curso.
+Total: 76 filas abiertas o en curso.
 
 ## App (20)
 
@@ -92,8 +92,9 @@ Total: 74 filas abiertas o en curso.
 
 - P190: Probar la v8 en el iPhone, una sola pasada
 
-## Kimi (9)
+## Kimi (10)
 
+- K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44)
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 - K115: P3: el pago se reparte con céntimos
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
@@ -103,3 +104,7 @@ Total: 74 filas abiertas o en curso.
 - K120: H9: «Más al mes» no da por ₡1
 - K121: ₡0.006 nunca da «pagás todas»
 - K069: Código muerto: achMissText
+
+## Revisión (1)
+
+- K135: Revisión lee las tandas 6 a 9 de Kimi antes de la unión
