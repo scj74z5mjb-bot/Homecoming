@@ -77,16 +77,28 @@ async function abrirBorrar(pg) {
           await x.pg.locator('#confirmNo').click();
           await x.ctx.setOffline(false);
           await abrirBorrar(x.pg);
+          // el cuerpo del POST se lee al pasar: después del POST la app borra el teléfono y recarga, y Chromium
+          // ya no da el cuerpo con resp.json() («No data found for resource»; Constructor, al unir, 25 nov)
+          let cuerpoPost = null;
+          await x.pg.route(API + '/**', async route => {
+            if (route.request().method() !== 'POST') return route.continue();
+            const r = await route.fetch();
+            try { cuerpoPost = JSON.parse(await r.text()); } catch (e) { cuerpoPost = { error: String(e) }; }
+            await route.fulfill({ response: r });
+          });
           const respuestaPost = x.pg.waitForResponse(r => r.url().startsWith(API) && r.url().includes('/v/') && r.request().method() === 'POST', { timeout: 15000 });
           const antes = x.pedidos.length;
           await x.pg.locator('#confirmYes').click();
           const resp = await respuestaPost;
-          const cuerpo = await resp.json();
+          const cuerpo = cuerpoPost || {};
           ok(resp.status() === 200 && cuerpo.b === diaBorrado(), `${lang} POST marca el día de borrado`, JSON.stringify({ estado: resp.status(), cuerpo, esperado: diaBorrado() }));
           await x.pg.waitForTimeout(600);
-          const local = await x.pg.evaluate(() => ({ bienvenida: onb(), respaldo: typeof SY !== 'undefined' && !!SY, deudas: S.debts.length }));
+          // la bienvenida trae en memoria sus deudas de ejemplo (Tarjeta, Préstamo del banco, Carro) sin guardarlas,
+          // igual con el respaldo apagado: lo borrado se mide en lo guardado (KEY y su respaldo), no en S.debts (Constructor, al unir, 25 nov)
+          const local = await x.pg.evaluate(() => ({ bienvenida: onb(), respaldo: typeof SY !== 'undefined' && !!SY,
+            guardado: localStorage.getItem(KEY) !== null, sy: Object.keys(localStorage).filter(k => /sync|\.sy/i.test(k)) }));
           const despues = x.pedidos.slice(antes + 1);
-          ok(local.bienvenida && !local.respaldo && local.deudas === 0 && despues.length === 0, `${lang} teléfono borrado después del POST`, JSON.stringify({ local, despues }));
+          ok(local.bienvenida && !local.respaldo && !local.guardado && local.sy.length === 0 && despues.length === 0, `${lang} teléfono borrado después del POST`, JSON.stringify({ local, despues }));
           const getMarcada = await fetch(urlCopia, { headers: { authorization: auth } });
           const marcada = await getMarcada.json();
           ok(getMarcada.status === 200 && marcada.b === cuerpo.b, `${lang} copia recuperable con marca`, JSON.stringify({ estado: getMarcada.status, marcada }));
