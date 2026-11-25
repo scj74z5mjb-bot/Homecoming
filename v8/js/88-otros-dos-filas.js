@@ -5,8 +5,8 @@
    Ninguna cifra cambia: todo sale de bgState(). window.__v8Cuenta196 === false apaga la capa (MUTANTE=1 de pruebas/v8/cuenta196.cjs). */
 (function () {
   if (typeof bgState !== 'function' || typeof bgList !== 'function' || typeof shBgList !== 'function') return;
-  Object.assign(I18N.es, { bg_days_left: '{n} días · hasta el {payday}', bg_day1_left: '1 día · hasta el {payday}', bg_outside: 'Fuera de lo básico' });
-  Object.assign(I18N.en, { bg_days_left: '{n} days · until the {payday}', bg_day1_left: '1 day · until the {payday}', bg_outside: 'Outside the basics' });
+  Object.assign(I18N.es, { bg_days_left: '{n} días · hasta el {payday}', bg_day1_left: '1 día · hasta el {payday}', bg_outside: 'Fuera de lo básico', bg_basics_line: 'Lo básico: {amount}' /* spec 6v8.83 */ });
+  Object.assign(I18N.en, { bg_days_left: '{n} days · until the {payday}', bg_day1_left: '1 day · until the {payday}', bg_outside: 'Outside the basics', bg_basics_line: 'Basics: {amount}' /* spec 6v8.83 */ });
   const apagada = () => window.__v8Cuenta196 === false;
 
   // la lista de lo anotado que no es de «Otros» (las claves de BG_IDS, las que suman Sg), con el título «Lo básico»
@@ -43,9 +43,13 @@
     const big = w.querySelector('.big'), pm = w.querySelector('p.money'), bar = w.querySelector('.bar i');
     if (!big) return;
     const rot = document.createElement('p'); rot.className = 'p196-rot'; rot.textContent = t(B.X < 0 ? 'bg_over_row' : 'wi_left'); w.insertBefore(rot, big);
+    // spec 6v8.83 (Wil 25 nov 14:50:03Z, «El número grande es lo que falta»): cuando Tu plata dice «No alcanza por», arriba va eso, con la cifra de la franja
+    const LN = window.__v8T8NoAlcanza !== false && S.essentials > 0 ? leftNow() : 0;
+    if (LN < 0) { rot.textContent = t('mn_short'); big.textContent = money(-LN); w.classList.add('p196-falta'); }
     big.removeAttribute('data-fit'); w.classList.add('p196');
     for (const px of [40, 32, 28]) { big.style.setProperty('font-size', px + 'px', 'important'); big.style.setProperty('line-height', (px + 4) + 'px', 'important'); if (big.scrollWidth <= big.clientWidth + 0.5) break; }
-    if (pm) { const n = daysToPayday(); pm.textContent = t(n === 1 ? 'bg_day1_left' : 'bg_days_left', { n, payday: ordDay(paydays().next.getDate()) }); }
+    if (pm) { const n = daysToPayday(); pm.textContent = t(n === 1 ? 'bg_day1_left' : 'bg_days_left', { n, payday: ordDay(paydays().next.getDate()) });
+      if (LN < 0) { const l = document.createElement('p'); l.className = 'p196-bas'; l.textContent = t('bg_basics_line', { amount: money(B.M) }); pm.after(l); } }
     if (bar) bar.style.width = (B.M > 0 ? Math.max(0, Math.min(100, B.X / B.M * 100)) : 0).toFixed(1) + '%';
   };
 })();

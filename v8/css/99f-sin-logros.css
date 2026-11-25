@@ -1,0 +1,2 @@
+/* spec 6v8.85: sin «Tus logros», «Historial de pagos» es la única fila de la tarjeta de 6v8.31, sin la raya de arriba */
+html.v8-sinlogros.v8-fila41 #view .cr-hoja #stkCard.v8-logros #paysRow.v8-hist{border-top:0}

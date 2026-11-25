@@ -66,6 +66,8 @@
       return t(forma('extra_pass_n', [d], ym), { ...o, parts: andList(P.slice(1).map((x, i) => t('wi_part', { amount: money(F[i]), name: esc(x.d.name) }))) }); }
     if (P) return '';
     if (R.length) { const L = [d, ...R]; return t(forma('extra_over_all', L, ym), { total: money(cents(L.reduce((a, x) => a + necesita(x, ym), 0))) }); }
+    // spec 6v8.84 punto 3: la deuda de la bienvenida sola dice «En total debés …», con la cifra que diría la frase de siempre (con intereses, lo que necesita)
+    if (typeof onbSolo === 'function' && onbSolo(d)) return t('extra_over_onb', { balance: money(forma('extra_over_one', [d], ym) === 'extra_over_one' ? d.balance : necesita(d, ym)) });
     return t(forma('extra_over_one', [d], ym), { name: esc(d.name), balance: money(d.balance), need: money(necesita(d, ym)) });
   }
   const modo = () => { const s = $q('xFromSeg'); if (!s) return null; const b = s.querySelector('button.on'); return b ? b.dataset.v : null; };
