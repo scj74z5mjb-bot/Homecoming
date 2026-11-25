@@ -6354,6 +6354,7 @@ Cuando la fila del mes de esa deuda está pagada, con **la misma condición y la
 - Con saldo ₡0: sigue `dh_zero` o `cuo_done`, como hoy.
 - El mes siguiente, cuando la fila del mes nuevo todavía no está pagada, vuelve a «toca pagar el {day}».
 - Una sola compra a cuotas (`.cuo-blk` debajo de Deudas) y «Faltan de anotar»: si muestran «toca pagar», siguen la misma regla con la misma función. El que construye lista cada lugar donde sale `due_day` en una fila de deuda y dice cuáles cambió.
+- **La hoja del color (25 nov, hallazgo M1 de Revisión en la galería, K157):** la tarjeta de muestra de su hoja › «Color» (`shDCol`, que arma `dcarCard`) sigue la misma regla con `dueOrPaid()`, la función de la fila de Deudas. 116-Q43 la dejó afuera porque «el carrusel ya no se ve», pero esa hoja sí se ve: con el pago del mes anotado decía «toca pagar el 8» al lado de Deudas, que dice «pagado el 8». Sin texto nuevo; ninguna cifra cambia. Prueba `pruebas/v8/dcol-pagado.cjs`.
 - **La v8 ya lo tiene** en `v8/js/19-cuotas-pagado.js` (fila 32), con `t('paid_on')` y el día. Al pasar la v7.116 a la v8, ese módulo usa `paidOn()` (plan del paso a la v8).
 
 ### 6bz.3 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
