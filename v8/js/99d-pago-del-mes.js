@@ -84,7 +84,9 @@
       setN('xB', K == null ? '—' : money(K)); setN('xH', K == null ? '—' : hrs(hoursNew(K, dt)) + ' h');
       btn.textContent = t(pass ? 'confirm_extra_pass' : 'confirm_pay'); return;
     }
-    if (!m) { setN('xB', '—'); setN('xH', '—'); } // sin contestar, «—» en las dos (Wil 25 nov 02:32:33Z, «Raya hasta contestar»)
+    if (!m) { // sin contestar: «—» en las dos (Wil 25 nov 02:32:33Z, «Raya hasta contestar»), sin aviso ni «¿A dónde va lo que sobra?» y «Anotar el pago» (04:44:44Z, «Aviso hasta contestar»)
+      setN('xB', '—'); setN('xH', '—'); const pv = $q('xPrev'); if (pv) { pv.innerHTML = ''; pv.classList.remove('warn', 'hint'); }
+      const rw = $q('xRestW'); if (rw) rw.style.display = 'none'; btn.textContent = t('confirm_pay'); return; }
     if (btn.textContent !== t('confirm_extra_pass')) btn.textContent = t(m === 'otro' ? 'confirm_extra' : 'confirm_pay');
   }
 
