@@ -9990,7 +9990,15 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     const viejas = new Set(((wiz.base && wiz.base.debts) || []).map(d => d.id));
     const nuevas = wiz.debts.filter(d => !viejas.has(d.id) && !isOnbDebt(d)).map(d => d.id);
     const resultado = terminar.apply(this, arguments), deudas = candidatas(S.debts, nuevas);
-    if (deudas.length) hoja(deudas);
+    if (deudas.length) {
+      // punto 10 (Wil, 25 nov 14:32:48Z, «Al cerrar la hoja»): el aviso que dejó Armá tu plan («Tu plan está listo.», o el del pago que subió)
+      // no sale encima de la hoja: se guarda y sale cuando la hoja se cierra, con «Guardar» o de cualquier otra forma. window.__v8Q54Aviso = false lo apaga.
+      const e = document.getElementById('toast'), m = window.__v8Q54Aviso !== false && e && e.classList.contains('on') && !e._ach ? e.textContent : '';
+      if (m) { clearTimeout(e._t); e.classList.remove('on'); }
+      hoja(deudas);
+      const sh = document.getElementById('sheet');
+      if (m && sh) { const o = new MutationObserver(() => { if (sh.classList.contains('open')) return; o.disconnect(); toast(m); }); o.observe(sh, { attributes: true, attributeFilter: ['class'] }); }
+    }
     return resultado;
   };
   window.__q54Pago = pagoAntes;

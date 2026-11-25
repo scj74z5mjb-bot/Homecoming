@@ -9,7 +9,7 @@
 // ontime1 con «Logro nuevo», porque la envoltura estaba en la capa 84, que corre después del arranque; ahora va en la base).
 // Controles: con «Ya pagué» de verdad después, pay1 sí se gana; sin marcar ninguna, nada cambia.
 // MUTANTE=1 (los logros ven los pagos de antes), MUTANTE=2 (sin la guarda del doble clic) y MUTANTE=3 (la envoltura después del arranque,
-// como estaba en c9033198) y MUTANTE=4 (la casilla sin su estilo, de 28 × 56) tienen que fallar.
+// como estaba en c9033198), MUTANTE=4 (la casilla sin su estilo, de 28 × 56) y MUTANTE=5 (el aviso de Armá tu plan encima de la hoja, 6v8.54 punto 10) tienen que fallar.
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
 let APP = process.env.APP || path.join(__dirname, '../../app/index.html');
@@ -18,6 +18,7 @@ const MUT = {
   1: [[ENV, 'if(false)' + ENV]],
   2: [['if (guardado) return; guardado = true;', '']],
   3: [[ENV, "addEventListener('load',()=>" + ENV], [FIN, 'a.done.__sinAntes=true;}));']],
+  5: [["window.__v8Q54Aviso !== false && e", 'false && e']],
   4: [['#sheet .q54-fila input{flex:0 0 24px;width:24px!important;height:24px;min-height:0;margin:0;padding:0;accent-color:var(--cr-indigo)}', '#sheet .q54-fila input{flex:0 0 24px;width:24px;height:24px;margin:0}']],
 };
 if (process.env.MUTANTE) {
@@ -61,6 +62,9 @@ const deudas = dias => dias.map((due, i) => ({ id: 'd' + i, name: 'Tarjeta ' + (
       await pg.locator('#view [data-action=wiz-finish]:visible').first().click(); await pg.waitForTimeout(700);
       const antes = await pg.evaluate(() => ({ earned: [...(S.earned || [])], wait: [...(S.achWait || [])], filas: document.querySelectorAll('#sheet.open .q54-fila').length }));
       ok(antes.filas === c.dias.length, nm + ': la hoja sale con una fila por deuda', antes);
+      // 6v8.54 punto 10 (Wil, 25 nov 14:32:48Z, «Al cerrar la hoja»): con la hoja abierta no se ve «Tu plan está listo.»
+      const tAbierta = await pg.evaluate(() => { const e = document.getElementById('toast'); return { on: !!e && e.classList.contains('on'), tx: e ? e.textContent : '' }; });
+      ok(!tAbierta.on, nm + ': con la hoja abierta no sale el aviso de Armá tu plan', tAbierta);
       // la casilla es un solo cuadro de 24 px, como la maqueta aprobada (Revisión, galería del 25 nov, V1: salía de 28 × 56 con dos bordes)
       const cas = await pg.evaluate(() => [...document.querySelectorAll('#sheet.open [data-q54]')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
       ok(cas.length > 0 && cas.every(([w, h]) => Math.abs(w - 24) <= 1 && Math.abs(h - 24) <= 1), nm + ': cada casilla mide 24 × 24', cas);
@@ -70,7 +74,11 @@ const deudas = dias => dias.map((due, i) => ({ id: 'd' + i, name: 'Tarjeta ' + (
       // dos clics que llegan al mismo botón antes de que la hoja se mueva (la sonda de Revisión con la hoja que no se mueve a tiempo)
       else if (como === 'seguidos') await pg.evaluate(() => { const b = document.querySelector('#sheet.open #q54Save'); b.click(); b.click(); });
       else await btn.click();
-      await pg.waitForTimeout(900);
+      await pg.waitForTimeout(500);
+      const tCerrada = await pg.evaluate(() => { const e = document.getElementById('toast'); return { on: !!e && e.classList.contains('on'), tx: e ? e.textContent : '', listo: t('wz_toast'), hoja: !!document.querySelector('#sheet.open .q54-fila') }; });
+      // con el doble clic y reducir movimiento el segundo toque cae en «Anotar» de la barra y abre «¿Qué querés anotar?» (tarjeta t9, sin voto): aquí solo se mide que la hoja de la pregunta se cerró
+      ok(tCerrada.on && tCerrada.tx === tCerrada.listo && !tCerrada.hoja, nm + ': al cerrar la hoja sale «Tu plan está listo.», encima de Deudas', tCerrada);
+      await pg.waitForTimeout(400);
       const x = await pg.evaluate(() => ({ pagos: S.payments.length, antes: S.payments.filter(p => p.antes === 1).length, earned: [...(S.earned || [])], wait: [...(S.achWait || [])],
         toast: (document.getElementById('toast') || {}).textContent || '', album: (achievements().filter(a => a.ok).map(a => a.id)) }));
       const nuevos = x.earned.filter(id => !antes.earned.includes(id)), espera = x.wait.filter(id => !antes.wait.includes(id));
@@ -101,6 +109,30 @@ const deudas = dias => dias.map((due, i) => ({ id: 'd' + i, name: 'Tarjeta ' + (
       }
       ok(errores.length === 0, nm + ': sin errores de consola', errores);
     } catch (e) { ok(false, nm + ': el caso se cayó a medio camino', String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+  // 6v8.54 punto 10: cerrar la hoja sin «Guardar» (tocar afuera) también trae el aviso; sin hoja (ninguna deuda vencida) sale enseguida, como antes
+  for (const lang of ['es', 'en']) for (const [como, dias] of [['afuera', [5]], ['sin-hoja', [28]]]) {
+    const nm = `punto10/${lang}/${como}`;
+    const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const pg = await ctx.newPage(); const errores = []; pg.on('pageerror', e => errores.push(String(e)));
+    try {
+      await pg.clock.setFixedTime(new Date(CASOS[0].hoy));
+      await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof render === 'function');
+      await pg.evaluate(([st, ds]) => { S = st; save(true); tab = 'today'; render();
+        wiz = { step: 5, edit: null, debts: ds, budget: 200000, fund: 0, method: 'snowball', more: 200000 - 46000 * ds.length, base: { debts: [], budget: 0, fund: 0, method: 'snowball' } }; render(); }, [estado(lang, '₡'), deudas(dias)]);
+      await pg.waitForTimeout(400);
+      await pg.locator('#view [data-action=wiz-finish]:visible').first().click(); await pg.waitForTimeout(500);
+      const a = await pg.evaluate(() => { const e = document.getElementById('toast'); return { hoja: !!document.querySelector('#sheet.open .q54-fila'), on: e.classList.contains('on'), tx: e.textContent, listo: t('wz_toast') }; });
+      if (como === 'sin-hoja') ok(!a.hoja && a.on && a.tx === a.listo, nm + ': control, sin la hoja el aviso sale enseguida', a);
+      else {
+        ok(a.hoja && !a.on, nm + ': la hoja sale y el aviso no', a);
+        await pg.mouse.click(195, 60); await pg.waitForTimeout(500);
+        const b = await pg.evaluate(() => { const e = document.getElementById('toast'); return { hoja: !!document.querySelector('#sheet.open'), on: e.classList.contains('on'), tx: e.textContent, listo: t('wz_toast'), pagos: S.payments.length }; });
+        ok(!b.hoja && b.on && b.tx === b.listo && b.pagos === 0, nm + ': al tocar afuera se cierra, sale el aviso y no guarda pagos', b);
+      }
+      ok(errores.length === 0, nm + ': sin errores de consola', errores);
+    } catch (e) { ok(false, nm + ': el caso se cayó', String(e).slice(0, 200)); }
     await ctx.close();
   }
   await br.close();
