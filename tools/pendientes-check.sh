@@ -131,6 +131,14 @@ if viejo:
 else:
     print(f'aviso: no hay {base}:docs/PENDIENTES.md para comparar')
 
+# Regla 3 del orden hasta la beta (Wil, «Las seis», 25 nov 02:22:37Z): toda fila abierta o en curso que diga
+# «Espera:» dice «La destraba:» después. Misma regla que tools/espera-check.py; la metió la directora (25 nov).
+for l in texto.split('\n'):
+    x = l.split(' | ')
+    if len(x) < 7 or not re.match(r'\| [PK]\d', x[0]) or x[5] not in ('abierto', 'en curso'): continue
+    i = x[-1].rfind('Espera:')
+    if i >= 0 and 'La destraba:' not in x[-1][i:]:
+        falla(f"{x[0][2:].strip()}: dice «Espera:» y no dice «La destraba:» (regla 3)")
 for m in fallas: print('FALLA ' + m)
 if not fallas: print('OK')
 
