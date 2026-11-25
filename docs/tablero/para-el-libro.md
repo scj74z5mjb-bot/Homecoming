@@ -1037,3 +1037,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 
 ## 25 nov
 - 00:58Z (6:58 p. m. CR del 24), Wil: «Mejor el donde la encuentro para todas las opciones y ya, punto. Y ahí adentro que venga especificado.» Anotado en P203 hasta que Diseño confirme la pantalla.
+- 00:57Z (6:57 p. m. CR del 24): P210 punto 4 d, «Decir los intereses»; aprueba ocho textos nuevos ES y EN. P210 queda lista para construir.
