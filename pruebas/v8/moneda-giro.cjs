@@ -28,6 +28,9 @@ const P = {
 };
 async function abrir(br, app, w, h, fn) {
   const ctx = await br.newContext({ serviceWorkers: 'block', timezoneId: 'America/Costa_Rica', viewport: { width: w, height: h } }); const pg = await ctx.newPage(); const err = [];
+  // spec 6v8.81 (punto 6): desde 390 el paso 1 pone el saldo y la tasa en una fila, y #wBal mide la mitad; esta prueba compara el símbolo de la moneda contra
+  // una app sin la capa 66 (VIEJA, sin la fila), así que la fila va apagada en las dos (__v8Paso1 = false; Revisión, punto 6). La fila la mide v8/paso1-fila.cjs.
+  await ctx.addInitScript(() => { window.__v8Paso1 = false; });
   pg.on('pageerror', e => err.push(String(e.message).slice(0, 120)));
   await pg.clock.setFixedTime(new Date('2026-11-11T10:00:00-06:00')); await pg.goto('file://' + app); await pg.waitForFunction(() => typeof loadDemo === 'function');
   await pg.evaluate(f => { loadDemo('base'); S.demo = false; S.onboarded = true; S.toured = true; S.tourStep = null; S.lang = 'es'; S.cur = '₡'; S.tips = { today: 1, debts: 1, savings: 1, progress: 1 };

@@ -71,7 +71,11 @@ const LEER = () => {
       o.sym = { txt: s.textContent, l: q.left, r: q.right, cy: (q.top + q.bottom) / 2, cyI: (r.top + r.bottom) / 2, color: qs.color, fs: qs.fontSize, fsI: cs.fontSize, fw: qs.fontWeight, fwI: cs.fontWeight, aria: s.getAttribute('aria-hidden'), gris }; }
     o.textoEmpieza = r.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft);
     return o; });
-  const lineas = [...document.querySelectorAll('.mn-linea')].filter(vis).map(p => ({ txt: p.textContent, prev: p.previousElementSibling ? (p.previousElementSibling.querySelector('#dBal,#wBal') ? 'saldo' : p.previousElementSibling.id || p.previousElementSibling.className) : null }));
+  // spec 6v8.81 (punto 6): en el paso 1 desde 390 la línea va en .v8-pie, dentro de la columna del saldo (#wBalWrap), sin hermano antes: cuenta como
+  // «debajo del saldo» si está en esa columna, debajo del campo y con su mismo borde izquierdo
+  const debajoSaldo = p => { const w = p.closest('#wBalWrap'), i = w && w.querySelector('#wBal'); if (!i) return null; const a = i.getBoundingClientRect(), b = p.getBoundingClientRect();
+    return b.top >= a.bottom - 0.5 && Math.abs(b.left - a.left) <= 1.5 ? 'saldo' : 'fuera de la columna del saldo'; };
+  const lineas = [...document.querySelectorAll('.mn-linea')].filter(vis).map(p => ({ txt: p.textContent, prev: p.previousElementSibling ? (p.previousElementSibling.querySelector('#dBal,#wBal') ? 'saldo' : p.previousElementSibling.id || p.previousElementSibling.className) : debajoSaldo(p) }));
   const muted = getComputedStyle(document.documentElement).getPropertyValue('--cr-muted').trim();
   return { campos, lineas, cur: S.cur, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, muted };
 };
