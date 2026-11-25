@@ -61,7 +61,7 @@ Reglas:
 
 1. Sumar los pagos del mes en Hoy = presupuesto (S.budget), siempre. (Excepciones: con solo compras a cuotas, 6l S 8; y desde la v7.82.1, spec 6y.1, «Tu mes» resta la suma de «Pagos de este mes», que en el último mes puede ser distinta.)
 2. Cambiar el orden de ataque nunca cambia el presupuesto ni los mínimos.
-3. Más presupuesto nunca termina más tarde. Un pago extra nunca aumenta intereses totales, salvo con bola de nieve cuando la plata extra en una deuda barata cambia el orden (8e.8, H7; Wilmer aprobó el texto «más intereses» el 16 oct).
+3. Más presupuesto nunca termina más tarde, salvo con bola de nieve cuando lo de más pasa a una deuda barata mientras una cara sigue (H9 P1; Wil, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGY1s3gPqTS7cf1jCXL4u8CG, 21 nov 18:30:48Z: ahí ¿Y si…? dice «Terminás después»; aclaración del 25 nov sin regla nueva, el invariante decía lo contrario del voto). Un pago extra nunca aumenta intereses totales, salvo con bola de nieve cuando la plata extra en una deuda barata cambia el orden (8e.8, H7; Wilmer aprobó el texto «más intereses» el 16 oct).
 4. Quitar una deuda pagada nunca alarga el plan.
 5. "Pierdo el trabajo" nunca muestra un pago mensual ni una fecha.
 6. Con la app en español, ningún nodo de texto contiene "month", "hours", "less", "plan" en inglés (test automático sobre el DOM renderizado).
