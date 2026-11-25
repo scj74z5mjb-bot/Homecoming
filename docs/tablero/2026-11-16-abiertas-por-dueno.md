@@ -95,7 +95,7 @@ Total: 77 filas abiertas o en curso.
 
 ## Kimi (10)
 
-- K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44)
+- K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso)
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 - K115: P3: el pago se reparte con céntimos
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
