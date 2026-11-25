@@ -5778,7 +5778,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
          Si son el mismo orden, un solo botón. Arriba va el tuyo (con el plan armado) o el sugerido (la primera vez), relleno; el otro, suave. */
       const lab=m=>prev?t('wz4_b_then',{name:esc((m===pick?nx:ox).name)}):gen?t(m==='avalanche'?'wz4_b_aval':'wz4_b_snow'):t('wz4_b_by',{name:esc((m===pick?me:ot).name)}),
         btns=(same||!ot?[pick]:[pick,other]).map((m,i)=>`<button class="btn wide${i?' soft':''}" data-action="wiz-choose" data-m="${m}">${lab(m)}</button>`).join('');
-      x=`<section class="onb wiz wz-sug" data-dir="${wizDir}" data-pick="${esc(pick)}" data-sug="${esc(sug)}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t(needsPlan()?'wz4_sug_h':'wz4_mine_h',{name:esc(me.name)})}</h1><p class="lead wz-why">${why}</p>
+      x=`<section class="onb wiz wz-sug" data-dir="${wizDir}" data-pick="${esc(pick)}" data-sug="${esc(sug)}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t(needsPlan()&&!wiz.picked?'wz4_sug_h':'wz4_mine_h',{name:esc(me.name)}) /* spec 6v8.82 (D5, Wil 24 nov 17:10:38Z, A): con un camino tocado, «Tu plan empieza por…» */}</h1><p class="lead wz-why">${why}</p>
       <div class="wz-two">${btns}</div>
       <div class="doors">${door('method-info',t('why_h'))}</div></section>`;}}
   else if(st===5&&(AQ=wizAsk())){const nm=p=>esc(p.name||(S.debts.find(d=>d.id===p.debt)||{}).name||t('dh_gone_name')); /* v7.59 · D1 · «¿A qué deuda fue?» con la fila del pago debajo y un botón por deuda; sin texto nuevo (f_extra_to, wz5_eb, paid_on) */
