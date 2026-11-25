@@ -43,6 +43,8 @@ async def extra_a(pg, id_, monto_):
     await pg.evaluate("()=>shExtra()"); await esperar(pg, 400)
     await pg.evaluate("(i)=>{const e=document.getElementById('xDebt');e.value=i;e.dispatchEvent(new Event('change',{bubbles:true}))}", id_)
     await pg.fill('#xAmt', str(monto_)); await esperar(pg, 400)
+  # 6v8.78 (P210): la pregunta «¿De dónde salió?» sale siempre; sin contestar no guarda. «De otro lado» es lo que hacía antes
+    if await pg.locator('#xFromSeg [data-v=otro]').is_visible(): await pg.click('#xFromSeg [data-v=otro]'); await esperar(pg, 200)
     await pg.locator('#sheet [data-action=extra-confirm]').first.click(); await esperar(pg, 900)
     await cerrar(pg)
 

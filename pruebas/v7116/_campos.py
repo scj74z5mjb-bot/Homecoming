@@ -130,6 +130,13 @@ async def wiz_more5(pg):
     await clic(pg, '.wiz [data-action=wiz-more5]', 350)
 
 
+async def guardar_extra(pg):
+    # spec 6v8.78 (P210): la pregunta «¿De dónde salió esta plata?» sale siempre y sin contestar no guarda; «De otro lado» es lo que hacía antes
+    o = pg.locator('#sheet.open #xFromSeg [data-v=otro]')
+    if await o.count() and await o.first.is_visible(): await o.first.click(); await pg.wait_for_timeout(200)
+    await clic(pg, '#sheet [data-action=extra-confirm]', 700)
+
+
 FILAS = [
     onb(2), onb(3), onb(4),
     wiz1('wBal', 'balance'), wiz1('wMin', 'min'), wiz1('wIns', 'ins'),
@@ -168,7 +175,7 @@ FILAS = [
     dict(nombre='pIns', est=base(), sel='#pIns', aviso='toast', mes=None, ir=lambda pg: ev(pg, "()=>{shPay('b');const d=document.querySelector('#sheet details.yp-more');if(d)d.open=true;const t=$('pTotal');t.value='350,000';t.dispatchEvent(new Event('input',{bubbles:true}))}", 600),
          guardar=pagar_y_contestar, leer="()=>{const p=S.payments.filter(x=>x.debt==='b');return p.length?p[p.length-1].ins:null}"),
     dict(nombre='xAmt', est=base(), sel='#xAmt', aviso='toast', mes=None, ir=lambda pg: ev(pg, "()=>{shExtra();const s=$('xDebt');if(s){s.value='a';s.dispatchEvent(new Event('change',{bubbles:true}))}}", 600),
-         guardar=lambda pg: clic(pg, '#sheet [data-action=extra-confirm]', 700), leer="()=>{const p=S.payments.filter(x=>x.debt==='a'&&x.extra);return p.length?p[p.length-1].total:null}"),
+         guardar=guardar_extra, leer="()=>{const p=S.payments.filter(x=>x.debt==='a'&&x.extra);return p.length?p[p.length-1].total:null}"),
     dict(nombre='fAmt', est=base(), sel='#fAmt', aviso='fErr', mes=None, ir=lambda pg: ev(pg, "()=>shFund('add')", 500),
          guardar=lambda pg: clic(pg, '#sheet [data-action=fund-save]', 600), leer="()=>S.fund.balance"),
     dict(nombre='pfAmt', est=base_pro(), sel='#pfAmt', aviso='toast', mes=None, ir=lambda pg: ev(pg, "()=>{shHand();pfHandPick('comida')}", 500),

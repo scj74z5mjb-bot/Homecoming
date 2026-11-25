@@ -413,7 +413,9 @@ async def u2_12(E, o):
 async def u2_13(E, o):
     P = await E.nueva(estado([tarjeta620()], budget=140000))
     await P.ev("()=>shExtra()"); await P.esperar(500)
-    await P.pg.fill('#xAmt', '5000'); await P.pg.click('#sheet [data-action=extra-confirm]'); await P.esperar(900)
+    await P.pg.fill('#xAmt', '5000')
+    if await P.pg.locator('#xFromSeg [data-v=otro]').is_visible(): await P.pg.click('#xFromSeg [data-v=otro]'); await P.esperar(200)  # 6v8.78 (P210): sin contestar no guarda; «De otro lado» es lo de antes
+    await P.pg.click('#sheet [data-action=extra-confirm]'); await P.esperar(900)
     o.eq('pago extra', await P.ev("()=>S.payments.map(p=>[p.total,p.interest,!!p.extra])"), [[5000, 0, True]])
     await P.cerrar()
 

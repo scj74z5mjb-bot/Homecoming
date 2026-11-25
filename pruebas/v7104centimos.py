@@ -192,6 +192,8 @@ async def abrir_extra(pg, v, rid='b'):
     await hoja(pg, 'shExtra()')
     await pg.select_option('#xDebt', 'a'); await pg.wait_for_timeout(120)
     await pg.fill('#xAmt', MONTO_P[v]); await pg.wait_for_timeout(200)
+  # 6v8.78 (P210): la pregunta «¿De dónde salió?» sale siempre; sin contestar no guarda. «De otro lado» es lo que hacía antes
+    if await pg.locator('#xFromSeg [data-v=otro]').is_visible(): await pg.click('#xFromSeg [data-v=otro]'); await pg.wait_for_timeout(200)
     await pg.select_option('#xRest', rid); await pg.wait_for_timeout(250)
     return await pg.evaluate("()=>({t:__V.N(document.getElementById('xPrev').innerText),rest:[...document.querySelectorAll('#xRest option')].map(o=>o.value),"
                              "sel:document.getElementById('xRest').value,btn:__V.N(document.getElementById('xBtn').innerText)})")

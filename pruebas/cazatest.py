@@ -237,7 +237,7 @@ async def op_pay(pg, e, M, extra=False, fijo=None):
         amt = (min(amt, bal) if r.random() < .8 else bal) if fijo is None else amt
         if amt <= 0:
             return
-        await pg.evaluate("""a=>{H.click('extra');const s=document.getElementById('xDebt');s.value=a.id;s.dispatchEvent(new Event('change',{bubbles:true}));H.set('xAmt',a.v);H.q('[data-action=extra-confirm]');}""", {'id': did, 'v': s(amt)})
+        await pg.evaluate("""a=>{H.click('extra');const s=document.getElementById('xDebt');s.value=a.id;s.dispatchEvent(new Event('change',{bubbles:true}));H.set('xAmt',a.v);{const o=document.querySelector('#xFromSeg [data-v=otro]');if(o&&o.offsetParent)o.click();}H.q('[data-action=extra-confirm]');}""", {'id': did, 'v': s(amt)})
         await wait(pg, 320); await close_sheets(pg)
         p = dict(debt=did, total=min(amt, bal), interest=0, ins=0, extra=True, date=HOY.isoformat())
         e.L(f"Me cayó plata extra: {s(amt)} a {'«Faltan de anotar»' if kind == 'onb' else did}")
