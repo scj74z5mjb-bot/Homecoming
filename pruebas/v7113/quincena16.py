@@ -14,7 +14,7 @@ Modelo (sin deudas, sin pagos, sin gastos del año ni «Otros»; sin céntimos):
 
 Casos (salario ₡1,000,000; días 1, 10, 15, 16, 20 y 31 de oct 2026, reloj fijo a las 10:00 en Costa Rica):
   sobra_corta   primera con sobra y segunda corta (a1 700,000, ahorro 150,000, básico 400,000): q1' 500,000, q2' −50,000; queda 450,000.
-                Fable: el 20 la v7.112 da q2' = −50,000 «te falta» con 450,000 en «Lo que te queda».
+                Revisión: el 20 la v7.112 da q2' = −50,000 «te falta» con 450,000 en «Lo que te queda».
   corta_sobra   primera corta, segunda con sobra (a1 150,000, ahorro 100,000): q1' −50,000, q2' 550,000; queda 500,000.
   dos_cortas    las dos cortas (básico 800,000, a1 300,000, ahorro 400,000): q1' −100,000, q2' −100,000; queda −200,000.
   dos_sobra     las dos con sobra (a1 500,000, ahorro 100,000): q1' 300,000, q2' 200,000; queda 500,000.

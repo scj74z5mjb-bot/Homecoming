@@ -5,6 +5,26 @@ import asyncio,json
 from playwright.async_api import async_playwright
 V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 URL=APP
+MUTANTE_FILE=None
+if _os.environ.get('MUTANTE')=='1':
+    fuente=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+    texto=open(fuente,encoding='utf-8').read()
+    antes='payday:onbDayOk(onbData.day)?+onbData.day:30'
+    assert texto.count(antes)==1
+    MUTANTE_FILE=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','mutante-onb-dia.html'))
+    open(MUTANTE_FILE,'w',encoding='utf-8').write(texto.replace(antes,'payday:30'))
+    URL=APP='file://'+MUTANTE_FILE
+
+async def elegir_dia(pg,dia):
+    if not await pg.locator('#onbDay').count():
+        await pg.fill('#onbDay',dia)
+        return
+    existe=await pg.evaluate("v=>[...document.getElementById('onbDay').options].some(o=>o.value===v)",dia)
+    if existe:
+        await pg.select_option('#onbDay',dia)
+    else:
+        # Una lista nativa no ofrece 0, 32 ni texto: al asignarlos queda vacía y debe dar el mismo error.
+        await pg.evaluate("v=>{const e=document.getElementById('onbDay');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}",dia)
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME); R={}
@@ -29,7 +49,7 @@ async def main():
         await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
         # spec 6l A (F2) · la pregunta 3 dice salario, pensión, alquileres o negocio, sin «salario neto» ni «cargas sociales»; quincena y mes flojo en una línea debajo del campo
         R['q3_text']=await pg.evaluate("(()=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes('Salario, pensión, alquileres o tu negocio.')&&!/salario neto|cargas sociales/i.test(v)&&!!n&&n.textContent.includes('Quincena')&&n.getBoundingClientRect().top>i.getBoundingClientRect().bottom})()")
-        await pg.fill('#onbIn','1450000'); await pg.select_option('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
+        await pg.fill('#onbIn','1450000'); await elegir_dia(pg, '15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
         # v7.66 · spec 6o.3 (U6): después de lo que te llega, «¿Cómo es tu semana de trabajo?» (Paso 4 de 4); 40 h son 173 al mes, las horas de antes
         R['hours_step']=await pg.evaluate("onbStep===5&&document.querySelector('.onb .eyebrow').textContent==='Paso 4 de 4'&&document.querySelectorAll('[data-action=onb-hw]').length===4")
         await pg.click('[data-action=onb-hw][data-h="40"]'); await pg.wait_for_timeout(250); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
@@ -59,14 +79,14 @@ async def main():
         R['day_err_text_ok']=err_due=='El día que toca pagar va del 1 al 31.'
         R['day_rejected']={}
         for dia in ('','0','32','1a'):
-            if await pg.locator('#onbDay').count(): await pg.select_option('#onbDay',dia)
+            await elegir_dia(pg,dia)
             await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
             R['day_rejected'][repr(dia)]=await pg.evaluate("[onbStep,document.getElementById('onbErr').textContent]")
         # v7.116 · 6bu.19 y 116-Q26: la bienvenida deja wz_err_due y dice day_range con el día vacío o fuera de 1–31 (wz_err_due queda para la deuda)
         DAY_RANGE='El día de pago va del 1 al 31.'
         R['day_rejected_ok']=all(v[0]==4 and v[1]==DAY_RANGE for v in R['day_rejected'].values())
         R['day_rejected_ok']=R['day_rejected_ok'] and await pg.locator('#onbDay').count()==1
-        if await pg.locator('#onbDay').count(): await pg.select_option('#onbDay','15')
+        await elegir_dia(pg,'15')
         await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
         R['day_15_advances']=await pg.evaluate("onbStep===5")
         await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(400)
@@ -92,5 +112,12 @@ async def main():
         R['errors_en']=errs; await ctx.close(); await b.close()
         print(json.dumps(R,ensure_ascii=False,indent=0))
         malos=[k for k,v in R.items() if v is False or ((k.startswith('errors') or k=='underwater_errors') and v)]   # spec 6l N: ahora falla con código de salida si algo da False
+        booleanos=[k for k,v in R.items() if isinstance(v,bool)]
+        consolas=[k for k in R if k.startswith('errors') or k=='underwater_errors']
+        bien=sum(R[k] is True for k in booleanos)+sum(not R[k] for k in consolas)
+        print(f'onbtest: {bien} de {len(booleanos)+len(consolas)} controles')
         assert not malos, malos
-asyncio.run(main())
+try:
+    asyncio.run(main())
+finally:
+    if MUTANTE_FILE and _os.path.exists(MUTANTE_FILE): _os.remove(MUTANTE_FILE)

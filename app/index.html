@@ -2653,6 +2653,25 @@ html:not(.v8-consejo-caja) #view .cr-hoja #dayTip{background:transparent!importa
 #sheet .dn-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 0;border-top:1px solid var(--cr-hair);border-bottom:1px solid var(--cr-hair);text-decoration:none}
 #sheet .dn-acc{font:500 17px/24px var(--cr-ui);font-variant-ligatures:none;color:var(--cr-indigo)} /* sin ligadura: «Ko-fi» es un nombre y la «fi» no se junta */
 #sheet .dn-chev{font:500 22px/22px var(--cr-ui);color:var(--cr-indigo)}
+
+/* v8 · v8/css/83-lo-que-viene.css */
+/* spec 6v8.48 · «Lo que viene», cerrado y sin animación. */
+#view .viene48{margin-top:18px;width:100%}
+#view .viene48-b{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;background:transparent;color:var(--cr-muted);font:600 12px/16px var(--cr-ui,var(--ui));letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#view .viene48-f{color:#B5C6FF;font:22px/1 var(--cr-ui,var(--ui));transform:rotate(90deg)}
+#view .viene48-b[aria-expanded="true"] .viene48-f{transform:rotate(-90deg)}
+#view .viene48-l{display:grid;gap:12px;margin:-2px 0 0;padding:0;list-style:none}
+#view .viene48-l[hidden]{display:none}
+#view .viene48-l li{position:relative;padding-left:24px;color:var(--cr-ink);font:400 17px/24px var(--cr-ui,var(--ui))}
+#view .viene48-l li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;box-sizing:border-box;border:1.5px solid var(--cr-muted);border-radius:50%}
+
+/* v8 · v8/css/84-ya-pagaste.css */
+/* spec 6v8.54 · filas de la hoja de pagos anteriores */
+#sheet .q54-filas{margin:12px 0 20px}
+#sheet .q54-fila{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 0;border-bottom:1px solid var(--hair);cursor:pointer}
+#sheet .q54-fila input{flex:0 0 24px;width:24px;height:24px;margin:0}
+#sheet .q54-fila span{min-width:0;overflow-wrap:anywhere}
+#sheet .q54-fila small{display:block;margin-top:3px;color:var(--muted)}
 /*v8:css:fin*/
 </style>
 </head>
@@ -5605,7 +5624,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
          más pequeño que la tarjeta y el orden por la más pequeña se pasa a él con la tarjeta todavía viva. */
       const hits=m=>{const h=[];simulate(W,wiz.budget,m,{hits:h});return h;},tiny=hourly()>0?Math.abs(dh)<1:Math.abs(diff)<1000;
       /* v7.27 · arranca elegido el orden que ya tenías (Revisar mi plan, 6e7 A) o, con el plan sin armar, el sugerido */
-      if(!wiz.picked)wiz.pick=needsPlan()?(recA?'avalanche':'snowball'):(S.method||'snowball'); /* v7.58 · D5 · ya no se elige en la pantalla: la primera vez va el sugerido; con el plan armado, el tuyo (arreglo 3 de 6l S). wiz.picked solo lo fijan las pruebas para mirar el otro camino sin elegirlo */
+      if(!wiz.picked)wiz.pick=needsPlan()?(recA?'avalanche':'snowball'):(S.method||'snowball'); /* D5: la primera vez va el sugerido; al revisar o volver de una elección, el camino que quedó en wiz.pick */
       /* 6l · Camino C (spec 6l A, F4): una deuda sugerida, el porqué en plata, un botón «Dale, por esa» y la otra en una fila-puerta.
          Al revisar un plan ya armado, arriba va la tuya («Seguir con…») y la sugerida pasa a la fila-puerta. Si los dos órdenes son el mismo, no hay fila-puerta. */
       const sug=recA?'avalanche':'snowball',pick=wiz.pick,other=pick==='avalanche'?'snowball':'avalanche',me=wizTarget(pick,W),ot=wizTarget(other,W);
@@ -5946,7 +5965,7 @@ function shWhatIf(k='extra'){const tg=targetDebt(),nx0=moreNobody();if(nx0&&k===
       else if(clr.length)out=wiLine(t(clr.length>1?'wi_paidn':'wi_paid1',{name:names,names}))+nums()+how;
       /* cierre de v7.60 (D1) · con solo compras a cuotas no hay una deuda a la que "vaya" esa plata: sin «Va a {name}.», solo las cajitas */
       else out=(cuo?'':wiLine(t('wi_goes',{name:(x=>x?esc(x.name):'—')(nx!=null?S.debts[nx]:tg)})))+nums();}}
-    else if(k==='raise'){const amt=S.salary*wiPct($('wAmt').value)/100,half=amt/2,mostrado=Math.round(amt),plan=Math.floor(mostrado/2),tuyo=mostrado-plan;const R=simulate(S.debts,S.budget+half,S.method);const n=Math.max(0,P.months-R.months);out=!P.ok||!R.ok?t('wi_no_plan'):C([[t('wi_more'),money(amt)],[t('wi_plan'),money(plan)],[t('wi_yours'),money(tuyo)],...(n>0?[[t('wi_sooner'),wiMo(n)]]:[])])+(n>0?'':wiSame());} /* v7.65 · 6n.11 (T5): «Más al mes», «Va al plan», «Para vos» y «Terminás antes» solo con meses de más; H9 · 6bu.22: plan y Para vos son enteros de M y simulate conserva half */
+    else if(k==='raise'){const amt=S.salary*wiPct($('wAmt').value)/100,mostrado=Math.round(amt),plan=Math.floor(mostrado/2),tuyo=mostrado-plan;const R=simulate(S.debts,S.budget+plan,S.method);const n=Math.max(0,P.months-R.months),tarde=Math.max(0,R.months-P.months);out=!P.ok||!R.ok?t('wi_no_plan'):C([[t('wi_more'),money(amt)],[t('wi_plan'),money(plan)],[t('wi_yours'),money(tuyo)],...(n>0?[[t('wi_sooner'),wiMo(n)]]:tarde>0?[[t('wi_later'),wiMo(tarde)]]:[])])+(n>0||tarde>0?'':wiSame());} /* v7.65 · 6n.11 (T5): «Más al mes», «Va al plan», «Para vos» y «Terminás antes» solo con meses de más; H9 · 6bu.22: simulate usa el plan entero mostrado y wi_later cubre un final más tarde */
     else if(k==='surprise'){const f=S.fund.balance;if(f>=v)out=S.essentials>0?wiLine(t('wi_cover_t'))+C([[t('wi_left'),money(f-v)],[t('wi_lasts'),monthsText((f-v)/S.essentials),t('wi_of_ess')]]):t('until_need_ess');else if(!P.ok)out=t('wi_no_plan');else{const rest=v-f;const R=simulate(S.debts,S.budget,S.method,{oneTime:-rest});const dm=R.ok?R.months-P.months:0;out=!R.ok?t('wi_surprise_never') /* v7.116 · spec 6bu.23 (b2-10, 116-Q24) · el plan de hoy termina (P.ok, arriba) y con el gasto ya no: la culpa es del gasto */:C([[t('wi_cover'),money(f)],[t('wi_rest'),money(rest)],...(dm>0?[[t('wi_later'),wiMo(dm)]]:[])])+(dm>0?'':wiSame());}}
     else{const need=S.essentials+mins();out=!(S.essentials>0)?t('until_need_ess'):S.fund.balance>0?C([[t('wi_cover'),monthsText(S.fund.balance/need),t('wi_job_sub')]])+`<p class="body wi-t">${t('wi_job_t')}</p>`:t('wi_job_zero');}
     {const wr=$('wRes');wr.innerHTML=out;wr.classList.toggle('wi-plain',caj>0);fitPairs(wr);}}; /* v7.65 · 6n.11: con cajitas, sin la caja de color alrededor (como la maqueta, pxPlain). v7.65.1: se decide por las cajitas que se pusieron, no buscando «wi-caj» en el HTML, que trae los nombres de las deudas */
@@ -6097,6 +6116,12 @@ function cleanPays(o){if(o&&Array.isArray(o.payments))o.payments.forEach(p=>{if(
 function mesNext(dt){const m=typeof dt==='string'&&/^(\d{4})-(\d{2})-\d{2}$/.exec(dt);if(!m||+m[2]<1||+m[2]>12)return null;return +m[2]===12?String(+m[1]+1).padStart(4,'0')+'-01':m[1]+'-'+String(+m[2]+1).padStart(2,'0');}
 /* v7.45 · lo que llega de otro teléfono o de un archivo se revisa antes de usarlo (spec 6j, cri-03 parte 2). Esquema sacado de las 60 versiones
    de git y probado con 3.994 estados reales. Lo obligatorio es lo que, si falta, tumba la app; lo opcional se revisa solo si viene; lo desconocido se acepta. */
+function okAntes(p,o){
+  if(p.antes!==1||p.extra||p.pre||typeof p.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(p.date))return false;
+  const hoy=localISO(),dt=new Date(p.date+'T12:00:00');if(!isFinite(dt)||localISO(dt)!==p.date||!(p.date<hoy))return false;
+  let lo=hoy.slice(0,7);if(okStart(o.startAt))lo=o.startAt.slice(0,7);else{const ds=(o.payments||[]).map(x=>x&&x.date).filter(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();if(ds.length){const d=today(),y0=localISO(new Date(d.getFullYear()-1,d.getMonth(),1)).slice(0,7),m=ds[0].slice(0,7);lo=m<y0?y0:m>lo?lo:m;}}
+  return p.date.slice(0,7)>=lo;
+}
 function okShared(o){cleanNew(o); /* v7.116 · lo nuevo que llega roto se ignora; no rechaza el plan ni el archivo */const I=/^[\w-]{1,40}$/,D=/^(\d{4,6}-\d\d-\d\d)?$/,ob=x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&!Object.prototype.hasOwnProperty.call(x,'__proto__'),n=x=>x==null||typeof x==='number'&&isFinite(x),
   s=x=>x===undefined||typeof x==='string',id=x=>typeof x==='string'&&I.test(x)&&!(x in {}),dt=x=>typeof x==='string'&&(D.test(x)||/^\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,6}$/.test(x)),ns=(e,ks)=>ks.every(k=>n(e[k])),p0=x=>x==null||typeof x==='number'&&isFinite(x)&&x>=0,ps=(e,ks)=>ks.every(k=>p0(e[k])),rq=(e,ks)=>ks.every(k=>e[k]!==undefined),L=(x,f)=>Array.isArray(x)&&x.every(e=>ob(e)&&id(e.id)&&f(e));
   const okD=d=>s(d.name)&&(d.type===undefined||typeof d.type==='string'&&/^[a-z_]{1,20}$/.test(d.type))&&ns(d,['due'])&&ps(d,['balance','apr','min','ins'])&&(d.type!=='cuotas'||!(d.apr>0)&&d.min>0);
@@ -6106,7 +6131,7 @@ function okShared(o){cleanNew(o); /* v7.116 · lo nuevo que llega roto se ignora
     &&L(o.debts,okD) /* spec 6l · una compra a cuotas llega con tasa 0 y su cuota; si no, no entra */
     &&(o.onbGone==null||ob(o.onbGone)&&id(o.onbGone.id)&&okD(o.onbGone)&&rq(o.onbGone,['balance','min','apr'])&&typeof o.onbGone.due==='number'&&typeof o.onbGone.o0==='number'&&isFinite(o.onbGone.o0)&&o.onbGone.o0>0&&p0(o.onbGone.m0)) /* 23 · lo guardado de la que se fue: la misma forma que una deuda, con o0 > 0 */
     &&(o.onbNo===undefined||typeof o.onbNo==='boolean') /* revisión de v7.55 (e23-05) · la marca de «la quitaste a mano» */
-    &&L(o.payments,p=>(p.debt===undefined||id(p.debt))&&dt(p.date)&&typeof p.total==='number'&&p.interest!==null&&p.ins!==null&&ps(p,['total','interest','ins'])&&s(p.name)&&(p.gave===undefined||Array.isArray(p.gave)&&p.gave.every(id))&&(p.pre===undefined||p.pre===1)&&(p.to===undefined||id(p.to))&&(p.all===undefined||p.all===1)&&(p.grp===undefined||id(p.grp))&&(p.cero===undefined||typeof p.cero==='number'&&p.cero>0&&p.cero<DEUDA_EN_CERO)&&(p.red===undefined||typeof p.red==='number'&&p.red>0&&p.red<1)) /* v7.70.2 · 6t.5 punto 6 · v7.82.1 · 6y.2 · cero: los céntimos que un pago dejó en 0 */ /* v7.59 · D1 · las marcas del pago de antes del plan */
+    &&L(o.payments,p=>(p.debt===undefined||id(p.debt))&&dt(p.date)&&typeof p.total==='number'&&p.interest!==null&&p.ins!==null&&ps(p,['total','interest','ins'])&&s(p.name)&&(p.antes===undefined||okAntes(p,o))&&(p.gave===undefined||Array.isArray(p.gave)&&p.gave.every(id))&&(p.pre===undefined||p.pre===1)&&(p.to===undefined||id(p.to))&&(p.all===undefined||p.all===1)&&(p.grp===undefined||id(p.grp))&&(p.cero===undefined||typeof p.cero==='number'&&p.cero>0&&p.cero<DEUDA_EN_CERO)&&(p.red===undefined||typeof p.red==='number'&&p.red>0&&p.red<1)) /* v7.70.2 · 6t.5 punto 6 · v7.82.1 · 6y.2 · cero: los céntimos que un pago dejó en 0 */ /* v7.59 · D1 · las marcas del pago de antes del plan */
     &&L(o.yearly,y=>s(y.name)&&ns(y,['month'])&&ps(y,['amount'])&&(y.paid===undefined||dt(y.paid))&&(y.next===undefined||y.next===1)) /* v7.70.2 · 6t.5 punto 6 */
     &&ob(o.fund)&&rq(o.fund,['balance','monthly'])&&ps(o.fund,['balance','monthly'])&&(o.fund.log===undefined||L(o.fund.log,x=>dt(x.date)&&n(x.amount)&&(x.gave===undefined||Array.isArray(x.gave)&&x.gave.every(id))))
     &&o.payments.every(p=>typeof p.interest==='number'&&typeof p.ins==='number')&&o.debts.every(d=>rq(d,['balance','min','apr'])&&typeof d.due==='number')&&o.yearly.every(y=>rq(y,['amount'])&&typeof y.month==='number') /* v7.51 · V750-7 · una clave que falta pasaba donde null no pasa (rc-06, a3 incompleto): un pago sin interest o ins, o una deuda sin balance, ponían «NaN h»; un gasto sin mes, «Marchamo undefined». Ahora tienen que venir. Los de los pagos, el día de la deuda y el mes del gasto tienen que ser números. Un monto de la deuda o del gasto en null sigue entrando y cuenta como 0, igual que el ahorro en R1-02 (v7.45: así quedaron los de 309 dígitos en 20 versiones viejas). El ahorro sin balance ya lo rechaza rq (R1-02) */
@@ -6257,7 +6282,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-exit':wiz=null;render();break;
     case 'wiz-back':wizBack();break;
     case 'wiz-next':wizNext();break;
-    case 'wiz-choose':wizDir='fwd';wiz.method=b.dataset.m;wiz.step=5;render();break;
+    case 'wiz-choose':wizDir='fwd';wiz.picked=true;wiz.pick=wiz.method=b.dataset.m;wiz.step=5;render();break;
     case 'wiz-pre':wizDir='fwd';wiz.preTo=b.dataset.id;render();break; /* v7.59 · D1 · la respuesta a «¿A qué deuda fue?» */
     case 'wiz-finish':wizFinish();break;
     case 'wiz-rm':{const i=+b.dataset.i;wizDir='none';wiz.debts.splice(i,1);if(wiz.edit===i)wiz.edit=null;else if(wiz.edit>i)wiz.edit--;}render();break;
@@ -6267,7 +6292,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-cancel-edit':if(wiz.ret===5){wizRet();break;}wiz.edit=null;wizDir='none';render();break;
     case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});wizTypeUI(b.dataset.v);break;}
     case 'jar-demo':jarDemo(b.dataset.name);break;
-    case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;const G=last.grp?S.payments.filter(p=>p.grp===last.grp):[last]; /* v7.84 · spec 6aa.3 · un pago repartido se deshace entero, con el monto total en la pregunta */ask(t('undo_confirm',{amount:money(cents(G.reduce((a,p)=>a+p.total,0)))}),t('undo')).then(y=>{if(!y)return;const was=new Set(ACH.filter(a=>a.done()).map(a=>a.id));G.slice().reverse().forEach(last=>{const d=S.debts.find(x=>x.id===last.debt),k=principalOf(last),g=S.onbGone;const z=ceroOf(last);if(d&&isFinite(cents(d.balance+k+z)))d.balance=cents(d.balance+k+z); /* v7.25 · en céntimos: el saldo vuelve exacto · v7.82.1 · 6y.2 · con los céntimos que el pago dejó en 0 (cero) */S.payments=S.payments.filter(p=>p.id!==last.id);if(!d&&g&&typeof g==='object'&&g.id===last.debt&&S.onbNo!==true&&!S.debts.some(isOnbDebt)){S.debts.unshift({...g,onb:true,balance:cents((+g.balance||0)+k+z)});delete S.onbGone;} /* cierre de la revisión de v7.55 (caza 1; 6e5: el saldo vuelve exacto) · el pago que dejó «Faltan de anotar» en cero se la había llevado: Deshacer la trae de vuelta con su mismo id, y dropOnb (abajo) le pone lo que falta y su pago en proporción, igual que antes de pagar. Quitada a mano (onbNo): no vuelve */}); /* v7.84 · 6aa.3 · de la última parte a la primera */dropOnb(); /* revisión 2 · deshacer el pago que dejó una deuda propia en 0 */S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);if(!a)return false;const dio=last.gave?last.gave.includes(id):was.has(id);return !dio||a.done();}); /* v7.25 · solo se van los stickers que ese pago dio (pagos viejos sin «gave»: los que dejaron de cumplirse) */save();render(true);if(sheetOpen()&&SHCUR&&SHCUR.k==='pays'){if(paysSorted().length)shPays();else closeSheet();} /* v7.111 · 6bj.2 (A2): la hoja del historial queda al día; sin pagos se cierra */toast(t('undo_done'));});break;}
+    case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;const G=last.grp?S.payments.filter(p=>p.grp===last.grp):[last]; /* v7.84 · spec 6aa.3 · un pago repartido se deshace entero, con el monto total en la pregunta */ask(t('undo_confirm',{amount:money(cents(G.reduce((a,p)=>a+p.total,0)))}),t('undo')).then(y=>{if(!y)return;const was=new Set(ACH.filter(a=>a.done()).map(a=>a.id));G.slice().reverse().forEach(last=>{const d=S.debts.find(x=>x.id===last.debt),k=last.antes===1?0:principalOf(last),g=S.onbGone;const z=last.antes===1?0:ceroOf(last);if(d&&isFinite(cents(d.balance+k+z)))d.balance=cents(d.balance+k+z); /* v7.25 · en céntimos: el saldo vuelve exacto · v7.82.1 · 6y.2 · con los céntimos que el pago dejó en 0 (cero) */S.payments=S.payments.filter(p=>p.id!==last.id);if(!d&&g&&typeof g==='object'&&g.id===last.debt&&S.onbNo!==true&&!S.debts.some(isOnbDebt)){S.debts.unshift({...g,onb:true,balance:cents((+g.balance||0)+k+z)});delete S.onbGone;} /* cierre de la revisión de v7.55 (caza 1; 6e5: el saldo vuelve exacto) · el pago que dejó «Faltan de anotar» en cero se la había llevado: Deshacer la trae de vuelta con su mismo id, y dropOnb (abajo) le pone lo que falta y su pago en proporción, igual que antes de pagar. Quitada a mano (onbNo): no vuelve */}); /* v7.84 · 6aa.3 · de la última parte a la primera */dropOnb(); /* revisión 2 · deshacer el pago que dejó una deuda propia en 0 */S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);if(!a)return false;const dio=last.gave?last.gave.includes(id):was.has(id);return !dio||a.done();}); /* v7.25 · solo se van los stickers que ese pago dio (pagos viejos sin «gave»: los que dejaron de cumplirse) */save();render(true);if(sheetOpen()&&SHCUR&&SHCUR.k==='pays'){if(paysSorted().length)shPays();else closeSheet();} /* v7.111 · 6bj.2 (A2): la hoja del historial queda al día; sin pagos se cierra */toast(t('undo_done'));});break;}
     case 'backup':bkDownload();break; /* revisión de v7.55 (k22-08) · el archivo se puede restaurar en la versión anterior */
     case 'csv':downloadFile('homecoming-pagos.csv',csv(),'text/csv');break;
     case 'restore':$('restoreFile').click();break;
@@ -9462,6 +9487,90 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   addEventListener('resize', () => { const soloAlto = innerWidth === vw && innerHeight !== vh; vw = innerWidth; vh = innerHeight; if (!soloAlto) correr(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(correr);
   correr();
+})();
+
+/* v8 · v8/js/83-lo-que-viene.js */
+/* spec 6v8.48 · «Lo que viene» al pie de Ajustes. */
+(function () {
+  if (typeof t !== 'function' || typeof esc !== 'function') return;
+  const q = (s, r) => (r || document).querySelector(s);
+  const CLAVES = ['pp_v_resp', 'pp_v_tel', 'pp_v_par'];
+  function reacomodar() { dispatchEvent(new Event('resize')); }
+  function correr() {
+    const scr = q('#view .set-scr[data-aj]');
+    if (!scr || q('#viene48', scr)) return;
+    const ayuda = q('.aj-grupo[data-g="ayuda"]', scr);
+    if (!ayuda) return;
+    const caja = document.createElement('section'); caja.id = 'viene48'; caja.className = 'viene48';
+    caja.innerHTML = `<button type="button" class="viene48-b" aria-expanded="false" aria-controls="viene48-list"><span>${esc(t('pp_next_t'))}</span><span class="viene48-f" aria-hidden="true">›</span></button><ul class="viene48-l" id="viene48-list" hidden>${CLAVES.map(k => `<li data-k="${k}">${esc(t(k))}</li>`).join('')}</ul>`;
+    ayuda.after(caja);
+    const boton = q('.viene48-b', caja), lista = q('.viene48-l', caja);
+    boton.addEventListener('click', () => {
+      const abierto = boton.getAttribute('aria-expanded') !== 'true';
+      boton.setAttribute('aria-expanded', String(abierto)); lista.hidden = !abierto; reacomodar();
+    });
+    reacomodar();
+  }
+  (window.__v8runs = window.__v8runs || []).push(correr);
+  new MutationObserver(correr).observe(document.getElementById('view'), { childList: true, subtree: true });
+  correr();
+})();
+
+/* v8 · v8/js/84-ya-pagaste.js */
+/* spec 6v8.54 · Al terminar Armá tu plan, pagos anteriores ya anotados. */
+(function () {
+  if (typeof wizFinish !== 'function' || typeof openSheet !== 'function') return;
+  Object.assign(I18N.es, {
+    q54_t: '¿Ya pagaste alguna de estas este mes?',
+    q54_lead: 'Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia.'
+  });
+  Object.assign(I18N.en, {
+    q54_t: 'Did you already pay any of these this month?',
+    q54_lead: "They were due before today. Check the ones you already paid and I won't ask for them again. The balance you entered stays the same."
+  });
+  const fechaDe = d => {
+    const n = today();
+    return localISO(new Date(n.getFullYear(), n.getMonth(), dueThisMonth(d)));
+  };
+  const candidatas = (deudas, idsNuevas) => {
+    const ids = new Set(idsNuevas), ym = localISO().slice(0, 7), dia = today().getDate();
+    return deudas.filter(d => ids.has(d.id) && d.balance > 0 && !isOnbDebt(d) && dueThisMonth(d) < dia && !monthRegular(d, ym).length)
+      .sort((a, b) => dueThisMonth(a) - dueThisMonth(b));
+  };
+  const pagoAntes = d => {
+    const cuotas = debtType(d) === 'cuotas', total = cuotas ? cents(d.min) : Math.ceil(d.min - .005), ins = debtType(d) === 'loan' ? (+d.ins || 0) : 0;
+    const B = +d.balance || 0, apr = +d.apr || 0, S0 = (B + total - ins) / (1 + apr / 1200);
+    let interest = cuotas ? 0 : estInterest(S0, apr, S.cur);
+    if (!cuotas) {
+      const disponible = total - ins;
+      interest = disponible <= 0 ? 0 : interest >= disponible ? disponible : interest;
+    }
+    return { id: uid(), debt: d.id, date: fechaDe(d), total, interest, ins, antes: 1 };
+  };
+  function hoja(deudas) {
+    const n = today();
+    const filas = deudas.map(d => {
+      const dia = dueThisMonth(d), fecha = t('date_dm', { day: ordDay(dia), month: monthName(n.getMonth()) });
+      return `<label class="q54-fila"><input type="checkbox" data-q54="${esc(d.id)}"><span>${esc(d.name)}<small>${t('focus_body_late', { date: fecha })}</small></span></label>`;
+    }).join('');
+    openSheet(`<h3>${t('q54_t')}</h3><p class="body">${t('q54_lead')}</p><div class="q54-filas">${filas}</div><div class="btnrow"><button class="btn wide" id="q54Save">${t('save')}</button></div>`, { k: 'q54', f: () => hoja(deudas) });
+    document.getElementById('q54Save').addEventListener('click', () => {
+      const marcadas = new Set([...document.querySelectorAll('[data-q54]:checked')].map(x => x.dataset.q54));
+      deudas.filter(d => marcadas.has(d.id)).forEach(d => S.payments.push(pagoAntes(d)));
+      save(true); closeSheet(true); render(true);
+    });
+  }
+  const terminar = wizFinish;
+  wizFinish = function () {
+    if (!wiz || !Array.isArray(wiz.debts)) return terminar.apply(this, arguments);
+    const viejas = new Set(((wiz.base && wiz.base.debts) || []).map(d => d.id));
+    const nuevas = wiz.debts.filter(d => !viejas.has(d.id) && !isOnbDebt(d)).map(d => d.id);
+    const resultado = terminar.apply(this, arguments), deudas = candidatas(S.debts, nuevas);
+    if (deudas.length) hoja(deudas);
+    return resultado;
+  };
+  window.__q54Pago = pagoAntes;
+  window.__q54Candidatas = candidatas;
 })();
 /*v8:js:fin*/
 </script>

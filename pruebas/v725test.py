@@ -258,7 +258,7 @@ async def main():
     for tema,want in (('dark',['rgb(37, 43, 58)','rgb(246, 241, 231)']),('light',['rgb(37, 43, 58)','none'])):
       ctx,pg,errs=await nueva(tema=tema)
       await estado(pg,tb='progress')
-      await pg.wait_for_timeout(5500)  # v7.36: tarrito de ChatGPT; los lentes vacíos quedan oscuros, de noche con borde crema
+      await pg.wait_for_timeout(5500)  # v7.36: tarrito de otro agente; los lentes vacíos quedan oscuros, de noche con borde crema
       J=await pg.evaluate(JARM+"(0)")
       R[f'jar_lens_{tema}']=J['p'] and J['lid'] and J['dark']>15000 and (J['cream']>14000 if tema=='dark' else True)
       R[f'errors_jar_{tema}']=errs; await ctx.close()

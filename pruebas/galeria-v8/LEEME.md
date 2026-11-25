@@ -31,9 +31,9 @@ Para una parte: `ESTADOS=base,pro VISTAS=month,total TEMAS=light node galeria.cj
 
 ## Los estados
 
-El PRO prendido cobra por quincena, para que salga la hoja de la quincena.
+El estado con grupos cobra por quincena, para que salga la hoja de la quincena.
 
-Los 9 que pidió la directora (14 nov 07:50Z): **no alcanza**, **PRO prendido**, **PRO apagado** (dos: nunca prendido, y prendido y vuelto a apagar con grupos guardados), **sin datos**, **error** (dos: el teléfono no guarda; los datos guardados están rotos), **primer uso**, **con cuotas**, **con ahorro en 0**, **fila mayor que el ingreso** (lo básico ₡1,600,000 con ₡1,450,000 al mes).
+Los 9 que pidió la directora (14 nov 07:50Z): **no alcanza**, **con grupos**, **sin grupos guardados**, **sin datos**, **error** (dos: el teléfono no guarda; los datos guardados están rotos), **primer uso**, **con cuotas**, **con ahorro en 0**, **fila mayor que el ingreso** (lo básico ₡1,600,000 con ₡1,450,000 al mes).
 
 «No alcanza» es el ejemplo «tight» de la app: le llegan ₡650,000 y lo básico (₡450,000) más las deudas (₡243,000) dan más; Hoy y Tu plata dicen «No alcanza por ₡43,000». En Deudas no se ve: el pago al mes sí cubre los mínimos.
 

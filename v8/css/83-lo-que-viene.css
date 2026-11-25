@@ -1,0 +1,9 @@
+/* spec 6v8.48 · «Lo que viene», cerrado y sin animación. */
+#view .viene48{margin-top:18px;width:100%}
+#view .viene48-b{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;background:transparent;color:var(--cr-muted);font:600 12px/16px var(--cr-ui,var(--ui));letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#view .viene48-f{color:#B5C6FF;font:22px/1 var(--cr-ui,var(--ui));transform:rotate(90deg)}
+#view .viene48-b[aria-expanded="true"] .viene48-f{transform:rotate(-90deg)}
+#view .viene48-l{display:grid;gap:12px;margin:-2px 0 0;padding:0;list-style:none}
+#view .viene48-l[hidden]{display:none}
+#view .viene48-l li{position:relative;padding-left:24px;color:var(--cr-ink);font:400 17px/24px var(--cr-ui,var(--ui))}
+#view .viene48-l li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;box-sizing:border-box;border:1.5px solid var(--cr-muted);border-radius:50%}

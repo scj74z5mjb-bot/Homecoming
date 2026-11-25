@@ -138,7 +138,7 @@ async def main():
     R['fund_next_step_month']='Siguiente paso' in cj and '₡390,000' in cj and '₡520,000' not in cj and 'Siguiente paso: un mes' in await pg.inner_text('#sheetBody h3')
     await pg.evaluate("closeSheet(true)"); await w(pg)
     coin=await pg.evaluate("burstCoin(0)")
-    R['burst_coins_are_jar_coins']=await pg.evaluate("WEBP.coin.day") in coin and '¢' in coin and '₡' not in coin  # v7.38: la moneda sola de ChatGPT con ¢ encima (v7.31: ¢ solo en estas monedas)
+    R['burst_coins_are_jar_coins']=await pg.evaluate("WEBP.coin.day") in coin and '¢' in coin and '₡' not in coin  # v7.38: la moneda sola de otro agente con ¢ encima (v7.31: ¢ solo en estas monedas)
     sp=await pg.evaluate("(()=>{loadDemo('split');const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');return [firstToFall(S.debts,Sn,'snowball').name,firstToFall(S.debts,A,'avalanche').name]})()")
     R['split_first_differs']=sp[0]!=sp[1]
     await pg.evaluate("save();tab='debts';render()"); await w(pg)

@@ -79,7 +79,7 @@ const QUE_SE_VE = () => {
   const h = txt(document.querySelector('#view h1') || document.querySelector('#view h2'));
   const tipo = conf ? 'confirmacion' : sh ? 'hoja' : wz ? 'arma-tu-plan' : scr ? 'ajustes' : onbm ? 'bienvenida' : 'pestaña';
   // la clave del diccionario cuyo texto es este (exacto, o con sus {marcadores} como comodines; gana el texto fijo más largo)
-  const claveI18n = s => { if (!s) return ''; let D = {}; try { D = I18N[S.lang] || {}; } catch (e) {}
+  const claveI18n = s => { if (!s) return ''; let D = {}; try { D = Object.assign({}, I18N.es, I18N.en, I18N[S.lang] || {}); } catch (e) {}
     const limpio = v => String(v).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
     let mejor = '', largo = -1;
     for (const [k, v] of Object.entries(D)) { if (typeof v !== 'string') continue; const l = limpio(v); if (!l) continue;
@@ -101,9 +101,10 @@ const QUE_SE_VE = () => {
   return { tipo, tab: tb, titulo, clave, id, recorrido: tr };
 };
 
-// lo que dice la pantalla (la hoja abierta, o la pestaña), para que comprobar.cjs lea que el estado se ve
+// lo que dice la pantalla y, si está abierto, el recorrido que la persona ve encima
 const TEXTO = () => { const sh = document.querySelector('#sheet.open') || document.querySelector('#confirm.open') || document.querySelector('#view');
-  return (sh && sh.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 1500); };
+  const tour = document.querySelector('#tour');
+  return [sh, tour].filter(Boolean).map(e => e.innerText || '').join(' ').replace(/\s+/g, ' ').trim().slice(0, 1500); };
 
 // fotos de lo que se ve: la pantalla, y si lo abierto se desliza, más partes hacia abajo (hasta MAX_PARTES)
 const MAX_PARTES = +(process.env.MAX_PARTES || 6);

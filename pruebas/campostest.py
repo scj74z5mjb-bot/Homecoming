@@ -1,5 +1,5 @@
 import os as _os
-APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+APP=_os.environ.get('APP') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
 # v7.50 · campos con letras y números raros (docs/investigacion/2026-09-30/campos/PLAN.md, lista a).
 # Cada caso lleva el id del arreglo y falla con v7.49. SOLO=a1 corre uno.
@@ -25,7 +25,11 @@ async def main():
     async def hasta_final(pg):
       for _ in range(10):
         acts=await pg.evaluate("[...document.querySelectorAll('#view [data-action]')].map(e=>e.dataset.action)")
-        if 'wiz-finish' in acts: await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500); return
+        if 'wiz-finish' in acts:
+          await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
+          q54=await pg.locator('#sheet.open #q54Save').count()>0
+          if q54: await pg.click('#q54Save'); await pg.wait_for_timeout(300)
+          return q54
         if 'wiz-choose' in acts:
           # Camino C (spec 6l): la fila-puerta cambia la deuda de arriba (no sale si los dos órdenes son el mismo); el botón confirma
           if await pg.evaluate("!!document.querySelector('[data-action=wiz-pick]')"): await pg.click('[data-action=wiz-pick]'); await pg.wait_for_timeout(250)
@@ -44,9 +48,9 @@ async def main():
       for nm,bal in (('Todas mis deudas','620000'),('  All my debts  ','300000')):
         await pg.fill('#wName',nm); await pg.fill('#wBal',bal); await pg.fill('#wApr','30'); await pg.fill('#wMin','40000'); await pg.select_option('#wDue','10')
         await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
-      await hasta_final(pg)
+      R['q54_a1_sale']=await hasta_final(pg)
       primero=await pg.evaluate("S.debts.map(d=>d.name)")
-      await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await hasta_final(pg)
+      await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); R['q54_revisar_no_sale']=not await hasta_final(pg)
       await pg.reload(); await pg.wait_for_timeout(500)
       despues=await pg.evaluate("S.debts.map(d=>d.name)")
       R['a1']={'primero':primero,'despues':despues}
@@ -55,9 +59,10 @@ async def main():
       ctx2,pg2,e2=await nueva(); await bienvenida(pg2)
       await pg2.evaluate("wizOpen()"); await pg2.wait_for_timeout(250); await pg2.click('[data-action=wiz-next]'); await pg2.wait_for_timeout(250)
       await pg2.fill('#wName','Tarjeta BCR'); await pg2.fill('#wBal','850000'); await pg2.fill('#wApr','38'); await pg2.fill('#wMin','60000'); await pg2.select_option('#wDue','8')
-      await pg2.click('[data-action=wiz-add]'); await pg2.wait_for_timeout(250); await hasta_final(pg2)
+      await pg2.click('[data-action=wiz-add]'); await pg2.wait_for_timeout(250); R['q54_control_sale']=await hasta_final(pg2)
       R['a1_control']=await pg2.evaluate("S.debts.map(d=>d.name)")
       assert R['a1_control']==['Tarjeta BCR'],R['a1_control']
+      assert R['q54_a1_sale'] and R['q54_control_sale'] and R['q54_revisar_no_sale'],R
       allerr+=errs+e2; await ctx.close(); await ctx2.close()
 
     # a2 · pagos imposibles no se guardan y Deshacer devuelve el saldo exacto (g3-X1, g8-A4)

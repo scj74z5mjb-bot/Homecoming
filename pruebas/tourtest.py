@@ -67,7 +67,7 @@ from playwright.async_api import async_playwright
 
 HOY='2026-10-01T13:53:00-06:00'
 SOLO=_os.environ.get('SOLO')
-TAMANOS=((320,568),(390,664),(430,751))   # 390×664 y 430×751: la app dentro del visor de artefactos de Claude (lo que grabó Wilmer)
+TAMANOS=((320,568),(390,664),(430,751))   # 390×664 y 430×751: la app dentro del visor del artefacto (lo que grabó Wilmer)
 TEMAS=('light','dark')
 PASOS=(('today',5),('debts',3),('savings',3),('progress',2))   # v8 · 6v8.29 (fila 39): «Anotar» es el 4.º paso de Hoy y el 3.º de Tu plata
 B=8   # v8 · 6v8.29 regla 1: el marco queda a 8 px o más de los bordes de la pantalla
@@ -526,7 +526,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
       R['reducir']=res
 
     # 6) «Tu plan»: la cajita (de «TU PLAN» a «Pagás…», ronda 2 del adversario) y «Lo que te queda» entera.
-    #    Donde caben (390 × 664, 430 × 751, 440 × 720: el visor de Claude en el 17 Pro Max), enteras dentro del marco, el marco cerrado y la tarjeta sin tocarlo.
+    #    Donde caben (390 × 664, 430 × 751, 440 × 720: el visor del artefacto en el 17 Pro Max), enteras dentro del marco, el marco cerrado y la tarjeta sin tocarlo.
     #    Donde no (320 × 568), lo muy alto: el marco cierra encima de la tarjeta, entre dos filas (ninguna línea cortada por la raya de abajo), y ninguna raya baja
     #    sobre las pestañas. Las filas las mide la prueba por su cuenta (cada línea de texto), no la app
     TARJ="""(()=>{const box=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];},marco=(()=>{const a=document.querySelector('.tour-c0'),z=document.querySelector('.tour-c3');if(a&&z){const p=a.getBoundingClientRect(),q=z.getBoundingClientRect();return [p.left,p.top,q.right,q.bottom];}const h=document.getElementById('tourHole').getBoundingClientRect();return [h.left-3,h.top-3,h.right+3,h.bottom+3];})(),

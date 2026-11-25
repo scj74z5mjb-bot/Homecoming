@@ -52,7 +52,7 @@ if (SOLO.includes('A')) {
 
 const datos = id => { const f = path.join(__dirname, 'datos', id + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; };
 if (SOLO.includes('B')) {
-  const PEDIDOS = ['no alcanza', 'PRO prendido', 'PRO apagado', 'sin datos', 'error', 'primer uso', 'con cuotas', 'con ahorro en 0', 'fila mayor que el ingreso'];
+  const PEDIDOS = ['no alcanza', 'con grupos', 'sin grupos guardados', 'sin datos', 'error', 'primer uso', 'con cuotas', 'con ahorro en 0', 'fila mayor que el ingreso'];
   const hay = new Set(cat.ESTADOS.map(e => e.pedido).filter(Boolean));
   const sinEstado = PEDIDOS.filter(p => !hay.has(p)); if (sinEstado.length) mal('B', `pedidos sin estado: ${sinEstado.join(', ')}`);
   const vivas = S => S.debts.filter(d => d.balance > .005);
@@ -62,6 +62,7 @@ if (SOLO.includes('B')) {
     'sin-datos': d => d.S.debts.length === 0 && d.S.onboarded === true && d.S.fund.balance === 0,
     base: d => d.S.debts.length === 3 && !d.S.pro,
     pro: d => d.S.pro && d.S.pro.on === true && d.S.pro.grp.length === 5 && d.S.pro.g.length > 0,
+    'mas-tarde': d => d.S.salary === 1250000 && d.S.budget === 712500 && d.S.debts.length === 3,
     'pro-apagado': d => d.S.pro && d.S.pro.on === false && d.S.pro.grp.length === 5,
     // lo que dice la app: «No alcanza por {monto}» cuando lo que te llega no cubre lo básico más lo de las deudas (y el ahorro al mes)
     'no-alcanza': d => d.S.salary < d.S.essentials + d.S.budget + (d.S.fund.monthly || 0) && d.S.essentials < d.S.salary,
@@ -74,7 +75,8 @@ if (SOLO.includes('B')) {
     'dos-caminos': d => d.S.debts.length === 3, 'error-no-guarda': d => !!d.S, 'error-datos-rotos': d => { try { JSON.parse(d.crudo); return false; } catch (e) { return true; } },
   };
   // y que se vea: la foto de esa pestaña dice lo que el estado promete (con la galería en disco; si no hay, lo dice D)
-  const VE = { 'no-alcanza': [['pest-savings', 'No alcanza por'], ['pest-today', 'No alcanza por']], 'fila-mayor': [['pest-savings', 'No alcanza por']] }; // «Error: el teléfono no guarda» lo revisa la vista misma (el aviso tiene que ser save_fail)
+  const corto = process.env.IDIOMA === 'en' ? 'Short by' : 'No alcanza por';
+  const VE = { 'no-alcanza': [['pest-savings', corto], ['pest-today', corto]], 'fila-mayor': [['pest-savings', corto]] }; // «Error: el teléfono no guarda» lo revisa la vista misma (el aviso tiene que ser save_fail)
   let resB = null; try { resB = JSON.parse(fs.readFileSync(path.join(SALIDA, 'resultado.json'), 'utf8')); } catch (e) {}
   if (resB) for (const [e, lista] of Object.entries(VE)) for (const [v, frase] of lista) for (const t of C.TEMAS) {
     const f = resB.filas.find(f => f.estado === e && f.vista === v && f.tema === t);
@@ -139,6 +141,7 @@ if (res && SOLO.includes('D')) {
       if (f.consola && f.consola.length) { consola++; if (consola <= 8) mal('D', `error de consola: ${e.id} · ${vid} · ${C.NOMBRE_TEMA[t]}: ${f.consola[0]}`); }
       if (f.resultado === 'ok') {
         conFoto.add(vid);
+        if (/\bPRO\b/.test(f.texto || '')) mal('D', `texto visible con la palabra PRO: ${e.id} · ${vid} · ${t}`);
         if (!f.fotos.length) mal('D', `ok sin fotos: ${e.id} · ${vid} · ${t}`);
         for (const p of f.fotos) {
           const ruta = path.join(SALIDA, p); if (!fs.existsSync(ruta)) { mal('D', `falta el archivo ${p}`); continue; }

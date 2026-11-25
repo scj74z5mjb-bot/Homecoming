@@ -2,7 +2,7 @@
 //  1. Páginas app/terminos.html y app/privacidad.html: el texto visible es el de los .frag.html, párrafo por párrafo y sin nada más que el título;
 //     «San José», sin «[provincia]», «[operador]» ni «[correo]»; «[fecha]» marcado (fondo distinto; de día, durazno #F8DCC8); título, lang="es-CR",
 //     viewport; ninguna URL http(s) cargada ni escrita en script/link/url()/@import; papel y tinta de día, #1A1E29 y #F6F1E7 de noche; columna de 560 px
-//     como máximo y 16 px a los lados; sin desbordes a 320/390/440; contraste de todo texto ≥ 4,5:1, de día y de noche; no están en CORE de sw.js.
+//     como máximo y 16 px a los lados; sin desbordes a 320/390/440; contraste de todo texto ≥ 4,5:1, de día y de noche; ninguna de las tres páginas legales (también app/privacy.html) está en CORE de sw.js.
 //  2. Diccionario: las 8 claves en I18N.es e I18N.en con el texto exacto del spec (lg_onb sin etiquetas, con 2 enlaces); {date} en lg_ver; LEGAL_FECHA = «[fecha]».
 //  3. Bienvenida, primera pantalla (app recién abierta, sin datos): la línea lg_onb debajo de ob_privacy a 4 px (±1), misma letra (13/18, centrada, peso,
 //     familia, color); dos enlaces subrayados a terminos.html y privacidad.html con target=_blank y 44 px o más de toque (medido con elementFromPoint);
@@ -56,6 +56,7 @@ const MUTANTES = {
   8: ['terminos.html: «18 años» → «16 años»', d => cambia(path.join(d, 'terminos.html'), 'Tenés que tener 18 años o más.', 'Tenés que tener 16 años o más.')],
   9: ['privacidad.html de noche con texto de poco contraste', d => cambia(path.join(d, 'privacidad.html'), /<\/head>/i, '<style>@media (prefers-color-scheme:dark){p{color:#4a5060!important}}</style></head>')],
   10: ['sw.js: terminos.html en CORE', d => cambia(path.join(d, 'sw.js'), 'const CORE=["./guia.html",', 'const CORE=["./terminos.html","./guia.html",')],
+  20: ['sw.js: privacy.html en CORE', d => cambia(path.join(d, 'sw.js'), 'const CORE=["./guia.html",', 'const CORE=["./privacy.html","./guia.html",')],
   11: ['index.html con un fetch a otro destino (politica_vs_codigo.py)', d => cambia(path.join(d, 'index.html'), /<\/body>/i, '<script>function nuncaLlamada(){return fetch(OTRO_DESTINO);}</script></body>')],
   12: ['lg_onb (EN) sin los dos enlaces', d => cambia(path.join(d, 'index.html'), "${LINK('terminos.html', 'Terms of Use')} and the ${LINK('privacy.html', 'Privacy Policy')}", 'Terms of Use and the Privacy Policy')],
 };
@@ -176,7 +177,7 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
       ok('1 ninguna URL http(s) cargada', !pg.__red.length, `${k}: ${pg.__red.slice(0, 3).join(' | ')}`);
       consola(k, pg); await ctx.close(); } }
   { const sw = path.join(DIR, 'sw.js'), s = fs.existsSync(sw) ? fs.readFileSync(sw, 'utf8') : ''; const core = (s.match(/const CORE\s*=\s*\[[^\]]*\]/) || [''])[0];
-    ok('1 las páginas no están en CORE de sw.js', !!core && !/terminos\.html|privacidad\.html/.test(core), core.slice(0, 200) || 'no encontré CORE'); }
+    ok('1 las páginas no están en CORE de sw.js', !!core && !/terminos\.html|privacidad\.html|privacy\.html/.test(core), core.slice(0, 200) || 'no encontré CORE'); }
 
   // ================= 2. Diccionario =================
   { const [ctx, pg] = await nueva({ w: 390, h: 844 }); await abrirApp(pg);

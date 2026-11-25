@@ -1,4 +1,4 @@
-"""v7.87 · 6ad.2 · la quincena cambia a medianoche de Costa Rica, no a medianoche UTC (hallazgo del revisor Fable, 1 nov 15:12Z: g11 usa
+"""v7.87 · 6ad.2 · la quincena cambia a medianoche de Costa Rica, no a medianoche UTC (hallazgo del revisor independiente, 1 nov 15:12Z: g11 usa
 siempre las 10:00 y un error que tome la fecha UTC pasaba). Plan: pago el 30, a1 ₡500,000 → q1 ₡100,000 y q2 ₡150,000; ₡300,000 de «Otros» el 10.
 Del 1 al 15: Primera −₡200,000 y «Esta quincena no alcanza por ₡200,000.» (N10). Desde el 16: sin esa frase (6ad.2) y Primera igual (G1 = G).
 Relojes: 15 oct 23:59:50 CR (= 16 oct 05:59:50Z) y 16 oct 03:00Z (= 15 oct 21:00 CR) son el 15; 16 oct 00:00:10 CR es el 16.
@@ -12,7 +12,7 @@ A, B = ('Primera −₡200,000', 'Segunda ₡150,000'), ('Primera ₡100,000', '
 CASOS = [('15_23h59_cr', '2026-10-15T23:59:50-06:00', '2026-10-10') + A + (True,), ('16_03h00_utc', '2026-10-16T03:00:00Z', '2026-10-10') + A + (True,),
          ('16_05h59_utc', '2026-10-16T05:59:00Z', '2026-10-10') + A + (True,), ('16_00h00_cr', '2026-10-16T00:00:10-06:00', '2026-10-10') + A + (False,),
          ('16_06h01_utc', '2026-10-16T06:01:00Z', '2026-10-10') + A + (False,),
-         # cambio de mes (revisor Fable, 15:18Z): gasto el 31 oct; el 31 es la segunda quincena (G2) y el 1 nov la primera (G1): cambian las cajitas, no solo la frase
+         # cambio de mes (revisor independiente, 15:18Z): gasto el 31 oct; el 31 es la segunda quincena (G2) y el 1 nov la primera (G1): cambian las cajitas, no solo la frase
          ('31_23h59_cr', '2026-10-31T23:59:30-06:00', '2026-10-31') + B + (False,), ('1nov_05h59_utc', '2026-11-01T05:59:30Z', '2026-10-31') + B + (False,),
          ('1nov_00h00_cr', '2026-11-01T00:00:30-06:00', '2026-10-31') + A + (True,)]
 FRASE = 'Esta quincena no alcanza por ₡200,000.'

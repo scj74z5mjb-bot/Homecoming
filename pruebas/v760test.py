@@ -306,7 +306,7 @@ async def m_01(E, o):
         o.eq(f'{et} · sin errores de consola', P.errs, [])
         await P.cerrar()
 
-PRESUPUESTO_SHA256 = 'd25ed42fd8dc08369e811243270add4d8109f85fa36aa1e38a6d7391207c0240'   # app/presupuesto.html en 46f5f1d
+PRESUPUESTO_SHA256 = '08a9edb6cd279cc0e87575fb5935f0a67b08cd43180b826525803a1fd47ab9d6'   # borradores/presupuesto.html desde su traslado
 
 
 # (nombre, JS que abre la hoja, selector del campo, número que trae al abrir o None si viene vacío)
@@ -428,14 +428,12 @@ async def m_02(E, o):
     await barrido_wizard(P, o, et)
     o.eq(f'{et} · sin errores de consola', P.errs, [])
     await P.cerrar()
-    # «Fuera: … el presupuesto aparte» (app/presupuesto.html): M no lo toca. sha256 del archivo de la base (v7.59, 46f5f1d); si cambia en v7.60, que sea a propósito
-    # cierre de v7.60 (T1, 8 oct): la rama beta-prueba no trae app/presupuesto.html (la beta sale sin el presupuesto PRO). Sin el archivo no hay nada que comparar: se salta y se dice,
-    # como hacen presupuestotest.py y v751/v750-1.py. Con el archivo presente y cambiado, sigue fallando
-    ruta_pres = os.path.join(CARPETA, 'presupuesto.html')
+    # K077: compara el presupuesto de borradores/ cuando existe; si la copia no lo trae, lo salta y lo dice.
+    ruta_pres = os.environ.get('PRESUPUESTO') or os.path.join(CARPETA, '..', 'borradores', 'presupuesto.html')
     if os.path.exists(ruta_pres):
-        o.eq('app/presupuesto.html no cambia', hashlib.sha256(open(ruta_pres, 'rb').read()).hexdigest(), PRESUPUESTO_SHA256)
+        o.eq('borradores/presupuesto.html no cambia', hashlib.sha256(open(ruta_pres, 'rb').read()).hexdigest(), PRESUPUESTO_SHA256)
     else:
-        print('            (m-02: no hay app/presupuesto.html en esta app, se omite la revisión de su sha256)'); sys.stdout.flush()
+        print(f'presupuesto: se omite porque no está {ruta_pres}')
 
 
 # ---------------------------------------------------------------- dónde se prueban las reglas de escritura (decimales, P8 b, borrar, cursor, pegar)

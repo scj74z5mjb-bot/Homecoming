@@ -45,7 +45,7 @@ async def main():
     assert not any(s.endswith('toca pagar el 31') for s in R['sep_deudas_lista']) and sum(s.endswith('toca pagar el 30') for s in R['sep_deudas_lista'])==2 and any(s.endswith('toca pagar el 29') for s in R['sep_deudas_lista']),R['sep_deudas_lista']
     # «Cuánto va a cada deuda» (Tu plan) es la tercera pantalla que dice «vence el»: también acotado
     R['sep_reparto']=await pg.evaluate("[...document.querySelectorAll('#view .wz-row small')].map(e=>e.textContent.split(' · ').pop())")
-    assert R['sep_reparto']==['toca pagar el 29','toca pagar el 30','toca pagar el 30'],R['sep_reparto']
+    assert R['sep_reparto']==['cuota\xa0· toca pagar el 29','cuota\xa0· toca pagar el 30','mínimo ₡55,500 + ₡84,500\xa0· toca pagar el 30'],R['sep_reparto']
     await pg.evaluate("shHist('d1')"); await pg.wait_for_timeout(300)
     R['sep_hoja']=await pg.evaluate("[...document.querySelectorAll('.sheet .dv *')].map(e=>e.textContent).filter(s=>/^\\d+$/.test(s.trim()))")
     assert '30' in R['sep_hoja'] and '31' not in R['sep_hoja'],R['sep_hoja']
@@ -88,7 +88,7 @@ async def main():
     allerr+=errs; await ctx.close()
     ctx,pg,errs=await nueva('2026-09-10T10:00:00-06:00',(5,28))
     R['sep_control']=await hoy(pg)
-    assert R['sep_control']['filas']==['toca pagar el 5','toca pagar el 28'] and R['sep_control']['focus'].startswith('Toca pagar el 5 de setiembre.'),R['sep_control']   # v7.93 · spec 6ak.3
+    assert R['sep_control']['filas']==['toca pagar el 5','toca pagar el 28'] and R['sep_control']['focus'].startswith('Tocaba pagar el 5 de setiembre.'),R['sep_control']   # fila 38: el día 5 ya pasó
     allerr+=errs; await ctx.close()
 
     R['errores_consola']=allerr

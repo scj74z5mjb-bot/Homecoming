@@ -149,7 +149,7 @@ async def leer_nombres(b, st, monto):
     """Tu plan «Lo de más va a», ¿Y si…? con el monto, la deuda marcada en «Me cayó plata extra» y el paso 5 «Empezás por»."""
     ctx, pg, errs = await abrir(b, st, HOY); r = {}
     # v8 (spec 6v8.1 fila 31): «Lo de más va a X.» queda en #planOrder dentro de span.rc-fuera (escondido), así que se lee el textContent, como v760test (decfc7fb);
-    # con el camino («El camino a casa») las paradas que reciben lo de más van en .rc-va .rc-nombre (tanda 4 de Kimi, K074)
+    # con el camino («El camino a casa») las paradas que reciben lo de más van en .rc-va .rc-nombre (tanda 4 del otro agente, K074)
     tp = await pg.evaluate("()=>{const t=document.querySelector('#planCard');return t?t.textContent.replace(/\\s+/g,' ').trim():''}")
     paradas = await pg.evaluate("()=>[...document.querySelectorAll('#planCard .rc-va .rc-nombre')].map(e=>e.textContent.trim())")
     if paradas:
