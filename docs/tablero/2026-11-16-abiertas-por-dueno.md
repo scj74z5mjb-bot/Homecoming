@@ -55,7 +55,7 @@ Total: 89 filas abiertas o en curso.
 - K155: A10: «Te quedan» junto a «No alcanza»
 - K156: Subir el caché de sw.js antes de publicar la v8
 - K158: Reducir movimiento: doble toque en «Guardar» abre otra hoja
-- K159: logro_una_vez.py con el texto viejo del aviso
+- K159: logro_una_vez.py con el texto viejo del aviso (en curso)
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
