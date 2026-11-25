@@ -89,48 +89,7 @@
    }
   ],
   "aguinaldo": 0,
-  "payments": [
-   {
-    "id": "p1",
-    "debt": "d2",
-    "date": "2026-08-15",
-    "total": 165000,
-    "interest": 98024,
-    "ins": 0
-   },
-   {
-    "id": "p2",
-    "debt": "d3",
-    "date": "2026-08-20",
-    "total": 215000,
-    "interest": 89200,
-    "ins": 18000
-   },
-   {
-    "id": "p3",
-    "debt": "d1",
-    "date": "2026-08-05",
-    "total": 140000,
-    "interest": 25569,
-    "ins": 0
-   },
-   {
-    "id": "p4",
-    "debt": "d2",
-    "date": "2026-09-15",
-    "total": 165000,
-    "interest": 97020,
-    "ins": 0
-   },
-   {
-    "id": "p6",
-    "debt": "d1",
-    "date": "2026-09-05",
-    "total": 140000,
-    "interest": 22136,
-    "ins": 0
-   }
-  ],
+  "payments": [],
   "toured": true
  },
  "reloj": "2026-11-11T10:00:00-06:00",

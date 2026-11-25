@@ -94,8 +94,28 @@ hoja('ing', 'Lo que te llega al mes', 'shIng(false)', { en: 'savings', cubre: ['
 hoja('tpbg', 'Lo básico hasta tu día de pago', 'document.querySelector("#view [data-action=ess]").click()', { en: 'savings', aplica: 'pfReady()', idEs: 'hoja:tpbg' });
 hoja('yrlist', 'Gastos del año', 'shYrList()', { en: 'savings', cubre: ['shYrList', 'pant:yrlist'] });
 hoja('yearly-view', 'Un gasto del año', 'shYearlyView(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearlyView', 'pant:yv'] });
-hoja('yearly-which', '¿De cuál año es este pago? (gasto del año)', 'shYearlyWhich(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearlyWhich'] });
-hoja('yearly-again', 'Volver a pagar un gasto del año', 'shYearlyAgain(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearlyAgain'] });
+// «¿De cuál … es este pago?» sale solo en la gracia de un cobro (yrInGraceToday, 6t.2 b): la app la abre al tocar «Ya lo pagué» en los 2 meses
+// después del mes del cobro. Con el reloj de la galería (11 nov) ningún gasto de los datos está en su gracia, y abrirla con código mostraba
+// «El que pasó · Dic. 2025» fuera de ella (Revisión, 25 nov, G2). Se pone el cobro del primer gasto en octubre (sin guardar la galería otra vez:
+// solo en esta vista) y se toca «Ya lo pagué» como la persona.
+hoja('yearly-which', '¿De cuál año es este pago? (gasto del año)', '', { en: 'savings', aplica: 'S.yearly.some(y=>!y.once)', cubre: ['shYearlyWhich'], pasos: async (pg) => {
+  const id = await pg.evaluate(() => { const y = S.yearly.find(y => !y.once); y.month = 10; delete y.paid; delete y.next; save(true); render(true); shYearlyView(y.id); return yrInGraceToday(y) ? y.id : null; });
+  if (!id) return 'el gasto no quedó en su gracia';
+  await pg.waitForTimeout(400);
+  const b = await pg.$(`#sheet.open [data-action=yearly-paid][data-id="${id}"]`); if (!b) return 'sin «Ya lo pagué» en la hoja del gasto';
+  await b.click(); await pg.waitForTimeout(500);
+  return await pg.evaluate(() => !!document.querySelector('#sheet.open [data-action=yearly-which-pick]') || 'no salió «¿De cuál … es este pago?»');
+} });
+// «¿Es otro pago?» sale solo con un pago del cobro anterior ya anotado y fuera de la gracia (case 'yearly-paid', 6t.6 C); sin él la foto decía
+// «dic. null» (Revisión, 25 nov). Se anota ese pago (y.paid el día 1 del mes del cobro anterior), y se toca «Ya lo pagué» como la persona.
+const YR_OTRO = 'S.yearly.find(y=>!y.once&&!yrInGraceToday(y))';
+hoja('yearly-again', 'Volver a pagar un gasto del año', '', { en: 'savings', aplica: YR_OTRO, cubre: ['shYearlyAgain'], pasos: async (pg) => {
+  const id = await pg.evaluate(q => { const y = eval(q); y.paid = (yrNextYear(y) - 1) + '-' + String(y.month).padStart(2, '0') + '-01'; delete y.next; save(true); render(true); shYearlyView(y.id); return y.id; }, YR_OTRO);
+  await pg.waitForTimeout(400);
+  const b = await pg.$(`#sheet.open [data-action=yearly-paid][data-id="${id}"]`); if (!b) return 'sin «Ya lo pagué» en la hoja del gasto';
+  await b.click(); await pg.waitForTimeout(500);
+  return await pg.evaluate(() => { const q = document.querySelector('#sheet.open .yv-aq'); return !q ? 'no salió «¿Es otro pago?»' : /null|undefined|NaN/.test(q.textContent) ? 'la pregunta dice: ' + q.textContent : true; });
+} });
 hoja('yearly-edit', 'Cambiar un gasto del año', 'shYearly(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearly'] });
 hoja('yearly-new', 'Agregar un gasto del año', "shYearly('')", { en: 'savings' });
 // Grupos y presupuesto para todos (shPro, la hoja vieja del PRO, va en FUERA).
@@ -112,7 +132,7 @@ hoja('fundlog', 'Entradas y salidas del ahorro', 'shFundLog()', { en: 'progress'
 hoja('fund-add', 'Agregué a mi ahorro', "shFund('add')", { en: 'progress', cubre: ['shFund'] });
 hoja('fund-use', 'Usé mi ahorro', "shFund('use')", { en: 'progress' });
 hoja('ahorrar', '¿Querés ahorrar? Acá te ayudo', 'shAhorrar()', { en: 'progress', cubre: ['shAhorrar', 'pant:ahorrar'] });
-hoja('savnext', 'Siguiente paso del ahorro', 'shSavNext()', { en: 'progress', cubre: ['shSavNext'] });
+hoja('savnext', 'Siguiente paso del ahorro', 'shSavNext()', { en: 'progress', aplica: 'S.essentials>0', cubre: ['shSavNext'] }); // la fila «Siguiente paso» solo sale con lo básico > 0 (fundProgHTML; Revisión, 25 nov, G4)
 hoja('int', 'Intereses', 'shInt()', { en: 'progress', cubre: ['shInt', 'pant:intereses'] });
 hoja('album', 'Tu álbum', 'shAlbum()', { en: 'progress', cubre: ['shAlbum', 'pant:album'] });
 hoja('stk', 'Un sticker de cerca', 'shStk((achievements().find(a=>a.done)||achievements()[0]).id)', { en: 'progress', cubre: ['shStk'] });

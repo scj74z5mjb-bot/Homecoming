@@ -63,7 +63,8 @@ async function bienvenida(br) {
     'sin-datos': limpiar(v.sin),
     base,
     pro,
-    'mas-tarde': limpiar(Object.assign(JSON.parse(JSON.stringify(base)), { salary: tarde.salary, budget: tarde.budget, debts: tarde.debts })),
+    // sin los pagos de base: eran de las deudas d1 a d3, que aquí no están, y salían como «Deuda que quitaste» (Revisión, 25 nov, G3)
+    'mas-tarde': limpiar(Object.assign(JSON.parse(JSON.stringify(base)), { salary: tarde.salary, budget: tarde.budget, debts: tarde.debts, payments: [] })),
     'pro-apagado': Object.assign(JSON.parse(JSON.stringify(pro)), { pro: Object.assign({}, pro.pro, { on: false }) }),
     'no-alcanza': limpiar(await demo('tight')),
     cuotas: limpiar(await demo('cuotas')),
