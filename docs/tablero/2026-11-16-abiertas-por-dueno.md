@@ -42,7 +42,7 @@ Total: 89 filas abiertas o en curso.
 
 ## App · constructor v8 (41)
 
-- K142: Galería: G1 a G4, vistas que la app no abre así
+- K142: Galería: G1 a G4, vistas que la app no abre así (en curso)
 - K145: A2: sin deudas, textos de plan y ₡0
 - K146: A3: todo pagado, textos de plan y ₡0
 - K147: A4: «En 5 deudas» cuenta una en ₡0
