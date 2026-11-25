@@ -1120,9 +1120,55 @@
    "terminadas"
   ]
  },
- "settings-todo": {
+ "settings-app": {
   "id": [
-   "ajustes"
+   "hoja:settings"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "mas-tarde",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "settings-datos": {
+  "id": [
+   "hoja:settings"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "mas-tarde",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "settings-ayuda": {
+  "id": [
+   "hoja:settings"
   ],
   "aplica": [
    "ahorro-0",
@@ -1947,6 +1993,14 @@
   ]
  },
  "tour-savings-4": {
+  "id": [
+   "recorrido:pro:0"
+  ],
+  "aplica": [
+   "pro"
+  ]
+ },
+ "tour-savings-5": {
   "id": [],
   "aplica": []
  },

@@ -98,7 +98,7 @@ hoja('yearly-which', '¿De cuál año es este pago? (gasto del año)', 'shYearly
 hoja('yearly-again', 'Volver a pagar un gasto del año', 'shYearlyAgain(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearlyAgain'] });
 hoja('yearly-edit', 'Cambiar un gasto del año', 'shYearly(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearly'] });
 hoja('yearly-new', 'Agregar un gasto del año', "shYearly('')", { en: 'savings' });
-// Grupos y presupuesto para todos; la hoja vieja de la versión paga fue retirada.
+// Grupos y presupuesto para todos (shPro, la hoja vieja del PRO, va en FUERA).
 hoja('bgsplit', 'Cuánto va a cada grupo', 'shBgSplit()', { en: 'savings', aplica: 'pfReady()', cubre: ['shBgSplit', 'pant:bgsplit'] });
 hoja('bgcolor', 'Color y emoji de un grupo', 'shBgSplit();shBgColor(bgDraft[0].id)', { en: 'savings', aplica: 'pfReady()', cubre: ['shBgColor'] });
 hoja('bggroup', 'Un grupo (Casa)', "shBgGroup('casa')", { en: 'savings', aplica: 'bgState().ok', cubre: ['shBgGroup', 'pant:bg'] });
@@ -203,17 +203,25 @@ V.push({ id: 'wiz-err', grupo: 'Armá tu plan', nombre: 'Armá tu plan, error: �
   return await pg.evaluate(() => !!(document.querySelector('#wErr') || {}).textContent || 'no salió el error (wErr)');
 } });
 
-// Recorridos (consejos por pestaña y el del PRO): cada paso
-// n = los pasos más largos que se vieron (14 nov); el paso n+1 es centinela: si alguna vez sale, comprobar.cjs pide agregarlo
-for (const [tb, nm, n] of [['today', 'Hoy', 5], ['debts', 'Deudas', 3], ['savings', 'Tu plata', 3], ['progress', 'Progreso', 5], ['pro', 'PRO', 1]] /* 6v8.29 (17 nov): Hoy 5 pasos y el del PRO 1 */)
-  for (let i = 1; i <= n + 1; i++) V.push({ id: `tour-${tb}-${i}`, centinela: i === n + 1, grupo: 'Recorridos', nombre: `Recorrido de ${nm}, paso ${i}`, en: 'today', espera: 'recorrido',
-    // con el PRO listo, el recorrido de Tu plata sigue con el del PRO: su paso 3 es el paso 1 del PRO
-    idEs: tb === 'savings' && i === 3 ? /^recorrido:(savings:2|pro:0)$/ : new RegExp(`^recorrido:${tb}:${i - 1}$`), cubre: i === 1 ? ['tour:' + tb] : [],
+// Recorridos por pestaña y el de los grupos: cada paso
+// n = los pasos que mide hoy; el último es centinela y pide cerrar. Tu plata puede continuar con el paso de los grupos.
+for (const [tb, nm, n] of [['today', 'Hoy', 5], ['debts', 'Deudas', 3], ['savings', 'Tu plata', 3], ['progress', 'Progreso', 5], ['pro', 'los grupos', 1]])
+  for (let i = 1; i <= n + (tb === 'savings' ? 2 : 1); i++) V.push({ id: `tour-${tb}-${i}`, centinela: tb === 'savings' ? i === n + 2 : i === n + 1, grupo: 'Recorridos', nombre: `Recorrido de ${nm}, paso ${i}`, en: 'today', espera: 'recorrido',
+    // Tu plata puede continuar con el paso de los grupos (pro:0); es una función de todos, no una versión paga.
+    idEs: tb === 'savings' && i === 3 ? /^recorrido:(savings:2|pro:0)$/ : tb === 'savings' && i === 4 ? /^recorrido:(savings:3|pro:0)$/ : new RegExp(`^recorrido:${tb}:${i - 1}$`), cubre: i === 1 ? ['tour:' + tb] : [],
     pasos: async (pg) => {
       await pg.evaluate(tb => startTour(tb), tb); await pg.waitForTimeout(900);
       for (let k = 1; k < i; k++) {
         const r = await pg.evaluate(() => { if (!(typeof tourI === 'number' && tourI >= 0)) return { no: 'el recorrido tiene menos pasos con estos datos' }; const b = [...document.querySelectorAll('[data-action=tour-next]')].find(x => x.checkVisibility()); if (!b) return 'sin «Siguiente»'; b.click(); return true; });
         if (r !== true) return r; await pg.waitForTimeout(1000);
+      }
+      if (tb === 'savings' && i === 4) {
+        // sin grupos listos el recorrido de Tu plata termina en su paso 3 (Constructor, al unir: antes salía como falla)
+        if (await pg.evaluate(() => !(typeof tourI === 'number' && tourI >= 0))) return { no: 'el recorrido de Tu plata termina en 3 pasos con estos datos' };
+        return await pg.evaluate(() => { const txt = document.body.innerText; return txt.includes(t('pro_t1_t')) && txt.includes(t('rec_pro_b')) || 'el paso de Tu plata no muestra el recorrido de los grupos'; });
+      }
+      if (tb === 'savings' && i === 5) {
+        return await pg.evaluate(() => !(typeof tourI === 'number' && tourI >= 0)) ? { no: 'el recorrido de los grupos se cierra al terminar' } : 'el recorrido no se cierra después del paso de los grupos';
       }
       return await pg.evaluate(() => (typeof tourI === 'number' && tourI >= 0) || { no: 'el recorrido tiene menos pasos con estos datos (o ninguno)' });
     } });
@@ -279,14 +287,17 @@ const FUERA = {
   shPaste: '«Pegar lo del banco» apagado en la beta (SW_PEGAR = window.HC_PEGAR === true, spec 6az.8): comprobar.cjs falla si se prende sin vista',
   shSync: 'respaldo cifrado apagado en la beta (spec 6bl.5; se prende con window.HC_RESPALDO)', shSyncKey: 'respaldo cifrado apagado en la beta (spec 6bl.5)',
   shSyncConf: 'respaldo cifrado apagado en la beta (spec 6bl.5)', shSyncJoin: 'respaldo cifrado apagado en la beta (spec 6bl.5)',
-  'pant:pro': 'nombre interno de la pantalla de la versión paga retirada; la función que la abría ya no existe (6v8.45)',
+  // la parte B de Kimi borraba shPro; no se unió: su código se queda hasta después de la beta (Wil 25 nov 04:44:40Z, «Después de la beta,
+  // siempre y cuando no aparezca en el app»). Ningún toque llega: la única puerta es [data-action=pf-pro], que la capa 69 quita; lo mide v8/pro-galeria.cjs
+  shPro: 'hoja vieja del PRO: el código se queda hasta después de la beta y nada la abre (v8/pro-galeria.cjs)',
+  'pant:pro': 'la pantalla de shPro, que nada abre (v8/pro-galeria.cjs)',
 };
 
 // Vistas que pueden salir con la misma foto en un estado (comprobar.cjs falla con dos fotos iguales de vistas distintas, salvo aquí)
 const IGUALES = [
   ['debt-1', 'debt-tarjeta', 'debt-poliza', 'debt-cuotas'], // la primera deuda es la tarjeta (o el préstamo con póliza) en varios ejemplos
   ['pay', 'pay-tarjeta', 'pay-cuotas'],                      // la deuda que sigue es la tarjeta
-  ['tour-savings-3', 'tour-pro-1'],                          // con el PRO listo, el recorrido de Tu plata sigue con el del PRO
+  ['tour-savings-3', 'tour-savings-4', 'tour-pro-1'],        // Tu plata puede continuar con el paso de los grupos
   ['settings-todo', 'viene48'],                              // abrir todos los grupos incluye «Lo que viene»
 ];
 
