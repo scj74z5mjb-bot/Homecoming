@@ -41,7 +41,7 @@ Total: 78 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (28)
+## App · constructor v8 (29)
 
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
@@ -53,6 +53,7 @@ Total: 78 filas abiertas o en curso.
 - K133: Una sola compra a cuotas: el nombre se parte en dos renglones
 - K134: Pruebas viejas que rompió «Sin PRO»
 - K137: El constructor une las tandas 6 a 9 de Kimi
+- K140: Los cuatro «sí» de la auditoría de las instrucciones
 - P203: Armá tu plan pide seis datos en una sola pantalla
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
@@ -89,9 +90,8 @@ Total: 78 filas abiertas o en curso.
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 
-## Wil (2)
+## Wil (1)
 
-- K140: Los cuatro «sí» de la auditoría de las instrucciones
 - P190: Probar la v8 en el iPhone, una sola pasada
 
 ## Kimi (10)
