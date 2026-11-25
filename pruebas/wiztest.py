@@ -45,7 +45,7 @@ async def main():
       await pg.fill('#wName','Préstamo Coopenae'); await pg.fill('#wBal','2400000'); await pg.fill('#wApr','19'); await pg.fill('#wMin','85000'); await pg.select_option('#wDue','15'); await pg.fill('#wIns','6000')
       await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(300)
       # debt 3: card, rate unknown, entered and finished with "Ya anoté todas"
-      await pg.fill('#wName','Tarjeta de tienda'); await pg.fill('#wBal','260000'); await pg.check('#wUnk'); await pg.fill('#wMin','20000'); await pg.select_option('#wDue','22')
+      await pg.fill('#wName','Tarjeta de tienda'); await pg.fill('#wBal','260000'); await pg.check('#wUnk'); await pg.click('#sheet.open [data-action=close]'); await pg.wait_for_timeout(800); await pg.fill('#wMin','20000'); await pg.select_option('#wDue','22')
       await shot('4-wiz-deuda'); await chk('wiz1')
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
       wz=await pg.evaluate("wiz.debts.map(d=>[d.name,d.type,d.balance,d.apr,d.aprUnknown,d.min,d.due,d.ins])")

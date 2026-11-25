@@ -116,7 +116,16 @@ async def abrir_plan(pg):
 
 
 async def pista_visible(pg):
-    return norm(await pg.evaluate("()=>{const e=document.getElementById('wUnkH');if(!e||getComputedStyle(e).display==='none'||!e.offsetParent)return '';return e.innerText}"))
+    """Desde la v8 (spec 6v8.81, Wil «Dos hojas», 25 nov 02:36:51Z) la pista no sale en el paso 1: marcar «No la sé» con un toque abre la hoja
+    «No la sé» con esa frase. Con la hoja abierta se lee la hoja; si no, con la casilla marcada, el texto que la app le pone a #wUnkH
+    (escondido; sale de wizUnkRate(), como la hoja)."""
+    return norm(await pg.evaluate("()=>{const h=document.querySelector('#sheet.open #sheetBody p');if(h)return h.innerText;const e=document.getElementById('wUnkH'),u=document.getElementById('wUnk');if(!e||!u||!u.checked)return '';return e.textContent}"))
+
+
+async def cerrar_hoja(pg):
+    """6v8.81: la hoja «No la sé» se cierra con «Entendido»."""
+    if await pg.locator('#sheet.open [data-action=close]').count():
+        await pg.click('#sheet.open [data-action=close]'); await esperar(pg, 800)
 
 
 async def anotar(pg, unk=True, tasa=None, tipo='card'):
@@ -127,8 +136,9 @@ async def anotar(pg, unk=True, tasa=None, tipo='card'):
     await escribir(pg, '#wBal', TARJETA['bal'])
     vista = ''
     if unk:
-        await pg.click('#wUnk'); await esperar(pg, 200)
+        await pg.click('#wUnk'); await esperar(pg, 600)
         vista = await pista_visible(pg)
+        await cerrar_hoja(pg)
     else:
         await escribir(pg, '#wApr', tasa)
     await escribir(pg, '#wMin', TARJETA['min'])
@@ -151,7 +161,9 @@ async def editar(pg, marcar=False, cambiar=None):
     v = {'boton': norm(await pg.locator('.wiz [data-action=wiz-add]').first.inner_text()),
          'marcada': await pg.evaluate("()=>$('wUnk').checked")}
     if marcar:
-        await pg.click('#wUnk'); await esperar(pg, 200)
+        await pg.click('#wUnk'); await esperar(pg, 600)
+        v['pista_hoja'] = await pista_visible(pg)
+        await cerrar_hoja(pg)
     if cambiar:
         v['pista_antes_de_cambiar'] = await pista_visible(pg)
         await escribir(pg, cambiar[0], cambiar[1])

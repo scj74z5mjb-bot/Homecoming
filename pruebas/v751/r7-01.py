@@ -49,7 +49,7 @@ async def main():
     # c2 · préstamo con «No la sé» y póliza, anotado en esta sesión: recargar conserva la casilla, la tasa apagada y la póliza; cambiar solo el nombre no lo vuelve tarjeta
     if quiero('c2'):
       ctx,pg,errs=await nueva(); await paso1(pg)
-      await pg.click('#wType [data-v=loan]'); await pg.fill('#wName','Préstamo Coope'); await pg.fill('#wBal','2000000'); await pg.check('#wUnk')
+      await pg.click('#wType [data-v=loan]'); await pg.fill('#wName','Préstamo Coope'); await pg.fill('#wBal','2000000'); await pg.check('#wUnk'); await pg.click('#sheet.open [data-action=close]'); await pg.wait_for_timeout(800)
       await pg.fill('#wMin','90000'); await pg.select_option('#wDue','20'); await pg.fill('#wIns','20000'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(300)
       i=await pg.evaluate("wiz.debts.length-1"); orig=await pg.evaluate(f"{DEBT}(wiz.debts[{i}])"); tope=await pg.evaluate("capRate()")
       await editar(pg,i); antes=await pg.evaluate(FORM)

@@ -62,7 +62,7 @@ async def main():
     # --- wizard, each step, with theme toggles in the middle
     await pg.evaluate("tab='debts';render()"); await pg.click('#wizBanner [data-action=wiz-open]'); await pg.wait_for_timeout(250); await toggle('wiz0',1)
     await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
-    await pg.click('#wType [data-v=loan]'); await pg.fill('#wName','Préstamo'); await pg.fill('#wBal','400000'); await pg.check('#wUnk'); await pg.fill('#wMin','30000'); await pg.select_option('#wDue','30'); await pg.fill('#wIns','2000')
+    await pg.click('#wType [data-v=loan]'); await pg.fill('#wName','Préstamo'); await pg.fill('#wBal','400000'); await pg.check('#wUnk'); await pg.click('#sheet.open [data-action=close]'); await pg.wait_for_timeout(800); await pg.fill('#wMin','30000'); await pg.select_option('#wDue','30'); await pg.fill('#wIns','2000')
     await toggle('wiz1-filled',1)
     R['wiz_form_kept']=await pg.evaluate("[document.getElementById('wName').value,document.getElementById('wBal').value,document.getElementById('wUnk').checked,document.getElementById('wApr').disabled,(document.querySelector('#wType .on')||{}).dataset.v,document.getElementById('wIns').value]")
     await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)

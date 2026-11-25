@@ -56,7 +56,7 @@ async def llenar_wiz(pg, apr, minimo='300,000', tipo='loan', unk=False):
     else:
         await pg.fill('#wBal', '900,000')
         if unk:
-            await pg.check('#wUnk')
+            await pg.check('#wUnk'); await pg.click('#sheet.open [data-action=close]'); await pg.wait_for_timeout(800)
         else:
             await pg.fill('#wApr', apr)
         await pg.fill('#wMin', minimo)

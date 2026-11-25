@@ -340,7 +340,7 @@ async def anotar_wiz(pg, d, ultima=False):
     else:
         await pg.fill('#wBal', str(d['saldo']))
         if d.get('tasa') is None:
-            await pg.check('#wUnk')
+            await pg.check('#wUnk'); await pg.click('#sheet.open [data-action=close]'); await pg.wait_for_timeout(800)
         else:
             await pg.fill('#wApr', str(d['tasa']))
         await pg.fill('#wMin', str(d['minimo']))

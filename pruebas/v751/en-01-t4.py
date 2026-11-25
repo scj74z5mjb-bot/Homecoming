@@ -67,7 +67,7 @@ async def main():
       R['t4c']=await pg.evaluate("[document.getElementById('wErr').textContent,wiz.step,document.getElementById('wName').value]")
       assert R['t4c'][0]==e1 and R['t4c'][2]=='Tarjeta',R['t4c']
       # con «No la sé» marcada (el cambio que se vuelve a disparar al reponer no debe borrar el error)
-      await pg.check('#wUnk'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(200)
+      await pg.check('#wUnk'); await pg.click('#sheet.open [data-action=close]'); await pg.wait_for_timeout(800); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(200)
       e2=await pg.evaluate("document.getElementById('wErr').textContent"); assert e2,'sin error con No la sé'
       await tema(pg)
       R['t4c_unk']=await pg.evaluate("[document.getElementById('wErr').textContent,document.getElementById('wUnk').checked]")
