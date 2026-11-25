@@ -1,9 +1,9 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 89 filas abiertas o en curso.
+Total: 88 filas abiertas o en curso.
 
-## App (20)
+## App (19)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
 - K040: Pago del 31 cae en la quincena de noviembre
@@ -14,7 +14,6 @@ Total: 89 filas abiertas o en curso.
 - K077: m-02 ya no vigila el presupuesto
 - K078: Sondas viejas de rev761 se caen
 - K096: Atrás: 8 toques que no vuelven
-- K097: Paso 4: Atrás muestra el sugerido
 - K098: Bienvenida: la marca es un botón que no hace nada
 - K099: Quitar código muerto: Ajustes desde Armá tu plan
 - K100: Tu plan nombra una sola deuda en «Lo de más va a…»
@@ -56,6 +55,7 @@ Total: 89 filas abiertas o en curso.
 - K156: Subir el caché de sw.js antes de publicar la v8
 - K158: Reducir movimiento: doble toque en «Guardar» abre otra hoja
 - K159: logro_una_vez.py con el texto viejo del aviso (en curso)
+- K160: D5, punto 4: cambiar el pago después de tocar un camino
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
@@ -65,7 +65,6 @@ Total: 89 filas abiertas o en curso.
 - P209: Aplicar la auditoría de las instrucciones (en curso)
 - K133: Una sola compra a cuotas: el nombre se parte en dos renglones
 - K134: Pruebas viejas que rompió «Sin PRO»
-- K137: El constructor une las tandas 6 a 9 de Kimi
 - P203: Armá tu plan pide seis datos en una sola pantalla (en curso)
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
