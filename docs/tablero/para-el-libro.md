@@ -1050,3 +1050,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 05:23Z: K141 en curso (84f327b4, pro-galeria.cjs, 4818 de 4818 según el constructor); espera a Revisión.
 - 05:52Z, filas de Diseño (regla 2): P197 hecha (los 10 hallazgos tienen fila); P200, P203, P133, P134 y P139 en curso con commits en lni42k; P133 y P134 esperan que Wil las vea en P190. Quedan 77.
 - 06:18Z: Wil le pegó a Kimi el prompt de la tanda 10; K136 en curso (Piezas 0 y 1), espera las Piezas 2 a 4.
+- 07:06Z, tres informes de Revisión: K141 hecha (nada del PRO a la vista); «Aviso hasta contestar» de P210 cumple; el punto 6 (P203) cumple en Chromium, pero quedan tres pruebas viejas por poner al día y una frase del spec sin cita de Wil. Quedan 76.
