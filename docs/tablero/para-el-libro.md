@@ -1069,3 +1069,5 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 14:51Z y 14:53Z, según el constructor (Tablero no vio los toques): Wil votó t2, t3 y t7 (se construyen), t4 «Texto propio» (falta el inglés), t1 y t9 para después de la beta, la t8 nueva «3. El número grande es lo que falta», la t5 nueva «B. Frases propias», y quitar los stickers y el álbum de la beta. K123 punto 10 subido (bd7da4da, cc664b20). Ojo: la directora, a las 14:52Z, todavía tenía t1 y t9 como abiertas.
 
 - 14:55Z, la directora confirmó todos esos toques en el registro del hilo del constructor (chosen_by Wil). Su error: a las 14:46Z ofreció cerrar t1 y t9, que ya estaban votadas. Lección: antes de ofrecer cerrar una tarjeta, leer su registro de toques.
+
+- 15:05:22Z (9:05 a. m. CR), Wil detiene el proyecto entero: «necesito que detengamos el proyecto, entiendo que se va a ver afectado el progreso, pero es lo que hay tengo que priorizar otro proyecto». Hasta cuándo, la beta del 1 dic y el corte del viernes: sin palabras de Wil. Lo anota la directora (15:06Z).

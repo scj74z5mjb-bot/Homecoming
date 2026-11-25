@@ -1,5 +1,7 @@
 # Pendientes de Wil · la lista única
 
+**PAUSA DEL PROYECTO ENTERO (25 nov 2026, 15:05:22Z, 9:05 a. m. CR).** Wil: «necesito que detengamos el proyecto, entiendo que se va a ver afectado el progreso, pero es lo que hay tengo que priorizar otro proyecto» (mensaje cmsg_0133ZathTTJuAGqCPyYETvPGCQHRe15qtKMZZFJXaVDdo1, relayado por la directora 15:06Z). Hasta cuándo, qué pasa con la beta del 1 dic (límite 4 dic) y con el corte del vie 27 nov: sin palabras de Wil. No se supone nada. Lo que quedó a medias queda «abierto» con lo que falta; lo que esperaba voto sigue esperando a Wil.
+
 Lo aprobó Wil el 29 oct («Ok, eso está bien», 15:33:01Z; «Ok si dale», 15:35:26Z). Esta es la única lista de lo que Wil pidió y sigue abierto. Desde el 29 oct, la memoria del project (`pendientes-lista-unica`) y la memoria corta de Tablero apuntan aquí, y cada handoff nuevo la cita. Nadie copia la lista. El mapa viejo de Tablero (`.scratch/rediseno-a-beta/`) queda como historia: sus pasos abiertos son K028–K032.
 
 **Reglas**
