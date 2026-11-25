@@ -462,7 +462,9 @@ async def main():
     # 7b · B4 (verificación 7): en Armá tu plan, tocar una compra a cuotas y «Guardar cambios» sin cambiar nada no le sube el saldo (₡35,000 después de un pago de más de ₡10,000)
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.debts.push({id:'q8',name:'Sillón',type:'cuotas',balance:45000,apr:0,min:15000,due:25,ins:0});S.budget+=15000;save();render()")
-    await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300); await pg.select_option('#xDebt','q8'); await pg.fill('#xAmt','10000'); await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(800)
+    await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300); await pg.select_option('#xDebt','q8'); await pg.fill('#xAmt','10000')
+    if await pg.locator('#xFromSeg [data-v=otro]').is_visible(): await pg.click('#xFromSeg [data-v=otro]'); await pg.wait_for_timeout(200)   # v8, spec 6v8.78 (P210): con el pago del mes pendiente pregunta de dónde salió; «De otro lado» es el pago extra de antes
+    await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(800)
     R['b4_tras_extra']=await pg.evaluate("(d=>[d.balance,cuoLeft(d)])(S.debts.find(d=>d.id==='q8'))"); assert R['b4_tras_extra']==[35000,3], R['b4_tras_extra']
     await pg.evaluate("closeSheet(true);justPaid=false;tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
     i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='q8')")
