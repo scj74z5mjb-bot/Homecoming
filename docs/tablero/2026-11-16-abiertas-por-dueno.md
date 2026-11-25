@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 87 filas abiertas o en curso.
+Total: 90 filas abiertas o en curso.
 
 ## App (19)
 
@@ -39,7 +39,7 @@ Total: 87 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (41)
+## App · constructor v8 (44)
 
 - K145: A2: sin deudas, textos de plan y ₡0
 - K146: A3: todo pagado, textos de plan y ₡0
@@ -55,6 +55,9 @@ Total: 87 filas abiertas o en curso.
 - K156: Subir el caché de sw.js antes de publicar la v8
 - K158: Reducir movimiento: doble toque en «Guardar» abre otra hoja
 - K160: D5, punto 4: cambiar el pago después de tocar un camino
+- K161: M1: la hoja «Color de…» dice «toca pagar» con el pago anotado
+- K162: M2: «falta 1 mes» a 1 px del borde
+- K163: B008 y B012: dos contradicciones del spec
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
@@ -99,9 +102,10 @@ Total: 87 filas abiertas o en curso.
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 
-## Wil (1)
+## Wil (2)
 
 - P190: Probar la v8 en el iPhone, una sola pasada
+- K157: Los 49 bajos de la galería: ¿después de la beta?
 
 ## Kimi (10)
 
@@ -116,7 +120,5 @@ Total: 87 filas abiertas o en curso.
 - K121: ₡0.006 nunca da «pagás todas»
 - K069: Código muerto: achMissText
 
-## Revisión (1)
-
-- K157: Los 106 bajos de la galería, sin comprobar
+## Revisión (0)
 
