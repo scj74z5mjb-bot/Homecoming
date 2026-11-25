@@ -1034,3 +1034,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 22:13:46Z, Wil, idea (no voto): «simplificar mate y quitar póliza y que sea solo un valor contable para asuntos de control pero no más allá». El constructor mide los dos caminos y trae tarjeta.
 - 22:14:57Z (4:14 p. m. CR): la póliza, «Parte de la cuota, como hoy». No cambia la cuenta; la idea de quitarla queda descartada.
 - 22:25Z (4:25 p. m. CR), Wil: «tomemos el riesgo, démosle antes de la beta y vamos viendo». P201, P202 y P203 vuelven a «antes de la beta»; reemplaza el toque de las 22:12Z. Vuelven a ser 74.
+
+## 25 nov
+- 00:58Z (6:58 p. m. CR del 24), Wil: «Mejor el donde la encuentro para todas las opciones y ya, punto. Y ahí adentro que venga especificado.» Anotado en P203 hasta que Diseño confirme la pantalla.
