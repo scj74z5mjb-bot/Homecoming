@@ -9971,12 +9971,26 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
       return `<label class="q54-fila"><input type="checkbox" data-q54="${esc(d.id)}"><span>${esc(d.name)}<small>${t('focus_body_late', { date: fecha })}</small></span></label>`;
     }).join('');
     openSheet(`<h3>${t('q54_t')}</h3><p class="body">${t('q54_lead')}</p><div class="q54-filas">${filas}</div><div class="btnrow"><button class="btn wide" id="q54Save">${t('save')}</button></div>`, { k: 'q54', f: () => hoja(deudas) });
+    let guardado = false; // 6v8.19 (Revisión, informe de las tandas 6 a 9): un doble clic no guarda dos veces; el botón no tiene data-action, así que la capa 26 no lo ve
     document.getElementById('q54Save').addEventListener('click', () => {
+      if (guardado) return; guardado = true;
       const marcadas = new Set([...document.querySelectorAll('[data-q54]:checked')].map(x => x.dataset.q54));
       deudas.filter(d => marcadas.has(d.id)).forEach(d => S.payments.push(pagoAntes(d)));
       save(true); closeSheet(true); render(true);
     });
   }
+  // 6v8.54 punto 5 y P12: un pago de antes (antes: 1) no da logros. Ningún logro lo ve: ni al ganarse (checkAchievements, el álbum),
+  // ni al deshacer, ni los de horas, ni en «gave» de un pago de verdad después (K123; voto de Wil «El Constructor, al unir», 25 nov).
+  if (typeof ACH !== 'undefined' && Array.isArray(ACH)) ACH.forEach(a => {
+    const f = a.done; if (typeof f !== 'function' || f.__sinAntes) return;
+    a.done = function () {
+      const P = S && Array.isArray(S.payments) ? S.payments : null;
+      if (!P || !P.some(p => p && p.antes)) return f.apply(this, arguments);
+      S.payments = P.filter(p => !(p && p.antes));
+      try { return f.apply(this, arguments); } finally { S.payments = P; }
+    };
+    a.done.__sinAntes = true;
+  });
   const terminar = wizFinish;
   wizFinish = function () {
     if (!wiz || !Array.isArray(wiz.debts)) return terminar.apply(this, arguments);
