@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 75 filas abiertas o en curso.
+Total: 88 filas abiertas o en curso.
 
 ## App (20)
 
@@ -40,8 +40,21 @@ Total: 75 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (28)
+## App · constructor v8 (41)
 
+- K142: Galería: G1 a G4, vistas que la app no abre así
+- K143: A1: la hoja del color dice «toca pagar el 15»
+- K144: V1: la casilla de la hoja de K123 con dos bordes
+- K145: A2: sin deudas, textos de plan y ₡0
+- K146: A3: todo pagado, textos de plan y ₡0
+- K147: A4: «En 5 deudas» cuenta una en ₡0
+- K148: A5: sticker sin ganar dice «Terminaste»
+- K149: A8: Tu plata, paso 1 del recorrido con «No alcanza»
+- K150: A9: Hoy, paso 2 del recorrido con todo pagado
+- K151: T1: «toca pagar el 5» con el 5 pasado
+- K152: T2: «Todas mis deudas» a media frase
+- K153: A6: «¿Y si…?» en dólares arranca en $300,000
+- K154: A7: el ejemplo «cuotas» no suma el ahorro
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
