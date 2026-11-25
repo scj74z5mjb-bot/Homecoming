@@ -7,7 +7,8 @@
 //  e. el .ics sin evento de esa deuda; con el del día de pago y el de la de control;
 //  f. su hoja: el campo del día vacío; guardar sin tocarlo deja due 15 sin dueOk; elegir 20 y guardar pone dueOk y sale «toca pagar el 20» en Deudas;
 //  g. con su pago del mes anotado sale «pagado el …»; h. sin errores de consola;
-//  i. la hoja del color (su hoja › «Color»): la tarjeta de muestra sin «toca pagar el 15» (6v8.56 punto 8).
+//  i. la hoja del color (su hoja › «Color»): la tarjeta de muestra sin «toca pagar el 15» (6v8.56 punto 8);
+//  j. «¿Ya pagaste?»: la tarjeta de Hoy (si sale) y su hoja sin la fecha del 15 en su fila (6v8.56 punto 9).
 // Uso (desde pruebas/): node v8/dia15.cjs   (APP=ruta; MUTANTE=1 apaga la capa → tiene que fallar)
 const { chromium } = require('playwright'); const path = require('path');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
@@ -52,6 +53,18 @@ const MUT = process.env.MUTANTE === '1';
       ok(C1 !== null, `${k}: no llegué a la hoja del color por su hoja`); ok(C1 !== null && !C1.includes(L.d15), `${k}: la hoja del color dice «${C1}»`);
       if (!MUT) ok(C2 !== null && C2.includes(L.d15), `${k}: control: con la capa apagada la hoja del color no decía el 15 («${C2}»)`);
       await pg.evaluate(() => closeSheet(true)); await pg.waitForTimeout(300);
+      // j. «¿Ya pagaste?» (6bo): en la tarjeta de Hoy (si sale) y en su hoja, su fila sin la fecha del 15 (6v8.56 punto 9; Revisión, A1b)
+      const yp = async p => { await ir(p, 'today'); const card = await p.evaluate(id => { const e = document.querySelector(`#view [data-yp-row="${id}"] [data-yp-d]`); return e ? e.textContent : null; }, (await p.evaluate(LEE)).id);
+        await p.evaluate(() => shYp()); await p.waitForTimeout(400);
+        const hoja = await p.evaluate(id => { const e = document.querySelector(`#sheet.open #payList .mp-row[data-id="${id}"] .mp-l small`); return e ? e.textContent : null; }, (await p.evaluate(LEE)).id);
+        await p.evaluate(() => closeSheet(true)); await p.waitForTimeout(300); return { card, hoja }; };
+      const mo15 = await pg.evaluate(() => t('date_dm', { day: ordDay(15), month: monthName(today().getMonth()) }));
+      const Y1 = await yp(pg), Y2 = await yp(p2);
+      if (Y2.hoja !== null || Y1.hoja !== null) {
+        ok(Y1.hoja !== null && !Y1.hoja.includes(mo15), `${k}: «¿Ya pagaste?» dice la fecha del 15 en su fila: «${Y1.hoja}»`);
+        ok(Y1.card === null || !Y1.card.includes(mo15), `${k}: la tarjeta «¿Ya pagaste?» de Hoy dice la fecha del 15: «${Y1.card}»`);
+        if (!MUT) ok(Y2.hoja !== null && Y2.hoja.includes(mo15), `${k}: control: con la capa apagada «¿Ya pagaste?» no decía el 15 («${Y2.hoja}»)`);
+      }
       await c2.close();
       // control: otra deuda anotada, con su día 10
       await pg.evaluate(() => { S.debts.push({ id: 'k10', name: 'Tarjeta', onb: false, type: 'card', balance: 300000, apr: 30, min: 20000, due: 10, ins: 0 }); S.budget = 120000; save(); render(); }); await pg.waitForTimeout(300);
