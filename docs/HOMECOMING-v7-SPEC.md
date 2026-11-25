@@ -9153,3 +9153,47 @@ De dónde viene: Wil, 13 nov 02:12:17Z (12 nov, 8:12 p. m. de Costa Rica), tarje
 3. Sin texto nuevo: los dos títulos ya existen en español y en inglés. Ninguna cifra cambia.
 4. Queda abierto, fuera de las dos tarjetas: si después de tocar un camino volvés al paso 2 y cambiás el pago de modo que la cuenta sugiera el otro, sigue lleno el que tocaste toda la pasada.
 **Dónde:** `app/index.html` fuera de la capa v8: el toque `wiz-choose` guarda `wiz.picked` (de la tanda 6 de Kimi, 1f6a09da) y el título usa `needsPlan()&&!wiz.picked` (la línea de la maqueta de Revisión, `maqueta-A.diff`). **Cómo se prueba:** `pruebas/k6/k097.py` (Kimi, el botón lleno) y `pruebas/v8/d5-titulo.cjs` (el título, por los toques).
+
+### 6v8.83 · La hoja de lo básico cuando no alcanza: el número grande es lo que falta (K155, A10 de la galería del 25 nov)
+De dónde viene: Wil, 25 nov 14:38:34Z: «Si no alcanza, ¿cómo me va a estar sobrando plata?» (leyó «Te quedan ₡1,600,000» como plata que sobra). Tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8jC85stKTYVv8ZoZY4innx, 25 nov 14:50:03Z (8:50 a. m. de Costa Rica), opción «3. El número grande es lo que falta». Foto: `/mnt/project-files/constructor/2026-11-25-galeria/t8-nueva-textos.png`. La regla 6v8.61 (puntos 1 a 3) no cubría este caso: cambia solo aquí.
+1. **Cuándo.** En la hoja «Lo básico hasta tu día de pago» sin grupos (la de 6v8.61), cuando Tu plata dice «No alcanza por»: hay algo que te llega (`e > 0`, la misma condición de la franja) y `leftNow() < 0`.
+2. **Arriba, en lugar del rótulo y el número de 6v8.61:** el rótulo `mn_short` («No alcanza por» / «Short by», que ya existe) y el número `money(−leftNow())`, la misma cifra de la franja de Tu plata, con las medidas de 6v8.61 punto 2.
+3. **Debajo de «{n} días · hasta el {payday}»:** una línea nueva, `bg_basics_line`, «Lo básico: {amount}» / «Basics: {amount}», con `amount = money(M)`, el total de lo básico del período (`bgState().M`). Letra de 15 px, color del texto. Que sea el total y no lo que queda cuando ya hay algo gastado es lectura del Constructor (la tarjeta solo mostraba el caso sin gastos, donde son iguales), no palabras de Wil; la directora la dio por buena (25 nov 14:53Z) y va en la foto de «probá esto».
+4. **La barra queda como hoy:** se llena con lo que queda de lo básico, `X ÷ M` (6v8.61 punto 4).
+5. **Lo de abajo no cambia** (6v8.61 puntos 5 a 8: «Lo básico», «Lo gastado», «Fuera de lo básico»). Con grupos, nada cambia.
+6. Si alcanza (`leftNow() ≥ 0`), la hoja es la de 6v8.61, sin cambio.
+7. Ninguna cifra ni regla de cálculo cambia. Texto nuevo: `bg_basics_line`, en ES y EN (votado en la tarjeta).
+
+### 6v8.84 · La deuda de la bienvenida a media frase: frases propias (K152, T2 de la galería del 25 nov)
+De dónde viene: Wil, 25 nov 14:35:42Z (por la directora): «no entiendo de dónde viene ese quitar todas mis deudas. Eso está pésimo y se ve terrible.» Tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGC6xtc1T3Zu2JPmtDE87jRc, 25 nov 14:50:15Z, opción «B. Frases propias». Foto: `/mnt/project-files/constructor/2026-11-25-galeria/t5-nueva-opciones.png`. La regla 6e (la deuda se llama «Todas mis deudas») no cambia: el nombre se queda; lo que no cubría es cómo se lee dentro de una frase.
+1. **Cuándo.** Con la deuda de la bienvenida (`isOnbDebt(d)`) mientras es la única deuda con saldo de la persona (la que se llama «Todas mis deudas»; con deudas propias ya es «Faltan de anotar» y nada de esto cambia).
+2. **«Quitar de mi plan»** en su hoja: en lugar de `remove_confirm` con el nombre, `remove_confirm_onb`: «¿Quitar el total que anotaste al empezar? No anota ningún pago.» / «Remove the total you wrote down at the start? This saves no payment.»
+3. **«Anotar un pago extra» con más que el saldo:** en lugar de `extra_over_one` («{name} debe {balance}.»), `extra_over_onb`: «En total debés {balance}.» / «In total you owe {balance}.»
+4. **«Te sugiero {name}: terminás antes.»** (`extra_tip`) no sale cuando hay una sola deuda con saldo, sea cual sea su nombre: no hay a cuál más sugerir.
+5. Ninguna cifra cambia. Textos nuevos: `remove_confirm_onb` y `extra_over_onb`, en ES y EN (votados en la tarjeta).
+
+### 6v8.85 · Los logros fuera de la beta: sin «Tus logros», sin álbum y sin «Logro nuevo» (P148, K148)
+De dónde viene: Wil, 25 nov 14:44:36Z (por la directora): «los stickers… yo creo que es algo que tuvimos que dejar ir. No incentivo a nadie… la gente fue como, ay, sí está bonito, pero… no me sirvió de nada.» Tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGWnFkJh6ked124rZYuyaH8o, 25 nov 14:50:17Z, «Quitarlos de la beta». Cambia 6w.8 y 6v8.31 (que dejaban el álbum): esas reglas no cubrían este caso. La tarjeta t6 (A5, la cajita sin ganar) se retiró: ya no aplica.
+1. **Sale de la pantalla:** la fila «Tus logros» de Progreso (`#stkCard`, `ach_row`); la tarjeta de 6v8.31 queda solo con «Historial de pagos», y sin pagos no sale. El álbum (`shAlbum`, `k:'album'`) y la hoja de cada sticker (`shStk`) no se abren desde ningún lado.
+2. **«Logro nuevo»** (`ach_new`) no sale nunca. Los logros se siguen contando como hoy (`S.earned`), en silencio, y `S.achWait` queda vacío: al volver a encenderlos no sale una fila de avisos viejos.
+3. **El recorrido de Progreso** pierde el paso «Tu álbum» (`ct_prog2b_t`, sobre `#stkCard`).
+4. **Lo guardado no se toca:** `S.earned` se queda en el teléfono, en el respaldo y en el archivo, como hoy.
+5. **El paso 1 del recorrido de Progreso** (`ct_prog1_b`) pierde su segunda frase, que sin stickers queda falsa: «Las horas que traés de vuelta a casa.» / «The hours you bring back home.» (la primera frase, ya aprobada, igual en los dos idiomas). Es consecuencia del voto de 14:50:17Z; esa lectura es de la directora (25 nov 14:56Z), no palabras de Wil, y ella se lo avisa. Con `window.__v8Logros = true` vuelve la frase entera.
+6. El código no se borra: la capa `window.__v8Logros = false` (valor por defecto en la beta) lo apaga; con `true` vuelve todo como antes. Las pruebas que miden la fila, el álbum o el aviso corren con `true`.
+
+### 6v8.86 · «En N deudas» sin las de ₡0 y «tocaba pagar el {day}» con el día ya pasado (A4 y T1 de la galería del 25 nov; K147 y K151)
+De dónde viene: tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8gkqxo88scrvrFoTXPZLRU (foto t2), Wil 25 nov 14:34:08Z, «Sí, los dos». Foto: `/mnt/project-files/constructor/2026-11-25-galeria/t2-cuentas.png`.
+1. **A4.** En la franja de Deudas, `debts_hero` («En {count} deudas.») cuenta solo las deudas con saldo (`balance > ₡0,005`), y sale solo si esas son más de una. Antes contaba todas, también las de ₡0, y «Lo que debés, deuda por deuda» listaba menos.
+2. **T1.** Donde la app dice el día de pago de este mes de una deuda sin pagar («toca pagar el {day}», `due_on` y `due_day`): si ese día ya pasó (`dueThisMonth(d)` menor que el día de hoy, el mismo criterio de 6v8.54 punto 1), dice `due_past`, «tocaba pagar el {day}» / «was due the {day}». Lugares: «Pagos de este mes», las filas de Deudas y la hoja del color (`dueOrPaid`), y las filas de «Cuánto va a cada deuda» de Tu plan. Con el pago anotado sigue «pagado el {N}» (6bz); el día de hoy y los que vienen siguen con «toca pagar». Es lo que ya dicen Hoy y la hoja de 6v8.54 («Tocaba pagar el {date}.»).
+3. Ninguna cifra cambia. Texto nuevo: `due_past`, en ES y EN (votado en la tarjeta).
+
+### 6v8.87 · Los dos números de ejemplo: ¿Y si…? en dólares y el ahorro del ejemplo «Compras a cuotas» (A6 y A7 de la galería del 25 nov; K153 y K154)
+De dónde viene: tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG1UG4WZy5TDHm3A8ubx8RHi (foto t3), Wil 25 nov 14:34:12Z, «Sí, los dos». Foto: `/mnt/project-files/constructor/2026-11-25-galeria/t3-ejemplos.png`.
+1. **A6.** En ¿Y si…?, el monto con que arranca «Pongo un pago extra» es ₡300,000 en colones y 600 en otra moneda; el de «Gasto sorpresa», ₡450,000 y 900. Es la misma relación de ₡5,000 y $10 del error de dedo (`DEDO_MIN`): en la app, «otra moneda» es todo lo que no es ₡ ($, €, £, MX$), y así se lee aquí (lectura del Constructor: la tarjeta decía «en dólares»).
+2. **A7.** En el ejemplo «Compras a cuotas» (`loadDemo`), «Entradas y salidas» del ahorro trae dos entradas de ₡10,000 y no tres, así que suma el saldo de ₡20,000. Regla del código: las entradas de ejemplo se agregan de la más vieja a la más nueva solo mientras su suma no pasa el saldo del ahorro; en los otros ejemplos ya era así y nada cambia.
+3. Ninguna cuenta cambia. Sin texto nuevo.
+
+### 6v8.88 · El recorrido de Hoy sin el paso 2 cuando el mes está pagado (A9 de la galería del 25 nov; K150)
+De dónde viene: tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGDP48yNHtoY8sTzmUE9eP4s (foto t7), Wil 25 nov 14:36:22Z, «Saltarlo, antes de la beta». Foto: `/mnt/project-files/constructor/2026-11-25-galeria/t7-recorrido-mes-pagado.png`.
+1. El paso 2 del recorrido de Hoy («Cuando pagués, tocá aquí», `ct_today2_t`, sobre la tarjeta de Hoy) sale solo si esa tarjeta trae el botón «Ya pagué» (`[data-action=pay]`). Con el mes pagado («Todo lo de este mes está pagado») no lo trae, y el recorrido tiene 4 pasos, como ya pasa sin deudas.
+2. Los demás pasos, sus textos y su orden no cambian (6v8.29). Sin texto nuevo.
