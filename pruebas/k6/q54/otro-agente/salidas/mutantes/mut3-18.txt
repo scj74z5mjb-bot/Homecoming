@@ -1,0 +1,35 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:59 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=8 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=18
+
+=== caso 8 ===
+OK    [8 · guarda] 8 · V1 antes del 5 nov, startAt 20 nov (antes de S.startAt, mismo mes): se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+OK    [8 · guarda] 8 · V2 antes del 5 nov, startAt 2 nov: se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+OK    [8 · guarda] 8 · V3 antes del 5 oct, startAt 15 oct (respaldo de un plan de octubre, abierto en noviembre): se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+OK    [8 · guarda] 8 · V4 antes del 9 nov con la deuda del 5 (P10: no se exige el día): se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+OK    [8 · guarda] 8 · V5 sin startAt, un pago regular del 10 set y uno antes del 5 oct: se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+FALLA [8 · K123] 8 · V6 antes del 5 oct con startAt 20 nov (mes anterior al del inicio): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"otro","okFile":"otro","referencia":"false (fecha de un mes anterior al inicio del plan)"}
+FALLA [8 · K123] 8 · V7 antes con fecha de hoy (20 nov): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"otro","okFile":"otro","referencia":"false (fecha de hoy o futura)"}
+FALLA [8 · K123] 8 · V8 antes con fecha futura (25 nov): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"otro","okFile":"otro","referencia":"false (fecha de hoy o futura)"}
+FALLA [8 · K123] 8 · V9 antes: true (no el número 1): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"otro","okFile":"otro","referencia":"false (antes no es 1)"}
+FALLA [8 · K123] 8 · V10 antes: "1" (texto): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"otro","okFile":"otro","referencia":"false (antes no es 1)"}
+FALLA [8 · K123] 8 · V11 antes: 2: se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"otro","okFile":"otro","referencia":"false (antes no es 1)"}
+FALLA [8 · K123] 8 · V12 antes: 1 con extra: se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"otro","okFile":"otro","referencia":"false (un pago antes es regular, no extra)"}
+OK    [8 · guarda] 8 · V13 antes del 5 nov con interest ₡50,000 > total − ins: el mismo veredicto que la base da al mismo pago sin antes (P2) · esperado: {"sh":true,"fi":true} · leído: {"sh":true,"fi":true}
+OK    [8 · guarda] 8 · C1 un pago regular del 5 oct con startAt 20 nov: el mismo veredicto que la app sin K123 (6bu.18 sigue igual para lo que no es antes) · esperado: {"sh":true,"fi":true} · leído: {"sh":true,"fi":true}
+OK    [8 · guarda] 8 · C2 un pago regular de hoy: el mismo veredicto que la app sin K123 (6bu.18 sigue igual para lo que no es antes) · esperado: {"sh":true,"fi":true} · leído: {"sh":true,"fi":true}
+OK    [8 · guarda] 8 · C3 un pago regular del 15 ago sin startAt: el mismo veredicto que la app sin K123 (6bu.18 sigue igual para lo que no es antes) · esperado: {"sh":true,"fi":true} · leído: {"sh":true,"fi":true}
+OK    [8 · guarda] 8 · restaurar un archivo con el pago antes del 5 nov: entra con antes: 1 y el saldo sigue en ₡440,000 (la base también) · esperado: 1 pago antes, ₡440,000 · leído: {"pregunto":true,"antes":[{"debt":"d1","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}],"pagos":[{"debt":"d1","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}],"saldo":440000,"toasts":["Respaldo restaurado."]}
+FALLA [8 · K123] 8 · restaurar un archivo con un pago antes de octubre (startAt 20 nov): no entra, ni como pago antes ni como pago normal · esperado: ningún pago del 5 oct · leído: {"pregunto":true,"antes":[],"pagos":[{"debt":"d1","date":"2026-10-05","total":46000,"interest":14155,"ins":0}],"saldo":440000,"toasts":["Respaldo restaurado."]}
+OK    [8 · control] sin errores de consola · esperado: [] · leído: []
+(caso 8: 10 s)
+
+11 de 19 · K123 0 de 8 · guarda 10 de 10 · controles 1 de 1 · aparte, la referencia (no toca la app): 0 de 0
+Fallan:
+  [8 · K123] 8 · V6 antes del 5 oct con startAt 20 nov (mes anterior al del inicio): se rechaza: la función da falso o el pago no queda
+  [8 · K123] 8 · V7 antes con fecha de hoy (20 nov): se rechaza: la función da falso o el pago no queda
+  [8 · K123] 8 · V8 antes con fecha futura (25 nov): se rechaza: la función da falso o el pago no queda
+  [8 · K123] 8 · V9 antes: true (no el número 1): se rechaza: la función da falso o el pago no queda
+  [8 · K123] 8 · V10 antes: "1" (texto): se rechaza: la función da falso o el pago no queda
+  [8 · K123] 8 · V11 antes: 2: se rechaza: la función da falso o el pago no queda
+  [8 · K123] 8 · V12 antes: 1 con extra: se rechaza: la función da falso o el pago no queda
+  [8 · K123] 8 · restaurar un archivo con un pago antes de octubre (startAt 20 nov): no entra, ni como pago antes ni como pago normal

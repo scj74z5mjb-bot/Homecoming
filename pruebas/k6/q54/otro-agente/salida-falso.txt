@@ -1,0 +1,377 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 4:38 a. m. (hora de Costa Rica, UTC−6) · 6 partes juntadas con JUNTAR (k123-otro.cjs md5 4cee51db; la hora de cada parte está en su primera línea)
+K123 (spec 6v8.54) · BASE md5 7a8fb3ba · la prueba: k123-otro.cjs md5 951f2f3a · INIT=falso-k123.js md5 fdc86e49 · partes: SOLO=1,3,4 · SOLO=2a · SOLO=2b · SOLO=5,6,7 · SOLO=8,9 · SOLO=10,11,12
+
+=== todas las partes juntas (6 salidas) ===
+236 de 244 · K123 170 de 178 · guarda 29 de 29 · controles 37 de 37 · aparte, la referencia (no toca la app): 15 de 15
+casos: están los 12 (el 2 en 2a y 2b), cada uno en una sola parte
+Fallan:
+  [7 · K123] 7a · después de Guardar no sale ningún «Logro nuevo» que no salga sin marcar
+  [7 · K123] 7a · lo ganado (S.earned) es igual que sin marcar
+  [7 · K123] 7a · ningún logro de la app queda cumplido por los pagos antes (achievements, uno por uno)
+  [7 · K123] 7a · al recargar, los 2 pagos siguen y los logros son los mismos que sin marcar
+  [7 · K123] 7b · con «Tarjeta A» marcada, el «Ya pagué» normal da los mismos logros (ontime aparte: ver LEEME)
+  [7 · K123] 7c · con el pago antes guardado, al abrir no gana logros (solo «plan»)
+  [7 · K123] 7c · y no sale «Logro nuevo»
+  [7 · K123] 7c · «Deshacer el último pago» (Progreso › Historial › Sí): el saldo no sube y el pago se va
+
+################ parte SOLO=1,3,4 ################
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:40 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=1,3,4 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba)
+
+=== caso 1 ===
+OK    [1 · control] el paso 1 guardó la tarjeta como se escribió · esperado: B ₡440,000, mínimo ₡46,000, día 5, 36 % · leído: {"balance":440000,"min":46000,"due":5,"apr":36}
+OK    [1 · ref] 1 · la cuenta de esta prueba y la referencia de Revisión dicen lo mismo (₡46,000, 2026-11-05, interest ₡14,155) · esperado: {"debt":"qr68jkw","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1} · leído: {"debt":"qr68jkw","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}
+OK    [1 · K123] 1a · al tocar «Empezar mi plan» sale la hoja con el título q54_t (punto 1) · esperado: ¿Ya pagaste alguna de estas este mes? · leído: ¿Ya pagaste alguna de estas este mes?
+OK    [1 · K123] 1a · cuando sale la hoja, Armá tu plan sigue abierto debajo (punto 1: «antes de cerrar Armá tu plan») · esperado: Armá tu plan abierto (wiz) al salir la hoja · leído: {"wiz":true}
+OK    [1 · K123] 1a · una sola fila, la de «Tarjeta» (punto 2) · esperado: 1 fila con «Tarjeta» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Tarjeta Tocaba pagar el 5 de noviembre. Guardar"]
+OK    [1 · K123] 1a · el saldo sigue en ₡440,000 (punto 3, «saldo: no se toca») · esperado: 440000 · leído: 440000
+OK    [1 · K123] 1a · un pago antes: 1 igual al de la referencia (total, fecha, ins e interest del punto 3) · esperado: {"debt":"qr68jkw","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1,"S0":471844.66} · leído: [{"debt":"qr68jkw","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}]
+OK    [1 · K123] 1a · Hoy no dice «Tocaba pagar el 5 de noviembre.» (punto 4) · esperado: sin Tocaba pagar el 5 de noviembre. · leído: sin «Tocaba pagar»
+OK    [1 · K123] 1a · en Deudas la fila de la tarjeta dice «pagado el 5» (punto 4, 6bz) · esperado: pagado el 5 · leído: ["Tarjeta mínimo ₡46,000 · 36% · pagado el 5 ₡440,000 ›"]
+OK    [1 · K123] 1a · el plan quedó guardado (planDone y la deuda, también en localStorage) · esperado: planDone, «Tarjeta» y el pago en localStorage; Armá tu plan cerrado · leído: {"planDone":true,"deudas":["Tarjeta"],"antes":1,"wiz":false}
+OK    [1 · K123] 1a · al recargar sigue el saldo, el pago y Hoy sin «Tocaba pagar» · esperado: saldo ₡440,000, 1 pago antes, sin «Tocaba pagar» · leído: {"saldo":440000,"antes":1,"hoy":"sin «Tocaba pagar»"}
+OK    [1 · K123] 1b · sale la hoja (otra vez, para no marcar nada) · esperado: ¿Ya pagaste alguna de estas este mes? · leído: ¿Ya pagaste alguna de estas este mes?
+OK    [1 · guarda] 1b · sin marcar no se guarda ningún pago y el saldo sigue en ₡440,000 · esperado: 0 pagos, ₡440,000 · leído: {"pagos":0,"saldo":440000}
+OK    [1 · control] 1b · sin marcar Hoy sigue con «Tocaba pagar el 5 de noviembre.» · esperado: Tocaba pagar el 5 de noviembre. · leído: Tocaba pagar el 5 de noviembre.
+OK    [1 · guarda] 1b · sin marcar el plan quedó guardado · esperado: planDone y «Tarjeta» · leído: {"planDone":true,"deudas":["Tarjeta"]}
+OK    [1 · control] sin errores de consola · esperado: [] · leído: []
+OK    [1 · K123] 1c · sin reducir movimiento: sale la hoja, se marca, se guarda: saldo ₡440,000, un pago antes igual al de la referencia, Hoy sin «Tocaba pagar» · esperado: {"saldo":440000,"pago":{"debt":"8b3j4cp","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1},"hoy":"sin «Tocaba pagar»"} · leído: {"saldo":440000,"pagos":[{"debt":"8b3j4cp","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}],"hoy":"sin «Tocaba pagar»"}
+OK    [1 · control] sin errores de consola (sin reducir movimiento) · esperado: [] · leído: []
+(caso 1: 27 s)
+
+=== caso 3 ===
+OK    [3 · guarda] 3a · una deuda nueva en ₡0 con el día pasado: no sale la hoja · esperado: sin hoja · leído: sin hoja
+OK    [3 · guarda] 3b · con un pago regular anotado este mes no sale (y la otra es futura: no hay hoja) · esperado: sin hoja · leído: sin hoja
+OK    [3 · K123] 3b · con un pago «extra» este mes la deuda sí sale (el extra no cuenta) · esperado: 1 fila «Con pago» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Con pago Tocaba pagar el 5 de noviembre. Guardar"]
+OK    [3 · guarda] 3c · «Revisar mi plan» sin deudas nuevas: la que ya estaba (día 5) no sale · esperado: sin hoja · leído: sin hoja
+OK    [3 · K123] 3c · «Revisar mi plan» con una nueva del día 3: sale solo la nueva · esperado: 1 fila «Nueva» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Nueva Tocaba pagar el 3 de noviembre. Guardar"]
+OK    [3 · guarda] 3d · con «Faltan de anotar» del día 15 y una nueva del 25: no sale la hoja · esperado: sin hoja · leído: sin hoja
+OK    [3 · K123] 3d · con «Faltan de anotar» y una nueva del 5: sale solo la nueva · esperado: 1 fila «Nueva», sin «Faltan de anotar» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Nueva Tocaba pagar el 5 de noviembre. Guardar"]
+OK    [3 · guarda] 3e · el día de hoy (20): no sale la hoja · esperado: sin hoja · leído: sin hoja
+OK    [3 · guarda] 3e · un día futuro (25): no sale la hoja · esperado: sin hoja · leído: sin hoja
+OK    [3 · guarda] 3e · el día 31, con el reloj en el 30 de noviembre (queda en 30 = hoy): no sale la hoja · esperado: sin hoja · leído: sin hoja
+OK    [3 · ref] 3f · la referencia de Revisión dice lo mismo: 0, 0, 1, 0, 0, 0, 0 filas · esperado: 0,0,1,0,0,0,0 · leído: 0,0,1,0,0,0,0
+OK    [3 · K123] 3g · una del 5 y una del 25: sale solo la del 5 · esperado: 1 fila «Pasada» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Pasada Tocaba pagar el 5 de noviembre. Guardar"]
+OK    [3 · control] sin errores de consola · esperado: [] · leído: []
+(caso 3: 98 s)
+
+=== caso 4 ===
+OK    [4 · K123] 4 es · el título dice exactamente q54_t · esperado: ¿Ya pagaste alguna de estas este mes? · leído: ¿Ya pagaste alguna de estas este mes?
+OK    [4 · K123] 4 es · debajo, la frase q54_lead exacta · esperado: Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. · leído: {"abajo":true,"txt":"Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia."}
+OK    [4 · K123] 4 es · tres filas, en el orden de su día (3, 8, 12) · esperado: 3,8,12 · leído: 3,8,12 · ["<img src=x onerror=\"window.k1=1\">Banco Tocaba pagar el 3 de noviembre.","Tarjeta azul Tocaba pagar el 8 de noviembre.","Préstamo casa Tocaba pagar el 12 de noviembre."]
+OK    [4 · K123] 4 es · cada fila tiene el nombre tal cual y focus_body_late con la fecha de este mes · esperado: ["<img src=x onerror=\"window.k1=1\">Banco · Tocaba pagar el 3 de noviembre.","Tarjeta azul · Tocaba pagar el 8 de noviembre.","Préstamo casa · Tocaba pagar el 12 de noviembre."] · leído: ["<img src=x onerror=\"window.k1=1\">Banco Tocaba pagar el 3 de noviembre.","Tarjeta azul Tocaba pagar el 8 de noviembre.","Préstamo casa Tocaba pagar el 12 de noviembre."]
+OK    [4 · K123] 4 es · el nombre con HTML sale como texto (esc): sin <img>, sin script · esperado: el texto «<img src=x onerror="window.k1=1">Banco», sin img ni k1 · leído: {"img":false,"k1":false,"dialogos":[]}
+OK    [4 · K123] 4 es · las casillas empiezan sin marcar · esperado: todas sin marcar · leído: [false,false,false]
+OK    [4 · K123] 4 es · el botón dice «Guardar» (clave save) · esperado: un botón «Guardar» · leído: 1
+OK    [4 · K123] 4 es · en cada fila, focus_body_late va debajo del nombre y en letra más chica (punto 2: «debajo, en chico») · esperado: las 3: debajo y más chica · leído: [{"debajo":true,"chico":true,"px":[15,12.5]},{"debajo":true,"chico":true,"px":[15,12.5]},{"debajo":true,"chico":true,"px":[15,12.5]}]
+OK    [4 · K123] 4 es · «Guardar» va abajo, después de la última fila (punto 2: «Abajo va save») · esperado: «Guardar» debajo de la última fila · leído: true
+OK    [4 · K123] 4 es · no se pregunta el monto: la hoja no tiene campos para escribir (punto 3) · esperado: ningún campo para escribir · leído: []
+OK    [4 · K123] 4 es · cerrar la hoja tocando afuera: la hoja se va (tocar afuera, arriba de la hoja) · esperado: sin hoja · leído: cerrada
+OK    [4 · K123] 4 es · cerrar = ninguna, con «Tarjeta azul» marcada: 0 pagos, saldos como se escribieron, plan guardado · esperado: 0 pagos, saldos de lo escrito, planDone · leído: {"pagos":0,"saldos":[1500000,200000,100000],"planDone":true,"wiz":false}
+OK    [4 · K123] 4 es · después de cerrar, recargar no vuelve a sacar la hoja ni Armá tu plan · esperado: sin hoja y sin Armá tu plan · leído: {"hoja":false,"wiz":false}
+OK    [4 · K123] 4 es · atrás (el del navegador) cierra la hoja y sigue en la app · esperado: misma página, sin la hoja · leído: {"misma":true,"url":"index.html","hoja":false}
+OK    [4 · K123] 4 es · atrás = ninguna, con la casilla marcada: 0 pagos y el plan guardado, sin volver a Armá tu plan · esperado: 0 pagos, planDone, sin Armá tu plan · leído: {"pagos":0,"planDone":true,"wiz":false}
+OK    [4 · control] sin errores de consola (es) · esperado: [] · leído: []
+OK    [4 · K123] 4 en · el título dice exactamente q54_t · esperado: Did you already pay any of these this month? · leído: Did you already pay any of these this month?
+OK    [4 · K123] 4 en · debajo, la frase q54_lead exacta · esperado: They were due before today. Check the ones you already paid and I won't ask for them again. The balance you entered stays the same. · leído: {"abajo":true,"txt":"They were due before today. Check the ones you already paid and I won't ask for them again. The balance you entered stays the same."}
+OK    [4 · K123] 4 en · tres filas, en el orden de su día (3, 8, 12) · esperado: 3,8,12 · leído: 3,8,12 · ["<img src=x onerror=\"window.k1=1\">Banco It was due on November 3rd.","Tarjeta azul It was due on November 8th.","Préstamo casa It was due on November 12th."]
+OK    [4 · K123] 4 en · cada fila tiene el nombre tal cual y focus_body_late con la fecha de este mes · esperado: ["<img src=x onerror=\"window.k1=1\">Banco · It was due on November 3rd.","Tarjeta azul · It was due on November 8th.","Préstamo casa · It was due on November 12th."] · leído: ["<img src=x onerror=\"window.k1=1\">Banco It was due on November 3rd.","Tarjeta azul It was due on November 8th.","Préstamo casa It was due on November 12th."]
+OK    [4 · K123] 4 en · el nombre con HTML sale como texto (esc): sin <img>, sin script · esperado: el texto «<img src=x onerror="window.k1=1">Banco», sin img ni k1 · leído: {"img":false,"k1":false,"dialogos":[]}
+OK    [4 · K123] 4 en · las casillas empiezan sin marcar · esperado: todas sin marcar · leído: [false,false,false]
+OK    [4 · K123] 4 en · el botón dice «Save» (clave save) · esperado: un botón «Save» · leído: 1
+OK    [4 · K123] 4 en · en cada fila, focus_body_late va debajo del nombre y en letra más chica (punto 2: «debajo, en chico») · esperado: las 3: debajo y más chica · leído: [{"debajo":true,"chico":true,"px":[15,12.5]},{"debajo":true,"chico":true,"px":[15,12.5]},{"debajo":true,"chico":true,"px":[15,12.5]}]
+OK    [4 · K123] 4 en · «Save» va abajo, después de la última fila (punto 2: «Abajo va save») · esperado: «Save» debajo de la última fila · leído: true
+OK    [4 · K123] 4 en · no se pregunta el monto: la hoja no tiene campos para escribir (punto 3) · esperado: ningún campo para escribir · leído: []
+OK    [4 · K123] 4 en · cerrar la hoja tocando afuera: la hoja se va (tocar afuera, arriba de la hoja) · esperado: sin hoja · leído: cerrada
+OK    [4 · K123] 4 en · cerrar = ninguna, con «Tarjeta azul» marcada: 0 pagos, saldos como se escribieron, plan guardado · esperado: 0 pagos, saldos de lo escrito, planDone · leído: {"pagos":0,"saldos":[1500000,200000,100000],"planDone":true,"wiz":false}
+OK    [4 · K123] 4 en · después de cerrar, recargar no vuelve a sacar la hoja ni Armá tu plan · esperado: sin hoja y sin Armá tu plan · leído: {"hoja":false,"wiz":false}
+OK    [4 · K123] 4 en · atrás (el del navegador) cierra la hoja y sigue en la app · esperado: misma página, sin la hoja · leído: {"misma":true,"url":"index.html","hoja":false}
+OK    [4 · K123] 4 en · atrás = ninguna, con la casilla marcada: 0 pagos y el plan guardado, sin volver a Armá tu plan · esperado: 0 pagos, planDone, sin Armá tu plan · leído: {"pagos":0,"planDone":true,"wiz":false}
+OK    [4 · control] sin errores de consola (en) · esperado: [] · leído: []
+(caso 4: 37 s)
+
+61 de 61 · K123 45 de 45 · guarda 9 de 9 · controles 7 de 7 · aparte, la referencia (no toca la app): 2 de 2
+
+################ parte SOLO=2a ################
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:35 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=2a · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba)
+
+=== caso 2a ===
+OK    [2a · ref] la referencia de Revisión pone la hoja justo cuando el día de la deuda ya pasó (6 de 28) · esperado: 28 de 28 · leído: 28 de 28
+OK    [2a · K123] la hoja lista justo las deudas del punto 1 (6 con hoja, 22 sin hoja) · esperado: 28 de 28 · leído: 28 de 28
+OK    [2a · K123] con todo marcado, Hoy no pide «Tocaba pagar» por la tarjeta en ninguna combinación · esperado: 0 de 28 · leído: 0 de 28
+OK    [2a · control] sin marcar, Hoy pide «Tocaba pagar» en las de hoy (el día de la deuda ya pasó) · esperado: 6 de 6 · leído: 6 de 6
+INFO  [2a] salió la hoja en 6 de 28 combinaciones (marcadas); lo más que tardó en salir: 326 ms desde el toque (la prueba espera 3500 ms)
+OK    [2a · control] sin errores de consola · esperado: [] · leído: []
+(caso 2a: 272 s)
+
+4 de 4 · K123 2 de 2 · guarda 0 de 0 · controles 2 de 2 · aparte, la referencia (no toca la app): 1 de 1
+
+################ parte SOLO=2b ################
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:28 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=2b · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba)
+
+=== caso 2b ===
+OK    [2b · ref] la referencia de Revisión pone la hoja justo cuando el día de la deuda ya pasó (19 de 28) · esperado: 28 de 28 · leído: 28 de 28
+OK    [2b · K123] la hoja lista justo las deudas del punto 1 (19 con hoja, 9 sin hoja) · esperado: 28 de 28 · leído: 28 de 28
+OK    [2b · K123] con todo marcado, Hoy no pide «Tocaba pagar» por la tarjeta en ninguna combinación · esperado: 0 de 28 · leído: 0 de 28
+OK    [2b · control] sin marcar, Hoy pide «Tocaba pagar» en las de hoy (el día de la deuda ya pasó) · esperado: 19 de 19 · leído: 19 de 19
+INFO  [2b] salió la hoja en 19 de 28 combinaciones (marcadas); lo más que tardó en salir: 364 ms desde el toque (la prueba espera 3500 ms)
+OK    [2b · control] sin errores de consola · esperado: [] · leído: []
+(caso 2b: 319 s)
+
+4 de 4 · K123 2 de 2 · guarda 0 de 0 · controles 2 de 2 · aparte, la referencia (no toca la app): 1 de 1
+
+################ parte SOLO=5,6,7 ################
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:46 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=5,6,7 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba)
+
+=== caso 5 ===
+OK    [5 · control] 5 ₡ · Tarjeta sin tasa: el paso 1 guardó «No la sé» con d.apr = 36.48 y aprUnknown · esperado: {"apr":36.48,"aprUnknown":true} · leído: {"apr":36.48,"aprUnknown":true}
+OK    [5 · ref] 5 ₡ · Celular cuotas: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"carfc73","date":"2026-11-03","total":33333.33,"interest":0,"ins":0,"antes":1} · leído: {"debt":"carfc73","date":"2026-11-03","total":33333.33,"interest":0,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Préstamo póliza: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"6hndggz","date":"2026-11-08","total":75000,"interest":30591,"ins":5000,"antes":1} · leído: {"debt":"6hndggz","date":"2026-11-08","total":75000,"interest":30591,"ins":5000,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta P2: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"5w17a8j","date":"2026-11-10","total":20000,"interest":20000,"ins":0,"antes":1} · leído: {"debt":"5w17a8j","date":"2026-11-10","total":20000,"interest":20000,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Préstamo P17: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"mbmr69m","date":"2026-11-14","total":50000,"interest":39482.67,"ins":10517.33,"antes":1} · leído: {"debt":"mbmr69m","date":"2026-11-14","total":50000,"interest":39482.67,"ins":10517.33,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta P3: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"pbaiabh","date":"2026-11-12","total":46000,"interest":1631,"ins":0,"antes":1} · leído: {"debt":"pbaiabh","date":"2026-11-12","total":46000,"interest":1631,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta P15: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"n24gj38","date":"2026-11-15","total":46001,"interest":10706,"ins":0,"antes":1} · leído: {"debt":"n24gj38","date":"2026-11-15","total":46001,"interest":10706,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta P16: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"3b26s4d","date":"2026-11-16","total":46001,"interest":1294,"ins":0,"antes":1} · leído: {"debt":"3b26s4d","date":"2026-11-16","total":46001,"interest":1294,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta sin tasa: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"0yfq8h3","date":"2026-11-02","total":15000,"interest":9293,"ins":0,"antes":1} · leído: {"debt":"0yfq8h3","date":"2026-11-02","total":15000,"interest":9293,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Celular cuotas: compra a cuotas con céntimos: total = la cuota, interest 0 (igual a la referencia) · esperado: {"debt":"carfc73","date":"2026-11-03","total":33333.33,"interest":0,"ins":0,"antes":1} · leído: {"debt":"carfc73","date":"2026-11-03","total":33333.33,"interest":0,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Préstamo póliza: préstamo: total = d.min con la póliza adentro, ins = póliza (igual a la referencia) · esperado: {"debt":"6hndggz","date":"2026-11-08","total":75000,"interest":30591,"ins":5000,"antes":1} · leído: {"debt":"6hndggz","date":"2026-11-08","total":75000,"interest":30591,"ins":5000,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta P2: P2: la cuota no cubre el interés: interest = total − ins (igual a la referencia) · esperado: {"debt":"5w17a8j","date":"2026-11-10","total":20000,"interest":20000,"ins":0,"antes":1} · leído: {"debt":"5w17a8j","date":"2026-11-10","total":20000,"interest":20000,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Préstamo P17: P2 + P17 en préstamo: interest = total − ins con céntimos (igual a la referencia) · esperado: {"debt":"mbmr69m","date":"2026-11-14","total":50000,"interest":39482.67,"ins":10517.33,"antes":1} · leído: {"debt":"mbmr69m","date":"2026-11-14","total":50000,"interest":39482.67,"ins":10517.33,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta P3: P3: B menor que el mínimo: total = d.min (₡46,000; S0 ₡54,369) (igual a la referencia) · esperado: {"debt":"pbaiabh","date":"2026-11-12","total":46000,"interest":1631,"ins":0,"antes":1} · leído: {"debt":"pbaiabh","date":"2026-11-12","total":46000,"interest":1631,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta P15: P15: mínimo con céntimos, B mayor: ₡46,001 (igual a la referencia) · esperado: {"debt":"n24gj38","date":"2026-11-15","total":46001,"interest":10706,"ins":0,"antes":1} · leído: {"debt":"n24gj38","date":"2026-11-15","total":46001,"interest":10706,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta P16: P16: mínimo con céntimos, B menor: ₡46,001 (igual a la referencia) · esperado: {"debt":"3b26s4d","date":"2026-11-16","total":46001,"interest":1294,"ins":0,"antes":1} · leído: {"debt":"3b26s4d","date":"2026-11-16","total":46001,"interest":1294,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta sin tasa: «No la sé»: la tasa guardada (36.48) (igual a la referencia) · esperado: {"debt":"0yfq8h3","date":"2026-11-02","total":15000,"interest":9293,"ins":0,"antes":1} · leído: {"debt":"0yfq8h3","date":"2026-11-02","total":15000,"interest":9293,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · los saldos no cambian · esperado: [399999.96,2000000,1000000,3000000,10000,500000,20000,300000] · leído: [399999.96,2000000,1000000,3000000,10000,500000,20000,300000]
+OK    [5 · K123] 5 ₡ · un pago por casilla y ninguno más · esperado: 8 · leído: {"antes":8,"pagos":8,"filas":8}
+OK    [5 · control] sin errores de consola (₡) · esperado: [] · leído: []
+OK    [5 · ref] 5 $ · Card USD: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"sfslhso","date":"2026-11-05","total":74,"interest":40.67,"ins":0,"antes":1} · leído: {"debt":"sfslhso","date":"2026-11-05","total":74,"interest":40.67,"ins":0,"antes":1}
+OK    [5 · ref] 5 $ · Loan USD: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"e48z4ie","date":"2026-11-07","total":150,"interest":50.87,"ins":12.35,"antes":1} · leído: {"debt":"e48z4ie","date":"2026-11-07","total":150,"interest":50.87,"ins":12.35,"antes":1}
+OK    [5 · ref] 5 $ · Cuotas USD: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"yql0bjq","date":"2026-11-09","total":45.5,"interest":0,"ins":0,"antes":1} · leído: {"debt":"yql0bjq","date":"2026-11-09","total":45.5,"interest":0,"ins":0,"antes":1}
+OK    [5 · K123] 5 $ · Card USD: dólares, mínimo con céntimos: $74; interest al céntimo (igual a la referencia) · esperado: {"debt":"sfslhso","date":"2026-11-05","total":74,"interest":40.67,"ins":0,"antes":1} · leído: {"debt":"sfslhso","date":"2026-11-05","total":74,"interest":40.67,"ins":0,"antes":1}
+OK    [5 · K123] 5 $ · Loan USD: dólares, préstamo con póliza con céntimos (igual a la referencia) · esperado: {"debt":"e48z4ie","date":"2026-11-07","total":150,"interest":50.87,"ins":12.35,"antes":1} · leído: {"debt":"e48z4ie","date":"2026-11-07","total":150,"interest":50.87,"ins":12.35,"antes":1}
+OK    [5 · K123] 5 $ · Cuotas USD: dólares, compra a cuotas (igual a la referencia) · esperado: {"debt":"yql0bjq","date":"2026-11-09","total":45.5,"interest":0,"ins":0,"antes":1} · leído: {"debt":"yql0bjq","date":"2026-11-09","total":45.5,"interest":0,"ins":0,"antes":1}
+OK    [5 · K123] 5 $ · los saldos no cambian · esperado: [2000,5000,455] · leído: [2000,5000,455]
+OK    [5 · K123] 5 $ · un pago por casilla y ninguno más · esperado: 3 · leído: {"antes":3,"pagos":3,"filas":3}
+OK    [5 · control] sin errores de consola ($) · esperado: [] · leído: []
+(caso 5: 25 s)
+
+=== caso 6 ===
+OK    [6 · K123] 6a · el pago antes es el mínimo (₡46,000), no el plan del mes (₡76,000) · esperado: 46000 · leído: [46000]
+OK    [6 · K123] 6a · Hoy pide solo lo que falta: ₡30,000 por «Tarjeta» · esperado: ₡30,000 · Tarjeta · leído: TU PRÓXIMO PAGO ₡30,000 Tarjeta Tocaba pagar el 5 de noviembre. Ya pagué Recordármelo en el calendario ›
+OK    [6 · K123] 6a · la fila de Deudas queda a medias: sigue «toca pagar el 5» (6bz.2) · esperado: toca pagar el 5 · leído: ["Tarjeta mínimo ₡46,000 · 36% · toca pagar el 5 ₡440,000 ›"]
+OK    [6 · K123] 6a · el saldo sigue en ₡440,000 · esperado: 440000 · leído: 440000
+OK    [6 · K123] 6b · la que no recibe lo de más («Grande») queda pagada: «pagado el 5» · esperado: pagado el 5 · leído: ["Grande Este mes ₡46,000 · pagado el 5 ₡440,000 ›"]
+OK    [6 · K123] 6b · la que recibe lo de más («Otra») queda a medias: Hoy pide ₡20,000 por ella · esperado: ₡20,000 · Otra · leído: TU PRÓXIMO PAGO ₡20,000 Otra Tocaba pagar el 3 de noviembre. Ya pagué
+OK    [6 · K123] 6b · dos pagos antes: ₡46,000 y ₡10,000 · esperado: 10000,46000 · leído: 10000,46000
+OK    [6 · control] sin errores de consola · esperado: [] · leído: []
+(caso 6: 16 s)
+
+=== caso 7 ===
+INFO  [7] 7a · pagos antes: 2; sin marcar ganó ["plan"]; marcando ["h8","ontime1","pay1","plan","s_dec","s_early"]
+OK    [7 · K123] 7a · después de Guardar no sale el aviso de las horas («Pago anotado…») · esperado: ningún «Pago anotado…» · leído: ["Tu plan está listo.","Logro nuevo: Primer pago anotado"]
+FALLA [7 · K123] 7a · después de Guardar no sale ningún «Logro nuevo» que no salga sin marcar · esperado: ["Logro nuevo: Tu plan armado"] · leído: ["Logro nuevo: Primer pago anotado"]
+FALLA [7 · K123] 7a · lo ganado (S.earned) es igual que sin marcar · esperado: ["plan"] · leído: ["h8","ontime1","pay1","plan","s_dec","s_early"]
+FALLA [7 · K123] 7a · ningún logro de la app queda cumplido por los pagos antes (achievements, uno por uno) · esperado: mismos logros que sin marcar · leído: distintos: h8, ontime1, pay1, s_dec, s_early
+FALLA [7 · K123] 7a · al recargar, los 2 pagos siguen y los logros son los mismos que sin marcar · esperado: {"earned":["plan"],"ok":["plan"],"done":["plan"],"antes":2} · leído: {"earned":["h8","ontime1","pay1","plan","s_dec","s_early"],"ok":["h8","ontime1","pay1","plan","s_dec","s_early"],"done":["h8","ontime1","pay1","plan","s_dec","s_early"],"antes":2,"url":"hpad/k123p/base/app/index.html"}
+OK    [7 · control] sin errores de consola (7a) · esperado: [] · leído: []
+OK    [7 · guarda] 7b · sin marcar, el «Ya pagué» de «Tarjeta B» da lo mismo que en la base (sin K123) · esperado: ["pay1"] · leído: ["pay1"]
+OK    [7 · control] 7b · la prueba ve los avisos: el «Ya pagué» normal saca «Pago anotado…» y el logro de su primer pago · esperado: «Pago anotado…» y pay1 · leído: {"toasts":["Pago anotado. 0 horas a casa."],"nuevos":["pay1"]}
+FALLA [7 · K123] 7b · con «Tarjeta A» marcada, el «Ya pagué» normal da los mismos logros (ontime aparte: ver LEEME) · esperado: ["pay1"] · leído: {"nuevos":["ontime1"],"toasts":["Logro nuevo: Tu plan armado","Pago anotado. 1 hora a casa."]}
+INFO  [7] 7b · ontime: sin marcar [], marcando ["ontime1"]
+OK    [7 · control] 7b · sin errores de consola · esperado: [] · leído: []
+FALLA [7 · K123] 7c · con el pago antes guardado, al abrir no gana logros (solo «plan») · esperado: ["plan"] · leído: {"ok":["ontime1","pay1","plan"],"earned":["ontime1","pay1","plan"]}
+FALLA [7 · K123] 7c · y no sale «Logro nuevo» · esperado: ningún «Logro nuevo» · leído: ["Logro nuevo: Primer pago anotado"]
+FALLA [7 · K123] 7c · «Deshacer el último pago» (Progreso › Historial › Sí): el saldo no sube y el pago se va · esperado: saldo ₡440,000 y 0 pagos (base: ₡471,845) · leído: {"saldo":471845,"pagos":0,"earned":["plan"]}
+INFO  [7] 7c · en la app de BASE, Deshacer deja el saldo en ₡471,845
+OK    [7 · guarda] 7c · las horas cuentan su capital (P12): Hoy dice «… h menos desde que empezaste», igual que la base con los mismos datos · esperado: 3 h menos desde que empezaste · leído: 3 h menos desde que empezaste
+OK    [7 · guarda] 7c · el historial lo muestra como un pago más (igual que la base) · esperado: ‹ Atrás Historial de pagos ₡46,000 Pagaste en total Bajó la deuda ₡31,845 Intereses ₡14,155 Horas a casa 3 h Pagos anotados 1 Tarjeta 5 de noviembre ₡46,000 3 h › Deshacer el último pago › · leído: ‹ Atrás Historial de pagos ₡46,000 Pagaste en total Bajó la deuda ₡31,845 Intereses ₡14,155 Horas a casa 3 h Pagos anotados 1 Tarjeta 5 de noviembre ₡46,000 3 h › Deshacer el último pago ›
+OK    [7 · guarda] 7c · el CSV lo trae como un pago más (igual que la base) · esperado: "Fecha","Deuda","Total pagado","Intereses incluidos","Pólizas y cargos incluidos","Capital","h" / "2026-11-05","Tarjeta","46000","14155","0","31845","3" · leído: "Fecha","Deuda","Total pagado","Intereses incluidos","Pólizas y cargos incluidos","Capital","h" / "2026-11-05","Tarjeta","46000","14155","0","31845","3"
+OK    [7 · control] 7c · sin errores de consola · esperado: [] · leído: []
+(caso 7: 85 s)
+
+35 de 43 · K123 23 de 31 · guarda 4 de 4 · controles 8 de 8 · aparte, la referencia (no toca la app): 11 de 11
+Fallan:
+  [7 · K123] 7a · después de Guardar no sale ningún «Logro nuevo» que no salga sin marcar
+  [7 · K123] 7a · lo ganado (S.earned) es igual que sin marcar
+  [7 · K123] 7a · ningún logro de la app queda cumplido por los pagos antes (achievements, uno por uno)
+  [7 · K123] 7a · al recargar, los 2 pagos siguen y los logros son los mismos que sin marcar
+  [7 · K123] 7b · con «Tarjeta A» marcada, el «Ya pagué» normal da los mismos logros (ontime aparte: ver LEEME)
+  [7 · K123] 7c · con el pago antes guardado, al abrir no gana logros (solo «plan»)
+  [7 · K123] 7c · y no sale «Logro nuevo»
+  [7 · K123] 7c · «Deshacer el último pago» (Progreso › Historial › Sí): el saldo no sube y el pago se va
+
+################ parte SOLO=8,9 ################
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:48 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=8,9 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba)
+
+=== caso 8 ===
+OK    [8 · guarda] 8 · V1 antes del 5 nov, startAt 20 nov (antes de S.startAt, mismo mes): se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+OK    [8 · guarda] 8 · V2 antes del 5 nov, startAt 2 nov: se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+OK    [8 · guarda] 8 · V3 antes del 5 oct, startAt 15 oct (respaldo de un plan de octubre, abierto en noviembre): se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+OK    [8 · guarda] 8 · V4 antes del 9 nov con la deuda del 5 (P10: no se exige el día): se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+OK    [8 · guarda] 8 · V5 sin startAt, un pago regular del 10 set y uno antes del 5 oct: se acepta, con antes: 1 (la base también lo acepta) · esperado: {"okShared":"acepta","okFile":"acepta","referencia":true} · leído: {"okShared":"acepta","okFile":"acepta","referencia":"true (ok)"}
+OK    [8 · K123] 8 · V6 antes del 5 oct con startAt 20 nov (mes anterior al del inicio): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"rechaza","okFile":"rechaza","referencia":"false (fecha de un mes anterior al inicio del plan)"}
+OK    [8 · K123] 8 · V7 antes con fecha de hoy (20 nov): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"rechaza","okFile":"rechaza","referencia":"false (fecha de hoy o futura)"}
+OK    [8 · K123] 8 · V8 antes con fecha futura (25 nov): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"rechaza","okFile":"rechaza","referencia":"false (fecha de hoy o futura)"}
+OK    [8 · K123] 8 · V9 antes: true (no el número 1): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"rechaza","okFile":"rechaza","referencia":"false (antes no es 1)"}
+OK    [8 · K123] 8 · V10 antes: "1" (texto): se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"rechaza","okFile":"rechaza","referencia":"false (antes no es 1)"}
+OK    [8 · K123] 8 · V11 antes: 2: se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"rechaza","okFile":"rechaza","referencia":"false (antes no es 1)"}
+OK    [8 · K123] 8 · V12 antes: 1 con extra: se rechaza: la función da falso o el pago no queda · esperado: {"okShared":"rechaza","okFile":"rechaza","referencia":false} · leído: {"okShared":"rechaza","okFile":"rechaza","referencia":"false (un pago antes es regular, no extra)"}
+OK    [8 · guarda] 8 · V13 antes del 5 nov con interest ₡50,000 > total − ins: el mismo veredicto que la base da al mismo pago sin antes (P2) · esperado: {"sh":true,"fi":true} · leído: {"sh":true,"fi":true}
+OK    [8 · guarda] 8 · C1 un pago regular del 5 oct con startAt 20 nov: el mismo veredicto que la app sin K123 (6bu.18 sigue igual para lo que no es antes) · esperado: {"sh":true,"fi":true} · leído: {"sh":true,"fi":true}
+OK    [8 · guarda] 8 · C2 un pago regular de hoy: el mismo veredicto que la app sin K123 (6bu.18 sigue igual para lo que no es antes) · esperado: {"sh":true,"fi":true} · leído: {"sh":true,"fi":true}
+OK    [8 · guarda] 8 · C3 un pago regular del 15 ago sin startAt: el mismo veredicto que la app sin K123 (6bu.18 sigue igual para lo que no es antes) · esperado: {"sh":true,"fi":true} · leído: {"sh":true,"fi":true}
+OK    [8 · guarda] 8 · restaurar un archivo con el pago antes del 5 nov: entra con antes: 1 y el saldo sigue en ₡440,000 (la base también) · esperado: 1 pago antes, ₡440,000 · leído: {"pregunto":true,"antes":[{"debt":"d1","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}],"pagos":[{"debt":"d1","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}],"saldo":440000,"toasts":["Respaldo restaurado."]}
+OK    [8 · K123] 8 · restaurar un archivo con un pago antes de octubre (startAt 20 nov): no entra, ni como pago antes ni como pago normal · esperado: ningún pago del 5 oct · leído: {"pregunto":false,"antes":[],"pagos":[],"saldo":440000,"toasts":["Ese archivo no es un respaldo de Homecoming."]}
+OK    [8 · control] sin errores de consola · esperado: [] · leído: []
+(caso 8: 12 s)
+
+=== caso 9 ===
+OK    [9 · K123] 9 con reducir movimiento · un toque en «Guardar» guarda un pago antes por casilla marcada (2) · esperado: 2 · leído: {"antes":2,"pagos":2,"tab":"debts","hoja":false}
+OK    [9 · K123] 9 con reducir movimiento · dblclick: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · dblclick: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · dblclick: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · K123] 9 con reducir movimiento · clic2-50: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · clic2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · clic2-50: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · K123] 9 con reducir movimiento · clic2-100: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · clic2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · clic2-100: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · K123] 9 con reducir movimiento · toque2-50: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · toque2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · toque2-50: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · K123] 9 con reducir movimiento · toque2-100: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · toque2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · toque2-100: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · control] sin errores de consola (reduce) · esperado: [] · leído: []
+OK    [9 · K123] 9 sin reducir movimiento · un toque en «Guardar» guarda un pago antes por casilla marcada (2) · esperado: 2 · leído: {"antes":2,"pagos":2,"tab":"debts","hoja":false}
+OK    [9 · K123] 9 sin reducir movimiento · dblclick: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 sin reducir movimiento · dblclick: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button#falsoSave «Guardar»"}
+OK    [9 · K123] 9 sin reducir movimiento · clic2-50: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 sin reducir movimiento · clic2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"label «Tarjeta uno Tocaba pagar el 3 de noviemb»"}
+OK    [9 · K123] 9 sin reducir movimiento · clic2-100: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 sin reducir movimiento · clic2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"div#sheet «¿Ya pagaste alguna de estas este mes? To»"}
+OK    [9 · K123] 9 sin reducir movimiento · toque2-50: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 sin reducir movimiento · toque2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"p «Tocaba pagarlas antes de hoy. Marcá las »"}
+OK    [9 · K123] 9 sin reducir movimiento · toque2-100: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 sin reducir movimiento · toque2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"div#sheet «¿Ya pagaste alguna de estas este mes? To»"}
+OK    [9 · control] sin errores de consola (no-preference) · esperado: [] · leído: []
+(caso 9: 98 s)
+
+43 de 43 · K123 30 de 30 · guarda 10 de 10 · controles 3 de 3 · aparte, la referencia (no toca la app): 0 de 0
+
+################ parte SOLO=10,11,12 ################
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:42 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=10,11,12 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba)
+
+=== caso 10 ===
+OK    [10 · K123] 10 · 320×568 día es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":320,"W":320,"fuera":[]}
+OK    [10 · K123] 10 · 320×568 día es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 320×568 día es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[20,52],"label":[280,73]},{"caja":[24,52],"label":[280,64]},{"caja":[24,52],"label":[280,64]}]
+OK    [10 · K123] 10 · 320×568 día es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":280,"h":56,"x":20,"y":512}
+OK    [10 · K123] 10 · 320×568 día es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 320×568 día es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 320×568 día es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 320×568 día es) · esperado: [] · leído: []
+OK    [10 · K123] 10 · 320×568 noche es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":320,"W":320,"fuera":[]}
+OK    [10 · K123] 10 · 320×568 noche es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 320×568 noche es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[20,52],"label":[280,73]},{"caja":[24,52],"label":[280,64]},{"caja":[24,52],"label":[280,64]}]
+OK    [10 · K123] 10 · 320×568 noche es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":280,"h":56,"x":20,"y":512}
+OK    [10 · K123] 10 · 320×568 noche es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 320×568 noche es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 320×568 noche es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 320×568 noche es) · esperado: [] · leído: []
+OK    [10 · K123] 10 · 390×844 día es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":390,"W":390,"fuera":[]}
+OK    [10 · K123] 10 · 390×844 día es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 390×844 día es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[342,64]},{"caja":[24,52],"label":[342,64]},{"caja":[24,52],"label":[342,64]}]
+OK    [10 · K123] 10 · 390×844 día es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":342,"h":56,"x":24,"y":764}
+OK    [10 · K123] 10 · 390×844 día es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 390×844 día es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 390×844 día es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 390×844 día es) · esperado: [] · leído: []
+OK    [10 · K123] 10 · 390×844 noche es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":390,"W":390,"fuera":[]}
+OK    [10 · K123] 10 · 390×844 noche es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 390×844 noche es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[342,64]},{"caja":[24,52],"label":[342,64]},{"caja":[24,52],"label":[342,64]}]
+OK    [10 · K123] 10 · 390×844 noche es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":342,"h":56,"x":24,"y":764}
+OK    [10 · K123] 10 · 390×844 noche es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 390×844 noche es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 390×844 noche es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 390×844 noche es) · esperado: [] · leído: []
+OK    [10 · K123] 10 · 440×956 día es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":440,"W":440,"fuera":[]}
+OK    [10 · K123] 10 · 440×956 día es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 440×956 día es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[392,64]},{"caja":[24,52],"label":[392,64]},{"caja":[24,52],"label":[392,64]}]
+OK    [10 · K123] 10 · 440×956 día es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":392,"h":56,"x":24,"y":876}
+OK    [10 · K123] 10 · 440×956 día es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 440×956 día es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 440×956 día es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 440×956 día es) · esperado: [] · leído: []
+OK    [10 · K123] 10 · 440×956 noche es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":440,"W":440,"fuera":[]}
+OK    [10 · K123] 10 · 440×956 noche es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 440×956 noche es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[392,64]},{"caja":[24,52],"label":[392,64]},{"caja":[24,52],"label":[392,64]}]
+OK    [10 · K123] 10 · 440×956 noche es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":392,"h":56,"x":24,"y":876}
+OK    [10 · K123] 10 · 440×956 noche es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 440×956 noche es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 440×956 noche es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 440×956 noche es) · esperado: [] · leído: []
+OK    [10 · K123] 10 · 320×568 noche en: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":320,"W":320,"fuera":[]}
+OK    [10 · K123] 10 · 320×568 noche en: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 320×568 noche en: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[20,52],"label":[280,73]},{"caja":[24,52],"label":[280,64]},{"caja":[24,52],"label":[280,64]}]
+OK    [10 · K123] 10 · 320×568 noche en: «Save» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":280,"h":56,"x":20,"y":512}
+OK    [10 · K123] 10 · 320×568 noche en: «Save» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Save","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 320×568 noche en: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Save» · leído: [{"t":"Save","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 320×568 noche en: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 320×568 noche en) · esperado: [] · leído: []
+(caso 10: 63 s)
+
+=== caso 11 ===
+OK    [11 · K123] 11a · una tarjeta de ₡440,000 sin lo de más (el caso de Revisión): el saldo de inicio del mes (monthStart) es B + el capital del pago (saldo_inicio_mes de la referencia) · esperado: ["Tarjeta 471845"] · leído: ["Tarjeta 471845"]
+OK    [11 · K123] 11a · «Terminás» dice los meses de mesesref.py con los datos guardados · esperado: Terminás todo en unos 12 meses. · leído: Terminás todo en unos 12 meses.
+OK    [11 · K123] 11a · la frase de «Terminás», las paradas y las filas son las mismas que dibuja la base con los mismos datos · esperado: {"terminas":"Terminás todo en unos 12 meses.","paradas":[null]} · leído: {"terminas":"Terminás todo en unos 12 meses.","paradas":[null],"filas_iguales":true}
+INFO  [11] 11a · la referencia: [{"inicio":471845,"c":46000,"parte":46000,"faltan":0,"pagada":true}]; mesesref: 12
+OK    [11 · control] sin errores de consola (11a) · esperado: [] · leído: []
+OK    [11 · K123] 11b · una tarjeta de ₡50,000 que recibe lo de más (₡30,000) y otra del 25: el saldo de inicio del mes (monthStart) es B + el capital del pago (saldo_inicio_mes de la referencia) · esperado: ["Tarjeta 93204","Otra 300000"] · leído: ["Tarjeta 93204","Otra 300000"]
+OK    [11 · K123] 11b · «Terminás» dice los meses de mesesref.py con los datos guardados · esperado: Terminás todo en unos 4 meses. · leído: Lo de más va a Tarjeta. Terminás todo en unos 4 meses.
+OK    [11 · K123] 11b · lo que pide cada deuda este mes, a la vista en Deudas («Este mes ₡…»), es lo de la referencia (parte_mes1 y faltan_fila) · esperado: ["Tarjeta ₡30000","Otra ₡15000"] · leído: ["Tarjeta: Tarjeta Este mes ₡30,000 · toca pagar el 5 ₡50,000 ›","Otra: Otra Este mes ₡15,000 · toca pagar el 25 ₡300,000 ›"]
+OK    [11 · K123] 11b · «Cuánto va a cada deuda este mes»: cada fila con su monto de la referencia y «pagado el N» si queda pagada · esperado: ["Tarjeta ₡30000","Otra ₡15000"] · leído: ["Tarjetamínimo · toca pagar el 5₡30,000›","Otramínimo · toca pagar el 25₡15,000›"]
+OK    [11 · K123] 11b · la frase de «Terminás», las paradas y las filas son las mismas que dibuja la base con los mismos datos · esperado: {"terminas":"Lo de más va a Tarjeta. Terminás todo en unos 4 meses.","paradas":["Tarjeta Este mes ₡30,000 · toca pagar el 5 ₡50,000 ›","Otra Este mes ₡15,000 · toca pagar el 25 ₡300,000 ›"]} · leído: {"terminas":"Lo de más va a Tarjeta. Terminás todo en unos 4 meses.","paradas":["Tarjeta Este mes ₡30,000 · toca pagar el 5 ₡50,000 ›","Otra Este mes ₡15,000 · toca pagar el 25 ₡300,000 ›"],"filas_iguales":true}
+INFO  [11] 11b · la referencia: [{"inicio":93204,"c":46000,"parte":76000,"faltan":30000,"pagada":false},{"inicio":300000,"c":15000,"parte":15000,"faltan":15000,"pagada":false}]; mesesref: 4
+OK    [11 · control] sin errores de consola (11b) · esperado: [] · leído: []
+(caso 11: 25 s)
+
+=== caso 12 ===
+INFO  recargar en el paso 1: Armá tu plan volvió al paso 1 (3 ms después de que la app arrancó) · antes de recargar {"doc":1,"claves":3,"borrador":{"paso":1},"dir":"","historial":5} · al abrir {"doc":2,"pageshow":["nueva"],"clavesAlAbrir":{"n":3,"estado":true},"marcaAlAbrir":"1","marcaAhora":"1","dirAlAbrir":"","dirAhora":"","conSemilla":false,"sembro":false,"borradorAlAbrir":{"paso":1},"onboarded":true,"navegacion":null,"historial":7,"err":null}
+OK    [12 · guarda] 12a · recargar en el paso 1 (primer intento, sin reintento): Armá tu plan sigue en el paso 1 con «Tarjeta» anotada · esperado: {"paso":1,"deudas":["Tarjeta"]} · leído: {"paso":1,"deudas":["Tarjeta"],"ms":3,"alAbrir":{"doc":2,"pageshow":["nueva"],"clavesAlAbrir":{"n":3,"estado":true},"marcaAlAbrir":"1","marcaAhora":"1","dirAlAbrir":"","dirAhora":"","conSemilla":false,"sembro":false,"borradorAlAbrir":{"paso":1},"onboarded":true,"navegacion":null,"historial":7,"err":null}}
+OK    [12 · K123] 12a · recargando a mitad de Armá tu plan, al tocar «Empezar mi plan» sale la hoja con «Tarjeta» y Armá tu plan abierto debajo · esperado: 1 fila «Tarjeta», wiz abierto · leído: {"filas":["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Tarjeta Tocaba pagar el 5 de noviembre. Guardar"],"wiz":true}
+OK    [12 · K123] 12a · se marca y se guarda: saldo ₡440,000 y un pago antes · esperado: ₡440,000 y 1 pago antes · leído: {"saldos":[440000],"pagos":[{"debt":"7fuc3pc","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}]}
+OK    [12 · control] sin errores de consola (12a) · esperado: [] · leído: []
+INFO  recargar en el paso 5: Armá tu plan volvió al paso 5 (3 ms después de que la app arrancó) · antes de recargar {"doc":2,"claves":3,"borrador":{"paso":5},"dir":"","historial":10} · al abrir {"doc":3,"pageshow":["nueva"],"clavesAlAbrir":{"n":3,"estado":true},"marcaAlAbrir":"1","marcaAhora":"1","dirAlAbrir":"","dirAhora":"","conSemilla":false,"sembro":false,"borradorAlAbrir":{"paso":5},"onboarded":true,"navegacion":null,"historial":16,"err":null}
+OK    [12 · guarda] 12b · recargar en el paso 5 (primer intento, sin reintento): Armá tu plan sigue en el paso 5 con «Vieja» y «Nueva» · esperado: {"paso":5,"deudas":["Vieja","Nueva"]} · leído: {"paso":5,"deudas":["Vieja","Nueva"],"ms":3,"alAbrir":{"doc":3,"pageshow":["nueva"],"clavesAlAbrir":{"n":3,"estado":true},"marcaAlAbrir":"1","marcaAhora":"1","dirAlAbrir":"","dirAhora":"","conSemilla":false,"sembro":false,"borradorAlAbrir":{"paso":5},"onboarded":true,"navegacion":null,"historial":16,"err":null}}
+OK    [12 · K123] 12b · recargando en el paso 5, la hoja trae solo «Nueva» (la que no estaba al abrir), no «Vieja» · esperado: 1 fila «Nueva» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Nueva Tocaba pagar el 3 de noviembre. Guardar"]
+OK    [12 · control] sin errores de consola (12b) · esperado: [] · leído: []
+OK    [12 · K123] 12c · dblclick en «Empezar mi plan»: la hoja sale y se ve (un elemento visible con el título exacto, fuera del diccionario) · esperado: se vio · leído: se vio (en la vuelta 0 de requestAnimationFrame) · su título estuvo en la página
+OK    [12 · K123] 12c · dblclick en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago · esperado: salió; abierta con 1 fila sin marcar, o cerrada y 0 pagos · leído: {"abierta":true,"marcadas":[false]}
+INFO  [12] 12c · dblclick en «Empezar mi plan»: la hoja sigue abierta; el 2.º toque cayó en p «Tocaba pagarlas antes de hoy. Marcá las »
+OK    [12 · guarda] 12c · dblclick en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · dblclick en «Empezar mi plan») · esperado: [] · leído: []
+OK    [12 · K123] 12c · clic2-100 en «Empezar mi plan»: la hoja sale y se ve (un elemento visible con el título exacto, fuera del diccionario) · esperado: se vio · leído: se vio (en la vuelta 0 de requestAnimationFrame) · su título estuvo en la página
+OK    [12 · K123] 12c · clic2-100 en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago · esperado: salió; abierta con 1 fila sin marcar, o cerrada y 0 pagos · leído: {"abierta":true,"marcadas":[false]}
+INFO  [12] 12c · clic2-100 en «Empezar mi plan»: la hoja sigue abierta; el 2.º toque cayó en p «Tocaba pagarlas antes de hoy. Marcá las »
+OK    [12 · guarda] 12c · clic2-100 en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · clic2-100 en «Empezar mi plan») · esperado: [] · leído: []
+OK    [12 · K123] 12c · toque2-100 en «Empezar mi plan»: la hoja sale y se ve (un elemento visible con el título exacto, fuera del diccionario) · esperado: se vio · leído: se vio (en la vuelta 0 de requestAnimationFrame) · su título estuvo en la página
+OK    [12 · K123] 12c · toque2-100 en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago · esperado: salió; abierta con 1 fila sin marcar, o cerrada y 0 pagos · leído: {"abierta":true,"marcadas":[false]}
+INFO  [12] 12c · toque2-100 en «Empezar mi plan»: la hoja sigue abierta; el 2.º toque cayó en p «Tocaba pagarlas antes de hoy. Marcá las »
+OK    [12 · guarda] 12c · toque2-100 en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · toque2-100 en «Empezar mi plan») · esperado: [] · leído: []
+OK    [12 · K123] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: la hoja se abre (un elemento con el título exacto llega a la página, fuera del diccionario); que se vea no se exige (hueco del spec) · esperado: su título en la página · leído: no se vio · su título estuvo en la página
+INFO  [12] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: no se vio · su título estuvo en la página
+OK    [12 · K123] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago · esperado: salió; abierta con 1 fila sin marcar, o cerrada y 0 pagos · leído: {"abierta":false,"pagos":0}
+INFO  [12] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: la hoja salió y ya no está (el 2.º toque la cerró: vale como «ninguna»); el 2.º toque cayó en div#shade[data-action=close] «»
+OK    [12 · guarda] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · dblclick sin reducir movimiento en «Empezar mi plan») · esperado: [] · leído: []
+(caso 12: 61 s)
+
+89 de 89 · K123 68 de 68 · guarda 6 de 6 · controles 15 de 15 · aparte, la referencia (no toca la app): 0 de 0

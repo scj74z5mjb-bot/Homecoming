@@ -1,0 +1,21 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 4:04 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=6 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=28
+
+=== caso 6 ===
+FALLA [6 · K123] 6a · el pago antes es el mínimo (₡46,000), no el plan del mes (₡76,000) · esperado: 46000 · leído: [76000]
+FALLA [6 · K123] 6a · Hoy pide solo lo que falta: ₡30,000 por «Tarjeta» · esperado: ₡30,000 · Tarjeta · leído: TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡76,000 en total. Nada más que hacer hasta tu día de pago, el 24. Recordármelo en el calendario ›
+FALLA [6 · K123] 6a · la fila de Deudas queda a medias: sigue «toca pagar el 5» (6bz.2) · esperado: toca pagar el 5 · leído: ["Tarjeta mínimo ₡46,000 · 36% · pagado el 5 ₡440,000 ›"]
+OK    [6 · K123] 6a · el saldo sigue en ₡440,000 · esperado: 440000 · leído: 440000
+OK    [6 · K123] 6b · la que no recibe lo de más («Grande») queda pagada: «pagado el 5» · esperado: pagado el 5 · leído: ["Grande Este mes ₡66,000 · pagado el 5 ₡440,000 ›"]
+FALLA [6 · K123] 6b · la que recibe lo de más («Otra») queda a medias: Hoy pide ₡20,000 por ella · esperado: ₡20,000 · Otra · leído: TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡96,000 en total. Nada más que hacer hasta tu día de pago, el 24.
+FALLA [6 · K123] 6b · dos pagos antes: ₡46,000 y ₡10,000 · esperado: 10000,46000 · leído: 30000,66000
+OK    [6 · control] sin errores de consola · esperado: [] · leído: []
+(caso 6: 16 s)
+
+3 de 8 · K123 2 de 7 · guarda 0 de 0 · controles 1 de 1 · aparte, la referencia (no toca la app): 0 de 0
+Fallan:
+  [6 · K123] 6a · el pago antes es el mínimo (₡46,000), no el plan del mes (₡76,000)
+  [6 · K123] 6a · Hoy pide solo lo que falta: ₡30,000 por «Tarjeta»
+  [6 · K123] 6a · la fila de Deudas queda a medias: sigue «toca pagar el 5» (6bz.2)
+  [6 · K123] 6b · la que recibe lo de más («Otra») queda a medias: Hoy pide ₡20,000 por ella
+  [6 · K123] 6b · dos pagos antes: ₡46,000 y ₡10,000

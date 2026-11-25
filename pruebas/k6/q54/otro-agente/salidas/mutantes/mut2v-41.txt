@@ -1,0 +1,40 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:26 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · SOLO=12 · INIT=falso-k123.js (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=41
+
+=== caso 12 ===
+OK    [12 · control] 12a · después de recargar, Armá tu plan sigue en el paso 1 con «Tarjeta» anotada · esperado: {"paso":1,"deudas":["Tarjeta"]} · leído: {"antes":1,"despues":1,"deudas":["Tarjeta"]}
+FALLA [12 · K123] 12a · recargando a mitad de Armá tu plan, al tocar «Empezar mi plan» sale la hoja con «Tarjeta» y Armá tu plan abierto debajo · esperado: que salga la hoja primero · leído: no salió la hoja
+FALLA [12 · K123] 12a · se marca y se guarda: saldo ₡440,000 y un pago antes · esperado: que salga la hoja primero · leído: no salió la hoja
+OK    [12 · control] sin errores de consola (12a) · esperado: [] · leído: []
+INFO  Armá tu plan volvió al paso 5 8005 ms después de que la app arrancó
+INFO  (otra vez) el camino hasta «Empezar mi plan» se trabó: Armá tu plan no llegó al paso 5 (quedó en -1)
+OK    [12 · control] 12b · después de recargar, Armá tu plan sigue en el paso 5 con «Vieja» y «Nueva» · esperado: {"paso":5,"deudas":["Vieja","Nueva"]} · leído: {"antes":5,"despues":5,"deudas":["Vieja","Nueva"]}
+FALLA [12 · K123] 12b · recargando en el paso 5, la hoja trae solo «Nueva» (la que no estaba al abrir), no «Vieja» · esperado: que salga la hoja primero · leído: no salió la hoja
+OK    [12 · control] sin errores de consola (12b) · esperado: [] · leído: []
+OK    [12 · K123] 12c · dblclick en «Empezar mi plan»: la hoja sale (aunque sea un momento) · esperado: la hoja salió · leído: salió
+OK    [12 · K123] 12c · dblclick en «Empezar mi plan»: la hoja salió y, si sigue abierta, el 2.º toque no marcó ninguna casilla (punto 2: empiezan sin marcar) · esperado: salió; abierta y todas sin marcar, o ya cerrada · leído: salió y ya no está
+INFO  [12] 12c · dblclick en «Empezar mi plan»: la hoja salió y el 2.º toque la cerró (vale como «ninguna»: el spec no dice nada de esto; ver LEEME); el 2.º toque cayó en button[data-action=budget] «Cambiar mi pago»
+OK    [12 · guarda] 12c · dblclick en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · dblclick en «Empezar mi plan») · esperado: [] · leído: []
+OK    [12 · K123] 12c · clic2-100 en «Empezar mi plan»: la hoja sale (aunque sea un momento) · esperado: la hoja salió · leído: salió
+OK    [12 · K123] 12c · clic2-100 en «Empezar mi plan»: la hoja salió y, si sigue abierta, el 2.º toque no marcó ninguna casilla (punto 2: empiezan sin marcar) · esperado: salió; abierta y todas sin marcar, o ya cerrada · leído: salió y ya no está
+INFO  [12] 12c · clic2-100 en «Empezar mi plan»: la hoja salió y el 2.º toque la cerró (vale como «ninguna»: el spec no dice nada de esto; ver LEEME); el 2.º toque cayó en button[data-action=budget] «Cambiar mi pago»
+OK    [12 · guarda] 12c · clic2-100 en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · clic2-100 en «Empezar mi plan») · esperado: [] · leído: []
+OK    [12 · K123] 12c · toque2-100 en «Empezar mi plan»: la hoja sale (aunque sea un momento) · esperado: la hoja salió · leído: salió
+OK    [12 · K123] 12c · toque2-100 en «Empezar mi plan»: la hoja salió y, si sigue abierta, el 2.º toque no marcó ninguna casilla (punto 2: empiezan sin marcar) · esperado: salió; abierta y todas sin marcar, o ya cerrada · leído: salió y ya no está
+INFO  [12] 12c · toque2-100 en «Empezar mi plan»: la hoja salió y el 2.º toque la cerró (vale como «ninguna»: el spec no dice nada de esto; ver LEEME); el 2.º toque cayó en button[data-action=budget] «Cambiar mi pago»
+OK    [12 · guarda] 12c · toque2-100 en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · toque2-100 en «Empezar mi plan») · esperado: [] · leído: []
+OK    [12 · K123] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: la hoja sale (aunque sea un momento) · esperado: la hoja salió · leído: salió
+OK    [12 · K123] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: la hoja salió y, si sigue abierta, el 2.º toque no marcó ninguna casilla (punto 2: empiezan sin marcar) · esperado: salió; abierta y todas sin marcar, o ya cerrada · leído: salió y ya no está
+INFO  [12] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: la hoja salió y el 2.º toque la cerró (vale como «ninguna»: el spec no dice nada de esto; ver LEEME); el 2.º toque cayó en section «Cambiar mi pago ¿Y si…? Revisar mi plan »
+OK    [12 · guarda] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · dblclick sin reducir movimiento en «Empezar mi plan») · esperado: [] · leído: []
+(caso 12: 86 s)
+
+20 de 23 · K123 8 de 11 · guarda 4 de 4 · controles 8 de 8 · aparte, la referencia (no toca la app): 0 de 0
+Fallan:
+  [12 · K123] 12a · recargando a mitad de Armá tu plan, al tocar «Empezar mi plan» sale la hoja con «Tarjeta» y Armá tu plan abierto debajo
+  [12 · K123] 12a · se marca y se guarda: saldo ₡440,000 y un pago antes
+  [12 · K123] 12b · recargando en el paso 5, la hoja trae solo «Nueva» (la que no estaba al abrir), no «Vieja»

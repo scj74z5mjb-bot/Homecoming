@@ -1,0 +1,55 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 4:44 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 4cee51db · ref_q54.py md5 514a593c · mesesref.py md5 2f432c01 · SOLO=9
+INFO  APP y BASE son el mismo archivo: lo que se compara «con la base» no distingue en esta corrida
+
+=== caso 9 ===
+FALLA [9 · K123] 9 con reducir movimiento · un toque en «Guardar» guarda un pago antes por casilla marcada (2) · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · dblclick: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · dblclick: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · clic2-50: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · clic2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · clic2-100: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · clic2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · toque2-50: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · toque2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · toque2-100: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 con reducir movimiento · toque2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+OK    [9 · control] sin errores de consola (reduce) · esperado: [] · leído: []
+FALLA [9 · K123] 9 sin reducir movimiento · un toque en «Guardar» guarda un pago antes por casilla marcada (2) · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · dblclick: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · dblclick: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · clic2-50: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · clic2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · clic2-100: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · clic2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · toque2-50: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · toque2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · toque2-100: exactamente 2 pagos antes · esperado: 2 · leído: no salió la hoja
+FALLA [9 · K123] 9 sin reducir movimiento · toque2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: un toque no salió · leído: no salió la hoja
+OK    [9 · control] sin errores de consola (no-preference) · esperado: [] · leído: []
+(caso 9: 119 s)
+
+2 de 24 · K123 0 de 22 · guarda 0 de 0 · controles 2 de 2 · aparte, la referencia (no toca la app): 0 de 0
+Fallan:
+  [9 · K123] 9 con reducir movimiento · un toque en «Guardar» guarda un pago antes por casilla marcada (2)
+  [9 · K123] 9 con reducir movimiento · dblclick: exactamente 2 pagos antes
+  [9 · K123] 9 con reducir movimiento · dblclick: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)
+  [9 · K123] 9 con reducir movimiento · clic2-50: exactamente 2 pagos antes
+  [9 · K123] 9 con reducir movimiento · clic2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)
+  [9 · K123] 9 con reducir movimiento · clic2-100: exactamente 2 pagos antes
+  [9 · K123] 9 con reducir movimiento · clic2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)
+  [9 · K123] 9 con reducir movimiento · toque2-50: exactamente 2 pagos antes
+  [9 · K123] 9 con reducir movimiento · toque2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)
+  [9 · K123] 9 con reducir movimiento · toque2-100: exactamente 2 pagos antes
+  [9 · K123] 9 con reducir movimiento · toque2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)
+  [9 · K123] 9 sin reducir movimiento · un toque en «Guardar» guarda un pago antes por casilla marcada (2)
+  [9 · K123] 9 sin reducir movimiento · dblclick: exactamente 2 pagos antes
+  [9 · K123] 9 sin reducir movimiento · dblclick: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)
+  [9 · K123] 9 sin reducir movimiento · clic2-50: exactamente 2 pagos antes
+  [9 · K123] 9 sin reducir movimiento · clic2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)
+  [9 · K123] 9 sin reducir movimiento · clic2-100: exactamente 2 pagos antes
+  [9 · K123] 9 sin reducir movimiento · clic2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)
+  [9 · K123] 9 sin reducir movimiento · toque2-50: exactamente 2 pagos antes
+  [9 · K123] 9 sin reducir movimiento · toque2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)
+  [9 · K123] 9 sin reducir movimiento · toque2-100: exactamente 2 pagos antes
+  [9 · K123] 9 sin reducir movimiento · toque2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)

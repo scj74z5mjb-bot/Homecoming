@@ -1,0 +1,31 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 4:06 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=1 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=32
+
+=== caso 1 ===
+OK    [1 · control] el paso 1 guardó la tarjeta como se escribió · esperado: B ₡440,000, mínimo ₡46,000, día 5, 36 % · leído: {"balance":440000,"min":46000,"due":5,"apr":36}
+OK    [1 · ref] 1 · la cuenta de esta prueba y la referencia de Revisión dicen lo mismo (₡46,000, 2026-11-05, interest ₡14,155) · esperado: {"debt":"jyliqwg","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1} · leído: {"debt":"jyliqwg","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}
+OK    [1 · K123] 1a · al tocar «Empezar mi plan» sale la hoja con el título q54_t (punto 1) · esperado: ¿Ya pagaste alguna de estas este mes? · leído: ¿Ya pagaste alguna de estas este mes?
+OK    [1 · K123] 1a · cuando sale la hoja, Armá tu plan sigue abierto debajo (punto 1: «antes de cerrar Armá tu plan») · esperado: Armá tu plan abierto (wiz) al salir la hoja · leído: {"wiz":true}
+OK    [1 · K123] 1a · una sola fila, la de «Tarjeta» (punto 2) · esperado: 1 fila con «Tarjeta» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Tarjeta Tocaba pagar el 5 de noviembre. Guardar"]
+FALLA [1 · K123] 1a · el saldo sigue en ₡440,000 (punto 3, «saldo: no se toca») · esperado: 440000 · leído: undefined
+FALLA [1 · K123] 1a · un pago antes: 1 igual al de la referencia (total, fecha, ins e interest del punto 3) · esperado: la deuda no está en S.debts · leído: [{"debt":"jyliqwg","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}]
+OK    [1 · K123] 1a · Hoy no dice «Tocaba pagar el 5 de noviembre.» (punto 4) · esperado: sin Tocaba pagar el 5 de noviembre. · leído: sin «Tocaba pagar»
+OK    [1 · K123] 1a · en Deudas la fila de la tarjeta dice «pagado el 5» (punto 4, 6bz) · esperado: pagado el 5 · leído: ["Tarjeta pagado el 5"]
+FALLA [1 · K123] 1a · el plan quedó guardado (planDone y la deuda, también en localStorage) · esperado: planDone, «Tarjeta» y el pago en localStorage; Armá tu plan cerrado · leído: {"planDone":false,"deudas":[],"antes":1,"wiz":true}
+FALLA [1 · K123] 1a · al recargar sigue el saldo, el pago y Hoy sin «Tocaba pagar» · esperado: saldo ₡440,000, 1 pago antes, sin «Tocaba pagar» · leído: {"antes":1,"hoy":"sin «Tocaba pagar»"}
+OK    [1 · K123] 1b · sale la hoja (otra vez, para no marcar nada) · esperado: ¿Ya pagaste alguna de estas este mes? · leído: ¿Ya pagaste alguna de estas este mes?
+OK    [1 · guarda] 1b · sin marcar no se guarda ningún pago y el saldo sigue en ₡440,000 · esperado: 0 pagos, ₡440,000 · leído: {"pagos":0,"saldo":440000}
+OK    [1 · control] 1b · sin marcar Hoy sigue con «Tocaba pagar el 5 de noviembre.» · esperado: Tocaba pagar el 5 de noviembre. · leído: Tocaba pagar el 5 de noviembre.
+OK    [1 · guarda] 1b · sin marcar el plan quedó guardado · esperado: planDone y «Tarjeta» · leído: {"planDone":true,"deudas":["Tarjeta"]}
+OK    [1 · control] sin errores de consola · esperado: [] · leído: []
+FALLA [1 · K123] 1c · sin reducir movimiento: sale la hoja, se marca, se guarda: saldo ₡440,000, un pago antes igual al de la referencia, Hoy sin «Tocaba pagar» · esperado: {"saldo":440000,"pago":"la deuda no está en S.debts","hoy":"sin «Tocaba pagar»"} · leído: {"pagos":[{"debt":"wou68in","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}],"hoy":"sin «Tocaba pagar»"}
+OK    [1 · control] sin errores de consola (sin reducir movimiento) · esperado: [] · leído: []
+(caso 1: 37 s)
+
+12 de 17 · K123 6 de 11 · guarda 2 de 2 · controles 4 de 4 · aparte, la referencia (no toca la app): 1 de 1
+Fallan:
+  [1 · K123] 1a · el saldo sigue en ₡440,000 (punto 3, «saldo: no se toca»)
+  [1 · K123] 1a · un pago antes: 1 igual al de la referencia (total, fecha, ins e interest del punto 3)
+  [1 · K123] 1a · el plan quedó guardado (planDone y la deuda, también en localStorage)
+  [1 · K123] 1a · al recargar sigue el saldo, el pago y Hoy sin «Tocaba pagar»
+  [1 · K123] 1c · sin reducir movimiento: sale la hoja, se marca, se guarda: saldo ₡440,000, un pago antes igual al de la referencia, Hoy sin «Tocaba pagar»

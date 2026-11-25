@@ -1,0 +1,76 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:51 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=1,5,6 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=1
+
+=== caso 1 ===
+OK    [1 · control] el paso 1 guardó la tarjeta como se escribió · esperado: B ₡440,000, mínimo ₡46,000, día 5, 36 % · leído: {"balance":440000,"min":46000,"due":5,"apr":36}
+OK    [1 · ref] 1 · la cuenta de esta prueba y la referencia de Revisión dicen lo mismo (₡46,000, 2026-11-05, interest ₡14,155) · esperado: {"debt":"pxpexo6","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1} · leído: {"debt":"pxpexo6","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}
+OK    [1 · K123] 1a · al tocar «Empezar mi plan» sale la hoja con el título q54_t (punto 1) · esperado: ¿Ya pagaste alguna de estas este mes? · leído: ¿Ya pagaste alguna de estas este mes?
+OK    [1 · K123] 1a · cuando sale la hoja, Armá tu plan sigue abierto debajo (punto 1: «antes de cerrar Armá tu plan») · esperado: Armá tu plan abierto (wiz) al salir la hoja · leído: {"wiz":true}
+OK    [1 · K123] 1a · una sola fila, la de «Tarjeta» (punto 2) · esperado: 1 fila con «Tarjeta» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Tarjeta Tocaba pagar el 5 de noviembre. Guardar"]
+FALLA [1 · K123] 1a · el saldo sigue en ₡440,000 (punto 3, «saldo: no se toca») · esperado: 440000 · leído: 408155
+FALLA [1 · K123] 1a · un pago antes: 1 igual al de la referencia (total, fecha, ins e interest del punto 3) · esperado: {"debt":"pxpexo6","date":"2026-11-05","total":46000,"interest":13228,"ins":0,"antes":1,"S0":440927.18} · leído: [{"debt":"pxpexo6","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}]
+OK    [1 · K123] 1a · Hoy no dice «Tocaba pagar el 5 de noviembre.» (punto 4) · esperado: sin Tocaba pagar el 5 de noviembre. · leído: sin «Tocaba pagar»
+OK    [1 · K123] 1a · en Deudas la fila de la tarjeta dice «pagado el 5» (punto 4, 6bz) · esperado: pagado el 5 · leído: ["Tarjeta mínimo ₡46,000 · 36% · pagado el 5 ₡408,155 ›"]
+OK    [1 · K123] 1a · el plan quedó guardado (planDone y la deuda, también en localStorage) · esperado: planDone, «Tarjeta» y el pago en localStorage; Armá tu plan cerrado · leído: {"planDone":true,"deudas":["Tarjeta"],"antes":1,"wiz":false}
+FALLA [1 · K123] 1a · al recargar sigue el saldo, el pago y Hoy sin «Tocaba pagar» · esperado: saldo ₡440,000, 1 pago antes, sin «Tocaba pagar» · leído: {"saldo":408155,"antes":1,"hoy":"sin «Tocaba pagar»"}
+OK    [1 · K123] 1b · sale la hoja (otra vez, para no marcar nada) · esperado: ¿Ya pagaste alguna de estas este mes? · leído: ¿Ya pagaste alguna de estas este mes?
+OK    [1 · guarda] 1b · sin marcar no se guarda ningún pago y el saldo sigue en ₡440,000 · esperado: 0 pagos, ₡440,000 · leído: {"pagos":0,"saldo":440000}
+OK    [1 · control] 1b · sin marcar Hoy sigue con «Tocaba pagar el 5 de noviembre.» · esperado: Tocaba pagar el 5 de noviembre. · leído: Tocaba pagar el 5 de noviembre.
+OK    [1 · guarda] 1b · sin marcar el plan quedó guardado · esperado: planDone y «Tarjeta» · leído: {"planDone":true,"deudas":["Tarjeta"]}
+OK    [1 · control] sin errores de consola · esperado: [] · leído: []
+FALLA [1 · K123] 1c · sin reducir movimiento: sale la hoja, se marca, se guarda: saldo ₡440,000, un pago antes igual al de la referencia, Hoy sin «Tocaba pagar» · esperado: {"saldo":440000,"pago":{"debt":"fqf66l1","date":"2026-11-05","total":46000,"interest":13228,"ins":0,"antes":1},"hoy":"sin «Tocaba pagar»"} · leído: {"saldo":408155,"pagos":[{"debt":"fqf66l1","date":"2026-11-05","total":46000,"interest":14155,"ins":0,"antes":1}],"hoy":"sin «Tocaba pagar»"}
+OK    [1 · control] sin errores de consola (sin reducir movimiento) · esperado: [] · leído: []
+(caso 1: 26 s)
+
+=== caso 5 ===
+OK    [5 · control] 5 ₡ · Tarjeta sin tasa: el paso 1 guardó «No la sé» con d.apr = 36.48 y aprUnknown · esperado: {"apr":36.48,"aprUnknown":true} · leído: {"apr":36.48,"aprUnknown":true}
+OK    [5 · ref] 5 ₡ · Celular cuotas: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"8yys56b","date":"2026-11-03","total":33333.33,"interest":0,"ins":0,"antes":1} · leído: {"debt":"8yys56b","date":"2026-11-03","total":33333.33,"interest":0,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Préstamo póliza: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"vbdq0rt","date":"2026-11-08","total":75000,"interest":30591,"ins":5000,"antes":1} · leído: {"debt":"vbdq0rt","date":"2026-11-08","total":75000,"interest":30591,"ins":5000,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta P2: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"uokk549","date":"2026-11-10","total":20000,"interest":20000,"ins":0,"antes":1} · leído: {"debt":"uokk549","date":"2026-11-10","total":20000,"interest":20000,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Préstamo P17: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"htv4o2z","date":"2026-11-14","total":50000,"interest":39482.67,"ins":10517.33,"antes":1} · leído: {"debt":"htv4o2z","date":"2026-11-14","total":50000,"interest":39482.67,"ins":10517.33,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta P3: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"tazqve9","date":"2026-11-12","total":46000,"interest":1631,"ins":0,"antes":1} · leído: {"debt":"tazqve9","date":"2026-11-12","total":46000,"interest":1631,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta P15: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"ipsok3j","date":"2026-11-15","total":46001,"interest":10706,"ins":0,"antes":1} · leído: {"debt":"ipsok3j","date":"2026-11-15","total":46001,"interest":10706,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta P16: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"vy2moys","date":"2026-11-16","total":46001,"interest":1294,"ins":0,"antes":1} · leído: {"debt":"vy2moys","date":"2026-11-16","total":46001,"interest":1294,"ins":0,"antes":1}
+OK    [5 · ref] 5 ₡ · Tarjeta sin tasa: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"4cn3uix","date":"2026-11-02","total":15000,"interest":9293,"ins":0,"antes":1} · leído: {"debt":"4cn3uix","date":"2026-11-02","total":15000,"interest":9293,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Celular cuotas: compra a cuotas con céntimos: total = la cuota, interest 0 (igual a la referencia) · esperado: {"debt":"8yys56b","date":"2026-11-03","total":33333.33,"interest":0,"ins":0,"antes":1} · leído: {"debt":"8yys56b","date":"2026-11-03","total":33333.33,"interest":0,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Préstamo póliza: préstamo: total = d.min con la póliza adentro, ins = póliza (igual a la referencia) · esperado: {"debt":"vbdq0rt","date":"2026-11-08","total":75000,"interest":30591,"ins":5000,"antes":1} · leído: {"debt":"vbdq0rt","date":"2026-11-08","total":75000,"interest":30591,"ins":5000,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta P2: P2: la cuota no cubre el interés: interest = total − ins (igual a la referencia) · esperado: {"debt":"uokk549","date":"2026-11-10","total":20000,"interest":20000,"ins":0,"antes":1} · leído: {"debt":"uokk549","date":"2026-11-10","total":20000,"interest":20000,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Préstamo P17: P2 + P17 en préstamo: interest = total − ins con céntimos (igual a la referencia) · esperado: {"debt":"htv4o2z","date":"2026-11-14","total":50000,"interest":39482.67,"ins":10517.33,"antes":1} · leído: {"debt":"htv4o2z","date":"2026-11-14","total":50000,"interest":39482.67,"ins":10517.33,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta P3: P3: B menor que el mínimo: total = d.min (₡46,000; S0 ₡54,369) (igual a la referencia) · esperado: {"debt":"tazqve9","date":"2026-11-12","total":46000,"interest":1631,"ins":0,"antes":1} · leído: {"debt":"tazqve9","date":"2026-11-12","total":46000,"interest":1631,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta P15: P15: mínimo con céntimos, B mayor: ₡46,001 (igual a la referencia) · esperado: {"debt":"ipsok3j","date":"2026-11-15","total":46001,"interest":10706,"ins":0,"antes":1} · leído: {"debt":"ipsok3j","date":"2026-11-15","total":46001,"interest":10706,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta P16: P16: mínimo con céntimos, B menor: ₡46,001 (igual a la referencia) · esperado: {"debt":"vy2moys","date":"2026-11-16","total":46001,"interest":1294,"ins":0,"antes":1} · leído: {"debt":"vy2moys","date":"2026-11-16","total":46001,"interest":1294,"ins":0,"antes":1}
+OK    [5 · K123] 5 ₡ · Tarjeta sin tasa: «No la sé»: la tasa guardada (36.48) (igual a la referencia) · esperado: {"debt":"4cn3uix","date":"2026-11-02","total":15000,"interest":9293,"ins":0,"antes":1} · leído: {"debt":"4cn3uix","date":"2026-11-02","total":15000,"interest":9293,"ins":0,"antes":1}
+FALLA [5 · K123] 5 ₡ · los saldos no cambian · esperado: [399999.96,2000000,1000000,3000000,10000,500000,20000,300000] · leído: [366666.63,1960591,1000000,3000000,-34369,464705,-24707,294293]
+OK    [5 · K123] 5 ₡ · un pago por casilla y ninguno más · esperado: 8 · leído: {"antes":8,"pagos":8,"filas":8}
+OK    [5 · control] sin errores de consola (₡) · esperado: [] · leído: []
+OK    [5 · ref] 5 $ · Card USD: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"1lng1da","date":"2026-11-05","total":74,"interest":40.67,"ins":0,"antes":1} · leído: {"debt":"1lng1da","date":"2026-11-05","total":74,"interest":40.67,"ins":0,"antes":1}
+OK    [5 · ref] 5 $ · Loan USD: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"pkygfz6","date":"2026-11-07","total":150,"interest":50.87,"ins":12.35,"antes":1} · leído: {"debt":"pkygfz6","date":"2026-11-07","total":150,"interest":50.87,"ins":12.35,"antes":1}
+OK    [5 · ref] 5 $ · Cuotas USD: la cuenta de esta prueba y la referencia dicen lo mismo · esperado: {"debt":"i02d2j1","date":"2026-11-09","total":45.5,"interest":0,"ins":0,"antes":1} · leído: {"debt":"i02d2j1","date":"2026-11-09","total":45.5,"interest":0,"ins":0,"antes":1}
+OK    [5 · K123] 5 $ · Card USD: dólares, mínimo con céntimos: $74; interest al céntimo (igual a la referencia) · esperado: {"debt":"1lng1da","date":"2026-11-05","total":74,"interest":40.67,"ins":0,"antes":1} · leído: {"debt":"1lng1da","date":"2026-11-05","total":74,"interest":40.67,"ins":0,"antes":1}
+OK    [5 · K123] 5 $ · Loan USD: dólares, préstamo con póliza con céntimos (igual a la referencia) · esperado: {"debt":"pkygfz6","date":"2026-11-07","total":150,"interest":50.87,"ins":12.35,"antes":1} · leído: {"debt":"pkygfz6","date":"2026-11-07","total":150,"interest":50.87,"ins":12.35,"antes":1}
+OK    [5 · K123] 5 $ · Cuotas USD: dólares, compra a cuotas (igual a la referencia) · esperado: {"debt":"i02d2j1","date":"2026-11-09","total":45.5,"interest":0,"ins":0,"antes":1} · leído: {"debt":"i02d2j1","date":"2026-11-09","total":45.5,"interest":0,"ins":0,"antes":1}
+FALLA [5 · K123] 5 $ · los saldos no cambian · esperado: [2000,5000,455] · leído: [1966.67,4913.22,409.5]
+OK    [5 · K123] 5 $ · un pago por casilla y ninguno más · esperado: 3 · leído: {"antes":3,"pagos":3,"filas":3}
+OK    [5 · control] sin errores de consola ($) · esperado: [] · leído: []
+(caso 5: 24 s)
+
+=== caso 6 ===
+OK    [6 · K123] 6a · el pago antes es el mínimo (₡46,000), no el plan del mes (₡76,000) · esperado: 46000 · leído: [46000]
+OK    [6 · K123] 6a · Hoy pide solo lo que falta: ₡30,000 por «Tarjeta» · esperado: ₡30,000 · Tarjeta · leído: TU PRÓXIMO PAGO ₡30,000 Tarjeta Tocaba pagar el 5 de noviembre. Ya pagué Recordármelo en el calendario ›
+OK    [6 · K123] 6a · la fila de Deudas queda a medias: sigue «toca pagar el 5» (6bz.2) · esperado: toca pagar el 5 · leído: ["Tarjeta mínimo ₡46,000 · 36% · toca pagar el 5 ₡408,155 ›"]
+FALLA [6 · K123] 6a · el saldo sigue en ₡440,000 · esperado: 440000 · leído: 408155
+OK    [6 · K123] 6b · la que no recibe lo de más («Grande») queda pagada: «pagado el 5» · esperado: pagado el 5 · leído: ["Grande Este mes ₡46,000 · pagado el 5 ₡408,155 ›"]
+OK    [6 · K123] 6b · la que recibe lo de más («Otra») queda a medias: Hoy pide ₡20,000 por ella · esperado: ₡20,000 · Otra · leído: TU PRÓXIMO PAGO ₡20,000 Otra Tocaba pagar el 3 de noviembre. Ya pagué
+OK    [6 · K123] 6b · dos pagos antes: ₡46,000 y ₡10,000 · esperado: 10000,46000 · leído: 10000,46000
+OK    [6 · control] sin errores de consola · esperado: [] · leído: []
+(caso 6: 16 s)
+
+36 de 43 · K123 26 de 33 · guarda 2 de 2 · controles 8 de 8 · aparte, la referencia (no toca la app): 12 de 12
+Fallan:
+  [1 · K123] 1a · el saldo sigue en ₡440,000 (punto 3, «saldo: no se toca»)
+  [1 · K123] 1a · un pago antes: 1 igual al de la referencia (total, fecha, ins e interest del punto 3)
+  [1 · K123] 1a · al recargar sigue el saldo, el pago y Hoy sin «Tocaba pagar»
+  [1 · K123] 1c · sin reducir movimiento: sale la hoja, se marca, se guarda: saldo ₡440,000, un pago antes igual al de la referencia, Hoy sin «Tocaba pagar»
+  [5 · K123] 5 ₡ · los saldos no cambian
+  [5 · K123] 5 $ · los saldos no cambian
+  [6 · K123] 6a · el saldo sigue en ₡440,000

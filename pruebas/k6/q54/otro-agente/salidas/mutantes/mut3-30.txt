@@ -1,0 +1,71 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 4:05 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=10 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=30
+
+=== caso 10 ===
+FALLA [10 · K123] 10 · 320×568 día es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":320,"W":320,"fuera":["div «Tarjeta de crédito del Banco Nacional CR»","label «Tarjeta de crédito del Banco Nacional CR»","span «Tarjeta de crédito del Banco Nacional CR»","b «Tarjeta de crédito del Banco Nacional CR»"]}
+OK    [10 · K123] 10 · 320×568 día es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 320×568 día es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[380,64]},{"caja":[24,52],"label":[380,64]},{"caja":[24,52],"label":[380,64]}]
+OK    [10 · K123] 10 · 320×568 día es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":280,"h":56,"x":20,"y":510}
+OK    [10 · K123] 10 · 320×568 día es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 320×568 día es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 320×568 día es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 320×568 día es) · esperado: [] · leído: []
+FALLA [10 · K123] 10 · 320×568 noche es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":320,"W":320,"fuera":["div «Tarjeta de crédito del Banco Nacional CR»","label «Tarjeta de crédito del Banco Nacional CR»","span «Tarjeta de crédito del Banco Nacional CR»","b «Tarjeta de crédito del Banco Nacional CR»"]}
+OK    [10 · K123] 10 · 320×568 noche es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 320×568 noche es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[380,64]},{"caja":[24,52],"label":[380,64]},{"caja":[24,52],"label":[380,64]}]
+OK    [10 · K123] 10 · 320×568 noche es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":280,"h":56,"x":20,"y":510}
+OK    [10 · K123] 10 · 320×568 noche es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 320×568 noche es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 320×568 noche es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 320×568 noche es) · esperado: [] · leído: []
+FALLA [10 · K123] 10 · 390×844 día es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":390,"W":390,"fuera":["div «Tarjeta de crédito del Banco Nacional CR»","label «Tarjeta de crédito del Banco Nacional CR»","label «Préstamo Tocaba pagar el 8 de noviembre.»","label «Celular Tocaba pagar el 12 de noviembre.»"]}
+OK    [10 · K123] 10 · 390×844 día es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 390×844 día es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[450,64]},{"caja":[24,52],"label":[450,64]},{"caja":[24,52],"label":[450,64]}]
+OK    [10 · K123] 10 · 390×844 día es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":342,"h":56,"x":24,"y":764}
+OK    [10 · K123] 10 · 390×844 día es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 390×844 día es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 390×844 día es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 390×844 día es) · esperado: [] · leído: []
+FALLA [10 · K123] 10 · 390×844 noche es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":390,"W":390,"fuera":["div «Tarjeta de crédito del Banco Nacional CR»","label «Tarjeta de crédito del Banco Nacional CR»","label «Préstamo Tocaba pagar el 8 de noviembre.»","label «Celular Tocaba pagar el 12 de noviembre.»"]}
+OK    [10 · K123] 10 · 390×844 noche es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 390×844 noche es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[450,64]},{"caja":[24,52],"label":[450,64]},{"caja":[24,52],"label":[450,64]}]
+OK    [10 · K123] 10 · 390×844 noche es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":342,"h":56,"x":24,"y":764}
+OK    [10 · K123] 10 · 390×844 noche es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 390×844 noche es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 390×844 noche es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 390×844 noche es) · esperado: [] · leído: []
+FALLA [10 · K123] 10 · 440×956 día es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":440,"W":440,"fuera":["div «Tarjeta de crédito del Banco Nacional CR»","label «Tarjeta de crédito del Banco Nacional CR»","label «Préstamo Tocaba pagar el 8 de noviembre.»","label «Celular Tocaba pagar el 12 de noviembre.»"]}
+OK    [10 · K123] 10 · 440×956 día es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 440×956 día es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[500,64]},{"caja":[24,52],"label":[500,64]},{"caja":[24,52],"label":[500,64]}]
+OK    [10 · K123] 10 · 440×956 día es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":392,"h":56,"x":24,"y":876}
+OK    [10 · K123] 10 · 440×956 día es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 440×956 día es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 440×956 día es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 440×956 día es) · esperado: [] · leído: []
+FALLA [10 · K123] 10 · 440×956 noche es: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":440,"W":440,"fuera":["div «Tarjeta de crédito del Banco Nacional CR»","label «Tarjeta de crédito del Banco Nacional CR»","label «Préstamo Tocaba pagar el 8 de noviembre.»","label «Celular Tocaba pagar el 12 de noviembre.»"]}
+OK    [10 · K123] 10 · 440×956 noche es: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 440×956 noche es: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[500,64]},{"caja":[24,52],"label":[500,64]},{"caja":[24,52],"label":[500,64]}]
+OK    [10 · K123] 10 · 440×956 noche es: «Guardar» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":392,"h":56,"x":24,"y":876}
+OK    [10 · K123] 10 · 440×956 noche es: «Guardar» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 440×956 noche es: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Guardar» · leído: [{"t":"Guardar","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 440×956 noche es: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 440×956 noche es) · esperado: [] · leído: []
+FALLA [10 · K123] 10 · 320×568 noche en: la hoja dentro de la pantalla, nada afuera · esperado: dentro, 0 afuera · leído: {"ancho":320,"W":320,"fuera":["div «Tarjeta de crédito del Banco Nacional CR»","label «Tarjeta de crédito del Banco Nacional CR»","span «Tarjeta de crédito del Banco Nacional CR»","b «Tarjeta de crédito del Banco Nacional CR»"]}
+OK    [10 · K123] 10 · 320×568 noche en: nada cortado · esperado: 0 cortados · leído: []
+OK    [10 · K123] 10 · 320×568 noche en: cada casilla se toca en 44 px o más · esperado: 3 casillas, todas ≥ 44 px · leído: [{"caja":[24,52],"label":[380,64]},{"caja":[24,52],"label":[380,64]},{"caja":[24,52],"label":[380,64]}]
+OK    [10 · K123] 10 · 320×568 noche en: «Save» a la vista, de 56 px de alto (fila 22) · esperado: 56 px (± 1), dentro · leído: {"w":280,"h":56,"x":20,"y":510}
+OK    [10 · K123] 10 · 320×568 noche en: «Save» con el albaricoque de «Anotar el pago» de «Ya pagué» (fila 22) · esperado: {"bg":"rgb(241, 179, 140)","h":56} · leído: {"t":"Save","bg":"rgb(241, 179, 140)","h":56}
+OK    [10 · K123] 10 · 320×568 noche en: un solo botón albaricoque en la hoja (fila 22) · esperado: solo «Save» · leído: [{"t":"Save","bg":"rgb(241, 179, 140)","h":56}]
+OK    [10 · K123] 10 · 320×568 noche en: sin dibujo (filas 15 y 22) · esperado: ningún dibujo · leído: []
+OK    [10 · control] sin errores de consola (10 · 320×568 noche en) · esperado: [] · leído: []
+(caso 10: 63 s)
+
+49 de 56 · K123 42 de 49 · guarda 0 de 0 · controles 7 de 7 · aparte, la referencia (no toca la app): 0 de 0
+Fallan:
+  [10 · K123] 10 · 320×568 día es: la hoja dentro de la pantalla, nada afuera
+  [10 · K123] 10 · 320×568 noche es: la hoja dentro de la pantalla, nada afuera
+  [10 · K123] 10 · 390×844 día es: la hoja dentro de la pantalla, nada afuera
+  [10 · K123] 10 · 390×844 noche es: la hoja dentro de la pantalla, nada afuera
+  [10 · K123] 10 · 440×956 día es: la hoja dentro de la pantalla, nada afuera
+  [10 · K123] 10 · 440×956 noche es: la hoja dentro de la pantalla, nada afuera
+  [10 · K123] 10 · 320×568 noche en: la hoja dentro de la pantalla, nada afuera

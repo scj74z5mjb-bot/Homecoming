@@ -1,0 +1,22 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:57 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=11 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=13
+
+=== caso 11 ===
+OK    [11 · K123] 11a · una tarjeta de ₡440,000 sin lo de más (el caso de Revisión): el saldo de inicio del mes (monthStart) es B + el capital del pago (saldo_inicio_mes de la referencia) · esperado: ["Tarjeta 471845"] · leído: ["Tarjeta 471845"]
+FALLA [11 · K123] 11a · «Terminás» dice los meses de mesesref.py con los datos guardados · esperado: Terminás todo en unos 12 meses. · leído: Terminás todo en unos 11 meses.
+FALLA [11 · K123] 11a · la frase de «Terminás», las paradas y las filas son las mismas que dibuja la base con los mismos datos · esperado: {"terminas":"Terminás todo en unos 12 meses.","paradas":[null]} · leído: {"terminas":"Terminás todo en unos 11 meses.","paradas":[null],"filas_iguales":true}
+INFO  [11] 11a · la referencia: [{"inicio":471845,"c":46000,"parte":46000,"faltan":0,"pagada":true}]; mesesref: 12
+OK    [11 · control] sin errores de consola (11a) · esperado: [] · leído: []
+OK    [11 · K123] 11b · una tarjeta de ₡50,000 que recibe lo de más (₡30,000) y otra del 25: el saldo de inicio del mes (monthStart) es B + el capital del pago (saldo_inicio_mes de la referencia) · esperado: ["Tarjeta 93204","Otra 300000"] · leído: ["Tarjeta 93204","Otra 300000"]
+OK    [11 · K123] 11b · «Terminás» dice los meses de mesesref.py con los datos guardados · esperado: Terminás todo en unos 4 meses. · leído: Lo de más va a Tarjeta. Terminás todo en unos 4 meses.
+OK    [11 · K123] 11b · lo que pide cada deuda este mes, a la vista en Deudas («Este mes ₡…»), es lo de la referencia (parte_mes1 y faltan_fila) · esperado: ["Tarjeta ₡30000","Otra ₡15000"] · leído: ["Tarjeta: Tarjeta Este mes ₡30,000 · toca pagar el 5 ₡50,000 ›","Otra: Otra Este mes ₡15,000 · toca pagar el 25 ₡300,000 ›"]
+OK    [11 · K123] 11b · «Cuánto va a cada deuda este mes»: cada fila con su monto de la referencia y «pagado el N» si queda pagada · esperado: ["Tarjeta ₡30000","Otra ₡15000"] · leído: ["Tarjetamínimo · toca pagar el 5₡30,000›","Otramínimo · toca pagar el 25₡15,000›"]
+OK    [11 · K123] 11b · la frase de «Terminás», las paradas y las filas son las mismas que dibuja la base con los mismos datos · esperado: {"terminas":"Lo de más va a Tarjeta. Terminás todo en unos 4 meses.","paradas":["Tarjeta Este mes ₡30,000 · toca pagar el 5 ₡50,000 ›","Otra Este mes ₡15,000 · toca pagar el 25 ₡300,000 ›"]} · leído: {"terminas":"Lo de más va a Tarjeta. Terminás todo en unos 4 meses.","paradas":["Tarjeta Este mes ₡30,000 · toca pagar el 5 ₡50,000 ›","Otra Este mes ₡15,000 · toca pagar el 25 ₡300,000 ›"],"filas_iguales":true}
+INFO  [11] 11b · la referencia: [{"inicio":93204,"c":46000,"parte":76000,"faltan":30000,"pagada":false},{"inicio":300000,"c":15000,"parte":15000,"faltan":15000,"pagada":false}]; mesesref: 4
+OK    [11 · control] sin errores de consola (11b) · esperado: [] · leído: []
+(caso 11: 24 s)
+
+8 de 10 · K123 6 de 8 · guarda 0 de 0 · controles 2 de 2 · aparte, la referencia (no toca la app): 0 de 0
+Fallan:
+  [11 · K123] 11a · «Terminás» dice los meses de mesesref.py con los datos guardados
+  [11 · K123] 11a · la frase de «Terminás», las paradas y las filas son las mismas que dibuja la base con los mismos datos

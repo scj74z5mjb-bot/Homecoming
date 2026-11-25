@@ -1,0 +1,50 @@
+ultima linea de b4:   [12 · K123] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: el 2.º toqu
+ultima linea de rol: 128 de 128 · K123 101 de 101 · guarda 8 de 8 · controles 19 de 19 · aparte, la referen
+
+### base entera (control: 0 problemas) · salida 1 · 0 problemas de JUNTAR
+casos: están los 12 (el 2 en 2a y 2b), cada uno en una sola parte
+57 de 235 · K123 0 de 178 · guarda 29 de 29 · controles 28 de 28 · aparte, la referencia (no toca la app): 15 de 15
+
+### rol sola (control: falta todo menos 1, 4, 10 y 12) · salida 1 · 1 problemas de JUNTAR
+FALLA JUNTAR: faltan los casos 2a, 2b, 3, 5, 6, 7, 8, 9, 11 (contra los 12; el 2 son 2a y 2b): estas partes no son la prueba entera
+casos: faltan 2a, 2b, 3, 5, 6, 7, 8, 9, 11
+128 de 128 · K123 101 de 101 · guarda 8 de 8 · controles 19 de 19 · aparte, la referencia (no toca la app): 1 de 1 · JUNTAR: 1 problemas (arriba)
+
+### b4 sin su ultima linea · salida 1 · 1 problemas de JUNTAR
+FALLA JUNTAR: b4-sin-ultima.txt: después de «X de Y», la lista «Fallan:» no cuadra con sus FALLA (11 líneas, se esperaban 12): la parte está cortada o tocada
+casos: están los 12 (el 2 en 2a y 2b), cada uno en una sola parte
+57 de 235 · K123 0 de 178 · guarda 29 de 29 · controles 28 de 28 · aparte, la referencia (no toca la app): 15 de 15 · JUNTAR: 1 problemas (arriba)
+
+### rol sin su ultima linea (la X de Y) · salida 1 · 2 problemas de JUNTAR
+FALLA JUNTAR: rol-sin-ultima.txt: no tiene su línea final «X de Y», o no cuadra con sus líneas (contadas: 128 de 128 · K123 101 de 101 · guarda 8 de 8 · controles 19 de 19 · aparte, la referencia (no toca la app): 1 de 1): la parte está cortada o tocada
+FALLA JUNTAR: faltan los casos 2a, 2b, 3, 5, 6, 7, 8, 9, 11 (contra los 12; el 2 son 2a y 2b): estas partes no son la prueba entera
+casos: faltan 2a, 2b, 3, 5, 6, 7, 8, 9, 11
+128 de 128 · K123 101 de 101 · guarda 8 de 8 · controles 19 de 19 · aparte, la referencia (no toca la app): 1 de 1 · JUNTAR: 2 problemas (arriba)
+
+### b1 cortada a la mitad · salida 1 · 4 problemas de JUNTAR
+FALLA JUNTAR: b1-mitad.txt: el caso 4 empezó y no terminó: la parte está cortada
+FALLA JUNTAR: b1-mitad.txt: no tiene su línea final «X de Y», o no cuadra con sus líneas (contadas: 15 de 46 · K123 0 de 31 · guarda 9 de 9 · controles 6 de 6 · aparte, la referencia (no toca la app): 2 de 2): la parte está cortada o tocada
+FALLA JUNTAR: b1-mitad.txt: pidió SOLO=1,3,4,5,6 y corrió 1,3,4
+FALLA JUNTAR: faltan los casos 5, 6 (contra los 12; el 2 son 2a y 2b): estas partes no son la prueba entera
+casos: faltan 5, 6
+54 de 196 · K123 0 de 142 · guarda 29 de 29 · controles 25 de 25 · aparte, la referencia (no toca la app): 4 de 4 · JUNTAR: 4 problemas (arriba)
+
+### b4 dos veces · salida 1 · 1 problemas de JUNTAR
+FALLA JUNTAR: fin3-b4.txt: parte repetida (mismo SOLO, mutante y forma que fin3-b4.txt)
+casos: están los 12 (el 2 en 2a y 2b); alguno está en dos partes (arriba)
+69 de 258 · K123 0 de 189 · guarda 35 de 35 · controles 34 de 34 · aparte, la referencia (no toca la app): 15 de 15 · JUNTAR: 1 problemas (arriba)
+
+### sin b3 (casos 10 y 11) · salida 1 · 1 problemas de JUNTAR
+FALLA JUNTAR: faltan los casos 10, 11 (contra los 12; el 2 son 2a y 2b): estas partes no son la prueba entera
+casos: faltan 10, 11
+55 de 176 · K123 0 de 121 · guarda 29 de 29 · controles 26 de 26 · aparte, la referencia (no toca la app): 15 de 15 · JUNTAR: 1 problemas (arriba)
+
+### una parte de la hoja de mentira entre las de la base · salida 1 · 3 problemas de JUNTAR
+FALLA JUNTAR: el caso 10 está en dos partes: fin3-b3.txt y fin3-f4.txt
+FALLA JUNTAR: el caso 11 está en dos partes: fin3-b3.txt y fin3-f4.txt
+FALLA JUNTAR: las partes no son de la misma corrida: cambian init · [{"f":"fin3-b1.txt","init":""},{"f":"fin3-b2a.txt","init":""},{"f":"fin3-b2b.txt","init":""},{"f":"fin3-b2.txt","init":""},{"f":"fin3-b3.txt","init":""},{"f":"fin3-f4.txt","init":"falso-k123.js md5 fdc86e49"}]
+casos: están los 12 (el 2 en 2a y 2b); alguno está en dos partes (arriba)
+134 de 301 · K123 68 de 235 · guarda 29 de 29 · controles 37 de 37 · aparte, la referencia (no toca la app): 15 de 15 · JUNTAR: 3 problemas (arriba)
+
+### con la versión 3 (951f2f3a): b4 sin su ultima linea · salida 1 · 0 quejas
+57 de 235 · K123 0 de 178 · guarda 29 de 29 · controles 28 de 28 · aparte, la referencia (no toca la app): 15 de 15

@@ -1,0 +1,51 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 4:39 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 4cee51db · ref_q54.py md5 514a593c · mesesref.py md5 2f432c01 · SAB=recarga (sabotaje del arnés: NO es una corrida de verdad) · SOLO=12
+INFO  APP y BASE son el mismo archivo: lo que se compara «con la base» no distingue en esta corrida
+
+=== caso 12 ===
+INFO  recargar en el paso 1: Armá tu plan NO volvió (quedó en -1, se esperó 8006 ms) · antes de recargar {"doc":1,"claves":3,"borrador":{"paso":1},"dir":"","historial":5} · al abrir {"doc":2,"pageshow":["nueva"],"clavesAlAbrir":{"n":0,"estado":false},"marcaAlAbrir":null,"marcaAhora":null,"dirAlAbrir":"","dirAhora":"","conSemilla":false,"sembro":false,"borradorAlAbrir":null,"onboarded":false,"navegacion":null,"historial":5,"err":null} · SAB=recarga: el localStorage se borró antes de recargar
+FALLA [12 · error] 12a · el arnés perdió el localStorage al recargar (al abrir no estaba la marca k123p.marca): caso cortado · esperado: la marca al abrir · leído: {"paso":-1,"deudas":null,"ms":8006,"alAbrir":{"doc":2,"pageshow":["nueva"],"clavesAlAbrir":{"n":0,"estado":false},"marcaAlAbrir":null,"marcaAhora":null,"dirAlAbrir":"","dirAhora":"","conSemilla":false,"sembro":false,"borradorAlAbrir":null,"onboarded":false,"navegacion":null,"historial":5,"err":null},"error":"al recargar en el paso 1, Armá tu plan no volvió (quedó en -1)"}
+INFO  [12] no medido (el arnés perdió el localStorage): 12a · recargar en el paso 1 (primer intento, sin reintento): Armá tu plan sigue en el paso 1 con «Tarjeta» anotada
+INFO  [12] no medido (el arnés perdió el localStorage): 12a · recargando a mitad de Armá tu plan, al tocar «Empezar mi plan» sale la hoja con «Tarjeta» y Armá tu plan abierto debajo
+INFO  [12] no medido (el arnés perdió el localStorage): 12a · se marca y se guarda: saldo ₡440,000 y un pago antes
+OK    [12 · control] sin errores de consola (12a) · esperado: [] · leído: []
+INFO  recargar en el paso 5: Armá tu plan NO volvió (quedó en -1, se esperó 8006 ms) · antes de recargar {"doc":2,"claves":3,"borrador":{"paso":5},"dir":"","historial":10} · al abrir {"doc":3,"pageshow":["nueva"],"clavesAlAbrir":{"n":0,"estado":false},"marcaAlAbrir":null,"marcaAhora":null,"dirAlAbrir":"","dirAhora":"","conSemilla":false,"sembro":false,"borradorAlAbrir":null,"onboarded":false,"navegacion":null,"historial":10,"err":null} · SAB=recarga: el localStorage se borró antes de recargar
+FALLA [12 · error] 12b · el arnés perdió el localStorage al recargar (al abrir no estaba la marca k123p.marca): caso cortado · esperado: la marca al abrir · leído: {"paso":-1,"deudas":null,"ms":8006,"alAbrir":{"doc":3,"pageshow":["nueva"],"clavesAlAbrir":{"n":0,"estado":false},"marcaAlAbrir":null,"marcaAhora":null,"dirAlAbrir":"","dirAhora":"","conSemilla":false,"sembro":false,"borradorAlAbrir":null,"onboarded":false,"navegacion":null,"historial":10,"err":null},"error":"al recargar en el paso 5, Armá tu plan no volvió (quedó en -1)"}
+INFO  [12] no medido (el arnés perdió el localStorage): 12b · recargar en el paso 5 (primer intento, sin reintento): Armá tu plan sigue en el paso 5 con «Vieja» y «Nueva»
+INFO  [12] no medido (el arnés perdió el localStorage): 12b · recargando en el paso 5, la hoja trae solo «Nueva» (la que no estaba al abrir), no «Vieja»
+OK    [12 · control] sin errores de consola (12b) · esperado: [] · leído: []
+FALLA [12 · K123] 12c · dblclick en «Empezar mi plan»: la hoja sale y se ve (un elemento visible con el título exacto, fuera del diccionario) · esperado: se vio · leído: no se vio · su título nunca estuvo en la página fuera del diccionario
+FALLA [12 · K123] 12c · dblclick en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago · esperado: salió; abierta con 1 fila sin marcar, o cerrada y 0 pagos · leído: no salió la hoja
+INFO  [12] 12c · dblclick en «Empezar mi plan»: la hoja no salió; el 2.º toque cayó en button[data-action=budget] «Cambiar mi pago»
+OK    [12 · guarda] 12c · dblclick en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · dblclick en «Empezar mi plan») · esperado: [] · leído: []
+FALLA [12 · K123] 12c · clic2-100 en «Empezar mi plan»: la hoja sale y se ve (un elemento visible con el título exacto, fuera del diccionario) · esperado: se vio · leído: no se vio · su título nunca estuvo en la página fuera del diccionario
+FALLA [12 · K123] 12c · clic2-100 en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago · esperado: salió; abierta con 1 fila sin marcar, o cerrada y 0 pagos · leído: no salió la hoja
+INFO  [12] 12c · clic2-100 en «Empezar mi plan»: la hoja no salió; el 2.º toque cayó en button[data-action=budget] «Cambiar mi pago»
+OK    [12 · guarda] 12c · clic2-100 en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · clic2-100 en «Empezar mi plan») · esperado: [] · leído: []
+FALLA [12 · K123] 12c · toque2-100 en «Empezar mi plan»: la hoja sale y se ve (un elemento visible con el título exacto, fuera del diccionario) · esperado: se vio · leído: no se vio · su título nunca estuvo en la página fuera del diccionario
+FALLA [12 · K123] 12c · toque2-100 en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago · esperado: salió; abierta con 1 fila sin marcar, o cerrada y 0 pagos · leído: no salió la hoja
+INFO  [12] 12c · toque2-100 en «Empezar mi plan»: la hoja no salió; el 2.º toque cayó en button[data-action=budget] «Cambiar mi pago»
+OK    [12 · guarda] 12c · toque2-100 en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · toque2-100 en «Empezar mi plan») · esperado: [] · leído: []
+FALLA [12 · K123] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: la hoja se abre (un elemento con el título exacto llega a la página, fuera del diccionario); que se vea no se exige (hueco del spec) · esperado: su título en la página · leído: no se vio · su título nunca estuvo en la página fuera del diccionario
+INFO  [12] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: no se vio · su título nunca estuvo en la página fuera del diccionario
+FALLA [12 · K123] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago · esperado: salió; abierta con 1 fila sin marcar, o cerrada y 0 pagos · leído: no salió la hoja
+INFO  [12] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: la hoja no salió; el 2.º toque cayó en section «Cambiar mi pago ¿Y si…? Revisar mi plan »
+OK    [12 · guarda] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: después de cerrar la hoja, el plan quedó guardado una vez («Tarjeta» una sola vez, planDone) y sin ningún pago · esperado: {"deudas":["Tarjeta"],"pagos":0} · leído: {"deudas":["Tarjeta"],"pagos":0,"planDone":true}
+OK    [12 · control] sin errores de consola (12c · dblclick sin reducir movimiento en «Empezar mi plan») · esperado: [] · leído: []
+(caso 12: 70 s)
+
+10 de 20 · K123 0 de 8 · guarda 4 de 4 · controles 6 de 6 · casos cortados 2 · aparte, la referencia (no toca la app): 0 de 0
+Fallan:
+  [12 · error] 12a · el arnés perdió el localStorage al recargar (al abrir no estaba la marca k123p.marca): caso cortado
+  [12 · error] 12b · el arnés perdió el localStorage al recargar (al abrir no estaba la marca k123p.marca): caso cortado
+  [12 · K123] 12c · dblclick en «Empezar mi plan»: la hoja sale y se ve (un elemento visible con el título exacto, fuera del diccionario)
+  [12 · K123] 12c · dblclick en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago
+  [12 · K123] 12c · clic2-100 en «Empezar mi plan»: la hoja sale y se ve (un elemento visible con el título exacto, fuera del diccionario)
+  [12 · K123] 12c · clic2-100 en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago
+  [12 · K123] 12c · toque2-100 en «Empezar mi plan»: la hoja sale y se ve (un elemento visible con el título exacto, fuera del diccionario)
+  [12 · K123] 12c · toque2-100 en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago
+  [12 · K123] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: la hoja se abre (un elemento con el título exacto llega a la página, fuera del diccionario); que se vea no se exige (hueco del spec)
+  [12 · K123] 12c · dblclick sin reducir movimiento en «Empezar mi plan»: el 2.º toque no marcó nada (punto 2: empiezan sin marcar): abierta, su fila sin marcar; ya cerrada, ningún pago

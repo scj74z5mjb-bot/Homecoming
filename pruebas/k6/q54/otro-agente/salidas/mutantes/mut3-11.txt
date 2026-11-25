@@ -1,0 +1,37 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:56 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=7 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=11
+
+=== caso 7 ===
+INFO  [7] 7a · pagos antes: 2; sin marcar ganó ["plan"]; marcando ["h8","ontime1","pay1","plan","s_dec","s_early"]
+FALLA [7 · K123] 7a · después de Guardar no sale el aviso de las horas («Pago anotado…») · esperado: ningún «Pago anotado…» · leído: ["Pago anotado. 1 hora a casa.","Logro nuevo: Primer pago anotado"]
+FALLA [7 · K123] 7a · después de Guardar no sale ningún «Logro nuevo» que no salga sin marcar · esperado: ["Logro nuevo: Tu plan armado"] · leído: ["Logro nuevo: Primer pago anotado"]
+FALLA [7 · K123] 7a · lo ganado (S.earned) es igual que sin marcar · esperado: ["plan"] · leído: ["h8","ontime1","pay1","plan","s_dec","s_early"]
+FALLA [7 · K123] 7a · ningún logro de la app queda cumplido por los pagos antes (achievements, uno por uno) · esperado: mismos logros que sin marcar · leído: distintos: h8, ontime1, pay1, s_dec, s_early
+FALLA [7 · K123] 7a · al recargar, los 2 pagos siguen y los logros son los mismos que sin marcar · esperado: {"earned":["plan"],"ok":["plan"],"done":["plan"],"antes":2} · leído: {"earned":["h8","ontime1","pay1","plan","s_dec","s_early"],"ok":["h8","ontime1","pay1","plan","s_dec","s_early"],"done":["h8","ontime1","pay1","plan","s_dec","s_early"],"antes":2,"url":"hpad/k123p/base/app/index.html"}
+OK    [7 · control] sin errores de consola (7a) · esperado: [] · leído: []
+OK    [7 · guarda] 7b · sin marcar, el «Ya pagué» de «Tarjeta B» da lo mismo que en la base (sin K123) · esperado: ["pay1"] · leído: ["pay1"]
+OK    [7 · control] 7b · la prueba ve los avisos: el «Ya pagué» normal saca «Pago anotado…» y el logro de su primer pago · esperado: «Pago anotado…» y pay1 · leído: {"toasts":["Pago anotado. 0 horas a casa."],"nuevos":["pay1"]}
+FALLA [7 · K123] 7b · con «Tarjeta A» marcada, el «Ya pagué» normal da los mismos logros (ontime aparte: ver LEEME) · esperado: ["pay1"] · leído: {"nuevos":["ontime1"],"toasts":["Logro nuevo: Tu plan armado","Pago anotado. 1 hora a casa."]}
+INFO  [7] 7b · ontime: sin marcar [], marcando ["ontime1"]
+OK    [7 · control] 7b · sin errores de consola · esperado: [] · leído: []
+FALLA [7 · K123] 7c · con el pago antes guardado, al abrir no gana logros (solo «plan») · esperado: ["plan"] · leído: {"ok":["ontime1","pay1","plan"],"earned":["ontime1","pay1","plan"]}
+FALLA [7 · K123] 7c · y no sale «Logro nuevo» · esperado: ningún «Logro nuevo» · leído: ["Logro nuevo: Primer pago anotado"]
+FALLA [7 · K123] 7c · «Deshacer el último pago» (Progreso › Historial › Sí): el saldo no sube y el pago se va · esperado: saldo ₡440,000 y 0 pagos (base: ₡471,845) · leído: {"saldo":471845,"pagos":0,"earned":["plan"]}
+INFO  [7] 7c · en la app de BASE, Deshacer deja el saldo en ₡471,845
+OK    [7 · guarda] 7c · las horas cuentan su capital (P12): Hoy dice «… h menos desde que empezaste», igual que la base con los mismos datos · esperado: 3 h menos desde que empezaste · leído: 3 h menos desde que empezaste
+OK    [7 · guarda] 7c · el historial lo muestra como un pago más (igual que la base) · esperado: ‹ Atrás Historial de pagos ₡46,000 Pagaste en total Bajó la deuda ₡31,845 Intereses ₡14,155 Horas a casa 3 h Pagos anotados 1 Tarjeta 5 de noviembre ₡46,000 3 h › Deshacer el último pago › · leído: ‹ Atrás Historial de pagos ₡46,000 Pagaste en total Bajó la deuda ₡31,845 Intereses ₡14,155 Horas a casa 3 h Pagos anotados 1 Tarjeta 5 de noviembre ₡46,000 3 h › Deshacer el último pago ›
+OK    [7 · guarda] 7c · el CSV lo trae como un pago más (igual que la base) · esperado: "Fecha","Deuda","Total pagado","Intereses incluidos","Pólizas y cargos incluidos","Capital","h" / "2026-11-05","Tarjeta","46000","14155","0","31845","3" · leído: "Fecha","Deuda","Total pagado","Intereses incluidos","Pólizas y cargos incluidos","Capital","h" / "2026-11-05","Tarjeta","46000","14155","0","31845","3"
+OK    [7 · control] 7c · sin errores de consola · esperado: [] · leído: []
+(caso 7: 85 s)
+
+8 de 17 · K123 0 de 9 · guarda 4 de 4 · controles 4 de 4 · aparte, la referencia (no toca la app): 0 de 0
+Fallan:
+  [7 · K123] 7a · después de Guardar no sale el aviso de las horas («Pago anotado…»)
+  [7 · K123] 7a · después de Guardar no sale ningún «Logro nuevo» que no salga sin marcar
+  [7 · K123] 7a · lo ganado (S.earned) es igual que sin marcar
+  [7 · K123] 7a · ningún logro de la app queda cumplido por los pagos antes (achievements, uno por uno)
+  [7 · K123] 7a · al recargar, los 2 pagos siguen y los logros son los mismos que sin marcar
+  [7 · K123] 7b · con «Tarjeta A» marcada, el «Ya pagué» normal da los mismos logros (ontime aparte: ver LEEME)
+  [7 · K123] 7c · con el pago antes guardado, al abrir no gana logros (solo «plan»)
+  [7 · K123] 7c · y no sale «Logro nuevo»
+  [7 · K123] 7c · «Deshacer el último pago» (Progreso › Historial › Sí): el saldo no sube y el pago se va

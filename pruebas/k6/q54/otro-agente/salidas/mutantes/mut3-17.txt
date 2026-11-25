@@ -1,0 +1,39 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 3:59 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=9 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=17
+
+=== caso 9 ===
+OK    [9 · K123] 9 con reducir movimiento · un toque en «Guardar» guarda un pago antes por casilla marcada (2) · esperado: 2 · leído: {"antes":2,"pagos":2,"tab":"debts","hoja":false}
+OK    [9 · K123] 9 con reducir movimiento · dblclick: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · dblclick: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · dblclick: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · K123] 9 con reducir movimiento · clic2-50: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · clic2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · clic2-50: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · K123] 9 con reducir movimiento · clic2-100: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · clic2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · clic2-100: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · K123] 9 con reducir movimiento · toque2-50: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · toque2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · toque2-50: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · K123] 9 con reducir movimiento · toque2-100: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 con reducir movimiento · toque2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"button «Anotar»"}
+INFO  [9] 9 con reducir movimiento · toque2-100: el 2.º toque cayó en button «Anotar» y dejó {"tab":"debts","hoja":"¿Qué querés anotar?","confirm":false} (con un toque: {"tab":"debts","hoja":false,"confirm":false}); no se exige (ver LEEME)
+OK    [9 · control] sin errores de consola (reduce) · esperado: [] · leído: []
+OK    [9 · K123] 9 sin reducir movimiento · un toque en «Guardar» guarda un pago antes por casilla marcada (2) · esperado: 2 · leído: {"antes":2,"pagos":2,"tab":"debts","hoja":false}
+FALLA [9 · K123] 9 sin reducir movimiento · dblclick: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":4,"pagos":4}
+FALLA [9 · K123] 9 sin reducir movimiento · dblclick: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":false,"wiz":false,"bajo_el_2do":"button#falsoSave «Guardar»"}
+OK    [9 · K123] 9 sin reducir movimiento · clic2-50: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 sin reducir movimiento · clic2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"label «Tarjeta uno Tocaba pagar el 3 de noviemb»"}
+OK    [9 · K123] 9 sin reducir movimiento · clic2-100: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 sin reducir movimiento · clic2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"div#sheet «¿Ya pagaste alguna de estas este mes? To»"}
+OK    [9 · K123] 9 sin reducir movimiento · toque2-50: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 sin reducir movimiento · toque2-50: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"p «Tocaba pagarlas antes de hoy. Marcá las »"}
+OK    [9 · K123] 9 sin reducir movimiento · toque2-100: exactamente 2 pagos antes · esperado: 2 · leído: {"antes":2,"pagos":2}
+OK    [9 · K123] 9 sin reducir movimiento · toque2-100: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado) · esperado: {"S":"el de un toque","wiz":false} · leído: {"S_igual":true,"wiz":false,"bajo_el_2do":"div#sheet «¿Ya pagaste alguna de estas este mes? To»"}
+OK    [9 · control] sin errores de consola (no-preference) · esperado: [] · leído: []
+(caso 9: 98 s)
+
+22 de 24 · K123 20 de 22 · guarda 0 de 0 · controles 2 de 2 · aparte, la referencia (no toca la app): 0 de 0
+Fallan:
+  [9 · K123] 9 sin reducir movimiento · dblclick: exactamente 2 pagos antes
+  [9 · K123] 9 sin reducir movimiento · dblclick: el 2.º toque no guarda ni cambia nada (S entero igual que con un toque, Armá tu plan cerrado)

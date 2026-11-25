@@ -1,0 +1,22 @@
+md5 7a8fb3ba · app index.html · la corrió otro agente · 25 de noviembre de 2026 a las 4:00 a. m. (hora de Costa Rica, UTC−6)
+K123 (spec 6v8.54) · BASE para «como hoy»: md5 7a8fb3ba index.html · la prueba: k123-otro.cjs md5 951f2f3a · SOLO=3 · INIT=falso-k123.js md5 fdc86e49 (NO es la app: es la hoja de mentira, para probar la prueba) · MUTANTE=21
+
+=== caso 3 ===
+OK    [3 · guarda] 3a · una deuda nueva en ₡0 con el día pasado: no sale la hoja · esperado: sin hoja · leído: sin hoja
+FALLA [3 · guarda] 3b · con un pago regular anotado este mes no sale (y la otra es futura: no hay hoja) · esperado: sin hoja · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Con pago Tocaba pagar el 5 de noviembre. Guardar"]
+OK    [3 · K123] 3b · con un pago «extra» este mes la deuda sí sale (el extra no cuenta) · esperado: 1 fila «Con pago» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Con pago Tocaba pagar el 5 de noviembre. Guardar"]
+OK    [3 · guarda] 3c · «Revisar mi plan» sin deudas nuevas: la que ya estaba (día 5) no sale · esperado: sin hoja · leído: sin hoja
+OK    [3 · K123] 3c · «Revisar mi plan» con una nueva del día 3: sale solo la nueva · esperado: 1 fila «Nueva» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Nueva Tocaba pagar el 3 de noviembre. Guardar"]
+OK    [3 · guarda] 3d · con «Faltan de anotar» del día 15 y una nueva del 25: no sale la hoja · esperado: sin hoja · leído: sin hoja
+OK    [3 · K123] 3d · con «Faltan de anotar» y una nueva del 5: sale solo la nueva · esperado: 1 fila «Nueva», sin «Faltan de anotar» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Nueva Tocaba pagar el 5 de noviembre. Guardar"]
+OK    [3 · guarda] 3e · el día de hoy (20): no sale la hoja · esperado: sin hoja · leído: sin hoja
+OK    [3 · guarda] 3e · un día futuro (25): no sale la hoja · esperado: sin hoja · leído: sin hoja
+OK    [3 · guarda] 3e · el día 31, con el reloj en el 30 de noviembre (queda en 30 = hoy): no sale la hoja · esperado: sin hoja · leído: sin hoja
+OK    [3 · ref] 3f · la referencia de Revisión dice lo mismo: 0, 0, 1, 0, 0, 0, 0 filas · esperado: 0,0,1,0,0,0,0 · leído: 0,0,1,0,0,0,0
+OK    [3 · K123] 3g · una del 5 y una del 25: sale solo la del 5 · esperado: 1 fila «Pasada» · leído: ["¿Ya pagaste alguna de estas este mes? Tocaba pagarlas antes de hoy. Marcá las que ya pagaste y no te las vuelvo a pedir. El saldo que escribiste no cambia. Pasada Tocaba pagar el 5 de noviembre. Guardar"]
+OK    [3 · control] sin errores de consola · esperado: [] · leído: []
+(caso 3: 94 s)
+
+11 de 12 · K123 4 de 4 · guarda 6 de 7 · controles 1 de 1 · aparte, la referencia (no toca la app): 1 de 1
+Fallan:
+  [3 · guarda] 3b · con un pago regular anotado este mes no sale (y la otra es futura: no hay hoja)
