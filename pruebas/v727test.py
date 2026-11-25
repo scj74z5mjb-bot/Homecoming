@@ -222,7 +222,7 @@ async def main():
     R['same_first_why_is_true']=sf['same'] and 'Tarjeta chica' in sf['h1'] and sf['why'].startswith('Es la más pequeña y la que cobra más intereses. Después de Tarjeta chica, seguir por la más cara te ahorraría '+sf['diff']) and 'empezar por' not in sf['why'] and sf['door']=='Después, por Préstamo mediano'
     await verotro()
     sf2=await pg.evaluate("({pick:document.querySelector('.wz-sug').dataset.pick,h1:document.querySelector('.wz-sug h1').textContent,why:document.querySelector('.wz-why').textContent,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent,door:document.querySelectorAll('.wz-sug [data-action=wiz-choose]')[1].textContent})")
-    R['same_first_swap_why_is_true']=sf2['pick']=='avalanche' and sf2['h1']=='Te sugiero empezar por Tarjeta chica' and sf2['why']=='Es la más pequeña y la que cobra más intereses. Después de Tarjeta chica, seguir por Préstamo mediano te ahorra '+sf['diff']+' de intereses frente a seguir por la más pequeña.' and sf2['btn']=='Después, por Préstamo mediano' and sf2['door']=='Después, por Préstamo grande'
+    R['same_first_swap_why_is_true']=sf2['pick']=='avalanche' and sf2['h1']=='Tu plan empieza por Tarjeta chica' and sf2['why']=='Es la más pequeña y la que cobra más intereses. Después de Tarjeta chica, seguir por Préstamo mediano te ahorra '+sf['diff']+' de intereses frente a seguir por la más pequeña.' and sf2['btn']=='Después, por Préstamo mediano' and sf2['door']=='Después, por Préstamo grande'
     await pg.evaluate("wiz=null;render()")
     # Camino C, ronda 2 (B2): los dos órdenes coinciden en los dos primeros blancos y se separan en el tercero; el porqué y la fila-puerta hablan de la primera deuda
     # donde se separan («Después de Tarjeta grande…»), no de la segunda, y el ahorro es el del motor
@@ -235,7 +235,7 @@ async def main():
     R['two_same_then_split_why_is_true']=c2['pick']=='snowball' and c2['h1']=='Te sugiero empezar por Tarjeta chica' and c2['why']=='Es la más pequeña y la que cobra más intereses. Después de Tarjeta grande, seguir por la más cara te ahorraría '+c2['diff']+' de intereses, menos de una semana de tu trabajo.' and c2['door']=='Después, por Préstamo personal' and c2['diff']!='₡0'
     await verotro()
     c2s=await pg.evaluate(READ4)
-    R['two_same_then_split_swap_why_is_true']=c2s['pick']=='avalanche' and c2s['h1']=='Te sugiero empezar por Tarjeta chica' and c2s['why']=='Es la más pequeña y la que cobra más intereses. Después de Tarjeta grande, seguir por Préstamo personal te ahorra '+c2['diff']+' de intereses frente a seguir por la más pequeña.' and c2s['btn']=='Después, por Préstamo personal' and c2s['door']=='Después, por Préstamo carro'
+    R['two_same_then_split_swap_why_is_true']=c2s['pick']=='avalanche' and c2s['h1']=='Tu plan empieza por Tarjeta chica' and c2s['why']=='Es la más pequeña y la que cobra más intereses. Después de Tarjeta grande, seguir por Préstamo personal te ahorra '+c2['diff']+' de intereses frente a seguir por la más pequeña.' and c2s['btn']=='Después, por Préstamo personal' and c2s['door']=='Después, por Préstamo carro'
     # dos deudas y la más cara es un préstamo en su última cuota (C3) o con un mínimo grande (C4): el motor empieza por ella con los dos órdenes y no queda otra por la que seguir;
     # cuenta como el mismo orden (sin fila-puerta, sin ahorro) y la frase no dice «la más pequeña» de una deuda que en Deudas se ve más grande;
     # con varias deudas la palabra es «pagos», no «cuotas» (6l F3 D1 y 6e9 A: tarjeta = mínimo; B6 de la verificación 4: C4 son dos tarjetas)
@@ -308,7 +308,7 @@ async def main():
     R['b4_loan_card_no_false_after']=b4l['pick']=='snowball' and b4l['h1']=='Te sugiero empezar por Tarjeta' and b4l['why']=='Es la más pequeña y la que cobra más intereses. Con los meses otra queda más pequeña y te pasás a ella. Seguir siempre por la más cara te ahorraría '+b4l['diff']+' de intereses, menos de una semana de tu trabajo.' and b4l['diff']=='₡7,816' and b4l['door']=='Siempre por la más cara' and b4l['btn']=='Pasarme a la más pequeña' and 'Después de' not in b4l['why']+b4l['door']
     await verotro()
     b4s=await pg.evaluate(READ4)
-    R['b4_loan_card_swap_no_false_after']=b4s['pick']=='avalanche' and b4s['h1']=='Te sugiero empezar por Tarjeta' and b4s['why']=='Es la más pequeña y la que cobra más intereses. Con los meses otra queda más pequeña, pero seguir siempre por la más cara te ahorra ₡7,816 de intereses frente a pasarte a la más pequeña.' and b4s['btn']=='Siempre por la más cara' and b4s['door']=='Pasarme a la más pequeña' and 'Después de' not in b4s['why']+b4s['door']
+    R['b4_loan_card_swap_no_false_after']=b4s['pick']=='avalanche' and b4s['h1']=='Tu plan empieza por Tarjeta' and b4s['why']=='Es la más pequeña y la que cobra más intereses. Con los meses otra queda más pequeña, pero seguir siempre por la más cara te ahorra ₡7,816 de intereses frente a pasarte a la más pequeña.' and b4s['btn']=='Siempre por la más cara' and b4s['door']=='Pasarme a la más pequeña' and 'Después de' not in b4s['why']+b4s['door']
     # barrido con semilla fija: préstamo de cuota grande (2,5–8,5 %) + una o dos tarjetas, y lo mismo con compras a cuotas; plan sin armar y revisando con cada orden.
     # Además de lo de b3_sweep: «Después de X» solo si X ya está en cero cuando se separan (antes de repartir lo de más de ese mes: rank ya no la lista);
     # «otra queda más pequeña» solo si la de antes sigue viva (rank la lista) cuando el orden por la más pequeña se pasa a otra; con compras a cuotas, nunca «Es la más pequeña» a secas; nunca «cuotas de este mes»; nunca la fila vieja «mejor seguir por la más cara/pequeña»
@@ -446,10 +446,11 @@ async def main():
       r1=await a_paso4(bs[0]); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
       r2=await a_paso4(bs[1])
       R['step4_pick_follows_rec']=r1['step']==4 and r1['sel']==r1['rec']==['snowball'] and r2['sel']==r2['rec']==['avalanche']
-      # D5: al revisar, el botón lleno es el elegido. Si el presupuesto cambia entre medio, D5 no define el resultado: este caso queda como hueco, sin cambiar su expectativa.
+      # D5 (spec 6v8.82, Wil 13 nov y 24 nov A): con un camino tocado queda lleno ese y el título es «Tu plan empieza por…». Si el presupuesto cambia entre medio, D5 no define el resultado: este caso queda como hueco, sin cambiar su expectativa.
       await pg.click('.wz-sug [data-action=wiz-choose][data-m=snowball]'); await pg.wait_for_timeout(300); R['step4_choice_goes_5']=await pg.evaluate("[wiz.step,wiz.method]")==[5,'snowball']
       for _ in range(3): await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
-      r3=await a_paso4(bs[1]); R['step4_after_choice_follows_rec']=r3['sel']==r3['rec']==['avalanche']
+      # spec 6v8.82 punto 4 (abierto, fuera de las dos tarjetas de Wil): con un camino tocado, sigue lleno ese toda la pasada aunque la cuenta sugiera el otro
+      r3=await a_paso4(bs[1]); R['step4_after_choice_follows_rec']=r3['rec']==['avalanche'] and r3['sel']==['snowball']
     else: R['step4_budgets_found']=False
     R['errors_fixes']=errs; await ctx.close()
 
