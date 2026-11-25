@@ -36,7 +36,8 @@ const MUTANTES = {
   9: ['los céntimos de más fuera de red', 'cu=pr-k>.005&&(debtType(d)===\'cuotas\'||pr-k<1-1e-9)', 'cu=pr-k>.005&&debtType(d)===\'cuotas\''],
   10: ['la forma del texto siempre «Con intereses»', "return F.some(f => f[1] > .005) ? base + '_ip' : F.some(f => f[0] > .005) ? base + '_i' : base; }", "return base + '_i'; }"],
   11: ['sin contestar guarda como «del mes»', "const m = modo();\n    if (!m) {", "const m = modo() || 'mes';\n    if (!m) {"],
-  14: ['cifras antes de contestar', "if (!m) { setN('xB', '—'); setN('xH', '—'); }", "if (!m) {}"],
+  14: ['cifras antes de contestar', "setN('xB', '—'); setN('xH', '—'); const pv", "const pv"],
+  15: ['el aviso antes de contestar', "const pv = $q('xPrev'); if (pv) { pv.innerHTML = ''; pv.classList.remove('warn', 'hint'); }\n      const rw = $q('xRestW'); if (rw) rw.style.display = 'none'; btn.textContent = t('confirm_pay'); return; }", "}"],
   13: ['el doble clic contesta la pregunta', "(ultimo === 'pay-confirm' || ultimo === 'extra-confirm')", "ultimo === 'pay-confirm'"],
   12: ['la capa apagada', 'window.__v8PagoDelMes = window.__v8PagoDelMes !== false;', 'window.__v8PagoDelMes = false;'],
 };
@@ -336,6 +337,23 @@ const cerca = (a, b) => a != null && b != null && Math.abs(a - b) < .0051;
     await pg.click('#xFromSeg button[data-v=otro]'); await pg.waitForTimeout(150); const b2 = await pg.evaluate(LEER_HOJA);
     ok(b1.B !== b2.B && b2.B === await pg.evaluate(() => money(150000)), `sin-${lang}: al cambiar a «De otro lado» las cajitas pasan de ${b1.B} a ${b2.B} (₡150,000)`);
     ok(b2.btn === L[lang].confirm_extra_pass, `sin-${lang}: con «De otro lado» y ₡150,000 el botón es «${b2.btn}»`);
+    // el aviso antes de contestar (Wil 25 nov 04:44:44Z, «Aviso hasta contestar»): con un monto que se pasa (₡150,000) o que se pasa de todo (₡500,000)
+    for (const monto of ['150000', '500000']) {
+      await ponerEstado(pg, S0); await anotarExtra(pg, { elegida: 'A', monto: '', modo: null }, { tocarModo: false });
+      await pg.fill('#xAmt', monto); await pg.waitForTimeout(200); await pg.selectOption('#xDebt', 'A'); await pg.waitForTimeout(200);
+      const h = await pg.evaluate(LEER_HOJA), rojo = await pg.evaluate(() => { const r = getComputedStyle(document.documentElement).getPropertyValue('--red-text').trim(), e = document.getElementById('xAmt'); const c = document.createElement('i'); c.style.color = r; document.body.append(c); const rc = getComputedStyle(c).color; c.remove(); return getComputedStyle(e).borderTopColor === rc; });
+      const e2 = `sin-${lang} ${monto}`;
+      ok(h.prev === '' && !h.prevWarn && !h.prevHint, `${e2}: sin contestar no sale el aviso (${JSON.stringify(h.prev)})`);
+      ok(!h.restVisible, `${e2}: sin contestar no sale «¿A dónde va lo que sobra?»`);
+      ok(h.btn === L[lang].confirm_pay, `${e2}: sin contestar el botón dice «${h.btn}»`);
+      ok(!rojo, `${e2}: sin contestar el monto no tiene el borde rojo`);
+      ok(h.B === '—' && h.H === '—', `${e2}: sin contestar las cajitas dicen «—» (${h.B}, ${h.H})`);
+      await pg.click('#xFromSeg button[data-v=otro]'); await pg.waitForTimeout(200); const o = await pg.evaluate(LEER_HOJA);
+      ok(o.prev !== '', `${e2}: con «De otro lado» sale el aviso de la app`);
+      if (monto === '150000') ok(o.restVisible && o.btn === L[lang].confirm_extra_pass, `${e2}: con «De otro lado» sale «¿A dónde va lo que sobra?» y «${o.btn}»`);
+      await pg.click('#xFromSeg button[data-v=mes]'); await pg.waitForTimeout(200); const q = await pg.evaluate(LEER_HOJA);
+      ok(q.prev !== '' && q.prev !== o.prev, `${e2}: con «del mes» sale el aviso de 4 d, otro que el de «De otro lado»`);
+    }
   }
   // 5 b · un doble clic en «Anotar el pago» con «del mes» no contesta «¿Pagaste todo?» (6v8.19 b con el punto 3)
   if (!SOLO || SOLO.includes('doble')) {
