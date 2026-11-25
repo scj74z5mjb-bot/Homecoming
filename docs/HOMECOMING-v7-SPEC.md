@@ -8811,6 +8811,7 @@ Sin cambio: textos, letra, colores, los puntos (6v8.29: 8 px), el marco que ilum
 5. Si su pago del mes ya está anotado, «pagado el {day}» sí sale, como en cualquier deuda: es un dato de la persona.
 6. Deja de ser «sin día» cuando la persona guarda su día en la hoja de la deuda o en Armá tu plan (se guarda `dueOk: true`), o cuando deja de ser la de la bienvenida (le cambia el nombre o el saldo, 6l K).
 7. En su hoja, el campo «Día que toca pagar» sale vacío, sin el 15 inventado (la lista del día ya trae la fila vacía, 6v8.23). Guardar la hoja con el campo vacío no cambia el día ni pone `dueOk`; elegir un día, aunque sea el 15, sí. (Agregado al construir, 23 nov: se lo digo a Wil con la tarjeta; si no lo quiere, se quita sin tocar lo demás.)
+8. La hoja del color de la deuda (su hoja › «Color», `shDCol`): la tarjeta de muestra quita «toca pagar el {day}» y queda el nombre, el saldo y la barra. (Lo halló Revisión en la galería del 25 nov, A1: es la misma regla en un lugar que la lista no nombraba; no es texto nuevo. La tarjeta usa `dcarCard`, que también arma el carrusel viejo de Deudas.)
 
 **Cómo está construido (23 nov):** el código de base pregunta `sinDia(d)` en los seis lugares (que de base dice siempre «no»); la capa `v8/js/87-sin-dia.js` pone la regla. Armá tu plan ya guarda la deuda como tuya (`onb:false`), así que ahí no hace falta `dueOk`. `window.__v8SinDia=false` apaga la capa.
 
