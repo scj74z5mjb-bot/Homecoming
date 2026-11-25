@@ -159,7 +159,9 @@ hoja('err-cuotas-de-mas', 'Error: «Ya pagué» de una compra a cuotas con más 
 hoja('err-extra-de-mas', 'Error: «Anotar un pago extra» con más del saldo', '', { grupo: 'Errores de campo', aplica: D0, pasos: async (pg) => {
   await pg.evaluate(() => shExtra()); await pg.waitForTimeout(300);
   const f = await pg.$('#sheet.open input[data-amt]'); if (!f) return 'sin campo de monto'; await f.fill(String(await pg.evaluate(() => Math.ceil(S.debts.reduce((a, d) => a + d.balance, 0) + 100000))));
-  await pg.waitForTimeout(400); /* con más de lo que se debe en total, la app avisa al escribir y apaga el botón (extraConfirm, 6aa.2) */
+  await pg.waitForTimeout(400); /* con más de lo que se debe en total, la app avisa y apaga el botón (extraConfirm, 6aa.2) */
+  /* desde 6v8.78 «Aviso hasta contestar» (Wil 25 nov 04:44:44Z) el aviso sale al contestar «¿De dónde salió esta plata?»; «De otro lado» es lo de antes (Revisión, K141) */
+  const o = await pg.$('#sheet.open #xFromSeg [data-v=otro]'); if (o && await o.isVisible()) { await o.click(); await pg.waitForTimeout(300); }
   return await pg.evaluate(() => !!document.querySelector('#sheet.open .warn') || 'no salió el aviso (.warn)');
 } });
 
@@ -201,23 +203,17 @@ V.push({ id: 'wiz-err', grupo: 'Armá tu plan', nombre: 'Armá tu plan, error: �
   return await pg.evaluate(() => !!(document.querySelector('#wErr') || {}).textContent || 'no salió el error (wErr)');
 } });
 
-// Recorridos por pestaña y el de los grupos: cada paso
-// n = los pasos que mide hoy; el último es centinela y pide cerrar. Tu plata puede continuar con el paso de los grupos.
-for (const [tb, nm, n] of [['today', 'Hoy', 5], ['debts', 'Deudas', 3], ['savings', 'Tu plata', 3], ['progress', 'Progreso', 5], ['pro', 'los grupos', 1]])
-  for (let i = 1; i <= n + (tb === 'savings' ? 2 : 1); i++) V.push({ id: `tour-${tb}-${i}`, centinela: tb === 'savings' ? i === n + 2 : i === n + 1, grupo: 'Recorridos', nombre: `Recorrido de ${nm}, paso ${i}`, en: 'today', espera: 'recorrido',
-    // Tu plata puede continuar con el paso de los grupos (pro:0); es una función de todos, no una versión paga.
-    idEs: tb === 'savings' && i === 3 ? /^recorrido:(savings:2|pro:0)$/ : tb === 'savings' && i === 4 ? /^recorrido:(savings:3|pro:0)$/ : new RegExp(`^recorrido:${tb}:${i - 1}$`), cubre: i === 1 ? ['tour:' + tb] : [],
+// Recorridos (consejos por pestaña y el del PRO): cada paso
+// n = los pasos más largos que se vieron (14 nov); el paso n+1 es centinela: si alguna vez sale, comprobar.cjs pide agregarlo
+for (const [tb, nm, n] of [['today', 'Hoy', 5], ['debts', 'Deudas', 3], ['savings', 'Tu plata', 3], ['progress', 'Progreso', 5], ['pro', 'PRO', 1]] /* 6v8.29 (17 nov): Hoy 5 pasos y el del PRO 1 */)
+  for (let i = 1; i <= n + 1; i++) V.push({ id: `tour-${tb}-${i}`, centinela: i === n + 1, grupo: 'Recorridos', nombre: `Recorrido de ${nm}, paso ${i}`, en: 'today', espera: 'recorrido',
+    // con el PRO listo, el recorrido de Tu plata sigue con el del PRO: su paso 3 es el paso 1 del PRO
+    idEs: tb === 'savings' && i === 3 ? /^recorrido:(savings:2|pro:0)$/ : new RegExp(`^recorrido:${tb}:${i - 1}$`), cubre: i === 1 ? ['tour:' + tb] : [],
     pasos: async (pg) => {
       await pg.evaluate(tb => startTour(tb), tb); await pg.waitForTimeout(900);
       for (let k = 1; k < i; k++) {
         const r = await pg.evaluate(() => { if (!(typeof tourI === 'number' && tourI >= 0)) return { no: 'el recorrido tiene menos pasos con estos datos' }; const b = [...document.querySelectorAll('[data-action=tour-next]')].find(x => x.checkVisibility()); if (!b) return 'sin «Siguiente»'; b.click(); return true; });
         if (r !== true) return r; await pg.waitForTimeout(1000);
-      }
-      if (tb === 'savings' && i === 4) {
-        return await pg.evaluate(() => { const txt = document.body.innerText; return txt.includes(t('pro_t1_t')) && txt.includes(t('rec_pro_b')) || 'el paso de Tu plata no muestra el recorrido de los grupos'; });
-      }
-      if (tb === 'savings' && i === 5) {
-        return await pg.evaluate(() => !(typeof tourI === 'number' && tourI >= 0)) ? { no: 'el recorrido de los grupos se cierra al terminar' } : 'el recorrido no se cierra después del paso de los grupos';
       }
       return await pg.evaluate(() => (typeof tourI === 'number' && tourI >= 0) || { no: 'el recorrido tiene menos pasos con estos datos (o ninguno)' });
     } });
@@ -290,7 +286,7 @@ const FUERA = {
 const IGUALES = [
   ['debt-1', 'debt-tarjeta', 'debt-poliza', 'debt-cuotas'], // la primera deuda es la tarjeta (o el préstamo con póliza) en varios ejemplos
   ['pay', 'pay-tarjeta', 'pay-cuotas'],                      // la deuda que sigue es la tarjeta
-  ['tour-savings-3', 'tour-savings-4', 'tour-pro-1'],        // Tu plata puede continuar con el paso de los grupos
+  ['tour-savings-3', 'tour-pro-1'],                          // con el PRO listo, el recorrido de Tu plata sigue con el del PRO
   ['settings-todo', 'viene48'],                              // abrir todos los grupos incluye «Lo que viene»
 ];
 
