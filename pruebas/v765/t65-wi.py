@@ -19,12 +19,14 @@ frases de la v7.64 (wi_v764.json: el estado, el monto y lo que la v7.64 dibujó 
 No es un modelo aparte: que esos números sean ciertos lo prueban las pruebas de la v7.61 (ysi_azar, mathcheck) y la revisión R5 en xhigh.
 Los textos se copian del spec (tablas T2 y T3), no de la app.
 
-65-Q17: a 320, 390 y 440, las cajitas de una hoja miden lo mismo de ancho, ninguna se sale de la pantalla y los números no se cortan;
-con tres, dos arriba y la tercera abajo a la izquierda (debajo de 360, en columna); con cuatro, 2 × 2.
+Presentación V8 (6v8.1 fila 33): la prueba lee `.ys-res`, no las cajitas viejas escondidas. La cajita «Terminás antes/después»,
+o la primera si no sale, es la respuesta grande; las demás son filas con rótulo a la izquierda y número a la derecha. A 320, 390 y 440,
+la grande y las filas tienen el mismo ancho, ninguna se sale de la pantalla y los números no se cortan; la grande queda arriba y las filas
+van una por renglón. Con una sola cifra, la grande ocupa todo el ancho de `.ys-res`.
 Control: la v7.64 dibuja una frase con los mismos números (el fixture se lee bien) y la hoja abre con el monto.
-Con la v7.64 falla: no hay cajitas.
+Con la v7.64 falla: no hay cajitas. Las cifras esperadas no cambiaron con la presentación V8.
 Mutantes: «Menos intereses» con el número de un caso que sube; «Terminás antes · 0 meses»; «Menos intereses ₡0» con solo compras a cuotas;
-la tercera cajita estirada a todo el ancho; una cajita sola a medio ancho (65-Q18).
+`k6/t65_wi_mutante.py` cambia una cifra de la respuesta grande en `va_meses` y esta prueba tiene que fallar.
 («1 meses» no se puede armar en la app: plural() de t() lo cambia a «1 mes» desde la v7.50; la prueba igual lo busca.)
 
 Uso: python3 v765/t65-wi.py [app]  ·  GENERAR=1 python3 v765/t65-wi.py ruta/a/la/v764  (rehace wi_v764.json; solo con la v7.64)
@@ -66,13 +68,16 @@ ABRIR = """([k,v])=>{closeSheet(true);if(window.__k)__k.length=0;shWhatIf(k);if(
   if(i&&v!==null){i.value=String(v);i.dispatchEvent(new Event('input',{bubbles:true}));}return !!document.getElementById('wRes')}"""
 NEED = "(n)=>{const pl={};monthPayments().forEach(x=>{pl[x.d.id]=x;});const a=wiOrder().filter(i=>liveName(S.debts[i])).map(i=>wiNeed(S.debts[i],pl)).filter(x=>x>0);return (n==='all'?a:a.slice(0,+n)).reduce((s,x)=>s+x,0)}"
 LEER = r"""()=>{const R=document.getElementById('wRes');if(!R)return null;const n=x=>(x||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
-  const box=c=>{const r=c.getBoundingClientRect(),u=c.querySelector('.num');return {eb:n((c.querySelector('.eyebrow')||{}).textContent),num:n((u||{}).textContent),sub:n((c.querySelector('.sub')||{}).textContent),
+  const box=(c,u=c.querySelector('.num'),e=c.querySelector('.eyebrow'),s=c.querySelector('.sub'),et)=>{const r=c.getBoundingClientRect();return {eb:n(et===undefined?(e||{}).textContent:et),num:n((u||{}).textContent),sub:n((s||{}).textContent),
     l:r.left,r:r.right,t:r.top,b:r.bottom,w:r.width,corta:u?u.scrollWidth>u.clientWidth+1:null}};
-  const seq=[];for(const e of R.children){if(e.querySelector('.cajita')||e.classList.contains('cajita'))seq.push({caj:(e.classList.contains('cajita')?[e]:[...e.querySelectorAll('.cajita')]).map(box)});
-    else if(n(e.textContent))seq.push({p:n(e.textContent),strong:[...e.querySelectorAll('strong')].map(s=>n(s.textContent))});}
+  const leerRespuesta=Y=>{const out=[],g=Y.querySelector('.ys-g');if(g)out.push(box(g,g.querySelector('.ys-n'),g.querySelector('.eyebrow'),g.querySelector('.ys-s')));
+    for(const r of Y.querySelectorAll('.ys-f .runway')){const sp=r.querySelector('span'),sub=sp?sp.querySelector('.mx-sub'):null,et=sp?[...sp.childNodes].filter(x=>x!==sub).map(x=>x.textContent).join(''):'';out.push(box(r,r.querySelector('strong'),null,sub,et));}return out};
+  const respuesta=R.querySelector('.ys-res'),seq=[];for(const e of R.children){const Y=e.classList.contains('ys-res')?e:e.querySelector('.ys-res');if(Y)seq.push({caj:leerRespuesta(Y)});
+    else if(!respuesta&&(e.querySelector('.cajita')||e.classList.contains('cajita')))seq.push({caj:(e.classList.contains('cajita')?[e]:[...e.querySelectorAll('.cajita')]).map(c=>box(c))});
+    else if(!e.querySelector('.cajita')&&n(e.textContent))seq.push({p:n(e.textContent),strong:[...e.querySelectorAll('strong')].map(s=>n(s.textContent))});}
   /* texto suelto (sin etiqueta) directo en #wRes, como la frase de la v7.64 */
   const suelto=n([...R.childNodes].filter(x=>x.nodeType===3||(x.nodeType===1&&x.tagName==='STRONG')).map(x=>x.textContent).join(''));
-  const cs=getComputedStyle(R);return {seq,suelto,texto:n(R.textContent),html:R.innerHTML,b:R.querySelectorAll('b').length,ancho:innerWidth,wres_w:R.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)}}"""
+  const cs=getComputedStyle(R),ys=respuesta?getComputedStyle(respuesta):null;return {seq,suelto,texto:n(R.textContent),html:R.innerHTML,b:R.querySelectorAll('b').length,ancho:innerWidth,wres_w:R.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),res_w:respuesta?respuesta.clientWidth-parseFloat(ys.paddingLeft)-parseFloat(ys.paddingRight):null}}"""
 
 
 def strongs(h):
@@ -142,6 +147,9 @@ def esperado(c, lang):
         raise ValueError('caso sin fila en T5: ' + F)
     if how:
         abajo.append(how)
+    if caj:
+        principal = next((i for i, b in enumerate(caj) if b[0] in (T['sooner'], T['later'])), 0)
+        caj = [caj[principal]] + caj[:principal] + caj[principal + 1:]
     seq = ([('p', linea)] if linea else []) + ([('caj', caj)] if caj else []) + [('p', a) for a in abajo]
     return seq, F
 
@@ -203,17 +211,14 @@ async def caso(nueva):
                     R[f'ok_{kk}_cajitas_del_mismo_ancho'] = all(iguales(b['w'], cajs[0]['w']) for b in cajs)
                     R[f'ok_{kk}_cajitas_dentro_de_la_pantalla'] = all(b['l'] >= -.5 and b['r'] <= x['ancho'] + .5 for b in cajs)
                     R[f'ok_{kk}_numeros_sin_cortar'] = all(b['corta'] is False for b in cajs)
-                    if len(cajs) == 1:   # 65-Q18: una sola, a todo el ancho del resultado
-                        R[f'ok_{kk}_una_sola_a_todo_el_ancho'] = iguales(cajs[0]['w'], x['wres_w'])
+                    if len(cajs) == 1:   # fila 33: la respuesta grande ocupa el ancho de .ys-res
+                        ancho_res = x['res_w'] if x['res_w'] is not None else x['wres_w']
+                        R[f'ok_{kk}_una_sola_a_todo_el_ancho'] = iguales(cajs[0]['w'], ancho_res)
                     if W < 360:
                         R[f'ok_{kk}_en_columna_debajo_de_360'] = all(cajs[i]['t'] >= cajs[i - 1]['b'] - .5 for i in range(1, len(cajs)))
                     elif len(cajs) >= 2:
-                        fila = abs(cajs[0]['t'] - cajs[1]['t']) < 1 and cajs[1]['l'] > cajs[0]['r']
-                        if len(cajs) == 3:
-                            fila = fila and iguales(cajs[2]['l'], cajs[0]['l']) and cajs[2]['t'] >= cajs[0]['b'] - .5
-                        if len(cajs) == 4:
-                            fila = fila and iguales(cajs[2]['l'], cajs[0]['l']) and iguales(cajs[3]['l'], cajs[1]['l']) and iguales(cajs[2]['t'], cajs[3]['t'])
-                        R[f'ok_{kk}_dos_por_fila'] = fila
+                        fila = all(cajs[i]['t'] >= cajs[i - 1]['b'] - .5 and iguales(cajs[i]['l'], cajs[0]['l']) for i in range(1, len(cajs)))
+                        R[f'ok_{kk}_grande_arriba_y_una_fila_por_renglon'] = fila
                 R[f'errores_{kk}'] = errs; await ctx.close()
     # la tabla entera: cada fila de T5 tiene al menos un caso
     filas = {esperado(c, 'es')[1] for c in fx['casos'].values()}

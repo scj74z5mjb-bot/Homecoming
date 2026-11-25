@@ -18,7 +18,7 @@ async def main():
     await pg.clock.install(time='2026-09-30T10:00:00-06:00')
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     await pg.goto(APP); await pg.wait_for_timeout(400)
-    await pg.evaluate("loadDemo('base');S.toured=true;S.name='Ana';save();render()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("loadDemo('base');S.toured=true;S.name='Ana';save();render()"); await pg.wait_for_timeout(400)
     base=await pg.evaluate("JSON.stringify(S)")
     T=await pg.evaluate("({bad:t('restore_bad'),done:t('restore_done')})")
 
@@ -46,6 +46,7 @@ async def main():
       if pregunta: await pg.click('#confirmYes'); await pg.wait_for_timeout(400); toast=await pg.evaluate("document.getElementById('toast').textContent")
       _os.unlink(f.name)
       hoy,plata=await pantallas()
+      # La foto inicial se toma después de 400 ms: achWait ya se borró, como manda la regla de 300 ms (línea 6754).
       r={'pregunta':pregunta,'toast':toast,'cambio':await pg.evaluate("JSON.stringify(S)")!=base,'aplicado':await pg.evaluate(chk),'okFile':await pg.evaluate("d=>okFile(d)",d),
          'limpio':limpio(hoy) and limpio(plata),'freeCash_finito':await pg.evaluate("Number.isFinite(freeCash())")}
       await volver(); return r

@@ -1,4 +1,4 @@
-// spec 6v8.24 (16 nov; huecos 2 y 3 de la revisión de la referencia de Kimi): dos avisos en Deudas › «Tu plan».
+// spec 6v8.24 (16 nov; huecos 2 y 3 de la revisión de la referencia externa): dos avisos en Deudas › «Tu plan».
 //  · póliza mayor que la cuota, cuando el plan no termina: una línea por préstamo (plan_poliza), con el nombre escapado;
 //  · más de 1200 meses (el tope del motor), cuando el pago cubre mínimos, intereses y pólizas: plan_tope_min sin lo de más (la frase de arriba ya
 //    dice «Si algún mes podés pagar más…»), plan_tope con lo de más (Wil 20:44:20Z, «Según el caso»).

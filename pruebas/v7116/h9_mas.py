@@ -1,7 +1,7 @@
 """H9 · 6bu.22 (Wil y revisión independiente, 21 nov): el resto entero va a «Para vos».
 
 M = Math.round(amt). Va al plan = floor(M/2); Para vos = M − plan, también en dólares.
-La mitad exacta amt/2 sigue yendo a simulate. Casos en ES y EN, con ₡ y $.
+La simulación usa el entero «Va al plan» (6bu.22). Casos en ES y EN, con ₡ y $.
 """
 import os, re, sys
 
@@ -21,6 +21,10 @@ CASOS_PLATA = [
     ('usd_medio', '$', 1010, '10', '$101', '$50', '$51'),
     ('usd_chico', '$', 500, '1', '$5', '$2', '$3'),
     ('crc_par_tras_redondeo', '₡', 500050, '3', '₡15,002', '₡7,501', '₡7,501'),
+    ('crc_baja_el_decimal', '₡', 1000004, '10', '₡100,000', '₡50,000', '₡50,000'),
+    ('crc_centavos_al_medio', '₡', 450000.50, '3', '₡13,500', '₡6,750', '₡6,750'),
+    ('usd_baja_el_decimal', '$', 1000.12, '10', '$100', '$50', '$50'),
+    ('crc_no_ceiling', '₡', 1000049, '1', '₡10,000', '₡5,000', '₡5,000'),
 ]
 
 
@@ -49,8 +53,8 @@ async def c_reparto(b):
                  {'esperado': detalles, 'recibido': texto})
             if nombre == 'crc_impar' and lang == 'es':
                 presupuestos = await pg.evaluate('()=>window.__presupuestos')
-                C.ok(R, 'control_simulate_conserva_la_mitad_exacta',
-                     any(abs(x - 110000.5) < 1e-7 for x in presupuestos), presupuestos)
+                C.ok(R, 'control_simulate_usa_el_plan_mostrado',
+                     any(abs(x - 110000) < 1e-7 for x in presupuestos), presupuestos)
             R[f'errores_{lang}_{nombre}'] = errs
             await ctx.close()
     return R

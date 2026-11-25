@@ -1,10 +1,10 @@
-// Fila 48 (a), horas: «unos {m} meses de trabajo» en Hoy, sin pagos. Compara la app contra la referencia independiente de Kimi
+// Fila 48 (a), horas: «unos {m} meses de trabajo» en Hoy, sin pagos. Compara la app contra la referencia independiente de la referencia
 // (rama externo/kimi, 8c601a2d horas_ref.js y 60197466 casos-horas.json; copias en v8/horas48/, iguales byte a byte).
 // La referencia se escribió desde la regla votada por Wil (17 nov 14:43:18Z, «deuda ÷ salario, en todos») sin ver el código.
 // Quien escribió esta prueba no leyó el código de la app: solo el spec, las pruebas v8 (cómo cargar un estado) y la galería de datos.
 //
 // Qué mide: en la cajita «Tu deuda, en horas de trabajo» (#hoursCard), si sale la línea de los meses y qué número dice, ES y EN,
-// para los 42 casos de Kimi más N entradas al azar (azar(SEMILLA, N) de Kimi). Sin pagos: S.payments = [].
+// para los 42 casos de la referencia más N entradas al azar (azar(SEMILLA, N) de la referencia). Sin pagos: S.payments = [].
 // Y once casos a mano de la Revisión (hallazgos 11 y 13, 18 nov): céntimos en el empate, un pago, saldos de ₡0.004, ₡0.006 o ₡0.01, salario 0 o
 // de ₡0.004, sin horas, y saldos que se redondean uno por uno al céntimo.
 // Qué NO mide: el número de horas de la cajita, el ancho a 320, el tema, Safari/WebKit.
@@ -40,7 +40,7 @@ function mutante(ref, e) {
   throw new Error('REF_MUTANTE desconocido: ' + REF_MUTANTE);
 }
 
-// la entrada de Kimi → el estado de la app (forma de la galería v8: card / loan / cuotas, balance, apr, min)
+// la entrada de la referencia → el estado de la app (forma de la galería v8: card / loan / cuotas, balance, apr, min)
 function deudasApp(deudas) {
   return deudas.map((d, i) => {
     const cu = d.tipo === 'cuotas';
@@ -55,12 +55,12 @@ function deudasApp(deudas) {
   if (!fs.existsSync(APP)) { console.log('no está ' + APP); process.exit(1); }
   const { lineaMeses, azar } = await import(pathToFileURL(path.join(DIR, 'horas_ref.mjs')).href);
   const casos = JSON.parse(fs.readFileSync(path.join(DIR, 'casos-horas.json'), 'utf8'));
-  // primero: los casos de Kimi contra su propia función (su «X de Y»)
+  // primero: los casos de la referencia contra su propia función (su «X de Y»)
   let propios = 0; for (const c of casos) { const o = lineaMeses(c.entrada); if (['deudaCajita', 'm', 'sale', 'es', 'en'].every(k => o[k] === c.esperado[k])) propios++; }
-  console.log(`referencia de Kimi contra sus casos: ${propios} de ${casos.length}`);
+  console.log(`referencia de la referencia contra sus casos: ${propios} de ${casos.length}`);
   if (propios !== casos.length) process.exitCode = 1;
 
-  // los 60 casos de la versión 2 de Kimi (externo/kimi f7fd6aff, referencia/casos-horas-v2.json; copia igual byte a byte). Se comparan contra su propio
+  // los 60 casos de la versión 2 de la referencia (externo/kimi f7fd6aff, referencia/casos-horas-v2.json; copia igual byte a byte). Se comparan contra su propio
   // «esperado», que Revisión comprobó contra el spec 6v8.39 (60 de 60; informe revision/2026-11-18-kimi-tanda2/INFORME.md §2 y §3). No caen en H1, H2 ni H3.
   const casos2 = JSON.parse(fs.readFileSync(path.join(DIR, 'casos-horas-v2.json'), 'utf8'));
   const entradas = casos.map(c => ({ nombre: c.nombre, e: c.entrada })).concat(casos2.map(c => ({ nombre: 'v2_' + c.nombre, e: c.entrada, v2: c.esperado }))).concat(azar(SEMILLA, N).map((e, i) => ({ nombre: `azar_${SEMILLA}_${i}`, e })));
@@ -135,9 +135,9 @@ function deudasApp(deudas) {
     await ctx.close();
   }
   await br.close();
-  const modo = CONTROL === 'viejo' ? 'CONTROL=viejo (regla ÷173)' : REF_MUTANTE ? `REF_MUTANTE=${REF_MUTANTE}` : 'regla nueva (Kimi)';
+  const modo = CONTROL === 'viejo' ? 'CONTROL=viejo (regla ÷173)' : REF_MUTANTE ? `REF_MUTANTE=${REF_MUTANTE}` : 'regla nueva (la referencia)';
   console.log(`app ${APP}`);
-  console.log(`modo: ${modo} · ${entradas.length} entradas × 2 idiomas · con línea según Kimi: ${conLinea} · justo en k,5: ${borde}`);
+  console.log(`modo: ${modo} · ${entradas.length} entradas × 2 idiomas · con línea según la referencia: ${conLinea} · justo en k,5: ${borde}`);
   const VER = process.env.TODAS ? fallas.length : 25;   // TODAS=1 imprime todas las fallas
   fallas.slice(0, VER).forEach(f => console.log('  ✗ ' + f)); if (fallas.length > VER) console.log(`  … y ${fallas.length - 25} más`);
   console.log(`${iguales} de ${total} iguales`);

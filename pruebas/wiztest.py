@@ -1,5 +1,5 @@
 import os as _os
-APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+APP=_os.environ.get('APP') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
@@ -14,6 +14,7 @@ async def main():
     for W in [390,360,320]:
       ctx=await b.new_context(viewport={'width':W,'height':844},device_scale_factor=2,locale='es-CR'); pg=await ctx.new_page(); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.clock.install(time='2026-11-23T10:00:00-06:00')
       await pg.goto(URL); await pg.wait_for_timeout(400)
       async def chk(name):
         m=await pg.evaluate(LAYOUT,W)
@@ -68,7 +69,11 @@ async def main():
         R['result_rows_sum']=await pg.evaluate("[...document.querySelectorAll('.wz-row strong')].reduce((s,e)=>s+Number(e.textContent.replace(/[^\\d]/g,'')),0)")
         R['result_budget']=await pg.evaluate("wiz.budget")
       await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(600)
+      if W==390: R['q54_sale']=await pg.locator('#sheet.open #q54Save').count()==1
+      if await pg.locator('#sheet.open #q54Save').count():
+        await pg.click('#q54Save'); await pg.wait_for_timeout(450)
       if W==390:
+        R['q54_cerrada_sin_pagos']=await pg.evaluate("S.payments.length===0&&!document.getElementById('sheet').classList.contains('open')")
         R['after']=await pg.evaluate("({tab,planDone:S.planDone,debts:S.debts.map(d=>d.name),budget:S.budget,fund:S.fund.monthly,method:S.method,sumMonth:monthPayments().reduce((s,x)=>s+x.amount,0),banner:!!document.getElementById('wizBanner')})")
       await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(250)
       # Desde Hoy A (spec 6l, F4) «Tus próximos pasos» pinta un solo paso y el paso «pay» ya no existe: steps_after_plan, after_ess, yearly_step y after_dismiss traen 0 o 1 elemento (antes 3, 3, 2 y 1); stepsList() entero sale en steps_all
@@ -89,12 +94,22 @@ async def main():
         await pg.evaluate("S.essentials=450000;save();render()"); await pg.wait_for_timeout(150); R['after_ess']=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
         await pg.evaluate("S.debts.forEach(d=>{d.aprUnknown=false});S.yearly=[];save();render()"); await pg.wait_for_timeout(150); R['yearly_step']=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
         await pg.click('[data-action=dismiss]'); await pg.wait_for_timeout(400); R['after_dismiss']=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
+        await pg.evaluate("wizOpen()")
+        for _ in range(10):
+          acts=await pg.evaluate("[...document.querySelectorAll('#view [data-action]')].map(e=>e.dataset.action)")
+          if 'wiz-finish' in acts: break
+          sel='.wiz [data-action=wiz-choose]' if 'wiz-choose' in acts else '.wiz [data-action=wiz-next]'
+          await pg.click(sel); await pg.wait_for_timeout(300)
+        await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(400)
+        R['q54_no_sale_al_revisar']=await pg.locator('#sheet.open #q54Save').count()==0
+        if await pg.locator('#sheet.open #q54Save').count(): await pg.click('#q54Save')
         ym=await pg.evaluate("new Date().toISOString().slice(0,10)")
         await pg.evaluate(f"S.payments.push(...S.debts.map(d=>({{id:'q'+d.id,debt:d.id,date:'{ym}',total:d.min,interest:0,ins:0}})));save();render()"); await pg.wait_for_timeout(200)
         R['all_done_card_gone']=await pg.evaluate("!document.getElementById('stepsCard')")
         await shot('10-hoy-sin-pasos')
         await pg.evaluate("S.lang='en';wizOpen()"); await pg.wait_for_timeout(200); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200)
         R['en_wizard']=await pg.evaluate("document.getElementById('view').textContent.includes('Step 1 of 4')"); await pg.evaluate("wiz=null;S.lang='es';render()")
+        assert R['q54_sale'] and R['q54_cerrada_sin_pagos'] and R['q54_no_sale_al_revisar'], {k: R[k] for k in ('q54_sale', 'q54_cerrada_sin_pagos', 'q54_no_sale_al_revisar')}
       R[f'errors_{W}']=errs; await ctx.close()
     await b.close(); R['layout_problems']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
 asyncio.run(main())

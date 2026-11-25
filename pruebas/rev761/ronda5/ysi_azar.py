@@ -94,14 +94,25 @@ async def ya_pague(pg, did, monto):
     """«Ya pagué» con la hoja de la app: el monto escrito; intereses y póliza los que trae la hoja. Devuelve la póliza que trajo."""
     await pg.evaluate("([i,a])=>{closeSheet(true);shPay(i,a)}", [did, int(monto)]); await pg.wait_for_timeout(120)
     pol = await pg.evaluate("()=>{const e=document.querySelector('#pIns');return e?e.value:null}")
+    n0 = await pg.evaluate("()=>S.payments.length")
     await pg.evaluate("()=>document.querySelector('[data-action=pay-confirm]').click()"); await pg.wait_for_timeout(150)
+    if await pg.query_selector('#sheet.open [data-action=pay-all]'):
+        await pg.wait_for_timeout(800)
+        await pg.evaluate("()=>document.querySelector('#sheet.open [data-action=pay-all][data-v=\"0\"]').click()"); await pg.wait_for_timeout(150)
+    n1 = await pg.evaluate("()=>S.payments.length")
+    if n1 != n0 + 1: raise AssertionError(f'Ya pagué no guardó {did}: {n0} → {n1}')
+    await pg.wait_for_timeout(800)
     await pg.evaluate("()=>closeSheet(true)"); return pol
 
 async def extra(pg, did, monto):
     antes = await pg.evaluate("i=>S.debts.find(d=>d.id===i).balance", did)
     await pg.evaluate("()=>{closeSheet(true);shExtra()}"); await pg.wait_for_timeout(120)
     await pg.select_option('#xDebt', did); await pg.fill('#xAmt', str(int(monto))); await pg.wait_for_timeout(60)
+    n0 = await pg.evaluate("()=>S.payments.length")
     await pg.evaluate("()=>document.querySelector('[data-action=extra-confirm]').click()"); await pg.wait_for_timeout(150)
+    n1 = await pg.evaluate("()=>S.payments.length")
+    if n1 != n0 + 1: raise AssertionError(f'Pago extra no guardó {did}: {n0} → {n1}')
+    await pg.wait_for_timeout(800)
     await pg.evaluate("()=>closeSheet(true)")
     despues = await pg.evaluate("i=>S.debts.find(d=>d.id===i).balance", did)
     return abs((antes - despues) - min(int(monto), antes)) < .006                # True: la hoja anotó el monto (o lo que debía, si era menos)

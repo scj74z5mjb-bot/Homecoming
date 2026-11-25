@@ -54,7 +54,11 @@ async function trabajo(br, e, tema, filas) {
       if (v.recargar || !pg) { if (pg) await pg.context().close(); pg = await abrirEstado(br, e, d, tema); }
       pg._err.length = 0;
       r = await abrirVista(pg, v);
-      if (r.estado === 'ok') { texto = await pg.evaluate(C.TEXTO); fotos = (await C.fotografiar(pg, path.join(dir, v.id), v.mirar)).map(f => path.relative(SALIDA, f)); }
+      if (r.estado === 'ok') {
+        texto = await pg.evaluate(C.TEXTO);
+        if (/\bPRO\b/.test(texto)) r = { estado: 'falla', razon: 'texto visible con la palabra PRO', q: r.q };
+        if (r.estado === 'ok') fotos = (await C.fotografiar(pg, path.join(dir, v.id), v.mirar)).map(f => path.relative(SALIDA, f));
+      }
       consola = pg._err.slice();
     } catch (err) { r = { estado: 'falla', razon: 'excepción: ' + String(err.message || err).split('\n')[0].slice(0, 200) }; try { await pg.context().close(); } catch (x) {} pg = null; }
     filas.push({ estado: e.id, tema, vista: v.id, resultado: r.estado, razon: r.razon || '', tipo: r.q ? r.q.tipo : '', titulo: r.q ? r.q.titulo : '', clave: r.q ? r.q.clave : '', id: r.q ? r.q.id : '',

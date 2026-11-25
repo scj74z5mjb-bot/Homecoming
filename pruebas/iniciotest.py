@@ -214,7 +214,10 @@ async def terminar_wiz(pg):
     """Armá tu plan hasta el final con clics: finish > choose > next (sin tocar lo que el paso 2 trae de fábrica)."""
     for _ in range(10):
         if await pg.locator('[data-action=wiz-finish]').count():
-            await pg.click('[data-action=wiz-finish]'); await esperar(pg, 800); return True
+            await pg.click('[data-action=wiz-finish]'); await esperar(pg, 800)
+            if await pg.locator('#sheet.open #q54Save').count():
+                await pg.click('#q54Save'); await esperar(pg, 450)
+            return True
         for sel in ('.wiz [data-action=wiz-choose]', '.wiz [data-action=wiz-next]'):
             if await pg.locator(sel).count():
                 await pg.click(sel); await esperar(pg, 450); break

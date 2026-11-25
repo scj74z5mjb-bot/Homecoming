@@ -1,5 +1,5 @@
 import os as _os
-APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+APP=_os.environ.get('APP') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
 # v7.27 · spec 6e7: pedidos del 28 de setiembre (usa assert). Reloj fijo en hora de Costa Rica.
 import asyncio,json,re as _re  # v7.116 · _re para demo_no_bank_names (6bx.2)
@@ -135,7 +135,7 @@ async def main():
     ctx,pg,errs=await nueva(tema='dark')
     await estado(pg,"S.theme='dark'",'progress'); await pg.evaluate("applyTheme()")
     await pg.wait_for_timeout(5500)
-    J0,J1=await pg.evaluate(JARM+"(0)"),await pg.evaluate(JARM+"(1)")  # v7.36: tarrito de ChatGPT, vacío y lleno
+    J0,J1=await pg.evaluate(JARM+"(0)"),await pg.evaluate(JARM+"(1)")  # v7.36: tarrito de otro agente, vacío y lleno
     R['jar_parts_ok']=J0['p'] and J0['lid'] and J1['p'] and J1['lid']
     R['jar_full_night_ink']=J1['dark']>J0['dark']+8000 and J1['apr']>J0['apr']*5  # dentro de las monedas la tinta es oscura
     R['jar_night_ink_outside_light']=J0['cream']>14000
@@ -194,7 +194,7 @@ async def main():
     R['pick_highlights_card']=r2['step']==5 and r2['method']==other and 'Empezás por' in r2['txt']   # v7.60.2 · la frase «Tu plan empieza por {name}» del paso 5 es la cajita «Empezás por»
     await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(350)
     r3=await pg.evaluate("({step:wiz.step,pick:document.querySelector('.wz-sug').dataset.pick})")
-    R['pick_swaps_back']=r3['step']==4 and r3['pick']==r['sel'][0]
+    R['pick_swaps_back']=r3['step']==4 and r3['pick']==other   # D5: al revisar, el botón lleno es el camino elegido por la persona
     # para mirar el otro camino sin elegirlo (la pantalla ya no lo ofrece): las pruebas fijan wiz.pick
     await pg.evaluate(f"wiz.pick='{other}';wiz.picked=true;render()"); await pg.wait_for_timeout(350)
     await pg.click('.wz-sug [data-action=method-info]'); await pg.wait_for_timeout(400)
@@ -446,7 +446,7 @@ async def main():
       r1=await a_paso4(bs[0]); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
       r2=await a_paso4(bs[1])
       R['step4_pick_follows_rec']=r1['step']==4 and r1['sel']==r1['rec']==['snowball'] and r2['sel']==r2['rec']==['avalanche']
-      # v7.58 · D5: elegir el otro camino pasa al 5; al volver, el paso 4 vuelve a proponer lo suyo (ya no se «queda tocada» una deuda)
+      # D5: al revisar, el botón lleno es el elegido. Si el presupuesto cambia entre medio, D5 no define el resultado: este caso queda como hueco, sin cambiar su expectativa.
       await pg.click('.wz-sug [data-action=wiz-choose][data-m=snowball]'); await pg.wait_for_timeout(300); R['step4_choice_goes_5']=await pg.evaluate("[wiz.step,wiz.method]")==[5,'snowball']
       for _ in range(3): await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
       r3=await a_paso4(bs[1]); R['step4_after_choice_follows_rec']=r3['sel']==r3['rec']==['avalanche']
