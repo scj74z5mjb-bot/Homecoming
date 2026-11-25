@@ -6,7 +6,8 @@
 //  d. «Cuánto va a cada deuda este mes» (#splitCard) igual: sin el 15 en su fila, la de control con su día;
 //  e. el .ics sin evento de esa deuda; con el del día de pago y el de la de control;
 //  f. su hoja: el campo del día vacío; guardar sin tocarlo deja due 15 sin dueOk; elegir 20 y guardar pone dueOk y sale «toca pagar el 20» en Deudas;
-//  g. con su pago del mes anotado sale «pagado el …»; h. sin errores de consola.
+//  g. con su pago del mes anotado sale «pagado el …»; h. sin errores de consola;
+//  i. la hoja del color (su hoja › «Color»): la tarjeta de muestra sin «toca pagar el 15» (6v8.56 punto 8).
 // Uso (desde pruebas/): node v8/dia15.cjs   (APP=ruta; MUTANTE=1 apaga la capa → tiene que fallar)
 const { chromium } = require('playwright'); const path = require('path');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
@@ -43,6 +44,14 @@ const MUT = process.env.MUTANTE === '1';
       const [c2, p2] = await nueva(w, lang, dia, true); const L2 = await p2.evaluate(LEE); await ir(p2, 'debts'); const F2 = await fila(p2, L2.id);
       ok(L.big === L2.big, `${k}: la cifra de Hoy cambia (${L.big} / ${L2.big})`); ok(F && F2 && F.amt === F2.amt, `${k}: la cifra de Deudas cambia`);
       if (!MUT) ok(L2.linea && L2.f15.some(x => L2.linea.includes(x)), `${k}: control: con la capa apagada Hoy no decía el 15 (la prueba no mide nada)`);
+      // i. la hoja del color (su hoja › «Color»): la tarjeta de muestra sin «toca pagar el 15» (Revisión, galería del 25 nov, A1)
+      const color = async (p, id) => { await p.evaluate(id => { closeSheet(true); shHist(id); }, id); await p.waitForTimeout(400);
+        const b = await p.$('#sheet.open [data-action=dcol]'); if (!b) return null; await b.click(); await p.waitForTimeout(400);
+        return p.evaluate(() => { const e = document.querySelector('#sheet.open .dc-prev .dcar-sub'); return e ? e.textContent : null; }); };
+      const C1 = await color(pg, L.id), C2 = await color(p2, L2.id);
+      ok(C1 !== null, `${k}: no llegué a la hoja del color por su hoja`); ok(C1 !== null && !C1.includes(L.d15), `${k}: la hoja del color dice «${C1}»`);
+      if (!MUT) ok(C2 !== null && C2.includes(L.d15), `${k}: control: con la capa apagada la hoja del color no decía el 15 («${C2}»)`);
+      await pg.evaluate(() => closeSheet(true)); await pg.waitForTimeout(300);
       await c2.close();
       // control: otra deuda anotada, con su día 10
       await pg.evaluate(() => { S.debts.push({ id: 'k10', name: 'Tarjeta', onb: false, type: 'card', balance: 300000, apr: 30, min: 20000, due: 10, ins: 0 }); S.budget = 120000; save(); render(); }); await pg.waitForTimeout(300);
