@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 90 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 91 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: cerradas con tu «si» (17 nov 21:33Z), sin captura.

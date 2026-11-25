@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 90 filas abiertas o en curso.
+Total: 91 filas abiertas o en curso.
 
 ## App (19)
 
@@ -39,7 +39,7 @@ Total: 90 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (44)
+## App · constructor v8 (45)
 
 - K145: A2: sin deudas, textos de plan y ₡0
 - K146: A3: todo pagado, textos de plan y ₡0
@@ -55,9 +55,10 @@ Total: 90 filas abiertas o en curso.
 - K156: Subir el caché de sw.js antes de publicar la v8
 - K158: Reducir movimiento: doble toque en «Guardar» abre otra hoja
 - K160: D5, punto 4: cambiar el pago después de tocar un camino
-- K161: M1: la hoja «Color de…» dice «toca pagar» con el pago anotado
+- K161: M1: la hoja «Color de…» dice «toca pagar» con el pago anotado (en curso)
 - K162: M2: «falta 1 mes» a 1 px del borde
 - K163: B008 y B012: dos contradicciones del spec
+- K164: color.py falla en «estable» y «elegir»
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)

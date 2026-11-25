@@ -349,5 +349,6 @@
  "K160": "D5, punto 4: cambiar el pago después de tocar un camino",
  "K161": "M1: la hoja «Color de…» dice «toca pagar» con el pago anotado",
  "K162": "M2: «falta 1 mes» a 1 px del borde",
- "K163": "B008 y B012: dos contradicciones del spec"
+ "K163": "B008 y B012: dos contradicciones del spec",
+ "K164": "color.py falla en «estable» y «elegir»"
 }
