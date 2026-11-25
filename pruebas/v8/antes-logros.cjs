@@ -9,7 +9,7 @@
 // ontime1 con «Logro nuevo», porque la envoltura estaba en la capa 84, que corre después del arranque; ahora va en la base).
 // Controles: con «Ya pagué» de verdad después, pay1 sí se gana; sin marcar ninguna, nada cambia.
 // MUTANTE=1 (los logros ven los pagos de antes), MUTANTE=2 (sin la guarda del doble clic) y MUTANTE=3 (la envoltura después del arranque,
-// como estaba en c9033198), MUTANTE=4 (la casilla sin su estilo, de 28 × 56) y MUTANTE=5 (el aviso de Armá tu plan encima de la hoja, 6v8.54 punto 10) tienen que fallar.
+// como estaba en c9033198), MUTANTE=4 (la casilla sin su estilo, de 28 × 56) MUTANTE=5 (el aviso de Armá tu plan encima de la hoja, 6v8.54 punto 10) y MUTANTE=6 («Guardar» celeste, como antes del voto del 25 nov 14:33:48Z) tienen que fallar.
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
 let APP = process.env.APP || path.join(__dirname, '../../app/index.html');
@@ -19,6 +19,7 @@ const MUT = {
   2: [['if (guardado) return; guardado = true;', '']],
   3: [[ENV, "addEventListener('load',()=>" + ENV], [FIN, 'a.done.__sinAntes=true;}));']],
   5: [["window.__v8Q54Aviso !== false && e", 'false && e']],
+  6: [['<button class="btn wide apricot" id="q54Save">', '<button class="btn wide" id="q54Save">']],
   4: [['#sheet .q54-fila input{flex:0 0 24px;width:24px!important;height:24px;min-height:0;margin:0;padding:0;accent-color:var(--cr-indigo)}', '#sheet .q54-fila input{flex:0 0 24px;width:24px;height:24px;margin:0}']],
 };
 if (process.env.MUTANTE) {
@@ -68,6 +69,9 @@ const deudas = dias => dias.map((due, i) => ({ id: 'd' + i, name: 'Tarjeta ' + (
       // la casilla es un solo cuadro de 24 px, como la maqueta aprobada (Revisión, galería del 25 nov, V1: salía de 28 × 56 con dos bordes)
       const cas = await pg.evaluate(() => [...document.querySelectorAll('#sheet.open [data-q54]')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
       ok(cas.length > 0 && cas.every(([w, h]) => Math.abs(w - 24) <= 1 && Math.abs(h - 24) <= 1), nm + ': cada casilla mide 24 × 24', cas);
+      // «Guardar» en albaricoque de 56 px, como «Anotar el pago» de «Ya pagué» (Wil, 25 nov 14:33:48Z, «Al cerrar, botón albaricoque»; nota de Revisión K123: rgb(241,179,140) y 56 px de día)
+      const bot = await pg.evaluate(() => { const b = document.querySelector('#sheet.open #q54Save'), cs = getComputedStyle(b); return { bg: cs.backgroundColor, h: Math.round(b.getBoundingClientRect().height), n: document.querySelectorAll('#sheet.open .btn.apricot').length }; });
+      ok(bot.bg === 'rgb(241, 179, 140)' && Math.abs(bot.h - 56) <= 1 && bot.n === 1, nm + ': «Guardar» albaricoque de 56 px, un solo botón albaricoque', bot);
       if (como !== 'ninguna') for (let i = 0; i < c.dias.length; i++) await pg.locator(`#sheet.open [data-q54="d${i}"]`).check();
       const btn = pg.locator('#sheet.open #q54Save');
       if (como === 'doble') await btn.dblclick();

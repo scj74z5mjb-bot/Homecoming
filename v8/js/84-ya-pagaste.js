@@ -34,7 +34,7 @@
       const dia = dueThisMonth(d), fecha = t('date_dm', { day: ordDay(dia), month: monthName(n.getMonth()) });
       return `<label class="q54-fila"><input type="checkbox" data-q54="${esc(d.id)}"><span>${esc(d.name)}<small>${t('focus_body_late', { date: fecha })}</small></span></label>`;
     }).join('');
-    openSheet(`<h3>${t('q54_t')}</h3><p class="body">${t('q54_lead')}</p><div class="q54-filas">${filas}</div><div class="btnrow"><button class="btn wide" id="q54Save">${t('save')}</button></div>`, { k: 'q54', f: () => hoja(deudas) });
+    openSheet(`<h3>${t('q54_t')}</h3><p class="body">${t('q54_lead')}</p><div class="q54-filas">${filas}</div><div class="btnrow"><button class="btn wide apricot" id="q54Save">${t('save')}</button></div>`, { k: 'q54', f: () => hoja(deudas) });
     let guardado = false; // 6v8.19 (Revisión, informe de las tandas 6 a 9): un doble clic no guarda dos veces; el botón no tiene data-action, así que la capa 26 no lo ve
     document.getElementById('q54Save').addEventListener('click', () => {
       if (guardado) return; guardado = true;
