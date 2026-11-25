@@ -1044,3 +1044,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 02:30Z: K140, los cuatro «sí» de la auditoría de las instrucciones esperan a Wil. La regla 3 (toda «Espera:» con «La destraba:») ya la revisa pendientes-check.sh; la metió la directora, no es palabra de Wil. Quedan 78.
 - 02:35Z: con el barrido de la directora, K136, K040, P169, P176, P177 y P178 pasan al formato «Espera / La destraba». K140: Wil tiene tarjeta abierta desde las 02:30Z.
 - 02:32Z (8:32 p. m. CR del 24), toque de Wil: K140, «Aplicar ya»; lo aplica el constructor en un commit aparte, salvo «correr las pruebas después de cada cambio», que va a Wil en tarjeta. P169 entra en la pasada de P190 (decisión de la directora).
+- 02:36Z: K140 hecha. Ya estaba aplicada en lni42k desde el 24 nov (d2e0ae38, 5b3c07f1, 3ca95635 y otros); el «ok estoy de acuerdo. corrije.» de las 07:12Z fue el sí. Lección: antes de abrir una fila «espera a Wil», buscar en git si ya se hizo. Quedan 77.
