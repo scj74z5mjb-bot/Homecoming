@@ -1,0 +1,13 @@
+/* spec 6v8.81 (punto 6): en el paso 1 de Armá tu plan, el saldo y la tasa en una fila desde 390 px; la pista de «No la sé» ya no sale en la pantalla (va en una hoja). La capa 99e arma #v8Par y .v8-pie; sin ella (o con <html data-paso1-no>) nada de esto aplica. */
+@media (min-width:390px){
+  :root:not([data-paso1-no]) #v8Par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:0;align-items:end}
+  :root:not([data-paso1-no]) #v8Par>div{display:contents}
+  :root:not([data-paso1-no]) #v8Par>#wBalWrap>*{grid-column:1}
+  :root:not([data-paso1-no]) #v8Par>#wAprWrap>*{grid-column:2}
+  :root:not([data-paso1-no]) #v8Par>div>label{grid-row:1}
+  :root:not([data-paso1-no]) #v8Par>div>input,:root:not([data-paso1-no]) #v8Par>div>.mn-amt{grid-row:2}
+  :root:not([data-paso1-no]) #v8Par>div>.p199-bajo{grid-row:3;align-self:start}
+  :root:not([data-paso1-no]) #v8Par>div>.v8-pie{grid-row:4;align-self:start}
+  :root:not([data-paso1-no]) #v8Par>div.v8-pie-arriba>.v8-pie{grid-row:3 / span 2}
+}
+:root:not([data-paso1-no]) #wUnkH{display:none!important}
