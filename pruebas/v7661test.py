@@ -73,8 +73,9 @@ DER = r"""()=>{const o=new Set(),ig=new Set();for(let y=290;y<=360;y+=10)for(con
  const nom=(e.id||e.className||e.tagName).toString().slice(0,30)+':'+s.position;
  if(s.position!=='static'||/^(BUTTON|A|IMG|svg|INPUT)$/.test(e.tagName)){
   /* spec 6av = 6p: la bienvenida viva dibuja la calle con capas de imagen puestas (position) dentro de .bz-escena[aria-hidden=true]; es arte, no un control.
-     Solo se ignora lo que no es botón, enlace ni campo y está dentro de esa escena (o es ella); un control o una capa puesta fuera de la escena sigue contando. */
-  const arte=!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&!e.closest('button,a,input,select,textarea,[tabindex],[role=button]')&&(e.matches('.bz-escena')||(e.closest('.bz-escena[aria-hidden=true]')&&true));
+     Solo se ignora lo que no es botón, enlace ni campo y está dentro de esa escena (o es ella); un control o una capa puesta fuera de la escena sigue contando.
+     v8, spec 6v8.1 fila 28 (PASE fila 29): «Objetos flotando» reemplaza la casa; la franja vive en .fl-cielo[aria-hidden=true], hermana de la escena escondida: también es arte. */
+  const arte=!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&!e.closest('button,a,input,select,textarea,[tabindex],[role=button]')&&(e.matches('.bz-escena')||(e.closest('.bz-escena[aria-hidden=true],.fl-cielo[aria-hidden=true]')&&true));
   if(arte)ig.add(nom);else o.add(nom);}}
  return {v:[...o],ignora:[...ig]};}"""
 HUECO = r"""()=>{if(tourI<0)return null;const el=tourEl(),h=document.getElementById('tourHole');if(!el||!h)return null;const a=el.getBoundingClientRect(),b=h.getBoundingClientRect();
