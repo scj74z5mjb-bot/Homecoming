@@ -17,8 +17,8 @@ Casos (cada uno imprime un JSON; ok_* tienen que ser verdaderos):
                       solidarista» quedan igual en inglés.
   cambiar_idioma    · FALLA con la v7.115: se carga house y cuotas en inglés y se cambia a español en Ajustes (y al revés): los nombres de S, los
                       guardados y los que muestra Deudas siguen siendo los del idioma con que se cargó.
-  ctrl_nada_mas     · CONTROL: fuera de esos tres nombres, demoData(k) y sample() son iguales a los de la v7.115, dato por dato (reloj fijo); «Riteve»
-                      sigue en los gastos del año de ejemplo y en st_year_b y yearly_empty; I18N conserva las claves de la v7.115 y ninguna clave nueva
+  ctrl_nada_mas     · CONTROL: fuera de esos tres nombres, demoData(k) y sample() son iguales a los de la v7.115, dato por dato (reloj fijo; con la regla 6v8.87 A7 en el ahorro de ejemplo, K175); «Riteve»
+                      sigue en los gastos del año de ejemplo y en st_year_b y yearly_empty; I18N conserva las claves de la v7.115 (menos las 8 que la v8 quitó a propósito: QUITADAS_V8, K175) y ninguna clave nueva
                       tiene como texto un nombre de ejemplo (ES o EN: son datos, no I18N, 116-Q42); los nombres no chocan dentro del escenario ni los
                       tres nuevos son una frase entera de I18N. Pasa con la v7.115.
   ctrl_guardado     · CONTROL (116-Q34): el ejemplo cargado con la v7.115 («Préstamo Popular») se abre con la app y sigue igual, y S.demoSig === dataSig().
@@ -45,6 +45,7 @@ V115_REV = 'a6787f8f'
 MARCAS = ['BAC', 'BCR', 'BN', 'Credomatic', 'Popular', 'Davivienda', 'Promerica', 'Lafise', 'Credix', 'Gollo', 'Monge', 'Importadora', 'Coopenae',
           'Coopeservidores', 'Walmart', 'Pequeño Mundo']
 PERMITIDA = 'Riteve'
+QUITADAS_V8 = {'pp_off_price', 'ach_miss_amt', 'ach_miss_pay_one', 'ach_miss_pay', 'ach_miss_h_one', 'ach_miss_h', 'ach_miss_mo_one', 'ach_miss_mo'}
 NUEVOS = [('base', 'd2', 'Préstamo Popular', 'Préstamo del banco'), ('cuotas', 'k1', 'Tarjeta Credix', 'Tarjeta de crédito'),
           ('cuotas', 'k2', 'Celular en Gollo', 'Celular')]
 CAMPOS = ('id', 'type', 'balance', 'apr', 'min', 'due', 'ins')
@@ -204,6 +205,9 @@ async def ctrl_nada_mas(b):
     L, e2 = await leer(b, APPDIR)
     R['ok_mismos_escenarios'] = L['demos'] == V['demos']
     dif = [k for k in V['r'] if json.dumps(sin_los_tres(L['r'].get(k), k), sort_keys=True) != json.dumps(sin_los_tres(V['r'][k], k), sort_keys=True)]
+    R['info_escenarios_distintos_sin_A7'] = list(dif)
+    # K175: la regla 6v8.87 A7 se aplica a lo de la v7.115 (a7, arriba); con eso, todo lo demás tiene que ser igual.
+    dif = [k for k in V['r'] if json.dumps(sin_los_tres(L['r'].get(k), k), sort_keys=True) != json.dumps(sin_los_tres(a7(V['r'][k]), k), sort_keys=True)]
     R['info_escenarios_distintos'] = dif
     R['ok_fuera_de_los_tres_nombres_todo_igual'] = not dif
     for lang in sorted(V['txt']):
@@ -222,7 +226,11 @@ async def ctrl_nada_mas(b):
     con_nombre = {k: v for k, v in nuevas.items() if isinstance(v, str) and v.strip() in ejemplos}
     R['info_claves_nuevas_con_nombre_de_ejemplo'] = con_nombre
     R['ok_ningun_nombre_de_ejemplo_es_clave_nueva_de_I18N'] = not con_nombre
-    R['ok_I18N_tiene_las_claves_de_la_v7115'] = all(k in L['keys'].get(lang, {}) for lang, d in V['keys'].items() for k in d)
+    # K175 (29 nov; Revisión, revision/2026-11-29-v8-tanda4-sin-mate/INFORME.md, K069): la v8 quitó a propósito 8 claves de la v7.115:
+    # pp_off_price (spec 6v8.63 punto 2, Sin PRO) y las 7 ach_miss_* (K069, tanda 4 de Kimi, 39db05b5; nadie las llamaba). Solo esas pueden faltar.
+    faltan = sorted({k for lang, d in V['keys'].items() for k in d if k not in L['keys'].get(lang, {})})
+    R['info_claves_de_la_v7115_que_la_v8_quito'] = faltan
+    R['ok_I18N_tiene_las_claves_de_la_v7115'] = all(k in QUITADAS_V8 for k in faltan)
     rep = {}
     for k, o in L['r'].items():
         ns = [d.get('name') for d in o.get('debts') or []]
@@ -280,6 +288,20 @@ CARGAR = """k=>{loadDemo(k);save(true);let g=null;try{g=JSON.parse(localStorage.
  return {S:JSON.parse(JSON.stringify(c(S))),guardado:c(g),sig:S.demoSig===dataSig()}}"""
 
 
+def a7(o):
+    """K175 (29 nov): spec 6v8.87 A7 (K154, votos del 25 nov): las entradas de ejemplo del ahorro se agregan de la más vieja a la más nueva
+    solo mientras su suma no pasa el saldo. Se aplica a lo de la v7.115 antes de compararlo con la v8."""
+    o = json.loads(json.dumps(o)); f = (o or {}).get('fund') or {}
+    if isinstance(f.get('log'), list):
+        tot, keep = 0, []
+        for x in sorted(f['log'], key=lambda x: x.get('date') or ''):
+            if tot + (x.get('amount') or 0) > (f.get('balance') or 0) + .005:
+                break
+            tot += x.get('amount') or 0; keep.append(x.get('id'))
+        f['log'] = [x for x in f['log'] if x.get('id') in keep]
+    return o
+
+
 def sin_nombres(o):
     o = json.loads(json.dumps(o or {}))
     o.pop('lang', None)
@@ -330,7 +352,7 @@ async def por_idioma(b):
             R[f'ok_{tag}_gastos_con_los_nombres_de_la_tabla'] = g_app == g_esp
             if d_app != d_esp or g_app != g_esp:
                 R[f'info_{tag}'] = {'deudas': d_app, 'esperadas': d_esp, 'gastos': g_app, 'esperados': g_esp}
-            R[f'ok_{tag}_mismos_ids_orden_y_cifras_que_la_v7115'] = json.dumps(sin_nombres(a['S']), sort_keys=True) == json.dumps(sin_nombres(ref['S']), sort_keys=True)
+            R[f'ok_{tag}_mismos_ids_orden_y_cifras_que_la_v7115'] = json.dumps(sin_nombres(a['S']), sort_keys=True) == json.dumps(sin_nombres(a7(ref['S'])), sort_keys=True)
             R[f'ok_{tag}_lo_guardado_es_lo_mismo'] = json.dumps(a['guardado'], sort_keys=True) == json.dumps(a['S'], sort_keys=True)
             R[f'ok_{tag}_idioma_sigue_{lang}'] = a['S']['lang'] == lang
             R[f'ok_{tag}_demoSig_igual_a_dataSig'] = a['sig'] is True
