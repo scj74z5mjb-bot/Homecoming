@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 87 filas abiertas o en curso.
+Total: 90 filas abiertas o en curso.
 
 ## App (19)
 
@@ -94,10 +94,13 @@ Total: 87 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (2)
+## Directora (5)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: 14 para tarjeta, 3 al constructor, 24 a la sección 5
+- K165: Primera deuda tras quedarse sin ninguna: ₡50,000 como «lo de más»
+- K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
+- K167: ysi_azar.py de rev761 falla en el pago extra
 
 ## Wil (2)
 

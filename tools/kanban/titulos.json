@@ -351,5 +351,8 @@
  "K162": "M2: «falta 1 mes» a 1 px del borde",
  "K163": "B008 y B012: dos contradicciones del spec",
  "K164": "color.py falla en «estable» y «elegir»",
- "P212": "Fijar de nuevo la fecha de la beta y el corte"
+ "P212": "Fijar de nuevo la fecha de la beta y el corte",
+ "K165": "Primera deuda tras quedarse sin ninguna: ₡50,000 como «lo de más»",
+ "K166": "Sin deudas, el recorrido de Deudas pierde «Tu plan»",
+ "K167": "ysi_azar.py de rev761 falla en el pago extra"
 }
