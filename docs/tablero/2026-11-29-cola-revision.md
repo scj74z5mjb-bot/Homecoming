@@ -23,7 +23,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (30)
+## A. Revisión es lo próximo (31)
 
 **Construidas en la v8 y sin informe.** Casi todas son de la unión cfb8a11e o de antes:
 - **Construidas en la punta 759e9486 (14:37Z):** K104 (parche unido, 9fb94a34; Revisión 2 revisó el parche, falta la unión), K116 (3e5b3fae), K171 (9cdc9390, la prueba de K040) y K173 (d0169530, cinco hojas).
@@ -31,8 +31,9 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Pedidos de Wil construidos:** P038, P130, P144, P149, P155, P159, P170, P173, P175, P176, P178, P183, P186, P193 y P196 (15).
 - **Construidas, con «salen en la beta» votado hoy:** P198, P199, P200, P206, P207 y P208 (6). P206 todavía espera variantes de Diseño, según su nota.
 
-**Construida en la punta 9ac5740e (17:47Z):**
+**Construidas en las puntas 9ac5740e y c984a977 (17:47Z y 17:55Z):**
 - **K186** (spec 692255a1, capa 99n en 9ac5740e; la prueba J da 6 de 6, y 0 de 6 con la capa apagada).
+- **K187** (spec 555f465d, capa 99p y prueba L en c984a977; L da 16 de 16, y 12 de 16 con la capa apagada). El tono es lectura de la directora.
 
 **Construidas en la punta ca60c22f (16:33Z):**
 - **K181** (spec 2f7e448b, código 8990a36a; k181_verde.py 16 de 16) y **K182** (spec b85a0d12, código faab00f7; k182_tamanos.py 56 de 56). Las dos van sin tarjeta.
@@ -40,7 +41,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 **Sin construcción:**
 - **K063:** el inventario completo de cifras con prueba. Falta desde el 9 nov.
 
-## B. Revisión va después de otro paso (19)
+## B. Revisión va después de otro paso (18)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11). La corrida de cierre la destraban Revisión 2 (K181 y K182), Wil (K180 y K179) y la tanda 12 de Kimi (17:33Z, según la directora), en ese orden según el Constructor (17:47Z). K180 y K179 pueden traer cambios de matemática.
@@ -54,7 +55,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - K164: color.py.
 - P209: el resto de la auditoría.
 - P194: el día de la beta.
-- K187 (17:47Z, decisión de la directora bajo 6p.9 c): el fondo del pago marcado. Lo construye el Constructor; después Revisión confirma.
 
 ## C. Sin aclarar (2)
 - **K128:** H9 en dólares. La nota dice «la construye Kimi en la tanda 6; Revisión revisa antes de unir». Según la memoria, las tandas 6 a 9 ya están unidas. No sé si Revisión ya la revisó.

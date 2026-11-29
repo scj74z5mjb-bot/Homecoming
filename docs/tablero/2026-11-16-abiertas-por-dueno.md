@@ -71,7 +71,7 @@ Total: 82 filas abiertas o en curso.
 - K181: El nombre de las filas con ✓ de «Tu mes» no sale en verde (construida, espera a Revisión)
 - K182: Salto de 10 px al cerrar el recorrido de Deudas a 390 (construida, espera a Revisión)
 - K186: «Cambiar» 16 px a la izquierda en «Lo que te llega al mes» (construida, espera a Revisión)
-- K187: Historial: el fondo del pago marcado (6p.9 c), arreglo por decisión de la directora
+- K187: Historial: el fondo del pago marcado (6p.9 c): construida, espera a Revisión
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
 ## App + Revisión (1)
