@@ -18,8 +18,10 @@ Casos (SOLO=caso):
         y, como control, la v7.115 congelada dice la de la otra columna y c1423d0d (el commit de antes de K064) los mismos nombres que la v7.116.
  Controles (pasan con la v7.115):
   igual_46 / igual_114 / igual_92   2 · ninguna cifra cambia: Tu plan (sin esa frase), Hoy, el paso 5 de Armá tu plan y ¿Y si…? («Pongo un pago
-        extra» con el monto del generador) son iguales carácter por carácter en la app y en la v7.115; la primera deuda de targetDebt(), «Empezás
-        por» del paso 5 y la sugerida de «Me cayó plata extra» también.
+        extra» con el monto del generador) dicen las mismas cifras en la app y en la v7.115; la primera deuda de targetDebt(), «Empezás
+        por» del paso 5 y la sugerida de «Me cayó plata extra» también. Desde el 29 nov (K175, la v8): Hoy, los montos y las horas como
+        multiconjunto; Tu plan, el pago al mes, «Tus pagos», «Lo de más» y «Terminás…»; el paso 5 letra por letra sin mayúsculas; ¿Y si…?
+        abierto con shWhatIf('extra') en las dos apps, la respuesta (#wRes) letra por letra.
   sin_more0   3 · sin deudas quitadas: lo de más del mes 1 termina la Tarjeta Chica y sobra para el Préstamo Grande (la lista del mes 1 tiene dos,
         la del mes 2 una). Tu plan sigue diciendo «Lo de más va a Tarjeta Chica y Préstamo Grande.», igual que la v7.115.
         Mutante que mata: moreTo que salta la lista del mes 1 siempre (no solo con more0) → «Lo de más va a Préstamo Grande.».
@@ -115,14 +117,13 @@ async def todo_visible(b, c, carpeta):
     R['extra_sugiere'] = await pg.evaluate("()=>{if(!S.debts.some(d=>d.balance>.005))return null;shExtra();const s=document.querySelector('#xDebt');const v=s?s.options[s.selectedIndex].text:null;closeSheet(true);return v}")
     await C.ir(pg, 'debts')
     R['plan'] = sin_frase((await pg.evaluate(PLAN))['card'])
-    R['ysi'] = None
-    if await pg.query_selector('#planCard [data-action=whatif]'):
-        await pg.click('#planCard [data-action=whatif]'); await C.esperar(pg, 350)
-        ch = await pg.evaluate("()=>[...document.querySelectorAll('[data-action=whatif][data-k]')].map(b=>b.dataset.k)")
-        if 'extra' in ch:
-            await pg.fill('#wAmt', str(c['monto'])); await C.esperar(pg, 300)
-        R['ysi'] = C.norm(await pg.evaluate("()=>{const s=document.getElementById('sheet');return s?s.innerText:''}"))
-        await pg.evaluate("()=>closeSheet(true)")
+    # K175 (29 nov): en la v8 ¿Y si…? es otra pantalla (fila 33) y ya no cuelga de #planCard; las dos apps la abren con shWhatIf('extra')
+    # y se lee la respuesta (#wRes), que es lo que cambia con el monto
+    await pg.evaluate("()=>shWhatIf('extra')"); await C.esperar(pg, 500)
+    if await pg.query_selector('#wAmt'):
+        await pg.fill('#wAmt', str(c['monto'])); await C.esperar(pg, 400)
+    R['ysi'] = C.norm(await pg.evaluate("()=>{const s=document.getElementById('wRes');return s?s.innerText:''}"))
+    await pg.evaluate("()=>closeSheet(true)")
     st = await pg.evaluate(JS_PASO, 5); await C.esperar(pg, 350)
     R['paso'] = st
     R['paso5'] = C.norm(await pg.evaluate("()=>{const w=document.querySelector('.wiz');return w?w.innerText:''}"))
@@ -158,6 +159,22 @@ def c_frase(k):
     return f
 
 
+# K175 (29 nov; Revisión, revision/2026-11-29-v8-tanda4-sin-mate/INFORME.md, K100): en la v8 Hoy tiene los mismos montos en otro orden y
+# con títulos en mayúscula, el paso 5 cambia solo «TU PLAN» en mayúscula y Tu plan es el camino de la fila 31. Lo que se compara con la
+# v7.115 son las cifras, no las letras: Hoy, los montos y las horas (como multiconjunto); Tu plan, el pago al mes, «Tus pagos», «Lo de más»
+# y la frase «Terminás…»; el paso 5 y ¿Y si…?, el texto entero (el paso 5 sin mayúsculas).
+_MONTO = re.compile(r'[₡$][\d,]+(?:\.\d+)?|\d[\d,]* h\b')
+
+
+def _plan(s):
+    s = (s or '').casefold()
+    m = lambda rx: (re.search(rx, s) or [None])[0]
+    return [m(r'^tu plan ([₡$][\d,.]+) al mes'), m(r'tus pagos ([₡$][\d,.]+)'), m(r'lo de más ([₡$][\d,.]+)'), m(r'terminás[^.]*\.')] if s else []
+
+
+CIFRAS = {'hoy': lambda s: sorted(_MONTO.findall(s or '')), 'plan': _plan, 'paso5': lambda s: (s or '').casefold(), 'ysi': lambda s: s or ''}
+
+
 def c_igual(k):
     async def f(b):
         R = {}
@@ -165,7 +182,8 @@ def c_igual(k):
         a, ea = await todo_visible(b, c, C.APPDIR)
         v, ev = await todo_visible(b, c, C.v115())
         for x in ('hoy', 'plan', 'paso5', 'ysi'):
-            C.ok(R, f'control_{x}_igual_a_la_v7115_sin_la_frase', a[x] == v[x] and a[x], {'app': a[x], 'v115': v[x]})
+            A, V = CIFRAS[x](a[x]), CIFRAS[x](v[x])
+            C.ok(R, f'control_{x}_igual_a_la_v7115_sin_la_frase', A == V and bool(A) and (not isinstance(A, list) or None not in A), {'app': A, 'v115': V})
         C.ok(R, 'control_paso_5_llega', a['paso'] == 5, a['paso'])
         for x in ('target', 'empezas', 'extra_sugiere'):
             C.ok(R, f'control_{x}_la_misma_deuda', a[x] == v[x] and a[x], {'app': a[x], 'v115': v[x]})
