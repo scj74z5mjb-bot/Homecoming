@@ -85,7 +85,7 @@ Total: 80 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (6)
+## Directora (7)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
@@ -93,6 +93,7 @@ Total: 80 filas abiertas o en curso.
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 - K177: Orden entre la pregunta de la tasa de más de 100 y la de K165 (tarjeta)
+- K178: Doble toque en «Guardar» contesta «no» a la pregunta de K165 (tarjeta)
 
 ## Wil (6)
 
@@ -108,10 +109,9 @@ Total: 80 filas abiertas o en curso.
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso)
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (2)
+## Revisión (1)
 
 - K176: Deuda nueva: la línea de antes de guardar dice menos (6 de 263)
-- K178: Sonda del segundo toque en «Guardar» con la pregunta de K165 abierta
 
-Las dos esperan que se construya K165. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
+Espera que se construya K165. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 
