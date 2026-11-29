@@ -1,4 +1,4 @@
-# Cola de Revisión · 29 nov 2026, 07:30Z
+# Cola de Revisión · 29 nov 2026, 07:30Z (reparto 07:35Z)
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
@@ -7,7 +7,20 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cu
 - 19 la tienen después de otro paso.
 - 2 tienen el paso que sigue sin aclarar.
 
-Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
+Cuenta de la sección A: 41 + 3 + 2 = 46. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
+
+## Quién revisa cada fila
+
+La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revisar lo construido que espera informe». La regla es suya: el hilo nuevo toma las filas construidas que esperan informe, empezando por K104 y K105. La Revisión de siempre se queda con la tanda 3 de K157, K136, K168 y K165.
+
+- **Revisión 2 (hilo nuevo), 41 filas.** Son todas las construidas de la sección A:
+  - primero K104 y K105;
+  - después el resto de la tanda 4 de Kimi (18), los 15 pedidos de Wil y las 6 votadas hoy.
+- **Revisión de siempre:** K165, K136 y K168 (3 de la sección A), más la tanda 3 de K157, que está en la sección B.
+- **Sin dueño, 2 filas de la sección A:** K040 y K063. No están construidas y la directora no las nombró. Tablero propone la Revisión de siempre. Decide la directora.
+- **Secciones B y C (20, sin contar K157):** todavía no les toca a ninguno. Cuando el constructor termine su paso, la directora dice a cuál hilo va cada una.
+
+Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
 ## A. Revisión es lo próximo (46)
 
