@@ -1,13 +1,13 @@
-# Cola de Revisión · 29 nov 2026, 07:30Z (reparto 07:30Z; al día el 29 nov 09:20Z)
+# Cola de Revisión · 29 nov 2026, 07:30Z (reparto 07:30Z; al día el 29 nov 09:30Z)
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 65 de 88 abiertas esperan un informe de Revisión.**
-- 43 la tienen como lo próximo.
-- 20 la tienen después de otro paso.
+**Total: 64 de 90 abiertas esperan un informe de Revisión.**
+- 41 la tienen como lo próximo.
+- 21 la tienen después de otro paso.
 - 2 tienen el paso que sigue sin aclarar.
 
-Cuenta de la sección A: 39 + 4 = 43. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
+Cuenta de la sección A: 39 + 2 = 41. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
@@ -16,12 +16,12 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 - **Revisión 2 (hilo nuevo), 39 filas de la sección A, más K104 cuando el Constructor la arregle.** Son las 39 construidas de la sección A:
   - K040, K104 y K105 ya tienen informe (08:12Z y 09:15Z) (según la directora, el «dale tomá la rienda vos» de Wil, 07:22:41Z, es su sí a xhigh para las tres);
   - después el resto de la tanda 4 de Kimi (18), los 15 pedidos de Wil y las 6 votadas hoy.
-- **Revisión de siempre:** K165, K136, K168 y, al final de su cola, K063 (4 de la sección A), más la tanda 3 de K157, que está en la sección B.
+- **Revisión de siempre:** K165 y, al final de su cola, K063 (2 de la sección A); K168 cuando vuelva del Constructor, más la tanda 3 de K157, que está en la sección B.
 - **Secciones B y C (20, sin contar K157):** espera al Constructor. No tienen hilo de Revisión hasta que el Constructor termine la corrida, según la directora (07:24Z).
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (43)
+## A. Revisión es lo próximo (41)
 
 **Construidas en la v8 y sin informe.** Casi todas son de la unión cfb8a11e o de antes:
 - **Kimi tanda 4:** K069, K073, K074, K096, K098, K099, K100, K101, K102, K103, K106, K115, K116, K117, K118, K119, K120 y K121 (18).
@@ -33,10 +33,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 **Sin construcción:**
 - **K063:** el inventario completo de cifras con prueba. Falta desde el 9 nov.
-- **K136:** la tanda 11 de Kimi, 358 casos.
-- **K168:** decir si el error de la tanda 11 es real y si el parche sirve.
 
-## B. Revisión va después de otro paso (20)
+## B. Revisión va después de otro paso (21)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11).
@@ -50,15 +48,17 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - K164: color.py.
 - P209: el resto de la auditoría.
 - P194: el día de la beta.
+- K168: el arreglo de H10 en wizRead (numK), que construye el Constructor sin xhigh.
 - K104: el arreglo del caso d1_wmore5, después de la corrida y antes de la tanda 2. Lo revisa Revisión 2 en xhigh.
 
 ## C. Sin aclarar (2)
 - **K128:** H9 en dólares. La nota dice «la construye Kimi en la tanda 6; Revisión revisa antes de unir». Según la memoria, las tandas 6 a 9 ya están unidas. No sé si Revisión ya la revisó.
 - **K156:** el caché de sw.js. Espera solo al constructor, pero Revisión lo tiene que ver antes de publicar.
 
-## Las 23 que no esperan a Revisión
+## Las 26 que no esperan a Revisión
 
 - **Esperan a Wil:** P212, P190, K160, K162, K166 y K172 (6bw-4, tarjeta). K169 pasó a después de la beta (08:16:28Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
 - **Esperan a Diseño o a Fable:** K139, P133, P134, P137 y P169.
+- **Esperan a la directora:** K136 (¿se cierra con el informe de las 09:23Z?), K173 (¿la fila 22 cubre el «Guardar» azul?) y K174 (mayúsculas en P006).
 - **Esperan al constructor o a App, sin pasar por Revisión:** K171 (la prueba de K040), K163, K167, P180, P119, K076, K077 y K078.
 - **Coordinación o fuera de la app:** P191, P188, P139 y P216 (barrido, el rápido contra el intermedio). P214 y P215 quedaron hechas a las 07:44Z y 07:47Z. P213, el barrido, quedó hecha a las 07:29Z.

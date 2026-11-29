@@ -364,5 +364,7 @@
  "K169": "«Terminás» y clears no coinciden (6v8.42 punto 2)",
  "K170": "Marcar en la hoja de 6v8.54 deja lo guardado corto por ₡8,001",
  "K171": "Poner al día k040_quincena.py para la v8",
- "K172": "6bw-4: el orden de los pagos de una deuda quitada cambia la quincena"
+ "K172": "6bw-4: el orden de los pagos de una deuda quitada cambia la quincena",
+ "K173": "«Guardar» de «Cuánto pago al mes» azul y de 52 px",
+ "K174": "Nombre de la deuda en mayúsculas en «¿Ya pagaste?»"
 }

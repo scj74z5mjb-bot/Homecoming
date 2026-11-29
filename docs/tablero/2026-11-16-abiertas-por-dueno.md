@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 88 filas abiertas o en curso.
+Total: 90 filas abiertas o en curso.
 
 ## App (16)
 
@@ -36,7 +36,7 @@ Total: 88 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (40)
+## App · constructor v8 (41)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -78,6 +78,7 @@ Total: 88 filas abiertas o en curso.
 - K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)
 - K165: Primera deuda tras quedarse sin ninguna: ₡50,000 como «lo de más»
 - K171: Poner al día k040_quincena.py para la v8
+- K173: «Guardar» de «Cuánto pago al mes» azul y de 52 px
 
 ## App + Revisión (1)
 
@@ -91,12 +92,13 @@ Total: 88 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (4)
+## Directora (5)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
+- K174: Nombre de la deuda en mayúsculas en «¿Ya pagaste?»
 
 ## Wil (4)
 
