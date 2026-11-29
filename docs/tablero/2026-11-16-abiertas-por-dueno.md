@@ -26,7 +26,7 @@ Total: 81 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (44)
+## App · constructor v8 (45)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -70,6 +70,7 @@ Total: 81 filas abiertas o en curso.
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
 - K181: El nombre de las filas con ✓ de «Tu mes» no sale en verde (construida, espera a Revisión)
 - K182: Salto de 10 px al cerrar el recorrido de Deudas a 390 (construida, espera a Revisión)
+- K176: La línea de antes de guardar dice menos: arreglo sin tarjeta (decisión de la directora, 16:49Z)
 - K183: Comprobar las pistas de prueba vieja y las 2 sin causa
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
@@ -85,14 +86,13 @@ Total: 81 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (6)
+## Directora (5)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
-- K176: La línea de antes de guardar dice menos (medida; ¿arreglo sin tarjeta?)
 
 ## Wil (9)
 
