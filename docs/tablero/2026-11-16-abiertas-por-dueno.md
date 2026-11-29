@@ -37,7 +37,7 @@ Total: 88 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (40)
+## App · constructor v8 (39)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -78,7 +78,6 @@ Total: 88 filas abiertas o en curso.
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)
 - K165: Primera deuda tras quedarse sin ninguna: ₡50,000 como «lo de más»
-- K169: «Terminás» y clears no coinciden (6v8.42 punto 2)
 
 ## App + Revisión (1)
 
@@ -99,11 +98,12 @@ Total: 88 filas abiertas o en curso.
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 
-## Wil (3)
+## Wil (4)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
+- K169: «Terminás» y clears no coinciden: ¿antes o después de la beta? (tarjeta)
 
 ## Kimi (10)
 
