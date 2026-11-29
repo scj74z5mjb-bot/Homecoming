@@ -1128,3 +1128,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 29 nov 15:42Z (según el Constructor): punta de lni42k en 1e53c335. K165 unida (47f75aa4), K178 construida bajo 6v8.19 c (0de2f127 y 1fdc23ea), y el menor 2 de K165 en 1e53c335. Esperan a Revisión; K165 también a Fable.
 - 29 nov 15:44Z: Revisión 2 halló que K180 es (a), con tres partes en los últimos meses de «Faltan de anotar». Pasa a Wil, con la tarjeta de la directora. K181 (verde de K023b) y K182 (salto de 6l G) se arreglan sin tarjeta; la directora le avisa a Wil en una línea.
 - 29 nov 16:19Z: Revisión de siempre confirmó en 1e53c335 la unión de K165 (con K178 y el arreglo de `k165Resp`) y la de K117 y K168 (d63183cc). K117, K168 y K178 quedan hechas. K165 espera solo a Fable. K176 ya se puede medir.
+- 29 nov 16:33Z (según el Constructor): la punta de lni42k está en ca60c22f. K181 está construida (6v8.104) y K182 también (6v8.105). Las dos esperan a Revisión.

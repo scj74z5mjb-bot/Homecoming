@@ -68,8 +68,8 @@ Total: 81 filas abiertas o en curso.
 - K173: «Guardar» azul de 52 px en cinco hojas
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
-- K181: El nombre de las filas con ✓ de «Tu mes» no sale en verde (arreglo bajo K023b)
-- K182: Salto de 10 px al cerrar el recorrido de Deudas a 390 (arreglo bajo 6l G)
+- K181: El nombre de las filas con ✓ de «Tu mes» no sale en verde (construida, espera a Revisión)
+- K182: Salto de 10 px al cerrar el recorrido de Deudas a 390 (construida, espera a Revisión)
 - K183: Comprobar las pistas de prueba vieja y las 2 sin causa
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 

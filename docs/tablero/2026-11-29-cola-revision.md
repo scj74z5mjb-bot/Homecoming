@@ -23,7 +23,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (28)
+## A. Revisión es lo próximo (30)
 
 **Construidas en la v8 y sin informe.** Casi todas son de la unión cfb8a11e o de antes:
 - **Construidas en la punta 759e9486 (14:37Z):** K104 (parche unido, 9fb94a34; Revisión 2 revisó el parche, falta la unión), K116 (3e5b3fae), K171 (9cdc9390, la prueba de K040) y K173 (d0169530, cinco hojas).
@@ -31,13 +31,16 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Pedidos de Wil construidos:** P038, P130, P144, P149, P155, P159, P170, P173, P175, P176, P178, P183, P186, P193 y P196 (15).
 - **Construidas, con «salen en la beta» votado hoy:** P198, P199, P200, P206, P207 y P208 (6). P206 todavía espera variantes de Diseño, según su nota.
 
+**Construidas en la punta ca60c22f (16:33Z):**
+- **K181** (spec 2f7e448b, código 8990a36a; k181_verde.py 16 de 16) y **K182** (spec b85a0d12, código faab00f7; k182_tamanos.py 56 de 56). Las dos van sin tarjeta.
+
 **Se puede medir ya:**
 - **K176:** las 6 de 263 deudas nuevas. K165 quedó unida y confirmada (16:19Z).
 
 **Sin construcción:**
 - **K063:** el inventario completo de cifras con prueba. Falta desde el 9 nov.
 
-## B. Revisión va después de otro paso (20)
+## B. Revisión va después de otro paso (18)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11).
@@ -51,7 +54,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - K164: color.py.
 - P209: el resto de la auditoría.
 - P194: el día de la beta.
-- K181 y K182 (15:44Z): Revisión 2 halló la causa; las dos se arreglan sin tarjeta (K023b y 6l G). Las arregla el Constructor, y después Revisión confirma.
 
 ## C. Sin aclarar (2)
 - **K128:** H9 en dólares. La nota dice «la construye Kimi en la tanda 6; Revisión revisa antes de unir». Según la memoria, las tandas 6 a 9 ya están unidas. No sé si Revisión ya la revisó.
