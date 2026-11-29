@@ -18,7 +18,7 @@ Total: 71 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (32)
+## App · constructor v8 (34)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -52,6 +52,8 @@ Total: 71 filas abiertas o en curso.
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
+- K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso) (tanda 12 entera; revisa la Revisión de siempre)
+- K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 entera; revisa la Revisión de siempre)
 
 ## App + Revisión (0)
 
@@ -95,11 +97,9 @@ Total: 71 filas abiertas o en curso.
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (6)
+## Revisión (4)
 
 - K190: k13-arte da 132 de 142 (antes verde)
-- K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso) (tanda 12 entera; revisa la Revisión de siempre)
-- K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 entera; revisa la Revisión de siempre)
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
