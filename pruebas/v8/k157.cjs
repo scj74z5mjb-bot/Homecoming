@@ -2,13 +2,15 @@
 //  pc   6v8.91 «Payments logged»: la fila pay_count en inglés en «Payment history», la hoja de una deuda y «How far you have come»; el español no cambia
 //  mc   6v8.92 «Mostrar ₡0»: en una deuda en ₡0 la fila del pago de «Sus datos» dice ₡0 en los cuatro tipos (tarjeta, préstamo, compra a cuotas, la de la
 //       bienvenida); d.min no cambia; con un pago de verdad («Anotar un pago extra» por el saldo entero) también; con saldo otra vez vuelve el mínimo
-//  SOLO=pc,mc corre esas secciones. ES y EN, 440 de día y 320 de noche. Sale con 1 si algo falla.
-//  MUTANTE=1 devuelve «Payments saved»; MUTANTE=2 apaga 6v8.92 (window.__v8MinCero=false). Cada uno tiene que fallar.
+//  sd   6v8.93 «Dejar solo «¿Y si…?»»: sin ninguna deuda, «Tu plan» de Deudas sin título, monto, frase ni «Cambiar mi pago»; «¿Y si…?» abre con sus tres
+//       preguntas; S.budget igual; el recorrido de Deudas sin el paso «Tu plan»; controles con deudas en ₡0 y con deudas con saldo
+//  SOLO=pc,mc,sd corre esas secciones. ES y EN, 440 de día y 320 de noche. Sale con 1 si algo falla.
+//  MUTANTE=1 devuelve «Payments saved»; MUTANTE=2 apaga 6v8.92 (window.__v8MinCero=false); MUTANTE=3 apaga 6v8.93 (window.__v8SinDeudas=false). Cada uno tiene que fallar.
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
 const G = path.join(__dirname, '../galeria-v8/'); const C = require(G + 'comun.cjs');
 const dat = n => { const d = JSON.parse(fs.readFileSync(G + 'datos/' + n + '.json', 'utf8')); return d.S || d; };
-const MUT = { 2: 'window.__v8MinCero=false' };
+const MUT = { 2: 'window.__v8MinCero=false', 3: 'window.__v8SinDeudas=false' };
 const MUTSRC = { 1: ['pay_count:"Payments logged"', 'pay_count:"Payments saved"'] };
 let APP = C.APP; const M = process.env.MUTANTE, SOLO = (process.env.SOLO || '').split(',').filter(Boolean), corre = k => !SOLO.length || SOLO.includes(k);
 if (M && MUTSRC[M]) {
@@ -88,6 +90,32 @@ const COMBOS = [['es', 'light', 440], ['en', 'light', 440], ['es', 'dark', 320],
         const v = await filaPago(pg, d.id);
         ok(v.val === v.minimo && v.val !== v.cero, `${nm} mc pago: con saldo otra vez vuelve el mínimo`, v);
         ok(pg._err.length === 0, `${nm} mc pago: sin errores`, pg._err); await pg.context().close();
+      }
+    }
+    if (corre('sd')) {
+      for (const est of ['sin-datos', 'terminadas', 'base']) {
+        const S0 = dat(est), pg = await abrir(br, S0, lang, tema, ancho), sin = !S0.debts.length;
+        await pg.evaluate(() => { const n = document.querySelector('nav [data-action=tab][data-tab=debts]'); if (n) n.click(); }); await pg.waitForTimeout(600);
+        const c = await pg.evaluate(() => { const c = document.querySelector('#view #planCard'); if (!c) return null; const v = document.querySelector('#view'), w = v.querySelector('[data-action=whatif]'), r = w && w.getBoundingClientRect();
+          return { head: !!c.querySelector('#planHead'), orden: !!c.querySelector('#planOrder,#planEnd'), cambiar: [...v.querySelectorAll('[data-action=budget]')].some(e => e.checkVisibility()), ysi: !!w && w.checkVisibility(),
+            dentro: !!r && r.left >= 0 && r.right <= innerWidth + .5, txt: c.innerText, budget: S.budget, tips: TIPS.debts().map(x => x.sel) }; });
+        if (sin) {
+          ok(c && !c.head && !c.orden && !c.cambiar, `${nm} sd ${est}: sin deudas, «Tu plan» sin título, monto, frase ni «Cambiar mi pago»`, c);
+          ok(c && c.ysi && c.dentro, `${nm} sd ${est}: queda «¿Y si…?» a la vista y dentro de la pantalla`, c);
+          ok(c && c.budget === S0.budget, `${nm} sd ${est}: S.budget no cambia (${S0.budget})`, c && c.budget);
+          ok(c && !c.tips.includes('#planHead') && c.tips.length >= 1, `${nm} sd ${est}: el recorrido de Deudas sin el paso «Tu plan»`, c && c.tips);
+          await pg.click('#view #planCard [data-action=whatif]'); await pg.waitForTimeout(700);
+          const q = await pg.evaluate(() => [...document.querySelectorAll('#sheet.open [data-action=whatif][data-k]')].map(b => b.dataset.k));
+          ok(q.length === 3 && !q.includes('extra'), `${nm} sd ${est}: «¿Y si…?» abre con sus tres preguntas`, q);
+          await pg.evaluate(() => closeSheet()); await pg.waitForTimeout(400);
+          await pg.evaluate(() => startTour('debts')); await pg.waitForTimeout(900);
+          const tn = await pg.evaluate(() => ({ n: (document.getElementById('tourN') || {}).textContent, t: (document.getElementById('tourT') || {}).textContent }));
+          ok(tn.t === await pg.evaluate(() => t('ct_debts2one_t')), `${nm} sd ${est}: el recorrido empieza en «¿Y si…?»`, tn);
+        } else {
+          ok(c && c.head && c.cambiar && c.ysi, `${nm} sd ${est}: control, con deudas «Tu plan» sigue entera`, c);
+          ok(c && c.tips.includes('#planHead'), `${nm} sd ${est}: control, el recorrido sigue con «Tu plan»`, c && c.tips);
+        }
+        ok(pg._err.length === 0, `${nm} sd ${est}: sin errores`, pg._err); await pg.context().close();
       }
     }
   }
