@@ -9356,3 +9356,9 @@ De dónde viene: 6l G (pedido de Wil, 1 oct): «Nada se queda atrás ni salta…
 2. Si cambia el texto, el ancho (girar el teléfono) o carga una letra, se mide como antes. Una cifra que la app dibuja de nuevo se mide como antes.
 3. Ningún tamaño final cambia: solo se quita el paso intermedio por 68 px.
 4. `window.__v8K182=false` lo apaga (para las pruebas).
+
+### 6v8.106 · «Cambiar» de «Lo que te llega al mes» a la derecha, como en las otras hojas (v7661 J)
+De dónde viene: 6p.3 (Wilmer, 21 oct, 08:39:26Z, «Las dos, correcto»): «Cambiar» queda a la derecha, alineado con los montos. Así lo mide `v7661test.py`, grupo J, en todas las hojas. En la v8, la regla de las hojas del Corredor (`v8/css/01-corredor.css`: `#sheet .rc-edit`, «Cambiar» como texto, sin caja ni relleno; 6v8.1 filas 12 y 14, la regla de la familia en cada hoja) quita la caja de la v7.114. En la hoja «Lo que te llega al mes» (6o.2; `shIng` y `shSetField('sal')`) le gana la regla vieja `#sheet .ing-h .rc-edit{padding:0 16px}` de la v7.66. Esa regla le dejaba aire a la caja celeste, que ya no existe. Por eso la palabra queda 16 px a la izquierda del borde de los montos, a 440, 390 y 320, de día y de noche. En la v7.114 (b7c29897) la caja terminaba en el borde y J pasaba. Lo halló K183 (29 nov).
+1. En `.ing-h`, «Cambiar» va sin relleno a los lados, como en las otras hojas del Corredor: la palabra termina en el borde de los montos.
+2. Sigue midiendo 44 px de alto y por lo menos 44 de ancho (la palabra sola mide unos 54). El color, la letra, el texto y el lugar de la fila no cambian. Las otras hojas no cambian.
+3. Capa `v8/css/99n-cambiar-ing.css`. `<html data-v7661j="no">` la apaga (para las pruebas).
