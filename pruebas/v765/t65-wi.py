@@ -40,8 +40,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 FIX = os.path.join(AQUI, 'wi_v764.json')
 
 # job_t: desde 6v8.76 (Wil 24 nov 19:00:47Z, «Los tres cambios») dice «quien te prestó» / «whoever lent you the money» en vez de «el banco»
-TX = {'es': dict(goes='Va a {name}.', paid1='{name} queda pagada.', paidn='Quedan pagadas {names}.', all='Quedan pagadas todas tus deudas.',
-                 c_paid1_next='{name} queda pagada. Los otros {rest} van a {next}.', c_paidn_next='Quedan pagadas {names}. Los otros {rest} van a {next}.',
+TX = {'es': dict(goes='Va a {name}.', paid1='{name} queda en cero.', paidn='Quedan en cero {names}.', all='Quedan pagadas todas tus deudas.',
+                 c_paid1_next='{name} queda en cero. Los otros {rest} van a {next}.', c_paidn_next='Quedan en cero {names}. Los otros {rest} van a {next}.',
                  c_all_fund='Quedan pagadas todas tus deudas. Los otros {rest} son tuyos: ponelos en tu ahorro.',
                  sooner='Terminás antes', int='Menos intereses', more_int='Más intereses', same='El mes en que terminás todo no cambia.',
                  more='Más al mes', plan='Va al plan', yours='Para vos', cover='Tu ahorro cubre', rest='Sale de tus pagos', later='Terminás después',

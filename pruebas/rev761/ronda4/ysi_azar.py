@@ -139,7 +139,7 @@ def leer_ysi(txt, monto, nombres_id):
     if dm is None: return None
     m_v = re.match(r'Va a ' + NOMBRE_RE + r'\.', txt)
     if m_v: partes = {nombres_id[m_v.group(1)]: monto}
-    elif re.match(NOMBRE_RE + r' queda pagada\.|Quedan pagadas ', txt):
+    elif re.match(NOMBRE_RE + r' queda en cero\.|Quedan en cero ', txt):
         partes = partes_how(txt, nombres_id)
         if not partes: return None
     else: return None

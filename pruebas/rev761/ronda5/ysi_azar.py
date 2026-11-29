@@ -39,10 +39,10 @@ def variante(txt):
     """8e.8: qué frase de ¿Y si…? salió (sin _more / con _more). K078: con los textos de las cajitas (6n.11, T5); los nombres de las variantes son los de antes."""
     if not txt: return None
     if txt.startswith('Quedan pagadas todas tus deudas'): return 'todas'
-    if re.match(r'.+? queda pagada\. Los otros ₡[\d,]+ van a ', txt): v = 'spill'
-    elif re.match(r'Quedan pagadas .+?\. Los otros ₡[\d,]+ van a ', txt): v = 'spill_n'
-    elif re.match(r'.+? queda pagada\.', txt): v = 'paid1+gain'
-    elif txt.startswith('Quedan pagadas '): v = 'paidn+gain'
+    if re.match(r'.+? queda en cero\. Los otros ₡[\d,]+ van a ', txt): v = 'spill'
+    elif re.match(r'Quedan en cero .+?\. Los otros ₡[\d,]+ van a ', txt): v = 'spill_n'
+    elif re.match(r'.+? queda en cero\.', txt): v = 'paid1+gain'
+    elif txt.startswith('Quedan en cero '): v = 'paidn+gain'
     elif txt.startswith('Va a '): v = 'none' if 'no cambia' in txt else 'r'
     elif solo_cuotas(txt): v = 'gain(cuotas)'
     else: return 'otra'
@@ -173,7 +173,7 @@ def leer_ysi(txt, monto, nombres_id):
     if dm is None: return None
     m_v = re.match(r'Va a ' + NOMBRE_RE + r'\.', txt)
     if m_v: partes = {nombres_id[m_v.group(1)]: monto}
-    elif re.match(NOMBRE_RE + r' queda pagada\.|Quedan pagadas ', txt):
+    elif re.match(NOMBRE_RE + r' queda en cero\.|Quedan en cero ', txt):
         partes = partes_how(txt, nombres_id)
         if not partes: return None
     else: return None
