@@ -5662,7 +5662,7 @@ Antes, en iPhone con Safari sin instalar, «Ponela en tu inicio» le ganaba siem
 
 ### 6v8.23 · Día de pago con la rueda del iPhone (14 nov; Wil, tarjeta G «Sí, en los cuatro lugares», 16:37:28Z)
 - **Regla:** el campo del día pasa a ser una lista (`<select>`) del 1 al 31. En el iPhone, al tocarlo, sale la rueda del sistema. Va en cuatro lugares: la bienvenida (`#onbDay`), Ajustes (`sPay`), la hoja de cada deuda (`dDue`) y Armá tu plan (`wDue`).
-- En las deudas, el día se puede dejar sin poner: la lista empieza con una fila vacía, sin texto. En la bienvenida y en Ajustes no hay fila vacía.
+- En las deudas, el día se puede dejar sin poner: la lista empieza con una fila vacía, sin texto. En Ajustes no hay fila vacía. En la bienvenida, mientras no hay día, la lista también empieza con una fila vacía, como el campo vacío de antes: si no, se guardaría un 1 que la persona no eligió. Con un día puesto no hay fila vacía. (K163, B012, 29 nov: así está construido en `v8/js/29-dia-rueda.js` y así lo mide `v8/rueda.cjs`; antes esta viñeta decía «En la bienvenida y en Ajustes no hay fila vacía». No cambia nada de lo que se ve.)
 - Se ve como los otros campos: mismo alto, letra y borde, con una flechita a la derecha. Imagen aprobada: `/mnt/project-files/diseno/v8-piloto/construir/dia-pago/dia-pago-antes-despues.png`.
 - Lo que se guarda no cambia: un número del 1 al 31, o nada en las deudas. Sin texto nuevo; ninguna cifra cambia.
 - Prueba: `pruebas/v8/rueda.cjs`, 234 de 234 (9 anchos, día y noche; desde el 16 nov también: redibujar con keepView no pierde el día de Armá tu plan, y cambiar el día en Ajustes cuenta para «¿Salir sin guardar?»): la lista en los cuatro lugares, del 1 al 31, con fila vacía solo en la bienvenida sin día, la hoja de una deuda y Armá tu plan; guardar sin tocar no cambia; elegir un día guarda ese número, igual que con el campo de antes; dentro de la pantalla y del alto del campo de al lado. `MUTANTE=1` (sin la capa) da 126 de 234. El 31 en un mes de 30 no se toca: se guarda el mismo número y el motor es el de antes.
@@ -8907,6 +8907,7 @@ Va junto con 6v8.61: arriba, la barra de la hoja sin grupos ya llena con lo que 
 2. **Dónde.** En la hoja «Lo básico hasta tu día de pago» con grupos (cada fila de grupo) y en la hoja de un grupo (`shBgGroup`). Las dos salen de la cajita de `#bgCard` (`bgCaj`) y de `shBgGroup`, que ahora llaman a `bgBq(g)`.
 3. **También cambia, sin dibujo de Diseño:**
    - La muestra de «Color y emoji» (`shBgColor`): la barrita del grupo nuevo va llena (antes vacía), porque sin gastos le queda todo (`bgMuestra()`).
+     - (K163, B008, 29 nov; aclara, no cambia nada de lo que se ve.) La muestra no sigue la regla 1: es la muestra del color, no la barrita de un grupo con monto. Va llena siempre, también si el grupo todavía no tiene monto. Así está construida (`v8/js/89-barras-queda.js`, `bgMuestra` da 100) y así la mide `v8/barras196.cjs` (M-muestra).
    - El ejemplo de la capa 60 (la hoja del PRO, hoy sin entrada desde 6v8.45): «Casa ₡100,000 de ₡300,000» llena un tercio y «Gustitos −₡8,900» queda vacía con borde.
    - El ejemplo `proEx` del `shPro` de la base no se ve en la v8 (la capa 60 lo reemplaza) y no se toca.
 4. **No cambia:** «Tu mes», la lista de gastos de un grupo (`shBgList`), la barra grande azul de `#bgCard` con grupos (`Sg ÷ M`, B6) y cualquier cifra o texto.
