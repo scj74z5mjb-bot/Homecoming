@@ -19,6 +19,9 @@ Mutantes que tiene que agarrar: Math.round en el ahorro; la línea también en e
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v765 import solo_este, EST, a_pestana, js, t, money, esperar, pago  # noqa: E402
+import _v764  # noqa: E402
+# K175 (29 nov): los logros salieron de la beta (spec 6v8.85 punto 6): «Las pruebas que miden la fila, el álbum o el aviso corren con true».
+_v764.EXTRA_INIT.append('window.__v8Logros=true')
 
 TX = {'es': {'jar': 'Faltan {n} h para {name}.', 'jar1': 'Falta 1 h para {name}.', 'mo': 'faltan {n} meses', 'mo1': 'falta 1 mes',
              'h': 'faltan {n} h', 'h1': 'falta 1 h', 'pay': 'faltan {n} pagos', 'pay1': 'falta 1 pago', 'amt': 'faltan {amount}',
