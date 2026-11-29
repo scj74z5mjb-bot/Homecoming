@@ -9242,3 +9242,63 @@ De dónde viene: tarjeta de la directora, Wil 29 nov 05:55:37Z (28 nov 11:55 p. 
    - `wi_c_paidn_next`: «Quedan en cero <strong>{names}</strong>. Los otros <strong>{rest}</strong> van a <strong>{next}</strong>.»
 2. «Quedan pagadas todas tus deudas.» (`wi_all`, `wi_c_all_fund`) se queda. Ninguna cifra cambia.
 3. Las pruebas viejas que leían «queda pagada» o «Quedan pagadas {names}» leen el texto nuevo: `v729test.py`, `v765/t65-wi.py`, `rev761/ronda3`, `ronda4` y `ronda5/ysi_azar.py`. Prueba: `pruebas/v8/k157.cjs` (sección qc).
+
+### 6v8.95 · «tu total» en el color y en la tasa de la deuda de la bienvenida (B021 y B035, K157 tanda 2)
+De dónde viene: tarjeta de la directora, Wil 29 nov 07:05:33Z: aceptó «tu total» si no se leía algo viejo; Revisión comprobó en 243c048f que no lo es (el 20 % del total de la bienvenida es de 6e; el tope del Banco Central es solo para «No la sé»), así que el voto es la opción 1. Textos de `TARJETAS-2.md` de Revisión, tarjeta 1, opción 1 (md5 c46520d3). Es la misma falla que 6v8.84 arregló, en dos lugares que no estaban en su lista. Cambia las plantillas votadas 6bp.2 y 6bf.6 solo en este caso.
+1. Cuándo: solo mientras la deuda de la bienvenida es la única deuda con saldo (`onbSolo`, 6v8.84 punto 1). Con deudas propias («Faltan de anotar») nada cambia.
+2. Título de la hoja de color (`dcol_t_onb`, nueva; también su `aria-label`): «Color de tu total» / «Color for your total».
+3. Frase de la tasa supuesta (`int_guess_onb`, nueva): «La tasa de tu total la supusimos ({rate}% al año). Con la real, los números cambian.» / «We assumed the rate for your total ({rate}% a year). With the real one, the numbers change.»
+4. Ninguna cifra cambia.
+
+### 6v8.96 · «Así terminás antes.» en el paso 2 con una sola deuda (B091, K157 tanda 2)
+De dónde viene: tarjeta de la directora, Wil 29 nov 07:12:35Z, «Así terminás antes.» (opción 1). Textos de `TARJETAS-2.md`, tarjeta 2, opción 1. «Baja tu deuda más rápido.» se leía como orden en tuteo.
+1. `wz2_b_one`: «Así terminás antes. Si ahora no podés, poné 0.» / «That way you finish sooner. If you can't right now, enter 0.», con espacio duro (U+00A0) entre «poné» y «0.» y entre «enter» y «0.».
+2. `wz2_b_one_nz`: «Así terminás antes.» / «That way you finish sooner.»
+3. Cuándo sale cada una no cambia. Ninguna cifra cambia.
+
+### 6v8.97 · «es la mitad» cuando la fila dice 50 % (B061, K157 tanda 2)
+De dónde viene: tarjeta de la directora, Wil 29 nov 07:14:09Z, opción 2, «Texto nuevo «es la mitad»» (no la recomendada). Textos de `TARJETAS-2.md`, tarjeta 3, opción 2. La frase miraba la parte exacta (`bp>.5`) y la fila la redondea (`lrRound`), y juntas decían «más de la mitad» al lado de «50%».
+1. La frase de «Lo que debés, deuda por deuda» sobre la deuda más grande sale según el porcentaje que dice su fila, con el mismo redondeo de la fila (`lrRound`):
+   - 51 % o más: «{name} es más de la mitad de lo que debés.» (`tot_half`, como hoy);
+   - 50 %: «{name} es la mitad de lo que debés.» / «{name} is half of what you owe.» (`tot_half_eq`, nueva), también donde hoy sale «La más grande: …»;
+   - 49 % o menos: «La más grande: {name}, con el {pct} de lo que debés.» (`tot_biggest`, como hoy).
+2. Al tocar un pedazo de la dona y soltarlo, vuelve la misma frase de este punto.
+3. Ninguna cifra cambia.
+
+### 6v8.98 · Preguntar si el pago al mes ya incluye la deuda nueva (K165, excepción a la matemática congelada)
+De dónde viene: tarjeta de la directora, Wil 29 nov 07:14:54Z, opción 1, «Preguntar al guardar». La tarjeta le dijo que cambia una cifra y que es excepción a la matemática congelada, como 6v8.54. Textos de `TARJETAS-2.md`, tarjeta 4, opción 1. Hallazgo: quitar «Todas mis deudas» y anotar después una deuda sumaba el pago de la bienvenida como «Lo de más» (₡50,000 pasaba a ₡70,000) sin preguntar. D8 queda igual en todos los demás casos.
+Proceso: este punto se escribe antes del código; Revisión escribe su referencia desde aquí sin ver el código; una prueba compara las dos con entradas al azar; Revisión revisa.
+
+**Definiciones (todas en la unidad de la moneda, con céntimos; `cents()` redondea a céntimos)**
+- Deuda con saldo: `balance > 0.005`.
+- `B`: el pago al mes guardado antes de tocar «Guardar» (`S.budget`).
+- `M0`: la suma de los mínimos del mes antes de agregar (`mins()`: cada deuda con saldo da su cuota o su mínimo del mes hacia arriba, `dueMin`; sin saldo da 0). En el caso de la pregunta siempre es 0.
+- `M1`: la misma suma después de agregar la deuda nueva y de quitar lo que se quita de «Faltan de anotar» (`dropOnb`), como hoy hace `budgetAfterAdd`. `dueMin` no cambia con esta regla; la referencia puede leer `M0` y `M1` de la app.
+- `N` (lo de hoy, D8): `max(B, cents(M1 + max(0, B − M0)))`.
+
+**Cuándo sale la pregunta (las cuatro a la vez)**
+1. Se guarda una deuda nueva en la hoja «Nueva deuda» (`debtSave` sin una deuda ya guardada), venga de donde venga el botón que la abrió. Editar una deuda no pregunta nunca.
+2. Antes de guardar, ninguna deuda tiene saldo (la de la bienvenida tampoco).
+3. `B > 0.005` (ya hay un pago al mes).
+4. Con lo de hoy el pago subiría: `N > B + 0.005`. Si no subiría (por ejemplo, la deuda nueva tiene saldo 0), no hay nada que preguntar y queda como hoy.
+Si falta una, todo queda como hoy (D8, con la línea de antes de guardar).
+
+**La pregunta.** El cuadro de confirmación que ya existe (`ask`), con:
+- `add_first_q`: «Anotaste que pagás {budget} al mes a tus deudas. ¿Eso ya incluye esta deuda?» / «You wrote down that you pay {budget} a month toward your debts. Does that already include this debt?», con espacio duro (U+00A0) entre «esta» y «deuda?» y entre «this» y «debt?». `{budget}` es `B` con `money()`.
+- Botones: `add_first_yes` «Sí, la incluye» / «Yes, it does» (el de confirmar) y `add_first_no` «No, es aparte» / «No, it's extra» (el de cancelar). Ninguno es rojo.
+- Mientras se cumplen las cuatro condiciones, la línea «Tu pago al mes pasa a {amount}.» (`dBudNote`) no sale antes de guardar: la pregunta la reemplaza.
+
+**Qué da cada respuesta (la deuda se guarda igual en los dos casos)**
+- «Sí, la incluye»: el pago al mes queda en `Y = max(B, M1)`: se queda `B`, y si queda por debajo de los mínimos sube a los mínimos (regla de K, 2 oct). Sin aviso nuevo.
+- «No, es aparte», o cerrar el cuadro sin escoger (tocar el fondo, Escape, atrás: el cuadro contesta «no», `answer(false)`): el pago queda en `N`, como hoy. Al guardar sale el aviso `sh_debt_budget_up` («Tu pago al mes pasa a {amount}.», con `N`), que en este camino hoy no salía.
+- Ningún otro dato cambia por la respuesta: no se guarda marca de la respuesta, y lo demás que hace «Guardar» (fecha de inicio 6bu.18, `dropOnb`, el piso `S.budget ≥ mins()`) queda como hoy.
+- Un segundo toque en «Guardar» con la pregunta abierta no guarda dos veces (6v8.19).
+
+**Ejemplos (los de la tarjeta; la referencia los tiene que dar)**
+- Sin datos (quitada «Todas mis deudas»), `B` ₡50,000; deuda nueva saldo ₡300,000, mínimo ₡20,000: pregunta «Anotaste que pagás ₡50,000 al mes…». «Sí»: ₡50,000 (Tu mínimo ₡20,000, Lo de más ₡30,000). «No» o cerrar: ₡70,000 y el aviso «Tu pago al mes pasa a ₡70,000.».
+- Terminadas, `B` ₡520,000, la misma deuda: «Sí» ₡520,000; «No» ₡540,000.
+- `B` ₡10,000 con la misma deuda: «Sí» ₡20,000 (sube a los mínimos); «No» ₡30,000.
+- Dólares, `B` $100.50, mínimo $25.25: «Sí» $100.50; «No» $125.75.
+- Con «Todas mis deudas» o «Faltan de anotar» con saldo, o con una deuda propia con saldo: no pregunta (D8 como hoy).
+
+`window.__v8PreguntaPago = false` lo apaga y deja lo de hoy.
