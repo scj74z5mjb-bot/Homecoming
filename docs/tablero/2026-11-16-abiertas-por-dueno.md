@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 72 filas abiertas o en curso.
+Total: 73 filas abiertas o en curso.
 
 ## App (5)
 
@@ -21,7 +21,7 @@ Total: 72 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (41)
+## App · constructor v8 (43)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -54,6 +54,8 @@ Total: 72 filas abiertas o en curso.
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
+- K187: Historial: el fondo del pago marcado; falta la excepción del anillo en el spec y el caso de 3 filas
+- K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
 - K191: 6e7 B y D: ¿ya decidido? (de H9; falta comprobar si un voto la decidió)
 - K192: 6e5 D: ¿ya decidido? (de H9; falta comprobar si un voto la decidió)
 - K193: Contraste del botón rojo de noche (2,4:1) (de H9; falta comprobar si un voto la decidió)
@@ -75,7 +77,7 @@ Total: 72 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (8)
+## Directora (7)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
@@ -84,7 +86,6 @@ Total: 72 filas abiertas o en curso.
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
-- K188: K182 en Safari: hueco de 2 px (¿arreglo bajo 6v8.105 punto 5 o después?)
 
 ## Wil (7)
 
