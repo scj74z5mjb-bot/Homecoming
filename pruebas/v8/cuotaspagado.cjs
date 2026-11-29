@@ -1,7 +1,9 @@
 // spec 6v8.1 fila 32 (PASE fila 32, Wil 14 nov 07:05:16Z): en la hoja «Tus cuotas», una compra con la cuota de este mes ya anotada dice
 // «pagado el N» (paid_on, con el día del pago anotado); sin pagar, «toca pagar el N»; al mes siguiente vuelve a «toca pagar el N».
 // Lo esperado sale de S.payments (un pago de esa compra en el mes del reloj), no del código de la app.
-// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/cuotaspagado.cjs   · APP= otra index.html · MUTANTE=1 apaga la capa (tiene que fallar)
+// Desde el 25 nov (6v8.86 T1, K151): sin pagar y con el día de este mes ya pasado, «tocaba pagar el N» / «was due the Nth» (K175, 29 nov).
+// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/cuotaspagado.cjs   · APP= otra index.html · MUTANTE=1 apaga la capa 19 y la rama «pagado»
+// de dueOrPaid en la base (6bz.2), que hace lo mismo; con solo la capa apagada la base ya decía «pagado el N» y el mutante no podía fallar (tiene que fallar)
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
@@ -13,7 +15,7 @@ async function pagina(ctx, fecha) {
   const pg = await ctx.newPage(); pg.__err = []; pg.on('pageerror', e => pg.__err.push(String(e.message).slice(0, 160)));
   await pg.clock.setFixedTime(new Date(fecha + 'T10:00:00-06:00'));
   await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof loadDemo === 'function' && typeof shCuotas === 'function');
-  if (process.env.MUTANTE === '1') await pg.evaluate(() => { window.__v8CuoPagado = false; });
+  if (process.env.MUTANTE === '1') await pg.evaluate(() => { window.__v8CuoPagado = false; window.dueOrPaid = d => sinDia(d) ? '' : dueTxt(d, 'due_day'); });
   return pg;
 }
 // lo que dice cada fila de la hoja, y lo esperado desde los datos
@@ -24,18 +26,20 @@ const LEER = () => { closeSheet && closeSheet(); shCuotas();
     const pagos = S.payments.filter(p => p.debt === d.id && p.date.slice(0, 7) === mes).sort((a, b) => a.date < b.date ? -1 : 1);
     const ultimo = pagos.length ? pagos[pagos.length - 1] : null;
     const r = sm.getBoundingClientRect(), caja = b.getBoundingClientRect();
-    return { id: d.id, txt: sm.textContent.replace(/\s+/g, ' ').trim(), saldo: d.balance, due: d.due, pago: ultimo ? +ultimo.date.slice(8, 10) : 0,
+    return { id: d.id, txt: sm.textContent.replace(/\s+/g, ' ').trim(), saldo: d.balance, due: d.due, hoy: hoy.getDate(), pago: ultimo ? +ultimo.date.slice(8, 10) : 0,
       fuera: sm.scrollWidth > sm.clientWidth + 1 || r.right > caja.right + 1 || r.right > innerWidth };
   }); };
 const ORD = (n, lang) => lang === 'es' ? String(n) : n + (['th', 'st', 'nd', 'rd'][((n % 100) > 20 || (n % 100) < 10) ? n % 10 < 4 ? n % 10 : 0 : 0]);
-const FRASE = { es: { pagado: d => `pagado el ${d}`, toca: d => `toca pagar el ${d}` }, en: { pagado: d => `paid on the ${d}`, toca: d => `due the ${d}` } };
+const FRASE = { es: { pagado: d => `pagado el ${d}`, toca: d => `toca pagar el ${d}`, tocaba: d => `tocaba pagar el ${d}` },
+  en: { pagado: d => `paid on the ${d}`, toca: d => `due the ${d}`, tocaba: d => `was due the ${d}` } };
+const TOCA = (f, lang) => FRASE[lang][f.due < f.hoy ? 'tocaba' : 'toca'](ORD(f.due, lang));   // 6v8.86 T1: los días de la prueba (5, 7, 20, 28) existen en noviembre y diciembre
 function revisar(caso, filas, lang, sinPago) {
   ok(filas.length === 4, `${caso}: la hoja tiene ${filas.length} filas, se esperaban 4`);
   for (const f of filas) {
     if (!(f.saldo > .005)) continue;
     const pagada = f.pago && !sinPago.includes(f.id);
-    const quiere = pagada ? FRASE[lang].pagado(ORD(f.pago, lang)) : FRASE[lang].toca(ORD(f.due, lang));
-    const otra = pagada ? FRASE[lang].toca(ORD(f.due, lang)) : FRASE[lang].pagado(ORD(f.pago || f.due, lang));
+    const quiere = pagada ? FRASE[lang].pagado(ORD(f.pago, lang)) : TOCA(f, lang);
+    const otra = pagada ? TOCA(f, lang) : FRASE[lang].pagado(ORD(f.pago || f.due, lang));
     ok(f.txt.endsWith(quiere), `${caso} ${f.id}: dice «${f.txt}», tenía que terminar en «${quiere}»`);
     ok(!f.txt.includes(otra) || otra === quiere, `${caso} ${f.id}: dice «${f.txt}», no tenía que decir «${otra}»`);
     ok(!f.fuera, `${caso} ${f.id}: la línea chica se sale de la fila`);
@@ -57,7 +61,7 @@ function revisar(caso, filas, lang, sinPago) {
     const f2 = await pg.evaluate(L => { const p = S.payments.find(p => p.debt === 'k3' && p.date === '2026-11-05'); p.date = '2026-11-07'; save(true); render(); return (0, eval)('(' + L + ')')(); }, LEER.toString());
     revisar(caso + ' Refri el 7', f2, lang, []);
     ok((f2.find(f => f.id === 'k3') || {}).pago === 7, `${caso}: el pago de Refri no quedó el 7`);
-    // 3: sin el pago de Celular este mes vuelve a «toca pagar el 5»
+    // 3: sin el pago de Celular este mes vuelve a «tocaba pagar el 5» (el 11 de noviembre el 5 ya pasó; 6v8.86 T1)
     const f3 = await pg.evaluate(L => { S.payments = S.payments.filter(p => !(p.debt === 'k2' && p.date.slice(0, 7) === '2026-11')); save(true); render(); return (0, eval)('(' + L + ')')(); }, LEER.toString());
     revisar(caso + ' sin el pago de Celular', f3, lang, []);
     ok((f3.find(f => f.id === 'k2') || {}).pago === 0, `${caso}: Celular todavía tiene un pago en noviembre`);
@@ -67,7 +71,7 @@ function revisar(caso, filas, lang, sinPago) {
       try { closeSheet && closeSheet(); shCuotas(); const b = document.querySelector('#sheet.open #cuoList [data-id=k3] .name>small'); return b ? b.textContent.replace(/\s+/g, ' ').trim() : ''; } finally { window.monthPayments = mp0; } });
     const quiere3b = lang === 'es' ? 'pagado el 31 oct.' : 'paid on Oct 31';
     ok(f3b.endsWith(quiere3b), `${caso} pago de otro mes: Refri dice «${f3b}», tenía que terminar en «${quiere3b}»`);
-    // 4: el mes siguiente, con los mismos datos guardados: todas dicen «toca pagar»
+    // 4: el mes siguiente, con los mismos datos guardados: ninguna dice «pagado» («tocaba pagar» las del 5 y el 7, «toca pagar» las del 20 y el 28)
     const pg2 = await pagina(ctx, '2026-12-11');
     const f4 = await pg2.evaluate(LEER); revisar(caso + ' diciembre', f4, lang, []);
     ok(f4.every(f => !f.pago), `${caso}: en diciembre ninguna tiene pago`);
