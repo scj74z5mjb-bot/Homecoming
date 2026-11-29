@@ -1,0 +1,5 @@
+/* spec 6v8.107 (v7661 L; 6p.9 c, Wilmer 21 oct 09:13:12Z «A»): el pago marcado de la hoja de una deuda vuelve a tener fondo.
+   La regla de las filas del historial del Corredor (01-corredor.css, #sheet #dhList .row-btn{…background:none}) le ganaba a .dh-on.
+   Tono: blanco al 12 %, el de la fila del anillo (6v8.1 fila 11); es lectura de la directora (29 nov 17:47Z), no voto.
+   Solo el fondo: sin esquinas ni relleno, la raya y el texto como las otras filas. Interruptor para las pruebas: <html data-v7661l="no"> la apaga. */
+html:not([data-v7661l="no"]) #sheet #dhList .row-btn.dh-on{background:rgba(255,255,255,.12)}

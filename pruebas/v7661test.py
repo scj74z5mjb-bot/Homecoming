@@ -188,8 +188,10 @@ RAYAS = r"""(sel)=>{const root=document.querySelector(sel);if(!root)return {erro
 FILAS = r"""(sel)=>{const rows=[...document.querySelectorAll(sel)].filter(e=>e.getClientRects().length);
  const pr=document.createElement('div');pr.style.background='var(--accent-soft)';document.body.appendChild(pr);const soft=getComputedStyle(pr).backgroundColor;pr.remove();
  const izq=e=>{const n=e.querySelector('.name');if(!n)return null;const rg=document.createRange();rg.selectNodeContents(n);const r=rg.getClientRects()[0];return r?Math.round(r.left):null;};
- return {celeste:soft,filas:rows.map((e,i)=>{const s=getComputedStyle(e);return {i,on:e.classList.contains('dh-on'),ultima:i===rows.length-1,
-   raya:parseFloat(s.borderBottomWidth)>0&&s.borderBottomStyle!=='none'&&!/^rgba\(.*,\s*0\)$/.test(s.borderBottomColor),
+ const v8=!!getComputedStyle(document.documentElement).getPropertyValue('--cr-hoja').trim();
+ const ve=(w,st,c)=>parseFloat(w)>0&&st!=='none'&&!/^rgba\(.*,\s*0\)$/.test(c);
+ return {celeste:soft,v8,filas:rows.map((e,i)=>{const s=getComputedStyle(e);return {i,on:e.classList.contains('dh-on'),ultima:i===rows.length-1,
+   raya:ve(s.borderBottomWidth,s.borderBottomStyle,s.borderBottomColor),rayaArriba:ve(s.borderTopWidth,s.borderTopStyle,s.borderTopColor),
    radio:Math.max(...['TopLeft','TopRight','BottomLeft','BottomRight'].map(k=>parseFloat(s['border'+k+'Radius']))),padL:parseFloat(s.paddingLeft),padR:parseFloat(s.paddingRight),
    fondo:s.backgroundColor,textoIzq:izq(e),texto:e.textContent.trim().slice(0,24)};})};}"""
 HOJAS_L = ["shMonth()","shCuotas()","shTotal()","shTotal();ringPick(0)","shFundLog()","shPerDay()","shMove()","shSavNext()","shWay()","shPays()","shInst()","shPay('d1')",
@@ -198,15 +200,30 @@ HOJAS_L = ["shMonth()","shCuotas()","shTotal()","shTotal();ringPick(0)","shFundL
            "shSetField('lang')","shSetField('theme')","shIng(true)","shIng(false)","shSync()","shCurrency()","shMore()","shSyncJoin()"]
 
 
-def filas_bien(m):
-    """6p.9 c: entre filas, raya; la última, sin; la marcada con fondo celeste, sin esquinas redondas y con el texto donde las otras."""
-    F = m['filas']; off = [f for f in F if not f['on']]; malo = []
+BLANCO12 = 'rgba(255, 255, 255, 0.12)'
+
+
+def filas_bien(m, anillo=False):
+    """6p.9 c: entre filas, raya; la última, sin; la marcada con fondo celeste, sin esquinas redondas y con el texto donde las otras.
+    En la v8 (m['v8']; spec 6v8.107 punto 5): la raya del Corredor va arriba de cada fila, así que entre dos filas cuenta la de abajo de la
+    primera o la de arriba de la segunda; el pago marcado va en blanco al 12 % (6v8.107, lectura de la directora) y la fila del anillo en
+    el blanco al 12 % de 6v8.1 fila 11, con sus esquinas de 12 y su relleno de 8 (v8/css/11-vidrio-fila-resaltada.css, Ronda 10 b)."""
+    F = m['filas']; off = [f for f in F if not f['on']]; malo = []; v8 = m.get('v8')
     for f in F:
-        if f['raya'] == f['ultima']: malo.append(['raya' if not f['raya'] else 'raya de fondo en la última', f['i'], f['texto']])
+        if v8:
+            if f['ultima'] and f['raya']: malo.append(['raya de fondo en la última', f['i'], f['texto']])
+            # la raya de arriba de la fila siguiente a la marcada del anillo es transparente a propósito (fila 11): la marcada tiene fondo
+            if not f['ultima'] and not f['raya'] and not F[f['i'] + 1]['rayaArriba'] and not (anillo and (f['on'] or F[f['i'] + 1]['on'])):
+                malo.append(['raya', f['i'], f['texto']])
+        elif f['raya'] == f['ultima']: malo.append(['raya' if not f['raya'] else 'raya de fondo en la última', f['i'], f['texto']])
         if f['on']:
-            if f['fondo'] != m['celeste']: malo.append(['fondo', f['fondo'], m['celeste']])
-            if f['radio'] > 0: malo.append(['esquinas', f['radio']])
-            if off and (f['padL'] != off[0]['padL'] or f['padR'] != off[0]['padR']): malo.append(['relleno', [f['padL'], f['padR']], [off[0]['padL'], off[0]['padR']]])
+            tono = BLANCO12 if v8 else m['celeste']
+            if f['fondo'] != tono: malo.append(['fondo', f['fondo'], tono])
+            if v8 and anillo:
+                if (f['radio'], f['padL'], f['padR']) != (12, 8, 8): malo.append(['forma de la fila 11', f['radio'], f['padL'], f['padR']])
+            else:
+                if f['radio'] > 0: malo.append(['esquinas', f['radio']])
+                if off and (f['padL'] != off[0]['padL'] or f['padR'] != off[0]['padR']): malo.append(['relleno', [f['padL'], f['padR']], [off[0]['padL'], off[0]['padR']]])
             if off and f['textoIzq'] != off[0]['textoIzq']: malo.append(['texto corrido', f['textoIzq'], off[0]['textoIzq']])
     return malo
 
@@ -323,7 +340,7 @@ async def main():
                 np_ = await pg.evaluate("RING?RING.parts.length:0"); malr = []
                 for k in list(range(np_)) + [None]:
                     await pg.evaluate(f"ringPick({'null' if k is None else k})"); await pg.wait_for_timeout(120)
-                    m = await pg.evaluate(FILAS, '#sheet .ring-rows .row-btn'); mal = filas_bien(m)
+                    m = await pg.evaluate(FILAS, '#sheet .ring-rows .row-btn'); mal = filas_bien(m, anillo=True)
                     if mal or (k is not None and not any(f['on'] for f in m['filas'])): malr.append({'pedazo': k, 'malo': mal, 'filas': m['filas']})
                 chk(f'L-{tema}-{w}-anillo', np_ >= 2 and not malr, {'pedazos': np_, 'malos': malr[:3]})
                 chk(f'L-{tema}-{w}-sin-errores', not e10, {'errores': e10})
