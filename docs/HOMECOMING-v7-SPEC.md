@@ -9210,3 +9210,9 @@ De dónde viene: Revisión, `/mnt/project-files/revision/2026-11-25-k157-bajos/M
 1. En la hoja de `shFund` (la de «Agregué a mi ahorro» y la de «Usé mi ahorro», que es la misma hoja con otro título) el campo del monto (`#fAmt`) va 700 28/32 con la letra de las cifras, cifras tabulares, como `#xAmt`. Su rótulo (`label[for=fAmt]`, «Monto») va como el de `#xAmt`: 600 12/16, mayúscula por estilo, en la tinta suave. Sin texto nuevo: la palabra es la misma.
 2. Nada más cambia: el alto del campo (52 px), su lugar, el aviso de error y su forma (B028 sigue como está; espera a la directora), el botón y los textos.
 3. Prueba: `pruebas/v8/b032.cjs`.
+
+### 6v8.91 · «Payments logged» en la fila que cuenta los pagos (B039 y B044 de los 49 bajos, K157)
+De dónde viene: tarjeta de la directora, Wil 29 nov 05:55:22Z (28 nov 11:55 p. m. de Costa Rica), «Payments logged» (opción 1). Tarjeta 1 de `/mnt/project-files/revision/2026-11-29-tarjetas-k157/TARJETAS.md` (md5 555e6754); foto `t1-payments-saved.png`. Ninguna regla votada cubría la palabra (6ba.5 solo dice que la clave ya existía).
+1. `pay_count` en inglés pasa de «Payments saved» a «Payments logged». Sale en «Payment history», en la hoja de cada deuda y en «How far you have come». El español «Pagos anotados» no cambia.
+2. No cambian: los avisos `pay_toast` y `pay_toast_n` («Payment saved.…»), `dh_empty`, «Save the payment», «Save the extra payment», «This saves no payment.» (6v8.84 punto 2) ni «ITS DETAILS» (`dv_data`).
+3. Prueba: `pruebas/v8/k157textos.cjs` (caso pay_count).
