@@ -1,0 +1,691 @@
+[
+ {
+  "id": "f01",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "50000",
+   "aviso": null
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f02",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "no",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "70000",
+   "aviso": "70000"
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f03",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "70000",
+   "aviso": "70000"
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f04",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "escape",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "70000",
+   "aviso": "70000"
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f05",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "atras",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "70000",
+   "aviso": "70000"
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f06",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "boton",
+  "esperado": {
+   "pregunta": true,
+   "pago": "50000",
+   "aviso": null
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f07",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "no",
+  "abrir": "boton",
+  "esperado": {
+   "pregunta": true,
+   "pago": "70000",
+   "aviso": "70000"
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f08",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "520000",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "55500",
+    "tasa": "36"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "165000",
+    "tasa": "18"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "215000",
+    "tasa": "11.5"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "520000",
+   "aviso": null
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f09",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "520000",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "55500",
+    "tasa": "36"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "165000",
+    "tasa": "18"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "215000",
+    "tasa": "11.5"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "no",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "540000",
+   "aviso": "540000"
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f10",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "10000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "20000",
+   "aviso": "20000"
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f11",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "10000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "no",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "30000",
+   "aviso": "30000"
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f12",
+  "moneda": "$",
+  "idioma": "es",
+  "B": "100.50",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3000",
+   "minimo": "25",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "100.50",
+   "aviso": null
+  },
+  "M1_spec": "25"
+ },
+ {
+  "id": "f13",
+  "moneda": "$",
+  "idioma": "es",
+  "B": "100.50",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3000",
+   "minimo": "25",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "no",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "125.50",
+   "aviso": "125.50"
+  },
+  "M1_spec": "25"
+ },
+ {
+  "id": "f14",
+  "moneda": "$",
+  "idioma": "es",
+  "B": "100.50",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3000",
+   "minimo": "25.25",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "100.50",
+   "aviso": null
+  },
+  "M1_spec": "26"
+ },
+ {
+  "id": "f15",
+  "moneda": "$",
+  "idioma": "es",
+  "B": "100.50",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3000",
+   "minimo": "25.25",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "no",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "126.50",
+   "aviso": "126.50"
+  },
+  "M1_spec": "26"
+ },
+ {
+  "id": "f16",
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true,
+   "pago": "50000",
+   "aviso": null
+  },
+  "M1_spec": "20000"
+ },
+ {
+  "id": "f17",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "500000",
+    "minimo": "50000",
+    "tasa": "20"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false
+  }
+ },
+ {
+  "id": "f18",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "150000",
+    "minimo": "15000",
+    "tasa": "30"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false
+  }
+ },
+ {
+  "id": "f19",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "120000",
+    "minimo": "20000",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "9000",
+    "tasa": "30"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false
+  }
+ },
+ {
+  "id": "f20",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false,
+   "pago": "50000"
+  }
+ },
+ {
+  "id": "f21",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false
+  }
+ },
+ {
+  "id": "f22",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.006",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "nueva",
+  "respuesta": "no",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true
+  }
+ },
+ {
+  "id": "f23",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "9000",
+    "tasa": "30"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "editar",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false
+  }
+ },
+ {
+  "id": "f24",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "150"
+  },
+  "camino": "nueva",
+  "respuesta": "no",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": true
+  }
+ },
+ {
+  "id": "f25",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24",
+   "poliza": "20000"
+  },
+  "camino": "nueva",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false,
+   "guarda": false
+  }
+ },
+ {
+  "id": "f26",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "60000",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "60000",
+    "tasa": "24",
+    "budUp": {
+     "b0": "50000",
+     "b1": "60000"
+    }
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "20000",
+   "tasa": "24"
+  },
+  "camino": "editar",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false,
+   "pago": "50000",
+   "aviso": "50000"
+  }
+ },
+ {
+  "id": "f27",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "60000",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "60000",
+    "tasa": "24",
+    "budUp": {
+     "b0": "50000",
+     "b1": "60000"
+    }
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "55000",
+   "tasa": "24"
+  },
+  "camino": "editar",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false,
+   "pago": "55000",
+   "aviso": "55000"
+  }
+ },
+ {
+  "id": "f28",
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "50000",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "300000",
+   "minimo": "70000",
+   "tasa": "24"
+  },
+  "camino": "editar",
+  "respuesta": "si",
+  "abrir": "consola",
+  "esperado": {
+   "pregunta": false,
+   "pago": "70000"
+  }
+ }
+]

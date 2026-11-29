@@ -1,0 +1,4498 @@
+{
+ "app": "a7e2c8bf1d24740e",
+ "appMd5": "eacd3a13",
+ "sondaMd5": "dbfcdc77",
+ "escenarios": "fijos.json",
+ "escenariosMd5": "bc5a85a4",
+ "modo": "hoy",
+ "apagado": false,
+ "abrir": "por escenario",
+ "desde": 0,
+ "hasta": 28,
+ "total": 28,
+ "n": 28,
+ "res": [
+  {
+   "id": "f01",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "50000",
+    "aviso": null
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "qaifwu5",
+       "onb": false,
+       "name": "Nueva f01",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"qaifwu5\",\"onb\":false,\"name\":\"Nueva f01\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f02",
+   "camino": "nueva",
+   "respuesta": "no",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "70000",
+    "aviso": "70000"
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "ob2apa6",
+       "onb": false,
+       "name": "Nueva f02",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"ob2apa6\",\"onb\":false,\"name\":\"Nueva f02\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f03",
+   "camino": "nueva",
+   "respuesta": "cerrar",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "70000",
+    "aviso": "70000"
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "6xk59bi",
+       "onb": false,
+       "name": "Nueva f03",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"6xk59bi\",\"onb\":false,\"name\":\"Nueva f03\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f04",
+   "camino": "nueva",
+   "respuesta": "escape",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "70000",
+    "aviso": "70000"
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "zco7ixi",
+       "onb": false,
+       "name": "Nueva f04",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"zco7ixi\",\"onb\":false,\"name\":\"Nueva f04\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f05",
+   "camino": "nueva",
+   "respuesta": "atras",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "70000",
+    "aviso": "70000"
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "l3i3ro6",
+       "onb": false,
+       "name": "Nueva f05",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"l3i3ro6\",\"onb\":false,\"name\":\"Nueva f05\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f06",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "boton",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "50000",
+    "aviso": null
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "boton": "+ Agregar una deuda",
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "v293u1d",
+       "onb": false,
+       "name": "Nueva f06",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"v293u1d\",\"onb\":false,\"name\":\"Nueva f06\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f07",
+   "camino": "nueva",
+   "respuesta": "no",
+   "abrir": "boton",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "70000",
+    "aviso": "70000"
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "boton": "+ Agregar una deuda",
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "bmyzpaq",
+       "onb": false,
+       "name": "Nueva f07",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"bmyzpaq\",\"onb\":false,\"name\":\"Nueva f07\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f08",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "520000",
+    "aviso": null
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 520000,
+    "M0": 0,
+    "saldos": [
+     0,
+     0,
+     0
+    ],
+    "porDeuda": [
+     0,
+     0,
+     0
+    ],
+    "n": 3,
+    "Bm": "₡520,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡540,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 540000,
+    "M1": 20000,
+    "n": 4,
+    "saldos": [
+     0,
+     0,
+     0,
+     300000
+    ],
+    "porDeuda": [
+     0,
+     0,
+     0,
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡540,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡540,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 540000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "a0",
+       "name": "Deuda 1",
+       "type": "card",
+       "balance": 0,
+       "apr": 36,
+       "min": 55500,
+       "due": 5,
+       "ins": 0,
+       "color": 1
+      },
+      {
+       "id": "a1",
+       "name": "Deuda 2",
+       "type": "loan",
+       "balance": 0,
+       "apr": 18,
+       "min": 165000,
+       "due": 6,
+       "ins": 0,
+       "color": 2
+      },
+      {
+       "id": "a2",
+       "name": "Deuda 3",
+       "type": "loan",
+       "balance": 0,
+       "apr": 11.5,
+       "min": 215000,
+       "due": 7,
+       "ins": 0,
+       "color": 3
+      },
+      {
+       "id": "y2wn04g",
+       "onb": false,
+       "name": "Nueva f08",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":540000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"a0\",\"name\":\"Deuda 1\",\"type\":\"card\",\"balance\":0,\"apr\":36,\"min\":55500,\"due\":5,\"ins\":0,\"color\":1},{\"id\":\"a1\",\"name\":\"Deuda 2\",\"type\":\"loan\",\"balance\":0,\"apr\":18,\"min\":165000,\"due\":6,\"ins\":0,\"color\":2},{\"id\":\"a2\",\"name\":\"Deuda 3\",\"type\":\"loan\",\"balance\":0,\"apr\":11.5,\"min\":215000,\"due\":7,\"ins\":0,\"color\":3},{\"id\":\"y2wn04g\",\"onb\":false,\"name\":\"Nueva f08\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f09",
+   "camino": "nueva",
+   "respuesta": "no",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "540000",
+    "aviso": "540000"
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 520000,
+    "M0": 0,
+    "saldos": [
+     0,
+     0,
+     0
+    ],
+    "porDeuda": [
+     0,
+     0,
+     0
+    ],
+    "n": 3,
+    "Bm": "₡520,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡540,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 540000,
+    "M1": 20000,
+    "n": 4,
+    "saldos": [
+     0,
+     0,
+     0,
+     300000
+    ],
+    "porDeuda": [
+     0,
+     0,
+     0,
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡540,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡540,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 540000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "a0",
+       "name": "Deuda 1",
+       "type": "card",
+       "balance": 0,
+       "apr": 36,
+       "min": 55500,
+       "due": 5,
+       "ins": 0,
+       "color": 1
+      },
+      {
+       "id": "a1",
+       "name": "Deuda 2",
+       "type": "loan",
+       "balance": 0,
+       "apr": 18,
+       "min": 165000,
+       "due": 6,
+       "ins": 0,
+       "color": 2
+      },
+      {
+       "id": "a2",
+       "name": "Deuda 3",
+       "type": "loan",
+       "balance": 0,
+       "apr": 11.5,
+       "min": 215000,
+       "due": 7,
+       "ins": 0,
+       "color": 3
+      },
+      {
+       "id": "6bn55zq",
+       "onb": false,
+       "name": "Nueva f09",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":540000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"a0\",\"name\":\"Deuda 1\",\"type\":\"card\",\"balance\":0,\"apr\":36,\"min\":55500,\"due\":5,\"ins\":0,\"color\":1},{\"id\":\"a1\",\"name\":\"Deuda 2\",\"type\":\"loan\",\"balance\":0,\"apr\":18,\"min\":165000,\"due\":6,\"ins\":0,\"color\":2},{\"id\":\"a2\",\"name\":\"Deuda 3\",\"type\":\"loan\",\"balance\":0,\"apr\":11.5,\"min\":215000,\"due\":7,\"ins\":0,\"color\":3},{\"id\":\"6bn55zq\",\"onb\":false,\"name\":\"Nueva f09\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f10",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "20000",
+    "aviso": "20000"
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 10000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡10,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡30,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 30000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡30,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡30,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 30000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "ep77395",
+       "onb": false,
+       "name": "Nueva f10",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":30000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"ep77395\",\"onb\":false,\"name\":\"Nueva f10\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f11",
+   "camino": "nueva",
+   "respuesta": "no",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "30000",
+    "aviso": "30000"
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 10000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡10,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡30,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 30000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡30,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡30,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 30000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "t6aq7vu",
+       "onb": false,
+       "name": "Nueva f11",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":30000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"t6aq7vu\",\"onb\":false,\"name\":\"Nueva f11\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f12",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "3000",
+    "minimo": "25",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "100.50",
+    "aviso": null
+   },
+   "M1_spec": "25",
+   "antes": {
+    "B": 100.5,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "$101",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a $126."
+   },
+   "campos": {
+    "dBal": "3,000",
+    "dApr": "24",
+    "dMin": "25",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 125.5,
+    "M1": 25,
+    "n": 1,
+    "saldos": [
+     3000
+    ],
+    "porDeuda": [
+     25
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 3000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 25,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "$126",
+    "avisoEsperado": "Tu pago al mes pasa a $126.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "$",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 125.5,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "twf3i80",
+       "onb": false,
+       "name": "Nueva f12",
+       "type": "card",
+       "balance": 3000,
+       "apr": 24,
+       "min": 25,
+       "due": 10,
+       "ins": 0,
+       "b0": 3000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"$\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":125.5,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"twf3i80\",\"onb\":false,\"name\":\"Nueva f12\",\"type\":\"card\",\"balance\":3000,\"apr\":24,\"min\":25,\"due\":10,\"ins\":0,\"b0\":3000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f13",
+   "camino": "nueva",
+   "respuesta": "no",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "3000",
+    "minimo": "25",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "125.50",
+    "aviso": "125.50"
+   },
+   "M1_spec": "25",
+   "antes": {
+    "B": 100.5,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "$101",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a $126."
+   },
+   "campos": {
+    "dBal": "3,000",
+    "dApr": "24",
+    "dMin": "25",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 125.5,
+    "M1": 25,
+    "n": 1,
+    "saldos": [
+     3000
+    ],
+    "porDeuda": [
+     25
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 3000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 25,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "$126",
+    "avisoEsperado": "Tu pago al mes pasa a $126.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "$",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 125.5,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "672wavo",
+       "onb": false,
+       "name": "Nueva f13",
+       "type": "card",
+       "balance": 3000,
+       "apr": 24,
+       "min": 25,
+       "due": 10,
+       "ins": 0,
+       "b0": 3000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"$\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":125.5,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"672wavo\",\"onb\":false,\"name\":\"Nueva f13\",\"type\":\"card\",\"balance\":3000,\"apr\":24,\"min\":25,\"due\":10,\"ins\":0,\"b0\":3000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f14",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "3000",
+    "minimo": "25.25",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "100.50",
+    "aviso": null
+   },
+   "M1_spec": "26",
+   "antes": {
+    "B": 100.5,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "$101",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a $127."
+   },
+   "campos": {
+    "dBal": "3,000",
+    "dApr": "24",
+    "dMin": "25.25",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 126.5,
+    "M1": 26,
+    "n": 1,
+    "saldos": [
+     3000
+    ],
+    "porDeuda": [
+     26
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 3000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 25.25,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "$127",
+    "avisoEsperado": "Tu pago al mes pasa a $127.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "$",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 126.5,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "wbihdnp",
+       "onb": false,
+       "name": "Nueva f14",
+       "type": "card",
+       "balance": 3000,
+       "apr": 24,
+       "min": 25.25,
+       "due": 10,
+       "ins": 0,
+       "b0": 3000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"$\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":126.5,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"wbihdnp\",\"onb\":false,\"name\":\"Nueva f14\",\"type\":\"card\",\"balance\":3000,\"apr\":24,\"min\":25.25,\"due\":10,\"ins\":0,\"b0\":3000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f15",
+   "camino": "nueva",
+   "respuesta": "no",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "3000",
+    "minimo": "25.25",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "126.50",
+    "aviso": "126.50"
+   },
+   "M1_spec": "26",
+   "antes": {
+    "B": 100.5,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "$101",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a $127."
+   },
+   "campos": {
+    "dBal": "3,000",
+    "dApr": "24",
+    "dMin": "25.25",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 126.5,
+    "M1": 26,
+    "n": 1,
+    "saldos": [
+     3000
+    ],
+    "porDeuda": [
+     26
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 3000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 25.25,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "$127",
+    "avisoEsperado": "Tu pago al mes pasa a $127.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "$",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 126.5,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "d7i2mr5",
+       "onb": false,
+       "name": "Nueva f15",
+       "type": "card",
+       "balance": 3000,
+       "apr": 24,
+       "min": 25.25,
+       "due": 10,
+       "ins": 0,
+       "b0": 3000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"$\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":126.5,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"d7i2mr5\",\"onb\":false,\"name\":\"Nueva f15\",\"type\":\"card\",\"balance\":3000,\"apr\":24,\"min\":25.25,\"due\":10,\"ins\":0,\"b0\":3000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f16",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true,
+    "pago": "50000",
+    "aviso": null
+   },
+   "M1_spec": "20000",
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "en",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Your monthly payment becomes ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Your monthly payment becomes ₡70,000.",
+    "lang": "en",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "en",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "jwyrhn9",
+       "onb": false,
+       "name": "Nueva f16",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"en\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"jwyrhn9\",\"onb\":false,\"name\":\"Nueva f16\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f17",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false
+   },
+   "antes": {
+    "B": 50000,
+    "M0": 50000,
+    "saldos": [
+     500000
+    ],
+    "porDeuda": [
+     50000
+    ],
+    "n": 1,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": false,
+    "txt": ""
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 50000,
+    "M1": 40000,
+    "n": 2,
+    "saldos": [
+     200000,
+     300000
+    ],
+    "porDeuda": [
+     20000,
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [
+     200000
+    ],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡50,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡50,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 50000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "b0",
+       "name": "Faltan de anotar",
+       "type": "loan",
+       "onb": true,
+       "balance": 200000,
+       "apr": 20,
+       "aprAssumed": true,
+       "min": 20000,
+       "due": 15,
+       "ins": 0,
+       "color": 0,
+       "o0": 500000,
+       "m0": 50000,
+       "p0": 0
+      },
+      {
+       "id": "sdhtfrk",
+       "onb": false,
+       "name": "Nueva f17",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 1
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": false,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":50000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"b0\",\"name\":\"Lo que falta anotar\",\"type\":\"loan\",\"onb\":true,\"balance\":200000,\"apr\":20,\"aprAssumed\":true,\"min\":20000,\"due\":15,\"ins\":0,\"color\":0,\"o0\":500000,\"m0\":50000,\"p0\":0},{\"id\":\"sdhtfrk\",\"onb\":false,\"name\":\"Nueva f17\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":1}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":false,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f18",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false
+   },
+   "antes": {
+    "B": 50000,
+    "M0": 15000,
+    "saldos": [
+     150000
+    ],
+    "porDeuda": [
+     15000
+    ],
+    "n": 1,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 35000,
+    "n": 2,
+    "saldos": [
+     150000,
+     300000
+    ],
+    "porDeuda": [
+     15000,
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "a0",
+       "name": "Deuda 1",
+       "type": "card",
+       "balance": 150000,
+       "apr": 30,
+       "min": 15000,
+       "due": 5,
+       "ins": 0,
+       "color": 1
+      },
+      {
+       "id": "igcgsfb",
+       "onb": false,
+       "name": "Nueva f18",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"a0\",\"name\":\"Deuda 1\",\"type\":\"card\",\"balance\":150000,\"apr\":30,\"min\":15000,\"due\":5,\"ins\":0,\"color\":1},{\"id\":\"igcgsfb\",\"onb\":false,\"name\":\"Nueva f18\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f19",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false
+   },
+   "antes": {
+    "B": 50000,
+    "M0": 20000,
+    "saldos": [
+     120000,
+     0
+    ],
+    "porDeuda": [
+     20000,
+     0
+    ],
+    "n": 2,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 40000,
+    "n": 3,
+    "saldos": [
+     120000,
+     0,
+     300000
+    ],
+    "porDeuda": [
+     20000,
+     0,
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "a0",
+       "name": "Deuda 1",
+       "type": "cuotas",
+       "balance": 120000,
+       "apr": 0,
+       "min": 20000,
+       "due": 5,
+       "ins": 0,
+       "color": 1
+      },
+      {
+       "id": "a1",
+       "name": "Deuda 2",
+       "type": "card",
+       "balance": 0,
+       "apr": 30,
+       "min": 9000,
+       "due": 6,
+       "ins": 0,
+       "color": 2
+      },
+      {
+       "id": "quinvar",
+       "onb": false,
+       "name": "Nueva f19",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"a0\",\"name\":\"Deuda 1\",\"type\":\"cuotas\",\"balance\":120000,\"apr\":0,\"min\":20000,\"due\":5,\"ins\":0,\"color\":1},{\"id\":\"a1\",\"name\":\"Deuda 2\",\"type\":\"card\",\"balance\":0,\"apr\":30,\"min\":9000,\"due\":6,\"ins\":0,\"color\":2},{\"id\":\"quinvar\",\"onb\":false,\"name\":\"Nueva f19\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f20",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false,
+    "pago": "50000"
+   },
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": false,
+    "txt": ""
+   },
+   "campos": {
+    "dBal": "0",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 50000,
+    "M1": 0,
+    "n": 1,
+    "saldos": [
+     0
+    ],
+    "porDeuda": [
+     0
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 0,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡50,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡50,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 50000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "cw9697e",
+       "onb": false,
+       "name": "Nueva f20",
+       "type": "card",
+       "balance": 0,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 0,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":50000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"cw9697e\",\"onb\":false,\"name\":\"Nueva f20\",\"type\":\"card\",\"balance\":0,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":0,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f21",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false
+   },
+   "antes": {
+    "B": 0,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡0",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡20,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 20000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡20,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡20,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 20000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "av5uq35",
+       "onb": false,
+       "name": "Nueva f21",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":20000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"av5uq35\",\"onb\":false,\"name\":\"Nueva f21\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f22",
+   "camino": "nueva",
+   "respuesta": "no",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true
+   },
+   "antes": {
+    "B": 0.006,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡0",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡20,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 20000.01,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 24,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡20,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡20,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 20000.01,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "036upyh",
+       "onb": false,
+       "name": "Nueva f22",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":20000.01,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"036upyh\",\"onb\":false,\"name\":\"Nueva f22\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f23",
+   "camino": "editar",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false
+   },
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [
+     0
+    ],
+    "porDeuda": [
+     0
+    ],
+    "n": 1,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": false,
+    "txt": ""
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 50000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡50,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡50,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 50000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "a0",
+       "name": "Deuda 1",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 5,
+       "ins": 0,
+       "color": 1,
+       "aprUnknown": false,
+       "aprAssumed": false,
+       "b0": 300000
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":50000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"a0\",\"name\":\"Deuda 1\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":5,\"ins\":0,\"color\":1,\"aprUnknown\":false,\"aprAssumed\":false,\"b0\":300000}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f24",
+   "camino": "nueva",
+   "respuesta": "no",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "150"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": true
+   },
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "150",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [
+    {
+     "texto": "Revisá la tasa: ¿es 150% al año?",
+     "si": "Sí",
+     "no": "Cambiar",
+     "fondoSi": "rgb(48, 77, 181)",
+     "fondoNo": "rgb(219, 229, 241)",
+     "claseSi": "btn",
+     "claseNo": "btn soft",
+     "hojaAbierta": true,
+     "nota": {
+      "vis": true,
+      "txt": "Tu pago al mes pasa a ₡70,000."
+     }
+    }
+   ],
+   "despues": {
+    "budget": 70000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [
+     {
+      "type": "card",
+      "balance": 300000,
+      "apr": 150,
+      "aprAssumed": false,
+      "min": 20000,
+      "ins": 0,
+      "budUp": "no"
+     }
+    ],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [
+     {
+      "msg": "Revisá la tasa: ¿es 150% al año?",
+      "ok": "Sí",
+      "danger": false,
+      "no": "Cambiar"
+     }
+    ],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "wjz31xq",
+       "onb": false,
+       "name": "Nueva f24",
+       "type": "card",
+       "balance": 300000,
+       "apr": 150,
+       "min": 20000,
+       "due": 10,
+       "ins": 0,
+       "b0": 300000,
+       "color": 0
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light",
+     "startAt": "2026-11-11"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"wjz31xq\",\"onb\":false,\"name\":\"Nueva f24\",\"type\":\"card\",\"balance\":300000,\"apr\":150,\"min\":20000,\"due\":10,\"ins\":0,\"b0\":300000,\"color\":0}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\",\"startAt\":\"2026-11-11\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f25",
+   "camino": "nueva",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "prestamo",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24",
+    "poliza": "20000"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false,
+    "guarda": false
+   },
+   "antes": {
+    "B": 50000,
+    "M0": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "n": 0,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": true,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡70,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "20,000"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 50000,
+    "M1": 0,
+    "n": 0,
+    "saldos": [],
+    "porDeuda": [],
+    "hojaAbierta": true,
+    "cuadroAbierto": false,
+    "nueva": [],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡50,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡50,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 50000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":50000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f26",
+   "camino": "editar",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "20000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false,
+    "pago": "50000",
+    "aviso": "50000"
+   },
+   "antes": {
+    "B": 60000,
+    "M0": 60000,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     60000
+    ],
+    "n": 1,
+    "Bm": "₡60,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡50,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "20,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 50000,
+    "M1": 20000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [],
+    "onb": [],
+    "toasts": [
+     "Tu pago al mes pasa a ₡50,000."
+    ],
+    "toastCalls": [
+     "Tu pago al mes pasa a ₡50,000."
+    ],
+    "asks": [],
+    "budgetM": "₡50,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡50,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": true,
+     "txt": "Tu pago al mes pasa a ₡50,000."
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 50000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "a0",
+       "name": "Deuda 1",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 20000,
+       "due": 5,
+       "ins": 0,
+       "color": 1,
+       "budUp": null
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":50000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"a0\",\"name\":\"Deuda 1\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":20000,\"due\":5,\"ins\":0,\"color\":1,\"budUp\":null}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f27",
+   "camino": "editar",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "55000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false,
+    "pago": "55000",
+    "aviso": "55000"
+   },
+   "antes": {
+    "B": 60000,
+    "M0": 60000,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     60000
+    ],
+    "n": 1,
+    "Bm": "₡60,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": true,
+    "txt": "Tu pago al mes pasa a ₡55,000."
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "55,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 55000,
+    "M1": 55000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     55000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [],
+    "onb": [],
+    "toasts": [
+     "Tu pago al mes pasa a ₡55,000."
+    ],
+    "toastCalls": [
+     "Tu pago al mes pasa a ₡55,000."
+    ],
+    "asks": [],
+    "budgetM": "₡55,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡55,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": true,
+     "txt": "Tu pago al mes pasa a ₡55,000."
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 55000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "a0",
+       "name": "Deuda 1",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 55000,
+       "due": 5,
+       "ins": 0,
+       "color": 1,
+       "budUp": {
+        "b0": 50000,
+        "b1": 55000
+       }
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":55000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"a0\",\"name\":\"Deuda 1\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":55000,\"due\":5,\"ins\":0,\"color\":1,\"budUp\":{\"b0\":50000,\"b1\":55000}}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  },
+  {
+   "id": "f28",
+   "camino": "editar",
+   "respuesta": "si",
+   "abrir": "consola",
+   "nueva": {
+    "tipo": "tarjeta",
+    "saldo": "300000",
+    "minimo": "70000",
+    "tasa": "24"
+   },
+   "modo": "hoy",
+   "apagado": false,
+   "esperado": {
+    "pregunta": false,
+    "pago": "70000"
+   },
+   "antes": {
+    "B": 50000,
+    "M0": 20000,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     20000
+    ],
+    "n": 1,
+    "Bm": "₡50,000",
+    "lang": "es",
+    "rojo": "rgb(179, 38, 30)",
+    "apagado": false
+   },
+   "hoja": {
+    "abierta": true,
+    "boton": true
+   },
+   "vis": {
+    "dName": true,
+    "dBal": true,
+    "dApr": true,
+    "dMin": true,
+    "dLeft": false,
+    "dIns": false,
+    "dDue": true
+   },
+   "nota": {
+    "vis": false,
+    "txt": ""
+   },
+   "campos": {
+    "dBal": "300,000",
+    "dApr": "24",
+    "dMin": "70,000",
+    "dLeft": "",
+    "dIns": "0"
+   },
+   "inquieto": [],
+   "preguntas": [],
+   "despues": {
+    "budget": 70000,
+    "M1": 70000,
+    "n": 1,
+    "saldos": [
+     300000
+    ],
+    "porDeuda": [
+     70000
+    ],
+    "hojaAbierta": false,
+    "cuadroAbierto": false,
+    "nueva": [],
+    "onb": [],
+    "toasts": [],
+    "toastCalls": [],
+    "asks": [],
+    "budgetM": "₡70,000",
+    "avisoEsperado": "Tu pago al mes pasa a ₡70,000.",
+    "lang": "es",
+    "toastFin": {
+     "on": false,
+     "txt": ""
+    }
+   },
+   "foto": {
+    "S": {
+     "lang": "es",
+     "cur": "₡",
+     "onboarded": true,
+     "name": "",
+     "nameAsked": true,
+     "salary": 1450000,
+     "hours": 87,
+     "essentials": 0,
+     "payday": 24,
+     "diaOk": true,
+     "budget": 70000,
+     "method": "snowball",
+     "planDone": false,
+     "debts": [
+      {
+       "id": "a0",
+       "name": "Deuda 1",
+       "type": "card",
+       "balance": 300000,
+       "apr": 24,
+       "min": 70000,
+       "due": 5,
+       "ins": 0,
+       "color": 1,
+       "budUp": {
+        "b0": 50000,
+        "b1": 70000
+       }
+      }
+     ],
+     "fund": {
+      "balance": 0,
+      "monthly": 0
+     },
+     "yearly": [],
+     "aguinaldo": 0,
+     "payments": [],
+     "nudge": {
+      "yp": "2026-11-24"
+     },
+     "tourStep": {
+      "t": "today",
+      "i": 0
+     },
+     "onbNo": true,
+     "toured": true,
+     "pro": {
+      "on": true,
+      "g": [],
+      "q": {
+       "on": false,
+       "a": 0
+      }
+     },
+     "proTour": 1,
+     "theme": "light"
+    },
+    "ls": {
+     "homecoming.v7.proto": "{\"lang\":\"es\",\"cur\":\"₡\",\"onboarded\":true,\"name\":\"\",\"nameAsked\":true,\"salary\":1450000,\"hours\":87,\"essentials\":0,\"payday\":24,\"diaOk\":true,\"budget\":70000,\"method\":\"snowball\",\"planDone\":false,\"debts\":[{\"id\":\"a0\",\"name\":\"Deuda 1\",\"type\":\"card\",\"balance\":300000,\"apr\":24,\"min\":70000,\"due\":5,\"ins\":0,\"color\":1,\"budUp\":{\"b0\":50000,\"b1\":70000}}],\"fund\":{\"balance\":0,\"monthly\":0},\"yearly\":[],\"aguinaldo\":0,\"payments\":[],\"nudge\":{\"yp\":\"2026-11-24\"},\"tourStep\":{\"t\":\"today\",\"i\":0},\"onbNo\":true,\"toured\":true,\"pro\":{\"on\":true,\"g\":[],\"q\":{\"on\":false,\"a\":0}},\"proTour\":1,\"theme\":\"light\"}"
+    },
+    "ss": {}
+   },
+   "errores": []
+  }
+ ]
+}

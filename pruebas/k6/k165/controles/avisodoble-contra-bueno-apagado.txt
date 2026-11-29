@@ -1,0 +1,71 @@
+app md5 3299dfbf · medido-k165-0-110.json (k165) · cruzado por Revisión · 29 nov, 7:00 a. m. hora de Costa Rica
+base: app md5 a79e8bd2 · medido-k165-apagado-0-300.json (k165, apagado) · OTRA app: lo que cambió fuera de K165 sale como diferencia
+escenarios: del 0 al 110 de los 300 de azar-165-300.json · NO ES LA CORRIDA ENTERA
+cuadran: 70 de 109 escenarios guardados (más 1 que no se guardaron, como se esperaba)
+el pago al mes guardado es el de la referencia: 100 de 100 (los demás son editar, donde la referencia no decide)
+comparados con la base, datos, avisos, la línea y las otras preguntas: 109 escenarios
+ramas (según la referencia con la pregunta prendida):
+  pregunta cerrar: 27
+  pregunta no: 5
+  pregunta si: 24
+  sin pregunta: hay_pago: 3
+  sin pregunta: hay_pago, subiria: 1
+  sin pregunta: nueva: 2
+  sin pregunta: nueva, sin_saldo: 4
+  sin pregunta: nueva, sin_saldo, hay_pago: 2
+  sin pregunta: nueva, subiria: 1
+  sin pregunta: sin_saldo: 20
+  sin pregunta: sin_saldo, hay_pago: 10
+  sin pregunta: sin_saldo, subiria: 3
+  sin pregunta: subiria: 7
+la línea de antes de guardar (deuda nueva): {('sube', 'línea'): 33, ('sube', 'sin línea'): 56, ('no sube', 'sin línea'): 11}
+avisos al guardar que vio la sonda: {'Tu pago al mes pasa a ₡594,279.': 1, 'Tu pago al mes pasa a ₡1,705,151.': 1, 'Your monthly payment becomes $1,836.': 1, 'Your monthly payment becomes $2,160.': 1, 'Tu pago al mes pasa a ₡665,863.': 1, 'Tu pago al mes pasa a ₡360,834.': 1, 'Tu pago al mes pasa a ₡1,545,433.': 1, 'Tu pago al mes pasa a ₡815,484.': 1, 'Your monthly payment becomes ₡392,117.': 1, 'Listo: ahora «Todas mis deudas» cuenta como una deuda tuya.': 2, 'Tu pago al mes pasa a $2,509.': 1, 'Tu pago al mes pasa a ₡1,700,240.': 1, 'Tu pago al mes pasa a ₡875,241.': 1, 'Tu pago al mes pasa a $1,409.': 1, 'Tu pago al mes pasa a ₡209,582.': 1, 'Done: “Todas mis deudas” now counts as one of your debts.': 1, 'Tu pago al mes pasa a $3,290.': 1, 'Tu pago al mes pasa a ₡11,985,056.': 1, 'Tu pago al mes pasa a ₡1,149,810.': 1, 'Tu pago al mes pasa a ₡1,103,668.': 1, 'Tu pago al mes pasa a ₡2,278,348.': 1, 'Tu pago al mes pasa a $824.': 1, 'Tu pago al mes pasa a ₡9,171,943.': 1, 'Tu pago al mes pasa a $491.': 1, 'Tu pago al mes pasa a ₡699,681.': 1, 'Tu pago al mes pasa a ₡1,435,003.': 1, 'Tu pago al mes pasa a ₡475,285.': 1, 'Your monthly payment becomes $6,967.': 1, 'Your monthly payment becomes ₡1,622,694.': 1, 'Tu pago al mes pasa a $1,369.': 1, 'Your monthly payment becomes ₡1,011,960.': 1, 'Tu pago al mes pasa a ₡1,249,373.': 1, 'Tu pago al mes pasa a ₡756,248.': 1, 'Your monthly payment becomes ₡1,217,137.': 1, 'Tu pago al mes pasa a ₡3,824,115.': 1, 'Tu pago al mes pasa a $4,469.': 1, 'Tu pago al mes pasa a ₡490,438.': 1, 'Tu pago al mes pasa a $630.': 1, 'Tu pago al mes pasa a ₡315,967.': 1}
+otras preguntas de la app (se contestó que sí): 7
+   z015 ['Check the rate: is it 101% a year?']
+   z022 ['Revisá la tasa: ¿es 120.5% al año?']
+   z037 ['Revisá la tasa: ¿es 120.5% al año?']
+   z061 ['Revisá la tasa: ¿es 120.5% al año?']
+   z088 ['Check the rate: is it 150% a year?']
+   z106 ['Revisá la tasa: ¿es 150% al año?']
+   z109 ['Revisá la tasa: ¿es 101% al año?']
+  no guardó: z095 no se guardó, como la base
+NO CUADRA z009 aviso: esperaba uno, «Tu pago al mes pasa a ₡594,279.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡594,279.', 'Tu pago al mes pasa a ₡594,279.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡594,279.': 1}, de menos {}
+NO CUADRA z010 aviso: esperaba uno, «Tu pago al mes pasa a ₡1,705,151.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡1,705,151.', 'Tu pago al mes pasa a ₡1,705,151.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡1,705,151.': 1}, de menos {}
+NO CUADRA z011 aviso: esperaba uno, «Your monthly payment becomes $1,836.»; la app lo pidió 2 veces: ['Your monthly payment becomes $1,836.', 'Your monthly payment becomes $1,836.'] | avisos distintos de la base: de más {'Your monthly payment becomes $1,836.': 1}, de menos {}
+NO CUADRA z016 aviso: esperaba uno, «Your monthly payment becomes $2,160.»; la app lo pidió 2 veces: ['Your monthly payment becomes $2,160.', 'Your monthly payment becomes $2,160.'] | avisos distintos de la base: de más {'Your monthly payment becomes $2,160.': 1}, de menos {}
+NO CUADRA z018 aviso: esperaba uno, «Tu pago al mes pasa a ₡665,863.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡665,863.', 'Tu pago al mes pasa a ₡665,863.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡665,863.': 1}, de menos {}
+NO CUADRA z021 aviso: esperaba uno, «Tu pago al mes pasa a ₡360,834.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡360,834.', 'Tu pago al mes pasa a ₡360,834.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡360,834.': 1}, de menos {}
+NO CUADRA z022 la pregunta de K165 salió 2 veces
+NO CUADRA z023 aviso: esperaba uno, «Tu pago al mes pasa a ₡1,545,433.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡1,545,433.', 'Tu pago al mes pasa a ₡1,545,433.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡1,545,433.': 1}, de menos {}
+NO CUADRA z027 aviso: esperaba uno, «Tu pago al mes pasa a ₡815,484.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡815,484.', 'Tu pago al mes pasa a ₡815,484.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡815,484.': 1}, de menos {}
+NO CUADRA z030 aviso: esperaba uno, «Your monthly payment becomes ₡392,117.»; la app lo pidió 2 veces: ['Your monthly payment becomes ₡392,117.', 'Your monthly payment becomes ₡392,117.'] | avisos distintos de la base: de más {'Your monthly payment becomes ₡392,117.': 1}, de menos {}
+NO CUADRA z032 aviso: esperaba uno, «Tu pago al mes pasa a $2,509.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a $2,509.', 'Tu pago al mes pasa a $2,509.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a $2,509.': 1}, de menos {}
+NO CUADRA z034 aviso: esperaba uno, «Tu pago al mes pasa a ₡1,700,240.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡1,700,240.', 'Tu pago al mes pasa a ₡1,700,240.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡1,700,240.': 1}, de menos {}
+NO CUADRA z035 aviso: esperaba uno, «Tu pago al mes pasa a ₡875,241.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡875,241.', 'Tu pago al mes pasa a ₡875,241.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡875,241.': 1}, de menos {}
+NO CUADRA z038 aviso: esperaba uno, «Tu pago al mes pasa a $1,409.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a $1,409.', 'Tu pago al mes pasa a $1,409.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a $1,409.': 1}, de menos {}
+NO CUADRA z041 aviso: esperaba uno, «Tu pago al mes pasa a ₡209,582.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡209,582.', 'Tu pago al mes pasa a ₡209,582.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡209,582.': 1}, de menos {}
+NO CUADRA z046 aviso: esperaba uno, «Tu pago al mes pasa a $3,290.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a $3,290.', 'Tu pago al mes pasa a $3,290.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a $3,290.': 1}, de menos {}
+NO CUADRA z047 aviso: esperaba uno, «Tu pago al mes pasa a ₡11,985,056.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡11,985,056.', 'Tu pago al mes pasa a ₡11,985,056.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡11,985,056.': 1}, de menos {}
+NO CUADRA z050 aviso: esperaba uno, «Tu pago al mes pasa a ₡1,149,810.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡1,149,810.', 'Tu pago al mes pasa a ₡1,149,810.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡1,149,810.': 1}, de menos {}
+NO CUADRA z052 aviso: esperaba uno, «Tu pago al mes pasa a ₡1,103,668.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡1,103,668.', 'Tu pago al mes pasa a ₡1,103,668.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡1,103,668.': 1}, de menos {}
+NO CUADRA z053 aviso: esperaba uno, «Tu pago al mes pasa a ₡2,278,348.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡2,278,348.', 'Tu pago al mes pasa a ₡2,278,348.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡2,278,348.': 1}, de menos {}
+NO CUADRA z054 aviso: esperaba uno, «Tu pago al mes pasa a $824.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a $824.', 'Tu pago al mes pasa a $824.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a $824.': 1}, de menos {}
+NO CUADRA z055 aviso: esperaba uno, «Tu pago al mes pasa a ₡9,171,943.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡9,171,943.', 'Tu pago al mes pasa a ₡9,171,943.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡9,171,943.': 1}, de menos {}
+NO CUADRA z056 aviso: esperaba uno, «Tu pago al mes pasa a $491.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a $491.', 'Tu pago al mes pasa a $491.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a $491.': 1}, de menos {}
+NO CUADRA z058 aviso: esperaba uno, «Tu pago al mes pasa a ₡699,681.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡699,681.', 'Tu pago al mes pasa a ₡699,681.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡699,681.': 1}, de menos {}
+NO CUADRA z059 aviso: esperaba uno, «Tu pago al mes pasa a ₡1,435,003.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡1,435,003.', 'Tu pago al mes pasa a ₡1,435,003.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡1,435,003.': 1}, de menos {}
+NO CUADRA z061 la pregunta de K165 salió 2 veces | aviso: esperaba uno, «Tu pago al mes pasa a ₡475,285.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡475,285.', 'Tu pago al mes pasa a ₡475,285.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡475,285.': 1}, de menos {}
+NO CUADRA z068 aviso: esperaba uno, «Your monthly payment becomes $6,967.»; la app lo pidió 2 veces: ['Your monthly payment becomes $6,967.', 'Your monthly payment becomes $6,967.'] | avisos distintos de la base: de más {'Your monthly payment becomes $6,967.': 1}, de menos {}
+NO CUADRA z069 aviso: esperaba uno, «Your monthly payment becomes ₡1,622,694.»; la app lo pidió 2 veces: ['Your monthly payment becomes ₡1,622,694.', 'Your monthly payment becomes ₡1,622,694.'] | avisos distintos de la base: de más {'Your monthly payment becomes ₡1,622,694.': 1}, de menos {}
+NO CUADRA z071 aviso: esperaba uno, «Tu pago al mes pasa a $1,369.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a $1,369.', 'Tu pago al mes pasa a $1,369.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a $1,369.': 1}, de menos {}
+NO CUADRA z081 aviso: esperaba uno, «Your monthly payment becomes ₡1,011,960.»; la app lo pidió 2 veces: ['Your monthly payment becomes ₡1,011,960.', 'Your monthly payment becomes ₡1,011,960.'] | avisos distintos de la base: de más {'Your monthly payment becomes ₡1,011,960.': 1}, de menos {}
+NO CUADRA z085 aviso: esperaba uno, «Tu pago al mes pasa a ₡1,249,373.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡1,249,373.', 'Tu pago al mes pasa a ₡1,249,373.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡1,249,373.': 1}, de menos {}
+NO CUADRA z086 aviso: esperaba uno, «Tu pago al mes pasa a ₡756,248.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡756,248.', 'Tu pago al mes pasa a ₡756,248.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡756,248.': 1}, de menos {}
+NO CUADRA z088 la pregunta de K165 salió 2 veces | aviso: esperaba uno, «Your monthly payment becomes ₡1,217,137.»; la app lo pidió 2 veces: ['Your monthly payment becomes ₡1,217,137.', 'Your monthly payment becomes ₡1,217,137.'] | avisos distintos de la base: de más {'Your monthly payment becomes ₡1,217,137.': 1}, de menos {}
+NO CUADRA z089 aviso: esperaba uno, «Tu pago al mes pasa a ₡3,824,115.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡3,824,115.', 'Tu pago al mes pasa a ₡3,824,115.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡3,824,115.': 1}, de menos {}
+NO CUADRA z092 aviso: esperaba uno, «Tu pago al mes pasa a $4,469.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a $4,469.', 'Tu pago al mes pasa a $4,469.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a $4,469.': 1}, de menos {}
+NO CUADRA z097 aviso: esperaba uno, «Tu pago al mes pasa a ₡490,438.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡490,438.', 'Tu pago al mes pasa a ₡490,438.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡490,438.': 1}, de menos {}
+NO CUADRA z102 aviso: esperaba uno, «Tu pago al mes pasa a $630.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a $630.', 'Tu pago al mes pasa a $630.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a $630.': 1}, de menos {}
+NO CUADRA z105 aviso: esperaba uno, «Tu pago al mes pasa a ₡315,967.»; la app lo pidió 2 veces: ['Tu pago al mes pasa a ₡315,967.', 'Tu pago al mes pasa a ₡315,967.'] | avisos distintos de la base: de más {'Tu pago al mes pasa a ₡315,967.': 1}, de menos {}
+NO CUADRA z106 la pregunta de K165 salió 2 veces
+resultado: 39 escenarios no cuadran (sale con 1)

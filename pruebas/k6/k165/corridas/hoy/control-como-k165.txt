@@ -1,0 +1,194 @@
+app md5 eacd3a13 · como-k165.json (k165) · cruzado por Revisión · 29 nov, 6:26 a. m. hora de Costa Rica
+base: app md5 eacd3a13 · medido-hoy-0-300.json (hoy) · la misma app
+escenarios: del 0 al 300 de los 300 de azar-165-300.json
+cuadran: 138 de 291 escenarios guardados (más 9 que no se guardaron, como se esperaba)
+el pago al mes guardado es el de la referencia: 212 de 263 (los demás son editar, donde la referencia no decide)
+comparados con la base, datos, avisos, la línea y las otras preguntas: 291 escenarios
+ramas (según la referencia con la pregunta prendida):
+  pregunta cerrar: 84
+  pregunta no: 18
+  pregunta si: 51
+  sin pregunta: hay_pago: 8
+  sin pregunta: hay_pago, subiria: 1
+  sin pregunta: nueva: 15
+  sin pregunta: nueva, sin_saldo: 7
+  sin pregunta: nueva, sin_saldo, hay_pago: 4
+  sin pregunta: nueva, subiria: 2
+  sin pregunta: sin_saldo: 53
+  sin pregunta: sin_saldo, hay_pago: 25
+  sin pregunta: sin_saldo, subiria: 3
+  sin pregunta: subiria: 20
+la línea de antes de guardar (deuda nueva): {('sube', 'línea'): 239, ('no sube', 'sin línea'): 24}
+avisos al guardar que vio la sonda: {'Listo: ahora «Todas mis deudas» cuenta como una deuda tuya.': 6, 'Done: “Todas mis deudas” now counts as one of your debts.': 3}
+otras preguntas de la app (se contestó que sí): 14
+   z015 ['Check the rate: is it 101% a year?']
+   z022 ['Revisá la tasa: ¿es 120.5% al año?']
+   z037 ['Revisá la tasa: ¿es 120.5% al año?']
+   z061 ['Revisá la tasa: ¿es 120.5% al año?']
+   z088 ['Check the rate: is it 150% a year?']
+   z106 ['Revisá la tasa: ¿es 150% al año?']
+   z109 ['Revisá la tasa: ¿es 101% al año?']
+   z170 ['Revisá la tasa: ¿es 150% al año?']
+  no guardó: z095 no se guardó, como la base
+  no guardó: z117 no se guardó, como la base
+  no guardó: z129 no se guardó, como la base
+  no guardó: z132 no se guardó, como la base
+  no guardó: z186 no se guardó, como la base
+  no guardó: z223 no se guardó, como la base
+  no guardó: z233 no se guardó, como la base
+  no guardó: z234 no se guardó, como la base
+  no guardó: z281 no se guardó, como la base
+NO CUADRA z002 pregunta: la app no preguntó; la referencia dice sí | pago: la app 133525.0; la referencia 95274 [B 95274, M0 0, M1 38251] | línea de antes: salió 'Your monthly payment becomes ₡133,525.' con la pregunta
+NO CUADRA z005 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1664276.0; la referencia 923953 [B 923953, M0 0, M1 740323] | línea de antes: salió 'Tu pago al mes pasa a ₡1,664,276.' con la pregunta
+NO CUADRA z006 pregunta: la app no preguntó; la referencia dice sí | pago: la app 928849.0; la referencia 800354 [B 800354, M0 0, M1 128495] | línea de antes: salió 'Your monthly payment becomes ₡928,849.' con la pregunta
+NO CUADRA z009 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡594,279.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡594,279.' con la pregunta
+NO CUADRA z010 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,705,151.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,705,151.' con la pregunta
+NO CUADRA z011 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes $1,836.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes $1,836.' con la pregunta
+NO CUADRA z013 pregunta: la app no preguntó; la referencia dice sí | pago: la app 610320.73; la referencia 610117.73 [B 610117.73, M0 0, M1 203] | línea de antes: salió 'Tu pago al mes pasa a ₡610,321.' con la pregunta
+NO CUADRA z014 pregunta: la app no preguntó; la referencia dice sí | pago: la app 3089.01; la referencia 3000.01 [B 3000.01, M0 0, M1 89] | línea de antes: salió 'Tu pago al mes pasa a $3,089.' con la pregunta
+NO CUADRA z016 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes $2,160.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes $2,160.' con la pregunta
+NO CUADRA z018 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡665,863.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡665,863.' con la pregunta
+NO CUADRA z021 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡360,834.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡360,834.' con la pregunta
+NO CUADRA z022 pregunta: la app no preguntó; la referencia dice sí | pago: la app 435958.0; la referencia 435957 [B 435957, M0 0, M1 1] | línea de antes: salió 'Tu pago al mes pasa a ₡435,958.' con la pregunta
+NO CUADRA z023 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,545,433.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,545,433.' con la pregunta
+NO CUADRA z024 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1313838.0; la referencia 1127708 [B 1127708, M0 0, M1 186130] | línea de antes: salió 'Tu pago al mes pasa a ₡1,313,838.' con la pregunta
+NO CUADRA z027 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡815,484.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡815,484.' con la pregunta
+NO CUADRA z028 pregunta: la app no preguntó; la referencia dice sí | pago: la app 768996.0; la referencia 480202 [B 480202, M0 0, M1 288794] | línea de antes: salió 'Tu pago al mes pasa a ₡768,996.' con la pregunta
+NO CUADRA z029 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1272681.0; la referencia 1076865 [B 1076865, M0 0, M1 195816] | línea de antes: salió 'Your monthly payment becomes ₡1,272,681.' con la pregunta
+NO CUADRA z030 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡392,117.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡392,117.' con la pregunta
+NO CUADRA z032 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $2,509.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $2,509.' con la pregunta
+NO CUADRA z034 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,700,240.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,700,240.' con la pregunta
+NO CUADRA z035 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡875,241.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡875,241.' con la pregunta
+NO CUADRA z038 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $1,409.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $1,409.' con la pregunta
+NO CUADRA z041 pregunta: la app no preguntó; la referencia dice sí | pago: la app 209582.01; la referencia 209582 [B 0.006, M0 0, M1 209582] | aviso: esperaba uno, «Tu pago al mes pasa a ₡209,582.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡209,582.' con la pregunta
+NO CUADRA z046 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $3,290.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $3,290.' con la pregunta
+NO CUADRA z047 pregunta: la app no preguntó; la referencia dice sí | pago: la app 12677549.0; la referencia 11985056 [B 692493, M0 0, M1 11985056] | aviso: esperaba uno, «Tu pago al mes pasa a ₡12,677,549.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡12,677,549.' con la pregunta
+NO CUADRA z050 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,149,810.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,149,810.' con la pregunta
+NO CUADRA z052 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,103,668.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,103,668.' con la pregunta
+NO CUADRA z053 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡2,278,348.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡2,278,348.' con la pregunta
+NO CUADRA z054 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $824.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $824.' con la pregunta
+NO CUADRA z055 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡9,171,943.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡9,171,943.' con la pregunta
+NO CUADRA z056 pregunta: la app no preguntó; la referencia dice sí | pago: la app 814.83; la referencia 491 [B 323.833, M0 0, M1 491] | aviso: esperaba uno, «Tu pago al mes pasa a $815.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $815.' con la pregunta
+NO CUADRA z057 pregunta: la app no preguntó; la referencia dice sí | pago: la app 4876.92; la referencia 4794.92 [B 4794.92, M0 0, M1 82] | línea de antes: salió 'Tu pago al mes pasa a $4,877.' con la pregunta
+NO CUADRA z058 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡699,681.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡699,681.' con la pregunta
+NO CUADRA z059 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,435,003.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,435,003.' con la pregunta
+NO CUADRA z060 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1493609.0; la referencia 1294155 [B 1294155, M0 0, M1 199454] | línea de antes: salió 'Tu pago al mes pasa a ₡1,493,609.' con la pregunta
+NO CUADRA z061 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡475,285.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡475,285.' con la pregunta
+NO CUADRA z068 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes $6,967.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes $6,967.' con la pregunta
+NO CUADRA z069 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1944550.14; la referencia 1622694 [B 321856.14, M0 0, M1 1622694] | aviso: esperaba uno, «Your monthly payment becomes ₡1,944,550.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,944,550.' con la pregunta
+NO CUADRA z071 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $1,369.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $1,369.' con la pregunta
+NO CUADRA z081 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡1,011,960.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,011,960.' con la pregunta
+NO CUADRA z082 pregunta: la app no preguntó; la referencia dice sí | pago: la app 700496.42; la referencia 432768.42 [B 432768.42, M0 0, M1 267728] | línea de antes: salió 'Tu pago al mes pasa a ₡700,496.' con la pregunta
+NO CUADRA z083 pregunta: la app no preguntó; la referencia dice sí | pago: la app 859963.0; la referencia 825572 [B 825572, M0 0, M1 34391] | línea de antes: salió 'Tu pago al mes pasa a ₡859,963.' con la pregunta
+NO CUADRA z085 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,249,373.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,249,373.' con la pregunta
+NO CUADRA z086 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡756,248.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡756,248.' con la pregunta
+NO CUADRA z087 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1088964.0; la referencia 869740 [B 869740, M0 0, M1 219224] | línea de antes: salió 'Tu pago al mes pasa a ₡1,088,964.' con la pregunta
+NO CUADRA z088 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡1,217,137.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,217,137.' con la pregunta
+NO CUADRA z089 pregunta: la app no preguntó; la referencia dice sí | pago: la app 4832702.0; la referencia 3824115 [B 1008587, M0 0, M1 3824115] | aviso: esperaba uno, «Tu pago al mes pasa a ₡4,832,702.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡4,832,702.' con la pregunta
+NO CUADRA z090 pregunta: la app no preguntó; la referencia dice sí | pago: la app 4119.85; la referencia 3332.85 [B 3332.85, M0 0, M1 787] | línea de antes: salió 'Tu pago al mes pasa a $4,120.' con la pregunta
+NO CUADRA z092 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $4,469.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $4,469.' con la pregunta
+NO CUADRA z096 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1070.78; la referencia 1069.78 [B 1069.78, M0 0, M1 1] | línea de antes: salió 'Your monthly payment becomes $1,071.' con la pregunta
+NO CUADRA z097 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡490,438.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡490,438.' con la pregunta
+NO CUADRA z100 pregunta: la app no preguntó; la referencia dice sí | pago: la app 931079.0; la referencia 930808 [B 930808, M0 0, M1 271] | línea de antes: salió 'Tu pago al mes pasa a ₡931,079.' con la pregunta
+NO CUADRA z102 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $630.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $630.' con la pregunta
+NO CUADRA z105 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡315,967.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡315,967.' con la pregunta
+NO CUADRA z106 pregunta: la app no preguntó; la referencia dice sí | pago: la app 805929.01; la referencia 640343.005 [B 640343.005, M0 0, M1 165586] | línea de antes: salió 'Tu pago al mes pasa a ₡805,929.' con la pregunta
+NO CUADRA z108 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1682367.27; la referencia 1485659.27 [B 1485659.27, M0 0, M1 196708] | línea de antes: salió 'Tu pago al mes pasa a ₡1,682,367.' con la pregunta
+NO CUADRA z111 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $7,012.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $7,012.' con la pregunta
+NO CUADRA z112 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $142.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $142.' con la pregunta
+NO CUADRA z113 pregunta: la app no preguntó; la referencia dice sí | pago: la app 543076.0; la referencia 484875 [B 484875, M0 0, M1 58201] | línea de antes: salió 'Your monthly payment becomes ₡543,076.' con la pregunta
+NO CUADRA z116 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $4,192.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $4,192.' con la pregunta
+NO CUADRA z121 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡841,602.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡841,602.' con la pregunta
+NO CUADRA z123 pregunta: la app no preguntó; la referencia dice sí | pago: la app 3329.31; la referencia 1678.31 [B 1678.31, M0 0, M1 1651] | línea de antes: salió 'Tu pago al mes pasa a $3,329.' con la pregunta
+NO CUADRA z125 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡843,431.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡843,431.' con la pregunta
+NO CUADRA z127 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡1,608,626.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,608,626.' con la pregunta
+NO CUADRA z128 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1470315.0; la referencia 995192 [B 995192, M0 0, M1 475123] | línea de antes: salió 'Tu pago al mes pasa a ₡1,470,315.' con la pregunta
+NO CUADRA z131 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡974,674.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡974,674.' con la pregunta
+NO CUADRA z133 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes $1,593.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes $1,593.' con la pregunta
+NO CUADRA z135 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,101,063.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,101,063.' con la pregunta
+NO CUADRA z136 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡20,393.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡20,393.' con la pregunta
+NO CUADRA z138 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡902,727.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡902,727.' con la pregunta
+NO CUADRA z141 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1756.44; la referencia 1247 [B 509.44, M0 0, M1 1247] | aviso: esperaba uno, «Tu pago al mes pasa a $1,756.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $1,756.' con la pregunta
+NO CUADRA z142 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡85,959.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡85,959.' con la pregunta
+NO CUADRA z143 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1354014.0; la referencia 896791 [B 457223, M0 0, M1 896791] | aviso: esperaba uno, «Your monthly payment becomes ₡1,354,014.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,354,014.' con la pregunta
+NO CUADRA z145 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,391,478.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,391,478.' con la pregunta
+NO CUADRA z148 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $5,310.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $5,310.' con la pregunta
+NO CUADRA z151 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡1,132,165.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,132,165.' con la pregunta
+NO CUADRA z154 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡6,241,751.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡6,061,945.' con la pregunta
+NO CUADRA z157 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes $1,838.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes $1,838.' con la pregunta
+NO CUADRA z162 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,210,682.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,210,682.' con la pregunta
+NO CUADRA z163 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1081735.0; la referencia 551636 [B 530099, M0 0, M1 551636] | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,081,735.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,081,735.' con la pregunta
+NO CUADRA z164 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡684,133.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡684,133.' con la pregunta
+NO CUADRA z168 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡605,148.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡605,148.' con la pregunta
+NO CUADRA z170 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $408.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $408.' con la pregunta
+NO CUADRA z171 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $4,635.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $4,635.' con la pregunta
+NO CUADRA z172 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡745,241.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡745,241.' con la pregunta
+NO CUADRA z173 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $4,692.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $4,692.' con la pregunta
+NO CUADRA z174 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes $3,095.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes $3,095.' con la pregunta
+NO CUADRA z175 pregunta: la app no preguntó; la referencia dice sí | pago: la app 2087.36; la referencia 1718.36 [B 1718.36, M0 0, M1 369] | línea de antes: salió 'Tu pago al mes pasa a $2,087.' con la pregunta
+NO CUADRA z177 pregunta: la app no preguntó; la referencia dice sí | pago: la app 3567036.0; la referencia 3324694 [B 242342, M0 0, M1 3324694] | aviso: esperaba uno, «Tu pago al mes pasa a ₡3,567,036.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡3,468,947.' con la pregunta
+NO CUADRA z178 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡710,503.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡710,503.' con la pregunta
+NO CUADRA z180 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡3,196,367.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡3,143,326.' con la pregunta
+NO CUADRA z183 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡1,272,257.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,272,257.' con la pregunta
+NO CUADRA z184 pregunta: la app no preguntó; la referencia dice sí | pago: la app 3327.36; la referencia 3075.36 [B 3075.36, M0 0, M1 252] | línea de antes: salió 'Your monthly payment becomes $3,327.' con la pregunta
+NO CUADRA z185 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡782,285.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡782,285.' con la pregunta
+NO CUADRA z188 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡215,827.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡215,827.' con la pregunta
+NO CUADRA z194 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡805,092.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡805,092.' con la pregunta
+NO CUADRA z195 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,319,897.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,319,897.' con la pregunta
+NO CUADRA z199 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,326,996.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,326,996.' con la pregunta
+NO CUADRA z200 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡777,467.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡777,467.' con la pregunta
+NO CUADRA z203 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡16,215,764.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡16,215,764.' con la pregunta
+NO CUADRA z204 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡1,296,666.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,296,666.' con la pregunta
+NO CUADRA z206 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡2,535,776.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡2,535,776.' con la pregunta
+NO CUADRA z208 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡3,186,829.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡3,186,829.' con la pregunta
+NO CUADRA z209 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡692,685.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡692,685.' con la pregunta
+NO CUADRA z210 pregunta: la app no preguntó; la referencia dice sí | pago: la app 3330.57; la referencia 2912.57 [B 2912.57, M0 0, M1 418] | línea de antes: salió 'Tu pago al mes pasa a $3,331.' con la pregunta
+NO CUADRA z211 pregunta: la app no preguntó; la referencia dice sí | pago: la app 174329.87; la referencia 126714.87 [B 126714.87, M0 0, M1 47615] | línea de antes: salió 'Tu pago al mes pasa a ₡174,330.' con la pregunta
+NO CUADRA z215 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $4,654.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $4,654.' con la pregunta
+NO CUADRA z216 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡269,164.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡269,164.' con la pregunta
+NO CUADRA z218 pregunta: la app no preguntó; la referencia dice sí | pago: la app 5971.06; la referencia 5494 [B 477.06, M0 0, M1 5494] | aviso: esperaba uno, «Tu pago al mes pasa a $5,971.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $5,971.' con la pregunta
+NO CUADRA z219 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡1,081,085.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,081,085.' con la pregunta
+NO CUADRA z220 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡850,444.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡850,444.' con la pregunta
+NO CUADRA z221 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡996,570.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡996,570.' con la pregunta
+NO CUADRA z222 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $2,527.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $2,527.' con la pregunta
+NO CUADRA z224 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $1,827.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $1,827.' con la pregunta
+NO CUADRA z227 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡508,686.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡508,686.' con la pregunta
+NO CUADRA z228 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡985,756.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡985,756.' con la pregunta
+NO CUADRA z232 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1631522.0; la referencia 1471685 [B 1471685, M0 0, M1 159837] | línea de antes: salió 'Tu pago al mes pasa a ₡1,631,522.' con la pregunta
+NO CUADRA z236 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1042741.0; la referencia 1042626 [B 1042626, M0 0, M1 115] | línea de antes: salió 'Tu pago al mes pasa a ₡1,042,741.' con la pregunta
+NO CUADRA z237 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,424,201.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,424,201.' con la pregunta
+NO CUADRA z241 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,084,613.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,084,613.' con la pregunta
+NO CUADRA z242 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $4,832.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $4,832.' con la pregunta
+NO CUADRA z243 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $2,871.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $2,871.' con la pregunta
+NO CUADRA z244 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡2,220,569.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡2,220,569.' con la pregunta
+NO CUADRA z245 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡594,425.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡594,425.' con la pregunta
+NO CUADRA z246 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡5,617,032.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡5,617,032.' con la pregunta
+NO CUADRA z250 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡4,115,745.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡4,115,745.' con la pregunta
+NO CUADRA z251 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡2,069,479.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡2,069,479.' con la pregunta
+NO CUADRA z252 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡9,703,998.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡9,703,998.' con la pregunta
+NO CUADRA z253 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,471,032.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,471,032.' con la pregunta
+NO CUADRA z254 pregunta: la app no preguntó; la referencia dice sí | pago: la app 878509.0; la referencia 584822 [B 584822, M0 0, M1 293687] | línea de antes: salió 'Tu pago al mes pasa a ₡878,509.' con la pregunta
+NO CUADRA z255 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡1,553,760.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,553,760.' con la pregunta
+NO CUADRA z258 pregunta: la app no preguntó; la referencia dice sí | pago: la app 7309066.0; la referencia 7134604 [B 174462, M0 0, M1 7134604] | aviso: esperaba uno, «Your monthly payment becomes ₡7,309,066.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡7,098,573.' con la pregunta
+NO CUADRA z262 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $3,542.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $3,542.' con la pregunta
+NO CUADRA z263 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a $3,496.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a $3,496.' con la pregunta
+NO CUADRA z264 pregunta: la app no preguntó; la referencia dice sí | pago: la app 703.56; la referencia 369.56 [B 369.56, M0 0, M1 334] | línea de antes: salió 'Your monthly payment becomes $704.' con la pregunta
+NO CUADRA z266 pregunta: la app no preguntó; la referencia dice sí | pago: la app 8250534.02; la referencia 7377864 [B 872670.02, M0 0, M1 7377864] | aviso: esperaba uno, «Your monthly payment becomes ₡8,250,534.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡8,250,534.' con la pregunta
+NO CUADRA z267 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡278,912.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡278,912.' con la pregunta
+NO CUADRA z268 pregunta: la app no preguntó; la referencia dice sí | pago: la app 8399997.0; la referencia 7590460 [B 809537, M0 0, M1 7590460] | aviso: esperaba uno, «Tu pago al mes pasa a ₡8,399,997.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡8,176,054.' con la pregunta
+NO CUADRA z269 pregunta: la app no preguntó; la referencia dice sí | pago: la app 303206.0; la referencia 189610 [B 113596, M0 0, M1 189610] | aviso: esperaba uno, «Tu pago al mes pasa a ₡303,206.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡303,206.' con la pregunta
+NO CUADRA z270 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡1,297,273.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡1,297,273.' con la pregunta
+NO CUADRA z273 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1578.92; la referencia 1306.92 [B 1306.92, M0 0, M1 272] | línea de antes: salió 'Tu pago al mes pasa a $1,579.' con la pregunta
+NO CUADRA z274 pregunta: la app no preguntó; la referencia dice sí | pago: la app 893818.0; la referencia 893817 [B 893817, M0 0, M1 1] | línea de antes: salió 'Tu pago al mes pasa a ₡893,818.' con la pregunta
+NO CUADRA z276 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1222541.55; la referencia 1222517.55 [B 1222517.55, M0 0, M1 24] | línea de antes: salió 'Tu pago al mes pasa a ₡1,222,542.' con la pregunta
+NO CUADRA z277 pregunta: la app no preguntó; la referencia dice sí | pago: la app 990362.0; la referencia 968385 [B 968385, M0 0, M1 21977] | línea de antes: salió 'Tu pago al mes pasa a ₡990,362.' con la pregunta
+NO CUADRA z280 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡732,611.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡732,611.' con la pregunta
+NO CUADRA z289 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡473,090.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡473,090.' con la pregunta
+NO CUADRA z290 pregunta: la app no preguntó; la referencia dice sí | pago: la app 1755140.0; la referencia 1472938 [B 1472938, M0 0, M1 282202] | línea de antes: salió 'Tu pago al mes pasa a ₡1,755,140.' con la pregunta
+NO CUADRA z291 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Tu pago al mes pasa a ₡488,512.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Tu pago al mes pasa a ₡488,512.' con la pregunta
+NO CUADRA z292 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes $1,745.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes $1,745.' con la pregunta
+NO CUADRA z294 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes $2,792.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes $2,792.' con la pregunta
+NO CUADRA z295 pregunta: la app no preguntó; la referencia dice sí | pago: la app 912189.0; la referencia 540224 [B 371965, M0 0, M1 540224] | aviso: esperaba uno, «Your monthly payment becomes ₡912,189.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡912,189.' con la pregunta
+NO CUADRA z297 pregunta: la app no preguntó; la referencia dice sí | aviso: esperaba uno, «Your monthly payment becomes ₡1,038,285.»; la app lo pidió 0 veces: [] | línea de antes: salió 'Your monthly payment becomes ₡1,038,285.' con la pregunta
+NO CUADRA z298 pregunta: la app no preguntó; la referencia dice sí | pago: la app 379479.0; la referencia 298755 [B 298755, M0 0, M1 80724] | línea de antes: salió 'Your monthly payment becomes ₡379,479.' con la pregunta
+resultado: 153 escenarios no cuadran (sale con 1)
