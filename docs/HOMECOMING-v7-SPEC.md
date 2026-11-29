@@ -3475,7 +3475,7 @@ Una vez cada vez que se abre el paso; no se repite sola. Un dedo de verdad sobre
 | `ct_debts3_t` | Atajo para «Ya pagué» | Shortcut for “I paid” |
 | `ct_debts3_b` | En la lista, deslizá una deuda a la izquierda y tocá «Ya pagué». Deslizar solo no anota nada. | In the list, swipe a debt to the left and tap “I paid”. Swiping alone records nothing. |
 
-El inglés lo revisa una persona antes de la beta, como los demás.
+El inglés lo revisa una persona antes de la beta, como los demás. _(Desde el 29 nov, Wil 07:59:57Z, «Sí, pero después de la beta»: la beta sale con el inglés como esté; la pasada de Marco, la decisión ING del 12 oct y las 42 frases con forma larga tiesa («do not», «is not», «that is»…) van a la lista de después de la beta. Ver 6v8.99.)_
 
 ### 6s.4 · Es de mentira
 No hace clic, no abre la hoja «Ya pagué» y no escribe en los datos. Solo se guarda lo que el recorrido ya guardaba (`S.tips`, `S.tourStep` y lo que la v7.70 ya escribe al abrir Deudas, como `swDay`); ningún dato de deudas, pagos ni plata. Al terminar, la fila queda como estaba: sin la clase de la demo, sin el círculo y cerrada. El «Ya pagué» de verdad sigue funcionando durante el paso: abre la hoja de siempre y el pago se anota solo si la persona lo guarda.
@@ -3573,7 +3573,7 @@ Idea de Wilmer (06:47:31Z): «preguntarle a la gente si pagaron todo y de ahí p
 
 **La cuenta de B (para Revisión, no construido).** Se guarda en el pago una marca `all:1`. Para esa deuda y ese mes, `monthPayments()` la da por pagada con lo pagado (`pend` = 0). El pago al mes que resta «Tu mes» este mes es `D' = D − Σ (parte − pagado)` de las deudas con la marca; «Lo que te queda» sube en esa diferencia. Lo que no pagaste no se pasa a otra deuda. El mes siguiente vuelve `D`. «Deshacer» del pago quita la marca. Lo revisa Revisión antes de construir, con estos puntos del revisor: `max(0, parte − pagado)` (un segundo pago el mismo mes); una deuda marcada y después quitada (`goneRows` no tiene parte); 6t.1 y `debtsDone` reescritos con `D'`; si las compras a cuotas entran o no; `mathcheck.py` y las pruebas de `monthParts` al día; que la marca `all:1` sobreviva la fusión del respaldo (`okShared` la deja pasar; la fusión de tres vías no se comprobó). `simulate` no se mueve con la marca; «Terminás» sí (6t.5, punto 7).
 
-**Texto nuevo** (ES y EN, regla 7): el título, las dos cajitas, «Faltan…», los botones y la línea chica de la opción que elija Wilmer. El inglés lo revisa una persona antes de la beta.
+**Texto nuevo** (ES y EN, regla 7): el título, las dos cajitas, «Faltan…», los botones y la línea chica de la opción que elija Wilmer. El inglés lo revisa una persona antes de la beta. _(Desde el 29 nov, Wil 07:59:57Z, «Sí, pero después de la beta»: la beta sale con el inglés como esté; la pasada de Marco, la decisión ING del 12 oct y las 42 frases con forma larga tiesa («do not», «is not», «that is»…) van a la lista de después de la beta. Ver 6v8.99.)_
 
 ### 6t.5 · Revisión 2 (28 oct, 07:03Z, `/mnt/project-files/revision/v770-revision-6t-r2-2026-10-28.md`): lo que entra antes de construir
 1. **Con una deuda marcada «Sí, era todo», 6t.1 usa `D'` en vez de `D`** (bloqueaba): «Pagado ✓» −`p` con `p = min(P, D')`; «Por pagar» −(`D'` − round(`p`)); la condición `P ≥ D'`; y `debtsDone` = hay filas, todas pagadas (una marcada cuenta como pagada) y Σ `paidTotal` ≥ `D'` − 0,5. La barra de deudas del PRO y la quincena usan `monthParts().debt` = `D'`. `monthParts({budget})` de Armá tu plan sigue con `D` (es el plan de los meses que vienen).
@@ -9302,3 +9302,10 @@ Si falta una, todo queda como hoy (D8, con la línea de antes de guardar).
 - Con «Todas mis deudas» o «Faltan de anotar» con saldo, o con una deuda propia con saldo: no pregunta (D8 como hoy).
 
 `window.__v8PreguntaPago = false` lo apaga y deja lo de hoy.
+
+### 6v8.99 · La pasada de Marco por el inglés va después de la beta (P217)
+De dónde viene: tarjeta de la directora, Wil 29 nov 07:59:57Z, «Sí, pero después de la beta», a «¿Sigue en pie que Marco revise el inglés una vez antes de la beta?». Pasado por Tablero; base en `TARJETAS-3.md` de Revisión, puntos 2 y 3 (md5 b7ce415f).
+1. La beta sale con el inglés como esté. Lo que dicen 6s.3 y 6t.4 («El inglés lo revisa una persona antes de la beta») queda para después de la beta.
+2. Van también a la lista de después: la decisión ING del 12 oct («Una pasada con el grande y después Marco, una vez…») y las 42 claves en inglés con forma larga que suena tiesa («do not», «is not», «that is» o parecidas), que esperan esa pasada.
+3. Los textos en inglés que Wil ya votó (por ejemplo t4, 6v8.89, y «Más natural» de la tanda 3) entran en la beta como se votaron. Ningún texto cambia por este punto.
+
