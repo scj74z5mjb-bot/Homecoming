@@ -64,8 +64,8 @@ Total: 84 filas abiertas o en curso.
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)
-- K165: Primera deuda tras quedarse sin ninguna: revisada en xhigh y por Fable; el Constructor aplica K178 y el menor 2, y une
-- K178: Doble toque en «Guardar» contesta la pregunta de K165: arreglo de 700 ms bajo 6v8.19 b (decisión de la directora, sin tarjeta)
+- K165: Primera deuda tras quedarse sin ninguna: unida (47f75aa4); espera que Revisión confirme y a Fable
+- K178: Doble toque en «Guardar»: construida bajo 6v8.19 c (1fdc23ea); espera a Revisión
 - K171: Poner al día k040_quincena.py para la v8
 - K173: «Guardar» azul de 52 px en cinco hojas
 - K116: E2: paso 5 dice «pagos distintos» sin serlo

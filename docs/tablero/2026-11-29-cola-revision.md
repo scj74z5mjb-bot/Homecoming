@@ -23,7 +23,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (32)
+## A. Revisión es lo próximo (34)
 
 **Construidas en la v8 y sin informe.** Casi todas son de la unión cfb8a11e o de antes:
 - **Construidas en la punta 759e9486 (14:37Z):** K104 (parche unido, 9fb94a34; Revisión 2 revisó el parche, falta la unión), K116 (3e5b3fae), K117 y K168 (d63183cc; se cierran juntas, Revisión en high), K171 (9cdc9390, la prueba de K040) y K173 (d0169530, cinco hojas).
@@ -34,8 +34,9 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 **Sin construcción:**
 - **K063:** el inventario completo de cifras con prueba. Falta desde el 9 nov.
 - K180, K181 y K182 (14:55Z, según la directora): Revisión 2 las ve adelante de su cola. K180 es la pista de plata de onb_k2a; K181, el verde de K023b; K182, el salto de 10 px de tourtest.
+- K165 y K178 (15:42Z, según el Constructor; commits comprobados): K165 unida en 47f75aa4 con el menor 2 en 1e53c335, y K178 construida (spec 0de2f127, código 1fdc23ea). Revisión confirma la unión; Fable ve K165.
 
-## B. Revisión va después de otro paso (21)
+## B. Revisión va después de otro paso (19)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11).
@@ -49,8 +50,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - K164: color.py.
 - P209: el resto de la auditoría.
 - P194: el día de la beta.
-- K165: construida en un árbol aparte; Revisión la revisó en xhigh y Fable también (14:48Z, según la directora). El Constructor aplica el arreglo de K178 y, en un commit aparte, el menor 2 (`k165Resp` vieja), y une; después Revisión confirma la unión.
-- K178: el doble toque en «Guardar». La directora decidió el arreglo bajo 6v8.19 b, sin tarjeta (14:48Z). Lo aplica el Constructor con K165; Revisión lo confirma con la unión.
 - K176: sale de la referencia de K165; se mide cuando K165 esté construida.
 
 ## C. Sin aclarar (2)
