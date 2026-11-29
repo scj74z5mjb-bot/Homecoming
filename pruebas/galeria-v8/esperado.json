@@ -1048,52 +1048,6 @@
    "terminadas"
   ]
  },
- "album": {
-  "id": [
-   "hoja:album"
-  ],
-  "aplica": [
-   "ahorro-0",
-   "base",
-   "cuatro-deudas",
-   "cuotas",
-   "dolares",
-   "dos-caminos",
-   "faltan-de-anotar",
-   "fila-mayor",
-   "hipoteca",
-   "ingles",
-   "mas-tarde",
-   "muchas-deudas",
-   "no-alcanza",
-   "pro",
-   "sin-datos",
-   "terminadas"
-  ]
- },
- "stk": {
-  "id": [
-   "hoja:ach_plan"
-  ],
-  "aplica": [
-   "ahorro-0",
-   "base",
-   "cuatro-deudas",
-   "cuotas",
-   "dolares",
-   "dos-caminos",
-   "faltan-de-anotar",
-   "fila-mayor",
-   "hipoteca",
-   "ingles",
-   "mas-tarde",
-   "muchas-deudas",
-   "no-alcanza",
-   "pro",
-   "sin-datos",
-   "terminadas"
-  ]
- },
  "settings": {
   "id": [
    "ajustes"
@@ -1441,7 +1395,8 @@
  },
  "conf-quitar": {
   "id": [
-   "confirmacion:remove_confirm"
+   "confirmacion:remove_confirm",
+   "confirmacion:remove_confirm_onb"
   ],
   "aplica": [
    "ahorro-0",
@@ -1842,8 +1797,7 @@
    "mas-tarde",
    "muchas-deudas",
    "no-alcanza",
-   "pro",
-   "terminadas"
+   "pro"
   ]
  },
  "tour-today-6": {
@@ -1892,7 +1846,6 @@
    "muchas-deudas",
    "no-alcanza",
    "pro",
-   "sin-datos",
    "terminadas"
   ]
  },
@@ -2066,7 +2019,6 @@
    "muchas-deudas",
    "no-alcanza",
    "pro",
-   "sin-datos",
    "terminadas"
   ]
  },
@@ -2093,28 +2045,6 @@
   ]
  },
  "tour-progress-5": {
-  "id": [
-   "recorrido:progress:4"
-  ],
-  "aplica": [
-   "ahorro-0",
-   "base",
-   "cuatro-deudas",
-   "cuotas",
-   "dolares",
-   "dos-caminos",
-   "faltan-de-anotar",
-   "fila-mayor",
-   "hipoteca",
-   "ingles",
-   "mas-tarde",
-   "muchas-deudas",
-   "no-alcanza",
-   "pro",
-   "terminadas"
-  ]
- },
- "tour-progress-6": {
   "id": [],
   "aplica": []
  },
