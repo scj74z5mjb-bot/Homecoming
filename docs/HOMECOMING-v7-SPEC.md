@@ -9277,10 +9277,10 @@ Proceso: este punto se escribe antes del código; Revisión escribe su referenci
 - `N` (lo de hoy, D8): `max(B, cents(M1 + max(0, B − M0)))`.
 
 **Cuándo sale la pregunta (las cuatro a la vez)**
-1. Se guarda una deuda nueva en la hoja «Nueva deuda» (`debtSave` sin una deuda ya guardada), venga de donde venga el botón que la abrió. Editar una deuda no pregunta nunca.
+1. Se guarda una deuda nueva en la hoja «Nueva deuda» (`debtSave` sin una deuda ya guardada), venga de donde venga el botón que la abrió (Wil 29 nov 07:17:41Z, «Sí, las dos»). Editar una deuda no pregunta nunca.
 2. Antes de guardar, ninguna deuda tiene saldo (la de la bienvenida tampoco).
 3. `B > 0.005` (ya hay un pago al mes).
-4. Con lo de hoy el pago subiría: `N > B + 0.005`. Si no subiría (por ejemplo, la deuda nueva tiene saldo 0), no hay nada que preguntar y queda como hoy.
+4. Con lo de hoy el pago subiría: `N > B + 0.005` (Wil 29 nov 07:17:41Z, «Sí, las dos»). Si no subiría (por ejemplo, la deuda nueva tiene saldo 0), no hay nada que preguntar y queda como hoy.
 Si falta una, todo queda como hoy (D8, con la línea de antes de guardar).
 
 **La pregunta.** El cuadro de confirmación que ya existe (`ask`), con:
@@ -9289,7 +9289,7 @@ Si falta una, todo queda como hoy (D8, con la línea de antes de guardar).
 - Mientras se cumplen las cuatro condiciones, la línea «Tu pago al mes pasa a {amount}.» (`dBudNote`) no sale antes de guardar: la pregunta la reemplaza.
 
 **Qué da cada respuesta (la deuda se guarda igual en los dos casos)**
-- «Sí, la incluye»: el pago al mes queda en `Y = max(B, M1)`: se queda `B`, y si queda por debajo de los mínimos sube a los mínimos (regla de K, 2 oct). Sin aviso nuevo.
+- «Sí, la incluye»: el pago al mes queda en `Y = max(B, M1)`: se queda `B`, y si queda por debajo de los mínimos sube a los mínimos (regla de K, 2 oct). Si sube (`Y > B + 0.005`), al guardar sale el aviso `sh_debt_budget_up` («Tu pago al mes pasa a {amount}.», con `Y`) (Wil 29 nov 07:17:47Z, «Sí, avisar»). Si no sube, sin aviso.
 - «No, es aparte», o cerrar el cuadro sin escoger (tocar el fondo, Escape, atrás: el cuadro contesta «no», `answer(false)`): el pago queda en `N`, como hoy. Al guardar sale el aviso `sh_debt_budget_up` («Tu pago al mes pasa a {amount}.», con `N`), que en este camino hoy no salía.
 - Ningún otro dato cambia por la respuesta: no se guarda marca de la respuesta, y lo demás que hace «Guardar» (fecha de inicio 6bu.18, `dropOnb`, el piso `S.budget ≥ mins()`) queda como hoy.
 - Un segundo toque en «Guardar» con la pregunta abierta no guarda dos veces (6v8.19).
@@ -9297,8 +9297,8 @@ Si falta una, todo queda como hoy (D8, con la línea de antes de guardar).
 **Ejemplos (los de la tarjeta; la referencia los tiene que dar)**
 - Sin datos (quitada «Todas mis deudas»), `B` ₡50,000; deuda nueva saldo ₡300,000, mínimo ₡20,000: pregunta «Anotaste que pagás ₡50,000 al mes…». «Sí»: ₡50,000 (Tu mínimo ₡20,000, Lo de más ₡30,000). «No» o cerrar: ₡70,000 y el aviso «Tu pago al mes pasa a ₡70,000.».
 - Terminadas, `B` ₡520,000, la misma deuda: «Sí» ₡520,000; «No» ₡540,000.
-- `B` ₡10,000 con la misma deuda: «Sí» ₡20,000 (sube a los mínimos); «No» ₡30,000.
-- Dólares, `B` $100.50, deuda nueva saldo $3,000, mínimo $25: «Sí» $100.50; «No» $125.50. Ojo: `dueMin` sube cada mínimo a la unidad entera (con mínimo $25.25 cuenta $26 y «No» da $126.50); eso es de antes y no cambia.
+- `B` ₡10,000 con la misma deuda: «Sí» ₡20,000 (sube a los mínimos) y el aviso «Tu pago al mes pasa a ₡20,000.»; «No» ₡30,000 y el aviso con ₡30,000.
+- Dólares, `B` $100.50, deuda nueva saldo $3,000, mínimo $25: «Sí» $100.50; «No» $125.50. Ojo: `dueMin` sube cada mínimo a la unidad entera (con mínimo $25.25 cuenta $26 y «No» da $126.50); eso es de antes y no cambia. Corrido en 243c048f (29 nov, `dueMin` y `minUp` en la página, saldo $3,000): $25.25 da 26, $25 da 25, $25.001 da 25 (margen de 0.005), en tarjeta y préstamo; con el saldo más el interés del mes menor que el mínimo cuenta eso (saldo 3,000, mínimo 20,000.4: 3,060).
 - Con «Todas mis deudas» o «Faltan de anotar» con saldo, o con una deuda propia con saldo: no pregunta (D8 como hoy).
 
 `window.__v8PreguntaPago = false` lo apaga y deja lo de hoy.
