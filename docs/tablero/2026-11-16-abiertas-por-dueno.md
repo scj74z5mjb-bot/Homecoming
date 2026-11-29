@@ -98,7 +98,7 @@ Total: 88 filas abiertas o en curso.
 - K157: Los 49 bajos: 14 para tarjeta, 3 al constructor, 24 a la sección 5
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
-- P214: Comparar modelos para cada tarea (hilo propio)
+- P215: Modelos por tarea: pasar las decisiones de Wil a las instrucciones (espera a Wil)
 
 ## Wil (2)
 

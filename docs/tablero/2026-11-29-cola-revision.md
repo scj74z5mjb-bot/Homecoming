@@ -61,4 +61,4 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Esperan a Wil:** P212, P190, K160, K162 y K166.
 - **Esperan a Diseño o a Fable:** K139, P133, P134, P137 y P169.
 - **Esperan al constructor o a App, sin pasar por Revisión:** K163, K167, P180, P119, K076, K077 y K078.
-- **Coordinación o fuera de la app:** P191, P188, P139 y P214 (comparar modelos, 07:30Z). P213, el barrido, quedó hecha a las 07:29Z.
+- **Coordinación o fuera de la app:** P191, P188, P139 y P215 (modelos por tarea; P214 quedó hecha a las 07:44Z). P213, el barrido, quedó hecha a las 07:29Z.
