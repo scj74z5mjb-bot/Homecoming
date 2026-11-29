@@ -1,32 +1,27 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 80 filas abiertas o en curso.
+Total: 67 filas abiertas o en curso.
 
-## App (7)
+## App (5)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
 - K076: Nombres de modelo que ya estaban en el repo
 - K077: m-02 ya no vigila el presupuesto
 - K078: Sondas viejas de rev761 se caen
 - K104: «Todas de una vez» y faltan ₡8,240 (caso nuevo d1_wmore5, al Constructor)
-- P130: Quitar nombres de marca (BCR)
-- P144: Día de pago con el selector del iPhone
 
-## Diseño (10)
+## Diseño (7)
 
 - K139: Revisión de Fable antes de beta-prueba
 - P133: Bienvenida con objetos flotando y más íconos (en curso)
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
-- P200: Los mismos datos se llaman distinto en dos pantallas (en curso)
 - P205: El aviso «No se pudo guardar» no dice qué hacer
-- P206: «Lo que te queda» necesita una explicación larga (en curso)
-- P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (45)
+## App · constructor v8 (37)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -44,24 +39,14 @@ Total: 80 filas abiertas o en curso.
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
-- P198: «Borrar» no se ve como una acción que no se deshace (en curso)
 - P199: El mensaje de error sale lejos del campo (en curso)
-- P208: Bienvenida: números más grandes (en curso)
 - P209: Aplicar la auditoría de las instrucciones (en curso)
 - K133: Una sola compra a cuotas: el nombre se parte en dos renglones
 - K134: Pruebas viejas que rompió «Sin PRO»
 - K123: 116-Q54: el saldo baja dos veces
-- P173: ¿«Monto (₡)» pasa a «Monto»?
-- P149: Doble toque en «No, me falta pagar»
-- P155: Progreso: «Anotar lo básico» como fila del ahorro
-- P159: Tasa que no se sabe: un día arriba, después en los pasos (en curso)
-- P170: Ajustes «Tus números a la vista»
 - P176: Beta gratis con todo el PRO prendido
-- P175: El consejo de Hoy, sin caja
 - P178: «Lo básico» sin grupos: número y barra
 - P180: Sin PRO: «Lo que viene» al pie de Ajustes, con flechita (después de la capa 82)
-- P183: «Datos de ejemplo» fuera de la beta pública (quedan en el enlace de Wil)
-- P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K165: Primera deuda tras quedarse sin ninguna: unida y confirmada por Revisión; espera a Fable
 - K171: Poner al día k040_quincena.py para la v8
@@ -72,6 +57,8 @@ Total: 80 filas abiertas o en curso.
 - K187: Historial: el fondo del pago marcado (6p.9 c): construida, espera a Revisión
 - K188: K182 en Safari: la letra carga tarde; reforzar k182_tamanos (construida, espera a Revisión)
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
+- P206: «Lo que te queda» necesita una explicación larga (en curso)
+- P207: Una frase que no se entiende a la primera (en curso)
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
 ## App + Revisión (0)
