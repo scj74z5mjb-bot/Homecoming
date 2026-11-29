@@ -33,7 +33,7 @@ async function abrir(br, file, w, th) {
 // lee los pasos que TIPS define y cuáles encuentran su elemento, sin abrir el recorrido
 const ESTATICO = tb => {
   if (!TIPS[tb]) return null;
-  return TIPS[tb]().map(x => { const el = document.querySelector(x.sel) || (x.alt ? document.querySelector(x.alt) : null);
+  return TIPS[tb]().map(x => (x && x.t === 'ct_mn1f_t' ? Object.assign({}, x, { t: 'ct_mn1_t' }) : x)).map(x => { // 6v8.89 (t4, Wil 25 y 29 nov): con «No alcanza por» el paso 1 de Tu plata cambia solo de clave y de texto const el = document.querySelector(x.sel) || (x.alt ? document.querySelector(x.alt) : null);
     return { t: x.t, sel: x.sel, alt: x.alt || '', hay: !!el }; });
 };
 // corre el recorrido y anota cada paso que de verdad sale
@@ -42,12 +42,12 @@ const CORRER = async tb => {
   startTour(tb); await espera(900);
   const pasos = []; let guard = 0;
   while (typeof tourI === 'number' && tourI >= 0 && tourI < tourL.length && guard++ < 20) {
-    const x = tourL[tourI], el = tourEl(); const p = { i: tourI, t: x.t, sel: x.sel };
+    const x = tourL[tourI], el = tourEl(); const p = { i: tourI, t: x.t === 'ct_mn1f_t' ? 'ct_mn1_t' : x.t, sel: x.sel }; // 6v8.89: la misma clave que en la v7
     // fila 39 (6v8.29): lo que la v7 trae en el globo «Esto pagás / al mes» y en la fila «Lo que te queda» (#mnTot), para perdonar solo eso
     p.tag = [...document.querySelectorAll('.tour-tag')].flatMap(g => g.innerText.toLowerCase().split('\n').map(s => s.replace(/\s+/g, ' ').trim())).filter(Boolean);
     if (x.t === 'ct_mn2_t') { const tot = document.getElementById('mnTot'); p.tot = tot ? tot.innerText.toLowerCase().split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean) : []; p.totVe = !!(tot && tot.getClientRects().length); }
     if (x.t === 'pro_t1_t') p.proSel = x.sel;
-    if (x.t === 'ct_mn1_t' && x.sel !== '#mnTop') { const mn = document.getElementById('mnTop'); p.mn = mn ? mn.innerText.toLowerCase().replace(/\s+/g, ' ') : ''; } // ver abajo
+    if (p.t === 'ct_mn1_t' && x.sel !== '#mnTop') { const mn = document.getElementById('mnTop'); p.mn = mn ? mn.innerText.toLowerCase().replace(/\s+/g, ' ') : ''; } // ver abajo
     p.txt = el ? [...new Set(el.innerText.toLowerCase().split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(s => s.length > 1 && s !== '›'))] : [];
     if (!el) p.problema = 'sin elemento';
     else {
