@@ -26,7 +26,7 @@ Total: 84 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (48)
+## App · constructor v8 (47)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -71,9 +71,8 @@ Total: 84 filas abiertas o en curso.
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K117: H6: 400 nueves dicen «mayor que cero» (atada a K168)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
-- K180: onb_k2a e_cola: pista de plata, a Revisión 2; fechaquieta vieja
-- K181: El nombre de las filas con ✓ de «Tu mes» no sale en verde (a Revisión 2)
-- K182: Salto de 10 px al cerrar el recorrido de Deudas a 390 (a Revisión 2)
+- K181: El nombre de las filas con ✓ de «Tu mes» no sale en verde (arreglo bajo K023b)
+- K182: Salto de 10 px al cerrar el recorrido de Deudas a 390 (arreglo bajo 6l G)
 - K183: Comprobar las pistas de prueba vieja y las 2 sin causa
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
@@ -97,7 +96,7 @@ Total: 84 filas abiertas o en curso.
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
-## Wil (8)
+## Wil (9)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -107,6 +106,7 @@ Total: 84 filas abiertas o en curso.
 - K101: «·» colgando en Deudas a 320 px (sección 5)
 - K179: Las dos cuentas de D1 con el pago de la bienvenida (tarjeta cuando Wil vuelva)
 - K177: Orden entre la pregunta de la tasa y la de K165 (sección 5, candidata)
+- K180: Últimos meses de «Faltan de anotar»: pago mayor al saldo, «Tus pagos» contra las paradas, cola de ₡26 (tarjeta de la directora)
 
 ## Kimi (2)
 
