@@ -418,7 +418,8 @@ async def c_proximo(N, R):
         I = await I18N(pg, e['lang'])
         x = await pg.evaluate("()=>{const f=document.querySelector('.focus-card');if(!f)return null;const b=f.querySelector('.big'),eb=f.querySelector('.eyebrow'),l=f.querySelector('.linea');"
                               "return {eb:eb&&eb.innerText,big:b&&b.innerText,linea:l&&l.innerText}}")
-        ok(R, f'rotulo_{tg}', x and norm(x['eb']) == norm(I['eb_next']), x)
+        # la v8 pone el rótulo en mayúsculas con CSS (innerText da «TU PRÓXIMO PAGO»): se compara sin mayúsculas
+        ok(R, f'rotulo_{tg}', x and norm(x['eb']).casefold() == norm(I['eb_next']).casefold(), x)
         ok(R, f'proximo_{tg}', x and norm(x['big']) == money(monto) and nombre in norm(x['linea']), {'visto': x, 'esperado': money(monto), 'deuda': nombre})
         await texto_limpio(pg, R, 'hoy')
 
