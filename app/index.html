@@ -2819,6 +2819,13 @@ html:not([data-k173="no"]) #sheet #sheetBody :is([data-action="budget-save"],[da
   background:var(--apricot);color:var(--on-apricot);border:0;min-height:56px;border-radius:999px;font:700 17px/24px var(--cr-ui)}
 html:not([data-k173="no"]) #sheet #sheetBody :is([data-action="budget-save"],[data-action="ess-save"],[data-action="debt-save"],[data-action="yearly-save"],[data-action="fund-save"]):disabled{
   background:var(--cr-apri-off);color:var(--cr-on-apri-off)}
+
+/* v8 · v8/css/99m-nombre-verde.css */
+/* spec 6v8.104 (K181; voto K023b, Wil 11 nov 22:13:28Z, opción 4: «El nombre sigue en verde»): en «Tu mes», el nombre de las filas con ✓
+   vuelve a --green. La regla de filas del Corredor (01-corredor.css, «filas») pinta la fila entera con --cr-ink y le ganaba a .ok.
+   Solo el nombre: el monto y la flecha siguen en --text y la línea chica en gris (tiene su propio color). Ningún color nuevo; sin texto nuevo.
+   Interruptor para las pruebas: <html data-k181="no"> la apaga. */
+html:not([data-k181="no"]) #view #payOrder .row-btn.ok .name{color:var(--green)}
 /*v8:css:fin*/
 </style>
 </head>
