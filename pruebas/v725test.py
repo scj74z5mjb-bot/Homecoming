@@ -317,7 +317,7 @@ async def main():
     await estado(pg,"S.budget=0",tb='debts')
     R['rev_budget0_gap']=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Faltan ₡435,500')")
     await estado(pg,"S.debts=[{id:'x',name:'Grande',type:'loan',balance:10000000,apr:20,min:150000,due:10,ins:20000}];S.payments=[];S.budget=170000",tb='debts')
-    R['rev_polizas_text']=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('los intereses y las pólizas (unos ₡186,667)')")
+    R['rev_polizas_text']=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').toLowerCase().includes('los intereses y las pólizas (unos ₡186,667 al mes)')")  # 6v8.76 (Wil 24 nov 19:00:47Z): la frase empieza con «Los intereses y las pólizas» y dice «(unos {interest} al mes)»; se compara sin mayúsculas
     # deshacer no se lleva el sticker del ahorro ni el guardado al subir el salario
     await estado(pg,"S.fund.balance=800000;S.salary=5000000",tb='progress')
     R['rev_earned_before']=await pg.evaluate("['fund2','h40'].every(id=>S.earned.includes(id))") is False  # con estos datos no se ganan al entrar
@@ -330,7 +330,8 @@ async def main():
     # fecha vacía o futura: hoy; aviso de horas = vista previa = lo que suben las horas en casa (también con fecha vieja); no sube la página
     await estado(pg,"",tb='today')
     await pg.evaluate("window._t=[];const o=toast;toast=m=>{_t.push(m);o(m)}")
-    await pg.evaluate("document.getElementById('untilCard').scrollIntoView()"); await pg.wait_for_timeout(200); y0=await pg.evaluate("scrollY")
+    # v8: Hoy es más corto (baja 81 px); se arranca desde el final de la página, sin el deslizado suave
+    await pg.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})"); await pg.wait_for_timeout(200); y0=await pg.evaluate("scrollY")
     await pg.evaluate("shMonth()"); await pg.wait_for_timeout(300)  # v7.52 · Hoy A: la lista del mes vive en su hoja; la página de abajo no se mueve
     await pg.click('#mpPay'); await pg.wait_for_timeout(350)
     await pg.fill('#pTotal','219150'); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.evaluate("$('pDate').value='2026-09-10'"); await pg.wait_for_timeout(100)
@@ -340,7 +341,8 @@ async def main():
     R['rev_toast_matches']={'prev':prev,'toast':tt,'jump':h1-h0}
     R['rev_toast_matches_ok']=prev.endswith(f'{h1-h0} h') and f'{h1-h0} horas' in tt  # v7.65 (6n.10 c): las horas de la cajita «Horas a casa»
     # no sube: queda donde estaba (o al final, si la página quedó más corta porque «Lo que sigue» se esconde después de pagar)
-    R['rev_pay_keeps_scroll']=y0>100 and await pg.evaluate("scrollY===Math.min(%d,document.documentElement.scrollHeight-innerHeight)"%y0)
+    # v8: a 390 × 844 Hoy solo baja 81 px (scrollHeight 925), así que y0>100 no se cumplía nunca; 50 px alcanzan para ver si la página sube
+    R['rev_pay_keeps_scroll']=y0>=50 and await pg.evaluate("scrollY===Math.min(%d,document.documentElement.scrollHeight-innerHeight)"%y0)
     await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300); await pg.fill('#xAmt','10000'); await pg.evaluate("$('xDate').value=''")
     await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
     await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(700)
