@@ -2655,6 +2655,7 @@ Las tablas que 6n nombra (T1, T2, T3 y T5). El anexo A (las 59 claves) y T1b (la
 | Rótulos de ¿Y si…? (T5) | ver T5 | ver T5 | Maqueta O; LENGUAJE 18 y 19. |
 
 #### T2 · Los textos nuevos de 65-P3 (aprobados con la A, 20 oct) y el rótulo de 65-P2
+_Desde el 29 nov (Wil 05:55:37Z, B090, 6v8.94), `wi_c_paid1_next` y `wi_c_paidn_next` dicen «queda en cero» / «Quedan en cero» en español; el inglés no cambia._
 
 | Clave | ES | EN | Por qué |
 |---|---|---|---|
@@ -9231,3 +9232,13 @@ De dónde viene: tarjeta de la directora, Wil 29 nov 05:55:34Z (28 nov 11:55 p. 
 3. Lo guardado no se toca: `S.budget` sigue igual. Sin texto nuevo.
 4. Lectura del Constructor (sin voto, por la regla 8 punto (a): el paso diría algo de la plata que ya no está en pantalla): el recorrido de Deudas sin deudas pierde su paso 1 («Tu plan», `ct_debts1_t`, sobre `#planHead`), porque lo que ilumina y lo que explica («Cuánto pagás al mes, si seguís así.») ya no están; queda el paso de «¿Y si…?».
 5. `window.__v8SinDeudas = false` lo apaga. Prueba: `pruebas/v8/k157.cjs` (sección sd).
+
+### 6v8.94 · «Queda en cero» en ¿Y si…? en lugar de «queda pagada» (B090 de los 49 bajos, K157)
+De dónde viene: tarjeta de la directora, Wil 29 nov 05:55:37Z (28 nov 11:55 p. m. de Costa Rica), «Queda en cero» (opción 1). Tarjeta 4 de `TARJETAS.md` (md5 555e6754); foto `t4-queda-pagada.png`. Con «Préstamo» o «Carro» la frase no concordaba. Reemplaza 65-P3 A (20 oct, T2) solo en estas palabras.
+1. Cuatro textos en español (los mismos {marcadores}; el inglés no cambia):
+   - `wi_paid1`: «<strong>{name}</strong> queda en cero.»
+   - `wi_paidn`: «Quedan en cero <strong>{names}</strong>.»
+   - `wi_c_paid1_next`: «<strong>{name}</strong> queda en cero. Los otros <strong>{rest}</strong> van a <strong>{next}</strong>.»
+   - `wi_c_paidn_next`: «Quedan en cero <strong>{names}</strong>. Los otros <strong>{rest}</strong> van a <strong>{next}</strong>.»
+2. «Quedan pagadas todas tus deudas.» (`wi_all`, `wi_c_all_fund`) se queda. Ninguna cifra cambia.
+3. Las pruebas viejas que leían «queda pagada» o «Quedan pagadas {names}» leen el texto nuevo: `v729test.py`, `v765/t65-wi.py`, `rev761/ronda3`, `ronda4` y `ronda5/ysi_azar.py`. Prueba: `pruebas/v8/k157.cjs` (sección qc).
