@@ -175,7 +175,8 @@ async def c_t9_hoja(b):
     ctx, pg, errs = await C.abrir(b, K.base())
     await K.ev(pg, "()=>shDebt('b')", 550)
     await pg.fill('#dApr', '150,5')
-    await K.clic(pg, '#sheet [data-action=debt-save]', 600)
+    # spec 6v8.19 c (K178): después de debt-save la pregunta no acepta «Sí», «No» ni el fondo antes de 700 ms; la persona contesta después
+    await K.clic(pg, '#sheet [data-action=debt-save]', 800)
     d = await pregunta(pg)
     C.ok(R, 'hoja_150_5_pregunta_150.5', d and d['open'] and d['texto'] == C.tx('rate_big', rate='150.5'), d)
     C.ok(R, 'hoja_sin_guardar_mientras_pregunta', await pg.evaluate("()=>S.debts.find(x=>x.id==='b').apr") == 24)
