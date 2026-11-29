@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 83 filas abiertas o en curso.
+Total: 84 filas abiertas o en curso.
 
 ## App (7)
 
@@ -26,7 +26,7 @@ Total: 83 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (47)
+## App · constructor v8 (48)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -75,6 +75,7 @@ Total: 83 filas abiertas o en curso.
 - K181: El nombre de las filas con ✓ de «Tu mes» no sale en verde (a Revisión 2)
 - K182: Salto de 10 px al cerrar el recorrido de Deudas a 390 (a Revisión 2)
 - K183: Comprobar las pistas de prueba vieja y las 2 sin causa
+- K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
 ## App + Revisión (1)
 
