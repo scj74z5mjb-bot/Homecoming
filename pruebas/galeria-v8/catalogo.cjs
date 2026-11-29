@@ -134,8 +134,7 @@ hoja('fund-use', 'Usé mi ahorro', "shFund('use')", { en: 'progress' });
 hoja('ahorrar', '¿Querés ahorrar? Acá te ayudo', 'shAhorrar()', { en: 'progress', cubre: ['shAhorrar', 'pant:ahorrar'] });
 hoja('savnext', 'Siguiente paso del ahorro', 'shSavNext()', { en: 'progress', aplica: 'S.essentials>0', cubre: ['shSavNext'] }); // la fila «Siguiente paso» solo sale con lo básico > 0 (fundProgHTML; Revisión, 25 nov, G4)
 hoja('int', 'Intereses', 'shInt()', { en: 'progress', cubre: ['shInt', 'pant:intereses'] });
-hoja('album', 'Tu álbum', 'shAlbum()', { en: 'progress', cubre: ['shAlbum', 'pant:album'] });
-hoja('stk', 'Un sticker de cerca', 'shStk((achievements().find(a=>a.done)||achievements()[0]).id)', { en: 'progress', cubre: ['shStk'] });
+// el álbum y el sticker de cerca salieron de la beta (spec 6v8.85, Wil 25 nov 14:50:17Z): van en FUERA
 // Ajustes (pantalla) y sus hojas
 hoja('settings', 'Ajustes', 'shSettings()', { grupo: 'Ajustes', espera: 'ajustes', cubre: ['shSettings', 'pant:settings'] });
 // 6v8.40 (fila 45): Ajustes ya no tiene grupos que se abren; «Tus números a la vista» arriba y tres pantallas propias. settings-todo salió
@@ -225,7 +224,7 @@ V.push({ id: 'wiz-err', grupo: 'Armá tu plan', nombre: 'Armá tu plan, error: �
 
 // Recorridos por pestaña y el de los grupos: cada paso
 // n = los pasos que mide hoy; el último es centinela y pide cerrar. Tu plata puede continuar con el paso de los grupos.
-for (const [tb, nm, n] of [['today', 'Hoy', 5], ['debts', 'Deudas', 3], ['savings', 'Tu plata', 3], ['progress', 'Progreso', 5], ['pro', 'los grupos', 1]])
+for (const [tb, nm, n] of [['today', 'Hoy', 5], ['debts', 'Deudas', 3], ['savings', 'Tu plata', 3], ['progress', 'Progreso', 4] /* 6v8.85: sin el paso «Tu álbum» */, ['pro', 'los grupos', 1]])
   for (let i = 1; i <= n + (tb === 'savings' ? 2 : 1); i++) V.push({ id: `tour-${tb}-${i}`, centinela: tb === 'savings' ? i === n + 2 : i === n + 1, grupo: 'Recorridos', nombre: `Recorrido de ${nm}, paso ${i}`, en: 'today', espera: 'recorrido',
     // Tu plata puede continuar con el paso de los grupos (pro:0); es una función de todos, no una versión paga.
     idEs: tb === 'savings' && i === 3 ? /^recorrido:(savings:2|pro:0)$/ : tb === 'savings' && i === 4 ? /^recorrido:(savings:3|pro:0)$/ : new RegExp(`^recorrido:${tb}:${i - 1}$`), cubre: i === 1 ? ['tour:' + tb] : [],
@@ -311,6 +310,9 @@ const FUERA = {
   // siempre y cuando no aparezca en el app»). Ningún toque llega: la única puerta es [data-action=pf-pro], que la capa 69 quita; lo mide v8/pro-galeria.cjs
   shPro: 'hoja vieja del PRO: el código se queda hasta después de la beta y nada la abre (v8/pro-galeria.cjs)',
   'pant:pro': 'la pantalla de shPro, que nada abre (v8/pro-galeria.cjs)',
+  // los logros fuera de la beta (spec 6v8.85, Wil 25 nov 14:50:17Z, «Quitarlos de la beta»): la capa 99f quita la puerta del álbum y deja shAlbum y shStk sin abrir nada
+  shAlbum: 'el álbum, fuera de la beta (6v8.85): nada lo abre; lo mide v8/votos25.cjs', 'pant:album': 'la pantalla del álbum, fuera de la beta (6v8.85)',
+  shStk: 'el sticker de cerca, fuera de la beta (6v8.85): nada lo abre; lo mide v8/votos25.cjs',
 };
 
 // Vistas que pueden salir con la misma foto en un estado (comprobar.cjs falla con dos fotos iguales de vistas distintas, salvo aquí)
