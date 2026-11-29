@@ -9374,3 +9374,42 @@ De dónde viene: 6p.9 c (Wilmer, 21 oct, 09:13:12Z, «A»). El pago que se toca 
 3. La forma no cambia y sigue 6p.9 c: sin esquinas redondas, sin relleno a los lados, el texto donde el de las otras filas y la raya del Corredor (arriba de cada fila, una sola entre filas, ninguna al fondo). Ningún texto ni cifra cambia.
 4. Capa `v8/css/99p-pago-marcado.css`. `<html data-v7661l="no">` la apaga (para las pruebas).
 5. `v7661test.py`, grupo L, en la v8: espera este tono en el pago marcado y el de la fila 11 en el anillo (con sus esquinas de 12 y su relleno de 8, Ronda 10 b). La raya se cuenta arriba o abajo de cada fila: entre dos filas tiene que haber una, y la última no lleva raya de fondo.
+
+### 6v8.108 · K179 (m1 de K104): el pago de la bienvenida con respuesta ya está restado del saldo · CONVENCIONES PROPUESTAS, SIN CONSTRUIR
+Voto de Wil (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGCfo1BnZNAzHS5xWCPGqEqc, 29 nov 18:46:15Z), a la pregunta «Cuando alguien pagó en la bienvenida y después anota sus deudas en Armá tu plan, ¿el saldo que anota ya tiene restado ese pago?»: **«Sí, ya lo tiene restado»**. Lo que Wil leyó en la tarjeta: «La app deja de bajar el saldo otra vez con ese pago. Es lo que supone tu regla del 21 nov.» Es una excepción a la matemática congelada, solo para este caso. Lleva una referencia aparte (Revisión 2, sin ver el código) y una revisión en xhigh. De dónde viene: `revision/2026-11-29-v8-k104-arreglo/INFORME.md` (respuesta corta 1 y §5).
+
+**El error, en el código de 7df68e2a en adelante.** En el modo «pregunta» de D1 (`d1State`, `mode==='ask'`), el pago de la bienvenida con respuesta (`p.pre`, `p.to = d`, o la respuesta de Armá tu plan todavía sin guardar, `opt.to`) cuenta como pagado a la deuda d este mes (`monthPayments`: `reg` y `paidR` lo suman). Pero el saldo de inicio del mes de d (`start`) no le suma su capital, porque `monthRegular(d)` solo junta los pagos con `p.debt === d.id`. Por eso el pago baja dos veces lo que falta. Caso del revisor: anota ₡15,000 después de pagar ₡20,000, préstamo al 36 % con póliza ₡6,000. La app dice que con ₡1,450 más termina este mes.
+
+**Convenciones.** Al final de cada una dice de dónde sale.
+1. **Qué modo cambia.** Solo el pago de la bienvenida que tiene respuesta: el modo «pregunta» y una respuesta ya guardada (`toOf(p)`). Sin respuesta («reparte», 8d.1, y «cubierto») no cambia nada. *(Del voto y de la tarjeta: «el modo pregunta deja de bajar el saldo otra vez».)*
+2. **Qué es ese pago.** Es un pago regular de d de este mes, que **ya está restado** del saldo B que se anotó. `d.balance` sigue en B y nunca baja por este pago. En toda cuenta del mes que ya suma el capital de los pagos regulares de d para sacar el saldo de inicio del mes (6l U2), ese pago suma su capital igual: `monthPayments` (`start`), `monthBase`/`f5Base`, `payInt` (la base del interés de un «Ya pagué» de d este mes), `recInt`, `wiNeed` (¿Y si…?), `k36Debts`, `d1State` (`st`) y el mínimo de la bienvenida. `insLeft` ya lo cuenta como pago de la póliza. *(Del voto y de 6l U2 regla 2, votada: el saldo de inicio es lo de hoy más el capital de lo pagado este mes.)*
+3. **Cómo se parte en capital, interés y póliza. NO SALE DEL VOTO: lo aprueba Wil.** Propuesta: igual que un pago `antes` de 6v8.54 punto 3, con P2 y P17, pero con la tasa y la póliza de d, no con las de la deuda de la bienvenida (que tenía su propio 20 % y nada de póliza). Así:
+   - `ins` = la póliza de d en un préstamo, sin pasar de `total`. En lo demás, 0.
+   - `interest` = `estInterest(S0, d.apr, S.cur)`, con S0 = (B + `total` − `ins`) ÷ (1 + `d.apr` ÷ 1200). Tope de P2: si ese interés es mayor o igual que `total` − `ins`, el interés es `total` − `ins` y el capital es 0.
+   - capital = `total` − `interest` − `ins`.
+
+   Con eso, el pago cubre el interés y la póliza de este mes, como pasa en el banco. Para terminar d este mes falta B, con una diferencia de ₡1 como mucho por el redondeo de `estInterest`.
+
+   Caso del revisor: S0 = ₡28,155.34. Interés ₡845, póliza ₡6,000, capital ₡13,155. El mes de d sale en ₡35,000: ya pagó ₡20,000 y faltan ₡15,000. Hoy la app dice que faltan ₡1,450.
+
+   La otra lectura es que el pago fue solo capital y el banco cobra otra vez el interés y la póliza del mes. Con esa, faltarían ₡21,450: es la cifra del informe de Revisión 2 y la que hoy da «reparte». La recomiendo menos, por dos razones: el banco ya cobró el mes con ese pago, y 6v8.54 ya votó la primera para un pago que el saldo tiene restado. *(La analogía con 6v8.54 es mía; la elección es de Wil.)*
+4. **Dónde vive esa partición. NO SALE DEL VOTO, pero no cambia ninguna cifra.** Propuesta: se calcula cada vez, con los datos de d, y no se reescribe el pago guardado (`interest` e `ins` del pago de la bienvenida quedan como están). Así, un respaldo o un archivo de antes no cambia, y si la persona corrige B o la tasa de d, la partición la sigue. En las horas, el historial y el CSV, el pago sigue contando como hoy, como pago de la deuda de la bienvenida.
+5. **Redondeo.** Ninguno nuevo. Es el de `estInterest` (colones enteros en ₡, céntimos en otras monedas), `cents` en las sumas, y en `monthPayments` lo pagado se redondea a colones antes de repartir, como hoy. P17: el tope de P2 queda con céntimos si la póliza los tiene. *(De 6v8.54 P2 y P17, votadas.)*
+6. **Cuándo se aplica.**
+   - En el mes del pago (`inMes`).
+   - En Armá tu plan, desde que hay respuesta, con la respuesta que vale con el monto que se prueba (`wizToAt`, K104).
+   - Después de «Listo», con `p.to` guardado, con cualquier monto, como hoy (`toOf` no mira el modo).
+   - Al mes siguiente ya no es de este mes, y el saldo de inicio es B como siempre.
+   *(Del voto y del código de hoy; no cambia cuándo pregunta la app.)*
+7. **«¿Ya pagaste?» (6v8.54) no pregunta por d** si d tiene un pago de la bienvenida con respuesta este mes. Ya tiene su pago del mes; preguntar lo contaría dos veces. *(Consecuencia directa del voto.)*
+8. **Lo que no cambia:**
+   - el modo «reparte» sigue pidiendo de más el interés y la póliza (₡21,450 en el caso del revisor), como dice D1: «pide de más, nunca de menos»;
+   - las compras a cuotas (ya no reciben respuesta, `toOf`);
+   - las preguntas y los textos: no hay texto nuevo;
+   - `simulate`.
+
+   Que «reparte» pida de más queda para después de la beta, salvo que Wil diga otra cosa.
+9. **Interruptor y pruebas.**
+   - `window.__k179=false` apaga el cambio para las pruebas.
+   - Revisión 2 escribe la referencia desde este texto, sin ver el código. La revisión va en xhigh.
+   - Pruebas: la de quien construye, que se vea fallar en 7df68e2a, más `mathcheck.py`, `cazatest.py`, `v759test.py` (d1-*), `v7116/k104_d1.py`, `k104_azar.py`, `k104_k105_todo.py`, `q58_cero_inicio.py`, `v7114/onb_k2a.py`, las de 6v8.54 (`v8/antes-logros.cjs` y la referencia de `pruebas/k6/q54`) y `v7702test.py`.
