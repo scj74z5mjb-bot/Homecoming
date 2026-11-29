@@ -1079,3 +1079,5 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 03:1xZ, la directora le pega a Wil en el chat el prompt de la tanda 11 (K136). Falta que él se lo pase a Kimi.
 - 03:24Z: Revisión termina MONTONES.md de K157. Tablero lo abrió. De los 49, 8 ya los habían decidido los votos del 25 nov. Quedan 41: 14 son candidatos a tarjeta y los filtra la directora; B032 y B057 van al constructor; B028 está en duda; los otros 24 van a la sección 5 como propuesta. Revisión queda libre y espera la galería del constructor.
 - 05:55Z (28 nov ~11:55 p. m. CR), Wil vota por toque la tanda 1 de K157, según la directora: B039 y B044 «Payments logged»; B042 «Mostrar ₡0»; B011 «Dejar solo «¿Y si…?»», que afina 8d.5 cuando no hay deudas; B090 «Queda en cero», que reemplaza las palabras de 65-P3 A. Las 4 van al constructor y después a Revisión.
+- 07:04Z, Wil pega el cierre de la tanda 11 de Kimi (K136). Lo comprueba el hilo de Kimi.
+- 07:10Z, la directora postea a Wil la tanda 2 de K157: B021 y B035, B091, B061 y K165. Revisión halló que D8 cubre K165 por la letra. La opción 1 de esa tarjeta cambiaría una cifra de la matemática congelada.
