@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 88 filas abiertas o en curso.
+Total: 89 filas abiertas o en curso.
 
 ## App (18)
 
@@ -95,15 +95,16 @@ Total: 88 filas abiertas o en curso.
 ## Directora (4)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
-- K157: Los 49 bajos: 14 para tarjeta, 3 al constructor, 24 a la sección 5
+- K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 
-## Wil (3)
+## Wil (4)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
+- P217: Pasada de Marco al inglés antes de la beta
 
 ## Kimi (10)
 

@@ -359,5 +359,6 @@
  "P213": "Prender el barrido diario con el modelo rápido",
  "P214": "Comparar modelos para cada tarea",
  "P215": "Modelos por tarea: pasar las decisiones de Wil a las instrucciones",
- "P216": "Barrido: probar el rápido contra el intermedio"
+ "P216": "Barrido: probar el rápido contra el intermedio",
+ "P217": "Pasada de Marco al inglés antes de la beta"
 }
