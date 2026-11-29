@@ -1144,3 +1144,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 29 nov ~18:50Z (según la directora): Wil volvió a las 18:41Z. La directora le dio en el chat los avisos de K176, K178, K181, K182, K186 y K187 (K187 con fotos) y el prompt de la tanda 12. Posteó cuatro tarjetas: K172 (reemplaza la de las 09:28Z), K179, K180 y K185.
 - 29 nov 18:46:10Z, Wil, por toque en la tarjeta (según la directora): K172 (el reparto entre quincenas con una deuda quitada, 6bw-4) va «Después de la beta».
 - 29 nov 18:46Z, Wil por toque en tarjetas (según la directora): K179 (m1 de K104), «Sí, ya lo tiene restado». Pasa al Constructor, que escribe primero el spec. K180, con las tres partes, va «Después de la beta». La corrida de cierre ya no espera a K180.
+- 29 nov 18:46:38Z, Wil por toque en la tarjeta (según la directora): K185, «No hace falta». Con eso quedan contestadas las cuatro tarjetas del día.
