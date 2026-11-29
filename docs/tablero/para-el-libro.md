@@ -1100,3 +1100,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:52Z a 07:54Z, según la directora: la tanda 3 de K157 llega a Wil en dos tarjetas (B029, B030 y B093 en inglés; B073). B098 va a la lista de «después de la beta». Revisión encontró que la pasada de Marco al inglés (decisión ING, 12 oct) no aparece hecha. Fila nueva P217.
 - 07:53:18Z, Wil toca «Más natural» en la tarjeta del inglés de la tanda 3 (B029, B030 y B093), según la directora. Pasa al Constructor junto con la tanda 2. La tarjeta de B073 sigue esperando.
 - 07:53:47Z, Wil toca «Saltarlo» en la tarjeta de B073 (el paso «Tu lista» con todo pagado), según la directora. La tanda 3 de K157 queda votada entera y pasa al Constructor.
+- 07:59:57Z, Wil toca «Sí, pero después de la beta» en la tarjeta de la pasada de Marco al inglés, según la directora. La beta sale con el inglés como esté. Cambia la decisión ING del 12 oct y las líneas 6s.3 y 6t.4 del spec. P217 pasa a después.

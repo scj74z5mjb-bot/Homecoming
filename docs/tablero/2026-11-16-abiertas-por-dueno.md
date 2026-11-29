@@ -104,7 +104,7 @@ Total: 89 filas abiertas o en curso.
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
-- P217: Pasada de Marco al inglés antes de la beta
+- P217: Pasada de Marco al inglés: Wil votó después (07:59:57Z); falta el id de la tarjeta
 
 ## Kimi (10)
 
