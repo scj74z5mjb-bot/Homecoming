@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 80 filas abiertas o en curso.
+Total: 81 filas abiertas o en curso.
 
 ## App (7)
 
@@ -70,8 +70,8 @@ Total: 80 filas abiertas o en curso.
 - K173: «Guardar» azul de 52 px en cinco hojas
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K117: H6: 400 nueves dicen «mayor que cero» (atada a K168)
-- K119: H8: lo de más recortado no vuelve
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
+- K180: onb_k2a e_cola y fechaquieta tour fallan en la punta
 
 ## App + Revisión (1)
 
@@ -95,7 +95,7 @@ Total: 80 filas abiertas o en curso.
 - K177: Orden entre la pregunta de la tasa de más de 100 y la de K165 (tarjeta)
 - K178: Doble toque en «Guardar» contesta «no» a la pregunta de K165 (tarjeta)
 
-## Wil (6)
+## Wil (7)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -103,6 +103,7 @@ Total: 80 filas abiertas o en curso.
 - K172: 6bw-4, el orden de los pagos de una deuda quitada cambia la quincena (tarjeta)
 - K174: Nombre de la deuda en mayúsculas en «¿Ya pagaste?» (sección 5)
 - K101: «·» colgando en Deudas a 320 px (sección 5)
+- K179: Las dos cuentas de D1 con el pago de la bienvenida (tarjeta cuando Wil vuelva)
 
 ## Kimi (2)
 
