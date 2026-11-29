@@ -367,5 +367,8 @@
  "K172": "6bw-4: el orden de los pagos de una deuda quitada cambia la quincena",
  "K173": "«Guardar» de «Cuánto pago al mes» azul y de 52 px",
  "K174": "Nombre de la deuda en mayúsculas en «¿Ya pagaste?»",
- "K175": "Poner al día n4_f3.py y extras_azar.py para la v8"
+ "K175": "Poner al día n4_f3.py y extras_azar.py para la v8",
+ "K176": "Deuda nueva: la línea de antes de guardar dice menos (6 de 263)",
+ "K177": "Orden entre la pregunta de la tasa de más de 100 y la de K165",
+ "K178": "Sonda del segundo toque en «Guardar» con la pregunta de K165 abierta"
 }
