@@ -38,7 +38,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11).
-- La corrida se hizo el 29 nov sobre aa4b3ba8, no sobre la punta nueva 759e9486: Python 88 de 169, Node 92 de 118, galería 2698 vistas con 0 fallas (/mnt/project-files/constructor/2026-11-29-corrida/INFORME.md). Falta decir si alcanza o si se corre otra vez contra 759e9486.
+- La corrida se hizo el 29 nov sobre aa4b3ba8, no sobre la punta nueva 759e9486: Python 88 de 169, Node 92 de 118, galería 2698 vistas con 0 fallas (/mnt/project-files/constructor/2026-11-29-corrida/INFORME.md). No cierra ninguna fila; solo sirve como lista de fallas para clasificar (directora, 14:39Z). La corrida de cierre se hace una sola vez, sobre la punta que ya tenga K165 unida y los arreglos que salgan de clasificar las fallas. La destraba el Constructor.
 
 **Primero un arreglo o una construcción del constructor:**
 - P177: los textos de donar.
