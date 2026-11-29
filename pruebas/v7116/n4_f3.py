@@ -161,6 +161,7 @@ async def extra(pg, did, monto):
     await pg.fill('#xAmt', str(int(monto)))
     await pg.wait_for_timeout(80)
     n0 = await pg.evaluate("()=>S.payments.length")
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
     await pg.evaluate("()=>document.querySelector('#sheet.open [data-action=extra-confirm]').click()")
     await pg.wait_for_timeout(200)
     await pg.evaluate("()=>closeSheet(true)")
@@ -521,10 +522,31 @@ def _barrido_sync(A):
         R[f'ok_caso{k}_ysi_menos_intereses_{ys}'] = ys in (o.get('ysi') or '')
         R[f'ok_caso{k}_fechas_como_la_v7115'] = o.get('fechas') == (v.get(k) or {}).get('fechas')
     otros = [k for k in sorted(set(a) | set(v)) if k not in (2, 14, 39)]
-    dif = [k for k in otros if not a.get(k) or not v.get(k) or any(a[k].get(c) != v[k].get(c) for c in ('fechas', 'N', 'nums', 'ysi'))]
+
+    # 6v8.94 (B090, Wil 29 nov 05:55:37Z, «Queda en cero»): la v8 dice «queda en cero» / «Quedan en cero» donde la v7.115
+    # dice «queda pagada» / «Quedan pagadas»; ninguna cifra cambia. Se pasa el texto de la app a las palabras de la v7.115
+    # y, como extras_azar.py corta la frase a un largo fijo, se comparan las dos hasta el largo de la más corta (K175, 29 nov).
+    def b090(t):
+        return t.replace('queda en cero', 'queda pagada').replace('Quedan en cero', 'Quedan pagadas') if isinstance(t, str) else t
+
+    def mismo(c, x, y):
+        if c == 'ysi' and isinstance(x, str) and isinstance(y, str):
+            x, y = [x], [y]
+        if c != 'ysi' or not isinstance(x, list) or not isinstance(y, list) or len(x) != len(y):
+            return x == y
+        for p, q in zip(x, y):
+            p = b090(p)
+            if isinstance(p, str) and isinstance(q, str):
+                n = min(len(p), len(q))
+                if p[:n] != q[:n]:
+                    return False
+            elif p != q:
+                return False
+        return True
+    dif = [k for k in otros if not a.get(k) or not v.get(k) or any(not mismo(c, a[k].get(c), v[k].get(c)) for c in ('fechas', 'N', 'nums', 'ysi'))]
     R['info_otros'] = len(otros)
     R['info_otros_distintos'] = {k: {c: [(a.get(k) or {}).get(c), (v.get(k) or {}).get(c)] for c in ('fechas', 'N', 'nums', 'ysi')
-                                     if (a.get(k) or {}).get(c) != (v.get(k) or {}).get(c)} for k in dif[:5]}
+                                     if not mismo(c, (a.get(k) or {}).get(c), (v.get(k) or {}).get(c))} for k in dif[:5]}
     R['ok_los_otros_56_igual_que_la_v7115'] = len(otros) == 56 and not dif
     return R
 

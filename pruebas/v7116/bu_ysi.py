@@ -59,6 +59,11 @@ async def hoja(pg, k, valor=None):
 def igual(a, v):
     """v8 · fila 33 («¿Y si…?» «Deslizar y ver», Wil): la respuesta va arriba y las cajitas se ordenan según el alto, así que el orden de #wRes no es el de
     la v7.115. Igual = el mismo número de cajitas y las mismas palabras y cifras, cada una las mismas veces, sin importar el orden."""
+    # 6v8.94 (B090, Wil 29 nov 05:55:37Z, «Queda en cero»): la v8 dice «queda en cero» / «Quedan en cero» donde la v7.115 dice
+    # «queda pagada» / «Quedan pagadas»; ninguna cifra cambia. El texto de la app se pasa a las palabras de la v7.115 (K175, 29 nov).
+    if a:
+        b090 = lambda t: t.replace('queda en cero', 'queda pagada').replace('Quedan en cero', 'Quedan pagadas')
+        a = dict(a, t=b090(a['t']), fuera=b090(a['fuera']))
     palabras = bool(a) and bool(v) and a['caj'] == v['caj'] and sorted(a['t'].split()) == sorted(v['t'].split())
     # igual3 (Revisión, 23 nov): las mismas parejas rótulo|cifra|línea sin importar el orden, y el texto de afuera igual y en orden;
     # sin esto una cifra en el rótulo equivocado pasaba (mutante m1 de Revisión, abdb918e)
