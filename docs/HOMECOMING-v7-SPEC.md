@@ -9298,7 +9298,7 @@ Si falta una, todo queda como hoy (D8, con la línea de antes de guardar).
 - Sin datos (quitada «Todas mis deudas»), `B` ₡50,000; deuda nueva saldo ₡300,000, mínimo ₡20,000: pregunta «Anotaste que pagás ₡50,000 al mes…». «Sí»: ₡50,000 (Tu mínimo ₡20,000, Lo de más ₡30,000). «No» o cerrar: ₡70,000 y el aviso «Tu pago al mes pasa a ₡70,000.».
 - Terminadas, `B` ₡520,000, la misma deuda: «Sí» ₡520,000; «No» ₡540,000.
 - `B` ₡10,000 con la misma deuda: «Sí» ₡20,000 (sube a los mínimos); «No» ₡30,000.
-- Dólares, `B` $100.50, mínimo $25.25: «Sí» $100.50; «No» $125.75.
+- Dólares, `B` $100.50, deuda nueva saldo $3,000, mínimo $25: «Sí» $100.50; «No» $125.50. Ojo: `dueMin` sube cada mínimo a la unidad entera (con mínimo $25.25 cuenta $26 y «No» da $126.50); eso es de antes y no cambia.
 - Con «Todas mis deudas» o «Faltan de anotar» con saldo, o con una deuda propia con saldo: no pregunta (D8 como hoy).
 
 `window.__v8PreguntaPago = false` lo apaga y deja lo de hoy.
