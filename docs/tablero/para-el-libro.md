@@ -1138,3 +1138,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 29 nov 17:47Z (según el Constructor): K186 quedó construida (6v8.106, capa 99n), y espera a Revisión. En K187, el anillo y la raya son prueba vieja; el fondo del pago marcado pasa a la directora. El Constructor queda en espera de la corrida de cierre.
 - 29 nov 17:47Z: la directora pasó K187 al Constructor, porque lee que 6p.9 c la cubre. El tono es lectura de ella y le avisa a Wil con foto. Avisos que la directora le debe a Wil, según ella: K176, K178, K181, K182, K186 y K187.
 - 29 nov 17:55Z (según el Constructor): K187 quedó construida (6v8.107, capa 99p) y la punta de lni42k está en c984a977. Espera a Revisión.
+- 29 nov 18:07Z: Revisión 2 confirmó K181 y K182 en ca60c22f, con revisor independiente, y las dos quedan hechas. ok_otras_filas_igual quedó marcada como vieja sin voto de Wil. Es una propuesta pendiente.
