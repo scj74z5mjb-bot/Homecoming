@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 82 filas abiertas o en curso.
+Total: 81 filas abiertas o en curso.
 
 ## App (7)
 
@@ -93,12 +93,11 @@ Total: 82 filas abiertas o en curso.
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
-## Wil (11)
+## Wil (10)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
-- K172: 6bw-4, el orden de los pagos de una deuda quitada cambia la quincena (tarjeta)
 - K174: Nombre de la deuda en mayúsculas en «¿Ya pagaste?» (sección 5)
 - K101: «·» colgando en Deudas a 320 px (sección 5)
 - K179: Las dos cuentas de D1 con el pago de la bienvenida (tarjeta cuando Wil vuelva)
