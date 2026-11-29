@@ -2,6 +2,8 @@
 
 **PAUSA DEL PROYECTO ENTERO (25 nov 2026, 15:05:22Z, 9:05 a. m. CR).** Wil: «necesito que detengamos el proyecto, entiendo que se va a ver afectado el progreso, pero es lo que hay tengo que priorizar otro proyecto» (mensaje cmsg_0133ZathTTJuAGqCPyYETvPGCQHRe15qtKMZZFJXaVDdo1, relayado por la directora 15:06Z). Hasta cuándo, qué pasa con la beta del 1 dic (límite 4 dic) y con el corte del vie 27 nov: sin palabras de Wil. No se supone nada. Lo que quedó a medias queda «abierto» con lo que falta; lo que esperaba voto sigue esperando a Wil.
 
+**PAUSA (29 nov 2026, 23:42:04Z; 5:42 p. m. CR).** Wil: «99% vamos poniendo pausa» (mensaje cmsg_0133ZathTTJuAGqCPyYETvPGPKG4rNc8o6EihiUUszgt8U, relayado por la directora 23:42Z). Solo Wil la levanta. Lectura de la directora, no palabra de Wil: el uso del plan va en 99 %. El Constructor y Revisión 2 guardan lo que llevan y paran; Tablero también.
+
 **FIN DE LA PAUSA (29 nov 2026, 03:07:21Z; 28 nov, 9:07 p. m. CR).** Wil: «Retoma» (mensaje cmsg_0133ZathTTJuAGqCPyYETvPGJggVFwbX2dV7khNAkCJJtw, relayado por la directora 03:10Z). La fecha de la beta (1 dic, límite 4 dic) y el corte de alcance del 27 nov no se sostienen por la pausa: Wil no los ha fijado de nuevo (fila P212). No se escribe fecha nueva. El barrido diario sigue apagado; solo Wil lo prende.
 
 Lo aprobó Wil el 29 oct («Ok, eso está bien», 15:33:01Z; «Ok si dale», 15:35:26Z). Esta es la única lista de lo que Wil pidió y sigue abierto. Desde el 29 oct, la memoria del project (`pendientes-lista-unica`) y la memoria corta de Tablero apuntan aquí, y cada handoff nuevo la cita. Nadie copia la lista. El mapa viejo de Tablero (`.scratch/rediseno-a-beta/`) queda como historia: sus pasos abiertos son K028–K032.
