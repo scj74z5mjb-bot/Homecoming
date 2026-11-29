@@ -1,14 +1,11 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 73 filas abiertas o en curso.
+Total: 71 filas abiertas o en curso.
 
-## App (5)
+## App (2)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
-- K076: Nombres de modelo que ya estaban en el repo
-- K077: m-02 ya no vigila el presupuesto
-- K078: Sondas viejas de rev761 se caen
 - K104: «Todas de una vez» y faltan ₡8,240 (caso nuevo d1_wmore5, al Constructor)
 
 ## Diseño (7)
@@ -21,7 +18,7 @@ Total: 73 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (42)
+## App · constructor v8 (32)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -40,9 +37,7 @@ Total: 73 filas abiertas o en curso.
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - P199: El mensaje de error sale lejos del campo (en curso)
-- P209: Aplicar la auditoría de las instrucciones (en curso)
 - K133: Una sola compra a cuotas: el nombre se parte en dos renglones
-- K134: Pruebas viejas que rompió «Sin PRO»
 - K123: 116-Q54: el saldo baja dos veces
 - P176: Beta gratis con todo el PRO prendido
 - P178: «Lo básico» sin grupos: número y barra
@@ -54,14 +49,6 @@ Total: 73 filas abiertas o en curso.
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K187: Historial: el fondo del pago marcado; falta la excepción del anillo en el spec y el caso de 3 filas
-- K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
-- K191: 6e7 B y D: ¿ya decidido? (de H9; falta comprobar si un voto la decidió)
-- K192: 6e5 D: ¿ya decidido? (de H9; falta comprobar si un voto la decidió)
-- K193: Contraste del botón rojo de noche (2,4:1) (de H9; falta comprobar si un voto la decidió)
-- K194: Revisar los 6 consejos con ojo tico (de H9; falta comprobar si un voto la decidió)
-- K195: Check-in mensual y correos del banco (después) (de H9; falta comprobar si un voto la decidió)
-- K196: Las cinco preguntas de 6e9 B (de H9; falta comprobar si un voto la decidió)
-- K197: v7.29: el ₡ de las monedas y la semana (de H9; falta comprobar si un voto la decidió)
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
@@ -86,7 +73,7 @@ Total: 73 filas abiertas o en curso.
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 
-## Wil (7)
+## Wil (15)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -95,12 +82,20 @@ Total: 73 filas abiertas o en curso.
 - K101: «·» colgando en Deudas a 320 px (sección 5)
 - K177: Orden entre la pregunta de la tasa y la de K165 (sección 5, candidata)
 - K189: ¿ok_otras_filas_igual sale como prueba vieja? (sección 5)
+- K076: Nombres de modelo que ya estaban en el repo
+- K078: Sondas viejas de rev761 se caen
+- K191: 6e7 B y D: ¿ya decidido? (de H9; candidata a la sección 5)
+- K192: 6e5 D: ¿ya decidido? (de H9; candidata a la sección 5)
+- K194: Revisar los 6 consejos con ojo tico (de H9; candidata a la sección 5)
+- K195: Check-in mensual y correos del banco (después) (de H9; candidata a la sección 5)
+- K196: Las cinco preguntas de 6e9 B (de H9; candidata a la sección 5)
+- K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
 
 ## Kimi (1)
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (3)
+## Revisión (6)
 
 - K190: k13-arte da 132 de 142 (antes verde)
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso) (tanda 12 entera; revisa la Revisión de siempre)
@@ -108,4 +103,7 @@ Total: 73 filas abiertas o en curso.
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
+- K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
+- P209: Aplicar la auditoría de las instrucciones (en curso)
+- K134: Pruebas viejas que rompió «Sin PRO»
 
