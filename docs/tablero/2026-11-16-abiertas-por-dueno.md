@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 81 filas abiertas o en curso.
+Total: 80 filas abiertas o en curso.
 
 ## App (7)
 
@@ -26,7 +26,7 @@ Total: 81 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (44)
+## App · constructor v8 (43)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -40,7 +40,6 @@ Total: 81 filas abiertas o en curso.
 - K156: Subir el caché de sw.js antes de publicar la v8
 - K160: D5, punto 4: cambiar el pago después de tocar un camino
 - K162: M2: «falta 1 mes» a 1 px del borde
-- K163: B008 y B012: dos contradicciones del spec
 - K164: color.py falla en «estable» y «elegir»
 - P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
