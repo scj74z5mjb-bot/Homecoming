@@ -1,0 +1,9 @@
+Revisión, K165 · 2026-11-29 7:14 hora de Costa Rica · la app de hoy (md5 eacd3a13) y la app de mentira «bueno» · cruzar.py (md5 2b79355b) llamado mal a propósito: tiene que salir con 2
+1) la base es el mismo archivo:
+app md5 eacd3a13 · medido-hoy-0-300.json (hoy) · cruzado por Revisión · 29 nov, 7:14 a. m. hora de Costa Rica
+MAL LLAMADO: la base es el mismo archivo.
+salió con 2
+2) la base tiene K165 prendido (app «bueno», escenarios 0 a 300):
+app md5 a79e8bd2 · medido-k165-apagado-0-300.json (k165, apagado) · cruzado por Revisión · 29 nov, 7:14 a. m. hora de Costa Rica
+MAL LLAMADO: la base tiene K165 prendido. La base es la misma app con APAGADO=1 (o, para ABRIR=boton, la corrida por la consola).
+salió con 2

@@ -1,0 +1,46 @@
+app md5 eacd3a13 · medido-hoy-0-300.json (hoy) · cruzado por Revisión · 29 nov, 6:25 a. m. hora de Costa Rica
+escenarios: del 0 al 300 de los 300 de azar-165-300.json
+cuadran: 291 de 291 escenarios guardados (más 9 que no se guardaron, como se esperaba)
+el pago al mes guardado es el de la referencia: 263 de 263 (los demás son editar, donde la referencia no decide)
+ramas (según la referencia con la pregunta prendida):
+  pregunta cerrar: 84
+  pregunta no: 18
+  pregunta si: 51
+  sin pregunta: hay_pago: 8
+  sin pregunta: hay_pago, subiria: 1
+  sin pregunta: nueva: 15
+  sin pregunta: nueva, sin_saldo: 7
+  sin pregunta: nueva, sin_saldo, hay_pago: 4
+  sin pregunta: nueva, subiria: 2
+  sin pregunta: sin_saldo: 53
+  sin pregunta: sin_saldo, hay_pago: 25
+  sin pregunta: sin_saldo, subiria: 3
+  sin pregunta: subiria: 20
+la línea de antes de guardar (deuda nueva): {('sube', 'línea'): 239, ('no sube', 'sin línea'): 24}
+avisos al guardar que vio la sonda: {'Listo: ahora «Todas mis deudas» cuenta como una deuda tuya.': 6, 'Done: “Todas mis deudas” now counts as one of your debts.': 3}
+otras preguntas de la app (se contestó que sí): 14
+   z015 ['Check the rate: is it 101% a year?']
+   z022 ['Revisá la tasa: ¿es 120.5% al año?']
+   z037 ['Revisá la tasa: ¿es 120.5% al año?']
+   z061 ['Revisá la tasa: ¿es 120.5% al año?']
+   z088 ['Check the rate: is it 150% a year?']
+   z106 ['Revisá la tasa: ¿es 150% al año?']
+   z109 ['Revisá la tasa: ¿es 101% al año?']
+   z170 ['Revisá la tasa: ¿es 150% al año?']
+  no guardó: z095 no se guardó (error previsto en la hoja)
+  no guardó: z117 no se guardó (error previsto en la hoja)
+  no guardó: z129 no se guardó (error previsto en la hoja)
+  no guardó: z132 no se guardó (error previsto en la hoja)
+  no guardó: z186 no se guardó (error previsto en la hoja)
+  no guardó: z223 no se guardó (error previsto en la hoja)
+  no guardó: z233 no se guardó (error previsto en la hoja)
+  no guardó: z234 no se guardó (error previsto en la hoja)
+  no guardó: z281 no se guardó (error previsto en la hoja)
+la línea de antes de guardar dice otro monto que el que se guarda: 6 (es de la app sin K165, D8; no falla esta corrida)
+  LÍNEA DE HOY z001 'Tu pago al mes pasa a $27,865.', y se guarda 28553.0 (N 28553.00)
+  LÍNEA DE HOY z154 'Your monthly payment becomes ₡6,061,945.', y se guarda 6241751.01 (N 6241751.01)
+  LÍNEA DE HOY z177 'Tu pago al mes pasa a ₡3,468,947.', y se guarda 3567036.0 (N 3567036.00)
+  LÍNEA DE HOY z180 'Tu pago al mes pasa a ₡3,143,326.', y se guarda 3196367.0 (N 3196367.00)
+  LÍNEA DE HOY z258 'Your monthly payment becomes ₡7,098,573.', y se guarda 7309066.0 (N 7309066.00)
+  LÍNEA DE HOY z268 'Tu pago al mes pasa a ₡8,176,054.', y se guarda 8399997.0 (N 8399997.00)
+resultado: todo cuadra (sale con 0)

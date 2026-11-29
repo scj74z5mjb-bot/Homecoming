@@ -1,0 +1,20 @@
+ref_k165.py (md5 db453766) · mutantes · corrida por Revisión · 29 nov, 7:04 a. m. hora de Costa Rica · no usa la app
+sin mutante: 139 de 139
+mutante  1 (Sí deja B aunque quede por debajo de los mínimos): 132 de 139  ← la autoprueba falla, bien
+mutante  2 (No sin aviso): 118 de 139  ← la autoprueba falla, bien
+mutante  3 (sin la condición 4 (pregunta aunque no subiría)): 134 de 139  ← la autoprueba falla, bien
+mutante  4 (condición 2 con saldo > 0 y no > 0.005): 137 de 139  ← la autoprueba falla, bien
+mutante  5 (editar también pregunta): 136 de 139  ← la autoprueba falla, bien
+mutante  6 (cerrar cuenta como Sí): 128 de 139  ← la autoprueba falla, bien
+mutante  7 (Sí avisa aunque no suba): 127 de 139  ← la autoprueba falla, bien
+mutante  8 (N sin cents()): 129 de 139  ← la autoprueba falla, bien
+mutante  9 (N sin max(0, B − M0)): 138 de 139  ← la autoprueba falla, bien
+mutante 10 (condición 3 con B > 0 y no > 0.005): 137 de 139  ← la autoprueba falla, bien
+mutante 11 (cents() con mitades al par): 137 de 139  ← la autoprueba falla, bien
+mutante 12 (textos sin espacio duro): 134 de 139  ← la autoprueba falla, bien
+mutante 13 (el aviso con B y no con el pago nuevo): 115 de 139  ← la autoprueba falla, bien
+mutante 14 (__v8PreguntaPago = false no apaga): 136 de 139  ← la autoprueba falla, bien
+mutante 15 (condición 4 sin el margen de 0.005): 137 de 139  ← la autoprueba falla, bien
+mutante 16 (Y redondeado a céntimos): 138 de 139  ← la autoprueba falla, bien
+mutante 17 (sin el piso S.budget ≥ mins() después de D8): 137 de 139  ← la autoprueba falla, bien
+mutantes que hacen fallar la autoprueba: 17 de 17

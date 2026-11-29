@@ -1,0 +1,47 @@
+app md5 a79e8bd2 · medido-k165-0-300.json (k165) · cruzado por Revisión · 29 nov, 7:00 a. m. hora de Costa Rica
+base: app md5 a79e8bd2 · medido-k165-apagado-0-300.json (k165, apagado) · la misma app
+escenarios: del 0 al 300 de los 300 de azar-165-300.json
+cuadran: 285 de 299 escenarios guardados (más 1 que no se guardaron, como se esperaba)
+el pago al mes guardado es el de la referencia: 263 de 263 (los demás son editar, donde la referencia no decide)
+comparados con la base, datos, avisos, la línea y las otras preguntas: 291 escenarios
+ramas (según la referencia con la pregunta prendida):
+  pregunta cerrar: 84
+  pregunta no: 18
+  pregunta si: 51
+  sin pregunta: hay_pago: 8
+  sin pregunta: hay_pago, subiria: 1
+  sin pregunta: nueva: 15
+  sin pregunta: nueva, sin_saldo: 7
+  sin pregunta: nueva, sin_saldo, hay_pago: 4
+  sin pregunta: nueva, subiria: 2
+  sin pregunta: sin_saldo: 53
+  sin pregunta: sin_saldo, hay_pago: 25
+  sin pregunta: sin_saldo, subiria: 3
+  sin pregunta: subiria: 20
+la línea de antes de guardar (deuda nueva): {('sube', 'línea'): 86, ('sube', 'sin línea'): 153, ('no sube', 'sin línea'): 24}
+avisos al guardar que vio la sonda: {'Tu pago al mes pasa a ₡594,279.': 1, 'Tu pago al mes pasa a ₡1,705,151.': 1, 'Your monthly payment becomes $1,836.': 1, 'Your monthly payment becomes $2,160.': 1, 'Tu pago al mes pasa a ₡665,863.': 1, 'Tu pago al mes pasa a ₡360,834.': 1, 'Tu pago al mes pasa a ₡1,545,433.': 1, 'Tu pago al mes pasa a ₡815,484.': 1, 'Your monthly payment becomes ₡392,117.': 1, 'Listo: ahora «Todas mis deudas» cuenta como una deuda tuya.': 6, 'Tu pago al mes pasa a $2,509.': 1, 'Tu pago al mes pasa a ₡1,700,240.': 1, 'Tu pago al mes pasa a ₡875,241.': 1, 'Tu pago al mes pasa a $1,409.': 1, 'Tu pago al mes pasa a ₡209,582.': 1, 'Done: “Todas mis deudas” now counts as one of your debts.': 3, 'Tu pago al mes pasa a $3,290.': 1, 'Tu pago al mes pasa a ₡11,985,056.': 1, 'Tu pago al mes pasa a ₡1,149,810.': 1, 'Tu pago al mes pasa a ₡1,103,668.': 1, 'Tu pago al mes pasa a ₡2,278,348.': 1, 'Tu pago al mes pasa a $824.': 1, 'Tu pago al mes pasa a ₡9,171,943.': 1, 'Tu pago al mes pasa a $491.': 1, 'Tu pago al mes pasa a ₡699,681.': 1, 'Tu pago al mes pasa a ₡1,435,003.': 1, 'Tu pago al mes pasa a ₡475,285.': 1, 'Your monthly payment becomes $6,967.': 1, 'Your monthly payment becomes ₡1,622,694.': 1, 'Tu pago al mes pasa a $1,369.': 1, 'Your monthly payment becomes ₡1,011,960.': 1, 'Tu pago al mes pasa a ₡1,249,373.': 1, 'Tu pago al mes pasa a ₡756,248.': 1, 'Your monthly payment becomes ₡1,217,137.': 1, 'Tu pago al mes pasa a ₡3,824,115.': 1, 'Tu pago al mes pasa a $4,469.': 1, 'Tu pago al mes pasa a ₡490,438.': 1, 'Tu pago al mes pasa a $630.': 1, 'Tu pago al mes pasa a ₡315,967.': 1, 'Tu pago al mes pasa a $7,012.': 1, 'Tu pago al mes pasa a $142.': 1, 'Tu pago al mes pasa a $4,192.': 1, 'Tu pago al mes pasa a ₡841,602.': 1, 'Tu pago al mes pasa a ₡843,431.': 1, 'Your monthly payment becomes ₡1,608,626.': 1, 'Tu pago al mes pasa a ₡974,674.': 1, 'Your monthly payment becomes $1,593.': 1, 'Tu pago al mes pasa a ₡1,101,063.': 1, 'Your monthly payment becomes ₡20,393.': 1, 'Your monthly payment becomes ₡902,727.': 1, 'Tu pago al mes pasa a $1,247.': 1, 'Tu pago al mes pasa a ₡85,959.': 1, 'Your monthly payment becomes ₡896,791.': 1, 'Tu pago al mes pasa a ₡1,391,478.': 1, 'Tu pago al mes pasa a $5,310.': 1, 'Your monthly payment becomes ₡1,132,165.': 1, 'Your monthly payment becomes ₡6,241,751.': 1, 'Your monthly payment becomes $1,838.': 1, 'Tu pago al mes pasa a ₡1,210,682.': 1, 'Tu pago al mes pasa a ₡551,636.': 1, 'Your monthly payment becomes ₡684,133.': 1, 'Tu pago al mes pasa a ₡605,148.': 1, 'Tu pago al mes pasa a $408.': 1, 'Tu pago al mes pasa a $4,635.': 1, 'Your monthly payment becomes ₡745,241.': 1, 'Tu pago al mes pasa a $4,692.': 1, 'Your monthly payment becomes $3,095.': 1, 'Tu pago al mes pasa a ₡3,324,694.': 1, 'Tu pago al mes pasa a ₡710,503.': 1, 'Tu pago al mes pasa a ₡3,196,367.': 1, 'Your monthly payment becomes ₡1,272,257.': 1, 'Tu pago al mes pasa a ₡782,285.': 1, 'Your monthly payment becomes ₡215,827.': 1, 'Tu pago al mes pasa a ₡805,092.': 1, 'Tu pago al mes pasa a ₡1,319,897.': 1, 'Tu pago al mes pasa a ₡1,326,996.': 1, 'Your monthly payment becomes ₡777,467.': 1, 'Tu pago al mes pasa a ₡16,215,764.': 1, 'Your monthly payment becomes ₡1,296,666.': 1, 'Tu pago al mes pasa a ₡2,535,776.': 1, 'Tu pago al mes pasa a ₡3,186,829.': 1, 'Your monthly payment becomes ₡692,685.': 1, 'Tu pago al mes pasa a $4,654.': 1, 'Your monthly payment becomes ₡269,164.': 1, 'Tu pago al mes pasa a $5,494.': 1, 'Your monthly payment becomes ₡1,081,085.': 1, 'Tu pago al mes pasa a ₡850,444.': 1, 'Your monthly payment becomes ₡996,570.': 1, 'Tu pago al mes pasa a $2,527.': 1, 'Tu pago al mes pasa a $1,827.': 1, 'Your monthly payment becomes ₡508,686.': 1, 'Tu pago al mes pasa a ₡985,756.': 1, 'Tu pago al mes pasa a ₡1,424,201.': 1, 'Tu pago al mes pasa a ₡1,084,613.': 1, 'Tu pago al mes pasa a $4,832.': 1, 'Tu pago al mes pasa a $2,871.': 1, 'Tu pago al mes pasa a ₡2,220,569.': 1, 'Tu pago al mes pasa a ₡594,425.': 1, 'Tu pago al mes pasa a ₡5,617,032.': 1, 'Tu pago al mes pasa a ₡4,115,745.': 1, 'Your monthly payment becomes ₡2,069,479.': 1, 'Tu pago al mes pasa a ₡9,703,998.': 1, 'Tu pago al mes pasa a ₡1,471,032.': 1, 'Your monthly payment becomes ₡1,553,760.': 1, 'Your monthly payment becomes ₡7,134,604.': 1, 'Tu pago al mes pasa a $3,542.': 1, 'Tu pago al mes pasa a $3,496.': 1, 'Your monthly payment becomes ₡7,377,864.': 1, 'Your monthly payment becomes ₡278,912.': 1, 'Tu pago al mes pasa a ₡7,590,460.': 1, 'Tu pago al mes pasa a ₡189,610.': 1, 'Tu pago al mes pasa a ₡1,297,273.': 1, 'Tu pago al mes pasa a ₡732,611.': 1, 'Your monthly payment becomes ₡473,090.': 1, 'Tu pago al mes pasa a ₡488,512.': 1, 'Your monthly payment becomes $1,745.': 1, 'Your monthly payment becomes $2,792.': 1, 'Your monthly payment becomes ₡540,224.': 1, 'Your monthly payment becomes ₡1,038,285.': 1}
+otras preguntas de la app (se contestó que sí): 14
+   z015 ['Check the rate: is it 101% a year?']
+   z022 ['Revisá la tasa: ¿es 120.5% al año?']
+   z037 ['Revisá la tasa: ¿es 120.5% al año?']
+   z061 ['Revisá la tasa: ¿es 120.5% al año?']
+   z088 ['Check the rate: is it 150% a year?']
+   z106 ['Revisá la tasa: ¿es 150% al año?']
+   z109 ['Revisá la tasa: ¿es 101% al año?']
+   z170 ['Revisá la tasa: ¿es 150% al año?']
+  no guardó: z095 no se guardó, como la base
+NO CUADRA z022 la pregunta de K165 salió 2 veces
+NO CUADRA z061 la pregunta de K165 salió 2 veces
+NO CUADRA z088 la pregunta de K165 salió 2 veces
+NO CUADRA z106 la pregunta de K165 salió 2 veces
+NO CUADRA z117 la pregunta salió y la deuda no se guardó (el spec: «la deuda se guarda igual en los dos casos»)
+NO CUADRA z129 la pregunta salió y la deuda no se guardó (el spec: «la deuda se guarda igual en los dos casos»)
+NO CUADRA z132 la pregunta salió y la deuda no se guardó (el spec: «la deuda se guarda igual en los dos casos»)
+NO CUADRA z170 la pregunta de K165 salió 2 veces
+NO CUADRA z173 la pregunta de K165 salió 2 veces
+NO CUADRA z186 la pregunta salió y la deuda no se guardó (el spec: «la deuda se guarda igual en los dos casos»)
+NO CUADRA z223 la pregunta salió y la deuda no se guardó (el spec: «la deuda se guarda igual en los dos casos»)
+NO CUADRA z233 la pregunta salió y la deuda no se guardó (el spec: «la deuda se guarda igual en los dos casos»)
+NO CUADRA z234 la pregunta salió y la deuda no se guardó (el spec: «la deuda se guarda igual en los dos casos»)
+NO CUADRA z281 la pregunta salió y la deuda no se guardó (el spec: «la deuda se guarda igual en los dos casos»)
+resultado: 14 escenarios no cuadran (sale con 1)

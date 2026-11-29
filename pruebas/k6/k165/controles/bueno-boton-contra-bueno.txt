@@ -1,0 +1,26 @@
+app md5 a79e8bd2 · medido-k165-boton-0-60.json (k165) · cruzado por Revisión · 29 nov, 7:00 a. m. hora de Costa Rica
+base: app md5 a79e8bd2 · medido-k165-0-300.json (k165) · la misma app
+escenarios: del 0 al 60 de los 300 de azar-165-300.json · NO ES LA CORRIDA ENTERA
+cuadran: 59 de 60 escenarios guardados (más 0 que no se guardaron, como se esperaba)
+el pago al mes guardado es el de la referencia: 54 de 54 (los demás son editar, donde la referencia no decide)
+comparados con la base, datos, avisos, la línea y las otras preguntas: 60 escenarios
+ramas (según la referencia con la pregunta prendida):
+  pregunta cerrar: 17
+  pregunta no: 4
+  pregunta si: 14
+  sin pregunta: hay_pago: 2
+  sin pregunta: nueva: 1
+  sin pregunta: nueva, sin_saldo: 3
+  sin pregunta: nueva, sin_saldo, hay_pago: 2
+  sin pregunta: sin_saldo: 7
+  sin pregunta: sin_saldo, hay_pago: 6
+  sin pregunta: sin_saldo, subiria: 2
+  sin pregunta: subiria: 2
+la línea de antes de guardar (deuda nueva): {('sube', 'línea'): 15, ('sube', 'sin línea'): 35, ('no sube', 'sin línea'): 4}
+avisos al guardar que vio la sonda: {'Tu pago al mes pasa a ₡594,279.': 1, 'Tu pago al mes pasa a ₡1,705,151.': 1, 'Your monthly payment becomes $1,836.': 1, 'Your monthly payment becomes $2,160.': 1, 'Tu pago al mes pasa a ₡665,863.': 1, 'Tu pago al mes pasa a ₡360,834.': 1, 'Tu pago al mes pasa a ₡1,545,433.': 1, 'Tu pago al mes pasa a ₡815,484.': 1, 'Your monthly payment becomes ₡392,117.': 1, 'Listo: ahora «Todas mis deudas» cuenta como una deuda tuya.': 2, 'Tu pago al mes pasa a $2,509.': 1, 'Tu pago al mes pasa a ₡1,700,240.': 1, 'Tu pago al mes pasa a ₡875,241.': 1, 'Tu pago al mes pasa a $1,409.': 1, 'Tu pago al mes pasa a ₡209,582.': 1, 'Done: “Todas mis deudas” now counts as one of your debts.': 1, 'Tu pago al mes pasa a $3,290.': 1, 'Tu pago al mes pasa a ₡11,985,056.': 1, 'Tu pago al mes pasa a ₡1,149,810.': 1, 'Tu pago al mes pasa a ₡1,103,668.': 1, 'Tu pago al mes pasa a ₡2,278,348.': 1, 'Tu pago al mes pasa a $824.': 1, 'Tu pago al mes pasa a ₡9,171,943.': 1, 'Tu pago al mes pasa a $491.': 1, 'Tu pago al mes pasa a ₡699,681.': 1, 'Tu pago al mes pasa a ₡1,435,003.': 1}
+otras preguntas de la app (se contestó que sí): 3
+   z015 ['Check the rate: is it 101% a year?']
+   z022 ['Revisá la tasa: ¿es 120.5% al año?']
+   z037 ['Revisá la tasa: ¿es 120.5% al año?']
+NO CUADRA z022 la pregunta de K165 salió 2 veces
+resultado: 1 escenarios no cuadran (sale con 1)

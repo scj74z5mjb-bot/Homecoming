@@ -1,0 +1,2 @@
+app md5 eacd3a13 · como-k165.json (k165) · cruzado por Revisión · 29 nov, 6:26 a. m. hora de Costa Rica
+MAL LLAMADO: con MODO=k165 hace falta --base (la misma app con APAGADO=1 y los mismos escenarios).

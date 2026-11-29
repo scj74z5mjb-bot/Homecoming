@@ -1,0 +1,8012 @@
+[
+ {
+  "id": "z001",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "427.55",
+    "tasa": "33"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "8038.84",
+    "minimo": "448.19",
+    "tasa": "33"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "27414.24",
+   "minimo": "82249.72",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z002",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "95274",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "29768",
+    "tasa": "44"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3139270",
+   "minimo": "38251",
+   "tasa": "53.05"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z003",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1060291",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "265634.49",
+    "minimo": "89742",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "154916.68",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z004",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "1115.22",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "2507.95",
+    "minimo": "164.57",
+    "tasa": "43"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "57.84",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "28058.09",
+   "minimo": "241.7",
+   "tasa": "46.07"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z005",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "923953",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "51477",
+    "tasa": "3"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "35768",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "53569",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8143553.00",
+   "minimo": "740323.00",
+   "tasa": null,
+   "cuota": "740323.00",
+   "cuotas": 11
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z006",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "800354",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2216774",
+   "minimo": "128495",
+   "tasa": "43.18"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z007",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "279426.00",
+    "minimo": "13306.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "793416.00",
+    "minimo": "264472.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "104346",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1660883",
+   "minimo": "235901",
+   "tasa": "52.85"
+  },
+  "camino": "editar",
+  "respuesta": "si"
+ },
+ {
+  "id": "z008",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1036517.11",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "53021",
+    "tasa": "25"
+   },
+   {
+    "tipo": "bienvenida",
+    "saldo": "3614473",
+    "minimo": "106862",
+    "tasa": "30"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "869617.65",
+   "minimo": "45769.35",
+   "tasa": null,
+   "cuota": "45769.35",
+   "cuotas": 19
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z009",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "594255",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "2389567",
+   "minimo": "23.01",
+   "tasa": "11.13",
+   "poliza": "0"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z010",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1030677",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "31797",
+    "tasa": "31"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "15292",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8768151.99",
+   "minimo": "674473.23",
+   "tasa": null,
+   "cuota": "674473.23",
+   "cuotas": 13
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z011",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "1359.51",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8082.31",
+   "minimo": "475.43",
+   "tasa": null,
+   "cuota": "475.43",
+   "cuotas": 17
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z012",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1061086",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "4268110",
+    "minimo": "201115",
+    "tasa": "43"
+   },
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "20674",
+    "tasa": "36"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "45862",
+    "tasa": "14"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "59839",
+    "tasa": "18"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "54662.61",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2549127",
+   "minimo": "7647388",
+   "tasa": "47.52"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z013",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "610117.73",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "78486",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "21517",
+    "tasa": "18"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "72116",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "92890",
+   "minimo": "202.99",
+   "tasa": "14.8"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z014",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "3000.01",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "123.77",
+    "tasa": "45"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "84.91",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "17903",
+   "minimo": "88.64",
+   "tasa": null,
+   "poliza": "68"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z015",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "92967",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "20972",
+   "tasa": "101"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z016",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "1760.64",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3537.43",
+   "minimo": "398.35",
+   "tasa": "13.76"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z017",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "1851.51",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "42.68",
+    "tasa": "7"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "41.8",
+    "tasa": "38"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "14656.42",
+    "minimo": "163.7",
+    "tasa": "6"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "73.57",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "19.53",
+   "tasa": "41.22"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z018",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "665741",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "8256994",
+   "minimo": "121.4",
+   "tasa": "21.6"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z019",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "2095.64",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "14133.44",
+    "minimo": "12.29",
+    "tasa": "27"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "53.72",
+    "tasa": "16"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "17759.41",
+   "minimo": "494.9",
+   "tasa": null
+  },
+  "camino": "editar",
+  "respuesta": "si"
+ },
+ {
+  "id": "z020",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "24762",
+    "tasa": "42"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "21441",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "7728",
+    "tasa": "17"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8830452.96",
+   "minimo": "551903.31",
+   "tasa": null,
+   "cuota": "551903.31",
+   "cuotas": 16
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z021",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "286393.79",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "40195.88",
+    "tasa": "16"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "80113",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7584426.59",
+   "minimo": "74440",
+   "tasa": "33.97"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z022",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "435957",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "86485",
+    "tasa": "8"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "22465",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "7.03",
+   "tasa": "120.5"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z023",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1451286",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "659025.01",
+   "minimo": "94146.43",
+   "tasa": null,
+   "cuota": "94146.43",
+   "cuotas": 7
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z024",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1127708",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "87552",
+    "tasa": "1"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "33166.94",
+    "tasa": "33"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "3722600.00",
+   "minimo": "186130.00",
+   "tasa": null,
+   "cuota": "186130.00",
+   "cuotas": 20
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z025",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1336058",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "54548",
+    "tasa": "40"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "382110",
+    "minimo": "59412",
+    "tasa": "39"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "931242.56",
+   "minimo": "232810.64",
+   "tasa": null,
+   "cuota": "232810.64",
+   "cuotas": 4
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z026",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.004",
+    "minimo": "142.83",
+    "tasa": "41"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "127.89",
+    "tasa": "23"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "91.83",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "0.01",
+   "minimo": "41.4",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z027",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "796608.17",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "25970",
+    "tasa": "21"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "29898",
+    "tasa": "33"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "44111",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4889386",
+   "minimo": "18876",
+   "tasa": "21.63"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z028",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "480202",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1845899",
+   "minimo": "288793.76",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z029",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1076865",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "69318",
+    "tasa": "21"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "2545606.96",
+   "minimo": "195815.92",
+   "tasa": null,
+   "cuota": "195815.92",
+   "cuotas": 13
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z030",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "331964",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "9273",
+    "tasa": "10"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "20093.24",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "1443655.92",
+   "minimo": "60152.33",
+   "tasa": null,
+   "cuota": "60152.33",
+   "cuotas": 24
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z031",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1181638",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.006",
+    "minimo": "40232.49",
+    "tasa": "23"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5627565",
+   "minimo": "255047.06",
+   "tasa": "53.23"
+  },
+  "camino": "editar",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z032",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "2434.767",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "12676.12",
+   "minimo": "73.86",
+   "tasa": null,
+   "poliza": "66"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z033",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "267104",
+    "tasa": "28"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2637096",
+   "minimo": "30608",
+   "tasa": "21.53"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z034",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1364828.007",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "5701991.93",
+   "minimo": "335411.29",
+   "tasa": null,
+   "cuota": "335411.29",
+   "cuotas": 17
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z035",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "820345.46",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1632653",
+   "minimo": "54896",
+   "tasa": "44.17"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z036",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "1381.32",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "95.94",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "166.52",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "9868.71",
+    "minimo": "473.19",
+    "tasa": "34"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "16338.69",
+   "minimo": "0",
+   "tasa": "18.33"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z037",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "137.5",
+    "tasa": "19"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "173.04",
+    "tasa": "24"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "95.66",
+    "tasa": "26"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "1480.80",
+    "minimo": "123.40",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "539.23",
+   "tasa": "120.5"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z038",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "426.28",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "124.76",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "179.61",
+    "tasa": "21"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "1.404",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7858.16",
+   "minimo": "982.27",
+   "tasa": null,
+   "cuota": "982.27",
+   "cuotas": 8
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z039",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "40567.08",
+    "tasa": "9"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "89997",
+    "tasa": "38"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "28077",
+    "tasa": "9"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "4014413",
+    "minimo": "288619.55",
+    "tasa": "41"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "3837508.95",
+   "minimo": "348864.45",
+   "tasa": null,
+   "cuota": "348864.45",
+   "cuotas": 11
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z040",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "537340",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "76056",
+    "tasa": "47"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "4668115.00",
+    "minimo": "274595.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "3800725",
+    "minimo": "277794",
+    "tasa": "27"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4277676",
+   "minimo": "88765",
+   "tasa": "40.85"
+  },
+  "camino": "editar",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z041",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.006",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "29281",
+    "tasa": "39"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "45334",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "19593",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "4401216.96",
+   "minimo": "209581.76",
+   "tasa": null,
+   "cuota": "209581.76",
+   "cuotas": 21
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z042",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "4853031.1",
+    "minimo": "129592",
+    "tasa": "8"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "125643",
+    "tasa": "33"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "2274194",
+   "minimo": "112948",
+   "tasa": "36.11"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z043",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "1738397",
+    "minimo": "269143",
+    "tasa": "5"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4319490",
+   "minimo": "147692",
+   "tasa": null
+  },
+  "camino": "editar",
+  "respuesta": "no"
+ },
+ {
+  "id": "z044",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1108437.85",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "1068600.00",
+    "minimo": "71240.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "3530720",
+    "minimo": "96453",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "763124.46",
+   "minimo": "163163",
+   "tasa": "22.87"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z045",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "113604",
+    "tasa": "18"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3410141.29",
+   "minimo": "10230430.87",
+   "tasa": "27.5"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z046",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "3183.49",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "61.86",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "185.98",
+    "tasa": "2"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "186.25",
+    "tasa": "46"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "22899.35",
+   "minimo": "106.94",
+   "tasa": "18.86",
+   "poliza": "91"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z047",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "692493",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "6982857",
+   "minimo": "20948578",
+   "tasa": "2.8",
+   "poliza": "4985905"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z048",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "787355.5",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "82769.07",
+    "tasa": "42"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "79901",
+    "tasa": "41"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "4817525",
+   "minimo": "10181",
+   "tasa": "27.68",
+   "poliza": "150"
+  },
+  "camino": "editar",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z049",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "284618",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "89393",
+    "tasa": "2"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "1339785.15",
+    "minimo": "89319.01",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "2467841",
+   "minimo": "268457",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z050",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "955787.91",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "3880423.40",
+   "minimo": "194021.17",
+   "tasa": null,
+   "cuota": "194021.17",
+   "cuotas": 20
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z051",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "21891",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "67105",
+    "tasa": "42"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "0",
+   "tasa": "44.15"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z052",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "203233",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7203474.00",
+   "minimo": "900434.25",
+   "tasa": null,
+   "cuota": "900434.25",
+   "cuotas": 8
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z053",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "450427",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7311682.00",
+   "minimo": "1827920.50",
+   "tasa": null,
+   "cuota": "1827920.50",
+   "cuotas": 4
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z054",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "130.238",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "9009.78",
+   "minimo": "693.06",
+   "tasa": null,
+   "cuota": "693.06",
+   "cuotas": 13
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z055",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1170144",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "5234902",
+   "minimo": "15704713",
+   "tasa": "22.44",
+   "poliza": "2669004"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z056",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "323.833",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "90.26",
+    "tasa": "29"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "63.56",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "105.17",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "19400.31",
+   "minimo": "490.21",
+   "tasa": "60.86"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z057",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4794.92",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "29813.96",
+   "minimo": "81.33",
+   "tasa": "25.61"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z058",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "432623",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "52117",
+    "tasa": "33"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "67206",
+    "tasa": "19"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "11282",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "7545529",
+   "minimo": "267058",
+   "tasa": "6.71"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z059",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1331245.14",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5268421",
+   "minimo": "103758",
+   "tasa": "53.69"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z060",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1294155",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.004",
+    "minimo": "23024",
+    "tasa": "31"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "40724",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "8998958",
+   "minimo": "199454",
+   "tasa": "24.9"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z061",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "192624",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "60236.61",
+    "tasa": "15"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "52877",
+    "tasa": "23"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5985475",
+   "minimo": "282661",
+   "tasa": "120.5"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z062",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "4081693",
+    "minimo": "102677",
+    "tasa": "37"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "230033",
+    "tasa": "44"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "486747",
+   "minimo": "121445",
+   "tasa": "47.49"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z063",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "86602",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "10747",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "86180",
+    "tasa": "32"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "49407",
+    "tasa": "47"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1831266",
+   "minimo": "292514",
+   "tasa": "101"
+  },
+  "camino": "editar",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z064",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "184242.16",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "73523",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "0",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z065",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "700805",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "18987",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "70466",
+   "minimo": "0",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z066",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1026135",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "210766.35",
+    "tasa": "9"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "168963",
+    "tasa": "31"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6611778",
+   "minimo": "33067",
+   "tasa": "0.2"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z067",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "273945.69",
+   "tasa": "27.95"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z068",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "4901.78",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "22710.82",
+   "minimo": "2064.62",
+   "tasa": null,
+   "cuota": "2064.62",
+   "cuotas": 11
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z069",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "321856.14",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "79138",
+    "tasa": "18"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1570336",
+   "minimo": "4711015",
+   "tasa": "40.01"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z070",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "134087",
+    "tasa": "29"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "203388",
+    "tasa": "21"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "3555795.00",
+    "minimo": "237053.00",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "5880533.04",
+   "minimo": "490044.42",
+   "tasa": null,
+   "cuota": "490044.42",
+   "cuotas": 12
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z071",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "1347.32",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "24667.47",
+   "minimo": "21.88",
+   "tasa": "53.74"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z072",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "609701",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "85062",
+    "tasa": "25"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "8804",
+    "tasa": "44"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "2334167",
+    "minimo": "217497",
+    "tasa": "24"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5730976",
+   "minimo": "145909.88",
+   "tasa": "19.12"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z073",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "298915.84",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "2748661",
+    "minimo": "206573",
+    "tasa": "35"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "3993253",
+    "minimo": "216897.61",
+    "tasa": "39"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "1414192.00",
+    "minimo": "108784.00",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6125865",
+   "minimo": "281684.5",
+   "tasa": "44.33"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z074",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "393.42",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "103.21",
+    "tasa": "10"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "8674.20",
+    "minimo": "433.71",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "28372.31",
+   "minimo": "164.1",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z075",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "4601.75",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7687.02",
+   "minimo": "0",
+   "tasa": "30.13"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z076",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "698038.005",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "22289",
+    "tasa": "42"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "47233.89",
+    "tasa": "43"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "55204.87",
+    "tasa": "21"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "5323074.00",
+    "minimo": "231438.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "68615",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "2215547.04",
+   "minimo": "158253.36",
+   "tasa": null,
+   "cuota": "158253.36",
+   "cuotas": 14
+  },
+  "camino": "editar",
+  "respuesta": "si"
+ },
+ {
+  "id": "z077",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "237875",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "4485923",
+    "minimo": "179128",
+    "tasa": "17"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7235079.96",
+   "minimo": "602923.33",
+   "tasa": null,
+   "cuota": "602923.33",
+   "cuotas": 12
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z078",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "146.68",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "8123.94",
+    "minimo": "219.52",
+    "tasa": "38"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "24169.35",
+   "minimo": "4833.87",
+   "tasa": null,
+   "cuota": "4833.87",
+   "cuotas": 5
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z079",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1473591",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "116154",
+    "minimo": "126079.6",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2255612",
+   "minimo": "26087",
+   "tasa": "24.2"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z080",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "785570",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "15981",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "5951075",
+    "minimo": "19761",
+    "tasa": "35"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "11392.15",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "40948",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "8241004.17",
+   "minimo": "219961",
+   "tasa": "51.1"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z081",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "782262",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "34363",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4571802",
+   "minimo": "229697.02",
+   "tasa": "24.15"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z082",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "432768.42",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "67725",
+    "tasa": "40"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "27125.007",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6002987",
+   "minimo": "267727.48",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z083",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "825572",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "88892",
+    "tasa": "22"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "8873608",
+   "minimo": "34391",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z084",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "62737",
+    "tasa": "21"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "7360970",
+   "minimo": "51694.16",
+   "tasa": "55.57"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z085",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "994437",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "54302",
+    "tasa": "45"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "13693",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "25288",
+    "tasa": "18"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "7635214",
+   "minimo": "254936",
+   "tasa": "15.85"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z086",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "472977",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "38396.001",
+    "tasa": "16"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "84844",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "6242904",
+   "minimo": "283271",
+   "tasa": "53.08"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z087",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "869740",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7477280",
+   "minimo": "219224",
+   "tasa": "7.61"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z088",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1110923",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "530254.76",
+   "minimo": "106214",
+   "tasa": "150"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z089",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1008587",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3671561",
+   "minimo": "11014690",
+   "tasa": "49.86"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z090",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "3332.85",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "10223.59",
+   "minimo": "786.43",
+   "tasa": null,
+   "cuota": "786.43",
+   "cuotas": 13
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z091",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "167548",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "2857869.00",
+    "minimo": "136089.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "42438",
+    "tasa": "3"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "292477",
+   "tasa": "46.66"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z092",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4200.89",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "29305.16",
+   "minimo": "267.19",
+   "tasa": "47.03"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z093",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.006",
+    "minimo": "172.57",
+    "tasa": "32"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "19843.12",
+    "minimo": "205.03",
+    "tasa": "31"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "7037.68",
+    "minimo": "175.68",
+    "tasa": "25"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "28622.27",
+   "minimo": "85873.81",
+   "tasa": "26.28"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z094",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "249866",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "3835783",
+    "minimo": "287375",
+    "tasa": "35"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "98727.56",
+    "tasa": "36"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "562219",
+    "minimo": "253028",
+    "tasa": "30"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "3530896",
+   "minimo": "0",
+   "tasa": "7.32"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z095",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "26479.007",
+    "tasa": "47"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "1160198",
+    "minimo": "241143",
+    "tasa": "11"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "871844",
+   "minimo": "90.99",
+   "tasa": "3.24",
+   "poliza": "90.99"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z096",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "1069.78",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "82.87",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "250.01",
+   "tasa": "46.89"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z097",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "397708",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "4487648",
+   "minimo": "92730",
+   "tasa": "39.27"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z098",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1171866",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "2327346",
+    "minimo": "291265",
+    "tasa": "30"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "26370.74",
+    "tasa": "31"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "63818",
+    "tasa": "27"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "51621",
+    "tasa": "16"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7638783.00",
+   "minimo": "1527756.60",
+   "tasa": null,
+   "cuota": "1527756.60",
+   "cuotas": 5
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z099",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1138776",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "82377",
+    "tasa": "48"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3115109",
+   "minimo": "32862",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z100",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "930808",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "5357156",
+   "minimo": "270.25",
+   "tasa": "38.96"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z101",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "2574.723",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "14.94",
+    "tasa": "44"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "17587.31",
+   "minimo": "528.13",
+   "tasa": "55.55"
+  },
+  "camino": "editar",
+  "respuesta": "no"
+ },
+ {
+  "id": "z102",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "617.97",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "128.53",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "137.52",
+   "minimo": "11.46",
+   "tasa": null,
+   "cuota": "11.46",
+   "cuotas": 12
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z103",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "4234.89",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "53.41",
+    "tasa": "31"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "4.02",
+    "tasa": "28"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "0",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z104",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "3605297",
+    "minimo": "71563",
+    "tasa": "28"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "2398691",
+    "minimo": "79001",
+    "tasa": "8"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "1011978.00",
+    "minimo": "56221.00",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "3785866.98",
+   "minimo": "630977.83",
+   "tasa": null,
+   "cuota": "630977.83",
+   "cuotas": 6
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z105",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "139967",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5441756",
+   "minimo": "176000",
+   "tasa": "22.56"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z106",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "640343.005",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "54416",
+    "tasa": "42"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "20039",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "24732.005",
+    "tasa": "17"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "8854357",
+   "minimo": "165586",
+   "tasa": "150",
+   "poliza": "35953"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z107",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "96.33",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "147.37",
+    "tasa": "11"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "2346.39",
+    "minimo": "260.71",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "85.18",
+    "tasa": "20"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "18981.63",
+   "minimo": "566.94",
+   "tasa": "34.51"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z108",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1485659.27",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "49585",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4315867",
+   "minimo": "196708",
+   "tasa": "34.17"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z109",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "3588.39",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.004",
+    "minimo": "121.58",
+    "tasa": "41"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "155.12",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "17634.13",
+    "minimo": "50.16",
+    "tasa": "22"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "1.03",
+    "tasa": "9"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "12237.89",
+   "minimo": "36720.67",
+   "tasa": "101"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z110",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "424136",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "120170",
+   "tasa": "56.15"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z111",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4755.28",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "24816.55",
+   "minimo": "2256.05",
+   "tasa": null,
+   "cuota": "2256.05",
+   "cuotas": 11
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z112",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0.006",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "21023.32",
+   "minimo": "141.17",
+   "tasa": "22.4"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z113",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "484875",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "65633",
+    "tasa": "42"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "89857",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "5129975",
+   "minimo": "58201",
+   "tasa": null,
+   "poliza": "9889"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z114",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "635232",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "234624.00",
+    "minimo": "29328.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "56807",
+    "tasa": "42"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "59219",
+    "tasa": "17"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "38510",
+    "tasa": "18"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "77307.86",
+    "tasa": "48"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "6306156",
+   "minimo": "18918475",
+   "tasa": "33.66",
+   "poliza": "18918475"
+  },
+  "camino": "editar",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z115",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "223835",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "25597",
+    "tasa": "19"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "77561.006",
+    "tasa": "7"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "30177.55",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5346261",
+   "minimo": "49303",
+   "tasa": "11.85"
+  },
+  "camino": "editar",
+  "respuesta": "si"
+ },
+ {
+  "id": "z116",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "3989.37",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "133.58",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "115.01",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1866.44",
+   "minimo": "202.37",
+   "tasa": "31.91"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z117",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "140508",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "5359230",
+   "minimo": "16077697",
+   "tasa": "12.75",
+   "poliza": "16077697"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z118",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1200059.24",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "142775.2",
+    "tasa": "4"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8250016.05",
+   "minimo": "550001.07",
+   "tasa": null,
+   "cuota": "550001.07",
+   "cuotas": 15
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z119",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "1349.42",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "73.52",
+    "tasa": "45"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "69.6",
+    "tasa": "40"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "35.01",
+    "tasa": "37"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "391.48",
+   "tasa": "51.7"
+  },
+  "camino": "editar",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z120",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "217616",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "64407",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "53123.45",
+    "tasa": "26"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8489690.88",
+   "minimo": "353737.12",
+   "tasa": null,
+   "cuota": "353737.12",
+   "cuotas": 24
+  },
+  "camino": "editar",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z121",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "403963",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "78209",
+    "tasa": "31"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7002223.04",
+   "minimo": "437638.94",
+   "tasa": null,
+   "cuota": "437638.94",
+   "cuotas": 16
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z122",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "265777",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.006",
+    "minimo": "61379",
+    "tasa": "23"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6194726",
+   "minimo": "174706",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z123",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "1678.31",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "124.23",
+    "tasa": "30"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "168.02",
+    "tasa": "33"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "159.56",
+    "tasa": "1"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "18160.34",
+   "minimo": "1650.94",
+   "tasa": null,
+   "cuota": "1650.94",
+   "cuotas": 11
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z124",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4723.89",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "19519.5",
+    "minimo": "150.01",
+    "tasa": "23"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "4257.92",
+    "minimo": "532.24",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "20050.24",
+   "minimo": "5012.56",
+   "tasa": null,
+   "cuota": "5012.56",
+   "cuotas": 4
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z125",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "843430.06",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "55878",
+   "tasa": "25.44"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z126",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "17697.12",
+    "minimo": "357.49",
+    "tasa": "4"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "74.44",
+   "minimo": "230.32",
+   "tasa": "27.45"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z127",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1377006",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "21928",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "44151",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "80035.002",
+    "tasa": "42"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "694857.99",
+   "minimo": "231619.33",
+   "tasa": null,
+   "cuota": "231619.33",
+   "cuotas": 3
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z128",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "995192",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "458760",
+   "minimo": "1376287",
+   "tasa": "42.8"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z129",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "669868",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "4004608",
+   "minimo": "212443",
+   "tasa": "21.82",
+   "poliza": "212443"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z130",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "662820",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "296718",
+   "tasa": "26.65"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z131",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "742747.2",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "65767",
+    "tasa": "2"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "62482",
+    "tasa": "17"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6703253",
+   "minimo": "231927",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z132",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1353279",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "2803559",
+   "minimo": "95944",
+   "tasa": "11.08",
+   "poliza": "95944"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z133",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "1244.06",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "11536.92",
+   "minimo": "348.06",
+   "tasa": "8.97"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z134",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "3299.31",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "12950.83",
+    "minimo": "217.75",
+    "tasa": "48"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "574.95",
+    "minimo": "451.33",
+    "tasa": "9"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "5254.25",
+    "minimo": "317.22",
+    "tasa": "48"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "28188.29",
+   "minimo": "464.05",
+   "tasa": "40.01"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z135",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1100823.15",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "36116",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "32998.002",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "7917416",
+   "minimo": "239.99",
+   "tasa": "60.93"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z136",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0.006",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "10861",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "67578",
+    "tasa": "30"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "270208.66",
+   "minimo": "20393",
+   "tasa": "29.51"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z137",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "3313477.06",
+    "minimo": "166265",
+    "tasa": "47"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "83280",
+    "tasa": "21"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "4902622.97",
+   "minimo": "700374.71",
+   "tasa": null,
+   "cuota": "700374.71",
+   "cuotas": 7
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z138",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "505140.43",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "6758975.94",
+   "minimo": "397586.82",
+   "tasa": null,
+   "cuota": "397586.82",
+   "cuotas": 17
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z139",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "583202.00",
+    "minimo": "291601.00",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4078808",
+   "minimo": "211111",
+   "tasa": "59.17"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z140",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "58009",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "40109",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "70983",
+    "tasa": "22"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2258824",
+   "minimo": "0",
+   "tasa": "46.11"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z141",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "509.44",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "46.35",
+    "tasa": "48"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "197.74",
+    "tasa": "44"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "18699.30",
+   "minimo": "1246.62",
+   "tasa": null,
+   "cuota": "1246.62",
+   "cuotas": 15
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z142",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.006",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "10582",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "29230",
+    "tasa": "41"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1336917",
+   "minimo": "85959",
+   "tasa": "47.79"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z143",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "457223",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "36504.003",
+    "tasa": "4"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8071116.03",
+   "minimo": "896790.67",
+   "tasa": null,
+   "cuota": "896790.67",
+   "cuotas": 9
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z144",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1114458",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "4306462",
+    "minimo": "33872",
+    "tasa": "21"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "132462.00",
+    "minimo": "66231.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "247710",
+    "tasa": "19"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "8767341.64",
+   "minimo": "186634",
+   "tasa": "11.01"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z145",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1371535",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "8444394",
+   "minimo": "19943",
+   "tasa": "40.83"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z146",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.005",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1864651",
+   "minimo": "114035.61",
+   "tasa": "56.62"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z147",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "87370.66",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "53624.39",
+    "tasa": "3"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "2060722.01",
+    "minimo": "284687",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "288373.7",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z148",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4776.71",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "89.2",
+    "tasa": "23"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "27908.63",
+   "minimo": "532.78",
+   "tasa": "15.74"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z149",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "935758",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "7",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z150",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "281808",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "2575735",
+   "minimo": "0",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z151",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1052423",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "68044",
+    "tasa": "26"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7582954",
+   "minimo": "79742",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z152",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "635710",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "40740",
+    "tasa": "27"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "49511",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5335246",
+   "minimo": "190488",
+   "tasa": null
+  },
+  "camino": "editar",
+  "respuesta": "si"
+ },
+ {
+  "id": "z153",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "14897.68",
+    "minimo": "56.42",
+    "tasa": "25"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "20371.99",
+   "minimo": "1072.21",
+   "tasa": null,
+   "cuota": "1072.21",
+   "cuotas": 19
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z154",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "147275.006",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "69494",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "9403",
+    "tasa": "45"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "73565",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5914670",
+   "minimo": "17744017",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z155",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1377747",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "83095",
+    "tasa": "31"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "47997",
+    "tasa": "30"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "22688",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "5987130",
+    "minimo": "194978.78",
+    "tasa": "16"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "39504.31",
+    "tasa": "4"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "7390861",
+   "minimo": "161908",
+   "tasa": "28.3"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z156",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "95387",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.004",
+    "minimo": "25989",
+    "tasa": "24"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "1371759",
+   "minimo": "0",
+   "tasa": "44.98"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z157",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "989.03",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "47.09",
+    "tasa": "38"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "98.34",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "122.76",
+    "tasa": "8"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "19516.65",
+   "minimo": "848.55",
+   "tasa": null,
+   "cuota": "848.55",
+   "cuotas": 23
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z158",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1498129",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "23818",
+    "tasa": "31"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "2382529.05",
+   "minimo": "158835.27",
+   "tasa": null,
+   "cuota": "158835.27",
+   "cuotas": 15
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z159",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1390483.23",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "558261.00",
+    "minimo": "186087.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "79794",
+    "tasa": "44"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5384699",
+   "minimo": "127280",
+   "tasa": "60.17"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z160",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "3216.033",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "59.37",
+    "tasa": "14"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "15.37",
+    "tasa": "3"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "110.36",
+    "tasa": "16"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "10140.11",
+   "minimo": "180.25",
+   "tasa": null
+  },
+  "camino": "editar",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z161",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "33576",
+    "tasa": "4"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5845804",
+   "minimo": "168466",
+   "tasa": "6.9"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z162",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1144395",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "29079.54",
+    "tasa": "18"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "72988",
+    "tasa": "25"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "21146",
+    "tasa": "39"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "265148.00",
+   "minimo": "66287.00",
+   "tasa": null,
+   "cuota": "66287.00",
+   "cuotas": 4
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z163",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "530099",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "44737",
+    "tasa": "29"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "525067",
+   "minimo": "1575208",
+   "tasa": "60.72"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z164",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "667336",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "403110.72",
+   "minimo": "16796.28",
+   "tasa": null,
+   "cuota": "16796.28",
+   "cuotas": 24
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z165",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "93620.81",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "5370894",
+    "minimo": "42121",
+    "tasa": "4"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "8350",
+    "tasa": "34"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5754728",
+   "minimo": "130.4",
+   "tasa": "45.25"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z166",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "133.03",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.004",
+    "minimo": "91.03",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "96.39",
+    "tasa": "7"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "6956.12",
+   "minimo": "302.44",
+   "tasa": null,
+   "cuota": "302.44",
+   "cuotas": 23
+  },
+  "camino": "editar",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z167",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "4092.47",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "178.89",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "25.6",
+    "tasa": "40"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "94.15",
+    "tasa": "13"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "23226.30",
+   "minimo": "7742.10",
+   "tasa": null,
+   "cuota": "7742.10",
+   "cuotas": 3
+  },
+  "camino": "editar",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z168",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "605147",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "72458.76",
+    "tasa": "22"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "35961",
+    "tasa": "37"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "77546",
+    "tasa": "29"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "259695",
+   "tasa": "13.86"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z169",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "28953",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "115796",
+    "tasa": "2"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "1550237.95",
+   "minimo": "67401.65",
+   "tasa": null,
+   "cuota": "67401.65",
+   "cuotas": 23
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z170",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0.006",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "141.07",
+    "tasa": "14"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "13416.99",
+   "minimo": "407.97",
+   "tasa": "150"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z171",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4244.84",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "180.03",
+    "tasa": "32"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "113.3",
+    "tasa": "36"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "199.43",
+    "tasa": "13"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "11685.8",
+   "minimo": "389.21",
+   "tasa": "33.38"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z172",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0.006",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "78980",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "744856",
+   "minimo": "2234575",
+   "tasa": "0.62"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z173",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4481.82",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "23022.75",
+   "minimo": "209.2",
+   "tasa": "120.5"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z174",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "3094.11",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "51.6",
+    "tasa": "47"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "0.01",
+   "minimo": "307.23",
+   "tasa": "13.5"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z175",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "1718.36",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "10448",
+   "minimo": "368.11",
+   "tasa": "26.87"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z176",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "3588.93",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "108.75",
+    "tasa": "26"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "17812.17",
+    "minimo": "283.82",
+    "tasa": "26"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "117.47",
+    "tasa": "43"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "124.23",
+    "tasa": "2"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "8337.69",
+   "minimo": "449.53",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z177",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "242342",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "16345",
+    "tasa": "19"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3226605",
+   "minimo": "9679822",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z178",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "506233",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "1225614.78",
+   "minimo": "204269.13",
+   "tasa": null,
+   "cuota": "204269.13",
+   "cuotas": 6
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z179",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "62772",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "32352",
+    "tasa": "48"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "4697863.03",
+   "minimo": "671123.29",
+   "tasa": null,
+   "cuota": "671123.29",
+   "cuotas": 7
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z180",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1398582",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1744744",
+   "minimo": "5234239",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z181",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0.006",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "26.68",
+    "tasa": "4"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "111.16",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "186.78",
+    "tasa": "4"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "0",
+   "minimo": "123.87",
+   "tasa": "48.54"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z182",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1048770.68",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "14472.17",
+    "tasa": "7"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3405002",
+   "minimo": "75460",
+   "tasa": "21.78"
+  },
+  "camino": "editar",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z183",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1126515.94",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2529900",
+   "minimo": "145740.96",
+   "tasa": "58.66"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z184",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "3075.36",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "179.4",
+    "tasa": "24"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "105.25",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "17234.36",
+   "minimo": "251.71",
+   "tasa": "54.64"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z185",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "745680",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "89034",
+    "tasa": "24"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "19097",
+    "tasa": "10"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "65927.84",
+    "tasa": "15"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "329442.03",
+   "minimo": "36604.67",
+   "tasa": null,
+   "cuota": "36604.67",
+   "cuotas": 9
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z186",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1249690.77",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "8730341",
+   "minimo": "164906.93",
+   "tasa": "43.26",
+   "poliza": "164906.93"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z187",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "662276",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "4357971.00",
+    "minimo": "189477.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "58398.47",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5530480",
+   "minimo": "73613",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z188",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "98641",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2115348",
+   "minimo": "117186",
+   "tasa": "32.14"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z189",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1088122.16",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "86633.35",
+    "tasa": "13"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "79535",
+    "tasa": "25"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2676469",
+   "minimo": "117211",
+   "tasa": null
+  },
+  "camino": "editar",
+  "respuesta": "no"
+ },
+ {
+  "id": "z190",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "2620.88",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "12150.90",
+    "minimo": "528.30",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "143.66",
+    "tasa": "15"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4164.03",
+   "minimo": "573.28",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z191",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "868018",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "1813099.009",
+    "minimo": "23842",
+    "tasa": "1"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "1122972.48",
+    "minimo": "46790.52",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "2793446.009",
+    "minimo": "160459",
+    "tasa": "3"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "726021",
+   "minimo": "117754",
+   "tasa": "40.06"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z192",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4907.16",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "134.47",
+    "tasa": "6"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "3.44",
+    "tasa": "32"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "12304.88",
+   "minimo": "0",
+   "tasa": "24.72"
+  },
+  "camino": "editar",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z193",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "1065838",
+    "minimo": "158726",
+    "tasa": "26"
+   },
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "66941",
+    "tasa": "21"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "151300.79",
+   "tasa": "150"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z194",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "538354",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "1066950.96",
+   "minimo": "266737.74",
+   "tasa": null,
+   "cuota": "266737.74",
+   "cuotas": 4
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z195",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1164254",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.004",
+    "minimo": "23993",
+    "tasa": "48"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "21754.28",
+    "tasa": "12"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3755544",
+   "minimo": "155643",
+   "tasa": "59.04"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z196",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "261.51",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "61.54",
+    "tasa": "6"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "120.99",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "231.65",
+   "tasa": "43.64"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z197",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "560234.00",
+    "minimo": "70029.25",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "173449",
+    "tasa": "4"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "4271860.08",
+   "minimo": "177994.17",
+   "tasa": null,
+   "cuota": "177994.17",
+   "cuotas": 24
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z198",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1055038.002",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "89603",
+    "tasa": "33"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "60517",
+    "tasa": "17"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "78400",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "7593990",
+   "minimo": "0",
+   "tasa": "8.39"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z199",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1066729",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "3671841",
+   "minimo": "260267",
+   "tasa": "49.78"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z200",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "636997",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "6905",
+    "tasa": "11"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "1685631.96",
+   "minimo": "140469.33",
+   "tasa": null,
+   "cuota": "140469.33",
+   "cuotas": 12
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z201",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1471073",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "57098.38",
+    "tasa": "40"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "8005.001",
+    "tasa": "26"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "49909",
+    "tasa": "42"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7821860.41",
+   "minimo": "277794",
+   "tasa": "56.89"
+  },
+  "camino": "editar",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z202",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "108.08",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "6843.54",
+    "minimo": "318.39",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "81.61",
+    "tasa": "23"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "22796.19",
+   "minimo": "361.67",
+   "tasa": "37.27"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z203",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "203943",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "57368",
+    "tasa": "44"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "55321",
+    "tasa": "24"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "6708766.97",
+   "minimo": "20126307.91",
+   "tasa": "6.99",
+   "poliza": "9263975"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z204",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1106064.03",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.004",
+    "minimo": "68263",
+    "tasa": "20"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "64379",
+    "tasa": "33"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "48788",
+    "tasa": "25"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "1334209.03",
+   "minimo": "190601.29",
+   "tasa": null,
+   "cuota": "190601.29",
+   "cuotas": 7
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z205",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "26.67",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "18579.94",
+    "minimo": "319.02",
+    "tasa": "20"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "27714.26",
+   "minimo": "66.96",
+   "tasa": "47.23",
+   "poliza": "35"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z206",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1415791",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7839889.19",
+   "minimo": "1119984.17",
+   "tasa": null,
+   "cuota": "1119984.17",
+   "cuotas": 7
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z207",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "949483",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "57310",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "20891",
+    "tasa": "39"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "35958",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z208",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1413183",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7094584.00",
+   "minimo": "1773646.00",
+   "tasa": null,
+   "cuota": "1773646.00",
+   "cuotas": 4
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z209",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "464671",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "38108",
+    "tasa": "26"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "12292",
+    "tasa": "9"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "342779",
+   "minimo": "228014",
+   "tasa": "47.44"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z210",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "2912.57",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "169.97",
+    "tasa": "27"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "12628.1",
+   "minimo": "417.77",
+   "tasa": "2.88"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z211",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "126714.87",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "761827.04",
+   "minimo": "47614.19",
+   "tasa": null,
+   "cuota": "47614.19",
+   "cuotas": 16
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z212",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "367903",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "90820",
+    "tasa": "32"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "127602",
+    "tasa": "46"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "90444",
+    "tasa": "30"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "5503562",
+   "minimo": "198909",
+   "tasa": "15.67",
+   "poliza": "49284"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z213",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "78583",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "1877764.00",
+    "minimo": "268252.00",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "266761",
+   "tasa": "18.84"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z214",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "2598.2",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "153.54",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2783.37",
+   "minimo": "251.3",
+   "tasa": "42.67"
+  },
+  "camino": "editar",
+  "respuesta": "no"
+ },
+ {
+  "id": "z215",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4342.2",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "83.27",
+    "tasa": "42"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "29.34",
+    "tasa": "23"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "190.72",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "9509.49",
+   "minimo": "311.14",
+   "tasa": "46.81",
+   "poliza": "222"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z216",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "219871",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "28367",
+    "tasa": "2"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7343136",
+   "minimo": "49293",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z217",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1090550",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "22101",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "54767.88",
+    "tasa": "2"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4680438",
+   "minimo": "0",
+   "tasa": "49.5"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z218",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "477.06",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "16480.14",
+   "minimo": "5493.38",
+   "tasa": null,
+   "cuota": "5493.38",
+   "cuotas": 3
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z219",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1028565",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "7364322",
+   "minimo": "52519.75",
+   "tasa": "59.05"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z220",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "690077",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4046077",
+   "minimo": "160367",
+   "tasa": "22.04"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z221",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "763634.4",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "8149",
+    "tasa": "48"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "6499",
+    "tasa": "16"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "43986.004",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "4192837.02",
+   "minimo": "232935.39",
+   "tasa": null,
+   "cuota": "232935.39",
+   "cuotas": 18
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z222",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "908.78",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "45.2",
+    "tasa": "30"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "14559.12",
+   "minimo": "1617.68",
+   "tasa": null,
+   "cuota": "1617.68",
+   "cuotas": 9
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z223",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4760",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "55.83",
+    "tasa": "6"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "37.33",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "23351.85",
+   "minimo": "292.99",
+   "tasa": "56.76",
+   "poliza": "292.99"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z224",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "1747.52",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "97.7",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "2684.62",
+   "minimo": "78.34",
+   "tasa": null,
+   "poliza": "51"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z225",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "106963.94",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "16115",
+    "tasa": "20"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "59827",
+    "tasa": "41"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "65075",
+    "tasa": "32"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "7",
+   "tasa": "11.22"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z226",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "58231",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "262258",
+    "tasa": "18"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2742211",
+   "minimo": "64423",
+   "tasa": "54.55"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z227",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "383728.91",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "8561739",
+   "minimo": "124957",
+   "tasa": "60.98"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z228",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "435530.23",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "13078",
+    "tasa": "47"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8803608.96",
+   "minimo": "550225.56",
+   "tasa": null,
+   "cuota": "550225.56",
+   "cuotas": 16
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z229",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "2455.55",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "3980.24",
+    "minimo": "267.5",
+    "tasa": "44"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "13123.88",
+    "minimo": "596.54",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "4402.86",
+    "minimo": "314.49",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "425.19",
+   "minimo": "503.45",
+   "tasa": "26.47"
+  },
+  "camino": "editar",
+  "respuesta": "no"
+ },
+ {
+  "id": "z230",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "2034.35",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "534.00",
+    "minimo": "267.00",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "13886.84",
+   "minimo": "631.22",
+   "tasa": null,
+   "cuota": "631.22",
+   "cuotas": 22
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z231",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1006365",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "1833228.00",
+    "minimo": "152769.00",
+    "tasa": "0"
+   },
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "87268.63",
+    "tasa": "22"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "2139567",
+   "minimo": "61405",
+   "tasa": "31.87",
+   "poliza": "36776"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z232",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1471685",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "75942",
+    "tasa": "32"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "21251",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "515816",
+   "minimo": "159837",
+   "tasa": "16.56"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z233",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "985.68",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "120.38",
+    "tasa": "24"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "140.99",
+    "tasa": "25"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "26844.46",
+   "minimo": "515.16",
+   "tasa": "37.04",
+   "poliza": "515.16"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z234",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1447261.88",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "741463",
+   "minimo": "100049",
+   "tasa": "44.16",
+   "poliza": "100049"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z235",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1164515",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "287580",
+    "tasa": "13"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "144287",
+    "tasa": "46"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "63105",
+    "minimo": "43302",
+    "tasa": "28"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1545099",
+   "minimo": "139770",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z236",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1042626",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7998029",
+   "minimo": "114.99",
+   "tasa": "33.39"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z237",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1411003",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "8165309",
+   "minimo": "13198",
+   "tasa": null,
+   "poliza": "61"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z238",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "361795",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "1747659",
+    "minimo": "117709",
+    "tasa": "15"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "148271",
+    "tasa": "18"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "3040477.20",
+   "minimo": "178851.60",
+   "tasa": null,
+   "cuota": "178851.60",
+   "cuotas": 17
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z239",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "199077",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "242321.67",
+    "minimo": "80773.89",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8738109.00",
+   "minimo": "2912703.00",
+   "tasa": null,
+   "cuota": "2912703.00",
+   "cuotas": 3
+  },
+  "camino": "editar",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z240",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "2229.67",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "335.69",
+    "tasa": "32"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "1388.173",
+    "minimo": "111.85",
+    "tasa": "23"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "19326.8",
+   "minimo": "217",
+   "tasa": "8.14"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z241",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "801189",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "58834",
+    "tasa": "24"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2062530",
+   "minimo": "283424",
+   "tasa": "26.46"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z242",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4756.02",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "45.86",
+    "tasa": "8"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "127.4",
+    "tasa": "44"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "159.07",
+    "tasa": "21"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "12918.45",
+   "minimo": "75.65",
+   "tasa": "27.47"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z243",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "2869.61",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "22.19",
+    "tasa": "43"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "144.43",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "47.13",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "430.42",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z244",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1121871",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "28343.23",
+    "tasa": "41"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7690886.00",
+   "minimo": "1098698.00",
+   "tasa": null,
+   "cuota": "1098698.00",
+   "cuotas": 7
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z245",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "594424",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "19022",
+    "tasa": "38"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "17436",
+    "tasa": "3"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "7.03",
+   "tasa": "55.98"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z246",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "167252",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "44360",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5383251",
+   "minimo": "16149760",
+   "tasa": "14.83"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z247",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.006",
+    "minimo": "65798",
+    "tasa": "5"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "2770096",
+    "minimo": "150781.11",
+    "tasa": "34"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "1119366.00",
+    "minimo": "124374.00",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "3784578.00",
+   "minimo": "378457.80",
+   "tasa": null,
+   "cuota": "378457.80",
+   "cuotas": 10
+  },
+  "camino": "editar",
+  "respuesta": "no"
+ },
+ {
+  "id": "z248",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "757416",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "968157",
+    "minimo": "159064",
+    "tasa": "23"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "39500",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "65613.83",
+    "tasa": "13"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "78978",
+   "tasa": "12.38"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z249",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "1560.16",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "1167.68",
+    "minimo": "145.96",
+    "tasa": "0"
+   },
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "65.56",
+    "tasa": "32"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.004",
+    "minimo": "162.21",
+    "tasa": "48"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "90.82",
+    "tasa": "26"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "23132.48",
+   "minimo": "1005.76",
+   "tasa": null,
+   "cuota": "1005.76",
+   "cuotas": 23
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z250",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "575487.73",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "75626.57",
+    "tasa": "11"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "40601",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3405075",
+   "minimo": "10215232",
+   "tasa": "47.64"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z251",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1281010",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7096217.04",
+   "minimo": "788468.56",
+   "tasa": null,
+   "cuota": "788468.56",
+   "cuotas": 9
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z252",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1108350",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "14804",
+    "tasa": "1"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "57557",
+    "tasa": "22"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7145980.68",
+   "minimo": "21437949.04",
+   "tasa": "46.56",
+   "poliza": "1172403"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z253",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1044466.31",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "87039",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8104750.96",
+   "minimo": "426565.84",
+   "tasa": null,
+   "cuota": "426565.84",
+   "cuotas": 19
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z254",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "584822",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "28068",
+    "tasa": "34"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "83481",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "7987140",
+   "minimo": "293687",
+   "tasa": "38.36"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z255",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1281743",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "38963",
+    "tasa": "30"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6639192",
+   "minimo": "272017",
+   "tasa": "35.04"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z256",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.006",
+    "minimo": "170819.39",
+    "tasa": "43"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "3838592",
+   "minimo": "184497.55",
+   "tasa": "58.51"
+  },
+  "camino": "editar",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z257",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.004",
+    "minimo": "95.73",
+    "tasa": "40"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "177.78",
+    "tasa": "20"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "536.84",
+   "tasa": "120.5"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z258",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "174462",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "75196",
+    "tasa": "26"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "22366",
+    "tasa": "16"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6924111",
+   "minimo": "20772340",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z259",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "938108",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "52543",
+    "tasa": "40"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "14954",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "4814299",
+    "minimo": "128104.02",
+    "tasa": "18"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1532526",
+   "minimo": "218394",
+   "tasa": "55.97"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z260",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "4057.37",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "574.27",
+    "tasa": "12"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5019.3",
+   "minimo": "102.37",
+   "tasa": "16.8"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z261",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4253.48",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "193.22",
+    "tasa": "12"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "141.77",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1768.94",
+   "minimo": "512.46",
+   "tasa": "30.72"
+  },
+  "camino": "editar",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z262",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "2047.21",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "37.27",
+    "tasa": "5"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "118.65",
+    "tasa": "11"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "41.06",
+    "tasa": "7"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "13447.08",
+   "minimo": "1494.12",
+   "tasa": null,
+   "cuota": "1494.12",
+   "cuotas": 9
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z263",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "3039.44",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "26314.26",
+   "minimo": "456.07",
+   "tasa": "47.75"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z264",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "369.56",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2280.88",
+   "minimo": "333.34",
+   "tasa": "20.8"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z265",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "2834.41",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.006",
+    "minimo": "519.32",
+    "tasa": "25"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "5120.16",
+    "minimo": "213.34",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "8844.21",
+   "minimo": "527.85",
+   "tasa": "41.73"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z266",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "872670.02",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "9815.94",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "12847",
+    "tasa": "47"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.005",
+    "minimo": "42047",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "7208875",
+   "minimo": "21626632",
+   "tasa": "28.13"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z267",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "75549",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "12693.85",
+    "tasa": "22"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "41879",
+    "tasa": "16"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7867377",
+   "minimo": "203362.41",
+   "tasa": "43.17",
+   "poliza": "133360"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z268",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "809537",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7366517",
+   "minimo": "22099558",
+   "tasa": null
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z269",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "113596",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "25184",
+    "tasa": "45"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "2262730",
+   "minimo": "189610",
+   "tasa": "28.82",
+   "poliza": "50933"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z270",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1291147",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "91878.75",
+   "minimo": "6125.25",
+   "tasa": null,
+   "cuota": "6125.25",
+   "cuotas": 15
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z271",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "174273",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "3715452",
+    "minimo": "69250",
+    "tasa": "45"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "8218824.96",
+   "minimo": "684902.08",
+   "tasa": null,
+   "cuota": "684902.08",
+   "cuotas": 12
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z272",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "646821",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "1195326",
+    "minimo": "84259",
+    "tasa": "42"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "131951",
+   "minimo": "294329",
+   "tasa": "24.69"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z273",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "1306.92",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7218.75",
+   "minimo": "271.17",
+   "tasa": "35.25",
+   "poliza": "266"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z274",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "893817",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "69490.41",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "18492.77",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "63029",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0.01",
+   "minimo": "27499.06",
+   "tasa": "55.54"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z275",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "24649",
+    "tasa": "0"
+   },
+   {
+    "tipo": "bienvenida",
+    "saldo": "4910976.007",
+    "minimo": "191386.47",
+    "tasa": "4"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "1048752.86",
+   "minimo": "118376",
+   "tasa": "45.22"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z276",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1222517.55",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "67298.83",
+    "tasa": "23"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5704699",
+   "minimo": "23.01",
+   "tasa": "46.33"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z277",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "968385",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6462326",
+   "minimo": "21977",
+   "tasa": "58.91"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z278",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.006",
+    "minimo": "67554",
+    "tasa": "19"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "55.4",
+   "tasa": "13.92"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z279",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.005",
+    "minimo": "41511.81",
+    "tasa": "32"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "993344.00",
+    "minimo": "45152.00",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "1143995.44",
+   "minimo": "224360.95",
+   "tasa": "28.95"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z280",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "641775",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6767119",
+   "minimo": "90836",
+   "tasa": "23.74"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z281",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "467.469",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "10.35",
+    "tasa": "34"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.005",
+    "minimo": "76.91",
+    "tasa": "12"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "43.05",
+    "tasa": "28"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "29307.15",
+   "minimo": "348.77",
+   "tasa": "57.55",
+   "poliza": "348.77"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z282",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0.005",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "6764056",
+   "minimo": "271191.99",
+   "tasa": "120.5"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z283",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "bienvenida",
+    "saldo": "0.004",
+    "minimo": "40336",
+    "tasa": "39"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "637960",
+    "minimo": "29414",
+    "tasa": "40"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "26136",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "65235.29",
+    "tasa": "11"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "2147042.00",
+   "minimo": "429408.40",
+   "tasa": null,
+   "cuota": "429408.40",
+   "cuotas": 5
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z284",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "168.89",
+    "tasa": "9"
+   },
+   {
+    "tipo": "bienvenida",
+    "saldo": "17474.87",
+    "minimo": "468.56",
+    "tasa": "4"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "134.55",
+    "tasa": "9"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "138.61",
+    "tasa": "14"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "1282.75",
+   "minimo": "99.58",
+   "tasa": "1.48",
+   "poliza": "12"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z285",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1269671.3",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "85691",
+    "tasa": "1"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "4831069",
+   "minimo": "183720",
+   "tasa": "57.74"
+  },
+  "camino": "editar",
+  "respuesta": "si"
+ },
+ {
+  "id": "z286",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "0.004",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "17220.43",
+    "minimo": "39.56",
+    "tasa": "19"
+   },
+   {
+    "tipo": "bienvenida",
+    "saldo": "0",
+    "minimo": "50.7",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "18409.17",
+   "minimo": "399.14",
+   "tasa": "41.98"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z287",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "756817.12",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "158289",
+    "tasa": "46"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "1464314",
+    "minimo": "158071",
+    "tasa": "33"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "3657367",
+    "minimo": "41668",
+    "tasa": "42"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "4712582",
+   "minimo": "300.99",
+   "tasa": "101"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z288",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "4634.08",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0.004",
+    "minimo": "168.2",
+    "tasa": "0"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "67.99",
+    "tasa": "0"
+   }
+  ],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "0",
+   "minimo": "253.74",
+   "tasa": "101"
+  },
+  "camino": "nueva",
+  "respuesta": "no"
+ },
+ {
+  "id": "z289",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "473020",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "18713",
+    "tasa": "29"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "3037094.71",
+   "minimo": "69.25",
+   "tasa": "5.31"
+  },
+  "camino": "nueva",
+  "respuesta": "escape"
+ },
+ {
+  "id": "z290",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1472938",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "5757058",
+   "minimo": "282202",
+   "tasa": "26.62"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z291",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "287446",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "2493149.38",
+   "minimo": "201066",
+   "tasa": "55.06"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z292",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "1526.13",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "17729.03",
+   "minimo": "218.01",
+   "tasa": "44.77"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z293",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "1272051.54",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "1922450",
+    "minimo": "281476",
+    "tasa": "7"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "26539",
+    "tasa": "33"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "7040959.92",
+   "minimo": "1173493.32",
+   "tasa": null,
+   "cuota": "1173493.32",
+   "cuotas": 6
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ },
+ {
+  "id": "z294",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "en",
+  "B": "2424.3",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "17334.55",
+   "minimo": "367.74",
+   "tasa": "54.89"
+  },
+  "camino": "nueva",
+  "respuesta": "fondo"
+ },
+ {
+  "id": "z295",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "371965",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "49430",
+    "tasa": "8"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "78787",
+    "tasa": "15"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "28279",
+    "tasa": "26"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "4862013.03",
+   "minimo": "540223.67",
+   "tasa": null,
+   "cuota": "540223.67",
+   "cuotas": 9
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z296",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0.005",
+  "deudas_antes": [
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "220.81",
+    "tasa": "21"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "1592.04",
+    "minimo": "132.67",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.006",
+    "minimo": "86.47",
+    "tasa": "46"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "7455.19",
+   "minimo": "425.41",
+   "tasa": "29.46",
+   "poliza": "57"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z297",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "1038159",
+  "deudas_antes": [
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "49115",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0.005",
+    "minimo": "43605",
+    "tasa": "12"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "1042018",
+   "minimo": "125.99",
+   "tasa": "20.63"
+  },
+  "camino": "nueva",
+  "respuesta": "atras"
+ },
+ {
+  "id": "z298",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "en",
+  "B": "298755",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0.004",
+    "minimo": "56359",
+    "tasa": "0"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "81145",
+    "tasa": "12"
+   }
+  ],
+  "nueva": {
+   "tipo": "prestamo",
+   "saldo": "1747399",
+   "minimo": "80723.27",
+   "tasa": "41.76"
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z299",
+  "semilla": 165,
+  "moneda": "$",
+  "idioma": "es",
+  "B": "0",
+  "deudas_antes": [
+   {
+    "tipo": "tarjeta",
+    "saldo": "0",
+    "minimo": "24.54",
+    "tasa": "8"
+   },
+   {
+    "tipo": "cuotas",
+    "saldo": "0",
+    "minimo": "51.11",
+    "tasa": "0"
+   },
+   {
+    "tipo": "prestamo",
+    "saldo": "0",
+    "minimo": "82.05",
+    "tasa": "31"
+   },
+   {
+    "tipo": "tarjeta",
+    "saldo": "6798",
+    "minimo": "249.25",
+    "tasa": "6"
+   }
+  ],
+  "nueva": {
+   "tipo": "cuotas",
+   "saldo": "5278.33",
+   "minimo": "310.49",
+   "tasa": null,
+   "cuota": "310.49",
+   "cuotas": 17
+  },
+  "camino": "nueva",
+  "respuesta": "si"
+ },
+ {
+  "id": "z300",
+  "semilla": 165,
+  "moneda": "₡",
+  "idioma": "es",
+  "B": "665722",
+  "deudas_antes": [],
+  "nueva": {
+   "tipo": "tarjeta",
+   "saldo": "496747",
+   "minimo": "0",
+   "tasa": "19.02"
+  },
+  "camino": "nueva",
+  "respuesta": "cerrar"
+ }
+]

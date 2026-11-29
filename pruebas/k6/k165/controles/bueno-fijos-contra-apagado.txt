@@ -1,0 +1,24 @@
+app md5 a79e8bd2 · medido-k165-0-28.json (k165) · cruzado por Revisión · 29 nov, 7:00 a. m. hora de Costa Rica
+base: app md5 a79e8bd2 · medido-k165-apagado-0-28.json (k165, apagado) · la misma app
+escenarios: del 0 al 28 de los 28 de fijos.json
+cuadran: 26 de 28 escenarios guardados (más 0 que no se guardaron, como se esperaba)
+el pago al mes guardado es el de la referencia: 23 de 23 (los demás son editar, donde la referencia no decide)
+comparados con la base, datos, avisos, la línea y las otras preguntas: 27 escenarios
+ramas (según la referencia con la pregunta prendida):
+  pregunta cerrar: 3
+  pregunta no: 8
+  pregunta si: 7
+  sin pregunta: hay_pago: 1
+  sin pregunta: nueva: 1
+  sin pregunta: nueva, sin_saldo: 1
+  sin pregunta: nueva, sin_saldo, subiria: 2
+  sin pregunta: sin_saldo: 2
+  sin pregunta: sin_saldo, subiria: 1
+  sin pregunta: subiria: 1
+la línea de antes de guardar (deuda nueva): {('sube', 'sin línea'): 18, ('no sube', 'sin línea'): 2, ('sube', 'línea'): 3}
+avisos al guardar que vio la sonda: {'Tu pago al mes pasa a ₡70,000.': 6, 'Tu pago al mes pasa a ₡540,000.': 1, 'Tu pago al mes pasa a ₡20,000.': 2, 'Tu pago al mes pasa a ₡30,000.': 1, 'Tu pago al mes pasa a $126.': 1, 'Tu pago al mes pasa a $127.': 1, 'Tu pago al mes pasa a ₡50,000.': 1, 'Tu pago al mes pasa a ₡55,000.': 1}
+otras preguntas de la app (se contestó que sí): 1
+   f24 ['Revisá la tasa: ¿es 150% al año?']
+NO CUADRA f24 la pregunta de K165 salió 2 veces
+NO CUADRA f25 la pregunta salió y la deuda no se guardó (el spec: «la deuda se guarda igual en los dos casos»)
+resultado: 2 escenarios no cuadran (sale con 1)
