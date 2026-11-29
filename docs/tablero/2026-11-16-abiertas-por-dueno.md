@@ -35,7 +35,7 @@ Total: 86 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (44)
+## App · constructor v8 (45)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -81,6 +81,7 @@ Total: 86 filas abiertas o en curso.
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K117: H6: 400 nueves dicen «mayor que cero» (atada a K168)
 - K119: H8: lo de más recortado no vuelve
+- K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
 
 ## App + Revisión (1)
 
@@ -94,13 +95,12 @@ Total: 86 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (5)
+## Directora (4)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
-- K175: Poner al día n4_f3.py y extras_azar.py (dueño por decidir)
 
 ## Wil (5)
 
