@@ -4,7 +4,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 51 de 80 abiertas esperan un informe de Revisión.**
+**Total: 52 de 80 abiertas esperan un informe de Revisión.**
 - 29 la tienen como lo próximo.
 - 20 la tienen después de otro paso.
 - 2 tienen el paso que sigue sin aclarar.
@@ -34,7 +34,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 **Sin construcción:**
 - **K063:** el inventario completo de cifras con prueba. Falta desde el 9 nov.
 
-## B. Revisión va después de otro paso (20)
+## B. Revisión va después de otro paso (21)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11).
@@ -48,18 +48,19 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - K164: color.py.
 - P209: el resto de la auditoría.
 - P194: el día de la beta.
-- K165: la referencia está entregada (9f2b2a8c); construye el Constructor con el grande, después la prueba al azar y la revisión en xhigh.
+- K165: construida en un árbol aparte; Revisión la revisó en xhigh y Fable también (14:48Z, según la directora). El Constructor aplica el arreglo de K178 y une; después Revisión confirma la unión.
+- K178: el doble toque en «Guardar». La directora decidió el arreglo bajo 6v8.19 b, sin tarjeta (14:48Z). Lo aplica el Constructor con K165; Revisión lo confirma con la unión.
 - K176: sale de la referencia de K165; se mide cuando K165 esté construida.
 
 ## C. Sin aclarar (2)
 - **K128:** H9 en dólares. La nota dice «la construye Kimi en la tanda 6; Revisión revisa antes de unir». Según la memoria, las tandas 6 a 9 ya están unidas. No sé si Revisión ya la revisó.
 - **K156:** el caché de sw.js. Espera solo al constructor, pero Revisión lo tiene que ver antes de publicar.
 
-## Las 29 que no esperan a Revisión
+## Las 28 que no esperan a Revisión
 
 - **Esperan a Wil:** P212, P190, K160, K162, K166, K172 (6bw-4, tarjeta), K174 y K101 (las dos en la sección 5), y K179 (tarjeta cuando Wil vuelva). K169 pasó a después de la beta (08:16:28Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
 - **Esperan a Kimi:** K136 y K175 (la tanda 12; la parte del Constructor de K175 ya está subida).
 - **Esperan a Diseño o a Fable:** K139, P133, P134, P137 y P169.
 - **Esperan al constructor o a App, sin pasar por Revisión:** K180 (onb_k2a y fechaquieta; las mira el Constructor en su corrida), K167, P180, P119, K076, K077 y K078.
-- **Esperan a la directora:** K177 y K178 (una tarjeta: el orden de las dos preguntas, y el doble toque en «Guardar»), y P139 (tarjeta: la política habla de un respaldo que la beta no ofrece).
+- **Esperan a la directora:** K177 (tarjeta: el orden de las dos preguntas; el Constructor prepara el resumen), y P139 (tarjeta: la política habla de un respaldo que la beta no ofrece).
 - **Coordinación o fuera de la app:** P191, P188 y P216 (barrido, el rápido contra el intermedio). P214 y P215 quedaron hechas a las 07:44Z y 07:47Z. P213, el barrido, quedó hecha a las 07:29Z.
