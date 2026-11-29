@@ -1,12 +1,11 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 87 filas abiertas o en curso.
+Total: 88 filas abiertas o en curso.
 
-## App (17)
+## App (16)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
-- K040: Pago del 31 cae en la quincena de noviembre
 - K073: Sacar del sitio el presupuesto viejo
 - K074: ronda2test: 5 rojas por «Va a…»
 - K076: Nombres de modelo que ya estaban en el repo
@@ -37,7 +36,7 @@ Total: 87 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (39)
+## App · constructor v8 (40)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -78,6 +77,7 @@ Total: 87 filas abiertas o en curso.
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)
 - K165: Primera deuda tras quedarse sin ninguna: ₡50,000 como «lo de más»
+- K171: Poner al día k040_quincena.py para la v8
 
 ## App + Revisión (1)
 
@@ -98,11 +98,12 @@ Total: 87 filas abiertas o en curso.
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 
-## Wil (3)
+## Wil (4)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
+- K172: 6bw-4, el orden de los pagos de una deuda quitada cambia la quincena (tarjeta)
 
 ## Kimi (10)
 
