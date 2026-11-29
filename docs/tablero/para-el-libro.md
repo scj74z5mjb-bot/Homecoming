@@ -1151,3 +1151,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 29 nov 21:54Z (según la directora): fila nueva K190, k13-arte con 132 de 142 en la tanda 12. Dueño: Revisión.
 - 29 nov 22:12Z: Revisión 2 clasificó el spec de K179 (6v8.108). Las convenciones 3 y 4 son matemática nueva y van a tarjeta de Wil. La cifra ₡21,450 de la tarjeta votada estaba mal, por un error de Revisión 2; la tarjeta nueva lo dice. Antes de construir faltan tres líneas en el spec; la más grave es F2 con el pago asignado.
 - 29 nov 22:12Z (según la directora): la viñeta 3 de la convención 6 de K179 va a la sección 5 como candidata. La tarjeta de la convención 3 sale cuando Wil vuelva.
+- 29 nov 22:37Z (según el Constructor): toma en orden P119, P178, P180, P209, K134 y K164. En P119, la encuesta ofrece «tus logros», que quedaron fuera de la beta; eso pasa a la directora. Para K063, k063test queda en 348 de 348 y v725test en 101 de 101.
