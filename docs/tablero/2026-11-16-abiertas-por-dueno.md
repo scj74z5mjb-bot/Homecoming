@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 67 filas abiertas o en curso.
+Total: 74 filas abiertas o en curso.
 
 ## App (5)
 
@@ -21,7 +21,7 @@ Total: 67 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (37)
+## App · constructor v8 (44)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -57,6 +57,13 @@ Total: 67 filas abiertas o en curso.
 - K187: Historial: el fondo del pago marcado (6p.9 c): construida, espera a Revisión
 - K188: K182 en Safari: la letra carga tarde; reforzar k182_tamanos (construida, espera a Revisión)
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
+- K191: 6e7 B y D: ¿ya decidido? (de H9; falta comprobar si un voto la decidió)
+- K192: 6e5 D: ¿ya decidido? (de H9; falta comprobar si un voto la decidió)
+- K193: Contraste del botón rojo de noche (2,4:1) (de H9; falta comprobar si un voto la decidió)
+- K194: Revisar los 6 consejos con ojo tico (de H9; falta comprobar si un voto la decidió)
+- K195: Check-in mensual y correos del banco (después) (de H9; falta comprobar si un voto la decidió)
+- K196: Las cinco preguntas de 6e9 B (de H9; falta comprobar si un voto la decidió)
+- K197: v7.29: el ₡ de las monedas y la semana (de H9; falta comprobar si un voto la decidió)
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
