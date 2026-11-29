@@ -4,6 +4,7 @@
 Regla 12: lo escribió un agente que no escribió el spec ni el código. Lo esperado sale de 6bx.1 «La prueba que falla con la v7.115»:
   · se lee el JSON, NO el código de salida (atras.cjs sale con 0 cuando todas las fallas ya estaban en la v7.115: caen en `fallasDeAntes`);
   · la v7.116 pasa cuando `fallasNuevas`, `fallasDeAntes`, `soloV7`, `soloV8` y `movidos` están vacías;
+  · en la v8 (K175, 29 nov) un toque de `soloV7` sin pareja en `soloV8` solo pasa si su acción está en SIN_PAR_VOTADO (quitado con voto);
   · dos vueltas: la de siempre (390 px, de día) y `ANCHOS=320 TEMAS=dark`.
 V7 = la v7.115 (app/ del commit 4aacf93d, igual a a6787f8f en app/, sacada con git archive) con SOLO los tres nombres del ejemplo que cambia
 P130 (6bx.2; commit 566918bf): «Préstamo Popular»→«Préstamo del banco» (base, d2), «Tarjeta Credix»→«Tarjeta de crédito» y «Celular en Gollo»→
@@ -18,6 +19,10 @@ Tarda unos 25 minutos la primera vuelta. VUELTAS=390 o VUELTAS=320 corre una sol
 Reloj fijo (el de atras.cjs: 11 nov 2026, 10:00 en Costa Rica). Solo Chromium; no comprobado en iPhone.
 """
 import atexit, json, os, shutil, subprocess, sys, tempfile
+
+# Toques de la v7.115 que la v8 quitó con un voto (K175, 29 nov): no tienen pareja y no cuentan como falla del atrás.
+SIN_PAR_VOTADO = {'pf-pro': 'la hoja «Presupuesto PRO» ya no existe (Sin PRO, Wil 19 nov 23:26Z; spec 6v8.45, P179)',
+                  'album': 'los logros y el álbum salieron de la beta (votos del 25 nov; spec 6v8.85)'}
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PRUEBAS = os.path.abspath(os.path.join(AQUI, '..'))
@@ -87,7 +92,11 @@ def main():
             s7, s8, mov = (inf.get(k) if isinstance(inf.get(k), list) else [] for k in ('soloV7', 'soloV8', 'movidos'))
             firmas7 = {str(x).split(' «', 1)[0] for x in s7}
             firmas8 = {str(x).split(' «', 1)[0] for x in s8}
-            R['ok_soloV7_con_par_en_v8'] = all(str(x).split(' «', 1)[0] in firmas8 for x in s7)
+            # K175 (29 nov; Revisión, revision/2026-11-29-v8-tanda4-sin-mate/INFORME.md, K096): dos toques de la v7.115 no tienen pareja en
+            # la v8 porque un voto los quitó; solo esos pasan sin pareja, y solo si son «pf-pro» o «album» (cualquier otro sin pareja falla)
+            sin_par = [str(x).split(' «', 1)[0] for x in s7 if str(x).split(' «', 1)[0] not in firmas8]
+            R['ok_soloV7_con_par_en_v8'] = all(f.split(' › ')[-1] in SIN_PAR_VOTADO for f in sin_par)
+            R['info_soloV7_sin_par_por_voto'] = sorted({f.split(' › ')[-1] + ': ' + SIN_PAR_VOTADO[f.split(' › ')[-1]] for f in sin_par if f.split(' › ')[-1] in SIN_PAR_VOTADO})
             R['ok_soloV8_con_par_en_v7'] = all(str(x).split(' «', 1)[0] in firmas7 for x in s8)
             R['ok_movidos_aprobados'] = True
             R['info_soloV7'], R['info_soloV8'], R['info_movidos'] = len(s7), len(s8), len(mov)
