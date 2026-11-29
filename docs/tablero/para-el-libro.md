@@ -1105,3 +1105,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 08:12Z, Revisión 2 entrega el informe de K104 y K105 (/mnt/project-files/revision/2026-11-29-v8-k104-k105/INFORME.md). K105 queda hecha. K104 tiene un caso nuevo (d1_wmore5) que va al Constructor; lo revisa Revisión 2 en xhigh. Filas nuevas: K169 (6v8.42 punto 2, no tenía fila) y K170 (faltan ₡8,001 después de la hoja de 6v8.54).
 - 08:12:40Z, Wil toca «Después de la beta» en la tarjeta de K170, según la directora.
 - 08:14Z, según la directora: 6v8.42 punto 2 cita «2. si dale me habías dicho que es pequeño» (Wil, 18 nov 04:43:15Z). Lo de fondo no está construido y es matemática nueva. Tarjeta a Wil sobre K169, antes o después de la beta, con «Después» como recomendada.
+- 08:16:28Z, Wil toca «Después de la beta» en K169, según la directora. Condición: si un tester lo nota, sube de prioridad. Cambia 6v8.42 punto 2.
