@@ -65,8 +65,8 @@ ANEXO_ES = {
     'wz1_sub': 'Una por una. Redondeado sirve.',
     'wz2_b': 'Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0.',
     'wz2_b_nz': 'Va a una sola deuda a la vez y terminás antes.',
-    'wz2_b_one': 'Baja tu deuda más rápido. Si ahora no podés, poné 0.',
-    'wz2_b_one_nz': 'Baja tu deuda más rápido.',
+    'wz2_b_one': 'Así terminás antes. Si ahora no podés, poné\u00a00.',   # 6v8.96 (B091, Wil 29 nov 07:12:35Z)
+    'wz2_b_one_nz': 'Así terminás antes.',   # 6v8.96
     'wz3_b': 'Plata guardada para un imprevisto, para que no se vuelva deuda nueva. Empezá con poco; cero también vale.',
     'wz_bal_h': 'Aparece como «saldo actual» o «saldo total».',
     'wz_cuo_note': '<strong>Anotala solo si no viene en el pago de tu tarjeta.</strong>',
@@ -125,8 +125,8 @@ ANEXO_EN = {
     'wz1_sub': 'One at a time. Rounded is fine.',
     'wz2_b': "It goes to one debt at a time, so you finish sooner. If you can't right now, enter 0.",
     'wz2_b_nz': 'It goes to one debt at a time, so you finish sooner.',
-    'wz2_b_one': "It pays your debt down faster. If you can't right now, enter 0.",
-    'wz2_b_one_nz': 'It pays your debt down faster.',
+    'wz2_b_one': "That way you finish sooner. If you can't right now, enter\u00a00.",   # 6v8.96
+    'wz2_b_one_nz': 'That way you finish sooner.',   # 6v8.96
     'wz3_b': "Money for the unexpected, so it doesn't turn into new debt. Start small; zero is fine too.",  # 6v8.101 (B093)
     'wz_bal_h': 'It shows as “current balance” or “total balance”.',
     'wz_cuo_note': "<strong>Add it only if it's not in your card payment.</strong>",
