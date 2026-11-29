@@ -6,14 +6,17 @@
 //   colones · lo mismo en colones: tarjeta nueva ₡100,000 con mínimo ₡150,000, tasa en blanco;
 //   cero (control) · la misma tarjeta con «0» escrito: la línea cuenta 0 % y también dice lo que se guarda (pasa con y sin el arreglo).
 // En cada uno: la línea sale, su monto es money(S.budget) después de «Guardar», no sale la pregunta de K165, y la tasa guardada es la esperada.
-// Control del campo: #dApr sigue en '' después de cada input de saldo, tasa y póliza (el arreglo no escribe en el campo).
+// Control del campo: #dApr sigue como lo dejó la persona después de cada input de saldo, tasa, mínimo y póliza, y la app no lo escribe
+// mientras se llena saldo, mínimo o póliza: el setter de value va envuelto (de revision/2026-11-29-k176-union/sonda/escribe_tasa.cjs)
+// y cuenta cada escritura sobre #dApr, también una que se deshace enseguida.
 // Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/k176_linea.cjs   · APP= otra index.html · MUTANTE=1 (window.__k176=false) tiene que fallar.
+// MUTANTE=2 escribe en #dApr y lo vacía en el mismo input del saldo (el valor final no cambia): tiene que fallar por el setter.
 // Sale con 1 si algo falla.
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
 const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium';
-const MUT = process.env.MUTANTE === '1';
+const MUT = process.env.MUTANTE === '1', MUT2 = process.env.MUTANTE === '2';
 const fallas = []; let casos = 0;
 const ok = (c, m) => { casos++; if (!c) fallas.push(m); };
 
@@ -28,11 +31,14 @@ const CASOS = [
 
 async function pagina(ctx, c) {
   const pg = await ctx.newPage(); pg.__err = [];
+  await pg.addInitScript(() => { const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value'); window.__w = []; window.__en = '';
+    Object.defineProperty(HTMLInputElement.prototype, 'value', { get() { return d.get.call(this); }, set(v) { if (this.id === 'dApr' && window.__en) window.__w.push([window.__en, String(v)]); return d.set.call(this, v); }, configurable: true }); });
   pg.on('pageerror', e => pg.__err.push(String(e.message).slice(0, 160)));
   pg.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) pg.__err.push(m.text().slice(0, 160)); });
   await pg.clock.setFixedTime(new Date('2026-11-29T10:00:00-06:00'));
   await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof shDebt === 'function' && typeof debtBudNote === 'function');
   if (MUT) await pg.evaluate(() => { window.__k176 = false; });
+  if (MUT2) await pg.evaluate(() => document.addEventListener('input', e => { if (e.target && e.target.id === 'dBal') { const a = document.getElementById('dApr'); if (a) { const v = a.value; a.value = '30'; a.value = v; } } }, true));
   await pg.evaluate(c => {
     loadDemo('base'); S.onboarded = true; S.toured = true; S.tips = { today: 1, debts: 1, savings: 1, progress: 1 }; S.lang = c.lang; S.cur = c.cur;
     S.payments = []; S.budget = 0;
@@ -54,7 +60,8 @@ const CAMPO = () => { const f = document.getElementById('dApr'); return f ? f.va
     await pg.click('#sheet #dType [data-v=card]'); await pg.waitForTimeout(120);
     await pg.fill('#sheet #dName', 'Nueva');
     const campo = [];
-    for (const k of ['dBal', 'dApr', 'dMin']) { await pg.fill('#sheet #' + k, c.nueva[k]); await pg.waitForTimeout(60); campo.push([k, await pg.evaluate(CAMPO)]); }
+    for (const k of ['dBal', 'dApr', 'dMin']) { await pg.evaluate(k => { window.__en = k === 'dApr' ? '' : k; }, k); await pg.fill('#sheet #' + k, c.nueva[k]); await pg.waitForTimeout(60); campo.push([k, await pg.evaluate(CAMPO)]); }
+    await pg.evaluate(() => { window.__en = ''; });
     if (await pg.evaluate(() => !!document.querySelector('#sheet #dDue'))) {
       if (await pg.evaluate(() => document.querySelector('#sheet #dDue').tagName === 'SELECT')) await pg.selectOption('#sheet #dDue', '10'); else await pg.fill('#sheet #dDue', '10');
     }
@@ -67,9 +74,12 @@ const CAMPO = () => { const f = document.getElementById('dApr'); return f ? f.va
     await pg.click('#sheet #dType [data-v=loan]'); await pg.waitForTimeout(120);
     let poliza = null;
     if (await pg.evaluate(() => { const e = document.querySelector('#sheet #dIns'); return !!e && e.offsetParent !== null; })) {
-      await pg.fill('#sheet #dIns', '10'); await pg.waitForTimeout(60); poliza = await pg.evaluate(CAMPO);
+      await pg.evaluate(() => { window.__en = 'dIns'; }); await pg.fill('#sheet #dIns', '10'); await pg.waitForTimeout(60); poliza = await pg.evaluate(CAMPO);
       await pg.fill('#sheet #dIns', ''); await pg.waitForTimeout(60);
     }
+    await pg.evaluate(() => { window.__en = ''; });
+    const escrituras = await pg.evaluate(() => window.__w);
+    ok(escrituras.length === 0, `${c.k}: la app escribió en #dApr mientras se llenaba otro campo: ${JSON.stringify(escrituras)}`);
     ok(poliza === esperadoCampo, `${c.k}: con la póliza el campo de la tasa quedó «${poliza}» (se esperaba «${esperadoCampo}»)`);
     await pg.click('#sheet #dType [data-v=card]'); await pg.waitForTimeout(150);
     const linea2 = await pg.evaluate(() => { const e = document.getElementById('dBudNote'); return e && e.style.display !== 'none' ? e.textContent.trim() : ''; });
@@ -87,7 +97,7 @@ const CAMPO = () => { const f = document.getElementById('dApr'); return f ? f.va
     ok(monto === r.plata, `${c.k}: la línea dice ${monto} y se guardó ${r.plata}`);
     ok(c.tasa === 'cap' ? (r.apr === r.cap && r.unk) : (r.apr === 0 && !r.unk), `${c.k}: la tasa guardada es ${r.apr} (no sabida: ${r.unk})`);
     ok(pg.__err.length === 0, `${c.k}: errores de consola: ${pg.__err.join(' | ')}`);
-    console.log(JSON.stringify({ caso: c.k, control: !!c.control, mutante: MUT, linea, monto, guardado: r.plata, apr: r.apr, campo, poliza, pregunta: r.pregunta }));
+    console.log(JSON.stringify({ caso: c.k, control: !!c.control, mutante: process.env.MUTANTE || '', linea, monto, guardado: r.plata, apr: r.apr, campo, poliza, escrituras, pregunta: r.pregunta }));
     await ctx.close();
   }
   await br.close();
