@@ -74,9 +74,8 @@ Total: 79 filas abiertas o en curso.
 - K179: Las dos cuentas de D1: «Sí, ya lo tiene restado» (Wil 18:46Z); primero el spec
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
-## App + Revisión (1)
+## App + Revisión (0)
 
-- K063: Garantía: toda cifra visible tiene su prueba
 
 ## App · constructor v8 + Directora (1)
 
@@ -86,13 +85,14 @@ Total: 79 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (5)
+## Directora (6)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
+- K063: Garantía de cifras: inventario hecho (A 28, B 31, C 14); ¿frena la beta?
 
 ## Wil (7)
 
@@ -112,5 +112,5 @@ Total: 79 filas abiertas o en curso.
 ## Revisión (0)
 
 
-K176 quedó hecha (17:29Z) y lo siguiente es K063. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
+K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 

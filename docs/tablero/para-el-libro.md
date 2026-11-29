@@ -1145,3 +1145,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 29 nov 18:46:10Z, Wil, por toque en la tarjeta (según la directora): K172 (el reparto entre quincenas con una deuda quitada, 6bw-4) va «Después de la beta».
 - 29 nov 18:46Z, Wil por toque en tarjetas (según la directora): K179 (m1 de K104), «Sí, ya lo tiene restado». Pasa al Constructor, que escribe primero el spec. K180, con las tres partes, va «Después de la beta». La corrida de cierre ya no espera a K180.
 - 29 nov 18:46:38Z, Wil por toque en la tarjeta (según la directora): K185, «No hace falta». Con eso quedan contestadas las cuatro tarjetas del día.
+- 29 nov 21:27Z: Revisión terminó K063, el inventario de cifras con prueba, sobre ca60c22f. Encontró A 28, B 31, C 14, D 2, E 1 y F 3, y dice que la garantía hoy no se cumple. Es un hueco de pruebas, no una cifra mala. Pasa a la directora, que decide si frena la beta.
