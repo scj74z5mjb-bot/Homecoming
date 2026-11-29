@@ -1131,3 +1131,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 29 nov 16:33Z (según el Constructor): la punta de lni42k está en ca60c22f. K181 está construida (6v8.104) y K182 también (6v8.105). Las dos esperan a Revisión.
 - 29 nov 16:48Z: Revisión midió K176 en 1e53c335. Con K165 prendido, 1 de 86 líneas dice menos (z001), y con el arreglo probado en una copia, ninguna. Pasa a la directora, que decide si se arregla sin tarjeta. Lo siguiente para Revisión es K063.
 - 29 nov 16:49Z: la directora decidió arreglar K176 sin tarjeta. Es (a), y ninguna regla votada nombra el caso. Lo trató como arreglo de error porque solo iguala la línea a lo que guarda 6v8.14. Ella misma dice que es una lectura que estira la regla 8 y le avisa a Wil así.
+- 29 nov 17:29Z: K176 quedó hecha. Está construida en lni42k 7df68e2a, y en Chromium ninguna línea dice menos en 628 escenarios. Al Constructor le queda arreglar el LEEME de la prueba.
