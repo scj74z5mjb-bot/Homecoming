@@ -1,22 +1,14 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 86 filas abiertas o en curso.
+Total: 77 filas abiertas o en curso.
 
-## App (15)
+## App (7)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
-- K073: Sacar del sitio el presupuesto viejo
-- K074: ronda2test: 5 rojas por «Va a…»
 - K076: Nombres de modelo que ya estaban en el repo
 - K077: m-02 ya no vigila el presupuesto
 - K078: Sondas viejas de rev761 se caen
-- K096: Atrás: 8 toques que no vuelven
-- K098: Bienvenida: la marca es un botón que no hace nada
-- K099: Quitar código muerto: Ajustes desde Armá tu plan
-- K100: Tu plan nombra una sola deuda en «Lo de más va a…»
-- K101: «·» colgando en Deudas a 320 px
-- K103: «Toca pagar» de cuotas ya pagadas
 - K104: «Todas de una vez» y faltan ₡8,240 (caso nuevo d1_wmore5, al Constructor)
 - P130: Quitar nombres de marca (BCR)
 - P144: Día de pago con el selector del iPhone
@@ -34,7 +26,7 @@ Total: 86 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (45)
+## App · constructor v8 (44)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -61,7 +53,6 @@ Total: 86 filas abiertas o en curso.
 - K134: Pruebas viejas que rompió «Sin PRO»
 - K123: 116-Q54: el saldo baja dos veces
 - P173: ¿«Monto (₡)» pasa a «Monto»?
-- K106: Punto blanco en «Tu lista»
 - P149: Doble toque en «No, me falta pagar»
 - P155: Progreso: «Anotar lo básico» como fila del ahorro
 - P159: Tasa que no se sabe: un día arriba, después en los pasos (en curso)
@@ -102,19 +93,19 @@ Total: 86 filas abiertas o en curso.
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
-## Wil (5)
+## Wil (6)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
 - K172: 6bw-4, el orden de los pagos de una deuda quitada cambia la quincena (tarjeta)
 - K174: Nombre de la deuda en mayúsculas en «¿Ya pagaste?» (sección 5)
+- K101: «·» colgando en Deudas a 320 px (sección 5)
 
-## Kimi (3)
+## Kimi (2)
 
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso)
 - K128: H9 en dólares: lo que se ve y «Terminás después»
-- K069: Código muerto: achMissText
 
 ## Revisión (0)
 
