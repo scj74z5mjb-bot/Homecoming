@@ -9216,3 +9216,9 @@ De dónde viene: tarjeta de la directora, Wil 29 nov 05:55:22Z (28 nov 11:55 p. 
 1. `pay_count` en inglés pasa de «Payments saved» a «Payments logged». Sale en «Payment history», en la hoja de cada deuda y en «How far you have come». El español «Pagos anotados» no cambia.
 2. No cambian: los avisos `pay_toast` y `pay_toast_n` («Payment saved.…»), `dh_empty`, «Save the payment», «Save the extra payment», «This saves no payment.» (6v8.84 punto 2) ni «ITS DETAILS» (`dv_data`).
 3. Prueba: `pruebas/v8/k157textos.cjs` (caso pay_count).
+
+### 6v8.92 · Una deuda en ₡0: la fila del mínimo de «Sus datos» dice ₡0 (B042 de los 49 bajos, K157)
+De dónde viene: tarjeta de la directora, Wil 29 nov 05:55:27Z (28 nov 11:55 p. m. de Costa Rica), «Mostrar ₡0» (opción 1). Tarjeta 2 de `TARJETAS.md` (md5 555e6754); foto `t2-minimo-en-cero.png`. Ninguna regla votada lo cubría (6ba.9 dejó los mismos rótulos y números).
+1. En la hoja de una deuda (`shHist`), «Sus datos» (`#dvRows`): con saldo en ₡0 (`!(d.balance > .005)`), la fila del pago dice ₡0 en los cuatro tipos: «Pago mínimo» (tarjeta), «Cuota del mes» (préstamo), «Cuota al mes» (compra a cuotas) y «Pago al mes» (la deuda de la bienvenida); en inglés, los mismos rótulos de hoy con ₡0.
+2. Lo guardado no se toca (`d.min` sigue igual): si la deuda vuelve a tener saldo, la fila vuelve a decir su mínimo (`minUp(d)`). Las demás filas de «Sus datos» no cambian (tampoco la póliza ni «Faltan»). No cambia la hoja «Cuánto pago al mes». Sin texto nuevo.
+3. `window.__v8MinCero = false` lo apaga. Prueba: `pruebas/v8/k157.cjs` (sección mc), también con un pago de verdad que deja la deuda en ₡0 y con «Deshacer».
