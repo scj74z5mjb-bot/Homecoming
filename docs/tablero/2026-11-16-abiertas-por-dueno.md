@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 84 filas abiertas o en curso.
+Total: 81 filas abiertas o en curso.
 
 ## App (7)
 
@@ -26,7 +26,7 @@ Total: 84 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (47)
+## App · constructor v8 (44)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -63,13 +63,10 @@ Total: 84 filas abiertas o en curso.
 - P183: «Datos de ejemplo» fuera de la beta pública (quedan en el enlace de Wil)
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
-- K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)
-- K165: Primera deuda tras quedarse sin ninguna: unida (47f75aa4); espera que Revisión confirme y a Fable
-- K178: Doble toque en «Guardar»: construida bajo 6v8.19 c (1fdc23ea); espera a Revisión
+- K165: Primera deuda tras quedarse sin ninguna: unida y confirmada por Revisión; espera a Fable
 - K171: Poner al día k040_quincena.py para la v8
 - K173: «Guardar» azul de 52 px en cinco hojas
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
-- K117: H6: 400 nueves dicen «mayor que cero» (atada a K168)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
 - K181: El nombre de las filas con ✓ de «Tu mes» no sale en verde (arreglo bajo K023b)
 - K182: Salto de 10 px al cerrar el recorrido de Deudas a 390 (arreglo bajo 6l G)
@@ -115,7 +112,7 @@ Total: 84 filas abiertas o en curso.
 
 ## Revisión (1)
 
-- K176: Deuda nueva: la línea de antes de guardar dice menos (6 de 263)
+- K176: Deuda nueva: la línea de antes de guardar dice menos (6 de 263); ya se puede medir
 
-Espera que se construya K165. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
+K165 ya está unida, así que K176 se puede medir. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 
