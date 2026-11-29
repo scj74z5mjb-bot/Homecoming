@@ -11,8 +11,8 @@ su mismo reloj, a 440×956 y 320×568, de día y de noche. En cada uno lee la ta
     y las cifras son las mismas;
   - ok_monto_flecha_text y ok_chica_gris: lo demás de K023b sigue (monto y flecha en --text, línea chica en --muted con su ✓);
   - las filas con ✓ que el caso espera, y sin errores de consola.
-ok_otras_filas_igual de k023b_color.py compara contra la v7.114 y la regla de filas del Corredor cambió todas las filas: esa parte es
-vieja en la v8; esta prueba la reemplaza para la v8.
+ok_otras_filas_igual de k023b_color.py compara contra la v7.114 y la regla de filas del Corredor cambió todas las filas: falla en
+la v8. Que esa parte sea vieja es una PROPUESTA que espera a Wil; mientras tanto sigue en la lista y su falla se cuenta.
 
 Uso (desde pruebas/): python3 v8/k181_verde.py [carpeta app]   APP=…  SOLO=caso  CHROME=…
 MUTANTE=1 apaga la capa también en la primera lectura: tiene que fallar. Con 1e53c335 falla (el nombre en tinta).
