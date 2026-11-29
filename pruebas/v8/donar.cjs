@@ -5,14 +5,15 @@
 //  2. El enlace está en el código una sola vez, y es el único de ko-fi.com; no quedan el marcador ni la puerta de pruebas del borrador anterior.
 //  3. La línea es lo último de Ajustes, dice «Hecho con amor · Comprame un cafecito» (EN «Made with love · Buy me a cafecito»), en un renglón,
 //     centrada, sin salirse ni mover la página de lado; el enlace mide 44 px o más de alto, va subrayado y tiene el color del enlace «Atrás» de Ajustes;
-//     si Ajustes no llena la pantalla la línea queda a 44 px del borde de abajo y la página no se alarga; si la llena queda 40 px debajo de «Ayuda».
+//     si Ajustes no llena la pantalla la línea queda a 44 px del borde de abajo y la página no se alarga; si la llena queda 40 px debajo de lo que tiene arriba
+//     («Ayuda» o, desde 6v8.48, «Lo que viene»; 6v8.52 g punto 2). Se mide desde el elemento de antes de la línea (Revisión 2, 29 nov).
 //     320×568, 360×800, 375×667, 390×844 y 440×956, ES y EN, de noche; 320×568, 360×800 y 440×956 de día.
 //  4. La hoja: título = el enlace; la frase; UNA fila «Abrir Ko-fi» con el enlace exacto, target=_blank, rel con noopener y noreferrer, 44 px o más,
 //     sin ligadura; no dice «SINPE» ni «PayPal»; «Atrás» de último; nada fuera de la pantalla; «Atrás» la cierra y Ajustes sigue con una sola línea.
 //  5. Abrir la hoja no guarda nada (localStorage igual). Tocar «Abrir Ko-fi» abre ese enlace en otra pestaña, sin window.opener, y la app sigue donde estaba.
 //  8. El idioma cambia la línea. 9. Sin errores de consola. 11. Tab, Enter y Escape. 12. La hoja con letra grande.
 // 13. 6v8.52 g punto 3 («Nunca cortada», Wil 21 nov 16:54:20Z): con Ajustes alargado a mano para que el renglón caiga cerca del borde de abajo
-//     (a 440×956 y 390×844, sin y con el área segura del iPhone simulada, 34 px abajo), el renglón termina a 16 px o más del área segura, o la caja
+//     (a 440×956, 390×844 y 440×1150, sin y con el área segura del iPhone simulada, 34 px abajo; el caso se arma desde lo último de arriba de la línea), el renglón termina a 16 px o más del área segura, o la caja
 //     de la línea empieza en el borde de abajo (innerHeight); nunca cortado. Casos a −5, 5, 13, 19, 30 y 60 px del borde, y uno todo debajo
 //     (el área segura solo a 440: a 390, con los 62 px de arriba, Ajustes ya llena la pantalla). La cuenta del lugar natural tiene 1 px de holgura.
 // 14. 6v8.52 g punto 4: un cambio de solo el alto no mueve la línea; un cambio de ancho sí, y un «resize» sin cambio también (6v8.48 punto 5).
@@ -59,7 +60,8 @@ const cerca = (a, b, t) => Math.abs(a - b) <= (t || 1);
 
 // lo que hay en pantalla, medido dentro de la página
 const LINEA = () => { const ps = [...document.querySelectorAll('.dn-pie')], scr = document.querySelector('#view .set-scr'); const p = ps[0];
-  const gs = [...document.querySelectorAll('#view .aj-grupo')], ay = gs.length ? gs[gs.length - 1].getBoundingClientRect().bottom + scrollY : null;
+  // 6v8.52 g punto 2: 40 px debajo de lo que la línea tiene arriba («Ayuda» o, desde 6v8.48, «Lo que viene»): se mide desde el elemento de antes
+  const gs = [...document.querySelectorAll('#view .aj-grupo')], arriba = p ? p.previousElementSibling : (gs.length ? gs[gs.length - 1] : null), ay = arriba ? arriba.getBoundingClientRect().bottom + scrollY : null;
   if (!p) return { n: 0, cuerpo: document.body.innerText, ay };
   const r0 = p.getBoundingClientRect(), cp = getComputedStyle(p), pt = parseFloat(cp.paddingTop) || 0, pb = parseFloat(cp.paddingBottom) || 0;
   const r = { left: r0.left, right: r0.right, top: r0.top + pt, bottom: r0.bottom - pb, height: r0.height - pt - pb };   // la caja del TEXTO: la de la línea sin su relleno
@@ -114,7 +116,7 @@ const GUARDADO = () => JSON.stringify(Object.keys(localStorage).sort().map(k => 
       ok('3 el área de toque del enlace no sobresale de la caja de la línea', x.toqueDentro === true, { k });
       ok('3 el enlace tiene el color del enlace «Atrás» de Ajustes', x.colorAtras !== null && x.color === x.colorAtras, { k, color: x.color, atras: x.colorAtras });
       const corto = x.ay + 40 + 18 <= x.vh - 44, nat = Math.max(x.vh - 44, x.ay + 40 + 18), esperado = (nat - 18 < x.vh && nat > x.vh - 16) ? x.vh + 31 : nat; if (corto) cortos++;   // 6v8.52 g: cortado o pegado al borde, baja a empezar en el borde
-      ok('3 a 44 px del borde si Ajustes no llena la pantalla; si la llena, 40 px debajo de «Ayuda»', cerca(x.abajo, esperado, 1), { k, abajo: x.abajo, esperado, ay: x.ay, vh: x.vh });
+      ok('3 a 44 px del borde si Ajustes no llena la pantalla; si la llena, 40 px debajo de lo que tiene arriba', cerca(x.abajo, esperado, 1), { k, abajo: x.abajo, esperado, ay: x.ay, vh: x.vh });
       if (corto) ok('3 si Ajustes no llena la pantalla, la página no se alarga', x.doc <= x.vh, { k, doc: x.doc, vh: x.vh });
       // 4 y 5 · la hoja
       const antes = await pg.evaluate(GUARDADO);
@@ -163,20 +165,23 @@ const GUARDADO = () => JSON.stringify(Object.keys(localStorage).sort().map(k => 
     }
     await ctx.close(); }
   // 13 · «Nunca cortada» (6v8.52 g punto 3)
-  const CERCA = async (pg, d) => pg.evaluate(d => { const gs = [...document.querySelectorAll('#view .aj-grupo')], g = gs[gs.length - 1];
+  // el caso se arma desde lo último de arriba de la línea (Revisión 2, 29 nov: con «Lo que viene» en medio, medir desde «Ayuda» dejaba cada caso 62 px más abajo)
+  const CERCA = async (pg, d) => pg.evaluate(d => { const gs = [...document.querySelectorAll('#view .aj-grupo')], g = gs[gs.length - 1], arriba = document.querySelector('#view .dn-pie').previousElementSibling;
     if (g.dataset.pb0 === undefined) g.dataset.pb0 = parseFloat(getComputedStyle(g).paddingBottom) || 0;
-    g.style.paddingBottom = g.dataset.pb0 + 'px'; const ay0 = g.getBoundingClientRect().bottom + scrollY;
+    g.style.paddingBottom = g.dataset.pb0 + 'px'; const ay0 = arriba.getBoundingClientRect().bottom + scrollY;
     const P = innerHeight - d - 58 - ay0; if (P < 0) return { nope: P }; g.style.paddingBottom = (+g.dataset.pb0 + P) + 'px'; dispatchEvent(new Event('resize')); return { P }; }, d);
   const MED = () => { const p = document.querySelector('#view .dn-pie'), a = p.querySelector('.dn-amor'), ra = a.getBoundingClientRect(), rp = p.getBoundingClientRect();
     const e = document.createElement('div'); e.style.cssText = 'position:fixed;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px)'; document.body.appendChild(e); const area = e.getBoundingClientRect().height; e.remove();   // aparte, con env(), no con el relleno de la línea
     return { ini: ra.top + scrollY, fin: ra.bottom + scrollY, caja: rp.top + scrollY, vh: innerHeight, area, ultimo: p.parentElement.lastElementChild === p, sy: scrollY }; };
-  let conArea = 0;
-  for (const [w, h] of [[440, 956], [390, 844]]) for (const area of [0, 34]) { if ((M || area) && w === 390) continue;   // a 390 con el área de arriba (62 px) Ajustes ya llena la pantalla
+  let conArea = 0; const noArmados = [];
+  // 440×1150: con el área de arriba (62 px) Ajustes ya llena 440×956, y los casos del área segura de abajo (d = 19, 30, 60) no se pueden armar ahí; más alta, sí (los que cazan MUTANTE=18)
+  for (const [w, h] of [[440, 956], [390, 844], [440, 1150]]) for (const area of [0, 34]) { if ((M || area) && w === 390) continue;   // a 390 con el área de arriba (62 px) Ajustes ya llena la pantalla
     const [ctx, pg] = await nueva({ w, h, th: 'dark' });
     if (area) { const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 62, topMax: 62, left: 0, right: 0, bottom: area, bottomMax: area } }); }
     await ajustes(pg, 'dark', 'es');
     for (const d of [-5, 5, 13, 19, 30, 60, -40]) { const k = `${w}×${h} área ${area} a ${d} px`;
-      const c = await CERCA(pg, d); if (c.nope !== undefined) { ok('13 el caso se pudo armar', false, { k, falta: c.nope }); continue; }
+      // a 440×956 con el área de arriba algunos casos no caben (Ajustes ya es más alto): se dicen y se arman a 440×1150, donde tienen que caber
+      const c = await CERCA(pg, d); if (c.nope !== undefined) { if (h === 1150) ok('13 el caso se pudo armar a 440×1150', false, { k, falta: c.nope }); else noArmados.push(k); continue; }
       await pg.waitForTimeout(250); const m = await pg.evaluate(MED); if (m.area > 0) conArea++;
       const natFin = Math.max(m.vh - d, m.vh - 44 - m.area), natIni = natFin - 18, mover = natIni < m.vh && natFin > m.vh - m.area - 16;
       const enteroConAire = m.fin <= m.vh - m.area - 16 + 0.5, debajo = m.ini >= m.vh - 0.5;
@@ -184,18 +189,22 @@ const GUARDADO = () => JSON.stringify(Object.keys(localStorage).sort().map(k => 
       ok('13 si estaba cortado o pegado, la caja de la línea empieza justo en el borde; si no, no se mueve', mover ? Math.abs(m.caja - m.vh) <= 1      : Math.abs(m.fin - natFin) <= 1.5, { k, mover, caja: m.caja, fin: m.fin, natFin, vh: m.vh, area: m.area }); }
     await ctx.close(); }
   ok('13 el área segura simulada llega a la línea', conArea > 0, { conArea });
+  if (noArmados.length) console.log('INFORMA 13: casos que no caben y se arman a 440×1150: ' + noArmados.join(' · '));
 
   // 14 · el «resize» (6v8.52 g punto 4)
   { const [ctx, pg] = await nueva({ w: 440, h: 956, th: 'dark' }); await ajustes(pg, 'dark', 'es');
     const fin = async () => (await pg.evaluate(MED)).fin;
+    // dónde va la línea según 6v8.52 g puntos 2 y 3: a 44 px del borde, o 40 px debajo de lo que tiene arriba si Ajustes llena la pantalla; cortada o pegada, baja al borde
+    const lugar = async () => pg.evaluate(() => { const ay = document.querySelector('#view .dn-pie').previousElementSibling.getBoundingClientRect().bottom + scrollY, vh = innerHeight;
+      const nat = Math.max(vh - 44, ay + 40 + 18); return (nat - 18 < vh && nat > vh - 16) ? vh + 31 : nat; });
     const f0 = await fin();
     await pg.setViewportSize({ width: 440, height: 856 }); await pg.waitForTimeout(500); const f1 = await fin();
     ok('14 si solo cambia el alto, la línea no se mueve', Math.abs(f1 - f0) <= 0.5, { antes: f0, despues: f1 });
-    await pg.setViewportSize({ width: 400, height: 856 }); await pg.waitForTimeout(500); const f2 = await fin();
-    ok('14 si cambia el ancho, la línea se vuelve a colocar (pegada abajo, a 44 px)', Math.abs(f2 - (856 - 44)) <= 1, { fin: f2, esperado: 856 - 44 });
+    await pg.setViewportSize({ width: 400, height: 856 }); await pg.waitForTimeout(500); const f2 = await fin(), l2 = await lugar();
+    ok('14 si cambia el ancho, la línea se vuelve a colocar en su lugar (6v8.52 g)', Math.abs(f2 - l2) <= 1, { fin: f2, esperado: l2 });
     await pg.setViewportSize({ width: 400, height: 956 }); await pg.waitForTimeout(500); const f3 = await fin();
-    await pg.evaluate(() => dispatchEvent(new Event('resize'))); await pg.waitForTimeout(400); const f4 = await fin();
-    ok('14 un «resize» sin cambio de tamaño la vuelve a colocar', Math.abs(f3 - f2) <= 0.5 && Math.abs(f4 - (956 - 44)) <= 1, { soloAlto: f3, trasElEvento: f4, esperado: 956 - 44 });
+    await pg.evaluate(() => dispatchEvent(new Event('resize'))); await pg.waitForTimeout(400); const f4 = await fin(), l4 = await lugar();
+    ok('14 un «resize» sin cambio de tamaño la vuelve a colocar', Math.abs(f3 - f2) <= 0.5 && Math.abs(f4 - l4) <= 1 && Math.abs(f4 - f2) > 1, { soloAlto: f3, trasElEvento: f4, esperado: l4 });
     await ctx.close(); }
 
   ok('3 hubo casos donde Ajustes no llena la pantalla y casos donde sí', M ? true : (cortos > 0 && cortos < CASOS.length), { cortos, de: CASOS.length });
