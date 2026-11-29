@@ -29,6 +29,8 @@ const NOMBRA = {
   'Lo que te llega, menos lo que sale, es lo que te queda. El ✓ aparece solo cuando anotás el pago o lo que apartaste.': [llega, sale, queda],
   // Progreso
   'Las horas que traés de vuelta a casa. Cada logro trae un sticker.': [{ n: 'tus horas a casa', sel: '#jarHero' }],
+  // 6v8.85 punto 5 (logros fuera de la beta, voto del 25 nov): sin stickers el paso 1 pierde la segunda frase; con window.__v8Logros = true vuelve la de arriba
+  'Las horas que traés de vuelta a casa.': [{ n: 'tus horas a casa', sel: '#jarHero' }],
   'Lo que te cobró el banco este año. Tocá para ver cuánto te ahorrás.': [{ n: 'la tarjeta de intereses', sel: '#intCard' }],
   'Lo que te cobró el banco este año. Tocá para ver más.': [{ n: 'la tarjeta de intereses', sel: '#intCard' }],
   'Tus deudas en el orden de tu plan, y cuándo terminás cada una.': [{ n: 'la primera fila de «Tu lista»', fn: `() => [...document.querySelectorAll('#tuLista li, #tuLista .row-btn, #tuLista .tl-row, #tuLista > * > *')].slice(0, 1)` }],
