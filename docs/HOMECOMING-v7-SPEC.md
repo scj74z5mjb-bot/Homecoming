@@ -9342,3 +9342,9 @@ De dónde viene: 6v8.1 fila 22, punto 6 de «La regla de la familia» («un solo
 3. Nada cambia de lugar: el botón y lo de arriba quedan donde estaban respecto al borde de arriba de la hoja, con el mismo ancho. Solo crece 4 px hacia abajo. En cada hoja queda un solo botón albaricoque.
 4. Capa `v8/css/99k-guardar-albaricoque.css`. `<html data-k173="no">` la apaga (para las pruebas).
 5. Fuera de este punto: `ing-save` (la hoja del ingreso) y `bg-save` (repartir lo básico) también guardan con el botón azul de 52 px (medido el 29 nov). Esperan la palabra de la directora.
+
+### 6v8.104 · El nombre de las filas con ✓ de «Tu mes», en verde otra vez (K181)
+De dónde viene: el voto K023b (Wil 11 nov 22:13:28Z, «2 y 4», opción 4; nota en 6t.1): «El nombre sigue en verde». En la v8 el nombre salía en tinta porque la regla de filas del Corredor (`v8/css/01-corredor.css`, «filas», desde el primer armado del 12 nov) pinta toda la fila con `--cr-ink` y le gana a `.ok{color:var(--green)}`. Lo midió Revisión 2 el 29 nov (`revision/2026-11-29-k180-k023b-tour/`). La fila 2 de 6v8.1 («Tarjetas al nivel de «Corredor»», 12 nov 03:54:05Z) habla del nivel de las tarjetas (MEDIDAS «Ronda 3», R3-1) y no del color de estas filas. Arreglo de error dentro de un voto; sin texto nuevo.
+1. En «Tu mes» (`#payOrder`), en cada fila con ✓ (`.row-btn.ok`), el nombre va en `--green` (#285F55 de día, #A8D4C8 de noche, los mismos de la v7.114).
+2. Nada más cambia: el monto y la flecha siguen en el color del texto, la línea chica sigue gris con su ✓, el «−» se queda. Las filas sin ✓ y «Lo que te queda» no cambian. Ninguna cifra cambia.
+3. Capa `v8/css/99m-nombre-verde.css`. `<html data-k181="no">` la apaga (para las pruebas).
