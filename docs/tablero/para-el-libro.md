@@ -1139,3 +1139,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 29 nov 17:47Z: la directora pasó K187 al Constructor, porque lee que 6p.9 c la cubre. El tono es lectura de ella y le avisa a Wil con foto. Avisos que la directora le debe a Wil, según ella: K176, K178, K181, K182, K186 y K187.
 - 29 nov 17:55Z (según el Constructor): K187 quedó construida (6v8.107, capa 99p) y la punta de lni42k está en c984a977. Espera a Revisión.
 - 29 nov 18:07Z: Revisión 2 confirmó K181 y K182 en ca60c22f, con revisor independiente, y las dos quedan hechas. ok_otras_filas_igual quedó marcada como vieja sin voto de Wil. Es una propuesta pendiente.
+- 29 nov 18:08Z (según la directora): filas nuevas K188 (el riesgo de K182 en Safari, para el Constructor) y K189 (ok_otras_filas_igual, para Wil, en la sección 5). A la sección 5 va también, como candidato, el ajuste de las cifras al girar el teléfono.

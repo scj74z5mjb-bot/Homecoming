@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 80 filas abiertas o en curso.
+Total: 82 filas abiertas o en curso.
 
 ## App (7)
 
@@ -26,7 +26,7 @@ Total: 80 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (43)
+## App · constructor v8 (44)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -70,6 +70,7 @@ Total: 80 filas abiertas o en curso.
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
 - K186: «Cambiar» 16 px a la izquierda en «Lo que te llega al mes» (construida, espera a Revisión)
 - K187: Historial: el fondo del pago marcado (6p.9 c): construida, espera a Revisión
+- K188: K182 en Safari: la letra carga tarde; reforzar k182_tamanos
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
 ## App + Revisión (1)
@@ -92,7 +93,7 @@ Total: 80 filas abiertas o en curso.
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
-## Wil (10)
+## Wil (11)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -104,6 +105,7 @@ Total: 80 filas abiertas o en curso.
 - K177: Orden entre la pregunta de la tasa y la de K165 (sección 5, candidata)
 - K180: Últimos meses de «Faltan de anotar»: pago mayor al saldo, «Tus pagos» contra las paradas, cola de ₡26 (tarjeta de la directora)
 - K185: ¿K176 necesita la pasada de Revisión en xhigh? (quedó en high)
+- K189: ¿ok_otras_filas_igual sale como prueba vieja? (sección 5)
 
 ## Kimi (2)
 
