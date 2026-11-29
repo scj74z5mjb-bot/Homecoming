@@ -1,0 +1,4 @@
+/* spec 6v8.90 (B032, K157; 6v8.1 fila 22 punto 3): el monto de «Agregué a mi ahorro» y «Usé mi ahorro» (#fAmt, la misma hoja shFund) como el de
+   «Anotar un pago extra»: 700 28/32 en la letra de las cifras, y su rótulo en mayúscula por estilo, 600 12/16 en la tinta suave. Sin texto nuevo */
+#sheet #sheetBody label[for=fAmt]{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted)}
+#sheet #sheetBody #fAmt{font:700 28px/32px var(--cr-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
