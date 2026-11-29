@@ -4,7 +4,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 50 de 79 abiertas esperan un informe de Revisión.**
+**Total: 51 de 80 abiertas esperan un informe de Revisión.**
 - 29 la tienen como lo próximo.
 - 20 la tienen después de otro paso.
 - 2 tienen el paso que sigue sin aclarar.
@@ -23,7 +23,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (29)
+## A. Revisión es lo próximo (30)
 
 **Construidas en la v8 y sin informe.** Casi todas son de la unión cfb8a11e o de antes:
 - **Construidas en la punta 759e9486 (14:37Z):** K104 (parche unido, 9fb94a34; Revisión 2 revisó el parche, falta la unión), K116 (3e5b3fae), K171 (9cdc9390, la prueba de K040) y K173 (d0169530, cinco hojas).
@@ -37,6 +37,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 **Construidas en las puntas 9ac5740e y c984a977 (17:47Z y 17:55Z):**
 - **K186** (spec 692255a1, capa 99n en 9ac5740e; la prueba J da 6 de 6, y 0 de 6 con la capa apagada).
 - **K187** (spec 555f465d, capa 99p y prueba L en c984a977; L da 16 de 16, y 12 de 16 con la capa apagada). El tono es lectura de la directora.
+- **K190** (21:54Z): k13-arte da 132 de 142 en la tanda 12, y antes estaba en verde. Lo mira Revisión.
 
 ## B. Revisión va después de otro paso (19)
 

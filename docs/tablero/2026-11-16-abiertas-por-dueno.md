@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 79 filas abiertas o en curso.
+Total: 80 filas abiertas o en curso.
 
 ## App (7)
 
@@ -109,7 +109,9 @@ Total: 79 filas abiertas o en curso.
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso)
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (0)
+## Revisión (1)
+
+- K190: k13-arte da 132 de 142 (antes verde)
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
