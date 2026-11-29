@@ -61,5 +61,5 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 - **Esperan a Wil:** P212, P190, K160, K162 y K166. P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
 - **Esperan a Diseño o a Fable:** K139, P133, P134, P137 y P169.
-- **Esperan al constructor o a App, sin pasar por Revisión:** K169 (6v8.42 punto 2, espera a la directora), K163, K167, P180, P119, K076, K077 y K078.
+- **Esperan al constructor o a App, sin pasar por Revisión:** K169 (6v8.42 punto 2, lectura sin confirmar; espera al Constructor), K163, K167, P180, P119, K076, K077 y K078.
 - **Coordinación o fuera de la app:** P191, P188, P139 y P216 (barrido, el rápido contra el intermedio). P214 y P215 quedaron hechas a las 07:44Z y 07:47Z. P213, el barrido, quedó hecha a las 07:29Z.
