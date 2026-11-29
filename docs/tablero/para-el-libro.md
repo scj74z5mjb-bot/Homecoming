@@ -1077,3 +1077,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 03:07:21Z (28 nov 9:07 p. m. CR), Wil retoma el proyecto: «Retoma». La fecha de la beta y el corte del 27 nov quedan sin fijar (P212). El barrido sigue apagado.
 - 03:08:43Z, Wil vota t4 en tarjeta, según la directora: «Más llano». El inglés es «What you're short. More goes out than comes in.» (K149).
 - 03:1xZ, la directora le pega a Wil en el chat el prompt de la tanda 11 (K136). Falta que él se lo pase a Kimi.
+- 03:24Z: Revisión termina MONTONES.md de K157. Tablero lo abrió. De los 49, 8 ya los habían decidido los votos del 25 nov. Quedan 41: 14 son candidatos a tarjeta y los filtra la directora; B032 y B057 van al constructor; B028 está en duda; los otros 24 van a la sección 5 como propuesta. Revisión queda libre y espera la galería del constructor.
