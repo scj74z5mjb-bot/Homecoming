@@ -372,5 +372,8 @@
  "K177": "Orden entre la pregunta de la tasa de más de 100 y la de K165",
  "K178": "Sonda del segundo toque en «Guardar» con la pregunta de K165 abierta",
  "K179": "Las dos cuentas de D1 con el pago de la bienvenida",
- "K180": "onb_k2a e_cola y fechaquieta tour fallan en la punta"
+ "K180": "onb_k2a e_cola y fechaquieta tour fallan en la punta",
+ "K181": "El nombre de las filas con ✓ de «Tu mes» no sale en verde",
+ "K182": "Salto de 10 px al cerrar el recorrido de Deudas a 390",
+ "K183": "Comprobar las pistas de prueba vieja y las 2 sin causa"
 }

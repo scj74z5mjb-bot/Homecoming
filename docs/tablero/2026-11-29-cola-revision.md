@@ -4,7 +4,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 52 de 80 abiertas esperan un informe de Revisión.**
+**Total: 55 de 83 abiertas esperan un informe de Revisión.**
 - 29 la tienen como lo próximo.
 - 20 la tienen después de otro paso.
 - 2 tienen el paso que sigue sin aclarar.
@@ -23,7 +23,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (29)
+## A. Revisión es lo próximo (32)
 
 **Construidas en la v8 y sin informe.** Casi todas son de la unión cfb8a11e o de antes:
 - **Construidas en la punta 759e9486 (14:37Z):** K104 (parche unido, 9fb94a34; Revisión 2 revisó el parche, falta la unión), K116 (3e5b3fae), K117 y K168 (d63183cc; se cierran juntas, Revisión en high), K171 (9cdc9390, la prueba de K040) y K173 (d0169530, cinco hojas).
@@ -33,6 +33,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 **Sin construcción:**
 - **K063:** el inventario completo de cifras con prueba. Falta desde el 9 nov.
+- K180, K181 y K182 (14:55Z, según la directora): Revisión 2 las ve adelante de su cola. K180 es la pista de plata de onb_k2a; K181, el verde de K023b; K182, el salto de 10 px de tourtest.
 
 ## B. Revisión va después de otro paso (21)
 
@@ -61,6 +62,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Esperan a Wil:** P212, P190, K160, K162, K166, K172 (6bw-4, tarjeta), K174, K101 y K177 (las tres en la sección 5; K177 desde las 14:52Z), y K179 (tarjeta cuando Wil vuelva). K169 pasó a después de la beta (08:16:28Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
 - **Esperan a Kimi:** K136 y K175 (la tanda 12; la parte del Constructor de K175 ya está subida).
 - **Esperan a Diseño o a Fable:** K139, P133, P134, P137 y P169.
-- **Esperan al constructor o a App, sin pasar por Revisión:** K167, P180, P119, K076, K077 y K078.
-- **Esperan a la directora:** K180 (la pista de plata de onb_k2a y los 3 errores de pantalla de la clasificación del Constructor, 14:55Z), y P139 (tarjeta: la política habla de un respaldo que la beta no ofrece).
+- **Esperan al constructor o a App, sin pasar por Revisión:** K183 (comprobar las pistas de prueba vieja y las 2 sin causa), K167, P180, P119, K076, K077 y K078.
+- **Esperan a la directora:** P139 (tarjeta: la política habla de un respaldo que la beta no ofrece).
 - **Coordinación o fuera de la app:** P191, P188 y P216 (barrido, el rápido contra el intermedio). P214 y P215 quedaron hechas a las 07:44Z y 07:47Z. P213, el barrido, quedó hecha a las 07:29Z.
