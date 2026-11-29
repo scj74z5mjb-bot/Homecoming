@@ -1,4 +1,4 @@
-# Filas abiertas por dueño (23 nov 2026, 15:30Z)
+# Filas abiertas por dueño (al día el 29 nov 2026, 07:40Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
 Total: 91 filas abiertas o en curso.
