@@ -71,7 +71,7 @@ Total: 80 filas abiertas o en curso.
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K117: H6: 400 nueves dicen «mayor que cero» (atada a K168)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
-- K180: onb_k2a e_cola y fechaquieta tour fallan en la punta
+- K180: onb_k2a e_cola y fechaquieta: clasificadas; la pista de plata de onb_k2a va a la directora
 
 ## App + Revisión (1)
 
