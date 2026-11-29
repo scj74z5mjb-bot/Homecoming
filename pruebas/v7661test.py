@@ -336,6 +336,14 @@ async def main():
                 m = await pg.evaluate(FILAS, '#dhList .row-btn')
                 mal = filas_bien(m); n_on = sum(f['on'] for f in m['filas'])
                 chk(f'L-{tema}-{w}-pago-marcado', n_on == 1 and len(m['filas']) >= 2 and not mal, {'malo': mal, 'marcadas': n_on, **m})
+                # K187 (Revisión 29 nov; spec 6v8.107 punto 5): con 4 pagos de la deuda y el del medio marcado hay dos filas sin marcar seguidas,
+                # así una raya que falte entre filas sin marcar también se nota (con 2 filas, una marcada, no se medía)
+                await pg.evaluate("closeSheet(true);S.payments.push({id:'p4b',debt:'d2',date:'2026-08-15',total:165000,interest:97000,ins:0},{id:'p4c',debt:'d2',date:'2026-07-15',total:165000,interest:97000,ins:0});save(true);render();shHist('d2','p4b')"); await pg.wait_for_timeout(700)
+                m = await pg.evaluate(FILAS, '#dhList .row-btn')
+                mal = filas_bien(m); F4 = m['filas']; n_on = sum(f['on'] for f in F4)
+                juntas = any(not F4[i]['on'] and not F4[i + 1]['on'] for i in range(len(F4) - 1))
+                chk(f'L-{tema}-{w}-historial-4', n_on == 1 and len(F4) >= 4 and juntas and not mal, {'malo': mal, 'marcadas': n_on, 'juntas': juntas, **m})
+                await pg.evaluate("closeSheet(true);S.payments=S.payments.filter(p=>p.id!=='p4b'&&p.id!=='p4c');save(true);render()"); await pg.wait_for_timeout(300)
                 # el anillo de «Lo que debés, deuda por deuda» con cada pedazo tocado, y sin tocar
                 await pg.evaluate("closeSheet(true);shTotal()"); await pg.wait_for_timeout(500)
                 np_ = await pg.evaluate("RING?RING.parts.length:0"); malr = []
