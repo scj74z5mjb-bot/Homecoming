@@ -21,7 +21,7 @@ Total: 73 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (43)
+## App · constructor v8 (42)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -52,7 +52,6 @@ Total: 73 filas abiertas o en curso.
 - K171: Poner al día k040_quincena.py para la v8
 - K173: «Guardar» azul de 52 px en cinco hojas
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
-- K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K187: Historial: el fondo del pago marcado; falta la excepción del anillo en el spec y el caso de 3 filas
 - K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
@@ -97,14 +96,15 @@ Total: 73 filas abiertas o en curso.
 - K177: Orden entre la pregunta de la tasa y la de K165 (sección 5, candidata)
 - K189: ¿ok_otras_filas_igual sale como prueba vieja? (sección 5)
 
-## Kimi (2)
+## Kimi (1)
 
-- K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso)
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (1)
+## Revisión (3)
 
 - K190: k13-arte da 132 de 142 (antes verde)
+- K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso) (tanda 12 entera; revisa la Revisión de siempre)
+- K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 entera; revisa la Revisión de siempre)
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
