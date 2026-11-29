@@ -35,6 +35,7 @@ async def main():
         await pg.evaluate("document.querySelector('#extraCard [data-action=extra]').click()"); await pg.wait_for_timeout(400)
         await pg.fill('#xAmt','100000'); await pg.select_option('#xDebt','d1'); await pg.wait_for_timeout(100)
         R['extra_preview']=await pg.evaluate("document.getElementById('xPrev').textContent")
+        await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
         await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(700)
         after=await pg.evaluate("({b:S.debts.find(d=>d.id==='d1').balance,paid:monthPayments().find(x=>x.d.id==='d1').paid?1:0,n:S.payments.length,last:S.payments[S.payments.length-1]})")
         R['extra_lowers_balance']=after['b']==before['b']-100000; R['extra_not_monthly']=after['paid']==before['paid']; R['extra_flag']=after['last'].get('extra')==True

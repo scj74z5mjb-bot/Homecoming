@@ -271,6 +271,7 @@ async def extra_ui(pg, monto, deuda_id):
     await pg.evaluate("document.querySelector('#view [data-action=extra]').click()"); await esperar(pg, 700)
     await pg.fill('#xAmt', str(monto)); await esperar(pg, 200)
     await pg.select_option('#xDebt', deuda_id); await esperar(pg, 200)
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
     await pg.click('#sheet [data-action=extra-confirm]'); await esperar(pg, 900)
     o = {'hoja_despues': (await hoja_texto(pg))[:200]}
     if await pg.locator('#confirm.open #confirmYes').count():

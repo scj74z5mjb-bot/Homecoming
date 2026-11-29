@@ -212,6 +212,7 @@ async def main():
     await pg.evaluate("closeSheet(true);loadDemo('base');save();shExtra()"); await w(pg)
     await pg.fill('#xAmt','99999999'); await pg.dispatch_event('#xAmt','input'); await w(pg,150)   # v7.84 · spec 6aa: menos que todas las deudas juntas ahora se reparte; se bloquea lo que pasa del total (extra_over_all, «Anotá hasta esa cantidad»)
     b0=await pg.evaluate("S.debts.map(d=>d.balance).join()")
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
     await pg.click('[data-action=extra-confirm]'); await w(pg)
     R['extra_over_blocked']=await pg.evaluate("S.debts.map(d=>d.balance).join()")==b0 and 'Anotá' in await pg.inner_text('#xPrev')
     # borrar todo desde una hoja encima de otra

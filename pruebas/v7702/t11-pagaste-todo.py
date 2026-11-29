@@ -333,6 +333,7 @@ async def caso(nueva):
     if R['ok_control_h_hoja_extra']:
         await pg.fill('#xAmt', '20000')
         await pg.select_option('#xDebt', 'y')
+        await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
         await pg.evaluate("()=>document.querySelector('#sheet [data-action=extra-confirm]').click()")
         await esperar(pg, 900)
     q = await pg.evaluate(PAGASTE_JS)

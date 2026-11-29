@@ -249,6 +249,7 @@ async def p04(nueva, mo):
         await pg.fill('#xAmt', '150000'); await esperar(pg, 250)
         a = await txt(pg, '#xPrev'); R[f'{lang}_una'] = a
         R[f'ok_{lang}_una_sola_deuda'] = a == una
+        await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
         await pg.click('[data-action=extra-confirm]'); await esperar(pg, 500)
         R[f'ok_control_{lang}_no_guarda_de_mas'] = await pg.evaluate("()=>[S.debts[0].balance,S.payments.length]") == [100000, 0]
         await ctx.close()

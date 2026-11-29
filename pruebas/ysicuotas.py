@@ -145,6 +145,7 @@ async def anotar(pg, id, monto):
     await pg.click('#nav [data-tab=today]'); await pg.wait_for_timeout(450)
     await pg.evaluate("document.querySelector('#extraCard [data-action=extra]').click()"); await pg.wait_for_timeout(450)
     await pg.select_option('#xDebt', id); await pg.fill('#xAmt', str(int(monto))); await pg.wait_for_timeout(150)
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
     await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(900)
 
 PLAN = "()=>{const P=plan();return {ok:P.ok,months:P.months,interest:Math.round(P.interest),payoff:P.payoff,end:P.ok?monthsLabel(P.months):null,bal:S.debts.map(d=>[d.id,Math.round(d.balance)])}}"

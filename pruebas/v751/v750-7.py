@@ -188,7 +188,7 @@ async def main(R):
         if ins and await A.is_visible('#pIns'): await A.fill('#pIns',ins)
         await A.click('[data-action=pay-confirm]'); await w(A,700)
         if await A.locator('[data-action=pay-all][data-v="0"]').count(): await A.click('[data-action=pay-all][data-v="0"]'); await w(A,700)  # v7.70.2 · spec 6t.4 B: el pago a medias pregunta «¿Pagaste todo?»; «No, me falta pagar» es lo de antes
-      await A.evaluate("closeSheet(true);shExtra()"); await w(A); await A.fill('#xAmt','25000'); await A.click('[data-action=extra-confirm]'); await w(A,700)
+      await A.evaluate("closeSheet(true);shExtra()"); await w(A); await A.fill('#xAmt','25000'); await A.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}"); await A.click('[data-action=extra-confirm]'); await w(A,700)  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
       bu['pagos_y_extra']=await A.evaluate(ok)
       for k,v in (('add','80000'),('use','15000')):
         await A.evaluate(f"closeSheet(true);shFund('{k}')"); await w(A); await A.fill('#fAmt',v); await A.click('[data-action=fund-save]'); await w(A,500)

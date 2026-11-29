@@ -224,7 +224,7 @@ async def c_pago(b):
     await salario(pg, '10,000'); e1 = await ganados(pg)
     C.ok(R, 'control_10000_sin_pagos_no_da_horas', not ({'h8', 'h40'} & set(e1)), e1)
     await K.ev(pg, "()=>{closeSheet(true);shExtra();const s=$('xDebt');if(s){s.value='a';s.dispatchEvent(new Event('change',{bubbles:true}))}}", 600)
-    await pg.fill('#xAmt', '5,000'); await K.clic(pg, '#sheet [data-action=extra-confirm]', 800)
+    await pg.fill('#xAmt', '5,000'); await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}"); await K.clic(pg, '#sheet [data-action=extra-confirm]', 800)  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
     e2 = await ganados(pg)
     C.ok(R, 'control_el_pago_da_h8_y_h40', 'h8' in e2 and 'h40' in e2, e2)
     await salario(pg, '1,000,000'); e3 = await ganados(pg)

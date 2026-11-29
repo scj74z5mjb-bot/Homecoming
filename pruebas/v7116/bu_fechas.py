@@ -55,6 +55,7 @@ async def extra(pg, fecha, monto='15,000', id_='a'):
         await pg.evaluate("()=>document.querySelectorAll('#sheet details').forEach(d=>d.open=true)")
         await pg.fill('#xDate', fecha)
     t0 = await C.ahora(pg)
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
     await K.clic(pg, '#sheet [data-action=extra-confirm]', 700)
     return await C.toasts(pg, t0)
 
