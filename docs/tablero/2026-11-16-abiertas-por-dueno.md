@@ -1,9 +1,9 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 90 filas abiertas o en curso.
+Total: 86 filas abiertas o en curso.
 
-## App (16)
+## App (15)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
 - K073: Sacar del sitio el presupuesto viejo
@@ -16,7 +16,6 @@ Total: 90 filas abiertas o en curso.
 - K099: Quitar código muerto: Ajustes desde Armá tu plan
 - K100: Tu plan nombra una sola deuda en «Lo de más va a…»
 - K101: «·» colgando en Deudas a 320 px
-- K102: N4: un pago a medias adelanta la fecha
 - K103: «Toca pagar» de cuotas ya pagadas
 - K104: «Todas de una vez» y faltan ₡8,240 (caso nuevo d1_wmore5, al Constructor)
 - P130: Quitar nombres de marca (BCR)
@@ -36,7 +35,7 @@ Total: 90 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (41)
+## App · constructor v8 (44)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -79,6 +78,9 @@ Total: 90 filas abiertas o en curso.
 - K165: Primera deuda tras quedarse sin ninguna: ₡50,000 como «lo de más»
 - K171: Poner al día k040_quincena.py para la v8
 - K173: «Guardar» de «Cuánto pago al mes» azul y de 52 px
+- K116: E2: paso 5 dice «pagos distintos» sin serlo
+- K117: H6: 400 nueves dicen «mayor que cero» (atada a K168)
+- K119: H8: lo de más recortado no vuelve
 
 ## App + Revisión (1)
 
@@ -92,12 +94,13 @@ Total: 90 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (4)
+## Directora (5)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
+- K175: Poner al día n4_f3.py y extras_azar.py (dueño por decidir)
 
 ## Wil (5)
 
@@ -107,17 +110,10 @@ Total: 90 filas abiertas o en curso.
 - K172: 6bw-4, el orden de los pagos de una deuda quitada cambia la quincena (tarjeta)
 - K174: Nombre de la deuda en mayúsculas en «¿Ya pagaste?» (sección 5)
 
-## Kimi (10)
+## Kimi (3)
 
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso)
 - K128: H9 en dólares: lo que se ve y «Terminás después»
-- K115: P3: el pago se reparte con céntimos
-- K116: E2: paso 5 dice «pagos distintos» sin serlo
-- K117: H6: 400 nueves dicen «mayor que cero»
-- K118: H7: ₡60 millones de más traban el paso
-- K119: H8: lo de más recortado no vuelve
-- K120: H9: «Más al mes» no da por ₡1
-- K121: ₡0.006 nunca da «pagás todas»
 - K069: Código muerto: achMissText
 
 ## Revisión (0)
