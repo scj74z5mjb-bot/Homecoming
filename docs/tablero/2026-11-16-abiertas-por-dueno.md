@@ -71,7 +71,7 @@ Total: 79 filas abiertas o en curso.
 - K186: «Cambiar» 16 px a la izquierda en «Lo que te llega al mes» (construida, espera a Revisión)
 - K187: Historial: el fondo del pago marcado (6p.9 c): construida, espera a Revisión
 - K188: K182 en Safari: la letra carga tarde; reforzar k182_tamanos (construida, espera a Revisión)
-- K179: Las dos cuentas de D1: «Sí, ya lo tiene restado» (Wil 18:46Z); primero el spec
+- K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
 ## App + Revisión (0)
@@ -92,7 +92,7 @@ Total: 79 filas abiertas o en curso.
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
-- K063: Garantía de cifras: inventario hecho (A 28, B 31, C 14); ¿frena la beta?
+- K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 
 ## Wil (7)
 
