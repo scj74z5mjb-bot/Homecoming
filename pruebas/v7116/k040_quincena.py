@@ -33,6 +33,12 @@ Casos (6bw.6; SOLO=caso):
                      ₡300,000 / ₡250,000.
   control_7_extra    7 · «Extra»: el 10 nov sigue en ₡300,000 / ₡100,000.
   control_8_adelanto 8 · un adelanto que también está en una fila de este mes que vence el 5: el 10 nov sigue en ₡200,000 / ₡100,000.
+  k171_revision      K171 (29 nov, Revisión 2, revision/2026-11-29-v8-k040/INFORME.md secciones 2 y 3): los estados A, B', C' y X1 (lo esperado: el
+                     modelo, que tiene que dar las cifras del informe) y los 14 del escéptico donde FILA o SINL cambian algo
+                     (k171_esceptico14.jsonl, las 14 líneas con FILA o SINL de esceptico/azar_6060_250_FILA_SINL.jsonl; lo esperado: su modelo ref_mia.py; K040_AZAR=otro archivo). Mata W2, FILA, SINL, RND
+                     y RND2 (copias de la app con la resta de w cambiada; lo agregó el Constructor, no un agente aparte).
+ Desde K171 el control 5 compara montos («Lo que te queda», los ₡ de «Tu mes» sin la cajita y los de Hoy) y la cajita sin mayúsculas, como
+ control5c_v8.py de Revisión 2 (md5 7e95cd9b): la v8 cambió los textos de esas pantallas y la comparación letra por letra no podía pasar.
 
 Mutantes (copias de la v7.115 con un cambio en proQuin; ver el informe de la prueba): control 6 mata M1 (prev también con deudas con saldo:
 ₡250,000 / ₡300,000); control 7 mata M6 (prev con los «extra»: ₡200,000 / ₡200,000); control 8 mata «w sin restar» (₡100,000 / ₡200,000);
@@ -330,6 +336,22 @@ def sin_rotulo(s):
     return (s or '').replace('Pagadas este mes ✓', '«R»').replace('Pagadas ✓', '«R»')
 
 
+# K171 (29 nov): en la v8 los textos de Hoy y de «Tu mes» cambiaron (mayúsculas, «Lo que te queda» ya no es fila de «Tu mes»), así que el control 5
+# compara lo que 6bw.3 dice que no cambia: los montos, como control5c_v8.py de Revisión 2 (revision/2026-11-29-v8-k040/guiones/, md5 7e95cd9b).
+AMT = re.compile(r'[−-]?[₡$][\d,]+(?:\.\d+)?')
+
+
+def montos(s):
+    import collections
+    return collections.Counter(AMT.findall(sin_rotulo(s or '')))
+
+
+def igual5(a, v):
+    """«Lo que te queda» igual; los montos de «Tu mes» sin la cajita (la v7.115 traía «Lo que te queda» como fila) y los de Hoy, iguales."""
+    return (a['tp']['big'] == v['tp']['big'] and montos(a['tp']['mes_sin_caja']) == montos(re.sub(r'Lo que te queda [₡$][\d,]+(?:\.\d+)?', '', v['tp']['mes_sin_caja'] or ''))
+            and montos(a['hoy']) == montos(v['hoy']))
+
+
 def caja_no_cambia(e, d):
     """6bw.3: la cajita «Esta quincena» solo puede cambiar del 1 al 15, sin deudas con saldo, y antes del siguiente día de pago (si el último
     día de pago ya es de este mes, prev = 0). Del 16 en adelante es «Lo que te queda» (6bl.1); con deudas con saldo nada cambia (116-Q28)."""
@@ -343,14 +365,14 @@ async def c_control5(b):
     for nm, e, ds, i in RK.grilla():
         for d in ds:
             a, v = M[('app', nm, d)], M[('v115', nm, d)]
-            if sin_rotulo(a['hoy']) != sin_rotulo(v['hoy']) or sin_rotulo(a['tp']['mes_sin_caja']) != sin_rotulo(v['tp']['mes_sin_caja']) or a['tp']['big'] != v['tp']['big']:
+            if not igual5(a, v):
                 dif.append([nm, d])
             la = leer_cajas(a)
             if la['queda1'] is not None and la['queda1'] + la['queda2'] != la['queda']:
                 inv.append([nm, d, la])
             if caja_no_cambia(e, d):
                 n_caja += 1
-                if a['tp']['caja'] != v['tp']['caja']:
+                if (a['tp']['caja'] or '').casefold() != (v['tp']['caja'] or '').casefold():  # la v8 pone el rótulo en mayúsculas
                     caja.append([nm, d, a['tp']['caja'], v['tp']['caja']])
             # el día del pago (X) y desde el siguiente día de pago: la hoja igual
             N = RK.payday_in(i['y'], i['m'], i['P']).isoformat()
@@ -360,16 +382,16 @@ async def c_control5(b):
     for nm, e, ds in RK.otros_estados():
         for d in ds:
             a, v = M[('app', nm, d)], M[('v115', nm, d)]
-            if sin_rotulo(a['hoy']) != sin_rotulo(v['hoy']) or sin_rotulo(a['tp']['mes_sin_caja']) != sin_rotulo(v['tp']['mes_sin_caja']) or a['tp']['big'] != v['tp']['big']:
+            if not igual5(a, v):
                 dif.append([nm, d])
             la = leer_cajas(a)
             if la['queda1'] is not None and la['queda1'] + la['queda2'] != la['queda']:
                 inv.append([nm, d, la])
             if caja_no_cambia(e, d):
                 n_caja += 1
-                if a['tp']['caja'] != v['tp']['caja']:
+                if (a['tp']['caja'] or '').casefold() != (v['tp']['caja'] or '').casefold():  # la v8 pone el rótulo en mayúsculas
                     caja.append([nm, d, a['tp']['caja'], v['tp']['caja']])
-    C.ok(R, 'control_297_estados_hoy_tu_mes_y_lo_que_te_queda_iguales_a_la_v7115', not dif, {'cuantos': len(dif), 'primeros': dif[:6]})
+    C.ok(R, 'control_297_estados_montos_de_hoy_tu_mes_y_lo_que_te_queda_iguales_a_la_v7115', not dif, {'cuantos': len(dif), 'primeros': dif[:6]})
     R['info_estados_con_la_cajita_comparada'] = n_caja
     C.ok(R, 'control_la_cajita_igual_a_la_v7115_donde_6bw3_dice_que_no_cambia', not caja and n_caja > 0, {'cuantos': len(caja), 'primeros': caja[:6]})
     C.ok(R, 'control_297_estados_queda1_mas_queda2_es_lo_que_te_queda', not inv, {'cuantos': len(inv), 'primeros': inv[:4]})
@@ -434,9 +456,67 @@ async def c_resta(b):
     return R
 
 
+# ---------------------------------------------------------------- K171 (29 nov): los estados de Revisión 2 que matan W2, FILA, SINL, RND y RND2
+# Fuente: revision/2026-11-29-v8-k040/INFORME.md, sección 3 (A, B', C' y X1, con sus cifras) y esceptico/azar_6060_250_FILA_SINL.jsonl (los estados
+# donde FILA o SINL dan otra cosa). Todos sin deudas con saldo. Lo esperado: el modelo (ref_k040.py) y, para A, B', C' y X1, también las cifras
+# escritas en el informe; si el modelo y el informe no cuadran, el caso falla (no se mide la app contra un modelo que no cuadra).
+_DV = lambda i, due: dict(id=i, name={'v': 'Visa', 'p': 'Préstamo', 't': 'Tarjeta'}[i], balance=0, min=10000, due=due)  # noqa: E731
+REV = {
+    'A': (RK.base(30, [dict(debt='v', date='2026-10-05', total=50000), dict(debt='v', date='2026-11-03', total=50000),
+                       dict(debt='p', date='2026-10-20', total=100000), dict(debt='p', date='2026-10-31', total=100000, mes='2026-11')],
+                  debts=[_DV('v', 5), _DV('p', 20)]), '2026-11-10', (150000, 300000, 150000)),
+    "B'": (RK.base(30, [dict(debt='v', date='2026-10-05', total=60000), dict(debt='t', date='2026-10-10', total=60000),
+                        dict(debt='v', date='2026-10-31', total=100000, mes='2026-11'), dict(debt='t', date='2026-10-31', total=50000, mes='2026-11')],
+                   debts=[_DV('v', 5), _DV('t', 10)]), '2026-11-03', (150000, 300000, 150000)),
+    "C'": (RK.base(30, [dict(debt='v', date='2026-10-05', total=60000), dict(debt='v', date='2026-10-31', total=150000, mes='2026-11'),
+                        dict(debt='v', date='2026-11-03', total=50000), dict(debt='p', date='2026-11-08', total=100000)],
+                   debts=[_DV('v', 5), _DV('p', 20)]), '2026-11-10', (100000, 200000, None)),
+    'X1': (RK.base(30, [dict(debt='v', date='2026-10-05', total=50000), dict(debt='p', date='2026-10-20', total=50000),
+                        dict(debt='v', date='2026-10-31', total=100000.40, mes='2026-11'), dict(debt='p', date='2026-10-31', total=50000.30)],
+                   debts=[_DV('v', 5), _DV('p', 20)]), '2026-11-05', (150000, 299999, None)),
+}
+_JSONL = os.environ.get('K040_AZAR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'k171_esceptico14.jsonl'))  # las 14 líneas con FILA o SINL de revision/2026-11-29-v8-k040/esceptico/azar_6060_250_FILA_SINL.jsonl
+
+
+def _azar_rev():
+    """Los estados del escéptico donde FILA o SINL cambian algo. Sin el archivo, el caso falla: no se da por bueno sin medirlos."""
+    if not os.path.exists(_JSONL):
+        return None
+    out = {}
+    for l in open(_JSONL, encoding='utf-8'):
+        x = json.loads(l)
+        if x.get('mut_FILA') or x.get('mut_SINL'):
+            e = dict(x['estado']); e['pays'] = [{k: v for k, v in p.items() if k != 'id'} for p in e['pays']]
+            e.setdefault('budget', 100000); e.setdefault('live', any(d['balance'] > .005 for d in e['debts']))
+            out['azar %d' % x['i']] = (e, x['hoy'], {k: x['ref'][k] for k in ('q1p', 'q2p', 'caj', 'move')})  # ref_mia.py del escéptico (ref_k040 no sabe de deudas quitadas)
+    return out
+
+
+async def c_revision(b):
+    R = {}; az = _azar_rev()
+    C.ok(R, 'control_estados_del_esceptico_leidos', bool(az) and len(az) >= 10, {'archivo': _JSONL, 'cuantos': len(az or {})})
+    todos = dict(REV); todos.update(az or {})
+    for nm, (e, d, _) in todos.items():
+        ESTADOS[nm] = e
+    M = await lote(b, [(nm, d) for nm, (e, d, _) in todos.items()], ('app',))
+    for nm, (e, d, inf) in todos.items():
+        if isinstance(inf, dict):  # estado del escéptico: lo esperado es su modelo
+            a = leer_cajas(M[('app', nm, d)])
+            C.ok(R, f'k171_{nm}', (a['queda1'], a['queda2'], a['caj'], a['pasa']) == (inf['q1p'], inf['q2p'], inf['caj'], C.plata(inf['move']) if inf['move'] is not None else None),
+                 {'app': {k: a[k] for k in ('queda1', 'queda2', 'caj', 'pasa')}, 'esperado': inf})
+            continue
+        m = K(e, d)
+        if inf is not None:  # el modelo tiene que dar las cifras del informe
+            C.ok(R, f'control_modelo_{nm}_como_el_informe', (m['q1p'], m['q2p']) == inf[:2] and (inf[2] is None or m['caj'] == inf[2]),
+                 {'modelo': (m['q1p'], m['q2p'], m['caj']), 'informe': inf})
+        compara(R, f'k171_{nm}', m, leer_cajas(M[('app', nm, d)]))
+    R['errores_app'] = M[('app', 'errores')][:5]
+    return R
+
+
 CASOS = [('k040_caso', c_caso), ('k040_grilla', c_grilla), ('k040_saltos', c_saltos), ('k040_dos', c_dos), ('k040_tabla', c_tabla),
          ('k040_rotulo', c_rotulo), ('control_5_igual', c_control5), ('control_6_vivas', c_control6), ('control_7_extra', c_control7),
-         ('control_8_adelanto', c_control8), ('k040_resta', c_resta)]
+         ('control_8_adelanto', c_control8), ('k040_resta', c_resta), ('k171_revision', c_revision)]
 
 if __name__ == '__main__':
     C.correr(CASOS, 'v7116/k040_quincena.py (K040, spec 6bw)')
