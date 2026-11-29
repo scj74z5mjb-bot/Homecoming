@@ -1071,3 +1071,9 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 14:55Z, la directora confirmó todos esos toques en el registro del hilo del constructor (chosen_by Wil). Su error: a las 14:46Z ofreció cerrar t1 y t9, que ya estaban votadas. Lección: antes de ofrecer cerrar una tarjeta, leer su registro de toques.
 
 - 15:05:22Z (9:05 a. m. CR), Wil detiene el proyecto entero: «necesito que detengamos el proyecto, entiendo que se va a ver afectado el progreso, pero es lo que hay tengo que priorizar otro proyecto». Hasta cuándo, la beta del 1 dic y el corte del viernes: sin palabras de Wil. Lo anota la directora (15:06Z).
+
+## 29 nov
+
+- 03:07:21Z (28 nov 9:07 p. m. CR), Wil retoma el proyecto: «Retoma». La fecha de la beta y el corte del 27 nov quedan sin fijar (P212). El barrido sigue apagado.
+- 03:08:43Z, Wil vota t4 en tarjeta, según la directora: «Más llano». El inglés es «What you're short. More goes out than comes in.» (K149).
+- 03:1xZ, la directora le pega a Wil en el chat el prompt de la tanda 11 (K136). Falta que él se lo pase a Kimi.

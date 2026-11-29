@@ -350,5 +350,6 @@
  "K161": "M1: la hoja «Color de…» dice «toca pagar» con el pago anotado",
  "K162": "M2: «falta 1 mes» a 1 px del borde",
  "K163": "B008 y B012: dos contradicciones del spec",
- "K164": "color.py falla en «estable» y «elegir»"
+ "K164": "color.py falla en «estable» y «elegir»",
+ "P212": "Fijar de nuevo la fecha de la beta y el corte"
 }
