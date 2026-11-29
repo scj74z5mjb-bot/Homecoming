@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 88 filas abiertas o en curso.
+Total: 87 filas abiertas o en curso.
 
 ## App (18)
 
@@ -99,11 +99,10 @@ Total: 88 filas abiertas o en curso.
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 
-## Wil (3)
+## Wil (2)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
-- P213: Prender el barrido diario con el modelo rápido
 
 ## Kimi (10)
 
