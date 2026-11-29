@@ -9332,3 +9332,11 @@ De dónde viene: tarjeta de la directora, Wil 29 nov 07:53:47Z, «Saltarlo» (op
 2. Los demás pasos, sus textos y su orden no cambian. Sin texto nuevo.
 3. El último paso del recorrido más corto cumple las reglas del recorrido (`v8/rec39/auditar.cjs`) como los demás.
 4. Interruptor para las pruebas: `window.__v8B073=false` vuelve a mostrar el paso.
+
+### 6v8.103 · El botón que guarda, en albaricoque en cinco hojas con campos (K173)
+De dónde viene: 6v8.1 fila 22, punto 6 de «La regla de la familia» («un solo botón albaricoque: el que guarda»; tarjeta «Sí, así» 13 nov 03:29:09Z). La directora, 29 nov 12:27Z: «las 5 hojas, por la fila 22», medidas antes y después a 320, 360, 390 y 440. Arreglo dentro de una regla votada; sin texto nuevo.
+1. En «Cuánto pago al mes» (`budget-save`), lo básico (`ess-save`), la hoja de una deuda (`debt-save`), el gasto del año (`yearly-save`) y «Agregué / Usé mi ahorro» (`fund-save`), el botón que guarda queda como «Anotar el pago» de «Ya pagué»: fondo `--apricot`, letra `--on-apricot`, 56 px de alto, radio de píldora, 700 17/24. Antes era azul, 52 px, radio 13, 600.
+2. Deshabilitado, como `#sheet .btn.apricot:disabled`.
+3. Nada cambia de lugar: el botón y lo de arriba quedan donde estaban respecto al borde de arriba de la hoja, con el mismo ancho. Solo crece 4 px hacia abajo. En cada hoja queda un solo botón albaricoque.
+4. Capa `v8/css/99k-guardar-albaricoque.css`. `<html data-k173="no">` la apaga (para las pruebas).
+5. Fuera de este punto: `ing-save` (la hoja del ingreso) y `bg-save` (repartir lo básico) también guardan con el botón azul de 52 px (medido el 29 nov). Esperan la palabra de la directora.
