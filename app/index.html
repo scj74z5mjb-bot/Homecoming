@@ -6628,7 +6628,9 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
   let letras=0; const letraLista=aviso=>{ const nuevo=window.__v8K182Letra!==false; if(!aviso && !nuevo) return; letras++; if(nuevo) requestAnimationFrame(()=>run()); };
   try{ document.fonts && document.fonts.addEventListener('loadingdone',()=>letraLista(true)); }catch(e){}
   try{ document.fonts && document.fonts.ready && document.fonts.ready.then(()=>letraLista(false)); }catch(e){}
-  const cargando = () => window.__v8K182Letra !== false && !!document.fonts && document.fonts.status !== 'loaded';
+  // 6v8.105 punto 5 c (K188): una cara pedida después de que ready se cumplió trae otro ready, y Safari no avisa loadingdone;
+  // la cifra medida con la letra cargando escucha el ready de ese momento (una vez) y vuelve a medir. __k188b=false lo apaga.
+  let reArmada=false; const cargando = () => { const c = window.__v8K182Letra !== false && !!document.fonts && document.fonts.status !== 'loaded'; if (c && !reArmada && window.__k188b !== false) { reArmada = true; try { document.fonts.ready.then(() => { reArmada = false; letraLista(false); }); } catch (e) { reArmada = false; } } return c; };
   const llave = (el, max, min) => window.__v8K182 === false || cargando() ? '' : [max, min, el.clientWidth, letras, el.textContent].join('|');
   function encoger(el, max, min){ if(!el) return; const k=llave(el,max,min); if(k && el.dataset.fitK===k && el.style.fontSize) return;
     el.style.fontSize=max+'px'; el.style.lineHeight=(max+4)+'px'; let s=max; while(el.scrollWidth>el.clientWidth+0.5 && s>min){ s-=2; el.style.fontSize=s+'px'; el.style.lineHeight=(s+4)+'px'; } el.dataset.fit=s;
