@@ -1,13 +1,12 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:40Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 91 filas abiertas o en curso.
+Total: 87 filas abiertas o en curso.
 
-## App (19)
+## App (18)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
 - K040: Pago del 31 cae en la quincena de noviembre
-- K072: Sacar del sitio la función del respaldo
 - K073: Sacar del sitio el presupuesto viejo
 - K074: ronda2test: 5 rojas por «Va a…»
 - K076: Nombres de modelo que ya estaban en el repo
@@ -39,7 +38,7 @@ Total: 91 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (42)
+## App · constructor v8 (39)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -75,10 +74,7 @@ Total: 91 filas abiertas o en curso.
 - P175: El consejo de Hoy, sin caja
 - P178: «Lo básico» sin grupos: número y barra
 - P180: Sin PRO: «Lo que viene» al pie de Ajustes, con flechita (después de la capa 82)
-- P182: Respaldo cifrado en la beta, solo tu teléfono
 - P183: «Datos de ejemplo» fuera de la beta pública (quedan en el enlace de Wil)
-- P184: La copia del respaldo se borra a los 3 meses
-- P185: «Borrar todo» deja la copia 8 días
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)

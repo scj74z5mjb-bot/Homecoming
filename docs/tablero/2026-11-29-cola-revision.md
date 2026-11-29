@@ -1,0 +1,52 @@
+# Cola de Revisión · 29 nov 2026, 07:30Z
+
+Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
+
+**Total: 67 de 87 abiertas esperan un informe de Revisión.**
+- 46 la tienen como lo próximo.
+- 19 la tienen después de otro paso.
+- 2 tienen el paso que sigue sin aclarar.
+
+Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
+
+## A. Revisión es lo próximo (46)
+
+**Construidas en la v8 y sin informe.** Casi todas son de la unión cfb8a11e o de antes:
+- **Kimi tanda 4:** K069, K073, K074, K096, K098, K099, K100, K101, K102, K103, K104, K105, K106, K115, K116, K117, K118, K119, K120 y K121 (20).
+- **Pedidos de Wil construidos:** P038, P130, P144, P149, P155, P159, P170, P173, P175, P176, P178, P183, P186, P193 y P196 (15).
+- **Construidas, con «salen en la beta» votado hoy:** P198, P199, P200, P206, P207 y P208 (6). P206 todavía espera variantes de Diseño, según su nota.
+
+**Antes de construir:**
+- **K165:** la referencia aparte de Revisión, en xhigh. El código espera esa referencia.
+
+**Sin construcción:**
+- **K040:** el informe del pago del 31.
+- **K063:** el inventario completo de cifras con prueba. Falta desde el 9 nov.
+- **K136:** la tanda 11 de Kimi, 358 casos.
+- **K168:** decir si el error de la tanda 11 es real y si el parche sirve.
+
+## B. Revisión va después de otro paso (19)
+
+**Primero la corrida única del constructor contra la punta:**
+- K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11).
+
+**Primero un arreglo o una construcción del constructor:**
+- P177: los textos de donar.
+- P205: la caja con dos textos.
+- P210: el spec y la construcción.
+- K133: el «Refri» partido.
+- K134: las pruebas que rompió «Sin PRO».
+- K164: color.py.
+- P209: el resto de la auditoría.
+- P194: el día de la beta.
+
+## C. Sin aclarar (2)
+- **K128:** H9 en dólares. La nota dice «la construye Kimi en la tanda 6; Revisión revisa antes de unir». Según la memoria, las tandas 6 a 9 ya están unidas. No sé si Revisión ya la revisó.
+- **K156:** el caché de sw.js. Espera solo al constructor, pero Revisión lo tiene que ver antes de publicar.
+
+## Las 20 que no esperan a Revisión
+
+- **Esperan a Wil:** P212, P190, K160, K162 y K166.
+- **Esperan a Diseño o a Fable:** K139, P133, P134, P137 y P169.
+- **Esperan al constructor o a App, sin pasar por Revisión:** K163, K167, P180, P119, K076, K077 y K078.
+- **Coordinación o fuera de la app:** P191, P188 y P139.
