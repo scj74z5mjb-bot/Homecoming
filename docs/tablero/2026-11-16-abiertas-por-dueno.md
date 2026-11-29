@@ -70,7 +70,7 @@ Total: 82 filas abiertas o en curso.
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi)
 - K186: «Cambiar» 16 px a la izquierda en «Lo que te llega al mes» (construida, espera a Revisión)
 - K187: Historial: el fondo del pago marcado (6p.9 c): construida, espera a Revisión
-- K188: K182 en Safari: la letra carga tarde; reforzar k182_tamanos
+- K188: K182 en Safari: la letra carga tarde; reforzar k182_tamanos (construida, espera a Revisión)
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
 ## App + Revisión (1)
