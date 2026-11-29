@@ -85,13 +85,14 @@ Total: 81 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (5)
+## Directora (6)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
+- K176: La línea de antes de guardar dice menos (medida; ¿arreglo sin tarjeta?)
 
 ## Wil (9)
 
@@ -110,9 +111,8 @@ Total: 81 filas abiertas o en curso.
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso)
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (1)
+## Revisión (0)
 
-- K176: Deuda nueva: la línea de antes de guardar dice menos (6 de 263); ya se puede medir
 
-K165 ya está unida, así que K176 se puede medir. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
+K176 quedó medida (16:48Z) y lo siguiente es K063. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 
