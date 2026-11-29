@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 81 filas abiertas o en curso.
+Total: 80 filas abiertas o en curso.
 
 ## App (7)
 
@@ -26,7 +26,7 @@ Total: 81 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (44)
+## App · constructor v8 (45)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -71,6 +71,7 @@ Total: 81 filas abiertas o en curso.
 - K186: «Cambiar» 16 px a la izquierda en «Lo que te llega al mes» (construida, espera a Revisión)
 - K187: Historial: el fondo del pago marcado (6p.9 c): construida, espera a Revisión
 - K188: K182 en Safari: la letra carga tarde; reforzar k182_tamanos (construida, espera a Revisión)
+- K179: Las dos cuentas de D1: «Sí, ya lo tiene restado» (Wil 18:46Z); primero el spec
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 
 ## App + Revisión (1)
@@ -93,16 +94,14 @@ Total: 81 filas abiertas o en curso.
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
-## Wil (10)
+## Wil (8)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
 - K174: Nombre de la deuda en mayúsculas en «¿Ya pagaste?» (sección 5)
 - K101: «·» colgando en Deudas a 320 px (sección 5)
-- K179: Las dos cuentas de D1 con el pago de la bienvenida (tarjeta cuando Wil vuelva)
 - K177: Orden entre la pregunta de la tasa y la de K165 (sección 5, candidata)
-- K180: Últimos meses de «Faltan de anotar»: pago mayor al saldo, «Tus pagos» contra las paradas, cola de ₡26 (tarjeta de la directora)
 - K185: ¿K176 necesita la pasada de Revisión en xhigh? (quedó en high)
 - K189: ¿ok_otras_filas_igual sale como prueba vieja? (sección 5)
 
