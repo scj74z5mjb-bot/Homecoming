@@ -1,5 +1,7 @@
 # Cola de Revisión · 29 nov 2026, 07:30Z (reparto 07:30Z; al día el 29 nov 09:30Z)
 
+**Orden de la cola del Constructor (directora, 09:25Z):** la corrida y su reporte; K104; K168; las tandas 2 y 3; K173; K171; K165.
+
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
 **Total: 64 de 90 abiertas esperan un informe de Revisión.**
@@ -48,7 +50,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - K164: color.py.
 - P209: el resto de la auditoría.
 - P194: el día de la beta.
-- K168: el arreglo de H10 en wizRead (numK), que construye el Constructor sin xhigh.
+- K168: el arreglo chico de H10 en wizRead (numK) que propone Revisión, no el parche de Kimi. Lo construye el Constructor y lo revisa Revisión en high.
 - K104: el arreglo del caso d1_wmore5, después de la corrida y antes de la tanda 2. Lo revisa Revisión 2 en xhigh.
 
 ## C. Sin aclarar (2)
@@ -57,8 +59,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## Las 26 que no esperan a Revisión
 
-- **Esperan a Wil:** P212, P190, K160, K162, K166 y K172 (6bw-4, tarjeta). K169 pasó a después de la beta (08:16:28Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
+- **Esperan a Wil:** P212, P190, K160, K162, K166, K172 (6bw-4, tarjeta) y K174 (sección 5). K169 pasó a después de la beta (08:16:28Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
+- **Esperan a Kimi:** K136 (prompt de la tanda 12, que Wil le pega).
 - **Esperan a Diseño o a Fable:** K139, P133, P134, P137 y P169.
-- **Esperan a la directora:** K136 (¿se cierra con el informe de las 09:23Z?), K173 (¿la fila 22 cubre el «Guardar» azul?) y K174 (mayúsculas en P006).
-- **Esperan al constructor o a App, sin pasar por Revisión:** K171 (la prueba de K040), K163, K167, P180, P119, K076, K077 y K078.
+- **Esperan al constructor o a App, sin pasar por Revisión:** K173 (primero comprueba la fila 22), K171 (la prueba de K040), K163, K167, P180, P119, K076, K077 y K078.
 - **Coordinación o fuera de la app:** P191, P188, P139 y P216 (barrido, el rápido contra el intermedio). P214 y P215 quedaron hechas a las 07:44Z y 07:47Z. P213, el barrido, quedó hecha a las 07:29Z.
