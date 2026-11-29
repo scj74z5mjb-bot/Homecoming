@@ -3,7 +3,7 @@
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
 Total: 88 filas abiertas o en curso.
 
-## App (18)
+## App (17)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
 - K040: Pago del 31 cae en la quincena de noviembre
@@ -19,8 +19,7 @@ Total: 88 filas abiertas o en curso.
 - K101: «·» colgando en Deudas a 320 px
 - K102: N4: un pago a medias adelanta la fecha
 - K103: «Toca pagar» de cuotas ya pagadas
-- K104: «Todas de una vez» y faltan ₡8,240
-- K105: Aviso falso con pago a deuda quitada
+- K104: «Todas de una vez» y faltan ₡8,240 (caso nuevo d1_wmore5, al Constructor)
 - P130: Quitar nombres de marca (BCR)
 - P144: Día de pago con el selector del iPhone
 
@@ -38,7 +37,7 @@ Total: 88 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (39)
+## App · constructor v8 (40)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -79,6 +78,7 @@ Total: 88 filas abiertas o en curso.
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)
 - K165: Primera deuda tras quedarse sin ninguna: ₡50,000 como «lo de más»
+- K169: «Terminás» y clears no coinciden (6v8.42 punto 2)
 
 ## App + Revisión (1)
 

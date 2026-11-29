@@ -1102,3 +1102,5 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:53:47Z, Wil toca «Saltarlo» en la tarjeta de B073 (el paso «Tu lista» con todo pagado), según la directora. La tanda 3 de K157 queda votada entera y pasa al Constructor.
 - 07:59:57Z, Wil toca «Sí, pero después de la beta» en la tarjeta de la pasada de Marco al inglés, según la directora. La beta sale con el inglés como esté. Cambia la decisión ING del 12 oct y las líneas 6s.3 y 6t.4 del spec. P217 pasa a después.
 - 08:01Z, Constructor: spec 6v8.99 (32a4c852) con la pasada de Marco después de la beta; 6s.3 y 6t.4 remiten a esa sección.
+- 08:12Z, Revisión 2 entrega el informe de K104 y K105 (/mnt/project-files/revision/2026-11-29-v8-k104-k105/INFORME.md). K105 queda hecha. K104 tiene un caso nuevo (d1_wmore5) que va al Constructor; lo revisa Revisión 2 en xhigh. Filas nuevas: K169 (6v8.42 punto 2, no tenía fila) y K170 (faltan ₡8,001 después de la hoja de 6v8.54).
+- 08:12:40Z, Wil toca «Después de la beta» en la tarjeta de K170, según la directora.
