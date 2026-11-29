@@ -11,8 +11,13 @@
   const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
   // 6v8.105 (K182, 6l G «Sin saltos al soltar»): una cifra ya medida, con el mismo texto, ancho, tope y letras, no se vuelve a medir.
   // Volver a ponerla en 68 px para bajarla otra vez movía la página 10 px al cerrar el recorrido de Deudas (390 × 664).
-  let letras=0; try{ document.fonts && document.fonts.addEventListener('loadingdone',()=>{ letras++; }); }catch(e){}
-  const llave = (el, max, min) => window.__v8K182 === false ? '' : [max, min, el.clientWidth, letras, el.textContent].join('|');
+  // 6v8.105 punto 5: mientras las letras cargan, la cifra no guarda llave (se mide cada vez); al terminar de cargar (ready o loadingdone,
+  // lo que llegue: Safari puede no avisar loadingdone) la llave cambia y las cifras se miden una vez más. __v8K182Letra=false lo apaga.
+  let letras=0; const letraLista=aviso=>{ const nuevo=window.__v8K182Letra!==false; if(!aviso && !nuevo) return; letras++; if(nuevo) requestAnimationFrame(()=>run()); };
+  try{ document.fonts && document.fonts.addEventListener('loadingdone',()=>letraLista(true)); }catch(e){}
+  try{ document.fonts && document.fonts.ready && document.fonts.ready.then(()=>letraLista(false)); }catch(e){}
+  const cargando = () => window.__v8K182Letra !== false && !!document.fonts && document.fonts.status !== 'loaded';
+  const llave = (el, max, min) => window.__v8K182 === false || cargando() ? '' : [max, min, el.clientWidth, letras, el.textContent].join('|');
   function encoger(el, max, min){ if(!el) return; const k=llave(el,max,min); if(k && el.dataset.fitK===k && el.style.fontSize) return;
     el.style.fontSize=max+'px'; el.style.lineHeight=(max+4)+'px'; let s=max; while(el.scrollWidth>el.clientWidth+0.5 && s>min){ s-=2; el.style.fontSize=s+'px'; el.style.lineHeight=(s+4)+'px'; } el.dataset.fit=s;
     const k2=llave(el,max,min); if(k2) el.dataset.fitK=k2; else delete el.dataset.fitK; }

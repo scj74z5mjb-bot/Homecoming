@@ -10,6 +10,14 @@ Por ejemplo (base, cards, cuotas, split, small, tight, house), a 440×956, 390×
   - ok_texto_nuevo: en Deudas, una deuda que pasa a ₡99,999,999,999 (dato guardado, render()) se mide otra vez y da lo mismo que apagado;
   - control_llave: con el arreglo prendido hay cifras con data-fit-k; apagado, ninguna;
   - sin errores de consola.
+Casos de la llave (Revisión 2, 29 nov: lo de arriba casi siempre compara la primera medida, porque render() hace cifras nuevas), por ejemplo
+a 390 × 664 de día, en Deudas, en la MISMA página (sin render()), con el arreglo prendido y apagado:
+  - llave_igual: correr fit() dos veces sin cambiar nada no toca el estilo de ninguna cifra (0 cambios de style); apagado sí lo toca (control);
+  - llave_texto: el número grande cambia de texto sin render() (como al terminar el carrete) y se mide otra vez: mismo tamaño que apagado
+    y distinto del de antes (control);
+  - llave_ancho: el número grande cambia de ancho sin render() y se mide otra vez: mismo tamaño que apagado y distinto del de antes.
+  MUTANTE=2 deja la llave igual al cambiar el texto (como si la llave no tuviera el texto) y MUTANTE=3 al cambiar el ancho: tienen que fallar.
+  La letra que carga tarde la mide v8/k182_letra.cjs (6v8.105 punto 5).
 Uso (desde pruebas/): python3 v8/k182_tamanos.py [carpeta app]   APP=…  CHROME=…  EJ=base,cards
 MUTANTE=1 cambia el tamaño guardado de una cifra antes de volver a correr fit() (la llave ya no deja medir): tiene que fallar.
 Usa assert; imprime un JSON por caso.
@@ -24,6 +32,7 @@ if APP.endswith('.html'):
 CHROME = os.environ.get('CHROME') or '/opt/pw-browsers/chromium'
 EJ = [x for x in os.environ.get('EJ', 'base,cards,cuotas,split,small,tight,house').split(',') if x]
 MUT = os.environ.get('MUTANTE') == '1'
+MUT_N = os.environ.get('MUTANTE') or ''
 TAMANOS = [(440, 956), (390, 664), (320, 568)]
 TABS = ['today', 'debts', 'savings', 'progress']
 HOY = '2026-11-29T10:00:00-06:00'
@@ -82,6 +91,39 @@ async def correr(b, ej, W, H, tema, apagado):
         await ctx.close()
 
 
+HEROE = '#view .cr-heroe .big'
+CIFRAS = '#view .cr-heroe .big,#view .cr-hoja .card>.big,#view .cr-hoja #planHead>.big,#view .cr-hoja #fundTop>.big,#view .cr-hoja .cajita .num:not(.txt)'
+CORRER = "()=>{(window.__v8runs||[]).forEach(f=>f())}"
+TAM = "(s)=>{const e=document.querySelector(s);const c=getComputedStyle(e);return [e.textContent.trim(),c.fontSize,c.lineHeight,e.clientWidth]}"
+
+
+async def llave_casos(b, ej, apagado):
+    ctx, pg, errs = await abrir(b, 390, 664, 'light', apagado)
+    try:
+        await pg.evaluate(f"loadDemo('{ej}');S.onboarded=true;S.toured=true;S.tips={{today:1,debts:1,money:1,savings:1,progress:1}};save();tab='debts';render()")
+        await pg.wait_for_timeout(500); await pg.evaluate(CORRER); await pg.wait_for_timeout(150)
+        R = {}
+        # igual: cuántas veces cambia el atributo style de una cifra al correr fit() dos veces sin cambiar nada
+        await pg.evaluate("(s)=>{window.__cambios=0;const mo=new MutationObserver(l=>{window.__cambios+=l.length});document.querySelectorAll(s).forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['style']}));window.__mo=mo}", CIFRAS)
+        await pg.evaluate(CORRER); await pg.wait_for_timeout(80); await pg.evaluate(CORRER); await pg.wait_for_timeout(80)
+        R['cambios_igual'] = await pg.evaluate("()=>{window.__mo.disconnect();return window.__cambios}")
+        # texto: el número grande cambia de texto en la misma página
+        R['antes'] = await pg.evaluate(TAM, HEROE)
+        mut2 = 'true' if (MUT_N == '2' and not apagado) else 'false'
+        await pg.evaluate(f"(s)=>{{const e=document.querySelector(s);const k=e.dataset.fitK;e.textContent='₡999,999,999,999';if({mut2}&&k){{const p=k.split('|');p[4]=e.textContent;e.dataset.fitK=p.join('|')}}}}", HEROE)
+        await pg.wait_for_timeout(150); await pg.evaluate(CORRER); await pg.wait_for_timeout(150)
+        R['texto'] = await pg.evaluate(TAM, HEROE)
+        # ancho: el número grande cambia de ancho en la misma página
+        mut3 = 'true' if (MUT_N == '3' and not apagado) else 'false'
+        await pg.evaluate(f"(s)=>{{const e=document.querySelector(s);const k=e.dataset.fitK;e.style.maxWidth=Math.round(e.clientWidth*0.6)+'px';if({mut3}&&k){{const p=k.split('|');p[2]=String(e.clientWidth);e.dataset.fitK=p.join('|')}}}}", HEROE)
+        await pg.wait_for_timeout(150); await pg.evaluate(CORRER); await pg.wait_for_timeout(150)
+        R['ancho'] = await pg.evaluate(TAM, HEROE)
+        R['errores'] = errs
+        return R
+    finally:
+        await ctx.close()
+
+
 async def main():
     fallan = []; n = 0; giro = {}
     async with async_playwright() as p:
@@ -119,6 +161,21 @@ async def main():
                 n += 1; print(json.dumps({'caso': f'girar_{ej}_{tema}', 'ok_girar_320_como_abrir_320': ok}, ensure_ascii=False))
                 if not ok:
                     fallan.append(f'girar_{ej}_{tema}')
+        # la llave en la misma página (sin render())
+        for ej in EJ:
+            on = await llave_casos(b, ej, False); off = await llave_casos(b, ej, True)
+            R = {'on': on, 'off': off}
+            R['ok_llave_igual'] = on['cambios_igual'] == 0
+            R['control_igual_apagado_mide'] = off['cambios_igual'] > 0
+            R['ok_llave_texto'] = on['texto'] == off['texto']
+            R['control_texto_cambia'] = on['texto'][1] != on['antes'][1] or off['texto'][1] != off['antes'][1]
+            R['ok_llave_ancho'] = on['ancho'] == off['ancho']
+            R['control_ancho_cambia'] = off['ancho'][1] != off['texto'][1]
+            R['errores'] = on['errores'] + off['errores']
+            malos = [k for k, v in R.items() if (k.startswith('ok_') or k.startswith('control_')) and not v] + (['errores de consola'] if R['errores'] else [])
+            n += 1; print(json.dumps({'caso': f'llave_{ej}', 'mutante': MUT_N, '_resultado': 'PASA' if not malos else 'FALLA: ' + ', '.join(malos), **R}, ensure_ascii=False)); sys.stdout.flush()
+            if malos:
+                fallan.append(f'llave_{ej}')
         await b.close()
     print(json.dumps({'resumen': 'v8/k182_tamanos', 'app': APP, 'casos': n, 'pasan': n - len(fallan), 'fallan': fallan}, ensure_ascii=False))
     assert not fallan, 'k182_tamanos falla: ' + ', '.join(fallan)
