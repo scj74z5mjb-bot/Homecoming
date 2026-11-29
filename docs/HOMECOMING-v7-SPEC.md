@@ -9348,3 +9348,10 @@ De dónde viene: el voto K023b (Wil 11 nov 22:13:28Z, «2 y 4», opción 4; nota
 1. En «Tu mes» (`#payOrder`), en cada fila con ✓ (`.row-btn.ok`), el nombre va en `--green` (#285F55 de día, #A8D4C8 de noche, los mismos de la v7.114).
 2. Nada más cambia: el monto y la flecha siguen en el color del texto, la línea chica sigue gris con su ✓, el «−» se queda. Las filas sin ✓ y «Lo que te queda» no cambian. Ninguna cifra cambia.
 3. Capa `v8/css/99m-nombre-verde.css`. `<html data-k181="no">` la apaga (para las pruebas).
+
+### 6v8.105 · Cerrar el recorrido de Deudas no mueve la página (K182)
+De dónde viene: 6l G (pedido de Wil, 1 oct): «Nada se queda atrás ni salta… Sin saltos al soltar.» `tourtest.py` (`SOLO=final`) fallaba en 3 de 35: a 390 × 664 (el tamaño del visor del artefacto), al tocar «Listo» en el último paso del recorrido de Deudas, la página bajaba 10 px en un cuadro, de día, de noche y con reducir movimiento. Lo midió Revisión 2 el 29 nov (`revision/2026-11-29-k180-k023b-tour/`, sección 3): al quitar las marcas del recorrido, `v8/js/01-corredor.js` volvía a medir el número grande de Deudas (lo ponía en 68 px y lo bajaba de 2 en 2 hasta que cabe), y eso movía la página. Arreglo de error dentro de una regla votada; sin texto nuevo.
+1. `encoger()` (el que ajusta el tamaño de las cifras para que quepan) no vuelve a medir una cifra que ya midió si no cambió nada: el mismo texto, el mismo ancho, el mismo tope y ninguna letra nueva cargada. La cifra se queda en el tamaño que ya tenía, que es el mismo que daría medirla otra vez.
+2. Si cambia el texto, el ancho (girar el teléfono) o carga una letra, se mide como antes. Una cifra que la app dibuja de nuevo se mide como antes.
+3. Ningún tamaño final cambia: solo se quita el paso intermedio por 68 px.
+4. `window.__v8K182=false` lo apaga (para las pruebas).
