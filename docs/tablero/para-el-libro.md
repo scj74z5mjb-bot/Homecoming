@@ -1092,3 +1092,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:23:58Z, Wil pidió prender el barrido con el modelo rápido. Fila nueva P213. La directora se lo pasó al hilo que armó la rutina. Según la memoria del barrido, prenderla solo lo puede hacer Wil en claude.ai y el modelo es el del project.
 - 07:26Z, según la directora: el hilo del barrido no puede prender rutinas ni elegir su modelo. Creó trig_017eZTSR1AXK57MMwJUHqaYv, apagada; la vieja sigue apagada. P213 pasa a Wil: la prende él en claude.ai.
 - 07:28Z a 07:29Z: Wil prende el barrido en claude.ai (P213 hecha, según la directora). Quedó con el modelo intermedio. Wil preguntó si dejarlo con el modelo rápido o con el intermedio; la directora le recomendó dejarlo así.
+- 07:30:09Z, Wil: «me imaginé hacé una busqueda en internet y guarda esas mediciones para saber si mejor x o y modelo y por y para que usarlo». La directora abre el hilo «Comparar modelos para cada tarea». Fila P214.

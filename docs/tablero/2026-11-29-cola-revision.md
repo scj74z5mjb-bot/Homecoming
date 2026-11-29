@@ -2,7 +2,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 67 de 87 abiertas esperan un informe de Revisión.**
+**Total: 67 de 88 abiertas esperan un informe de Revisión.**
 - 46 la tienen como lo próximo.
 - 19 la tienen después de otro paso.
 - 2 tienen el paso que sigue sin aclarar.
@@ -56,9 +56,9 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K128:** H9 en dólares. La nota dice «la construye Kimi en la tanda 6; Revisión revisa antes de unir». Según la memoria, las tandas 6 a 9 ya están unidas. No sé si Revisión ya la revisó.
 - **K156:** el caché de sw.js. Espera solo al constructor, pero Revisión lo tiene que ver antes de publicar.
 
-## Las 20 que no esperan a Revisión
+## Las 21 que no esperan a Revisión
 
 - **Esperan a Wil:** P212, P190, K160, K162 y K166.
 - **Esperan a Diseño o a Fable:** K139, P133, P134, P137 y P169.
 - **Esperan al constructor o a App, sin pasar por Revisión:** K163, K167, P180, P119, K076, K077 y K078.
-- **Coordinación o fuera de la app:** P191, P188 y P139. P213, el barrido, quedó hecha a las 07:29Z.
+- **Coordinación o fuera de la app:** P191, P188, P139 y P214 (comparar modelos, 07:30Z). P213, el barrido, quedó hecha a las 07:29Z.
