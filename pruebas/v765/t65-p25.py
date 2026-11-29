@@ -92,7 +92,7 @@ ANEXO_EN = {
     'dh_row': 'Lowered {principal} · interest {cost}',
     'dh_row_ins': 'Lowered {principal} · interest and insurance {cost}',
     'dh_row_extra': 'Extra payment: all to the debt',
-    'ess_help': 'Whatever is already in Debts, do not add it here.',
+    'ess_help': "Don't include anything that's already in Debts.",  # 6v8.101 (B030, Wil 29 nov «Más natural»)
     'ess_help2': 'Once-in-a-while costs go in your yearly costs.',
     'ess_sheet_b': 'Home, food, transport, bills, health, school and childcare. With that we know what you have left.',
     'extra_tip': 'I suggest {name}: you finish sooner.',
@@ -113,7 +113,7 @@ ANEXO_EN = {
     'sh_extra_sub': 'Extra payment you already made. Keeping it for essentials is fine too.',
     'sh_pay_sub': 'Homecoming never moves money, it only records.',
     'sh_whatif_sub': 'Nothing is saved.',
-    'sh_fund_use_sub': 'That is what it is for.',
+    'sh_fund_use_sub': "That's what it's for.",  # 6v8.101 (B029)
     'sh_budget_freed': 'It includes {freed} from {name}, now at zero. Lowering it makes the plan longer.',
     'sh_budget_freed_many': 'It includes {freed} from debts now at zero. Lowering it makes the plan longer.',
     'sh_budget_sub': 'Your payments add up to {mins} a month. How much more can you pay?',
@@ -127,7 +127,7 @@ ANEXO_EN = {
     'wz2_b_nz': 'It goes to one debt at a time, so you finish sooner.',
     'wz2_b_one': "It pays your debt down faster. If you can't right now, enter 0.",
     'wz2_b_one_nz': 'It pays your debt down faster.',
-    'wz3_b': 'Money kept for a surprise, so it does not turn into new debt. Start small; zero is fine too.',
+    'wz3_b': "Money for the unexpected, so it doesn't turn into new debt. Start small; zero is fine too.",  # 6v8.101 (B093)
     'wz_bal_h': 'It shows as “current balance” or “total balance”.',
     'wz_cuo_note': "<strong>Add it only if it's not in your card payment.</strong>",
     'wz_list_edit_h': 'Tap one to edit it.',

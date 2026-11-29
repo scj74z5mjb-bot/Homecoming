@@ -86,7 +86,7 @@ TX = {
         'cah_4': '4. One goal at a time',
         'cah_4s': 'First one week of your essentials. Then 1, 2 and 3 months.',
         'cah_5': '5. Using it isn’t a failure',
-        'cah_5s': 'That is what it is for: when something breaks or someone gets sick.',
+        'cah_5s': "That's what it's for: when something breaks or someone gets\u00a0sick.",  # 6v8.101 (B029 en la hoja de ahorrar, con espacio duro)
         'sh_fund_add_sub': 'Any amount counts.',
         'sav_add': 'I added',
         'sh_fund_add': 'I added to my savings',
