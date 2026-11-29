@@ -21,12 +21,11 @@ Total: 86 filas abiertas o en curso.
 - P130: Quitar nombres de marca (BCR)
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (11)
+## Diseño (10)
 
 - K139: Revisión de Fable antes de beta-prueba
 - P133: Bienvenida con objetos flotando y más íconos (en curso)
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
-- P139: Términos y condiciones (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P200: Los mismos datos se llaman distinto en dos pantallas (en curso)
@@ -77,7 +76,7 @@ Total: 86 filas abiertas o en curso.
 - K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)
 - K165: Primera deuda tras quedarse sin ninguna: ₡50,000 como «lo de más»
 - K171: Poner al día k040_quincena.py para la v8
-- K173: «Guardar» de «Cuánto pago al mes» azul y de 52 px
+- K173: «Guardar» azul de 52 px en cinco hojas
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K117: H6: 400 nueves dicen «mayor que cero» (atada a K168)
 - K119: H8: lo de más recortado no vuelve
@@ -95,12 +94,13 @@ Total: 86 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (4)
+## Directora (5)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
+- P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
 ## Wil (5)
 
