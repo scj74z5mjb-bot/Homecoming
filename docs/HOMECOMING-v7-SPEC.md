@@ -9309,3 +9309,18 @@ De dónde viene: tarjeta de la directora, Wil 29 nov 07:59:57Z, «Sí, pero desp
 2. Van también a la lista de después: la decisión ING del 12 oct («Una pasada con el grande y después Marco, una vez…») y las 42 claves en inglés con forma larga que suena tiesa («do not», «is not», «that is» o parecidas), que esperan esa pasada.
 3. Los textos en inglés que Wil ya votó (por ejemplo t4, 6v8.89, y «Más natural» de la tanda 3) entran en la beta como se votaron. Ningún texto cambia por este punto.
 
+
+### 6v8.101 · Tres frases del inglés, «Más natural» (B029, B030 y B093, K157 tanda 3)
+De dónde viene: tarjeta de la directora, Wil 29 nov 07:53:18Z, «Más natural» (opción 1). Textos de `TARJETAS-3.md` de Revisión, tarjeta 1, opción 1 (md5 b7ce415f). Solo cambia el inglés; el español de las cuatro claves no cambia. Entra en la beta como se votó (6v8.99 punto 3).
+1. `sh_fund_use_sub`: «That's what it's for.»
+2. `cah_5s`: «That's what it's for: when something breaks or someone gets sick.», con espacio duro (U+00A0) entre «gets» y «sick.».
+3. `ess_help`: «Don't include anything that's already in Debts.»
+4. `wz3_b`: «Money for the unexpected, so it doesn't turn into new debt. Start small; zero is fine too.»
+5. Apóstrofo recto ('). No hay clave nueva. Las pruebas con el inglés de antes (`v765/t65-p25.py` y `v6bz/ahorrar.py`) se ponen al día en el mismo cambio.
+
+### 6v8.102 · El recorrido de Progreso sin el paso «Tu lista» cuando ya pagaste todo (B073, K157 tanda 3)
+De dónde viene: tarjeta de la directora, Wil 29 nov 07:53:47Z, «Saltarlo» (opción 1). `TARJETAS-3.md`, tarjeta 2. Cambia cuándo sale un paso votado en 6az.3 solo en este caso.
+1. Si ninguna deuda tiene saldo (todas tachadas en «Tu lista»), el recorrido de Progreso no trae el paso «Tu lista» (`ct_prog_tl_t`, `ct_prog_tl_b`). Con al menos una deuda por pagar sale como hoy; sin deudas no sale, como hoy.
+2. Los demás pasos, sus textos y su orden no cambian. Sin texto nuevo.
+3. El último paso del recorrido más corto cumple las reglas del recorrido (`v8/rec39/auditar.cjs`) como los demás.
+4. Interruptor para las pruebas: `window.__v8B073=false` vuelve a mostrar el paso.
