@@ -15,8 +15,8 @@ for nm in ('sSal', 'onbIn_paso4'):
     CASOS[nm] = 'sal_range'
 CASOS['onbIn_paso5'] = 'ob_h_err'
 CASOS['sHrs'] = 'hrs_range'
-CASOS['wApr'] = 'rate_big'
-CASOS['dApr'] = 'rate_big'
+CASOS['wApr'] = 'rate_bad'  # 6v8.100 (K117, hallazgo 2 de Revisión 2): una tasa que no es un número finito no se entiende (T3); antes rate_big
+CASOS['dApr'] = 'rate_bad'
 
 
 async def onb5(pg):
