@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (23 nov 2026, 15:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 90 filas abiertas o en curso.
+Total: 91 filas abiertas o en curso.
 
 ## App (19)
 
@@ -39,7 +39,7 @@ Total: 90 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (40)
+## App · constructor v8 (41)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -81,6 +81,7 @@ Total: 90 filas abiertas o en curso.
 - P185: «Borrar todo» deja la copia 8 días
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
+- K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)
 
 ## App + Revisión (1)
 
