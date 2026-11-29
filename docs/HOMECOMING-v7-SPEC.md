@@ -9362,3 +9362,11 @@ De dónde viene: 6p.3 (Wilmer, 21 oct, 08:39:26Z, «Las dos, correcto»): «Camb
 1. En `.ing-h`, «Cambiar» va sin relleno a los lados, como en las otras hojas del Corredor: la palabra termina en el borde de los montos.
 2. Sigue midiendo 44 px de alto y por lo menos 44 de ancho (la palabra sola mide unos 54). El color, la letra, el texto y el lugar de la fila no cambian. Las otras hojas no cambian.
 3. Capa `v8/css/99n-cambiar-ing.css`. `<html data-v7661j="no">` la apaga (para las pruebas).
+
+### 6v8.107 · El pago marcado vuelve a tener fondo en la hoja de una deuda (v7661 L)
+De dónde viene: 6p.9 c (Wilmer, 21 oct, 09:13:12Z, «A»). El pago que se toca en Progreso › «Historial de pagos» abre la hoja de su deuda con ese pago marcado: lleva un fondo suave, sin caja redondeada ni relleno a los lados, y su raya como las demás filas. En la v8 la fila sigue con la clase `dh-on`, pero sale sin ningún fondo. La causa es la regla de las filas del historial del Corredor (`v8/css/01-corredor.css`: `#sheet #dhList .row-btn{…background:none}`), que le gana a `.dh-on{background:var(--accent-soft)}`. Lo halló K183 con `v7661test.py`, grupo L (29 nov). La directora leyó que 6p.9 c lo cubre (29 nov 17:47Z).
+1. En la hoja de una deuda (`#dhList`), el pago marcado (`.row-btn.dh-on`) lleva fondo blanco al 12 % (`rgba(255,255,255,.12)`), de día y de noche, porque las hojas son oscuras de día y de noche (6v8.1 fila 7).
+2. **El tono es lectura de la directora, no voto de Wil.** 6p.9 c dice que la fila del anillo de «Lo que debés, deuda por deuda» «es el mismo patrón», y en la v8 esa fila ya va en blanco al 12 % (6v8.1 fila 11). El celeste de la v7.114 (`--accent-soft`) era para la hoja crema. Wil lo ve en foto con el aviso.
+3. La forma no cambia y sigue 6p.9 c: sin esquinas redondas, sin relleno a los lados, el texto donde el de las otras filas y la raya del Corredor (arriba de cada fila, una sola entre filas, ninguna al fondo). Ningún texto ni cifra cambia.
+4. Capa `v8/css/99p-pago-marcado.css`. `<html data-v7661l="no">` la apaga (para las pruebas).
+5. `v7661test.py`, grupo L, en la v8: espera este tono en el pago marcado y el de la fila 11 en el anillo (con sus esquinas de 12 y su relleno de 8, Ronda 10 b). La raya se cuenta arriba o abajo de cada fila: entre dos filas tiene que haber una, y la última no lleva raya de fondo.
