@@ -25,9 +25,10 @@ async def main():
   R={}
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
-    async def nueva(W=390,tema='light',cuando=HOY):
+    async def nueva(W=390,tema='light',cuando=HOY,logros=False):
       ctx=await b.new_context(viewport={'width':W,'height':844},device_scale_factor=2,locale='es-CR',timezone_id='America/Costa_Rica',color_scheme=tema)
       pg=await ctx.new_page(); errs=[]
+      if logros: await pg.add_init_script('window.__v8Logros=true')  # spec 6v8.85 punto 6: lo que mide el álbum corre con los logros prendidos (K175, 29 nov)
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.clock.set_fixed_time(cuando); await pg.goto(APP); await pg.wait_for_timeout(300)
       return ctx,pg,errs
@@ -194,7 +195,7 @@ async def main():
     R['months_down']=await pg.evaluate("monthsText(2.25)")=='2.2 meses'
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(300)   # v7.83 · spec 6z.1: «Agregué» y «Usé» están en la tarjeta del ahorro de Progreso
     await pg.click('[data-action=fund][data-k=use]'); await pg.wait_for_timeout(350)
-    await pg.fill('#fAmt','2.000.000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(300)
+    await pg.fill('#fAmt','2.000.000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(750)  # 6v8.19 regla 2: el mismo botón de guardar no se acepta otra vez antes de 700 ms (K175, 29 nov)
     R['fund_use_over_blocked']=await pg.evaluate("S.fund.balance===1800000&&$('fErr').textContent.includes('No podés usar más')")
     await pg.fill('#fAmt','50.000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(400)
     R['fund_logged']=await pg.evaluate("(()=>{const x=S.fund.log[S.fund.log.length-1];return S.fund.balance===1750000&&x.amount===-50000&&x.date==='2026-09-27'})()")
@@ -231,7 +232,7 @@ async def main():
     R['errors_7']=errs; await ctx.close()
 
     # 8) álbum: cajitas «homecoming No. NN»; sticker de cerca; el de 960 se pide solo al tocar
-    ctx,pg,errs=await nueva()
+    ctx,pg,errs=await nueva(logros=True)
     reqs=[]; pg.on('request',lambda r:reqs.append(r.url.rsplit('/',2)[-2:]) if '/stk/' in r.url else None)
     await estado(pg,tb='progress')
     await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(500)  # v7.52 · Progreso B: el álbum completo vive en su hoja, detrás de «Tu álbum ›»
@@ -341,6 +342,7 @@ async def main():
     # no sube: queda donde estaba (o al final, si la página quedó más corta porque «Lo que sigue» se esconde después de pagar)
     R['rev_pay_keeps_scroll']=y0>100 and await pg.evaluate("scrollY===Math.min(%d,document.documentElement.scrollHeight-innerHeight)"%y0)
     await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300); await pg.fill('#xAmt','10000'); await pg.evaluate("$('xDate').value=''")
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «¿De dónde salió esta plata?» → «De otro lado», el pago extra de siempre (K175, 29 nov)
     await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(700)
     await pg.evaluate("shPay('d3',215000)"); await pg.wait_for_timeout(300); await pg.evaluate("$('pDate').value='2026-10-05'")
     await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
