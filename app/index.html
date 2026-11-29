@@ -2809,6 +2809,16 @@ html.v8-sinlogros.v8-fila41 #view .cr-hoja #stkCard.v8-logros #paysRow.v8-hist{b
    «Anotar un pago extra»: 700 28/32 en la letra de las cifras, y su rótulo en mayúscula por estilo, 600 12/16 en la tinta suave. Sin texto nuevo */
 #sheet #sheetBody label[for=fAmt]{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted)}
 #sheet #sheetBody #fAmt{font:700 28px/32px var(--cr-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* v8 · v8/css/99k-guardar-albaricoque.css */
+/* spec 6v8.103 (K173; 6v8.1 fila 22 punto 6, «un solo botón albaricoque: el que guarda»): el botón que guarda en cinco hojas con campos
+   («Cuánto pago al mes», lo básico, la hoja de una deuda, el gasto del año y el ahorro) como «Anotar el pago» de «Ya pagué»: albaricoque,
+   56 px, píldora, 700 17/24. Los mismos tokens de .btn.apricot y #sheet .btn.apricot; ningún color nuevo; sin texto nuevo; nada cambia de lugar.
+   Interruptor para las pruebas: <html data-k173="no"> la apaga. */
+html:not([data-k173="no"]) #sheet #sheetBody :is([data-action="budget-save"],[data-action="ess-save"],[data-action="debt-save"],[data-action="yearly-save"],[data-action="fund-save"]){
+  background:var(--apricot);color:var(--on-apricot);border:0;min-height:56px;border-radius:999px;font:700 17px/24px var(--cr-ui)}
+html:not([data-k173="no"]) #sheet #sheetBody :is([data-action="budget-save"],[data-action="ess-save"],[data-action="debt-save"],[data-action="yearly-save"],[data-action="fund-save"]):disabled{
+  background:var(--cr-apri-off);color:var(--cr-on-apri-off)}
 /*v8:css:fin*/
 </style>
 </head>

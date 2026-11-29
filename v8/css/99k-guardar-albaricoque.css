@@ -1,0 +1,8 @@
+/* spec 6v8.103 (K173; 6v8.1 fila 22 punto 6, «un solo botón albaricoque: el que guarda»): el botón que guarda en cinco hojas con campos
+   («Cuánto pago al mes», lo básico, la hoja de una deuda, el gasto del año y el ahorro) como «Anotar el pago» de «Ya pagué»: albaricoque,
+   56 px, píldora, 700 17/24. Los mismos tokens de .btn.apricot y #sheet .btn.apricot; ningún color nuevo; sin texto nuevo; nada cambia de lugar.
+   Interruptor para las pruebas: <html data-k173="no"> la apaga. */
+html:not([data-k173="no"]) #sheet #sheetBody :is([data-action="budget-save"],[data-action="ess-save"],[data-action="debt-save"],[data-action="yearly-save"],[data-action="fund-save"]){
+  background:var(--apricot);color:var(--on-apricot);border:0;min-height:56px;border-radius:999px;font:700 17px/24px var(--cr-ui)}
+html:not([data-k173="no"]) #sheet #sheetBody :is([data-action="budget-save"],[data-action="ess-save"],[data-action="debt-save"],[data-action="yearly-save"],[data-action="fund-save"]):disabled{
+  background:var(--cr-apri-off);color:var(--cr-on-apri-off)}
