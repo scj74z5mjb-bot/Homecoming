@@ -1,0 +1,5 @@
+/* spec 6v8.106 (v7661 J; 6p.3, Wilmer 21 oct 08:39:26Z): «Cambiar» de «Lo que te llega al mes» termina en el borde de los montos.
+   La regla del Corredor (01-corredor.css, #sheet .rc-edit: «Cambiar» como texto, sin relleno) perdía contra #sheet .ing-h .rc-edit{padding:0 16px}
+   de la v7.66, que era el aire de la caja celeste que la v8 ya no dibuja. Solo el relleno: alto 44 px, color, letra y texto iguales.
+   Interruptor para las pruebas: <html data-v7661j="no"> la apaga. */
+html:not([data-v7661j="no"]) #sheet .ing-h .rc-edit{padding:0}
