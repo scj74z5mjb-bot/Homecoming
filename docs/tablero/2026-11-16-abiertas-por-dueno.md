@@ -68,11 +68,10 @@ Total: 67 filas abiertas o en curso.
 
 - P137: Logo con pellizco e íconos nuevos
 
-## App · constructor v8 + Narrativa (1)
+## App · constructor v8 + Narrativa (0)
 
-- P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (6)
+## Directora (7)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
@@ -80,6 +79,7 @@ Total: 67 filas abiertas o en curso.
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
+- P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 
 ## Wil (7)
 
