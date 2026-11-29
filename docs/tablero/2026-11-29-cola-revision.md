@@ -48,7 +48,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - K164: color.py.
 - P209: el resto de la auditoría.
 - P194: el día de la beta.
-- K165: construida en un árbol aparte; Revisión la revisó en xhigh y Fable también (14:48Z, según la directora). El Constructor aplica el arreglo de K178 y une; después Revisión confirma la unión.
+- K165: construida en un árbol aparte; Revisión la revisó en xhigh y Fable también (14:48Z, según la directora). El Constructor aplica el arreglo de K178 y, en un commit aparte, el menor 2 (`k165Resp` vieja), y une; después Revisión confirma la unión.
 - K178: el doble toque en «Guardar». La directora decidió el arreglo bajo 6v8.19 b, sin tarjeta (14:48Z). Lo aplica el Constructor con K165; Revisión lo confirma con la unión.
 - K176: sale de la referencia de K165; se mide cuando K165 esté construida.
 
@@ -58,9 +58,9 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## Las 28 que no esperan a Revisión
 
-- **Esperan a Wil:** P212, P190, K160, K162, K166, K172 (6bw-4, tarjeta), K174 y K101 (las dos en la sección 5), y K179 (tarjeta cuando Wil vuelva). K169 pasó a después de la beta (08:16:28Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
+- **Esperan a Wil:** P212, P190, K160, K162, K166, K172 (6bw-4, tarjeta), K174, K101 y K177 (las tres en la sección 5; K177 desde las 14:52Z), y K179 (tarjeta cuando Wil vuelva). K169 pasó a después de la beta (08:16:28Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
 - **Esperan a Kimi:** K136 y K175 (la tanda 12; la parte del Constructor de K175 ya está subida).
 - **Esperan a Diseño o a Fable:** K139, P133, P134, P137 y P169.
 - **Esperan al constructor o a App, sin pasar por Revisión:** K180 (onb_k2a y fechaquieta; las mira el Constructor en su corrida), K167, P180, P119, K076, K077 y K078.
-- **Esperan a la directora:** K177 (tarjeta: el orden de las dos preguntas; el Constructor prepara el resumen), y P139 (tarjeta: la política habla de un respaldo que la beta no ofrece).
+- **Esperan a la directora:** P139 (tarjeta: la política habla de un respaldo que la beta no ofrece).
 - **Coordinación o fuera de la app:** P191, P188 y P216 (barrido, el rápido contra el intermedio). P214 y P215 quedaron hechas a las 07:44Z y 07:47Z. P213, el barrido, quedó hecha a las 07:29Z.

@@ -64,7 +64,7 @@ Total: 80 filas abiertas o en curso.
 - P186: Tarjetas del recorrido con el lenguaje Vidrio
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K168: Armá tu plan lee mal los campos (tanda 11 de Kimi)
-- K165: Primera deuda tras quedarse sin ninguna: revisada en xhigh y por Fable; el Constructor aplica el arreglo de K178 y une
+- K165: Primera deuda tras quedarse sin ninguna: revisada en xhigh y por Fable; el Constructor aplica K178 y el menor 2, y une
 - K178: Doble toque en «Guardar» contesta la pregunta de K165: arreglo de 700 ms bajo 6v8.19 b (decisión de la directora, sin tarjeta)
 - K171: Poner al día k040_quincena.py para la v8
 - K173: «Guardar» azul de 52 px en cinco hojas
@@ -85,16 +85,15 @@ Total: 80 filas abiertas o en curso.
 
 - P119: Encuesta de la beta: dos preguntas del nombre (en curso)
 
-## Directora (6)
+## Directora (5)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
-- K177: Orden entre la pregunta de la tasa de más de 100 y la de K165 (tarjeta; el Constructor prepara el resumen)
 
-## Wil (7)
+## Wil (8)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -103,6 +102,7 @@ Total: 80 filas abiertas o en curso.
 - K174: Nombre de la deuda en mayúsculas en «¿Ya pagaste?» (sección 5)
 - K101: «·» colgando en Deudas a 320 px (sección 5)
 - K179: Las dos cuentas de D1 con el pago de la bienvenida (tarjeta cuando Wil vuelva)
+- K177: Orden entre la pregunta de la tasa y la de K165 (sección 5, candidata)
 
 ## Kimi (2)
 
