@@ -1135,3 +1135,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 29 nov 17:30Z: K176 se confirmó en high, no en xhigh, porque subir el esfuerzo pide palabras de Wil. Fila nueva K185: Wil dice si hace falta la pasada en xhigh.
 - 29 nov 17:33Z: el Constructor cerró K183. De las 22 pistas, 14 quedaron comprobadas, 1 en parte, 2 salen (v7661 J y L) y 5 siguen como pista. Las 2 sin causa ya tienen causa. rec39 quedó arreglada en f8f140fb.
 - 29 nov 17:33Z (según la directora): filas nuevas K186 (v7661 J) y K187 (v7661 L), las dos para el Constructor. La corrida de cierre la destraban Revisión 2, Wil y la tanda 12 de Kimi.
+- 29 nov 17:47Z (según el Constructor): K186 quedó construida (6v8.106, capa 99n), y espera a Revisión. En K187, el anillo y la raya son prueba vieja; el fondo del pago marcado pasa a la directora. El Constructor queda en espera de la corrida de cierre.
