@@ -4,7 +4,10 @@
 // pantalla, sin cortar y sin pisar lo de abajo; no está al editar; abrir la hoja no cambia lo guardado. Con la quincena anotada
 // («Del 1 al 15», sin ing_quin) sale igual, debajo de las filas (punto 1, Wil 21:37:18Z «Sí, que salga siempre»). En la bienvenida
 // sale debajo de ob_h3note y cabe (punto 4, Wil 21:37:06Z «Sí, prenderla en la bienvenida»). 440/320, día y noche, ES y EN.
-// Uso, desde pruebas/: CHROME=… NODE_PATH=$(npm root -g) node v8/planilla.cjs   (APP=otra/index.html; FOTOS=carpeta guarda capturas)
+// En el paso de las horas con «Otro número» (ob_h_note, misma clase) no sale y «Ver mis horas» queda a la vista a 390×844 y 440×956
+// (revisión 30 nov 23:24Z); llega por los toques de una persona nueva.
+// Uso, desde pruebas/: CHROME=… NODE_PATH=$(npm root -g) node v8/planilla.cjs   (APP=otra/index.html; FOTOS=carpeta guarda capturas;
+// SOLO=horas corre solo el caso 3)
 // MUTANTE=1 la capa apagada (window.__v8Planilla = false), MUTANTE=2 la bienvenida apagada (__v8PlanillaBienvenida = false) y
 // MUTANTE=3 sin la línea con la quincena anotada (__v8PlanillaSiempre = false): cada una tiene que fallar. Sale con 1 si algo falla.
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
@@ -13,9 +16,11 @@ const BASE = JSON.parse(fs.readFileSync(path.join(__dirname, 'falta204', 'pro.js
 const MUT = process.env.MUTANTE || '', FOTOS = process.env.FOTOS || '', KEY = 'homecoming.v7.proto';
 const TX = { es: { quin: 'Si te pagan por quincena, sumá las dos.', plan: 'Si te rebajan un préstamo de la planilla, sumalo aquí y anotalo como deuda.', nota: 'Quincena: sumá las dos. Si cambia, poné un mes flojo.' },
              en: { quin: 'If you are paid twice a month, add both.', plan: 'If a loan is taken out of your paycheck, add it here and log it as a debt.', nota: 'Paid twice a month: add both. If it changes, use a slow month.' } };
+const t2 = { es: { hnota: 'Un número aproximado sirve. Si trabajás por día, sumá todos tus días: 6 días de 9 horas son 54.', ver: 'Ver mis horas' },
+             en: { hnota: 'A rough number works. If you work by the day, add up all your days: 6 days of 9 hours make 54.', ver: 'See my hours' } };
 const fallas = []; let casos = 0; const ok = (c, m) => { casos++; if (!c) fallas.push(m); };
-async function abrir(br, { W, tema, lang, datos }) {
-  const ctx = await br.newContext({ viewport: { width: W, height: W === 320 ? 568 : 956 }, colorScheme: tema, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'es-CR', timezoneId: 'America/Costa_Rica' });
+async function abrir(br, { W, H, tema, lang, datos }) {
+  const ctx = await br.newContext({ viewport: { width: W, height: H || (W === 320 ? 568 : 956) }, colorScheme: tema, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'es-CR', timezoneId: 'America/Costa_Rica' });
   await ctx.addInitScript(({ v, mut }) => { if (!sessionStorage.getItem('f')) { sessionStorage.setItem('f', '1'); localStorage.clear(); if (v) localStorage.setItem('homecoming.v7.proto', v); }
     if (mut === '1') window.__v8Planilla = false; if (mut === '2') window.__v8PlanillaBienvenida = false; if (mut === '3') window.__v8PlanillaSiempre = false; }, { v: datos ? JSON.stringify(datos) : '', mut: MUT });
   const pg = await ctx.newPage(); pg._err = []; pg.on('pageerror', e => pg._err.push(String(e).slice(0, 200)));
@@ -31,7 +36,7 @@ const medir = (pg, sel, ref) => pg.evaluate(({ sel, ref }) => {
 }, { sel, ref });
 (async () => {
   const br = await chromium.launch({ executablePath: process.env.CHROME || undefined });
-  for (const W of [440, 320]) for (const tema of ['light', 'dark']) for (const lang of ['es', 'en']) {
+  if (process.env.SOLO !== 'horas') for (const W of [440, 320]) for (const tema of ['light', 'dark']) for (const lang of ['es', 'en']) {
     const k = `${W} ${tema} ${lang}`, d = JSON.parse(JSON.stringify(BASE)); d.lang = lang; d.theme = tema;
     d.pro.q.on = false;   // sin «Del 1 al 15»: la hoja tiene ing_quin; el caso con la quincena anotada es el 1 b
     // 1. la hoja por los toques
@@ -94,6 +99,27 @@ const medir = (pg, sel, ref) => pg.evaluate(({ sel, ref }) => {
       ok(pg._err.length === 0, `${k} bienvenida: consola ${pg._err.slice(0, 2).join(' / ')}`);
       await pg.context().close();
     }
+  }
+  // 3. bienvenida, paso de las horas («Paso 4 de 4») con «Otro número»: ahí la nota es ob_h_note, con la misma clase .onb-note3, y la
+  // línea NO va (revisión 30 nov 23:24Z: a 390×844 empujaba «Ver mis horas» fuera de la pantalla). Por los toques de una persona nueva:
+  // «Empezar», «Saltar» el nombre, deuda, pago, salario y día, «Siguiente» en cada paso, y «Otro número».
+  for (const [W, H, tema, lang] of [[390, 844, 'light', 'es'], [390, 844, 'dark', 'en'], [390, 844, 'light', 'en'], [440, 956, 'dark', 'es'], [320, 568, 'light', 'es']]) {
+    const k = `${W}×${H} ${tema} ${lang} horas`, pg = await abrir(br, { W, H, tema, lang });
+    const toca = async (a) => { await pg.locator(`#view [data-action="${a}"]`).filter({ visible: true }).first().click(); await pg.waitForTimeout(700); };
+    if (lang === 'en') { await pg.locator('#langPill').click(); await pg.waitForTimeout(700); }
+    await toca('onb-next'); await toca('onb-skip');
+    for (const [m, dia] of [['1500000'], ['60000'], ['450000', '15']]) { await pg.fill('#onbIn', m); if (dia) await pg.selectOption('#onbDay', dia); await toca('onb-next'); }
+    const paso = await pg.evaluate(() => ({ hrs: !!document.querySelector('#view .onb-hrs'), plan: document.querySelectorAll('#view .onb-plan').length }));
+    ok(paso.hrs && paso.plan === 0, `${k}: control, llegó al paso de las horas sin la línea (${JSON.stringify(paso)})`);
+    await toca('onb-hw-other');
+    const r = await pg.evaluate(() => { const n = document.querySelector('#view .onb-hrs .onb-note3:not(.onb-plan)'), bt = document.querySelector('#view .onb-hrs [data-action=onb-next]'), c = bt && bt.getBoundingClientRect();
+      return { nota: n ? n.textContent : null, campo: !!document.querySelector('#view .onb-hrs #onbIn'), plan: document.querySelectorAll('#view .onb-plan').length, ver: bt ? bt.textContent : null, abajo: c ? Math.round(c.bottom) : null, alto: innerHeight }; });
+    ok(r.campo && r.nota === t2[lang].hnota && r.ver === t2[lang].ver, `${k}: control, «Otro número» abrió el campo con ob_h_note y «${r.ver}» (${JSON.stringify(r)})`);
+    ok(r.plan === 0, `${k}: la línea de planilla no sale en el paso de las horas (${r.plan})`);
+    if (H >= 844) ok(r.abajo !== null && r.abajo <= r.alto, `${k}: «${r.ver}» a la vista sin bajar (abajo ${r.abajo}, alto ${r.alto})`);
+    if (FOTOS) await pg.screenshot({ path: path.join(FOTOS, `horas-${W}-${tema}-${lang}.png`) });
+    ok(pg._err.length === 0, `${k}: consola ${pg._err.slice(0, 2).join(' / ')}`);
+    await pg.context().close();
   }
   await br.close();
   console.log(`${casos - fallas.length} de ${casos} comprobaciones pasan` + (MUT ? ` (MUTANTE=${MUT})` : ''));
