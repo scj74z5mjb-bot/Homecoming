@@ -22,7 +22,7 @@ Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada q
 
 | Hilo | Filas | Cuántas |
 |---|---|---|
-| Revisión 2 | K227 (el WebKit del paso 0, arreglado en el plan a las 2:41 p. m.; lo ve Revisión 2 o la directora lo cierra), K207 («No avisar hasta saber» y owedAll, punta ccc89828; referencia aparte y xhigh; va antes de la corrida), K213 («¿Ya pagaste?» en columna a 320, b60be4bf y 25f97dcd), K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1, P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática; K179 ya quedó revisada) | 7 |
+| Revisión 2 | K227 (el WebKit del paso 0, arreglado en el plan a las 2:41 p. m.; Revisión 2 lo ve detrás de K207), K207 («No avisar hasta saber» y owedAll, punta ccc89828; referencia aparte y xhigh; va antes de la corrida), K213 («¿Ya pagaste?» en columna a 320, b60be4bf y 25f97dcd), K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1, P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática; K179 ya quedó revisada) | 7 |
 | Revisión de siempre | K221 (los detalles de prueba de K198, a8fedb31; va antes de la corrida). K191, K192, K196 y K197: leer qué hace hoy la app en cada una; después la directora le pone la tarjeta a Wil, una vez (son las cuatro que quedaron fuera de la lista, 2:19 p. m.). Además P206 y P207 (faltan los textos) y K203. K198 quedó hecha a las 2:29 p. m. | 8 |
 
 Dos dependencias:
@@ -32,7 +32,7 @@ Dos dependencias:
 Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos que no van a la lista «después»).
 
 - La corrida se hace una sola vez, sobre la punta que ya tenga K179 construida y revisada.
-- Preparada y sin correr (Constructor, 30 nov 12:55 p. m.): /mnt/project-files/constructor/2026-11-30-corrida-de-cierre/. Arranca con un SHA cuando la directora diga. Antes: K227 cerrada (el WebKit del paso 0, ya arreglado en el plan a las 2:41 p. m.), K207 revisada por Revisión 2 (construida a las 2:28 p. m.) y K221 revisada (construida en a8fedb31 a las 2:41 p. m.). K179 manera 1, P139, K218 y K220 (el plan, confirmado por Revisión 2 a las 2:43 p. m.) ya quedaron hechas. La tanda 13 ya no hace falta: Wil votó «No espera» a las 2:19 p. m. (según la directora), y la tanda entra en la versión siguiente a la beta. Tarda de 8 a 10 h. Desde la 1:00 p. m. suma un paso 5, rev761 con N=60 (las 8 sondas que tocó la tanda 12), a pedido de la directora (12:51 p. m.).
+- Preparada y sin correr (Constructor, 30 nov 12:55 p. m.): /mnt/project-files/constructor/2026-11-30-corrida-de-cierre/. Arranca con un SHA cuando la directora diga. Antes: K227 revisada por Revisión 2 (el WebKit del paso 0, ya arreglado en el plan a las 2:41 p. m.), K207 revisada por Revisión 2 (construida a las 2:28 p. m.) y K221 revisada (construida en a8fedb31 a las 2:41 p. m.). K179 manera 1, P139, K218 y K220 (el plan, confirmado por Revisión 2 a las 2:43 p. m.) ya quedaron hechas. La tanda 13 ya no hace falta: Wil votó «No espera» a las 2:19 p. m. (según la directora), y la tanda entra en la versión siguiente a la beta. Tarda de 8 a 10 h. Desde la 1:00 p. m. suma un paso 5, rev761 con N=60 (las 8 sondas que tocó la tanda 12), a pedido de la directora (12:51 p. m.).
 - La destraba el Constructor, cuando K179 quede arreglada y revisada (K202 quedó hecha a las 11:39 a. m.).
 - Después de la corrida, cada fila pasa por Revisión 2, por Wil si hay voto, y por Kimi si hay arreglo.
 

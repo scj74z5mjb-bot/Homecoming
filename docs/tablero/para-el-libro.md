@@ -1235,3 +1235,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 20:43Z (Revisión 2): plan de cierre v3 confirmado (K220). Falta el arreglo del paso 0 (webkit-2359 contra webkit-2388), que lo hace el Constructor. K207 se está revisando desde las 20:37Z.
 - 30 nov 20:39Z (la directora): K220 hecha (TERCERA_VUELTA.md). K227, el WebKit del paso 0, es fila aparte del Constructor y frena la corrida.
 - 30 nov 20:41Z (el Constructor, punta a8fedb31): K221 construida (gratis.py 11 de 11, según él), a la Revisión de siempre. K227 arreglada en el plan (webkit-2388), sin commit. Falta que Revisión 2 la vea o que la directora la cierre.
+- 30 nov 20:42Z (la directora): el Constructor no toca app/index.html hasta la corrida de cierre. K221 va a la Revisión de siempre, antes de las cuatro filas viejas. K227 va a Revisión 2, detrás de K207. El pago sin `to` de K222 va a la próxima lista «después de la beta» para Wil.

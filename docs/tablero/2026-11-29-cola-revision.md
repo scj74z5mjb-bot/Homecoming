@@ -35,7 +35,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 **Construidas en la v8 y sin informe:**
 - **K221** (30 nov 20:41Z, según el Constructor, punta a8fedb31): los cinco detalles de prueba de K198; según el Constructor, gratis.py da 11 de 11. La revisa la Revisión de siempre. Frena la corrida.
-- **K227** (30 nov 20:41Z, según el Constructor): el paso 0 de la corrida usa webkit-2388 (PLAN.md y correr.sh, fuera de git). Revisión 2 lo ve, o la directora la da por cerrada (lectura de Tablero). Frena la corrida.
+- **K227** (30 nov 20:41Z, según el Constructor): el paso 0 de la corrida usa webkit-2388 (PLAN.md y correr.sh, fuera de git). La revisa Revisión 2, detrás de K207 (la directora). Frena la corrida.
 - **K207** (30 nov 20:28Z, según el Constructor, punta ccc89828): «No avisar hasta saber» y owedAll (c0c0de95, 4e295d73, 0a965f6b, ccc89828). Revisión 2, con referencia aparte y en xhigh. Frena la corrida de cierre.
 - **K213 y K212** (30 nov 18:43Z, según el Constructor, punta 4c416f78): «¿Ya pagaste?» en columna a 320 (b60be4bf, 25f97dcd; fotos en constructor/2026-11-30-ya-pagaste-320/) y el arnés de v782 (4c416f78) a Revisión 2. K218 quedó hecha (30 nov 20:33Z).
 - **K206, K209, K210 y K211** (30 nov 18:26Z, según el Constructor, punta 71978d7d; solo pruebas): v7702 entra por «Tu mes» 13 de 13 (b9c06d8f); color.py con dcol_t_onb (cb789d84); pago_extra 188 de 203 con 15 VIEJAS por la fila 22 (330e5f57); k5-extra 91 de 91 con tres VIEJAS (71978d7d). Revisión 2, después de K179 manera 1 (directora, 18:27Z).
