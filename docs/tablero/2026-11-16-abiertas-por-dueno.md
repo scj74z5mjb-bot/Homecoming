@@ -15,7 +15,7 @@ Total: 67 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (29)
+## App · constructor v8 (28)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -45,7 +45,6 @@ Total: 67 filas abiertas o en curso.
 - K212: v782test.py: clasificar 80 claves
 - K213: «¿Ya pagaste?» en columna a 320
 - K218: Cinco detalles de la revisión de P139
-- K220: Huecos del plan de la corrida de cierre
 
 ## App + Revisión (0)
 
@@ -90,7 +89,7 @@ Total: 67 filas abiertas o en curso.
 - K205: Prueba del pago extra «De lo que me llega al mes» (lo que quedó sin cubrir)
 
 
-## Revisión (7)
+## Revisión (8)
 
 
 
@@ -98,6 +97,7 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
+- K220: Huecos del plan de la corrida de cierre
 - K217: Huecos de la prueba de K188
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil

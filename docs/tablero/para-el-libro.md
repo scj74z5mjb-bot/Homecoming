@@ -1216,3 +1216,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 19:00Z (el Constructor): la corrida de cierre suma rev761 con N=60 como paso 5 (a pedido de la directora, 18:51Z). Sigue sin arrancar hasta el SHA de la directora. Punta sin cambios, 8bdf5fd4.
 - 30 nov 19:16Z (Revisión 2, revisor high): K219 hecha (revision/2026-11-30-k219-corredor/INFORME.md). Sus hallazgos sobre el plan de la corrida de cierre abren K220; la directora decide cuáles entran. Siguen 67 abiertas.
 - 30 nov 19:17Z (la directora): K220 al Constructor. Entran las siete pruebas del punto 3, más aviso_pago, destello, k6/q54 y k097 con su estado real; respaldo49 y boveda49 se reportan aparte. Después Revisión 2 confirma el plan.
+- 30 nov 19:22Z (el Constructor, punta e789a86b): K220 construida (99234774 y e789a86b; plan y correr.sh en versión 2). Espera que Revisión 2 confirme el plan.

@@ -8,23 +8,22 @@ Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: Kimi y el Constructor (5 de 37)
+## 0. Antes de Revisión: Kimi y el Constructor (4 de 37)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
-| K220 | Los huecos del plan de la corrida de cierre que halló Revisión 2 en el informe de K219 (pruebas que faltan, la cuenta de 172 y no 178, sonda199.cjs sin APP=, sinperdidas.cjs contra la v7.114). | El Constructor (la directora ya dijo cuáles entran, 1:17 p. m.), después Revisión 2 confirma el plan |
 | K063 | Que Kimi suba la tanda 13 (Wil se la pegó el 30 nov a las 10:02 a. m.) y que el hilo de Kimi la compruebe en git. Según la directora, frena la beta. | Kimi, después el hilo de Kimi |
 | P177 | Que el Constructor construya los tres textos de donar en privacidad.html y privacy.html. | El Constructor, después Revisión |
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
-## 1. Revisión revisa (11 de 37)
+## 1. Revisión revisa (12 de 37)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
 | Hilo | Filas | Cuántas |
 |---|---|---|
-| Revisión 2 | K213 («¿Ya pagaste?» en columna a 320, b60be4bf y 25f97dcd), K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1; K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179) | 7 |
+| Revisión 2 | K220 (el plan de la corrida de cierre en versión 2, 99234774 y e789a86b; va antes de la corrida), K213 («¿Ya pagaste?» en columna a 320, b60be4bf y 25f97dcd), K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1; K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179) | 8 |
 | Revisión de siempre | En este orden: K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.). Además P206 y P207 (faltan los textos) y K203. | 4 |
 
 Dos dependencias:
@@ -94,7 +93,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 ## Cuenta
 
-- Frenan la subida: 5 + 11 + 11 + 1 + 2 + 1 + 4 + 2 = 37.
+- Frenan la subida: 4 + 12 + 11 + 1 + 2 + 1 + 4 + 2 = 37.
 - Solo esperan la lista «después»: 16.
 - No frenan: 14. Sin aclarar: 0.
 - Total: 37 + 16 + 14 = 67.
