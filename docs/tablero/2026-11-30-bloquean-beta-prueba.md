@@ -23,9 +23,8 @@ Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada q
 
 | Hilo | Filas | Cuántas |
 |---|---|---|
-| Revisión 2 | K213 («¿Ya pagaste?» en columna a 320, b60be4bf y 25f97dcd), K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1; K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179) | 7 |
+| Revisión 2 | K219 (el corredor de pruebas, justo después de K179 manera 1), K213 («¿Ya pagaste?» en columna a 320, b60be4bf y 25f97dcd), K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1; K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179) | 8 |
 | Revisión de siempre | En este orden: K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.). Además P206 y P207 (faltan los textos) y K203. | 4 |
-| Sin hilo dicho | K219 (el corredor de pruebas, 3d7a7829 y 8bdf5fd4; antes de la corrida de cierre) | 1 |
 
 Dos dependencias:
 
