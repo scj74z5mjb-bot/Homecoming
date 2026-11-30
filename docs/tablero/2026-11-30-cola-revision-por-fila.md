@@ -1,6 +1,6 @@
 # Cola de Revisión, fila por fila · 30 nov 2026, 2:55 p. m. CR
 
-**Al día a las 2:56 p. m.:** la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
+**Al día a las 3:00 p. m.:** K227 quedó hecha a las 2:59 p. m. y sale de la tabla. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero, commit 7c872402) y de `2026-11-30-bloquean-beta-prueba.md`. Hay 36 filas que esperan un informe de Revisión, de 55 abiertas. K216 sale nombrada en la cola, pero es de Kimi y no cuenta.
 
@@ -17,7 +17,6 @@ Columnas:
 | Fila | Qué es | ¿Matemática? | ¿Quién la revisa hoy? | ¿Construida? |
 |---|---|---|---|---|
 | K207 | Con dos o más deudas y sin respuesta, el paso 2 no avisa hasta saber; incluye owedAll | Sí, xhigh con referencia aparte | Revisión 2 (empezó a las 2:37 p. m.) | Sí, ccc89828 |
-| K227 | El WebKit que instala el paso 0 de la corrida | No | Revisión 2, detrás de K207 | Sí, en PLAN.md y correr.sh (fuera de git) |
 | K213 | «¿Ya pagaste?» en columna a 320 px | No | Revisión 3 (desde las 2:55 p. m.) | Sí, b60be4bf y 25f97dcd |
 | K206 | v7702test.py al día (daba 0 de 13) | No | Revisión 3 (desde las 2:55 p. m.) | Sí, b9c06d8f |
 | K211 | pago_extra.py al día; tiene claves de plata | Toca cifras (es una prueba) | Revisión 3 (desde las 2:55 p. m.) | Sí, 330e5f57 |

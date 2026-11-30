@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 55 filas abiertas o en curso.
+Total: 54 filas abiertas o en curso.
 
 ## App (0)
 
@@ -15,7 +15,7 @@ Total: 55 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (28)
+## App · constructor v8 (27)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -44,7 +44,6 @@ Total: 55 filas abiertas o en curso.
 - K221: Detalles de prueba de gratis.py (K198)
 - K222: Menores de la revisión de K179 manera 1
 - K225: v7602: 53 px contra 48 en «Lo de más»
-- K227: WebKit del paso 0 de la corrida de cierre
 
 ## App + Revisión (0)
 

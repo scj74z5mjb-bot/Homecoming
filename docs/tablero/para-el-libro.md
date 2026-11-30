@@ -1240,3 +1240,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 20:51Z (la directora): K226 hecha en fed152d3, que espera a la Revisión de siempre y no frena. El Constructor queda quieto hasta el SHA de la directora.
 - 30 nov 20:52:08Z (2:52 p. m. CR; según la directora, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGMAE8m24aHXYmpEsGxhqrmc): Wil tocó «Sí, quedan como están». K191, K192, K196 y K197 pasan a después de la beta. K228 y K229 siguen abiertas y frenan. Quedan 55 abiertas y 36 frenan.
 - 30 nov 20:55Z (la directora): abre Revisión 3 (cmsg_0133ZathTTJuAGqCPyYETvPGYHh91JP9zauS9pvRJP8FKh) con K213, K206, K211, P206, P207 y K203, en ese orden y en high. P177 y P205 pasan a ser condición de la corrida: si nada las frena, el Constructor las construye antes.
+- 30 nov 20:59Z (Revisión 2): K227 confirmada y sin hallazgos (lo dijo en un mensaje, sin archivo). Sale de las condiciones de la corrida. Quedan 54 abiertas y 35 frenan.
