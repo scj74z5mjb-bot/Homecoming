@@ -1220,3 +1220,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 19:27Z (el Constructor, punta 83d7b144): K220, segunda vuelta de Revisión 2 hecha; plan en versión 3. Espera que Revisión 2 lo confirme.
 - 30 nov 19:27:29Z (1:27 p. m. CR; según la directora, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGEZpY9HBn91UveSUa5rkms1): voto de Wil sobre K207, «No avisar hasta saber» (manera 2 de revision/2026-11-30-k179-revision/INFORME.md). La construye el Constructor y después la revisa Revisión 2 en xhigh, con referencia aparte. Frena la corrida de cierre y la subida.
 - 30 nov 19:28:06Z (1:28 p. m. CR): Wil preguntó «Que necesitas de mí». Le contesta la directora en el chat.
+- 30 nov 19:42Z (la Revisión de siempre): K198, la parte xhigh (gratis.py con _g787.py) está hecha. «Sin PRO» no mueve ninguna cifra. Falta la parte high. Sus cinco detalles de prueba abren K221 (Constructor). Quedan 68 abiertas, de las que 38 frenan.
