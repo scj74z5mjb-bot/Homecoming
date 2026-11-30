@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 33 de 66 abiertas esperan un informe de Revisión.**
-- 13 la tienen como lo próximo.
+**Total: 32 de 65 abiertas esperan un informe de Revisión.**
+- 12 la tienen como lo próximo.
 - 19 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -25,11 +25,10 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (13)
+## A. Revisión es lo próximo (12)
 
 **Construidas en la v8 y sin informe:**
 - **K206, K209, K210 y K211** (30 nov 18:26Z, según el Constructor, punta 71978d7d; solo pruebas): v7702 entra por «Tu mes» 13 de 13 (b9c06d8f); color.py con dcol_t_onb (cb789d84); pago_extra 188 de 203 con 15 VIEJAS por la fila 22 (330e5f57); k5-extra 91 de 91 con tres VIEJAS (71978d7d). Revisión 2, después de K179 manera 1 (directora, 18:27Z).
-- **P139** (30 nov 18:13Z, según el Constructor, punta 6a58bc4d): la política sin las frases del respaldo (spec 6v8.10 punto 8); legal 627 de 627, privacy-en 63 de 63. La tiene la Revisión de siempre (18:13Z), en el orden K205, P139 y K198.
 - **K179 y K208** (30 nov 18:02Z, según el Constructor, punta 567347b4): la manera 1 en 501cf0b5; k179.py 50 de 50 con las convenciones 7 y 4 (b7528864); el parche de mathcheck en 567347b4, d1 0 de 300. Revisión 2 revisa.
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
