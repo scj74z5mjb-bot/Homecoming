@@ -16,11 +16,11 @@ const NUEVO = {
 const QUIETAS = ['ct_prog1_b', 'ct_debts1_b', 'ct_today2_b', 'pp_ct_mn1_b', 'ct_today3n_b'];
 const fallas = []; let casos = 0; const ok = (c, m) => { casos++; if (!c) fallas.push(m); };
 
-async function recorrido(br, { W, tema, lang, off, tab, datos }) {
+async function recorrido(br, { W, tema, lang, off, tab, datos, t4off }) {
   const d = JSON.parse(JSON.stringify(BASE)); d.lang = lang; d.theme = tema; Object.assign(d, datos || {}); if (datos && datos.essentials === 0 && d.pro) delete d.pro.grp;
   const ctx = await br.newContext({ viewport: { width: W, height: W === 320 ? 568 : 956 }, colorScheme: tema, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'es-CR', timezoneId: 'America/Costa_Rica' });
-  await ctx.addInitScript(({ v, off }) => { if (!sessionStorage.getItem('f')) { sessionStorage.setItem('f', '1'); localStorage.clear(); localStorage.setItem('homecoming.v7.proto', v); } if (off) window.__v8Frases2 = false; },
-    { v: JSON.stringify(d), off });
+  await ctx.addInitScript(({ v, off, t4off }) => { if (!sessionStorage.getItem('f')) { sessionStorage.setItem('f', '1'); localStorage.clear(); localStorage.setItem('homecoming.v7.proto', v); } if (off) window.__v8Frases2 = false; if (t4off) window.__v8T4Falta = false; },
+    { v: JSON.stringify(d), off, t4off: !!t4off });
   const pg = await ctx.newPage(); const err = []; pg.on('pageerror', e => err.push(String(e).slice(0, 200))); pg.on('console', m => { if (m.type() === 'error') err.push(m.text().slice(0, 200)); });
   await pg.clock.setFixedTime(new Date('2026-11-11T10:00:00-06:00'));
   await pg.goto('file://' + APP); await pg.waitForTimeout(1200); await pg.addStyleTag({ content: '#toast{display:none!important}' });
@@ -44,12 +44,14 @@ async function recorrido(br, { W, tema, lang, off, tab, datos }) {
   const br = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   const CASOS = [
     { n: 'Hoy', tab: 'today', datos: null, claves: ['ct_today3_b', 'ct_today4_b'] },
-    { n: 'Tu plata sin lo que te llega', tab: 'savings', datos: { salary: 0 }, claves: ['ct_mn1_b'] },
+    // con salario 0 no alcanza, y desde 6v8.89 (Wil 25 nov «Texto propio»; inglés 29 nov 03:08:43Z «Más llano») el paso 1 es ct_mn1f_*, que mide v8/t4falta.cjs;
+    // aquí se mide ct_mn1_b de 6v8.73 con esa capa apagada en las dos páginas (window.__v8T4Falta = false; Revisión 2, 29 nov, 2.6)
+    { n: 'Tu plata sin lo que te llega', tab: 'savings', datos: { salary: 0 }, t4off: 1, claves: ['ct_mn1_b'] },
     { n: 'Tu plata sin lo básico', tab: 'savings', datos: { essentials: 0 }, claves: ['ct_mn1n_b'] },
     { n: 'Tu plata con todo (control)', tab: 'savings', datos: null, claves: [] } ];
   for (const W of [440, 390, 320]) for (const tema of ['light', 'dark']) for (const lang of ['es', 'en']) for (const c of CASOS) {
     const k = `${W} ${tema} ${lang} ${c.n}`;
-    const a = await recorrido(br, { W, tema, lang, off: true, tab: c.tab, datos: c.datos }), b = await recorrido(br, { W, tema, lang, off: MUT === '1', tab: c.tab, datos: c.datos });
+    const a = await recorrido(br, { W, tema, lang, off: true, tab: c.tab, datos: c.datos, t4off: c.t4off }), b = await recorrido(br, { W, tema, lang, off: MUT === '1', tab: c.tab, datos: c.datos, t4off: c.t4off });
     ok(b.pasos.length >= 2 && b.pasos.length === a.pasos.length, `${k}: ${b.pasos.length} pasos contra ${a.pasos.length}`);
     const nuevos = c.claves.map(x => NUEVO[lang][x]), viejos = c.claves.map(x => a.dic[x][lang === 'es' ? 0 : 1]);
     for (let j = 0; j < c.claves.length; j++) {
