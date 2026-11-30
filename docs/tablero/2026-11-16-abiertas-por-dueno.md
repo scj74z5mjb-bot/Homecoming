@@ -65,7 +65,7 @@ Total: 71 filas abiertas o en curso.
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 - K201: 6v8.103 p5: ing-save y bg-save azules
 
-## Wil (16)
+## Wil (17)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -83,12 +83,13 @@ Total: 71 filas abiertas o en curso.
 - K196: Las cinco preguntas de 6e9 B (de H9; candidata a la sección 5)
 - K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
 - K198: K134, la matemática: espera xhigh de Wil
+- P196: Lo básico: que se entienda cuánto queda (en curso)
 
 ## Kimi (1)
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (13)
+## Revisión (12)
 
 - K190: k13-arte da 132 de 142 (antes verde)
 
@@ -101,7 +102,6 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - P193: Donar en Ajustes: nunca cortada
 - P176: Beta gratis con todo el PRO prendido
 - P178: «Lo básico» sin grupos: número y barra
-- P196: Lo básico: que se entienda cuánto queda (en curso)
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso) (tanda 12 unida en c3657537)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 - K164: color.py falla en «estable» y «elegir»
