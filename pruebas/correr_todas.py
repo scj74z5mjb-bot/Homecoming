@@ -33,6 +33,26 @@ def lista():
     return out
 
 
+def viejas():
+    """Las VIEJAS enteras: renglones de la lista con «# VIEJA EN LA V8». Se corren, pero no cuentan en el «X de Y» (K219)."""
+    s = open(CLAUDE, encoding='utf-8').read()
+    i = s.index('## Lista de pruebas'); a = s.index('```', i); b = s.index('```', a + 3)
+    out = []
+    for l in s[a:b].splitlines():
+        m = re.match(r'^python3? (\S+\.py)\s*#\s*VIEJA EN LA V8', l.strip())
+        if m:
+            out.append(m.group(1))
+    return out
+
+
+def resumir(res):
+    """«X de Y» sin las VIEJAS enteras; las viejas se dicen aparte."""
+    cuentan = [r for r in res if not r.get('vieja')]
+    out = {k: sum(1 for r in cuentan if r['estado'] == k) for k in ('pasa', 'ver', 'falla')}
+    out['cuentan'] = len(cuentan); out['viejas'] = len(res) - len(cuentan)
+    return out
+
+
 def medidas():
     """Las 7 de medidas del CLAUDE.md, más cada línea de la lista que dice «correr también con la letra angosta»."""
     s = open(CLAUDE, encoding='utf-8').read()
@@ -67,7 +87,7 @@ def correr(item, salida, tope):
     estado = 'pasa' if code == 0 and usa_assert else ('ver' if code == 0 else 'falla')
     if code == 0 and re.search(r'\bFAIL|\bFALLA\b|Traceback', txt):
         estado = 'ver'
-    r = {'prueba': nombre + (' (letra angosta)' if env_extra else ''), 'codigo': code, 'segundos': seg, 'estado': estado,
+    r = {'prueba': nombre + (' (letra angosta)' if env_extra else ''), 'codigo': code, 'segundos': seg, 'estado': estado, 'vieja': nombre in viejas(),
          'log': log, 'final': txt[-600:]}
     json.dump(r, open(log + '.json', 'w'), ensure_ascii=False)  # REANUDAR=1 la toma como hecha
     return r
@@ -102,10 +122,11 @@ def main():
         for r in ex.map(lambda it: correr(it, salida, tope), items):
             res.append(r); print(f"[{len(res)}/{len(items)}] {r['estado']:5} {r['segundos']:>7}s  {r['prueba']}", flush=True)
     total = round(time.time() - t0)
-    resumen = {k: sum(1 for r in res if r['estado'] == k) for k in ('pasa', 'ver', 'falla')}
+    resumen = resumir(res)
     inf = {'tandas': n, 'segundos_total': total, 'corridas': len(res), 'resumen': resumen, 'resultados': res}
     json.dump(inf, open(os.path.join(salida, 'resultado.json'), 'w'), ensure_ascii=False, indent=1)
-    print(f"{resumen['pasa']} de {len(res)} pasan · {resumen['ver']} salen con 0 sin assert o con «FAIL» en la salida (leer) · {resumen['falla']} fallan · {total} s con {n} tandas")
+    print(f"{resumen['pasa']} de {resumen['cuentan']} pasan · {resumen['ver']} salen con 0 sin assert o con «FAIL» en la salida (leer) · {resumen['falla']} fallan · {resumen['viejas']} VIEJAS enteras corridas aparte, no cuentan · {total} s con {n} tandas")
+    print('Ojo: un archivo que falla solo en claves o casos VIEJOS, o que pasa con claves que no son verdes, se lee con «Qué cuenta en el X de Y» de pruebas/LEEME.md')
 
 
 if __name__ == '__main__':
