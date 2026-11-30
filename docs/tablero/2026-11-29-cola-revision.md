@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 35 de 54 abiertas esperan un informe de Revisión.**
-- 17 la tienen como lo próximo.
+**Total: 34 de 53 abiertas esperan un informe de Revisión.**
+- 16 la tienen como lo próximo.
 - 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -27,17 +27,16 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (17)
+## A. Revisión es lo próximo (16)
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
 - **K226**: t70-c01 y mutantes.py de v770, hechos en fed152d3. La Revisión de siempre, al final. No frena.
 - **K223**: correr v782test.py con los logros apagados y comparar, antes de unir la tanda 13. No frena.
 
-**Dos dudas que pueden ser (a), en xhigh detrás de K221 (la directora, 30 nov 20:43Z):**
+**Dos dudas que pueden ser (a), en high, con revisor aparte (la directora, 21:00Z) (la directora, 30 nov 20:43Z):**
 - **K228** (pólizas al comparar órdenes en el paso 4, de K192) y **K229** (préstamo rebajado de planilla restado dos veces, de K196). Frenan la subida. Después, tarjeta de la directora con el ejemplo en colones.
 
 **Construidas en la v8 y sin informe:**
-- **K221** (30 nov 20:41Z, según el Constructor, punta a8fedb31): los cinco detalles de prueba de K198; según el Constructor, gratis.py da 11 de 11. La revisa la Revisión de siempre. Frena la corrida.
 - **K207** (30 nov 20:28Z, según el Constructor, punta ccc89828): «No avisar hasta saber» y owedAll (c0c0de95, 4e295d73, 0a965f6b, ccc89828). Revisión 2, con referencia aparte y en xhigh. Frena la corrida de cierre.
 - **K213 y K212** (30 nov 18:43Z, según el Constructor, punta 4c416f78): «¿Ya pagaste?» en columna a 320 (b60be4bf, 25f97dcd; fotos en constructor/2026-11-30-ya-pagaste-320/) y el arnés de v782 (4c416f78) a Revisión 2. K218 quedó hecha (30 nov 20:33Z).
 - **K206, K209, K210 y K211** (30 nov 18:26Z, según el Constructor, punta 71978d7d; solo pruebas): v7702 entra por «Tu mes» 13 de 13 (b9c06d8f); color.py con dcol_t_onb (cb789d84); pago_extra 188 de 203 con 15 VIEJAS por la fila 22 (330e5f57); k5-extra 91 de 91 con tres VIEJAS (71978d7d). Revisión 2, después de K179 manera 1 (directora, 18:27Z).

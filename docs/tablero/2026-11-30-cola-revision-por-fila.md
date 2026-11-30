@@ -1,6 +1,6 @@
 # Cola de Revisión, fila por fila · 30 nov 2026, 2:55 p. m. CR
 
-**Al día a las 3:00 p. m.:** K227 quedó hecha a las 2:59 p. m. y sale de la tabla. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
+**Al día a las 3:01 p. m.:** K227 (2:59 p. m.) y K221 (3:00 p. m.) quedaron hechas y salen de la tabla. K228 y K229 se midieron en high con revisor aparte. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero, commit 7c872402) y de `2026-11-30-bloquean-beta-prueba.md`. Hay 36 filas que esperan un informe de Revisión, de 55 abiertas. K216 sale nombrada en la cola, pero es de Kimi y no cuenta.
 
@@ -22,7 +22,6 @@ Columnas:
 | K211 | pago_extra.py al día; tiene claves de plata | Toca cifras (es una prueba) | Revisión 3 (desde las 2:55 p. m.) | Sí, 330e5f57 |
 | P196 | La hoja «Lo básico», para que se entienda cuánto queda | Sí, high (con el sí de Wil) | Revisión 2 | Sí, 6ae8ce60 |
 | K175 | Pruebas que contestan «De otro lado» antes del pago extra, y la cuenta de ysi_azar contra modelo.py | Sí, high | Revisión 2 | Sí, 759e9486 |
-| K221 | Cinco detalles de prueba de gratis.py y de los LEEME | No | Revisión de siempre (la próxima) | Sí, a8fedb31 |
 | P206 | «Lo que te queda» con texto sencillo, partes (1) y (2) | No | Revisión 3 (desde las 2:55 p. m.) | Sí, 0eb8a11f, 725b26bb y 03f2a6b5 |
 | P207 | Frases que no se entienden a la primera, parte (1) y dos commits | No | Revisión 3 (desde las 2:55 p. m.) | Sí, 027156df y cabad6cd |
 | K203 | Tres propuestas de prueba (P180, P193 y K134) | No | Revisión 3 (desde las 2:55 p. m.) | Sí, f1de2383, 2b63b403 y c6ca8686 |
