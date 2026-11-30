@@ -15,6 +15,8 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **Revisión 3 (hilo nuevo, 30 nov 20:55Z, la directora):** K213, K206, K211, P206, P207 y K203, en ese orden y en high. P196 y K175 siguen con Revisión 2. P177 y P205: el Constructor las construye antes de la corrida si nada las frena.
+
 La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revisar lo construido que espera informe» (cmsg_0133ZathTTJuAGqCPyYETvPGBSU6Nn11w573dvAxaTpqhC). Comparte el id con el mensaje de Wil de las 07:21Z porque el hilo se abrió sobre ese mensaje, según la directora. La regla es suya: el hilo nuevo toma las filas construidas que esperan informe, empezando por K104 y K105. La Revisión de siempre se queda con la tanda 3 de K157, K136, K168 y K165.
 
 - **Revisión 2 (hilo nuevo):** desde el 30 nov 15:39Z tiene también K188, para la otra mirada que pide la regla 12 (directora). K116, K171, K173 y K133 quedaron hechas el 30 nov a las 14:29Z. Cola nueva (directora, 14:30Z): P176, P178, K164, P038, K136 y K175, en high. P196 pasó a esperar a Wil (14:50Z). Los 15 pedidos y las 6 votadas quedaron vistos a las 22:37Z. También tiene K179, que espera tarjeta. Antes:
