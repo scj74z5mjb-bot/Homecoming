@@ -280,18 +280,18 @@ node k6/q54/hoja.cjs        # 6v8.54 puntos 1 y 2 (K123): la hoja «¿Ya pagaste
 **Qué se corre.**
 - Python: cada renglón `python` de la lista de arriba, con `correr_todas.py`.
 - Letra angosta: con `ANGOSTA=1`, las 7 de medidas del CLAUDE.md, más cada renglón que dice «letra angosta».
-- WebKit: corren otra vez con WebKit (`PLAYWRIGHT_BROWSERS_PATH`) flechatest, paso3test, tuitest, v7111/k046_teclado, v758test, v759test, v760b, v760c, v760d, v760fix y v760test. Esas cuentan por su corrida de WebKit.
+- WebKit: corren otra vez con WebKit (`PLAYWRIGHT_BROWSERS_PATH`) flechatest, paso3test, tuitest, v7111/k046_teclado, v758test, v759test, v760b, v760c, v760d, v760fix y v760test (`WEBKIT` en `correr_todas.py`). En la lista toman el resultado de esa corrida, no el de la corrida sin WebKit, que daría rojos de entorno; `correr_todas.py` las saca solo de su «X de Y».
 - Node: cada renglón `node` de la lista y cada `` `v8/….cjs` `` nombrado en los párrafos, si el archivo existe. `v8/franja5.cjs` salió con P141 y no existe.
   - `V7=` la v7.114 para atras y recorrido.
   - `V7=` la v7.116 para sinperdidas (`git worktree add /tmp/w116 6d1f6e2d`).
   - `VIEJA=` 3afd7e72 para moneda-giro y moneda-ocultos.
   - `APP=` la app medida para sonda199.
 - rev761: las 8 de la tanda 12 (medias_extra, ysi_azar y extras_azar de las rondas 3 a 5), con `N=60 SEMILLA=1` y la «X de 8» aparte. Con menos de N=60 no son verdes.
-- K165: `k6/k165/correr.sh`, los pasos «Con K165 construido», contra la base guardada en `k6/k165/corridas/hoy/`. Cada `cruzar.py` sale con 0.
+- K165: `k6/k165/correr.sh`, los pasos «Con K165 construido». Cuentan los tres cruces en la misma app (k165 contra apagado, fijos, botón): cada `cruzar.py` sale con 0. El cruce «apagado contra antes» usa la base guardada en `k6/k165/corridas/hoy/`, medida con aa4b3ba8: se lee aparte y no suma (Revisión 2, K219 segunda vuelta, punto 4).
 
 **Qué no suma al «X de Y».** Se corren igual, y la salida se dice aparte:
 - VIEJAS enteras de Python, con «# VIEJA EN LA V8» en su renglón. `correr_todas.py` las separa solo: synctest, etiquetadtest, flechatest, v7113/igual7112, v7113/igual7113 y v7112/igual7111. igual7111 sin `APP=` compara la v7.112, así que su «pasa» no mide la v8.
-- Cuentas que salen de eso: Python 184 (190 renglones `python`, menos las 6 VIEJAS enteras: 172 hasta el 30 nov más 12 de K219); letra angosta 23 (24 menos etiquetadtest); WebKit 10 (11 menos flechatest).
+- Cuentas que salen de eso, cada una con su «X de Y» aparte: lista 174 (190 renglones `python`, menos las 6 VIEJAS enteras y las 10 de WebKit); WebKit 10 (11 menos flechatest); las dos juntas, 184. Letra angosta 23 (24 menos etiquetadtest). Node 120 (123 menos otros178, pro40/probar y rec39/nombra).
 - VIEJAS enteras de node: `v8/otros178.cjs` y `v8/pro40/probar.cjs`. `v8/rec39/nombra.cjs` es una tabla de datos: no abre navegador ni falla, y no es prueba.
 - El respaldo, apagado en la beta (6v8.49 y la línea de la unión de las tandas 6 a 9): `v8/respaldo49/` (interruptor, pantallas, viene, borrar8, textos), `node v8/boveda49.mjs` (necesita `npm i @netlify/blobs@11.1.1` en la raíz) y los casos s6 y s5-12000 de `v8/sonda49.cjs`, que fallan a propósito. Se corren porque el código queda, y se reportan aparte con su «X de Y».
 
@@ -311,7 +311,7 @@ node k6/q54/hoja.cjs        # 6v8.54 puntos 1 y 2 (K123): la hoja «¿Ya pagaste
 
 `v8/k101.cjs` falla a propósito: en este contenedor da 17 en Deudas, no 20. Sale rojo y se dice por qué.
 
-**Después de K156** (el caché de sw.js, justo antes de publicar) no se repite todo. Se corren otra vez las de la lista que leen sw.js, menos las VIEJAS enteras.
+**Después de K156** (el caché de sw.js, justo antes de publicar) no se repite todo. Se corren otra vez las de la lista que leen sw.js, menos las VIEJAS enteras, y `v7112/u4_contanos.py`, que compara la versión de la app con el caché de sw.js.
 
 ## El servidor del respaldo
 (La línea entera que estaba en «Estructura» de `CLAUDE.md` hasta el 24 nov.)

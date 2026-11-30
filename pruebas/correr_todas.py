@@ -45,11 +45,24 @@ def viejas():
     return out
 
 
+# Las que se corren otra vez con WebKit (PLAYWRIGHT_BROWSERS_PATH): en la lista toman el resultado de esa corrida, no el de aquí (K219).
+WEBKIT = ['flechatest.py', 'paso3test.py', 'tuitest.py', 'v7111/k046_teclado.py', 'v758test.py', 'v759test.py',
+          'v760b.py', 'v760c.py', 'v760d.py', 'v760fix.py', 'v760test.py']
+
+
 def resumir(res):
-    """«X de Y» sin las VIEJAS enteras; las viejas se dicen aparte."""
-    cuentan = [r for r in res if not r.get('vieja')]
-    out = {k: sum(1 for r in cuentan if r['estado'] == k) for k in ('pasa', 'ver', 'falla')}
-    out['cuentan'] = len(cuentan); out['viejas'] = len(res) - len(cuentan)
+    """«X de Y» de la lista y de la letra angosta por separado. Las VIEJAS enteras se sacan por nombre (también en un
+    resultado de antes que no trae «vieja»); las de WEBKIT se sacan de la lista porque cuentan por su corrida de WebKit."""
+    V = set(viejas()); out = {}
+    for grupo, ang in (('python', False), ('angosta', True)):
+        rs = [r for r in res if r['prueba'].endswith(' (letra angosta)') == ang]
+        nom = lambda r: r['prueba'].replace(' (letra angosta)', '')
+        vie = [r for r in rs if nom(r) in V]
+        wk = [r for r in rs if nom(r) not in V and not ang and nom(r) in WEBKIT]
+        cuentan = [r for r in rs if r not in vie and r not in wk]
+        g = {k: sum(1 for r in cuentan if r['estado'] == k) for k in ('pasa', 'ver', 'falla')}
+        g.update(cuentan=len(cuentan), viejas=len(vie), webkit=len(wk))
+        out[grupo] = g
     return out
 
 
@@ -125,7 +138,13 @@ def main():
     resumen = resumir(res)
     inf = {'tandas': n, 'segundos_total': total, 'corridas': len(res), 'resumen': resumen, 'resultados': res}
     json.dump(inf, open(os.path.join(salida, 'resultado.json'), 'w'), ensure_ascii=False, indent=1)
-    print(f"{resumen['pasa']} de {resumen['cuentan']} pasan · {resumen['ver']} salen con 0 sin assert o con «FAIL» en la salida (leer) · {resumen['falla']} fallan · {resumen['viejas']} VIEJAS enteras corridas aparte, no cuentan · {total} s con {n} tandas")
+    for g, nombre in (('python', 'Lista'), ('angosta', 'Letra angosta')):
+        x = resumen[g]
+        if x['cuentan'] + x['viejas'] + x['webkit'] == 0:
+            continue
+        print(f"{nombre}: {x['pasa']} de {x['cuentan']} pasan · {x['ver']} salen con 0 sin assert o con «FAIL» en la salida (leer) · {x['falla']} fallan · {x['viejas']} VIEJAS enteras aparte, no cuentan"
+              + (f" · {x['webkit']} cuentan por su corrida de WebKit, no por esta" if x['webkit'] else ''))
+    print(f"{total} s con {n} tandas")
     print('Ojo: un archivo que falla solo en claves o casos VIEJOS, o que pasa con claves que no son verdes, se lee con «Qué cuenta en el X de Y» de pruebas/LEEME.md')
 
 
