@@ -7,8 +7,8 @@
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
 **Total: 37 de 67 abiertas esperan un informe de Revisión.**
-- 17 la tienen como lo próximo.
-- 18 la tienen después de otro paso.
+- 18 la tienen como lo próximo.
+- 17 la tienen después de otro paso.
 - 2 tienen el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
@@ -25,9 +25,10 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (17)
+## A. Revisión es lo próximo (18)
 
 **Construidas en la v8 y sin informe:**
+- **P210** (30 nov 16:45Z, la Revisión de siempre): falta un informe escrito de «Aviso hasta contestar» (857b40c3); lo cierra en el informe de las cinco filas, junto con P199.
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
@@ -39,7 +40,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **P199 y K200** (30 nov 14:35Z, según el Constructor, punta cf8060a2): P199 con errcampo, 840 de 840 (6a6960a5); K200 con p10.py al día, 52 de 58 (1715941e), y la ayuda de control_5_igual (cf8060a2). Falta el informe de Revisión.
 - **P176, P178, K164, P038, K136 y K175** (30 nov 14:02Z, según el Constructor, punta c3657537): P176 y P178 con sinpro.cjs, 672 de 672 (f81f23b2); K164 con color.py, 2 de 2; P038 con bu_medidas (letra angosta) 8 de 8, bu_salario 6 de 6 y bu_topes 44 de 44 (las de dos teléfonos esperan a Wil; bu_fila, a la directora); K136 y K175: la tanda 12 unida en c3657537 con R2 y R3. Falta el informe de Revisión. Revisión 2 las revisa en high; lo de matemática de K136 y K175 (los barridos de rev761 y n4_f3.py) también va en high, con el sí de Wil de las 16:02:08Z (según la directora).
 
-## B. Revisión va después de otro paso (18)
+## B. Revisión va después de otro paso (17)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11). La corrida de cierre la destraban Revisión 2 (K181 y K182, confirmadas a las 18:07Z), Wil (K180 y K179; votadas a las 18:46Z: K180 después de la beta, K179 al Constructor) y la tanda 12 de Kimi (entera a las 23:02Z; falta que Revisión la revise y que el Constructor la una). Ahora espera K179 construida y revisada (17:33Z, según la directora), en ese orden según el Constructor (17:47Z). K180 y K179 pueden traer cambios de matemática.
@@ -54,7 +55,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 **Primero un arreglo o una construcción del constructor:**
 - P177: los textos de donar.
 - P205: la caja con dos textos.
-- P210: el spec y la construcción.
 - P194: el día de la beta.
 - K179 (Wil 18:46:15Z, «Sí, ya lo tiene restado»): el spec 6v8.108 está en 4df4da5a. Revisión 2 comprueba las convenciones; la convención (3) va a tarjeta de la directora y después a Wil. Recién entonces construye el Constructor, y Revisión 2 revisa en xhigh.
 

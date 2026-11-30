@@ -8,24 +8,23 @@ Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: Kimi y el Constructor (5 de 45)
+## 0. Antes de Revisión: Kimi y el Constructor (4 de 45)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | K063 | Que Kimi suba la tanda 13 (Wil se la pegó el 30 nov a las 10:02 a. m.) y que el hilo de Kimi la compruebe en git. Según la directora, frena la beta. | Kimi, después el hilo de Kimi |
 | P177 | Que el Constructor construya los tres textos de donar en privacidad.html y privacy.html. | El Constructor, después Revisión |
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
-| P210 | (La Revisión de siempre dice si su «La app cumple el voto» cierra la espera.) Spec y construcción de los textos que mandan anotar como «extra» la plata del bolsillo (choca con K039 A). Ojo: la «Espera:» puede ser vieja. Más abajo, la nota dice que el 25 nov Revisión halló «Aviso hasta contestar» construido y «La app cumple el voto». La directora decide si queda solo el informe. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
-## 1. Revisión revisa (18 de 45)
+## 1. Revisión revisa (19 de 45)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
 | Hilo | Filas | Cuántas |
 |---|---|---|
 | Revisión 2 | K179 y K202 (pago de la bienvenida, referencia aparte), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), P176, P178, K164, P038, K136, K175 (high), K188 (la otra mirada de la regla 12) | 10 |
-| Revisión de siempre | P199, K200, P206, P207, K199, K203; después K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.) y, después de K198, K167 (clasificar las tres sondas de rev761; la directora, 10:45 a. m.) | 8 |
+| Revisión de siempre | P199, P210 (falta el informe escrito de «Aviso hasta contestar», 857b40c3; va con P199), K200, P206, P207, K199, K203; después K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.) y, después de K198, K167 (clasificar las tres sondas de rev761; la directora, 10:45 a. m.) | 9 |
 
 Dos dependencias:
 - P038 también espera que la directora decida sobre bu_fila.
@@ -93,7 +92,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 ## Cuenta
 
-- Frenan la subida: 5 + 18 + 11 + 1 + 2 + 1 + 4 + 3 = 45.
+- Frenan la subida: 4 + 19 + 11 + 1 + 2 + 1 + 4 + 3 = 45.
 - Solo esperan la lista «después»: 16.
 - No frenan: 4. Sin aclarar: 2.
 - Total: 45 + 16 + 4 + 2 = 67.
