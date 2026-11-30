@@ -1167,3 +1167,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 13:08Z (según el Constructor, HANDOFF sección PAUSA): punta de lni42k 33cab43c. P038 construida en parte (6v8.19 c, bu_tasa, 6bu.15 p28 b); K187 y P193 pasan a Revisión; K164 en corrida; v7661 D al día bajo 6v8.1 fila 28 (510acc41), sin fila propia. Revisión 2 entregó el informe de la unión de K104; falta su revisor aparte.
 - 30 nov 13:39Z (según la directora): la Revisión de siempre toma P180, K190, K187, P193, K188, K134 y P209; la tarjeta de K179 (convención 3) sale hoy a Wil.
 - 30 nov 13:46Z (según la Revisión de siempre, con la directora): K134 se parte; la matemática pasa a K198, que espera las palabras de Wil para xhigh.
+- 30 nov 13:53Z (según Revisión 2): K104 hecha, la unión confirmada por su revisor aparte en xhigh en 33cab43c; cazatest.py pasa a K199, para el Constructor. K116, K171, K173 y K133 ya están medidas; falta su revisor.

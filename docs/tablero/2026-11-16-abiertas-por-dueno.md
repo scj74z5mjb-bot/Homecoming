@@ -3,10 +3,9 @@
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
 Total: 72 filas abiertas o en curso.
 
-## App (2)
+## App (1)
 
 - P038: Textos de error nuevos de la v7.50 (en curso)
-- K104: «Todas de una vez» y faltan ₡8,240 (caso nuevo d1_wmore5, al Constructor)
 
 ## Diseño (7)
 
@@ -18,7 +17,7 @@ Total: 72 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (32)
+## App · constructor v8 (33)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -52,6 +51,7 @@ Total: 72 filas abiertas o en curso.
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso) (tanda 12 entera; revisa la Revisión de siempre)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 entera; revisa la Revisión de siempre)
+- K199: cazatest.py al día (6v8.96 y 6v8.98)
 
 ## App + Revisión (0)
 
