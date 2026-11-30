@@ -126,7 +126,8 @@ async def preparar(b, URL, tema, errs):
     T0 = await pg.evaluate(TARJETA)
     antes = await foto(pg)
     # «Anotar un pago extra»: la deuda de la tarjeta, por su saldo entero
-    await pg.click('#extraCard .door')
+    await pg.click('nav [data-lg-anotar]')
+    await pg.click('#sheet.open .an-fila[data-an=extra]')
     await pg.wait_for_selector('#xAmt', state='visible')
     await pg.wait_for_timeout(500)
     if T0.get('deuda'):
@@ -168,6 +169,7 @@ async def main():
             cdp.on('Page.screencastFrame', llega)
             await cdp.send('Page.startScreencast', {'format': 'png', 'everyNthFrame': 1})
             await pg.wait_for_timeout(300)
+            await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «De otro lado», el pago extra de siempre (K175)
             await pg.click('[data-action="extra-confirm"]')
             try:
                 await pg.wait_for_function("()=>window.__vt&&window.__vt.tf", timeout=5000)
@@ -212,6 +214,7 @@ async def main():
             e0 = len(errs)
             ctx, pg, T0, antes = await preparar(b, URL, tema, errs)
             await pg.evaluate("()=>{window.__pausar=true}")
+            await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «De otro lado», el pago extra de siempre (K175)
             await pg.click('[data-action="extra-confirm"]')
             ok_pausa = True
             try:

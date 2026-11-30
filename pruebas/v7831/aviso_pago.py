@@ -108,6 +108,7 @@ async def nueva(b, URL, errs):
     ctx = await b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=1, is_mobile=True, has_touch=True,
                               locale='es-CR', timezone_id='America/Costa_Rica', service_workers='block', color_scheme='light')
     ctx.set_default_timeout(8000); ctx.set_default_navigation_timeout(60000)
+    await ctx.add_init_script('window.__v8Logros=true')  # 6v8.85 punto 6: la prueba mide el aviso del logro
     pg = await ctx.new_page()
     pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)[:300]))
     pg.on('console', lambda m: errs.append('console: ' + m.text[:300]) if m.type == 'error' and not m.location.get('url', '').endswith('/favicon.ico') else None)
@@ -154,13 +155,15 @@ async def main():
         e0 = len(errs)
         ctx, pg = await nueva(b, URL, errs)
         E0 = await pg.evaluate(ESTADO)
-        await pg.click('#extraCard .door')
+        await pg.click('nav [data-lg-anotar]')
+        await pg.click('#sheet.open .an-fila[data-an=extra]')
         await pg.wait_for_selector('#xAmt', state='visible')
         await pg.wait_for_timeout(500)
         deuda = await pg.evaluate("()=>{const d=S.debts.find(x=>x.id===document.getElementById('xDebt').value);return d?{id:d.id,saldo:d.balance}:null}")
         if deuda:
             await pg.fill('#xAmt', str(int(min(10000, deuda['saldo'] // 2))))
         await pg.wait_for_timeout(250)
+        await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «De otro lado», después de medir la hoja y antes de confirmar (K175)
         L = await medir(pg, '[data-action="extra-confirm"]')
         E1 = await pg.evaluate(ESTADO)
         comprobar(R, info, n, E0, E1, L, E0['logro_extra'], 'extra1', True)

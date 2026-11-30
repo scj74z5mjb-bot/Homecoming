@@ -62,7 +62,8 @@ async def abrir_mes(pg):
 
 
 async def filas(pg):
-    acc, soft = await color_token(pg, '--accent'), await color_token(pg, '--accent-soft')
+    # 6v8.4: la hoja oscura tiene sus propios colores, también cuando la página de atrás es de día
+    acc, soft = await pg.evaluate("""()=>{const h=document.getElementById('sheet');const medir=v=>{const e=document.createElement('div');e.style.cssText='position:absolute;width:4px;height:4px;background:var('+v+')';h.appendChild(e);const c=getComputedStyle(e).backgroundColor;e.remove();return c};return [medir('--accent'),medir('--accent-soft')]}""")
     return await pg.evaluate(js(FILAS_JS), [NOMBRES, await t(pg, 'paid_btn'), acc, soft])
 
 

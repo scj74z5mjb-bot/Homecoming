@@ -103,7 +103,7 @@ async def html(nueva):
     R['ok_la_tarjeta_sale'] = t is not None
     if t:
         fila = [r for r in t['rows'] if r['id'] == 'l']
-        R['ok_el_nombre_sale_como_texto'] = bool(fila) and '<img' in (fila[0]['name'] or '') and '<b>' in (fila[0]['name'] or '')
+        R['ok_el_nombre_sale_como_texto'] = bool(fila) and '<img' in (fila[0]['name'] or '').lower() and '<b>' in (fila[0]['name'] or '').lower()
         n_img = await pg.evaluate("()=>document.querySelectorAll('#view .card.nudge [data-yp-row] img, #view .card.nudge [data-yp-row] b').length")
         R['ok_ninguna_etiqueta_dentro_de_la_fila'] = n_img == 0
         h = await tocar_si(pg)

@@ -270,7 +270,8 @@ async def aviso_fuera(pg):
 
 
 async def abrir_hoja(pg):
-    await pg.click('#extraCard .door')
+    await pg.click('nav [data-lg-anotar]')
+    await pg.click('#sheet.open .an-fila[data-an=extra]')
     await pg.wait_for_selector('#xAmt', state='visible')
     await pg.wait_for_timeout(450)
 
@@ -296,6 +297,7 @@ async def elegir_campo(pg, did):
 
 async def confirmar(pg):
     await pg.evaluate(GRABAR)
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «De otro lado», el pago extra de siempre (K175)
     await pg.click(BTN)
     try:
         await pg.wait_for_function("()=>window.__T.length>0", timeout=4000)
@@ -544,6 +546,7 @@ async def caso_mas_que_todo(b, URL, errs, R, info):
     R[f'ok_{n}_aviso_extra_over_all'] = h['aviso'] == tx(lang, 'extra_over_all', total=plata(total))
     R[f'ok_{n}_aviso_en_rojo'] = h['color_aviso'] not in (h['color_hint'], h['color_etiqueta']) and h['color_aviso'] != hok['color_aviso']
     await pg.evaluate(GRABAR)
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «De otro lado», el pago extra de siempre (K175)
     await pg.click(BTN)
     await pg.wait_for_timeout(700)
     E1 = await pg.evaluate(ESTADO)
@@ -579,6 +582,7 @@ async def caso_una_deuda(b, URL, errs, R, info):
         R[f'ok_{k}_aviso_extra_over_one'] = h['aviso'] == tx(lang, 'extra_over_one', name=nom['d1'], balance=plata(sal['d1']))
         R[f'ok_{k}_sin_campo'] = not h['campo_visible']
         R[f'ok_{k}_aviso_en_rojo'] = h['color_aviso'] not in (h['color_hint'], h['color_etiqueta'])
+        await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78 (P210): «De otro lado», el pago extra de siempre (K175)
         await pg.click(BTN)
         await pg.wait_for_timeout(600)
         E1 = await pg.evaluate(ESTADO)

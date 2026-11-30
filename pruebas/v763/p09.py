@@ -19,16 +19,20 @@ MONEDAS_JS = """()=>{const W=innerWidth;return {desborde:document.documentElemen
   elegida:b.getAttribute('aria-pressed')==='true'}})}}"""
 
 
+async def abrir_monedas(pg):
+    # fila 24 y 6v8.40: Ajustes › Preferencias › Moneda, con los toques de la persona
+    await abrir_ajustes(pg)
+    await pg.click('#view .aj-grupo[data-g=app] .reac-ir'); await esperar(pg, 400)
+    return await tocar(pg, '#sheet.open [data-action=cur-sheet]')
+
+
 async def caso(nueva):
     R = {}
     for W in (390, 360, 320):
         for lang in ('es', 'en'):
             k = f'{W}_{lang}'
             ctx, pg, errs = await nueva(W=W, H=844, est=EST(lang=lang), locale='es-CR' if lang == 'es' else 'en-US')
-            await abrir_ajustes(pg)
-            # v7.64 (6m.13 b y c; P24): la moneda es una fila de Ajustes, «Moneda ₡ ›», justo encima de «Más», y abre su hoja con las cinco monedas; la hoja «Más» ya no las trae.
-            # Se miden en su hoja (data-action=cur-sheet). Antes: a la vista en Ajustes y, si no, en «Más».
-            R[f'ok_control_{k}_hoja_moneda_abre'] = await tocar(pg, '#view [data-action=cur-sheet]')
+            R[f'ok_control_{k}_hoja_moneda_abre'] = await abrir_monedas(pg)
             d = await pg.evaluate(MONEDAS_JS)
             m = d['m']
             R[f'info_{k}_monedas'] = [[x['c'], x['ancho'], x['alto']] for x in m]
@@ -40,15 +44,17 @@ async def caso(nueva):
                 await pg.click('[data-action=currency][data-c="$"]'); await esperar(pg, 500)
                 d2 = await pg.evaluate(MONEDAS_JS)
                 if not d2['m']:   # si la hoja se cerró al elegir, se vuelve a abrir para ver cuál quedó marcada
-                    await cerrar_hoja(pg); await abrir_ajustes(pg)
-                    if await tocar(pg, '#view [data-action=cur-sheet]'):
+                    await cerrar_hoja(pg)
+                    if await abrir_monedas(pg):
                         d2 = await pg.evaluate(MONEDAS_JS)
                 R[f'ok_control_{k}_tocar_cambia_la_moneda'] = await pg.evaluate("()=>S.cur") == '$'
                 R[f'ok_{k}_la_elegida_queda_marcada'] = [x['c'] for x in d2['m'] if x['elegida']] == ['$']
-            # 6m.13 c: la hoja «Más» pierde el bloque de la moneda
-            await cerrar_hoja(pg); await abrir_ajustes(pg)
-            R[f'ok_control_{k}_mas_abre'] = await tocar(pg, '#view [data-action=more]')
-            R[f'ok_{k}_mas_sin_monedas'] = (await pg.evaluate(MONEDAS_JS))['m'] == []
+            R[f'vieja_{k}_mas_sin_monedas'] = 'fila 24 y 6v8.40: «Más» ya no es la entrada; la moneda está en Preferencias'
+            if False:
+                # La medida histórica de «Más» queda en el código, sin contar en el resultado
+                await cerrar_hoja(pg); await abrir_ajustes(pg)
+                R[f'ok_control_{k}_mas_abre'] = await tocar(pg, '#view [data-action=more]')
+                R[f'ok_{k}_mas_sin_monedas'] = (await pg.evaluate(MONEDAS_JS))['m'] == []
             R[f'errores_{k}'] = errs; await ctx.close()
     return R
 

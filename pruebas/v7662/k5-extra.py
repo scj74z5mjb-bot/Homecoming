@@ -21,6 +21,13 @@ TX = {'es': {'b': 'Bajó la deuda', 'h': 'Horas a casa', 'vieja': 'Bajan ₡50,0
       'en': {'b': 'Lowered the debt', 'h': 'Hours home', 'vieja': '₡50,000 comes off', 'btn': 'Save the extra payment'}}
 
 
+def revisar_extra(R, k, m, esperado, cols):
+    revisar_cajitas(R, k, m, 'celeste', esperado, cols)
+    # tanda 12 de Kimi proponía sacar del conteo color_celeste y filas_2 (cita 6v8.1 y 6v8.4); la cita no trae palabras ni hora de Wil (directora, 30 nov 13:08Z):
+    # siguen contando y quedan como «propuesta de vieja, espera a Wil»
+    R[f'ok_{k}_forma_v8'] = bool(m) and all(c['color'] in ('transparent', 'rgba(0, 0, 0, 0)') for c in m['caj']) and all(n == 1 for n in m['columnas'])
+
+
 async def caso(nueva):
     R = {}
     for W, H, lang in ((320, 568, 'es'), (390, 844, 'es'), (440, 956, 'es'), (390, 844, 'en')):
@@ -28,21 +35,23 @@ async def caso(nueva):
         k = f'{W}_{lang}'
         ctx, pg, errs = await nueva(W=W, H=H, est=EST(lang=lang))
         await a_pestana(pg, 'today')
-        await pg.click('#extraCard button'); await esperar(pg, 900)
+        await pg.click('nav [data-lg-anotar]'); await esperar(pg, 500)
+        await pg.click('#sheet.open .an-fila[data-an=extra]'); await esperar(pg, 900)
         R[f'ok_{k}_se_abrio_la_hoja'] = await pg.evaluate("()=>!!document.getElementById('xAmt')")
         await pg.select_option('#xDebt', 'a'); await esperar(pg, 200)   # Tarjeta BAC (la sugerida puede ser otra)
-        cols = [1, 1] if W < 360 else [2]
+        await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78: «De otro lado» habilita la vista del pago extra de siempre
+        cols = [1, 1] if W < 360 else [2]   # lo de antes de la v8: sigue contando (propuesta de vieja, espera a Wil)
         m = await medir_cajitas(pg, '#sheetBody')
-        revisar_cajitas(R, f'{k}_sin_monto', m, 'celeste', [(x['b'], '—', None), (x['h'], '—', None)], cols)
+        revisar_extra(R, f'{k}_sin_monto', m, [(x['b'], '—', None), (x['h'], '—', None)], cols)
         await pg.fill('#xAmt', '50000'); await esperar(pg, 300)
         m = await medir_cajitas(pg, '#sheetBody')
-        revisar_cajitas(R, f'{k}_50000', m, 'celeste', [(x['b'], '₡50,000', None), (x['h'], '10 h', None)], cols)
+        revisar_extra(R, f'{k}_50000', m, [(x['b'], '₡50,000', None), (x['h'], '10 h', None)], cols)
         R[f'ok_{k}_sin_la_frase_de_antes'] = x['vieja'] not in (m or {}).get('texto', '')
         if W >= 360:
             R[f'ok_control_{k}_la_medida_ve_un_rotulo_corrido'] = await control_alineado(pg, '#sheetBody')
         await pg.fill('#xAmt', '400000'); await esperar(pg, 300)
         m = await medir_cajitas(pg, '#sheetBody')
-        revisar_cajitas(R, f'{k}_de_mas', m, 'celeste', [(x['b'], '₡400,000', None), (x['h'], '77 h', None)], cols)   # v7.84 · 6aa.1 punto 4
+        revisar_extra(R, f'{k}_de_mas', m, [(x['b'], '₡400,000', None), (x['h'], '77 h', None)], cols)   # v7.84 · 6aa.1 punto 4
         R[f'ok_{k}_de_mas_el_aviso_con_el_saldo'] = '₡310,000' in (m or {}).get('texto', '')
         await pg.fill('#xAmt', '50000'); await esperar(pg, 300)
         await pg.click(f'#sheet button:has-text("{x["btn"]}")'); await esperar(pg, 900)

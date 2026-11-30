@@ -253,10 +253,11 @@ LEER = r"""(args)=>{
   const allEls=[...view.querySelectorAll('*')].filter(e=>rxLab.test(L(e.textContent))&&![...e.children].some(c=>rxLab.test(L(c.textContent))));
   out.n_etiquetas=allEls.length;
   const lab=allEls[0]||null;let card=null;
-  if(lab){let e=lab;while(e&&e.parentElement!==view)e=e.parentElement;card=e}
+  if(lab){card=lab.closest('#tuLista');if(!card){let e=lab;while(e&&e.parentElement!==view)e=e.parentElement;card=e}}
   out.hay_tarjeta=!!card;
   if(!card)return out;
-  out.i_card=kids.indexOf(card);out.card_rect=R2(card.getBoundingClientRect());out.card_visible=vis(card);
+  let bloque=card;while(bloque&&bloque.parentElement!==view)bloque=bloque.parentElement;
+  out.i_card=kids.indexOf(bloque);out.card_rect=R2(card.getBoundingClientRect());out.card_visible=vis(card);
   const cr=card.getBoundingClientRect();
   const els=[...card.querySelectorAll('*')].filter(vis);
   const leaf=(pred)=>els.filter(e=>pred(e)&&![...e.children].some(c=>pred(c)));
@@ -366,7 +367,7 @@ LEER = LEER.replace("const pr=leaf(e=>r.contains(e)&&rxP.test(L(e.textContent)))
 SONDAS = r"""()=>{
   const view=document.getElementById('view');
   const lab=[...view.querySelectorAll('*')].filter(e=>/^(tu lista|your list)$/i.test((e.textContent||'').replace(/\s+/g,' ').trim()))[0];
-  let card=view;if(lab){card=lab;while(card&&card.parentElement!==view)card=card.parentElement}
+  let card=view;if(lab){card=lab.closest('#tuLista');if(!card){card=lab;while(card&&card.parentElement!==view)card=card.parentElement}}
   const a=document.createElement('div');a.id='pt-sonda-ancha';a.style.cssText='width:900px;height:6px;background:#f0f';card.appendChild(a);
   const b=document.createElement('div');b.id='pt-sonda-renglones';b.style.cssText='width:36px;font:16px sans-serif;white-space:normal';b.textContent='feb. 2029';card.appendChild(b);
   const rg=document.createRange();rg.selectNodeContents(b);const tops=[...rg.getClientRects()].filter(r=>r.width>.5).map(r=>r.top).sort((x,y)=>x-y);let n=0,l=-1e9;for(const y of tops){if(y-l>3){n++;l=y}}
@@ -978,7 +979,7 @@ async def c17_escape(b):
         await montar(pg, 'es', 'light', js=js)
         await pg.wait_for_timeout(500)
         r = await pg.evaluate(r"""()=>{const view=document.getElementById('view');const lab=[...view.querySelectorAll('*')].filter(e=>/^tu lista$/i.test((e.textContent||'').replace(/\s+/g,' ').trim()))[0];
-          if(!lab)return null;let card=lab;while(card&&card.parentElement!==view)card=card.parentElement;
+          if(!lab)return null;let card=lab.closest('#tuLista');if(!card){card=lab;while(card&&card.parentElement!==view)card=card.parentElement;}
           return {hay_img:!!card.querySelector('img'),hay_b:!!card.querySelector('b')&&[...card.querySelectorAll('b')].some(x=>x.textContent==='Hola'),xss:window.__xss,texto:card.textContent.replace(/\s+/g,' ')}}""")
         G['ok_nombre_como_texto'] = bool(r) and not r['hay_img'] and not r['hay_b'] and r['xss'] == 0 and r['texto'].count('<img src=x') >= 2
         # control: el nombre sale en la tarjeta (en la fila y, pagado, en la pastilla): el texto con «<» está dos veces

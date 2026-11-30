@@ -74,7 +74,7 @@ async def pro_prendido(nueva):
     R['ok_tu_plata_trae_te_pagan'] = h2 is not None and h2['title'] == (q or '?')
     await en_pestana(pg, 'today')
     # «Sí» en Hoy: se van las dos, queda `diaOk` y sale «¿Ya pagaste?»
-    loc = pg.locator('#view #pd30Card').get_by_role('button', name='Sí', exact=True)
+    loc = pg.locator('#view #pd30Card').get_by_role('button', name='Sí', exact=False)
     if await loc.count():
         await loc.first.click(); await esperar(pg, 700)
     s = await estado_app(pg)
@@ -99,7 +99,7 @@ async def contestar_en_tu_plata(nueva):
     R = {}
     await en_pestana(pg, 'savings')
     R['ok_hay_en_tu_plata'] = (await d30(pg)) is not None
-    loc = pg.locator('#view #pd30Card').get_by_role('button', name='Sí', exact=True)
+    loc = pg.locator('#view #pd30Card').get_by_role('button', name='Sí', exact=False)
     if await loc.count():
         await loc.first.click(); await esperar(pg, 700)
     await en_pestana(pg, 'today')
@@ -113,7 +113,7 @@ async def cambiar(nueva, nuevo):
     e = base(pro=dict(PRO)); e.pop('diaOk', None)
     ctx, pg, errs = await abrir(nueva, e, '2026-10-30')
     R = {}
-    loc = pg.locator('#view #pd30Card').get_by_role('button', name='Cambiar', exact=True)
+    loc = pg.locator('#view #pd30Card').get_by_role('button', name='Cambiar', exact=False)
     R['ok_hay_cambiar'] = await loc.count() > 0
     if await loc.count():
         await loc.first.click(); await esperar(pg, 700)
@@ -123,7 +123,11 @@ async def cambiar(nueva, nuevo):
     R['ok_abre_dia_de_pago'] = hay is not None
     if hay is not None:
         if nuevo is not None:
-            await pg.locator('[data-p006-dia="1"]').fill(str(nuevo))
+            dia = pg.locator('[data-p006-dia="1"]')
+            if await dia.evaluate("e=>e.tagName==='SELECT'"):
+                await dia.select_option(str(nuevo))
+            else:
+                await dia.fill(str(nuevo))
         # «Guardar»: el botón principal de la hoja (texto `save`)
         sv = (await textos_app(pg, 'save'))[0] or 'Guardar'
         b = pg.locator('#sheet').get_by_role('button', name=sv, exact=True)

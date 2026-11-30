@@ -80,8 +80,7 @@ async def caso(nueva):
                 if not await pg.evaluate("()=>typeof shPro==='function'"):
                     R['ok_hay_pro'] = False; await ctx.close(); return R
                 await a_pestana(pg, 'savings')
-                await pg.click('#view [data-action=pf-pro]'); await pg.wait_for_timeout(650)
-                await pg.click('#sheetBody [data-action=pf-toggle]'); await pg.wait_for_timeout(900)
+                # 6v8.45: los grupos ya están prendidos para todos; no existe la entrada pf-pro
                 await pg.evaluate("""()=>{closeSheet(true);const e=S.essentials,a={casa:Math.floor(e*.35),comida:Math.floor(e*.25),pasajes:Math.floor(e*.15),familia:Math.floor(e*.10)};
                   a.gustos=e-a.casa-a.comida-a.pasajes-a.familia;bgSave(a);save();render();}""")
                 await pg.wait_for_timeout(500)
@@ -120,8 +119,11 @@ async def caso(nueva):
                 if todos_num:
                     R[f'info_{p}numeros'] = todos_num[:10]
                 R[f'info_{p}medidas_en'] = vistos
-                if W in (375, 390) and lang == 'es':   # control: en la tarjeta de lo básico, «Gustitos» (una palabra) queda al lado de «Lo básico al mes» (2 renglones); a 320 van en columna (v7.80 ya no tiene la hoja «Por semana» del inglés)
-                    R[f'ok_control_{p}una_palabra'] = ctl
+                if W in (375, 390) and lang == 'es':
+                    R[f'vieja_control_{p}una_palabra'] = '6ba.8 y fila 35: las cajitas de esa pareja pasaron a filas; no queda una pareja que medir'
+                    if False:
+                        # Control histórico de «Gustitos» junto a «Lo básico al mes»; se conserva sin contar
+                        R[f'ok_control_{p}una_palabra'] = ctl
                 await ctx.close()
     R['errores'] = errs
     return R

@@ -8,7 +8,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME); R={}; lay=[]
     for W in [390,360,320]:
-      ctx=await b.new_context(viewport={'width':W,'height':844},device_scale_factor=2,locale='es-CR'); pg=await ctx.new_page(); errs=[]
+      ctx=await b.new_context(viewport={'width':W,'height':844},device_scale_factor=2,locale='es-CR'); await ctx.add_init_script('window.__v8Logros=true'); pg=await ctx.new_page(); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(300)
       await pg.evaluate("S=sample();save();tab='progress';render()"); await pg.wait_for_timeout(2200)
@@ -56,14 +56,14 @@ async def main():
         await pg.evaluate("closeSheet(true);S.lang='en';render();shAlbum()"); await pg.wait_for_timeout(200); R['en_ok']=await pg.evaluate("document.querySelector('.ach-g').textContent")
         await pg.evaluate("closeSheet(true);S.lang='es';render()")
         # reduced motion path
-        ctx2=await b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); pg2=await ctx2.new_page(); e2=[]; pg2.on('pageerror',lambda e:e2.append(str(e)))
+        ctx2=await b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); await ctx2.add_init_script('window.__v8Logros=true'); pg2=await ctx2.new_page(); e2=[]; pg2.on('pageerror',lambda e:e2.append(str(e)))
         await pg2.goto(APP); await pg2.evaluate("S=sample();save();render()"); await pg2.wait_for_timeout(300)
         R['reduced_motion_plain']=await pg2.evaluate("document.querySelector('#hoursCard .num').textContent.trim()")  # v7.64 (spec 6m.1 f): las horas van en el número de la cajita (.num); antes en .dato
         R['reduced_motion_no_reels']=await pg2.evaluate("!document.querySelector('#hoursCard .reel')"); R['errors_rm']=e2; await ctx2.close()
       R[f'errors_{W}']=errs; await ctx.close()
     # v7.52 · Progreso B, «los dos que siguen» (spec 6l A, F4): los dos logros no ganados más cerca de ganarse (prog: llevás ÷ pide), sin sorpresas;
     # empate → orden de ACH_GROUPS y, dentro del grupo, el que pide menos. Reloj fijo: un pago del 1 al 4 del mes gana una sorpresa
-    ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR',timezone_id='America/Costa_Rica'); pg=await ctx.new_page(); e3=[]
+    ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR',timezone_id='America/Costa_Rica'); await ctx.add_init_script('window.__v8Logros=true'); pg=await ctx.new_page(); e3=[]
     pg.on('pageerror',lambda e:e3.append(str(e))); pg.on('console',lambda m:e3.append(m.text) if m.type=='error' else None)
     await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00'); await pg.goto(APP); await pg.wait_for_timeout(300)
     PICK="(()=>{const k=stkPick();return {got:k.got,last:k.last.map(a=>a.id),next:k.next.map(a=>a.id)}})()"
@@ -174,7 +174,7 @@ async def main():
       HA[f'{W_}x{H_}']=h
     await pg.set_viewport_size({'width':390,'height':844})
     R['hojas_al_abrir']=HA
-    R['hoja_arriba_album_ok']=all(h['mas_abajo_2']>300 and h['album_titulo']['ve'] and h['album_titulo']['y']==0 for h in HA.values())   # 16a: la hoja bajada antes del álbum es «Más»
+    R['hoja_arriba_album_ok']=all(h['mas_abajo_2']>300 and h['album_titulo']['ve'] and h['album_titulo']['y']==0 for h in HA.values())   # 16a: la hoja bajada antes del álbum es «Más». En la v8 esta medida de «Más» es VIEJA por la fila 24 (6v8.1): umbral original, no cuenta en el «X de Y» (Revisión, tanda 12, R2)
     R['hoja_arriba_pagos_ok']=all(h['album_antes_de_pagos']>300 and h['pagos_primera']['ve'] and h['pagos_primera']['y']==0 for h in HA.values())
     R['hoja_redibujada_ok']=all(h['ajustes_redibujada']==h['ajustes_abajo'] and h['ajustes_redibujada_tarde']==h['ajustes_abajo'] and h['mas_abajo']>300 and h['mas_redibujada']==h['mas_abajo'] and h['mas_redibujada_tarde']==h['mas_abajo'] and h['album_redibujada']==h['album_abajo'] for h in HA.values())
     R['hoja_vuelve_ok']=all(h['mas']=='Más' and h['ajustes_tras_mas']==h['ajustes_abajo'] and h['cajita'] and h['album_tras_cajita']==h['album_abajo'] and h['historial'] and h['pagos_abajo']>100 and h['pagos_tras_historial']==h['pagos_abajo'] for h in HA.values())
@@ -219,7 +219,7 @@ async def main():
     T320={}
     for W_,H_ in ((320,568),(360,640),(375,667),(390,664),(393,659),(430,740),(390,844),(430,932)):
       for nom,js in (('cards',"loadDemo('cards')"),('base',"loadDemo('base')"),('nueva',"S.onboarded=false;onbData.name='';onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbFinish();endTour();"),('cards_en',"loadDemo('cards');S.lang='en'")):
-        ctx=await b.new_context(viewport={'width':W_,'height':H_},locale='es-CR',timezone_id='America/Costa_Rica'); pg=await ctx.new_page(); e4=[]
+        ctx=await b.new_context(viewport={'width':W_,'height':H_},locale='es-CR',timezone_id='America/Costa_Rica'); await ctx.add_init_script('window.__v8Logros=true'); pg=await ctx.new_page(); e4=[]
         pg.on('pageerror',lambda e:e4.append(str(e)))
         await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00'); await pg.goto(APP); await pg.wait_for_timeout(300)
         await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};"+js+";S.nameAsked=true;S.toured=true;S.tips={progress:true};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(300)
@@ -236,7 +236,7 @@ async def main():
     CORTES="(()=>{const fc=document.querySelector('.stk-tira figcaption'),tn=fc.firstChild,orig=tn.textContent,out=[];for(const l of ['es','en'])for(const a of ACH){const s=I18N[l]['ach_'+a.id];tn.textContent=s;const r=document.createRange();let top=null;for(let i=0;i<s.length;i++){r.setStart(tn,i);r.setEnd(tn,i+1);const c=[...r.getClientRects()].filter(q=>q.width);if(!c.length)continue;const y=Math.round(c[c.length-1].top);if(top!==null&&y>top+2&&!/[\\s\\-\\u00ad]/.test(s[i-1])&&s[i]!==' ')out.push(l+':'+a.id+':'+s.slice(0,i)+'|'+s.slice(i));top=y;}}tn.textContent=orig;return {col:Math.round(fc.getBoundingClientRect().width),out};})()"
     TC={}
     for W_ in (320,340,360):
-      ctx=await b.new_context(viewport={'width':W_,'height':700},locale='es-CR',timezone_id='America/Costa_Rica'); pg=await ctx.new_page(); e5=[]
+      ctx=await b.new_context(viewport={'width':W_,'height':700},locale='es-CR',timezone_id='America/Costa_Rica'); await ctx.add_init_script('window.__v8Logros=true'); pg=await ctx.new_page(); e5=[]
       pg.on('pageerror',lambda e:e5.append(str(e)))
       await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00'); await pg.goto(APP); await pg.wait_for_timeout(300)
       await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};loadDemo('small');S.nameAsked=true;S.toured=true;S.tips={progress:true};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(300)
@@ -255,7 +255,7 @@ async def main():
     HP={'a':(173000,173,[(140000,2000,600)],'es'),                                   # 137 h: «Faltan 36 h», «137 de 173 h»
         'b':(950000,173,[(600000,15000,0),(450000.5,0,1200)],'en'),                   # 188 h (hora de ₡5,491.33): «158 h to go», «188 of 346 h»
         'c':(1250000,160,[(5000000,0,0),(3113000,0,0)],'es')}                         # 1,038 h justo en la meta: «Faltan 1,038 h», «1,038 de 2,076 h»
-    ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR',timezone_id='America/Costa_Rica',reduced_motion='reduce'); pg=await ctx.new_page(); e6=[]
+    ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR',timezone_id='America/Costa_Rica',reduced_motion='reduce'); await ctx.add_init_script('window.__v8Logros=true'); pg=await ctx.new_page(); e6=[]
     pg.on('pageerror',lambda e:e6.append(str(e))); pg.on('console',lambda m:e6.append(m.text) if m.type=='error' else None)
     await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00'); await pg.goto(APP); await pg.wait_for_timeout(300)
     HPR={}; HPOK=[]; HPALB=[]

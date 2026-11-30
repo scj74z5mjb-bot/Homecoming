@@ -27,9 +27,9 @@ ATRAS_JS = "()=>{" + N_JS + VIS_JS + """const L=(S&&S.lang)||'es';const back=n(I
  const abajo=[...R.querySelectorAll('button')].filter(b=>vis(b)&&n(b.textContent)===back).map(b=>Math.round(b.getBoundingClientRect().top));
  return {hoja:R.id,titulo:hr?Math.round(hr.top):null,atras:bs.map(b=>{const r=b.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom),
    en_la_pantalla:R.contains(b),toca:toca(b),accion:b.dataset.action||''}}),atras_abajo:abajo,arriba_de_la_pantalla:Math.round(top0)}}"""
-FILA_JS = "()=>{" + N_JS + VIS_JS + """const t=n(I18N[(S&&S.lang)||'es'].set_sync_door);return [...document.querySelectorAll('#view button,#view [role=button]')].some(b=>vis(b)&&n(b.textContent).startsWith(t))}"""
+FILA_JS = "()=>{" + N_JS + VIS_JS + """const t=n(I18N[(S&&S.lang)||'es'].set_sync_door);return [...document.querySelectorAll('button,[role=button]')].some(b=>vis(b)&&n(b.textContent).startsWith(t))}"""
 TITULO_VISIBLE_JS = "()=>{" + N_JS + VIS_JS + """const t=n(I18N[(S&&S.lang)||'es'].set_sync_door);const s=document.getElementById('sheet');if(!s||!s.classList.contains('open'))return false;
- return [...s.querySelectorAll('*')].some(e=>vis(e)&&!e.children.length&&n(e.textContent)===t)}"""
+ return [...s.querySelectorAll('h1,h2,h3,#sheetT')].some(e=>vis(e)&&n(e.textContent)===t)}"""
 
 
 async def caso(nueva):
@@ -39,8 +39,9 @@ async def caso(nueva):
             k = f'{W}_{lang}'
             ctx, pg, errs = await nueva(W=W, H=H, est=EST(lang=lang), locale='es-CR' if lang == 'es' else 'en-US', init=[RESPALDO_ON])
             await abrir_ajustes(pg)
+            await pg.click('#view .aj-grupo[data-g=datos] .reac-ir'); await esperar(pg, 400)  # fila 24 y 6v8.40: Ajustes › Tus datos
             R[f'ok_control_{k}_fila_tu_respaldo_se_ve'] = await pg.evaluate(FILA_JS)
-            await pg.click('#view [data-action=sync-sheet]'); await esperar(pg, 700)
+            await pg.click('#sheet.open [data-action=sync-sheet]'); await esperar(pg, 700)
             d = await pg.evaluate(ATRAS_JS)
             R[f'info_{k}'] = d
             R[f'ok_control_{k}_abre_el_respaldo'] = d['titulo'] is not None
@@ -52,7 +53,7 @@ async def caso(nueva):
                   const b=[...document.querySelectorAll('button,[role=button],a')].find(x=>{const r=x.getBoundingClientRect();return r.width>0&&Math.round(r.top)===t&&x.textContent.replace(/\\s+/g,' ').trim().endsWith(back)});
                   if(b)b.setAttribute('data-v763','1')}""", arriba[0]['top'])
                 await pg.click('[data-v763="1"]'); await esperar(pg, 700)
-                R[f'ok_{k}_atras_vuelve_a_ajustes'] = (not await pg.evaluate(TITULO_VISIBLE_JS)) and await pg.evaluate(FILA_JS)
+                R[f'ok_{k}_atras_vuelve_a_ajustes'] = (not await pg.evaluate(TITULO_VISIBLE_JS)) and await pg.evaluate("()=>!!document.querySelector('#view .set-scr')")
             else:
                 R[f'ok_{k}_atras_vuelve_a_ajustes'] = False
             R[f'errores_{k}'] = errs; await ctx.close()
