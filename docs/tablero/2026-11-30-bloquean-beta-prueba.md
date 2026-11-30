@@ -87,7 +87,7 @@ Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; l
 - K222: los menores de la revisión de K179 manera 1. Según Revisión 2, el primero no se ve y el hueco de conv4 no frena.
 - K063: la tanda 13 de Kimi. Wil votó «No espera» (2:19 p. m., según la directora): entra en la versión siguiente a la beta. El hilo de Kimi la comprueba igual.
 - K223, K224 y K225: de la comprobación de la tanda 13 (/mnt/project-files/kimi/tanda13-comprobacion-0-A.md). K223 es v782 con los logros encendidos; Revisión la ve al final de su cola. K224 son los hallazgos chicos y van a la tanda siguiente de Kimi. K225 es v7602, 53 px contra 48, y la decide el Constructor. No frenan porque la tanda entra después de la beta.
-- K226: t70-c01 y mutantes.py de v770 (de la revisión high de K198). No frena: mutantes.py no está en las listas de la corrida de cierre (lectura de Tablero).
+- K226: t70-c01 y mutantes.py de v770 (de la revisión high de K198). No frena: mutantes.py no está en las listas de la corrida de cierre (lectura de Tablero). Hecha en fed152d3; espera a la Revisión de siempre, al final de su cola.
 - K184: la sonda49 del respaldo. Espera que se encienda el respaldo, que va después de la beta.
 
 
