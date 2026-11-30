@@ -40,6 +40,10 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
     S.tips = { today: 1, debts: 1, savings: 1, money: 1, progress: 1, pro: 1 }; S.proTour = 2;
     if (como.grupos) proS().grp = eval('(' + G + ')')();
     proS().g.push(...como.gastos.map((x, i) => ({ id: 'sp' + i, d: localISO(), a: x[1], k: x[0], src: 'mano' })));
+    // 6v8.83 (Wil 25 nov 14:50:03Z, «El número grande es lo que falta»): en un mes que no alcanza la hoja dice «No alcanza por».
+    // Esta prueba mide la hoja de 6v8.61, que es la de un mes que alcanza (6v8.83 punto 6): el salario sube lo justo para que
+    // leftNow() quede en ₡100,000 o más (Revisión 2, 29 nov, 2.1; con los datos de ejemplo solos leftNow() da −₡78,708)
+    { const f = leftNow(); if (f < 100000) S.salary = (S.salary || 0) + Math.ceil(100000 - f); }
     save(true); if (typeof applyTheme === 'function') applyTheme(); tab = 'savings'; render(); window.scrollTo(0, 0);
   }, [lang, tema, como, GRUPOS.toString()]);
   const abrir = async pg => { if (await pg.evaluate(() => typeof sheetOpen === 'function' && sheetOpen())) { await pg.evaluate(() => closeSheet(true)); await pg.waitForTimeout(400); }
@@ -56,7 +60,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
         return { nombre: n.textContent.trim(), small: !!n.querySelector('small'), amt: (e.querySelector('.amt') || {}).textContent, l: e.dataset.l || null, dis: e.tagName !== 'BUTTON' && !e.hasAttribute('tabindex') && !e.hasAttribute('role') && !e.disabled, act: e.getAttribute('data-action'),
           chev: ch ? getComputedStyle(ch).visibility : 'no', h: r.height, x0: r.left, x1: r.right, cortado: n.scrollWidth > n.clientWidth + 1 }; }) }));
     const md = document.querySelector('#view #mnDays'), mdt = md ? [...md.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).filter(Boolean) : [];
-    return { k: SHCUR && SHCUR.k, B: { ok: B.ok, M: B.M, X: B.X, Sg: B.Sg, O: B.O }, rot: rot ? rot.textContent : null, rotAntes: !!(rot && big && (rot.compareDocumentPosition(big) & 4)),
+    return { k: SHCUR && SHCUR.k, alcanza: leftNow() >= 0, B: { ok: B.ok, M: B.M, X: B.X, Sg: B.Sg, O: B.O }, rot: rot ? rot.textContent : null, rotAntes: !!(rot && big && (rot.compareDocumentPosition(big) & 4)),
       big: big ? big.textContent : null, fs: big ? getComputedStyle(big).fontSize : null, bigCabe: big ? big.scrollWidth <= big.clientWidth + 0.5 : null,
       pm: pm ? pm.textContent : null, barPct: bar && bi ? bi.getBoundingClientRect().width / bar.getBoundingClientRect().width * 100 : null,
       esp: { big: pfSigned(B.X), pct: B.M > 0 ? Math.max(0, Math.min(100, B.X / B.M * 100)) : 0, M: money(B.M), Sg: '−' + money(B.Sg), O: money(B.O), cero: money(0) },
@@ -87,6 +91,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       await prep(pg, lang, tema, { gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300);
       const vOn = await pg.evaluate(() => document.getElementById('view').innerText);
       await abrir(pg); const r = await leer(pg);
+      ok('control: el mes alcanza (6v8.83 punto 6)', r.alcanza === true, `${et}: leftNow ≤ 0`);
       ok('hoja tpbg sin grupos y cifras del escenario', r.k === 'tpbg' && !r.B.ok && r.B.M === 800000 && r.B.Sg === 90000 && r.B.O === 120000 && r.B.X === 710000, `${et} ${r.k} ${JSON.stringify(r.B)}`);
       ok('arriba: «Te quedan» encima del número', r.rot === X.rot && r.rotAntes, `${et} ${r.rot} ${r.rotAntes}`);
       ok('arriba: el número = pfSigned(X), 40 px, sin cortar', r.big === r.esp.big && r.fs === '40px' && r.bigCabe, `${et} ${r.big}/${r.esp.big} ${r.fs} ${r.bigCabe}`);
@@ -121,6 +126,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       const { ctx, pg, err } = await nueva(W, tema);
       await prep(pg, lang, tema, { gastos }); await pg.waitForTimeout(300); await abrir(pg); const r = await leer(pg);
       const nombres = r.bloques.map(g => g.filas.map(f => f.nombre));
+      ok('control: el mes alcanza (6v8.83 punto 6)', r.alcanza === true, `${et} ${nom}: leftNow ≤ 0`);
       ok(`${nom}: número, barra y días`, r.k === 'tpbg' && r.big === r.esp.big && r.fs === '40px' && r.bigCabe && Math.abs(r.barPct - r.esp.pct) <= 1 && /·/.test(r.pm || ''), `${et} ${r.big} ${r.fs} ${r.barPct}/${r.esp.pct} ${r.pm}`);
       if (nom === 'pasado') ok('pasado: «Lo que te pasaste» y barra vacía', r.rot === X.over && r.B.X < 0 && r.barPct < 0.5 && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas], [X.otros]]), `${et} ${r.rot} ${r.barPct} ${JSON.stringify(nombres)}`);
       if (nom === 'sin-otros') ok('sin «Otros»: sin el bloque de afuera', r.rot === X.rot && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas]]) && r.bloques[0].eye === null, `${et} ${JSON.stringify(r.bloques)}`);
