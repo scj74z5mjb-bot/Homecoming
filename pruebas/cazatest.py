@@ -202,7 +202,17 @@ async def op_add(pg, e, M, d=None):
     js = """d=>{H.click('edit',{});document.querySelector('#dType [data-v='+d.type+']').click();H.set('dName',d.name);
       if(d.type==='cuotas'){H.set('dMin',String(d.min));H.set('dLeft',String(d.left));}else{H.set('dBal',String(d.balance));H.set('dApr',String(d.apr));H.set('dMin',String(d.min));}
       H.set('dDue',String(d.due));const ids0=new Set(S.debts.map(x=>x.id));H.q('[data-action=debt-save]');const n=S.debts.filter(x=>!ids0.has(x.id));return n.length?n[0].id:null;}"""
+    ids0 = await pg.evaluate("S.debts.map(x=>x.id)")
     did = await pg.evaluate(js, {k: (s(v) if k in ('balance', 'min') else v) for k, v in d.items()})
+    # spec 6v8.98 (K165, Wil 29 nov 07:14:54Z «Preguntar al guardar»): con ninguna deuda con saldo y un pago al mes que subiría, «Guardar» pregunta
+    # «¿Eso ya incluye esta deuda?». Se contesta «No, es aparte» (D8, lo que el modelo ya calcula), con un toque de verdad 800 ms después
+    # (6v8.19 c, K178: antes de 700 ms no se acepta). Revisión 2, 30 nov (revision/2026-11-29-v8-k104-union/INFORME.md §3)
+    if not did and await pg.evaluate("$('confirm').classList.contains('open')&&$('confirmText').textContent===t('add_first_q',{budget:money(S.budget)})"):
+        await pg.wait_for_timeout(800)
+        await pg.click('#confirmNo')
+        await pg.wait_for_timeout(500)
+        did = await pg.evaluate("ids0=>{const n=S.debts.filter(x=>!ids0.includes(x.id));return n.length?n[0].id:null}", ids0)
+        e.L('  «¿Eso ya incluye esta deuda?» (K165): «No, es aparte»')
     await close_sheets(pg)
     e.L(f"+ Agregar deuda en Deudas: {d['name']} ({d['type']}) saldo {s(d['balance'])}, tasa {d['apr']}, pago {s(d['min'])}" + (f", {d['left']} cuotas" if d['type'] == 'cuotas' else ''))
     if not did:
@@ -492,7 +502,8 @@ async def op_wiz(pg, e, M):
         z = not plan_ok(W, mins, method0)
         if w['none'] == z:
             e.D('paso2_nada_por_ahora', app_boton=w['none'], modelo_0_alcanza=not z)
-        hint = await pg.evaluate("(document.querySelector('#view .hint')||{}).textContent||''")
+        # 6v8.96 (3d7f2918) escribe «poné\u00a00.» con espacio duro: cuenta como espacio (Revisión 2, 30 nov, §3)
+        hint = (await pg.evaluate("(document.querySelector('#view .hint')||{}).textContent||''")).replace('\xa0', ' ')
         if z and ('poné 0' in hint or 'enter 0' in hint):
             e.D('paso2_pista_pone_0', hint=hint)
         if not z and not ('poné 0' in hint or 'enter 0' in hint):
