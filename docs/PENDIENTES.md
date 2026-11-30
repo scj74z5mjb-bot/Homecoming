@@ -6,6 +6,8 @@
 
 **PAUSA (29 nov 2026, 23:42:04Z; 5:42 p. m. CR).** Wil: «99% vamos poniendo pausa» (mensaje cmsg_0133ZathTTJuAGqCPyYETvPGPKG4rNc8o6EihiUUszgt8U, relayado por la directora 23:42Z). Solo Wil la levanta. Lectura de la directora, no palabra de Wil: el uso del plan va en 99 %. El Constructor y Revisión 2 guardan lo que llevan y paran; Tablero también.
 
+**FIN DE LA PAUSA (30 nov 2026, 07:41:52Z; 1:41 a. m. CR).** Wil: «Se levanta la pausa entera» (mensaje cmsg_0133ZathTTJuAGqCPyYETvPGTjBs7RX6DF3XFuyYJaMSiq, relayado por la directora 13:07Z). En el mensaje de antes (cmsg_0133ZathTTJuAGqCPyYETvPGPUsNGPiSGJqeNyUUGQoXTx, 07:41:26Z) Wil pegó el reporte de Kimi de la tanda 12 (kimi/tanda12 en 41f5b5a, en jubilant-fishstick). Es la misma tanda que el hilo de Kimi comprobó el 29 nov a las 23:02Z y que la Revisión de siempre revisó a las 23:20Z; lo que falta es que el Constructor la una (K136 y K175).
+
 Lo aprobó Wil el 29 oct («Ok, eso está bien», 15:33:01Z; «Ok si dale», 15:35:26Z). Esta es la única lista de lo que Wil pidió y sigue abierto. Desde el 29 oct, la memoria del project (`pendientes-lista-unica`) y la memoria corta de Tablero apuntan aquí, y cada handoff nuevo la cita. Nadie copia la lista. El mapa viejo de Tablero (`.scratch/rediseno-a-beta/`) queda como historia: sus pasos abiertos son K028–K032.
 
 **Reglas**

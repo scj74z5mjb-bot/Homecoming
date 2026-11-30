@@ -1163,3 +1163,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 29 nov 23:20Z (según la Revisión de siempre): la tanda 12 se puede unir, sin contar R1 y R2 como verdes; las marcas vieja_ (R3) esperan a la directora; R1, R2 y R4 van a la tanda 13. K136 y K175 vuelven al Constructor.
 - 29 nov 23:20Z (según la directora): R3, una cita del spec vale como voto solo si trae las palabras y la hora de Wil; el Constructor lo comprueba al unir. R2 no va a la tanda 13: el Constructor vuelve el umbral a >300 al unir.
 - 29 nov 23:42:04Z: Wil, «99% vamos poniendo pausa» (cmsg_0133ZathTTJuAGqCPyYETvPGPKG4rNc8o6EihiUUszgt8U). Pausa que solo Wil levanta.
+- 30 nov 07:41:52Z: Wil, «Se levanta la pausa entera» (cmsg_0133ZathTTJuAGqCPyYETvPGTjBs7RX6DF3XFuyYJaMSiq). Antes pegó el reporte de Kimi de la tanda 12, la misma que ya estaba comprobada y revisada; falta que la una el Constructor.
