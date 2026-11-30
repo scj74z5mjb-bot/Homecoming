@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 24 de 49 abiertas esperan un informe de Revisión.**
-- 5 la tienen como lo próximo.
+**Total: 23 de 48 abiertas esperan un informe de Revisión.**
+- 4 la tienen como lo próximo.
 - 18 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -29,12 +29,11 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (5)
+## A. Revisión es lo próximo (4)
 - **K229** (arreglada el 30 nov a las 23:36Z en fb8b3237, según el Constructor; ahora Revisión 3) (30 nov 21:10:58Z, Wil votó «Agregar la frase antes de la beta», según la directora): el Constructor construye la frase de la planilla; el inglés espera tarjeta. Después Revisión. Frena la corrida. Construida el 30 nov a las 21:23Z (b8f33dcb, según el Constructor); Wil votó las tres tarjetas a las 21:37Z (bienvenida sí, siempre sí, inglés con «paycheck»; según la directora); ahora el Constructor ajusta.
 - **K228** (construida el 30 nov a las 22:40Z en 5434c1c3, según el Constructor; ahora Revisión 2 con referencia aparte en high) (Wil votó las frases el 30 nov a las 21:36:46Z, «Sí, «de intereses y pólizas»», según la directora; ahora el Constructor construye en high) (30 nov 21:12:03Z, Wil en palabras: «quiero que se arregle antes de la beta y correrlo en high o en medium»): primero el Constructor trae el spec y las frases, Wil las vota, se construye, y después Revisión 2 con referencia aparte en high. Frena la corrida, detrás de K229.
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
-- **K223**: correr v782test.py con los logros apagados y comparar, antes de unir la tanda 13. No frena.
 
 
 **Construidas en la v8 y sin informe:**
