@@ -1231,3 +1231,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 20:26Z (la directora): según la prueba de unión de la tanda 13 hay un solo choque, v782test.py. Vale la versión del Constructor (4c416f78) y lo de Kimi en ese archivo se descarta. La une el Constructor después de la beta, y no frena. Wil pidió que la tanda 13 no choque ni estire la subida (20:22:56Z y 20:23:58Z).
 - 30 nov 20:28Z (el Constructor, punta ccc89828): K207 construida, con owedAll. Espera a Revisión 2 (referencia aparte y xhigh).
 - 30 nov 20:29Z (la Revisión de siempre): K198 hecha con la parte high (revision/2026-11-30-k198-high/INFORME.md). Sus dos pedidos abren K226, que no frena: v770/mutantes.py no está en la corrida. Quedan 58 abiertas y 38 frenan.
+- 30 nov 20:33Z (la Revisión de siempre): K218 hecha (revision/2026-11-30-k218/INFORME.md) y fuera de las condiciones de la corrida. Quedan 57 abiertas y 38 frenan.
