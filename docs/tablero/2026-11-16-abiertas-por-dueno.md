@@ -49,7 +49,7 @@ Total: 66 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (8)
+## Directora (7)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
@@ -58,7 +58,6 @@ Total: 66 filas abiertas o en curso.
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
-- K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
 
 ## Wil (18)
 
@@ -85,7 +84,7 @@ Total: 66 filas abiertas o en curso.
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (11)
+## Revisión (12)
 
 
 
@@ -101,4 +100,5 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
 - K199: cazatest.py al día (6v8.96 y 6v8.98)
+- K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
 
