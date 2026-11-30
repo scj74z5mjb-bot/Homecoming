@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 59 filas abiertas o en curso.
+Total: 66 filas abiertas o en curso.
 
 ## App (0)
 
@@ -15,7 +15,7 @@ Total: 59 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (22)
+## App · constructor v8 (27)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -39,6 +39,11 @@ Total: 59 filas abiertas o en curso.
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - K206: v7702test.py 0 de 13 (#yrSee)
 - K208: Pruebas de las convenciones 7 y 4 de K179
+- K209: color.py sin dcol_t_onb
+- K210: k5-extra: tres claves y la fila 22
+- K211: pago_extra.py 47 de 159, arnés al día
+- K212: v782test.py: clasificar 80 claves
+- K213: «¿Ya pagaste?» en columna a 320
 
 ## App + Revisión (0)
 
@@ -76,16 +81,18 @@ Total: 59 filas abiertas o en curso.
 - K201: 6v8.103 p5: ing-save y bg-save azules
 - K207: Paso 2 con dos o más deudas sin respuesta (K179)
 
-## Kimi (1)
+## Kimi (4)
 - K205: Prueba del pago extra «De lo que me llega al mes»
+- K214: k101.cjs mide 0 renglones
+- K215: achtest.py Ajustes compara 0 con 0
+- K216: destello.py: la máscara mide 0
 
 
-## Revisión (9)
+## Revisión (8)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
-- K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso) (tanda 12 unida en c3657537)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)

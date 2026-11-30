@@ -1203,3 +1203,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 18:03Z (la directora): K206 frena la subida; la hace el Constructor después de P139.
 - 30 nov 18:13Z (el Constructor, punta 6a58bc4d): P139 construida con el voto de Wil; pasa a Revisión.
 - 30 nov 18:14Z (Revisión 2, sección A): P176, P178, K164 y P038 hechas. K136: la unión de la tanda 12 es fiel pero no verde; la directora decide v782 y t14. Quedan 59.
+- 30 nov 18:15Z (la directora, sección A de Revisión 2): K136 hecha; sus hallazgos pasan a K209 a K213 (Constructor, después de K206) y K214 a K216 (hilo de Kimi, tanda siguiente a la 13). Quedan 66.
