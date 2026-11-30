@@ -4,7 +4,7 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Regla 8 (Wil, 25 nov): Wil ve esta lista una vez, entera, y la aprueba con sus palabras. Mientras no la apruebe, cada candidata sigue abierta.
 
-**Cuenta:** 13 filas que Wil ya mandó a «después» desde el 24 nov, más 27 candidatas que esperan sus palabras: las 26 viñetas de la sección 5 y K166, que agrega Tablero porque su nota dice «que Wil conteste o que apruebe la lista». De las 27, 23 son cosas que la gente ve y 4 son solo pruebas o código. K157 cuenta como tres candidatas (los 24 bajos, B057 y B028), porque cada pedazo tiene su motivo.
+**Cuenta:** 13 filas que Wil ya mandó a «después» desde el 24 nov, más 28 candidatas que esperan sus palabras: las 27 viñetas de la sección 5 y K166, que agrega Tablero porque su nota dice «que Wil conteste o que apruebe la lista». De las 28, 23 son cosas que la gente ve y 5 son solo pruebas o código. K157 cuenta como tres candidatas (los 24 bajos, B057 y B028), porque cada pedazo tiene su motivo.
 
 «Toca plata» quiere decir que cambia una cifra, o una frase sobre la plata. Es lectura de Tablero, salvo donde dice de quién es.
 
@@ -39,7 +39,7 @@ Tablero no vio ningún toque. Los de K145, K146 y K158 los relayó el constructo
 
 P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el voto del 25 nov 8:50 a. m., y rehacer los stickers sigue en «después». Si la directora la quiere en la lista, se agrega. Los ids de las tarjetas están en cada fila de PENDIENTES.md.
 
-## Parte 2. Candidatas que esperan las palabras de Wil (27)
+## Parte 2. Candidatas que esperan las palabras de Wil (28)
 
 ### Lo que ve la gente (23)
 
@@ -76,19 +76,20 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 | Girar el teléfono | Una cifra medida a 440 px puede quedar grande a 320 px hasta que algo redibuje la pantalla. No está medido. | Revisión 2, leído en el código |
 | K194 | Revisar los 6 consejos con ojo tico. Algunos consejos hablan de plata, pero no cambian cifras. | La directora, 29 nov 5:07 p. m. |
 
-### Solo pruebas o código (4)
+### Solo pruebas o código (5)
 
 | Candidata | Qué es | ¿Toca plata? |
 |---|---|---|
 | K076 | Nombres de modelo que ya estaban en el repo (el spec, qtest.py, teclado.py). | No |
 | K078 | Sondas viejas de pruebas/rev761/ que se caen con «este mes». | No |
 | K189 | La prueba ok_otras_filas_igual sale de la lista porque compara contra la v7.114. | No |
+| K199, parte 3 | cazatest no ve qué se contesta a K165 (con «Sí» también pasa); hoy lo mide k6/k165/. | No (prueba de una cifra) |
 | K195 | Check-in mensual y lectura de correos del banco, con investigación primero. Son funciones nuevas que todavía no existen. | No |
 
 ## Cómo se cuenta
 
 - Parte 1: 11 + 2 = 13 filas, ya en «después» con su voto.
-- Parte 2: 9 que tocan plata + 14 que no + 4 de pruebas o código = 27 candidatas.
+- Parte 2: 9 que tocan plata + 14 que no + 5 de pruebas o código = 28 candidatas.
 
 ## Notas para la directora
 
