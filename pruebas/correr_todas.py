@@ -5,7 +5,7 @@ Uso (desde pruebas/):
   python3 correr_todas.py                 # 3 tandas, todas las pruebas de la lista
   N=1 python3 correr_todas.py             # en serie (para medir cuánto se gana)
   SOLO=mathcheck.py,v725test.py python3 correr_todas.py
-  ANGOSTA=1 ...                           # además corre las de medidas con FONTCONFIG_FILE=letra-angosta.conf (CLAUDE.md)
+  ANGOSTA=1 ...                           # además corre con FONTCONFIG_FILE=letra-angosta.conf las 7 de medidas (CLAUDE.md) y las que la lista marca «letra angosta»
   SALIDA=carpeta                          # donde quedan el JSON y la salida de cada prueba (por defecto /tmp/pruebas-<hora>)
   TOPE=seg                                # tiempo máximo por prueba (por defecto 3600)
   REANUDAR=1                              # con la misma SALIDA, no repite las que ya terminaron (el contenedor se reinicia)
@@ -29,6 +29,18 @@ def lista():
     for l in s[a:b].splitlines():
         m = re.match(r'^python3? (\S+\.py)', l.strip())
         if m and m.group(1) not in out:
+            out.append(m.group(1))
+    return out
+
+
+def medidas():
+    """Las 7 de medidas del CLAUDE.md, más cada línea de la lista que dice «correr también con la letra angosta»."""
+    s = open(CLAUDE, encoding='utf-8').read()
+    i = s.index('## Lista de pruebas'); a = s.index('```', i); b = s.index('```', a + 3)
+    out = list(MEDIDAS)
+    for l in s[a:b].splitlines():
+        m = re.match(r'^python3? (\S+\.py)', l.strip())
+        if m and re.search(r'letra[ -]angosta', l) and m.group(1) not in out:
             out.append(m.group(1))
     return out
 
@@ -71,7 +83,8 @@ def main():
         L = [x for x in L if x in solo]
     items = [(x, {}) for x in L]
     if os.environ.get('ANGOSTA'):
-        items += [(x, {'FONTCONFIG_FILE': os.path.join(AQUI, 'letra-angosta.conf')}) for x in L if x in MEDIDAS]
+        ang = medidas()
+        items += [(x, {'FONTCONFIG_FILE': os.path.join(AQUI, 'letra-angosta.conf')}) for x in L if x in ang]
     # las largas primero, para que las tandas terminen parejo
     largas = ['tourtest.py', 'v766test.py', 'v7114/p006test.py', 'v759test.py', 'v6bz/sugerir.py', 'v760test.py', 'v760b.py']
     items.sort(key=lambda it: 0 if it[0] in largas else 1)
