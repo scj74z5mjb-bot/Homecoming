@@ -13,7 +13,7 @@
 //  5. Abrir la hoja no guarda nada (localStorage igual). Tocar «Abrir Ko-fi» abre ese enlace en otra pestaña, sin window.opener, y la app sigue donde estaba.
 //  8. El idioma cambia la línea. 9. Sin errores de consola. 11. Tab, Enter y Escape. 12. La hoja con letra grande.
 // 13. 6v8.52 g punto 3 («Nunca cortada», Wil 21 nov 16:54:20Z): con Ajustes alargado a mano para que el renglón caiga cerca del borde de abajo
-//     (a 440×956, 390×844 y 440×1150, sin y con el área segura del iPhone simulada, 34 px abajo; el caso se arma desde lo último de arriba de la línea), el renglón termina a 16 px o más del área segura, o la caja
+//     (a 440×956, 390×844, 440×1150 y 390×1040, sin y con el área segura del iPhone simulada, 34 px abajo; el caso se arma desde lo último de arriba de la línea), el renglón termina a 16 px o más del área segura, o la caja
 //     de la línea empieza en el borde de abajo (innerHeight); nunca cortado. Casos a −5, 5, 13, 19, 30 y 60 px del borde, y uno todo debajo
 //     (el área segura solo a 440: a 390, con los 62 px de arriba, Ajustes ya llena la pantalla). La cuenta del lugar natural tiene 1 px de holgura.
 // 14. 6v8.52 g punto 4: un cambio de solo el alto no mueve la línea; un cambio de ancho sí, y un «resize» sin cambio también (6v8.48 punto 5).
@@ -175,13 +175,15 @@ const GUARDADO = () => JSON.stringify(Object.keys(localStorage).sort().map(k => 
     return { ini: ra.top + scrollY, fin: ra.bottom + scrollY, caja: rp.top + scrollY, vh: innerHeight, area, ultimo: p.parentElement.lastElementChild === p, sy: scrollY }; };
   let conArea = 0; const noArmados = [];
   // 440×1150: con el área de arriba (62 px) Ajustes ya llena 440×956, y los casos del área segura de abajo (d = 19, 30, 60) no se pueden armar ahí; más alta, sí (los que cazan MUTANTE=18)
-  for (const [w, h] of [[440, 956], [390, 844], [440, 1150]]) for (const area of [0, 34]) { if ((M || area) && w === 390) continue;   // a 390 con el área de arriba (62 px) Ajustes ya llena la pantalla
+  // 390×1040: a 390×844 los casos d = 5, 13, 19, 30 y 60 no caben; se arman en un alto mayor al mismo ancho (Revisión, 30 nov, P193)
+  const ALTO = { 440: 1150, 390: 1040 };
+  for (const [w, h] of [[440, 956], [390, 844], [440, 1150], [390, 1040]]) for (const area of [0, 34]) { if (w === 390 && (area || (M && h === 844))) continue;   // a 390 con el área de arriba (62 px) Ajustes ya llena la pantalla; con MUTANTE, 390×1040 sí corre
     const [ctx, pg] = await nueva({ w, h, th: 'dark' });
     if (area) { const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 62, topMax: 62, left: 0, right: 0, bottom: area, bottomMax: area } }); }
     await ajustes(pg, 'dark', 'es');
     for (const d of [-5, 5, 13, 19, 30, 60, -40]) { const k = `${w}×${h} área ${area} a ${d} px`;
       // a 440×956 con el área de arriba algunos casos no caben (Ajustes ya es más alto): se dicen y se arman a 440×1150, donde tienen que caber
-      const c = await CERCA(pg, d); if (c.nope !== undefined) { if (h === 1150) ok('13 el caso se pudo armar a 440×1150', false, { k, falta: c.nope }); else noArmados.push(k); continue; }
+      const c = await CERCA(pg, d); if (c.nope !== undefined) { if (h === ALTO[w]) ok(`13 el caso se pudo armar a ${w}×${h}`, false, { k, falta: c.nope }); else noArmados.push(`${k} (se arma a ${w}×${ALTO[w]})`); continue; }
       await pg.waitForTimeout(250); const m = await pg.evaluate(MED); if (m.area > 0) conArea++;
       const natFin = Math.max(m.vh - d, m.vh - 44 - m.area), natIni = natFin - 18, mover = natIni < m.vh && natFin > m.vh - m.area - 16;
       const enteroConAire = m.fin <= m.vh - m.area - 16 + 0.5, debajo = m.ini >= m.vh - 0.5;
@@ -189,7 +191,7 @@ const GUARDADO = () => JSON.stringify(Object.keys(localStorage).sort().map(k => 
       ok('13 si estaba cortado o pegado, la caja de la línea empieza justo en el borde; si no, no se mueve', mover ? Math.abs(m.caja - m.vh) <= 1      : Math.abs(m.fin - natFin) <= 1.5, { k, mover, caja: m.caja, fin: m.fin, natFin, vh: m.vh, area: m.area }); }
     await ctx.close(); }
   ok('13 el área segura simulada llega a la línea', conArea > 0, { conArea });
-  if (noArmados.length) console.log('INFORMA 13: casos que no caben y se arman a 440×1150: ' + noArmados.join(' · '));
+  if (noArmados.length) console.log('INFORMA 13: casos que no caben en esa pantalla y se arman en la más alta del mismo ancho: ' + noArmados.join(' · '));
 
   // 14 · el «resize» (6v8.52 g punto 4)
   { const [ctx, pg] = await nueva({ w: 440, h: 956, th: 'dark' }); await ajustes(pg, 'dark', 'es');
