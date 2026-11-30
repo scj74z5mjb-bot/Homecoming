@@ -274,6 +274,10 @@ async def abrir_hoja(pg):
     await pg.click('#sheet.open .an-fila[data-an=extra]')
     await pg.wait_for_selector('#xAmt', state='visible')
     await pg.wait_for_timeout(450)
+    # 6v8.78 (P210): la hoja pregunta de dónde viene la plata y, hasta contestar, las cajitas dicen «—» y no hay aviso ni campo para lo que
+    # sobra (votos «Raya hasta contestar», Wil 25 nov 02:32:33Z, y «Aviso hasta contestar», 04:44:44Z). Esta prueba mide el pago extra de
+    # siempre: contesta «De otro lado» al abrir, antes de medir (como la copia de Revisión 2, 30 nov). Sin la pregunta, no hace nada.
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")
 
 
 async def escribir(pg, monto):
