@@ -48,6 +48,7 @@ chk(m is not None and 'DELETE' not in m.group(1), '«Borrar todo» ahora borra l
 # 3j. Interruptor escondido (spec 6v8.49 punto 8; Revision 20 nov, R2): la politica ya promete la marca de 8 dias de «Borrar todo» (2 g) y el
 #     reintento del DELETE de «Crear una clave nueva» (2 f), y la app todavia no los hace. Mientras falte ese cliente el respaldo sigue escondido.
 #     Cuando llegue (despues de la union de la tanda 4), esta comprobacion se cambia por: POST a /v/ en case 'reset' y el reintento del DELETE.
+#     En el MISMO commit cambia RESP_APAGADO (grupo 3i, P139): con el respaldo prendido, 3g, 3i y 3k vuelven a pedir el texto con respaldo.
 chk('const SW_RESPALDO=window.HC_RESPALDO===true' in idx, 'el respaldo se puede prender y la app todavia no hace lo que promete la politica (2 f y 2 g): el interruptor tiene que seguir escondido')
 #     Y ningun archivo de app/ le da valor a HC_RESPALDO (un <script> en el head lo prenderia; la CSP deja scripts en linea; anexo de Revision a aa2e2179).
 #     Los comentarios /* */ y // no cuentan.
@@ -109,11 +110,11 @@ for k in ('lg_p1', 'lg_p2'):
         chk(any(re.search(r'respaldo|backup', v, re.I) for v in re.findall(k + r":\s*'([^']*)'", idx)), f'{k} no menciona el respaldo')
     else:   # 6v8.10 punto 8 (P139, Wil 30 nov 18:00:35Z «Sí, quitar esas frases»): con el respaldo apagado la hoja no habla de él
         chk(not any(re.search(r'respaldo|backup', v, re.I) for v in re.findall(k + r":\s*'([^']*)'", idx)), f'{k} habla del respaldo y la beta lo tiene apagado (P139)')
-# 3h. 6v8.10 punto 8 (P139): con el respaldo apagado, las dos paginas de la politica no hablan del respaldo automatico
+# 3k. 6v8.10 punto 8 (P139): con el respaldo apagado, las dos paginas de la politica no hablan del respaldo automatico
 if RESP_APAGADO:
     _sin = lambda h: re.sub(r'<!--.*?-->', '', h, flags=re.S)   # lo que se ve, sin los comentarios
-    chk(not re.search(r'respaldo autom|clave de rescate|copia cerrada|Borrar mi copia del servidor', _sin(priv)), 'privacidad.html habla del respaldo automatico y la beta lo tiene apagado (P139)')
-    chk(not re.search(r'automatic backup|rescue key|locked copy|backup copy|Delete my copy from the server', _sin(prive), re.I), 'privacy.html habla del respaldo automatico y la beta lo tiene apagado (P139)')
+    chk(not re.search(r'respaldo autom|clave de rescate|copia cerrada|Borrar mi copia del servidor|el respaldo y|copia del respaldo', _sin(priv), re.I), 'privacidad.html habla del respaldo automatico y la beta lo tiene apagado (P139)')
+    chk(not re.search(r'automatic backup|rescue key|locked copy|backup copy|Delete my copy from the server|the backup and', _sin(prive), re.I), 'privacy.html habla del respaldo automatico y la beta lo tiene apagado (P139)')
 chk(not re.search(r'privacy:"[^"]*stay on this phone', idx), '`privacy` en ingles todavia dice «stay on this phone»')
 # 4. El calendario por suscripcion no lleva montos: en modo sub, DESCRIPTION usa cal_desc
 chk("icsEsc(sub?t('cal_desc'):t('rem_desc',{amount:amt}))" in idx, 'cambio lo que el calendario sube (posibles montos)')

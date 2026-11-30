@@ -61,7 +61,7 @@ function esperado() {
         ok('A P184', hay.some(x => x.includes('the date it will be deleted, and the day it was last used.')), 'falta la frase de P184');
         ok('A coma R8', hay.some(x => x.includes('(not the password), some random')), 'falta la coma después de «(not the password)»');
       } else {
-        const resp = hay.filter(x => /automatic backup|rescue key|locked copy|backup copy|Delete my copy from the server/i.test(x));
+        const resp = hay.filter(x => /automatic backup|rescue key|locked copy|backup copy|Delete my copy from the server|the backup and/i.test(x));
         ok('A sin respaldo (P139)', !resp.length, 'la página todavía habla del respaldo automático: ' + resp.map(x => x.slice(0, 70)).join(' / '));
       }
       const citas = [...new Set(hay.join(' ').match(/“[^”]+”/g) || [])].map(x => x.slice(1, -1));
