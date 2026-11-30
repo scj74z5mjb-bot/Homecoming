@@ -48,12 +48,11 @@ Total: 67 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (6)
+## Directora (5)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
-- K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 
@@ -80,7 +79,7 @@ Total: 67 filas abiertas o en curso.
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (17)
+## Revisión (18)
 
 
 
@@ -102,4 +101,5 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
+- K167: ysi_azar.py de rev761 falla en el pago extra
 
