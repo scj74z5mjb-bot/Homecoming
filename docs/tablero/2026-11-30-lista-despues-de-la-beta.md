@@ -47,7 +47,7 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 
 | Candidata | Qué ve la persona | Fuente |
 |---|---|---|
-| K179, convención 6, viñeta 3 | Con el pago de la bienvenida, la app pide de más y nunca de menos. Es lo que hace hoy. Si Wil elige la lectura 2 en la tarjeta de la convención 3, esto cambia. | La directora, 29 nov 4:12 p. m. |
+| K179, convención 6, viñeta 3 | Con el pago de la bienvenida, la app pide de más y nunca de menos. Es lo que hace hoy. Wil eligió la lectura 1 en la tarjeta de la convención 3 (según la directora, 30 nov 10:43 a. m.), así que se queda en la lista. | La directora, 29 nov 4:12 p. m. |
 | K179, convención 8, frase final | «Reparte» sigue pidiendo de más. | Revisión 2 (INFORME.md de K179, §6) |
 | K165, menor 4 | En dólares, con $100.50, la pregunta de K165 dice «$101». Sigue el spec. | La directora, 29 nov 8:48 a. m. |
 | K165, menor 5 | Con un pago al mes entre 0.005 y 0.5, la pregunta dice «₡0». Es improbable. | Lo mismo |
@@ -93,4 +93,4 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 
 - Seis candidatas tienen la nota vieja en PENDIENTES.md: K191, K192, K194, K195, K196 y K197 todavía dicen «que el Constructor compruebe si ya está decidida». Según la sección 5, la directora mandó aquí K191, K192, K194 y K197 el 29 nov a las 5:07 p. m.; K195 y K196 son lectura de Tablero. Tablero las pone al día cuando Wil apruebe.
 - K195 y K196 están en la lista por lectura de Tablero, no por una decisión de la directora.
-- Lo que toca plata en la Parte 2 roza la regla 8 (a), «algo falso o confuso sobre la plata». Ninguna de las 9 deja una cifra falsa en pantalla según quien la propuso, pero K179 conv. 6 y conv. 8 dependen de la tarjeta de la convención 3. Si Wil elige la lectura 2, esas dos salen de la lista.
+- Lo que toca plata en la Parte 2 roza la regla 8 (a), «algo falso o confuso sobre la plata». Ninguna de las 9 deja una cifra falsa en pantalla según quien la propuso, y las dos de K179 se quedan porque Wil eligió la lectura 1.
