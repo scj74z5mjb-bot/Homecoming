@@ -15,7 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revisar lo construido que espera informe» (cmsg_0133ZathTTJuAGqCPyYETvPGBSU6Nn11w573dvAxaTpqhC). Comparte el id con el mensaje de Wil de las 07:21Z porque el hilo se abrió sobre ese mensaje, según la directora. La regla es suya: el hilo nuevo toma las filas construidas que esperan informe, empezando por K104 y K105. La Revisión de siempre se queda con la tanda 3 de K157, K136, K168 y K165.
 
-- **Revisión 2 (hilo nuevo):** en la sección A le quedan 5 filas, en este orden (directora, 22:39Z): K104 (la unión, en xhigh), K116, K171, K173 y K133. Los 15 pedidos y las 6 votadas quedaron vistos a las 22:37Z. También tiene K179, que espera tarjeta. Antes:
+- **Revisión 2 (hilo nuevo):** en la sección A le quedan 5 filas, en este orden (directora, 22:39Z): K104 (la unión: informe del 29 nov 23:30Z; falta el revisor aparte en xhigh), K116, K171, K173 y K133. Los 15 pedidos y las 6 votadas quedaron vistos a las 22:37Z. También tiene K179, que espera tarjeta. Antes:
   - K040, K102, K104, K105, K115 a K121 ya tienen informe (08:12Z, 09:15Z y 10:16Z) (según la directora, el «dale tomá la rienda vos» de Wil, 07:22:41Z, es su sí a xhigh para las tres);
   - la tanda 4 de Kimi ya no tiene filas en la A.
 - **Revisión de siempre:** K063 quedó medida a las 21:27Z y pasó a la directora. K186 quedó hecha a las 22:44Z; K187 y K188 volvieron al Constructor. Después, la tanda 3 de K157, cuando esté la corrida de cierre del Constructor. K117, K168, K178 y la unión de K165 quedaron confirmadas a las 16:19Z, y K176 a las 17:29Z.
@@ -23,7 +23,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (10)
+## A. Revisión es lo próximo (12)
 
 **Construidas en la v8 y sin informe:**
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
@@ -33,9 +33,10 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 **P180** (22:39Z): el código está en 44a1a9c4 y el spec en bab564a0. Le falta el informe de Revisión.
 
 - **K190** (21:54Z): k13-arte da 132 de 142 en la tanda 12, y antes estaba en verde. Lo mira Revisión.
+- **K187 y P193** (30 nov 13:08Z, según el Constructor): K187 con 6v8.107 punto 5 y v7661 L (d3b7bffe, baf872a1); P193 con donar.cjs, 413 de 413 (7bdf44d8). Falta el informe de Revisión.
 - **K188, K134 y P209** (23:07Z, según el Constructor): K188 construida en 9befe5b0 (k188_letra_tarde 48 de 48); K134 hecha en 21d95773 a 42401078; P209, el CLAUDE.md con el puntero, en de8150d7. Falta el informe de Revisión.
 
-## B. Revisión va después de otro paso (26)
+## B. Revisión va después de otro paso (24)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11). La corrida de cierre la destraban Revisión 2 (K181 y K182, confirmadas a las 18:07Z), Wil (K180 y K179; votadas a las 18:46Z: K180 después de la beta, K179 al Constructor) y la tanda 12 de Kimi (entera a las 23:02Z; falta que Revisión la revise y que el Constructor la una). Ahora espera K179 construida y revisada (17:33Z, según la directora), en ese orden según el Constructor (17:47Z). K180 y K179 pueden traer cambios de matemática.
@@ -48,9 +49,9 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - K164: color.py.
 - P194: el día de la beta.
 - K179 (Wil 18:46:15Z, «Sí, ya lo tiene restado»): el spec 6v8.108 está en 4df4da5a. Revisión 2 comprueba las convenciones; la convención (3) va a tarjeta de la directora y después a Wil. Recién entonces construye el Constructor, y Revisión 2 revisa en xhigh.
-- P176, P178, P193, P196, P199, P206 y P207 (22:37Z, Revisión 2): tienen fallas de prueba vieja y una regla votada las cubre. El Constructor pone al día las pruebas, sin tarjeta, y después Revisión confirma.
-- P038 (22:39Z, decisión de la directora): bu_tasa entra en 6v8.19 c, y m28 a 320 px es un error. Los arregla el Constructor y después confirma Revisión. Las pruebas de dos teléfonos esperan a Wil, junto con K189.
-- K187 (22:45Z, según la directora): K187 espera que el Constructor escriba o quite en el spec la excepción del anillo y agregue el caso de 3 filas. Después confirma Revisión. K188 pasó a la sección A a las 23:07Z.
+- P176, P178, P196, P199, P206 y P207 (22:37Z, Revisión 2): tienen fallas de prueba vieja y una regla votada las cubre. El Constructor pone al día las pruebas, sin tarjeta, y después Revisión confirma.
+- P038 (22:39Z, decisión de la directora): bu_tasa entra en 6v8.19 c, y m28 a 320 px es un error. Construidos el 29 nov antes de la pausa (dcce5cde, f3a9957c, f4d6a128, 33cab43c); falta correr bu_medidas con la letra angosta, bu_salario y bu_topes, y después confirma Revisión. Las pruebas de dos teléfonos esperan a Wil, junto con K189.
+- K188 pasó a la sección A el 29 nov a las 23:07Z, y K187 y P193 el 30 nov a las 13:08Z.
 
 ## C. Sin aclarar (2)
 - **K128:** H9 en dólares. La nota dice «la construye Kimi en la tanda 6; Revisión revisa antes de unir». Según la memoria, las tandas 6 a 9 ya están unidas. No sé si Revisión ya la revisó.

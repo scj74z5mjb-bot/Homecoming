@@ -18,7 +18,7 @@ Total: 71 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (34)
+## App · constructor v8 (32)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -33,7 +33,6 @@ Total: 71 filas abiertas o en curso.
 - K160: D5, punto 4: cambiar el pago después de tocar un camino
 - K162: M2: «falta 1 mes» a 1 px del borde
 - K164: color.py falla en «estable» y «elegir»
-- P193: Donar en Ajustes: nunca cortada
 - P194: Fecha al pie de la política
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - P199: El mensaje de error sale lejos del campo (en curso)
@@ -48,7 +47,6 @@ Total: 71 filas abiertas o en curso.
 - K173: «Guardar» azul de 52 px en cinco hojas
 - K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
-- K187: Historial: el fondo del pago marcado; falta la excepción del anillo en el spec y el caso de 3 filas
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
@@ -97,7 +95,7 @@ Total: 71 filas abiertas o en curso.
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (4)
+## Revisión (6)
 
 - K190: k13-arte da 132 de 142 (antes verde)
 
@@ -106,4 +104,6 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
 - P209: Aplicar la auditoría de las instrucciones (en curso)
 - K134: Pruebas viejas que rompió «Sin PRO»
+- K187: Historial: el fondo del pago marcado; falta la excepción del anillo en el spec y el caso de 3 filas
+- P193: Donar en Ajustes: nunca cortada
 
