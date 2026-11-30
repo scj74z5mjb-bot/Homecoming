@@ -354,20 +354,31 @@ async def g04(nueva):
             top = max(gr, key=lambda x: x['a'])
             if top['a'] > 0:
                 e['pro']['g'].append({'id': 'xx', 'd': iso(hoy), 'a': top['a'] + 7, 'k': top['id'], 'm': 'pasado', 'src': 'mano'})
-        eoff = copy.deepcopy(e); eoff['pro']['on'] = False
+        eoff = copy.deepcopy(e)
+        if SIN_PRO:
+            # K221 (Revisión, K198 detalle 2): sin «apagado», el invariante de 6ad.8 se mide contra grupos que no son válidos (6ad.2: «PRO prendido sin
+            # grupos válidos»): en los pares, uno con grupos que suman lo básico + 1 y otro sin grupos, como sonda/app_igual.py de Revisión
+            var = 'suma' if i % 2 == 0 else 'sin'
+            if var == 'suma':
+                eoff['pro']['grp'][0]['a'] += 1
+            else:
+                eoff['pro'].pop('grp', None)
+        else:
+            var = 'no'; eoff['pro']['on'] = False
         etq = f'[#{i} {hoy} pago {e["payday"]}] '
         d1, m1, Q1, rd1, r21, h1, _ = await revisar87(pg, e, reloj, D, etiqueta=etq + 'PRO sí ')
-        d2, m2, Q2, rd2, r22, h2, _ = await revisar87(pg, eoff, reloj, D, etiqueta=etq + 'PRO no ')
+        d2, m2, Q2, rd2, r22, h2, _ = await revisar87(pg, eoff, reloj, D, etiqueta=etq + f'PRO {var} ')
         volcar(R, d1, 'g04_prendido'); volcar(R, d2, 'g04_apagado')
         f1, f2 = firma(rd1, r21, h1), firma(rd2, r22, h2)
         ok(R, 'iguales_prendido_y_apagado', f1 == f2, lambda: f'{etq}prendido {f1} ≠ apagado {f2}')
         ok(R, 'el_modelo_tambien_los_iguala', all(m1[k] == m2[k] for k in ('G', 'queda', 'pordia')), lambda: f"{etq}{m1['G']} {m2['G']}")
         if SIN_PRO:
-            # K134 · Sin PRO (6v8.45; la coordinadora, 24 nov 14:18Z: «g04 becomes on:false = on:true»): guardado apagado se ve prendido, así que los dos son ok
-            # y los dos tienen cajitas; antes «prendido_es_ok_y_apagado_no» y «apagado_con_tarjeta_sin_cajitas». La firma igual (arriba) sigue siendo la del invariante.
-            ok(R, 'guardado_apagado_tambien_es_ok', m1['ok'] and m2['ok'] and rd1['bgState']['ok'] is True and rd2['bgState']['ok'] is True, lambda: f'{etq}{rd1["bgState"]["ok"]} {rd2["bgState"]["ok"]}')
+            # K134 · Sin PRO (6v8.45): «apagado» no existe. K221 (Revisión, K198 detalle 2): antes se comparaba con el mismo estado guardado apagado,
+            # que la capa 69 deja igual en pantalla, y con el mutante R1b ninguna cifra de g04 fallaba. Ahora el par es grupos válidos (ok) contra
+            # grupos que no suman o sin grupos (no ok, 6ad.2), y la firma igual (arriba) es la del invariante de 6ad.8.
+            ok(R, 'grupos_validos_es_ok', m1['ok'] and rd1['bgState']['ok'] is True, lambda: f'{etq}{m1["ok"]} {rd1["bgState"]["ok"]}')
+            ok(R, f'grupos_{var}_no_es_ok', (not m2['ok']) and rd2['bgState']['ok'] is not True, lambda: f'{etq}{m2["ok"]} {rd2["bgState"]["ok"]}')
             ok(R, 'prendido_con_cajitas', bool(rd1['card'] and card_de(rd1)['cajas']), f'{etq}falta la tarjeta con cajitas con el PRO prendido')
-            ok(R, 'guardado_apagado_con_las_mismas_cajitas', bool(rd2['card'] and card_de(rd2)['cajas']) and card_de(rd2)['cajas'] == card_de(rd1)['cajas'], f'{etq}guardado apagado, las cajitas no son las de prendido')
         else:
             ok(R, 'prendido_es_ok_y_apagado_no', m1['ok'] and not m2['ok'] and rd1['bgState']['ok'] is True and rd2['bgState']['ok'] is False, lambda: f'{etq}{rd1["bgState"]["ok"]} {rd2["bgState"]["ok"]}')
             ok(R, 'prendido_con_cajitas', bool(rd1['card'] and card_de(rd1)['cajas']), f'{etq}falta la tarjeta con cajitas con el PRO prendido')
@@ -688,6 +699,9 @@ async def g08(nueva):
         s = await S_(pg)
         sp = s.get('pro') or {}
         ok(R, 'a_apagado', sp.get('on') is True, sp.get('on'))      # antes: is False después de «Apagar»
+        # K221 (Revisión, K198 detalle 3): con SIN_PRO no hay «Apagar» ni «Activar», así que g08 a y g08 b leen el mismo estado prendido otra vez.
+        # a_apagado, a_mismo_numero_que_prendido, b_prendido y b_mismo_numero siempre pasan y no miden la capa 69; eso lo miden g01 (guardado
+        # apagado da on true) y g03 (37 estados guardados apagados con quincena, contra el modelo). Se dejan como control de que nada se cae.
     else:
         await U.tocar(pg, T('pp_off_t'), exacto=False, dentro='#view'); await esperar(pg, 500)
         ok(R, 'a_apagar', await U.tocar(pg, T('pf_off'), exacto=False, dentro='#sheet'))
@@ -788,9 +802,11 @@ async def g08(nueva):
         on_antes = True if SIN_PRO else (bool((e.get('pro') or {}).get('on') is True) if isinstance(e.get('pro'), dict) else False)   # K134 · Sin PRO: prendido siempre
         ok(R, f'd_{lbl}_el_PRO_sigue_como_estaba', ((s.get('pro') or {}).get('on') is True) == on_antes, lambda: f'{lbl}: on {(s.get("pro") or {}).get("on")}')
     # -- e. los consejos de Tu plata (6ad.3): dependen de que haya tarjeta, no del PRO
+    # K221 (Revisión, K198 detalle 1): sin salario, con lo básico, leftNow() < 0 y la capa 99g pone ct_mn1f_b («Es lo que sale de más: lo que te llega
+    # no alcanza.»), no ct_mn1_b (spec 6v8.89 punto 3; votos de Wil 25 nov «Texto propio» y 28 nov 9:08 p. m. CR «Más llano»). Roja desde 3af569a1.
     casos = [('PRO apagado con tarjeta', est6ad(on=False), 'pp_ct_mn1_b', 'ct_mn2p_b'), ('PRO prendido con tarjeta', est6ad(on=True, grp=G800), 'pp_ct_mn1_b', 'ct_mn2p_b'),
              ('sin S.pro con tarjeta', est6ad(pro=False), 'pp_ct_mn1_b', 'ct_mn2p_b'),
-             ('sin salario, con lo básico, PRO apagado', est6ad(on=False, salary=0), 'ct_mn1_b', 'ct_mn2_b'),
+             ('sin salario, con lo básico, PRO apagado', est6ad(on=False, salary=0), 'ct_mn1f_b' if SIN_PRO else 'ct_mn1_b', 'ct_mn2_b'),
              ('sin lo básico', est6ad(on=False, essentials=0), 'ct_mn1n_b', 'ct_mn2_b')]
     for lbl, e, k1, k2 in casos:
         await aplicar_estado(pg, e, RELOJ, tab='savings')

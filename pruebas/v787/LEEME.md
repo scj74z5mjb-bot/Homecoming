@@ -30,11 +30,11 @@ Cada uno es una copia de la v7.87 con un error a propósito (`mutantes.sh <nombr
 
 | # | El error | Guion (lo que se pega) | Lo que lo atrapa |
 |---|---|---|---|
-| M1 | `G` suma 1 de más cuando hay «Otros» | `const _b=bgState;bgState=function(){const r=_b();if(r.O>0&&r.card)r.G+=1;return r}` | g01 (`bgState_a_mano`), g02, g03, g04, g05 |
-| M2 | `card` solo mira lo básico, no el salario | `const _b=bgState;bgState=function(){const r=_b();r.card=monthParts().ess>0;return r}` | g01 y g03 (los otros casos siempre traen salario) |
+| M1 | `G` suma 1 de más cuando hay «Otros» | `const _b=bgState;bgState=function(){const r=_b.apply(this,arguments);if(r.O>0&&r.card)r.G+=1;return r}` | g01 (`bgState_a_mano`), g02, g03, g04, g05 |
+| M2 | `card` solo mira lo básico, no el salario | `const _b=bgState;bgState=function(){const r=_b.apply(this,arguments);r.card=monthParts().ess>0;return r}` | g01 y g03 (los otros casos siempre traen salario) |
 | M3 | `leftNow()` no resta G (Hoy, «Por día» y «Lo que te queda» vuelven a `free`) | `leftNow=function(){return freeCash()}` | g01 (`leftNow`), g02, g03, g04, g05 |
 | M4 | la quincena no resta G (`qhp = qh`, como antes de 6ad) | `const _q=proQuin;proQuin=function(){const r=_q();if(r){r.qhp=r.qh;r.q1p=r.q1;r.q2p=r.q2}return r}` | g03, g04, g05 (`C1_*`, `hoja_cuenta_cuadra`, suma); g01 y g02 no tienen quincena |
-| M5 | con el PRO apagado `G = 0` (la v7.86) | `const _b=bgState;bgState=function(){const r=_b();if(!r.on&&r.card){r.G=0}return r}` | g01, g02, g03, g04, g05 |
+| M5 | con el PRO apagado `G = 0` (la v7.86) | `const _b=bgState;bgState=function(){const r=_b.apply(this,arguments);if(!r.on&&r.card){r.G=0}return r}` | g01, g02, g03, g04, g05 |
 | M6 | lo pegado cae en «Comida» en vez de «Otros» (`proAdd(a,'comida',m,'pegado')`) | copia `/tmp/claude-0/rev787-2/m6-pegar-a-comida/app` | g02 `B3_pegar_va_a_otros` y `B3_pegar_no_mueve_el_numero_grande`; `v780/c06-dos-numeros.py` `Q6_B0_lo_pegado_va_a_otros` |
 | M7 | `bgRow` sin `esc()` (nombre del gasto como HTML) | copia `/tmp/claude-0/rev787-2/m5-sin-esc/app` | g02 `X1_*` y `X2_*`, g10 `xss_*` (más «errores de consola») |
 | M8 | la hoja de la quincena trae una fila «Otros −₡0» con G = 0 | `const _s=shQuin;shQuin=function(){_s();const bx=[...document.querySelectorAll('.pf-qbox')];const b=bx[new Date().getDate()<=15?0:1];if(!b)return;const rs=b.querySelectorAll('.runway');if(rs.length===3){const r=document.createElement('div');r.className='runway';r.innerHTML='<span>Otros</span><strong>−₡0</strong>';rs[1].after(r)}}` | `v770/t70-r10b.py` `n2_20_hoja` (con el texto de antes pasaba) |
@@ -55,6 +55,12 @@ Cada uno es una copia de la v7.87 con un error a propósito (`mutantes.sh <nombr
 | E24 | (c) la segunda caja de la hoja nombra la fila con todo `O` en vez de `O − O1` | `shQuin` envuelto que reescribe el nombre de la fila de G de `#pfQB2` con `bgState().O` | g11: «revisión (c): ₡50,000 de Otros y ₡700,000 de Comida el 10, ₡200,000 de Comida el 20» (`fijo_hoja_fila_G_caja_2`) y el azar de la hoja |
 
 Las copias de M6 y M7 las hizo la revisión (`/tmp/claude-0/rev787-2/`); no se tocan.
+
+**K221 (30 nov), de la revisión de K198 (`revision/2026-11-30-k198/INFORME.md` y `MUTANTES.md`, detalles 4 y 5):**
+- Los guiones de M1, M2 y M5 llamaban `_b()` sin argumento. `bgState(fin)` recibe la fecha de corte y, desde la nota E, `proQuin()` llama `bgState(hoy.slice(0,7)+'-15')` para G1; sin el argumento, desde el 16 el reparto de la quincena salía mal aunque el error del mutante no lo tocara (el envoltorio solo, sin error, fallaba 4 casos). Ahora llaman `_b.apply(this,arguments)`.
+- Con «Sin PRO» (K134, capa 69) el PRO está prendido siempre: M5 («con el PRO apagado `G = 0`») ya no cambia lo que se ve ni lo que mide `gratis.py` (M5 sin el defecto del envoltorio: 0 de 6 casos fallan). Solo actúa en el render de antes de que la capa 69 prenda el PRO. Queda como mutante equivalente en lo que se ve; la columna «Lo que lo atrapa» de M5 es de la v7.87.
+- Fila que faltaba, de 2811a45b: **C69**, la capa 69 apagada (`window.__v8ProBeta=false;` al principio de `<head>`). La atrapan los 6 casos de la versión corta (`SOLO=g01,g02,g03,g04,g05,g11`).
+- Con `SIN_PRO`, g04 compara grupos válidos contra grupos que suman lo básico + 1 (pares pares) o sin grupos (pares impares), no contra el mismo estado guardado apagado, que la capa 69 deja igual en pantalla (detalle 2). Así R1b (sin grupos válidos, G = Sg − M + O sin máx(0, …)) falla por cifras en g04 y no solo por errores de consola.
 
 ## No comprobado
 En iPhone ni en Safari: solo Chromium del contenedor, con la letra que haya (corré también con `FONTCONFIG_FILE=$PWD/letra-angosta.conf` desde `pruebas/`).
