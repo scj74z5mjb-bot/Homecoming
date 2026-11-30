@@ -6,9 +6,9 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 33 de 62 abiertas esperan un informe de Revisión.**
+**Total: 32 de 61 abiertas esperan un informe de Revisión.**
 - 15 la tienen como lo próximo.
-- 17 la tienen después de otro paso.
+- 16 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
@@ -39,14 +39,11 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **P206 y P207**: la Revisión de siempre (30 nov 17:33Z) confirmó frases2.cjs y la corrección del spec; faltan los textos, que no revisó (la directora dice quién los revisa) y una frase del spec del borde de ₡0,30 (Constructor). P199, K200, K199 y P210 quedaron hechas (/mnt/project-files/revision/2026-11-30-cinco-filas/INFORME.md).
 - **P176, P178, K164, P038, K136 y K175** (30 nov 14:02Z, según el Constructor, punta c3657537): P176 y P178 con sinpro.cjs, 672 de 672 (f81f23b2); K164 con color.py, 2 de 2; P038 con bu_medidas (letra angosta) 8 de 8, bu_salario 6 de 6 y bu_topes 44 de 44 (las de dos teléfonos esperan a Wil; bu_fila, a la directora); K136 y K175: la tanda 12 unida en c3657537 con R2 y R3. Falta el informe de Revisión. Revisión 2 las revisa en high; lo de matemática de K136 y K175 (los barridos de rev761 y n4_f3.py) también va en high, con el sí de Wil de las 16:02:08Z (según la directora).
 
-## B. Revisión va después de otro paso (17)
+## B. Revisión va después de otro paso (16)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11). La corrida de cierre la destraban Revisión 2 (K181 y K182, confirmadas a las 18:07Z), Wil (K180 y K179; votadas a las 18:46Z: K180 después de la beta, K179 al Constructor) y la tanda 12 de Kimi (entera a las 23:02Z; falta que Revisión la revise y que el Constructor la una). Ahora espera K179 construida y revisada (17:33Z, según la directora), en ese orden según el Constructor (17:47Z). K180 y K179 pueden traer cambios de matemática.
 - La corrida se hizo el 29 nov sobre aa4b3ba8, no sobre la punta nueva 759e9486: Python 88 de 169, Node 92 de 118, galería 2698 vistas con 0 fallas (/mnt/project-files/constructor/2026-11-29-corrida/INFORME.md). No cierra ninguna fila; solo sirve como lista de fallas para clasificar (directora, 14:39Z). La corrida de cierre se hace una sola vez, sobre la punta que ya tenga K165 unida y los arreglos que salgan de clasificar las fallas. La destraba el Constructor.
-
-**Después de K198, en la Revisión de siempre:**
-- K167 (30 nov 16:45Z, la directora): clasifica las tres sondas de rev761 (vieja, error de prueba o error de app). Frena la subida hasta su respuesta.
 
 **Después de la corrida de cierre, antes de Fable:**
 - K204 (30 nov 16:43Z, la abre la directora): la galería entera, fotos a 440 px de día y de noche de todas las hojas y estados (salvaguarda 4). La hace el Constructor y el revisor mira la galería entera.

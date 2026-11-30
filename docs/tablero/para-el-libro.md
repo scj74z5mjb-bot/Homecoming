@@ -1192,3 +1192,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 16:48Z (hilo de Kimi, comprobado en git): K128 hecha; revisada en 2026-11-24-kimi-t6a9 y unida en lni42k 44a1a9c4. Quedan 66.
 - 30 nov 16:55Z (el Constructor, punta 038527b0): P119 construida (6v8.109); la directora la da por cubierta por dos votos y se lo avisa a Wil; pasa a Revisión por la regla 9. P139 a tarjeta con lg_p1 y lg_p2. Candidata nueva a la sección 5: «There is no» en privacy.html, línea 31.
 - 30 nov 17:33Z (la Revisión de siempre, informe de las cinco filas): P199, K200, K199 y P210 hechas. P206 y P207 siguen por los textos. Quedan 62.
+- 30 nov 17:35Z (la Revisión de siempre): K167 hecha; las tres ysi_azar.py eran prueba vieja y están al día con la tanda 12 (c3657537). Quedan 61.

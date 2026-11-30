@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 62 filas abiertas o en curso.
+Total: 61 filas abiertas o en curso.
 
 ## App (0)
 
@@ -76,7 +76,7 @@ Total: 62 filas abiertas o en curso.
 ## Kimi (0)
 
 
-## Revisión (16)
+## Revisión (15)
 
 
 
@@ -95,6 +95,5 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
-- K167: ysi_azar.py de rev761 falla en el pago extra
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 
