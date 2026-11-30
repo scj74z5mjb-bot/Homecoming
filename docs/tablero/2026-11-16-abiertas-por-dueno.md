@@ -15,7 +15,7 @@ Total: 58 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (28)
+## App · constructor v8 (29)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -45,6 +45,7 @@ Total: 58 filas abiertas o en curso.
 - K221: Detalles de prueba de gratis.py (K198)
 - K222: Menores de la revisión de K179 manera 1
 - K225: v7602: 53 px contra 48 en «Lo de más»
+- K226: t70-c01 y mutantes.py de v770 (K198)
 
 ## App + Revisión (0)
 
@@ -75,7 +76,7 @@ Total: 58 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (13)
+## Revisión (12)
 
 
 
@@ -86,7 +87,6 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K220: Huecos del plan de la corrida de cierre
 - K217: Huecos de la prueba de K188
 - K203: Tres propuestas de prueba (P180, P193, K134)
-- K198: K134, la matemática: xhigh con el sí de Wil
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - K191: 6e7 B y D: ¿ya decidido? (de H9; candidata a la sección 5)
 - K192: 6e5 D: ¿ya decidido? (de H9; candidata a la sección 5)

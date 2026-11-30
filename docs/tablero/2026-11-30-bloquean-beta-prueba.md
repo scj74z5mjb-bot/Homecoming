@@ -4,11 +4,11 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa → Constructor une → galería entera → Fable → Wil prueba en iPhone → beta-prueba.
 
-**Cuenta:** hay 58 filas abiertas (K223, K224 y K225 se abrieron a las 2:22 p. m., con la comprobación de la tanda 13; a las 2:19 p. m. Wil aprobó la lista «después de la beta» menos cuatro, y 12 filas pasaron a después; votó también que la beta no espera la tanda 13, así que K063 ya no frena; K179 y K208 quedaron hechas y K222 se abrió a las 2:20 p. m.; K221 se abrió a la 1:42 p. m.; Wil votó K207 a la 1:27 p. m.; K219 quedó hecha y K220 se abrió a la 1:16 p. m.; K219 se abrió a las 12:55 p. m.; K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 39 frenan la subida y 19 no frenan. 39 + 19 = 58.
+**Cuenta:** hay 58 filas abiertas (K198 quedó hecha y K226 se abrió a las 2:29 p. m.; K223, K224 y K225 se abrieron a las 2:22 p. m., con la comprobación de la tanda 13; a las 2:19 p. m. Wil aprobó la lista «después de la beta» menos cuatro, y 12 filas pasaron a después; votó también que la beta no espera la tanda 13, así que K063 ya no frena; K179 y K208 quedaron hechas y K222 se abrió a las 2:20 p. m.; K221 se abrió a la 1:42 p. m.; Wil votó K207 a la 1:27 p. m.; K219 quedó hecha y K220 se abrió a la 1:16 p. m.; K219 se abrió a las 12:55 p. m.; K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 38 frenan la subida y 20 no frenan. 38 + 20 = 58.
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: el Constructor (4 de 39)
+## 0. Antes de Revisión: el Constructor (4 de 38)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
@@ -17,18 +17,18 @@ Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
-## 1. Revisión revisa (15 de 39)
+## 1. Revisión revisa (14 de 38)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
 | Hilo | Filas | Cuántas |
 |---|---|---|
 | Revisión 2 | K207 («No avisar hasta saber» y owedAll, punta ccc89828; referencia aparte y xhigh; va antes de la corrida), K220 (el plan de la corrida de cierre en versión 3, punta 83d7b144; va antes de la corrida), K213 («¿Ya pagaste?» en columna a 320, b60be4bf y 25f97dcd), K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1, P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática; K179 ya quedó revisada) | 7 |
-| Revisión de siempre | K191, K192, K196 y K197: leer qué hace hoy la app en cada una; después la directora le pone la tarjeta a Wil, una vez (son las cuatro que quedaron fuera de la lista, 2:19 p. m.). Además, en este orden: K198 (matemática de K134; la parte xhigh de gratis.py quedó hecha a la 1:42 p. m.; falta la parte high: c06, los 22 mutantes de v770 y m08). Además P206 y P207 (faltan los textos) y K203. | 8 |
+| Revisión de siempre | K191, K192, K196 y K197: leer qué hace hoy la app en cada una; después la directora le pone la tarjeta a Wil, una vez (son las cuatro que quedaron fuera de la lista, 2:19 p. m.). Además P206 y P207 (faltan los textos) y K203. K198 quedó hecha a las 2:29 p. m. | 7 |
 
 Dos dependencias:
 
-## 2. La corrida de cierre (11 de 39)
+## 2. La corrida de cierre (11 de 38)
 
 Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos que no van a la lista «después»).
 
@@ -37,22 +37,22 @@ Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos
 - La destraba el Constructor, cuando K179 quede arreglada y revisada (K202 quedó hecha a las 11:39 a. m.).
 - Después de la corrida, cada fila pasa por Revisión 2, por Wil si hay voto, y por Kimi si hay arreglo.
 
-## 3. Galería entera (1 de 39)
+## 3. Galería entera (1 de 38)
 
 K204 (la abre la directora el 30 nov a las 10:43 a. m.): fotos a 440 px, de día y de noche, de todas las hojas y estados; el revisor mira la galería entera (salvaguarda 4). Va después de la corrida de cierre y antes de Fable. La destraba el Constructor, después el revisor.
 
-## 4. Fable (2 de 39)
+## 4. Fable (2 de 38)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | K139 | La revisión de Fable de la v8. Espera que la rama de la v8 quede comprobada y que Wil fije el día de Fable. | El Constructor, después Wil (día) |
 | K165 | Unida y confirmada por Revisión. Solo falta que Fable la vea. | Fable, dentro de K139 |
 
-## 5. K156, el caché (1 de 39)
+## 5. K156, el caché (1 de 38)
 
 K156: subir el caché de app/sw.js con el commit que va justo antes de publicar la v8 (regla 3 del CLAUDE.md). Lo destraba el Constructor. La nota no dice más; la cola de Revisión la tiene en «sin aclarar» porque Revisión debería verla antes de publicar (lectura de Tablero).
 
-## 6. El iPhone de Wil (4 de 39)
+## 6. El iPhone de Wil (4 de 38)
 
 | Fila | Qué falta |
 |---|---|
@@ -63,7 +63,7 @@ K156: subir el caché de app/sw.js con el commit que va justo antes de publicar 
 
 Las destraba Wil, después de Fable.
 
-## 7. Tarjetas y fecha (1 de 39)
+## 7. Tarjetas y fecha (1 de 38)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
@@ -73,7 +73,7 @@ Las destraba Wil, después de Fable.
 
 Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; la tarjeta es cmsg_0133ZathTTJuAGqCPyYETvPGDDnFMQw9R8zKHDXDMjqq3d). 12 filas pasaron a después de la beta: K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201. Los otros 13 pedazos de la lista también pasaron; son de filas que cuentan en otro grupo o que ya están hechas. K191, K192, K196 y K197 siguen abiertas, en la sección 1.
 
-## No frenan la subida (19)
+## No frenan la subida (20)
 
 **No frenan (lectura de Tablero):**
 - P188: GitHub Actions corre las pruebas en cada push.
@@ -82,17 +82,18 @@ Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; l
 - P137: el logo y los cuatro íconos ya están en la punta 38c5c39a (v8/logo.cjs, 18 casos, 0 fallas, según el Constructor). Queda el aviso a Wil el día de la subida: hay que quitar la app de la pantalla de inicio y agregarla otra vez.
 - K209 y K210: color.py y k5-extra, al día (punta 71978d7d); Revisión 2 después de K179. K212: el arnés de v782 al día (4c416f78), espera Revisión 2. No miden cifras.
 - K218: los cinco detalles de la revisión de P139, arreglados en 81c0171c; espera la Revisión de siempre. No frena: legal.cjs ya agarra las tres frases (la directora).
-- K217: los huecos de la prueba de K188 (la Revisión de siempre, después de K198). La prueba ya falla con el arreglo apagado.
+- K217: los huecos de la prueba de K188 (la Revisión de siempre; K198 ya quedó hecha). La prueba ya falla con el arreglo apagado.
 - K205: lo que quedó sin cubrir de «De lo que me llega al mes»: «¿Pagaste todo?» y las paradas del principio (hilo de Kimi).
 - K214, K215 y K216: k101, achtest de Ajustes y destello no miden nada (hilo de Kimi, tanda siguiente a la 13). No miden cifras.
 - K222: los menores de la revisión de K179 manera 1. Según Revisión 2, el primero no se ve y el hueco de conv4 no frena.
 - K063: la tanda 13 de Kimi. Wil votó «No espera» (2:19 p. m., según la directora): entra en la versión siguiente a la beta. El hilo de Kimi la comprueba igual.
 - K223, K224 y K225: de la comprobación de la tanda 13 (/mnt/project-files/kimi/tanda13-comprobacion-0-A.md). K223 es v782 con los logros encendidos; Revisión la ve al final de su cola. K224 son los hallazgos chicos y van a la tanda siguiente de Kimi. K225 es v7602, 53 px contra 48, y la decide el Constructor. No frenan porque la tanda entra después de la beta.
+- K226: t70-c01 y mutantes.py de v770 (de la revisión high de K198). No frena: mutantes.py no está en las listas de la corrida de cierre (lectura de Tablero).
 - K184: la sonda49 del respaldo. Espera que se encienda el respaldo, que va después de la beta.
 
 
 ## Cuenta
 
-- Frenan la subida: 4 + 15 + 11 + 1 + 2 + 1 + 4 + 1 = 39.
-- No frenan: 19. Sin aclarar: 0.
-- Total: 39 + 19 = 58.
+- Frenan la subida: 4 + 14 + 11 + 1 + 2 + 1 + 4 + 1 = 38.
+- No frenan: 20. Sin aclarar: 0.
+- Total: 38 + 20 = 58.
