@@ -7,6 +7,9 @@ Uso (desde pruebas/):  CHROME=... python v770/mutantes.py            todos
                        CHROME=... python v770/mutantes.py m01,m07    algunos
                        N=40 limita los escenarios al azar (por defecto 40 aquí)
 Imprime un JSON por mutante ({mutante, prueba, falla, fallan, segundos}) y al final el resumen; termina con assert (todos tienen que fallar).
+Desde el 30 nov (Revisión, revision/2026-11-30-siete-filas/INFORME.md, K134): antes de los mutantes corre cada prueba una vez SIN mutante. Un mutante
+cuenta como agarrado solo si hace fallar una clave que pasa sin él (o si la prueba se cae con él y no sin él). Si la prueba ya se cae sin mutante, o
+ya falla y el mutante no rompe ninguna clave que pasaba, sale «no se puede medir» (falla: None), y el assert del final también lo cuenta.
 """
 import json, os, shutil, subprocess, sys, tempfile, time
 
@@ -169,10 +172,45 @@ def aplicar(src, pares):
     return s, None
 
 
+def correr(app_dir, prueba):
+    """Corre una prueba de v770test.py con APP=app_dir. Devuelve (returncode, fallan, claves) con claves = {clave: valor} del caso, o None si no salió."""
+    env = dict(os.environ, APP=app_dir, SOLO=prueba, N=os.environ.get('N', '40'))
+    p = subprocess.run([sys.executable, RUNNER], env=env, capture_output=True, text=True, cwd=os.path.dirname(RUNNER))
+    fallan = None
+    for l in p.stdout.splitlines()[::-1]:
+        if l.startswith('{"resumen"'):
+            fallan = json.loads(l).get('fallan'); break
+    claves = None
+    dec = json.JSONDecoder(); i = 0; txt = p.stdout
+    while True:
+        j = txt.find('{', i)
+        if j < 0:
+            break
+        try:
+            d, k = dec.raw_decode(txt, j)
+        except Exception:
+            i = j + 1; continue
+        i = k
+        if isinstance(d, dict) and d.get('caso') == prueba:
+            claves = {kk: v for kk, v in d.items() if kk.startswith('ok_') or kk.startswith('errores')}
+    return p.returncode, fallan, claves
+
+
+def malas(claves):
+    return set(kk for kk, v in claves.items() if (kk.startswith('ok_') and v is False) or (kk.startswith('errores') and v))
+
+
 def main():
     pedidos = set(x.strip() for x in (sys.argv[1] if len(sys.argv) > 1 else '').split(',') if x.strip())
     lista = [m for m in MUTANTES if not pedidos or m[0] in pedidos]
     res = []
+    base = {}   # prueba -> (returncode, fallan, claves) sin mutante, en la app de APP
+    for _, prueba, _, _ in lista:
+        if prueba not in base:
+            t0 = time.time(); base[prueba] = correr(APP, prueba)
+            rc, _, cl = base[prueba]   # _ = las que fallan según el resumen
+            print(json.dumps({'sin_mutante': prueba, 'pasa': rc == 0 and not (_ and prueba in _) and cl is not None and not malas(cl), 'se_cae': cl is None,
+                              'claves_que_fallan': sorted(malas(cl))[:12] if cl is not None else None, 'segundos': round(time.time() - t0)}, ensure_ascii=False)); sys.stdout.flush()
     for mid, prueba, que, pares in lista:
         t0 = time.time()
         tmp = tempfile.mkdtemp(prefix='mut770-')
@@ -183,34 +221,32 @@ def main():
             r = {'mutante': mid, 'prueba': prueba, 'que': que, 'falla': None, 'error': err}
         else:
             open(os.path.join(dst, 'index.html'), 'w', encoding='utf-8').write(s)
-            env = dict(os.environ, APP=dst, SOLO=prueba, N=os.environ.get('N', '40'))
-            p = subprocess.run([sys.executable, RUNNER], env=env, capture_output=True, text=True, cwd=os.path.dirname(RUNNER))
-            fallan = None
-            for l in p.stdout.splitlines()[::-1]:
-                if l.startswith('{"resumen"'):
-                    fallan = json.loads(l).get('fallan'); break
-            oks = []
-            dec = json.JSONDecoder(); i = 0; txt = p.stdout
-            while True:
-                j = txt.find('{', i)
-                if j < 0:
-                    break
-                try:
-                    d, k = dec.raw_decode(txt, j)
-                except Exception:
-                    i = j + 1; continue
-                i = k
-                if isinstance(d, dict) and d.get('caso') == prueba:
-                    oks = [kk for kk, v in d.items() if (kk.startswith('ok_') and v is False) or (kk.startswith('errores') and v)]
-            r = {'mutante': mid, 'prueba': prueba, 'que': que, 'falla': p.returncode != 0 and bool(fallan) and prueba in fallan, 'fallan': fallan,
-                 'lo_que_agarra': oks[:12]}
+            rc, fallan, cl = correr(dst, prueba)
+            brc, bfallan, bcl = base[prueba]
+            base_falla = brc != 0 or bool(bfallan and prueba in bfallan) or (bcl is not None and bool(malas(bcl)))
+            nuevas = sorted(kk for kk in malas(cl) if kk in bcl and kk not in malas(bcl)) if (cl is not None and bcl is not None) else []
+            if bcl is None:
+                falla, por = None, 'no se puede medir: la prueba se cae sin el mutante'
+            elif nuevas:
+                falla, por = True, None
+            elif base_falla:
+                falla, por = None, 'no se puede medir: la prueba ya falla sin el mutante y el mutante no rompe ninguna clave que pasaba'
+            elif rc != 0 and bool(fallan and prueba in fallan):
+                falla, por = True, ('la prueba se cae con el mutante y no sin él' if cl is None else 'falla por un conteo o un error, no por una clave ok_')
+            else:
+                falla, por = False, None
+            r = {'mutante': mid, 'prueba': prueba, 'que': que, 'falla': falla, 'fallan': fallan,
+                 'lo_que_agarra': nuevas[:12]}
+            if por:
+                r['por_que'] = por
         r['segundos'] = round(time.time() - t0)
         shutil.rmtree(tmp, ignore_errors=True)
         print(json.dumps(r, ensure_ascii=False)); sys.stdout.flush()
         res.append(r)
-    malos = [r['mutante'] for r in res if not r.get('falla')]
-    print(json.dumps({'resumen': 'mutantes v770', 'total': len(res), 'no_agarrados': malos, 'retirados': [{'mutante': r[0], 'prueba': r[1], 'que': r[2], 'por_que': r[3]} for r in RETIRADOS]}, ensure_ascii=False))
-    assert not malos, 'mutantes que ninguna prueba agarra: ' + ', '.join(malos)
+    malos = [r['mutante'] for r in res if r.get('falla') is False]
+    sin_medir = [r['mutante'] for r in res if r.get('falla') is None]
+    print(json.dumps({'resumen': 'mutantes v770', 'total': len(res), 'agarrados': len(res) - len(malos) - len(sin_medir), 'no_agarrados': malos, 'no_se_puede_medir': sin_medir, 'retirados': [{'mutante': r[0], 'prueba': r[1], 'que': r[2], 'por_que': r[3]} for r in RETIRADOS]}, ensure_ascii=False))
+    assert not malos and not sin_medir, 'mutantes que ninguna prueba agarra: ' + ', '.join(malos) + ' · no se pueden medir: ' + ', '.join(sin_medir)
 
 
 if __name__ == '__main__':
