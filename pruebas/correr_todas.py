@@ -37,6 +37,8 @@ def correr(item, salida, tope):
     nombre, env_extra = item
     env = dict(os.environ); env.update(env_extra)
     env.pop('SOLO', None); env.pop('CORRER_SOLO', None)  # SOLO es de este script; muchas pruebas leen su propio SOLO y fallaban con la lista entera
+    for k in ('N', 'TOPE', 'SALIDA', 'REANUDAR', 'ANGOSTA'):  # también son de este script: con N=3 las pruebas al azar (bu_todo t16, sug7_compara, k104_azar, t66-dia, v770) corrían 3 escenarios en vez de los suyos (corrida del 29 nov)
+        env.pop(k, None)
     env.setdefault('CHROME', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome')
     log = os.path.join(salida, nombre.replace('/', '__') + ('.angosta' if env_extra else '') + '.txt')
     t0 = time.time()
