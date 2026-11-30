@@ -1194,3 +1194,5 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 17:33Z (la Revisión de siempre, informe de las cinco filas): P199, K200, K199 y P210 hechas. P206 y P207 siguen por los textos. Quedan 62.
 - 30 nov 17:35Z (la Revisión de siempre): K167 hecha; las tres ysi_azar.py eran prueba vieja y están al día con la tanda 12 (c3657537). Quedan 61.
 - 30 nov 17:36Z (la directora): abre K205 (hilo de Kimi), el camino «De lo que me llega al mes» que las ysi_azar ya no cubren; la cuenta contra modelo.py entra en K175 (Revisión 2). Quedan 62.
+- 30 nov 17:39Z (Revisión 2, informe de K179 y K202): K202 hecha; K179 calza en la matemática y espera el hallazgo 1 (la directora decide el caso de dos o más deudas). Se abre K206, v7702test.py 0 de 13.
+- 30 nov 17:39Z (la directora): K179 no se cierra; el Constructor construye la manera 1. Se abren K207 (Wil, tarjeta: dos o más deudas sin respuesta) y K208 (pruebas de las convenciones 7 y 4). K206 al Constructor. Quedan 64.

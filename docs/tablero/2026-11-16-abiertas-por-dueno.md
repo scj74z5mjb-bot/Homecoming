@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 62 filas abiertas o en curso.
+Total: 64 filas abiertas o en curso.
 
 ## App (0)
 
@@ -15,7 +15,7 @@ Total: 62 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (19)
+## App · constructor v8 (22)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -36,6 +36,9 @@ Total: 62 filas abiertas o en curso.
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K204: Galería entera antes de Fable
+- K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
+- K206: v7702test.py 0 de 13 (#yrSee)
+- K208: Pruebas de las convenciones 7 y 4 de K179
 
 ## App + Revisión (0)
 
@@ -54,7 +57,7 @@ Total: 62 filas abiertas o en curso.
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
-## Wil (16)
+## Wil (17)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -72,12 +75,13 @@ Total: 62 filas abiertas o en curso.
 - K196: Las cinco preguntas de 6e9 B (de H9; candidata a la sección 5)
 - K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
 - K201: 6v8.103 p5: ing-save y bg-save azules
+- K207: Paso 2 con dos o más deudas sin respuesta (K179)
 
 ## Kimi (1)
 - K205: Prueba del pago extra «De lo que me llega al mes»
 
 
-## Revisión (15)
+## Revisión (13)
 
 
 
@@ -94,7 +98,5 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil
 - P196: Lo básico: que se entienda cuánto queda (en curso)
-- K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
-- K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 
