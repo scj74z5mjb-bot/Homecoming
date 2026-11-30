@@ -26,8 +26,8 @@ Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada q
 
 | Hilo | Filas | Cuántas |
 |---|---|---|
-| Revisión 2 | K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179), K188 (la otra mirada de la regla 12) | 5 |
-| Revisión de siempre | En este orden: P139 (construida en 6a58bc4d), K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.). Además P206 y P207 (faltan los textos) y K203. | 5 |
+| Revisión 2 | K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179) | 4 |
+| Revisión de siempre | En este orden: P139 (construida en 6a58bc4d), K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.). Además K188 (cerrar, con los tres huecos de la mirada de Revisión 2; el hallazgo 4, Safari, lo decide la directora), P206 y P207 (faltan los textos) y K203. | 6 |
 
 Dos dependencias:
 
