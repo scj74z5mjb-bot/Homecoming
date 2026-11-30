@@ -78,12 +78,17 @@ const CASOS = {
     await pg.evaluate(() => { tab = 'today'; render(); window.scrollTo(0, 0); }); await pg.waitForTimeout(400);
     if (!await toque(pg, '#nav [data-lg-anotar]', tag, '«Anotar» en la barra')) return false;
     if (!await toque(pg, '#sheet .an-fila[data-an="extra"]', tag, 'la fila «Anotar un pago extra»')) return false; await pg.waitForTimeout(500);
-    const v = await pg.evaluate(() => Math.round(S.debts.filter(d => d.balance > .005).reduce((a, d) => a + d.balance, 0) + 1000));
+    // 6v8.78 (Wil 25 nov 04:44:44Z, «Aviso hasta contestar»): sin contestar «¿De dónde salió esta plata?» no sale ningún aviso; se contesta «De otro lado» (Revisión 2, 29 nov, 2.5)
+    if (!await toque(pg, '#xFromSeg button[data-v="otro"]', tag, '«De otro lado» en «¿De dónde salió esta plata?»')) return false; await pg.waitForTimeout(300);
+    // más que lo que piden las deudas con intereses y pólizas (6v8.78 punto 4; con los datos de ejemplo ₡16,440,767 contra ₡16,220,000 de saldos): saldos × 1.12 + ₡1,000
+    const v = await pg.evaluate(() => Math.round(S.debts.filter(d => d.balance > .005).reduce((a, d) => a + d.balance, 0) * 1.12 + 1000));
     await pg.fill('#xAmt', String(v)); await pg.waitForTimeout(700); return true; } },
   'extra-sobra': { sinDeudas: false, sel: '#xPrev', campo: 'xAmt', mueve: false, extra: true, pasos: async (pg, tag) => {
     await pg.evaluate(() => { tab = 'today'; render(); window.scrollTo(0, 0); }); await pg.waitForTimeout(400);
     if (!await toque(pg, '#nav [data-lg-anotar]', tag, '«Anotar» en la barra')) return false;
     if (!await toque(pg, '#sheet .an-fila[data-an="extra"]', tag, 'la fila «Anotar un pago extra»')) return false; await pg.waitForTimeout(500);
+    // 6v8.78 (Wil 25 nov 04:44:44Z, «Aviso hasta contestar»): sin contestar «¿De dónde salió esta plata?» no sale ningún aviso; se contesta «De otro lado» (Revisión 2, 29 nov, 2.5)
+    if (!await toque(pg, '#xFromSeg button[data-v="otro"]', tag, '«De otro lado» en «¿De dónde salió esta plata?»')) return false; await pg.waitForTimeout(300);
     // un poco más que la deuda elegida y menos que todas: la sugerencia, no el error
     const v = await pg.evaluate(() => { const id = document.getElementById('xDebt').value, d = S.debts.find(x => x.id === id); return Math.round(d.balance + 1000); });
     await pg.fill('#xAmt', String(v)); await pg.waitForTimeout(700); return true; } },
@@ -106,7 +111,8 @@ const CASOS = {
     const M = await pg.evaluate(MEDIR, [c.sel, c.campo]);
     ok('hay-aviso', R.texto.trim() !== '' && M.visible, `${tag} sin aviso: «${R.texto}» / visible ${M.visible}`);
     ok('mismo-texto', M.texto === R.texto, `${tag} «${M.texto}» y con la capa apagada «${R.texto}»`);
-    if (c.extra) ok('clase', R.clase.includes(c.mueve ? 'warn' : 'hint'), `${tag} #xPrev con «${R.clase}»: el caso no es el que dice`);
+    // la clase entera, no un pedazo: «yp-warn hint» no es «warn» (Revisión 2, 29 nov, 2.5)
+    if (c.extra) ok('clase', R.clase.split(/\s+/).includes(c.mueve ? 'warn' : 'hint'), `${tag} #xPrev con «${R.clase}»: el caso no es el que dice`);
     if (c.mueve) {
       const hueco = M.err.t - M.fila.b;
       ok('debajo', Math.abs(hueco - 8) <= 2, `${tag} el aviso empieza a ${hueco.toFixed(1)} px de ${c.campo} (pide 8 ± 2)`);
