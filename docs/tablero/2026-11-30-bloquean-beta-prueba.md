@@ -4,7 +4,7 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa → Constructor une → galería entera → Fable → Wil prueba en iPhone → beta-prueba.
 
-**Cuenta:** hay 61 filas abiertas (K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 40 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 5 no frenan la subida. 40 + 16 + 5 = 61.
+**Cuenta:** hay 62 filas abiertas (K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 40 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 6 no frenan la subida. 40 + 16 + 6 = 62.
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
@@ -77,13 +77,14 @@ Lectura de Tablero. K191, K192, K194, K195, K196 y K197 todavía dicen «Espera:
 
 K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K196, K197 y K201. La lista también tiene pedazos de K179, K165, K157, P208 y K116; esas filas ya cuentan en otro grupo o están hechas.
 
-## No frenan la subida (5)
+## No frenan la subida (6)
 
 **No frenan (lectura de Tablero):**
 - P188: GitHub Actions corre las pruebas en cada push.
 - P191: que dos hilos trabajen a la vez. Es coordinación.
 - P216: el barrido, el rápido contra el intermedio. La nota dice «Espera: la palabra de Wil, ahora o después de la beta». Si Wil dice «ahora», frena.
 - P137: el logo y los cuatro íconos ya están en la punta 38c5c39a (v8/logo.cjs, 18 casos, 0 fallas, según el Constructor). Queda el aviso a Wil el día de la subida: hay que quitar la app de la pantalla de inicio y agregarla otra vez.
+- K205: la prueba del camino «De lo que me llega al mes» del pago extra (hilo de Kimi, tanda siguiente). Lectura de Tablero: pago-del-mes.cjs ya nombra ese camino y pasó 1604 de 1604 hoy; no está comprobado que pueda fallar en ese camino.
 - K184: la sonda49 del respaldo. Espera que se encienda el respaldo, que va después de la beta.
 
 
@@ -91,5 +92,5 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 - Frenan la subida: 4 + 15 + 11 + 1 + 2 + 1 + 4 + 2 = 40.
 - Solo esperan la lista «después»: 16.
-- No frenan: 5. Sin aclarar: 0 (K128 quedó hecha: construida, revisada y unida, según el hilo de Kimi).
-- Total: 40 + 16 + 5 = 61.
+- No frenan: 6. Sin aclarar: 0 (K128 quedó hecha: construida, revisada y unida, según el hilo de Kimi).
+- Total: 40 + 16 + 6 = 62.

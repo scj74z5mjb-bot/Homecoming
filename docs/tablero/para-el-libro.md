@@ -1193,3 +1193,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 16:55Z (el Constructor, punta 038527b0): P119 construida (6v8.109); la directora la da por cubierta por dos votos y se lo avisa a Wil; pasa a Revisión por la regla 9. P139 a tarjeta con lg_p1 y lg_p2. Candidata nueva a la sección 5: «There is no» en privacy.html, línea 31.
 - 30 nov 17:33Z (la Revisión de siempre, informe de las cinco filas): P199, K200, K199 y P210 hechas. P206 y P207 siguen por los textos. Quedan 62.
 - 30 nov 17:35Z (la Revisión de siempre): K167 hecha; las tres ysi_azar.py eran prueba vieja y están al día con la tanda 12 (c3657537). Quedan 61.
+- 30 nov 17:36Z (la directora): abre K205 (hilo de Kimi), el camino «De lo que me llega al mes» que las ysi_azar ya no cubren; la cuenta contra modelo.py entra en K175 (Revisión 2). Quedan 62.

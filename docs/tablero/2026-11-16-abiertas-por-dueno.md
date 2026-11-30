@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 61 filas abiertas o en curso.
+Total: 62 filas abiertas o en curso.
 
 ## App (0)
 
@@ -73,7 +73,8 @@ Total: 61 filas abiertas o en curso.
 - K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
 - K201: 6v8.103 p5: ing-save y bg-save azules
 
-## Kimi (0)
+## Kimi (1)
+- K205: Prueba del pago extra «De lo que me llega al mes»
 
 
 ## Revisión (15)
