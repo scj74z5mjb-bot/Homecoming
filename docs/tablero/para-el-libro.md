@@ -1166,3 +1166,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 07:41:52Z: Wil, «Se levanta la pausa entera» (cmsg_0133ZathTTJuAGqCPyYETvPGTjBs7RX6DF3XFuyYJaMSiq). Antes pegó el reporte de Kimi de la tanda 12, la misma que ya estaba comprobada y revisada; falta que la una el Constructor.
 - 30 nov 13:08Z (según el Constructor, HANDOFF sección PAUSA): punta de lni42k 33cab43c. P038 construida en parte (6v8.19 c, bu_tasa, 6bu.15 p28 b); K187 y P193 pasan a Revisión; K164 en corrida; v7661 D al día bajo 6v8.1 fila 28 (510acc41), sin fila propia. Revisión 2 entregó el informe de la unión de K104; falta su revisor aparte.
 - 30 nov 13:39Z (según la directora): la Revisión de siempre toma P180, K190, K187, P193, K188, K134 y P209; la tarjeta de K179 (convención 3) sale hoy a Wil.
+- 30 nov 13:46Z (según la Revisión de siempre, con la directora): K134 se parte; la matemática pasa a K198, que espera las palabras de Wil para xhigh.
