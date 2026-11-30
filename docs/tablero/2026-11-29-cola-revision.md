@@ -47,7 +47,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## B. Revisión va después de otro paso (20)
 
-- **K220** (30 nov 20:43Z, Revisión 2): el plan v3 está confirmado. Falta el arreglo del paso 0, que instala webkit-2359 y no webkit-2388. Primero el Constructor; que Revisión 2 lo vea es lectura de Tablero. Va antes de la corrida.
+- **K227** (30 nov 20:43Z, Revisión 2; K220 quedó hecha): el paso 0 de la corrida instala webkit-2359, y las pruebas piden webkit-2388. Primero el Constructor; que Revisión 2 lo vea es lectura de Tablero. Frena la corrida.
 
 - **K226** (30 nov 20:29Z, del informe high de K198): t70-c01 sin estado entre el 1 y el 15, y mutantes.py de v770 sin marcar m10, m11 y m46. Primero el Constructor; después Revisión. No frena.
 

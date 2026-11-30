@@ -45,7 +45,7 @@ Total: 57 filas abiertas o en curso.
 - K222: Menores de la revisión de K179 manera 1
 - K225: v7602: 53 px contra 48 en «Lo de más»
 - K226: t70-c01 y mutantes.py de v770 (K198)
-- K220: Huecos del plan de la corrida de cierre
+- K227: WebKit del paso 0 de la corrida de cierre
 
 ## App + Revisión (0)
 
