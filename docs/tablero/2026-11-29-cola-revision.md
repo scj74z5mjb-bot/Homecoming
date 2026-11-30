@@ -28,7 +28,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 ## A. Revisión es lo próximo (16)
 
 **Construidas en la v8 y sin informe:**
-- **K220** (30 nov 19:22Z, según el Constructor, punta e789a86b): el plan de la corrida de cierre en versión 2 (99234774, e789a86b). Revisión 2 confirma el plan; va antes de la corrida.
+- **K220** (30 nov 19:27Z, según el Constructor, punta 83d7b144): el plan de la corrida de cierre en versión 3 (99234774, e789a86b, 83d7b144). Revisión 2 confirma el plan; va antes de la corrida.
 - **K213, K212 y K218** (30 nov 18:43Z, según el Constructor, punta 4c416f78): «¿Ya pagaste?» en columna a 320 (b60be4bf, 25f97dcd; fotos en constructor/2026-11-30-ya-pagaste-320/) y el arnés de v782 (4c416f78) a Revisión 2; los cinco detalles de P139 (81c0171c) a la Revisión de siempre.
 - **K206, K209, K210 y K211** (30 nov 18:26Z, según el Constructor, punta 71978d7d; solo pruebas): v7702 entra por «Tu mes» 13 de 13 (b9c06d8f); color.py con dcol_t_onb (cb789d84); pago_extra 188 de 203 con 15 VIEJAS por la fila 22 (330e5f57); k5-extra 91 de 91 con tres VIEJAS (71978d7d). Revisión 2, después de K179 manera 1 (directora, 18:27Z).
 - **K179 y K208** (30 nov 18:02Z, según el Constructor, punta 567347b4): la manera 1 en 501cf0b5; k179.py 50 de 50 con las convenciones 7 y 4 (b7528864); el parche de mathcheck en 567347b4, d1 0 de 300. Revisión 2 revisa.
