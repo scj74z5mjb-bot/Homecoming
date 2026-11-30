@@ -1,12 +1,12 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 66 filas abiertas o en curso.
+Total: 62 filas abiertas o en curso.
 
 ## App (0)
 
 
-## Diseño (7)
+## Diseño (6)
 
 - K139: Revisión de Fable antes de beta-prueba
 - P133: Bienvenida con objetos flotando y más íconos (en curso)
@@ -14,7 +14,6 @@ Total: 66 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
-- P210: Textos que mandan anotar como «extra» plata del bolsillo
 
 ## App · constructor v8 (19)
 
@@ -77,7 +76,7 @@ Total: 66 filas abiertas o en curso.
 ## Kimi (0)
 
 
-## Revisión (19)
+## Revisión (16)
 
 
 
@@ -88,11 +87,8 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 - K164: color.py falla en «estable» y «elegir»
 - P038: Textos de error nuevos de la v7.50 (en curso)
-- P199: El mensaje de error sale lejos del campo (en curso)
-- K200: p10.py y control_5_igual al día
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
-- K199: cazatest.py al día (6v8.96 y 6v8.98)
 - K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil

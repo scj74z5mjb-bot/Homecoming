@@ -4,11 +4,11 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa → Constructor une → galería entera → Fable → Wil prueba en iPhone → beta-prueba.
 
-**Cuenta:** hay 66 filas abiertas (K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.). 45 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 5 no frenan la subida. 45 + 16 + 5 = 66.
+**Cuenta:** hay 62 filas abiertas (K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 41 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 5 no frenan la subida. 41 + 16 + 5 = 62.
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: Kimi y el Constructor (4 de 45)
+## 0. Antes de Revisión: Kimi y el Constructor (4 de 41)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
@@ -17,20 +17,20 @@ Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
-## 1. Revisión revisa (20 de 45)
+## 1. Revisión revisa (16 de 41)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
 | Hilo | Filas | Cuántas |
 |---|---|---|
 | Revisión 2 | K179 y K202 (pago de la bienvenida, referencia aparte), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), P176, P178, K164, P038, K136, K175 (high), K188 (la otra mirada de la regla 12) | 10 |
-| Revisión de siempre | P119 (construida, 038527b0; la directora la da por cubierta por dos votos), P199, P210 (falta el informe escrito de «Aviso hasta contestar», 857b40c3; va con P199), K200, P206, P207, K199, K203; después K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.) y, después de K198, K167 (clasificar las tres sondas de rev761; la directora, 10:45 a. m.) | 10 |
+| Revisión de siempre | P119 (construida, 038527b0; la directora la da por cubierta por dos votos), P206 y P207 (faltan los textos), K203; después K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.) y, después de K198, K167 (clasificar las tres sondas de rev761; la directora, 10:45 a. m.) | 6 |
 
 Dos dependencias:
 - P038 también espera que la directora decida sobre bu_fila.
 - K179 depende de la tarjeta de la convención 3 que la directora posteó a las 7:39 a. m. Si Wil elige la lectura 2, el Constructor vuelve a construir.
 
-## 2. La corrida de cierre (11 de 45)
+## 2. La corrida de cierre (11 de 41)
 
 Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos que no van a la lista «después»).
 
@@ -38,22 +38,22 @@ Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos
 - La destraba el Constructor, cuando Revisión 2 cierre K179 y K202.
 - Después de la corrida, cada fila pasa por Revisión 2, por Wil si hay voto, y por Kimi si hay arreglo.
 
-## 3. Galería entera (1 de 45)
+## 3. Galería entera (1 de 41)
 
 K204 (la abre la directora el 30 nov a las 10:43 a. m.): fotos a 440 px, de día y de noche, de todas las hojas y estados; el revisor mira la galería entera (salvaguarda 4). Va después de la corrida de cierre y antes de Fable. La destraba el Constructor, después el revisor.
 
-## 4. Fable (2 de 45)
+## 4. Fable (2 de 41)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | K139 | La revisión de Fable de la v8. Espera que la rama de la v8 quede comprobada y que Wil fije el día de Fable. | El Constructor, después Wil (día) |
 | K165 | Unida y confirmada por Revisión. Solo falta que Fable la vea. | Fable, dentro de K139 |
 
-## 5. K156, el caché (1 de 45)
+## 5. K156, el caché (1 de 41)
 
 K156: subir el caché de app/sw.js con el commit que va justo antes de publicar la v8 (regla 3 del CLAUDE.md). Lo destraba el Constructor. La nota no dice más; la cola de Revisión la tiene en «sin aclarar» porque Revisión debería verla antes de publicar (lectura de Tablero).
 
-## 6. El iPhone de Wil (4 de 45)
+## 6. El iPhone de Wil (4 de 41)
 
 | Fila | Qué falta |
 |---|---|
@@ -64,7 +64,7 @@ K156: subir el caché de app/sw.js con el commit que va justo antes de publicar 
 
 Las destraba Wil, después de Fable.
 
-## 7. Tarjetas y fecha (2 de 45)
+## 7. Tarjetas y fecha (2 de 41)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
@@ -89,7 +89,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 ## Cuenta
 
-- Frenan la subida: 4 + 20 + 11 + 1 + 2 + 1 + 4 + 2 = 45.
+- Frenan la subida: 4 + 16 + 11 + 1 + 2 + 1 + 4 + 2 = 41.
 - Solo esperan la lista «después»: 16.
 - No frenan: 5. Sin aclarar: 0 (K128 quedó hecha: construida, revisada y unida, según el hilo de Kimi).
-- Total: 45 + 16 + 5 = 66.
+- Total: 41 + 16 + 5 = 62.
