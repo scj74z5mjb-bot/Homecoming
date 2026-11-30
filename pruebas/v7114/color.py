@@ -597,7 +597,7 @@ async def caso_nombres(nueva):
         R[f'ok_{L}_diccionario_dcol_0_a_11'] = [dic[L].get(f'dcol_{i}') for i in range(NC)] == NOM[L]
         if L == 'es':
             claves = lambda x: sorted(k for k in dic[x] if k.startswith('dcol_'))
-            R['ok_paridad_de_las_claves_dcol'] = claves('es') == claves('en') == sorted([f'dcol_{i}' for i in range(NC)] + ['dcol_row', 'dcol_t'])
+            R['ok_paridad_de_las_claves_dcol'] = claves('es') == claves('en') == sorted([f'dcol_{i}' for i in range(NC)] + ['dcol_row', 'dcol_t', 'dcol_t_onb'])   # dcol_t_onb: 6v8.95 punto 2 (B021, Wil 29 nov 07:05:33Z)
         R[f'errores_{L}'] = errs; await ctx.close()
     return R
 
@@ -1099,7 +1099,8 @@ async def caso_pantallas(nueva):
     ctx, pg, errs = await nueva(390, 844, est=est([], [], budget=0), reloj=RELOJ)
     dic = json.loads(await pg.evaluate("()=>JSON.stringify({es:I18N.es,en:I18N.en})"))
     R['ok_paridad_de_claves'] = set(dic['es']) == set(dic['en'])
-    esp = {'es': {'dcol_row': 'Color', 'dcol_t': 'Color de {debt}'}, 'en': {'dcol_row': 'Color', 'dcol_t': '{debt} color'}}
+    esp = {'es': {'dcol_row': 'Color', 'dcol_t': 'Color de {debt}', 'dcol_t_onb': 'Color de tu total'},   # dcol_t_onb: 6v8.95 punto 2
+           'en': {'dcol_row': 'Color', 'dcol_t': '{debt} color', 'dcol_t_onb': 'Color for your total'}}
     for L in ('es', 'en'):
         for i, n in enumerate(NOM[L]):
             esp[L][f'dcol_{i}'] = n
