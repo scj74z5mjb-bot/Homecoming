@@ -15,7 +15,7 @@ Total: 67 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (28)
+## App · constructor v8 (29)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -45,6 +45,7 @@ Total: 67 filas abiertas o en curso.
 - K212: v782test.py: clasificar 80 claves
 - K213: «¿Ya pagaste?» en columna a 320
 - K218: Cinco detalles de la revisión de P139
+- K207: Paso 2 con dos o más deudas sin respuesta (K179): «No avisar hasta saber»
 
 ## App + Revisión (0)
 
@@ -62,7 +63,7 @@ Total: 67 filas abiertas o en curso.
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 
-## Wil (17)
+## Wil (16)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -80,7 +81,6 @@ Total: 67 filas abiertas o en curso.
 - K196: Las cinco preguntas de 6e9 B (de H9; candidata a la sección 5)
 - K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
 - K201: 6v8.103 p5: ing-save y bg-save azules
-- K207: Paso 2 con dos o más deudas sin respuesta (K179)
 
 ## Kimi (4)
 - K214: k101.cjs mide 0 renglones
