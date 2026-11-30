@@ -1190,3 +1190,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 16:45Z: P210 espera el informe de las cinco filas de la Revisión de siempre (falta el informe escrito de «Aviso hasta contestar», 857b40c3). Las tres ysi_azar.py salen de K175 y quedan en K167 (la directora).
 - 30 nov 16:47Z (el Constructor): P137 no frena la subida; está construida en 38c5c39a (logo.cjs 18 de 18). Queda el aviso a Wil el día de la subida.
 - 30 nov 16:48Z (hilo de Kimi, comprobado en git): K128 hecha; revisada en 2026-11-24-kimi-t6a9 y unida en lni42k 44a1a9c4. Quedan 66.
+- 30 nov 16:55Z (el Constructor, punta 038527b0): P119 construida (6v8.109); la directora la da por cubierta por dos votos y se lo avisa a Wil; pasa a Revisión por la regla 9. P139 a tarjeta con lg_p1 y lg_p2. Candidata nueva a la sección 5: «There is no» en privacy.html, línea 31.

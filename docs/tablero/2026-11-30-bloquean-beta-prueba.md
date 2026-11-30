@@ -17,14 +17,14 @@ Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
-## 1. Revisión revisa (19 de 45)
+## 1. Revisión revisa (20 de 45)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
 | Hilo | Filas | Cuántas |
 |---|---|---|
 | Revisión 2 | K179 y K202 (pago de la bienvenida, referencia aparte), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), P176, P178, K164, P038, K136, K175 (high), K188 (la otra mirada de la regla 12) | 10 |
-| Revisión de siempre | P199, P210 (falta el informe escrito de «Aviso hasta contestar», 857b40c3; va con P199), K200, P206, P207, K199, K203; después K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.) y, después de K198, K167 (clasificar las tres sondas de rev761; la directora, 10:45 a. m.) | 9 |
+| Revisión de siempre | P119 (construida, 038527b0; la directora la da por cubierta por dos votos), P199, P210 (falta el informe escrito de «Aviso hasta contestar», 857b40c3; va con P199), K200, P206, P207, K199, K203; después K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.) y, después de K198, K167 (clasificar las tres sondas de rev761; la directora, 10:45 a. m.) | 10 |
 
 Dos dependencias:
 - P038 también espera que la directora decida sobre bu_fila.
@@ -64,11 +64,10 @@ K156: subir el caché de app/sw.js con el commit que va justo antes de publicar 
 
 Las destraba Wil, después de Fable.
 
-## 7. Tarjetas y fecha (3 de 45)
+## 7. Tarjetas y fecha (2 de 45)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
-| P119 | Una tarjeta con dos textos de la encuesta y de la guía. | La directora (tarjeta), después Wil |
 | P139 | Una tarjeta sobre la política, que habla de un respaldo que la beta no ofrece. Espera antes las frases y la propuesta del Constructor. | El Constructor, la directora, después Wil |
 | P212 | Fijar la fecha de la beta y el corte de alcance. | Wil |
 
@@ -90,7 +89,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 ## Cuenta
 
-- Frenan la subida: 4 + 19 + 11 + 1 + 2 + 1 + 4 + 3 = 45.
+- Frenan la subida: 4 + 20 + 11 + 1 + 2 + 1 + 4 + 2 = 45.
 - Solo esperan la lista «después»: 16.
 - No frenan: 5. Sin aclarar: 0 (K128 quedó hecha: construida, revisada y unida, según el hilo de Kimi).
 - Total: 45 + 16 + 5 = 66.
