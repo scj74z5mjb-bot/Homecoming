@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 70 filas abiertas o en curso.
+Total: 71 filas abiertas o en curso.
 
 ## App (0)
 
@@ -16,7 +16,7 @@ Total: 70 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (24)
+## App · constructor v8 (25)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -42,6 +42,7 @@ Total: 70 filas abiertas o en curso.
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K199: cazatest.py al día (6v8.96 y 6v8.98)
 - K200: p10.py y control_5_igual al día
+- K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
 
 ## App + Revisión (0)
 
