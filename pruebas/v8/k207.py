@@ -13,10 +13,16 @@ Casos, por el camino de la persona (primera pasada del paso 2, sin respuesta; de
              ₡47,000 a ₡50,719 (reparte) y otra vez desde ₡50,720. Con ₡80,000 escritos: aviso y guarda ₡44,000, el más chico
              (116-Q56). Con la punta 83d7b144 guarda ₡50,720.
   uno_45000 · control: ₡45,000 escritos (pregunta): aviso y ₡44,000, como hoy.
-  uno_48000 · como hoy: ₡48,000 escritos (reparte, no termina este mes): sin aviso y guarda ₡48,000. El monto ₡44,000 es más chico y termina;
-             la búsqueda de hoy no recorta si lo escrito no paga todo. Queda así hasta que la directora diga otra cosa (ver el spec).
+  uno_48000 y uno_52000 · sonda A1 de Revisión 2 (revision/2026-11-30-k179-manera1): con ₡48,000 (reparte, no termina este mes) la punta
+             no avisaba y guardaba ₡48,000; ₡44,000 es más chico y termina: aviso y ₡44,000 (116-Q56, «el monto más chico hasta lo escrito»;
+             lectura de la directora, 30 nov 20:13Z). ₡52,000: ₡44,000.
+  a_40000, a_42000 y a_50000 · sonda A de Revisión 2 (Deuda 1 sola posible, Tarjeta B con un pago este mes): ₡38,090 en los tres
+             (la punta: ₡38,090, sin aviso con ₡42,000, y ₡44,540).
+  barrido · uno, A y dos: cada monto escrito de «Tus pagos» a T2 + ₡15,000, cada ₡10 y los bordes: lo que se debe es el más chico hasta lo
+             escrito (contra todos los montos de ₡1 en ₡1) o nada en «pregunta» sin respuesta con dos o más deudas; y escribir más nunca dice
+             terminar después.
 Uso: APPDIR=<carpeta app> SOLO=caso python3 v8/k207.py. MUTANTE=1 corre con window.__k207=false (la manera 2 apagada): falla dos_5800.
-MUTANTE=2 corre con window.__k207tramos=false (la búsqueda de antes): falla uno_80000.
+MUTANTE=2 corre con window.__k207tramos=false (la búsqueda de antes): fallan uno_80000, uno_48000, uno_52000, a_42000, a_50000 y el barrido.
 """
 import asyncio, json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -58,6 +64,53 @@ def est_uno():
     return e
 
 
+def est_A():
+    """Sonda A de Revisión 2 (revision/2026-11-30-k179-manera1/revisor/sonda_revisor.py): Deuda 1 es la única posible; Tarjeta B ya tiene un pago normal este mes."""
+    ds = [C.deuda('o', 'Todas mis deudas', 'loan', 16090, 28500, 15, apr=20, onb=True),
+          C.deuda('a', 'Deuda 1', 'loan', 15000, 27000, 21, apr=36, ins=6000),
+          C.deuda('b', 'Tarjeta B', 'card', 1090, 1500, 8, apr=36)]
+    pays = [dict(C.pago('x1', 'o', '2026-11-03', 20000, interest=0), pre=1), C.pago('y1', 'b', '2026-11-05', 2000, interest=90)]
+    e = C.estado(ds, pays, budget=28500, salary=1500000)
+    e['planDone'] = False
+    return e
+
+
+BARRER = r"""(paso)=>{const W=wizAll(),mt=wiz.method||S.method||'snowball',m=wizMins(W);
+ const sin=X=>{if(wizToP2(X))return false;const D=d1State(W,X);return D.mode==='ask'&&D.A.length>=2;};
+ const f=X=>sin(X)?false:endsNow(W,X,mt,{to:wizToP2(X)});
+ const D0=d1State(W,0),T1=-D0.R,T2=T1+D0.A.reduce((a,d)=>a+dueMin(d),0),hi=Math.ceil(Math.max(T2,m)+15000);
+ const t0=Date.now(),ft=new Uint8Array(hi+1);let first=-1;const primero=new Int32Array(hi+1);
+ for(let X=0;X<=hi;X++){ft[X]=f(X)?1:0;if(ft[X]&&first<0)first=X;primero[X]=first;}
+ const Hs=new Set();for(let H=Math.ceil(m);H<=hi;H+=paso)Hs.add(H);[T1,T1+1,Math.ceil(T2)-1,Math.ceil(T2),first-1,first,first+1].forEach(x=>{if(x>=m&&x<=hi)Hs.add(Math.round(x))});
+ const meses=X=>{const to=wizToP2(X),R=simulate(W,X,mt);if(!R.ok)return 9999;const mp=monthPayments(W,X,mt,{to}),e=planEndQ(W,X,mt,R,mp,{to});return calN(e.m,e.sh);};
+ const malos=[],sube=[];let ant=null;
+ for(const H of [...Hs].sort((a,b)=>a-b)){const v=H-m,X=wizOwed(v),esp=sin(H)?null:(primero[H]>=0&&primero[H]>0?primero[H]:null);
+   if(X!==esp)malos.push({H,X,esp});
+   const g=X!=null&&H>=X?Math.max(m,X):H,n=meses(g);if(ant&&n>ant.n)sube.push({antes:ant,ahora:{H,guarda:g,n}});ant={H,guarda:g,n};}
+ const roto=[];for(let X=1;X<=hi;X++)if(ft[X-1]&&!ft[X]&&roto.length<4)roto.push(X);
+ return {m,T1,T2,hi,first,puntos:Hs.size,malos:malos.slice(0,5),n_malos:malos.length,sube:sube.slice(0,5),n_sube:sube.length,roto,ms:Date.now()-t0};}"""
+
+
+async def barrido(b):
+    """Para cada monto escrito de «Tus pagos» a T2 + ₡15,000 (cada ₡10 y los bordes), en la primera pasada del paso 2:
+    wizOwed da el monto más chico hasta lo escrito que paga todo (contra todos los montos, de ₡1 en ₡1, con la misma regla), o nada si lo escrito
+    cae en «pregunta» con dos o más deudas posibles y sin respuesta (K207); y con lo que se guarda, «Terminás» nunca dice más meses al escribir más."""
+    for nom, e in (('uno', est_uno()), ('A', est_A()), ('dos', est_dos())):
+        n = 'barrido_' + nom
+        ctx, pg, errs = await C.abrir(b, e, reloj=RELOJ, init=INIT)
+        await K.ev(pg, "()=>{closeSheet(true);wiz=null;wizOpen()}", 500)
+        for _ in range(10):
+            if await pg.locator('#wBudget').count():
+                break
+            await pg.locator('.wiz [data-action=wiz-next]').first.click(); await C.esperar(pg, 400)
+        r = await pg.evaluate(BARRER, 10)
+        print('INFO', n, json.dumps({k: r[k] for k in ('m', 'T1', 'T2', 'hi', 'first', 'puntos', 'roto', 'ms')}, ensure_ascii=False))
+        ok(r['n_malos'] == 0, n + ': en %d montos escritos, lo que se debe es el monto más chico hasta lo escrito (116-Q56), o nada en «pregunta» sin respuesta (K207)' % r['puntos'], r['malos'])
+        ok(r['n_sube'] == 0, n + ': escribir más nunca dice terminar después (meses de «Terminás» con lo que se guarda)', r['sube'])
+        ok(not errs, n + ': sin errores de consola', errs[:3])
+        await ctx.close()
+
+
 async def recorrer(b, e, extra):
     """Primera pasada: escribe lo de más en el paso 2 (sin respuesta todavía) y sigue hasta el 5 como la persona; anota si el paso 5 preguntó."""
     ctx, pg, errs = await C.abrir(b, e, reloj=RELOJ, init=INIT)
@@ -69,7 +122,7 @@ async def recorrer(b, e, extra):
             break
         if st == 2 and r['notas'] is None and await pg.locator('#wBudget').count():
             r['pre2'] = await pg.evaluate("()=>wiz.preTo||null"); r['mins'] = await pg.evaluate("()=>wizMins()")
-            await pg.fill('#wBudget', '%d' % extra); await C.esperar(pg, 500)
+            await pg.fill('#wBudget', '%d' % (extra if extra >= 0 else round(-extra - r['mins']))); await C.esperar(pg, 500)   # extra < 0: −total escrito
             r['notas'] = await pg.evaluate(NOTA)
             await pg.locator('.wiz [data-action=wiz-next]').first.click(); await C.esperar(pg, 500)
             r['bud'] = await pg.evaluate("()=>wiz.budget"); continue
@@ -115,7 +168,12 @@ async def main():
                  ('dos_reparte', lambda: caso(b, 'dos_reparte', est_dos(), 40000, True, (24460, 58460), pregunta=False, este_mes=True, minimo=True)),
                  ('uno_80000', lambda: caso(b, 'uno_80000', est_uno(), 53000, True, (44000, 44000), este_mes=True, minimo=True)),
                  ('uno_45000', lambda: caso(b, 'uno_45000', est_uno(), 18000, True, (44000, 44000), este_mes=True, minimo=True)),
-                 ('uno_48000', lambda: caso(b, 'uno_48000', est_uno(), 21000, False, (48000, 48000), este_mes=False))]
+                 ('uno_48000', lambda: caso(b, 'uno_48000', est_uno(), 21000, True, (44000, 44000), este_mes=True, minimo=True)),
+                 ('uno_52000', lambda: caso(b, 'uno_52000', est_uno(), 25000, True, (44000, 44000), este_mes=True, minimo=True)),
+                 ('a_40000', lambda: caso(b, 'a_40000', est_A(), -40000, True, (38090, 38090), este_mes=True, minimo=True)),
+                 ('a_42000', lambda: caso(b, 'a_42000', est_A(), -42000, True, (38090, 38090), este_mes=True, minimo=True)),
+                 ('a_50000', lambda: caso(b, 'a_50000', est_A(), -50000, True, (38090, 38090), este_mes=True, minimo=True)),
+                 ('barrido', lambda: barrido(b))]
         for k, f in casos:
             if SOLO and k not in SOLO:
                 continue

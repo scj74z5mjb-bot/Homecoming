@@ -5,8 +5,9 @@ deudas posibles no cuenta. Para cada escenario al azar (el generador de v7116/k1
 este mes), en la PRIMERA pasada del paso 2 (sin respuesta) mide en la página, con la regla de wizOwed:
   roto      · en todo el rango, «paga todo» deja de valer al subir el monto (el riesgo; se cuenta, no falla);
   tramo     · dentro de un tramo de D1 eso pasa (lo que el arreglo supone que no pasa; falla);
-  minimo    · para 8 montos escritos al azar, wizOwed da el más chico de la rejilla que paga todo (o nada si lo escrito no paga todo),
-              f(g) y no f(g − 1) (falla si no);
+  minimo    · para 8 montos escritos al azar, wizOwed da un monto g hasta lo escrito con f(g) y no f(g − 1), no mayor que el primero de
+              la rejilla que paga todo (116-Q56: el más chico hasta lo escrito, aunque lo escrito no pague todo); nada si lo escrito cae en
+              «pregunta» con dos o más deudas posibles y sin respuesta (K207) (falla si no);
   distinto  · la búsqueda de antes (owedAll sin tramos) da otro monto (se cuenta).
 Uso: N=60 SEMILLA=1 python3 v8/k207_tramos.py. Sale con 1 si «tramo» o «minimo» fallan.
 """
@@ -40,7 +41,8 @@ MEDIR = r"""(sem)=>{let s=sem;const rnd=()=>{s=(s*1103515245+12345)%2147483648;r
    const H=Math.ceil(m+v),Lh=L.filter(([x])=>x<=H),primero=(Lh.find(([x,t])=>t)||[null])[0];
    window.__k207tramos=false;const g0=wizOwed(v);window.__k207tramos=true;
    if(g!==g0)dist.push({hi:H,nuevo:g,antes:g0});
-   const ok=F(H)?(g!=null&&F(g)&&(g===0||!F(g-1))&&(primero==null||g<=primero)):(g==null);
+   const sinR=(()=>{if(wizToP2(H))return false;const D=d1State(W,H);return D.mode==='ask'&&D.A.length>=2;})();
+   const ok=sinR?(g==null):(primero!=null?(g!=null&&g<=primero&&F(g)&&(g===0||!F(g-1))):(g==null||(g<=H&&F(g)&&!F(g-1))));
    if(!ok)malos.push({hi:H,g,fH:F(H),fg:g==null?null:F(g),fg1:g==null?null:F(g-1),primero});}
  return {n:L.length,A:D0.A.length,modo0:D0.mode,T1,T2,roto,tramo,malos,dist};}"""
 
