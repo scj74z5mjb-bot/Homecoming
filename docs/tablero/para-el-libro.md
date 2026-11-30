@@ -1168,3 +1168,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 13:39Z (según la directora): la Revisión de siempre toma P180, K190, K187, P193, K188, K134 y P209; la tarjeta de K179 (convención 3) sale hoy a Wil.
 - 30 nov 13:46Z (según la Revisión de siempre, con la directora): K134 se parte; la matemática pasa a K198, que espera las palabras de Wil para xhigh.
 - 30 nov 13:53Z (según Revisión 2): K104 hecha, la unión confirmada por su revisor aparte en xhigh en 33cab43c; cazatest.py pasa a K199, para el Constructor. K116, K171, K173 y K133 ya están medidas; falta su revisor.
+- 30 nov 14:02Z (según el Constructor, punta c3657537): P176, P178, P196, K164, P038, K136 y K175 pasan a Revisión; la tanda 12 quedó unida en c3657537; bu_fila va a la directora; P199, P206 y P207 siguen corriendo.
