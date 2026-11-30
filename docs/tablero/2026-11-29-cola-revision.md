@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 34 de 55 abiertas esperan un informe de Revisión.**
-- 15 la tienen como lo próximo.
+**Total: 33 de 54 abiertas esperan un informe de Revisión.**
+- 14 la tienen como lo próximo.
 - 18 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,7 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
-- **Revisión 3 (hilo nuevo, 30 nov 20:55Z, la directora):** K213 (hecha, 21:14Z), K206, K211 (hecha, 21:17Z), P206, P207 y K203, en ese orden y en high. P196 y K175 siguen con Revisión 2. P177 y P205: el Constructor las construye antes de la corrida si nada las frena.
+- **Revisión 3 (hilo nuevo, 30 nov 20:55Z, la directora):** K213 (hecha, 21:14Z), K206, K211 (hecha, 21:17Z), P206, P207 y K203 (hecha, 21:33Z), en ese orden y en high. P196 y K175 siguen con Revisión 2. P177 y P205: el Constructor las construye antes de la corrida si nada las frena.
 
 La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revisar lo construido que espera informe» (cmsg_0133ZathTTJuAGqCPyYETvPGBSU6Nn11w573dvAxaTpqhC). Comparte el id con el mensaje de Wil de las 07:21Z porque el hilo se abrió sobre ese mensaje, según la directora. La regla es suya: el hilo nuevo toma las filas construidas que esperan informe, empezando por K104 y K105. La Revisión de siempre se queda con la tanda 3 de K157, K136, K168 y K165.
 
@@ -27,7 +27,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (15)
+## A. Revisión es lo próximo (14)
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
 - **K226**: t70-c01 y mutantes.py de v770, hechos en fed152d3. La Revisión de siempre, al final. No frena.
@@ -43,7 +43,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 - **P196** (30 nov 16:02Z): cuenta196.cjs, matemática, la revisa Revisión 2 en high con el sí de Wil de las 16:02:08Z (según la directora).
-- **K203** (30 nov 15:52Z, según el Constructor, punta c6ca8686): las tres propuestas de prueba hechas (f1de2383 viene48, 2b63b403 donar, c6ca8686 mutantes.py). Falta el informe de Revisión.
 - **P206 y P207**: la Revisión de siempre (30 nov 17:33Z) confirmó frases2.cjs y la corrección del spec; faltan los textos, que no revisó (la directora dice quién los revisa) y una frase del spec del borde de ₡0,30 (Constructor). P199, K200, K199 y P210 quedaron hechas (/mnt/project-files/revision/2026-11-30-cinco-filas/INFORME.md).
 - **K175** (30 nov 18:14Z, Revisión 2): la matemática va después de K179 manera 1. K136 quedó hecha a las 18:15Z; sus hallazgos pasaron a K209 a K216. P176, P178, K164 y P038 quedaron hechas.
 

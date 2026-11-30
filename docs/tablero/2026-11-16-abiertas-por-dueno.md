@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 55 filas abiertas o en curso.
+Total: 54 filas abiertas o en curso.
 
 ## App (0)
 
@@ -75,7 +75,7 @@ Total: 55 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (10)
+## Revisión (9)
 
 
 
@@ -84,7 +84,6 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
 - K217: Huecos de la prueba de K188
-- K203: Tres propuestas de prueba (P180, P193, K134)
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - K223: v782 con los logros encendidos (tanda 13)
 - K226: t70-c01 y mutantes.py de v770 (K198)

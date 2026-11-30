@@ -1,6 +1,6 @@
 # Cola de Revisión, fila por fila · 30 nov 2026, 2:55 p. m. CR
 
-**Al día a las 3:28 p. m.:** K233 pasa a ser la lista entera de pruebas viejas del 29 nov. Antes, a las 3:23 p. m.: K229 quedó construida (b8f33dcb) y espera tres tarjetas de Wil antes de ir a Revisión. Se abre K233, que frena la corrida y espera el arreglo del Constructor. Antes, a las 3:17 p. m.: K211 quedó hecha con el informe de Revisión 3 y sale de la tabla. Sus huecos de prueba van a K232, que no frena. Antes, a las 3:14 p. m.: K213 quedó hecha con el informe de Revisión 3 y sale de la tabla. Sus cuatro detalles van a K231, que no frena y no espera Revisión. Antes, a las 3:12 p. m.: se suma K230 (bf8201f4), que va con P205. Antes, a las 3:08 p. m.: P177 y P205 ya estaban construidas, en 9027bdda y 321ceefe, y las toma la Revisión de siempre. Antes, a las 3:04 p. m.: K227 (2:59 p. m.) y K221 (3:00 p. m.) quedaron hechas. K228 y K229 ya se midieron y pasaron a tarjeta de Wil (3:03 p. m.). Las cuatro salen de la tabla. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
+**Al día a las 3:33 p. m.:** K203 quedó hecha con el informe de Revisión 3 y sale de la tabla; sus dos detalles van a K231. Antes, a las 3:28 p. m.: K233 pasa a ser la lista entera de pruebas viejas del 29 nov. Antes, a las 3:23 p. m.: K229 quedó construida (b8f33dcb) y espera tres tarjetas de Wil antes de ir a Revisión. Se abre K233, que frena la corrida y espera el arreglo del Constructor. Antes, a las 3:17 p. m.: K211 quedó hecha con el informe de Revisión 3 y sale de la tabla. Sus huecos de prueba van a K232, que no frena. Antes, a las 3:14 p. m.: K213 quedó hecha con el informe de Revisión 3 y sale de la tabla. Sus cuatro detalles van a K231, que no frena y no espera Revisión. Antes, a las 3:12 p. m.: se suma K230 (bf8201f4), que va con P205. Antes, a las 3:08 p. m.: P177 y P205 ya estaban construidas, en 9027bdda y 321ceefe, y las toma la Revisión de siempre. Antes, a las 3:04 p. m.: K227 (2:59 p. m.) y K221 (3:00 p. m.) quedaron hechas. K228 y K229 ya se midieron y pasaron a tarjeta de Wil (3:03 p. m.). Las cuatro salen de la tabla. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero, commit 7c872402) y de `2026-11-30-bloquean-beta-prueba.md`. Hay 36 filas que esperan un informe de Revisión, de 55 abiertas. K216 sale nombrada en la cola, pero es de Kimi y no cuenta.
 
@@ -12,7 +12,7 @@ Columnas:
 
 ## Frenan la subida (29)
 
-### Construidas y listas para revisar (7)
+### Construidas y listas para revisar (6)
 
 | Fila | Qué es | ¿Matemática? | ¿Quién la revisa hoy? | ¿Construida? |
 |---|---|---|---|---|
@@ -22,7 +22,6 @@ Columnas:
 | K175 | Pruebas que contestan «De otro lado» antes del pago extra, y la cuenta de ysi_azar contra modelo.py | Sí, high | Revisión 2 | Sí, 759e9486 |
 | P206 | «Lo que te queda» con texto sencillo, partes (1) y (2) | No | Revisión 3 (desde las 2:55 p. m.) | Sí, 0eb8a11f, 725b26bb y 03f2a6b5 |
 | P207 | Frases que no se entienden a la primera, parte (1) y dos commits | No | Revisión 3 (desde las 2:55 p. m.) | Sí, 027156df y cabad6cd |
-| K203 | Tres propuestas de prueba (P180, P193 y K134) | No | Revisión 3 (desde las 2:55 p. m.) | Sí, f1de2383, 2b63b403 y c6ca8686 |
 
 ### Esperan construcción (3)
 
