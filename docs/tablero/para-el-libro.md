@@ -1202,3 +1202,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 18:02Z (el Constructor, punta 567347b4): K179 manera 1 construida, con las pruebas de K208 y el parche de mathcheck; pasan a Revisión 2. K206: v7702test no mide nada porque #yearlyCard está escondida; hay que pasar el arnés a «Gastos del año».
 - 30 nov 18:03Z (la directora): K206 frena la subida; la hace el Constructor después de P139.
 - 30 nov 18:13Z (el Constructor, punta 6a58bc4d): P139 construida con el voto de Wil; pasa a Revisión.
+- 30 nov 18:14Z (Revisión 2, sección A): P176, P178, K164 y P038 hechas. K136: la unión de la tanda 12 es fiel pero no verde; la directora decide v782 y t14. Quedan 59.

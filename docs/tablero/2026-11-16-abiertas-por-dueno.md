@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 63 filas abiertas o en curso.
+Total: 59 filas abiertas o en curso.
 
 ## App (0)
 
@@ -80,17 +80,13 @@ Total: 63 filas abiertas o en curso.
 - K205: Prueba del pago extra «De lo que me llega al mes»
 
 
-## Revisión (13)
+## Revisión (9)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
-- P176: Beta gratis con todo el PRO prendido
-- P178: «Lo básico» sin grupos: número y barra
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso) (tanda 12 unida en c3657537)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
-- K164: color.py falla en «estable» y «elegir»
-- P038: Textos de error nuevos de la v7.50 (en curso)
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
 - K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5

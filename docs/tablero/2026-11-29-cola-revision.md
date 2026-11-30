@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 32 de 63 abiertas esperan un informe de Revisión.**
-- 15 la tienen como lo próximo.
+**Total: 28 de 59 abiertas esperan un informe de Revisión.**
+- 11 la tienen como lo próximo.
 - 16 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -25,7 +25,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (15)
+## A. Revisión es lo próximo (11)
 
 **Construidas en la v8 y sin informe:**
 - **P139** (30 nov 18:13Z, según el Constructor, punta 6a58bc4d): la política sin las frases del respaldo (spec 6v8.10 punto 8); legal 627 de 627, privacy-en 63 de 63. La tiene la Revisión de siempre (18:13Z), en el orden K205, P139 y K198.
@@ -37,7 +37,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K198** (30 nov 16:02Z, la Revisión de siempre): la matemática de K134, con el sí de Wil a xhigh (16:02:08Z, según Revisión). gratis.py con _g787.py en xhigh con revisor aparte en xhigh; c06, los 22 mutantes de fe053c17 y el retiro de m08 en high. Va después de sus cinco filas.
 - **K203** (30 nov 15:52Z, según el Constructor, punta c6ca8686): las tres propuestas de prueba hechas (f1de2383 viene48, 2b63b403 donar, c6ca8686 mutantes.py). Falta el informe de Revisión.
 - **P206 y P207**: la Revisión de siempre (30 nov 17:33Z) confirmó frases2.cjs y la corrección del spec; faltan los textos, que no revisó (la directora dice quién los revisa) y una frase del spec del borde de ₡0,30 (Constructor). P199, K200, K199 y P210 quedaron hechas (/mnt/project-files/revision/2026-11-30-cinco-filas/INFORME.md).
-- **P176, P178, K164, P038, K136 y K175** (30 nov 14:02Z, según el Constructor, punta c3657537): P176 y P178 con sinpro.cjs, 672 de 672 (f81f23b2); K164 con color.py, 2 de 2; P038 con bu_medidas (letra angosta) 8 de 8, bu_salario 6 de 6 y bu_topes 44 de 44 (las de dos teléfonos esperan a Wil; bu_fila, a la directora); K136 y K175: la tanda 12 unida en c3657537 con R2 y R3. Falta el informe de Revisión. Revisión 2 las revisa en high; lo de matemática de K136 y K175 (los barridos de rev761 y n4_f3.py) también va en high, con el sí de Wil de las 16:02:08Z (según la directora).
+- **K136 y K175** (30 nov 18:14Z, Revisión 2, /mnt/project-files/revision/2026-11-30-seccion-a/INFORME.md): K136 espera que la directora decida v782 (80 claves de lugar) y t14 a 320; la matemática de K175 va después de K179 manera 1. P176, P178, K164 y P038 quedaron hechas.
 
 ## B. Revisión va después de otro paso (16)
 
