@@ -56,11 +56,12 @@ Total: 67 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (3)
+## Directora (4)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
+- K220: Huecos del plan de la corrida de cierre
 
 ## Wil (17)
 
@@ -89,7 +90,7 @@ Total: 67 filas abiertas o en curso.
 - K205: Prueba del pago extra «De lo que me llega al mes» (lo que quedó sin cubrir)
 
 
-## Revisión (8)
+## Revisión (7)
 
 
 
@@ -101,5 +102,4 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil
 - P196: Lo básico: que se entienda cuánto queda (en curso)
-- K219: El corredor de pruebas (N y ANGOSTA)
 
