@@ -6,14 +6,12 @@ Total: 53 filas abiertas o en curso.
 ## App (0)
 
 
-## Diseño (6)
+## Diseño (4)
 
 - K139: Revisión de Fable antes de beta-prueba
 - P133: Bienvenida con objetos flotando y más íconos (en curso)
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
-- P177: Donación sutil: «hecho con amor» y cafecito
-- P205: El aviso «No se pudo guardar» no dice qué hacer
 
 ## App · constructor v8 (26)
 
@@ -75,7 +73,7 @@ Total: 53 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (8)
+## Revisión (10)
 
 
 
@@ -88,4 +86,6 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - K223: v782 con los logros encendidos (tanda 13)
 - K226: t70-c01 y mutantes.py de v770 (K198)
+- P177: Donación sutil: «hecho con amor» y cafecito
+- P205: El aviso «No se pudo guardar» no dice qué hacer
 
