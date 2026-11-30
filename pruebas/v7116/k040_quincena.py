@@ -26,8 +26,8 @@ Casos (6bw.6; SOLO=caso):
                  mismo; en inglés «Paid ✓». (La v7.115 dice «Pagadas este mes ✓» / «Paid this month ✓».)
  Controles (iguales a la v7.115; cada uno con su mutante, ver abajo):
   control_5_igual    5 · el día del pago y desde el siguiente día de pago la hoja no cambia; en los 297 estados «Lo que te queda», Hoy y
-                     «Tu mes» (sin el rótulo y sin la cajita #pfQNow, que está dentro de #payOrder y 6bw.3 dice que cambia) son iguales
-                     carácter por carácter a la v7.115, y Queda 1 + Queda 2 = «Lo que te queda». La cajita se compara aparte, solo donde
+                     «Tu mes» (sin el rótulo y sin la cajita #pfQNow, que está dentro de #payOrder y 6bw.3 dice que cambia) dan los
+                     mismos montos que la v7.115 (desde K171; ver la nota de abajo), y Queda 1 + Queda 2 = «Lo que te queda». La cajita se compara aparte, solo donde
                      6bw.3 dice que no cambia: con deudas con saldo, del 16 en adelante, y desde el día de pago de este mes (caja_no_cambia).
   control_6_vivas    6 · los 96 estados con el Préstamo vivo (y los dos de «viva + adelanto») dan la misma hoja que la v7.115; el 2 nov,
                      ₡300,000 / ₡250,000.
