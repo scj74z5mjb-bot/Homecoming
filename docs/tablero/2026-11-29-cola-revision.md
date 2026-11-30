@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 33 de 66 abiertas esperan un informe de Revisión.**
-- 15 la tienen como lo próximo.
+**Total: 34 de 67 abiertas esperan un informe de Revisión.**
+- 16 la tienen como lo próximo.
 - 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -25,9 +25,10 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (15)
+## A. Revisión es lo próximo (16)
 
 **Construidas en la v8 y sin informe:**
+- **K219** (30 nov 18:55Z, según el Constructor, punta 8bdf5fd4): el corredor de pruebas (3d7a7829 y 8bdf5fd4). Revisión lo ve antes de la corrida de cierre; hilo sin decidir.
 - **K213, K212 y K218** (30 nov 18:43Z, según el Constructor, punta 4c416f78): «¿Ya pagaste?» en columna a 320 (b60be4bf, 25f97dcd; fotos en constructor/2026-11-30-ya-pagaste-320/) y el arnés de v782 (4c416f78) a Revisión 2; los cinco detalles de P139 (81c0171c) a la Revisión de siempre.
 - **K206, K209, K210 y K211** (30 nov 18:26Z, según el Constructor, punta 71978d7d; solo pruebas): v7702 entra por «Tu mes» 13 de 13 (b9c06d8f); color.py con dcol_t_onb (cb789d84); pago_extra 188 de 203 con 15 VIEJAS por la fila 22 (330e5f57); k5-extra 91 de 91 con tres VIEJAS (71978d7d). Revisión 2, después de K179 manera 1 (directora, 18:27Z).
 - **K179 y K208** (30 nov 18:02Z, según el Constructor, punta 567347b4): la manera 1 en 501cf0b5; k179.py 50 de 50 con las convenciones 7 y 4 (b7528864); el parche de mathcheck en 567347b4, d1 0 de 300. Revisión 2 revisa.

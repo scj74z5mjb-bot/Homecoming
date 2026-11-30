@@ -4,11 +4,11 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa → Constructor une → galería entera → Fable → Wil prueba en iPhone → beta-prueba.
 
-**Cuenta:** hay 66 filas abiertas (K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 36 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 14 no frenan la subida. 36 + 16 + 14 = 66.
+**Cuenta:** hay 67 filas abiertas (K219 se abrió a las 12:55 p. m.; K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 37 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 14 no frenan la subida. 37 + 16 + 14 = 67.
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: Kimi y el Constructor (4 de 36)
+## 0. Antes de Revisión: Kimi y el Constructor (4 de 37)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
@@ -17,7 +17,7 @@ Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
-## 1. Revisión revisa (11 de 36)
+## 1. Revisión revisa (12 de 37)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
@@ -25,33 +25,35 @@ Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada q
 |---|---|---|
 | Revisión 2 | K213 («¿Ya pagaste?» en columna a 320, b60be4bf y 25f97dcd), K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1; K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179) | 7 |
 | Revisión de siempre | En este orden: K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.). Además P206 y P207 (faltan los textos) y K203. | 4 |
+| Sin hilo dicho | K219 (el corredor de pruebas, 3d7a7829 y 8bdf5fd4; antes de la corrida de cierre) | 1 |
 
 Dos dependencias:
 
-## 2. La corrida de cierre (11 de 36)
+## 2. La corrida de cierre (11 de 37)
 
 Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos que no van a la lista «después»).
 
 - La corrida se hace una sola vez, sobre la punta que ya tenga K179 construida y revisada.
+- Preparada y sin correr (Constructor, 30 nov 12:55 p. m.): /mnt/project-files/constructor/2026-11-30-corrida-de-cierre/. Arranca con un SHA cuando la directora diga. Antes: K179 cerrada por Revisión 2, P139 y K218 cerradas por Revisión, el voto de K207 y la respuesta sobre la tanda 13. Tarda de 8 a 10 h.
 - La destraba el Constructor, cuando K179 quede arreglada y revisada (K202 quedó hecha a las 11:39 a. m.).
 - Después de la corrida, cada fila pasa por Revisión 2, por Wil si hay voto, y por Kimi si hay arreglo.
 
-## 3. Galería entera (1 de 36)
+## 3. Galería entera (1 de 37)
 
 K204 (la abre la directora el 30 nov a las 10:43 a. m.): fotos a 440 px, de día y de noche, de todas las hojas y estados; el revisor mira la galería entera (salvaguarda 4). Va después de la corrida de cierre y antes de Fable. La destraba el Constructor, después el revisor.
 
-## 4. Fable (2 de 36)
+## 4. Fable (2 de 37)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | K139 | La revisión de Fable de la v8. Espera que la rama de la v8 quede comprobada y que Wil fije el día de Fable. | El Constructor, después Wil (día) |
 | K165 | Unida y confirmada por Revisión. Solo falta que Fable la vea. | Fable, dentro de K139 |
 
-## 5. K156, el caché (1 de 36)
+## 5. K156, el caché (1 de 37)
 
 K156: subir el caché de app/sw.js con el commit que va justo antes de publicar la v8 (regla 3 del CLAUDE.md). Lo destraba el Constructor. La nota no dice más; la cola de Revisión la tiene en «sin aclarar» porque Revisión debería verla antes de publicar (lectura de Tablero).
 
-## 6. El iPhone de Wil (4 de 36)
+## 6. El iPhone de Wil (4 de 37)
 
 | Fila | Qué falta |
 |---|---|
@@ -62,7 +64,7 @@ K156: subir el caché de app/sw.js con el commit que va justo antes de publicar 
 
 Las destraba Wil, después de Fable.
 
-## 7. Tarjetas y fecha (2 de 36)
+## 7. Tarjetas y fecha (2 de 37)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
@@ -92,7 +94,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 ## Cuenta
 
-- Frenan la subida: 4 + 11 + 11 + 1 + 2 + 1 + 4 + 2 = 36.
+- Frenan la subida: 4 + 12 + 11 + 1 + 2 + 1 + 4 + 2 = 37.
 - Solo esperan la lista «después»: 16.
 - No frenan: 14. Sin aclarar: 0.
-- Total: 36 + 16 + 14 = 66.
+- Total: 37 + 16 + 14 = 67.

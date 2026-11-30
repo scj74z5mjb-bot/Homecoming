@@ -1212,3 +1212,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 18:30Z (la Revisión de siempre): P139 hecha (informe 2026-11-30-p139). Cinco detalles al Constructor sin tarjeta. Quedan 65.
 - 30 nov 18:30Z (la directora): K218, una fila para los cinco detalles de la revisión de P139 (Constructor); no frena. Quedan 66.
 - 30 nov 18:43Z (el Constructor, punta 4c416f78): K213 construida (columna a 320, 6v8.110), K218 (81c0171c) y K212 (arnés de v782) pasan a Revisión.
+- 30 nov 18:55Z (el Constructor, punta 8bdf5fd4): K219, el corredor de pruebas (los «pasa» del 29 nov con N=3 midieron poco). La corrida de cierre está preparada, sin correr; tarda de 8 a 10 h. Quedan 67.
