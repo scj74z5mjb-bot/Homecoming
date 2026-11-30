@@ -1174,3 +1174,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 14:30Z (según la directora): K202 para el hueco del paso 5, con el Constructor y la convención 3 de K179; Revisión 2 toma P176, P178, P196, K164, P038, K136 y K175.
 - 30 nov 14:50Z (según Revisión 2, decisión de la directora): la matemática de P196, de los barridos de rev761 (K136) y de n4_f3.py (K175) espera las palabras de Wil para xhigh, junto con K198.
 - 30 nov 14:31Z (según la directora): K201 no es (a), (b) ni (c); pasa al Constructor, que comprueba si la fila 22 de 6v8.1 la cubre.
+- 30 nov 14:36Z (según la directora y el Constructor, punta 6c2aec48): P199 y K200 pasan a Revisión; K201 a la sección 5, a nombre de Wil; K202 espera solo la convención 3 de K179; las 3 fallas f14 de bu_fila quedan marcadas viejas por clave.

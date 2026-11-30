@@ -16,7 +16,7 @@ Total: 71 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (26)
+## App · constructor v8 (23)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -31,7 +31,6 @@ Total: 71 filas abiertas o en curso.
 - K160: D5, punto 4: cambiar el pago después de tocar un camino
 - K162: M2: «falta 1 mes» a 1 px del borde
 - P194: Fecha al pie de la política
-- P199: El mensaje de error sale lejos del campo (en curso)
 - K123: 116-Q54: el saldo baja dos veces
 - P180: Sin PRO: «Lo que viene» al pie de Ajustes, con flechita (después de la capa 82)
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
@@ -41,9 +40,7 @@ Total: 71 filas abiertas o en curso.
 - P207: Una frase que no se entiende a la primera (en curso)
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K199: cazatest.py al día (6v8.96 y 6v8.98)
-- K200: p10.py y control_5_igual al día
 - K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
-- K201: 6v8.103 p5: ing-save y bg-save azules
 
 ## App + Revisión (0)
 
@@ -65,7 +62,7 @@ Total: 71 filas abiertas o en curso.
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 
-## Wil (17)
+## Wil (18)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -84,12 +81,13 @@ Total: 71 filas abiertas o en curso.
 - K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
 - K198: K134, la matemática: espera xhigh de Wil
 - P196: Lo básico: que se entienda cuánto queda (en curso)
+- K201: 6v8.103 p5: ing-save y bg-save azules
 
 ## Kimi (1)
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (12)
+## Revisión (14)
 
 - K190: k13-arte da 132 de 142 (antes verde)
 
@@ -106,4 +104,6 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 - K164: color.py falla en «estable» y «elegir»
 - P038: Textos de error nuevos de la v7.50 (en curso)
+- P199: El mensaje de error sale lejos del campo (en curso)
+- K200: p10.py y control_5_igual al día
 
