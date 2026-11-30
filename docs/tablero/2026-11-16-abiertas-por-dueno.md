@@ -13,7 +13,7 @@ Total: 54 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (28)
+## App · constructor v8 (29)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -43,6 +43,7 @@ Total: 54 filas abiertas o en curso.
 - K225: v7602: 53 px contra 48 en «Lo de más»
 - K230: descargaaviso.cjs lee las dos líneas de P205
 - K229: Préstamo rebajado de planilla restado dos veces (K196)
+- K228: Pólizas al comparar órdenes en el paso 4 (K192)
 
 ## App + Revisión (0)
 
@@ -59,12 +60,11 @@ Total: 54 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (4)
+## Wil (3)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
-- K228: Pólizas al comparar órdenes en el paso 4 (K192)
 
 ## Kimi (5)
 - K214: k101.cjs mide 0 renglones
