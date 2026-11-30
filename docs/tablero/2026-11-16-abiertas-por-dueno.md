@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 65 filas abiertas o en curso.
+Total: 66 filas abiertas o en curso.
 
 ## App (0)
 
@@ -81,10 +81,11 @@ Total: 65 filas abiertas o en curso.
 - K201: 6v8.103 p5: ing-save y bg-save azules
 - K207: Paso 2 con dos o más deudas sin respuesta (K179)
 
-## Kimi (3)
+## Kimi (4)
 - K214: k101.cjs mide 0 renglones
 - K215: achtest.py Ajustes compara 0 con 0
 - K216: destello.py: la máscara mide 0
+- K205: Prueba del pago extra «De lo que me llega al mes» (lo que quedó sin cubrir)
 
 
 ## Revisión (8)
@@ -95,7 +96,7 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
-- K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
+- K217: Huecos de la prueba de K188
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil
 - P196: Lo básico: que se entienda cuánto queda (en curso)
