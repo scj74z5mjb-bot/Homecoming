@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 67 filas abiertas o en curso.
+Total: 55 filas abiertas o en curso.
 
 ## App (0)
 
@@ -15,7 +15,7 @@ Total: 67 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (29)
+## App · constructor v8 (27)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -27,8 +27,6 @@ Total: 67 filas abiertas o en curso.
 - K154: A7: el ejemplo «cuotas» no suma el ahorro
 - K155: A10: «Te quedan» junto a «No alcanza»
 - K156: Subir el caché de sw.js antes de publicar la v8
-- K160: D5, punto 4: cambiar el pago después de tocar un camino
-- K162: M2: «falta 1 mes» a 1 px del borde
 - P194: Fecha al pie de la política
 - K123: 116-Q54: el saldo baja dos veces
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
@@ -57,30 +55,16 @@ Total: 67 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (3)
+## Directora (2)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
-- K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 
-## Wil (16)
+## Wil (3)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
-- K174: Nombre de la deuda en mayúsculas en «¿Ya pagaste?» (sección 5)
-- K101: «·» colgando en Deudas a 320 px (sección 5)
-- K177: Orden entre la pregunta de la tasa y la de K165 (sección 5, candidata)
-- K189: ¿ok_otras_filas_igual sale como prueba vieja? (sección 5)
-- K076: Nombres de modelo que ya estaban en el repo
-- K078: Sondas viejas de rev761 se caen
-- K191: 6e7 B y D: ¿ya decidido? (de H9; candidata a la sección 5)
-- K192: 6e5 D: ¿ya decidido? (de H9; candidata a la sección 5)
-- K194: Revisar los 6 consejos con ojo tico (de H9; candidata a la sección 5)
-- K195: Check-in mensual y correos del banco (después) (de H9; candidata a la sección 5)
-- K196: Las cinco preguntas de 6e9 B (de H9; candidata a la sección 5)
-- K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
-- K201: 6v8.103 p5: ing-save y bg-save azules
 
 ## Kimi (4)
 - K214: k101.cjs mide 0 renglones
@@ -89,7 +73,7 @@ Total: 67 filas abiertas o en curso.
 - K205: Prueba del pago extra «De lo que me llega al mes» (lo que quedó sin cubrir)
 
 
-## Revisión (8)
+## Revisión (12)
 
 
 
@@ -102,4 +86,8 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil
 - P196: Lo básico: que se entienda cuánto queda (en curso)
+- K191: 6e7 B y D: ¿ya decidido? (de H9; candidata a la sección 5)
+- K192: 6e5 D: ¿ya decidido? (de H9; candidata a la sección 5)
+- K196: Las cinco preguntas de 6e9 B (de H9; candidata a la sección 5)
+- K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
 

@@ -4,6 +4,35 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Regla 8 (Wil, 25 nov): Wil ve esta lista una vez, entera, y la aprueba con sus palabras. Mientras no la apruebe, cada candidata sigue abierta.
 
+Tarjeta a Wil (la directora, 30 nov 2:18 p. m.): cmsg_0133ZathTTJuAGqCPyYETvPGDDnFMQw9R8zKHDXDMjqq3d. La opción recomendada es «Apruebo menos esas cuatro», que deja fuera K191, K192, K196 y K197.
+
+## Voto de Wil (30 nov, 2:19 p. m.)
+
+Según la directora, Wil tocó «Apruebo menos esas cuatro» a las 2:19:03 p. m. Tablero leyó la tarjeta, pero no ve el toque. La tarjeta dice: «25 filas pasan a después de la beta. K191, K192, K196 y K197 te las traigo aparte, una vez, con lo que hace hoy la app.»
+
+**Las 25 que pasan a después de la beta:**
+
+12 son filas enteras, y su estado cambió a «después»: K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201.
+
+Las otras 13 son pedazos. Quedan anotadas en la nota de su fila o aquí:
+1. K179, convención 6, viñeta 3.
+2. K179, convención 8, frase final.
+3. K165, menor 4.
+4. K165, menor 5.
+5. El paso 5 en dólares.
+6. K157, los 24 bajos.
+7. K157, B057.
+8. K157, B028.
+9. privacy.html, línea 31.
+10. P119, la casilla de logros.
+11. P208 a 375 px.
+12. Girar el teléfono.
+13. K199, parte 3.
+
+Los pedazos 5, 9 y 12 no tienen fila; quedan solo en este archivo.
+
+**Las cuatro que quedan fuera:** K191, K192, K196 y K197. Siguen abiertas. Lo próximo es que la Revisión de siempre lea qué hace hoy la app en cada una. Después la directora le pone la tarjeta a Wil, una vez.
+
 **Cuenta:** 13 filas que Wil ya mandó a «después» desde el 24 nov, más 29 candidatas que esperan sus palabras: las 28 viñetas de la sección 5 y K166, que agrega Tablero porque su nota dice «que Wil conteste o que apruebe la lista». De las 29, 24 son cosas que la gente ve y 5 son solo pruebas o código. K157 cuenta como tres candidatas (los 24 bajos, B057 y B028), porque cada pedazo tiene su motivo.
 
 «Toca plata» quiere decir que cambia una cifra, o una frase sobre la plata. Es lectura de Tablero, salvo donde dice de quién es.
