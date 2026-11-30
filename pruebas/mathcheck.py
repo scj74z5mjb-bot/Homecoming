@@ -524,7 +524,13 @@ S.debts=ds.map(d=>({...d}));S.payments=ps.map(({hoy,...p})=>({...p,date:hoy?hoyI
         d1_n+=1; B=round(budget); cu=[d for d in ds if d['type']=='cuotas']; A=[d for d in ds if d['type']!='cuotas']
         NC=B-sum(due_min(d) for d in cu); sumA=sum(due_min(d) for d in A); R=NC-P; got={r[0]:r for r in rows}; want={}
         if to:
-            d1_modes['ask_to']+=1; ref=sim(ds,B,method); plan=split(ref[5],cobro_mes1(ds,B),termina(ds,ref[3])) if ref[5] else [due_min(d) for d in ds]
+            # 6v8.108 (K179; Wil 29 nov 18:46:15Z «Sí, ya lo tiene restado»; convención 3, Wil 30 nov 15:51:36Z, lectura 1): el pago es un pago regular
+            # de `to` este mes, ya restado de su saldo. Se parte con la tasa y la póliza de `to` (punto 3, con el tope de P2) y su capital va a la base
+            # del mes de `to` (convención 2). Antes el plan salía del saldo crudo y el pago bajaba dos veces lo que falta. El interés ya anotado (H4)
+            # cambia la fila a lo sumo en ₡1: la base ≈ S0, así que el interés del mes sobre la base es el del pago ± el redondeo.
+            d1_modes['ask_to']+=1; k=next(i for i,d in enumerate(ds) if d['id']==to); dt=ds[k]; ins=min(dt.get('ins',0) or 0,P) if dt['type']=='loan' else 0
+            it=est_interest((dt['balance']+P-ins)/(1+dt['apr']/1200),dt['apr'],cur); it=min(it,P-ins); bs=[dict(d) for d in ds]; bs[k]['balance']=cents(dt['balance']+P-it-ins)
+            ref=sim(bs,B,method); plan=split(ref[5],cobro_mes1(bs,B),termina(bs,ref[3])) if ref[5] else [due_min(d) for d in bs]
             for i,d in enumerate(ds): want[d['id']]=max(0,plan[i]-(P if d['id']==to else 0))
         elif R<=0:
             d1_modes['covered']+=1
