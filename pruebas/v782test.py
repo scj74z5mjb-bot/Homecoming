@@ -237,9 +237,13 @@ LEER = r"""(args)=>{
   const L=s=>N(s).toLowerCase();
   const R2=r=>[r.left,r.top,r.right,r.bottom].map(x=>Math.round(x*10)/10);
   const vis=e=>{if(!e||!e.getClientRects||!e.getClientRects().length)return false;const q=getComputedStyle(e);return q.display!=='none'&&q.visibility!=='hidden'&&+q.opacity>0};
-  const view=document.getElementById('view'),kids=[...view.children];
+  /* v8 (6v8.1 fila 1, Corredor): #view lleva la franja (.cr-franja, con el dato de la pestaña: en Progreso el tarrito) y la hoja (.cr-hoja, lo demás);
+     se leen los hijos de las dos, en orden, como antes los de #view (30 nov, pedido de la directora 18:26Z) */
+  const view=document.getElementById('view'),kids=[...view.children].flatMap(e=>e.classList.contains('cr-franja')||e.classList.contains('cr-hoja')?[...e.children]:[e]);
   const out={W:document.documentElement.clientWidth,H:innerHeight,doc_sw:document.documentElement.scrollWidth};
   out.i_jar=kids.findIndex(e=>e.classList.contains('jar-hero'));
+  /* fila 41 (Wil 17 nov 04:29:42Z, «Lo que llevás, sin stickers»): «Historial de pagos» sube en una tarjeta arriba de todo (#stkCard.v8-logros, capa 61) */
+  out.i_f41=kids.findIndex(e=>e.id==='stkCard'&&e.classList.contains('v8-logros'));
   const rxAh=/^(ahorro de emergencia|emergency savings)$/,rxLg=/^(tus logros|your achievements)/;
   const hasLeaf=(k,rx)=>[...k.querySelectorAll('*')].some(e=>vis(e)&&rx.test(L(e.textContent))&&![...e.children].some(c=>rx.test(L(c.textContent))));
   /* v7.111 · spec 6cb (7): la tarjeta #paysCard pasa a la fila «Historial de pagos ›» (`history`, texto que ya existía); se busca por su rótulo */
@@ -253,10 +257,10 @@ LEER = r"""(args)=>{
   const allEls=[...view.querySelectorAll('*')].filter(e=>rxLab.test(L(e.textContent))&&![...e.children].some(c=>rxLab.test(L(c.textContent))));
   out.n_etiquetas=allEls.length;
   const lab=allEls[0]||null;let card=null;
-  if(lab){card=lab.closest('#tuLista');if(!card){let e=lab;while(e&&e.parentElement!==view)e=e.parentElement;card=e}}
+  if(lab){card=lab.closest('#tuLista');if(!card){let e=lab;while(e&&e!==view&&!kids.includes(e))e=e.parentElement;card=e}}
   out.hay_tarjeta=!!card;
   if(!card)return out;
-  let bloque=card;while(bloque&&bloque.parentElement!==view)bloque=bloque.parentElement;
+  let bloque=card;while(bloque&&bloque!==view&&!kids.includes(bloque))bloque=bloque.parentElement;   /* v8: el bloque es uno de kids (hijo de la franja o de la hoja) */
   out.i_card=kids.indexOf(bloque);out.card_rect=R2(card.getBoundingClientRect());out.card_visible=vis(card);
   const cr=card.getBoundingClientRect();
   const els=[...card.querySelectorAll('*')].filter(vis);
@@ -437,7 +441,9 @@ def generales(E, M, lang, exp, con_fecha=True):
     n_pend, n_paid, total = len(E['pend']), len(E['paid']), E['total']
     # v7.111 · spec 6cb (orden de Progreso): 2. la tarjeta de las horas (#jarHero), 3. «Tus intereses» (sale si hay deudas o pagos, 6cb.4), 4. Tu lista,
     # 5. Ahorro de emergencia. Antes (6w.7) Tu lista iba justo después del tarrito; ahora entre «Tus intereses» y el ahorro (la clave conserva su nombre)
-    G['ok_lugar_entre_tarrito_y_ahorro'] = M['i_jar'] >= 0 and M['i_ahorro'] >= 0 and M.get('i_int', -1) == M['i_jar'] + 1 and M['i_card'] == M['i_int'] + 1 and M['i_ahorro'] == M['i_card'] + 1
+    # v8 · fila 41: entre el tarrito y «Tus intereses» puede ir la tarjeta «Historial de pagos» (sin pagos no sale, 6v8.85 punto 1); el resto del orden de 6cb sigue
+    tras_jar = M['i_jar'] + (1 if M.get('i_f41', -1) == M['i_jar'] + 1 and M['i_jar'] >= 0 else 0)
+    G['ok_lugar_entre_tarrito_y_ahorro'] = M['i_jar'] >= 0 and M['i_ahorro'] >= 0 and M.get('i_int', -1) == tras_jar + 1 and M['i_card'] == M['i_int'] + 1 and M['i_ahorro'] == M['i_card'] + 1
     G['ok_mismo_ancho_que_la_tarjeta_del_ahorro'] = bool(M['stk_rect']) and abs((M['card_rect'][2] - M['card_rect'][0]) - (M['stk_rect'][2] - M['stk_rect'][0])) <= 2 and abs(M['card_rect'][0] - M['stk_rect'][0]) <= 2
     G['ok_rotulo_arriba_izquierda'] = bool(M['rotulo']['es_el_primero']) and M['rotulo']['txt'].lower() == T['lista'].lower() and M['rotulo']['rect'][0] < (M['card_rect'][0] + M['card_rect'][2]) / 2
     # contador
@@ -1122,8 +1128,15 @@ async def c19_gastos_del_ano(b):
             G[f'ok_filas_de_gastos_escondidas_{k}'] = all(c == 0 for c in V['nombres'])
             G[f'ok_agregar_gasto_se_queda_{k}'] = V['agregar']
             # al tocar, la lista aparece con los {n} gastos (en la hoja o en la pantalla), con su monto
-            if V['fila']:
-                await tocar(pg, esp)
+            # v8 · fila 35 (Wil 14 nov 07:01:52Z): con gastos del año, #yearlyCard sale de Tu plata (.tp-fuera) y la lista se abre con la fila
+            # «Gastos del año» de «Tu mes» (.row-btn[data-scroll=yearlyCard]), como en v7702 (K206); «Ver los {n} gastos del año ›» es VIEJA (LEEME, pieza C)
+            fuera35 = await pg.evaluate("()=>{const y=document.getElementById('yearlyCard');return !!(y&&y.classList.contains('tp-fuera'))}")
+            if V['fila'] or fuera35:
+                if fuera35:
+                    fila35 = pg.locator('.row-btn[data-scroll="yearlyCard"]:visible').first
+                    await fila35.scroll_into_view_if_needed(); await fila35.click(); await pg.wait_for_timeout(600)
+                else:
+                    await tocar(pg, esp)
                 R = await pg.evaluate("(a)=>{" + H + r"""const sh=document.getElementById('sheet');const open=!!sh&&sh.classList.contains('open');const root=open?sh:view;
                   return {abre_hoja:open,nombres:a.names.map(n=>incT(root,n).length),montos:a.montos.map(m=>incT(root,m).length>0),txt:N(root.innerText).slice(0,300)}}""", {'names': X['nombres'], 'montos': X['montos']})
                 G[f'ok_al_tocar_salen_los_{n}_gastos_{k}'] = all(c >= 1 for c in R['nombres']) and all(R['montos']) and len(R['nombres']) == n
@@ -1168,7 +1181,7 @@ async def c20_progreso_ahorro(b):
                 else:
                     sig_esp = None
                 ent_esp = Z['fl_open'] + str(Z['n'])
-                P = await pg.evaluate("(a)=>{" + H + r"""const l=a.l;const kids=[...view.children];const o={};
+                P = await pg.evaluate("(a)=>{" + H + r"""const l=a.l;const kids=[...view.children].flatMap(e=>e.classList.contains('cr-franja')||e.classList.contains('cr-hoja')?[...e.children]:[e]);const o={};   /* v8: hijos de la franja y de la hoja (fila 1) */
                   const idx=rx=>kids.findIndex(k=>[...k.querySelectorAll('*')].some(e=>vis(e)&&rx.test(L(e.textContent))&&![...e.children].some(c=>rx.test(L(c.textContent)))));
                   o.i_lista=idx(/^(tu lista|your list)$/);o.i_ahorro=idx(new RegExp('^'+L(l.eb_fund)+'$'));o.i_logros=idx(/^(tus logros|your achievements)/);o.i_pays=idx(/^(historial de pagos|payment history)$/);o.i_jar=kids.findIndex(k=>k.classList.contains('jar-hero'));
                   o.i_int=idx(/^(tus intereses|your interest)$/); /* v7.111 · 6cb: «Tus intereses» entre las horas y Tu lista; el historial es una fila */
@@ -1225,10 +1238,12 @@ async def c20_progreso_ahorro(b):
         try:
             for tema in ('light', 'dark'):
                 await montar(pg2, 'es', tema)
-                d = await pg2.evaluate("()=>{" + H + r"""const kids=[...view.children];const idx=rx=>kids.findIndex(k=>[...k.querySelectorAll('*')].some(e=>vis(e)&&rx.test(L(e.textContent))&&![...e.children].some(c=>rx.test(L(c.textContent)))));
-                    const ids=[idx(/^(tu lista|your list)$/),idx(/^(ahorro de emergencia|emergency savings)$/),idx(/^(tus logros|your achievements)/)].filter(i=>i>=0);
-                    return {f:ids.flatMap(i=>fuera(kids[i])),n:ids.length,sw:document.documentElement.scrollWidth}}""")
-                G[f'ok_320_{tema}_nada_fuera_en_progreso'] = d['n'] == 3 and not d['f'] and d['sw'] <= 321
+                d = await pg2.evaluate("()=>{" + H + r"""const kids=[...view.children].flatMap(e=>e.classList.contains('cr-franja')||e.classList.contains('cr-hoja')?[...e.children]:[e]);const idx=rx=>kids.findIndex(k=>[...k.querySelectorAll('*')].some(e=>vis(e)&&rx.test(L(e.textContent))&&![...e.children].some(c=>rx.test(L(c.textContent)))));
+                    const il=idx(/^(tu lista|your list)$/),ia=idx(/^(ahorro de emergencia|emergency savings)$/);
+                    const ids=[il,ia,idx(/^(tus logros|your achievements)/)].filter(i=>i>=0);
+                    return {f:ids.flatMap(i=>fuera(kids[i])),n:ids.length,la:il>=0&&ia>=0,sw:document.documentElement.scrollWidth}}""")
+                # v8 · 6v8.85: «Tus logros» ya no sale; se piden Tu lista y el ahorro (antes, las tres tarjetas) y que nada se salga
+                G[f'ok_320_{tema}_nada_fuera_en_progreso'] = d['la'] and not d['f'] and d['sw'] <= 321
         finally:
             await ctx2.close()
         return caso('c20_progreso_ahorro', G, med, errs)
