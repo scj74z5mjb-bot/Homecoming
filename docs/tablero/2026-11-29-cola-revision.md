@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 36 de 71 abiertas esperan un informe de Revisión.**
+**Total: 30 de 66 abiertas esperan un informe de Revisión.**
 - 29 la tienen como lo próximo.
 - 20 la tienen después de otro paso.
 - 2 tienen el paso que sigue sin aclarar.
@@ -20,26 +20,22 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 - **Revisión 2 (hilo nuevo):** K116, K171, K173 y K133 quedaron hechas el 30 nov a las 14:29Z. Cola nueva (directora, 14:30Z): P176, P178, K164, P038, K136 y K175, en high. P196 pasó a esperar a Wil (14:50Z). Los 15 pedidos y las 6 votadas quedaron vistos a las 22:37Z. También tiene K179, que espera tarjeta. Antes:
   - K040, K102, K104, K105, K115 a K121 ya tienen informe (08:12Z, 09:15Z y 10:16Z) (según la directora, el «dale tomá la rienda vos» de Wil, 07:22:41Z, es su sí a xhigh para las tres);
   - la tanda 4 de Kimi ya no tiene filas en la A.
-- **Revisión de siempre:** desde el 30 nov 13:39Z (directora, tras el barrido de hoy, /mnt/project-files/barrido/2026-11-30.md) revisa las 7 filas de la sección A que no tenían hilo: P180, K190, K187, P193, K188, K134 y P209. K063 quedó medida a las 21:27Z y pasó a la directora. K186 quedó hecha a las 22:44Z; K187 y K188 volvieron al Constructor. Después, la tanda 3 de K157, cuando esté la corrida de cierre del Constructor. K117, K168, K178 y la unión de K165 quedaron confirmadas a las 16:19Z, y K176 a las 17:29Z.
+- **Revisión de siempre:** el 30 nov a las 15:38Z entregó las 7 (/mnt/project-files/revision/2026-11-30-siete-filas/INFORME.md): P180, K187, P193, K134 y P209 hechas, K190 hecha (es entorno, no la app), K188 a la directora por la regla 12. Antes, desde el 30 nov 13:39Z (directora, tras el barrido de hoy, /mnt/project-files/barrido/2026-11-30.md) revisa las 7 filas de la sección A que no tenían hilo: P180, K190, K187, P193, K188, K134 y P209. K063 quedó medida a las 21:27Z y pasó a la directora. K186 quedó hecha a las 22:44Z; K187 y K188 volvieron al Constructor. Después, la tanda 3 de K157, cuando esté la corrida de cierre del Constructor. K117, K168, K178 y la unión de K165 quedaron confirmadas a las 16:19Z, y K176 a las 17:29Z.
 - **Secciones B y C (20, sin contar K157):** espera al Constructor. No tienen hilo de Revisión hasta que el Constructor termine la corrida, según la directora (07:24Z).
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (18)
+## A. Revisión es lo próximo (11)
 
 **Construidas en la v8 y sin informe:**
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
-**P180** (22:39Z): el código está en 44a1a9c4 y el spec en bab564a0. Le falta el informe de Revisión.
 
-- **K190** (21:54Z): k13-arte da 132 de 142 en la tanda 12, y antes estaba en verde. Lo mira Revisión.
 - **P206, P207 y K199** (30 nov 14:45Z, según el Constructor, punta 2512b6b6): P206 y P207 con frases2.cjs, 792 de 792 (728d72a6); K199 con cazatest.py, TODO PASA, 81 escenarios y 760 comparaciones (2512b6b6). Falta el informe de Revisión.
 - **P199 y K200** (30 nov 14:35Z, según el Constructor, punta cf8060a2): P199 con errcampo, 840 de 840 (6a6960a5); K200 con p10.py al día, 52 de 58 (1715941e), y la ayuda de control_5_igual (cf8060a2). Falta el informe de Revisión.
-- **K187 y P193** (30 nov 13:08Z, según el Constructor): K187 con 6v8.107 punto 5 y v7661 L (d3b7bffe, baf872a1); P193 con donar.cjs, 413 de 413 (7bdf44d8). Falta el informe de Revisión.
 - **P176, P178, K164, P038, K136 y K175** (30 nov 14:02Z, según el Constructor, punta c3657537): P176 y P178 con sinpro.cjs, 672 de 672 (f81f23b2); K164 con color.py, 2 de 2; P038 con bu_medidas (letra angosta) 8 de 8, bu_salario 6 de 6 y bu_topes 44 de 44 (las de dos teléfonos esperan a Wil; bu_fila, a la directora); K136 y K175: la tanda 12 unida en c3657537 con R2 y R3. Falta el informe de Revisión. Revisión 2 las revisa en high; lo de matemática de K136 y K175 (los barridos de rev761 y n4_f3.py) espera las palabras de Wil para xhigh (14:50Z).
-- **K188, K134 y P209** (23:07Z, según el Constructor): K188 construida en 9befe5b0 (k188_letra_tarde 48 de 48); K134 hecha en 21d95773 a 42401078; P209, el CLAUDE.md con el puntero, en de8150d7. Falta el informe de Revisión.
 
-## B. Revisión va después de otro paso (16)
+## B. Revisión va después de otro paso (17)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11). La corrida de cierre la destraban Revisión 2 (K181 y K182, confirmadas a las 18:07Z), Wil (K180 y K179; votadas a las 18:46Z: K180 después de la beta, K179 al Constructor) y la tanda 12 de Kimi (entera a las 23:02Z; falta que Revisión la revise y que el Constructor la una). Ahora espera K179 construida y revisada (17:33Z, según la directora), en ese orden según el Constructor (17:47Z). K180 y K179 pueden traer cambios de matemática.
@@ -51,16 +47,16 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - P210: el spec y la construcción.
 - P194: el día de la beta.
 - K179 (Wil 18:46:15Z, «Sí, ya lo tiene restado»): el spec 6v8.108 está en 4df4da5a. Revisión 2 comprueba las convenciones; la convención (3) va a tarjeta de la directora y después a Wil. Recién entonces construye el Constructor, y Revisión 2 revisa en xhigh.
-- K188 pasó a la sección A el 29 nov a las 23:07Z, y K187 y P193 el 30 nov a las 13:08Z.
+- K203 (30 nov 15:38Z, la Revisión de siempre): tres propuestas de prueba (P180, P193 y K134). Las hace el Constructor y después confirma Revisión.
 
 ## C. Sin aclarar (2)
 - **K128:** H9 en dólares. La nota dice «la construye Kimi en la tanda 6; Revisión revisa antes de unir». Según la memoria, las tandas 6 a 9 ya están unidas. No sé si Revisión ya la revisó.
 - **K156:** el caché de sw.js. Espera solo al constructor, pero Revisión lo tiene que ver antes de publicar.
 
-## Las 35 que no esperan a Revisión
+## Las 36 que no esperan a Revisión
 
 - **Esperan a Wil:** K201 (7 hojas que guardan en azul; candidata a la sección 5 desde las 14:36Z), P196 (cuenta196.cjs es matemática: las palabras para xhigh; 30 nov 14:50Z), K198 (la matemática de K134: las palabras para xhigh; 30 nov 13:46Z), P212, P190, K160, K162, K166, K174, K101 y K177 (las tres en la sección 5; K177 desde las 14:52Z), K189 (¿ok_otras_filas_igual sale como vieja?, sección 5), K076, K078, K191, K192, K194, K195, K196 y K197 (candidatas a la sección 5 desde las 23:07Z), y K179 (tarjeta cuando Wil vuelva). K169 pasó a después de la beta (08:16:28Z). K172 pasó a después de la beta (18:46:10Z). K180 pasó a después de la beta (18:46:34Z). K185 quedó hecha con el voto de Wil (18:46:38Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
 - **Esperan a Diseño o a Fable:** K165 (unida y confirmada por Revisión a las 16:19Z; falta Fable), K139, P133, P134, P137 y P169.
 - **Esperan al constructor o a App, sin pasar por Revisión:** K202 (el paso 5 con el pago de la bienvenida: la 542 lo cubre por 6v8.108 convención 2; espera el voto de Wil sobre la convención 3 de K179; se construye junto), K063 (frena la beta según la directora; arreglar k063test l. 421 y contar cuántas de las 31 rojas cubre la tanda 12), K184 (sonda49, con P187; espera que se encienda el respaldo), K167. K077 y K193 quedaron hechas a las 23:07Z.
-- **Esperan a la directora:** P119 (tarjeta con dos textos: «tus logros» y «Ver con datos de ejemplo»), y P139 (tarjeta: la política habla de un respaldo que la beta no ofrece).
+- **Esperan a la directora:** K188 (regla 12: arreglo, prueba y revisión de la misma cabeza; ¿otra mirada?; 30 nov 15:38Z), P119 (tarjeta con dos textos: «tus logros» y «Ver con datos de ejemplo»), y P139 (tarjeta: la política habla de un respaldo que la beta no ofrece).
 - **Coordinación o fuera de la app:** P191, P188 y P216 (barrido, el rápido contra el intermedio). P214 y P215 quedaron hechas a las 07:44Z y 07:47Z. P213, el barrido, quedó hecha a las 07:29Z.

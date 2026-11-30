@@ -1177,3 +1177,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 14:36Z (según la directora y el Constructor, punta 6c2aec48): P199 y K200 pasan a Revisión; K201 a la sección 5, a nombre de Wil; K202 espera solo la convención 3 de K179; las 3 fallas f14 de bu_fila quedan marcadas viejas por clave.
 - 30 nov 14:45Z (según el Constructor, punta 2512b6b6): P206, P207 y K199 pasan a Revisión; cazatest.py TODO PASA.
 - 30 nov 14:48Z (según el Constructor, punta 6fd81689): el Constructor espera a Wil (convención 3 de K179); 6v8.89 punto 3 corregido en el spec, va a Revisión 2.
+- 30 nov 15:38Z (según la Revisión de siempre): P180, K187, P193, K134 y P209 hechas; K190 hecha, es entorno y no la app; K188 cumple pero va a la directora por la regla 12; K203 junta tres propuestas de prueba; K198 suma 22 mutantes de v770 y el retiro de m08. Quedan 66.

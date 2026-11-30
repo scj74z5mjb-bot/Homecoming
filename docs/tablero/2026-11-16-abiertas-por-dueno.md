@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 71 filas abiertas o en curso.
+Total: 66 filas abiertas o en curso.
 
 ## App (0)
 
@@ -32,12 +32,12 @@ Total: 71 filas abiertas o en curso.
 - K162: M2: «falta 1 mes» a 1 px del borde
 - P194: Fecha al pie de la política
 - K123: 116-Q54: el saldo baja dos veces
-- P180: Sin PRO: «Lo que viene» al pie de Ajustes, con flechita (después de la capa 82)
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K165: Primera deuda tras quedarse sin ninguna: unida y confirmada por Revisión; espera a Fable
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
+- K203: Tres propuestas de prueba (P180, P193, K134)
 
 ## App + Revisión (0)
 
@@ -49,7 +49,7 @@ Total: 71 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (7)
+## Directora (8)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
@@ -58,6 +58,7 @@ Total: 71 filas abiertas o en curso.
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
+- K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
 
 ## Wil (18)
 
@@ -84,17 +85,11 @@ Total: 71 filas abiertas o en curso.
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (17)
+## Revisión (11)
 
-- K190: k13-arte da 132 de 142 (antes verde)
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
-- K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
-- P209: Aplicar la auditoría de las instrucciones (en curso)
-- K134: Pruebas viejas que rompió «Sin PRO»
-- K187: Historial: el fondo del pago marcado; falta la excepción del anillo en el spec y el caso de 3 filas
-- P193: Donar en Ajustes: nunca cortada
 - P176: Beta gratis con todo el PRO prendido
 - P178: «Lo básico» sin grupos: número y barra
 - K136: Kimi: diagnóstico solo de pruebas (444 casos, bu_todo.py, camino44) (en curso) (tanda 12 unida en c3657537)
