@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 64 filas abiertas o en curso.
+Total: 63 filas abiertas o en curso.
 
 ## App (0)
 
@@ -81,7 +81,7 @@ Total: 64 filas abiertas o en curso.
 - K205: Prueba del pago extra «De lo que me llega al mes»
 
 
-## Revisión (13)
+## Revisión (12)
 
 
 
@@ -98,5 +98,4 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil
 - P196: Lo básico: que se entienda cuánto queda (en curso)
-- P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 

@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 32 de 64 abiertas esperan un informe de Revisión.**
-- 13 la tienen como lo próximo.
+**Total: 31 de 63 abiertas esperan un informe de Revisión.**
+- 12 la tienen como lo próximo.
 - 18 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -25,10 +25,9 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (13)
+## A. Revisión es lo próximo (12)
 
 **Construidas en la v8 y sin informe:**
-- **P119** (30 nov 16:55Z, según el Constructor, punta 038527b0): la encuesta sin «Tus logros» y la guía sin «Ver con datos de ejemplo» (spec 6v8.109; p119 9 de 9). La directora lo da por cubierto por dos votos y se lo avisa a Wil.
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 

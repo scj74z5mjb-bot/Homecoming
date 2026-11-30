@@ -1197,3 +1197,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 17:39Z (Revisión 2, informe de K179 y K202): K202 hecha; K179 calza en la matemática y espera el hallazgo 1 (la directora decide el caso de dos o más deudas). Se abre K206, v7702test.py 0 de 13.
 - 30 nov 17:39Z (la directora): K179 no se cierra; el Constructor construye la manera 1. Se abren K207 (Wil, tarjeta: dos o más deudas sin respuesta) y K208 (pruebas de las convenciones 7 y 4). K206 al Constructor. Quedan 64.
 - 30 nov 17:45Z (el Constructor, punta 42445ada): K200 deja vieja la clave de p10 en azul; 03f2a6b5 pone en el spec el borde de ₡0,5 sin salario (P206); P207 parte 3 construida en 027156df y cabad6cd. El hueco de cazatest con K165 va a la lista «después».
+- 30 nov 17:53Z (la Revisión de siempre): P119 hecha (informe 2026-11-30-p119). Candidata nueva a la sección 5: la casilla de logros no vuelve sola al encender los logros. Quedan 63.

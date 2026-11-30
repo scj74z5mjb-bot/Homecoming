@@ -4,7 +4,7 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Regla 8 (Wil, 25 nov): Wil ve esta lista una vez, entera, y la aprueba con sus palabras. Mientras no la apruebe, cada candidata sigue abierta.
 
-**Cuenta:** 13 filas que Wil ya mandó a «después» desde el 24 nov, más 28 candidatas que esperan sus palabras: las 27 viñetas de la sección 5 y K166, que agrega Tablero porque su nota dice «que Wil conteste o que apruebe la lista». De las 28, 23 son cosas que la gente ve y 5 son solo pruebas o código. K157 cuenta como tres candidatas (los 24 bajos, B057 y B028), porque cada pedazo tiene su motivo.
+**Cuenta:** 13 filas que Wil ya mandó a «después» desde el 24 nov, más 29 candidatas que esperan sus palabras: las 28 viñetas de la sección 5 y K166, que agrega Tablero porque su nota dice «que Wil conteste o que apruebe la lista». De las 29, 24 son cosas que la gente ve y 5 son solo pruebas o código. K157 cuenta como tres candidatas (los 24 bajos, B057 y B028), porque cada pedazo tiene su motivo.
 
 «Toca plata» quiere decir que cambia una cifra, o una frase sobre la plata. Es lectura de Tablero, salvo donde dice de quién es.
 
@@ -39,9 +39,9 @@ Tablero no vio ningún toque. Los de K145, K146 y K158 los relayó el constructo
 
 P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el voto del 25 nov 8:50 a. m., y rehacer los stickers sigue en «después». Si la directora la quiere en la lista, se agrega. Los ids de las tarjetas están en cada fila de PENDIENTES.md.
 
-## Parte 2. Candidatas que esperan las palabras de Wil (28)
+## Parte 2. Candidatas que esperan las palabras de Wil (29)
 
-### Lo que ve la gente (23)
+### Lo que ve la gente (24)
 
 **Tocan plata (9):**
 
@@ -57,7 +57,7 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 | K196 | Las cinco preguntas abiertas de «Tu plata» (6e9 B). Lectura de Tablero: el estado HECHO de W49 no es un voto. Según la fila, el Constructor no releyó las cinco y D8 contestó la 2. | Tablero |
 | K197 | La semana se calcula como lo básico × 12 ÷ 52, y las monedas del tarrito llevan ¢. Se construyó sin un voto que el Constructor hallara. | La directora, 29 nov 5:07 p. m. |
 
-**No tocan plata (14):**
+**No tocan plata (15):**
 
 | Candidata | Qué ve la persona | Fuente |
 |---|---|---|
@@ -72,6 +72,7 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 | K166 | Sin deudas, el recorrido de Deudas no tiene el paso «Tu plan». | Tablero (su nota: «que Wil conteste o que apruebe la lista») |
 | K201 | 7 hojas guardan con el botón azul en vez del albaricoque. | La directora, 30 nov 8:36 a. m. |
 | privacy.html, línea 31 | En inglés, «There is no analytics, advertising or tracking cookies»; debería decir «There are no». Es texto votado. | El Constructor, 30 nov 10:55 a. m. |
+| P119, la casilla de logros | Cuando se enciendan los logros, la casilla «Tus logros» de la encuesta no vuelve sola, porque no depende de __v8Logros. | La Revisión de siempre, 30 nov 11:53 a. m. |
 | P208 a 375 px | En «Tus horas» con «Otro número», el botón queda 8 px abajo del borde y la página se puede bajar. | Revisión 2 (informe de los pedidos); llegó a la lista el 29 nov 4:37 p. m. |
 | Girar el teléfono | Una cifra medida a 440 px puede quedar grande a 320 px hasta que algo redibuje la pantalla. No está medido. | Revisión 2, leído en el código |
 | K194 | Revisar los 6 consejos con ojo tico. Algunos consejos hablan de plata, pero no cambian cifras. | La directora, 29 nov 5:07 p. m. |
@@ -89,7 +90,7 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 ## Cómo se cuenta
 
 - Parte 1: 11 + 2 = 13 filas, ya en «después» con su voto.
-- Parte 2: 9 que tocan plata + 14 que no + 5 de pruebas o código = 28 candidatas.
+- Parte 2: 9 que tocan plata + 15 que no + 5 de pruebas o código = 29 candidatas.
 
 ## Notas para la directora
 
