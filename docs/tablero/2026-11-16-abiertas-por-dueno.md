@@ -37,7 +37,7 @@ Total: 66 filas abiertas o en curso.
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
-- K203: Tres propuestas de prueba (P180, P193, K134)
+- K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 
 ## App + Revisión (0)
 
@@ -49,14 +49,13 @@ Total: 66 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (7)
+## Directora (6)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
 - K167: ysi_azar.py de rev761 falla en el pago extra
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
-- K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 
 ## Wil (18)
@@ -84,7 +83,7 @@ Total: 66 filas abiertas o en curso.
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (12)
+## Revisión (13)
 
 
 
@@ -101,4 +100,5 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - P207: Una frase que no se entiende a la primera (en curso)
 - K199: cazatest.py al día (6v8.96 y 6v8.98)
 - K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
+- K203: Tres propuestas de prueba (P180, P193, K134)
 
