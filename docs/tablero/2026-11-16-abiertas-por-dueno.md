@@ -35,7 +35,7 @@ Total: 54 filas abiertas o en curso.
 - K206: v7702test.py 0 de 13 (#yrSee)
 - K209: color.py sin dcol_t_onb
 - K210: k5-extra: tres claves y la fila 22
-- K211: pago_extra.py 47 de 159, arnés al día
+- K232: huecos de prueba de K211 para el Constructor, después de la corrida
 - K212: v782test.py: clasificar 80 claves
 - K231: detalles de K213 para el Constructor, después de la corrida
 - K207: Paso 2 con dos o más deudas sin respuesta (K179): «No avisar hasta saber»

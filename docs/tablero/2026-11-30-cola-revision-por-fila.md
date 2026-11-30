@@ -1,6 +1,6 @@
 # Cola de Revisión, fila por fila · 30 nov 2026, 2:55 p. m. CR
 
-**Al día a las 3:14 p. m.:** K213 quedó hecha con el informe de Revisión 3 y sale de la tabla. Sus cuatro detalles van a K231, que no frena y no espera Revisión. Antes, a las 3:12 p. m.: se suma K230 (bf8201f4), que va con P205. Antes, a las 3:08 p. m.: P177 y P205 ya estaban construidas, en 9027bdda y 321ceefe, y las toma la Revisión de siempre. Antes, a las 3:04 p. m.: K227 (2:59 p. m.) y K221 (3:00 p. m.) quedaron hechas. K228 y K229 ya se midieron y pasaron a tarjeta de Wil (3:03 p. m.). Las cuatro salen de la tabla. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
+**Al día a las 3:17 p. m.:** K211 quedó hecha con el informe de Revisión 3 y sale de la tabla. Sus huecos de prueba van a K232, que no frena. Antes, a las 3:14 p. m.: K213 quedó hecha con el informe de Revisión 3 y sale de la tabla. Sus cuatro detalles van a K231, que no frena y no espera Revisión. Antes, a las 3:12 p. m.: se suma K230 (bf8201f4), que va con P205. Antes, a las 3:08 p. m.: P177 y P205 ya estaban construidas, en 9027bdda y 321ceefe, y las toma la Revisión de siempre. Antes, a las 3:04 p. m.: K227 (2:59 p. m.) y K221 (3:00 p. m.) quedaron hechas. K228 y K229 ya se midieron y pasaron a tarjeta de Wil (3:03 p. m.). Las cuatro salen de la tabla. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero, commit 7c872402) y de `2026-11-30-bloquean-beta-prueba.md`. Hay 36 filas que esperan un informe de Revisión, de 55 abiertas. K216 sale nombrada en la cola, pero es de Kimi y no cuenta.
 
@@ -12,13 +12,12 @@ Columnas:
 
 ## Frenan la subida (29)
 
-### Construidas y listas para revisar (8)
+### Construidas y listas para revisar (7)
 
 | Fila | Qué es | ¿Matemática? | ¿Quién la revisa hoy? | ¿Construida? |
 |---|---|---|---|---|
 | K207 | Con dos o más deudas y sin respuesta, el paso 2 no avisa hasta saber; incluye owedAll | Sí, xhigh con referencia aparte | Revisión 2 (empezó a las 2:37 p. m.) | Sí, ccc89828 |
 | K206 | v7702test.py al día (daba 0 de 13) | No | Revisión 3 (desde las 2:55 p. m.) | Sí, b9c06d8f |
-| K211 | pago_extra.py al día; tiene claves de plata | Toca cifras (es una prueba) | Revisión 3 (desde las 2:55 p. m.) | Sí, 330e5f57 |
 | P196 | La hoja «Lo básico», para que se entienda cuánto queda | Sí, high (con el sí de Wil) | Revisión 2 | Sí, 6ae8ce60 |
 | K175 | Pruebas que contestan «De otro lado» antes del pago extra, y la cuenta de ysi_azar contra modelo.py | Sí, high | Revisión 2 | Sí, 759e9486 |
 | P206 | «Lo que te queda» con texto sencillo, partes (1) y (2) | No | Revisión 3 (desde las 2:55 p. m.) | Sí, 0eb8a11f, 725b26bb y 03f2a6b5 |
