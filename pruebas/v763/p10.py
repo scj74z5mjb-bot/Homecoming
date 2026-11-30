@@ -6,8 +6,11 @@ Qué mide, de día y de noche (S.theme 'light' y 'dark', con el color_scheme igu
     (uno solo desde la v7.64, P23; en la v7.63, tres, uno por deuda), el de yv_paid_btn («Ya lo pagué») en la hoja del gasto del año y el de confirm_pay («Anotar el pago») en la hoja que
     abre «Ya pagué»: fondo calculado = el color de var(--apricot), letra = el de var(--on-apricot), y contraste WCAG ≥ 4,5:1 medido con esos
     colores calculados (no con los tokens escritos);
-  - los botones principales que no son de pagar siguen en var(--cta): «Anotar el pago extra» (confirm_extra), «Guardar» de «Cuánto pago al mes»
-    (data-action=budget-save) y «Guardar» de lo básico (data-action=ess-save);
+  - «Anotar el pago extra» (confirm_extra) sigue en var(--cta);
+  - desde la v8, 6v8.103 (K173; fila 22 de 6v8.1, Wil 13 nov 03:29:09Z, «un solo botón albaricoque: el que guarda»): «Guardar» de «Cuánto pago al mes»
+    (data-action=budget-save) y «Guardar» de lo básico (data-action=ess-save) van en albaricoque, fondo var(--apricot) y letra var(--on-apricot)
+    (antes, regla 6m.10, seguían en --cta; Revisión 2, 30 nov). La hoja de lo básico se abre con shEss(): en la v8 «Lo básico» de Tu plata abre
+    la hoja de 6v8.61, que no tiene ese botón (como en v7116/k173_guardar.py);
   - el token: var(--apricot) calculado sigue siendo #F1B38C y var(--on-apricot) #252B3A, de día y de noche (CLAUDE.md, «Diseño»).
 Control: en Hoy hay un «Ya pagué», en «Pagos de este mes» uno (tres filas, un solo botón), en el gasto del año un «Ya lo pagué» y en la hoja de pagar un «Anotar el pago»
 (si no se encuentran, el caso falla por eso y no por el color).
@@ -84,7 +87,7 @@ async def caso(nueva):
         R[f'ok_control_{tema}_hoja_ya_pague_abre'] = await abrir_hoja(pg, 'ya_pague')
         mirar('hoja_ya_pague_anotar_el_pago', await pg.evaluate(BOTONES_JS, 'confirm_pay'), 1)
         await cerrar_hoja(pg)
-        # los demás botones principales siguen azules
+        # «Anotar el pago extra» sigue azul; «Guardar» de «Cuánto pago al mes» y de lo básico, albaricoque (6v8.103)
         azules = {}
         if await abrir_hoja(pg, 'plata_extra'):
             azules['anotar_el_pago_extra'] = await pg.evaluate(BOTONES_JS, 'confirm_extra')
@@ -92,13 +95,17 @@ async def caso(nueva):
         if await abrir_hoja(pg, 'pago_al_mes'):
             azules['guardar_pago_al_mes'] = await pg.evaluate(BOTON_ACCION_JS, 'budget-save')
         await cerrar_hoja(pg)
-        if await abrir_hoja(pg, 'lo_basico'):
-            azules['guardar_lo_basico'] = await pg.evaluate(BOTON_ACCION_JS, 'ess-save')
+        await pg.evaluate("()=>{closeSheet(true);shEss()}"); await pg.wait_for_timeout(700)
+        azules['guardar_lo_basico'] = await pg.evaluate(BOTON_ACCION_JS, 'ess-save')
         await cerrar_hoja(pg)
+        GUARDAN = ('guardar_pago_al_mes', 'guardar_lo_basico')   # 6v8.103 punto 1
         for k, L in azules.items():
             R[f'info_{tema}_{k}'] = L
             R[f'ok_control_{tema}_{k}_esta'] = bool(L)
-            R[f'ok_{tema}_{k}_sigue_azul'] = bool(L) and all(mismo_color(b['fondo'], cta) for b in L)
+            if k in GUARDAN:
+                R[f'ok_{tema}_{k}_albaricoque'] = bool(L) and all(mismo_color(b['fondo'], apr) and mismo_color(b['letra'], onapr) for b in L)
+            else:
+                R[f'ok_{tema}_{k}_sigue_azul'] = bool(L) and all(mismo_color(b['fondo'], cta) for b in L)
         R[f'ok_control_{tema}_los_tres_azules_medidos'] = len(azules) == 3
         R[f'errores_{tema}'] = errs; await ctx.close()
     return R
