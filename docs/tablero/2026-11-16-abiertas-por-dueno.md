@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 54 filas abiertas o en curso.
+Total: 55 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,7 @@ Total: 54 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (29)
+## App · constructor v8 (30)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -43,6 +43,7 @@ Total: 54 filas abiertas o en curso.
 - K225: v7602: 53 px contra 48 en «Lo de más»
 - K230: descargaaviso.cjs lee las dos líneas de P205
 - K229: Préstamo rebajado de planilla restado dos veces (K196)
+- K233: Cuatro pruebas Python rojas con «No se pudo guardar»
 - K228: Pólizas al comparar órdenes en el paso 4 (K192)
 
 ## App + Revisión (0)
