@@ -15,7 +15,7 @@ Total: 63 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (22)
+## App · constructor v8 (23)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -39,6 +39,7 @@ Total: 63 filas abiertas o en curso.
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - K206: v7702test.py 0 de 13 (#yrSee)
 - K208: Pruebas de las convenciones 7 y 4 de K179
+- P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
 ## App + Revisión (0)
 
@@ -50,12 +51,11 @@ Total: 63 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (4)
+## Directora (3)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
-- P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
 ## Wil (17)
 

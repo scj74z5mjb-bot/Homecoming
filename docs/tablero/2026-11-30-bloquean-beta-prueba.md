@@ -8,13 +8,14 @@ Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: Kimi y el Constructor (6 de 40)
+## 0. Antes de Revisión: Kimi y el Constructor (7 de 40)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | K063 | Que Kimi suba la tanda 13 (Wil se la pegó el 30 nov a las 10:02 a. m.) y que el hilo de Kimi la compruebe en git. Según la directora, frena la beta. | Kimi, después el hilo de Kimi |
 | K179 | La matemática calza (Revisión 2, 29 de 29). Falta la manera 1 del hallazgo 1 (una deuda posible; la cubren 116-Q56 y la línea 7231), con el parche de mathcheck. | El Constructor, después Revisión 2 |
 | K208 | Pruebas de las convenciones 7 («¿Ya pagaste?» no pregunta por d) y 4 (horas, historial y CSV) de K179. Lectura de Tablero: frena por K063. | El Constructor, después Revisión |
+| P139 | Quitar de la política las frases del respaldo (Wil, 30 nov 12:00 p. m., «Sí, quitar esas frases»; secciones A, B y C de la propuesta del Constructor). | El Constructor, después Revisión |
 | P177 | Que el Constructor construya los tres textos de donar en privacidad.html y privacy.html. | El Constructor, después Revisión |
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
@@ -65,11 +66,10 @@ K156: subir el caché de app/sw.js con el commit que va justo antes de publicar 
 
 Las destraba Wil, después de Fable.
 
-## 7. Tarjetas y fecha (3 de 40)
+## 7. Tarjetas y fecha (2 de 40)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
-| P139 | Una tarjeta sobre la política, que habla de un respaldo que la beta no ofrece. Espera antes las frases y la propuesta del Constructor. | El Constructor, la directora, después Wil |
 | P212 | Fijar la fecha de la beta y el corte de alcance. | Wil |
 | K207 | K179, hallazgo 1 con dos o más deudas posibles y sin respuesta: el paso 2 dice «pagás todas tus deudas de una vez» con la cuenta vieja. Clase (a), ninguna regla lo cubre. | La directora (tarjeta), después Wil |
 
@@ -95,7 +95,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 ## Cuenta
 
-- Frenan la subida: 6 + 12 + 11 + 1 + 2 + 1 + 4 + 3 = 40.
+- Frenan la subida: 7 + 12 + 11 + 1 + 2 + 1 + 4 + 2 = 40.
 - Solo esperan la lista «después»: 16.
 - No frenan: 6. Sin aclarar: 1 (K206).
 - Total: 40 + 16 + 6 + 1 = 63.
