@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 32 de 54 abiertas esperan un informe de Revisión.**
-- 15 la tienen como lo próximo.
+**Total: 31 de 53 abiertas esperan un informe de Revisión.**
+- 14 la tienen como lo próximo.
 - 16 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -27,7 +27,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (15)
+## A. Revisión es lo próximo (14)
 - **K228** (construida el 30 nov a las 22:40Z en 5434c1c3, según el Constructor; ahora Revisión 2 con referencia aparte en high) (Wil votó las frases el 30 nov a las 21:36:46Z, «Sí, «de intereses y pólizas»», según la directora; ahora el Constructor construye en high) (30 nov 21:12:03Z, Wil en palabras: «quiero que se arregle antes de la beta y correrlo en high o en medium»): primero el Constructor trae el spec y las frases, Wil las vota, se construye, y después Revisión 2 con referencia aparte en high. Frena la corrida, detrás de K229.
 - **K229** (ajuste construido el 30 nov a las 22:40Z en 559464d5, según el Constructor; ahora Revisión 3) (30 nov 21:10:58Z, Wil votó «Agregar la frase antes de la beta», según la directora): el Constructor construye la frase de la planilla; el inglés espera tarjeta. Después Revisión. Frena la corrida. Construida el 30 nov a las 21:23Z (b8f33dcb, según el Constructor); Wil votó las tres tarjetas a las 21:37Z (bienvenida sí, siempre sí, inglés con «paycheck»; según la directora); ahora el Constructor ajusta.
 - **K236** (30 nov 22:40Z, la directora): el hallazgo H1 de Revisión 2, «Terminás todo este mes.» con una fila que no termina la deuda. Posible (a). Revisión 2 lo cierra en su informe, y después la directora arma la tarjeta. Frena.
@@ -40,8 +40,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 **Construidas en la v8 y sin informe:**
 - **K230** (30 nov 21:11Z, según el Constructor, bf8201f4): descargaaviso.cjs lee las dos líneas de la caja de P205 (64 de 64). Va con P205. Frena la corrida.
 - **P205** (P177 quedó hecha el 30 nov a las 21:38Z, con el informe de la Revisión de siempre) (30 nov 21:07Z; ya construidas en 9027bdda y 321ceefe, según el Constructor y comprobado por Tablero): donar en las dos páginas y la caja de «No se pudo guardar». Las toma la Revisión de siempre antes de lo que no frena. Frenan.
-- **K207** (30 nov 20:28Z, según el Constructor, punta ccc89828): «No avisar hasta saber» y owedAll (c0c0de95, 4e295d73, 0a965f6b, ccc89828). Revisión 2, con referencia aparte y en xhigh. Frena la corrida de cierre.
-- **K212** (K213 quedó hecha el 30 nov a las 21:14Z, con el informe de Revisión 3) (30 nov 18:43Z, según el Constructor, punta 4c416f78): «¿Ya pagaste?» en columna a 320 (b60be4bf, 25f97dcd; fotos en constructor/2026-11-30-ya-pagaste-320/) y el arnés de v782 (4c416f78) a Revisión 2. K218 quedó hecha (30 nov 20:33Z).
+- **K212** (Revisión 2 dijo a las 23:05Z que v782 está al día, 538 de 538, pero sin informe escrito; sigue abierta. K207 quedó hecha a las 23:05Z. K213 quedó hecha el 30 nov a las 21:14Z, con el informe de Revisión 3) (30 nov 18:43Z, según el Constructor, punta 4c416f78): «¿Ya pagaste?» en columna a 320 (b60be4bf, 25f97dcd; fotos en constructor/2026-11-30-ya-pagaste-320/) y el arnés de v782 (4c416f78) a Revisión 2. K218 quedó hecha (30 nov 20:33Z).
 - **K209 y K210** (K206 quedó hecha el 30 nov a las 21:51Z; K211 quedó hecha el 30 nov a las 21:17Z, con el informe de Revisión 3) (30 nov 18:26Z, según el Constructor, punta 71978d7d; solo pruebas): v7702 entra por «Tu mes» 13 de 13 (b9c06d8f); color.py con dcol_t_onb (cb789d84); pago_extra 188 de 203 con 15 VIEJAS por la fila 22 (330e5f57); k5-extra 91 de 91 con tres VIEJAS (71978d7d). Revisión 2, después de K179 manera 1 (directora, 18:27Z).
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
