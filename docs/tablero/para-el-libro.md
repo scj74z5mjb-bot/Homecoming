@@ -1179,3 +1179,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 14:48Z (según el Constructor, punta 6fd81689): el Constructor espera a Wil (convención 3 de K179); 6v8.89 punto 3 corregido en el spec, va a Revisión 2.
 - 30 nov 15:38Z (según la Revisión de siempre): P180, K187, P193, K134 y P209 hechas; K190 hecha, es entorno y no la app; K188 cumple pero va a la directora por la regla 12; K203 junta tres propuestas de prueba; K198 suma 22 mutantes de v770 y el retiro de m08. Quedan 66.
 - 30 nov 15:39Z (según la directora): K188 a Revisión 2 para otra mirada; la Revisión de siempre toma P199, K200, P206, P207 y K199.
+- 30 nov 15:40Z (juicio de la directora): K199 se revisa en high; solo toca el arnés de cazatest.py.
