@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 53 filas abiertas o en curso.
+Total: 49 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,7 @@ Total: 53 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (29)
+## App · constructor v8 (27)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -32,10 +32,7 @@ Total: 53 filas abiertas o en curso.
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K204: Galería entera antes de Fable
-- K209: color.py sin dcol_t_onb
-- K210: k5-extra: tres claves y la fila 22
 - K232: huecos de prueba de K211 para el Constructor, después de la corrida
-- K212: v782test.py: clasificar 80 claves
 - K231: detalles de K213 para el Constructor, después de la corrida
 - K222: Menores de la revisión de K179 manera 1
 - K225: v7602: 53 px contra 48 en «Lo de más»
@@ -43,6 +40,7 @@ Total: 53 filas abiertas o en curso.
 - K229: Préstamo rebajado de planilla restado dos veces (K196)
 - K233: Las pruebas viejas de la corrida del 29 nov
 - K234: Detalles de P177 para el Constructor
+- K237: H3 de K207: Math.ceil contra Math.round
 - K228: Pólizas al comparar órdenes en el paso 4 (K192)
 
 ## App + Revisión (0)
@@ -74,15 +72,13 @@ Total: 53 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (9)
+## Revisión (7)
 - K236: «Terminás todo este mes.» con una fila que no termina (H1)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
-- P206: «Lo que te queda» necesita una explicación larga (en curso)
-- P207: Una frase que no se entiende a la primera (en curso)
 - K217: Huecos de la prueba de K188
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - K223: v782 con los logros encendidos (tanda 13)

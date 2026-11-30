@@ -428,5 +428,6 @@
  "K233": "Las pruebas viejas de la corrida del 29 nov",
  "K234": "Detalles de P177 para el Constructor",
  "K235": "La cajita «Apartá al mes» de la hoja, sin prueba (K206)",
- "K236": "«Terminás todo este mes.» con una fila que no termina (H1)"
+ "K236": "«Terminás todo este mes.» con una fila que no termina (H1)",
+ "K237": "H3 de K207: Math.ceil contra Math.round"
 }
