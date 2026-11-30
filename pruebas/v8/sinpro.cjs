@@ -57,6 +57,9 @@ const GRUPOS = () => { const e = S.essentials, ids = ['casa', 'comida', 'pasajes
     if (como.grupos) proS().grp = g();
     if (como.gastos) proS().g.push(...como.gastos.map((x, i) => ({ id: 'sp' + i, d: localISO(), a: x[1], k: x[0], src: 'mano' })));
     if (como.ess0) S.essentials = 0;
+    // 6v8.83 (Wil 25 nov 14:50:03Z, «El número grande es lo que falta»): en un mes que no alcanza la hoja dice «No alcanza por»; los casos que miden P178 y 6v8.61
+    // («Te quedan») van con un mes que alcanza: el salario sube lo justo para que leftNow() quede en ₡100,000 o más (Revisión 2, 29 nov, 2.1)
+    if (como.alcanza) { const f = leftNow(); if (f < 100000) S.salary = (S.salary || 0) + Math.ceil(100000 - f); }
     save(true); tab = 'savings'; render(); window.scrollTo(0, 0);
   }, [lang, tema, como, GRUPOS.toString()]);
   const quitarAviso = pg => pg.evaluate(() => { const t = document.getElementById('toast'); if (t) t.style.display = 'none'; });
@@ -141,13 +144,13 @@ const GRUPOS = () => { const e = S.essentials, ids = ['casa', 'comida', 'pasajes
     }
 
     // ---- C · P178 y D · los grupos se alcanzan
-    for (const [nom, como] of [['nada', {}], ['anotado', { gastos: [['casa', 90000], ['otros', 120000]] }], ['te-pasaste', { gastos: [['comida', 950000]] }], ['con-grupos', { grupos: 1, gastos: [['casa', 90000]] }]]) {
+    for (const [nom, como] of [['nada', {}], ['anotado', { alcanza: 1, gastos: [['casa', 90000], ['otros', 120000]] }], ['te-pasaste', { alcanza: 1, gastos: [['comida', 950000]] }], ['con-grupos', { grupos: 1, gastos: [['casa', 90000]] }]]) {
       const { ctx, pg, err } = await nueva(W, tema, lang);
       await prep(pg, lang, tema, como); await pg.waitForTimeout(400); await quitarAviso(pg);
       await pg.click('#view [data-action="ess"]'); await pg.waitForTimeout(800);
       const r = await pg.evaluate(() => {
         const B = bgState(), body = document.getElementById('sheetBody'), sh = document.getElementById('sheet'), w = body.querySelector('.tp-num');
-        const R = { k: typeof SHCUR !== 'undefined' && SHCUR ? SHCUR.k : null, ok: B.ok, hay: !!w };
+        const R = { k: typeof SHCUR !== 'undefined' && SHCUR ? SHCUR.k : null, ok: B.ok, hay: !!w, alcanza: leftNow() > 0 };
         // 6v8.61 (P196, desde el 24 nov la hoja real): la línea dice los días hasta el pago y la barra llena con lo que queda (X ÷ M);
         // con CUENTA196=0 (la capa 88 apagada) se mide P178 de 6v8.45 como antes: «te quedan de {M}» y la barra con lo gastado (Sg ÷ M)
         const p196 = window.__v8Cuenta196 !== false, n = daysToPayday();
@@ -172,6 +175,7 @@ const GRUPOS = () => { const e = S.essentials, ids = ['casa', 'comida', 'pasajes
       if (nom === 'con-grupos') {
         ok('C-control-grupos', r.k === 'tpbg' && r.ok === true && !r.hay, `${et}: con grupos la hoja cambió (${JSON.stringify(r)})`);
       } else {
+        if (como.alcanza) ok('C-control-alcanza', r.alcanza === true, `${et} ${nom}: el mes de la prueba no alcanza (leftNow ≤ 0); 6v8.83 pide un mes que alcance`);
         ok('C-hay', r.k === 'tpbg' && r.ok === false && r.hay, `${et} ${nom}: la hoja sin grupos no trae el número (${JSON.stringify({ k: r.k, ok: r.ok, hay: r.hay })})`);
         if (r.hay) {
           ok('C-numero', r.big === r.esperado.big, `${et} ${nom}: número ${r.big}, esperado ${r.esperado.big}`);
