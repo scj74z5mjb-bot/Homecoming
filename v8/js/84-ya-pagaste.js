@@ -15,7 +15,7 @@
   };
   const candidatas = (deudas, idsNuevas) => {
     const ids = new Set(idsNuevas), ym = localISO().slice(0, 7), dia = today().getDate();
-    return deudas.filter(d => ids.has(d.id) && d.balance > 0 && !isOnbDebt(d) && dueThisMonth(d) < dia && !monthRegular(d, ym).length)
+    return deudas.filter(d => ids.has(d.id) && d.balance > 0 && !isOnbDebt(d) && dueThisMonth(d) < dia && !(typeof monthRegK === 'function' ? monthRegK(d, ym) : monthRegular(d, ym)).length) /* 6v8.108 convención 7 (K179): con un pago de la bienvenida que cuenta para d, no pregunta por d */
       .sort((a, b) => dueThisMonth(a) - dueThisMonth(b));
   };
   const pagoAntes = d => {
