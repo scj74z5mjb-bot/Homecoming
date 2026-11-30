@@ -369,14 +369,23 @@ async def en_la_lista_anual(pg):
       return !!s.querySelector('.yr-rows')&&!s.querySelector('[data-action=yearly-paid],[data-action=yearly-unpaid]')}""")
 
 
+async def abrir_lista_anual(pg):
+    """Abre la lista «Gastos del año» (shYrList, #sheet .yr-rows).
+    v8 · spec 6v8.1 fila 35 (v8/js/52-tu-plata.js): con gastos del año, #yearlyCard sale de la pantalla (.tp-fuera) y la lista
+    se abre desde su fila de Tu plata (.row-btn[data-scroll=yearlyCard]); con la tarjeta a la vista, desde #yrSee, como en la v7."""
+    fuera = await pg.evaluate("()=>{const y=document.getElementById('yearlyCard');return !!(y&&y.classList.contains('tp-fuera'))}")
+    loc = pg.locator('.row-btn[data-scroll="yearlyCard"]:visible' if fuera else '#yrSee').first
+    await loc.scroll_into_view_if_needed()
+    await loc.click()
+
+
 async def anual(pg):
     """La tarjeta «Gastos del año»: la cajita «Apartá al mes» y las filas (nombre, línea chica, monto, lo de debajo del monto).
     v7.82 · spec 6w.7: las filas ya no están en la tarjeta sino en la lista que abre «Ver los {n} gastos del año ›» (#yrSee);
     se abre, se leen ahí y se cierra con un toque (vuelve a Tu plata)."""
     A = await _anual(pg, '#yearlyCard')
     if A is not None and not A['filas'] and await pg.locator('#yrSee').count() and not await hoja_abierta(pg):
-        await pg.locator('#yrSee').scroll_into_view_if_needed()
-        await pg.click('#yrSee'); await esperar(pg, 500)
+        await abrir_lista_anual(pg); await esperar(pg, 500)
         L = await _anual(pg, '#sheet .yr-rows')
         A['filas'] = (L or {}).get('filas') or []
         await un_toque_al_fondo(pg)
@@ -525,8 +534,7 @@ async def abrir_gasto(pg, yid):
     # v7.82 · spec 6w.7: las filas de los gastos del año están en su pantalla, detrás de «Ver los {n} gastos del año ›» (#yrSee)
     if not await pg.locator('#yrSee').count():
         await ir(pg, 'savings')
-    await pg.locator('#yrSee').scroll_into_view_if_needed()
-    await pg.click('#yrSee'); await pg.wait_for_timeout(500)
+    await abrir_lista_anual(pg); await pg.wait_for_timeout(500)
     await pg.locator(f'#sheet [data-action=yearly-view][data-id="{yid}"]').scroll_into_view_if_needed()
     await pg.click(f'#sheet [data-action=yearly-view][data-id="{yid}"]')
     await pg.wait_for_timeout(500)
