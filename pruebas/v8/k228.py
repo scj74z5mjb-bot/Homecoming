@@ -36,6 +36,11 @@ CASOS = {
                            {"id": "b", "onb": False, "name": "Tarjeta B", "type": "card", "balance": 400000, "apr": 24, "min": 16000, "due": 9, "ins": 0},
                            {"id": "c", "onb": False, "name": "Préstamo C", "type": "loan", "balance": 3000000, "apr": 12, "min": 110000, "due": 20, "ins": 9000}],
                           262000, 1200000), 'igual'),
+    # pólizas con céntimos que difieren entre órdenes pero redondean igual (₡1.82 y ₡2.24): punto 3, todo como hoy (₡262,054, no ₡262,055).
+    # Lo halló el revisor de Revisión 2 (K228, 30 nov): la cuenta sumaba esos céntimos aunque redondearan igual.
+    'control_centimos': (est([{"id": "d0", "onb": False, "name": "Préstamo 1", "type": "loan", "balance": 2353563, "apr": 45, "min": 115356, "due": 5, "ins": 0.14},
+                              {"id": "d1", "onb": False, "name": "Tarjeta 2", "type": "card", "balance": 1688939, "apr": 15, "min": 101749, "due": 6, "ins": 0}],
+                             339181, 1500000), 'igual'),
 }
 # lee la app: el paso 4 (sugerencia y frase) y la línea de Tu plan; y las cuentas de simulate para lo esperado
 JS = """(e)=>{try{closeSheet(true)}catch(_){}S=e;save(true);wiz=null;wizOpen();wiz.step=4;render(true);
