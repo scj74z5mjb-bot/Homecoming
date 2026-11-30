@@ -1,0 +1,7 @@
+/* spec 6v8.110 (6bo.9 punto 2): por debajo de 360 px, cada cajita de «¿Ya pagaste?» va en columna (nombre, monto, fecha) y alineada a la izquierda.
+   La grilla de las cajitas del Corredor (01-corredor.css, #view .cr-hoja .cajita{display:grid…} y su .num a la derecha) le ganaba a la regla de la
+   v7.114 (index.html, @media (max-width:359px) #ypCard .yp-c). A 360 px y más no cambia nada. Interruptor: <html data-yp320="no"> la apaga. */
+@media (max-width:359px){
+  html:not([data-yp320="no"]) #view .cr-hoja #ypCard .yp-c{display:flex;flex-direction:column;align-items:flex-start;row-gap:0}
+  html:not([data-yp320="no"]) #view .cr-hoja #ypCard .yp-c .num{margin:6px 0 0;text-align:left}
+}
