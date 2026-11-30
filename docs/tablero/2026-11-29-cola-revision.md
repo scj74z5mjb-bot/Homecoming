@@ -6,9 +6,9 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 32 de 66 abiertas esperan un informe de Revisión.**
-- 12 la tienen como lo próximo.
-- 19 la tienen después de otro paso.
+**Total: 33 de 66 abiertas esperan un informe de Revisión.**
+- 15 la tienen como lo próximo.
+- 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
@@ -25,9 +25,10 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (12)
+## A. Revisión es lo próximo (15)
 
 **Construidas en la v8 y sin informe:**
+- **K213, K212 y K218** (30 nov 18:43Z, según el Constructor, punta 4c416f78): «¿Ya pagaste?» en columna a 320 (b60be4bf, 25f97dcd; fotos en constructor/2026-11-30-ya-pagaste-320/) y el arnés de v782 (4c416f78) a Revisión 2; los cinco detalles de P139 (81c0171c) a la Revisión de siempre.
 - **K206, K209, K210 y K211** (30 nov 18:26Z, según el Constructor, punta 71978d7d; solo pruebas): v7702 entra por «Tu mes» 13 de 13 (b9c06d8f); color.py con dcol_t_onb (cb789d84); pago_extra 188 de 203 con 15 VIEJAS por la fila 22 (330e5f57); k5-extra 91 de 91 con tres VIEJAS (71978d7d). Revisión 2, después de K179 manera 1 (directora, 18:27Z).
 - **K179 y K208** (30 nov 18:02Z, según el Constructor, punta 567347b4): la manera 1 en 501cf0b5; k179.py 50 de 50 con las convenciones 7 y 4 (b7528864); el parche de mathcheck en 567347b4, d1 0 de 300. Revisión 2 revisa.
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
@@ -39,7 +40,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **P206 y P207**: la Revisión de siempre (30 nov 17:33Z) confirmó frases2.cjs y la corrección del spec; faltan los textos, que no revisó (la directora dice quién los revisa) y una frase del spec del borde de ₡0,30 (Constructor). P199, K200, K199 y P210 quedaron hechas (/mnt/project-files/revision/2026-11-30-cinco-filas/INFORME.md).
 - **K175** (30 nov 18:14Z, Revisión 2): la matemática va después de K179 manera 1. K136 quedó hecha a las 18:15Z; sus hallazgos pasaron a K209 a K216. P176, P178, K164 y P038 quedaron hechas.
 
-## B. Revisión va después de otro paso (19)
+## B. Revisión va después de otro paso (17)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11). La corrida de cierre la destraban Revisión 2 (K181 y K182, confirmadas a las 18:07Z), Wil (K180 y K179; votadas a las 18:46Z: K180 después de la beta, K179 al Constructor) y la tanda 12 de Kimi (entera a las 23:02Z; falta que Revisión la revise y que el Constructor la una). Ahora espera K179 construida y revisada (17:33Z, según la directora), en ese orden según el Constructor (17:47Z). K180 y K179 pueden traer cambios de matemática.
@@ -52,8 +53,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - K217 (30 nov 18:25Z): los tres huecos de la prueba de K188 y el error de la línea 163 del LEEME. K188 quedó hecha.
 
 **Primero un arreglo o una construcción del constructor:**
-- K213 (30 nov 18:27Z, decisión de la directora apoyada en el sí de Wil a 6bo, sin palabras suyas sobre 320; le avisa a Wil con fotos): el Constructor construye el arreglo de CSS; después Revisión.
-- K212 (30 nov 18:27Z): v782 clasificada (constructor/2026-11-30-v782-t14.md); el Constructor pone al día el arnés; después Revisión 2.
 - P177: los textos de donar.
 - P205: la caja con dos textos.
 - P194: el día de la beta.
@@ -61,10 +60,10 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 ## C. Sin aclarar (1)
 - **K156:** el caché de sw.js. Espera solo al constructor, pero Revisión lo tiene que ver antes de publicar.
 
-## Las 34 que no esperan a Revisión
+## Las 33 que no esperan a Revisión
 
 - **Esperan a Wil:** K207 (paso 2 con dos o más deudas; tarjeta de la directora, 17:39Z), K201 (7 hojas que guardan en azul; candidata a la sección 5 desde las 14:36Z), P212, P190, K160, K162, K166, K174, K101 y K177 (las tres en la sección 5; K177 desde las 14:52Z), K189 (¿ok_otras_filas_igual sale como vieja?, sección 5), K076, K078, K191, K192, K194, K195, K196 y K197 (candidatas a la sección 5 desde las 23:07Z). K169 pasó a después de la beta (08:16:28Z). K172 pasó a después de la beta (18:46:10Z). K180 pasó a después de la beta (18:46:34Z). K185 quedó hecha con el voto de Wil (18:46:38Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
 - **Esperan a Diseño o a Fable:** K165 (unida y confirmada por Revisión a las 16:19Z; falta Fable), K139, P133, P134, P137 y P169.
 - **Esperan al hilo de Kimi:** K205 (solo «¿Pagaste todo?» y las paradas del principio), K214, K215 y K216 (tanda siguiente a la 13).
-- **Esperan al constructor o a App, sin pasar por Revisión:** K218 (los cinco detalles de la revisión de P139, 18:30Z), K063 (frena la beta según la directora; arreglar k063test l. 421 y contar cuántas de las 31 rojas cubre la tanda 12), K184 (sonda49, con P187; espera que se encienda el respaldo) (K167 pasó a Revisión a las 16:45Z). K077 y K193 quedaron hechas a las 23:07Z.
+- **Esperan al constructor o a App, sin pasar por Revisión:** K063 (frena la beta según la directora; arreglar k063test l. 421 y contar cuántas de las 31 rojas cubre la tanda 12), K184 (sonda49, con P187; espera que se encienda el respaldo) (K167 pasó a Revisión a las 16:45Z). K077 y K193 quedaron hechas a las 23:07Z.
 - **Coordinación o fuera de la app:** P191, P188 y P216 (barrido, el rápido contra el intermedio). P214 y P215 quedaron hechas a las 07:44Z y 07:47Z. P213, el barrido, quedó hecha a las 07:29Z.

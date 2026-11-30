@@ -8,23 +8,22 @@ Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: Kimi y el Constructor (5 de 36)
+## 0. Antes de Revisión: Kimi y el Constructor (4 de 36)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | K063 | Que Kimi suba la tanda 13 (Wil se la pegó el 30 nov a las 10:02 a. m.) y que el hilo de Kimi la compruebe en git. Según la directora, frena la beta. | Kimi, después el hilo de Kimi |
-| K213 | «¿Ya pagaste?» a 320 en columna: el arreglo de CSS. Decisión de la directora (12:27 p. m.), apoyada en el sí de Wil a la sección 6bo, sin palabras suyas sobre 320; ella le avisa a Wil con fotos para que lo pueda revertir. | El Constructor, después Revisión |
 | P177 | Que el Constructor construya los tres textos de donar en privacidad.html y privacy.html. | El Constructor, después Revisión |
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
-## 1. Revisión revisa (10 de 36)
+## 1. Revisión revisa (11 de 36)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
 | Hilo | Filas | Cuántas |
 |---|---|---|
-| Revisión 2 | K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1; K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179) | 6 |
+| Revisión 2 | K213 («¿Ya pagaste?» en columna a 320, b60be4bf y 25f97dcd), K206 (v7702 al día, b9c06d8f) y K211 (pago_extra, 330e5f57), después de K179 manera 1; K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179) | 7 |
 | Revisión de siempre | En este orden: K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.). Además P206 y P207 (faltan los textos) y K203. | 4 |
 
 Dos dependencias:
@@ -83,8 +82,8 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 - P191: que dos hilos trabajen a la vez. Es coordinación.
 - P216: el barrido, el rápido contra el intermedio. La nota dice «Espera: la palabra de Wil, ahora o después de la beta». Si Wil dice «ahora», frena.
 - P137: el logo y los cuatro íconos ya están en la punta 38c5c39a (v8/logo.cjs, 18 casos, 0 fallas, según el Constructor). Queda el aviso a Wil el día de la subida: hay que quitar la app de la pantalla de inicio y agregarla otra vez.
-- K209 y K210: color.py y k5-extra, al día (punta 71978d7d); Revisión 2 después de K179. K212: v782 clasificada; el Constructor pone al día el arnés, después Revisión 2. No miden cifras.
-- K218: los cinco detalles de la revisión de P139 (Constructor). No frena: legal.cjs ya agarra las tres frases (la directora).
+- K209 y K210: color.py y k5-extra, al día (punta 71978d7d); Revisión 2 después de K179. K212: el arnés de v782 al día (4c416f78), espera Revisión 2. No miden cifras.
+- K218: los cinco detalles de la revisión de P139, arreglados en 81c0171c; espera la Revisión de siempre. No frena: legal.cjs ya agarra las tres frases (la directora).
 - K217: los huecos de la prueba de K188 (la Revisión de siempre, después de K198). La prueba ya falla con el arreglo apagado.
 - K205: lo que quedó sin cubrir de «De lo que me llega al mes»: «¿Pagaste todo?» y las paradas del principio (hilo de Kimi).
 - K214, K215 y K216: k101, achtest de Ajustes y destello no miden nada (hilo de Kimi, tanda siguiente a la 13). No miden cifras.
@@ -93,7 +92,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 ## Cuenta
 
-- Frenan la subida: 5 + 10 + 11 + 1 + 2 + 1 + 4 + 2 = 36.
+- Frenan la subida: 4 + 11 + 11 + 1 + 2 + 1 + 4 + 2 = 36.
 - Solo esperan la lista «después»: 16.
 - No frenan: 14. Sin aclarar: 0.
 - Total: 36 + 16 + 14 = 66.

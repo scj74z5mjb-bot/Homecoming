@@ -1211,3 +1211,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 18:27Z (la directora): K206, K209, K210 y K211 a Revisión 2 después de K179 manera 1; K212, el Constructor pone al día el arnés de v782; K213, el Constructor construye el arreglo de CSS a 320 por decisión de la directora (sí de Wil a 6bo, sin palabras sobre 320; le avisa a Wil con fotos).
 - 30 nov 18:30Z (la Revisión de siempre): P139 hecha (informe 2026-11-30-p139). Cinco detalles al Constructor sin tarjeta. Quedan 65.
 - 30 nov 18:30Z (la directora): K218, una fila para los cinco detalles de la revisión de P139 (Constructor); no frena. Quedan 66.
+- 30 nov 18:43Z (el Constructor, punta 4c416f78): K213 construida (columna a 320, 6v8.110), K218 (81c0171c) y K212 (arnés de v782) pasan a Revisión.
