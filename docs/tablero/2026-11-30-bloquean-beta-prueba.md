@@ -4,14 +4,15 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa → Constructor une → galería entera → Fable → Wil prueba en iPhone → beta-prueba.
 
-**Cuenta:** hay 54 filas abiertas (K230 se abrió a las 3:11 p. m.; P177 y P205 resultaron construidas a las 3:07 p. m.; K228 y K229 pasaron a tarjeta de Wil a las 3:03 p. m.; K221 quedó hecha a las 3:00 p. m.; K227 quedó hecha a las 2:59 p. m.; K191, K192, K196 y K197 pasaron a después de la beta a las 2:52 p. m., con el voto de Wil; K228 y K229 se abrieron a las 2:43 p. m.; K191, K192, K196 y K197 pasaron a la tarjeta de Wil; K220 quedó hecha y K227 se abrió a las 2:43 p. m.; K218 quedó hecha a las 2:33 p. m.; K198 quedó hecha y K226 se abrió a las 2:29 p. m.; K223, K224 y K225 se abrieron a las 2:22 p. m., con la comprobación de la tanda 13; a las 2:19 p. m. Wil aprobó la lista «después de la beta» menos cuatro, y 12 filas pasaron a después; votó también que la beta no espera la tanda 13, así que K063 ya no frena; K179 y K208 quedaron hechas y K222 se abrió a las 2:20 p. m.; K221 se abrió a la 1:42 p. m.; Wil votó K207 a la 1:27 p. m.; K219 quedó hecha y K220 se abrió a la 1:16 p. m.; K219 se abrió a las 12:55 p. m.; K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 35 frenan la subida y 19 no frenan. 35 + 19 = 54.
+**Cuenta:** hay 54 filas abiertas (Wil votó K229 a las 3:10 p. m.; K230 se abrió a las 3:11 p. m.; P177 y P205 resultaron construidas a las 3:07 p. m.; K228 y K229 pasaron a tarjeta de Wil a las 3:03 p. m.; K221 quedó hecha a las 3:00 p. m.; K227 quedó hecha a las 2:59 p. m.; K191, K192, K196 y K197 pasaron a después de la beta a las 2:52 p. m., con el voto de Wil; K228 y K229 se abrieron a las 2:43 p. m.; K191, K192, K196 y K197 pasaron a la tarjeta de Wil; K220 quedó hecha y K227 se abrió a las 2:43 p. m.; K218 quedó hecha a las 2:33 p. m.; K198 quedó hecha y K226 se abrió a las 2:29 p. m.; K223, K224 y K225 se abrieron a las 2:22 p. m., con la comprobación de la tanda 13; a las 2:19 p. m. Wil aprobó la lista «después de la beta» menos cuatro, y 12 filas pasaron a después; votó también que la beta no espera la tanda 13, así que K063 ya no frena; K179 y K208 quedaron hechas y K222 se abrió a las 2:20 p. m.; K221 se abrió a la 1:42 p. m.; Wil votó K207 a la 1:27 p. m.; K219 quedó hecha y K220 se abrió a la 1:16 p. m.; K219 se abrió a las 12:55 p. m.; K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 35 frenan la subida y 19 no frenan. 35 + 19 = 54.
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: el Constructor (1 de 35)
+## 0. Antes de Revisión: el Constructor (2 de 35)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
+| K229 | La frase de la planilla que votó Wil a las 3:10 p. m.: «Si te rebajan un préstamo de la planilla, sumalo aquí y anotalo como deuda.». Falta el inglés (lo propone el Constructor; tarjeta de la directora). Frena la corrida. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
 ## 1. Revisión revisa (12 de 35)
@@ -31,7 +32,7 @@ Dos dependencias:
 Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos que no van a la lista «después»).
 
 - La corrida se hace una sola vez, sobre la punta que ya tenga K179 construida y revisada.
-- Preparada y sin correr (Constructor, 30 nov 12:55 p. m.): /mnt/project-files/constructor/2026-11-30-corrida-de-cierre/. Arranca con un SHA cuando la directora diga. Antes: K207 revisada por Revisión 2 (construida a las 2:28 p. m.) P177 y P205 revisadas (ya estaban construidas, en 9027bdda y 321ceefe), y K230 revisada (bf8201f4). K179 manera 1, P139, K218, K220 (el plan, confirmado por Revisión 2 a las 2:43 p. m.) K227 (el WebKit, confirmado a las 2:59 p. m.) y K221 (gratis.py 11 de 11, a las 3:00 p. m.) ya quedaron hechas. La tanda 13 ya no hace falta: Wil votó «No espera» a las 2:19 p. m. (según la directora), y la tanda entra en la versión siguiente a la beta. Tarda de 8 a 10 h. Desde la 1:00 p. m. suma un paso 5, rev761 con N=60 (las 8 sondas que tocó la tanda 12), a pedido de la directora (12:51 p. m.).
+- Preparada y sin correr (Constructor, 30 nov 12:55 p. m.): /mnt/project-files/constructor/2026-11-30-corrida-de-cierre/. Arranca con un SHA cuando la directora diga. Antes: K207 revisada por Revisión 2 (construida a las 2:28 p. m.) P177 y P205 revisadas (ya estaban construidas, en 9027bdda y 321ceefe), K230 revisada (bf8201f4), y K229 construida y revisada (la frase de la planilla, votada a las 3:10 p. m.). K179 manera 1, P139, K218, K220 (el plan, confirmado por Revisión 2 a las 2:43 p. m.) K227 (el WebKit, confirmado a las 2:59 p. m.) y K221 (gratis.py 11 de 11, a las 3:00 p. m.) ya quedaron hechas. La tanda 13 ya no hace falta: Wil votó «No espera» a las 2:19 p. m. (según la directora), y la tanda entra en la versión siguiente a la beta. Tarda de 8 a 10 h. Desde la 1:00 p. m. suma un paso 5, rev761 con N=60 (las 8 sondas que tocó la tanda 12), a pedido de la directora (12:51 p. m.).
 - La destraba el Constructor, cuando K179 quede arreglada y revisada (K202 quedó hecha a las 11:39 a. m.).
 - Después de la corrida, cada fila pasa por Revisión 2, por Wil si hay voto, y por Kimi si hay arreglo.
 
@@ -61,12 +62,11 @@ K156: subir el caché de app/sw.js con el commit que va justo antes de publicar 
 
 Las destraba Wil, después de Fable.
 
-## 7. Tarjetas y fecha (3 de 35)
+## 7. Tarjetas y fecha (2 de 35)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | P212 | Fijar la fecha de la beta y el corte de alcance. | Wil |
-| K229 | Préstamo rebajado de planilla: «Lo que te queda» sale ₡85,000 más bajo (medido). Tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGK1gBSVSFetd2kuPjweES5e; la recomendada es agregar una frase antes de la beta, y si se agrega, entra antes de la corrida. | Wil |
 | K228 | Pólizas al comparar órdenes: en 7 de 1,987 planes la sugerencia no es la más barata. Tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGWv5BxJrBdXH3qmz2YGubNh; la recomendada es después de la beta. | Wil |
 
 ## La lista «después de la beta» ya tiene el voto de Wil
@@ -93,6 +93,6 @@ Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; l
 
 ## Cuenta
 
-- Frenan la subida: 1 + 12 + 11 + 1 + 2 + 1 + 4 + 3 = 35.
+- Frenan la subida: 2 + 12 + 11 + 1 + 2 + 1 + 4 + 2 = 35.
 - No frenan: 19. Sin aclarar: 0.
 - Total: 35 + 19 = 54.
