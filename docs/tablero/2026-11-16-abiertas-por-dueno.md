@@ -13,7 +13,7 @@ Total: 49 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (29)
+## App · constructor v8 (30)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -39,6 +39,7 @@ Total: 49 filas abiertas o en curso.
 - K230: descargaaviso.cjs lee las dos líneas de P205
 - K229: Préstamo rebajado de planilla restado dos veces (K196)
 - K233: Las pruebas viejas de la corrida del 29 nov
+- K236: «Terminás todo este mes.» con una fila que no termina (H1)
 - K234: Detalles de P177 para el Constructor
 - K237: H3 de K207: Math.ceil contra Math.round
 - K238: Detalles de los textos de K228
@@ -74,8 +75,7 @@ Total: 49 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (5)
-- K236: «Terminás todo este mes.» con una fila que no termina (H1)
+## Revisión (4)
 
 
 
