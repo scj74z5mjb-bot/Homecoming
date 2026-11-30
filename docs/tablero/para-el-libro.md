@@ -1207,3 +1207,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 18:24Z (la Revisión de siempre): K205 hecha; pago-del-mes.cjs ve los errores en «De lo que me llega al mes» (cuatro mutantes fallan). Quedan 65.
 - 30 nov 18:25Z (Revisión 2): la mirada aparte de K188 (48 de 48 en Chromium); la cierra la Revisión de siempre con tres huecos de la prueba; el hallazgo 4 (Safari) lo decide la directora.
 - 30 nov 18:25Z (la directora): K188 hecha; sus huecos de prueba van a K217 (la Revisión de siempre) y el hallazgo 4 a la pasada de P190. K205 se reabre solo por «¿Pagaste todo?» y las paradas del principio (hilo de Kimi). Quedan 66.
+- 30 nov 18:26Z (el Constructor, punta 71978d7d, solo pruebas): K206, K209, K210 y K211 al día y K212 clasificada; esperan Revisión. K213: según él manda 6bo.9 punto 2; espera a la directora.

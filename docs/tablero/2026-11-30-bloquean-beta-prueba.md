@@ -8,19 +8,17 @@ Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: Kimi y el Constructor (7 de 37)
+## 0. Antes de Revisión: Kimi y el Constructor (5 de 37)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | K063 | Que Kimi suba la tanda 13 (Wil se la pegó el 30 nov a las 10:02 a. m.) y que el hilo de Kimi la compruebe en git. Según la directora, frena la beta. | Kimi, después el hilo de Kimi |
-| K206 | v7702test.py no mide nada: #yearlyCard está escondida desde la fila 35. Pasar el arnés a «Gastos del año». Frena por K063 (la directora, 12:03 p. m.). Si resulta grande, vuelve a la directora. | El Constructor, después de P139 |
-| K211 | pago_extra.py: 47 de 159 claves fallan, algunas de plata, por la pregunta de 6v8.78. Arnés al día y 15 viejas por la fila 22. Frena por K063 (lectura de Tablero). | El Constructor, después de K206, y Revisión |
-| K213 | «¿Ya pagaste?» a 320 no va en columna. Primero el Constructor dice qué regla manda (6bo.9 punto 2 o la fila 2). No es K063, pero frena si 6bo.9 manda (lectura de Tablero). | El Constructor; si chocan, la directora |
+| K213 | «¿Ya pagaste?» a 320 no va en columna. Según el Constructor manda 6bo.9 punto 2 (arreglo de CSS, sin texto ni cifras); la duda es que no hay palabras de Wil sobre 320. | La directora (si basta), después el Constructor y Revisión |
 | P177 | Que el Constructor construya los tres textos de donar en privacidad.html y privacy.html. | El Constructor, después Revisión |
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
-## 1. Revisión revisa (9 de 37)
+## 1. Revisión revisa (11 de 37)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
@@ -28,6 +26,7 @@ Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada q
 |---|---|---|
 | Revisión 2 | K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), K175 (matemática, después de K179) | 4 |
 | Revisión de siempre | En este orden: P139 (construida en 6a58bc4d), K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.). Además P206 y P207 (faltan los textos) y K203. | 5 |
+| Sin hilo dicho | K206 (v7702 al día, b9c06d8f, 13 de 13) y K211 (pago_extra 188 de 203, 330e5f57), solo pruebas, punta 71978d7d | 2 |
 
 Dos dependencias:
 
@@ -85,7 +84,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 - P191: que dos hilos trabajen a la vez. Es coordinación.
 - P216: el barrido, el rápido contra el intermedio. La nota dice «Espera: la palabra de Wil, ahora o después de la beta». Si Wil dice «ahora», frena.
 - P137: el logo y los cuatro íconos ya están en la punta 38c5c39a (v8/logo.cjs, 18 casos, 0 fallas, según el Constructor). Queda el aviso a Wil el día de la subida: hay que quitar la app de la pantalla de inicio y agregarla otra vez.
-- K209, K210 y K212: color.py, k5-extra y v782test (Constructor, después de K206). No miden cifras.
+- K209, K210 y K212: color.py, k5-extra y v782test, ya al día o clasificadas por el Constructor (punta 71978d7d); esperan Revisión. No miden cifras.
 - K217: los huecos de la prueba de K188 (la Revisión de siempre, después de K198). La prueba ya falla con el arreglo apagado.
 - K205: lo que quedó sin cubrir de «De lo que me llega al mes»: «¿Pagaste todo?» y las paradas del principio (hilo de Kimi).
 - K214, K215 y K216: k101, achtest de Ajustes y destello no miden nada (hilo de Kimi, tanda siguiente a la 13). No miden cifras.
@@ -94,7 +93,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 ## Cuenta
 
-- Frenan la subida: 7 + 9 + 11 + 1 + 2 + 1 + 4 + 2 = 37.
+- Frenan la subida: 5 + 11 + 11 + 1 + 2 + 1 + 4 + 2 = 37.
 - Solo esperan la lista «después»: 16.
 - No frenan: 13. Sin aclarar: 0.
 - Total: 37 + 16 + 13 = 66.
