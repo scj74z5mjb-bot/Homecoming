@@ -33,6 +33,8 @@ Los pedazos 5, 9 y 12 no tienen fila; quedan solo en este archivo.
 
 **Las cuatro que quedan fuera:** K191, K192, K196 y K197. Siguen abiertas. Lo próximo es que la Revisión de siempre lea qué hace hoy la app en cada una. Después la directora le pone la tarjeta a Wil, una vez.
 
+**Después (30 nov, 2:52 p. m.):** Revisión las leyó (revision/2026-11-30-k191-k197/INFORME.md). En la tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGMAE8m24aHXYmpEsGxhqrmc, Wil tocó «Sí, quedan como están», según la directora. Las cuatro pasan a después de la beta. Las dos dudas que pueden ser (a) siguen abiertas y frenan: K228 (pólizas en el paso 4) y K229 (planilla restada dos veces).
+
 **Cuenta:** 13 filas que Wil ya mandó a «después» desde el 24 nov, más 29 candidatas que esperan sus palabras: las 28 viñetas de la sección 5 y K166, que agrega Tablero porque su nota dice «que Wil conteste o que apruebe la lista». De las 29, 24 son cosas que la gente ve y 5 son solo pruebas o código. K157 cuenta como tres candidatas (los 24 bajos, B057 y B028), porque cada pedazo tiene su motivo.
 
 «Toca plata» quiere decir que cambia una cifra, o una frase sobre la plata. Es lectura de Tablero, salvo donde dice de quién es.

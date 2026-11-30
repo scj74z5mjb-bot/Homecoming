@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 59 filas abiertas o en curso.
+Total: 55 filas abiertas o en curso.
 
 ## App (0)
 
@@ -61,15 +61,11 @@ Total: 59 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (7)
+## Wil (3)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
-- K191: 6e7 B y D: ¿ya decidido? (de H9; candidata a la sección 5)
-- K192: 6e5 D: ¿ya decidido? (de H9; candidata a la sección 5)
-- K196: Las cinco preguntas de 6e9 B (de H9; candidata a la sección 5)
-- K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
 
 ## Kimi (5)
 - K214: k101.cjs mide 0 renglones
