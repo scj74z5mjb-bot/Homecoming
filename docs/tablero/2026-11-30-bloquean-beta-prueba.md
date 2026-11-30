@@ -4,7 +4,7 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa → Constructor une → galería entera → Fable → Wil prueba en iPhone → beta-prueba.
 
-**Cuenta:** hay 65 filas abiertas (P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 36 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 13 no frenan la subida. 36 + 16 + 13 = 65.
+**Cuenta:** hay 66 filas abiertas (K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 36 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 14 no frenan la subida. 36 + 16 + 14 = 66.
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
@@ -76,7 +76,7 @@ Lectura de Tablero. K191, K192, K194, K195, K196 y K197 todavía dicen «Espera:
 
 K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K196, K197 y K201. La lista también tiene pedazos de K179, K165, K157, P208 y K116; esas filas ya cuentan en otro grupo o están hechas.
 
-## No frenan la subida (13)
+## No frenan la subida (14)
 
 **No frenan (lectura de Tablero):**
 - P188: GitHub Actions corre las pruebas en cada push.
@@ -84,6 +84,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 - P216: el barrido, el rápido contra el intermedio. La nota dice «Espera: la palabra de Wil, ahora o después de la beta». Si Wil dice «ahora», frena.
 - P137: el logo y los cuatro íconos ya están en la punta 38c5c39a (v8/logo.cjs, 18 casos, 0 fallas, según el Constructor). Queda el aviso a Wil el día de la subida: hay que quitar la app de la pantalla de inicio y agregarla otra vez.
 - K209 y K210: color.py y k5-extra, al día (punta 71978d7d); Revisión 2 después de K179. K212: v782 clasificada; el Constructor pone al día el arnés, después Revisión 2. No miden cifras.
+- K218: los cinco detalles de la revisión de P139 (Constructor). No frena: legal.cjs ya agarra las tres frases (la directora).
 - K217: los huecos de la prueba de K188 (la Revisión de siempre, después de K198). La prueba ya falla con el arreglo apagado.
 - K205: lo que quedó sin cubrir de «De lo que me llega al mes»: «¿Pagaste todo?» y las paradas del principio (hilo de Kimi).
 - K214, K215 y K216: k101, achtest de Ajustes y destello no miden nada (hilo de Kimi, tanda siguiente a la 13). No miden cifras.
@@ -94,5 +95,5 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 - Frenan la subida: 5 + 10 + 11 + 1 + 2 + 1 + 4 + 2 = 36.
 - Solo esperan la lista «después»: 16.
-- No frenan: 13. Sin aclarar: 0.
-- Total: 36 + 16 + 13 = 65.
+- No frenan: 14. Sin aclarar: 0.
+- Total: 36 + 16 + 14 = 66.
