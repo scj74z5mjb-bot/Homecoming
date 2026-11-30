@@ -1,6 +1,6 @@
 # Cola de Revisión, fila por fila · 30 nov 2026, 2:55 p. m. CR
 
-**Al día a las 3:01 p. m.:** K227 (2:59 p. m.) y K221 (3:00 p. m.) quedaron hechas y salen de la tabla. K228 y K229 se midieron en high con revisor aparte. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
+**Al día a las 3:04 p. m.:** K227 (2:59 p. m.) y K221 (3:00 p. m.) quedaron hechas. K228 y K229 ya se midieron y pasaron a tarjeta de Wil (3:03 p. m.). Las cuatro salen de la tabla. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero, commit 7c872402) y de `2026-11-30-bloquean-beta-prueba.md`. Hay 36 filas que esperan un informe de Revisión, de 55 abiertas. K216 sale nombrada en la cola, pero es de Kimi y no cuenta.
 
@@ -25,8 +25,6 @@ Columnas:
 | P206 | «Lo que te queda» con texto sencillo, partes (1) y (2) | No | Revisión 3 (desde las 2:55 p. m.) | Sí, 0eb8a11f, 725b26bb y 03f2a6b5 |
 | P207 | Frases que no se entienden a la primera, parte (1) y dos commits | No | Revisión 3 (desde las 2:55 p. m.) | Sí, 027156df y cabad6cd |
 | K203 | Tres propuestas de prueba (P180, P193 y K134) | No | Revisión 3 (desde las 2:55 p. m.) | Sí, f1de2383, 2b63b403 y c6ca8686 |
-| K228 | Las pólizas no entran al comparar órdenes en el paso 4 (puede ser (a)) | Sí, xhigh | Revisión de siempre, detrás de K221 | No hay que construir: es medir |
-| K229 | Un préstamo rebajado de planilla se puede restar dos veces (puede ser (a)) | Sí, xhigh | Revisión de siempre, detrás de K221 | No hay que construir: es medir |
 
 ### Esperan construcción (3)
 
