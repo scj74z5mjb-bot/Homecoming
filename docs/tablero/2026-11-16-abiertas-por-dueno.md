@@ -13,7 +13,7 @@ Total: 54 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (30)
+## App · constructor v8 (31)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -44,6 +44,7 @@ Total: 54 filas abiertas o en curso.
 - K230: descargaaviso.cjs lee las dos líneas de P205
 - K229: Préstamo rebajado de planilla restado dos veces (K196)
 - K233: Las pruebas viejas de la corrida del 29 nov
+- K234: Detalles de P177 para el Constructor
 - K228: Pólizas al comparar órdenes en el paso 4 (K192)
 
 ## App + Revisión (0)
@@ -75,7 +76,7 @@ Total: 54 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (9)
+## Revisión (8)
 
 
 
@@ -87,6 +88,5 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - P196: Lo básico: que se entienda cuánto queda (en curso)
 - K223: v782 con los logros encendidos (tanda 13)
 - K226: t70-c01 y mutantes.py de v770 (K198)
-- P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
