@@ -15,7 +15,7 @@ Total: 67 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (28)
+## App · constructor v8 (29)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -45,6 +45,7 @@ Total: 67 filas abiertas o en curso.
 - K212: v782test.py: clasificar 80 claves
 - K213: «¿Ya pagaste?» en columna a 320
 - K218: Cinco detalles de la revisión de P139
+- K220: Huecos del plan de la corrida de cierre
 
 ## App + Revisión (0)
 
@@ -56,12 +57,11 @@ Total: 67 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (4)
+## Directora (3)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 - K166: Sin deudas, el recorrido de Deudas pierde «Tu plan»
-- K220: Huecos del plan de la corrida de cierre
 
 ## Wil (17)
 

@@ -12,7 +12,7 @@ Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
-| K220 | Los huecos del plan de la corrida de cierre que halló Revisión 2 en el informe de K219 (pruebas que faltan, la cuenta de 172 y no 178, sonda199.cjs sin APP=, sinperdidas.cjs contra la v7.114). | La directora (cuáles entran), después el Constructor |
+| K220 | Los huecos del plan de la corrida de cierre que halló Revisión 2 en el informe de K219 (pruebas que faltan, la cuenta de 172 y no 178, sonda199.cjs sin APP=, sinperdidas.cjs contra la v7.114). | El Constructor (la directora ya dijo cuáles entran, 1:17 p. m.), después Revisión 2 confirma el plan |
 | K063 | Que Kimi suba la tanda 13 (Wil se la pegó el 30 nov a las 10:02 a. m.) y que el hilo de Kimi la compruebe en git. Según la directora, frena la beta. | Kimi, después el hilo de Kimi |
 | P177 | Que el Constructor construya los tres textos de donar en privacidad.html y privacy.html. | El Constructor, después Revisión |
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
@@ -34,7 +34,7 @@ Dos dependencias:
 Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos que no van a la lista «después»).
 
 - La corrida se hace una sola vez, sobre la punta que ya tenga K179 construida y revisada.
-- Preparada y sin correr (Constructor, 30 nov 12:55 p. m.): /mnt/project-files/constructor/2026-11-30-corrida-de-cierre/. Arranca con un SHA cuando la directora diga. Antes: K179 cerrada por Revisión 2, K220 resuelta (lectura de Tablero), P139 y K218 cerradas por Revisión, el voto de K207 y la respuesta sobre la tanda 13. Tarda de 8 a 10 h. Desde la 1:00 p. m. suma un paso 5, rev761 con N=60 (las 8 sondas que tocó la tanda 12), a pedido de la directora (12:51 p. m.); la condición para arrancar sigue igual: el SHA de la directora, K179 manera 1 y K218 cerradas, y las respuestas de Wil a K207 y a la tanda 13.
+- Preparada y sin correr (Constructor, 30 nov 12:55 p. m.): /mnt/project-files/constructor/2026-11-30-corrida-de-cierre/. Arranca con un SHA cuando la directora diga. Antes: K179 cerrada por Revisión 2, K220 resuelta (la directora: va antes de la corrida), P139 y K218 cerradas por Revisión, el voto de K207 y la respuesta sobre la tanda 13. Tarda de 8 a 10 h. Desde la 1:00 p. m. suma un paso 5, rev761 con N=60 (las 8 sondas que tocó la tanda 12), a pedido de la directora (12:51 p. m.); la condición para arrancar sigue igual: el SHA de la directora, K179 manera 1 y K218 cerradas, y las respuestas de Wil a K207 y a la tanda 13.
 - La destraba el Constructor, cuando K179 quede arreglada y revisada (K202 quedó hecha a las 11:39 a. m.).
 - Después de la corrida, cada fila pasa por Revisión 2, por Wil si hay voto, y por Kimi si hay arreglo.
 
