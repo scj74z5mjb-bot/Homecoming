@@ -1222,3 +1222,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 19:28:06Z (1:28 p. m. CR): Wil preguntó «Que necesitas de mí». Le contesta la directora en el chat.
 - 30 nov 19:42Z (la Revisión de siempre): K198, la parte xhigh (gratis.py con _g787.py) está hecha. «Sin PRO» no mueve ninguna cifra. Falta la parte high. Sus cinco detalles de prueba abren K221 (Constructor). Quedan 68 abiertas, de las que 38 frenan.
 - 30 nov 19:43Z (la directora): K221 frena, va detrás de K207 y queda como condición de la corrida de cierre.
+- 30 nov 20:20Z (Revisión 2, revisor aparte en xhigh): K179 manera 1 y K208 hechas (revision/2026-11-30-k179-manera1/INFORME.md). El hallazgo de owedAll, que no es monótona, queda dentro de K207: frena y no va en tarjeta, porque según la directora lo cubre 116-Q56. Los menores abren K222, que no frena. Quedan 67 abiertas, de las que 36 frenan.

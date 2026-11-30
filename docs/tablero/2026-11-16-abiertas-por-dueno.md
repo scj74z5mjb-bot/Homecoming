@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 68 filas abiertas o en curso.
+Total: 67 filas abiertas o en curso.
 
 ## App (0)
 
@@ -15,7 +15,7 @@ Total: 68 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (30)
+## App · constructor v8 (29)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -36,9 +36,7 @@ Total: 68 filas abiertas o en curso.
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K204: Galería entera antes de Fable
-- K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - K206: v7702test.py 0 de 13 (#yrSee)
-- K208: Pruebas de las convenciones 7 y 4 de K179
 - K209: color.py sin dcol_t_onb
 - K210: k5-extra: tres claves y la fila 22
 - K211: pago_extra.py 47 de 159, arnés al día
@@ -47,6 +45,7 @@ Total: 68 filas abiertas o en curso.
 - K218: Cinco detalles de la revisión de P139
 - K207: Paso 2 con dos o más deudas sin respuesta (K179): «No avisar hasta saber»
 - K221: Detalles de prueba de gratis.py (K198)
+- K222: Menores de la revisión de K179 manera 1
 
 ## App + Revisión (0)
 
