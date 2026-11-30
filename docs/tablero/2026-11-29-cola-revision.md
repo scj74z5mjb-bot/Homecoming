@@ -2,6 +2,8 @@
 
 **Orden de la cola del Constructor (directora, 09:25Z):** la corrida y su reporte; K104; K168; las tandas 2 y 3; K173; K171; K165.
 
+**El Constructor espera a Wil (convención 3 de K179)** (30 nov 14:48Z, según el Constructor, punta 6fd81689): ninguna de sus filas abiertas se puede hacer sin esperar a Wil o a Revisión. K156, el caché de sw.js, va justo antes de publicar; si se sube hoy, hay que subirlo otra vez después de K179.
+
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
 **Total: 36 de 71 abiertas esperan un informe de Revisión.**
