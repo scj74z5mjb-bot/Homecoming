@@ -388,6 +388,9 @@ async def anual(pg):
         await abrir_lista_anual(pg); await esperar(pg, 500)
         L = await _anual(pg, '#sheet .yr-rows')
         A['filas'] = (L or {}).get('filas') or []
+        # K235 (Revisión 3, K206): la cajita «Apartá al mes» que la persona ve es la copia de la hoja (agregarEnHoja, .tp-yr), no #yearlyCaj, que está escondida
+        A['lista_abierta'] = True
+        A['caj_hoja'] = await pg.evaluate(r"""()=>{const e=document.querySelector('#sheet .tp-yr .num');return e?String(e.textContent||'').replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').trim():null}""")
         await un_toque_al_fondo(pg)
     return A
 
@@ -468,6 +471,8 @@ def revisar_mes(R, k, L, M, TX):
     an = L['anual'] or {}
     if an.get('caj') is not None or M['yr']:
         R[f'ok_{k}_cajita_gastos_del_anio'] = an.get('caj') == money(M['yr'], M['cur'])
+        if an.get('lista_abierta'):   # K235: la copia en la hoja «Gastos del año» dice la misma cifra que la cuenta
+            R[f'ok_{k}_cajita_hoja_anual'] = an.get('caj_hoja') == money(M['yr'], M['cur'])
     return R
 
 
