@@ -10960,10 +10960,11 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
 /* v8 · v8/js/99r-planilla.js */
 /* spec 6v8.111 (K229; Wil 30 nov 21:10:58Z, «Agregar la frase antes de la beta», tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGK1gBSVSFetd2kuPjweES5e):
    en la hoja «Lo que te llega al mes», debajo de «Si te pagan por quincena, sumá las dos.» (ing_quin), una línea más con la misma forma:
-   «Si te rebajan un préstamo de la planilla, sumalo aquí y anotalo como deuda.» (ing_planilla). Sale donde sale ing_quin y solo ahí.
-   No toca la matemática. El inglés es la propuesta del Constructor, sin voto todavía (6v8.111 punto 3).
-   En la bienvenida (paso «¿Cuánto te llega al mes?», debajo de ob_h3note) la misma línea queda construida pero APAGADA: Wil no votó ese lugar;
-   window.__v8PlanillaBienvenida = true la prende (para fotos y para cuando Wil decida). window.__v8Planilla = false apaga las dos. */
+   «Si te rebajan un préstamo de la planilla, sumalo aquí y anotalo como deuda.» (ing_planilla). Siempre, también con la quincena anotada,
+   donde ing_quin no sale: entonces va debajo de las filas (Wil 21:37:18Z, «Sí, que salga siempre»). Inglés con «paycheck» (21:37:23Z).
+   En la bienvenida, paso «¿Cuánto te llega al mes?», debajo de ob_h3note (21:37:06Z, «Sí, prenderla en la bienvenida»).
+   No toca la matemática. Interruptores (solo pruebas): window.__v8Planilla = false apaga todo; __v8PlanillaBienvenida = false la quita de la
+   bienvenida; __v8PlanillaSiempre = false la deja solo junto a ing_quin (como la primera versión). */
 (function () {
   if (window.__v8Planilla === false || typeof I18N !== 'object' || typeof shIng !== 'function') return;
   try {
@@ -10974,13 +10975,16 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   const baseIng = shIng;
   shIng = function () {
     const r = baseIng.apply(this, arguments);
-    document.querySelectorAll('#sheet .ing-q:not(.ing-plan)').forEach(q => {
-      const n = q.nextElementSibling; if (!(n && n.classList.contains('ing-plan'))) q.after(linea('hint ing-q ing-plan'));
-    });
+    const sh = document.getElementById('sheet');
+    if (sh && !sh.querySelector('.ing-plan')) {
+      const q = sh.querySelector('.ing-q'), filas = sh.querySelector('#ingRows');
+      if (q) q.after(linea('hint ing-q ing-plan'));
+      else if (filas && window.__v8PlanillaSiempre !== false) filas.after(linea('hint ing-q ing-plan'));   // con la quincena anotada
+    }
     return r;
   };
   function bienvenida() {
-    if (window.__v8PlanillaBienvenida !== true) return;
+    if (window.__v8PlanillaBienvenida === false) return;
     document.querySelectorAll('#view .onb .onb-note3:not(.onb-plan)').forEach(q => {
       const n = q.nextElementSibling; if (!(n && n.classList.contains('onb-plan'))) q.after(linea('onb-note3 onb-plan'));
     });

@@ -1,10 +1,12 @@
 // spec 6v8.111 (K229; Wil 30 nov 21:10:58Z, «Agregar la frase antes de la beta»): en la hoja «Lo que te llega al mes», debajo de
 // «Si te pagan por quincena, sumá las dos.», la línea «Si te rebajan un préstamo de la planilla, sumalo aquí y anotalo como deuda.».
 // Por los toques: engranaje › fila del salario. Mide: la línea justo después de ing_quin, con su misma letra y color, dentro de la
-// pantalla, sin cortar y sin pisar lo de abajo; no está al editar; abrir la hoja no cambia lo guardado; en la bienvenida no sale (punto 4)
-// y con window.__v8PlanillaBienvenida = true sale debajo de ob_h3note y cabe. 440/320, día y noche, ES y EN.
+// pantalla, sin cortar y sin pisar lo de abajo; no está al editar; abrir la hoja no cambia lo guardado. Con la quincena anotada
+// («Del 1 al 15», sin ing_quin) sale igual, debajo de las filas (punto 1, Wil 21:37:18Z «Sí, que salga siempre»). En la bienvenida
+// sale debajo de ob_h3note y cabe (punto 4, Wil 21:37:06Z «Sí, prenderla en la bienvenida»). 440/320, día y noche, ES y EN.
 // Uso, desde pruebas/: CHROME=… NODE_PATH=$(npm root -g) node v8/planilla.cjs   (APP=otra/index.html; FOTOS=carpeta guarda capturas)
-// MUTANTE=1 la capa apagada (window.__v8Planilla = false): tiene que fallar. Sale con 1 si algo falla.
+// MUTANTE=1 la capa apagada (window.__v8Planilla = false), MUTANTE=2 la bienvenida apagada (__v8PlanillaBienvenida = false) y
+// MUTANTE=3 sin la línea con la quincena anotada (__v8PlanillaSiempre = false): cada una tiene que fallar. Sale con 1 si algo falla.
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
 const BASE = JSON.parse(fs.readFileSync(path.join(__dirname, 'falta204', 'pro.json'), 'utf8'));
@@ -12,10 +14,10 @@ const MUT = process.env.MUTANTE || '', FOTOS = process.env.FOTOS || '', KEY = 'h
 const TX = { es: { quin: 'Si te pagan por quincena, sumá las dos.', plan: 'Si te rebajan un préstamo de la planilla, sumalo aquí y anotalo como deuda.', nota: 'Quincena: sumá las dos. Si cambia, poné un mes flojo.' },
              en: { quin: 'If you are paid twice a month, add both.', plan: 'If a loan is taken out of your paycheck, add it here and log it as a debt.', nota: 'Paid twice a month: add both. If it changes, use a slow month.' } };
 const fallas = []; let casos = 0; const ok = (c, m) => { casos++; if (!c) fallas.push(m); };
-async function abrir(br, { W, tema, lang, datos, bienv }) {
+async function abrir(br, { W, tema, lang, datos }) {
   const ctx = await br.newContext({ viewport: { width: W, height: W === 320 ? 568 : 956 }, colorScheme: tema, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'es-CR', timezoneId: 'America/Costa_Rica' });
-  await ctx.addInitScript(({ v, mut, bienv }) => { if (!sessionStorage.getItem('f')) { sessionStorage.setItem('f', '1'); localStorage.clear(); if (v) localStorage.setItem('homecoming.v7.proto', v); }
-    if (mut === '1') window.__v8Planilla = false; if (bienv) window.__v8PlanillaBienvenida = true; }, { v: datos ? JSON.stringify(datos) : '', mut: MUT, bienv: !!bienv });
+  await ctx.addInitScript(({ v, mut }) => { if (!sessionStorage.getItem('f')) { sessionStorage.setItem('f', '1'); localStorage.clear(); if (v) localStorage.setItem('homecoming.v7.proto', v); }
+    if (mut === '1') window.__v8Planilla = false; if (mut === '2') window.__v8PlanillaBienvenida = false; if (mut === '3') window.__v8PlanillaSiempre = false; }, { v: datos ? JSON.stringify(datos) : '', mut: MUT });
   const pg = await ctx.newPage(); pg._err = []; pg.on('pageerror', e => pg._err.push(String(e).slice(0, 200)));
   pg.on('console', m => { if (m.type() === 'error') pg._err.push(m.text().slice(0, 200)); });
   await pg.goto('file://' + APP); await pg.waitForTimeout(1300); return pg;
@@ -31,7 +33,7 @@ const medir = (pg, sel, ref) => pg.evaluate(({ sel, ref }) => {
   const br = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   for (const W of [440, 320]) for (const tema of ['light', 'dark']) for (const lang of ['es', 'en']) {
     const k = `${W} ${tema} ${lang}`, d = JSON.parse(JSON.stringify(BASE)); d.lang = lang; d.theme = tema;
-    d.pro.q.on = false;   // sin «Del 1 al 15»: con la quincena anotada la hoja no tiene ing_quin (proQA), y entonces tampoco esta línea (punto 1)
+    d.pro.q.on = false;   // sin «Del 1 al 15»: la hoja tiene ing_quin; el caso con la quincena anotada es el 1 b
     // 1. la hoja por los toques
     let pg = await abrir(br, { W, tema, lang, datos: d });
     const g0 = await pg.evaluate(k => localStorage.getItem(k), KEY);
@@ -45,6 +47,7 @@ const medir = (pg, sel, ref) => pg.evaluate(({ sel, ref }) => {
     ok(!!m && m.igual, `${k}: misma letra y color que la de la quincena`);
     ok(!!m && m.dentro && !m.corte && !m.pisa, `${k}: dentro, sin cortar, sin pisar (${JSON.stringify(m)})`);
     ok(await pg.evaluate(() => document.querySelectorAll('#sheet.open .ing-plan').length) === (m ? 1 : 0), `${k}: una sola vez`);
+    const estilo = await pg.evaluate(() => { const q = document.querySelector('#sheet.open .ing-q:not(.ing-plan)'); if (!q) return null; const c = getComputedStyle(q); return ['fontSize', 'fontWeight', 'fontFamily', 'color', 'lineHeight'].map(x => c[x]).join('|'); });
     if (FOTOS) await pg.screenshot({ path: path.join(FOTOS, `hoja-${W}-${tema}-${lang}.png`) });
     if (m) console.log(`${k} hoja: ${m.renglones} renglones`);
     ok(await pg.evaluate(k => localStorage.getItem(k), KEY) === g0, `${k}: abrir la hoja no cambió lo guardado`);
@@ -54,26 +57,37 @@ const medir = (pg, sel, ref) => pg.evaluate(({ sel, ref }) => {
     ok(await pg.evaluate(() => document.querySelectorAll('#sheet.open .ing-plan').length) === (MUT === '1' ? 0 : 1), `${k}: al volver de editar está una vez`);
     ok(pg._err.length === 0, `${k}: consola ${pg._err.slice(0, 2).join(' / ')}`);
     await pg.context().close();
-    // 1 b. control: con la quincena anotada (los datos tal cual, S.pro.q.on) no sale ing_quin ni esta línea
+    // 1 b. con la quincena anotada (los datos tal cual, S.pro.q.on): ing_quin no sale (control, como hoy) y la línea sí, debajo de las filas
     pg = await abrir(br, { W, tema, lang, datos: Object.assign(JSON.parse(JSON.stringify(BASE)), { lang, theme: tema }) });
+    const g1 = await pg.evaluate(k => localStorage.getItem(k), KEY);
     await pg.locator('[data-action="settings"]').filter({ visible: true }).first().click(); await pg.waitForTimeout(900);
     await pg.locator('#view [data-k=sal]').filter({ visible: true }).first().click(); await pg.waitForTimeout(900);
-    ok(await pg.evaluate(() => document.querySelectorAll('#sheet.open .ing-q').length) === 0 && await pg.evaluate(() => !!document.querySelector('#sheet.open #ingRows')),
-      `${k}: control, con la quincena anotada la hoja no tiene ninguna de las dos`);
+    ok(await pg.evaluate(() => document.querySelectorAll('#sheet.open .ing-q:not(.ing-plan)').length) === 0 && await pg.evaluate(() => !!document.querySelector('#sheet.open #ingRows')),
+      `${k}: control, con la quincena anotada la hoja no tiene ing_quin`);
+    const q = await medir(pg, '#sheet.open .ing-plan', '#sheet.open #ingRows');
+    ok(!!q && q.txt === TX[lang].plan, `${k} con quincena: la línea dice «${q && q.txt}»`);
+    ok(!!q && q.antes, `${k} con quincena: va justo debajo de las filas`);
+    const estilo2 = await pg.evaluate(() => { const p = document.querySelector('#sheet.open .ing-plan'); if (!p) return null; const c = getComputedStyle(p); return ['fontSize', 'fontWeight', 'fontFamily', 'color', 'lineHeight'].map(x => c[x]).join('|'); });
+    ok(!!estilo && estilo2 === estilo, `${k} con quincena: misma letra y color que ing_quin en la otra hoja (${estilo2} / ${estilo})`);
+    ok(!!q && q.dentro && !q.corte && !q.pisa, `${k} con quincena: dentro, sin cortar, sin pisar (${JSON.stringify(q)})`);
+    ok(await pg.evaluate(() => document.querySelectorAll('#sheet.open .ing-plan').length) === 1, `${k} con quincena: una sola vez`);
+    if (q) console.log(`${k} hoja con quincena: ${q.renglones} renglones`);
+    if (FOTOS) await pg.screenshot({ path: path.join(FOTOS, `hoja-quincena-${W}-${tema}-${lang}.png`) });
+    ok(await pg.evaluate(k => localStorage.getItem(k), KEY) === g1, `${k} con quincena: abrir la hoja no cambió lo guardado`);
+    ok(pg._err.length === 0, `${k} con quincena: consola ${pg._err.slice(0, 2).join(' / ')}`);
     await pg.context().close();
-    // 2. bienvenida, paso «¿Cuánto te llega al mes?»: apagada por omisión (punto 4); con el interruptor sale y cabe
-    for (const bienv of [false, true]) {
-      pg = await abrir(br, { W, tema, lang, bienv });
+    // 2. bienvenida, paso «¿Cuánto te llega al mes?»: sale debajo de ob_h3note y cabe (punto 4)
+    {
+      pg = await abrir(br, { W, tema, lang });
       await pg.evaluate(({ lang, tema }) => { S.lang = lang; S.theme = tema; onbStep = 4; render(); }, { lang, tema }); await pg.waitForTimeout(900);
       const nota = await pg.evaluate(() => { const n = document.querySelector('#view .onb-note3:not(.onb-plan)'); return n ? n.textContent : null; });
       ok(nota === TX[lang].nota, `${k} bienvenida: control, ob_h3note «${nota}»`);
       const b = await medir(pg, '#view .onb-plan', '#view .onb-note3:not(.onb-plan)');
-      if (!bienv) ok(b === null, `${k} bienvenida: sin voto de lugar no sale`);
-      else {
-        ok(!!b && b.txt === TX[lang].plan && b.antes && b.igual, `${k} bienvenida con el interruptor: ${JSON.stringify(b)}`);
-        ok(!!b && b.dentro && !b.corte && !b.pisa, `${k} bienvenida con el interruptor: dentro, sin cortar, sin pisar`);
+      {
+        ok(!!b && b.txt === TX[lang].plan && b.antes && b.igual, `${k} bienvenida: ${JSON.stringify(b)}`);
+        ok(!!b && b.dentro && !b.corte && !b.pisa, `${k} bienvenida: dentro, sin cortar, sin pisar`);
         const tapa = await pg.evaluate(() => { const p = document.querySelector('#view .onb-plan'), bt = document.querySelector('#view .onb [data-action=onb-next]'); if (!p || !bt) return null; const a = p.getBoundingClientRect(), c = bt.getBoundingClientRect(); return { bajo: c.bottom <= innerHeight + 0.5, cruza: a.bottom > c.top + 0.5 }; });
-        ok(!!tapa && !tapa.cruza, `${k} bienvenida con el interruptor: no tapa «Siguiente» (${JSON.stringify(tapa)})`);
+        ok(!!tapa && !tapa.cruza, `${k} bienvenida: no tapa «Siguiente» (${JSON.stringify(tapa)})`);
         if (b) console.log(`${k} bienvenida: ${b.renglones} renglones; «Siguiente» a la vista sin bajar: ${tapa && tapa.bajo}`);
         if (FOTOS) await pg.screenshot({ path: path.join(FOTOS, `bienvenida-${W}-${tema}-${lang}.png`) });
       }
