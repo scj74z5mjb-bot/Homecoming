@@ -16,7 +16,7 @@ Total: 66 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (20)
+## App · constructor v8 (18)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -36,8 +36,6 @@ Total: 66 filas abiertas o en curso.
 - K165: Primera deuda tras quedarse sin ninguna: unida y confirmada por Revisión; espera a Fable
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
-- K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
-- K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 
 ## App + Revisión (0)
 
@@ -81,7 +79,7 @@ Total: 66 filas abiertas o en curso.
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (15)
+## Revisión (17)
 
 
 
@@ -101,4 +99,6 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil
 - P196: Lo básico: que se entienda cuánto queda (en curso)
+- K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
+- K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
 

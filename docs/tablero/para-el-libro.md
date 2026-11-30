@@ -1184,3 +1184,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 15:54Z (según el Constructor): 6v8.108 escrita con la lectura 1 de la convención 3 (0554201d); Revisión 2 hace la referencia aparte; el Constructor empieza el código de K179 y K202.
 - 30 nov 16:02:08Z (según la Revisión de siempre): Wil, «Si dale y hacé los cambios de esfuerzo», a la pregunta de la directora de las 15:53Z. K198 pasa a Revisión: gratis.py en xhigh con revisor en xhigh; lo demás en high.
 - 30 nov 16:02:18Z, Wil: «Ya le pasé a kimi lo que tenía que pasarle»: la tanda 13 está con Kimi. P196 y la matemática de K136 y K175 las revisa Revisión 2 en high (según la directora).
+- 30 nov 16:21Z (según el Constructor, punta 38c5c39a): K179 y K202 construidas; k179.py 20 de 20; pasan a Revisión 2. mathcheck d1 rojo en 2 de 300 hasta que se ponga al día la referencia.
