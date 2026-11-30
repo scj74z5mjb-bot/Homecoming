@@ -43,7 +43,7 @@ Total: 55 filas abiertas o en curso.
 - K225: v7602: 53 px contra 48 en «Lo de más»
 - K230: descargaaviso.cjs lee las dos líneas de P205
 - K229: Préstamo rebajado de planilla restado dos veces (K196)
-- K233: Cuatro pruebas Python rojas con «No se pudo guardar»
+- K233: Las pruebas viejas de la corrida del 29 nov
 - K228: Pólizas al comparar órdenes en el paso 4 (K192)
 
 ## App + Revisión (0)
