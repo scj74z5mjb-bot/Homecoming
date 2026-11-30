@@ -58,7 +58,7 @@ Total: 66 filas abiertas o en curso.
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
 
-## Wil (17)
+## Wil (16)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -75,14 +75,13 @@ Total: 66 filas abiertas o en curso.
 - K195: Check-in mensual y correos del banco (después) (de H9; candidata a la sección 5)
 - K196: Las cinco preguntas de 6e9 B (de H9; candidata a la sección 5)
 - K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
-- P196: Lo básico: que se entienda cuánto queda (en curso)
 - K201: 6v8.103 p5: ing-save y bg-save azules
 
 ## Kimi (1)
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (14)
+## Revisión (15)
 
 
 
@@ -101,4 +100,5 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K188: K182 en Safari: hueco de 2 px, arreglo bajo 6v8.105 punto 5
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil
+- P196: Lo básico: que se entienda cuánto queda (en curso)
 
