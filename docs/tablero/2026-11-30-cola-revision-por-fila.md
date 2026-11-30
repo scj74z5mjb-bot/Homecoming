@@ -1,0 +1,85 @@
+# Cola de Revisión, fila por fila · 30 nov 2026, 2:55 p. m. CR
+
+Sale de `docs/PENDIENTES.md` (rama claude/tablero, commit 7c872402) y de `2026-11-30-bloquean-beta-prueba.md`. Hay 36 filas que esperan un informe de Revisión, de 55 abiertas. K216 sale nombrada en la cola, pero es de Kimi y no cuenta.
+
+Columnas:
+- **¿Frena?** Sale del archivo de lo que frena.
+- **¿Matemática?** Dice «xhigh» o «high» solo donde la fila o la directora lo pide. «Toca cifras» es lectura de Tablero.
+- **¿Quién la revisa hoy?** El hilo que nombra la fila. «Ninguno» quiere decir que la fila dice «Revisión» sin nombrar hilo, o «el revisor».
+- **¿Construida?** «Sí» lleva el commit que nombra la nota. «Espera» quiere decir que todavía falta construirla, o que falta otro paso antes.
+
+## Frenan la subida (29)
+
+### Construidas y listas para revisar (13)
+
+| Fila | Qué es | ¿Matemática? | ¿Quién la revisa hoy? | ¿Construida? |
+|---|---|---|---|---|
+| K207 | Con dos o más deudas y sin respuesta, el paso 2 no avisa hasta saber; incluye owedAll | Sí, xhigh con referencia aparte | Revisión 2 (empezó a las 2:37 p. m.) | Sí, ccc89828 |
+| K227 | El WebKit que instala el paso 0 de la corrida | No | Revisión 2, detrás de K207 | Sí, en PLAN.md y correr.sh (fuera de git) |
+| K213 | «¿Ya pagaste?» en columna a 320 px | No | Revisión 2 | Sí, b60be4bf y 25f97dcd |
+| K206 | v7702test.py al día (daba 0 de 13) | No | Revisión 2 | Sí, b9c06d8f |
+| K211 | pago_extra.py al día; tiene claves de plata | Toca cifras (es una prueba) | Revisión 2 | Sí, 330e5f57 |
+| P196 | La hoja «Lo básico», para que se entienda cuánto queda | Sí, high (con el sí de Wil) | Revisión 2 | Sí, 6ae8ce60 |
+| K175 | Pruebas que contestan «De otro lado» antes del pago extra, y la cuenta de ysi_azar contra modelo.py | Sí, high | Revisión 2 | Sí, 759e9486 |
+| K221 | Cinco detalles de prueba de gratis.py y de los LEEME | No | Revisión de siempre (la próxima) | Sí, a8fedb31 |
+| P206 | «Lo que te queda» con texto sencillo, partes (1) y (2) | No | Revisión de siempre | Sí, 0eb8a11f, 725b26bb y 03f2a6b5 |
+| P207 | Frases que no se entienden a la primera, parte (1) y dos commits | No | Revisión de siempre | Sí, 027156df y cabad6cd |
+| K203 | Tres propuestas de prueba (P180, P193 y K134) | No | Revisión de siempre | Sí, f1de2383, 2b63b403 y c6ca8686 |
+| K228 | Las pólizas no entran al comparar órdenes en el paso 4 (puede ser (a)) | Sí, xhigh | Revisión de siempre, detrás de K221 | No hay que construir: es medir |
+| K229 | Un préstamo rebajado de planilla se puede restar dos veces (puede ser (a)) | Sí, xhigh | Revisión de siempre, detrás de K221 | No hay que construir: es medir |
+
+### Esperan construcción (3)
+
+| Fila | Qué es | ¿Matemática? | ¿Quién la revisa hoy? | ¿Construida? |
+|---|---|---|---|---|
+| P177 | Los tres textos de donar en privacidad.html y privacy.html | No | Ninguno | Espera al Constructor |
+| P205 | La caja de «No se pudo guardar», con sus dos textos | No | Ninguno | Espera al Constructor |
+| P194 | La fecha al pie de la política, que se pone el día que salga la beta | No | Ninguno | Espera la fecha de la beta |
+
+### Esperan la corrida de cierre (11)
+
+Las 11 tienen commits viejos. La nota dice que, después de la corrida, cada fila pasa por Revisión 2, por Wil si hay voto y por Kimi si hay un arreglo.
+
+| Fila | Qué es | ¿Matemática? |
+|---|---|---|
+| K123 | «El saldo baja dos veces» | Toca cifras |
+| K147 | «En 5 deudas» cuenta una deuda en ₡0 | Toca cifras |
+| K148 | Una cajita vacía del álbum dice «Terminaste» | No |
+| K149 | El paso 1 del recorrido de Tu plata, con «No alcanza» | No |
+| K150 | «Cuando pagués, tocá aquí» cuando todo ya está pagado | No |
+| K151 | «Toca pagar el 5» cuando el 5 ya pasó | No |
+| K152 | «Todas mis deudas» queda a media frase | No |
+| K153 | «¿Y si…?» en dólares arranca con montos en colones | Toca cifras |
+| K154 | En el ejemplo «cuotas», «Entradas y salidas» no suma | Toca cifras |
+| K155 | «Te quedan ₡1,600,000» contra «No alcanza» | Toca cifras |
+| K157 | Los bajos de la galería que no fueron a la lista «después» | No |
+
+### Esperan otro paso antes, sin revisor nombrado (2)
+
+| Fila | Qué es | ¿Quién la revisa hoy? | Antes falta |
+|---|---|---|---|
+| K204 | La galería entera a 440 px, de día y de noche, antes de Fable | Ninguno («el revisor») | La corrida de cierre |
+| K156 | Subir el caché de sw.js justo antes de publicar | Ninguno | Todo lo demás |
+
+## No frenan la subida (7)
+
+| Fila | Qué es | ¿Quién la revisa hoy? | ¿Construida? |
+|---|---|---|---|
+| K209 | color.py con dcol_t_onb | Revisión 2 | Sí, cb789d84 |
+| K210 | Las claves viejas de k5-extra | Revisión 2 | Sí, 71978d7d |
+| K212 | El arnés de v782 al día | Revisión 2 | Sí, 4c416f78 |
+| K222 | Menores de K179 manera 1. Revisar conv4 después de la corrida; el `to` espera a la directora | Revisión 2 | Espera |
+| K217 | Huecos de la prueba de K188 | Revisión de siempre | No hace falta construir: es revisar |
+| K223 | v782 con los logros encendidos (tanda 13). Puede no hacer falta, porque al unir se queda la versión del Constructor | Revisión de siempre, al final | No hace falta construir |
+| K226 | t70-c01 y mutantes.py de v770 | Revisión de siempre, al final | Sí, fed152d3 |
+
+## Los tres números
+
+1. **Frenan y no tienen revisor asignado: 5.** Son P177, P205, P194, K204 y K156. A las 11 de la corrida no las cuento aquí, porque su nota ya nombra a Revisión 2 para después de la corrida.
+2. **De esas 5, son matemática: 0.**
+3. **Podría tomarlas hoy un tercer hilo sin pisar a los otros dos: 6 que frenan, u 8 si también toma matemática en high.** Esto es lectura de Tablero. Ninguna de las 5 sin revisor se puede revisar hoy, porque esperan construcción, la corrida o el final. Lo que sí está construido y espera turno, sin tocar lo que cada hilo tiene en la mano, es esto:
+   - De la cola de Revisión 2, que hoy está con K207 y después K227: K213, K206 y K211. Si un tercero también toma matemática en high, se suman P196 y K175.
+   - De la cola de la Revisión de siempre, que hoy sigue con K221 y después hace K228 y K229 en xhigh: P206, P207 y K203.
+   - Fuera de la cuenta, porque no frenan: K209, K210, K212, K217, K223 y K226 también están listas para un tercero.
+
+Lo que no sé: si dos revisores pueden ver P196 y P206 por separado. Las dos tocan la hoja de lo básico, así que pueden pisarse en la misma pantalla. Si la directora las quiere en un solo hilo, el número 3 baja a 5 (o a 7 con matemática).
