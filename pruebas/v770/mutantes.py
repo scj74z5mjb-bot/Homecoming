@@ -17,6 +17,14 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.environ.get('APP') or os.path.join(AQUI, '..', '..', 'app'))
 RUNNER = os.path.join(AQUI, '..', 'v770test.py')
 
+# K226 (Revisión, revision/2026-11-30-k198-high/INFORME.md punto 2): mutantes que su prueba de v770 no agarra y sí agarra otra, medida a mano.
+# No entran en «no_agarrados»: salen en «lo_agarra_otra» con la prueba y la medida. Este archivo no corre esas pruebas; si cambia la app, hay que medir otra vez.
+LO_AGARRA_OTRA = {
+    'm10': 'v7116/k040_quincena.py con SOLO=k040_saltos y V115= la v7.115 congelada (a6787f8f): falla ok_control_adelanto_vence5_31oct_300000_0 (Revisión, 30 nov)',
+    'm11': 'v7116/e2_pagos_distintos.py: pasa en la punta y falla con m11, «pagar ₡1 de más no muestra el aviso» (Constructor, 30 nov, app c01adf0d; lo decía fdb993ac)',
+}
+# m46: desde K226 lo agarra su prueba, t70-c01, con un estado del 10 oct (ok_*_quin_1a15, 4 claves); también gratis.py (g03, g04, g05 y g11, Revisión).
+
 # (id, prueba que lo agarra, qué rompe, [(texto viejo, texto nuevo)])
 MUTANTES = [
     ('m09', 't70-r10', 'N6 · sin deudas con saldo, dA = 0 (M50)',
@@ -243,9 +251,13 @@ def main():
         shutil.rmtree(tmp, ignore_errors=True)
         print(json.dumps(r, ensure_ascii=False)); sys.stdout.flush()
         res.append(r)
-    malos = [r['mutante'] for r in res if r.get('falla') is False]
+    for r in res:
+        if r.get('falla') is False and r['mutante'] in LO_AGARRA_OTRA:
+            r['lo_agarra_otra'] = LO_AGARRA_OTRA[r['mutante']]
+    otra = [r['mutante'] for r in res if r.get('lo_agarra_otra')]
+    malos = [r['mutante'] for r in res if r.get('falla') is False and not r.get('lo_agarra_otra')]
     sin_medir = [r['mutante'] for r in res if r.get('falla') is None]
-    print(json.dumps({'resumen': 'mutantes v770', 'total': len(res), 'agarrados': len(res) - len(malos) - len(sin_medir), 'no_agarrados': malos, 'no_se_puede_medir': sin_medir, 'retirados': [{'mutante': r[0], 'prueba': r[1], 'que': r[2], 'por_que': r[3]} for r in RETIRADOS]}, ensure_ascii=False))
+    print(json.dumps({'resumen': 'mutantes v770', 'total': len(res), 'agarrados': len(res) - len(malos) - len(sin_medir) - len(otra), 'no_agarrados': malos, 'lo_agarra_otra': {m: LO_AGARRA_OTRA[m] for m in otra}, 'no_se_puede_medir': sin_medir, 'retirados': [{'mutante': r[0], 'prueba': r[1], 'que': r[2], 'por_que': r[3]} for r in RETIRADOS]}, ensure_ascii=False))
     assert not malos and not sin_medir, 'mutantes que ninguna prueba agarra: ' + ', '.join(malos) + ' · no se pueden medir: ' + ', '.join(sin_medir)
 
 

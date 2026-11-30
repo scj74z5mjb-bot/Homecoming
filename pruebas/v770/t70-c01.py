@@ -29,8 +29,10 @@ import datetime, json
 from _v770 import solo_este, est_pro, gasto, poner, reloj_de, leer_con, filas_peso, deuda, money, M
 
 H = datetime.date(2026, 10, 20)
+H15 = datetime.date(2026, 10, 10)   # K226: un día del 1 al 15
 T = deuda('d1', 'Tarjeta', 'card', 500000, 50000, 20, apr=0)
 G = [gasto(1, '2026-10-19', 35000, 'gustos', 'SODA'), gasto(2, '2026-10-20', 8000, 'otros'), gasto(3, '2026-10-02', 500000, 'casa')]
+G15 = [gasto(1, '2026-10-02', 35000, 'gustos', 'SODA'), gasto(2, '2026-10-08', 8000, 'otros'), gasto(3, '2026-10-02', 500000, 'casa')]   # K226: los mismos gastos, antes del 10
 FUND = {'balance': 100000, 'monthly': 60000, 'log': [{'id': 'f1', 'date': '2026-10-01', 'amount': 30000}]}
 
 # 6u.5 (copiados del spec). v7.89 · 6ac.1: bg_edit cambió a propósito (antes «Cambiar montos y colores» / «Change amounts and colors»)
@@ -256,7 +258,23 @@ async def una(nueva, lang, W, R, pref):
     R[f'ok_{pref}r13'] = (not z['paste'] and z['card'] is None and z['more'] is None and not z['quin'] and not z['hand'] and 'mnWeek' not in z['ids']
                           and not any(Tt['pro'] in d for d in z['doors']))
     await ctx.close()
-    return errs
+    # K226 (Revisión, revision/2026-11-30-k198-high/INFORME.md punto 1): un día entre el 1 y el 15. Con el reloj del 20 oct la cajita de hoy es
+    # «Lo que te queda» y m46 (q1 en vez de q1' del 1 al 15) no se ve. El 10 oct, con ₡8,000 en «Otros» el 8 oct (G1 > 0, así q1' ≠ q1),
+    # la cajita «Esta quincena · del 1 al 15» tiene que decir q1' + mín(0, q2') (spec 6an.5, 6bl.1; 6ad.2 nota E).
+    ctx1, pg1, errs1 = await nueva(W, 844, reloj=reloj_de(H15))
+    e15 = est_pro(G15, q={'on': True, 'a': 700000}, debts=[T], budget=50000, payday=24, fund=FUND, lang=lang, salary=1650000, grp='auto')
+    await poner(pg1, e15)
+    a15, app15 = await poner_y_leer(pg1, e15)
+    T15 = a15['T']
+    Q15 = M.quincena(e15, H15, app15['parts'], filas_peso(app15))
+    hoy15 = Q15['q1p'] + min(0, Q15['q2p']) if Q15 else None
+    R[f'info_{pref}quin_1a15'] = {'app': a15['quin'], 'modelo': Q15 and {k: Q15[k] for k in ('h', 'q1', 'q1p', 'q2p')}}
+    R[f'ok_{pref}quin_1a15'] = (Q15 is not None and Q15['h'] == 1 and abs(Q15['q1p'] - Q15['q1']) > .5 and a15['qeb'] is None
+                                and len(a15['quin']) == 1 and a15['quin'][0].lower().startswith(T15['qn1'].lower())
+                                and f" {sg(hoy15)} " in a15['quin'][0] and (T15['qfalta'] if hoy15 < 0 else T15['qqueda']) in a15['quin'][0])
+    # el rótulo se compara sin mayúsculas: desde la fila 35 la app lo escribe en mayúsculas (por eso *_quin es VIEJA por regla, LEEME «Pieza C»); aquí cuenta el número
+    await ctx1.close()
+    return errs + errs1
 
 
 async def caso(nueva):
