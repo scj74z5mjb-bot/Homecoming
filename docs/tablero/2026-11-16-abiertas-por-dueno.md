@@ -15,7 +15,7 @@ Total: 63 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (23)
+## App · constructor v8 (22)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -39,7 +39,6 @@ Total: 63 filas abiertas o en curso.
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - K206: v7702test.py 0 de 13 (#yrSee)
 - K208: Pruebas de las convenciones 7 y 4 de K179
-- P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 
 ## App + Revisión (0)
 
@@ -81,7 +80,7 @@ Total: 63 filas abiertas o en curso.
 - K205: Prueba del pago extra «De lo que me llega al mes»
 
 
-## Revisión (12)
+## Revisión (13)
 
 
 
@@ -98,4 +97,5 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K203: Tres propuestas de prueba (P180, P193, K134)
 - K198: K134, la matemática: xhigh con el sí de Wil
 - P196: Lo básico: que se entienda cuánto queda (en curso)
+- P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 

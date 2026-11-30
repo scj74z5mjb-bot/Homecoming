@@ -1201,3 +1201,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 18:00:35Z, Wil, toque en la tarjeta de P139 (según la directora, que vio el registro): «Sí, quitar esas frases». Alcance: secciones A, B y C de constructor/2026-11-30-p119-p139-propuesta.md. P139 pasa al Constructor.
 - 30 nov 18:02Z (el Constructor, punta 567347b4): K179 manera 1 construida, con las pruebas de K208 y el parche de mathcheck; pasan a Revisión 2. K206: v7702test no mide nada porque #yearlyCard está escondida; hay que pasar el arnés a «Gastos del año».
 - 30 nov 18:03Z (la directora): K206 frena la subida; la hace el Constructor después de P139.
+- 30 nov 18:13Z (el Constructor, punta 6a58bc4d): P139 construida con el voto de Wil; pasa a Revisión.

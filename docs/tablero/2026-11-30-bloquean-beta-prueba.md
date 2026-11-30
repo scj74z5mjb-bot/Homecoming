@@ -8,18 +8,17 @@ Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: Kimi y el Constructor (6 de 41)
+## 0. Antes de Revisión: Kimi y el Constructor (5 de 41)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | K063 | Que Kimi suba la tanda 13 (Wil se la pegó el 30 nov a las 10:02 a. m.) y que el hilo de Kimi la compruebe en git. Según la directora, frena la beta. | Kimi, después el hilo de Kimi |
-| P139 | Quitar de la política las frases del respaldo (Wil, 30 nov 12:00 p. m., «Sí, quitar esas frases»; secciones A, B y C de la propuesta del Constructor). | El Constructor, después Revisión |
 | K206 | v7702test.py no mide nada: #yearlyCard está escondida desde la fila 35. Pasar el arnés a «Gastos del año». Frena por K063 (la directora, 12:03 p. m.). Si resulta grande, vuelve a la directora. | El Constructor, después de P139 |
 | P177 | Que el Constructor construya los tres textos de donar en privacidad.html y privacy.html. | El Constructor, después Revisión |
 | P205 | Que el Constructor construya la caja de «No se pudo guardar» con sus dos textos. | El Constructor, después Revisión |
 | P194 | La fecha al pie de la política (LEGAL_FECHA). Wil ya eligió «La del día que sale la beta»; la nota dice «Falta el commit y Revisión». | El Constructor, después Revisión |
 
-## 1. Revisión revisa (14 de 41)
+## 1. Revisión revisa (15 de 41)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
@@ -27,6 +26,7 @@ Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada q
 |---|---|---|
 | Revisión 2 | K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), P176, P178, K164, P038, K136, K175 (high), K188 (la otra mirada de la regla 12) | 10 |
 | Revisión de siempre | P206 y P207 (faltan los textos), K203; después K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.) | 4 |
+| Sin hilo dicho | P139 (construida en 6a58bc4d; el Constructor se la pasó a Revisión) | 1 |
 
 Dos dependencias:
 - P038 también espera que la directora decida sobre bu_fila.
@@ -91,7 +91,7 @@ K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K1
 
 ## Cuenta
 
-- Frenan la subida: 6 + 14 + 11 + 1 + 2 + 1 + 4 + 2 = 41.
+- Frenan la subida: 5 + 15 + 11 + 1 + 2 + 1 + 4 + 2 = 41.
 - Solo esperan la lista «después»: 16.
 - No frenan: 6. Sin aclarar: 0.
 - Total: 41 + 16 + 6 = 63.
