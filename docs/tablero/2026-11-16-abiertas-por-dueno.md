@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 72 filas abiertas o en curso.
+Total: 70 filas abiertas o en curso.
 
 ## App (0)
 
@@ -16,7 +16,7 @@ Total: 72 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (27)
+## App · constructor v8 (24)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -32,19 +32,16 @@ Total: 72 filas abiertas o en curso.
 - K162: M2: «falta 1 mes» a 1 px del borde
 - P194: Fecha al pie de la política
 - P199: El mensaje de error sale lejos del campo (en curso)
-- K133: Una sola compra a cuotas: el nombre se parte en dos renglones
 - K123: 116-Q54: el saldo baja dos veces
 - P180: Sin PRO: «Lo que viene» al pie de Ajustes, con flechita (después de la capa 82)
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K165: Primera deuda tras quedarse sin ninguna: unida y confirmada por Revisión; espera a Fable
-- K171: Poner al día k040_quincena.py para la v8
-- K173: «Guardar» azul de 52 px en cinco hojas
-- K116: E2: paso 5 dice «pagos distintos» sin serlo
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - P206: «Lo que te queda» necesita una explicación larga (en curso)
 - P207: Una frase que no se entiende a la primera (en curso)
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K199: cazatest.py al día (6v8.96 y 6v8.98)
+- K200: p10.py y control_5_igual al día
 
 ## App + Revisión (0)
 
@@ -56,7 +53,7 @@ Total: 72 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (7)
+## Directora (8)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
@@ -65,6 +62,7 @@ Total: 72 filas abiertas o en curso.
 - P139: Términos y condiciones (en curso) (tarjeta: la política habla de un respaldo que la beta no tiene)
 - K179: Las dos cuentas de D1: spec 6v8.108; la convención (3) va a tarjeta
 - P119: Encuesta de la beta: tarjeta con «tus logros» y «Ver con datos de ejemplo»
+- K201: 6v8.103 p5: ing-save y bg-save azules
 
 ## Wil (16)
 

@@ -1170,3 +1170,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 30 nov 13:53Z (según Revisión 2): K104 hecha, la unión confirmada por su revisor aparte en xhigh en 33cab43c; cazatest.py pasa a K199, para el Constructor. K116, K171, K173 y K133 ya están medidas; falta su revisor.
 - 30 nov 14:02Z (según el Constructor, punta c3657537): P176, P178, P196, K164, P038, K136 y K175 pasan a Revisión; la tanda 12 quedó unida en c3657537; bu_fila va a la directora; P199, P206 y P207 siguen corriendo.
 - 30 nov 14:09Z (según el hilo de Kimi): prompt de la tanda 13 listo y comprobado; espera que Wil lo pegue.
+- 30 nov 14:29Z (según Revisión 2): K116, K171, K173 y K133 hechas, con el revisor aparte en xhigh. Se abren K200 (p10.py y control_5_igual, para el Constructor) y K201 (6v8.103 punto 5, para la directora). El hueco del paso 5 con el pago de la bienvenida espera que la directora diga si es fila o tarjeta.
