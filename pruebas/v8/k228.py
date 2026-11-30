@@ -7,8 +7,9 @@ Casos de Revisión (revision/2026-11-30-k192-k196-medir/INFORME.md, sección 1; 
   control_sin_poliza · c1552 con las pólizas en 0: igual que la regla de solo intereses (pasa antes y después);
   control_igual · dos tarjetas y un préstamo con póliza que va de último en los dos órdenes: las pólizas redondean igual y todo queda como con solo intereses.
 Las cifras esperadas salen de simulate() de la app (interest y fees) y de la regla del spec, no de copiar la pantalla.
-Los TEXTOS «de intereses y pólizas» esperan el voto de Wil (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG1MRRvnG12hBtadWg2WcH5R): esta prueba
-mide la sugerencia, el monto y «da casi igual», no la palabra. Uso: CHROME=… python3 v8/k228.py (APP=carpeta). Sale con 1 si algo falla.
+Textos (Wil 21:36:46Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG1MRRvnG12hBtadWg2WcH5R, «Sí, «de intereses y pólizas»»): con pólizas que cambian entre
+órdenes el paso 4 y Tu plan dicen «de intereses y pólizas» (c1552_en: «in interest and insurance»); en los dos controles no dicen «pólizas».
+Uso: CHROME=… python3 v8/k228.py (APP=carpeta). K228=0 apaga el cambio (window.__v8K228 = false): tiene que fallar. Sale con 1 si algo falla.
 """
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
@@ -29,6 +30,7 @@ def sin_poliza(ds): return [dict(d, ins=0) for d in ds]
 CASOS = {
     'c1552': (est(D1552, 495087, 2105000), 'total'),
     'c461': (est(D461, 619928, 2092000), 'total'),
+    'c1552_en': (dict(est(D1552, 495087, 2105000), lang='en'), 'total'),
     'control_sin_poliza': (est(sin_poliza(D1552), 495087, 2105000), 'interes'),
     'control_igual': (est([{"id": "a", "onb": False, "name": "Tarjeta A", "type": "card", "balance": 900000, "apr": 48, "min": 36000, "due": 5, "ins": 0},
                            {"id": "b", "onb": False, "name": "Tarjeta B", "type": "card", "balance": 400000, "apr": 24, "min": 16000, "due": 9, "ins": 0},
@@ -50,6 +52,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
         ctx = await b.new_context(viewport={'width': 390, 'height': 844}, locale='es-CR', timezone_id='America/Costa_Rica', service_workers='block', reduced_motion='reduce')
+        if os.environ.get('K228') == '0': await ctx.add_init_script('window.__v8K228 = false')
         pg = await ctx.new_page(); errs = []
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None); pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.clock.set_fixed_time('2026-11-15T10:00:00-06:00')
@@ -69,6 +72,12 @@ async def main():
             if not tiny: ok(money(abs(d)) in r['why'], f'{k}: el paso 4 dice {money(abs(d))}: «{r["why"]}»')
             if abs(dh) >= 1: ok(r['plan'] is not None and money(abs(d)) in r['plan'], f'{k}: Tu plan dice {money(abs(d))}: «{r["plan"]}»')
             else: ok(r['plan'] is not None and '₡' not in r['plan'], f'{k}: Tu plan sin monto (casi lo mismo): «{r["plan"]}»')
+            en = e.get('lang') == 'en'; pal = 'in interest and insurance' if en else 'intereses y pólizas'; pol = 'insurance' if en else 'pólizas'
+            if modo == 'total':
+                if not tiny: ok(pal in r['why'], f'{k}: el paso 4 dice «{pal}»: «{r["why"]}»')
+                ok(r['plan'] is not None and pal in r['plan'], f'{k}: Tu plan dice «{pal}»: «{r["plan"]}»')
+            else:
+                ok(pol not in r['why'] and pol not in (r['plan'] or ''), f'{k}: control, sin «{pol}» en el paso 4 ni en Tu plan')
             print(k, json.dumps({'dif_intereses': round(dI), 'dif_polizas': round(dF), 'horas': dh, 'sug': r['sug'], 'why': r['why'], 'plan': r['plan']}, ensure_ascii=False))
         ok(not errs, f'consola: {errs[:2]}')
         await b.close()

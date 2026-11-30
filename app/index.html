@@ -4343,8 +4343,9 @@ function vDebts(){
     if(extra>0&&live>1&&!cuoSolo){const nm=moreTo(S.debts,S.budget,S.method);
       if(nm.length)parts.push(t('plan_more_to',{name:andList(nm.map(i=>esc(S.debts[i].name)))}));}
     parts.push((Q=>(n=>t(n===0?'plan_end_now':n===1?'plan_end_one':'plan_end_about',{n}))(calN(Q.m,Q.sh)))(planEndQ(S.debts,S.budget,S.method,P,monthPayments()))); /* v7.113 · spec 6bl.3 · meses de calendario */if(cuoN>0)parts.push(t('cmp_cuo_none'));order=parts.join(' ');}
-  let cmp='',two=false;if(P.ok&&!under&&live>1&&!cuoSolo){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');two=A.ok&&Sn.ok&&(A.months!==Sn.months||Math.round(A.interest)!==Math.round(Sn.interest));
-    if(two){const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):Math.sign(Math.round(diff));cmp=dh>=1?t('cmp_aval_saves',{diff:money(diff)}):dh<=-1?t('cmp_snow_saves',{diff:money(-diff)}):t('cmp_same');}}
+  let cmp='',two=false;if(P.ok&&!under&&live>1&&!cuoSolo){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');const k228=window.__v8K228!==false,ins=k228&&Math.round(A.fees||0)!==Math.round(Sn.fees||0),_i=ins?'_ins':''; /* spec 6v8.112 · K228: el costo de cada orden es intereses + pólizas; con pólizas que no redondean igual, las frases «_ins» */
+    two=A.ok&&Sn.ok&&(A.months!==Sn.months||Math.round(A.interest)!==Math.round(Sn.interest)||ins);
+    if(two){const diff=Sn.interest-A.interest+(k228?(Sn.fees||0)-(A.fees||0):0),dh=hourly()>0?Math.round(diff/hourly()):Math.sign(Math.round(diff));cmp=dh>=1?t('cmp_aval_saves'+_i,{diff:money(diff)}):dh<=-1?t('cmp_snow_saves'+_i,{diff:money(-diff)}):t('cmp_same'+_i);}}
   return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>
   ${needsPlan()?`<div class="focus-card" id="wizBanner"><span class="card-art">${art('cards')}</span><div class="eyebrow">${t('st_plan_t')}</div><p class="focus-body">${t(S.debts.some(isOnbDebt)&&!S.debts.some(d=>!isOnbDebt(d)&&d.balance>.005)?'wz_banner':'st_plan_b')}</p><button class="btn small" data-action="wiz-open">${t('wz_start')}</button></div>`:''}
   <section class="card franja fr-reloj" id="totalCard"><span class="fr-art" aria-hidden="true">${art('deudas') /* v7.66.4 · spec 6r.10 · las matas, solo aquí */}</span><div class="fr-body"><div class="eyebrow">${t('eb_total')}</div><div class="big">${money(total)}</div>${(n=>n>1?`<p class="money">${t('debts_hero',{count:n})}</p>`:'')(S.debts.filter(d=>d.balance>.005).length) /* spec 6v8.86 punto 1 (A4) · solo las que deben algo */}${total>.005?door('total',t('tot_open')):''}</div></section>
@@ -5824,7 +5825,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
   else if(st>=4&&!wizAll().some(liveName))x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t(st===4?'wz4_eb':'wz5_eb')}</div><h1 class="onb-q">${t(st===4?'wz4_h':'wz5_h')}</h1><div class="result">${t('wz_nothing')}</div></section>`; /* v7.25 · todo en cero: no hay plan que armar */
   else if(st===4){const W=wizAll(),A=simulate(W,wiz.budget,'avalanche'),Sn=simulate(W,wiz.budget,'snowball'); /* revisión de v7.55 (k22-04) · W con «Faltan de anotar»: el camino se elige con lo que se va a guardar */
     if(!A.ok||!Sn.ok)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t('wz4_h')}</h1><div class="result">${wizNeedHtml(wizNeed(W),true)}</div></section>`;
-    else{const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):0,recA=hourly()>0&&dh>=40;
+    else{const k228=window.__v8K228!==false,ins=k228&&Math.round(A.fees||0)!==Math.round(Sn.fees||0),diff=Sn.interest-A.interest+(k228?(Sn.fees||0)-(A.fees||0):0),dh=hourly()>0?Math.round(diff/hourly()):0,recA=hourly()>0&&dh>=40; /* spec 6v8.112 · K228: intereses + pólizas de cada orden */
       /* 6l · cómo paga el motor cada camino, mes a mes: a qué deudas les llega plata de más (opts.hits). Hasta el mes en que se separan, los dos hacen exactamente lo mismo.
          No sirve el orden en que quedan en cero (B3 de la verificación 3) ni el orden de ataque solo (B4 de la verificación 4): un préstamo de cuota grande puede quedar
          más pequeño que la tarjeta y el orden por la más pequeña se pasa a él con la tarjeta todavía viva. */
@@ -5850,7 +5851,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       const onbHides=W.some(o=>o!==me&&o.onb===true&&o.balance>.005&&(o.balance<me.balance||(+o.apr||0)>(+me.apr||0))); /* spec 6l Q (1) · «Faltan de anotar» nunca va primera, pero puede ser más pequeña o más cara: entonces no se dice que esta lo es (regla que salió al construir) */
       const cuo=cuoLast(W); /* spec 6l · con compras a cuotas al final del orden, «la más pequeña, sin contar las compras a cuotas» (B5 de la verificación 4, B7 de la 5) */
       const P4=pick==='avalanche'?A:Sn,mp4=P4.ok?wizMP(W,wiz.budget,pick):null,e4=P4.ok?planEndQ(W,wiz.budget,pick,P4,mp4,{to:wizTo()}):null,p4=P4.payoff[me.id],R4={payoff:{[me.id]:e4&&e4.q?e4.R.payoff[me.id]:(p4>0&&mp4&&monthDone(me,mp4)?p4+1:p4)}}; /* v7.113 · spec 6bl.3 (Revisión F1, 10 nov) · «la ves en cero …» sale de la misma cuenta que el paso 5 (desde la base del mes; con el arreglo de antes, corrido un mes si ya se pagó), no del plan desde los saldos de hoy */
-      const why=same&&onbHides?t('wz4_why_either'):wizWhy(pick,me,R4,diff,dh,same,nx,prev,plain,gen,cuo,topUnclear(W),pick==='snowball'&&W.some(o=>o!==me&&!o.onb&&o.type!=='cuotas'&&o.balance>.005&&o.balance<me.balance),onbHides);
+      let why;window.__k228ins=ins;try{why=same&&onbHides?t('wz4_why_either'):wizWhy(pick,me,R4,diff,dh,same,nx,prev,plain,gen,cuo,topUnclear(W),pick==='snowball'&&W.some(o=>o!==me&&!o.onb&&o.type!=='cuotas'&&o.balance>.005&&o.balance<me.balance),onbHides);}finally{window.__k228ins=false;} /* K228: con pólizas distintas wizWhy usa las frases «_ins» (capa 99s) */
       /* spec 6l S (D5, T8) · dos botones del mismo tamaño que nombran cada camino; un toque elige y pasa al paso 5. «Por {name}» si los dos órdenes empiezan por deudas distintas;
          «Después, por {name}» si empiezan por la misma y se separan después de ella; «Siempre por la más cara» / «Pasarme a la más pequeña» si se separan con la primera todavía viva.
          Si son el mismo orden, un solo botón. Arriba va el tuyo (con el plan armado) o el sugerido (la primera vez), relleno; el otro, suave. */
@@ -10990,6 +10991,94 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     });
   }
   (window.__v8runs = window.__v8runs || []).push(bienvenida);
+})();
+
+/* v8 · v8/js/99s-polizas-orden.js */
+/* spec 6v8.112 (K228; Wil 30 nov 21:12:02Z «quiero que se arregle antes de la beta»; textos: tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG1MRRvnG12hBtadWg2WcH5R,
+   21:36:46Z, «Sí, «de intereses y pólizas»»): al comparar bola de nieve y avalancha, el costo de cada orden es intereses + pólizas (el cambio de la
+   cuenta está en el paso 4 de Armá tu plan y en la línea de Tu plan, con window.__v8K228). Cuando las pólizas de los dos órdenes no redondean igual,
+   las 31 frases que dicen el monto usan su variante «_ins»: «de intereses y pólizas» / «in interest and insurance». Textos copiados tal cual de
+   /mnt/project-files/constructor/2026-11-30-k228/frases.md. Sin pólizas, o con pólizas iguales, todo queda como hoy.
+   Tu plan elige la clave «_ins» en el mismo lugar de la cuenta; el paso 4 pone window.__k228ins mientras llama a wizWhy, y aquí wizWhy usa la «_ins»
+   de cada clave que la tiene. window.__v8K228 = false apaga las dos cosas (solo pruebas: pruebas/v8/k228.py con K228=0). */
+(function () {
+  if (typeof I18N === 'undefined' || typeof wizWhy !== 'function') return;
+  const T = {
+   es: {
+    wz4_why_aval_ins: "Cobra más intereses ({apr}% al año). Ahorrás {amount} de intereses y pólizas frente a empezar por la más pequeña.",
+    wz4_why_aval_costs_ins: "Cobra más intereses ({apr}% al año), pero empezar por la más pequeña te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_aval_vago_ins: "Te ahorra {amount} de intereses y pólizas frente a empezar por la más pequeña.",
+    wz4_why_aval_vago_costs_ins: "Empezar por la más pequeña te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_snow_ins: "Es la más pequeña: la ves en cero {m}. La más cara te ahorraría {amount} de intereses y pólizas, menos de una semana de tu trabajo.",
+    wz4_why_snow_costs_ins: "Es la más pequeña: la ves en cero {m}. La más cara te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_snow_cheaper_ins: "Es la más pequeña y además te ahorra {amount} de intereses y pólizas frente a la más cara.",
+    wz4_why_snow_cuo_ins: "Es la más pequeña, sin contar las compras a cuotas: la ves en cero {m}. La más cara te ahorraría {amount} de intereses y pólizas, menos de una semana de tu trabajo.",
+    wz4_why_snow_costs_cuo_ins: "Es la más pequeña, sin contar las compras a cuotas: la ves en cero {m}. La más cara te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_snow_cheaper_cuo_ins: "Sin contar las compras a cuotas, es la más pequeña y además te ahorra {amount} de intereses y pólizas frente a la más cara.",
+    wz4_why_snow_onb_ins: "Es la más pequeña de las que anotaste: la ves en cero {m}. La más cara te ahorraría {amount} de intereses y pólizas, menos de una semana de tu trabajo.",
+    wz4_why_snow_costs_onb_ins: "Es la más pequeña de las que anotaste: la ves en cero {m}. La más cara te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_snow_cheaper_onb_ins: "Es la más pequeña de las que anotaste y además te ahorra {amount} de intereses y pólizas frente a la más cara.",
+    wz4_why_aval_onb_ins: "Es la que cobra más intereses de las que anotaste ({apr}% al año). Ahorrás {amount} de intereses y pólizas frente a empezar por la más pequeña.",
+    wz4_why_aval_costs_onb_ins: "Es la que cobra más intereses de las que anotaste ({apr}% al año), pero empezar por la más pequeña te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_snow_cuo_onb_ins: "Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}. La más cara te ahorraría {amount} de intereses y pólizas, menos de una semana de tu trabajo.",
+    wz4_why_snow_costs_cuo_onb_ins: "Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}. La más cara te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_snow_cheaper_cuo_onb_ins: "De las que anotaste y sin contar las compras a cuotas, es la más pequeña y además te ahorra {amount} de intereses y pólizas frente a la más cara.",
+    wz4_why_then_aval_ins: "Después de {prev}, seguir por {next} te ahorra {amount} de intereses y pólizas frente a seguir por la más pequeña.",
+    wz4_why_then_aval_costs_ins: "Después de {prev}, seguir por la más pequeña te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_then_snow_ins: "Después de {prev}, seguir por la más cara te ahorraría {amount} de intereses y pólizas, menos de una semana de tu trabajo.",
+    wz4_why_then_snow_costs_ins: "Después de {prev}, seguir por la más cara te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_then_snow_cheaper_ins: "Después de {prev}, seguir por {next} te ahorra {amount} de intereses y pólizas frente a seguir por la más cara.",
+    wz4_why_gen_aval_ins: "Con los meses otra queda más pequeña, pero seguir siempre por la más cara te ahorra {amount} de intereses y pólizas frente a pasarte a la más pequeña.",
+    wz4_why_gen_aval_costs_ins: "Con los meses otra queda más pequeña: pasarte a ella te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_gen_snow_ins: "Con los meses otra queda más pequeña y te pasás a ella. Seguir siempre por la más cara te ahorraría {amount} de intereses y pólizas, menos de una semana de tu trabajo.",
+    wz4_why_gen_snow_costs_ins: "Con los meses otra queda más pequeña y te pasás a ella. Seguir siempre por la más cara te ahorraría {amount} de intereses y pólizas.",
+    wz4_why_gen_snow_cheaper_ins: "Con los meses otra queda más pequeña y te pasás a ella. Eso te ahorra {amount} de intereses y pólizas frente a seguir siempre por la más cara.",
+    cmp_aval_saves_ins: "Si pagás primero la más cara, pagás <strong>{diff}</strong> menos de intereses y pólizas en total.",
+    cmp_snow_saves_ins: "Si pagás primero la más pequeña, pagás <strong>{diff}</strong> menos de intereses y pólizas en total.",
+    cmp_same_ins: "Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses y pólizas."
+   },
+   en: {
+    wz4_why_aval_ins: "It charges the most interest ({apr}% a year). You save {amount} in interest and insurance compared with starting with the smallest.",
+    wz4_why_aval_costs_ins: "It charges the most interest ({apr}% a year), but starting with the smallest would save you {amount} in interest and insurance.",
+    wz4_why_aval_vago_ins: "It saves you {amount} in interest and insurance compared with starting with the smallest.",
+    wz4_why_aval_vago_costs_ins: "Starting with the smallest would save you {amount} in interest and insurance.",
+    wz4_why_snow_ins: "It is the smallest: you see it at zero {m}. The most expensive would save you {amount} in interest and insurance, less than a week of your work.",
+    wz4_why_snow_costs_ins: "It is the smallest: you see it at zero {m}. The most expensive would save you {amount} in interest and insurance.",
+    wz4_why_snow_cheaper_ins: "It is the smallest and it also saves you {amount} in interest and insurance compared with the most expensive.",
+    wz4_why_snow_cuo_ins: "It is the smallest, not counting installment purchases: you see it at zero {m}. The most expensive would save you {amount} in interest and insurance, less than a week of your work.",
+    wz4_why_snow_costs_cuo_ins: "It is the smallest, not counting installment purchases: you see it at zero {m}. The most expensive would save you {amount} in interest and insurance.",
+    wz4_why_snow_cheaper_cuo_ins: "Not counting installment purchases, it is the smallest and it also saves you {amount} in interest and insurance compared with the most expensive.",
+    wz4_why_snow_onb_ins: "It is the smallest of the ones you logged: you see it at zero {m}. The most expensive would save you {amount} in interest and insurance, less than a week of your work.",
+    wz4_why_snow_costs_onb_ins: "It is the smallest of the ones you logged: you see it at zero {m}. The most expensive would save you {amount} in interest and insurance.",
+    wz4_why_snow_cheaper_onb_ins: "It is the smallest of the ones you logged and it also saves you {amount} in interest and insurance compared with the most expensive.",
+    wz4_why_aval_onb_ins: "It charges the most interest of the ones you logged ({apr}% a year). You save {amount} in interest and insurance compared with starting with the smallest.",
+    wz4_why_aval_costs_onb_ins: "It charges the most interest of the ones you logged ({apr}% a year), but starting with the smallest would save you {amount} in interest and insurance.",
+    wz4_why_snow_cuo_onb_ins: "It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}. The most expensive would save you {amount} in interest and insurance, less than a week of your work.",
+    wz4_why_snow_costs_cuo_onb_ins: "It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}. The most expensive would save you {amount} in interest and insurance.",
+    wz4_why_snow_cheaper_cuo_onb_ins: "Of the ones you logged, not counting installment purchases, it is the smallest and it also saves you {amount} in interest and insurance compared with the most expensive.",
+    wz4_why_then_aval_ins: "After {prev}, continuing with {next} saves you {amount} in interest and insurance compared with continuing with the smallest.",
+    wz4_why_then_aval_costs_ins: "After {prev}, continuing with the smallest would save you {amount} in interest and insurance.",
+    wz4_why_then_snow_ins: "After {prev}, continuing with the most expensive would save you {amount} in interest and insurance, less than a week of your work.",
+    wz4_why_then_snow_costs_ins: "After {prev}, continuing with the most expensive would save you {amount} in interest and insurance.",
+    wz4_why_then_snow_cheaper_ins: "After {prev}, continuing with {next} saves you {amount} in interest and insurance compared with continuing with the most expensive.",
+    wz4_why_gen_aval_ins: "Over the months another one gets smaller, but always continuing with the most expensive saves you {amount} in interest and insurance compared with switching to the smallest.",
+    wz4_why_gen_aval_costs_ins: "Over the months another one gets smaller: switching to it would save you {amount} in interest and insurance.",
+    wz4_why_gen_snow_ins: "Over the months another one gets smaller and you switch to it. Always continuing with the most expensive would save you {amount} in interest and insurance, less than a week of your work.",
+    wz4_why_gen_snow_costs_ins: "Over the months another one gets smaller and you switch to it. Always continuing with the most expensive would save you {amount} in interest and insurance.",
+    wz4_why_gen_snow_cheaper_ins: "Over the months another one gets smaller and you switch to it. That saves you {amount} in interest and insurance compared with always continuing with the most expensive.",
+    cmp_aval_saves_ins: "If you pay the most expensive first, you pay <strong>{diff}</strong> less in interest and insurance in total.",
+    cmp_snow_saves_ins: "If you pay the smallest first, you pay <strong>{diff}</strong> less in interest and insurance in total.",
+    cmp_same_ins: "With your debts, both orders cost about the same in interest and insurance."
+   }
+  };
+  for (const l of ['es', 'en']) if (I18N[l]) Object.assign(I18N[l], T[l]);
+  const base = wizWhy;
+  wizWhy = function () {
+    if (!window.__k228ins) return base.apply(this, arguments);
+    const t0 = t;
+    t = function (k, v) { return t0(I18N[S.lang] && I18N[S.lang][k + '_ins'] != null ? k + '_ins' : k, v); };
+    try { return base.apply(this, arguments); } finally { t = t0; }
+  };
 })();
 /*v8:js:fin*/
 </script>
