@@ -25,8 +25,7 @@ Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada q
 | Hilo | Filas | Cuántas |
 |---|---|---|
 | Revisión 2 | K179 y K208 (manera 1 y pruebas de las convenciones 7 y 4, construidas en 567347b4), P196 (high, con el sí de Wil del 30 nov 10:02 a. m.), P176, P178, K164, P038, K136, K175 (high), K188 (la otra mirada de la regla 12) | 10 |
-| Revisión de siempre | P206 y P207 (faltan los textos), K203; después K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.) | 4 |
-| Sin hilo dicho | P139 (construida en 6a58bc4d; el Constructor se la pasó a Revisión) | 1 |
+| Revisión de siempre | En este orden: los mutantes de K205 (la fila cuenta en «No frenan»), P139 (construida en 6a58bc4d), K198 (matemática de K134; gratis.py en xhigh con el sí de Wil del 30 nov 10:02 a. m.). Además P206 y P207 (faltan los textos) y K203. | 5 |
 
 Dos dependencias:
 - P038 también espera que la directora decida sobre bu_fila.
