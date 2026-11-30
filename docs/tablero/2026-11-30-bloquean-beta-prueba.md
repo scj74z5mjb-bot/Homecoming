@@ -4,7 +4,7 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa → Constructor une → galería entera → Fable → Wil prueba en iPhone → beta-prueba.
 
-**Cuenta:** hay 67 filas abiertas (66 más K204, abierta a las 10:43 a. m.). 45 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 4 no frenan la subida y 2 están sin aclarar. 45 + 16 + 4 + 2 = 67.
+**Cuenta:** hay 67 filas abiertas (66 más K204, abierta a las 10:43 a. m.). 45 frenan la subida. Otras 16 solo esperan que Wil apruebe la lista «después de la beta» (archivo aparte: `2026-11-30-lista-despues-de-la-beta.md`). 5 no frenan la subida y 1 está sin aclarar. 45 + 16 + 5 + 1 = 67.
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
@@ -78,21 +78,21 @@ Lectura de Tablero. K191, K192, K194, K195, K196 y K197 todavía dicen «Espera:
 
 K076, K078, K101, K160, K162, K166, K174, K177, K189, K191, K192, K194, K195, K196, K197 y K201. La lista también tiene pedazos de K179, K165, K157, P208 y K116; esas filas ya cuentan en otro grupo o están hechas.
 
-## No frenan la subida (4) y sin aclarar (2)
+## No frenan la subida (5) y sin aclarar (1)
 
 **No frenan (lectura de Tablero):**
 - P188: GitHub Actions corre las pruebas en cada push.
 - P191: que dos hilos trabajen a la vez. Es coordinación.
 - P216: el barrido, el rápido contra el intermedio. La nota dice «Espera: la palabra de Wil, ahora o después de la beta». Si Wil dice «ahora», frena.
+- P137: el logo y los cuatro íconos ya están en la punta 38c5c39a (v8/logo.cjs, 18 casos, 0 fallas, según el Constructor). Queda el aviso a Wil el día de la subida: hay que quitar la app de la pantalla de inicio y agregarla otra vez.
 - K184: la sonda49 del respaldo. Espera que se encienda el respaldo, que va después de la beta.
 
 **Sin aclarar:**
 - K128: H9 en dólares. La nota dice que la construye Kimi en la tanda 6. Según la memoria, las tandas 6 a 9 ya están unidas, pero Tablero no sabe si Revisión la revisó.
-- P137: el logo con «Pellizco en la barra» y los cuatro íconos nuevos. La nota dice que sigue abierta solo por el aviso a Wil al subir la v8: el ícono del iPhone no cambia solo. Lectura de Tablero: no frena, pero el aviso va el día de la subida.
 
 ## Cuenta
 
 - Frenan la subida: 4 + 19 + 11 + 1 + 2 + 1 + 4 + 3 = 45.
 - Solo esperan la lista «después»: 16.
-- No frenan: 4. Sin aclarar: 2.
-- Total: 45 + 16 + 4 + 2 = 67.
+- No frenan: 5. Sin aclarar: 1.
+- Total: 45 + 16 + 5 + 1 = 67.
