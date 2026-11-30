@@ -8,8 +8,14 @@ Casos (por el camino de la persona: Armá tu plan, la respuesta en «¿A qué de
   tarjeta · una tarjeta de crédito no lleva póliza (Wil 30 nov: «Solo las tarjetas no incluyen poliza»): póliza 0, y termina este mes
             con lo que falta = B (₡1 de diferencia como mucho, punto 3) y no con ₡1 menos.
   k202 · el hueco de K116 (Revisión 2, 30 nov): ₡25,000 de la bienvenida a Tarjeta Roja; el paso 5 dice «porque ya anotaste pagos distintos a tu plan».
+  p2_8000, p2_20000, p2_usd10 y p2_usd40 · convención 6, una sola deuda posible (hallazgo 1 de Revisión 2, 30 nov): en la PRIMERA pasada del paso 2
+              el tope de 6bu.9 prueba cada monto con la deuda que la app pondría sola. ₡8,000 de más: sin aviso, guarda ₡29,450, «en 1 mes»;
+              ₡20,000 de más: aviso, guarda ₡35,000, «este mes». En dólares (B $30 al 36 %, póliza $12, cuota $54, $40 en la bienvenida):
+              $10 de más sin aviso y guarda $53 («Tu cuota» $43); $40 de más con aviso, guarda $70 ($70.01 como mucho) y «este mes».
+  conv7 · «¿Ya pagaste?» (6v8.54) no pregunta por d con el pago de la bienvenida asignado (convención 7).
+  conv4 · horas, historial de pagos y CSV quedan como hoy (convención 4): iguales con __k179 prendido y apagado.
 Uso: APPDIR=<carpeta app> SOLO=caso python3 v8/k179.py. MUTANTE=1 corre con window.__k179=false (lo de antes): tiene que fallar
-en rev_27000, rev_34999, tarjeta y k202.
+en rev_27000, rev_34999, tarjeta y k202. MUTANTE=2 corre con window.__k179p2=false: tiene que fallar en p2_8000, p2_20000, p2_usd10 y p2_usd40 (42 de 50); MUTANTE=1 da 33 de 50.
 """
 import asyncio, json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -19,7 +25,7 @@ import _campos as K  # noqa
 
 RELOJ = '2026-11-13T10:00:00-06:00'
 SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
-INIT = ('window.__k179=false',) if os.environ.get('MUTANTE') == '1' else ()
+INIT = {'1': ('window.__k179=false',), '2': ('window.__k179p2=false',)}.get(os.environ.get('MUTANTE', ''), ())
 src = open(os.path.join(AQUI, '..', 'v7116', 'k104_azar.py'), encoding='utf-8').read()
 src = src[:src.index('async def main')]
 import types  # noqa
@@ -114,17 +120,112 @@ async def caso_k202(b):
     await ctx.close()
 
 
+NOTA = "()=>[...document.querySelectorAll('.wiz .brk-note')].map(e=>e.innerText.replace(/\\s+/g,' ').trim()).join(' | ')"
+AVISO = 'Con ese monto pagás todas tus deudas de una vez.'
+
+
+def est_usd():
+    ds = [C.deuda('o', 'Todas mis deudas', 'loan', 30, 54, 15, apr=20, onb=True),
+          C.deuda('a', 'Deuda 1', 'loan', 30, 54, 21, apr=36, ins=12)]
+    e = C.estado(ds, [dict(C.pago('x1', 'o', '2026-11-03', 40, interest=0), pre=1)], budget=54, salary=3000, cur='$')
+    e['planDone'] = False
+    return e
+
+
+async def paso2(b, e, extra, cur='₡'):
+    """Primera pasada: escribe lo de más en el paso 2 (sin respuesta todavía) y sigue hasta el 5 como la persona."""
+    ctx, pg, errs = await C.abrir(b, e, reloj=RELOJ, init=INIT)
+    await K.ev(pg, "()=>{closeSheet(true);wiz=null;wizOpen()}", 500)
+    notas = None; pre2 = 'x'; bud = None
+    for _ in range(20):
+        st = await pg.evaluate("()=>wiz&&wiz.step")
+        if st == 5 and await pg.locator('#view [data-action=wiz-finish]').count():
+            break
+        if st == 2 and notas is None and await pg.locator('#wBudget').count():
+            pre2 = await pg.evaluate("()=>wiz.preTo||null")
+            await pg.fill('#wBudget', ('%d' % extra) if cur == '₡' else ('%.2f' % extra)); await C.esperar(pg, 500)
+            notas = await pg.evaluate(NOTA)
+            await pg.locator('.wiz [data-action=wiz-next]').first.click(); await C.esperar(pg, 500)
+            bud = await pg.evaluate("()=>wiz.budget"); continue
+        if await pg.locator('#view [data-action=wiz-pre]').count():
+            await pg.locator('#view [data-action=wiz-pre]').first.click(); await C.esperar(pg, 500); continue
+        if st == 4 and await pg.locator('.wiz [data-action=wiz-choose]').count():
+            await pg.locator('.wiz [data-action=wiz-choose]').first.click(); await C.esperar(pg, 400); continue
+        nx = pg.locator('.wiz [data-action=wiz-next]')
+        if not await nx.count():
+            break
+        await nx.first.click(); await C.esperar(pg, 400)
+    v5 = await paso5(pg)
+    plan = await tuplan(pg)
+    return ctx, pg, errs, dict(pre2=pre2, notas=notas, bud=bud, v5=v5[:260], plan=plan[:260])
+
+
+async def caso_p2(b, n, e, extra, aviso, guarda, este_mes, cur='₡'):
+    ctx, pg, errs, r = await paso2(b, e, extra, cur)
+    ok(r['pre2'] is None and r['notas'] is not None, n + ': el paso 2 se contestó en la primera pasada, sin respuesta guardada', r)
+    ok((AVISO in (r['notas'] or '')) == aviso, n + (': el paso 2 dice «%s»' % AVISO if aviso else ': el paso 2 no dice «%s»' % AVISO), r)
+    lo, hi = guarda
+    ok(r['bud'] is not None and lo - 1e-6 <= r['bud'] <= hi + 1e-6, n + ': se guarda %s al mes (%s como mucho)' % (lo, hi), r)
+    ok(('Terminás todo este mes.' in r['plan']) == este_mes, n + (': Tu plan dice «Terminás todo este mes.»' if este_mes else ': Tu plan no dice «Terminás todo este mes.»'), r)
+    ok(not errs, n + ': sin errores de consola', errs[:3])
+    await ctx.close()
+
+
+def est_guardado(due=21):
+    """Después de «Listo»: el pago de la bienvenida ya guardado con la respuesta Deuda 1 (p.to)."""
+    ds = [C.deuda('o', 'Todas mis deudas', 'loan', 15000, 27000, 15, apr=20, onb=True),
+          C.deuda('a', 'Deuda 1', 'loan', 15000, 27000, due, apr=36, ins=6000)]
+    e = C.estado(ds, [dict(C.pago('x1', 'o', '2026-11-03', 20000, interest=0), pre=1, to='a')], budget=35000, salary=1500000)
+    return e
+
+
+async def caso_conv7(b):
+    n = 'conv7'
+    r = {}
+    for k179 in (True, False):
+        ctx, pg, errs = await C.abrir(b, est_guardado(due=5), reloj=RELOJ, init=INIT if k179 else ('window.__k179=false',))
+        r[k179] = await pg.evaluate("()=>window.__q54Candidatas?window.__q54Candidatas(S.debts,['a']).map(d=>d.id):null")
+        ok(not errs, n + ': sin errores de consola (%s)' % ('prendido' if k179 else 'apagado'), errs[:3])
+        await ctx.close()
+    ok(r[True] == [], n + ': «¿Ya pagaste?» no pregunta por Deuda 1, que ya tiene el pago de la bienvenida asignado (convención 7)', r)
+    ok(r[False] == ['a'], n + ': control: con __k179=false sí la pregunta (vence el 5, hoy es 13)', r)
+
+
+async def caso_conv4(b):
+    n = 'conv4'
+    out = {}
+    for k179 in (True, False):
+        ctx, pg, errs = await C.abrir(b, est_guardado(), reloj=RELOJ, init=INIT if k179 else ('window.__k179=false',))
+        out[k179] = await pg.evaluate("""()=>({csv:csv(),ph:JSON.stringify(payHours()),hist:JSON.stringify(S.payments),
+          hoy:((document.querySelector('#view')||{}).innerText||'').match(/[\\d,.]+ (horas|meses)[^\\n]{0,40}/g)})""")
+        await pg.click('.tabs [data-tab=progress]'); await C.esperar(pg, 900)
+        pr = re.sub(r'\s+', ' ', await pg.evaluate("()=>(document.querySelector('#view')||{}).innerText||''"))
+        out[k179]['prog'] = [pr.split('Cuánto del camino')[0], (re.search(r'Historial de pagos \d+', pr) or [None])[0]]   # las horas de vuelta y el historial; «Con tu plan te ahorrás» es del plan y puede cambiar
+        ok(not errs, n + ': sin errores de consola (%s)' % ('prendido' if k179 else 'apagado'), errs[:3])
+        await ctx.close()
+    a, z = out[True], out[False]
+    ok(a['hist'] == z['hist'], n + ': lo guardado (historial de pagos) es igual con K179 prendido y apagado', [a['hist'][:200], z['hist'][:200]])
+    ok(a['csv'] == z['csv'], n + ': el CSV es igual con K179 prendido y apagado', [a['csv'][:300], z['csv'][:300]])
+    ok(a['ph'] == z['ph'] and a['hoy'] == z['hoy'], n + ': las horas (payHours y Hoy) son iguales con K179 prendido y apagado', [a['ph'], z['ph'], a['hoy'], z['hoy']])
+    ok(a['prog'] == z['prog'] and a['prog'][1], n + ': Progreso dice las mismas horas de vuelta y el mismo «Historial de pagos» con K179 prendido y apagado', [a['prog'], z['prog']])
+
+
 async def main():
     async with C.async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
         casos = [('rev_27000', lambda: caso_rev(b, 27000, False)), ('rev_34999', lambda: caso_rev(b, 34999, False)),
-                 ('rev_35000', lambda: caso_rev(b, 35000, True)), ('tarjeta', lambda: caso_tarjeta(b)), ('k202', lambda: caso_k202(b))]
+                 ('rev_35000', lambda: caso_rev(b, 35000, True)), ('tarjeta', lambda: caso_tarjeta(b)), ('k202', lambda: caso_k202(b)),
+                 ('p2_8000', lambda: caso_p2(b, 'p2_8000', est_rev(27000), 8000, False, (29450, 29450), False)),
+                 ('p2_20000', lambda: caso_p2(b, 'p2_20000', est_rev(27000), 20000, True, (35000, 35001), True)),
+                 ('p2_usd10', lambda: caso_p2(b, 'p2_usd10', est_usd(), 10, False, (53, 53), False, '$')),
+                 ('p2_usd40', lambda: caso_p2(b, 'p2_usd40', est_usd(), 40, True, (70, 70.01), True, '$')),
+                 ('conv7', lambda: caso_conv7(b)), ('conv4', lambda: caso_conv4(b))]
         for k, f in casos:
             if SOLO and k not in SOLO:
                 continue
             await f()
         await b.close()
-    print(f'K179: {total - len(fallas)} de {total}' + (' · MUTANTE=1 (window.__k179=false)' if INIT else ''))
+    print(f'K179: {total - len(fallas)} de {total}' + ((' · MUTANTE=' + os.environ.get('MUTANTE') + ' ' + INIT[0]) if INIT else ''))
     sys.exit(1 if fallas else 0)
 
 asyncio.run(main())
