@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 55 filas abiertas o en curso.
+Total: 58 filas abiertas o en curso.
 
 ## App (0)
 
@@ -15,7 +15,7 @@ Total: 55 filas abiertas o en curso.
 - P177: Donación sutil: «hecho con amor» y cafecito
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 
-## App · constructor v8 (27)
+## App · constructor v8 (28)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -44,6 +44,7 @@ Total: 55 filas abiertas o en curso.
 - K207: Paso 2 con dos o más deudas sin respuesta (K179): «No avisar hasta saber»
 - K221: Detalles de prueba de gratis.py (K198)
 - K222: Menores de la revisión de K179 manera 1
+- K225: v7602: 53 px contra 48 en «Lo de más»
 
 ## App + Revisión (0)
 
@@ -66,14 +67,15 @@ Total: 55 filas abiertas o en curso.
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
 
-## Kimi (4)
+## Kimi (5)
 - K214: k101.cjs mide 0 renglones
 - K215: achtest.py Ajustes compara 0 con 0
 - K216: destello.py: la máscara mide 0
 - K205: Prueba del pago extra «De lo que me llega al mes» (lo que quedó sin cubrir)
+- K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (12)
+## Revisión (13)
 
 
 
@@ -90,4 +92,5 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K192: 6e5 D: ¿ya decidido? (de H9; candidata a la sección 5)
 - K196: Las cinco preguntas de 6e9 B (de H9; candidata a la sección 5)
 - K197: v7.29: el ₡ de las monedas y la semana (de H9; candidata a la sección 5)
+- K223: v782 con los logros encendidos (tanda 13)
 

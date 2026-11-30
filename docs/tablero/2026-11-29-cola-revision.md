@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 38 de 55 abiertas esperan un informe de Revisión.**
-- 18 la tienen como lo próximo.
+**Total: 39 de 58 abiertas esperan un informe de Revisión.**
+- 19 la tienen como lo próximo.
 - 19 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -25,7 +25,10 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (18)
+## A. Revisión es lo próximo (19)
+
+**Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z):**
+- **K223**: correr v782test.py con los logros apagados y comparar, antes de unir la tanda 13. No frena.
 
 **Decisiones viejas sin voto (30 nov 20:19Z, según la directora):**
 - **K191, K192, K196 y K197**: la Revisión de siempre lee qué hace hoy la app en cada una; después la directora le pone la tarjeta a Wil, una vez.
@@ -69,10 +72,10 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 ## C. Sin aclarar (1)
 - **K156:** el caché de sw.js. Espera solo al constructor, pero Revisión lo tiene que ver antes de publicar.
 
-## Las 17 que no esperan a Revisión
+## Las 19 que no esperan a Revisión
 
 - **Esperan a Wil:** P212 y P190. K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201 pasaron a después de la beta (30 nov 20:19:03Z, «Apruebo menos esas cuatro», según la directora). K169 pasó a después de la beta (08:16:28Z). K172 pasó a después de la beta (18:46:10Z). K180 pasó a después de la beta (18:46:34Z). K185 quedó hecha con el voto de Wil (18:46:38Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
 - **Esperan a Diseño o a Fable:** K165 (unida y confirmada por Revisión a las 16:19Z; falta Fable), K139, P133, P134, P137 y P169.
-- **Esperan al hilo de Kimi:** K063 (ya no frena: Wil votó «No espera» a las 20:19:16Z; la tanda 13 entra en la versión siguiente a la beta), K205 (solo «¿Pagaste todo?» y las paradas del principio), K214, K215 y K216 (tanda siguiente a la 13).
-- **Esperan al constructor o a App, sin pasar por Revisión:** K184 (sonda49, con P187; espera que se encienda el respaldo) (K167 pasó a Revisión a las 16:45Z). K077 y K193 quedaron hechas a las 23:07Z.
+- **Esperan al hilo de Kimi:** K224 (hallazgos chicos de la tanda 13; A6 y A7 a la tanda siguiente), K063 (ya no frena: Wil votó «No espera» a las 20:19:16Z; la tanda 13 entra en la versión siguiente a la beta), K205 (solo «¿Pagaste todo?» y las paradas del principio), K214, K215 y K216 (tanda siguiente a la 13).
+- **Esperan al constructor o a App, sin pasar por Revisión:** K225 (v7602, 53 px contra 48; decide el Constructor), K184 (sonda49, con P187; espera que se encienda el respaldo) (K167 pasó a Revisión a las 16:45Z). K077 y K193 quedaron hechas a las 23:07Z.
 - **Coordinación o fuera de la app:** P191, P188 y P216 (barrido, el rápido contra el intermedio). P214 y P215 quedaron hechas a las 07:44Z y 07:47Z. P213, el barrido, quedó hecha a las 07:29Z.

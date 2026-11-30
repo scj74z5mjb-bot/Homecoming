@@ -4,7 +4,7 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa → Constructor une → galería entera → Fable → Wil prueba en iPhone → beta-prueba.
 
-**Cuenta:** hay 55 filas abiertas (a las 2:19 p. m. Wil aprobó la lista «después de la beta» menos cuatro, y 12 filas pasaron a después; votó también que la beta no espera la tanda 13, así que K063 ya no frena; K179 y K208 quedaron hechas y K222 se abrió a las 2:20 p. m.; K221 se abrió a la 1:42 p. m.; Wil votó K207 a la 1:27 p. m.; K219 quedó hecha y K220 se abrió a la 1:16 p. m.; K219 se abrió a las 12:55 p. m.; K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 39 frenan la subida y 16 no frenan. 39 + 16 = 55.
+**Cuenta:** hay 58 filas abiertas (K223, K224 y K225 se abrieron a las 2:22 p. m., con la comprobación de la tanda 13; a las 2:19 p. m. Wil aprobó la lista «después de la beta» menos cuatro, y 12 filas pasaron a después; votó también que la beta no espera la tanda 13, así que K063 ya no frena; K179 y K208 quedaron hechas y K222 se abrió a las 2:20 p. m.; K221 se abrió a la 1:42 p. m.; Wil votó K207 a la 1:27 p. m.; K219 quedó hecha y K220 se abrió a la 1:16 p. m.; K219 se abrió a las 12:55 p. m.; K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 39 frenan la subida y 19 no frenan. 39 + 19 = 58.
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
@@ -74,7 +74,7 @@ Las destraba Wil, después de Fable.
 
 Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; la tarjeta es cmsg_0133ZathTTJuAGqCPyYETvPGDDnFMQw9R8zKHDXDMjqq3d). 12 filas pasaron a después de la beta: K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201. Los otros 13 pedazos de la lista también pasaron; son de filas que cuentan en otro grupo o que ya están hechas. K191, K192, K196 y K197 siguen abiertas, en la sección 1.
 
-## No frenan la subida (16)
+## No frenan la subida (19)
 
 **No frenan (lectura de Tablero):**
 - P188: GitHub Actions corre las pruebas en cada push.
@@ -88,11 +88,12 @@ Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; l
 - K214, K215 y K216: k101, achtest de Ajustes y destello no miden nada (hilo de Kimi, tanda siguiente a la 13). No miden cifras.
 - K222: los menores de la revisión de K179 manera 1. Según Revisión 2, el primero no se ve y el hueco de conv4 no frena.
 - K063: la tanda 13 de Kimi. Wil votó «No espera» (2:19 p. m., según la directora): entra en la versión siguiente a la beta. El hilo de Kimi la comprueba igual.
+- K223, K224 y K225: de la comprobación de la tanda 13 (/mnt/project-files/kimi/tanda13-comprobacion-0-A.md). K223 es v782 con los logros encendidos; Revisión la ve al final de su cola. K224 son los hallazgos chicos y van a la tanda siguiente de Kimi. K225 es v7602, 53 px contra 48, y la decide el Constructor. No frenan porque la tanda entra después de la beta.
 - K184: la sonda49 del respaldo. Espera que se encienda el respaldo, que va después de la beta.
 
 
 ## Cuenta
 
 - Frenan la subida: 5 + 14 + 11 + 1 + 2 + 1 + 4 + 1 = 39.
-- No frenan: 16. Sin aclarar: 0.
-- Total: 39 + 16 = 55.
+- No frenan: 19. Sin aclarar: 0.
+- Total: 39 + 19 = 58.
