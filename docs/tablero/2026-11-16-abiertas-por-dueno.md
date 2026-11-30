@@ -32,7 +32,7 @@ Total: 54 filas abiertas o en curso.
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
 - K204: Galería entera antes de Fable
-- K206: v7702test.py 0 de 13 (#yrSee)
+- K235: La cajita «Apartá al mes» de la hoja, sin prueba (K206)
 - K209: color.py sin dcol_t_onb
 - K210: k5-extra: tres claves y la fila 22
 - K232: huecos de prueba de K211 para el Constructor, después de la corrida
