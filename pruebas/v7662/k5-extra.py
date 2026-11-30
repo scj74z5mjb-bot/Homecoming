@@ -23,8 +23,8 @@ TX = {'es': {'b': 'Bajó la deuda', 'h': 'Horas a casa', 'vieja': 'Bajan ₡50,0
 
 def revisar_extra(R, k, m, esperado, cols):
     revisar_cajitas(R, k, m, 'celeste', esperado, cols)
-    # tanda 12 de Kimi proponía sacar del conteo color_celeste y filas_2 (cita 6v8.1 y 6v8.4); la cita no trae palabras ni hora de Wil (directora, 30 nov 13:08Z):
-    # siguen contando y quedan como «propuesta de vieja, espera a Wil»
+    # color_celeste, filas_2 y el control la_medida_ve_un_rotulo_corrido son VIEJAS por la fila 22 de 6v8.1 («Bajó la deuda» y «Horas a casa» en filas,
+    # Wil «Sí, así» 13 nov 03:29:09Z; pruebas/LEEME.md, pieza C, 30 nov). Siguen saliendo en la salida; no cuentan en el «X de Y».
     R[f'ok_{k}_forma_v8'] = bool(m) and all(c['color'] in ('transparent', 'rgba(0, 0, 0, 0)') for c in m['caj']) and all(n == 1 for n in m['columnas'])
 
 
@@ -40,7 +40,7 @@ async def caso(nueva):
         R[f'ok_{k}_se_abrio_la_hoja'] = await pg.evaluate("()=>!!document.getElementById('xAmt')")
         await pg.select_option('#xDebt', 'a'); await esperar(pg, 200)   # Tarjeta BAC (la sugerida puede ser otra)
         await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}")  # 6v8.78: «De otro lado» habilita la vista del pago extra de siempre
-        cols = [1, 1] if W < 360 else [2]   # lo de antes de la v8: sigue contando (propuesta de vieja, espera a Wil)
+        cols = [1, 1] if W < 360 else [2]   # lo de antes de la v8; la clave filas_2 es VIEJA por la fila 22 (LEEME, pieza C)
         m = await medir_cajitas(pg, '#sheetBody')
         revisar_extra(R, f'{k}_sin_monto', m, [(x['b'], '—', None), (x['h'], '—', None)], cols)
         await pg.fill('#xAmt', '50000'); await esperar(pg, 300)
