@@ -14,7 +14,7 @@
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const RAIZ = path.join(__dirname, '..', '..');
-const MD = process.env.PRIV_MD || '/mnt/project-files/legal/respaldo-2026-11-20/politica-con-respaldo.md';
+const MD = process.env.PRIV_MD || '/mnt/project-files/legal/beta-2026-11-30/politica-beta.md';   // 6v8.10 punto 8 (P139): la beta sin el respaldo; el de antes en respaldo-2026-11-20/politica-con-respaldo.md
 const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const PAG = path.join(RAIZ, 'app', 'privacy.html');
 let APP = path.join(RAIZ, 'app', 'index.html');
@@ -54,14 +54,22 @@ function esperado() {
       ok('A párrafos', hay.length === esp.length, `la página tiene ${hay.length} bloques y el .md ${esp.length}`);
       for (let k = 0; k < Math.max(hay.length, esp.length); k++)
         ok('A párrafos', hay[k] === esp[k], `bloque ${k + 1}: «${(hay[k] || '').slice(0, 90)}» ≠ «${(esp[k] || '').slice(0, 90)}»`);
-      ok('A P184', hay.some(x => x.includes('the date it will be deleted, and the day it was last used.')), 'falta la frase de P184');
-      ok('A coma R8', hay.some(x => x.includes('(not the password), some random')), 'falta la coma después de «(not the password)»');
+      // 6v8.10 punto 8 (P139, Wil 30 nov 18:00:35Z «Sí, quitar esas frases»): el párrafo «Automatic backup.» sale de la beta, y con él P184 y la coma de R8,
+      // que vuelven con el texto con respaldo (PRIV_MD=…/respaldo-2026-11-20/politica-con-respaldo.md)
+      const conResp = /politica-con-respaldo\.md$/.test(MD);
+      if (conResp) {
+        ok('A P184', hay.some(x => x.includes('the date it will be deleted, and the day it was last used.')), 'falta la frase de P184');
+        ok('A coma R8', hay.some(x => x.includes('(not the password), some random')), 'falta la coma después de «(not the password)»');
+      } else {
+        const resp = hay.filter(x => /automatic backup|rescue key|locked copy|backup copy|Delete my copy from the server/i.test(x));
+        ok('A sin respaldo (P139)', !resp.length, 'la página todavía habla del respaldo automático: ' + resp.map(x => x.slice(0, 70)).join(' / '));
+      }
       const citas = [...new Set(hay.join(' ').match(/“[^”]+”/g) || [])].map(x => x.slice(1, -1));
       await ctx.close();
       const ctx2 = await br.newContext({ serviceWorkers: 'block' }); const p2 = await ctx2.newPage();
       await p2.goto('file://' + APP); await p2.waitForFunction(() => typeof I18N === 'object' && I18N.en && typeof render === 'function');
       const en = await p2.evaluate(() => Object.values(I18N.en).filter(v => typeof v === 'string').join(' ¦ '));
-      ok('B citas', citas.length >= 8, 'solo ' + citas.length + ' citas');
+      ok('B citas', citas.length >= (/politica-con-respaldo\.md$/.test(MD) ? 8 : 5), 'solo ' + citas.length + ' citas');   // la beta (P139) cita 5 botones: sin los del respaldo
       for (const c of citas) ok('B citas', en.includes(c), `«${c}» no está en el diccionario en inglés`);
       await ctx2.close();
     }

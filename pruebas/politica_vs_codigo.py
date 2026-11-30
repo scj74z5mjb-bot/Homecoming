@@ -83,17 +83,18 @@ chk(m is not None and 'r.data.b ? { ver: r.data.ver, ct: r.data.ct, iv: r.data.i
 chk(os.path.exists(os.path.join(raiz, 'netlify', 'functions', 'sync-limpiar.mjs')), 'falta la limpieza diaria (netlify/functions/sync-limpiar.mjs)')
 # 3i. La pagina de privacidad nombra lo que el servidor guarda de mas: el dia del ultimo uso (u; Wil 20 nov 09:36:05Z, tarjeta
 #     cmsg_0133ZathTTJuAGqCPyYETvPGJMKL4bzUQFuuA8G8ZtueBB) y la fecha de borrado tras «Borrar todo» (b)
+RESP_APAGADO = 'const SW_RESPALDO=window.HC_RESPALDO===true' in idx   # el interruptor sigue escondido (grupo 3): la beta sale sin respaldo (6v8.10 punto 8, P139)
 _pp = os.path.join(raiz, 'app', 'privacidad.html')
 priv = open(_pp, encoding='utf-8').read() if os.path.exists(_pp) else ''
 chk(priv, 'no encontre app/privacidad.html')
-if 'u: hoy' in bov: chk('el día en que se usó por última vez' in priv, 'el servidor guarda el dia del ultimo uso (u) y la politica no lo dice')
-if re.search(r"\{ \.\.\.r\.data, b[ ,]", bov): chk('la fecha en que se borra' in priv, 'el servidor guarda la fecha de borrado (b) y la politica no lo dice')
+if not RESP_APAGADO and 'u: hoy' in bov: chk('el día en que se usó por última vez' in priv, 'el servidor guarda el dia del ultimo uso (u) y la politica no lo dice')
+if not RESP_APAGADO and re.search(r"\{ \.\.\.r\.data, b[ ,]", bov): chk('la fecha en que se borra' in priv, 'el servidor guarda la fecha de borrado (b) y la politica no lo dice')
 #     y la pagina en ingles dice lo mismo (spec 6v8.51, Wil 21 nov 07:02:25Z; P184 en ingles, 06:59:16Z)
 _pe = os.path.join(raiz, 'app', 'privacy.html')
 prive = open(_pe, encoding='utf-8').read() if os.path.exists(_pe) else ''
 chk(prive, 'no encontre app/privacy.html (la politica en ingles, spec 6v8.51)')
-if 'u: hoy' in bov: chk('the day it was last used' in prive, 'el servidor guarda el dia del ultimo uso (u) y la politica en ingles no lo dice')
-if re.search(r"\{ \.\.\.r\.data, b[ ,]", bov): chk('the date it will be deleted' in prive, 'el servidor guarda la fecha de borrado (b) y la politica en ingles no lo dice')
+if not RESP_APAGADO and 'u: hoy' in bov: chk('the day it was last used' in prive, 'el servidor guarda el dia del ultimo uso (u) y la politica en ingles no lo dice')
+if not RESP_APAGADO and re.search(r"\{ \.\.\.r\.data, b[ ,]", bov): chk('the date it will be deleted' in prive, 'el servidor guarda la fecha de borrado (b) y la politica en ingles no lo dice')
 chk(priv.count('<h3>') == prive.count('<h3>') == 6, 'las dos paginas de la politica no tienen los mismos 6 puntos')
 # 3e. Estados Unidos: la tienda no elige region (us-east-2 por defecto, segun Netlify)
 chk('getStore' in syn and 'region' not in syn, 'la boveda eligio una region: revisar «Estados Unidos» en la politica')
@@ -104,7 +105,15 @@ chk(not re.search(r"context\.ip|x-forwarded-for|x-nf-client-connection-ip|client
 for k in ('lg_p1', 'lg_p2'):
     for v in re.findall(k + r":\s*'([^']*)'", idx):
         chk(not re.search(r'no tenemos copia|keep no copy', v, re.I), f'{k} todavia dice que no hay copia')
-    chk(any(re.search(r'respaldo|backup', v, re.I) for v in re.findall(k + r":\s*'([^']*)'", idx)), f'{k} no menciona el respaldo')
+    if not RESP_APAGADO:
+        chk(any(re.search(r'respaldo|backup', v, re.I) for v in re.findall(k + r":\s*'([^']*)'", idx)), f'{k} no menciona el respaldo')
+    else:   # 6v8.10 punto 8 (P139, Wil 30 nov 18:00:35Z «Sí, quitar esas frases»): con el respaldo apagado la hoja no habla de él
+        chk(not any(re.search(r'respaldo|backup', v, re.I) for v in re.findall(k + r":\s*'([^']*)'", idx)), f'{k} habla del respaldo y la beta lo tiene apagado (P139)')
+# 3h. 6v8.10 punto 8 (P139): con el respaldo apagado, las dos paginas de la politica no hablan del respaldo automatico
+if RESP_APAGADO:
+    _sin = lambda h: re.sub(r'<!--.*?-->', '', h, flags=re.S)   # lo que se ve, sin los comentarios
+    chk(not re.search(r'respaldo autom|clave de rescate|copia cerrada|Borrar mi copia del servidor', _sin(priv)), 'privacidad.html habla del respaldo automatico y la beta lo tiene apagado (P139)')
+    chk(not re.search(r'automatic backup|rescue key|locked copy|backup copy|Delete my copy from the server', _sin(prive), re.I), 'privacy.html habla del respaldo automatico y la beta lo tiene apagado (P139)')
 chk(not re.search(r'privacy:"[^"]*stay on this phone', idx), '`privacy` en ingles todavia dice «stay on this phone»')
 # 4. El calendario por suscripcion no lleva montos: en modo sub, DESCRIPTION usa cal_desc
 chk("icsEsc(sub?t('cal_desc'):t('rem_desc',{amount:amt}))" in idx, 'cambio lo que el calendario sube (posibles montos)')
