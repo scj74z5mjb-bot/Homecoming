@@ -1,6 +1,6 @@
 # Cola de Revisión, fila por fila · 30 nov 2026, 2:55 p. m. CR
 
-**Al día a las 3:08 p. m.:** P177 y P205 ya estaban construidas, en 9027bdda y 321ceefe, y las toma la Revisión de siempre. Antes, a las 3:04 p. m.: K227 (2:59 p. m.) y K221 (3:00 p. m.) quedaron hechas. K228 y K229 ya se midieron y pasaron a tarjeta de Wil (3:03 p. m.). Las cuatro salen de la tabla. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
+**Al día a las 3:12 p. m.:** se suma K230 (bf8201f4), que va con P205. Antes, a las 3:08 p. m.: P177 y P205 ya estaban construidas, en 9027bdda y 321ceefe, y las toma la Revisión de siempre. Antes, a las 3:04 p. m.: K227 (2:59 p. m.) y K221 (3:00 p. m.) quedaron hechas. K228 y K229 ya se midieron y pasaron a tarjeta de Wil (3:03 p. m.). Las cuatro salen de la tabla. Antes, a las 2:56 p. m.: la directora abrió Revisión 3 con K213, K206, K211, P206, P207 y K203, y le pidió al Constructor que construya P177 y P205 antes de la corrida si nada las frena.
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero, commit 7c872402) y de `2026-11-30-bloquean-beta-prueba.md`. Hay 36 filas que esperan un informe de Revisión, de 55 abiertas. K216 sale nombrada en la cola, pero es de Kimi y no cuenta.
 
@@ -32,6 +32,7 @@ Columnas:
 |---|---|---|---|---|
 | P177 | Los tres textos de donar en privacidad.html y privacy.html | No | Revisión de siempre (desde las 3:07 p. m.) | Sí, 9027bdda (la fila estaba vieja) |
 | P205 | La caja de «No se pudo guardar», con sus dos textos | No | Revisión de siempre (desde las 3:07 p. m.) | Sí, 321ceefe (la fila estaba vieja) |
+| K230 | descargaaviso.cjs lee las dos líneas de la caja de P205 | No | Revisión de siempre, con P205 | Sí, bf8201f4 |
 | P194 | La fecha al pie de la política, que se pone el día que salga la beta | No | Ninguno | Espera la fecha de la beta |
 
 ### Esperan la corrida de cierre (11)

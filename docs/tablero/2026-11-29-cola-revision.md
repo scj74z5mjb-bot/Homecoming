@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 32 de 53 abiertas esperan un informe de Revisión.**
-- 16 la tienen como lo próximo.
+**Total: 33 de 54 abiertas esperan un informe de Revisión.**
+- 17 la tienen como lo próximo.
 - 15 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -27,7 +27,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (16)
+## A. Revisión es lo próximo (17)
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
 - **K226**: t70-c01 y mutantes.py de v770, hechos en fed152d3. La Revisión de siempre, al final. No frena.
@@ -35,6 +35,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 
 **Construidas en la v8 y sin informe:**
+- **K230** (30 nov 21:11Z, según el Constructor, bf8201f4): descargaaviso.cjs lee las dos líneas de la caja de P205 (64 de 64). Va con P205. Frena la corrida.
 - **P177 y P205** (30 nov 21:07Z; ya construidas en 9027bdda y 321ceefe, según el Constructor y comprobado por Tablero): donar en las dos páginas y la caja de «No se pudo guardar». Las toma la Revisión de siempre antes de lo que no frena. Frenan.
 - **K207** (30 nov 20:28Z, según el Constructor, punta ccc89828): «No avisar hasta saber» y owedAll (c0c0de95, 4e295d73, 0a965f6b, ccc89828). Revisión 2, con referencia aparte y en xhigh. Frena la corrida de cierre.
 - **K213 y K212** (30 nov 18:43Z, según el Constructor, punta 4c416f78): «¿Ya pagaste?» en columna a 320 (b60be4bf, 25f97dcd; fotos en constructor/2026-11-30-ya-pagaste-320/) y el arnés de v782 (4c416f78) a Revisión 2. K218 quedó hecha (30 nov 20:33Z).
