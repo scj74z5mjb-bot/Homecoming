@@ -7,8 +7,8 @@
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
 **Total: 38 de 57 abiertas esperan un informe de Revisión.**
-- 18 la tienen como lo próximo.
-- 19 la tienen después de otro paso.
+- 17 la tienen como lo próximo.
+- 20 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
@@ -25,7 +25,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (18)
+## A. Revisión es lo próximo (17)
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z):**
 - **K223**: correr v782test.py con los logros apagados y comparar, antes de unir la tanda 13. No frena.
@@ -35,7 +35,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 **Construidas en la v8 y sin informe:**
 - **K207** (30 nov 20:28Z, según el Constructor, punta ccc89828): «No avisar hasta saber» y owedAll (c0c0de95, 4e295d73, 0a965f6b, ccc89828). Revisión 2, con referencia aparte y en xhigh. Frena la corrida de cierre.
-- **K220** (30 nov 19:27Z, según el Constructor, punta 83d7b144): el plan de la corrida de cierre en versión 3 (99234774, e789a86b, 83d7b144). Revisión 2 confirma el plan; va antes de la corrida.
 - **K213 y K212** (30 nov 18:43Z, según el Constructor, punta 4c416f78): «¿Ya pagaste?» en columna a 320 (b60be4bf, 25f97dcd; fotos en constructor/2026-11-30-ya-pagaste-320/) y el arnés de v782 (4c416f78) a Revisión 2. K218 quedó hecha (30 nov 20:33Z).
 - **K206, K209, K210 y K211** (30 nov 18:26Z, según el Constructor, punta 71978d7d; solo pruebas): v7702 entra por «Tu mes» 13 de 13 (b9c06d8f); color.py con dcol_t_onb (cb789d84); pago_extra 188 de 203 con 15 VIEJAS por la fila 22 (330e5f57); k5-extra 91 de 91 con tres VIEJAS (71978d7d). Revisión 2, después de K179 manera 1 (directora, 18:27Z).
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
@@ -46,7 +45,9 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **P206 y P207**: la Revisión de siempre (30 nov 17:33Z) confirmó frases2.cjs y la corrección del spec; faltan los textos, que no revisó (la directora dice quién los revisa) y una frase del spec del borde de ₡0,30 (Constructor). P199, K200, K199 y P210 quedaron hechas (/mnt/project-files/revision/2026-11-30-cinco-filas/INFORME.md).
 - **K175** (30 nov 18:14Z, Revisión 2): la matemática va después de K179 manera 1. K136 quedó hecha a las 18:15Z; sus hallazgos pasaron a K209 a K216. P176, P178, K164 y P038 quedaron hechas.
 
-## B. Revisión va después de otro paso (19)
+## B. Revisión va después de otro paso (20)
+
+- **K220** (30 nov 20:43Z, Revisión 2): el plan v3 está confirmado. Falta el arreglo del paso 0, que instala webkit-2359 y no webkit-2388. Primero el Constructor; que Revisión 2 lo vea es lectura de Tablero. Va antes de la corrida.
 
 - **K226** (30 nov 20:29Z, del informe high de K198): t70-c01 sin estado entre el 1 y el 15, y mutantes.py de v770 sin marcar m10, m11 y m46. Primero el Constructor; después Revisión. No frena.
 
