@@ -105,12 +105,13 @@ const NUEVAS = ['¿Sabés qué quiere decir «Homecoming»?', 'Con tus palabras,
   const phCambia = all.filter(q => q.ph && oldPh[q.k] !== undefined && oldPh[q.k] !== q.ph).map(q => q.k);
   ok(phCambia.length === 1 && phCambia[0] === 'numeros' && all.find(q => q.k === 'numeros').ph === 'No pongás el monto. Decinos cuál número y en qué pantalla.', 'solo cambia el ejemplo de «numeros», al texto aprobado' + (phCambia.length ? ' (cambian: ' + phCambia.join(', ') + ')' : ''));
   ok(same.length - phCambia.length === 20, `las otras ${same.length - phCambia.length} preguntas no cambian ni de ejemplo (la propuesta dice «las otras 20»)`);
-  // los dos nombres de «¿Qué usaste?» que cambian (Wil, 14 nov 08:14:31Z); cualquier otra opción que cambie falla
-  const RENOMBRA = { '¿Te alcanza?': 'Hasta tu día de pago (en Hoy)', 'Álbum de stickers': 'Tus logros (en Progreso)' };
-  const opcionesIguales = all.filter(q => same.includes(q.t)).every(q => { const m = oldSrc.split(`<span>${q.t}</span>`)[1]; if (!m) return false; const bloque = m.split('<div class="q">')[0]; const vo = [...bloque.matchAll(/<label>[\s\S]*?<\/label>/g)].map(x => x[0].replace(/<[^>]+>/g, '').trim()); return JSON.stringify(vo.map(x => RENOMBRA[x] || x)) === JSON.stringify(q.o); });
-  ok(opcionesIguales, 'las opciones de las preguntas que se quedan no cambian, salvo los dos nombres de «¿Qué usaste?»');
+  // los dos nombres de «¿Qué usaste?» que cambian (Wil, 14 nov 08:14:31Z); cualquier otra opción que cambie falla.
+  // spec 6v8.109 (P119; 6v8.85, Wil 25 nov 14:50:17Z «Quitarlos de la beta»): «Álbum de stickers» ya no se renombra a «Tus logros (en Progreso)»: se quita (null)
+  const RENOMBRA = { '¿Te alcanza?': 'Hasta tu día de pago (en Hoy)', 'Álbum de stickers': null };
+  const opcionesIguales = all.filter(q => same.includes(q.t)).every(q => { const m = oldSrc.split(`<span>${q.t}</span>`)[1]; if (!m) return false; const bloque = m.split('<div class="q">')[0]; const vo = [...bloque.matchAll(/<label>[\s\S]*?<\/label>/g)].map(x => x[0].replace(/<[^>]+>/g, '').trim()); return JSON.stringify(vo.map(x => x in RENOMBRA ? RENOMBRA[x] : x).filter(x => x !== null)) === JSON.stringify(q.o); });
+  ok(opcionesIguales, 'las opciones de las preguntas que se quedan no cambian, salvo «¿Te alcanza?» renombrada y «Álbum de stickers» quitada (6v8.109)');
   const usoV = await p.evaluate(() => [...document.querySelectorAll('[name="uso"]')].map(e => e.value));
-  ok(usoV.includes('hasta tu día de pago (en Hoy)') && usoV.includes('tus logros (en Progreso)') && !usoV.some(v => /te alcanza|álbum/i.test(v)), 'lo que llega por WhatsApp usa los dos nombres nuevos');
+  ok(usoV.includes('hasta tu día de pago (en Hoy)') && !usoV.includes('tus logros (en Progreso)') && !usoV.some(v => /te alcanza|álbum|logros/i.test(v)), 'lo que llega por WhatsApp usa «hasta tu día de pago (en Hoy)» y no trae logros ni álbum (6v8.109)');
 
   console.log('5. Lo que la encuesta real tiene y la propuesta no');
   const conV = await b.newPage(); await conV.route('https://wa.me/**', r => r.fulfill({ status: 200, body: 'ok' }));
