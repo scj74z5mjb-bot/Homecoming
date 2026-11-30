@@ -23,7 +23,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (15)
+## A. Revisión es lo próximo (18)
 
 **Construidas en la v8 y sin informe:**
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
@@ -31,12 +31,13 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 **P180** (22:39Z): el código está en 44a1a9c4 y el spec en bab564a0. Le falta el informe de Revisión.
 
 - **K190** (21:54Z): k13-arte da 132 de 142 en la tanda 12, y antes estaba en verde. Lo mira Revisión.
+- **P206, P207 y K199** (30 nov 14:45Z, según el Constructor, punta 2512b6b6): P206 y P207 con frases2.cjs, 792 de 792 (728d72a6); K199 con cazatest.py, TODO PASA, 81 escenarios y 760 comparaciones (2512b6b6). Falta el informe de Revisión.
 - **P199 y K200** (30 nov 14:35Z, según el Constructor, punta cf8060a2): P199 con errcampo, 840 de 840 (6a6960a5); K200 con p10.py al día, 52 de 58 (1715941e), y la ayuda de control_5_igual (cf8060a2). Falta el informe de Revisión.
 - **K187 y P193** (30 nov 13:08Z, según el Constructor): K187 con 6v8.107 punto 5 y v7661 L (d3b7bffe, baf872a1); P193 con donar.cjs, 413 de 413 (7bdf44d8). Falta el informe de Revisión.
 - **P176, P178, K164, P038, K136 y K175** (30 nov 14:02Z, según el Constructor, punta c3657537): P176 y P178 con sinpro.cjs, 672 de 672 (f81f23b2); K164 con color.py, 2 de 2; P038 con bu_medidas (letra angosta) 8 de 8, bu_salario 6 de 6 y bu_topes 44 de 44 (las de dos teléfonos esperan a Wil; bu_fila, a la directora); K136 y K175: la tanda 12 unida en c3657537 con R2 y R3. Falta el informe de Revisión. Revisión 2 las revisa en high; lo de matemática de K136 y K175 (los barridos de rev761 y n4_f3.py) espera las palabras de Wil para xhigh (14:50Z).
 - **K188, K134 y P209** (23:07Z, según el Constructor): K188 construida en 9befe5b0 (k188_letra_tarde 48 de 48); K134 hecha en 21d95773 a 42401078; P209, el CLAUDE.md con el puntero, en de8150d7. Falta el informe de Revisión.
 
-## B. Revisión va después de otro paso (19)
+## B. Revisión va después de otro paso (16)
 
 **Primero la corrida única del constructor contra la punta:**
 - K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (11). La corrida de cierre la destraban Revisión 2 (K181 y K182, confirmadas a las 18:07Z), Wil (K180 y K179; votadas a las 18:46Z: K180 después de la beta, K179 al Constructor) y la tanda 12 de Kimi (entera a las 23:02Z; falta que Revisión la revise y que el Constructor la una). Ahora espera K179 construida y revisada (17:33Z, según la directora), en ese orden según el Constructor (17:47Z). K180 y K179 pueden traer cambios de matemática.
@@ -48,8 +49,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - P210: el spec y la construcción.
 - P194: el día de la beta.
 - K179 (Wil 18:46:15Z, «Sí, ya lo tiene restado»): el spec 6v8.108 está en 4df4da5a. Revisión 2 comprueba las convenciones; la convención (3) va a tarjeta de la directora y después a Wil. Recién entonces construye el Constructor, y Revisión 2 revisa en xhigh.
-- K199 (30 nov 13:53Z, Revisión 2): cazatest.py al día con 6v8.96 y 6v8.98. Lo hace el Constructor y después confirma Revisión. K104 quedó hecha a las 13:53Z.
-- P206 y P207 (22:37Z, Revisión 2): tienen fallas de prueba vieja y una regla votada las cubre. El Constructor pone al día las pruebas, sin tarjeta, y después Revisión confirma. P176, P178 y P196 pasaron a la sección A el 30 nov a las 14:02Z; P199 pasó a la sección A a las 14:35Z; P206 y P207 siguen corriendo (frases2).
 - K188 pasó a la sección A el 29 nov a las 23:07Z, y K187 y P193 el 30 nov a las 13:08Z.
 
 ## C. Sin aclarar (2)

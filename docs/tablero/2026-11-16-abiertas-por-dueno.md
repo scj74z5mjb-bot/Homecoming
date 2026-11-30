@@ -16,7 +16,7 @@ Total: 71 filas abiertas o en curso.
 - P205: El aviso «No se pudo guardar» no dice qué hacer
 - P210: Textos que mandan anotar como «extra» plata del bolsillo
 
-## App · constructor v8 (23)
+## App · constructor v8 (20)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -36,10 +36,7 @@ Total: 71 filas abiertas o en curso.
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K165: Primera deuda tras quedarse sin ninguna: unida y confirmada por Revisión; espera a Fable
 - K063: Garantía de cifras: frena la beta; arreglar k063test l. 421 y contar lo que cubre la tanda 12
-- P206: «Lo que te queda» necesita una explicación larga (en curso)
-- P207: Una frase que no se entiende a la primera (en curso)
 - K184: sonda49, cliente del respaldo (con P187; espera que se encienda el respaldo)
-- K199: cazatest.py al día (6v8.96 y 6v8.98)
 - K202: Paso 5 sin «porque ya anotaste…» con el pago de la bienvenida
 
 ## App + Revisión (0)
@@ -87,7 +84,7 @@ Total: 71 filas abiertas o en curso.
 
 - K128: H9 en dólares: lo que se ve y «Terminás después»
 
-## Revisión (14)
+## Revisión (17)
 
 - K190: k13-arte da 132 de 142 (antes verde)
 
@@ -106,4 +103,7 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - P038: Textos de error nuevos de la v7.50 (en curso)
 - P199: El mensaje de error sale lejos del campo (en curso)
 - K200: p10.py y control_5_igual al día
+- P206: «Lo que te queda» necesita una explicación larga (en curso)
+- P207: Una frase que no se entiende a la primera (en curso)
+- K199: cazatest.py al día (6v8.96 y 6v8.98)
 
