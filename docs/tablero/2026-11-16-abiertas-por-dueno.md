@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 49 filas abiertas o en curso.
+Total: 50 filas abiertas o en curso.
 
 ## App (0)
 
@@ -79,7 +79,9 @@ Total: 49 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (0)
+## Revisión (1)
+
+- K254: Cinco pruebas fuera de la lista de la corrida fallan en la punta
 
 
 
