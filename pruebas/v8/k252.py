@@ -18,6 +18,10 @@ j, b, dic1 y estado; v8/k252/gen_r9.json son los 600 del generador de la medida 
   otra_debe   (11) las variantes de los 535 con otra deuda sin pagar noviembre: el mes nunca es antes que el de la app el 1 dic con noviembre
               pagado (6v8.120 punto 4). Al menos 100 pares.
   regla9      (5) en los 600 del generador, quitando cada adelanto: «Terminás» se queda o pasa a un mes antes, nunca después.
+Excepción de 6v8.124 punto 4 (K264, Wil 1 dic 09:30:16Z «1. Manda K264»): donde el plan desde la base no termina y la cuenta de pagar lo
+que pide Hoy y después el pago al mes sí termina, manda esa cuenta y no la del día 1. En los pagos al mes de esta prueba no cambia ningún caso;
+regla9 dice cuántos pares salen por K264 (con el adelanto). De los 183 pares en que antes actuaba la cuenta del día 1 y ahora actúa K264, los 63 en que actúa en su lugar y
+los 43 de ellos con otro mes que el del 1 dic los mide v8/k264.py.
   caida       (10) se fuerza que la cuenta del día 1 no termine (simulate da ok:false con HOY0): el mes es el de window.__k252d1 = false y
               no compara.
 Mutantes: K252D1=0 (window.__k252d1 = false) y K252SC=0 (window.__k252sc = false) tienen que fallar. El punto 13 de Revisión 3 es control de su
@@ -47,7 +51,7 @@ const lista=bs==='r9'?(()=>{const ma=live.reduce((t,d)=>t+dueMin({...d,balance:b
 const uno=(b)=>{S.budget=b;const P=simulate(S.debts,b,mt);if(!P.ok)return{b,sim:false};const mp=monthPayments(S.debts,b,mt);
  const k=window.__k248h;window.__k248h=false;let o;try{o=planEndQ(S.debts,b,mt,P,mp)}finally{window.__k248h=k}
  const q=planEndQ(S.debts,b,mt,P,mp);let mv;try{const v=minVsPlan();mv=v?(v.never&&v.never.length?'never':Math.round(v.A)+'/'+Math.round(v.B)):null}catch(x){mv='error: '+x.message}
- return{b,sim:true,p6:!Number.isFinite(o.m)&&Number.isFinite(q.m),m:fin(q),mv}};
+ return{b,sim:true,p6:!Number.isFinite(o.m)&&Number.isFinite(q.m),m:fin(q),mv,k264:!!q.k264}};
 const out=lista.map(b=>{const r=uno(b);const k1=window.__k252d1,k2=window.__k252sc;window.__k252d1=false;window.__k252sc=false;let a;try{a=uno(b)}finally{window.__k252d1=k1;window.__k252sc=k2}r.antes=a;return r});
 S.budget=e.budget;return out}"""
 
@@ -143,10 +147,11 @@ GEN = json.load(open(os.path.join(AQUI, 'k252', 'gen_r9.json'), encoding='utf-8'
 async def regla9(b):
     """Punto 5 (6v8.120 punto 5): en los estados del generador (los 535 no sirven: sin el adelanto el plan no alcanza), con los pagos al mes de
     la medida, quitando cada adelanto (como si no se hubiera hecho), «Terminás» se queda o pasa a un mes antes; nunca después."""
-    ctx, pg, errs = await pagina(b); pares = mueve = 0; malos = []
+    ctx, pg, errs = await pagina(b); pares = mueve = k264 = 0; malos = []
     for g in GEN:
         e = g['estado']
         for con in await pg.evaluate(JS, [e, 'r9']):
+            if con['sim'] and con.get('k264'): k264 += 1
             if not con['sim'] or not con['p6'] or not con.get('m'): continue
             for pa in [q for q in e['payments'] if q.get('mes', '') > '2026-11' and not q.get('extra')]:
                 sin = (await pg.evaluate(JS, [sin_uno(e, pa['id']), [con['b']]]))[0]
@@ -157,7 +162,7 @@ async def regla9(b):
                     if con['m'] > sin['m']: malos.append((g['semilla'], g['k'], pa['id'], con['b'], 'con el adelanto', con['m'], 'sin', sin['m']))
     assert not errs, errs[:3]
     await ctx.close()
-    print(f'regla9: el adelanto mueve «Terminás» en {mueve} de {pares} pares; después en {len(malos)}', flush=True)
+    print(f'regla9: el adelanto mueve «Terminás» en {mueve} de {pares} pares; después en {len(malos)} (pares que salen por K264, 6v8.124 punto 4: {k264})', flush=True)
     for x in malos[:5]: print('MAL', json.dumps(x, ensure_ascii=False))
     assert pares >= 50, f'solo {pares} pares'
     assert not malos, f'{len(malos)} después'
