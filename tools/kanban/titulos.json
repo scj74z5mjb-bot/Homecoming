@@ -470,5 +470,6 @@
  "K273": "¿Y si…? dice «Más intereses» con un pago extra",
  "K274": "Espacio del project casi lleno: ¿se borran copias viejas?",
  "K275": "«Terminás» en el mes pasado con todas las deudas en cero",
- "K276": "ysicuotas falla en 6 casos de «Gasto sorpresa»"
+ "K276": "ysicuotas falla en 6 casos de «Gasto sorpresa»",
+ "K277": "«Terminás» en el mes pasado si la base del mes suma 0"
 }
