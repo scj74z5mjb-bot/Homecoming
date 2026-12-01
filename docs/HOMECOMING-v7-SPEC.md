@@ -9598,3 +9598,26 @@ Texto de la opción votada: «Se arregla respetando el interés que la persona a
 
    Son las cifras medidas en `constructor/2026-12-01-k257/LEEME.md`. La prueba las vuelve a medir.
 6. `window.__k257 = false` vuelve a 8e.1 B como estaba (solo pruebas). Prueba: `v8/k257.py`.
+
+### 6v8.122 · K261: «Cambiar mi pago» con un pago de antes del plan sin respuesta: con una deuda posible se asigna sola, con varias pregunta «¿A qué deuda fue?» (Wil 1 dic 07:42:20Z, 1:42 a. m. de Costa Rica, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGJieZFwMsqm24AXQBPMgFci, «1. Asignar sola y preguntar»)
+Texto de la opción votada: «Una deuda: se asigna sola, como en Armá tu plan. Varias: «Cambiar mi pago» pregunta «¿A qué deuda fue?». Flujo nuevo; corre la fecha.» Cambia, solo para «Cambiar mi pago», la última frase de la regla 5 de D1 (8 oct): «Sin respuesta (por Deudas) se pide el pago completo de cada una». Sin texto nuevo. Informe: `revision/2026-12-01-k261/INFORME.md`. Cruce de votos: `tablero/2026-12-01-k261-votos-d1.md`.
+1. **Dónde actúa.** Solo al tocar «Guardar» en «Cambiar mi pago» (`budget-save`). Se mira D1 (`d1State`) con las deudas y con el pago al mes recién guardado. Actúa si el caso es «se pregunta» (`ask`) y hay pagos huérfanos de este mes sin respuesta (`un`: pagos `pre` regulares de este mes, de una deuda que ya no está en la lista, sin `to`). En «cubierto», «se reparte» o sin huérfanos, nada cambia.
+2. **Una sola deuda posible** (A tiene una deuda). Se asigna sola, como en Armá tu plan (`wizAsk` y `wizFinish`):
+   - se guarda `to` = esa deuda en todos los pagos huérfanos sin respuesta de este mes;
+   - no sale ninguna pregunta.
+
+   Desde ahí, «Terminás» y las filas del mes cuentan ese pago como de esa deuda (convención 2 de 6v8.108). Hoy no pide otra vez la cuota ya pagada.
+3. **Varias deudas posibles** (A tiene dos o más). El pago al mes ya quedó guardado. En lugar de cerrar, la hoja pasa a la pregunta de Armá tu plan, con los mismos textos y la misma forma que su paso 5:
+   - arriba «Tu plan» (`wz5_eb`) y el título «¿A qué deuda fue?» (`f_extra_to`);
+   - una fila por pago huérfano sin respuesta: el nombre de la deuda o, si no tiene, «Deuda que quitaste» (`dh_gone_name`); debajo «pagado el {day}» (`paid_on`); y el monto;
+   - un botón por cada deuda de A, con su nombre.
+
+   Al tocar una deuda, se guarda `to` = esa deuda en todos los pagos huérfanos sin respuesta de este mes (la regla 5: «La respuesta se guarda como `to` en todos los pagos huérfanos»). Después se cierra la hoja y se dibuja todo otra vez.
+4. **Si se cierra la pregunta sin contestar** (atrás, el fondo o arrastrar), no se guarda `to`. Queda como hoy: sin respuesta, se pide el pago completo de cada una. La pregunta sale otra vez la próxima vez que se guarde «Cambiar mi pago» en el caso «se pregunta».
+5. **No cambia nada más:** Armá tu plan, los casos «cubierto» y «se reparte», el paso 2, `d1State`, la partición de 6v8.108 y 6v8.116, y lo que se muestra cuando ya hay respuesta. Tampoco cambia «Lo de más» ni el aviso «Con ese monto pagás todas tus deudas de una vez» (116-Q56); ese aviso sale después de contestar, si aplica.
+6. **Caso de Revisión 2** (`revision/2026-12-01-k261/`, reloj 13 nov 2026). La bienvenida tiene «Todas mis deudas» ₡100,000 y ₡30,000 al mes. Se anota «Ya pagué» con ₡30,000. Armá tu plan se arma con «Préstamo del banco»: ₡71,667, 20 %, cuota ₡30,000, día 15, lo de más ₡0.
+   - Después, «Cambiar mi pago» con ₡1 de más: el pago se asigna solo al préstamo.
+   - Hoy dice «Todo lo de este mes está pagado».
+   - Deudas dice «Terminás todo en unos 3 meses» (feb. 2027), igual que con ₡0 de más. Antes decía 2 meses (ene. 2027), y el 1 dic volvía sola a feb.
+   - Con una segunda deuda sin pago este mes en A, sale la pregunta.
+7. `window.__k261 = false` vuelve a como estaba: guarda el pago y cierra, sin asignar ni preguntar (solo pruebas). Prueba: `v8/k261.py`.
