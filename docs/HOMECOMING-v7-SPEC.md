@@ -9568,6 +9568,13 @@ Texto de la opción votada: «El mes coincide con el día 1 en 535 de 535; un me
 6. **No cambia:** los textos, `simulate`, `monthEnd`, F2, `balAdv`, la regla 9 de 6bo.7 fuera de este caso, lo que la app dice el día 1 del mes que viene, y Hoy.
 7. **Caso.** El primero de `revision/2026-12-01-k252-k253/guiones/portatil/casos_h2_535.json` (reloj 13 nov 2026): con un pago al mes donde actúa el punto 6, «Terminás» dice el mes que ese archivo trae como `dic1` y «Tus intereses» no compara; con un pago donde no actúa, todo igual que hoy.
 8. `window.__k252d1 = false` vuelve a la cuenta del saldo de hoy de 6v8.115 punto 6, y `window.__k252sc = false` vuelve a comparar como en 6v8.115 punto 7 (solo pruebas). Prueba: `v8/k252.py`.
+9. **Las cifras de los puntos 4, 5 y 7 se midieron escribiendo el estado directo en `S`, sin `load()`** (hallazgo del revisor de Revisión 3, 1 dic; fila K265). Medidas otra vez con cada estado abierto como la app (localStorage, `load()`, `bgBoot()`, `capTexts()` y `dropOnb()`; 42 de 42 iguales a abrir la app de verdad), en `constructor/2026-12-01-k252-comb/con-load/`:
+   - en los 535 casos de la tarjeta, el punto 6 actúa en 363; ahí el mes es el del día 1 en 363 de 363 y «Tus intereses» no compara en 363 de 363;
+   - otra deuda sin pagar noviembre (punto 4): un mes de más en 22 de 145, un mes de menos en 0 (antes: 30 de 187);
+   - regla 9 (punto 5): 2 de 85, un mes antes, igual que antes;
+   - el día 1 no cambia nada: 4,495 de 4,495 pares.
+
+   La regla votada no cambia («el mes que la app dirá el día 1»). La prueba `v8/k252.py` abre todos sus estados así.
 
 ### 6v8.121 · K257: si lo anotado este mes ya llega al mínimo, el mes no vuelve a sumar el interés que la persona no anotó (Wil 1 dic 07:32:45Z, 1:32 a. m. de Costa Rica, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8sbPkeXMnrcwZeRSVBC3PG, «2. Antes de la beta»)
 Texto de la opción votada: «Se arregla respetando el interés que la persona anotó. Cambia cifras en 367 de 6,741 estados medidos. 5 a 6 horas más revisión.» Con este voto cambia una parte de 8e.1 B (Wil 15 oct 18:39:18Z). Sin texto nuevo. K258, que nombra la misma tarjeta (el interés del banco escrito a mano después de pagos `pre:1` a la misma deuda), no entra aquí. Su arreglo pide una regla que el voto no dice, y queda abierto hasta que se decida.
@@ -9626,3 +9633,23 @@ Texto de la opción votada: «Una deuda: se asigna sola, como en Armá tu plan. 
    - Deudas dice «Terminás todo en unos 3 meses» (feb. 2027), igual que con ₡0 de más. Antes decía 2 meses (ene. 2027), y el 1 dic volvía sola a feb.
    - Con una segunda deuda sin pago este mes en A, sale la pregunta.
 7. `window.__k261 = false` vuelve a como estaba: guarda el pago y cierra, sin asignar ni preguntar (solo pruebas). Prueba: `v8/k261.py`.
+
+### 6v8.123 · K263: en el paso 5, lo ya pagado este mes sale en su propia fila, y la fila a medias pierde «cuota» y «mínimo {min} + {more}» (Wil 1 dic 08:34:48Z «arreglemos eso. Yo quiero que se vea bien como tiene que verse» y 08:43:19Z «Número 3 es la que me gusta porque es la más clara, pero si te fijas, el monto está pegado a la derecha. Necesito que esté en línea con los dos montos que están arriba de él.»)
+Maqueta de Revisión 2: `revision/2026-12-01-k263/MAQUETA.md` y `k263_maqueta_tres_opciones.png`, opción 3. Informe: `revision/2026-12-01-k263/INFORME.md`. Cruce de votos: `tablero/2026-12-01-k263-este-mes-pagas-votos.md`. Solo el paso 5 de Armá tu plan. Antes de la beta.
+1. **Fila a medias.** Es la fila de una deuda con pagos de este mes que todavía no llegan a su parte del mes: no está pagada (`paid` vacío) y tiene `part` > 0 (lo ya pagado, redondeado a colones) y `amount` > 0 (lo que falta). Hoy su línea chica dice `payWord()`: «cuota», «mínimo», «cuota {min} + {more}» o «{min} + {more}», como si el monto fuera el pago entero. Desde 6v8.123:
+   - sin esa línea. El nombre, el monto que falta y la «›» se quedan;
+   - si la fila termina la deuda este mes, «con esto queda en cero» (`plan_split_zero`) se queda, porque es cierto (lo mismo que dejó 6v8.80 en Deudas).
+2. **Fila nueva, una por cada fila a medias.** Va debajo de todas las filas del mes, en el mismo orden que ellas (por día de pago):
+   - arriba «Ya pagaste este mes» (inglés «Already paid this month»; clave `wz5_paid_row`, texto que eligió Wil);
+   - debajo, en la línea chica, el nombre de la deuda (con `esc()`, regla 6);
+   - a la derecha, lo ya pagado (`part`), con `money()`;
+   - no se toca: no lleva «›» ni abre nada.
+3. **El monto de la fila nueva va en la misma columna que los montos de las filas con «›»** (ajuste de Wil de las 08:43:19Z): el borde derecho de su monto queda donde queda el de ellas. La fila guarda el lugar de la «›» sin dibujarla.
+4. **Lo que se ve suma lo de arriba.** Las filas del mes más las filas nuevas suman la cuenta del mes del paso 5 (`amount + part` de cada fila): «Al mes» cuando arriba sale solo «Este mes» (`wz5_month_l`), o la cifra de «Este mes pagás {x}» cuando sale con cifra (`wz5_month`, `wz5_month_diff`). La cuenta y la línea de arriba no cambian.
+5. **No cambia nada más:** las filas pagadas enteras («pagado el {day}»), las filas sin pagos (guardan su `payWord()`), las de una deuda quitada, «Faltan de anotar», la cuenta del mes, «Terminás», «Empezás por», la cajita final, Deudas, Hoy, Tu plan y la hoja «Pagos de este mes».
+6. **Caso de Revisión 2** (reloj 13 nov 2026, por toques, `revision/2026-12-01-k263/guiones/k263.py`). «Préstamo del banco» ₡200,000, cuota ₡30,000, día 15, con ₡10,000 anotados en «Ya pagué»; «Tarjeta» ₡100,000, mínimo ₡10,000, día 20; lo de más ₡20,000; «Al mes ₡60,000». El paso 5 dice:
+   - «Préstamo del banco» ₡20,000 ›, sin «cuota»;
+   - «Tarjeta» con «mínimo ₡10,000 + ₡20,000», ₡30,000 › (no tiene pagos: sin cambio);
+   - «Ya pagaste este mes» con «Préstamo del banco» debajo, ₡10,000.
+   - ₡20,000 + ₡30,000 + ₡10,000 = ₡60,000.
+7. `window.__k263 = false` vuelve a como estaba (solo pruebas). Prueba: `v8/k263.py` (el monto en la misma columna a 440, 390, 360 y 320 px, de día y de noche, en español y en inglés; la suma; préstamo a medias, tarjeta a medias, dos deudas a medias, y una fila pagada entera junto a una a medias).
