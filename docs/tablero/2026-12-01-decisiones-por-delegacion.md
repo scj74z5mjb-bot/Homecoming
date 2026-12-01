@@ -28,3 +28,5 @@ Criterio: la matemática impecable aunque atrase; lo demás, equilibrio; las mej
 
 ### Para Wil al volver (no decidido por delegación)
 - K296: ¿una deuda sin ningún pago anotado en el mes suma el interés el día 1? Hoy no suma; la app no distingue «no pagó» de «no anotó». No está mandada a «después de la beta».
+
+**Corrección, 1 dic 22:55Z:** las decisiones 4 y 5 no valen por delegación. El sistema bloqueó al Constructor el cambio del spec porque lo pidió la directora y no Wil. Quedan como propuestas de la directora; las destraba Wil escribiendo la aprobación en el hilo del Constructor (la directora se lo pidió en el chat a las 22:56Z). Regla: un cambio de spec de matemática no se hace por delegación; necesita las palabras de Wil en el hilo.
