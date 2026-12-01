@@ -69,7 +69,7 @@ async function descargar(pg, lang) {
     // 2. con el guardado sano: backup_done y la fecha de la copia guardada (como antes)
     pg = await abrir(br, { W, tema, lang });
     await descargar(pg, lang); const a3 = await aviso(pg);
-    ok(a3.on && dice(a3, lang, 'listo'), `${k}: con guardado sano dice «${a3.txt}»`);
+    ok(a3.on && !a3.caja && dice(a3, lang, 'listo'), `${k}: con guardado sano dice «${a3.txt}», sin la caja roja`);   // sin caja: Revisión, P205, mutante A8 (30 nov)
     ok(await pg.evaluate(k => JSON.parse(localStorage.getItem(k)).bkAt === localISO(), KEY), `${k}: bkAt guardado`);
     ok(pg._err.length === 0, `${k}: consola ${pg._err.slice(0, 2).join(' / ')}`);
     await pg.context().close();
