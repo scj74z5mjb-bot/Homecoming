@@ -6,15 +6,16 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 21 de 49 abiertas esperan un informe de Revisión.**
-- 3 la tienen como lo próximo.
-- 17 la tienen después de otro paso.
+**Total: 20 de 48 abiertas esperan un informe de Revisión.**
+- 4 la tienen como lo próximo.
+- 15 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **1 dic 03:11Z:** K175 quedó hecha (Revisión 2). K248 pasa a la A con Revisión 2 (high) y K249 a la A con la Revisión de siempre (xhigh; cumple, falta el informe).
 - **1 dic 02:58Z:** K247 quedó hecha (Revisión 3). K240 pasa a la A: la mide Revisión 3.
 - **1 dic 02:41Z:** entra K249 a la B: el Constructor y después la Revisión de siempre, en xhigh.
 - **1 dic 02:27Z:** Wil votó K248, «Sí, antes de la beta». Entra a la B: el Constructor y después Revisión 2, en high.
@@ -45,7 +46,9 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (3)
+## A. Revisión es lo próximo (4)
+- **K248** (1 dic 03:11Z, d7888d7d): Revisión 2, en high.
+- **K249** (1 dic 03:08Z, d7888d7d): la Revisión de siempre, en xhigh. Cumple; falta su informe de K242 y K249.
 - **K240** (1 dic 02:58Z): Revisión 3 la mide; si la «FALTA» sigue, vuelve al Constructor.
 - **K242** (1 dic 01:21Z, f2ab67f1 y 03052dc9): la Revisión de siempre, en xhigh, con referencia aparte. Antes tiene que terminar la matemática del Constructor. Wil votó el punto 4 («Piden su mínimo», 01:37:28Z).
 
@@ -55,11 +58,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 **Construidas en la v8 y sin informe:**
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
-- **K175** (30 nov 18:14Z, Revisión 2): la matemática va después de K179 manera 1. K136 quedó hecha a las 18:15Z; sus hallazgos pasaron a K209 a K216. P176, P178, K164 y P038 quedaron hechas.
 
-## B. Revisión va después de otro paso (17)
-- **K249** (1 dic 02:41Z, de K242): el Constructor arregla «solo el mínimo» con el pago de la bienvenida; después la Revisión de siempre, en xhigh.
-- **K248** (1 dic 02:27Z, Wil «Sí, antes de la beta»): el Constructor arregla la nota del paso 2 (wizBudgetPreview); después Revisión 2, en high.
+## B. Revisión va después de otro paso (15)
 
 
 - **K233** (30 nov 21:23Z, según el Constructor): cuatro pruebas Python que leen «No se pudo guardar» salen rojas (sf_semana, revext, logro_una_vez, igual_color). A las 21:28Z, la directora la amplió a la lista entera de pruebas viejas del 29 nov (constructor/2026-11-30-pruebas-viejas.md, 35 filas). Primero el arreglo del Constructor, después Revisión. Frena la corrida.
