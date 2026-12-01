@@ -63,9 +63,14 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       filas: [...g.querySelectorAll(':scope > .row-btn')].map(e => { const r = e.getBoundingClientRect(), n = e.querySelector('.name'), ch = e.querySelector('.chev');
         return { nombre: n.textContent.trim(), small: !!n.querySelector('small'), amt: (e.querySelector('.amt') || {}).textContent, l: e.dataset.l || null, dis: e.tagName !== 'BUTTON' && !e.hasAttribute('tabindex') && !e.hasAttribute('role') && !e.disabled, act: e.getAttribute('data-action'),
           chev: ch ? getComputedStyle(ch).visibility : 'no', h: r.height, x0: r.left, x1: r.right, cortado: n.scrollWidth > n.clientWidth + 1 }; }) }));
+    // tercera vuelta de Revisión 3 (K240, 1 dic): lo que se ve (mQ, mR) y el tamaño más grande que cabe (mP)
+    const ve = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden]');
+    let fsMax = null; if (big) for (const px of [40, 32, 28]) { const c = big.cloneNode(true); c.style.setProperty('font-size', px + 'px', 'important'); c.style.setProperty('line-height', (px + 4) + 'px', 'important');
+      big.after(c); const cabe = c.scrollWidth <= c.clientWidth + 0.5; c.remove(); if (cabe) { fsMax = px + 'px'; break; } }
+    const bas = w && w.querySelector('.p196-bas');
     const md = document.querySelector('#view #mnDays'), mdt = md ? [...md.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).filter(Boolean) : [];
     return { k: SHCUR && SHCUR.k, alcanza: leftNow() >= 0, B: { ok: B.ok, M: B.M, X: B.X, Sg: B.Sg, O: B.O }, rot: rot ? rot.textContent : null, rotAntes: !!(rot && big && (rot.compareDocumentPosition(big) & 4)),
-      big: big ? big.textContent : null, fs: big ? getComputedStyle(big).fontSize : null, bigCabe: big ? big.scrollWidth <= big.clientWidth + 0.5 : null,
+      big: big ? big.textContent : null, fs: big ? getComputedStyle(big).fontSize : null, fsMax, ve: { rot: ve(rot), big: ve(big), pm: ve(pm), bas: bas ? ve(bas) : null }, bigCabe: big ? big.scrollWidth <= big.clientWidth + 0.5 : null,
       pm: pm ? pm.textContent : null, barPct: bar && bi ? bi.getBoundingClientRect().width / bar.getBoundingClientRect().width * 100 : null,
       esp: { big: pfSigned(B.X), pct: B.M > 0 ? Math.max(0, Math.min(100, B.X / B.M * 100)) : 0, M: money(B.M), Sg: '−' + money(B.Sg), O: money(B.O), cero: money(0) },
       mnDays: mdt, bloques, shL: sh.left, shR: sh.right, smalls: b.querySelectorAll('.tp-rows small').length };
@@ -108,6 +113,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('arriba: «Te quedan» encima del número', r.rot === X.rot && r.rotAntes, `${et} ${r.rot} ${r.rotAntes}`);
       ok('arriba: el número = pfSigned(X), 40 px, sin cortar', r.big === r.esp.big && r.fs === '40px' && r.bigCabe, `${et} ${r.big}/${r.esp.big} ${r.fs} ${r.bigCabe}`);
       const dias = r.mnDays[1] && r.mnDays[1].match(/\d+/), hasta = r.mnDays[2] && r.mnDays[2].match(/\d+/);
+      ok('arriba: «Te quedan», el número y los días se ven (tercera vuelta de Revisión 3)', r.ve.rot && r.ve.big && r.ve.pm, `${et} ${JSON.stringify(r.ve)}`);
       ok('arriba: los días como la cajita de Tu plata', !!dias && !!hasta && r.pm === X.dias(dias[0], hasta[0]), `${et} «${r.pm}» ${JSON.stringify(r.mnDays)}`);
       ok('arriba: la barra llena con lo que queda', r.barPct != null && Math.abs(r.barPct - r.esp.pct) <= 1, `${et} ${r.barPct} / ${r.esp.pct}`);
       const [g1, g2] = r.bloques, f1 = g1 ? g1.filas : [], f2 = g2 ? g2.filas : [];
@@ -202,6 +208,8 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('no alcanza: el número con su cifra fija (₡78,708 / ₡178,708)', num(r.big) === (nom === 'corto' ? 78708 : 178708), `${et} ${nom}: ${r.big}`);
       ok('no alcanza: «{n} días…» como la cajita de Tu plata (mM)', !!dias6 && !!hasta6 && r.pm === X.dias(dias6[0], hasta6[0]), `${et} ${nom}: «${r.pm}» ${JSON.stringify(r.mnDays)}`);
       ok('no alcanza: el número a 40, 32 o 28 px y sin cortar (6v8.61 punto 2; mN)', ['40px', '32px', '28px'].includes(r.fs) && r.bigCabe === true, `${et} ${nom}: ${r.fs} ${r.bigCabe}`);
+      ok('no alcanza: el número al tamaño más grande que cabe, 40 px si cabe (6v8.61 punto 2; mP de Revisión 3)', !!r.fsMax && r.fs === r.fsMax, `${et} ${nom}: ${r.fs}, cabe ${r.fsMax}`);
+      ok('no alcanza: «No alcanza por», el número, «{n} días…» y «Lo básico: {M}» se ven (6v8.83 puntos 2 y 3; mQ y mR de Revisión 3)', r.ve.rot && r.ve.big && r.ve.pm && r.ve.bas === true, `${et} ${nom}: ${JSON.stringify(r.ve)}`);
       ok('no alcanza: «Lo básico» sin toque ni «›», y no es un botón (6v8.61 punto 5; mO)', f1.length === 2 && f1[0].dis && !f1[0].act && f1[0].chev === 'hidden', `${et} ${nom}: ${JSON.stringify(f1[0])}`);
       ok('no alcanza: «Lo gastado» con toque y «›»', f1.length === 2 && !f1[1].dis && f1[1].act === 'bg-list' && f1[1].l === 'basico' && f1[1].chev === 'visible', `${et} ${nom}: ${JSON.stringify(f1[1])}`);
       ok('no alcanza: «Otros» con toque y «›» (mL)', f2.length === 1 && !f2[0].dis && f2[0].act === 'bg-list' && f2[0].l === 'otros' && f2[0].chev === 'visible', `${et} ${nom}: ${JSON.stringify(f2[0])}`);
