@@ -13,7 +13,8 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (37)
+## App · constructor v8 (38)
+- P194: Fecha al pie de la política
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 - K251: «Lo de más va a» nombra D0 y no la deuda del plan, con un pago asignado (de K242)
 - K266: «Empezás por» del paso 5 antes de «Listo» nombra otra deuda
@@ -85,9 +86,8 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (3)
+## Revisión (2)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
-- P194: Fecha al pie de la política
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 
 
