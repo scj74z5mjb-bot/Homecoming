@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 21 de 49 abiertas esperan un informe de Revisión.**
-- 4 la tienen como lo próximo.
+**Total: 20 de 49 abiertas esperan un informe de Revisión.**
+- 3 la tienen como lo próximo.
 - 16 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 02:12Z:** K236 quedó hecha (Revisión 2; cumple en 76ee3afc). Entra K248 (su H1), que no pasa por Revisión hasta que decida la directora. Revisión 2 queda con K175.
 - **1 dic 01:56Z:** K246 quedó hecha (Revisión 2; lo cubre 6bl.3).
 - **1 dic 01:53Z:** K229 quedó hecha (Revisión 3). Entra K247 a la B.
 - **1 dic 01:52Z:** K230 y K244 quedaron hechas (Revisión 3). Entra K246 a la A con Revisión 2. K245 no pasa por Revisión.
@@ -40,10 +41,9 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (4)
+## A. Revisión es lo próximo (3)
 - **K240** (1 dic 01:45Z, 75099fa0; cuenta196 726 de 726): Revisión 3.
 - **K242** (1 dic 01:21Z, f2ab67f1 y 03052dc9): la Revisión de siempre, en xhigh, con referencia aparte. Antes tiene que terminar la matemática del Constructor. Wil votó el punto 4 («Piden su mínimo», 01:37:28Z).
-- **K236** (1 dic 00:49Z, construida en 9f9869a4 y 76ee3afc; k236.py 11 de 11): Revisión 2, en high. Faltan de matemática bu_todo, k179, n4_f3, k2a_f1 y v759.
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
 

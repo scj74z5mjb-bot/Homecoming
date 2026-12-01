@@ -56,10 +56,11 @@ Total: 49 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (2)
+## Directora (3)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
+- K248: La nota «N meses antes» del paso 2 no coincide con Tu plan (H1 de K236)
 
 ## Wil (3)
 
@@ -75,13 +76,12 @@ Total: 49 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (4)
+## Revisión (3)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - K242: El mes suma el plan con el pago de la bienvenida (Wil 00:46:48Z), arreglo A
-- K236: «Terminás todo este mes.» con una fila que no termina (H1)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 

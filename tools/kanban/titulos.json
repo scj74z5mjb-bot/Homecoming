@@ -439,5 +439,6 @@
  "K244": "Prueba: la línea de Tu plan solo por pólizas",
  "K245": "Detalles de K229, K230 y K244",
  "K246": "solo_polizas: 4 meses contra 5",
- "K247": "Falla falsa del caso 4 de planilla.cjs"
+ "K247": "Falla falsa del caso 4 de planilla.cjs",
+ "K248": "La nota «N meses antes» del paso 2 no coincide con Tu plan (H1 de K236)"
 }
