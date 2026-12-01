@@ -61,9 +61,9 @@ Total: 53 filas abiertas o en curso.
 ## Directora (7)
 
 - K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
-- K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de la bienvenida
+- K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
-- K260: «pagado el» con dos pagos de la bienvenida da la fecha del primero
+- K260: «pagado el» con dos pagos de antes del plan da la fecha del primero
 - K261: Con el plan armado, ₡1 más cambia «terminás en 3 meses» a 2, también en «Solo el mínimo»
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor

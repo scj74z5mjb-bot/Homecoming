@@ -443,7 +443,7 @@
  "K248": "La nota «N meses antes» del paso 2 no coincide con Tu plan (H1 de K236)",
  "P218": "¿«Lo de más» se había cambiado a «extra» o «lo adicional»? (pregunta de Wil)",
  "K249": "«Te ahorrás» sube con el pago de la bienvenida (de K242)",
- "K250": "Dos pagos de la bienvenida a la misma deuda cobran dos veces el interés (M3 de K242)",
+ "K250": "Dos pagos de «Ya pagué» antes del plan a la misma deuda cobran dos veces el interés (M3 de K242)",
  "K251": "f5Base y monthPayments0 con deudas quitadas (m3 de K242)",
  "K252": "«Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)",
  "K253": "«Pagás menos intereses» sin que baje el interés (H2 de K248)",
@@ -451,8 +451,8 @@
  "K255": "La cifra de «Tus intereses» de K252 b sube al pagar más",
  "K256": "El marco del paso 4 de Progreso a 320 deja afuera «AHORRO DE EMERGENCIA»",
  "K257": "«Subí el pago y ahorrás» sin que un pago más alto baje el interés (170 pares, de antes)",
- "K258": "Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de la bienvenida",
+ "K258": "Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan",
  "K259": "12 lecturas en dólares difieren de la referencia ($1 a $24)",
- "K260": "«pagado el» con dos pagos de la bienvenida da la fecha del primero",
+ "K260": "«pagado el» con dos pagos de antes del plan da la fecha del primero",
  "K261": "Con el plan armado, ₡1 más cambia «terminás en 3 meses» a 2, también en «Solo el mínimo»"
 }

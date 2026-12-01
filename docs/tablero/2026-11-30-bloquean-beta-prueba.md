@@ -85,10 +85,10 @@ Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; l
 
 **No frenan (lectura de Tablero):**
 - K257: «Subí el pago y ahorrás» con una cifra que sube al pagar ₡1 más. Por la pantalla no pasa (Revisión 2, 1:20 a. m.): solo si la persona edita el interés de «Ya pagué» por debajo de lo propuesto, como K258. Toca 8e.1 B, congelada. Tarjeta de la directora (fB antes de la beta, o después). Si Wil vota «antes», vuelve a frenar.
-- K261: con el plan armado, ₡1 más pasa «terminás en 3 meses» a 2, también en «Solo el mínimo». Observación de Revisión 2, sin medir.
-- K258: el interés y la póliza escritos a mano en «Ya pagué» después de pagos de la bienvenida cuentan dos veces. Toca la plata; ninguna regla votada lo cubre por la letra. Decide la directora: tarjeta o «después de la beta».
+- K261: con el plan armado, ₡1 más pasa «terminás en 3 meses» a 2, también en «Solo el mínimo». Revisión 2 mide la causa (pedido de la directora, 1:22 a. m.).
+- K258: el interés y la póliza escritos a mano en «Ya pagué» después de pagos de «Ya pagué» antes del plan cuentan dos veces. Toca la plata; ninguna regla votada lo cubre por la letra. Decide la directora: tarjeta o «después de la beta».
 - K259: 12 lecturas en dólares, $1 a $24 contra la referencia; la app sigue 6v8.114 y 6bh.3. Observación.
-- K260: «pagado el» con dos pagos de la bienvenida da la fecha del primero; el spec no lo dice. Para la lista «después de la beta».
+- K260: «pagado el» con dos pagos de antes del plan da la fecha del primero; el spec no lo dice. Para la lista «después de la beta».
 - P188: GitHub Actions corre las pruebas en cada push.
 - P191: que dos hilos trabajen a la vez. Es coordinación.
 - P216: el barrido, el rápido contra el intermedio. La nota dice «Espera: la palabra de Wil, ahora o después de la beta». Si Wil dice «ahora», frena.
