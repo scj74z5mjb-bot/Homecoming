@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 02:20Z:** K240 cumple en parte (Revisión 3) y pasa a la B: vuelve al Constructor. K247 pasa a la A: Revisión 3 mide el arreglo 778718c3.
 - **1 dic 02:12Z:** K236 quedó hecha (Revisión 2; cumple en 76ee3afc). Entra K248 (su H1), que no pasa por Revisión hasta que decida la directora. Revisión 2 queda con K175.
 - **1 dic 01:56Z:** K246 quedó hecha (Revisión 2; lo cubre 6bl.3).
 - **1 dic 01:53Z:** K229 quedó hecha (Revisión 3). Entra K247 a la B.
@@ -42,7 +43,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
 ## A. Revisión es lo próximo (3)
-- **K240** (1 dic 01:45Z, 75099fa0; cuenta196 726 de 726): Revisión 3.
+- **K247** (1 dic 02:20Z, arreglo 778718c3, con una «FALTA»): Revisión 3, con los retoques de k228.py y descargaaviso (98741139).
 - **K242** (1 dic 01:21Z, f2ab67f1 y 03052dc9): la Revisión de siempre, en xhigh, con referencia aparte. Antes tiene que terminar la matemática del Constructor. Wil votó el punto 4 («Piden su mínimo», 01:37:28Z).
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
@@ -54,7 +55,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K175** (30 nov 18:14Z, Revisión 2): la matemática va después de K179 manera 1. K136 quedó hecha a las 18:15Z; sus hallazgos pasaron a K209 a K216. P176, P178, K164 y P038 quedaron hechas.
 
 ## B. Revisión va después de otro paso (16)
-- **K247** (1 dic 01:53Z, de K229): la falla falsa del caso 4 de planilla.cjs al recargar por file://; también puede estar en guardado_danado.py y precarga.py. Primero el Constructor, después Revisión 3. Frena la corrida.
+- **K240** (1 dic 02:20Z, Revisión 3: cumple en parte): el Constructor agrega al caso 6 los chequeos del número grande con gastos (mI) y de «Lo gastado» (mJ); después Revisión 3.
 
 
 - **K233** (30 nov 21:23Z, según el Constructor): cuatro pruebas Python que leen «No se pudo guardar» salen rojas (sf_semana, revext, logro_una_vez, igual_color). A las 21:28Z, la directora la amplió a la lista entera de pruebas viejas del 29 nov (constructor/2026-11-30-pruebas-viejas.md, 35 filas). Primero el arreglo del Constructor, después Revisión. Frena la corrida.
