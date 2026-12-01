@@ -1066,6 +1066,9 @@ async def c_desborde(S, R):
 CLAVES = ['int_h', 'int_lab', 'int_none', 'int_save', 'int_plan', 'int_min', 'int_end', 'int_from', 'int_def', 'int_never', 'int_never_n', 'int_same',
           'int_guess', 'int_guess_n']
 SE_VAN = ['int_sec', 'int_slab', 'int_note', 'int_row']
+# spec 6v8.95 punto 3: clave nueva de la v8 (no es de la tarjeta de 6cb, 3)
+ONB95 = {'int_guess_onb': {'es': 'La tasa de tu total la supusimos ({rate}% al año). Con la real, los números cambian.',
+                           'en': 'We assumed the rate for your total ({rate}% a year). With the real one, the numbers change.'}}
 
 
 async def c_idioma(S, R):
@@ -1075,7 +1078,10 @@ async def c_idioma(S, R):
     ies = sorted(k for k in a['es'] if k.startswith('int_')); ien = sorted(k for k in a['en'] if k.startswith('int_'))
     ok(R, 'int_las_14_de_6bf6_en_los_dos', all(k in ies and k in ien for k in CLAVES), {'faltan_es': [k for k in CLAVES if k not in ies], 'faltan_en': [k for k in CLAVES if k not in ien]})
     ok(R, 'se_van_int_sec_slab_note_row', not [k for k in SE_VAN if k in a['es'] or k in a['en']], [k for k in SE_VAN if k in a['es'] or k in a['en']])
-    otras = [k for k in ies if k not in CLAVES]
+    otras = [k for k in ies if k not in CLAVES and k not in ONB95]
+    # spec 6v8.95 punto 3 (Wil 29 nov 07:05:33Z, «tu total», B035): int_guess_onb, la frase de la tasa supuesta con solo la deuda de la bienvenida
+    ok(R, 'int_guess_onb_de_6v8_95', all(q(a[l].get('int_guess_onb')) == q(ONB95['int_guess_onb'][l]) for l in ('es', 'en')),
+       (a['es'].get('int_guess_onb'), a['en'].get('int_guess_onb')))
     tarjeta = {l: {q(v) for v in CARD[l].values()} for l in ('es', 'en')}
     ok(R, 'otras_int_son_las_de_la_tarjeta_6cb', ies == ien and all(q(a[l][k]) in tarjeta[l] for k in otras for l in ('es', 'en')),
        {k: (a['es'].get(k), a['en'].get(k)) for k in otras})
