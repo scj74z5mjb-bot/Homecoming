@@ -140,7 +140,7 @@ assert REF.HOY == HOY
 # int_never_n e int_same cambian; int_save, int_from e int_def son nuevas; int_lab, int_none, int_plan e int_min siguen como en 6bf.3
 # («sin cambio»). Se van int_sec, int_slab, int_note (6bf.6 «Se van») e int_row (6cb, 3: la tarjeta «Reemplaza la fila "Intereses en 2026"»).
 SPEC = {
-    'es': {'int_h': 'Tus intereses', 'int_lab': 'en intereses este año, de lo que anotaste',
+    'es': {'int_h': 'Tus intereses', 'int_lab': 'en intereses este año, según tus pagos',  # 6v8.128 (K283, Wil 1 dic 22:31:25Z)
            'int_none': 'Todavía no anotaste pagos este año.',
            'int_save': 'Con tu plan te ahorrás en intereses',
            'int_plan': 'Con tu plan', 'int_min': 'Solo el mínimo', 'int_end': 'terminás {t}',
@@ -151,7 +151,7 @@ SPEC = {
            'int_never': 'Con solo el mínimo, {name} no termina. Tu plan sí.',
            'int_never_n': 'Con solo el mínimo, {names} no terminan. Tu plan sí.',
            'int_same': 'Hoy pagás lo mismo que con solo el mínimo. Subí el pago y ahorrás.'},
-    'en': {'int_h': 'Your interest', 'int_lab': 'in interest this year, from what you logged',
+    'en': {'int_h': 'Your interest', 'int_lab': 'in interest this year, based on your payments',  # 6v8.128 (K283)
            'int_none': "You haven't logged any payments this year yet.",
            'int_save': 'Interest your plan saves you',
            'int_plan': 'With your plan', 'int_min': 'Only the minimum', 'int_end': 'you finish {t}',
