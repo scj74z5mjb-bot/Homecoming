@@ -17,14 +17,23 @@ j, b, dic1 y estado; v8/k252/gen_r9.json son los 600 del generador de la medida 
   dia1_real   (1, 4) 40 de los 535 y H3: el 13 nov el mismo mes que el 1 dic; el 1 dic compara como antes.
   otra_debe   (11) las variantes de los 535 con otra deuda sin pagar noviembre: el mes nunca es antes que el de la app el 1 dic con noviembre
               pagado (6v8.120 punto 4). Al menos 100 pares.
-  regla9      (5) en los 600 del generador, quitando cada adelanto: «Terminás» se queda o pasa a un mes antes, nunca después.
+  regla9      (5) en los 600 del generador, quitando cada adelanto: «Terminás» se queda o pasa a un mes antes, nunca después; y se mueven
+              solo los 2 pares de 6v8.120 punto 5 (g2486-62 y g2486-209; con window.__k252d1 = false, 24 de 78; punto 10 c).
+  filas       (6v8.120 punto 10 a) en los 535, sus variantes 535v y el generador: cada fila de Tu lista el 13 nov es la del 1 dic y la última es
+              «Terminás»; en el paso 5 por los toques, la cajita «{name} queda en cero en …» dice el mes de su fila. Con 512e53e8: 160 de 315,
+              416 de 528 y la cajita 22 de 45.
+  ysi         (6v8.120 punto 10 b) «Pongo un pago extra» por la hoja, en los primeros 150 casos de los 535 donde actúa, con 5, 20 y 50 %: la
+              cifra es la resta de las dos cuentas de planEndQ si son de la misma clase y, si no, la de simulate. La clase se mide sin los campos
+              nuevos de la app: la cuenta del día 1 es la de la app el 1 dic con esas deudas. Los 9 de la tabla de la revisión de matemática
+              dicen «Menos intereses». Con ff4fadd1 falla (16 de 333); con 512e53e8 (ya con K264) no hay estado con B en 1,078 lecturas de
+              los 535 y 535v (YSI_N=100000 YSI_V=1), así que K252DM=0 la hace fallar solo en `filas`.
 Excepción de 6v8.124 punto 4 (K264, Wil 1 dic 09:30:16Z «1. Manda K264»): donde el plan desde la base no termina y la cuenta de pagar lo
 que pide Hoy y después el pago al mes sí termina, manda esa cuenta y no la del día 1. En los pagos al mes de esta prueba no cambia ningún caso;
 regla9 dice cuántos pares salen por K264 (con el adelanto). De los 183 pares en que antes actuaba la cuenta del día 1 y ahora actúa K264, los 63 en que actúa en su lugar y
 los 43 de ellos con otro mes que el del 1 dic los mide v8/k264.py.
   caida       (10) se fuerza que la cuenta del día 1 no termine (simulate da ok:false con HOY0): el mes es el de window.__k252d1 = false y
               no compara.
-Mutantes: K252D1=0 (window.__k252d1 = false) y K252SC=0 (window.__k252sc = false) tienen que fallar. El punto 13 de Revisión 3 es control de su
+Mutantes: K252D1=0 (window.__k252d1 = false), K252SC=0 (window.__k252sc = false) y K252DM=0 (window.__k252dm = false) tienen que fallar. El punto 13 de Revisión 3 es control de su
 propio modelo y no va aquí. Uso (desde pruebas/): CHROME=… python3 v8/k252.py (APPDIR=carpeta de la app; SOLO=dia1,regla9). Usa assert; solo
 Chromium; no comprobado en iPhone.
 """
@@ -39,6 +48,7 @@ CASOS = json.load(open(os.path.join(AQUI, 'k252', 'casos_h2_535.json'), encoding
 INIT = ()
 if os.environ.get('K252D1') == '0': INIT += ('window.__k252d1=false',)
 if os.environ.get('K252SC') == '0': INIT += ('window.__k252sc=false',)
+if os.environ.get('K252DM') == '0': INIT += ('window.__k252dm=false',)
 SOLO = os.environ.get('SOLO', '')
 R13 = '2026-11-13T10:00:00-06:00'; R1 = '2026-12-01T10:00:00-06:00'
 MALO = re.compile(r'Infinity|NaN|undefined')
@@ -143,11 +153,13 @@ async def otra_debe(b):
 
 GEN = json.load(open(os.path.join(AQUI, 'k252', 'gen_r9.json'), encoding='utf-8'))   # 600 estados del generador de la medida (semillas 2486 y 2487, 300 cada una)
 
+R9_MUEVEN = [(2486, 62, 'a2', 32449), (2486, 209, 'a0', 43382.5)]   # g2486-62 y g2486-209 (6v8.120 punto 5)
+
 
 async def regla9(b):
     """Punto 5 (6v8.120 punto 5): en los estados del generador (los 535 no sirven: sin el adelanto el plan no alcanza), con los pagos al mes de
     la medida, quitando cada adelanto (como si no se hubiera hecho), «Terminás» se queda o pasa a un mes antes; nunca después."""
-    ctx, pg, errs = await pagina(b); pares = mueve = k264 = 0; malos = []
+    ctx, pg, errs = await pagina(b); pares = mueve = k264 = 0; malos = []; movidos = []
     for g in GEN:
         e = g['estado']
         for con in await pg.evaluate(JS, [e, 'r9']):
@@ -158,14 +170,17 @@ async def regla9(b):
                 if not sin['sim'] or not sin.get('m'): continue
                 pares += 1
                 if con['m'] != sin['m']:
-                    mueve += 1
+                    mueve += 1; movidos.append((g['semilla'], g['k'], pa['id'], con['b']))
                     if con['m'] > sin['m']: malos.append((g['semilla'], g['k'], pa['id'], con['b'], 'con el adelanto', con['m'], 'sin', sin['m']))
     assert not errs, errs[:3]
     await ctx.close()
     print(f'regla9: el adelanto mueve «Terminás» en {mueve} de {pares} pares; después en {len(malos)} (pares que salen por K264, 6v8.124 punto 4: {k264})', flush=True)
     for x in malos[:5]: print('MAL', json.dumps(x, ensure_ascii=False))
+    print(f'regla9: se mueven {json.dumps(movidos)}', flush=True)
     assert pares >= 50, f'solo {pares} pares'
     assert not malos, f'{len(malos)} después'
+    # 6v8.120 punto 5 y punto 10 c: los 2 de 85 que se mueven son estos dos y no más (con la forma de 6v8.115 punto 6 eran 26; revisión de matemática §7)
+    assert sorted(movidos) == sorted(R9_MUEVEN), f'se mueven {len(movidos)} y tienen que ser los 2 de 6v8.120 punto 5'
 
 
 async def caida(b):
@@ -295,9 +310,143 @@ async def dia1_real(b):
     assert not malos, f'{len(malos)} distintos'
 
 
+# spec 6v8.120 punto 10 a: Tu lista y la cajita del paso 5 con la cuenta del día 1. Cada fila como AAAA-MM (meses de calendario desde hoy, m − 1 + sh)
+TL = r"""([e,bs])=>{const ym=n=>{const [y,mm]=localISO().slice(0,7).split('-').map(Number);const t=y*12+mm-1+n;return Math.floor(t/12)+'-'+String(t%12+1).padStart(2,'0')};
+localStorage.setItem(KEY,JSON.stringify(e));load();bgBoot();capTexts();if(S.onboarded&&dropOnb())save(true);const mt=S.method||'snowball';
+const live=S.debts.filter(d=>!d.gone&&d.balance>.005),mh=live.reduce((t,d)=>t+dueMin(d),0),ma=live.reduce((t,d)=>t+dueMin({...d,balance:balAdv(d)}),0),sb=live.reduce((t,d)=>t+d.balance,0);
+const lista=bs||[...new Set([mh,(mh+ma)/2,ma,ma+1,S.budget,1.25*mh,2*mh,mh+.1*sb].map(x=>Math.round(x*100)/100))].filter(x=>x>0);
+const out=lista.map(b=>{S.budget=b;const P=simulate(S.debts,b,mt);if(!P.ok)return{b,sim:false};const q=planEndQ(S.debts,b,mt,P,monthPayments(S.debts,b,mt));
+ const T=tlData();return{b,sim:true,k252:!!q.k252,m:Number.isFinite(q.m)?ym(calN(q.m,q.sh||0)):null,
+  filas:T?T.live.filter(x=>x.m>0).map(x=>[x.d.id,x.d.name,ym(x.m-1+(x.sh||0)),monthDate(x.m,x.sh||0)]):[]}});
+S.budget=e.budget;return out}"""
+
+
+def v535():   # las variantes de los 535 sin el pago de noviembre de las otras deudas (las de otra_debe)
+    return [(f"535v-{c['j']}", v | {'budget': c['b']}, [c['b']]) for c in CASOS for v, q in [variante(c['estado'])] if q]
+
+
+async def filas(b):
+    """Punto 10 a: donde «Terminás» sale de la cuenta del día 1, cada fila de Tu lista el 13 nov es la que la app dice el 1 dic con los mismos
+    datos, y la última es el mes de «Terminás»; en los 535 (con su pago), sus variantes 535v y los 600 del generador (con la lista de pagos de
+    regla9). Hallazgo A de la revisión de matemática: con 512e53e8, 165 de 328 (535v) y 464 de 625 (generador); la última, 82 de 145 y 211 de 285.
+    Además, en el paso 5 por los toques (estados de los 535 con dos deudas o más), la cajita «{name} queda en cero en …» dice el mes de la fila
+    de esa deuda en Tu lista (antes 24 de 41)."""
+    fuentes = {'535': [(f"535-{c['j']}", c['estado'] | {'budget': c['b']}, [c['b']]) for c in CASOS], '535v': v535(),
+               'gen': [(f"g{g['semilla']}-{g['k']}", g['estado'], None) for g in GEN]}
+    ctx, pg, errs = await pagina(b); malos = []; cuenta = {}
+    for fu, L in fuentes.items():
+        await pg.clock.set_fixed_time(R13); hoy = [await pg.evaluate(TL, [e, bs]) for nom, e, bs in L]
+        await pg.clock.set_fixed_time(R1); n = ig = u = ui = 0
+        for (nom, e, bs), H in zip(L, hoy):
+            K = [h for h in H if h['sim'] and h['k252'] and h['m']]
+            if not K: continue
+            D = {d['b']: d for d in await pg.evaluate(TL, [e, [h['b'] for h in K]])}
+            for h in K:
+                d1 = {f[0]: f[2] for f in D[h['b']]['filas']}
+                for f in h['filas']:
+                    n += 1; ok = d1.get(f[0]) == f[2]; ig += ok
+                    if not ok: malos.append((nom, h['b'], f[1], '13 nov', f[2], '1 dic', d1.get(f[0])))
+                if h['filas']:
+                    u += 1; last = max(f[2] for f in h['filas']); ui += last == h['m']
+                    if last != h['m']: malos.append((nom, h['b'], 'última fila', last, 'Terminás', h['m']))
+        cuenta[fu] = (ig, n, ui, u)
+    await pg.clock.set_fixed_time(R13)
+    print('filas: ' + ' · '.join(f'{fu}: filas = 1 dic {a} de {n}, última = «Terminás» {c} de {d}' for fu, (a, n, c, d) in cuenta.items()), flush=True)
+    # la cajita del paso 5, por los toques
+    p5 = [(nom, e, bs[0]) for nom, e, bs in fuentes['535'] if len([d for d in e['debts'] if not d.get('gone') and d['balance'] > .005]) >= 2]
+    n5 = i5 = 0
+    for nom, e, bud in p5:
+        h = (await pg.evaluate(TL, [e, [bud]]))[0]
+        if not h['sim'] or not h['k252'] or len(h['filas']) < 2: continue
+        await pg.evaluate("()=>{wiz=null;try{closeSheet(true)}catch(_){};render()}")
+        await pg.evaluate("()=>{try{closeSheet(true)}catch(_){};wiz=null;wizOpen()}"); await C.esperar(pg, 250)
+        for _ in range(10):
+            st = await pg.evaluate("()=>wiz&&wiz.step")
+            if st is None or st >= 5: break
+            m = await pg.evaluate('()=>S.method')
+            bt = pg.locator(f'.wiz [data-action=wiz-next], .wiz [data-action=wiz-choose][data-m={m}], .wiz [data-action=wiz-pre]')
+            vis = [k for k in range(await bt.count()) if await bt.nth(k).is_visible()]
+            if not vis: break
+            await bt.nth(vis[0]).click(); await C.esperar(pg, 250)
+        caj = await pg.evaluate("()=>wiz&&wiz.step===5&&Math.abs(wiz.budget-S.budget)<.005?((document.querySelector('.wiz .wz-zero .wz-k')||{}).textContent||'').replace(/\\s+/g,' ').trim():null")
+        if caj:
+            esp = [await pg.evaluate("([n,d])=>t('wz5_zero',{name:n,date:d})", [f[1], f[3]]) for f in h['filas']]
+            mio = [x for x, f in zip(esp, h['filas']) if caj.startswith(f[1] + ' ')]
+            if mio:
+                n5 += 1; i5 += caj in mio
+                if caj not in mio: malos.append((nom, bud, 'cajita', caj, 'Tu lista', mio))
+        await pg.evaluate("()=>{wiz=null;try{closeSheet(true)}catch(_){};render()}")
+        if n5 >= 45: break
+    assert not errs, errs[:3]
+    await ctx.close()
+    print(f'filas: paso 5, la cajita dice el mes de su fila de Tu lista en {i5} de {n5}', flush=True)
+    for x in malos[:6]: print('MAL', json.dumps(x, ensure_ascii=False))
+    assert cuenta['535v'][1] >= 300 and cuenta['gen'][1] >= 500 and n5 >= 40, (cuenta, n5)
+    assert not malos, f'{len(malos)} distintos'
+
+
+YSI = r"""async ([e,b,amt])=>{localStorage.setItem(KEY,JSON.stringify(e));load();bgBoot();capTexts();if(S.onboarded&&dropOnb())save(true);S.budget=b;
+ if(!window.__pqW){window.__pqW=1;window.__pqL=[];let hondo=0;const f=window.planEndQ;window.planEndQ=function(...a){hondo++;let r;try{r=f.apply(this,a)}finally{hondo--}
+  if(!hondo)window.__pqL.push({mismo:a[0]===S.debts,ds:JSON.parse(JSON.stringify(a[0])),Q:a[3]&&a[3].interest,k252:!!r.k252,q:!!r.q,fin:Number.isFinite(r.m),i:r.R&&r.R.interest});return r}}
+ try{closeSheet(true)}catch(_){};shWhatIf('extra');await new Promise(r=>setTimeout(r,60));const el=document.getElementById('wAmt');if(!el)return{err:'sin campo'};
+ window.__pqL.length=0;el.value=String(amt);el.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,120));
+ const res=document.getElementById('wRes'),L=window.__pqL.slice();let k=-1;for(let i=L.length-2;i>=0;i--)if(L[i].mismo&&!L[i+1].mismo){k=i;break}
+ const r={txt:res?(res.innerText||'').replace(/\s+/g,' ').trim():'',e0:k<0?null:L[k],e1:k<0?null:L[k+1],deben:S.debts.filter(d=>!d.gone&&d.balance>.005).length};try{closeSheet(true)}catch(_){};return r}"""
+NUM = re.compile(r'(Menos intereses|Más intereses|Less interest|More interest)\s*₡\s*([\d,]+)')
+TABLA = {(2964, 10594): [524, 2098, 5244], (2136, 17278): [846, 3384, 8460], (415, 7226): [364, 1457, 3642]}   # revisión de matemática, §6
+
+
+async def ysi(b):
+    """Punto 10 b: donde actúa la cuenta del día 1, «Pongo un pago extra» resta los intereses de las dos cuentas de planEndQ solo si son de la
+    misma clase (fecha quieta o no y, si alguna es de la cuenta del día 1, las dos de esa cuenta con la misma clase adentro: kq); si no, los de
+    simulate. Se lee la hoja como la persona (shWhatIf('extra'), el monto escrito y el evento input), en los primeros 150 casos de los 535 donde
+    actúa, con 5 %, 20 % y 50 % de lo que se debe, y se compara la cifra con la resta que pide la regla (las dos cuentas, anotadas con un envoltorio
+    de planEndQ). Los 9 de la tabla de la revisión (§6) dicen «Menos intereses» (con 512e53e8, 7 dicen «Más intereses»); 535-2964 es de una deuda."""
+    ctx, pg, errs = await pagina(b); malos = []; n = dist = 0; tabla = 0; lect = []
+    act = []; TOPE = int(os.environ.get('YSI_N', '150'))
+    for c in CASOS + ([dict(c, estado=v, j=f"v{c['j']}") for c in CASOS for v, q in [variante(c['estado'])] if q] if os.environ.get('YSI_V') else []):
+        r = (await pg.evaluate(JS, [c['estado'] | {'budget': c['b']}, [c['b']]]))[0]
+        if r['sim'] and r['p6']: act.append(c)
+        if len(act) >= TOPE: break
+    for c in act + [c for c in CASOS if (c['j'], c['b']) in TABLA and c not in act]:
+        e = c['estado'] | {'budget': c['b']}
+        deb = await pg.evaluate("(e)=>{localStorage.setItem(KEY,JSON.stringify(e));load();bgBoot();capTexts();if(S.onboarded&&dropOnb())save(true);return S.debts.filter(d=>!d.gone&&d.balance>.005).reduce((t,d)=>t+d.balance,0)}", e)
+        amts = [max(1, round(deb * pc / 100)) for pc in (5, 20, 50)]
+        tb = (c['j'], c['b']) in TABLA
+        if tb: assert all(abs(x - y) <= 1 for x, y in zip(TABLA[(c['j'], c['b'])], amts)), (c['j'], c['b'], amts); amts = TABLA[(c['j'], c['b'])] if tb else amts
+        for amt in amts:
+            r = await pg.evaluate(YSI, [e, c['b'], amt]); mm = NUM.search(r['txt'] or '')
+            if not mm or not r['e0']: continue
+            vis = int(mm.group(2).replace(',', '')) * (-1 if mm.group(1) in ('Más intereses', 'More interest') else 1)
+            lect.append((c, e, amt, tb, vis, r))
+    # la clase de cada cuenta, sin los campos nuevos de la app: con la marca k252, la cuenta del día 1 es la que la app hace el 1 dic con esas
+    # mismas deudas y ese pago al mes (6v8.120 punto 2); su fecha quieta (q) es la clase de adentro. Si el 1 dic no da número, es la del saldo de hoy.
+    await pg.clock.set_fixed_time(R1)
+    D1 = "([e,b,ds])=>{localStorage.setItem(KEY,JSON.stringify(e));load();bgBoot();capTexts();if(S.onboarded&&dropOnb())save(true);const mt=S.method||'snowball';S.budget=b;const P=simulate(ds,b,mt);if(!P.ok)return null;const q=planEndQ(ds,b,mt,P,monthPayments(ds,b,mt));return Number.isFinite(q.m)?(q.q?'q':'h'):null}"
+    async def cls(x, e, bud):
+        if x['q']: return 'q'
+        if not x['k252']: return 'h'
+        d = await pg.evaluate(D1, [e, bud, x['ds']])
+        return 'd' + d if d else 'h'
+    for c, e, amt, tb, vis, r in lect:
+        e0, e1 = r['e0'], r['e1']; k0, k1 = await cls(e0, e, c['b']), await cls(e1, e, c['b']); mismo = k0 == k1; n += 1; dist += not mismo
+        esp = round(e0['i'] - e1['i']) if mismo else round(e0['Q'] - e1['Q'])
+        if abs(vis - esp) > 1: malos.append((c['j'], c['b'], amt, r['txt'][:90], 'clases', k0, k1, 'pide', esp))
+        if tb:
+            tabla += 1
+            if vis < 0: malos.append((c['j'], c['b'], amt, 'tabla: «Más intereses»', r['txt'][:90]))
+            if c['j'] == 2964 and r['deben'] != 1: malos.append((c['j'], 'no es de una deuda'))
+    assert not errs, errs[:3]
+    await ctx.close()
+    print(f'ysi: {n - len(malos)} de {n} lecturas con la resta de la regla ({dist} con las dos cuentas de clase distinta); la tabla de la revisión {tabla} de 9 leídas', flush=True)
+    for x in malos[:6]: print('MAL', json.dumps(x, ensure_ascii=False))
+    assert n >= 300 and tabla == 9, (n, tabla)
+    assert not malos, f'{len(malos)} distintos'
+
+
 async def main():
     from playwright.async_api import async_playwright
-    casos = [('carga', carga), ('dia1', dia1), ('pantallas', pantallas), ('fuera', fuera), ('h3', h3_caso), ('dia1_real', dia1_real), ('otra_debe', otra_debe), ('regla9', regla9), ('caida', caida)]
+    casos = [('carga', carga), ('dia1', dia1), ('pantallas', pantallas), ('fuera', fuera), ('h3', h3_caso), ('dia1_real', dia1_real), ('otra_debe', otra_debe), ('regla9', regla9), ('caida', caida), ('filas', filas), ('ysi', ysi)]
     if SOLO: casos = [c for c in casos if c[0] in SOLO.split(',')]
     fallas = []
     async with async_playwright() as p:
