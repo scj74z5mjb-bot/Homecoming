@@ -1,0 +1,22 @@
+/* Ajustes · «Vidrio, agrupado» (tanda 2, 12 nov). Se carga después de ajustes-estilo.css; ajustes-agrupado.js arma los grupos.
+   Cuatro grupos separados por espacio (32) y rótulo; sin cajas: filas con línea fina. Rótulo 12/600 en mayúscula por CSS, tinta suave.
+   Filas de 52 px o más (14 arriba y abajo). Sin el dibujo de las llaves. Solo tokens que ya existen. */
+html[data-ajustes="agrupado"] body.set-mode #view .set-scr>.card-art{display:none!important}
+html[data-ajustes="agrupado"] body.set-mode #view .set-scr>h1{margin:4px 0 24px}
+/* grupos */
+body.set-mode #view .aj-grupo{margin:0 0 32px}
+body.set-mode #view .aj-grupo:last-child{margin-bottom:24px}
+body.set-mode #view .aj-rot{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:#D3D6DF;margin:0 0 8px}
+body.set-mode #view .aj-frase{font:400 15px/20px var(--cr-ui);color:#D3D6DF;margin:0 0 8px}
+/* filas: las de la app (.door) y los botones que suben de «Más» (.btn.soft) con el mismo aspecto de fila */
+body.set-mode #view .aj-filas{border-top:1px solid var(--cr-hair)}
+body.set-mode #view .aj-filas>.door,body.set-mode #view .aj-filas>.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  min-height:52px;padding:14px 0;margin:0;border:0;border-bottom:1px solid var(--cr-hair);border-radius:0;background:none!important;box-shadow:none!important;
+  color:#B5C6FF;font:500 17px/24px var(--cr-ui);text-align:left}
+body.set-mode #view .aj-filas>.btn{justify-content:flex-start}
+body.set-mode #view .aj-filas>.door>.chev{margin-right:0}
+/* hilo de diseño, 13 nov 01:06Z: sin raya de arriba (con la raya de la fila anterior y los 16 px parecía una fila vacía) */
+/* «Borrar todo y empezar de cero»: al final de «Tus datos», separada (16) y en el rojo de la hoja oscura (#F47C7C, --cr-red de noche) */
+body.set-mode #view .aj-grupo>.aj-borrar{display:flex;align-items:center;width:100%;min-height:52px;margin:16px 0 0;padding:14px 0;border:0;border-bottom:1px solid var(--cr-hair);
+  background:none;color:#F47C7C!important;font:500 17px/24px var(--cr-ui);text-align:left}
+body.set-mode #view .aj-grupo>.aj-borrar .chev{display:none}

@@ -1,0 +1,84 @@
+/* Tanda 5 · reacomodo de «Tu plata». Solo tokens que ya existen. data-reac en <html> elige la propuesta. */
+
+/* lo que sale de la pantalla sigue en la página, escondido: las filas nuevas tocan el original */
+html[data-reac] .reac-fuera{display:none!important}
+
+/* ---------- la fila «Lo básico» de «Tu mes»: la barra de #bgCard debajo del nombre, y la frase solo si dice algo nuevo */
+html[data-reac] #payOrder .row-btn.reac-ess-fila{flex-wrap:wrap}
+html[data-reac] #payOrder .reac-ess{display:block;order:9;flex:0 0 auto;box-sizing:border-box;width:var(--reac-ess-w,100%)}
+html[data-reac] #payOrder .reac-ess .bar.reac-ess-bar{display:block;margin:8px 0 0;height:6px;border-radius:999px;background:var(--cr-track);overflow:hidden}
+html[data-reac] #payOrder .reac-ess .bar.reac-ess-bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+html[data-reac] #payOrder .reac-ess small.reac-ess-t{display:block;margin-top:8px}
+html[data-reac] #payOrder .reac-ess small.reac-ess-t strong{font-weight:600;color:var(--cr-ink)}
+/* la nota del ✓ se queda; sin la raya gruesa del total, va a 16 de la última fila */
+html[data-reac] #payOrder #pfOkHint{margin-top:16px!important}
+
+/* ---------- «El mes en una barra» */
+html[data-reac="mes-en-barra"] .reac-mes{position:relative;height:44px;margin:4px 0 0}
+html[data-reac="mes-en-barra"] .reac-tira{position:absolute;left:0;right:0;top:16px;height:12px;display:flex;gap:2px}
+html[data-reac="mes-en-barra"] .reac-seg{display:block;flex:1 1 0px;min-width:6px;height:12px;background:var(--c)}
+html[data-reac="mes-en-barra"] .reac-seg:first-child{border-top-left-radius:999px;border-bottom-left-radius:999px}
+html[data-reac="mes-en-barra"] .reac-seg:last-child{border-top-right-radius:999px;border-bottom-right-radius:999px}
+/* un grupo que se pasó: como la app lo muestra en su barrita (.bg-b.over): aro de su color y rayas */
+html[data-reac="mes-en-barra"] .reac-seg.reac-pasado{background:repeating-linear-gradient(135deg,var(--c) 0 6px,transparent 6px 10px);box-shadow:inset 0 0 0 1.5px var(--c)}
+html[data-reac="mes-en-barra"] .reac-toques{position:absolute;inset:0}
+/* con tonos: la barra no se toca (los pedazos chicos no dan 44 px); se tocan las filas */
+html[data-reac="mes-en-barra"][data-reac-tonos="1"] .reac-toques{display:none}
+html[data-reac="mes-en-barra"][data-reac-tonos="1"] #payOrder .reac-dot{border-radius:3px}
+html[data-reac="mes-en-barra"] .reac-toque{position:absolute;top:0;height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html[data-reac="mes-en-barra"] .reac-mes-g .reac-toque{width:0}
+/* crece de izquierda a derecha una sola vez al entrar a la pestaña (600 ms); con «reducir movimiento» ya está puesta */
+@keyframes reacCrece{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+html[data-reac="mes-en-barra"] .reac-mes.reac-crece .reac-tira{animation:reacCrece 600ms cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){html[data-reac="mes-en-barra"] .reac-mes .reac-tira{animation:none!important}}
+
+/* ---------- «El mes en escalones»: la raya entre filas es una barra; cada fila pinta su pedazo de lo que te llega */
+/* la barra va pegada a su fila (8 px bajo el nombre) y lejos de la siguiente (22 px), para que se lea de quién es */
+html:is([data-reac="escalones"],[data-reac="barritas"]) #payOrder.reac-escalones > .row-btn{position:relative;border-color:transparent!important;padding-bottom:14px;margin-bottom:8px}
+html:is([data-reac="escalones"],[data-reac="barritas"]) #payOrder .reac-q{position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:999px;background:var(--cr-track);overflow:hidden}
+html:is([data-reac="escalones"],[data-reac="barritas"]) #payOrder .reac-q .reac-q-r{position:absolute;top:0;height:100%;min-width:4px;border-radius:999px;background:var(--accent);transform-origin:left center}
+html:is([data-reac="escalones"],[data-reac="barritas"]) #payOrder.reac-escalones #pfOkHint{margin-top:12px!important}
+/* la fila «Lo básico» ya lleva su pedazo: la barra propia de lo básico no se repite, queda solo su frase */
+html:is([data-reac="escalones"],[data-reac="barritas"]) #payOrder .reac-ess .bar.reac-ess-bar{display:none}
+html:is([data-reac="escalones"],[data-reac="barritas"]) #payOrder .reac-ess small.reac-ess-t{margin-top:4px}
+/* con frase: nombre, 8 px, barra (6), 8 px, frase; la fila termina en la frase */
+html:is([data-reac="escalones"],[data-reac="barritas"]) #payOrder.reac-escalones > .row-btn.reac-q-sobre{padding-bottom:0}
+/* la fila ya separa 12 px sus dos renglones (gap): 12 + 12 = 24; la barra (6) queda a 9 px del nombre y 9 de la frase */
+html:is([data-reac="escalones"],[data-reac="barritas"]) #payOrder .reac-q-sobre .reac-ess small.reac-ess-t{margin-top:12px}
+@media (prefers-reduced-motion:reduce){html:is([data-reac="escalones"],[data-reac="barritas"]) #payOrder .reac-q i{transition:none!important;transform:none!important}}
+/* «Barritas simples» con el porcentaje escrito: la barrita se acorta 52 px y el número va a la derecha, centrado en ella */
+html[data-reac="barritas"] #payOrder .reac-q.reac-q-corta{right:52px}
+/* desde «1000 %» el número no cabe en 44 px: la caja crece hacia la izquierda en un solo renglón y la capa acorta el riel de esa fila */
+html[data-reac="barritas"] #payOrder .reac-pct{position:absolute;right:0;min-width:44px;white-space:nowrap;height:18px;font:600 13px/18px var(--cr-ui,var(--ui));text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* las filas son la leyenda: el punto de su segmento, a la izquierda; todos los nombres alineados */
+html[data-reac="mes-en-barra"] #payOrder.reac-leyenda > .row-btn{position:relative;padding-left:18px}
+html[data-reac="mes-en-barra"] #payOrder .reac-dot{position:absolute;left:0;top:21px;width:10px;height:10px;border-radius:999px;background:var(--c)}
+
+/* ---------- la hoja de «Lo básico» con los grupos (clones de las cajitas de #bgCard) */
+#sheet .reac-rows{margin:8px 0 0}
+#sheet .reac-rows .row-btn{width:100%}
+/* nombre, monto y flecha arriba; la barrita y «de ₡X» en su renglón, del nombre hasta el monto */
+#sheet .reac-rows .row-btn.reac-g,#sheet .reac-rows .row-btn.reac-edit{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;row-gap:0;align-items:start}
+#sheet .reac-rows .row-btn .reac-sub{grid-column:1 / 3;grid-row:2;display:block;min-width:0}
+#sheet .reac-rows .row-btn .reac-sub small{display:block;margin-top:8px}
+#sheet .reac-rows .reac-gn{display:flex;align-items:flex-start}
+#sheet .reac-rows .reac-gn .bg-dot{margin:7px 8px 0 0}
+#sheet .reac-rows .reac-g .amt{font-size:20px;line-height:24px;font-weight:700}
+#sheet .reac-rows .reac-g .bg-b{margin-top:8px;width:100%}
+#sheet .reac-rows .row-btn .name small{display:block;margin-top:8px}
+#sheet .reac-rows .row-btn .name small b{font-weight:600}
+#sheet .reac-mes-g{margin:16px 0 8px}
+#sheet .reac-mes-g + .bg-hint{margin-top:8px}
+/* «Gastos del año»: lo de apartar al mes arriba y «+ Agregar» abajo */
+#sheet .reac-yr{margin:0 0 16px}
+#sheet .reac-yr .hint{margin:0 0 12px}
+#sheet .reac-yr-add{display:block;width:100%;min-height:52px;margin:8px 0 0;padding:14px 0;border:0;background:none;border-radius:0;text-align:left}
+#sheet .reac-all-w{margin:16px 0}
+/* rótulo de la columna de porcentajes (voto de Wil, 14 nov 09:05Z) */
+html[data-reac="barritas"][data-reac-pct="1"] .eyebrow.reac-eb-rot{display:flex!important;justify-content:space-between;align-items:baseline;gap:12px}
+html[data-reac="barritas"][data-reac-pct="1"] .reac-rot{white-space:nowrap}
+/* fila sin monto: sin barrita ni porcentaje (voto de Wil, 14 nov 09:06Z); se cierra el hueco de la barrita */
+html[data-reac="barritas"][data-reac-pct="1"] #payOrder.reac-escalones > .row-btn.reac-q-nada{padding-bottom:0}
+/* cuando no alcanza: «No alcanza por» va en el lugar de la frase de arriba; el rótulo chico no sale (voto de Wil, 14 nov 09:08Z) */
+html[data-reac="barritas"] .cr-franja #moneyCard .eyebrow.reac-oculto{display:none!important}
