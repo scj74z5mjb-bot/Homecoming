@@ -13,7 +13,7 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (39)
+## App · constructor v8 (35)
 - K265: Pruebas y medidas que cargan estados sin load(): medir y pasar a load()
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
@@ -28,7 +28,6 @@ Total: 56 filas abiertas o en curso.
 - K154: A7: el ejemplo «cuotas» no suma el ahorro
 - K155: A10: «Te quedan» junto a «No alcanza»
 - K156: Subir el caché de sw.js antes de publicar la v8
-- P194: Fecha al pie de la política
 - K123: 116-Q54: el saldo baja dos veces
 - P188: Pruebas en GitHub Actions en cada push (vigilar gasto)
 - K165: Primera deuda tras quedarse sin ninguna: unida y confirmada por Revisión; espera a Fable
@@ -51,9 +50,6 @@ Total: 56 filas abiertas o en curso.
 - K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
 - P219: Hoy: más espacio entre «1 de 4 listos» y la tarjeta «Tu aguinaldo»
 - K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
-- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
-- K255: La cifra de «Tus intereses» de K252 b sube al pagar más
-- K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 
 ## App + Revisión (0)
 
@@ -87,7 +83,11 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (1)
+## Revisión (5)
+- K240: Prueba de la hoja «No alcanza por» con gastos (P196)
+- P194: Fecha al pie de la política
+- K255: La cifra de «Tus intereses» de K252 b sube al pagar más
+- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 
 
