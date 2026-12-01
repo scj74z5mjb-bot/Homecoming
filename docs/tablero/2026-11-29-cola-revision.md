@@ -6,9 +6,9 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 26 de 63 abiertas esperan un informe de Revisión.**
-- 2 la tienen como lo próximo.
-- 23 la tienen después de otro paso.
+**Total: 28 de 65 abiertas esperan un informe de Revisión.**
+- 1 la tiene como lo próximo.
+- 26 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
@@ -18,6 +18,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 - **1 dic 08:27Z:** P219 cumple (Revisión 3, con revisor) y sale de la cola; espera la galería y el iPhone.
 - **1 dic 08:21Z:** K258 sigue en la B, ahora detrás de la directora (dos lecturas del voto).
 - **1 dic 08:17Z:** Revisión 2 revisó K233 (tres commits e igual_color); K233 sigue en la B, detrás del Constructor. K263 entra a la A a las 08:18Z: la mide Revisión 2.
+- **1 dic 11:01Z:** K252 revisada (cumple el voto); pasa de la A a la B, detrás de K272 y K273, que entran a la B.
 - **1 dic 10:52Z:** K263 subida; pasa de la B a la A (Revisión 2).
 - **1 dic 10:40Z:** entra K269 a la B. K270 y K271 no nombran a Revisión.
 - **1 dic 10:38Z:** K240: cuarta vuelta, cumple en parte; pasa de la A a la B (Constructor). Total sobre 60 abiertas. Entra K268 a la B (el Constructor mide, después Revisión 3). K265 y K267 no esperan un informe de Revisión.
@@ -90,10 +91,9 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (2)
+## A. Revisión es lo próximo (1)
 
 - **K263** (1 dic 10:52Z, subida en e20852bf): Revisión 2.
-- **K252** (1 dic 09:14Z, subida en ff4fadd1): la Revisión de matemática (xhigh).
 
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
@@ -103,7 +103,10 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (23)
+## B. Revisión va después de otro paso (26)
+- **K252** (1 dic 11:01Z, cumple el voto): espera K272 y K273; después la Revisión de matemática.
+- **K272** (1 dic 11:01Z): el Constructor arregla; después la Revisión de matemática.
+- **K273** (1 dic 11:01Z): el Constructor arregla; después la Revisión de matemática.
 - **K269** (1 dic 10:40Z): el Constructor pasa mathcheck.py a load(), después de K261; después Revisión.
 - **K268** (1 dic 10:32Z): el Constructor mide los casos de F2 de la bienvenida de K264; después Revisión 3.
 - **K240** (1 dic 10:38Z, cumple en parte): el Constructor cierra el hueco del chequeo «se ve»; después Revisión 3.

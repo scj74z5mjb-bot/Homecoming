@@ -13,7 +13,10 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (42)
+## App · constructor v8 (45)
+- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
+- K272: la última deuda de Tu lista y la cajita del paso 5, un mes antes que «Terminás»
+- K273: ¿Y si…? «Pongo un pago extra» dice «Más intereses»
 - K269: mathcheck.py sin load()
 - K270: k003 falla contra la v7.82
 - K271: v760d x6-01 falla (aire del paso 5 con dos cuotas)
@@ -91,9 +94,8 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (1)
 - K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
-- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 
 
 
