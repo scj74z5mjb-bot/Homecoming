@@ -27,6 +27,7 @@ APPDIR = os.environ.get('APPDIR') or os.path.join(AQUI, '..', '..', 'app')
 RELOJ = '2026-11-13T10:00:00-06:00'
 INIT = ('window.__k257=false;',) if os.environ.get('K257') == '0' else ()
 if os.environ.get('K257LLEGA') == '0': INIT += ('window.__k257llega=false;',)   # 6v8.121 punto 9: sin «llega al interés»; k267 tiene que fallar
+if os.environ.get('K257REDONDEO') == '0': INIT += ('window.__k257redondeo=false;',)   # 6v8.121 punto 10: compara en céntimos; borde tiene que fallar
 LEER = """(bs)=>bs.map(b=>{S.budget=b;const P=plan(),mp=monthPayments(),Q=P.ok?planEndQ(S.debts,b,S.method,P,mp):null,v=minVsPlan();
  return {b,A:v&&v.A,B:v&&v.B,save:v&&v.save,same:!!(v&&v.save===0&&v.mA>0&&v.later),t:Q&&Number.isFinite(Q.m)?calN(Q.m,Q.sh):null,filas:mp.map(x=>[x.d.id,x.amount,!!x.paid])}})"""
 DOS = """(bs)=>{const k=window.__k257,L=__LEER__;try{window.__k257=true;const a=L(bs);window.__k257=false;const b=L(bs);return {con:a,sin:b}}finally{window.__k257=k}}""".replace('__LEER__', LEER)
@@ -45,15 +46,25 @@ def est_s():
 def est_t():   # 6v8.121 punto 9 (K267): tarjeta ₡353,524 al 36 %, mínimo ₡5,000; el interés del mes es ₡10,605.72
     return C.estado([C.deuda('v', 'Tarjeta', 'card', 353524.0, 5000.0, 20, apr=36)], [], budget=25000, startAt='2026-10-01')
 
+def est_tb(bal):   # 6v8.121 punto 10 (K279): la misma tarjeta con otro saldo
+    return C.estado([C.deuda('v', 'Tarjeta', 'card', bal, 5000.0, 20, apr=36)], [], budget=25000, startAt='2026-10-01')
+def est_p():   # 6v8.121 punto 10: préstamo ₡500,000 al 24 % (interés ₡10,000), cuota ₡12,000, póliza ₡3,000
+    d = C.deuda('v', 'Préstamo', 'loan', 500000.0, 12000.0, 20, apr=24); d['ins'] = 3000
+    return C.estado([d], [], budget=25000, startAt='2026-10-01')
+FIN = """(b)=>{const k=window.__k257,f=()=>{S.budget=b;const P=plan(),mp=monthPayments(),Q=planEndQ(S.debts,b,S.method,P,mp);return {fin:Q.F&&Q.F.bal[0],lbl:monthsLabel(Q.m,Q.sh)}};
+ try{window.__k257=k;const a=f();window.__k257=false;const o=f();return {app:a,sin_k257:o}}finally{window.__k257=k}}"""
+
 def est_v():
     return C.estado([C.deuda('v', 'Visa', 'card', 100000.0, 30000.0, 15, apr=20)], [], budget=30000)
 
+HOJA = [None]
 async def anotar(pg, tot, interes):
     await pg.evaluate("()=>{tab='today';render(true);shPay('v')}"); await pg.wait_for_selector('#sheet [data-action=pay-confirm]', state='visible'); await C.esperar(pg, 400)
     await C.llenar(pg, '#pTotal', str(tot)); await C.esperar(pg, 300)
     campo = await pg.evaluate("()=>num('pInt')")
     if interes is not None:  # «Intereses incluidos» vive en el desplegable de la hoja: se abre tocándolo, como la persona
         await pg.click('#sheet details.yp-more summary'); await C.esperar(pg, 300); await C.llenar(pg, '#pInt', str(interes)); await C.esperar(pg, 200)
+    HOJA[0] = await pg.evaluate("()=>(document.getElementById('sheet').innerText||'').replace(/\\s+/g,' ')")   # lo que dice la hoja antes de anotar
     await pg.click('#sheet [data-action=pay-confirm]'); await C.esperar(pg, 1200)
     preg = await pg.evaluate("()=>{const b=document.querySelectorAll('#sheet.open [data-action=pay-all]');if(b.length<2)return false;b[1].click();return true}")
     await C.esperar(pg, 1500)
@@ -123,8 +134,30 @@ async def main():
             campo, preg, g = await anotar(pg, 5000, 0)
             r = await pg.evaluate("()=>{S.budget=25000;const P=plan(),mp=monthPayments(),Q=planEndQ(S.debts,25000,S.method,P,mp);return {fin:Q.F&&Q.F.bal[0],m:Q.m,lbl:monthsLabel(Q.m,Q.sh),fila:mp.map(x=>[x.amount,!!x.paid])}}")
             aviso = await pg.evaluate("()=>{try{const d=S.debts[0];return payInt(d,5000,0).key}catch(e){return String(e)}}")
-            ok = g and g['interest'] == 0 and g['total'] == 5000 and r['fin'] is not None and abs(r['fin'] - 339129.72) < .005 and 'mayo de 2028' in r['lbl'] and not errs
+            ok = g and g['interest'] == 0 and g['total'] == 5000 and r['fin'] is not None and abs(r['fin'] - 339129.72) < .005 and 'mayo de 2028' in r['lbl'] and aviso == 'pay_int_over' and not errs   # R5 de Revisión 3: el aviso también
             caso('k267', ok, dict(campo_proponia=campo, pregunta=preg, guardado=g, plan=r, aviso_de_la_hoja=aviso, quiero='fin del mes ₡339,129.72, mayo de 2028 (sin la condición: ₡328,524, abril)', errs=errs[:3])); await ctx.close()
+        if 'borde' in solo or solo == ['spec', 'pantalla', 'campo', 'bajo']:
+            # punto 10 (K279): A no llega al interés que dice la hoja (₡10,606) y el plan lo suma, igual que sin K257 (mayo de 2028);
+            # B llega (₡10,605) y K257 respeta el ₡0 escrito (abril de 2028). Comparando en céntimos (K257REDONDEO=0) A y B se invierten.
+            sal = {}; bien = True
+            for n, bal, tot, sube in (('A', 353520.0, 10605.60, True), ('B', 353513.0, 10605, False)):
+                ctx, pg, errs = await C.abrir(b, est_tb(bal), reloj=RELOJ, carpeta=APPDIR, init=INIT, fijo=True)
+                campo, preg, g = await anotar(pg, tot, 0); hoja_ = HOJA[0] or ''; r = await pg.evaluate(FIN, 25000)
+                dice_sube = 'la deuda sube' in hoja_
+                cuenta = r['app']['fin'] is not None and abs(r['app']['fin'] - r['sin_k257']['fin']) < .005
+                o = g and g['interest'] == 0 and dice_sube == sube and cuenta == sube and (('mayo de 2028' if sube else 'abril de 2028') in r['app']['lbl']) and not errs
+                bien = bien and bool(o); sal[n] = dict(ok=bool(o), guardado=g, hoja_dice_sube=dice_sube, plan=r, errs=errs[:3]); await ctx.close()
+            caso('borde', bien, dict(sal, quiero='A: la hoja dice «la deuda sube» y el plan suma el interés (mayo de 2028); B: no lo dice y el plan respeta el ₡0 (abril de 2028)'))
+        if 'poliza' in solo or solo == ['spec', 'pantalla', 'campo', 'bajo']:
+            # punto 10 (H1 de Revisión 3): la condición resta la póliza. ₡12,999.99 con póliza ₡3,000 no llega al interés de ₡10,000; ₡13,000 sí
+            sal = {}; bien = True
+            for n, tot, llega in (('no_llega', 12999.99, False), ('llega', 13000, True)):
+                ctx, pg, errs = await C.abrir(b, est_p(), reloj=RELOJ, carpeta=APPDIR, init=INIT, fijo=True)
+                campo, preg, g = await anotar(pg, tot, 0); r = await pg.evaluate(FIN, 25000)
+                cuenta = r['app']['fin'] is not None and abs(r['app']['fin'] - r['sin_k257']['fin']) < .005
+                o = g and g['interest'] == 0 and abs((g['ins'] or 0) - 3000) < .005 and cuenta == (not llega) and not errs
+                bien = bien and bool(o); sal[n] = dict(ok=bool(o), guardado=g, plan=r, errs=errs[:3]); await ctx.close()
+            caso('poliza', bien, dict(sal, quiero='₡12,999.99 con póliza ₡3,000: el plan suma el interés (igual que sin K257); ₡13,000: K257 actúa'))
         await b.close()
     print(f'k257: {casos - len(malos)} de {casos} casos' + (' · fallan ' + ', '.join(malos) if malos else ''))
     sys.exit(1 if malos else 0)
