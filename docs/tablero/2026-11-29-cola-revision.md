@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 07:58Z:** K240 cumple en parte (Revisión 3 con su revisor) y pasa a la B. La A queda vacía; Revisión 3 queda libre.
 - **1 dic 07:55Z:** Revisión 3: P194 no cumple, pasa de la A a la B (Constructor). K240 pasa de la B a la A: medida, falta su revisor.
 - **1 dic 07:43Z:** P219 entra a la B (Wil levantó el corte), detrás del Constructor.
 - **1 dic 07:42Z:** Wil votó K261 («1. Asignar sola y preguntar»); sigue en la B, detrás del Constructor. P219 no entra a la cola (espera a Wil por el corte).
@@ -71,9 +72,8 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (1)
+## A. Revisión es lo próximo (0)
 
-- **K240** (1 dic 07:55Z, tercera vuelta, 990 de 990): falta el revisor de Revisión 3.
 
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
@@ -83,7 +83,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (22)
+## B. Revisión va después de otro paso (23)
+- **K240** (1 dic 07:58Z, cumple en parte): el Constructor cierra mP, mQ y mR; después Revisión 3.
 - **P194** (1 dic 07:55Z, no cumple): el Constructor pone el cambio en v8/js/51-legal.js, arregla las tres pruebas y agrega el control del día de la subida; después Revisión 3.
 - **P219** (1 dic 07:43Z, Wil «antes de la beta»): el Constructor hace el espacio con su prueba; sin imagen para Wil (07:44:05Z, «dale aprobado»); después galería entera y revisión.
 - **K257** (1 dic 07:32Z, Wil «2. Antes de la beta»): el Constructor arregla (spec y código); después Revisión de matemática en xhigh.
