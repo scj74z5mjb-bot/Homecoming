@@ -13,15 +13,17 @@ Casos:
   cerrar      lo mismo, pero se cierra la pregunta sin contestar: ningún to nuevo y ninguna hoja abierta; al guardar otra vez, vuelve la pregunta.
   modo        el caso se decide con el monto recién guardado: pagos sin respuesta por ₡45,000; con ₡45,000 guardado es «cubierto» y no pregunta;
               al guardar ₡55,000 (lo de más ₡10,000) es «se pregunta» y sale la pregunta; y al revés, de ₡55,000 a ₡45,000, no sale.
+  doble       (punto 8) el estado de «varias»: «Guardar» y, 150 ms después, un toque en «Tarjeta»: no guarda to y la pregunta sigue; a los
+              900 ms el toque sí cuenta. DOBLE=0 (window.__k261doble=false) tiene que fallar.
   todas       control de 116-Q56: con lo de más que paga todo, el caso es «se reparte»: no pregunta y sale «Con ese monto pagás todas tus deudas
               de una vez.» como antes.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k261.py · APPDIR= otra app · SOLO=una,varias · K261=0 (window.__k261=false)
-tiene que fallar en una, una_igual, varias, cerrar y modo. Imprime JSON por caso y «k261: N de M casos». Sale con 1 si algo falla. No comprobado en iPhone."""
+tiene que fallar en una, una_igual, varias, cerrar, modo y doble. Imprime JSON por caso y «k261: N de M casos». Sale con 1 si algo falla. No comprobado en iPhone."""
 import asyncio, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, '..', 'v7116')); import _c116 as C
 APPDIR = os.environ.get('APPDIR') or os.path.join(AQUI, '..', '..', 'app')
 RELOJ = '2026-11-13T10:00:00-06:00'
-INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else ()
+INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ())
 P = lambda: C.deuda('p', 'Préstamo del banco', 'loan', 71667.0, 30000.0, 15, apr=20)
 T = lambda: C.deuda('t', 'Tarjeta', 'card', 50000.0, 10000.0, 20, apr=36)
 U = lambda: C.deuda('u', 'Celular', 'card', 20000.0, 5000.0, 25, apr=30)
@@ -44,7 +46,7 @@ async def main():
     res = {}; malos = []; casos = 0
     def caso(n, ok, d): nonlocal casos; casos += 1; (malos.append(n) if not ok else None); print(n, json.dumps(dict(ok=ok, **d), ensure_ascii=False))
     from playwright.async_api import async_playwright
-    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'todas']
+    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas']
     quietos_ok = lambda tos: tos.get('q1') is None and tos.get('q2') == 'u' and tos.get('q3') is None and tos.get('q4') is None
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
@@ -81,6 +83,17 @@ async def main():
             n0 = await pg.evaluate("()=>d1State(S.debts,S.budget).mode"); r2 = await guardar(pg, 0); n1 = await pg.evaluate("()=>d1State(S.debts,S.budget).mode")
             ok = m0 == 'covered' and m1 == 'ask' and r['botones'] == ['p', 't'] and n0 == 'ask' and n1 == 'covered' and not r2['botones'] and not r2['abierta'] and r2['tos']['w1'] is None and not (errs + errs2)
             caso('modo', ok, dict(sube=[m0, m1, r['botones']], baja=[n0, n1, r2['botones'], r2['abierta']], errs=(errs + errs2)[:3])); await ctx.close()
+        if 'doble' in solo:
+            ctx, pg, errs = await abrir(e_varias(45000))
+            await pg.evaluate("()=>{tab='debts';render(true);shBudget()}"); await pg.wait_for_selector('#sheet [data-action=budget-save]', state='visible'); await C.esperar(pg, 400)
+            await pg.click('#sheet [data-action=budget-save]'); await C.esperar(pg, 150)
+            pronto = await pg.evaluate("()=>{const x=document.querySelector('#sheet [data-action=k261-to][data-id=t]');if(!x)return false;x.click();return true}")
+            await C.esperar(pg, 300); s1 = await pg.evaluate(ESTADO)
+            await C.esperar(pg, 600)
+            if s1['botones'] and s1['abierta']: await pg.click('#sheet [data-action=k261-to][data-id=t]'); await C.esperar(pg, 900)
+            s2 = await pg.evaluate(ESTADO)
+            ok = pronto and s1['tos']['w1'] is None and s1['abierta'] and s1['botones'] == ['p', 't'] and s2['tos']['w1'] == 't' and s2['tos']['w2'] == 't' and not s2['abierta'] and not errs
+            caso('doble', ok, dict(pronto=pronto, a_150ms=[s1['tos']['w1'], s1['abierta'], s1['botones']], despues=[s2['tos']['w1'], s2['abierta']], errs=errs[:3])); await ctx.close()
         if 'todas' in solo:
             ctx, pg, errs = await abrir(e_varias(45000, (3000, 2000)))
             r = await guardar(pg, 500000); mo = await pg.evaluate("()=>d1State(S.debts,S.budget).mode")
