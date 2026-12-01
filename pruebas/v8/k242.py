@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import _c116 as C  # noqa: E402
 
 RELOJ = '2026-10-03T12:00:00-06:00'
-INIT = ('window.__k242=false',) if os.environ.get('K242') == '0' else ()
+INIT = (('window.__k242=false',) if os.environ.get('K242') == '0' else ()) + (('window.__k249=false',) if os.environ.get('K249') == '0' else ())
 FILAS = "()=>monthPayments().map(x=>[x.d.id,x.paid?x.paidTotal:x.amount,!!x.paid])"
 SIN = "()=>{const k=window.__k242;window.__k242=false;try{return monthPayments().map(x=>[x.d.id,x.paid?x.paidTotal:x.amount,!!x.paid])}finally{window.__k242=k}}"
 
@@ -80,6 +80,37 @@ async def tope_bienvenida(b):
             'ok_control_sin_k242_217000': next((x[1] for x in a['sin'] if x[0] == 'd1'), None) == 217000, 'errores': a['errores']}
 
 
+
+MVP = "(f)=>{const k=[window.__k242,window.__k249];Object.assign(window,f);try{const v=minVsPlan();return v&&{A:v.A,B:v.B,save:v.save,mA:v.mA,mB:v.mB,never:v.never.length}}finally{window.__k242=k[0];window.__k249=k[1]}}"
+
+
+async def progreso_ahorro(b):
+    # K249 (6v8.114 punto 11; hallazgo de la Revisión de siempre, 1 dic): «Con tu plan te ahorrás» de Progreso. «Solo el mínimo» (B) sale de la
+    # base del mes con la parte de monthSplit sin K242: igual a B con K242 apagado (₡482,228, 30 meses). Tu plan (A) y sus meses no cambian con K249
+    # (₡97,178, 4 meses, con K242). En la pantalla, #intCard dice el ahorro: ₡385,050. Sin K249 (K249=0, o la punta 09649c71) B sale de la base de
+    # antes del pago: ₡925,878 en 56 meses y la tarjeta ₡828,700. Control: el mismo pago con «Ya pagué» no cambia con K249 (₡403,385).
+    async def medir(est):
+        ctx, pg, errs = await C.abrir(b, est, reloj=RELOJ, init=INIT)
+        r = {'con': await pg.evaluate(MVP, {}), 'k242_off': await pg.evaluate(MVP, {'__k242': False}), 'k249_off': await pg.evaluate(MVP, {'__k249': False})}
+        await C.ir(pg, 'progress')
+        r['tarjeta'] = await pg.evaluate("()=>((document.getElementById('intCard')||{}).innerText||'').replace(/\\s+/g,' ')")
+        r['dinero'] = await pg.evaluate("(x)=>money(x)", (r['con'] or {}).get('save', 0))
+        r['errores'] = errs[:3]
+        await ctx.close()
+        return r
+    w = await medir(C.estado(deudas(), [bienvenida(203500)], budget=300000, method='snowball'))
+    y = await medir(C.estado(deudas(), [C.pago('n1', 'd1', '2026-10-02', 203500)], budget=300000, method='snowball'))
+    con, off, k9 = w['con'] or {}, w['k242_off'] or {}, w['k249_off'] or {}
+    return {'bienvenida': w, 'ya_pague': y,
+            'ok_hay_comparacion': bool(con) and not con.get('never') and con.get('save', 0) > 0,
+            'ok_B_igual_sin_k242': con.get('B') == off.get('B') and con.get('mB') == off.get('mB'),
+            'ok_B_482228_tarjeta_385050': con.get('B') == 482228 and con.get('save') == 385050,  # medido 1 dic: B como sin K242; A con K242 (₡97,178, 4 meses)
+            'ok_control_ya_pague_igual_sin_k249': y['con'] == y['k249_off'] and (y['con'] or {}).get('save') == 403385,
+            'ok_A_igual_sin_k249': con.get('A') == k9.get('A') and con.get('mA') == k9.get('mA'),
+            'ok_tarjeta_dice_el_ahorro': w['dinero'] in w['tarjeta'],
+            'errores': w['errores'] + y['errores']}
+
+
 if __name__ == '__main__':
     C.correr([('c300', caso_plan(300000, 39500)), ('c407', caso_plan(407000, 146500)), ('control_ya_pague', control_ya_pague),
-              ('control_sin_exceso', control_sin_exceso), ('tope_bienvenida', tope_bienvenida)], 'k242')
+              ('control_sin_exceso', control_sin_exceso), ('tope_bienvenida', tope_bienvenida), ('progreso_ahorro', progreso_ahorro)], 'k242')
