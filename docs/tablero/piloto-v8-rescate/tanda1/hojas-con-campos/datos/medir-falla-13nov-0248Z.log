@@ -1,0 +1,145 @@
+Fri Nov 13 02:44:32 UTC 2026
+390 dia largo: 2 estados · 8 fallas hasta ahora · 23 s
+390 dia uno: 3 estados · 22 fallas hasta ahora · 52 s
+390 dia seis: 2 estados · 30 fallas hasta ahora · 74 s
+390 dia base: 12 estados · 78 fallas hasta ahora · 106 s
+390 noche largo: 2 estados · 86 fallas hasta ahora · 128 s
+390 noche uno: 3 estados · 100 fallas hasta ahora · 157 s
+390 noche seis: 2 estados · 108 fallas hasta ahora · 179 s
+390 noche base: 12 estados · 156 fallas hasta ahora · 179 s
+/mnt/attach/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+
+partes que no son texto (peor):
+   día · borde del campo (enfocado)         3.99 pago-enfocado-390-dia pInt
+   día · borde del campo (error)            5.36 extra-largo-390-dia xAmt
+   día · borde del campo (normal)           1.8 extra-mayor-390-dia-bajada xRest
+   día · icono del fecha                    6.65 pago-enfocado-390-dia pDate
+   día · icono del menu                     9.4 extra-mayor-390-dia-bajada xDebt
+   noche · borde del campo (enfocado)       4.37 pago-enfocado-390-noche pInt
+   noche · borde del campo (error)          6.57 extra-largo-390-noche xAmt
+   noche · borde del campo (normal)         1.8 extra-mayor-390-noche-bajada xDebt
+   noche · icono del fecha                  8.41 pago-enfocado-390-noche pDate
+   noche · icono del menu                   11.71 extra-mayor-390-noche-bajada xDebt
+
+FALLA (al-lado-falla): 226
+extra-nombre-390-dia: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-nombre-390-dia: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-nombre-390-dia: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-nombre-390-dia: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-nombre-390-dia: el dibujo no se ve
+extra-nombre-390-dia: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+pago-nombre-390-dia: zonas de toque chicas ["btn 342×36"]
+pago-nombre-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+extra-uno-390-dia: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-uno-390-dia: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-uno-390-dia: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-uno-390-dia: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-uno-390-dia: el dibujo no se ve
+extra-uno-390-dia: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+extra-uno-mayor-390-dia: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-uno-mayor-390-dia: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-uno-mayor-390-dia: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-uno-mayor-390-dia: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-uno-mayor-390-dia: el dibujo no se ve
+extra-uno-mayor-390-dia: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+pago-uno-390-dia: zonas de toque chicas ["btn 342×36"]
+pago-uno-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+extra-seis-390-dia: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-seis-390-dia: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-seis-390-dia: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-seis-390-dia: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-seis-390-dia: el dibujo no se ve
+extra-seis-390-dia: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+pago-seis-390-dia: zonas de toque chicas ["btn 342×36"]
+pago-seis-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+extra-abre-390-dia: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-abre-390-dia: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-abre-390-dia: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-abre-390-dia: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-abre-390-dia: el dibujo no se ve
+extra-abre-390-dia: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+extra-enfocado-390-dia: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-enfocado-390-dia: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-enfocado-390-dia: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-enfocado-390-dia: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-enfocado-390-dia: el dibujo no se ve
+extra-enfocado-390-dia: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+extra-vacio-390-dia: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-vacio-390-dia: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-vacio-390-dia: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-vacio-390-dia: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-vacio-390-dia: el dibujo no se ve
+extra-vacio-390-dia: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+extra-mayor-390-dia: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 302→406","xH 24→406","num 354→406"],"cortado":[],"encima":[]}
+extra-mayor-390-dia bajada: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 302→406","xH 24→406","num 354→406"],"cortado":[],"encima":[]}
+extra-mayor-390-dia: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-mayor-390-dia: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40","xRest 52"]
+extra-mayor-390-dia: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xRest","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-mayor-390-dia: el dibujo no se ve
+extra-mayor-390-dia: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+extra-largo-390-dia: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-largo-390-dia: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-largo-390-dia: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-largo-390-dia: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-largo-390-dia: el dibujo no se ve
+extra-largo-390-dia: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+pago-abre-390-dia: zonas de toque chicas ["btn 342×36"]
+pago-abre-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+pago-enfocado-390-dia: zonas de toque chicas ["pDate 342×40","btn 342×36"]
+pago-enfocado-390-dia: campos de distinto alto ["pInt 52","pDate 40"]
+pago-enfocado-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+pago-vacio-390-dia: zonas de toque chicas ["btn 342×36"]
+pago-vacio-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+pago-error-390-dia: zonas de toque chicas ["pDate 342×40","btn 342×36"]
+pago-error-390-dia: campos de distinto alto ["pInt 52","pDate 40"]
+pago-error-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+pago-mayor-390-dia: zonas de toque chicas ["btn 342×36"]
+pago-mayor-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+pago-largo-390-dia: zonas de toque chicas ["btn 342×36"]
+pago-largo-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+pago-prestamo-390-dia: zonas de toque chicas ["pDate 342×40","btn 342×36"]
+pago-prestamo-390-dia: campos de distinto alto ["pInt 52","pIns 52","pDate 40"]
+pago-prestamo-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+extra-nombre-390-noche: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-nombre-390-noche: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-nombre-390-noche: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-nombre-390-noche: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-nombre-390-noche: el dibujo no se ve
+extra-nombre-390-noche: NO IGUAL A LA 7.114: faltan ["dibujo: img | 99147-nu3h6s"] sobran []
+pago-nombre-390-noche: zonas de toque chicas ["btn 342×36"]
+pago-nombre-390-noche: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+extra-uno-390-noche: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-uno-390-noche: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-uno-390-noche: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-uno-390-noche: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-uno-390-noche: el dibujo no se ve
+extra-uno-390-noche: NO IGUAL A LA 7.114: faltan ["dibujo: img | 99147-nu3h6s"] sobran []
+extra-uno-mayor-390-noche: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-uno-mayor-390-noche: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-uno-mayor-390-noche: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-uno-mayor-390-noche: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-uno-mayor-390-noche: el dibujo no se ve
+extra-uno-mayor-390-noche: NO IGUAL A LA 7.114: faltan ["dibujo: img | 99147-nu3h6s"] sobran []
+pago-uno-390-noche: zonas de toque chicas ["btn 342×36"]
+pago-uno-390-noche: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+extra-seis-390-noche: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-seis-390-noche: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-seis-390-noche: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-seis-390-noche: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-seis-390-noche: el dibujo no se ve
+extra-seis-390-noche: NO IGUAL A LA 7.114: faltan ["dibujo: img | 99147-nu3h6s"] sobran []
+pago-seis-390-noche: zonas de toque chicas ["btn 342×36"]
+pago-seis-390-noche: NO IGUAL A LA 7.114: faltan ["txt: Homecoming nunca mueve plata, solo anota."] sobran []
+extra-abre-390-noche: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-abre-390-noche: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-abre-390-noche: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-abre-390-noche: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-abre-390-noche: el dibujo no se ve
+extra-abre-390-noche: NO IGUAL A LA 7.114: faltan ["dibujo: img | 99147-nu3h6s"] sobran []
+extra-enfocado-390-noche: revisión {"fuera":["xCajitas 24→406","xB 24→406","num 390→406","xH 24→406","num 390→406"],"cortado":[],"encima":[]}
+extra-enfocado-390-noche: zonas de toque chicas ["xDate 342×40","xBtn 342×36"]
+extra-enfocado-390-noche: campos de distinto alto ["xAmt 52","xDebt 52","xDate 40"]
+extra-enfocado-390-noche: no va de borde a borde [{"id":"xAmt","izq":0,"der":0},{"id":"xDebt","izq":0,"der":0},{"id":"xDate","izq":0,"der":0},{"id":"xCajitas","izq":0,"der":-40},{"id":"xBtn","izq":0,"der":0}]
+extra-enfocado-390-noche: el dibujo no se ve
+extra-enfocado-390-noche: NO IGUAL A LA 7.114: faltan ["dibujo: img | 99147-nu3h6s"] sobran []

@@ -1,0 +1,2174 @@
+{
+ "camino-avalancha-320-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.55,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 5.49,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 5.4,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.29,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.63,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 8.13,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.62,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 8.1,
+   "pasa": true
+  }
+ ],
+ "camino-avalancha-320-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.92,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 3.5,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 3.97,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.59,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.7,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.85,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-avalancha-390-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.42,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 5.43,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 5.38,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.29,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.62,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 8.02,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.41,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.96,
+   "pasa": true
+  }
+ ],
+ "camino-avalancha-390-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.82,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 3.5,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 3.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.7,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.76,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-avalancha-440-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.38,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 5.34,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 5.15,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.26,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.49,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.74,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.0,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.53,
+   "pasa": true
+  }
+ ],
+ "camino-avalancha-440-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.82,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 3.47,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 3.9,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.63,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.71,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-base-320-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.77,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.9,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.8,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.29,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.63,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 8.13,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.5,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.99,
+   "pasa": true
+  }
+ ],
+ "camino-base-320-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.77,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.04,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.57,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.59,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.7,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.8,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-base-390-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.59,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.85,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.68,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.29,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.6,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.99,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.25,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.68,
+   "pasa": true
+  }
+ ],
+ "camino-base-390-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.04,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.53,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.67,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.76,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-base-440-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.55,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.77,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.52,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.26,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.49,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.74,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.0,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.53,
+   "pasa": true
+  }
+ ],
+ "camino-base-440-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.01,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.5,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.63,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.67,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-nieve-320-dark": [
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 4.7,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.92,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 5.77,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.29,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.65,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 8.03,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.52,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 8.07,
+   "pasa": true
+  }
+ ],
+ "camino-nieve-320-light": [
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 3.77,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.04,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 3.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.62,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.7,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.8,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-nieve-390-dark": [
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 4.59,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.83,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 5.6,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.27,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.52,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.89,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.36,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.85,
+   "pasa": true
+  }
+ ],
+ "camino-nieve-390-light": [
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.03,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 3.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.65,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.76,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-nieve-440-dark": [
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 4.55,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.75,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 5.51,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.26,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.39,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.63,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 7.89,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.5,
+   "pasa": true
+  }
+ ],
+ "camino-nieve-440-light": [
+  {
+   "que": "punto Préstamo del cel",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.01,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 3.5,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.63,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.66,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-no-termina-320-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 5.04,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 5.0,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.97,
+   "pasa": true
+  }
+ ],
+ "camino-no-termina-320-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.89,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.09,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.59,
+   "pasa": true
+  }
+ ],
+ "camino-no-termina-390-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.92,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.86,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.68,
+   "pasa": true
+  }
+ ],
+ "camino-no-termina-390-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.87,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.04,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.54,
+   "pasa": true
+  }
+ ],
+ "camino-no-termina-440-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.9,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.85,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.6,
+   "pasa": true
+  }
+ ],
+ "camino-no-termina-440-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.87,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.04,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.54,
+   "pasa": true
+  }
+ ],
+ "camino-ocho-320-dark": [
+  {
+   "que": "punto Préstamo de mi h",
+   "ratio": 4.99,
+   "pasa": true
+  },
+  {
+   "que": "punto Crédito de la mu",
+   "ratio": 4.87,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta de crédi",
+   "ratio": 5.33,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 5.76,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta oro",
+   "ratio": 5.77,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 6.04,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del car",
+   "ratio": 6.5,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo para la",
+   "ratio": 6.06,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.37,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.74,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 8.41,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 5",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 6",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 7",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 8.33,
+   "pasa": true
+  }
+ ],
+ "camino-ocho-320-light": [
+  {
+   "que": "punto Préstamo de mi h",
+   "ratio": 3.55,
+   "pasa": true
+  },
+  {
+   "que": "punto Crédito de la mu",
+   "ratio": 4.09,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta de crédi",
+   "ratio": 4.14,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.32,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta oro",
+   "ratio": 4.32,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 4.1,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del car",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo para la",
+   "ratio": 4.11,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.63,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.76,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 5",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 6",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 7",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-ocho-390-dark": [
+  {
+   "que": "punto Préstamo de mi h",
+   "ratio": 4.83,
+   "pasa": true
+  },
+  {
+   "que": "punto Crédito de la mu",
+   "ratio": 4.88,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta de crédi",
+   "ratio": 5.33,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 5.68,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta oro",
+   "ratio": 5.77,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 6.04,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del car",
+   "ratio": 6.5,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo para la",
+   "ratio": 6.06,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.36,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.75,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 8.37,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 8.97,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 5",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 6",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 7",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 8.33,
+   "pasa": true
+  }
+ ],
+ "camino-ocho-390-light": [
+  {
+   "que": "punto Préstamo de mi h",
+   "ratio": 3.47,
+   "pasa": true
+  },
+  {
+   "que": "punto Crédito de la mu",
+   "ratio": 4.11,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta de crédi",
+   "ratio": 4.14,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.32,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta oro",
+   "ratio": 4.32,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 4.1,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del car",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo para la",
+   "ratio": 4.11,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.65,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.76,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 5",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 6",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 7",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-ocho-440-dark": [
+  {
+   "que": "punto Préstamo de mi h",
+   "ratio": 4.78,
+   "pasa": true
+  },
+  {
+   "que": "punto Crédito de la mu",
+   "ratio": 4.71,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta de crédi",
+   "ratio": 5.0,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 5.29,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta oro",
+   "ratio": 5.6,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 5.96,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del car",
+   "ratio": 6.42,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo para la",
+   "ratio": 5.98,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.26,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.49,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.87,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 8.37,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 8.75,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 5",
+   "ratio": 8.88,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 6",
+   "ratio": 8.88,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 7",
+   "ratio": 8.88,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.88,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 8.33,
+   "pasa": true
+  }
+ ],
+ "camino-ocho-440-light": [
+  {
+   "que": "punto Préstamo de mi h",
+   "ratio": 3.47,
+   "pasa": true
+  },
+  {
+   "que": "punto Crédito de la mu",
+   "ratio": 4.06,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta de crédi",
+   "ratio": 4.07,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.2,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta oro",
+   "ratio": 4.26,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo persona",
+   "ratio": 4.1,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo del car",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo para la",
+   "ratio": 4.11,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.66,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 6.76,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 6.87,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 5",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 6",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 7",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-pagada-320-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.7,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.85,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.77,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.29,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.62,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 8.02,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.39,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.88,
+   "pasa": true
+  }
+ ],
+ "camino-pagada-320-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.77,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.04,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.7,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.76,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-pagada-390-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.59,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.76,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.27,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.49,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.75,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.11,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.62,
+   "pasa": true
+  }
+ ],
+ "camino-pagada-390-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.01,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.52,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.57,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.65,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.7,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-pagada-440-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.55,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.75,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.51,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.26,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.39,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.63,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 7.89,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.42,
+   "pasa": true
+  }
+ ],
+ "camino-pagada-440-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.01,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.5,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.63,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.66,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-poliza-320-dark": [
+  {
+   "que": "punto Microcrédito",
+   "ratio": 4.88,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.64,
+   "pasa": true
+  },
+  {
+   "que": "punto Asociación solid",
+   "ratio": 5.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.4,
+   "pasa": true
+  },
+  {
+   "que": "punto Hipoteca",
+   "ratio": 5.97,
+   "pasa": true
+  },
+  {
+   "que": "línea llena 0",
+   "ratio": 7.29,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.52,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.91,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 8.49,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 8.88,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 8.33,
+   "pasa": true
+  }
+ ],
+ "camino-poliza-320-light": [
+  {
+   "que": "punto Microcrédito",
+   "ratio": 3.85,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.99,
+   "pasa": true
+  },
+  {
+   "que": "punto Asociación solid",
+   "ratio": 3.53,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 4.15,
+   "pasa": true
+  },
+  {
+   "que": "punto Hipoteca",
+   "ratio": 4.09,
+   "pasa": true
+  },
+  {
+   "que": "línea llena 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.67,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 6.8,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 6.94,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-poliza-390-dark": [
+  {
+   "que": "punto Microcrédito",
+   "ratio": 4.88,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.51,
+   "pasa": true
+  },
+  {
+   "que": "punto Asociación solid",
+   "ratio": 5.68,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.4,
+   "pasa": true
+  },
+  {
+   "que": "punto Hipoteca",
+   "ratio": 5.97,
+   "pasa": true
+  },
+  {
+   "que": "línea llena 0",
+   "ratio": 7.29,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.53,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 8.0,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 8.49,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 8.88,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.99,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 8.33,
+   "pasa": true
+  }
+ ],
+ "camino-poliza-390-light": [
+  {
+   "que": "punto Microcrédito",
+   "ratio": 3.85,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.87,
+   "pasa": true
+  },
+  {
+   "que": "punto Asociación solid",
+   "ratio": 3.53,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 4.15,
+   "pasa": true
+  },
+  {
+   "que": "punto Hipoteca",
+   "ratio": 4.09,
+   "pasa": true
+  },
+  {
+   "que": "línea llena 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.67,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 6.8,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 6.94,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.95,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-poliza-440-dark": [
+  {
+   "que": "punto Microcrédito",
+   "ratio": 4.82,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.44,
+   "pasa": true
+  },
+  {
+   "que": "punto Asociación solid",
+   "ratio": 5.52,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.11,
+   "pasa": true
+  },
+  {
+   "que": "punto Hipoteca",
+   "ratio": 5.56,
+   "pasa": true
+  },
+  {
+   "que": "línea llena 0",
+   "ratio": 7.26,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.41,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.74,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 8.03,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 8.37,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.72,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 8.18,
+   "pasa": true
+  }
+ ],
+ "camino-poliza-440-light": [
+  {
+   "que": "punto Microcrédito",
+   "ratio": 3.86,
+   "pasa": true
+  },
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.88,
+   "pasa": true
+  },
+  {
+   "que": "punto Asociación solid",
+   "ratio": 3.5,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 4.09,
+   "pasa": true
+  },
+  {
+   "que": "punto Hipoteca",
+   "ratio": 4.0,
+   "pasa": true
+  },
+  {
+   "que": "línea llena 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.63,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 3",
+   "ratio": 6.7,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 4",
+   "ratio": 6.76,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.85,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-una-320-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.9,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.29,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 7.5,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.09,
+   "pasa": true
+  }
+ ],
+ "camino-una-320-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.87,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-una-390-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.89,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.27,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 7.38,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 6.97,
+   "pasa": true
+  }
+ ],
+ "camino-una-390-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.87,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-una-440-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.84,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.26,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 7.38,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 6.96,
+   "pasa": true
+  }
+ ],
+ "camino-una-440-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.87,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ],
+ "camino-vacio-320-dark": [],
+ "camino-vacio-320-light": [],
+ "camino-vacio-390-dark": [],
+ "camino-vacio-390-light": [],
+ "camino-vacio-440-dark": [],
+ "camino-vacio-440-light": []
+}

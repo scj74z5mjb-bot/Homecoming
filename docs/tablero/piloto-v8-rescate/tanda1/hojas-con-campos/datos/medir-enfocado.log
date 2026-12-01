@@ -1,0 +1,87 @@
+320 dia largo: 0 estados · 0 fallas hasta ahora · 11 s
+320 dia uno: 0 estados · 0 fallas hasta ahora · 22 s
+320 dia base: 2 estados · 0 fallas hasta ahora · 32 s
+320 dia seis: 0 estados · 0 fallas hasta ahora · 33 s
+320 noche largo: 0 estados · 0 fallas hasta ahora · 43 s
+320 noche uno: 0 estados · 0 fallas hasta ahora · 54 s
+320 noche base: 2 estados · 0 fallas hasta ahora · 63 s
+320 noche seis: 0 estados · 0 fallas hasta ahora · 65 s
+360 dia largo: 0 estados · 0 fallas hasta ahora · 75 s
+360 dia uno: 0 estados · 0 fallas hasta ahora · 85 s
+360 dia base: 2 estados · 0 fallas hasta ahora · 93 s
+360 dia seis: 0 estados · 0 fallas hasta ahora · 97 s
+360 noche largo: 0 estados · 0 fallas hasta ahora · 107 s
+360 noche uno: 0 estados · 0 fallas hasta ahora · 117 s
+360 noche base: 2 estados · 0 fallas hasta ahora · 126 s
+360 noche seis: 0 estados · 0 fallas hasta ahora · 128 s
+375 dia largo: 0 estados · 0 fallas hasta ahora · 139 s
+375 dia uno: 0 estados · 0 fallas hasta ahora · 150 s
+375 dia base: 2 estados · 0 fallas hasta ahora · 159 s
+375 dia seis: 0 estados · 0 fallas hasta ahora · 162 s
+375 noche largo: 0 estados · 0 fallas hasta ahora · 172 s
+375 noche uno: 0 estados · 0 fallas hasta ahora · 183 s
+375 noche base: 2 estados · 0 fallas hasta ahora · 192 s
+375 noche seis: 0 estados · 0 fallas hasta ahora · 194 s
+390 dia largo: 0 estados · 0 fallas hasta ahora · 204 s
+390 dia uno: 0 estados · 0 fallas hasta ahora · 214 s
+390 dia base: 2 estados · 0 fallas hasta ahora · 223 s
+390 dia seis: 0 estados · 0 fallas hasta ahora · 225 s
+390 noche largo: 0 estados · 0 fallas hasta ahora · 235 s
+390 noche uno: 0 estados · 0 fallas hasta ahora · 246 s
+390 noche base: 2 estados · 0 fallas hasta ahora · 254 s
+390 noche seis: 0 estados · 0 fallas hasta ahora · 257 s
+393 dia largo: 0 estados · 0 fallas hasta ahora · 267 s
+393 dia uno: 0 estados · 0 fallas hasta ahora · 277 s
+393 dia base: 2 estados · 0 fallas hasta ahora · 284 s
+393 dia seis: 0 estados · 0 fallas hasta ahora · 288 s
+393 noche largo: 0 estados · 0 fallas hasta ahora · 298 s
+393 noche uno: 0 estados · 0 fallas hasta ahora · 308 s
+393 noche base: 2 estados · 0 fallas hasta ahora · 314 s
+393 noche seis: 0 estados · 0 fallas hasta ahora · 319 s
+402 dia largo: 0 estados · 0 fallas hasta ahora · 329 s
+402 dia uno: 0 estados · 0 fallas hasta ahora · 339 s
+402 dia base: 2 estados · 0 fallas hasta ahora · 344 s
+402 dia seis: 0 estados · 0 fallas hasta ahora · 349 s
+402 noche largo: 0 estados · 0 fallas hasta ahora · 359 s
+402 noche uno: 0 estados · 0 fallas hasta ahora · 369 s
+402 noche base: 2 estados · 0 fallas hasta ahora · 374 s
+402 noche seis: 0 estados · 0 fallas hasta ahora · 381 s
+414 dia largo: 0 estados · 0 fallas hasta ahora · 391 s
+414 dia uno: 0 estados · 0 fallas hasta ahora · 402 s
+414 dia base: 2 estados · 0 fallas hasta ahora · 404 s
+414 dia seis: 0 estados · 0 fallas hasta ahora · 411 s
+414 noche largo: 0 estados · 0 fallas hasta ahora · 422 s
+414 noche uno: 0 estados · 0 fallas hasta ahora · 432 s
+414 noche base: 2 estados · 0 fallas hasta ahora · 435 s
+414 noche seis: 0 estados · 0 fallas hasta ahora · 442 s
+430 dia largo: 0 estados · 0 fallas hasta ahora · 452 s
+430 dia uno: 0 estados · 0 fallas hasta ahora · 462 s
+430 dia base: 2 estados · 0 fallas hasta ahora · 463 s
+430 dia seis: 0 estados · 0 fallas hasta ahora · 471 s
+430 noche largo: 0 estados · 0 fallas hasta ahora · 481 s
+430 noche uno: 0 estados · 0 fallas hasta ahora · 491 s
+430 noche base: 2 estados · 0 fallas hasta ahora · 491 s
+430 noche seis: 0 estados · 0 fallas hasta ahora · 500 s
+440 dia largo: 0 estados · 0 fallas hasta ahora · 510 s
+440 dia base: 2 estados · 0 fallas hasta ahora · 519 s
+440 dia uno: 0 estados · 0 fallas hasta ahora · 520 s
+440 dia seis: 0 estados · 0 fallas hasta ahora · 529 s
+440 noche largo: 0 estados · 0 fallas hasta ahora · 539 s
+440 noche base: 2 estados · 0 fallas hasta ahora · 549 s
+440 noche uno: 0 estados · 0 fallas hasta ahora · 549 s
+440 noche seis: 0 estados · 0 fallas hasta ahora · 559 s
+/mnt/attach/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+
+partes que no son texto (peor):
+   día · borde del campo (enfocado)         3.98 extra-enfocado-320-dia xDate
+   día · borde del campo (normal)           3.88 pago-enfocado-402-dia pDate
+   día · icono del fecha                    6.65 pago-enfocado-390-dia pDate
+   día · icono del menu                     8.29 extra-enfocado-320-dia-bajada xDebt
+   noche · borde del campo (enfocado)       4.33 pago-enfocado-360-noche pInt
+   noche · borde del campo (normal)         4.2 pago-enfocado-390-noche pDate
+   noche · icono del fecha                  8.22 extra-enfocado-320-noche-bajada xDate
+   noche · icono del menu                   10.39 extra-enfocado-320-noche-bajada xDebt
+
+PASA (al-lado): 36 casos
+salida 0

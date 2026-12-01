@@ -1,0 +1,5 @@
+/* Opción «Dibujo al lado del título»: el dibujo de la 7.114, entero y más chico (64 × 48, dos tercios), en la línea del título y centrado
+   con ella. La frase de abajo y los campos van debajo, de borde a borde (no rodean el dibujo). Mismo nodo, misma imagen; solo se escala. */
+#sheet:not(.full) #sheetBody>.card-art{display:block;float:right;width:64px;height:48px;margin:-6px 0 0 12px}
+@media (max-width:389px){#sheet:not(.full) #sheetBody>.card-art{margin-top:-8px}}
+#sheet:not(.full) #sheetBody:has(>.card-art)>h3~*{clear:right}

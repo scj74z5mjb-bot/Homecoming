@@ -1,0 +1,27 @@
+ancho 440 listo 2026-11-14T09:23:24.143Z
+== resultado (sabotaje: paradas) · anchos 440 · temas light, dark · 2 estados
+consola              13 de 13
+fuera-cortado        12 de 12
+espacio-8px          12 de 12
+toques-44            12 de 12
+no-se-pierde         4 de 12
+albaricoque-1        12 de 12
+linea-4px            8 de 8
+paradas=hoja         0 de 4
+contraste-texto      12 de 12
+contraste-graficos   46 de 46
+TODO                 131 de 143
+
+-- no-se-pierde: 8 fallas; las primeras:
+  no-se-pierde · mes-en-el-camino·base·light·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡1"] · la lista dice que entra y no entró: ["₡165,000"]
+  no-se-pierde · mes-en-el-camino·uno-pagado·light·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡1"] · la lista dice que entra y no entró: ["₡215,000"]
+  no-se-pierde · mes-en-el-camino·base·dark·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡1"] · la lista dice que entra y no entró: ["₡165,000"]
+  no-se-pierde · mes-en-el-camino·uno-pagado·dark·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡1"] · la lista dice que entra y no entró: ["₡215,000"]
+  no-se-pierde · mes-en-el-camino+todas·base·light·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡1"] · la lista dice que entra y no entró: ["₡140,000"]
+  no-se-pierde · mes-en-el-camino+todas·uno-pagado·light·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡1"] · la lista dice que entra y no entró: ["₡140,000"]
+
+-- paradas=hoja: 4 fallas; las primeras:
+  paradas=hoja · mes-en-el-camino·base·light·440 paradas [["Préstamo personal","toca pagar el 15","₡1","","dhist:d2"],["Carro","toca pagar el 20","₡215,000","","dhist:d3"]] ≠ hoja {"titulo":"Pagos de este mes","filas":[["Tarjeta","toca pagar el 5","₡140,000","","dhist:d1"],["Préstamo personal","toca pagar el 15","₡165,000","","dhist:d2"],["Carro","toca pagar el 20","₡215,000","","dhist:d3"]]} · encabezado «» debe ser «»
+  paradas=hoja · mes-en-el-camino·uno-pagado·light·440 paradas [["Carro","toca pagar el 20","₡1","","dhist:d3"]] ≠ hoja {"titulo":"Pagos de este mes","filas":[["Tarjeta","pagado el 11","₡140,000","✓","dhist:d1"],["Préstamo personal","toca pagar el 15","₡165,000","","dhist:d2"],["Carro","toca pagar el 20","₡215,000","","dhist:d3"]]} · encabezado «1 ya pagado» debe ser «1 ya pagado»
+  paradas=hoja · mes-en-el-camino+todas·base·light·440 paradas [["Tarjeta","toca pagar el 5","₡1","","dhist:d1"],["Préstamo personal","toca pagar el 15","₡165,000","","dhist:d2"],["Carro","toca pagar el 20","₡215,000","","dhist:d3"]] ≠ hoja {"titulo":"Pagos de este mes","filas":[["Tarjeta","toca pagar el 5","₡140,000","","dhist:d1"],["Préstamo personal","toca pagar el 15","₡165,000","","dhist:d2"],["Carro","toca pagar el 20","₡215,000","","dhist:d3"]]} · encabezado «» debe ser «» resaltada ["Tarjeta","₡1","d1"] ≠ franja ["Tarjeta","₡140,000","d1"]
+  paradas=hoja · mes-en-el-camino+todas·uno-pagado·light·440 paradas [["Tarjeta","pagado el 11","₡1","✓","dhist:d1"],["Préstamo personal","toca pagar el 15","₡165,000","","dhist:d2"],["Carro","toca pagar el 20","₡215,000","","dhist:d3"]] ≠ hoja {"titulo":"Pagos de este mes","filas":[["Tarjeta","pagado el 11","₡140,000","✓","dhist:d1"],["Préstamo personal","toca pagar el 15","₡165,000","","dhist:d2"],["Carro","toca pagar el 20","₡215,000","","dhist:d3"]]} · encabezado «1 ya pagado» debe ser «1 ya pagado»

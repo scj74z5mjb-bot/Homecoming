@@ -1,0 +1,14 @@
+FALLA los mismos datos que las cajitas de la v8: 14 de 20 [{"ib":"base·extra·50000·440·respuesta-arriba·deslizador","v8":["Menos intereses ¦ ₡42,907 ¦ "],"capa":["Menos intereses ¦ ₡47,197 ¦ "]},{"ib":"base·extra·300000·440·respuesta-arriba·deslizador","v8":["Terminás antes ¦ 1 mes ¦ ","Menos intereses ¦ ₡245,411 ¦ "],"capa":["Terminás antes ¦ 1 mes ¦ ","Menos intereses ¦ ₡268,458 ¦ "]},{"ib":"base·extra·1250000·440·respuesta-arriba·deslizador","v8":["Terminás antes ¦ 4 meses ¦ ","Menos intereses ¦ ₡873,353 ¦ "],"capa":["Terminás antes ¦ 5 meses ¦ ","Menos intereses ¦ ₡948,785 ¦ "]}]
+FALLA la respuesta grande es la que toca: 15 de 20 [{"ib":"base·extra·50000·440·respuesta-arriba·deslizador","esp":"Menos intereses ¦ ₡42,907 ¦ ","hay":"Menos intereses ¦ ₡47,197 ¦ "},{"ib":"base·extra·1250000·440·respuesta-arriba·deslizador","esp":"Terminás antes ¦ 4 meses ¦ ","hay":"Terminás antes ¦ 5 meses ¦ "},{"ib":"base·surprise·100000·440·respuesta-arriba·deslizador","esp":"Te quedan ¦ ₡1,700,000 ¦ ","hay":"Te quedan ¦ ₡1,690,000 ¦ "}]
+FALLA ningún texto que la v8 no pinte: 16 de 22 [{"ib":"base·extra·50000·440·respuesta-arriba·deslizador","nuevos":["₡47,197"]},{"ib":"base·extra·300000·440·respuesta-arriba·deslizador","nuevos":["₡268,458"]},{"ib":"base·extra·1250000·440·respuesta-arriba·deslizador","nuevos":["₡876,400","5 meses","₡948,785","Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡498,600 a Tarjeta y ₡876,400 a Préstamo Popular."]}]
+FALLA ningún texto de la v8 se pierde: 16 de 22 [{"ib":"base·extra·50000·440·respuesta-arriba·deslizador","faltan":["₡42,907"]},{"ib":"base·extra·300000·440·respuesta-arriba·deslizador","faltan":["₡245,411"]},{"ib":"base·extra·1250000·440·respuesta-arriba·deslizador","faltan":["₡751,400","4 meses","₡873,353","Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡498,600 a Tarjeta y ₡751,400 a Préstamo Popular."]}]
+OK    nada fuera de la pantalla: 22 de 22
+OK    toques de 44 o más: 22 de 22
+OK    8 px o más entre bloques: 22 de 22
+OK    «La respuesta arriba» lleva deslizador: 10 de 10
+OK    el deslizador no pasa de lo que se debe: 4 de 4
+OK    la pregunta va antes que la respuesta, y el monto después: 11 de 11
+FALLA el deslizador da lo mismo que escribir: 3 de 9 [{"ib":"base·extra·50000·440·respuesta-arriba·deslizador","v8":["Menos intereses ¦ ₡42,907 ¦ "],"capa":["Menos intereses ¦ ₡47,197 ¦ "],"valor":"55,000.00"},{"ib":"base·extra·300000·440·respuesta-arriba·deslizador","v8":["Terminás antes ¦ 1 mes ¦ ","Menos intereses ¦ ₡245,411 ¦ "],"capa":["Terminás antes ¦ 1 mes ¦ ","Menos intereses ¦ ₡268,458 ¦ "],"valor":"330,000"},{"ib":"base·extra·1250000·440·respuesta-arriba·deslizador","v8":["Terminás antes ¦ 4 meses ¦ ","Menos intereses ¦ ₡873,353 ¦ "],"capa":["Terminás antes ¦ 5 meses ¦ ","Menos intereses ¦ ₡948,785 ¦ "],"valor":"1,375,000"}]
+OK    sin cajitas en la v8, la capa no inventa respuesta: 2 de 2
+errores de consola: 0
+salida 1

@@ -1,0 +1,180 @@
+pago-extra-440-dia-sin-dibujo hoja {"id":"sheet","top":334.7,"bottom":956,"left":0,"right":440,"w":440,"h":621.3} dibujo null
+pago-extra-440-dia-app hoja {"id":"sheet","top":321.3,"bottom":956,"left":0,"right":440,"w":440,"h":634.7} dibujo [329,347.3,96,72]
+pago-extra-440-noche-app hoja {"id":"sheet","top":321.3,"bottom":956,"left":0,"right":440,"w":440,"h":634.7} dibujo [329,347.3,96,72]
+pago-extra-440-dia-al-lado hoja {"id":"sheet","top":334.7,"bottom":956,"left":0,"right":440,"w":440,"h":621.3} dibujo [352,361.7,64,48]
+pago-extra-440-noche-sin-dibujo hoja {"id":"sheet","top":334.7,"bottom":956,"left":0,"right":440,"w":440,"h":621.3} dibujo null
+pago-extra-440-noche-al-lado hoja {"id":"sheet","top":334.7,"bottom":956,"left":0,"right":440,"w":440,"h":621.3} dibujo [352,361.7,64,48]
+pago-extra-320-dia-app hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [209,82.8,96,72]
+pago-extra-320-dia-sin-dibujo hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo null
+pago-extra-320-dia-al-lado hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [236,81.8,64,48]
+pago-extra-320-noche-app hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [209,82.8,96,72]
+pago-extra-320-noche-al-lado hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [236,81.8,64,48]
+pago-extra-320-noche-sin-dibujo hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo null
+por-dia-440-dia-app hoja {"id":"sheet","top":572.6,"bottom":956,"left":0,"right":440,"w":440,"h":383.4} dibujo [329,598.6,96,72]
+por-dia-440-dia-sin-dibujo hoja {"id":"sheet","top":589.1,"bottom":956,"left":0,"right":440,"w":440,"h":366.9} dibujo null
+por-dia-440-noche-app hoja {"id":"sheet","top":572.6,"bottom":956,"left":0,"right":440,"w":440,"h":383.4} dibujo [329,598.6,96,72]
+por-dia-440-dia-al-lado hoja {"id":"sheet","top":589.1,"bottom":956,"left":0,"right":440,"w":440,"h":366.9} dibujo [352,616.1,64,48]
+por-dia-440-noche-al-lado hoja {"id":"sheet","top":589.1,"bottom":956,"left":0,"right":440,"w":440,"h":366.9} dibujo [352,616.1,64,48]
+por-dia-440-noche-sin-dibujo hoja {"id":"sheet","top":589.1,"bottom":956,"left":0,"right":440,"w":440,"h":366.9} dibujo null
+por-dia-320-dia-app hoja {"id":"sheet","top":138.5,"bottom":568,"left":0,"right":320,"w":320,"h":429.5} dibujo [209,164.5,96,72]
+por-dia-320-dia-sin-dibujo hoja {"id":"sheet","top":184.5,"bottom":568,"left":0,"right":320,"w":320,"h":383.5} dibujo null
+por-dia-320-noche-app hoja {"id":"sheet","top":138.5,"bottom":568,"left":0,"right":320,"w":320,"h":429.5} dibujo [209,164.5,96,72]
+por-dia-320-dia-al-lado hoja {"id":"sheet","top":184.5,"bottom":568,"left":0,"right":320,"w":320,"h":383.5} dibujo [236,209.5,64,48]
+por-dia-320-noche-sin-dibujo hoja {"id":"sheet","top":184.5,"bottom":568,"left":0,"right":320,"w":320,"h":383.5} dibujo null
+por-dia-320-noche-al-lado hoja {"id":"sheet","top":184.5,"bottom":568,"left":0,"right":320,"w":320,"h":383.5} dibujo [236,209.5,64,48]
+que-podes-mover-440-dia-app hoja {"id":"sheet","top":533.7,"bottom":956,"left":0,"right":440,"w":440,"h":422.3} dibujo [329,559.7,96,72]
+que-podes-mover-440-dia-sin-dibujo hoja {"id":"sheet","top":586.7,"bottom":956,"left":0,"right":440,"w":440,"h":369.3} dibujo null
+que-podes-mover-440-dia-al-lado hoja {"id":"sheet","top":586.7,"bottom":956,"left":0,"right":440,"w":440,"h":369.3} dibujo [352,613.7,64,48]
+que-podes-mover-440-noche-app hoja {"id":"sheet","top":533.7,"bottom":956,"left":0,"right":440,"w":440,"h":422.3} dibujo [329,559.7,96,72]
+que-podes-mover-440-noche-sin-dibujo hoja {"id":"sheet","top":586.7,"bottom":956,"left":0,"right":440,"w":440,"h":369.3} dibujo null
+que-podes-mover-440-noche-al-lado hoja {"id":"sheet","top":586.7,"bottom":956,"left":0,"right":440,"w":440,"h":369.3} dibujo [352,613.7,64,48]
+que-podes-mover-320-dia-app hoja {"id":"sheet","top":145.7,"bottom":568,"left":0,"right":320,"w":320,"h":422.3} dibujo [209,171.7,96,72]
+que-podes-mover-320-dia-sin-dibujo hoja {"id":"sheet","top":184.7,"bottom":568,"left":0,"right":320,"w":320,"h":383.3} dibujo null
+que-podes-mover-320-dia-al-lado hoja {"id":"sheet","top":184.7,"bottom":568,"left":0,"right":320,"w":320,"h":383.3} dibujo [236,209.7,64,48]
+que-podes-mover-320-noche-app hoja {"id":"sheet","top":145.7,"bottom":568,"left":0,"right":320,"w":320,"h":422.3} dibujo [209,171.7,96,72]
+que-podes-mover-320-noche-sin-dibujo hoja {"id":"sheet","top":184.7,"bottom":568,"left":0,"right":320,"w":320,"h":383.3} dibujo null
+que-podes-mover-320-noche-al-lado hoja {"id":"sheet","top":184.7,"bottom":568,"left":0,"right":320,"w":320,"h":383.3} dibujo [236,209.7,64,48]
+queres-ahorrar-440-dia-app hoja {"id":"sheet","top":352.1,"bottom":956,"left":0,"right":440,"w":440,"h":603.9} dibujo [329,378.1,96,72]
+queres-ahorrar-440-dia-sin-dibujo hoja {"id":"sheet","top":294.6,"bottom":956,"left":0,"right":440,"w":440,"h":661.4} dibujo null
+queres-ahorrar-440-dia-al-lado hoja {"id":"sheet","top":266.6,"bottom":956,"left":0,"right":440,"w":440,"h":689.4} dibujo [352,293.6,64,48]
+queres-ahorrar-440-noche-app hoja {"id":"sheet","top":352.1,"bottom":956,"left":0,"right":440,"w":440,"h":603.9} dibujo [329,378.1,96,72]
+queres-ahorrar-440-noche-al-lado hoja {"id":"sheet","top":266.6,"bottom":956,"left":0,"right":440,"w":440,"h":689.4} dibujo [352,293.6,64,48]
+queres-ahorrar-440-noche-sin-dibujo hoja {"id":"sheet","top":294.6,"bottom":956,"left":0,"right":440,"w":440,"h":661.4} dibujo null
+queres-ahorrar-320-dia-app hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [209,82.8,96,72]
+queres-ahorrar-320-dia-sin-dibujo hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo null
+queres-ahorrar-320-dia-al-lado hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [236,81.8,64,48]
+queres-ahorrar-320-noche-app hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [209,82.8,96,72]
+queres-ahorrar-320-noche-sin-dibujo hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo null
+queres-ahorrar-320-noche-al-lado hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [236,81.8,64,48]
+siguiente-meta-440-dia-app hoja {"id":"sheet","top":611.3,"bottom":956,"left":0,"right":440,"w":440,"h":344.7} dibujo [329,637.3,96,72]
+siguiente-meta-440-dia-sin-dibujo hoja {"id":"sheet","top":586.7,"bottom":956,"left":0,"right":440,"w":440,"h":369.3} dibujo null
+siguiente-meta-440-dia-al-lado hoja {"id":"sheet","top":586.7,"bottom":956,"left":0,"right":440,"w":440,"h":369.3} dibujo [352,613.7,64,48]
+siguiente-meta-440-noche-app hoja {"id":"sheet","top":611.3,"bottom":956,"left":0,"right":440,"w":440,"h":344.7} dibujo [329,637.3,96,72]
+siguiente-meta-440-noche-sin-dibujo hoja {"id":"sheet","top":586.7,"bottom":956,"left":0,"right":440,"w":440,"h":369.3} dibujo null
+siguiente-meta-440-noche-al-lado hoja {"id":"sheet","top":586.7,"bottom":956,"left":0,"right":440,"w":440,"h":369.3} dibujo [352,613.7,64,48]
+siguiente-meta-320-dia-app hoja {"id":"sheet","top":196.9,"bottom":568,"left":0,"right":320,"w":320,"h":371.1} dibujo [209,222.9,96,72]
+siguiente-meta-320-dia-sin-dibujo hoja {"id":"sheet","top":202.7,"bottom":568,"left":0,"right":320,"w":320,"h":365.3} dibujo null
+siguiente-meta-320-noche-app hoja {"id":"sheet","top":196.9,"bottom":568,"left":0,"right":320,"w":320,"h":371.1} dibujo [209,222.9,96,72]
+siguiente-meta-320-dia-al-lado hoja {"id":"sheet","top":178.7,"bottom":568,"left":0,"right":320,"w":320,"h":389.3} dibujo [236,203.7,64,48]
+siguiente-meta-320-noche-sin-dibujo hoja {"id":"sheet","top":202.7,"bottom":568,"left":0,"right":320,"w":320,"h":365.3} dibujo null
+siguiente-meta-320-noche-al-lado hoja {"id":"sheet","top":178.7,"bottom":568,"left":0,"right":320,"w":320,"h":389.3} dibujo [236,203.7,64,48]
+camino-440-dia-app hoja {"id":"sheet","top":623.9,"bottom":956,"left":0,"right":440,"w":440,"h":332.1} dibujo [329,649.9,96,72]
+camino-440-dia-sin-dibujo hoja {"id":"sheet","top":666.7,"bottom":956,"left":0,"right":440,"w":440,"h":289.3} dibujo null
+camino-440-noche-app hoja {"id":"sheet","top":623.9,"bottom":956,"left":0,"right":440,"w":440,"h":332.1} dibujo [329,649.9,96,72]
+camino-440-dia-al-lado hoja {"id":"sheet","top":666.7,"bottom":956,"left":0,"right":440,"w":440,"h":289.3} dibujo [352,693.7,64,48]
+camino-440-noche-sin-dibujo hoja {"id":"sheet","top":666.7,"bottom":956,"left":0,"right":440,"w":440,"h":289.3} dibujo null
+camino-440-noche-al-lado hoja {"id":"sheet","top":666.7,"bottom":956,"left":0,"right":440,"w":440,"h":289.3} dibujo [352,693.7,64,48]
+camino-320-dia-app hoja {"id":"sheet","top":209.5,"bottom":568,"left":0,"right":320,"w":320,"h":358.5} dibujo [209,235.5,96,72]
+camino-320-dia-sin-dibujo hoja {"id":"sheet","top":238.3,"bottom":568,"left":0,"right":320,"w":320,"h":329.7} dibujo null
+camino-320-noche-app hoja {"id":"sheet","top":209.5,"bottom":568,"left":0,"right":320,"w":320,"h":358.5} dibujo [209,235.5,96,72]
+camino-320-dia-al-lado hoja {"id":"sheet","top":238.3,"bottom":568,"left":0,"right":320,"w":320,"h":329.7} dibujo [236,263.3,64,48]
+camino-320-noche-sin-dibujo hoja {"id":"sheet","top":238.3,"bottom":568,"left":0,"right":320,"w":320,"h":329.7} dibujo null
+camino-320-noche-al-lado hoja {"id":"sheet","top":238.3,"bottom":568,"left":0,"right":320,"w":320,"h":329.7} dibujo [236,263.3,64,48]
+cual-conviene-440-dia-app hoja {"id":"sheet","top":559.2,"bottom":956,"left":0,"right":440,"w":440,"h":396.8} dibujo [329,585.2,96,72]
+cual-conviene-440-dia-sin-dibujo hoja {"id":"sheet","top":578.2,"bottom":956,"left":0,"right":440,"w":440,"h":377.8} dibujo null
+cual-conviene-440-dia-al-lado hoja {"id":"sheet","top":578.2,"bottom":956,"left":0,"right":440,"w":440,"h":377.8} dibujo [352,605.2,64,48]
+cual-conviene-440-noche-app hoja {"id":"sheet","top":559.2,"bottom":956,"left":0,"right":440,"w":440,"h":396.8} dibujo [329,585.2,96,72]
+cual-conviene-440-noche-sin-dibujo hoja {"id":"sheet","top":578.2,"bottom":956,"left":0,"right":440,"w":440,"h":377.8} dibujo null
+cual-conviene-440-noche-al-lado hoja {"id":"sheet","top":578.2,"bottom":956,"left":0,"right":440,"w":440,"h":377.8} dibujo [352,605.2,64,48]
+cual-conviene-320-dia-app hoja {"id":"sheet","top":118.5,"bottom":568,"left":0,"right":320,"w":320,"h":449.5} dibujo [209,144.5,96,72]
+cual-conviene-320-dia-sin-dibujo hoja {"id":"sheet","top":141.5,"bottom":568,"left":0,"right":320,"w":320,"h":426.5} dibujo null
+cual-conviene-320-dia-al-lado hoja {"id":"sheet","top":141.5,"bottom":568,"left":0,"right":320,"w":320,"h":426.5} dibujo [236,166.5,64,48]
+cual-conviene-320-noche-app hoja {"id":"sheet","top":118.5,"bottom":568,"left":0,"right":320,"w":320,"h":449.5} dibujo [209,144.5,96,72]
+cual-conviene-320-noche-sin-dibujo hoja {"id":"sheet","top":141.5,"bottom":568,"left":0,"right":320,"w":320,"h":426.5} dibujo null
+cual-conviene-320-noche-al-lado hoja {"id":"sheet","top":141.5,"bottom":568,"left":0,"right":320,"w":320,"h":426.5} dibujo [236,166.5,64,48]
+lo-basico-440-dia-app hoja {"id":"sheet","top":490.3,"bottom":956,"left":0,"right":440,"w":440,"h":465.7} dibujo [329,516.3,96,72]
+lo-basico-440-dia-sin-dibujo hoja {"id":"sheet","top":509,"bottom":956,"left":0,"right":440,"w":440,"h":447} dibujo null
+lo-basico-440-dia-al-lado hoja {"id":"sheet","top":509,"bottom":956,"left":0,"right":440,"w":440,"h":447} dibujo [352,536,64,48]
+lo-basico-440-noche-app hoja {"id":"sheet","top":490.3,"bottom":956,"left":0,"right":440,"w":440,"h":465.7} dibujo [329,516.3,96,72]
+lo-basico-440-noche-sin-dibujo hoja {"id":"sheet","top":509,"bottom":956,"left":0,"right":440,"w":440,"h":447} dibujo null
+lo-basico-440-noche-al-lado hoja {"id":"sheet","top":509,"bottom":956,"left":0,"right":440,"w":440,"h":447} dibujo [352,536,64,48]
+lo-basico-320-dia-app hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [209,82.8,96,72]
+lo-basico-320-dia-sin-dibujo hoja {"id":"sheet","top":98.7,"bottom":568,"left":0,"right":320,"w":320,"h":469.3} dibujo null
+lo-basico-320-dia-al-lado hoja {"id":"sheet","top":98.7,"bottom":568,"left":0,"right":320,"w":320,"h":469.3} dibujo [236,123.7,64,48]
+lo-basico-320-noche-app hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [209,82.8,96,72]
+lo-basico-320-noche-sin-dibujo hoja {"id":"sheet","top":98.7,"bottom":568,"left":0,"right":320,"w":320,"h":469.3} dibujo null
+lo-basico-320-noche-al-lado hoja {"id":"sheet","top":98.7,"bottom":568,"left":0,"right":320,"w":320,"h":469.3} dibujo [236,123.7,64,48]
+gasto-440-dia-app hoja {"id":"sheet","top":422.6,"bottom":956,"left":0,"right":440,"w":440,"h":533.4} dibujo [329,448.6,96,72]
+gasto-440-dia-aprobada hoja {"id":"sheet","top":384,"bottom":956,"left":0,"right":440,"w":440,"h":572} dibujo [328,411,96,72]
+gasto-440-dia-sin-dibujo hoja {"id":"sheet","top":384,"bottom":956,"left":0,"right":440,"w":440,"h":572} dibujo null
+gasto-440-noche-app hoja {"id":"sheet","top":422.6,"bottom":956,"left":0,"right":440,"w":440,"h":533.4} dibujo [329,448.6,96,72]
+gasto-440-noche-aprobada hoja {"id":"sheet","top":384,"bottom":956,"left":0,"right":440,"w":440,"h":572} dibujo [328,411,96,72]
+gasto-440-noche-sin-dibujo hoja {"id":"sheet","top":384,"bottom":956,"left":0,"right":440,"w":440,"h":572} dibujo null
+gasto-320-dia-app hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [209,82.8,96,72]
+gasto-320-dia-aprobada hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [212,83.8,96,72]
+gasto-320-noche-app hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [209,82.8,96,72]
+gasto-320-dia-sin-dibujo hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo null
+gasto-320-noche-aprobada hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo [212,83.8,96,72]
+gasto-320-noche-sin-dibujo hoja {"id":"sheet","top":56.8,"bottom":568,"left":0,"right":320,"w":320,"h":511.2} dibujo null
+gasto-de-cual-440-dia-app hoja {"id":"sheet","top":622.4,"bottom":956,"left":0,"right":440,"w":440,"h":333.6} dibujo [329,648.4,96,72]
+gasto-de-cual-440-dia-aprobada hoja {"id":"sheet","top":608.5,"bottom":956,"left":0,"right":440,"w":440,"h":347.5} dibujo [328,635.5,96,72]
+gasto-de-cual-440-noche-app hoja {"id":"sheet","top":622.4,"bottom":956,"left":0,"right":440,"w":440,"h":333.6} dibujo [329,648.4,96,72]
+gasto-de-cual-440-dia-sin-dibujo hoja {"id":"sheet","top":608.5,"bottom":956,"left":0,"right":440,"w":440,"h":347.5} dibujo null
+gasto-de-cual-440-noche-aprobada hoja {"id":"sheet","top":608.5,"bottom":956,"left":0,"right":440,"w":440,"h":347.5} dibujo [328,635.5,96,72]
+gasto-de-cual-440-noche-sin-dibujo hoja {"id":"sheet","top":608.5,"bottom":956,"left":0,"right":440,"w":440,"h":347.5} dibujo null
+gasto-de-cual-320-dia-app hoja {"id":"sheet","top":94.9,"bottom":568,"left":0,"right":320,"w":320,"h":473.1} dibujo [209,120.9,96,72]
+gasto-de-cual-320-dia-aprobada hoja {"id":"sheet","top":85.9,"bottom":568,"left":0,"right":320,"w":320,"h":482.1} dibujo [212,112.9,96,72]
+gasto-de-cual-320-dia-sin-dibujo hoja {"id":"sheet","top":112.3,"bottom":568,"left":0,"right":320,"w":320,"h":455.7} dibujo null
+gasto-de-cual-320-noche-app hoja {"id":"sheet","top":94.9,"bottom":568,"left":0,"right":320,"w":320,"h":473.1} dibujo [209,120.9,96,72]
+gasto-de-cual-320-noche-aprobada hoja {"id":"sheet","top":85.9,"bottom":568,"left":0,"right":320,"w":320,"h":482.1} dibujo [212,112.9,96,72]
+gasto-de-cual-320-noche-sin-dibujo hoja {"id":"sheet","top":112.3,"bottom":568,"left":0,"right":320,"w":320,"h":455.7} dibujo null
+gasto-ya-anotaste-440-dia-app hoja {"id":"sheet","top":659.3,"bottom":956,"left":0,"right":440,"w":440,"h":296.7} dibujo [329,685.3,96,72]
+gasto-ya-anotaste-440-dia-aprobada hoja {"id":"sheet","top":644.5,"bottom":956,"left":0,"right":440,"w":440,"h":311.5} dibujo [328,671.5,96,72]
+gasto-ya-anotaste-440-noche-app hoja {"id":"sheet","top":659.3,"bottom":956,"left":0,"right":440,"w":440,"h":296.7} dibujo [329,685.3,96,72]
+gasto-ya-anotaste-440-dia-sin-dibujo hoja {"id":"sheet","top":644.5,"bottom":956,"left":0,"right":440,"w":440,"h":311.5} dibujo null
+gasto-ya-anotaste-440-noche-aprobada hoja {"id":"sheet","top":644.5,"bottom":956,"left":0,"right":440,"w":440,"h":311.5} dibujo [328,671.5,96,72]
+gasto-ya-anotaste-440-noche-sin-dibujo hoja {"id":"sheet","top":644.5,"bottom":956,"left":0,"right":440,"w":440,"h":311.5} dibujo null
+gasto-ya-anotaste-320-dia-app hoja {"id":"sheet","top":245,"bottom":568,"left":0,"right":320,"w":320,"h":323} dibujo [209,271,96,72]
+gasto-ya-anotaste-320-dia-aprobada hoja {"id":"sheet","top":234.2,"bottom":568,"left":0,"right":320,"w":320,"h":333.8} dibujo [212,261.2,96,72]
+gasto-ya-anotaste-320-dia-sin-dibujo hoja {"id":"sheet","top":234.2,"bottom":568,"left":0,"right":320,"w":320,"h":333.8} dibujo null
+gasto-ya-anotaste-320-noche-app hoja {"id":"sheet","top":245,"bottom":568,"left":0,"right":320,"w":320,"h":323} dibujo [209,271,96,72]
+gasto-ya-anotaste-320-noche-aprobada hoja {"id":"sheet","top":234.2,"bottom":568,"left":0,"right":320,"w":320,"h":333.8} dibujo [212,261.2,96,72]
+gasto-ya-anotaste-320-noche-sin-dibujo hoja {"id":"sheet","top":234.2,"bottom":568,"left":0,"right":320,"w":320,"h":333.8} dibujo null
+lugar bienvenida-440-dia-app 
+lugar bienvenida-440-dia-final 
+lugar bienvenida-440-noche-app 
+lugar bienvenida-440-noche-final 
+lugar reloj-440-dia-app 
+lugar reloj-440-dia-final 
+lugar reloj-440-noche-app 
+lugar reloj-440-noche-final 
+lugar puerta-440-dia-app 
+lugar puerta-440-dia-final 
+lugar puerta-440-noche-app 
+lugar puerta-440-noche-final 
+lugar tab-progreso-440-dia-app 
+lugar tab-progreso-440-dia-final 
+lugar tab-progreso-440-noche-app 
+lugar tab-progreso-440-noche-final 
+lugar tarjeta-arma-440-dia-app 
+lugar tarjeta-arma-440-dia-final 
+lugar tarjeta-arma-440-dia-final-con-dibujo 
+lugar tarjeta-arma-440-noche-app 
+lugar tarjeta-arma-440-noche-final 
+lugar tarjeta-arma-440-noche-final-con-dibujo 
+lugar arma-paso0-440-dia-app 
+lugar arma-paso0-440-dia-final 
+lugar arma-paso0-440-noche-app 
+lugar arma-paso0-440-noche-final 
+lugar taza-440-dia-app 
+lugar taza-440-dia-final 
+lugar taza-440-dia-final-con-dibujo 
+lugar taza-440-noche-app 
+lugar taza-440-noche-final 
+lugar aviso-logro-440-dia-app 
+lugar taza-440-noche-final-con-dibujo 
+lugar aviso-logro-440-dia-final 
+lugar aviso-logro-440-noche-app 
+lugar aviso-logro-440-noche-final 
+lugar album-440-dia-app 
+lugar album-440-dia-final 
+lugar album-440-noche-app 
+lugar album-440-noche-final 
+lugar sticker-440-dia-app 
+lugar sticker-440-dia-final 
+lugar sticker-440-noche-app 
+lugar ajustes-440-dia-app 
+lugar sticker-440-noche-final 
+lugar ajustes-440-dia-final 
+lugar ajustes-440-noche-app 
+lugar ajustes-440-noche-final 

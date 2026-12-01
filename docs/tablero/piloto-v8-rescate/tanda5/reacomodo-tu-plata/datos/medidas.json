@@ -1,0 +1,191 @@
+{
+ "cifras": {
+  "base·v8-hoy": {
+   "₡41,292": 2,
+   "₡1,300": 1,
+   "₡800,000": 3,
+   "₡1,450,000": 1,
+   "₡520,000": 1,
+   "₡60,000": 1,
+   "₡28,708": 2
+  },
+  "pro·v8-hoy": {
+   "₡41,292": 2,
+   "₡1,300": 1,
+   "₡800,000": 4,
+   "₡320,000": 2,
+   "₡200,000": 2,
+   "₡120,000": 2,
+   "₡80,000": 4,
+   "₡1,450,000": 1,
+   "₡520,000": 1,
+   "₡60,000": 1,
+   "₡28,708": 2
+  },
+  "pro-gastos·v8-hoy": {
+   "₡41,292": 2,
+   "₡1,300": 1,
+   "₡663,000": 1,
+   "₡800,000": 3,
+   "₡320,000": 2,
+   "₡155,000": 1,
+   "₡200,000": 1,
+   "₡120,000": 2,
+   "₡80,000": 2,
+   "₡12,000": 1,
+   "₡137,000": 1,
+   "₡1,450,000": 1,
+   "₡520,000": 1,
+   "₡60,000": 1,
+   "₡28,708": 2
+  },
+  "base·una-cuenta": {
+   "₡41,292": 1,
+   "₡1,300": 1,
+   "₡1,450,000": 1,
+   "₡800,000": 1,
+   "₡520,000": 1,
+   "₡60,000": 1,
+   "₡28,708": 1
+  },
+  "pro·una-cuenta": {
+   "₡41,292": 1,
+   "₡1,300": 1,
+   "₡1,450,000": 1,
+   "₡800,000": 1,
+   "₡520,000": 1,
+   "₡60,000": 1,
+   "₡28,708": 1
+  },
+  "pro-gastos·una-cuenta": {
+   "₡41,292": 1,
+   "₡1,300": 1,
+   "₡1,450,000": 1,
+   "₡800,000": 2,
+   "₡663,000": 1,
+   "₡520,000": 1,
+   "₡60,000": 1,
+   "₡28,708": 1
+  },
+  "base·mes-en-barra": {
+   "₡41,292": 1,
+   "₡1,300": 1,
+   "₡1,450,000": 1,
+   "₡800,000": 1,
+   "₡520,000": 1,
+   "₡60,000": 1,
+   "₡28,708": 1
+  },
+  "pro·mes-en-barra": {
+   "₡41,292": 1,
+   "₡1,300": 1,
+   "₡1,450,000": 1,
+   "₡800,000": 1,
+   "₡520,000": 1,
+   "₡60,000": 1,
+   "₡28,708": 1
+  },
+  "pro-gastos·mes-en-barra": {
+   "₡41,292": 1,
+   "₡1,300": 1,
+   "₡1,450,000": 1,
+   "₡800,000": 2,
+   "₡663,000": 1,
+   "₡520,000": 1,
+   "₡60,000": 1,
+   "₡28,708": 1
+  }
+ },
+ "largo": {
+  "base·v8-hoy·440": {
+   "bloques": 5,
+   "cuales": "mnTop + bgCard + payOrder + yearlyCard + doors",
+   "alto": 1590
+  },
+  "pro·v8-hoy·440": {
+   "bloques": 5,
+   "cuales": "mnTop + bgCard + payOrder + yearlyCard + doors",
+   "alto": 2162
+  },
+  "pro-gastos·v8-hoy·440": {
+   "bloques": 5,
+   "cuales": "mnTop + bgCard + payOrder + yearlyCard + doors",
+   "alto": 2227
+  },
+  "base·una-cuenta·440": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1100
+  },
+  "pro·una-cuenta·440": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1100
+  },
+  "pro-gastos·una-cuenta·440": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1158
+  },
+  "base·mes-en-barra·440": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1145
+  },
+  "pro·mes-en-barra·440": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1145
+  },
+  "pro-gastos·mes-en-barra·440": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1203
+  },
+  "base·v8-hoy·320": {
+   "bloques": 5,
+   "cuales": "mnTop + bgCard + payOrder + yearlyCard + doors",
+   "alto": 1599
+  },
+  "pro·v8-hoy·320": {
+   "bloques": 5,
+   "cuales": "mnTop + bgCard + payOrder + yearlyCard + doors",
+   "alto": 2200
+  },
+  "pro-gastos·v8-hoy·320": {
+   "bloques": 5,
+   "cuales": "mnTop + bgCard + payOrder + yearlyCard + doors",
+   "alto": 2265
+  },
+  "base·una-cuenta·320": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1105
+  },
+  "pro·una-cuenta·320": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1105
+  },
+  "pro-gastos·una-cuenta·320": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1163
+  },
+  "base·mes-en-barra·320": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1150
+  },
+  "pro·mes-en-barra·320": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1150
+  },
+  "pro-gastos·mes-en-barra·320": {
+   "bloques": 3,
+   "cuales": "mnTop + payOrder + doors",
+   "alto": 1232
+  }
+ }
+}

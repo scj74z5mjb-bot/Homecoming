@@ -1,0 +1,14 @@
+/* Capa de la maqueta «decisiones-ingreso-horas». Solo acomoda los controles que ya tiene la v8; ningún color nuevo (tokens de la app). */
+.bv-bloque .dih-seg{margin:0 0 16px}
+.bv-bloque .dih-seg button{min-height:44px}
+body.onb-first #view .bv-bloque .two.dih-uno{grid-template-columns:1fr}
+.onb-two [hidden]{display:none!important}
+body.onb-first #view .bv-bloque .two.dih-sem{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.onb-two #dihDia{width:100%;padding-right:4px;margin:0;box-sizing:border-box} /* la flecha del selector (unos 24 px en Chromium) va aparte del relleno */
+/* el selector de la bienvenida se viste igual que el de «Tipo» en Armá tu plan (v8/css/21-arma-tu-plan.css, líneas 47–49): mismos tokens.
+   Antes usaba el .seg de base, y de noche la opción marcada tenía el mismo relleno que la barra (revisión, 14 nov). */
+body.onb-first #view .bv-bloque .dih-seg{display:flex;gap:4px;margin:0 0 16px;padding:4px;border:1.5px solid var(--cr-field);border-radius:12px;background:var(--cr-block)}
+body.onb-first #view .bv-bloque .dih-seg button{flex:1 1 0;min-width:0;min-height:44px;padding:8px 4px;margin:0;border:0;border-radius:12px;background:none;color:var(--cr-ink);font:500 15px/20px var(--cr-ui);text-align:center;box-shadow:none}
+body.onb-first #view .bv-bloque .dih-seg button.on{background:var(--cr-celeste);color:var(--cr-indigo);font-weight:700;border:0}
+/* la casilla «Sin cuota fija», debajo de la ayuda del tipo */
+#view>section.wiz #dihSinW{margin-top:12px}

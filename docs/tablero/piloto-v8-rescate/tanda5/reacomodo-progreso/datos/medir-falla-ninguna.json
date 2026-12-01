@@ -1,0 +1,49 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 36,
+   "total": 36
+  },
+  "espacio-8px": {
+   "si": 36,
+   "total": 36
+  },
+  "toques-44": {
+   "si": 36,
+   "total": 36
+  },
+  "no-se-pierde": {
+   "si": 36,
+   "total": 36
+  },
+  "nada-nuevo": {
+   "si": 36,
+   "total": 36
+  },
+  "orden-y-tope": {
+   "si": 36,
+   "total": 36
+  },
+  "reducir-movimiento": {
+   "si": 36,
+   "total": 36
+  },
+  "consola": {
+   "si": 36,
+   "total": 36
+  },
+  "contraste-texto": {
+   "si": 36,
+   "total": 36
+  },
+  "contraste-graficos": {
+   "si": 620,
+   "total": 620
+  }
+ },
+ "total": {
+  "si": 944,
+  "tot": 944
+ },
+ "fallas": []
+}

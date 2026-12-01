@@ -1,0 +1,16 @@
+{
+ "duracion": {
+  "finMs": 900,
+  "pasa": false
+ },
+ "unaVez": {
+  "animacionesAlVolverARender": 4,
+  "animacionesAlEntrarOtraVez": 4,
+  "pasa": false
+ },
+ "reducir": {
+  "animaciones": 3,
+  "marcaOpacidad": 1,
+  "pasa": false
+ }
+}

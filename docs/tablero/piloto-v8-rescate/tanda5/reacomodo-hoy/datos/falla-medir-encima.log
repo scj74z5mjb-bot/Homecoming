@@ -1,0 +1,25 @@
+ancho 320 listo 2026-11-14T09:33:35.391Z
+== resultado (sabotaje: encima) · anchos 320 · temas light, dark · 2 estados
+consola              13 de 13
+fuera-cortado        4 de 12
+espacio-8px          12 de 12
+toques-44            12 de 12
+no-se-pierde         12 de 12
+albaricoque-1        12 de 12
+linea-4px            8 de 8
+paradas=hoja         4 de 4
+contraste-texto      10 de 12
+contraste-graficos   46 de 46
+TODO                 133 de 143
+
+-- fuera-cortado: 8 fallas; las primeras:
+  fuera-cortado · hoy-ordenado·uno-pagado·light·320 encimado «Ver los 3 pago» y «1 ya pagado»
+  fuera-cortado · hoy-ordenado·uno-pagado·dark·320 encimado «Ver los 3 pago» y «1 ya pagado»
+  fuera-cortado · mes-en-el-camino·base·light·320 encimado «Préstamo perso» y «₡165,000»
+  fuera-cortado · mes-en-el-camino·base·dark·320 encimado «Préstamo perso» y «₡165,000»
+  fuera-cortado · mes-en-el-camino+todas·base·light·320 encimado «Préstamo perso» y «₡165,000»
+  fuera-cortado · mes-en-el-camino+todas·uno-pagado·light·320 encimado «Préstamo perso» y «₡165,000»
+
+-- contraste-texto: 2 fallas; las primeras:
+  contraste-texto · hoy-ordenado_uno-pagado_dark_320 «1 ya pagado» 1.46 (#A8D4C8 sobre #F4F4E4)
+  contraste-texto · hoy-ordenado_uno-pagado_light_320 «1 ya pagado» 1.9 (#285F55 sobre #242C3C)

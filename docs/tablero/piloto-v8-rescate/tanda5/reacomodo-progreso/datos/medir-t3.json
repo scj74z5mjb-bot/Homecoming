@@ -1,0 +1,151 @@
+{
+ "anchos": [
+  440,
+  320
+ ],
+ "estados": [
+  "base",
+  "nueva",
+  "muchos",
+  "sin-ahorro",
+  "ahorro-3m",
+  "sin-deudas",
+  "pagadas",
+  "largo",
+  "pro"
+ ],
+ "varis": [
+  "camino",
+  "lista"
+ ],
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 46,
+   "total": 56
+  },
+  "espacio-8px": {
+   "si": 30,
+   "total": 56
+  },
+  "toques-44": {
+   "si": 56,
+   "total": 56
+  },
+  "textos": {
+   "si": 56,
+   "total": 56
+  },
+  "parada-a-parada": {
+   "si": 56,
+   "total": 56
+  },
+  "totales": {
+   "si": 56,
+   "total": 56
+  },
+  "orden-del-camino": {
+   "si": 56,
+   "total": 56
+  },
+  "un-borde": {
+   "si": 56,
+   "total": 56
+  },
+  "boton-entero": {
+   "si": 56,
+   "total": 56
+  },
+  "accesible": {
+   "si": 56,
+   "total": 56
+  },
+  "consola": {
+   "si": 56,
+   "total": 56
+  },
+  "sin-movimiento": {
+   "si": 2,
+   "total": 2
+  },
+  "contraste-texto": {
+   "si": 54,
+   "total": 56
+  },
+  "contraste-graficos": {
+   "si": 532,
+   "total": 532
+  }
+ },
+ "total": {
+  "si": 1168,
+  "tot": 1206
+ },
+ "fallas": [
+  "espacio-8px · camino·base·light·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·nueva·light·440 pegado img.stk-img / img.stk-img 2.8px | pegado img.stk-img / «Tus logros» 3.4px | pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·sin-ahorro·light·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·sin-deudas·light·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·pagadas·light·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·largo·light·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·pro·light·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·base·dark·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·nueva·dark·440 pegado img.stk-img / img.stk-img 2.8px | pegado img.stk-img / «Tus logros» 3.4px | pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·sin-ahorro·dark·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·sin-deudas·dark·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·pagadas·dark·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·largo·dark·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·pro·dark·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · lista·base·light·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · lista·nueva·light·440 pegado img.stk-img / img.stk-img 2.8px | pegado img.stk-img / «Tus logros» 3.4px | pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · lista·pagadas·light·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · lista·largo·light·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · lista·base·dark·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · lista·nueva·dark·440 pegado img.stk-img / img.stk-img 2.8px | pegado img.stk-img / «Tus logros» 3.4px | pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · lista·pagadas·dark·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · lista·largo·dark·440 pegado img.stk-img / «Tus logros» 4px",
+  "espacio-8px · camino·nueva·light·320 pegado img.stk-img / img.stk-img 3.9px",
+  "espacio-8px · camino·nueva·dark·320 pegado img.stk-img / img.stk-img 3.9px",
+  "fuera-cortado · lista·base·light·320 fuera rt-ruta -4→284 | fuera rt-hoy -4→284 | fuera rt-parada rt-hecha rt-entra -4→284",
+  "fuera-cortado · lista·nueva·light·320 fuera rt-ruta -4→284 | fuera rt-hoy -4→284",
+  "espacio-8px · lista·nueva·light·320 pegado img.stk-img / img.stk-img 3.1px | pegado img.stk-img / «Tus logros» 3.6px",
+  "fuera-cortado · lista·muchos·light·320 fuera rt-ruta -4→284 | fuera rt-hoy -4→284 | fuera rt-parada rt-hecha rt-pago -4→284",
+  "fuera-cortado · lista·pagadas·light·320 fuera rt-ruta -4→284 | fuera rt-hoy -4→284 | fuera rt-parada rt-hecha rt-pago -4→284",
+  "fuera-cortado · lista·largo·light·320 fuera rt-ruta rt-apila -4→284 | fuera rt-hoy -4→284 | fuera rt-parada rt-hecha rt-entra -4→284",
+  "fuera-cortado · lista·base·dark·320 fuera rt-ruta -4→284 | fuera rt-hoy -4→284 | fuera rt-parada rt-hecha rt-entra -4→284",
+  "fuera-cortado · lista·nueva·dark·320 fuera rt-ruta -4→284 | fuera rt-hoy -4→284",
+  "espacio-8px · lista·nueva·dark·320 pegado img.stk-img / img.stk-img 3.1px | pegado img.stk-img / «Tus logros» 3.6px",
+  "fuera-cortado · lista·muchos·dark·320 fuera rt-ruta -4→284 | fuera rt-hoy -4→284 | fuera rt-parada rt-hecha rt-pago -4→284",
+  "fuera-cortado · lista·pagadas·dark·320 fuera rt-ruta -4→284 | fuera rt-hoy -4→284 | fuera rt-parada rt-hecha rt-pago -4→284",
+  "fuera-cortado · lista·largo·dark·320 fuera rt-ruta rt-apila -4→284 | fuera rt-hoy -4→284 | fuera rt-parada rt-hecha rt-entra -4→284",
+  "contraste-texto · camino-nueva-light-320 «Tu primer pago anotado empieza el historial.» 4.49 (#53596A sobre #CACDEC)",
+  "contraste-texto · camino-nueva-light-440 «Tu primer pago anotado empieza el historial.» 4.47 (#53596A sobre #CBCDEB)"
+ ],
+ "salen": [
+  {
+   "de": "tuLista",
+   "solo": "camino",
+   "porque": "«Tu lista» se vuelve a pintar como las paradas que faltan (mismas deudas, mismo orden, mismas fechas); salen el rótulo «Tu lista» y el número de orden de cada fila (lo dice la posición en la línea)",
+   "destino": "el camino, de «Hoy» hacia abajo"
+  },
+  {
+   "de": "fundBtns",
+   "porque": "«Agregué» y «Usé» salen del bloque del ahorro: quedan en «Anotar» («Agregué a mi ahorro», «Usé mi ahorro»), en la barra",
+   "destino": "Anotar"
+  },
+  {
+   "de": "intDoor",
+   "porque": "«Ver tus intereses»: ahora el total entero es el botón que abre esa hoja",
+   "destino": "el total «Tus intereses»"
+  },
+  {
+   "de": "flOpen",
+   "porque": "«Entradas y salidas · N»: ahora la abre el total «Ahorro de emergencia» entero",
+   "destino": "el total «Ahorro de emergencia»"
+  },
+  {
+   "de": "cahDoor",
+   "porque": "«¿Querés ahorrar? Acá te ayudo» pasa a la hoja «Siguiente paso» (última fila); sin nada anotado ni saldo, la abre el total del ahorro",
+   "destino": "hoja «Siguiente paso»"
+  }
+ ]
+}

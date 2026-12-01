@@ -1,0 +1,20 @@
+app-extra-440-dia            {"a":3,"tam":["22px","17px","14px"],"b":4,"c":6,"d":1,"e":[22,17,1.29,"Anotar un pago extra","Pago extra que ya hiciste. Guardar"]}
+app-extra-320-dia            {"a":2,"tam":["22px","17px"],"b":1,"c":1,"d":0,"e":[22,17,1.29,"Anotar un pago extra","Pago extra que ya hiciste. Guardar"]}
+app-pago-440-dia             {"a":5,"tam":["36px","32px","22px","17px","14px"],"b":3,"c":11,"d":2,"e":[36,32,1.13,"140,000","₡"]}
+app-pago-320-dia             {"a":5,"tam":["36px","32px","22px","17px","14px"],"b":2,"c":9,"d":1,"e":[36,32,1.13,"140,000","₡"]}
+sin-dibujo-extra-440-dia     {"a":3,"tam":["22px","17px","13px"],"b":6,"c":6,"d":1,"e":[22,17,1.29,"Anotar un pago extra","Monto"]}
+sin-dibujo-extra-320-dia     {"a":3,"tam":["22px","17px","13px"],"b":4,"c":3,"d":0,"e":[22,17,1.29,"—","Anotar un pago extra"]}
+sin-dibujo-pago-440-dia      {"a":7,"tam":["68px","28px","22px","20px","17px","13px","12px"],"b":3,"c":12,"d":2,"e":[68,28,2.43,"140,000","₡"]}
+sin-dibujo-pago-320-dia      {"a":6,"tam":["60px","28px","20px","17px","13px","12px"],"b":2,"c":11,"d":1,"e":[60,28,2.14,"140,000","₡"]}
+al-lado-extra-440-dia        {"a":6,"tam":["22px","20px","17px","15px","13px","12px"],"b":5,"c":9,"d":1,"e":[22,20,1.1,"Anotar un pago extra","—"]}
+al-lado-extra-320-dia        {"a":5,"tam":["20px","17px","15px","13px","12px"],"b":4,"c":6,"d":0,"e":[20,17,1.18,"—","Anotar un pago extra"]}
+al-lado-pago-440-dia         {"a":7,"tam":["68px","28px","22px","20px","17px","13px","12px"],"b":3,"c":12,"d":2,"e":[68,28,2.43,"140,000","₡"]}
+al-lado-pago-320-dia         {"a":6,"tam":["60px","28px","20px","17px","13px","12px"],"b":2,"c":11,"d":1,"e":[60,28,2.14,"140,000","₡"]}
+arriba-extra-440-dia         {"a":6,"tam":["22px","20px","17px","15px","13px","12px"],"b":5,"c":9,"d":1,"e":[22,20,1.1,"Anotar un pago extra","—"]}
+arriba-extra-320-dia         {"a":5,"tam":["20px","17px","15px","13px","12px"],"b":4,"c":6,"d":0,"e":[20,17,1.18,"—","Anotar un pago extra"]}
+arriba-pago-440-dia          {"a":7,"tam":["68px","28px","22px","20px","17px","13px","12px"],"b":3,"c":12,"d":2,"e":[68,28,2.43,"140,000","₡"]}
+arriba-pago-320-dia          {"a":6,"tam":["60px","28px","20px","17px","13px","12px"],"b":2,"c":11,"d":1,"e":[60,28,2.14,"140,000","₡"]}
+placeholder-app-390-dia {"color":"rgb(93, 99, 114)","relleno":[251,248,241],"ratio":5.67}
+placeholder-app-390-noche {"color":"rgb(189, 197, 214)","relleno":[39,46,61],"ratio":7.85}
+placeholder-al-lado-390-dia {"color":"rgb(211, 214, 223)","relleno":[67,67,78],"ratio":6.72}
+placeholder-al-lado-390-noche {"color":"rgb(211, 214, 223)","relleno":[52,52,59],"ratio":8.5}

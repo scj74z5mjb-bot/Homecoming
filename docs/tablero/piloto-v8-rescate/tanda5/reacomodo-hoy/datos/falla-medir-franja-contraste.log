@@ -1,0 +1,23 @@
+ancho 440 listo 2026-11-14T10:44:25.556Z
+== resultado (sabotaje: franja-contraste) · anchos 440 · temas light, dark · 2 estados
+consola              5 de 5
+fuera-cortado        4 de 4
+espacio-8px          4 de 4
+linea-4px            4 de 4
+franja-camino        4 de 4
+espacio-8px-franja   4 de 4
+toques-44            4 de 4
+no-se-pierde         4 de 4
+albaricoque-1        4 de 4
+paradas=hoja         2 de 2
+contraste-texto      8 de 8
+contraste-graficos   16 de 34
+TODO                 63 de 81
+
+-- contraste-graficos: 18 fallas; las primeras:
+  contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-marca 2.48 (#5E76CC sobre #2F3C6E)
+  contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-aro 2.48 (#5E76CC sobre #2F3C6E)
+  contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-linea-arriba 2.48 (#5E76CC sobre #2F3C6E)
+  contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-linea-medio 2.48 (#5E76CC sobre #2F3C6E)
+  contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-linea-abajo 2.47 (#5A71C4 sobre #2E3862)
+  contraste-graficos · camino-desde-arriba_base_light_440_franja franja-marca 1.73 (#5E76CC sobre #304DB5)

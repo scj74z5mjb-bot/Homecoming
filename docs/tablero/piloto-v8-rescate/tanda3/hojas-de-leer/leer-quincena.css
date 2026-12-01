@@ -1,0 +1,7 @@
+/* Tanda 3b · «Por quincena» sin las dos cajas. Va DESPUÉS de leer.css. Solo presentación.
+   Cada quincena: su rótulo (12/600 mayúscula) y tres filas directo sobre la hoja; «Queda» en 17/700 (es el resultado); 24 px entre los dos grupos. */
+#sheet#sheet[data-n=pfquin] .pf-qbox{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 24px!important;box-shadow:none!important}
+#sheet#sheet[data-n=pfquin] .pf-qbox:last-of-type{margin-bottom:0!important}
+#sheet#sheet[data-n=pfquin] .pf-qbox .eyebrow{display:block;font:600 12px/16px var(--cr-ui)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted)!important;margin:0 0 8px!important}
+#sheet#sheet[data-n=pfquin] .pf-qbox .runway{border-top:1px solid var(--cr-hair)!important;padding:14px 0!important;min-height:52px}
+#sheet#sheet[data-n=pfquin] .pf-qbox .runway:last-child :is(span,strong){font-weight:700!important}

@@ -1,0 +1,18 @@
+// Ajustes · grupos que se abren y se cierran (hilo de diseño, 13 nov 01:47Z). EJEMPLO para que Wil lo vea: sin prueba todavía.
+// Va después de ajustes-agrupado.js. El rótulo de cada grupo pasa a ser un botón (aria-expanded) y lo demás del grupo va en .aj-cuerpo.
+// window.AJ_ABIERTOS = lista de grupos abiertos al entrar ('num', 'app', 'datos', 'ayuda').
+// Lo que el usuario abre o cierra se recuerda mientras la página viva (la app vuelve a pintar Ajustes al volver de una hoja o cambiar el tema). En el ejemplo NO vuelve al estado de entrada al salir de Ajustes: eso se decide al construir.
+(() => {
+  const abiertos = new Set(window.AJ_ABIERTOS || []);
+  function plegar() {
+    document.querySelectorAll('#view .aj-grupo').forEach(g => {
+      if (g.dataset.pleg) return; g.dataset.pleg = '1';
+      const h = g.querySelector('.aj-rot'); const b = document.createElement('button'); b.type = 'button'; b.className = 'aj-cab'; b.textContent = h.textContent; h.textContent = ''; h.appendChild(b);
+      const c = document.createElement('div'); c.className = 'aj-cuerpo'; [...g.children].forEach(x => { if (x !== h) c.appendChild(x); }); g.appendChild(c);
+      const pon = a => { b.setAttribute('aria-expanded', a ? 'true' : 'false'); c.hidden = !a; };
+      pon(abiertos.has(g.dataset.g)); b.addEventListener('click', () => { const abrir = c.hidden; abiertos[abrir ? 'add' : 'delete'](g.dataset.g); pon(abrir); });
+    });
+    document.documentElement.dataset.ajustesPlegable = '1';
+  }
+  plegar(); new MutationObserver(plegar).observe(document.querySelector('#view'), { childList: true, subtree: true });
+})();

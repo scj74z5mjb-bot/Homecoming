@@ -1,0 +1,18 @@
+/* Ajustes · «agrupado, con grupos que se abren y se cierran». Ejemplo del hilo de diseño (13 nov 01:47Z, copia en plegable.css.antes-encargo), llevado a maqueta probada en el encargo del 13 nov.
+   Se carga después de ajustes-agrupado.css; plegable.js arma los encabezados. Sin textos nuevos fuera de los tres rótulos aprobados (en plegable.js, ROT). */
+html[data-ajustes-plegable] body.set-mode #view .aj-grupo{margin:0;border-bottom:1px solid var(--cr-hair)}
+html[data-ajustes-plegable] body.set-mode #view .aj-grupo:first-of-type{border-top:1px solid var(--cr-hair)}
+html[data-ajustes-plegable] body.set-mode #view .aj-rot{margin:0;font:inherit;letter-spacing:0;text-transform:none}
+html[data-ajustes-plegable] body.set-mode #view .aj-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:16px 0;margin:0;border:0;background:none;
+  color:var(--cr-ink,#F6F1E7);font:600 17px/24px var(--cr-ui);text-align:left;cursor:pointer}
+html[data-ajustes-plegable] body.set-mode #view .aj-cab::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);opacity:.8}
+html[data-ajustes-plegable] body.set-mode #view .aj-cab[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo{padding:0 0 16px}
+html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo[hidden]{display:none}
+html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo .aj-filas>:last-child{border-bottom:0}
+html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo>.aj-borrar{border-bottom:0;border-top:1px solid var(--cr-hair);margin-top:0}
+/* encargo del 13 nov: anillo de foco visible con teclado (#B5C6FF, el índigo de la hoja oscura; ≥ 3:1 sobre el fondo, medido en plegable-toque2.js).
+   Sin animación: abrir y cerrar es instantáneo; con «reducir movimiento» se asegura que nada se anime. */
+html[data-ajustes-plegable] body.set-mode #view .aj-cab:focus{outline:none}
+html[data-ajustes-plegable] body.set-mode #view .aj-cab:focus-visible{outline:2px solid #B5C6FF;outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html[data-ajustes-plegable] body.set-mode #view .aj-cab,html[data-ajustes-plegable] body.set-mode #view .aj-cab::after,html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo{transition:none!important;animation:none!important}}

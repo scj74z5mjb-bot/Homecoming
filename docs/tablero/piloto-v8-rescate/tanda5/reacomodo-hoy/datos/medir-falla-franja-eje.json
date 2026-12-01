@@ -1,0 +1,73 @@
+{
+ "anchos": [
+  440
+ ],
+ "temas": [
+  "light",
+  "dark"
+ ],
+ "estados": [
+  "base",
+  "todos-pagados"
+ ],
+ "cuenta": {
+  "consola": {
+   "si": 5,
+   "total": 5
+  },
+  "fuera-cortado": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px": {
+   "si": 4,
+   "total": 4
+  },
+  "linea-4px": {
+   "si": 4,
+   "total": 4
+  },
+  "franja-camino": {
+   "si": 0,
+   "total": 4
+  },
+  "espacio-8px-franja": {
+   "si": 4,
+   "total": 4
+  },
+  "toques-44": {
+   "si": 4,
+   "total": 4
+  },
+  "no-se-pierde": {
+   "si": 4,
+   "total": 4
+  },
+  "albaricoque-1": {
+   "si": 4,
+   "total": 4
+  },
+  "paradas=hoja": {
+   "si": 2,
+   "total": 2
+  },
+  "contraste-texto": {
+   "si": 8,
+   "total": 8
+  },
+  "contraste-graficos": {
+   "si": 34,
+   "total": 34
+  }
+ },
+ "total": [
+  77,
+  81
+ ],
+ "fallas": [
+  "franja-camino · camino-desde-arriba·base·light·440 línea de la franja fuera del eje 6.0",
+  "franja-camino · camino-desde-arriba·todos-pagados·light·440 línea de la franja fuera del eje 6.0",
+  "franja-camino · camino-desde-arriba·base·dark·440 línea de la franja fuera del eje 6.0",
+  "franja-camino · camino-desde-arriba·todos-pagados·dark·440 línea de la franja fuera del eje 6.0"
+ ]
+}

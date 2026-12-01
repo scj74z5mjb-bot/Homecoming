@@ -1,0 +1,12 @@
+/* Falla a propósito (solo con FALLA=1, solo en «Anotar en la barra»): para ver fallar medir.js, una por tipo.
+   1) rótulo de la barra cortado (max-width 24 px, overflow hidden) y en gris claro (contraste de día);
+   2) el dibujo casi del color del círculo (contraste del dibujo);
+   3) sin espacio entre el círculo y su rótulo (espacio-lib);
+   4) filas de la hoja de 30 px (toque < 44); 5) la línea chica de la hoja corrida 400 px (fuera de pantalla);
+   6) «Anotar a mano» vuelve a verse en Tu plata (no se pierde nada: se esperaba −1). */
+html[data-lugar] nav.tabs .lg-anotar .lg-dl{display:block;max-width:24px;overflow:hidden;color:#DDD6C8!important}
+html[data-lugar] nav.tabs .lg-anotar .lg-circ{color:#E9A57E}
+html[data-lugar] nav.tabs .tab.lg-anotar{gap:0!important}
+#sheet #sheetBody .an-fila{min-height:30px!important;height:30px;padding:2px 0!important;overflow:hidden}
+#sheet #sheetBody .an-fila .an-s{position:relative;left:400px}
+html[data-lugar] #view [data-action=pf-hand].lg-oculto{display:flex!important}

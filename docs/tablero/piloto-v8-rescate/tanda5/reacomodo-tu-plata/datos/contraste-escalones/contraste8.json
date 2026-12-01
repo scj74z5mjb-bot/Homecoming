@@ -1,0 +1,5233 @@
+{
+ "texto": {
+  "escalones-base-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.19,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323346",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-base-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.12,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#313447",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-base-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.11,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323446",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-base-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-base-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.19,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FBEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-base-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-cero-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.1,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#30344A",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-cero-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.1,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#30344A",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-cero-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.1,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#30344A",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-cero-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-cero-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.18,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FAEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-cero-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.18,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FAEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-gastos-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.19,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323346",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-gastos-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.12,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#313447",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-gastos-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.11,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323446",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-gastos-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-gastos-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.19,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FBEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-gastos-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-largo-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.19,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323346",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-largo-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.12,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#313447",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-largo-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.11,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323446",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-largo-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-largo-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.19,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FBEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-largo-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-negativo-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.1,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#30344A",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-negativo-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.1,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#30344A",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-negativo-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.1,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#30344A",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-negativo-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-negativo-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.18,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FAEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-negativo-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.18,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FAEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.19,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323346",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.12,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#313447",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.11,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323446",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-gastos-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.19,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323346",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-gastos-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.12,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#313447",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-gastos-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.11,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323446",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-gastos-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-gastos-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.19,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FBEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-gastos-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-largo-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.19,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323346",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-largo-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.12,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#313447",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-largo-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.11,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323446",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-largo-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-largo-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.19,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FBEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-largo-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.19,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FBEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-pro-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-ahorro-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.19,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323346",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-ahorro-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.12,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#313447",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-ahorro-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.11,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323446",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-ahorro-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-ahorro-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.19,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FBEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-ahorro-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-anual-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.19,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323346",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-anual-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.12,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#313447",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-anual-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.11,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323446",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-anual-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-anual-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.19,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FBEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-anual-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-deudas-dark-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.19,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323346",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-deudas-dark-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.12,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#313447",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-deudas-dark-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 8.11,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323446",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-deudas-light-320": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-deudas-light-390": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.19,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FBEFE8",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "escalones-sin-deudas-light-440": {
+   "peor": {
+    "t": "Tu mes",
+    "ratio": 6.2,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#FCEFE7",
+    "fs": 12
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {
+  "escalones-base-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.81,
+    "color": "#B5C6FF",
+    "fondo": "#293043",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.9,
+    "color": "#B5C6FF",
+    "fondo": "#1F2737",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.97,
+    "color": "#B5C6FF",
+    "fondo": "#202636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-base-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.86,
+    "color": "#B5C6FF",
+    "fondo": "#202738",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.96,
+    "color": "#B5C6FF",
+    "fondo": "#202637",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-base-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.88,
+    "color": "#B5C6FF",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.91,
+    "color": "#B5C6FF",
+    "fondo": "#1F2736",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-base-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#F6F3F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.99,
+    "color": "#304DB5",
+    "fondo": "#FCF9F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-base-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.99,
+    "color": "#304DB5",
+    "fondo": "#FCF9F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-base-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.96,
+    "color": "#304DB5",
+    "fondo": "#FDF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-cero-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.45,
+    "color": "#B5C6FF",
+    "fondo": "#2C3349",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.64,
+    "color": "#B5C6FF",
+    "fondo": "#2C3146",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.29,
+    "color": "#B5C6FF",
+    "fondo": "#232C40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.75,
+    "color": "#B5C6FF",
+    "fondo": "#212839",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.89,
+    "color": "#B5C6FF",
+    "fondo": "#202736",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-cero-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.43,
+    "color": "#B5C6FF",
+    "fondo": "#2D3349",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.55,
+    "color": "#B5C6FF",
+    "fondo": "#2C3247",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.26,
+    "color": "#B5C6FF",
+    "fondo": "#242C41",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.74,
+    "color": "#B5C6FF",
+    "fondo": "#21283A",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.86,
+    "color": "#B5C6FF",
+    "fondo": "#202738",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-cero-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.43,
+    "color": "#B5C6FF",
+    "fondo": "#2D3349",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.63,
+    "color": "#B5C6FF",
+    "fondo": "#2C3147",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.27,
+    "color": "#B5C6FF",
+    "fondo": "#242C40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.74,
+    "color": "#B5C6FF",
+    "fondo": "#21283A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.86,
+    "color": "#B5C6FF",
+    "fondo": "#202738",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-cero-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.51,
+    "color": "#304DB5",
+    "fondo": "#F5F0EE",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#F8F2EE",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.76,
+    "color": "#304DB5",
+    "fondo": "#F7F5F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.94,
+    "color": "#304DB5",
+    "fondo": "#FBF8F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.94,
+    "color": "#304DB5",
+    "fondo": "#FBF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-cero-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.51,
+    "color": "#304DB5",
+    "fondo": "#F5F0ED",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#F8F2ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.75,
+    "color": "#304DB5",
+    "fondo": "#F6F5F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.89,
+    "color": "#304DB5",
+    "fondo": "#FAF7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-cero-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.51,
+    "color": "#304DB5",
+    "fondo": "#F5F0EE",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#F8F2ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.75,
+    "color": "#304DB5",
+    "fondo": "#F6F5F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.89,
+    "color": "#304DB5",
+    "fondo": "#FAF7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.94,
+    "color": "#304DB5",
+    "fondo": "#FBF8F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-gastos-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.81,
+    "color": "#B5C6FF",
+    "fondo": "#293043",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.72,
+    "color": "#B5C6FF",
+    "fondo": "#21283B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.91,
+    "color": "#B5C6FF",
+    "fondo": "#1F2736",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.97,
+    "color": "#B5C6FF",
+    "fondo": "#202636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-gastos-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.64,
+    "color": "#B5C6FF",
+    "fondo": "#21293B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.9,
+    "color": "#B5C6FF",
+    "fondo": "#1F2737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.96,
+    "color": "#B5C6FF",
+    "fondo": "#202637",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-gastos-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.64,
+    "color": "#B5C6FF",
+    "fondo": "#21293B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.99,
+    "color": "#B5C6FF",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.91,
+    "color": "#B5C6FF",
+    "fondo": "#1F2736",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-gastos-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#F6F3F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.88,
+    "color": "#304DB5",
+    "fondo": "#F9F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.96,
+    "color": "#304DB5",
+    "fondo": "#FDF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.99,
+    "color": "#304DB5",
+    "fondo": "#FCF9F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-gastos-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.88,
+    "color": "#304DB5",
+    "fondo": "#F9F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 7.01,
+    "color": "#304DB5",
+    "fondo": "#FDF9F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.99,
+    "color": "#304DB5",
+    "fondo": "#FCF9F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-gastos-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.88,
+    "color": "#304DB5",
+    "fondo": "#F9F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 7.01,
+    "color": "#304DB5",
+    "fondo": "#FDF9F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.96,
+    "color": "#304DB5",
+    "fondo": "#FDF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-largo-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.66,
+    "color": "#B5C6FF",
+    "fondo": "#2D3142",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.02,
+    "color": "#B5C6FF",
+    "fondo": "#292E3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.62,
+    "color": "#B5C6FF",
+    "fondo": "#232939",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.88,
+    "color": "#B5C6FF",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-largo-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.63,
+    "color": "#B5C6FF",
+    "fondo": "#2E3143",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.09,
+    "color": "#B5C6FF",
+    "fondo": "#292D40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.39,
+    "color": "#B5C6FF",
+    "fondo": "#252B3B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.74,
+    "color": "#B5C6FF",
+    "fondo": "#222838",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-largo-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.64,
+    "color": "#B5C6FF",
+    "fondo": "#2E3142",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.02,
+    "color": "#B5C6FF",
+    "fondo": "#292E3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.39,
+    "color": "#B5C6FF",
+    "fondo": "#252B3B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.74,
+    "color": "#B5C6FF",
+    "fondo": "#222838",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-largo-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#F6F3F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#FDF1E8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.71,
+    "color": "#304DB5",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.85,
+    "color": "#304DB5",
+    "fondo": "#FCF6EE",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.94,
+    "color": "#304DB5",
+    "fondo": "#FCF8EF",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-largo-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#FDF1E8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.7,
+    "color": "#304DB5",
+    "fondo": "#FBF3EC",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.79,
+    "color": "#304DB5",
+    "fondo": "#FBF5ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.9,
+    "color": "#304DB5",
+    "fondo": "#FCF7EF",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-largo-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.59,
+    "color": "#304DB5",
+    "fondo": "#FDF0E8",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.71,
+    "color": "#304DB5",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.79,
+    "color": "#304DB5",
+    "fondo": "#FBF5ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.9,
+    "color": "#304DB5",
+    "fondo": "#FCF7EF",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-negativo-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.45,
+    "color": "#B5C6FF",
+    "fondo": "#2C3349",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.64,
+    "color": "#B5C6FF",
+    "fondo": "#2C3146",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.27,
+    "color": "#B5C6FF",
+    "fondo": "#242C40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.83,
+    "color": "#B5C6FF",
+    "fondo": "#212739",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-negativo-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.43,
+    "color": "#B5C6FF",
+    "fondo": "#2D3349",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.63,
+    "color": "#B5C6FF",
+    "fondo": "#2C3147",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.27,
+    "color": "#B5C6FF",
+    "fondo": "#242C40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.74,
+    "color": "#B5C6FF",
+    "fondo": "#21283A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-negativo-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.49,
+    "color": "#B5C6FF",
+    "fondo": "#2D324A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.63,
+    "color": "#B5C6FF",
+    "fondo": "#2C3147",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.27,
+    "color": "#B5C6FF",
+    "fondo": "#242C40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.75,
+    "color": "#B5C6FF",
+    "fondo": "#212839",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-negativo-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.51,
+    "color": "#304DB5",
+    "fondo": "#F5F0EE",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#F8F2EE",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.76,
+    "color": "#304DB5",
+    "fondo": "#F7F5F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.94,
+    "color": "#304DB5",
+    "fondo": "#FBF8F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-negativo-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.51,
+    "color": "#304DB5",
+    "fondo": "#F5F0ED",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#F8F2EE",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.71,
+    "color": "#304DB5",
+    "fondo": "#F7F4F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.93,
+    "color": "#304DB5",
+    "fondo": "#FAF8F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-negativo-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.51,
+    "color": "#304DB5",
+    "fondo": "#F5F0EE",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#F8F2EE",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.71,
+    "color": "#304DB5",
+    "fondo": "#F7F4F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.88,
+    "color": "#304DB5",
+    "fondo": "#FAF7F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.81,
+    "color": "#B5C6FF",
+    "fondo": "#293043",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.9,
+    "color": "#B5C6FF",
+    "fondo": "#1F2737",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.97,
+    "color": "#B5C6FF",
+    "fondo": "#202636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.86,
+    "color": "#B5C6FF",
+    "fondo": "#202738",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.96,
+    "color": "#B5C6FF",
+    "fondo": "#202637",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.88,
+    "color": "#B5C6FF",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.91,
+    "color": "#B5C6FF",
+    "fondo": "#1F2736",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-gastos-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.81,
+    "color": "#B5C6FF",
+    "fondo": "#293043",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.72,
+    "color": "#B5C6FF",
+    "fondo": "#21283B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.91,
+    "color": "#B5C6FF",
+    "fondo": "#1F2736",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.97,
+    "color": "#B5C6FF",
+    "fondo": "#202636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-gastos-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.64,
+    "color": "#B5C6FF",
+    "fondo": "#21293B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.9,
+    "color": "#B5C6FF",
+    "fondo": "#1F2737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.96,
+    "color": "#B5C6FF",
+    "fondo": "#202637",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-gastos-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.64,
+    "color": "#B5C6FF",
+    "fondo": "#21293B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.99,
+    "color": "#B5C6FF",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.91,
+    "color": "#B5C6FF",
+    "fondo": "#1F2736",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-gastos-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#F6F3F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.88,
+    "color": "#304DB5",
+    "fondo": "#F9F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.96,
+    "color": "#304DB5",
+    "fondo": "#FDF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.99,
+    "color": "#304DB5",
+    "fondo": "#FCF9F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-gastos-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.88,
+    "color": "#304DB5",
+    "fondo": "#F9F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 7.01,
+    "color": "#304DB5",
+    "fondo": "#FDF9F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.99,
+    "color": "#304DB5",
+    "fondo": "#FCF9F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-gastos-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.88,
+    "color": "#304DB5",
+    "fondo": "#F9F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 7.01,
+    "color": "#304DB5",
+    "fondo": "#FDF9F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.96,
+    "color": "#304DB5",
+    "fondo": "#FDF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-largo-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.66,
+    "color": "#B5C6FF",
+    "fondo": "#2D3142",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.23,
+    "color": "#B5C6FF",
+    "fondo": "#282C3D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.83,
+    "color": "#B5C6FF",
+    "fondo": "#222737",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.99,
+    "color": "#B5C6FF",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-largo-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.63,
+    "color": "#B5C6FF",
+    "fondo": "#2E3143",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.21,
+    "color": "#B5C6FF",
+    "fondo": "#282C3E",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.62,
+    "color": "#B5C6FF",
+    "fondo": "#232939",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.88,
+    "color": "#B5C6FF",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-largo-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.64,
+    "color": "#B5C6FF",
+    "fondo": "#2E3142",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.13,
+    "color": "#B5C6FF",
+    "fondo": "#282D3E",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.62,
+    "color": "#B5C6FF",
+    "fondo": "#232939",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.88,
+    "color": "#B5C6FF",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-largo-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#F6F3F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#FDF1E8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.71,
+    "color": "#304DB5",
+    "fondo": "#FBF3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.9,
+    "color": "#304DB5",
+    "fondo": "#FCF7EF",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-largo-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.63,
+    "color": "#304DB5",
+    "fondo": "#FDF1E8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.7,
+    "color": "#304DB5",
+    "fondo": "#FBF3EC",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.85,
+    "color": "#304DB5",
+    "fondo": "#FCF6EE",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F0",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-largo-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.59,
+    "color": "#304DB5",
+    "fondo": "#FDF0E8",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.7,
+    "color": "#304DB5",
+    "fondo": "#FBF3EC",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.85,
+    "color": "#304DB5",
+    "fondo": "#FCF6EE",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.94,
+    "color": "#304DB5",
+    "fondo": "#FCF8EF",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#F6F3F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.99,
+    "color": "#304DB5",
+    "fondo": "#FCF9F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.99,
+    "color": "#304DB5",
+    "fondo": "#FCF9F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-pro-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.96,
+    "color": "#304DB5",
+    "fondo": "#FDF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-ahorro-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.81,
+    "color": "#B5C6FF",
+    "fondo": "#293043",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.96,
+    "color": "#B5C6FF",
+    "fondo": "#202637",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-ahorro-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.99,
+    "color": "#B5C6FF",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-ahorro-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 8.89,
+    "color": "#B5C6FF",
+    "fondo": "#202736",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-ahorro-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#F6F3F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-ahorro-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 7.01,
+    "color": "#304DB5",
+    "fondo": "#FDF9F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-ahorro-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-4-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-anual-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.81,
+    "color": "#B5C6FF",
+    "fondo": "#293043",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.9,
+    "color": "#B5C6FF",
+    "fondo": "#1F2737",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-anual-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.86,
+    "color": "#B5C6FF",
+    "fondo": "#202738",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-anual-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.88,
+    "color": "#B5C6FF",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-anual-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#F6F3F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-anual-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-anual-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-deudas-dark-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.81,
+    "color": "#B5C6FF",
+    "fondo": "#293043",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.6,
+    "color": "#B5C6FF",
+    "fondo": "#22293D",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.83,
+    "color": "#B5C6FF",
+    "fondo": "#212739",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-deudas-dark-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.5,
+    "color": "#B5C6FF",
+    "fondo": "#222A3E",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.74,
+    "color": "#B5C6FF",
+    "fondo": "#21283A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-deudas-dark-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 7.8,
+    "color": "#B5C6FF",
+    "fondo": "#283046",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 7.78,
+    "color": "#B5C6FF",
+    "fondo": "#2A3044",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 8.5,
+    "color": "#B5C6FF",
+    "fondo": "#222A3E",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 8.74,
+    "color": "#B5C6FF",
+    "fondo": "#21283A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.9,
+    "color": "#B5C6FF",
+    "fondo": "#3A4356",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-deudas-light-320": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#F6F3F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.86,
+    "color": "#304DB5",
+    "fondo": "#F8F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.93,
+    "color": "#304DB5",
+    "fondo": "#FAF8F2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-deudas-light-390": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.81,
+    "color": "#304DB5",
+    "fondo": "#F7F6F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.88,
+    "color": "#304DB5",
+    "fondo": "#F9F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "escalones-sin-deudas-light-440": [
+   {
+    "que": "pedazo-0-fondo",
+    "ratio": 6.65,
+    "color": "#304DB5",
+    "fondo": "#F5F3F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-fondo",
+    "ratio": 6.68,
+    "color": "#304DB5",
+    "fondo": "#F9F3ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-1-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-fondo",
+    "ratio": 6.81,
+    "color": "#304DB5",
+    "fondo": "#F7F6F4",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-2-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-fondo",
+    "ratio": 6.88,
+    "color": "#304DB5",
+    "fondo": "#F9F7F3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo-3-raya",
+    "ratio": 5.09,
+    "color": "#304DB5",
+    "fondo": "#DDD6C8",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ]
+ },
+ "costura": {}
+}

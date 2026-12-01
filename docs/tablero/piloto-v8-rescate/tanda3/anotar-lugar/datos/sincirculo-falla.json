@@ -1,0 +1,670 @@
+{
+ "fallas": [
+  "es-dia-320-hoy: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-320-hoy: rótulos en distinta línea de base [548,547]",
+  "es-dia-320-deudas: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-320-deudas: rótulos en distinta línea de base [548,547]",
+  "es-dia-320-tu-plata: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-320-tu-plata: rótulos en distinta línea de base [548,547]",
+  "es-dia-320-progreso: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-320-progreso: rótulos en distinta línea de base [548,547]",
+  "es-dia-390-hoy: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-390-hoy: rótulos en distinta línea de base [820,819]",
+  "es-dia-390-deudas: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-390-deudas: rótulos en distinta línea de base [820,819]",
+  "es-dia-390-tu-plata: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-390-tu-plata: rótulos en distinta línea de base [820,819]",
+  "es-dia-390-progreso: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-390-progreso: rótulos en distinta línea de base [820,819]",
+  "es-dia-440-hoy: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-440-hoy: rótulos en distinta línea de base [932,931]",
+  "es-dia-440-deudas: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-440-deudas: rótulos en distinta línea de base [932,931]",
+  "es-dia-440-tu-plata: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-440-tu-plata: rótulos en distinta línea de base [932,931]",
+  "es-dia-440-progreso: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-dia-440-progreso: rótulos en distinta línea de base [932,931]",
+  "en-dia-320-hoy: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-dia-320-hoy: rótulos en distinta línea de base [548,547]",
+  "en-dia-320-deudas: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-dia-320-deudas: rótulos en distinta línea de base [548,547]",
+  "en-dia-320-tu-plata: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-dia-320-tu-plata: rótulos en distinta línea de base [548,547]",
+  "en-dia-320-progreso: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-dia-320-progreso: rótulos en distinta línea de base [548,547]",
+  "en-dia-440-hoy: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-dia-440-hoy: rótulos en distinta línea de base [932,931]",
+  "en-dia-440-deudas: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-dia-440-deudas: rótulos en distinta línea de base [932,931]",
+  "en-dia-440-tu-plata: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-dia-440-tu-plata: rótulos en distinta línea de base [932,931]",
+  "en-dia-440-progreso: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-dia-440-progreso: rótulos en distinta línea de base [932,931]",
+  "es-noche-320-hoy: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-320-hoy: rótulos en distinta línea de base [548,547]",
+  "es-noche-320-deudas: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-320-deudas: rótulos en distinta línea de base [548,547]",
+  "es-noche-320-tu-plata: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-320-tu-plata: rótulos en distinta línea de base [548,547]",
+  "es-noche-320-progreso: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-320-progreso: rótulos en distinta línea de base [548,547]",
+  "es-noche-390-hoy: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-390-hoy: rótulos en distinta línea de base [820,819]",
+  "es-noche-390-deudas: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-390-deudas: rótulos en distinta línea de base [820,819]",
+  "es-noche-390-tu-plata: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-390-tu-plata: rótulos en distinta línea de base [820,819]",
+  "es-noche-390-progreso: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-390-progreso: rótulos en distinta línea de base [820,819]",
+  "es-noche-440-hoy: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-440-hoy: rótulos en distinta línea de base [932,931]",
+  "es-noche-440-deudas: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-440-deudas: rótulos en distinta línea de base [932,931]",
+  "es-noche-440-tu-plata: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-440-tu-plata: rótulos en distinta línea de base [932,931]",
+  "es-noche-440-progreso: espacio [\"svg | «Anotar» 3 px pegado\"]",
+  "es-noche-440-progreso: rótulos en distinta línea de base [932,931]",
+  "en-noche-320-hoy: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-noche-320-hoy: rótulos en distinta línea de base [548,547]",
+  "en-noche-320-deudas: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-noche-320-deudas: rótulos en distinta línea de base [548,547]",
+  "en-noche-320-tu-plata: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-noche-320-tu-plata: rótulos en distinta línea de base [548,547]",
+  "en-noche-320-progreso: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-noche-320-progreso: rótulos en distinta línea de base [548,547]",
+  "en-noche-440-hoy: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-noche-440-hoy: rótulos en distinta línea de base [932,931]",
+  "en-noche-440-deudas: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-noche-440-deudas: rótulos en distinta línea de base [932,931]",
+  "en-noche-440-tu-plata: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-noche-440-tu-plata: rótulos en distinta línea de base [932,931]",
+  "en-noche-440-progreso: espacio [\"svg | «Log» 3 px pegado\"]",
+  "en-noche-440-progreso: rótulos en distinta línea de base [932,931]",
+  "dia-320: dibujo 1.23:1 (mín 3) #DFD7C9 sobre #F3EDE3",
+  "dia-360: dibujo 1.26:1 (mín 3) #DFD7C9 sobre #F6F0E5",
+  "dia-375: dibujo 1.25:1 (mín 3) #DFD7C9 sobre #F4EFE5",
+  "dia-390: dibujo 1.27:1 (mín 3) #DDD6C8 sobre #F6F0E5",
+  "dia-393: dibujo 1.27:1 (mín 3) #DFD7CA sobre #F7F1E6",
+  "dia-402: dibujo 1.28:1 (mín 3) #DDD6C8 sobre #F6F0E6",
+  "dia-414: dibujo 1.27:1 (mín 3) #DDD6C8 sobre #F5F0E6",
+  "dia-430: dibujo 1.28:1 (mín 3) #DDD6C8 sobre #F6F1E6",
+  "dia-440: dibujo 1.28:1 (mín 3) #DDD6C8 sobre #F6F0E6",
+  "dia-320: rótulo «Anotar» 1.27:1",
+  "dia-360: rótulo «Anotar» 1.27:1",
+  "dia-375: rótulo «Anotar» 1.28:1",
+  "dia-390: rótulo «Anotar» 1.28:1",
+  "dia-393: rótulo «Anotar» 1.28:1",
+  "dia-402: rótulo «Anotar» 1.28:1",
+  "dia-414: rótulo «Anotar» 1.28:1",
+  "dia-430: rótulo «Anotar» 1.28:1",
+  "dia-440: rótulo «Anotar» 1.28:1"
+ ],
+ "altos": {
+  "320": {
+   "antes": 63,
+   "sin": 69
+  },
+  "390": {
+   "antes": 63,
+   "sin": 69
+  },
+  "440": {
+   "antes": 63,
+   "sin": 69
+  }
+ },
+ "peor": {
+  "dibujo de día": {
+   "ratio": 1.23,
+   "color": "#DFD7C9",
+   "fondo": "#F3EDE3",
+   "caso": "dia-320"
+  },
+  "dibujo de noche": {
+   "ratio": 9.51,
+   "color": "#CFC8BB",
+   "fondo": "#1E2231",
+   "caso": "noche-320"
+  },
+  "rótulo de día": {
+   "t": "Anotar",
+   "ratio": 1.27,
+   "minimo": 4.5,
+   "texto": "#DDD6C8",
+   "fondo": "#F6F0E5",
+   "fs": 12,
+   "caso": "dia-320"
+  },
+  "rótulo de noche": {
+   "t": "Hoy",
+   "ratio": 9.1,
+   "minimo": 4.5,
+   "texto": "#202532",
+   "fondo": "#B5C6FF",
+   "fs": 12,
+   "caso": "noche-320"
+  }
+ },
+ "res": {
+  "es-dia-320-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-320-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-320-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-320-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-390-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820,
+    819
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-390-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820,
+    819
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-390-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820,
+    819
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-390-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820,
+    819
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-440-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-440-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-440-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-dia-440-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "en-dia-320-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-dia-320-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-dia-320-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-dia-320-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-dia-440-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-dia-440-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-dia-440-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-dia-440-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "es-noche-320-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-320-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-320-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-320-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-390-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820,
+    819
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-390-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820,
+    819
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-390-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820,
+    819
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-390-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820,
+    819
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-440-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-440-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-440-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "es-noche-440-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Anotar» 3 px pegado"
+   ]
+  },
+  "en-noche-320-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-noche-320-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-noche-320-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-noche-320-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548,
+    547
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-noche-440-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-noche-440-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-noche-440-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  },
+  "en-noche-440-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932,
+    931
+   ],
+   "espacio": [
+    "svg | «Log» 3 px pegado"
+   ]
+  }
+ }
+}

@@ -1,0 +1,358 @@
+[
+ {
+  "id": "orden · base · 440 · dark",
+  "r": "orden",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "reglas": {
+   "fuera": 17,
+   "cortado": 0,
+   "encimado": 0,
+   "espacio": 0,
+   "toque": 0
+  },
+  "largo": {
+   "bloques": 2,
+   "nombres": [
+    "debtsBlk",
+    "planCard"
+   ],
+   "alto": 1399
+  },
+  "cifras": {
+   "₡16,220,000": 1,
+   "₡55,500": 1,
+   "₡620,000": 1,
+   "₡165,000": 1,
+   "₡6,400,000": 1,
+   "₡215,000": 1,
+   "₡9,200,000": 1,
+   "₡520,000": 1,
+   "₡435,500": 1,
+   "₡84,500": 1
+  },
+  "v8": {
+   "largo": {
+    "bloques": 3,
+    "nombres": [
+     "debtsBlk",
+     "planCard",
+     "splitCard"
+    ],
+    "alto": 1804
+   },
+   "cifras": {
+    "₡16,220,000": 1,
+    "₡55,500": 2,
+    "₡620,000": 1,
+    "₡165,000": 2,
+    "₡6,400,000": 1,
+    "₡215,000": 2,
+    "₡9,200,000": 1,
+    "₡520,000": 4,
+    "₡435,500": 1,
+    "₡84,500": 3,
+    "₡140,000": 1
+   },
+   "espacio": 0,
+   "toque": 0,
+   "fuera": 19
+  },
+  "fallas": [
+   [
+    "fuera",
+    [
+     "se desliza a los lados: 480 px",
+     "section#planCard.card «TU PLAN ₡520,000 al mes, a tus» 20…480",
+     "div#planHead «TU PLAN ₡520,000 al mes, a tus» 40…460",
+     "div.eyebrow «TU PLAN» 40…460",
+     "p.money «al mes, a tus deudas» 40…460",
+     "div#planSum.brk.receipt «Tus pagos ₡435,500 Lo de más ₡» 40…460",
+     "div.brk-row «Tus pagos ₡435,500» 40…460",
+     "strong «₡435,500» 390…460",
+     "div.brk-row «Lo de más ₡84,500» 40…460",
+     "strong «₡84,500» 399…460",
+     "p#planOrder.body «Lo de más va a Tarjeta. Termin» 40…460",
+     "div.btnrow.col «Cuánto va a cada deuda este me» 40…460",
+     "button.btn.soft «Cuánto va a cada deuda este me» 40…460",
+     "button.btn.soft «Cambiar mi pago» 40…460",
+     "button.btn «¿Y si…?» 40…460",
+     "div.btnrow «Revisar mi plan paso a paso» 40…460",
+     "button.btn.soft «Revisar mi plan paso a paso» 40…460"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "camino · base · 440 · dark",
+  "r": "camino",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "reglas": {
+   "fuera": 24,
+   "cortado": 0,
+   "encimado": 0,
+   "espacio": 0,
+   "toque": 0
+  },
+  "largo": {
+   "bloques": 2,
+   "nombres": [
+    "planCard",
+    "card.rc-acciones"
+   ],
+   "alto": 1227
+  },
+  "cifras": {
+   "₡16,220,000": 1,
+   "₡520,000": 1,
+   "₡435,500": 1,
+   "₡84,500": 2,
+   "₡140,000": 1,
+   "₡55,500": 1,
+   "₡620,000": 1,
+   "₡165,000": 1,
+   "₡6,400,000": 1,
+   "₡215,000": 1,
+   "₡9,200,000": 1
+  },
+  "v8": {
+   "largo": {
+    "bloques": 3,
+    "nombres": [
+     "debtsBlk",
+     "planCard",
+     "splitCard"
+    ],
+    "alto": 1804
+   },
+   "cifras": {
+    "₡16,220,000": 1,
+    "₡55,500": 2,
+    "₡620,000": 1,
+    "₡165,000": 2,
+    "₡6,400,000": 1,
+    "₡215,000": 2,
+    "₡9,200,000": 1,
+    "₡520,000": 4,
+    "₡435,500": 1,
+    "₡84,500": 3,
+    "₡140,000": 1
+   },
+   "espacio": 0,
+   "toque": 0,
+   "fuera": 19
+  },
+  "fallas": [
+   [
+    "fuera",
+    [
+     "se desliza a los lados: 480 px",
+     "section#planCard.card.rc-camino «TU PLAN ₡520,000 al mes, a tus» 20…480",
+     "div#planHead «TU PLAN ₡520,000 al mes, a tus» 40…460",
+     "div.eyebrow «TU PLAN» 40…460",
+     "div#planSum.brk.receipt «Tus pagos ₡435,500 Lo de más ₡» 40…460",
+     "div.rc-ruta.rc-anima «Tarjeta Este mes ₡140,000 · mí» 40…460",
+     "div#dList.dlist «Tarjeta Este mes ₡140,000 · mí» 40…460",
+     "div.sw-row.rc-parada «Tarjeta Este mes ₡140,000 · mí» 40…460",
+     "button.row-btn.rc-va «Tarjeta Este mes ₡140,000 · mí» 40…460",
+     "small.hint.rc-linea-chica «Este mes ₡140,000 · mínimo ₡55» 80…442",
+     "div.amt «₡620,000» 362…442",
+     "span.chev «›» 454…460",
+     "div.sw-row.rc-parada «Préstamo Popular Este mes ₡165» 40…460",
+     "button.row-btn «Préstamo Popular Este mes ₡165» 40…460",
+     "small.hint.rc-linea-chica «Este mes ₡165,000 · cuota · to» 80…442",
+     "div.amt «₡6,400,000» 347…442",
+     "span.chev «›» 454…460",
+     "div.sw-row.rc-parada «Carro Este mes ₡215,000 · cuot» 40…460",
+     "button.row-btn «Carro Este mes ₡215,000 · cuot» 40…460",
+     "small.hint.rc-linea-chica «Este mes ₡215,000 · cuota · to» 80…442",
+     "div.amt «₡9,200,000» 347…442",
+     "span.chev «›» 454…460",
+     "div.rc-fin «Terminás todo en unos 40 meses» 40…460",
+     "p#planOrder.body «Terminás todo en unos 40 meses» 80…460"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "orden · base · 440 · light",
+  "r": "orden",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "reglas": {
+   "fuera": 17,
+   "cortado": 0,
+   "encimado": 0,
+   "espacio": 0,
+   "toque": 0
+  },
+  "largo": {
+   "bloques": 2,
+   "nombres": [
+    "debtsBlk",
+    "planCard"
+   ],
+   "alto": 1399
+  },
+  "cifras": {
+   "₡16,220,000": 1,
+   "₡55,500": 1,
+   "₡620,000": 1,
+   "₡165,000": 1,
+   "₡6,400,000": 1,
+   "₡215,000": 1,
+   "₡9,200,000": 1,
+   "₡520,000": 1,
+   "₡435,500": 1,
+   "₡84,500": 1
+  },
+  "v8": {
+   "largo": {
+    "bloques": 3,
+    "nombres": [
+     "debtsBlk",
+     "planCard",
+     "splitCard"
+    ],
+    "alto": 1804
+   },
+   "cifras": {
+    "₡16,220,000": 1,
+    "₡55,500": 2,
+    "₡620,000": 1,
+    "₡165,000": 2,
+    "₡6,400,000": 1,
+    "₡215,000": 2,
+    "₡9,200,000": 1,
+    "₡520,000": 4,
+    "₡435,500": 1,
+    "₡84,500": 3,
+    "₡140,000": 1
+   },
+   "espacio": 0,
+   "toque": 0,
+   "fuera": 19
+  },
+  "fallas": [
+   [
+    "fuera",
+    [
+     "se desliza a los lados: 480 px",
+     "section#planCard.card «TU PLAN ₡520,000 al mes, a tus» 20…480",
+     "div#planHead «TU PLAN ₡520,000 al mes, a tus» 40…460",
+     "div.eyebrow «TU PLAN» 40…460",
+     "p.money «al mes, a tus deudas» 40…460",
+     "div#planSum.brk.receipt «Tus pagos ₡435,500 Lo de más ₡» 40…460",
+     "div.brk-row «Tus pagos ₡435,500» 40…460",
+     "strong «₡435,500» 390…460",
+     "div.brk-row «Lo de más ₡84,500» 40…460",
+     "strong «₡84,500» 399…460",
+     "p#planOrder.body «Lo de más va a Tarjeta. Termin» 40…460",
+     "div.btnrow.col «Cuánto va a cada deuda este me» 40…460",
+     "button.btn.soft «Cuánto va a cada deuda este me» 40…460",
+     "button.btn.soft «Cambiar mi pago» 40…460",
+     "button.btn «¿Y si…?» 40…460",
+     "div.btnrow «Revisar mi plan paso a paso» 40…460",
+     "button.btn.soft «Revisar mi plan paso a paso» 40…460"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "camino · base · 440 · light",
+  "r": "camino",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "reglas": {
+   "fuera": 24,
+   "cortado": 0,
+   "encimado": 0,
+   "espacio": 0,
+   "toque": 0
+  },
+  "largo": {
+   "bloques": 2,
+   "nombres": [
+    "planCard",
+    "card.rc-acciones"
+   ],
+   "alto": 1227
+  },
+  "cifras": {
+   "₡16,220,000": 1,
+   "₡520,000": 1,
+   "₡435,500": 1,
+   "₡84,500": 2,
+   "₡140,000": 1,
+   "₡55,500": 1,
+   "₡620,000": 1,
+   "₡165,000": 1,
+   "₡6,400,000": 1,
+   "₡215,000": 1,
+   "₡9,200,000": 1
+  },
+  "v8": {
+   "largo": {
+    "bloques": 3,
+    "nombres": [
+     "debtsBlk",
+     "planCard",
+     "splitCard"
+    ],
+    "alto": 1804
+   },
+   "cifras": {
+    "₡16,220,000": 1,
+    "₡55,500": 2,
+    "₡620,000": 1,
+    "₡165,000": 2,
+    "₡6,400,000": 1,
+    "₡215,000": 2,
+    "₡9,200,000": 1,
+    "₡520,000": 4,
+    "₡435,500": 1,
+    "₡84,500": 3,
+    "₡140,000": 1
+   },
+   "espacio": 0,
+   "toque": 0,
+   "fuera": 19
+  },
+  "fallas": [
+   [
+    "fuera",
+    [
+     "se desliza a los lados: 480 px",
+     "section#planCard.card.rc-camino «TU PLAN ₡520,000 al mes, a tus» 20…480",
+     "div#planHead «TU PLAN ₡520,000 al mes, a tus» 40…460",
+     "div.eyebrow «TU PLAN» 40…460",
+     "div#planSum.brk.receipt «Tus pagos ₡435,500 Lo de más ₡» 40…460",
+     "div.rc-ruta.rc-anima «Tarjeta Este mes ₡140,000 · mí» 40…460",
+     "div#dList.dlist «Tarjeta Este mes ₡140,000 · mí» 40…460",
+     "div.sw-row.rc-parada «Tarjeta Este mes ₡140,000 · mí» 40…460",
+     "button.row-btn.rc-va «Tarjeta Este mes ₡140,000 · mí» 40…460",
+     "small.hint.rc-linea-chica «Este mes ₡140,000 · mínimo ₡55» 80…442",
+     "div.amt «₡620,000» 362…442",
+     "span.chev «›» 454…460",
+     "div.sw-row.rc-parada «Préstamo Popular Este mes ₡165» 40…460",
+     "button.row-btn «Préstamo Popular Este mes ₡165» 40…460",
+     "small.hint.rc-linea-chica «Este mes ₡165,000 · cuota · to» 80…442",
+     "div.amt «₡6,400,000» 347…442",
+     "span.chev «›» 454…460",
+     "div.sw-row.rc-parada «Carro Este mes ₡215,000 · cuot» 40…460",
+     "button.row-btn «Carro Este mes ₡215,000 · cuot» 40…460",
+     "small.hint.rc-linea-chica «Este mes ₡215,000 · cuota · to» 80…442",
+     "div.amt «₡9,200,000» 347…442",
+     "span.chev «›» 454…460",
+     "div.rc-fin «Terminás todo en unos 40 meses» 40…460",
+     "p#planOrder.body «Terminás todo en unos 40 meses» 80…460"
+    ]
+   ]
+  ]
+ }
+]

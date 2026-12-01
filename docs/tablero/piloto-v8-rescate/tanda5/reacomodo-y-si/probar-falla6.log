@@ -1,0 +1,14 @@
+OK    los mismos datos que las cajitas de la v8: 20 de 20
+OK    la respuesta grande es la que toca: 20 de 20
+OK    ningún texto que la v8 no pinte: 22 de 22
+OK    ningún texto de la v8 se pierde: 22 de 22
+OK    nada fuera de la pantalla: 22 de 22
+OK    toques de 44 o más: 22 de 22
+FALLA 8 px o más entre bloques: 11 de 22 [{"ib":"base·extra·50000·440·respuesta-arriba·deslizador","pegados":[["wRes","sheetT",4]]},{"ib":"base·extra·300000·440·respuesta-arriba·deslizador","pegados":[["wRes","sheetT",4]]},{"ib":"base·extra·1250000·440·respuesta-arriba·deslizador","pegados":[["wRes","sheetT",4]]}]
+OK    «La respuesta arriba» lleva deslizador: 10 de 10
+OK    el deslizador no pasa de lo que se debe: 4 de 4
+FALLA la pregunta va antes que la respuesta, y el monto después: 0 de 11 [{"ib":"base·extra·50000·440·respuesta-arriba·deslizador","orden":{"alto":956,"preg":367,"res":88,"campo":814}},{"ib":"base·extra·300000·440·respuesta-arriba·deslizador","orden":{"alto":956,"preg":402,"res":88,"campo":814}},{"ib":"base·extra·1250000·440·respuesta-arriba·deslizador","orden":{"alto":956,"preg":465,"res":88,"campo":814}}]
+OK    el deslizador da lo mismo que escribir: 9 de 9
+OK    sin cajitas en la v8, la capa no inventa respuesta: 2 de 2
+errores de consola: 0
+salida 1

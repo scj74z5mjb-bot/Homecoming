@@ -1,0 +1,21 @@
+ancho 440 listo 2026-11-14T09:22:47.555Z
+== resultado (sabotaje: nuevo) · anchos 440 · temas light, dark · 2 estados
+consola              13 de 13
+fuera-cortado        12 de 12
+espacio-8px          12 de 12
+toques-44            12 de 12
+no-se-pierde         0 de 12
+albaricoque-1        12 de 12
+linea-4px            8 de 8
+paradas=hoja         4 de 4
+contraste-texto      12 de 12
+contraste-graficos   46 de 46
+TODO                 131 de 143
+
+-- no-se-pierde: 12 fallas; las primeras:
+  no-se-pierde · hoy-ordenado·base·light·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡99,999"] · la lista dice que entra y no entró: []
+  no-se-pierde · hoy-ordenado·uno-pagado·light·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡99,999"] · la lista dice que entra y no entró: []
+  no-se-pierde · hoy-ordenado·base·dark·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡99,999"] · la lista dice que entra y no entró: []
+  no-se-pierde · hoy-ordenado·uno-pagado·dark·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡99,999"] · la lista dice que entra y no entró: []
+  no-se-pierde · mes-en-el-camino·base·light·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡99,999"] · la lista dice que entra y no entró: []
+  no-se-pierde · mes-en-el-camino·uno-pagado·light·440 sale sin permiso: [] · la lista dice que sale y no salió: [] · entra sin permiso: ["₡99,999"] · la lista dice que entra y no entró: []

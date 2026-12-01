@@ -1,0 +1,31 @@
+OK    cada fila de «Tu mes» con monto lleva su barrita y su porcentaje: 56 de 56
+OK    la fila sin monto sigue a la vista con su nombre y su frase, y solo sale en los casos donde toca: 56 de 56
+OK    el porcentaje va con espacio en español y sin espacio en inglés: 56 de 56
+OK    el diccionario dice las frases que Wil vio al votar: 56 de 56
+FALLA cuando alcanza, la franja queda como antes: «Lo que te queda este mes.» arriba y «Lo que te queda» bajo el número: 0 de 36 [{"id":"base·440·día","fq":{"lead":"No alcanza por","leadBajo":132,"numArriba":164,"chicos":[],"savLead":"Lo que te queda este mes.","mnShort":"No alcanza por","mnLeft":"Lo que te queda"}},{"id":"gastos·440·día","fq":{"lead":"No alcanza por","leadBajo":132,"numArriba":164,"chicos":[],"savLead":"Lo que te queda este mes.","mnShort":"No alcanza por","mnLeft":"Lo que te queda"}},{"id":"sin-ahorro·440·día","fq":{"lead":"No alcanza por","leadBajo":132,"numArriba":164,"chicos":[],"savLead":"Lo que te queda este mes.","mnShort":"No alcanza por","mnLeft":"Lo que te queda"}}]
+OK    el rótulo «% de lo que te llega» sale una vez, en el renglón del título, a 8 px o más de él, en un renglón, dentro de la pantalla y alineado con los porcentajes: 56 de 56
+OK    el rótulo se lee: contraste de 4,5 o más: 56 de 56
+OK    «Te llega al mes» va llena y dice «100 %»: 56 de 56
+OK    el riel mide lo mismo en todas las filas (salvo con un porcentaje de cuatro cifras, que lo acorta): 216 de 216
+OK    el porcentaje sale del monto de su fila y de lo que te llega: 216 de 216
+OK    la barrita empieza en cero (±1 px): 216 de 216
+OK    el ancho de la barrita sale del monto de su fila (±1 px; mínimo 4): 216 de 216
+OK    el porcentaje no toca otro texto de la fila: 216 de 216
+OK    el porcentaje queda a 8 px o más de su barrita: 216 de 216
+OK    el porcentaje se lee: contraste de 4,5 o más: 216 de 216
+OK    nada del porcentaje fuera de la pantalla: 56 de 56
+OK    lo que te llega menos las filas da el número pintado arriba: 52 de 52
+OK    cuando no alcanza, «No alcanza por» va bajo el título, antes del número, y el rótulo chico no sale: 16 de 16
+OK    una fila sin monto no lleva barrita ni porcentaje: 12 de 12
+OK    una fila con plata que redondea a cero dice «<1 %»: 16 de 16
+OK    una fila mayor que lo que te llega dice su porcentaje real (más de 100): 24 de 24
+OK    un porcentaje de cuatro cifras va en un solo renglón: 4 de 4
+OK    los casos en inglés corren en inglés: 8 de 8
+FALLA sin número arriba, la franja dice «Lo que te queda este mes.»: 0 de 4 [{"id":"basico-sin-anotar·440·día","fq":{"lead":"No alcanza por","leadBajo":132,"numArriba":null,"chicos":[],"savLead":"Lo que te queda este mes.","mnShort":"No alcanza por","mnLeft":"Lo que te queda"}},{"id":"basico-sin-anotar·440·noche","fq":{"lead":"No alcanza por","leadBajo":132,"numArriba":null,"chicos":[],"savLead":"Lo que te queda este mes.","mnShort":"No alcanza por","mnLeft":"Lo que te queda"}},{"id":"basico-sin-anotar·320·día","fq":{"lead":"No alcanza por","leadBajo":132,"numArriba":null,"chicos":[],"savLead":"Lo que te queda este mes.","mnShort":"No alcanza por","mnLeft":"Lo que te queda"}}]
+OJO   los porcentajes más lo que te queda no suman 100: 20 · negativo suma 103 | pasado suma 352 | mil-por-ciento suma 1761 | ingles-no-alcanza suma 352 | mitad-14-5 suma 101
+OJO   filas sin monto: 12 · sin-ahorro Ahorro de emergencia Por apart | basico-sin-anotar Lo básico Anotar lo básico | apartado-sin-monto Ahorro de emergencia Apartado 
+OJO   fila que pasa de 100 %: 24 · pasado Lo básico 800000 de 400000 dice 200 % | pasado Tus deudas Por pagar 520000 de 400000 dice 130 % | mil-por-ciento Lo básico 800000 de 80000 dice 1000 % | mil-por-ciento Tus deudas Por pagar 520000 de 80000 dice 650 % | ingles-no-alcanza Essentials 800000 de 400000 dice 200% | ingles-no-alcanza Your debts To pay 520000 de 400000 dice 130%
+OJO   sin número arriba (no se compara): 4 · basico-sin-anotar
+errores de consola: 0
+salida 1
+Sat Nov 14 10:22:18 UTC 2026

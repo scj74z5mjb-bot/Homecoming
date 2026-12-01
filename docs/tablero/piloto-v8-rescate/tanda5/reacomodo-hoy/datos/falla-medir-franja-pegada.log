@@ -1,0 +1,19 @@
+ancho 440 listo 2026-11-14T10:43:39.286Z
+== resultado (sabotaje: franja-pegada) · anchos 440 · temas light, dark · 2 estados
+consola              5 de 5
+fuera-cortado        4 de 4
+espacio-8px          4 de 4
+linea-4px            4 de 4
+franja-camino        2 de 4
+espacio-8px-franja   4 de 4
+toques-44            4 de 4
+no-se-pierde         4 de 4
+albaricoque-1        4 de 4
+paradas=hoja         2 de 2
+contraste-texto      8 de 8
+contraste-graficos   34 de 34
+TODO                 79 de 81
+
+-- franja-camino: 2 fallas; las primeras:
+  franja-camino · camino-desde-arriba·base·light·440 «₡140,000» a 3.0 px de la marca
+  franja-camino · camino-desde-arriba·base·dark·440 «₡140,000» a 3.0 px de la marca

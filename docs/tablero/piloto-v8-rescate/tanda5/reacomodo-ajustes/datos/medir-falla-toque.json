@@ -1,0 +1,71 @@
+{
+ "cuenta": {
+  "fila-22-entrada": {
+   "si": 1,
+   "total": 1
+  },
+  "fuera-cortado": {
+   "si": 6,
+   "total": 6
+  },
+  "espacio-8px": {
+   "si": 6,
+   "total": 6
+  },
+  "toques-44": {
+   "si": 4,
+   "total": 6
+  },
+  "filas-mismo-alto": {
+   "si": 0,
+   "total": 2
+  },
+  "no-se-pierde": {
+   "si": 3,
+   "total": 3
+  },
+  "consola": {
+   "si": 6,
+   "total": 6
+  },
+  "seis-datos-y-tres-filas": {
+   "si": 1,
+   "total": 1
+  },
+  "una-pantalla-440x956": {
+   "si": 1,
+   "total": 1
+  },
+  "abre-su-pantalla": {
+   "si": 3,
+   "total": 3
+  },
+  "atras-vuelve-a-ajustes": {
+   "si": 3,
+   "total": 3
+  },
+  "contraste-texto": {
+   "si": 6,
+   "total": 6
+  }
+ },
+ "fallas": [
+  "toques-44 · ajustes-una-vez·base·light·440·entrada door wrapv[sal] 400.0×31.0 | door wrapv[pay] 400.0×31.0 | door wrapv[hrs] 400.0×31.0 | door wrapv[ess] 400.0×31.0",
+  "filas-mismo-alto · ajustes-una-vez·base·light·440·entrada Lo que te llega al mes₡1=31 | Día de pago24›=31 | Horas que trabajás a la =31 | Lo básico al mes₡800,000=31 | Ahorro al mes₡60,000›=30 formas:1",
+  "toques-44 · ajustes-una-vez·base·light·440·abiertos door wrapv[sal] 400.0×31.0 | door wrapv[pay] 400.0×31.0 | door wrapv[hrs] 400.0×31.0 | door wrapv[ess] 400.0×31.0",
+  "filas-mismo-alto · ajustes-una-vez·base·light·440·abiertos Lo que te llega al mes₡1=31 | Día de pago24›=31 | Horas que trabajás a la =31 | Lo básico al mes₡800,000=31 | Ahorro al mes₡60,000›=30 | Cómo te llamoWil›=31 | IdiomaEspañol›=31 | TemaClaro›=31 | Moneda₡›=30 | Datos de ejemploTarjeta,=31 formas:2"
+ ],
+ "total": [
+  40,
+  44
+ ],
+ "peorContraste": {
+  "t": "Borrar todo y empezar de cero",
+  "ratio": 4.72,
+  "minimo": 4.5,
+  "texto": "#F47C7C",
+  "fondo": "#2D3449",
+  "fs": 17,
+  "caso": "ajustes-una-vez-base-light-440-abiertos"
+ }
+}

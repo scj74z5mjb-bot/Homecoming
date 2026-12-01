@@ -1,0 +1,533 @@
+{
+ "p-b1-en-noche-q1": {
+  "label": "Amount",
+  "valor": "5,632,000",
+  "pos": {
+   ".bv-bloque": [
+    292,
+    416
+   ],
+   "[data-action=\"onb-next\"]": [
+    440,
+    496
+   ]
+  },
+  "fuera": []
+ },
+ "p-b1-en-noche-q3": {
+  "fuera": [],
+  "filas": [
+   [
+    320,
+    56
+   ],
+   [
+    320,
+    56
+   ]
+  ]
+ },
+ "p-b1-en-noche-campo": {
+  "valor": "3,200",
+  "label": "How much do you owe today?",
+  "pos": {
+   "#wBalWrap": [
+    482,
+    608
+   ],
+   "#wName": [
+    430,
+    482
+   ],
+   "#wAprWrap": [
+    608,
+    804
+   ],
+   "#wMinH": [
+    912,
+    930
+   ],
+   ".two": [
+    824,
+    904
+   ]
+  },
+  "scroll": 0,
+  "fuera": [],
+  "filas": [
+   [
+    "wMin",
+    852,
+    52
+   ],
+   [
+    "wDue",
+    852,
+    52
+   ]
+  ]
+ },
+ "p-b1-en-noche-guardado": {
+  "txt": "‹ Back STEP 1 OF 4 · YOUR DEBTS Debt 2 One at a time. Rounded is fine. Already written down: Credit card · ₡3,200 Remove Tap one to edit it. Type Card Loan Installment purchase Card: minimum payment. Loan: fixed installm",
+  "deuda": [
+   [
+    "Credit card",
+    3200,
+    95,
+    3
+   ]
+  ],
+  "err": []
+ },
+ "p-b1-es-320-q1": {
+  "label": "Monto",
+  "valor": "2,480,000",
+  "pos": {
+   ".bv-bloque": [
+    296,
+    412
+   ],
+   "[data-action=\"onb-next\"]": [
+    436,
+    492
+   ]
+  },
+  "fuera": []
+ },
+ "p-b1-es-320-q3": {
+  "fuera": [],
+  "filas": [
+   [
+    320,
+    56
+   ],
+   [
+    320,
+    56
+   ]
+  ]
+ },
+ "p-b1-es-320-campo": {
+  "valor": "680,000",
+  "label": "¿Cuánto debés hoy?",
+  "pos": {
+   "#wBalWrap": [
+    486,
+    612
+   ],
+   "#wName": [
+    434,
+    486
+   ],
+   "#wAprWrap": [
+    612,
+    808
+   ],
+   "#wMinH": [
+    936,
+    954
+   ],
+   ".two": [
+    828,
+    928
+   ]
+  },
+  "scroll": 0,
+  "fuera": [],
+  "filas": [
+   [
+    "wMin",
+    876,
+    52
+   ],
+   [
+    "wDue",
+    876,
+    52
+   ]
+  ]
+ },
+ "p-b1-es-320-guardado": {
+  "txt": "‹ Atrás PASO 1 DE 4 · TUS DEUDAS Deuda 2 Una por una. Redondeado sirve. Ya anotaste: Tarjeta · ₡680,000 Quitar Tocá una para editarla. Tipo Tarjeta Préstamo Compra a cuotas Tarjeta: pago mínimo. Préstamo: cuota fija. Com",
+  "deuda": [
+   [
+    "Tarjeta",
+    680000,
+    34000,
+    20
+   ]
+  ],
+  "err": []
+ },
+ "p-b1-es-q1": {
+  "label": "Monto",
+  "valor": "2,480,000",
+  "pos": {
+   ".bv-bloque": [
+    238,
+    362
+   ],
+   "[data-action=\"onb-next\"]": [
+    386,
+    442
+   ]
+  },
+  "fuera": []
+ },
+ "p-b1-es-q3": {
+  "fuera": [],
+  "filas": [
+   [
+    286,
+    56
+   ],
+   [
+    286,
+    56
+   ]
+  ]
+ },
+ "p-b1-es-campo": {
+  "valor": "680,000",
+  "label": "¿Cuánto debés hoy?",
+  "pos": {
+   "#wBalWrap": [
+    482,
+    608
+   ],
+   "#wName": [
+    430,
+    482
+   ],
+   "#wAprWrap": [
+    608,
+    804
+   ],
+   "#wMinH": [
+    912,
+    930
+   ],
+   ".two": [
+    824,
+    904
+   ]
+  },
+  "scroll": 0,
+  "fuera": [],
+  "filas": [
+   [
+    "wMin",
+    852,
+    52
+   ],
+   [
+    "wDue",
+    852,
+    52
+   ]
+  ]
+ },
+ "p-b1-es-guardado": {
+  "txt": "‹ Atrás PASO 1 DE 4 · TUS DEUDAS Deuda 2 Una por una. Redondeado sirve. Ya anotaste: Tarjeta · ₡680,000 Quitar Tocá una para editarla. Tipo Tarjeta Préstamo Compra a cuotas Tarjeta: pago mínimo. Préstamo: cuota fija. Com",
+  "deuda": [
+   [
+    "Tarjeta",
+    680000,
+    34000,
+    20
+   ]
+  ],
+  "err": []
+ },
+ "p-b2-en-noche-q1": {
+  "label": "Amount",
+  "valor": "5,632,000",
+  "pos": {
+   ".bv-bloque": [
+    292,
+    416
+   ],
+   "[data-action=\"onb-next\"]": [
+    440,
+    496
+   ]
+  },
+  "fuera": []
+ },
+ "p-b2-en-noche-hoja": {
+  "txt": "Currency ₡ $ € £ MX$ Only the symbol changes. Nothing is converted. Back",
+  "pos": {
+   "#sheet": [
+    712,
+    956
+   ]
+  }
+ },
+ "p-b2-en-noche-dolar": {
+  "cur": "$",
+  "valor": "5,632,000",
+  "hoja": true
+ },
+ "p-b2-en-noche-vuelta": {
+  "valor": "5,632,000"
+ },
+ "p-b2-en-noche-q3": {
+  "fuera": [],
+  "filas": [
+   [
+    320,
+    56
+   ],
+   [
+    320,
+    56
+   ]
+  ]
+ },
+ "p-b2-en-noche-campo": {
+  "valor": "3,200",
+  "label": "How much do you owe today?",
+  "pos": {
+   "#wBalWrap": [
+    482,
+    608
+   ],
+   "#wName": [
+    430,
+    482
+   ],
+   "#wAprWrap": [
+    608,
+    804
+   ],
+   "#wMinH": [
+    912,
+    930
+   ],
+   ".two": [
+    824,
+    904
+   ]
+  },
+  "scroll": 0,
+  "fuera": [],
+  "filas": [
+   [
+    "wMin",
+    852,
+    52
+   ],
+   [
+    "wDue",
+    852,
+    52
+   ]
+  ]
+ },
+ "p-b2-en-noche-guardado": {
+  "txt": "‹ Back STEP 1 OF 4 · YOUR DEBTS Debt 2 One at a time. Rounded is fine. Already written down: Credit card · ₡3,200 Remove Tap one to edit it. Type Card Loan Installment purchase Card: minimum payment. Loan: fixed installm",
+  "deuda": [
+   [
+    "Credit card",
+    3200,
+    95,
+    3
+   ]
+  ],
+  "err": []
+ },
+ "p-b2-es-320-q1": {
+  "label": "Monto",
+  "valor": "2,480,000",
+  "pos": {
+   ".bv-bloque": [
+    296,
+    412
+   ],
+   "[data-action=\"onb-next\"]": [
+    436,
+    492
+   ]
+  },
+  "fuera": []
+ },
+ "p-b2-es-320-hoja": {
+  "txt": "Moneda ₡ $ € £ MX$ Solo cambia el símbolo. No se convierte nada. Atrás",
+  "pos": {
+   "#sheet": [
+    698,
+    956
+   ]
+  }
+ },
+ "p-b2-es-320-dolar": {
+  "cur": "$",
+  "valor": "2,480,000",
+  "hoja": true
+ },
+ "p-b2-es-320-vuelta": {
+  "valor": "2,480,000"
+ },
+ "p-b2-es-320-q3": {
+  "fuera": [],
+  "filas": [
+   [
+    320,
+    56
+   ],
+   [
+    320,
+    56
+   ]
+  ]
+ },
+ "p-b2-es-320-campo": {
+  "valor": "680,000",
+  "label": "¿Cuánto debés hoy?",
+  "pos": {
+   "#wBalWrap": [
+    486,
+    612
+   ],
+   "#wName": [
+    434,
+    486
+   ],
+   "#wAprWrap": [
+    612,
+    808
+   ],
+   "#wMinH": [
+    936,
+    954
+   ],
+   ".two": [
+    828,
+    928
+   ]
+  },
+  "scroll": 0,
+  "fuera": [],
+  "filas": [
+   [
+    "wMin",
+    876,
+    52
+   ],
+   [
+    "wDue",
+    876,
+    52
+   ]
+  ]
+ },
+ "p-b2-es-320-guardado": {
+  "txt": "‹ Atrás PASO 1 DE 4 · TUS DEUDAS Deuda 2 Una por una. Redondeado sirve. Ya anotaste: Tarjeta · ₡680,000 Quitar Tocá una para editarla. Tipo Tarjeta Préstamo Compra a cuotas Tarjeta: pago mínimo. Préstamo: cuota fija. Com",
+  "deuda": [
+   [
+    "Tarjeta",
+    680000,
+    34000,
+    20
+   ]
+  ],
+  "err": []
+ },
+ "p-b2-es-q1": {
+  "label": "Monto",
+  "valor": "2,480,000",
+  "pos": {
+   ".bv-bloque": [
+    238,
+    362
+   ],
+   "[data-action=\"onb-next\"]": [
+    386,
+    442
+   ]
+  },
+  "fuera": []
+ },
+ "p-b2-es-hoja": {
+  "txt": "Moneda ₡ $ € £ MX$ Solo cambia el símbolo. No se convierte nada. Atrás",
+  "pos": {
+   "#sheet": [
+    712,
+    956
+   ]
+  }
+ },
+ "p-b2-es-dolar": {
+  "cur": "$",
+  "valor": "2,480,000",
+  "hoja": true
+ },
+ "p-b2-es-vuelta": {
+  "valor": "2,480,000"
+ },
+ "p-b2-es-q3": {
+  "fuera": [],
+  "filas": [
+   [
+    286,
+    56
+   ],
+   [
+    286,
+    56
+   ]
+  ]
+ },
+ "p-b2-es-campo": {
+  "valor": "680,000",
+  "label": "¿Cuánto debés hoy?",
+  "pos": {
+   "#wBalWrap": [
+    482,
+    608
+   ],
+   "#wName": [
+    430,
+    482
+   ],
+   "#wAprWrap": [
+    608,
+    804
+   ],
+   "#wMinH": [
+    912,
+    930
+   ],
+   ".two": [
+    824,
+    904
+   ]
+  },
+  "scroll": 0,
+  "fuera": [],
+  "filas": [
+   [
+    "wMin",
+    852,
+    52
+   ],
+   [
+    "wDue",
+    852,
+    52
+   ]
+  ]
+ },
+ "p-b2-es-guardado": {
+  "txt": "‹ Atrás PASO 1 DE 4 · TUS DEUDAS Deuda 2 Una por una. Redondeado sirve. Ya anotaste: Tarjeta · ₡680,000 Quitar Tocá una para editarla. Tipo Tarjeta Préstamo Compra a cuotas Tarjeta: pago mínimo. Préstamo: cuota fija. Com",
+  "deuda": [
+   [
+    "Tarjeta",
+    680000,
+    34000,
+    20
+   ]
+  ],
+  "err": []
+ }
+}

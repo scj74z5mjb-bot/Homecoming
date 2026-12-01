@@ -1,0 +1,41 @@
+ancho 440 listo
+/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/reac-tp/contraste-tp.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+== resultado (sabotaje: encima)
+fuera-cortado        8 de 8
+espacio-8px          2 de 8
+toques-44            4 de 8
+no-se-pierde         8 de 8
+llega-a-destino      16 de 16
+consola              8 de 8
+contraste-texto      4 de 8
+contraste-graficos   34 de 40
+
+-- espacio-8px: 6 fallas; las primeras:
+  espacio-8px · una-cuenta·pro-gastos·light·440 encimado div.bar.bg-big / «Lo básico» -6px | encimado div.bar.bg-big / «−₡800,000» -6px | encimado i / «Lo básico» -6px
+  espacio-8px · una-cuenta·pro-gastos·dark·440 encimado div.bar.bg-big / «Lo básico» -6px | encimado div.bar.bg-big / «−₡800,000» -6px | encimado i / «Lo básico» -6px
+  espacio-8px · mes-en-barra·base·light·440 encimado i.reac-seg.reac-s-ess / «Tu mes» -3px
+  espacio-8px · mes-en-barra·pro-gastos·light·440 encimado div.bar.bg-big / «Lo básico» -6px | encimado div.bar.bg-big / «−₡800,000» -6px | encimado i / «Lo básico» -6px
+  espacio-8px · mes-en-barra·base·dark·440 encimado i.reac-seg.reac-s-ess / «Tu mes» -3px
+  espacio-8px · mes-en-barra·pro-gastos·dark·440 encimado div.bar.bg-big / «Lo básico» -6px | encimado div.bar.bg-big / «−₡800,000» -6px | encimado i / «Lo básico» -6px
+
+-- toques-44: 4 fallas; las primeras:
+  toques-44 · mes-en-barra·base·light·440 reac-toque[yr] 15.0×44.0
+  toques-44 · mes-en-barra·pro-gastos·light·440 reac-toque[yr] 15.0×44.0
+  toques-44 · mes-en-barra·base·dark·440 reac-toque[yr] 15.0×44.0
+  toques-44 · mes-en-barra·pro-gastos·dark·440 reac-toque[yr] 15.0×44.0
+
+-- contraste-texto: 4 fallas; las primeras:
+  contraste-texto · mes-en-barra-pro-gastos-dark-440 «Lo básico» 1.49
+  contraste-texto · mes-en-barra-pro-gastos-light-440 «Lo básico» 1.92
+  contraste-texto · una-cuenta-pro-gastos-dark-440 «Lo básico» 1.49
+  contraste-texto · una-cuenta-pro-gastos-light-440 «Lo básico» 1.92
+
+-- contraste-graficos: 6 fallas; las primeras:
+  contraste-graficos · mes-en-barra-base-light-440 reac-s-left 1.56 (#F1B38C sobre #FBEBE0)
+  contraste-graficos · mes-en-barra-pro-gastos-dark-440 barra-basico 1.49 (#B5C6FF sobre #F6F1E7)
+  contraste-graficos · mes-en-barra-pro-gastos-light-440 reac-s-left 1.56 (#F1B38C sobre #FBEBE0)
+  contraste-graficos · mes-en-barra-pro-gastos-light-440 barra-basico 1.92 (#304DB5 sobre #252B3A)
+  contraste-graficos · una-cuenta-pro-gastos-dark-440 barra-basico 1.49 (#B5C6FF sobre #F6F1E7)
+  contraste-graficos · una-cuenta-pro-gastos-light-440 barra-basico 1.92 (#304DB5 sobre #252B3A)
+salida 1

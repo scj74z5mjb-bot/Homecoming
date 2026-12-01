@@ -1,0 +1,103 @@
+320 dia largo: 2 estados · 0 fallas hasta ahora · 28 s
+320 dia uno: 3 estados · 0 fallas hasta ahora · 65 s
+320 dia seis: 2 estados · 0 fallas hasta ahora · 94 s
+320 dia base: 12 estados · 0 fallas hasta ahora · 129 s
+320 noche largo: 2 estados · 0 fallas hasta ahora · 156 s
+320 noche uno: 3 estados · 0 fallas hasta ahora · 194 s
+320 noche base: 12 estados · 0 fallas hasta ahora · 223 s
+320 noche seis: 2 estados · 0 fallas hasta ahora · 223 s
+360 dia largo: 2 estados · 0 fallas hasta ahora · 246 s
+360 dia uno: 3 estados · 0 fallas hasta ahora · 277 s
+360 dia seis: 2 estados · 0 fallas hasta ahora · 302 s
+360 dia base: 12 estados · 0 fallas hasta ahora · 346 s
+360 noche largo: 2 estados · 0 fallas hasta ahora · 370 s
+360 noche uno: 3 estados · 0 fallas hasta ahora · 404 s
+360 noche seis: 2 estados · 0 fallas hasta ahora · 427 s
+360 noche base: 12 estados · 0 fallas hasta ahora · 427 s
+375 dia largo: 2 estados · 0 fallas hasta ahora · 455 s
+375 dia uno: 3 estados · 0 fallas hasta ahora · 494 s
+375 dia seis: 2 estados · 0 fallas hasta ahora · 523 s
+375 dia base: 12 estados · 0 fallas hasta ahora · 566 s
+375 noche largo: 2 estados · 0 fallas hasta ahora · 597 s
+375 noche uno: 3 estados · 0 fallas hasta ahora · 640 s
+375 noche seis: 2 estados · 0 fallas hasta ahora · 671 s
+375 noche base: 12 estados · 0 fallas hasta ahora · 671 s
+390 dia largo: 2 estados · 0 fallas hasta ahora · 695 s
+390 dia uno: 3 estados · 0 fallas hasta ahora · 729 s
+390 dia seis: 2 estados · 0 fallas hasta ahora · 754 s
+390 dia base: 12 estados · 0 fallas hasta ahora · 800 s
+390 noche largo: 2 estados · 0 fallas hasta ahora · 825 s
+390 noche uno: 3 estados · 0 fallas hasta ahora · 859 s
+390 noche seis: 2 estados · 0 fallas hasta ahora · 883 s
+390 noche base: 12 estados · 0 fallas hasta ahora · 885 s
+393 dia largo: 2 estados · 0 fallas hasta ahora · 908 s
+393 dia uno: 3 estados · 0 fallas hasta ahora · 942 s
+393 dia seis: 2 estados · 0 fallas hasta ahora · 966 s
+393 dia base: 12 estados · 0 fallas hasta ahora · 1011 s
+393 noche largo: 2 estados · 0 fallas hasta ahora · 1038 s
+393 noche uno: 3 estados · 0 fallas hasta ahora · 1072 s
+393 noche seis: 2 estados · 0 fallas hasta ahora · 1098 s
+393 noche base: 12 estados · 0 fallas hasta ahora · 1100 s
+402 dia largo: 2 estados · 0 fallas hasta ahora · 1124 s
+402 dia uno: 3 estados · 0 fallas hasta ahora · 1161 s
+402 dia seis: 2 estados · 0 fallas hasta ahora · 1190 s
+402 dia base: 12 estados · 0 fallas hasta ahora · 1235 s
+402 noche largo: 2 estados · 0 fallas hasta ahora · 1265 s
+402 noche uno: 3 estados · 0 fallas hasta ahora · 1301 s
+402 noche seis: 2 estados · 0 fallas hasta ahora · 1328 s
+402 noche base: 12 estados · 0 fallas hasta ahora · 1336 s
+414 dia largo: 2 estados · 0 fallas hasta ahora · 1364 s
+414 dia uno: 3 estados · 0 fallas hasta ahora · 1403 s
+414 dia seis: 2 estados · 0 fallas hasta ahora · 1432 s
+414 dia base: 12 estados · 0 fallas hasta ahora · 1473 s
+414 noche largo: 2 estados · 0 fallas hasta ahora · 1502 s
+414 noche uno: 3 estados · 0 fallas hasta ahora · 1542 s
+414 noche seis: 2 estados · 0 fallas hasta ahora · 1573 s
+414 noche base: 12 estados · 0 fallas hasta ahora · 1586 s
+430 dia largo: 2 estados · 0 fallas hasta ahora · 1617 s
+430 dia uno: 3 estados · 0 fallas hasta ahora · 1654 s
+430 dia seis: 2 estados · 0 fallas hasta ahora · 1683 s
+430 dia base: 12 estados · 0 fallas hasta ahora · 1719 s
+430 noche largo: 2 estados · 0 fallas hasta ahora · 1745 s
+430 noche uno: 3 estados · 0 fallas hasta ahora · 1785 s
+430 noche seis: 2 estados · 0 fallas hasta ahora · 1813 s
+430 noche base: 12 estados · 0 fallas hasta ahora · 1829 s
+440 dia largo: 2 estados · 0 fallas hasta ahora · 1857 s
+440 dia uno: 3 estados · 0 fallas hasta ahora · 1893 s
+440 dia seis: 2 estados · 0 fallas hasta ahora · 1920 s
+440 dia base: 12 estados · 0 fallas hasta ahora · 1951 s
+440 noche largo: 2 estados · 0 fallas hasta ahora · 1978 s
+440 noche uno: 3 estados · 0 fallas hasta ahora · 2011 s
+440 noche seis: 2 estados · 0 fallas hasta ahora · 2039 s
+440 noche base: 12 estados · 0 fallas hasta ahora · 2054 s
+/mnt/attach/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+
+partes que no son texto (peor):
+   día · borde del campo (enfocado)         3.98 extra-enfocado-320-dia xDate
+   día · borde del campo (error)            5.29 extra-largo-320-dia xAmt
+   día · borde del campo (normal)           3.88 pago-enfocado-402-dia pDate
+   día · icono del fecha                    6.05 extra-mayor-320-dia-bajada xDate
+   día · icono del menu                     8 extra-mayor-375-dia-bajada xDebt
+   noche · borde del campo (enfocado)       4.33 pago-enfocado-360-noche pInt
+   noche · borde del campo (error)          6.48 extra-largo-320-noche xAmt
+   noche · borde del campo (normal)         4.19 extra-mayor-375-noche xRest
+   noche · icono del fecha                  7.33 extra-mayor-320-noche-bajada xDate
+   noche · icono del menu                   9.97 extra-mayor-375-noche-bajada xDebt
+
+FALLA (al-lado): 14
+contraste extra-enfocado-320-dia-bajada: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-320-dia: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-320-noche-bajada: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-320-noche: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-360-dia: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-360-noche: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-375-dia-bajada: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-375-dia: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-375-noche-bajada: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-375-noche: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-390-dia: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-390-noche: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste extra-enfocado-393-dia: «campo xDate: 2026-11-11» 1.55 (#F6F1E7/#99C8FF)
+contraste pago-error-360-dia-bajada: «Los intereses y las pólizas no pueden se» 4.27 (#F47C7C/#3B3A46)
+salida 1

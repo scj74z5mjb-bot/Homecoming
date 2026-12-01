@@ -1,0 +1,224 @@
+{
+ "ejemplos": {
+  "base|snowball": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Tarjeta",
+    "Préstamo Popular",
+    "Carro"
+   ],
+   "lista": [
+    "Tarjeta",
+    "Préstamo Popular",
+    "Carro"
+   ]
+  },
+  "base|avalanche": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Tarjeta",
+    "Préstamo Popular",
+    "Carro"
+   ],
+   "lista": [
+    "Tarjeta",
+    "Préstamo Popular",
+    "Carro"
+   ]
+  },
+  "cards|snowball": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Préstamo de la cooperativa",
+    "Préstamo familiar",
+    "Préstamo personal",
+    "Tarjeta principal"
+   ],
+   "lista": [
+    "Préstamo de la cooperativa",
+    "Préstamo familiar",
+    "Préstamo personal",
+    "Tarjeta principal"
+   ]
+  },
+  "cards|avalanche": {
+   "termina": true,
+   "igual": false,
+   "primeraIgual": false,
+   "camino": [
+    "Tarjeta principal",
+    "Préstamo personal",
+    "Préstamo de la cooperativa",
+    "Préstamo familiar"
+   ],
+   "lista": [
+    "Préstamo de la cooperativa",
+    "Préstamo familiar",
+    "Tarjeta principal",
+    "Préstamo personal"
+   ]
+  },
+  "small|snowball": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Préstamo del celular",
+    "Mueblería",
+    "Préstamo de mi hermana",
+    "Tarjeta"
+   ],
+   "lista": [
+    "Préstamo del celular",
+    "Mueblería",
+    "Préstamo de mi hermana",
+    "Tarjeta"
+   ]
+  },
+  "small|avalanche": {
+   "termina": true,
+   "igual": false,
+   "primeraIgual": false,
+   "camino": [
+    "Tarjeta",
+    "Mueblería",
+    "Préstamo del celular",
+    "Préstamo de mi hermana"
+   ],
+   "lista": [
+    "Préstamo del celular",
+    "Tarjeta",
+    "Mueblería",
+    "Préstamo de mi hermana"
+   ]
+  },
+  "house|snowball": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Tarjeta",
+    "Asociación solidarista",
+    "Carro",
+    "Hipoteca"
+   ],
+   "lista": [
+    "Tarjeta",
+    "Asociación solidarista",
+    "Carro",
+    "Hipoteca"
+   ]
+  },
+  "house|avalanche": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Tarjeta",
+    "Carro",
+    "Asociación solidarista",
+    "Hipoteca"
+   ],
+   "lista": [
+    "Tarjeta",
+    "Carro",
+    "Asociación solidarista",
+    "Hipoteca"
+   ]
+  },
+  "tight|snowball": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Tarjeta 2",
+    "Tarjeta 1",
+    "Préstamo con póliza"
+   ],
+   "lista": [
+    "Tarjeta 2",
+    "Tarjeta 1",
+    "Préstamo con póliza"
+   ]
+  },
+  "tight|avalanche": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Tarjeta 1",
+    "Tarjeta 2",
+    "Préstamo con póliza"
+   ],
+   "lista": [
+    "Tarjeta 1",
+    "Tarjeta 2",
+    "Préstamo con póliza"
+   ]
+  },
+  "split|snowball": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Préstamo del celular",
+    "Tarjeta",
+    "Préstamo personal"
+   ],
+   "lista": [
+    "Préstamo del celular",
+    "Tarjeta",
+    "Préstamo personal"
+   ]
+  },
+  "split|avalanche": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Tarjeta",
+    "Préstamo personal",
+    "Préstamo del celular"
+   ],
+   "lista": [
+    "Tarjeta",
+    "Préstamo personal",
+    "Préstamo del celular"
+   ]
+  },
+  "cuotas|snowball": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Tarjeta Credix"
+   ],
+   "lista": [
+    "Tarjeta Credix"
+   ]
+  },
+  "cuotas|avalanche": {
+   "termina": true,
+   "igual": true,
+   "primeraIgual": true,
+   "camino": [
+    "Tarjeta Credix"
+   ],
+   "lista": [
+    "Tarjeta Credix"
+   ]
+  }
+ },
+ "azar": {
+  "casos": 400,
+  "conPlanQueTermina": 400,
+  "ordenDistinto": 141,
+  "primeraDistinta": 40
+ }
+}

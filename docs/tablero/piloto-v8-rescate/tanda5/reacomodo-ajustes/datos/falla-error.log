@@ -1,0 +1,22 @@
+ancho 440 listo
+/mnt/attach/project-files/diseno/v8-piloto/tanda5/reacomodo-ajustes/contraste-aj.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+== resultado (sabotaje: error)
+fila-22-entrada            1 de 1
+fuera-cortado              6 de 6
+espacio-8px                6 de 6
+toques-44                  6 de 6
+filas-mismo-alto           2 de 2
+no-se-pierde               3 de 3
+consola                    4 de 6
+seis-datos-y-tres-filas    1 de 1
+una-pantalla-440x956       1 de 1
+abre-su-pantalla           3 de 3
+atras-vuelve-a-ajustes     3 de 3
+contraste-texto            6 de 6
+TOTAL                      42 de 44
+contraste, el peor texto: {"t":"Borrar todo y empezar de cero","ratio":4.8,"minimo":4.5,"texto":"#F47C7C","fondo":"#2C3347","fs":17,"caso":"ajustes-una-vez-base-light-440-abiertos"}
+
+-- consola: 2 fallas; las primeras:
+  consola · ajustes-una-vez·base·light·440·entrada sabotaje
+  consola · numeros-a-la-vista·base·light·440·raiz sabotaje

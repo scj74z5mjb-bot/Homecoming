@@ -1,0 +1,69 @@
+sabotaje 38 · bloques deudas · anchos 440 y 320 · empieza 2026-11-14T11:56:29Z
+anchos 440, 320 · estados base, sin-ahorro, largo, negativo, una, dos · bloques deudas · 12 casos · FALLA=38
+OK    la prueba corre entera en cada caso: 12 de 12
+FALLA «Tus deudas primero» abre en la misma pantalla que hoy: 0 de 12 [{"id":"base·440","paso":1},{"id":"sin-ahorro·440","paso":1},{"id":"largo·440","paso":1}]
+FALLA la lista no pinta nada que la v8 no pinte: 0 de 12 [{"id":"base·440","nuevos":["Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánto más podés pagar cada mes?"]},{"id":"sin-ahorro·440","nuevos":["Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánto más podés pagar cada mes?"]},{"id":"largo·440","nuevos":["Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánto más podés pagar cada mes?"]}]
+FALLA el título cuenta las deudas de la lista: 0 de 12 [{"id":"base·440","h1":"¿Cuánto más podés pagar cada mes?","tit":"3 deudas"},{"id":"sin-ahorro·440","h1":"¿Cuánto más podés pagar cada mes?","tit":"3 deudas"},{"id":"largo·440","h1":"¿Cuánto más podés pagar cada mes?","tit":"3 deudas"}]
+FALLA todas las deudas de la v8 están en la lista: 0 de 12 [{"id":"base·440","deudas":["Tarjeta · ₡620,000","Préstamo Popular · ₡6,400,000","Carro · ₡9,200,000"],"lista":["‹ Atrás","Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánto más podés pagar cada mes?","Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0.","Monto (₡)","Nada por ahora","Con eso terminás unos 12 meses antes que pagando solo ₡435,500 al mes.","Siguiente"]},{"id":"sin-ahorro·440","deudas":["Tarjeta · ₡620,000","Préstamo Popular · ₡6,400,000","Carro · ₡9,200,000"],"lista":["‹ Atrás","Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánto más podés pagar cada mes?","Va a una sola deuda a la v
+OK    nada fuera de la pantalla: 24 de 24
+OK    toques de 44 o más: 12 de 12
+FALLA tocar una deuda abre lo mismo que hoy: 0 de 12 [{"id":"base·440","capa":["‹ Atrás","Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánto más podés pagar cada mes?"],"v8":["‹ Atrás","Paso 1 de 4 · Tus deudas","Editá esta deuda","Una por una. Redondeado sirve.","Ya anotaste:","Tarjeta · ₡620,000"]},{"id":"sin-ahorro·440","capa":["‹ Atrás","Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánto más podés pagar cada mes?"],"v8":["‹ Atrás","Paso 1 de 4 · Tus deudas","Editá esta deuda","Una por una. Redondeado sirve.","Ya anotaste:","Tarjeta · ₡620,000"]},{"id":"largo·440","capa":["‹ Atrás","Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánt
+FALLA «+ Agregar una deuda» abre el formulario de hoy: 0 de 12 [{"id":"base·440","hay":false,"capa":["‹ Atrás","Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánto más podés pagar cada mes?","Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0.","Monto (₡)"],"v8":["‹ Atrás","Paso 1 de 4 · Tus deudas","Deuda 4","Una por una. Redondeado sirve.","Ya anotaste:","Tarjeta · ₡620,000","Quitar","Préstamo Popular · ₡6,400,000"]},{"id":"sin-ahorro·440","hay":false,"capa":["‹ Atrás","Paso 2 de 4 · Tu pago al mes","Tus pagos","₡435,500","al mes, ya está contado","¿Cuánto más podés pagar cada mes?","Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0.","Monto (₡)"],"v8":["‹ Atrás","Paso 1 
+FALLA «Ya anoté todas» lleva al mismo paso de hoy: 0 de 12 [{"id":"base·440","paso":3,"v8":2},{"id":"sin-ahorro·440","paso":3,"v8":2},{"id":"largo·440","paso":3,"v8":2}]
+--    «El plan primero» abre en el resumen: no corrió en esta corrida
+--    el resumen trae lo mismo que el paso 5 de la v8: no corrió en esta corrida
+--    sin ahorro, la fila «Ahorro al mes» sale en ₡0 con su «Cambiar»: no corrió en esta corrida
+--    «Cambiar» del ahorro abre el paso del ahorro: no corrió en esta corrida
+--    en el ahorro el botón dice «Volver a tu plan»: no corrió en esta corrida
+--    del ahorro se vuelve al resumen, igual: no corrió en esta corrida
+--    «‹ Atrás» en el ahorro vuelve al resumen: no corrió en esta corrida
+--    «Cambiar» de «Empezás por» sale solo si hay dos caminos: no corrió en esta corrida
+--    elegir el otro camino da el mismo resumen que en la v8: no corrió en esta corrida
+--    volver a elegir el tuyo deja el resumen igual: no corrió en esta corrida
+--    «Cambiar» de «Empezás por» abre el paso del orden: no corrió en esta corrida
+--    del orden se vuelve al resumen, igual: no corrió en esta corrida
+--    del formulario se vuelve al resumen, igual: no corrió en esta corrida
+--    «‹ Atrás» del resumen sale y no cambia nada: no corrió en esta corrida
+--    con un cambio sin guardar, «‹ Atrás» pregunta «¿Salir sin guardar?»: no corrió en esta corrida
+--    «Seguir aquí» deja el resumen con el cambio: no corrió en esta corrida
+--    «Salir» sale y no guarda nada: no corrió en esta corrida
+--    «‹ Atrás» en el ahorro guarda lo escrito, como hoy: no corrió en esta corrida
+--    con el ahorro cambiado con «‹ Atrás», el resumen pregunta al salir: no corrió en esta corrida
+--    con «Lo de más» cambiado y el campo abierto, «‹ Atrás» pregunta: no corrió en esta corrida
+--    con una deuda editada, «‹ Atrás» pregunta: no corrió en esta corrida
+--    sin cambios, el botón dice «Listo» y sale sin guardar: no corrió en esta corrida
+--    sin cambios, «Listo» deja guardado lo mismo que «Empezar mi plan» de la v8 (sin contar campos vacíos): no corrió en esta corrida
+--    con un cambio, «Guardar cambios» guarda lo mismo que la v8 con ese cambio: no corrió en esta corrida
+--    abrir una deuda y cerrarla sin tocar nada deja «Listo» y «‹ Atrás» no pregunta: no corrió en esta corrida
+--    un cambio de verdad en una deuda (nombre, saldo, tasa, pago, «No la sé» quitado) deja «Guardar cambios»: no corrió en esta corrida
+--    al revisar, el botón del formulario de la deuda dice «Volver a tu plan»: no corrió en esta corrida
+--    abrir el resumen desde el botón de Deudas sube el historial UN nivel, como la v8: no corrió en esta corrida
+--    abrir el resumen deja UNA entrada en el historial (la consulta de los dos caminos no deja ninguna): no corrió en esta corrida
+--    el gesto de atrás en el resumen sin cambios sale en un gesto y no cambia nada: no corrió en esta corrida
+--    lo que se abre desde el resumen es UN nivel más: no corrió en esta corrida
+--    el gesto de atrás en la pregunta del ahorro vuelve al resumen con lo escrito: no corrió en esta corrida
+--    el gesto de atrás en el resumen con un cambio pregunta «¿Salir sin guardar?»: no corrió en esta corrida
+--    con la pregunta abierta, otro gesto de atrás la cierra y deja el cambio; «Salir» sale sin guardar: no corrió en esta corrida
+--    el gesto de atrás en elegir camino vuelve al resumen, igual: no corrió en esta corrida
+--    el gesto de atrás en una deuda o en el formulario vuelve al resumen, igual: no corrió en esta corrida
+--    si agregar una deuda hace aparecer la elección, «‹ Atrás» y el gesto vuelven al resumen: no corrió en esta corrida
+--    recargar con un cambio vuelve al resumen y mantiene «Guardar cambios»: no corrió en esta corrida
+--    después de recargar con un cambio, el gesto de atrás pregunta «¿Salir sin guardar?»: no corrió en esta corrida
+--    con «Lo de más» abierto, después de «Seguir aquí» el resumen queda al día: «Guardar cambios», el campo cerrado y el monto nuevo; y guarda lo mismo que la v8: no corrió en esta corrida
+--    dos click() seguidos a «Listo» o a «‹ Atrás» del resumen no dan error: no corrió en esta corrida
+--    lo que se abre desde el resumen no dice «Paso N de 4»: no corrió en esta corrida
+--    después de elegir el otro camino, «Cambiar» de «Empezás por» abre la pantalla con el camino elegido: no corrió en esta corrida
+--    «Listo» sale a Deudas sin aviso; «Guardar cambios» va a Deudas y sale el aviso «Tu plan está listo.»: no corrió en esta corrida
+--    con un plan que no termina o con todas las deudas en cero, «Revisar» abre el recorrido de hoy: no corrió en esta corrida
+--    la pantalla «¿A qué deuda fue?» sale igual que en la v8, sin «+ Agregar una deuda»: no corrió en esta corrida
+--    después de contestar «¿A qué deuda fue?», el botón dice «Guardar cambios» y guarda la respuesta como la v8: no corrió en esta corrida
+--    la primera vez, Armá tu plan queda como hoy: no corrió en esta corrida
+--    la primera vez, el botón del formulario de la deuda dice «Guardar cambios»: no corrió en esta corrida
+--    la primera vez, el historial cuenta los pasos como hoy: no corrió en esta corrida
+--    con el pago guardado por debajo de los pagos del mes, el plan enseña el mismo «Al mes» que la v8, el botón dice «Guardar cambios» y «‹ Atrás» pregunta: no corrió en esta corrida
+--    con el pago guardado por debajo de los pagos del mes, «Guardar cambios» deja guardado lo mismo que «Empezar mi plan» de la v8 y Deudas enseña lo mismo: no corrió en esta corrida
+reglas: 3 de 10 en verde · 52 sin correr
+errores de consola: 0
+SABOTAJE 38 («Tus deudas primero» se salta «Vamos paso a paso») · su regla: ««Tus deudas primero» abre en la misma pantalla que hoy» · FALLÓ: 0 de 12
+salida 1
+termina 2026-11-14T11:57:43Z

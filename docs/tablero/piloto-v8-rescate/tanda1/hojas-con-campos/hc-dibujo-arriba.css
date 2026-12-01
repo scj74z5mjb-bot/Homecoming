@@ -1,0 +1,5 @@
+/* Opción «Dibujo arriba, como hoy»: el dibujo de la 7.114 vuelve con su tamaño y su lugar (96 × 72, arriba a la derecha, flotando:
+   el título y la frase de abajo lo rodean), sobre el fondo nuevo. corredor.css lo escondía en todas las hojas (#sheet .card-art{display:none}).
+   Mismo nodo, misma imagen, entera (solo se escala). Los campos empiezan debajo del dibujo (clear), para que ninguno pase por detrás. */
+#sheet:not(.full) #sheetBody>.card-art{display:block;float:right;width:96px;height:72px;margin:-6px -8px 4px 12px}
+#sheet:not(.full) #sheetBody:has(>.card-art)>div{clear:both}

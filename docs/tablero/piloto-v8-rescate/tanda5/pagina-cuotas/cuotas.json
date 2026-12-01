@@ -1,0 +1,91 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-cuotas/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-cuotas/herramientas/accesos-vidrio.html",
+ "salida": "el-camino-con-cuotas.html",
+ "title": "El camino con cuotas",
+ "h1": "El camino a casa, con compras a cuotas",
+ "intro": [
+  "Escogiste «El camino a casa» para Deudas. La maqueta que viste no traía compras a cuotas. Con cuotas, el camino quita algo que hoy sí se ve. Acá está, con tres opciones."
+ ],
+ "secciones": [
+  {
+   "h": "Antes y después",
+   "p": "El ejemplo es el de la app: una tarjeta y cuatro compras a cuotas.",
+   "imgs": [
+    [
+     "c-cuotas.png",
+     "Tres veces la pestaña Deudas con una tarjeta y cuatro compras a cuotas. Antes: el bloque «Tus deudas», el bloque «Tu plan» y el bloque «Cuánto va a cada deuda este mes» con cinco filas, una por compra y una de la tarjeta. Después, una sola parada: el camino con la parada «Tarjeta» resaltada y debajo la fila «Tus cuotas · ₡115,000 al mes»; no hay filas por compra. Después, cada compra una parada: lo mismo, y debajo de «Tus cuotas» cuatro filas, Celular, Refri, Lentes y Zapatos, cada una con «Este mes», su monto y si ya se pagó",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Antes: «Cuánto va a cada deuda este mes» trae una fila por compra, con «pagado el 5» o «toca pagar el 20».",
+    "Una sola parada: esas cuatro filas salen de Deudas. Ahí ya no se ve si pagaste la cuota de este mes.",
+    "Eso sigue en Hoy, en «Ver los 5 pagos del mes». Pero la frase de Deudas que manda a Hoy también sale: nada en la pantalla lo dice.",
+    "Cada compra, una parada: las cuatro filas quedan debajo de «Tus cuotas». De las cuotas no sale nada. Deudas mide 270 px más."
+   ]
+  },
+  {
+   "h": "De noche y la hoja",
+   "p": "",
+   "imgs": [
+    [
+     "c-cuotas-otros.png",
+     "Tres pantallas. Las dos opciones de noche, sobre fondo oscuro. Y la hoja «Tus cuotas» que abre la fila: al mes ₡115,000 y cuatro filas, Zapatos, Lentes, Refri y Celular, cada una con su cuota al mes, cuántas faltan, el día de pago y lo que falta por pagar",
+     "n"
+    ],
+    [
+     "c-cuotas-320.png",
+     "Las dos opciones en un teléfono angosto, de 320 de ancho. Nada se corta",
+     "n"
+    ]
+   ],
+   "lista": [
+    "La hoja «Tus cuotas» abre con un toque. Trae la cuota, cuántas faltan y el día de pago."
+   ]
+  },
+  {
+   "h": "La hoja dice «toca pagar» de lo ya pagado",
+   "p": "Esto lo encontró la revisión. En el ejemplo, Celular y Refri ya se pagaron el 5. La hoja «Tus cuotas» igual dice «toca pagar el 5». Ya pasa en la 7.114.",
+   "imgs": [
+    [
+     "c-hoja.png",
+     "Dos veces la hoja «Tus cuotas». A la izquierda, hoy: Refri y Celular dicen «toca pagar el 5» aunque ya se pagaron. A la derecha, el boceto: Refri y Celular dicen «pagado el 5»; Zapatos y Lentes siguen con «toca pagar el 28» y «toca pagar el 20»",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Con «Una sola parada», esa hoja es lo único de cada cuota que queda en Deudas. Una cuota pagada se leería como pendiente.",
+    "Boceto: la hoja dice «pagado el 5» cuando ya está anotado. La frase ya existe; es la de Hoy.",
+    "Es un cambio en cómo se comporta la hoja. Por eso te lo pregunto."
+   ]
+  },
+  {
+   "h": "Qué pienso",
+   "p": "Recomiendo «Una sola parada», con la hoja que dice «pagado».",
+   "imgs": [],
+   "lista": [
+    "A favor: Deudas queda corta y el plan se lee de un vistazo. Lo de cada cuota queda a un toque, y dice la verdad.",
+    "A favor: las compras a cuotas no cobran intereses y terminan solas. La app ya las junta en una fila por eso.",
+    "En contra: para ver si pagaste una cuota hay que abrir la hoja o ir a Hoy.",
+    "«Cada compra, una parada» crece unos 67 px por compra. Con cuatro compras, las cuotas ocupan más lugar que la deuda que recibe lo de más.",
+    "Quien construye la v8 recomienda «Una sola parada». No vio la opción de la hoja; la agregué después."
+   ]
+  },
+  {
+   "h": "Lo que falta",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Medidas: 16 de 16 pantallas (una sola parada y cada compra una parada, anchos 320, 360, 390 y 440, día y noche) sin nada fuera de pantalla, con toques de 44 o más y sin errores de consola. Dos sabotajes hicieron fallar la prueba en las 16.",
+    "La hoja con «pagado» es un boceto de una pantalla. No tiene prueba todavía.",
+    "«Cada compra, una parada» es un boceto. A 320 queda un punto colgando al final del renglón en sus cuatro filas. El de «Zapatos» a 440 ya está en la v8 de hoy.",
+    "Las capturas son de la maqueta, no de lo que ya está construido.",
+    "Quité las marcas de dos nombres del ejemplo para estas capturas. El ejemplo de la app todavía las trae; se cambia aparte.",
+    "Revisión independiente: comprobó en un navegador que «Cada compra, una parada» trae las mismas cuatro filas, montos y toques que hoy, y corrió la medida y los dos sabotajes. Encontró lo de la hoja y lo de los puntos; están arriba. No revisó la hoja con «pagado» (la hice después), la noche de cerca, 360 y 390 en imagen, ni la página abierta.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone, en Safari ni con lector de pantalla."
+   ]
+  }
+ ]
+}

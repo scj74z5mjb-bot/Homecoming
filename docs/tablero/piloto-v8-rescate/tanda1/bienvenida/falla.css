@@ -1,0 +1,17 @@
+/* Fallas a propósito, para ver fallar cada prueba de medir.js (FALLA=1). Una por prueba. */
+/* 1 · no se pierde nada (texto): la promesa de la bienvenida no se pinta */
+body.onb-first #view .bz-texto .onb-promise{display:none!important}
+/* 1b · no se pierde nada (dibujo): la puerta de «Tus horas» no se pinta */
+body.onb-first #view .onb-reveal .onb-art{display:none!important}
+/* 2 · fuera: el bloque más ancho que la pantalla */
+body.onb-first #view .bv-bloque{width:120%!important}
+/* 3 · cortado: el monto en 40 px no cabe en su campo */
+body.onb-first #view .bv-bloque input#onbIn{font-size:40px!important}
+/* 4 · encimado: la bajada sube encima de la pregunta */
+body.onb-first #view .bv-franja .lead{margin-top:-30px!important}
+/* 5 · toque: «Saltar» y «No sé» de 30 px de alto */
+body.onb-first #view section.onb>.onb-2nd{min-height:0!important;height:30px!important;padding:0!important}
+/* 6 · contraste de texto: la etiqueta del campo casi del color del fondo */
+body.onb-first #view .bv-bloque label{color:var(--cr-hair)!important}
+/* 7 · contraste de lo que no es texto: el borde de los campos en --cr-hair */
+body.onb-first #view .bv-bloque input{border-color:var(--cr-hair)!important}

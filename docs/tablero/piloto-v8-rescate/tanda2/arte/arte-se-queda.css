@@ -1,0 +1,5 @@
+/* Tanda 2 · arte · SOLO PARA COMPARAR, no es parte de la maqueta final.
+   Wil, 11 nov 06:38:26Z («dejalos me parece»): se quedan el dibujo de la tarjeta «Armá tu plan» (sale solo sin plan) y la taza del consejo después de pagar.
+   La maqueta final de hoy los esconde sin querer: corredor.css línea 88 (#view .cr-hoja .card-art{display:none}) esconde todo .card-art dentro de la hoja de las pestañas.
+   Esto los vuelve a mostrar como los pinta la 7.114 (96 × 72, flotando a la derecha). Mismo nodo, misma imagen; nada se mueve. */
+#view .cr-hoja #wizBanner>.card-art,#view .cr-hoja #tipCard>.card-art,#view #wizBanner>.card-art,#view #tipCard>.card-art{display:block!important}

@@ -1,0 +1,9 @@
+/* Fallas a propósito, para ver fallar medir.js (FALLA=1). Se carga después de todo, en estilo y en agrupado. */
+/* 1. una fila desaparece: «Ahorro al mes» (no se pierde nada) */
+body.set-mode #view .door[data-k="fund"]{display:none!important}
+/* 2. «Borrar todo» oscuro sobre la hoja oscura (contraste y el rojo) */
+body.set-mode #view [data-action=reset],#sheet [data-action=reset],html body.set-mode #view .aj-grupo>.aj-borrar{color:#6B3A3A!important}
+/* 3. «Cómo te llamo» se sale por la derecha (fuera de pantalla) */
+body.set-mode #view .door[data-k="name"]{margin-left:60px!important;width:100%!important}
+/* 4. una zona de toque chica: «Moneda» de 30 px de alto */
+body.set-mode #view [data-action=cur-sheet]{min-height:0!important;height:30px!important;padding:0!important;overflow:hidden}

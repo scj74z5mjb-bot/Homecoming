@@ -1,0 +1,21 @@
+ancho 440 listo 2026-11-14T09:24:01.988Z
+== resultado (sabotaje: error) · anchos 440 · temas light, dark · 2 estados
+consola              1 de 13
+fuera-cortado        12 de 12
+espacio-8px          12 de 12
+toques-44            12 de 12
+no-se-pierde         12 de 12
+albaricoque-1        12 de 12
+linea-4px            8 de 8
+paradas=hoja         4 de 4
+contraste-texto      12 de 12
+contraste-graficos   46 de 46
+TODO                 131 de 143
+
+-- consola: 12 fallas; las primeras:
+  consola · hoy-ordenado·base·light·440 sabotaje | sabotaje
+  consola · hoy-ordenado·uno-pagado·light·440 sabotaje
+  consola · hoy-ordenado·base·dark·440 sabotaje
+  consola · hoy-ordenado·uno-pagado·dark·440 sabotaje
+  consola · mes-en-el-camino·base·light·440 sabotaje | sabotaje
+  consola · mes-en-el-camino·uno-pagado·light·440 sabotaje

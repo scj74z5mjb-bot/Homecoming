@@ -1,0 +1,12 @@
+OK    los mismos datos que las cajitas de la v8: 80 de 80
+OK    la respuesta grande es la que toca: 80 de 80
+OK    ningún texto que la v8 no pinte: 88 de 88
+OK    ningún texto de la v8 se pierde: 88 de 88
+OK    nada fuera de la pantalla: 88 de 88
+FALLA toques de 44 o más: 44 de 88 [{"ib":"base·extra·50000·440·respuesta-grande","toques":[["chip on",192,40],["chip ",192,40],["chip ",192,40],["chip ",192,40]]},{"ib":"base·extra·50000·440·respuesta-arriba·deslizador","toques":[["chip on",192,40],["chip ",192,40],["chip ",192,40],["chip ",192,40]]},{"ib":"base·extra·300000·440·respuesta-grande","toques":[["chip on",192,40],["chip ",192,40],["chip ",192,40],["chip ",192,40]]}]
+OK    8 px o más entre bloques: 88 de 88
+OK    «La respuesta arriba» lleva deslizador: 40 de 40
+OK    el deslizador da lo mismo que escribir: 36 de 36
+OK    sin cajitas en la v8, la capa no inventa respuesta: 8 de 8
+errores de consola: 0
+salida 1

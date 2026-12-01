@@ -1,0 +1,15 @@
+..................................................................................................................................................................
+fuera     324 de 324
+cortado   324 de 324
+encimado  324 de 324
+espacio   324 de 324
+toque     324 de 324
+perdido   324 de 324
+consola   324 de 324
+/mnt/attach/project-files/diseno/v8-piloto/tanda5/reacomodo-deudas/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+contraste 108 de 108
+gráficos 54 de 54
+
+TODO PASA
+salida 0

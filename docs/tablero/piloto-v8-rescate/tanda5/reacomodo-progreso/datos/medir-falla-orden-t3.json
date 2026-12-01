@@ -1,0 +1,54 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px": {
+   "si": 4,
+   "total": 4
+  },
+  "toques-44": {
+   "si": 4,
+   "total": 4
+  },
+  "no-se-pierde": {
+   "si": 4,
+   "total": 4
+  },
+  "nada-nuevo": {
+   "si": 4,
+   "total": 4
+  },
+  "orden-y-tope": {
+   "si": 0,
+   "total": 4
+  },
+  "reducir-movimiento": {
+   "si": 4,
+   "total": 4
+  },
+  "consola": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-graficos": {
+   "si": 76,
+   "total": 76
+  }
+ },
+ "total": {
+  "si": 108,
+  "tot": 112
+ },
+ "fallas": [
+  "orden-y-tope · todo-un-camino·base·light·440 a la vista 5 de 9 · [\"mov\",\"mov\",\"2026-09-05\",\"2026-09-15\",\"mov\"] · esperado [\"2026-09-24\",\"2026-09-15\",\"2026-09-05\",\"2026-09-02\",\"2026-08-24\"] · stickers [[],[],[],[],[]] esperado [[],[],[],[],[]] · arriba [\"cabeza\",\"\",\"\"]",
+  "orden-y-tope · todo-un-camino·muchos·light·440 a la vista 5 de 25 · [\"mov\",\"2026-11-05\",\"2026-11-10\",\"2026-11-11\",\"2026-11-11\"] · esperado [\"2026-11-11\",\"2026-11-11\",\"2026-11-10\",\"2026-11-05\",\"2026-10-28\"] · stickers [[],[],[],[\"extra1\"],[\"s_double\"]] esperado [[\"s_double\"],[\"extra1\"],[],[],[]] · arriba [\"cabeza\",\"\",\"\"]",
+  "orden-y-tope · todo-un-camino·base·dark·440 a la vista 5 de 9 · [\"mov\",\"mov\",\"2026-09-05\",\"2026-09-15\",\"mov\"] · esperado [\"2026-09-24\",\"2026-09-15\",\"2026-09-05\",\"2026-09-02\",\"2026-08-24\"] · stickers [[],[],[],[],[]] esperado [[],[],[],[],[]] · arriba [\"cabeza\",\"\",\"\"]",
+  "orden-y-tope · todo-un-camino·muchos·dark·440 a la vista 5 de 25 · [\"mov\",\"2026-11-05\",\"2026-11-10\",\"2026-11-11\",\"2026-11-11\"] · esperado [\"2026-11-11\",\"2026-11-11\",\"2026-11-10\",\"2026-11-05\",\"2026-10-28\"] · stickers [[],[],[],[\"extra1\"],[\"s_double\"]] esperado [[\"s_double\"],[\"extra1\"],[],[],[]] · arriba [\"cabeza\",\"\",\"\"]"
+ ]
+}

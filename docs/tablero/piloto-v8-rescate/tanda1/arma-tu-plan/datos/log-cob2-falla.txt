@@ -1,0 +1,7 @@
+p1-foco-390-dia FALLA faltan: txt: ¿Dónde la encuentro? ; txt: En el estado de cuenta dice «tasa de interés anual» o «tasa corriente». Si solo ves una tasa mensual, multiplicala por 12. || fila de dos: fila 1: abajo 860/860 alto 52/44 || campos de distinto alto: {"44":1,"52":4} || no va de borde a borde: #wName input «Tarjeta, préstamo, carro…» 20→335 (margen 20) || albaricoque ×2: wiz-add «Guardar y agregar otra» ; wi
+p1-cuotas-lleno-390-dia FALLA campos de distinto alto: {"44":1,"52":3} || no va de borde a borde: #wName input «Refrigeradora a cuotas» 20→335 (margen 20) || albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «Ya anoté todas»
+
+0 de 2 casos pasan
+FALLA:
+p1-foco-390-dia → faltan: txt: ¿Dónde la encuentro? ; txt: En el estado de cuenta dice «tasa de interés anual» o «tasa corriente». Si solo ves una tasa mensual, multiplicala por 12. || fila de dos: fila 1: abajo 860/860 alto 52/44 || campos de distinto alto: {"44":1,"52":4} || no va de borde a borde: #wName input «Tarjeta, préstamo, carro…» 20→335 (margen 20) || albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «Ya anoté todas» || foco: {"borde":"rgb(246, 241, 231)","fondo":"#F6F1E7","ratio":1}
+p1-cuotas-lleno-390-dia → campos de distinto alto: {"44":1,"52":3} || no va de borde a borde: #wName input «Refrigeradora a cuotas» 20→335 (margen 20) || albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «Ya anoté todas»

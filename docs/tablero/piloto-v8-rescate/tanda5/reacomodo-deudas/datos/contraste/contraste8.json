@@ -1,0 +1,4609 @@
+{
+ "texto": {
+  "camino-avalancha-320-dark": {
+   "peor": {
+    "t": "La más cara primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-avalancha-320-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-avalancha-390-dark": {
+   "peor": {
+    "t": "La más cara primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-avalancha-390-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-avalancha-440-dark": {
+   "peor": {
+    "t": "La más cara primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-avalancha-440-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.56,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C9CFF2",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-base-320-dark": {
+   "peor": {
+    "t": "al mes, a tus deudas",
+    "ratio": 8.05,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#2D354D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "camino-base-320-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-base-390-dark": {
+   "peor": {
+    "t": "al mes, a tus deudas",
+    "ratio": 7.99,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323549",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "camino-base-390-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-base-440-dark": {
+   "peor": {
+    "t": "Tus pagos",
+    "ratio": 8.0,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#31354A",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "camino-base-440-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.56,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C9CFF2",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-nieve-320-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-nieve-320-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-nieve-390-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-nieve-390-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-nieve-440-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-nieve-440-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.56,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C9CFF2",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-no-termina-320-dark": {
+   "peor": {
+    "t": "así la deuda crece.",
+    "ratio": 4.68,
+    "minimo": 4.5,
+    "texto": "#F47C7C",
+    "fondo": "#313447",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "camino-no-termina-320-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-no-termina-390-dark": {
+   "peor": {
+    "t": "así la deuda crece.",
+    "ratio": 4.67,
+    "minimo": 4.5,
+    "texto": "#F47C7C",
+    "fondo": "#30344B",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "camino-no-termina-390-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-no-termina-440-dark": {
+   "peor": {
+    "t": "así la deuda crece.",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#F47C7C",
+    "fondo": "#343646",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "camino-no-termina-440-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.56,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C9CFF2",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-ocho-320-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-ocho-320-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-ocho-390-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-ocho-390-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-ocho-440-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-ocho-440-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.56,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C9CFF2",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-pagada-320-dark": {
+   "peor": {
+    "t": "al mes, a tus deudas",
+    "ratio": 8.05,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#2D354D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "camino-pagada-320-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-pagada-390-dark": {
+   "peor": {
+    "t": "al mes, a tus deudas",
+    "ratio": 7.99,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323549",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "camino-pagada-390-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-pagada-440-dark": {
+   "peor": {
+    "t": "Tus pagos",
+    "ratio": 8.0,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#31354A",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "camino-pagada-440-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.56,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C9CFF2",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-poliza-320-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-poliza-320-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-poliza-390-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-poliza-390-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-poliza-440-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "camino-poliza-440-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.56,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C9CFF2",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-una-320-dark": {
+   "peor": {
+    "t": "al mes, a tus deudas",
+    "ratio": 8.05,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#2D354D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "camino-una-320-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-una-390-dark": {
+   "peor": {
+    "t": "al mes, a tus deudas",
+    "ratio": 7.99,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#323549",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "camino-una-390-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.55,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C8CFF3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-una-440-dark": {
+   "peor": {
+    "t": "Tu mínimo",
+    "ratio": 8.0,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#31354A",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "camino-una-440-light": {
+   "peor": {
+    "t": "Tu plan",
+    "ratio": 4.56,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#C9CFF2",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-vacio-320-dark": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 6.86,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#343F60",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-vacio-320-light": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 5.49,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#DBE5F1",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-vacio-390-dark": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 6.86,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#343F60",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-vacio-390-light": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 5.49,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#DBE5F1",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-vacio-440-dark": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 6.86,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#343F60",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-vacio-440-light": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 5.49,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#DBE5F1",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-avalancha-320-dark": {
+   "peor": {
+    "t": "La más cara primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-avalancha-320-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.69,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CCD2F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-avalancha-390-dark": {
+   "peor": {
+    "t": "La más cara primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-avalancha-390-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.69,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CCD2F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-avalancha-440-dark": {
+   "peor": {
+    "t": "La más cara primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-avalancha-440-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-base-320-dark": {
+   "peor": {
+    "t": "›",
+    "ratio": 7.87,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#353646",
+    "fs": 20
+   },
+   "noPasan": []
+  },
+  "orden-base-320-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-base-390-dark": {
+   "peor": {
+    "t": "+ Agregar una deuda",
+    "ratio": 7.74,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2D3042",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-base-390-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.69,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CCD2F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-base-440-dark": {
+   "peor": {
+    "t": "+ Agregar una deuda",
+    "ratio": 7.74,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2D3042",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-base-440-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-nieve-320-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-nieve-320-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-nieve-390-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-nieve-390-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.69,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CCD2F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-nieve-440-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-nieve-440-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-no-termina-320-dark": {
+   "peor": {
+    "t": "así la deuda crece.",
+    "ratio": 5.19,
+    "minimo": 4.5,
+    "texto": "#F47C7C",
+    "fondo": "#272E3D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "orden-no-termina-320-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-no-termina-390-dark": {
+   "peor": {
+    "t": "así la deuda crece.",
+    "ratio": 5.19,
+    "minimo": 4.5,
+    "texto": "#F47C7C",
+    "fondo": "#272E3D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "orden-no-termina-390-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-no-termina-440-dark": {
+   "peor": {
+    "t": "así la deuda crece.",
+    "ratio": 5.19,
+    "minimo": 4.5,
+    "texto": "#F47C7C",
+    "fondo": "#272E3D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "orden-no-termina-440-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-ocho-320-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-ocho-320-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-ocho-390-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-ocho-390-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-ocho-440-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-ocho-440-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-pagada-320-dark": {
+   "peor": {
+    "t": "›",
+    "ratio": 7.87,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#353646",
+    "fs": 20
+   },
+   "noPasan": []
+  },
+  "orden-pagada-320-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.69,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CCD2F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-pagada-390-dark": {
+   "peor": {
+    "t": "+ Agregar una deuda",
+    "ratio": 7.74,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2D3042",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-pagada-390-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-pagada-440-dark": {
+   "peor": {
+    "t": "+ Agregar una deuda",
+    "ratio": 7.74,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2D3042",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-pagada-440-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-poliza-320-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-poliza-320-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.69,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CCD2F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-poliza-390-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-poliza-390-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-poliza-440-dark": {
+   "peor": {
+    "t": "La más pequeña primero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#343F60",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-poliza-440-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-una-320-dark": {
+   "peor": {
+    "t": "+ Agregar una deuda",
+    "ratio": 7.18,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#323548",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-una-320-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.69,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CCD2F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-una-390-dark": {
+   "peor": {
+    "t": "+ Agregar una deuda",
+    "ratio": 7.18,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#323548",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-una-390-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-una-440-dark": {
+   "peor": {
+    "t": "+ Agregar una deuda",
+    "ratio": 7.18,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#323548",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "orden-una-440-light": {
+   "peor": {
+    "t": "Tus deudas",
+    "ratio": 4.64,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#CBD1F3",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-vacio-320-dark": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 6.86,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#343F60",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-vacio-320-light": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 5.49,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#DBE5F1",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-vacio-390-dark": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 6.86,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#343F60",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-vacio-390-light": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 5.49,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#DBE5F1",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-vacio-440-dark": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 6.86,
+    "minimo": 4.5,
+    "texto": "#CFD2DC",
+    "fondo": "#343F60",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "orden-vacio-440-light": {
+   "peor": {
+    "t": "Armá tu plan",
+    "ratio": 5.49,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#DBE5F1",
+    "fs": 12
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {
+  "camino-avalancha-320-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.55,
+    "color": "#E98664",
+    "fondo": "#353647",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 5.49,
+    "color": "#21BFA0",
+    "fondo": "#2F3144",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 5.4,
+    "color": "#7BA3F6",
+    "fondo": "#292E3F",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#313347",
+    "fondo": "#303347",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2C3041",
+    "fondo": "#2D3041",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#262C3B",
+    "fondo": "#272C3B",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.62,
+    "color": "#B5C6FF",
+    "fondo": "#232939",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-avalancha-320-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.92,
+    "color": "#B95C3A",
+    "fondo": "#FCECE2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 3.5,
+    "color": "#009276",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 3.97,
+    "color": "#5277C7",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FCF2E9",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF4EC",
+    "fondo": "#FCF4EC",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.85,
+    "color": "#304DB5",
+    "fondo": "#FCF6EE",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.7,
+    "color": "#F1B38C",
+    "fondo": "#FCF7EF",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-avalancha-390-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.42,
+    "color": "#E98664",
+    "fondo": "#3A3749",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 5.43,
+    "color": "#21BFA0",
+    "fondo": "#2F3245",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 5.38,
+    "color": "#7BA3F6",
+    "fondo": "#2A2E40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#313447",
+    "fondo": "#313447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2D3042",
+    "fondo": "#2D3042",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#292D3F",
+    "fondo": "#292D3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.41,
+    "color": "#B5C6FF",
+    "fondo": "#252B3A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-avalancha-390-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.82,
+    "color": "#B95C3A",
+    "fondo": "#FAE9DE",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 3.5,
+    "color": "#009276",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 3.95,
+    "color": "#5277C7",
+    "fondo": "#FCF2EA",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF1E8",
+    "fondo": "#FDF1E8",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF3EB",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.76,
+    "color": "#304DB5",
+    "fondo": "#FCF4ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.68,
+    "color": "#F1B38C",
+    "fondo": "#FCF5EE",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-avalancha-440-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.38,
+    "color": "#E98664",
+    "fondo": "#3A3848",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 5.34,
+    "color": "#21BFA0",
+    "fondo": "#313345",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 5.15,
+    "color": "#7BA3F6",
+    "fondo": "#2E3142",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#323447",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#303245",
+    "fondo": "#303245",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#2D3042",
+    "fondo": "#2D3042",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.0,
+    "color": "#B5C6FF",
+    "fondo": "#2A2E3F",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-avalancha-440-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.82,
+    "color": "#B95C3A",
+    "fondo": "#FAE9DE",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 3.47,
+    "color": "#009276",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 3.9,
+    "color": "#5277C7",
+    "fondo": "#FDF0E8",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF0E7",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF1E8",
+    "fondo": "#FDF1E8",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.71,
+    "color": "#304DB5",
+    "fondo": "#FCF3EA",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.66,
+    "color": "#F1B38C",
+    "fondo": "#FCF3EB",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-base-320-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.77,
+    "color": "#7BA3F6",
+    "fondo": "#32364A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.9,
+    "color": "#E98664",
+    "fondo": "#2F3144",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.8,
+    "color": "#21BFA0",
+    "fondo": "#292E3F",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#313347",
+    "fondo": "#303347",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2C3041",
+    "fondo": "#2D3041",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#282C3E",
+    "fondo": "#282C3E",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.5,
+    "color": "#B5C6FF",
+    "fondo": "#252A39",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-base-320-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.77,
+    "color": "#5277C7",
+    "fondo": "#F9ECE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.04,
+    "color": "#B95C3A",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 3.57,
+    "color": "#009276",
+    "fondo": "#FCF3EB",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FCF2E9",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF3EB",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.8,
+    "color": "#304DB5",
+    "fondo": "#FCF5ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.69,
+    "color": "#F1B38C",
+    "fondo": "#FCF6EF",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-base-390-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.59,
+    "color": "#7BA3F6",
+    "fondo": "#353850",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.85,
+    "color": "#E98664",
+    "fondo": "#2F3245",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.68,
+    "color": "#21BFA0",
+    "fondo": "#2C2F41",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#313447",
+    "fondo": "#313447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2E3144",
+    "fondo": "#2F3144",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#2A2E40",
+    "fondo": "#2A2E40",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.25,
+    "color": "#B5C6FF",
+    "fondo": "#272C3D",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-base-390-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.69,
+    "color": "#5277C7",
+    "fondo": "#F5EAE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.04,
+    "color": "#B95C3A",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 3.53,
+    "color": "#009276",
+    "fondo": "#FBF2EA",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF0E7",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF2EA",
+    "fondo": "#FCF2EA",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.76,
+    "color": "#304DB5",
+    "fondo": "#FCF4EC",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.67,
+    "color": "#F1B38C",
+    "fondo": "#FBF4EE",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-base-440-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.55,
+    "color": "#7BA3F6",
+    "fondo": "#35394F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.77,
+    "color": "#E98664",
+    "fondo": "#313345",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.52,
+    "color": "#21BFA0",
+    "fondo": "#2E3142",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#323447",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#303245",
+    "fondo": "#303245",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#2D3042",
+    "fondo": "#2D3042",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.0,
+    "color": "#B5C6FF",
+    "fondo": "#2A2E3F",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-base-440-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.69,
+    "color": "#5277C7",
+    "fondo": "#F5EAE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.01,
+    "color": "#B95C3A",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 3.5,
+    "color": "#009276",
+    "fondo": "#FDF0E8",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF0E7",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF1E8",
+    "fondo": "#FDF1E8",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.67,
+    "color": "#304DB5",
+    "fondo": "#FCF2EA",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.65,
+    "color": "#F1B38C",
+    "fondo": "#FBF3EC",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-nieve-320-dark": [
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 4.7,
+    "color": "#7BA3F6",
+    "fondo": "#33374B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.92,
+    "color": "#E98664",
+    "fondo": "#2E3144",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 5.77,
+    "color": "#21BFA0",
+    "fondo": "#2A2E40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 7.29,
+    "color": "#B5C6FF",
+    "fondo": "#313447",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2D3143",
+    "fondo": "#2D3143",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#272C3D",
+    "fondo": "#282C3D",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.52,
+    "color": "#B5C6FF",
+    "fondo": "#242A39",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-nieve-320-light": [
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 3.77,
+    "color": "#5277C7",
+    "fondo": "#F9ECE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.04,
+    "color": "#B95C3A",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 3.54,
+    "color": "#009276",
+    "fondo": "#FCF2EA",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 6.54,
+    "color": "#304DB5",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FCF1E8",
+    "fondo": "#FDF1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF3ED",
+    "fondo": "#FCF3EC",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.8,
+    "color": "#304DB5",
+    "fondo": "#FCF5ED",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.69,
+    "color": "#F1B38C",
+    "fondo": "#FCF6EE",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-nieve-390-dark": [
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 4.59,
+    "color": "#7BA3F6",
+    "fondo": "#353850",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.83,
+    "color": "#E98664",
+    "fondo": "#303245",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 5.6,
+    "color": "#21BFA0",
+    "fondo": "#2D3041",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#313447",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2F3244",
+    "fondo": "#2F3244",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.01,
+    "color": "#292E3E",
+    "fondo": "#292D3E",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.36,
+    "color": "#B5C6FF",
+    "fondo": "#262B3C",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-nieve-390-light": [
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 3.69,
+    "color": "#5277C7",
+    "fondo": "#F5EAE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.03,
+    "color": "#B95C3A",
+    "fondo": "#FCF0E7",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 3.54,
+    "color": "#009276",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF0E7",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF3EA",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.76,
+    "color": "#304DB5",
+    "fondo": "#FCF4EC",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.68,
+    "color": "#F1B38C",
+    "fondo": "#FBF5ED",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-nieve-440-dark": [
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 4.55,
+    "color": "#7BA3F6",
+    "fondo": "#35394F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.75,
+    "color": "#E98664",
+    "fondo": "#323345",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 5.51,
+    "color": "#21BFA0",
+    "fondo": "#2E3144",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#323447",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#303345",
+    "fondo": "#313345",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#2E3143",
+    "fondo": "#2E3143",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 7.89,
+    "color": "#B5C6FF",
+    "fondo": "#2B2F40",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-nieve-440-light": [
+   {
+    "que": "punto Préstamo del cel",
+    "ratio": 3.69,
+    "color": "#5277C7",
+    "fondo": "#F5EAE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.01,
+    "color": "#B95C3A",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 3.5,
+    "color": "#009276",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF0E6",
+    "fondo": "#FDF0E6",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF1E8",
+    "fondo": "#FDF1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.65,
+    "color": "#F1B38C",
+    "fondo": "#FBF3EC",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-no-termina-320-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 5.04,
+    "color": "#7BA3F6",
+    "fondo": "#303245",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 5.0,
+    "color": "#E98664",
+    "fondo": "#2D3042",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.97,
+    "color": "#21BFA0",
+    "fondo": "#272C3C",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "camino-no-termina-320-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.89,
+    "color": "#5277C7",
+    "fondo": "#FCF0E8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.09,
+    "color": "#B95C3A",
+    "fondo": "#FCF2EA",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 3.59,
+    "color": "#009276",
+    "fondo": "#FCF4EC",
+    "lado": "afuera",
+    "pasa": true
+   }
+  ],
+  "camino-no-termina-390-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.92,
+    "color": "#7BA3F6",
+    "fondo": "#313446",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.86,
+    "color": "#E98664",
+    "fondo": "#2F3243",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.68,
+    "color": "#21BFA0",
+    "fondo": "#2C2F41",
+    "lado": "afuera",
+    "pasa": true
+   }
+  ],
+  "camino-no-termina-390-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.87,
+    "color": "#5277C7",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.04,
+    "color": "#B95C3A",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 3.54,
+    "color": "#009276",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": true
+   }
+  ],
+  "camino-no-termina-440-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.9,
+    "color": "#7BA3F6",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.85,
+    "color": "#E98664",
+    "fondo": "#2F3244",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.6,
+    "color": "#21BFA0",
+    "fondo": "#2D3041",
+    "lado": "afuera",
+    "pasa": true
+   }
+  ],
+  "camino-no-termina-440-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.87,
+    "color": "#5277C7",
+    "fondo": "#FDEFE7",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.04,
+    "color": "#B95C3A",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 3.54,
+    "color": "#009276",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": true
+   }
+  ],
+  "camino-ocho-320-dark": [
+   {
+    "que": "punto Préstamo de mi h",
+    "ratio": 4.99,
+    "color": "#77B868",
+    "fondo": "#323747",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Crédito de la mu",
+    "ratio": 4.87,
+    "color": "#E181B0",
+    "fondo": "#2E3143",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta de crédi",
+    "ratio": 5.33,
+    "color": "#E98664",
+    "fondo": "#272C3C",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 5.76,
+    "color": "#EB8182",
+    "fondo": "#1F2636",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta oro",
+    "ratio": 5.77,
+    "color": "#C889D7",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 6.04,
+    "color": "#CA9D33",
+    "fondo": "#1F2636",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del car",
+    "ratio": 6.5,
+    "color": "#21BFA0",
+    "fondo": "#1F2636",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo para la",
+    "ratio": 6.06,
+    "color": "#7BA3F6",
+    "fondo": "#1F2636",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#303346",
+    "fondo": "#313346",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2B2F41",
+    "fondo": "#2C2F41",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#252B3A",
+    "fondo": "#252B3A",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#1F2636",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#1F2636",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 5",
+    "ratio": 1.0,
+    "color": "#1F2636",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 6",
+    "ratio": 1.0,
+    "color": "#1F2636",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 7",
+    "ratio": 1.0,
+    "color": "#1F2636",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.99,
+    "color": "#B5C6FF",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-ocho-320-light": [
+   {
+    "que": "punto Préstamo de mi h",
+    "ratio": 3.55,
+    "color": "#4D8C3E",
+    "fondo": "#F9EDE2",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Crédito de la mu",
+    "ratio": 4.09,
+    "color": "#B25785",
+    "fondo": "#FDF0E8",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta de crédi",
+    "ratio": 4.14,
+    "color": "#B95C3A",
+    "fondo": "#FCF4EC",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.32,
+    "color": "#BB565A",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta oro",
+    "ratio": 4.32,
+    "color": "#9C5EAA",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 4.1,
+    "color": "#9D7200",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del car",
+    "ratio": 3.69,
+    "color": "#009276",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo para la",
+    "ratio": 4.11,
+    "color": "#5277C7",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE7",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FCF2EA",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF5ED",
+    "fondo": "#FBF5ED",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 5",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 6",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 7",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.71,
+    "color": "#F1B38C",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-ocho-390-dark": [
+   {
+    "que": "punto Préstamo de mi h",
+    "ratio": 4.83,
+    "color": "#77B868",
+    "fondo": "#353948",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Crédito de la mu",
+    "ratio": 4.88,
+    "color": "#E181B0",
+    "fondo": "#2D3143",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta de crédi",
+    "ratio": 5.33,
+    "color": "#E98664",
+    "fondo": "#272C3C",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 5.68,
+    "color": "#EB8182",
+    "fondo": "#202737",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta oro",
+    "ratio": 5.77,
+    "color": "#C889D7",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 6.04,
+    "color": "#CA9D33",
+    "fondo": "#1F2636",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del car",
+    "ratio": 6.5,
+    "color": "#21BFA0",
+    "fondo": "#1F2636",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo para la",
+    "ratio": 6.06,
+    "color": "#7BA3F6",
+    "fondo": "#1F2636",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#303346",
+    "fondo": "#313346",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2B2F41",
+    "fondo": "#2C2F41",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#252A3A",
+    "fondo": "#252A3A",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#202636",
+    "fondo": "#202636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#1F2636",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 5",
+    "ratio": 1.0,
+    "color": "#1F2636",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 6",
+    "ratio": 1.0,
+    "color": "#1F2636",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 7",
+    "ratio": 1.0,
+    "color": "#1F2636",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.99,
+    "color": "#B5C6FF",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-ocho-390-light": [
+   {
+    "que": "punto Préstamo de mi h",
+    "ratio": 3.47,
+    "color": "#4D8C3E",
+    "fondo": "#F5EBDD",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Crédito de la mu",
+    "ratio": 4.11,
+    "color": "#B25785",
+    "fondo": "#FCF1E8",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta de crédi",
+    "ratio": 4.14,
+    "color": "#B95C3A",
+    "fondo": "#FCF4EC",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.32,
+    "color": "#BB565A",
+    "fondo": "#FCF8F0",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta oro",
+    "ratio": 4.32,
+    "color": "#9C5EAA",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 4.1,
+    "color": "#9D7200",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del car",
+    "ratio": 3.69,
+    "color": "#009276",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo para la",
+    "ratio": 4.11,
+    "color": "#5277C7",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FCF2EA",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF5ED",
+    "fondo": "#FCF5ED",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F0",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 5",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 6",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 7",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.71,
+    "color": "#F1B38C",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-ocho-440-dark": [
+   {
+    "que": "punto Préstamo de mi h",
+    "ratio": 4.78,
+    "color": "#77B868",
+    "fondo": "#353A48",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Crédito de la mu",
+    "ratio": 4.71,
+    "color": "#E181B0",
+    "fondo": "#313345",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta de crédi",
+    "ratio": 5.0,
+    "color": "#E98664",
+    "fondo": "#2D3042",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 5.29,
+    "color": "#EB8182",
+    "fondo": "#272C3C",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta oro",
+    "ratio": 5.6,
+    "color": "#C889D7",
+    "fondo": "#232838",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 5.96,
+    "color": "#CA9D33",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del car",
+    "ratio": 6.42,
+    "color": "#21BFA0",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo para la",
+    "ratio": 5.98,
+    "color": "#7BA3F6",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#323447",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#303245",
+    "fondo": "#303245",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#292D3F",
+    "fondo": "#292D3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#262B3B",
+    "fondo": "#262B3B",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#222837",
+    "fondo": "#222837",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 5",
+    "ratio": 1.0,
+    "color": "#202737",
+    "fondo": "#202737",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 6",
+    "ratio": 1.0,
+    "color": "#202737",
+    "fondo": "#202737",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 7",
+    "ratio": 1.0,
+    "color": "#202737",
+    "fondo": "#202737",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.88,
+    "color": "#B5C6FF",
+    "fondo": "#202737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-ocho-440-light": [
+   {
+    "que": "punto Préstamo de mi h",
+    "ratio": 3.47,
+    "color": "#4D8C3E",
+    "fondo": "#F5EBDE",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Crédito de la mu",
+    "ratio": 4.06,
+    "color": "#B25785",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta de crédi",
+    "ratio": 4.07,
+    "color": "#B95C3A",
+    "fondo": "#FDF1E8",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.2,
+    "color": "#BB565A",
+    "fondo": "#FCF4EC",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta oro",
+    "ratio": 4.26,
+    "color": "#9C5EAA",
+    "fondo": "#FCF6EE",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo persona",
+    "ratio": 4.1,
+    "color": "#9D7200",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo del car",
+    "ratio": 3.69,
+    "color": "#009276",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo para la",
+    "ratio": 4.11,
+    "color": "#5277C7",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF0E7",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF3EB",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#FCF4ED",
+    "fondo": "#FCF4ED",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#FDF6EE",
+    "fondo": "#FDF6EF",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 5",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 6",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 7",
+    "ratio": 1.0,
+    "color": "#FCF8F1",
+    "fondo": "#FCF8F1",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.71,
+    "color": "#F1B38C",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-pagada-320-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.7,
+    "color": "#7BA3F6",
+    "fondo": "#33374B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.85,
+    "color": "#E98664",
+    "fondo": "#2F3245",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.77,
+    "color": "#21BFA0",
+    "fondo": "#2A2E40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#313347",
+    "fondo": "#313347",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2D3042",
+    "fondo": "#2D3042",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#292D3F",
+    "fondo": "#292D3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.39,
+    "color": "#B5C6FF",
+    "fondo": "#262B3A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-pagada-320-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.77,
+    "color": "#5277C7",
+    "fondo": "#F9ECE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.04,
+    "color": "#B95C3A",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 3.54,
+    "color": "#009276",
+    "fondo": "#FCF2EA",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FCF1E9",
+    "fondo": "#FDF1E8",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF3EB",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.76,
+    "color": "#304DB5",
+    "fondo": "#FCF4EC",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.68,
+    "color": "#F1B38C",
+    "fondo": "#FCF5EF",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-pagada-390-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.59,
+    "color": "#7BA3F6",
+    "fondo": "#353850",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.76,
+    "color": "#E98664",
+    "fondo": "#313346",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.54,
+    "color": "#21BFA0",
+    "fondo": "#2D3142",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#313447",
+    "fondo": "#313447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#303245",
+    "fondo": "#303245",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#2D3041",
+    "fondo": "#2D3041",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.11,
+    "color": "#B5C6FF",
+    "fondo": "#292D3E",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-pagada-390-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.69,
+    "color": "#5277C7",
+    "fondo": "#F5EAE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.01,
+    "color": "#B95C3A",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 3.52,
+    "color": "#009276",
+    "fondo": "#FCF1E9",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF0E7",
+    "fondo": "#FDF0E6",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF2E9",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.7,
+    "color": "#304DB5",
+    "fondo": "#FBF3EB",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.65,
+    "color": "#F1B38C",
+    "fondo": "#FBF3EC",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-pagada-440-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.55,
+    "color": "#7BA3F6",
+    "fondo": "#35394F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.75,
+    "color": "#E98664",
+    "fondo": "#323345",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.51,
+    "color": "#21BFA0",
+    "fondo": "#2E3144",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#323447",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#303345",
+    "fondo": "#313345",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#2E3143",
+    "fondo": "#2E3143",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 7.89,
+    "color": "#B5C6FF",
+    "fondo": "#2B2F40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-pagada-440-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.69,
+    "color": "#5277C7",
+    "fondo": "#F5EAE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Préstamo Popular",
+    "ratio": 4.01,
+    "color": "#B95C3A",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 3.5,
+    "color": "#009276",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF0E6",
+    "fondo": "#FDF0E6",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF1E8",
+    "fondo": "#FDF1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.66,
+    "color": "#304DB5",
+    "fondo": "#FCF2E9",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.65,
+    "color": "#F1B38C",
+    "fondo": "#FBF3EB",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-poliza-320-dark": [
+   {
+    "que": "punto Microcrédito",
+    "ratio": 4.88,
+    "color": "#CA9D33",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.64,
+    "color": "#C889D7",
+    "fondo": "#333449",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Asociación solid",
+    "ratio": 5.69,
+    "color": "#21BFA0",
+    "fondo": "#2B2F41",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.4,
+    "color": "#E98664",
+    "fondo": "#262B3B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Hipoteca",
+    "ratio": 5.97,
+    "color": "#7BA3F6",
+    "fondo": "#212737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea llena 0",
+    "ratio": 7.29,
+    "color": "#B5C6FF",
+    "fondo": "#313447",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2F3144",
+    "fondo": "#2E3144",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#282D3E",
+    "fondo": "#282D3E",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#252A3A",
+    "fondo": "#252A3A",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#202737",
+    "fondo": "#202737",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.99,
+    "color": "#B5C6FF",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-poliza-320-light": [
+   {
+    "que": "punto Microcrédito",
+    "ratio": 3.85,
+    "color": "#9D7200",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.99,
+    "color": "#9C5EAA",
+    "fondo": "#FBEDE4",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Asociación solid",
+    "ratio": 3.53,
+    "color": "#009276",
+    "fondo": "#FBF2EA",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 4.15,
+    "color": "#B95C3A",
+    "fondo": "#FCF4ED",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Hipoteca",
+    "ratio": 4.09,
+    "color": "#5277C7",
+    "fondo": "#FDF7EF",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea llena 0",
+    "ratio": 6.54,
+    "color": "#304DB5",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FCF1E7",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF3EB",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#FCF5ED",
+    "fondo": "#FCF5ED",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#FCF8EF",
+    "fondo": "#FCF8EF",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.71,
+    "color": "#F1B38C",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-poliza-390-dark": [
+   {
+    "que": "punto Microcrédito",
+    "ratio": 4.88,
+    "color": "#CA9D33",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.51,
+    "color": "#C889D7",
+    "fondo": "#38354B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Asociación solid",
+    "ratio": 5.68,
+    "color": "#21BFA0",
+    "fondo": "#2C2F40",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.4,
+    "color": "#E98664",
+    "fondo": "#262B3B",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Hipoteca",
+    "ratio": 5.97,
+    "color": "#7BA3F6",
+    "fondo": "#212737",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea llena 0",
+    "ratio": 7.29,
+    "color": "#B5C6FF",
+    "fondo": "#313447",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#2F3144",
+    "fondo": "#2E3144",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#282C3E",
+    "fondo": "#282C3E",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#252A3A",
+    "fondo": "#252A3A",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#202737",
+    "fondo": "#202737",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.99,
+    "color": "#B5C6FF",
+    "fondo": "#1F2636",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-poliza-390-light": [
+   {
+    "que": "punto Microcrédito",
+    "ratio": 3.85,
+    "color": "#9D7200",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.87,
+    "color": "#9C5EAA",
+    "fondo": "#F9E9E3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Asociación solid",
+    "ratio": 3.53,
+    "color": "#009276",
+    "fondo": "#FBF2EA",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 4.15,
+    "color": "#B95C3A",
+    "fondo": "#FCF4ED",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Hipoteca",
+    "ratio": 4.09,
+    "color": "#5277C7",
+    "fondo": "#FDF7EF",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea llena 0",
+    "ratio": 6.54,
+    "color": "#304DB5",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FDF0E7",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF3EB",
+    "fondo": "#FCF3EB",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#FCF5ED",
+    "fondo": "#FCF5ED",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#FCF8EF",
+    "fondo": "#FCF8EF",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.95,
+    "color": "#304DB5",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.71,
+    "color": "#F1B38C",
+    "fondo": "#FCF8F1",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-poliza-440-dark": [
+   {
+    "que": "punto Microcrédito",
+    "ratio": 4.82,
+    "color": "#CA9D33",
+    "fondo": "#323548",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.44,
+    "color": "#C889D7",
+    "fondo": "#39364C",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Asociación solid",
+    "ratio": 5.52,
+    "color": "#21BFA0",
+    "fondo": "#2E3142",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 5.11,
+    "color": "#E98664",
+    "fondo": "#2A2F3F",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Hipoteca",
+    "ratio": 5.56,
+    "color": "#7BA3F6",
+    "fondo": "#272C3C",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea llena 0",
+    "ratio": 7.26,
+    "color": "#B5C6FF",
+    "fondo": "#323448",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#303345",
+    "fondo": "#303345",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#2D3042",
+    "fondo": "#2D3042",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#292D3F",
+    "fondo": "#292D3E",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#262B3B",
+    "fondo": "#262B3B",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 8.72,
+    "color": "#B5C6FF",
+    "fondo": "#232838",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-poliza-440-light": [
+   {
+    "que": "punto Microcrédito",
+    "ratio": 3.86,
+    "color": "#9D7200",
+    "fondo": "#FDEFE7",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.88,
+    "color": "#9C5EAA",
+    "fondo": "#FAE9E3",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Asociación solid",
+    "ratio": 3.5,
+    "color": "#009276",
+    "fondo": "#FDF0E8",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Carro",
+    "ratio": 4.09,
+    "color": "#B95C3A",
+    "fondo": "#FCF2EA",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto Hipoteca",
+    "ratio": 4.0,
+    "color": "#5277C7",
+    "fondo": "#FCF4EC",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea llena 0",
+    "ratio": 6.54,
+    "color": "#304DB5",
+    "fondo": "#FDEFE6",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 1",
+    "ratio": 1.0,
+    "color": "#FCF1E7",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 2",
+    "ratio": 1.0,
+    "color": "#FCF1E8",
+    "fondo": "#FDF1E8",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 3",
+    "ratio": 1.0,
+    "color": "#FCF3EB",
+    "fondo": "#FCF3EA",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea suave 4",
+    "ratio": 1.0,
+    "color": "#FCF4ED",
+    "fondo": "#FCF4ED",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.85,
+    "color": "#304DB5",
+    "fondo": "#FCF6EE",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.71,
+    "color": "#F1B38C",
+    "fondo": "#FDF7EF",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-una-320-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.9,
+    "color": "#7BA3F6",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#313447",
+    "fondo": "#313447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 7.5,
+    "color": "#B5C6FF",
+    "fondo": "#303244",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-una-320-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.87,
+    "color": "#5277C7",
+    "fondo": "#FCEFE7",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.58,
+    "color": "#304DB5",
+    "fondo": "#FDF0E7",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.63,
+    "color": "#F1B38C",
+    "fondo": "#FBF1EA",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-una-390-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.89,
+    "color": "#7BA3F6",
+    "fondo": "#323448",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#313448",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 7.38,
+    "color": "#B5C6FF",
+    "fondo": "#313346",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-una-390-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.87,
+    "color": "#5277C7",
+    "fondo": "#FCEFE7",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.54,
+    "color": "#304DB5",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.63,
+    "color": "#F1B38C",
+    "fondo": "#FBF1E8",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-una-440-dark": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 4.84,
+    "color": "#7BA3F6",
+    "fondo": "#323548",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#323448",
+    "fondo": "#323447",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 7.38,
+    "color": "#B5C6FF",
+    "fondo": "#313346",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.08,
+    "color": "#F1B38C",
+    "fondo": "#B5C6FF",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "camino-una-440-light": [
+   {
+    "que": "punto Tarjeta",
+    "ratio": 3.87,
+    "color": "#5277C7",
+    "fondo": "#FDEFE6",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "línea suave 0",
+    "ratio": 1.0,
+    "color": "#FDEFE6",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "marca: tallo",
+    "ratio": 6.54,
+    "color": "#304DB5",
+    "fondo": "#FDEFE5",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "marca: puerta",
+    "ratio": 1.63,
+    "color": "#F1B38C",
+    "fondo": "#FCF1E8",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "camino-vacio-320-dark": [],
+  "camino-vacio-320-light": [],
+  "camino-vacio-390-dark": [],
+  "camino-vacio-390-light": [],
+  "camino-vacio-440-dark": [],
+  "camino-vacio-440-light": []
+ },
+ "costura": {}
+}

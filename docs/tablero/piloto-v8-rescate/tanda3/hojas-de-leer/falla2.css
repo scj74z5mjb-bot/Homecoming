@@ -1,0 +1,5 @@
+/* Tanda 3b · fallas a propósito (FALLA=1 FALLA_CSS=falla2.css). Cada renglón tiene que hacer fallar una prueba nueva. */
+#sheet#sheet#sheet[data-n=hist] .dv{background:var(--cr-block)!important}                                 /* regla 4: vuelve el bloque de «Sus datos» */
+#sheet#sheet#sheet[data-n=hist] #dvRows .runway:first-child strong{font-size:17px!important}              /* el saldo deja de mandar */
+#sheet#sheet#sheet[data-n=pfquin] .pf-qbox .runway:last-child :is(span,strong){font-weight:400!important} /* «Queda» sin 700 */
+#sheet#sheet#sheet[data-n=pfquin] .pf-qbox{margin-bottom:80px!important}                                  /* 80 px entre quincenas: no 24, y la hoja más alta */

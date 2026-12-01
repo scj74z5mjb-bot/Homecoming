@@ -1,0 +1,69 @@
+{
+ "casos": 2,
+ "pasan": 0,
+ "fallas": [
+  "p1-foco-390-dia → faltan: txt: ¿Dónde la encuentro? ; txt: En el estado de cuenta dice «tasa de interés anual» o «tasa corriente». Si solo ves una tasa mensual, multiplicala por 12. || fila de dos: fila 1: abajo 860/860 alto 52/44 || campos de distinto alto: {\"44\":1,\"52\":4} || no va de borde a borde: #wName input «Tarjeta, préstamo, carro…» 20→335 (margen 20) || albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «Ya anoté todas» || foco: {\"borde\":\"rgb(246, 241, 231)\",\"fondo\":\"#F6F1E7\",\"ratio\":1}",
+  "p1-cuotas-lleno-390-dia → campos de distinto alto: {\"44\":1,\"52\":3} || no va de borde a borde: #wName input «Refrigeradora a cuotas» 20→335 (margen 20) || albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «Ya anoté todas»"
+ ],
+ "res": {
+  "p1-foco-390-dia": {
+   "pasa": false,
+   "mal": [
+    "faltan: txt: ¿Dónde la encuentro? ; txt: En el estado de cuenta dice «tasa de interés anual» o «tasa corriente». Si solo ves una tasa mensual, multiplicala por 12.",
+    "fila de dos: fila 1: abajo 860/860 alto 52/44",
+    "campos de distinto alto: {\"44\":1,\"52\":4}",
+    "no va de borde a borde: #wName input «Tarjeta, préstamo, carro…» 20→335 (margen 20)",
+    "albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «Ya anoté todas»",
+    "foco: {\"borde\":\"rgb(246, 241, 231)\",\"fondo\":\"#F6F1E7\",\"ratio\":1}"
+   ],
+   "textos": {
+    "antes": 33,
+    "despues": 31
+   },
+   "alturas": {
+    "44": 1,
+    "52": 4
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»",
+    "wiz-next «Ya anoté todas»"
+   ],
+   "foco": {
+    "borde": "rgb(246, 241, 231)",
+    "fondo": "#F6F1E7",
+    "ratio": 1
+   },
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  },
+  "p1-cuotas-lleno-390-dia": {
+   "pasa": false,
+   "mal": [
+    "campos de distinto alto: {\"44\":1,\"52\":3}",
+    "no va de borde a borde: #wName input «Refrigeradora a cuotas» 20→335 (margen 20)",
+    "albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «Ya anoté todas»"
+   ],
+   "textos": {
+    "antes": 32,
+    "despues": 32
+   },
+   "alturas": {
+    "44": 1,
+    "52": 3
+   },
+   "albaricoque": [
+    "wiz-add «Guardar y agregar otra»",
+    "wiz-next «Ya anoté todas»"
+   ],
+   "foco": null,
+   "revision": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

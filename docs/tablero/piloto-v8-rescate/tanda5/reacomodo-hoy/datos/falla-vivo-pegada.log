@@ -1,0 +1,7 @@
+recorrido hoy-ordenado [["#hoursCard",true,0],["#view .focus-card",true,1],["#untilCard",true,2],[".tabs [data-tab=debts]",true,3]]
+recorrido mes-en-el-camino [["#hoursCard",true,0],["#view .focus-card",true,1],["#untilCard",true,2],[".tabs [data-tab=debts]",true,3]]
+
+en vivo (sabotaje: pegada): 27 de 30
+  FALLA · (1) después de «Ya pagué»: franja d2 [] cab 
+  FALLA · (2) al ir a Deudas y volver cambia el camino: [["d3","","","Carro","₡215,000","toca pagar el 20"],["untilCard","","","Hasta tu día de pago","₡41,292","hasta el 24"]]
+  FALLA · (2) al cerrar la hoja cambia el camino

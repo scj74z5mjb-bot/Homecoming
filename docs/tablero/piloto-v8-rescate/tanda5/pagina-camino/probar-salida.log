@@ -1,0 +1,22 @@
+OK    orden del plan (como se votó): 95 de 95
+OK    parada resaltada = «Lo de más va a»: 190 de 190
+OK    orden como Tu lista: 95 de 95
+OK    se pliega solo con más de 5 deudas y 2 o más por guardar (orden del plan): 95 de 95
+OK    sin plegar, todas a la vista (orden del plan): 63 de 63
+OK    se pliega solo con más de 5 deudas y 2 o más por guardar (orden de Tu lista): 95 de 95
+OK    sin plegar, todas a la vista (orden de Tu lista): 64 de 64
+OK    el ejemplo de la página tiene los dos órdenes distintos: 1 de 1
+OK    a la vista: hasta la resaltada y dos más (mínimo tres) (orden del plan): 32 de 32
+OK    el número de la frase = paradas guardadas (orden del plan): 32 de 32
+OK    la fila mide 44 px o más de alto (orden del plan): 32 de 32
+OK    un toque abre todas y quita la fila (orden del plan): 32 de 32
+OK    al volver a la pestaña, plegado otra vez (orden del plan): 32 de 32
+OK    a la vista: hasta la resaltada y dos más (mínimo tres) (orden de Tu lista): 31 de 31
+OK    el número de la frase = paradas guardadas (orden de Tu lista): 31 de 31
+OK    la fila mide 44 px o más de alto (orden de Tu lista): 31 de 31
+OK    un toque abre todas y quita la fila (orden de Tu lista): 31 de 31
+OK    al volver a la pestaña, plegado otra vez (orden de Tu lista): 31 de 31
+OK    el caso de empate tiene dos deudas con el mismo mes: 1 de 1
+casos con más de 5 deudas vivas que quedaron plegados: con el orden del plan 32, con el orden de Tu lista 31
+casos al azar con los dos órdenes distintos: 35 de 60 · errores de consola: 0
+salida 0

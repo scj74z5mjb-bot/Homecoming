@@ -1,0 +1,8 @@
+/* Fallas a propósito (FALLA=1 en medir.js): cada renglón tiene que hacer fallar una prueba distinta. */
+#sheet #sheetBody>.card-art{display:none!important}                         /* «no se pierde nada»: el dibujo vuelve a faltar */
+#sheet #sheetBody label{color:#53596A!important}                              /* contraste: rótulos en tinta suave de día sobre la hoja oscura */
+#sheet #sheetBody #xDate,#sheet #sheetBody #pDate{height:40px!important;min-height:40px!important} /* campos de distinto alto */
+#sheet #sheetBody select{border-color:rgba(255,255,255,.12)!important}       /* borde del menú bajo 3:1 */
+#sheet .yp-note{display:none!important}                                        /* «no se pierde nada»: una frase escondida */
+#sheet #xCajitas{margin-right:-40px!important}                                 /* fuera de pantalla y no de borde a borde */
+#sheet .btn.wide{min-height:36px!important;height:36px!important}              /* zona de toque chica */

@@ -1,0 +1,75 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 378,
+   "total": 378
+  },
+  "espacio-8px": {
+   "si": 378,
+   "total": 378
+  },
+  "toques-44": {
+   "si": 378,
+   "total": 378
+  },
+  "preferencias-a-la-vista": {
+   "si": 126,
+   "total": 126
+  },
+  "misma-forma-bajo-360": {
+   "si": 14,
+   "total": 14
+  },
+  "consola": {
+   "si": 378,
+   "total": 378
+  },
+  "abre-su-pantalla": {
+   "si": 252,
+   "total": 252
+  },
+  "un-solo-atras": {
+   "si": 252,
+   "total": 252
+  },
+  "atras-vuelve-a-ajustes": {
+   "si": 252,
+   "total": 252
+  },
+  "no-se-pierde": {
+   "si": 126,
+   "total": 126
+  },
+  "una-pantalla-390x844": {
+   "si": 12,
+   "total": 14
+  },
+  "una-pantalla-440x956": {
+   "si": 12,
+   "total": 14
+  },
+  "contraste-texto": {
+   "si": 378,
+   "total": 378
+  }
+ },
+ "fallas": [
+  "una-pantalla-390x844 · numeros-a-la-vista@vista·largo·light·390·raiz alto 1004 > 844",
+  "una-pantalla-390x844 · numeros-a-la-vista@vista·largo·dark·390·raiz alto 1004 > 844",
+  "una-pantalla-440x956 · numeros-a-la-vista@vista·largo·light·440·raiz alto 1015 > 956",
+  "una-pantalla-440x956 · numeros-a-la-vista@vista·largo·dark·440·raiz alto 1015 > 956"
+ ],
+ "total": [
+  2936,
+  2940
+ ],
+ "peorContraste": {
+  "t": "Borrar todo y empezar de cero",
+  "ratio": 4.86,
+  "minimo": 4.5,
+  "texto": "#F47C7C",
+  "fondo": "#2A3249",
+  "fs": 17,
+  "caso": "numeros-a-la-vista@vista-respaldo-light-320-datos"
+ }
+}

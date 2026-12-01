@@ -1,0 +1,65 @@
+
+### Cifras repetidas · base · 440
+| Monto | v8 hoy | Una sola cuenta | El mes en una barra |
+|---|---|---|---|
+| ₡41,292 | 2 | 1 | 1 |
+| ₡1,300 | 1 | 1 | 1 |
+| ₡800,000 | 3 | 1 | 1 |
+| ₡1,450,000 | 1 | 1 | 1 |
+| ₡520,000 | 1 | 1 | 1 |
+| ₡60,000 | 1 | 1 | 1 |
+| ₡28,708 | 2 | 1 | 1 |
+
+### Cifras repetidas · pro · 440
+| Monto | v8 hoy | Una sola cuenta | El mes en una barra |
+|---|---|---|---|
+| ₡41,292 | 2 | 1 | 1 |
+| ₡1,300 | 1 | 1 | 1 |
+| ₡800,000 | 4 | 1 | 1 |
+| ₡320,000 | 2 | 0 | 0 |
+| ₡200,000 | 2 | 0 | 0 |
+| ₡120,000 | 2 | 0 | 0 |
+| ₡80,000 | 4 | 0 | 0 |
+| ₡1,450,000 | 1 | 1 | 1 |
+| ₡520,000 | 1 | 1 | 1 |
+| ₡60,000 | 1 | 1 | 1 |
+| ₡28,708 | 2 | 1 | 1 |
+
+### Cifras repetidas · pro-gastos · 440
+| Monto | v8 hoy | Una sola cuenta | El mes en una barra |
+|---|---|---|---|
+| ₡41,292 | 2 | 1 | 1 |
+| ₡1,300 | 1 | 1 | 1 |
+| ₡663,000 | 1 | 1 | 1 |
+| ₡800,000 | 3 | 2 | 2 |
+| ₡320,000 | 2 | 0 | 0 |
+| ₡155,000 | 1 | 0 | 0 |
+| ₡200,000 | 1 | 0 | 0 |
+| ₡120,000 | 2 | 0 | 0 |
+| ₡80,000 | 2 | 0 | 0 |
+| ₡12,000 | 1 | 0 | 0 |
+| ₡137,000 | 1 | 0 | 0 |
+| ₡1,450,000 | 1 | 1 | 1 |
+| ₡520,000 | 1 | 1 | 1 |
+| ₡60,000 | 1 | 1 | 1 |
+| ₡28,708 | 2 | 1 | 1 |
+
+### Largo
+| Estado | Ancho | v8 hoy | Una sola cuenta | El mes en una barra |
+|---|---|---|---|---|
+| base | 440 | 5 bloques · 1590 px | 3 bloques · 1100 px | 3 bloques · 1145 px |
+| base | 320 | 5 bloques · 1599 px | 3 bloques · 1105 px | 3 bloques · 1150 px |
+| pro | 440 | 5 bloques · 2162 px | 3 bloques · 1100 px | 3 bloques · 1145 px |
+| pro | 320 | 5 bloques · 2200 px | 3 bloques · 1105 px | 3 bloques · 1150 px |
+| pro-gastos | 440 | 5 bloques · 2227 px | 3 bloques · 1158 px | 3 bloques · 1203 px |
+| pro-gastos | 320 | 5 bloques · 2265 px | 3 bloques · 1163 px | 3 bloques · 1232 px |
+
+bloques: base·v8-hoy·440: mnTop + bgCard + payOrder + yearlyCard + doors
+pro·v8-hoy·440: mnTop + bgCard + payOrder + yearlyCard + doors
+pro-gastos·v8-hoy·440: mnTop + bgCard + payOrder + yearlyCard + doors
+base·una-cuenta·440: mnTop + payOrder + doors
+pro·una-cuenta·440: mnTop + payOrder + doors
+pro-gastos·una-cuenta·440: mnTop + payOrder + doors
+base·mes-en-barra·440: mnTop + payOrder + doors
+pro·mes-en-barra·440: mnTop + payOrder + doors
+pro-gastos·mes-en-barra·440: mnTop + payOrder + doors

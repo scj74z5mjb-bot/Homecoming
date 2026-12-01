@@ -1,0 +1,3 @@
+Casos con una deuda chica (14 nov 06:10Z, ANCHOS=440 ESTADOS=sin-deudas):
+FALLA=5: FALLA el deslizador no pasa de lo que se debe: 0 de 2 (tope 1,020,000 con deuda 1,015,920; tope 2,900,000 con deuda 2,899,999). salida 1
+Sin sabotaje: OK el deslizador no pasa de lo que se debe: 2 de 2. salida 0

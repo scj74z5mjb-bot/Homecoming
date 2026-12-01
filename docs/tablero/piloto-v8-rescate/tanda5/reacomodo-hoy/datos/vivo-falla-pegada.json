@@ -1,0 +1,8 @@
+{
+ "n": 30,
+ "fallas": [
+  "(1) después de «Ya pagué»: franja d2 [] cab ",
+  "(2) al ir a Deudas y volver cambia el camino: [[\"d3\",\"\",\"\",\"Carro\",\"₡215,000\",\"toca pagar el 20\"],[\"untilCard\",\"\",\"\",\"Hasta tu día de pago\",\"₡41,292\",\"hasta el 24\"]]",
+  "(2) al cerrar la hoja cambia el camino"
+ ]
+}

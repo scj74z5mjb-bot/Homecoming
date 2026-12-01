@@ -1,0 +1,51 @@
+| Función | Propuesta | Por | Toques antes | Toques después | Misma hoja | Huella |
+|---|---|---|---|---|---|---|
+| Por día | una-cuenta | fila | 1 | 1 | sí | «Por día» |
+| Por día | mes-en-barra | fila | 1 | 1 | sí | «Por día» |
+| Hasta tu día de pago | una-cuenta | fila | 1 | 1 | sí | «Día de pago» |
+| Hasta tu día de pago | mes-en-barra | fila | 1 | 1 | sí | «Día de pago» |
+| Te llega al mes | una-cuenta | fila | 1 | 1 | sí | «Lo que te llega al mes» |
+| Te llega al mes | mes-en-barra | fila | 1 | 1 | sí | «Lo que te llega al mes» |
+| Lo básico (hoja, sin PRO) | una-cuenta | fila | 1 | 1 | sí | «Lo básico» |
+| Lo básico (hoja, sin PRO) | mes-en-barra | fila | 1 | 1 | sí | «Lo básico» |
+| Lo básico (hoja, sin PRO) | mes-en-barra | barra | 1 | 1 | sí | «Lo básico» |
+| Lo que anotaste (sin PRO) | una-cuenta | fila | 1 | 2 | sí | «Lo que anotaste» |
+| Lo que anotaste (sin PRO) | mes-en-barra | fila | 1 | 2 | sí | «Lo que anotaste» |
+| Tus deudas | una-cuenta | fila | 1 | 1 | sí | «Pagos de este mes» |
+| Tus deudas | mes-en-barra | fila | 1 | 1 | sí | «Pagos de este mes» |
+| Tus deudas | mes-en-barra | barra | 1 | 1 | sí | «Pagos de este mes» |
+| Ahorro de emergencia | una-cuenta | fila | 1 | 1 | sí | pestaña progress |
+| Ahorro de emergencia | mes-en-barra | fila | 1 | 1 | sí | pestaña progress |
+| Ahorro de emergencia | mes-en-barra | barra | 1 | 1 | sí | pestaña progress |
+| Gastos del año (la lista) | una-cuenta | fila | 1 | 1 | sí | «Gastos del año» |
+| Gastos del año (la lista) | mes-en-barra | fila | 1 | 1 | sí | «Gastos del año» |
+| Gastos del año (la lista) | mes-en-barra | barra | 1 | 1 | sí | «Gastos del año» |
+| Un gasto del año (Marchamo) | una-cuenta | fila | 2 | 2 | sí | «Marchamo» |
+| Un gasto del año (Marchamo) | mes-en-barra | fila | 2 | 2 | sí | «Marchamo» |
+| + Agregar un gasto del año | una-cuenta | fila | 1 | 2 | sí | «Gasto del año» |
+| + Agregar un gasto del año | mes-en-barra | fila | 1 | 2 | sí | «Gasto del año» |
+| Presupuesto por grupo (PRO) | una-cuenta | fila | 1 | 1 | sí | «Presupuesto PRO» |
+| Presupuesto por grupo (PRO) | mes-en-barra | fila | 1 | 1 | sí | «Presupuesto PRO» |
+| Grupo Comida (PRO) | una-cuenta | fila | 1 | 2 | sí | «Comida» |
+| Grupo Comida (PRO) | mes-en-barra | fila | 1 | 2 | sí | «Comida» |
+| Grupo Comida (PRO) | mes-en-barra | barra | 1 | 2 | sí | «Comida» |
+| Cambiar montos, colores y emojis (PRO) | una-cuenta | fila | 1 | 2 | sí | «Cuánto va a cada grupo» |
+| Cambiar montos, colores y emojis (PRO) | mes-en-barra | fila | 1 | 2 | sí | «Cuánto va a cada grupo» |
+| Lo que anotaste (PRO) | una-cuenta | fila | 1 | 2 | sí | «Lo que anotaste» |
+| Lo que anotaste (PRO) | mes-en-barra | fila | 1 | 2 | sí | «Lo que anotaste» |
+| Presupuesto PRO · Activo | una-cuenta | fila | 1 | 1 | sí | «Presupuesto PRO» |
+| Presupuesto PRO · Activo | mes-en-barra | fila | 1 | 1 | sí | «Presupuesto PRO» |
+
+Regla «de ₡X»:
+una-cuenta · Casa: queda ₡320,000 · debajo «» · esperado «» ok
+una-cuenta · Comida: queda ₡155,000 · debajo «de ₡200,000» · esperado «de ₡200,000» ok
+una-cuenta · Pasajes o gasolina: queda ₡120,000 · debajo «» · esperado «» ok
+una-cuenta · Familia y salud: queda ₡80,000 · debajo «» · esperado «» ok
+una-cuenta · Gustitos: queda −₡12,000 · debajo «te pasaste» · esperado «te pasaste» ok
+mes-en-barra · Casa: queda ₡320,000 · debajo «» · esperado «» ok
+mes-en-barra · Comida: queda ₡155,000 · debajo «de ₡200,000» · esperado «de ₡200,000» ok
+mes-en-barra · Pasajes o gasolina: queda ₡120,000 · debajo «» · esperado «» ok
+mes-en-barra · Familia y salud: queda ₡80,000 · debajo «» · esperado «» ok
+mes-en-barra · Gustitos: queda −₡12,000 · debajo «te pasaste» · esperado «te pasaste» ok
+
+toques: 35 de 35 llegan a lo mismo; regla «de»: 10 de 10

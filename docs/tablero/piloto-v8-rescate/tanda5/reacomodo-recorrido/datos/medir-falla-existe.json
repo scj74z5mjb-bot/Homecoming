@@ -1,0 +1,91 @@
+{
+ "falla": "existe",
+ "rapido": true,
+ "props": [
+  "recorrido-al-dia",
+  "recorrido-por-paradas"
+ ],
+ "combos": 2,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 22,
+   "de": 29
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 29,
+   "de": 29
+  },
+  "ventana-cubre-60": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 29,
+   "de": 29
+  },
+  "toque-44": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-entera": {
+   "pasan": 29,
+   "de": 29
+  },
+  "espacio-8px": {
+   "pasan": 29,
+   "de": 29
+  },
+  "pasos": {
+   "pasan": 36,
+   "de": 36
+  },
+  "llega-al-final": {
+   "pasan": 7,
+   "de": 7
+  },
+  "no-se-pierde": {
+   "pasan": 103,
+   "de": 107
+  },
+  "contraste-texto": {
+   "pasan": 4,
+   "de": 4
+  },
+  "contraste-graficos": {
+   "pasan": 26,
+   "de": 26
+  },
+  "sin-errores": {
+   "pasan": 2,
+   "de": 2
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [
+   "al-dia base 440 día · debts paso 2 (ct_debts2_t): no se ve",
+   "al-dia base 440 día · debts paso 3 (ct_debts3_t): no se ve",
+   "al-dia base 440 día · progress paso 1 (ct_prog1_t): no se ve",
+   "por-paradas base 440 día · viaje paso 2 (ct_debts2_t): no se ve",
+   "por-paradas base 440 día · viaje paso 5 (ct_prog1_t): no se ve",
+   "por-paradas base 440 día · «?» de Deudas paso 2 (ct_debts2_t): no se ve",
+   "por-paradas base 440 día · «?» de Deudas paso 3 (ct_debts3_t): no se ve"
+  ],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "llega-al-final": [],
+  "no-se-pierde": [
+   "al-dia base 440 día · pantalla debts: falta [\"›\",\"Tarjeta\",\"Este mes ₡140,000\"] · sobra []",
+   "al-dia base 440 día · pantalla progress: falta [\"56 h\",\"HORAS A CASA\",\"Faltan 117 h para un mes de trabajo.\"] · sobra []",
+   "por-paradas base 440 día · pantalla debts: falta [\"›\",\"Tarjeta\",\"Este mes ₡140,000\"] · sobra []",
+   "por-paradas base 440 día · pantalla progress: falta [\"56 h\",\"HORAS A CASA\",\"Faltan 117 h para un mes de trabajo.\"] · sobra []"
+  ],
+  "sin-errores": [],
+  "contraste-texto": [],
+  "contraste-graficos": []
+ }
+}

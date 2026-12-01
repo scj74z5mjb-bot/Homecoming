@@ -1,0 +1,15 @@
+ancho 320 listo
+ancho 390 listo
+ancho 440 listo
+/mnt/attach/project-files/diseno/v8-piloto/tanda5/reacomodo-tu-plata/contraste-tp.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+== resultado
+fuera-cortado        66 de 66
+espacio-8px          66 de 66
+toques-44            66 de 66
+no-se-pierde         66 de 66
+llega-a-destino      78 de 78
+consola              66 de 66
+contraste-texto      66 de 66
+contraste-graficos   534 de 534
+salida 0

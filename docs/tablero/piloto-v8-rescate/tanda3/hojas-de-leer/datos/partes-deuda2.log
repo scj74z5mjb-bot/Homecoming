@@ -1,0 +1,28 @@
+app-deuda-320 PARTIDAS ["fecha «5 de setiembre de 2026» en «5 de setiembre de 2026»","parte «intereses ₡22,136» de «Bajó ₡117,864 · intereses ₡22,136»","parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"] | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+app-deuda-360 PARTIDAS ["parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"] | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+app-deuda-375 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+app-deuda-390 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+app-deuda-393 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+app-deuda-402 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+app-deuda-414 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+app-deuda-430 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+app-deuda-440 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+leer-deuda-320 PARTIDAS ["fecha «5 de setiembre de 2026» en «5 de setiembre de 2026»","fecha «5 de agosto de 2026» en «5 de agosto de 2026»","parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"] | runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08)
+leer-deuda-360 PARTIDAS ["fecha «5 de setiembre de 2026» en «5 de setiembre de 2026»","parte «intereses ₡22,136» de «Bajó ₡117,864 · intereses ₡22,136»","parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"] | runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08)
+leer-deuda-375 PARTIDAS ["parte «intereses ₡22,136» de «Bajó ₡117,864 · intereses ₡22,136»","parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"] | runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08)
+leer-deuda-390 nada partido | runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08)
+leer-deuda-393 nada partido | runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08)
+leer-deuda-402 nada partido | runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08)
+leer-deuda-414 nada partido | runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08)
+leer-deuda-430 nada partido | runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08)
+leer-deuda-440 nada partido | runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08) ; runway → dv rgba(255, 255, 255, 0.08)
+deuda2-deuda-320 PARTIDAS ["fecha «5 de setiembre de 2026» en «5 de setiembre de 2026»"] | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+deuda2-deuda-360 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+deuda2-deuda-375 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+deuda2-deuda-390 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+deuda2-deuda-393 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+deuda2-deuda-402 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+deuda2-deuda-414 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+deuda2-deuda-430 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+deuda2-deuda-440 nada partido | runway → sin bloque ; runway → sin bloque ; runway → sin bloque
+FALLA: 2 casos con algo partido

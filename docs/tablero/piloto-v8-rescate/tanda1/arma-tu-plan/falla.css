@@ -1,0 +1,20 @@
+/* FALLAS A PROPÓSITO, para ver fallar cada prueba de medir.js (y contraste8.py). Se carga al final con FALLA=…/falla.css. Una falla por prueba: */
+/* 1 fuera de pantalla: el bloque de lo anotado sale 40 px por la derecha */
+#view>section.wiz .wz-list{margin-right:-40px!important}
+/* 2 cortado y 3 encimado: el nombre de cada deuda anotada vuelve a cortarse en un renglón (como la 7.114) y se monta sobre «Quitar» */
+#view>section.wiz .wz-item span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#view>section.wiz .wz-rm{margin-left:-60px!important}
+/* 4 zona de toque: «Cambiar» del recibo del paso 5 a 24 px de alto */
+#view>section.wiz .brk-row .rc-edit{min-height:24px!important;height:24px!important}
+/* 5 fila de dos campos y 6 alturas: el día que toca pagar 8 px más bajo */
+#view>section.wiz #wDue{height:44px!important;min-height:44px!important}
+/* 7 de borde a borde: el nombre al 90 % */
+#view>section.wiz #wName{width:90%!important}
+/* 8 un solo albaricoque: «Ya anoté todas» y «Nada por ahora» también en albaricoque */
+#view>section.wiz .btn.soft.wide,#view>section.wiz [data-action=wiz-more-zero]{background:var(--cr-apri)!important}
+/* 9 foco: el borde del campo enfocado casi del color del fondo */
+#view>section.wiz input:focus{border-color:var(--vd-base)!important;box-shadow:none!important}
+/* 10 no se pierde nada: «¿Dónde la encuentro?» escondido */
+#view>section.wiz .wz-help{display:none!important}
+/* 11 contraste (contraste8.py): la pista bajo los campos en gris claro */
+#view>section.wiz .hint{color:#C9C3B6!important}

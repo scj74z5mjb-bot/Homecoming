@@ -1,0 +1,650 @@
+{
+ "sin PRO · v8 de hoy": {
+  "Hoy": [
+   {
+    "cifra": "₡140,000",
+    "rotulo": "TU PRÓXIMO PAGO · Tarjeta Toca pagar el 5 de noviembre. Ya pagué"
+   },
+   {
+    "cifra": "56 h",
+    "rotulo": "TU DEUDA, EN HORAS DE TRABAJO · menos desde que empezaste ›"
+   },
+   {
+    "cifra": "₡41,292",
+    "rotulo": "HASTA TU DÍA DE PAGO · hasta el 24 ›"
+   }
+  ],
+  "Deudas": [
+   {
+    "cifra": "₡16,220,000",
+    "rotulo": "DEBÉS EN TOTAL · En 3 deudas. Ver deuda por deuda ›"
+   },
+   {
+    "cifra": "₡55,500",
+    "rotulo": "Tarjeta mínimo · 36% · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡620,000",
+    "rotulo": "Tarjeta mínimo · 36% · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡165,000",
+    "rotulo": "Préstamo Popular cuota · 18% · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡6,400,000",
+    "rotulo": "Préstamo Popular cuota · 18% · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡215,000",
+    "rotulo": "Carro cuota · 11.5% · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡9,200,000",
+    "rotulo": "Carro cuota · 11.5% · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "al mes, a tus deudas"
+   },
+   {
+    "cifra": "₡435,500",
+    "rotulo": "Tus pagos ·"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Lo de más ·"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "Al mes, en total ·"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "40 meses",
+    "rotulo": "Lo de más va a Tarjeta. Terminás todo en unos · ."
+   },
+   {
+    "cifra": "₡55,500",
+    "rotulo": "Tarjeta mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Tarjeta mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡140,000",
+    "rotulo": "Tarjeta mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡165,000",
+    "rotulo": "Préstamo Popular cuota · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡215,000",
+    "rotulo": "Carro cuota · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "Suman · , tu pago del mes. Es la misma lista que abrís en Hoy con «Ver"
+   }
+  ],
+  "Tu plata": [
+   {
+    "cifra": "₡41,292",
+    "rotulo": "LO QUE TE QUEDA ·"
+   },
+   {
+    "cifra": "₡1,300",
+    "rotulo": "POR DÍA · del mes, parejo ›"
+   },
+   {
+    "cifra": "13 días",
+    "rotulo": "HASTA TU DÍA DE PAGO · hasta el 24 ›"
+   },
+   {
+    "cifra": "₡800,000",
+    "rotulo": "LO BÁSICO HASTA TU DÍA DE PAGO · te quedan de ·"
+   },
+   {
+    "cifra": "₡800,000",
+    "rotulo": "LO BÁSICO HASTA TU DÍA DE PAGO · te quedan de ·"
+   },
+   {
+    "cifra": "₡1,450,000",
+    "rotulo": "Te llega al mes · ›"
+   },
+   {
+    "cifra": "₡800,000",
+    "rotulo": "Lo básico −· ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "Tus deudas Por pagar −· ›"
+   },
+   {
+    "cifra": "₡60,000",
+    "rotulo": "Ahorro de emergencia Por apartar −· ›"
+   },
+   {
+    "cifra": "₡28,708",
+    "rotulo": "Gastos del año −· ›"
+   },
+   {
+    "cifra": "₡41,292",
+    "rotulo": "Lo que te queda ·"
+   },
+   {
+    "cifra": "₡28,708",
+    "rotulo": "APARTÁ AL MES · y ninguno te agarra desprevenido"
+   }
+  ],
+  "Progreso": [
+   {
+    "cifra": "117 h",
+    "rotulo": "Faltan · para un mes de trabajo."
+   },
+   {
+    "cifra": "₡331,949",
+    "rotulo": "pagaste este año"
+   },
+   {
+    "cifra": "₡2,340,015",
+    "rotulo": "Con tu plan te ahorrás ·"
+   },
+   {
+    "cifra": "4 meses",
+    "rotulo": "1 LA PRÓXIMA Tarjeta en · mar. 2027"
+   },
+   {
+    "cifra": "4 meses",
+    "rotulo": "2 Préstamo Popular en 2 años y · mar. 2029"
+   },
+   {
+    "cifra": "4 meses",
+    "rotulo": "3 Carro en 3 años y · mar. 2030"
+   },
+   {
+    "cifra": "₡1,800,000",
+    "rotulo": "2.· de lo básico"
+   },
+   {
+    "cifra": "2 meses",
+    "rotulo": "2.· de lo básico"
+   },
+   {
+    "cifra": "1 mes",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "2 meses",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "3 meses",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "₡600,000",
+    "rotulo": "Siguiente paso faltan · ›"
+   }
+  ]
+ },
+ "sin PRO · orden": {
+  "Deudas": [
+   {
+    "cifra": "₡16,220,000",
+    "rotulo": "DEBÉS EN TOTAL · En 3 deudas. Ver deuda por deuda ›"
+   },
+   {
+    "cifra": "₡55,500",
+    "rotulo": "Tarjeta mínimo · 36% · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡620,000",
+    "rotulo": "Tarjeta mínimo · 36% · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡165,000",
+    "rotulo": "Préstamo Popular cuota · 18% · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡6,400,000",
+    "rotulo": "Préstamo Popular cuota · 18% · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡215,000",
+    "rotulo": "Carro cuota · 11.5% · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡9,200,000",
+    "rotulo": "Carro cuota · 11.5% · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "TU PLAN · al mes, a tus deudas Tus pagos · Lo de más ·"
+   },
+   {
+    "cifra": "₡435,500",
+    "rotulo": "Tus pagos ·"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Lo de más ·"
+   },
+   {
+    "cifra": "40 meses",
+    "rotulo": "Lo de más va a Tarjeta. Terminás todo en unos · ."
+   }
+  ]
+ },
+ "sin PRO · camino": {
+  "Deudas": [
+   {
+    "cifra": "₡16,220,000",
+    "rotulo": "DEBÉS EN TOTAL · En 3 deudas. Ver deuda por deuda ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "TU PLAN · al mes, a tus deudas Tus pagos · Lo de más ·"
+   },
+   {
+    "cifra": "₡435,500",
+    "rotulo": "Tus pagos ·"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Lo de más ·"
+   },
+   {
+    "cifra": "₡140,000",
+    "rotulo": "Tarjeta Este mes · mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡55,500",
+    "rotulo": "Tarjeta Este mes · mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Tarjeta Este mes · mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡620,000",
+    "rotulo": "Tarjeta Este mes · mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡165,000",
+    "rotulo": "Préstamo Popular Este mes · cuota · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡6,400,000",
+    "rotulo": "Préstamo Popular Este mes · cuota · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡215,000",
+    "rotulo": "Carro Este mes · cuota · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡9,200,000",
+    "rotulo": "Carro Este mes · cuota · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "40 meses",
+    "rotulo": "Terminás todo en unos · ."
+   }
+  ]
+ },
+ "con PRO · v8 de hoy": {
+  "Hoy": [
+   {
+    "cifra": "₡140,000",
+    "rotulo": "TU PRÓXIMO PAGO · Tarjeta Toca pagar el 5 de noviembre. Ya pagué"
+   },
+   {
+    "cifra": "56 h",
+    "rotulo": "TU DEUDA, EN HORAS DE TRABAJO · menos desde que empezaste ›"
+   },
+   {
+    "cifra": "₡41,292",
+    "rotulo": "HASTA TU DÍA DE PAGO · hasta el 24 ›"
+   }
+  ],
+  "Deudas": [
+   {
+    "cifra": "₡16,220,000",
+    "rotulo": "DEBÉS EN TOTAL · En 3 deudas. Ver deuda por deuda ›"
+   },
+   {
+    "cifra": "₡55,500",
+    "rotulo": "Tarjeta mínimo · 36% · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡620,000",
+    "rotulo": "Tarjeta mínimo · 36% · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡165,000",
+    "rotulo": "Préstamo Popular cuota · 18% · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡6,400,000",
+    "rotulo": "Préstamo Popular cuota · 18% · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡215,000",
+    "rotulo": "Carro cuota · 11.5% · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡9,200,000",
+    "rotulo": "Carro cuota · 11.5% · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "al mes, a tus deudas"
+   },
+   {
+    "cifra": "₡435,500",
+    "rotulo": "Tus pagos ·"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Lo de más ·"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "Al mes, en total ·"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "40 meses",
+    "rotulo": "Lo de más va a Tarjeta. Terminás todo en unos · ."
+   },
+   {
+    "cifra": "₡55,500",
+    "rotulo": "Tarjeta mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Tarjeta mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡140,000",
+    "rotulo": "Tarjeta mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡165,000",
+    "rotulo": "Préstamo Popular cuota · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡215,000",
+    "rotulo": "Carro cuota · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "Suman · , tu pago del mes. Es la misma lista que abrís en Hoy con «Ver"
+   }
+  ],
+  "Tu plata": [
+   {
+    "cifra": "₡41,292",
+    "rotulo": "LO QUE TE QUEDA ·"
+   },
+   {
+    "cifra": "₡1,300",
+    "rotulo": "POR DÍA · del mes, parejo ›"
+   },
+   {
+    "cifra": "13 días",
+    "rotulo": "HASTA TU DÍA DE PAGO · hasta el 24 ›"
+   },
+   {
+    "cifra": "₡800,000",
+    "rotulo": "te quedan de ·"
+   },
+   {
+    "cifra": "₡800,000",
+    "rotulo": "te quedan de ·"
+   },
+   {
+    "cifra": "₡320,000",
+    "rotulo": "CASA · de · ›"
+   },
+   {
+    "cifra": "₡320,000",
+    "rotulo": "CASA · de · ›"
+   },
+   {
+    "cifra": "₡200,000",
+    "rotulo": "COMIDA · de · ›"
+   },
+   {
+    "cifra": "₡200,000",
+    "rotulo": "COMIDA · de · ›"
+   },
+   {
+    "cifra": "₡120,000",
+    "rotulo": "PASAJES O GASOLINA · de · ›"
+   },
+   {
+    "cifra": "₡120,000",
+    "rotulo": "PASAJES O GASOLINA · de · ›"
+   },
+   {
+    "cifra": "₡80,000",
+    "rotulo": "FAMILIA Y SALUD · de · ›"
+   },
+   {
+    "cifra": "₡80,000",
+    "rotulo": "FAMILIA Y SALUD · de · ›"
+   },
+   {
+    "cifra": "₡80,000",
+    "rotulo": "GUSTITOS · de · ›"
+   },
+   {
+    "cifra": "₡80,000",
+    "rotulo": "GUSTITOS · de · ›"
+   },
+   {
+    "cifra": "₡800,000",
+    "rotulo": "LO BÁSICO AL MES · Cambiar montos, colores y emojis ›"
+   },
+   {
+    "cifra": "₡1,450,000",
+    "rotulo": "Te llega al mes · ›"
+   },
+   {
+    "cifra": "₡800,000",
+    "rotulo": "Lo básico −· ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "Tus deudas Por pagar −· ›"
+   },
+   {
+    "cifra": "₡60,000",
+    "rotulo": "Ahorro de emergencia Por apartar −· ›"
+   },
+   {
+    "cifra": "₡28,708",
+    "rotulo": "Gastos del año −· ›"
+   },
+   {
+    "cifra": "₡41,292",
+    "rotulo": "Lo que te queda ·"
+   },
+   {
+    "cifra": "₡28,708",
+    "rotulo": "APARTÁ AL MES · y ninguno te agarra desprevenido"
+   }
+  ],
+  "Progreso": [
+   {
+    "cifra": "117 h",
+    "rotulo": "Faltan · para un mes de trabajo."
+   },
+   {
+    "cifra": "₡331,949",
+    "rotulo": "pagaste este año"
+   },
+   {
+    "cifra": "₡2,340,015",
+    "rotulo": "Con tu plan te ahorrás ·"
+   },
+   {
+    "cifra": "4 meses",
+    "rotulo": "1 LA PRÓXIMA Tarjeta en · mar. 2027"
+   },
+   {
+    "cifra": "4 meses",
+    "rotulo": "2 Préstamo Popular en 2 años y · mar. 2029"
+   },
+   {
+    "cifra": "4 meses",
+    "rotulo": "3 Carro en 3 años y · mar. 2030"
+   },
+   {
+    "cifra": "₡1,800,000",
+    "rotulo": "2.· de lo básico"
+   },
+   {
+    "cifra": "2 meses",
+    "rotulo": "2.· de lo básico"
+   },
+   {
+    "cifra": "1 mes",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "2 meses",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "3 meses",
+    "rotulo": "·"
+   },
+   {
+    "cifra": "₡600,000",
+    "rotulo": "Siguiente paso faltan · ›"
+   }
+  ]
+ },
+ "con PRO · orden": {
+  "Deudas": [
+   {
+    "cifra": "₡16,220,000",
+    "rotulo": "DEBÉS EN TOTAL · En 3 deudas. Ver deuda por deuda ›"
+   },
+   {
+    "cifra": "₡55,500",
+    "rotulo": "Tarjeta mínimo · 36% · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡620,000",
+    "rotulo": "Tarjeta mínimo · 36% · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡165,000",
+    "rotulo": "Préstamo Popular cuota · 18% · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡6,400,000",
+    "rotulo": "Préstamo Popular cuota · 18% · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡215,000",
+    "rotulo": "Carro cuota · 11.5% · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡9,200,000",
+    "rotulo": "Carro cuota · 11.5% · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "TU PLAN · al mes, a tus deudas Tus pagos · Lo de más ·"
+   },
+   {
+    "cifra": "₡435,500",
+    "rotulo": "Tus pagos ·"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Lo de más ·"
+   },
+   {
+    "cifra": "40 meses",
+    "rotulo": "Lo de más va a Tarjeta. Terminás todo en unos · ."
+   }
+  ]
+ },
+ "con PRO · camino": {
+  "Deudas": [
+   {
+    "cifra": "₡16,220,000",
+    "rotulo": "DEBÉS EN TOTAL · En 3 deudas. Ver deuda por deuda ›"
+   },
+   {
+    "cifra": "₡520,000",
+    "rotulo": "TU PLAN · al mes, a tus deudas Tus pagos · Lo de más ·"
+   },
+   {
+    "cifra": "₡435,500",
+    "rotulo": "Tus pagos ·"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Lo de más ·"
+   },
+   {
+    "cifra": "₡140,000",
+    "rotulo": "Tarjeta Este mes · mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡55,500",
+    "rotulo": "Tarjeta Este mes · mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡84,500",
+    "rotulo": "Tarjeta Este mes · mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡620,000",
+    "rotulo": "Tarjeta Este mes · mínimo · + · toca pagar el 5 · ›"
+   },
+   {
+    "cifra": "₡165,000",
+    "rotulo": "Préstamo Popular Este mes · cuota · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡6,400,000",
+    "rotulo": "Préstamo Popular Este mes · cuota · toca pagar el 15 · ›"
+   },
+   {
+    "cifra": "₡215,000",
+    "rotulo": "Carro Este mes · cuota · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "₡9,200,000",
+    "rotulo": "Carro Este mes · cuota · toca pagar el 20 · ›"
+   },
+   {
+    "cifra": "40 meses",
+    "rotulo": "Terminás todo en unos · ."
+   }
+  ]
+ }
+}

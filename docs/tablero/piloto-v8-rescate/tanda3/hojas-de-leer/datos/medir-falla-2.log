@@ -1,0 +1,17 @@
+390 dia largo: 0 hojas · 0 fallas hasta ahora · 11 s
+390 dia muchos: 0 hojas · 0 fallas hasta ahora · 20 s
+390 dia base: 2 hojas · 2 fallas hasta ahora · 24 s
+390 dia vacia: 0 hojas · 2 fallas hasta ahora · 30 s
+390 dia cuotas: 0 hojas · 2 fallas hasta ahora · 34 s
+390 dia pro: 0 hojas · 2 fallas hasta ahora · 39 s
+/mnt/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+
+peor texto: {"k":"historial-base-390-dia","t":"5 de agosto","ratio":8.61,"minimo":4.5,"texto":"#D3D6DF","fondo":"#2B334B","fs":13}
+peor no-texto: null
+dibujo que Wil aprobó quitar: 1 casos
+
+FALLA (leer-falla-2): 2 fallas en 2 de 2 casos
+historial-base-390-dia: cifras de fila sin tabular o no a la derecha ["₡165,0008 h tab:false der:38","₡140,00014 h tab:false der:38","₡215,00013 h tab:false der:38","₡140,00013 h tab:false der:38"]
+dia-base-390-dia: letra fuera del sistema ["31/700 «₡1,300 por día»"]
+salida 1

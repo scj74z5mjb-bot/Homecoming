@@ -1,0 +1,15 @@
+/* Capa de maqueta «saldo-dos-veces». Solo tokens de la v8. */
+.sd-fuera{display:none!important}
+/* ordenada · el paso de la pregunta: una fila por deuda, con la casilla de «No la sé» */
+.sd-paso .sd-nota{margin-top:8px}
+.sd-paso .wz-rows{margin-top:24px}
+.sd-paso .sd-fila{display:flex;align-items:center;gap:12px;min-height:72px;margin:0;padding:12px 0;box-sizing:border-box;border-top:1px solid var(--cr-hair);cursor:pointer}
+.sd-paso .sd-fila:first-child{border-top:0}
+.sd-paso .sd-fila .sd-n{flex:1;min-width:0;display:flex;flex-direction:column;font:600 17px/24px var(--ui);color:var(--cr-ink)}
+.sd-paso .sd-fila .sd-n small{margin:0;font-weight:400}
+.sd-paso .sd-fila strong{flex:none;font:700 17px/24px var(--cr-num,var(--ui));color:var(--cr-ink);font-variant-numeric:tabular-nums}
+.sd-paso .sd-sig{margin-top:24px}
+/* arriesgada · la casilla junto al día */
+#sdYaWrap .sd-ya{margin:0}
+#sdYaWrap #sdYaH{display:none;margin:8px 0 0}
+#sdYaWrap.sd-on #sdYaH{display:block}

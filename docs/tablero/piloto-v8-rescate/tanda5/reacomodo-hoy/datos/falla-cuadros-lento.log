@@ -1,0 +1,15 @@
+cuadros (tramos de arriba a abajo, de 0 = sin dibujar a 1 = entero; tope = opacidad):
+    0 ms  tramos 0.00 0.00 0.00  tope 0.00
+  100 ms  tramos 0.11 0.00 0.00  tope 0.00
+  200 ms  tramos 0.22 0.06 0.00  tope 0.00
+  300 ms  tramos 0.33 0.17 0.00  tope 0.00
+  400 ms  tramos 0.44 0.28 0.11  tope 0.00
+  500 ms  tramos 0.56 0.39 0.22  tope 0.49
+  600 ms  tramos 0.67 0.50 0.33  tope 1.00
+  fin de la última animación: 1200 ms · animaciones: 4
+con «reducir movimiento»: animaciones 0 · tramos 1.00 1.00 1.00 · tope 1
+
+movimiento (sabotaje: lento): 7 de 10
+  FALLA · a 600 ms falta línea o tope: {"t":600,"tramos":[0.666667,0.5,0.333333],"tope":1,"anima":true,"n":4,"fin":1200}
+  FALLA · el tope llega antes que la línea: [[0,0],[100,0],[200,0],[300,0],[400,0],[500,0.488349],[600,1]]
+  FALLA · el movimiento dura 1200 ms (tope: 600)

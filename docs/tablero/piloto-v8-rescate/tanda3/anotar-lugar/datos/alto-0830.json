@@ -1,0 +1,242 @@
+{
+ "320|today|solo-hoy": {
+  "pagina": 1235,
+  "barra": 63,
+  "libre": 497
+ },
+ "320|debts|solo-hoy": {
+  "pagina": 1966,
+  "barra": 63,
+  "libre": 497
+ },
+ "320|savings|solo-hoy": {
+  "pagina": 1644,
+  "barra": 63,
+  "libre": 497
+ },
+ "320|progress|solo-hoy": {
+  "pagina": 1693,
+  "barra": 63,
+  "libre": 497
+ },
+ "320|today|barra": {
+  "pagina": 1215,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|debts|barra": {
+  "pagina": 1966,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|savings|barra": {
+  "pagina": 1592,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|progress|barra": {
+  "pagina": 1693,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|today|barra (Hoy con fila)": {
+  "pagina": 1163,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|debts|barra (Hoy con fila)": {
+  "pagina": 1966,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|savings|barra (Hoy con fila)": {
+  "pagina": 1592,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|progress|barra (Hoy con fila)": {
+  "pagina": 1693,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|today|barra-sin-repetidos": {
+  "pagina": 1215,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|debts|barra-sin-repetidos": {
+  "pagina": 1966,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|savings|barra-sin-repetidos": {
+  "pagina": 1592,
+  "barra": 80,
+  "libre": 480
+ },
+ "320|progress|barra-sin-repetidos": {
+  "pagina": 1587,
+  "barra": 80,
+  "libre": 480
+ },
+ "390|today|solo-hoy": {
+  "pagina": 1194,
+  "barra": 63,
+  "libre": 769
+ },
+ "390|debts|solo-hoy": {
+  "pagina": 1838,
+  "barra": 63,
+  "libre": 769
+ },
+ "390|savings|solo-hoy": {
+  "pagina": 1635,
+  "barra": 63,
+  "libre": 769
+ },
+ "390|progress|solo-hoy": {
+  "pagina": 1601,
+  "barra": 63,
+  "libre": 769
+ },
+ "390|today|barra": {
+  "pagina": 1174,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|debts|barra": {
+  "pagina": 1838,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|savings|barra": {
+  "pagina": 1583,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|progress|barra": {
+  "pagina": 1601,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|today|barra (Hoy con fila)": {
+  "pagina": 1122,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|debts|barra (Hoy con fila)": {
+  "pagina": 1838,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|savings|barra (Hoy con fila)": {
+  "pagina": 1583,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|progress|barra (Hoy con fila)": {
+  "pagina": 1601,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|today|barra-sin-repetidos": {
+  "pagina": 1174,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|debts|barra-sin-repetidos": {
+  "pagina": 1838,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|savings|barra-sin-repetidos": {
+  "pagina": 1583,
+  "barra": 88,
+  "libre": 744
+ },
+ "390|progress|barra-sin-repetidos": {
+  "pagina": 1495,
+  "barra": 88,
+  "libre": 744
+ },
+ "440|today|solo-hoy": {
+  "pagina": 1176,
+  "barra": 63,
+  "libre": 881
+ },
+ "440|debts|solo-hoy": {
+  "pagina": 1820,
+  "barra": 63,
+  "libre": 881
+ },
+ "440|savings|solo-hoy": {
+  "pagina": 1635,
+  "barra": 63,
+  "libre": 881
+ },
+ "440|progress|solo-hoy": {
+  "pagina": 1601,
+  "barra": 63,
+  "libre": 881
+ },
+ "440|today|barra": {
+  "pagina": 1156,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|debts|barra": {
+  "pagina": 1820,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|savings|barra": {
+  "pagina": 1583,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|progress|barra": {
+  "pagina": 1601,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|today|barra (Hoy con fila)": {
+  "pagina": 1104,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|debts|barra (Hoy con fila)": {
+  "pagina": 1820,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|savings|barra (Hoy con fila)": {
+  "pagina": 1583,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|progress|barra (Hoy con fila)": {
+  "pagina": 1601,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|today|barra-sin-repetidos": {
+  "pagina": 1156,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|debts|barra-sin-repetidos": {
+  "pagina": 1820,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|savings|barra-sin-repetidos": {
+  "pagina": 1583,
+  "barra": 88,
+  "libre": 856
+ },
+ "440|progress|barra-sin-repetidos": {
+  "pagina": 1495,
+  "barra": 88,
+  "libre": 856
+ }
+}

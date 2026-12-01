@@ -1,0 +1,4 @@
+barra-hoy-440-dia.png ahora {"y":1056,"abajo":1144,"alto":88,"x":16,"ancho":408,"pagina":1156} · como antes del arreglo {"y":1056,"abajo":1144,"alto":88,"x":16,"ancho":408,"pagina":1156} 
+barra-hoy-440-noche.png ahora {"y":1056,"abajo":1144,"alto":88,"x":16,"ancho":408,"pagina":1156} · como antes del arreglo {"y":1056,"abajo":1144,"alto":88,"x":16,"ancho":408,"pagina":1156} 
+barra-tinta-hoy-440-dia.png ahora {"y":1056,"abajo":1144,"alto":88,"x":16,"ancho":408,"pagina":1156} · como antes del arreglo {"y":1056,"abajo":1144,"alto":88,"x":16,"ancho":408,"pagina":1156} 
+barra-tinta-hoy-440-noche.png ahora {"y":1056,"abajo":1144,"alto":88,"x":16,"ancho":408,"pagina":1156} · como antes del arreglo {"y":1056,"abajo":1144,"alto":88,"x":16,"ancho":408,"pagina":1156} 

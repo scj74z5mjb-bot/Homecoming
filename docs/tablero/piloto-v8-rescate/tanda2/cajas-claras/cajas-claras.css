@@ -1,0 +1,27 @@
+/* Vidrio · cajas claras dentro de la hoja oscura (13 nov 2026). Va después de vidrio.css.
+   Causa única: la hoja oscura (vidrio.css, regla #sheet) redefine solo una parte de los tokens de la 7.114 (--text, --muted, --card, --hair,
+   --line, --accent). Los demás seguían con su valor de DÍA dentro de la hoja oscura cuando el tema es claro.
+   Regla: la hoja oscura es igual de día y de noche (Wil: «Brillo suave, igual que de noche», «Dejarlas oscuras, como aprobé»).
+   De día, dentro de la hoja, cada token que la hoja no redefine toma su valor de NOCHE (el de la maqueta: --ink-2 es #272E3D, el bloque de noche
+   de corredor.css; los demás, los de la 7.114). Así lo elegido, lo enfocado, las cajas, el botón suave y las letras de color se ven como de noche.
+   Sigue distinto entre día y noche: el fondo de la hoja misma (aprobado: rgba(37,43,58,.96) de día, rgba(22,26,36,.96) de noche) y el botón principal (abajo).
+   Pruebas: igual.js (compara de día contra de noche, elemento por elemento; SIN=1 quita esta regla y falla) y tokens.js (lista los tokens que
+   siguen distintos dentro de la hoja; cubre los seudoelementos, que igual.js no ve).
+   Historia: la primera versión (cajas-claras.relleno-neutro.css) pasaba las cajas al relleno del bloque; la revisión independiente halló que la
+   ficha elegida y la no elegida quedaban con el mismo relleno y que el campo enfocado casi no se marcaba. Por eso se cambió a esta regla. */
+
+/* 1 a 5 · una sola regla */
+html.light #sheet{--accent-soft:#343F60;--ink-2:#272E3D;--hero:#2C354C;--green-soft:#2B413E;--hero-line:#596882;--cta:#B5C6FF;--green:#A8D4C8;--red-text:#F47C7C;
+  /* --faint: la letra de ejemplo dentro de un campo (::placeholder). --ink: el papel de .pf-qbox, .cajitas.papel y los botones de una fila que se desliza. Los halló tokens.js */
+  --faint:#CFD2DC;--ink:#202532;
+  /* los cinco colores de grupo del presupuesto PRO: también su valor de noche (son los hechos para fondo oscuro) */
+  --g-dorado:#B17F21;--g-verde:#37875A;--g-celeste:#2794C6;--g-rosado:#D06C98;--g-violeta:#7B5FC3}
+/* El botón principal de la hoja («Guardar», «Listo»: .btn sin .soft) NO se toca acá: sigue con su índigo de día y su letra crema.
+   Espera su propia decisión con dibujo (en las hojas con campos ya va en albaricoque, fila 23 de PASE-V8). igual.js lo lista como diferencia esperada. */
+html.light #sheet .btn:not(.soft){--cta:#304DB5}
+
+/* 6 · «todo con su espacio» (Wil, 13 nov; mínimo 8 px). Lo midió espacio.js con este arreglo puesto. Vale de día y de noche (es medida, no color).
+   Mueve 2 px las fichas y 8 px lo que sigue a las cajitas del ejemplo del PRO y a «Vas bien…»: ver «qué se mueve» en HALLAZGOS.md. */
+#sheet .chips{margin-top:8px}                      /* «¿Cada cuánto te pagan?» → fichas: de 6 a 8 px (caja de renglón) */
+#sheet .cajitas.pro-ex{margin-bottom:8px}          /* cajitas del ejemplo del PRO → «Son 5 grupos…»: de 2 a 8 px */
+#sheet .cah-sug .cah-why{margin-top:8px}           /* fila «1. Apartalo…» → caja «Vas bien…»: de 0 a 8 px */

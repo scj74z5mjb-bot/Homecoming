@@ -1,0 +1,103 @@
+{
+ "falla": "tapa",
+ "rapido": true,
+ "props": [
+  "recorrido-en-la-barra"
+ ],
+ "combos": 1,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 14,
+   "de": 14
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 14,
+   "de": 14
+  },
+  "ventana-cubre-60": {
+   "pasan": 14,
+   "de": 14
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 11,
+   "de": 14
+  },
+  "toque-44": {
+   "pasan": 14,
+   "de": 14
+  },
+  "tarjeta-entera": {
+   "pasan": 14,
+   "de": 14
+  },
+  "espacio-8px": {
+   "pasan": 14,
+   "de": 14
+  },
+  "pasos": {
+   "pasan": 17,
+   "de": 17
+  },
+  "llega-al-final": {
+   "pasan": 3,
+   "de": 3
+  },
+  "no-se-pierde": {
+   "pasan": 103,
+   "de": 103
+  },
+  "contraste-texto": {
+   "pasan": 2,
+   "de": 2
+  },
+  "contraste-graficos": {
+   "pasan": 23,
+   "de": 23
+  },
+  "franja-sobre-la-barra": {
+   "pasan": 0,
+   "de": 6
+  },
+  "parada-sobre-su-lugar": {
+   "pasan": 6,
+   "de": 6
+  },
+  "marca-en-la-barra": {
+   "pasan": 6,
+   "de": 6
+  },
+  "sin-errores": {
+   "pasan": 1,
+   "de": 1
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [
+   "en-la-barra base 440 día · viaje paso 6 (ct_prog_int_t): la tarjeta {\"x\":14,\"y\":542.9,\"w\":412,\"h\":184.1} pisa 28057 px² de la ventana {\"x\":11,\"y\":359,\"w\":418,\"h\":252}",
+   "en-la-barra base 440 día · «?» de Hoy paso 2 (ct_today2_t): la tarjeta {\"x\":14,\"y\":287,\"w\":412,\"h\":211.8} pisa 53560 px² de la ventana {\"x\":11,\"y\":155,\"w\":418,\"h\":262}",
+   "en-la-barra base 440 día · «?» de Deudas paso 1 (ct_debts1_t): la tarjeta {\"x\":14,\"y\":434,\"w\":412,\"h\":211.8} pisa 49140 px² de la ventana {\"x\":31,\"y\":397,\"w\":378,\"h\":167}"
+  ],
+  "franja-sobre-la-barra": [
+   "en-la-barra base 440 día · viaje paso 1 (ct_today2_t): de la franja a la barra 148.0 px (fixed); lugares de la barra a la vista: 5 de 5",
+   "en-la-barra base 440 día · viaje paso 2 (ct_debts2_t): de la franja a la barra 148.0 px (fixed); lugares de la barra a la vista: 5 de 5",
+   "en-la-barra base 440 día · viaje paso 3 (an_door): de la franja a la barra 148.0 px (fixed); lugares de la barra a la vista: 5 de 5",
+   "en-la-barra base 440 día · viaje paso 4 (ct_mn1_t): de la franja a la barra 148.0 px (fixed); lugares de la barra a la vista: 5 de 5",
+   "en-la-barra base 440 día · viaje paso 5 (ct_prog1_t): de la franja a la barra 148.0 px (fixed); lugares de la barra a la vista: 5 de 5",
+   "en-la-barra base 440 día · viaje paso 6 (ct_prog_int_t): de la franja a la barra 148.0 px (fixed); lugares de la barra a la vista: 5 de 5"
+  ],
+  "parada-sobre-su-lugar": [],
+  "marca-en-la-barra": [],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "contraste-graficos": [],
+  "llega-al-final": [],
+  "no-se-pierde": [],
+  "sin-errores": [],
+  "contraste-texto": []
+ }
+}

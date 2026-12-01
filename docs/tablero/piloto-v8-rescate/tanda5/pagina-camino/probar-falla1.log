@@ -1,0 +1,21 @@
+OK    orden del plan (como se votó): 18 de 18
+OK    parada resaltada = «Lo de más va a»: 36 de 36
+FALLA orden como Tu lista: 11 de 18 [{"nombre":"dos-ordenes","quiero":"q2|q1|q3","hay":"q1|q3|q2"},{"nombre":"azar-2","quiero":"z3|z6|z5|z4|z1|z7|z2","hay":"z1|z7|z5|z2|z4|z3|z6"},{"nombre":"azar-3","quiero":"z1|z4|z3|z6|z2|z5|z7","hay":"z1|z4|z3|z2|z6|z5|z7"}]
+OK    se pliega solo con más de 5 deudas y 2 o más por guardar (orden del plan): 18 de 18
+OK    sin plegar, todas a la vista (orden del plan): 10 de 10
+OK    se pliega solo con más de 5 deudas y 2 o más por guardar (orden de Tu lista): 18 de 18
+OK    sin plegar, todas a la vista (orden de Tu lista): 10 de 10
+OK    el ejemplo de la página tiene los dos órdenes distintos: 1 de 1
+OK    a la vista: hasta la resaltada y dos más (mínimo tres) (orden del plan): 8 de 8
+OK    el número de la frase = paradas guardadas (orden del plan): 8 de 8
+OK    la fila mide 44 px o más de alto (orden del plan): 8 de 8
+OK    un toque abre todas y quita la fila (orden del plan): 8 de 8
+OK    al volver a la pestaña, plegado otra vez (orden del plan): 8 de 8
+OK    a la vista: hasta la resaltada y dos más (mínimo tres) (orden de Tu lista): 8 de 8
+OK    el número de la frase = paradas guardadas (orden de Tu lista): 8 de 8
+OK    la fila mide 44 px o más de alto (orden de Tu lista): 8 de 8
+OK    un toque abre todas y quita la fila (orden de Tu lista): 8 de 8
+OK    al volver a la pestaña, plegado otra vez (orden de Tu lista): 8 de 8
+casos con más de 5 deudas vivas que quedaron plegados: con el orden del plan 8, con el orden de Tu lista 8
+casos al azar con los dos órdenes distintos: 6 de 10 · errores de consola: 0
+salida 1

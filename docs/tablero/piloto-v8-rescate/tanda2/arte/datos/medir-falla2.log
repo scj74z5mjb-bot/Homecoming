@@ -1,0 +1,69 @@
+pago-extra-390-dia             app: alto 660 importa 193.4 título 1 · sin-dibujo: alto 639 importa 163.5 título 1 · al-lado: alto 639 importa 163.5 título 1 · 2 fallas · 28 s
+pago-extra-390-noche           app: alto 660 importa 193.4 título 1 · sin-dibujo: alto 639 importa 163.5 título 1 · al-lado: alto 639 importa 163.5 título 1 · 4 fallas · 29 s
+por-dia-390-dia                app: alto 405 importa 102 título 1 · sin-dibujo: alto 388 importa 77 título 1 · al-lado: alto 388 importa 77 título 1 · 6 fallas · 29 s
+por-dia-390-noche              app: alto 405 importa 102 título 1 · sin-dibujo: alto 388 importa 77 título 1 · al-lado: alto 388 importa 77 título 1 · 8 fallas · 54 s
+que-podes-mover-390-dia        app: alto 422 importa 102 título 1 · sin-dibujo: alto 387 importa 77 título 1 · al-lado: alto 387 importa 77 título 1 · 10 fallas · 55 s
+que-podes-mover-390-noche      app: alto 422 importa 102 título 1 · sin-dibujo: alto 387 importa 77 título 1 · al-lado: alto 387 importa 77 título 1 · 12 fallas · 56 s
+queres-ahorrar-390-dia         app: alto 663 importa 122.3 título 2 · sin-dibujo: alto 709 importa 99 título 1 · al-lado: alto 709 importa 99 título 1 · 14 fallas · 81 s
+queres-ahorrar-390-noche       app: alto 663 importa 122.3 título 2 · sin-dibujo: alto 709 importa 99 título 1 · al-lado: alto 709 importa 99 título 1 · 16 fallas · 82 s
+siguiente-meta-390-dia         app: alto 345 importa 72.4 título 1 · sin-dibujo: alto 369 importa 77 título 1 · al-lado: alto 369 importa 77 título 1 · 18 fallas · 83 s
+siguiente-meta-390-noche       app: alto 345 importa 72.4 título 1 · sin-dibujo: alto 369 importa 77 título 1 · al-lado: alto 369 importa 77 título 1 · 20 fallas · 107 s
+camino-390-dia                 app: alto 332 importa 70.4 título 1 · sin-dibujo: alto 316 importa 77 título 1 · al-lado: alto 316 importa 77 título 1 · 22 fallas · 110 s
+camino-390-noche               app: alto 332 importa 70.4 título 1 · sin-dibujo: alto 316 importa 77 título 1 · al-lado: alto 316 importa 77 título 1 · 24 fallas · 111 s
+cual-conviene-390-dia          app: alto 423 importa 102 título 1 · sin-dibujo: alto 404 importa 77 título 1 · al-lado: alto 404 importa 77 título 1 · 26 fallas · 135 s
+cual-conviene-390-noche        app: alto 423 importa 102 título 1 · sin-dibujo: alto 404 importa 77 título 1 · al-lado: alto 404 importa 77 título 1 · 28 fallas · 138 s
+lo-basico-390-dia              app: alto 517 importa 311.9 título 1 · sin-dibujo: alto 473 importa 258.5 título 1 · al-lado: alto 473 importa 258.5 título 1 · 30 fallas · 139 s
+lo-basico-390-noche            app: alto 517 importa 311.9 título 1 · sin-dibujo: alto 473 importa 258.5 título 1 · al-lado: alto 473 importa 258.5 título 1 · 32 fallas · 163 s
+gasto-390-dia                  app: alto 559 importa 221.4 título 1 · aprobada: alto 572 importa 181 título 1 · sin-dibujo: alto 572 importa 181 título 1 · 34 fallas · 170 s
+gasto-390-noche                app: alto 559 importa 221.4 título 1 · aprobada: alto 572 importa 181 título 1 · sin-dibujo: alto 572 importa 181 título 1 · 36 fallas · 172 s
+gasto-de-cual-390-dia          app: alto 360 importa 157.1 título 1 · aprobada: alto 348 importa 135.3 título 1 · sin-dibujo: alto 348 importa 135.3 título 1 · 38 fallas · 211 s
+gasto-ya-anotaste-390-dia      app: alto 297 importa 92.4 título 1 · aprobada: alto 311 importa 97 título 1 · sin-dibujo: alto 311 importa 97 título 1 · 40 fallas · 211 s
+gasto-de-cual-390-noche        app: alto 360 importa 157.1 título 1 · aprobada: alto 348 importa 135.3 título 1 · sin-dibujo: alto 348 importa 135.3 título 1 · 42 fallas · 217 s
+gasto-ya-anotaste-390-noche    app: alto 297 importa 92.4 título 1 · aprobada: alto 311 importa 97 título 1 · sin-dibujo: alto 311 importa 97 título 1 · 44 fallas · 249 s
+
+FALLA: 44 fallas en 22 de 22 casos (hoja × ancho × tema)
+pago-extra-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94711-ev4tjv"] sobran []
+pago-extra-390-dia al-lado: el dibujo no se ve
+pago-extra-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 99147-nu3h6s"] sobran []
+pago-extra-390-noche al-lado: el dibujo no se ve
+por-dia-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 90879-ysnned"] sobran []
+por-dia-390-dia al-lado: el dibujo no se ve
+por-dia-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 96983-1gztgjd"] sobran []
+por-dia-390-noche al-lado: el dibujo no se ve
+que-podes-mover-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 94395-1rqju38"] sobran []
+que-podes-mover-390-dia al-lado: el dibujo no se ve
+que-podes-mover-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 69303-1hrjz78"] sobran []
+que-podes-mover-390-noche al-lado: el dibujo no se ve
+queres-ahorrar-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 83887-196bqr0"] sobran []
+queres-ahorrar-390-dia al-lado: el dibujo no se ve
+queres-ahorrar-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 87231-4qhn3r"] sobran []
+queres-ahorrar-390-noche al-lado: el dibujo no se ve
+siguiente-meta-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 83887-196bqr0"] sobran []
+siguiente-meta-390-dia al-lado: el dibujo no se ve
+siguiente-meta-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 87231-4qhn3r"] sobran []
+siguiente-meta-390-noche al-lado: el dibujo no se ve
+camino-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 132315-4wodrm"] sobran []
+camino-390-dia al-lado: el dibujo no se ve
+camino-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 132567-15gm8py"] sobran []
+camino-390-noche al-lado: el dibujo no se ve
+cual-conviene-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 87495-15fvd3r"] sobran []
+cual-conviene-390-dia al-lado: el dibujo no se ve
+cual-conviene-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 91071-1vltkew"] sobran []
+cual-conviene-390-noche al-lado: el dibujo no se ve
+lo-basico-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 90879-ysnned"] sobran []
+lo-basico-390-dia al-lado: el dibujo no se ve
+lo-basico-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["dibujo: img | 96983-1gztgjd"] sobran []
+lo-basico-390-noche al-lado: el dibujo no se ve
+gasto-390-dia aprobada: NO IGUAL A LA 7.114: faltan ["dibujo: img | 85007-1u17mc5"] sobran []
+gasto-390-dia aprobada: el dibujo no se ve
+gasto-390-noche aprobada: NO IGUAL A LA 7.114: faltan ["dibujo: img | 86271-1ll3sei"] sobran []
+gasto-390-noche aprobada: el dibujo no se ve
+gasto-de-cual-390-dia aprobada: NO IGUAL A LA 7.114: faltan ["dibujo: img | 85007-1u17mc5"] sobran []
+gasto-de-cual-390-dia aprobada: el dibujo no se ve
+gasto-ya-anotaste-390-dia aprobada: NO IGUAL A LA 7.114: faltan ["dibujo: img | 85007-1u17mc5"] sobran []
+gasto-ya-anotaste-390-dia aprobada: el dibujo no se ve
+gasto-de-cual-390-noche aprobada: NO IGUAL A LA 7.114: faltan ["dibujo: img | 86271-1ll3sei"] sobran []
+gasto-de-cual-390-noche aprobada: el dibujo no se ve
+gasto-ya-anotaste-390-noche aprobada: NO IGUAL A LA 7.114: faltan ["dibujo: img | 86271-1ll3sei"] sobran []
+gasto-ya-anotaste-390-noche aprobada: el dibujo no se ve
+salida 1

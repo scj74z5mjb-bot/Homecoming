@@ -1,0 +1,1352 @@
+[
+ {
+  "n": "antes-7114-base-440-dia.png",
+  "alto": 1686,
+  "err": 0
+ },
+ {
+  "n": "antes-7114-base-440-noche.png",
+  "alto": 1686,
+  "err": 0
+ },
+ {
+  "n": "antes-7114-base-390-dia.png",
+  "alto": 1686,
+  "err": 0
+ },
+ {
+  "n": "antes-7114-base-390-noche.png",
+  "alto": 1686,
+  "err": 0
+ },
+ {
+  "n": "antes-7114-base-320-dia.png",
+  "alto": 1824,
+  "err": 0
+ },
+ {
+  "n": "antes-7114-base-320-noche.png",
+  "alto": 1824,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-base-440-dia.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-base-440-noche.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-nueva-440-dia.png",
+  "alto": 1523,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-nueva-440-noche.png",
+  "alto": 1523,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-muchos-440-dia.png",
+  "alto": 1763,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-muchos-440-noche.png",
+  "alto": 1763,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-ahorro-440-dia.png",
+  "alto": 1576,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-ahorro-440-noche.png",
+  "alto": 1576,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-ahorro-3m-440-dia.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-ahorro-3m-440-noche.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-deudas-440-dia.png",
+  "alto": 1236,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-deudas-440-noche.png",
+  "alto": 1236,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pagadas-440-dia.png",
+  "alto": 1424,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pagadas-440-noche.png",
+  "alto": 1424,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-largo-440-dia.png",
+  "alto": 1659,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-largo-440-noche.png",
+  "alto": 1659,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pro-440-dia.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pro-440-noche.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-base-390-dia.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-base-390-noche.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-nueva-390-dia.png",
+  "alto": 1543,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-nueva-390-noche.png",
+  "alto": 1543,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-muchos-390-dia.png",
+  "alto": 1763,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-muchos-390-noche.png",
+  "alto": 1763,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-ahorro-390-dia.png",
+  "alto": 1596,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-ahorro-390-noche.png",
+  "alto": 1596,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-ahorro-3m-390-dia.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-ahorro-3m-390-noche.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-deudas-390-dia.png",
+  "alto": 1236,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-deudas-390-noche.png",
+  "alto": 1236,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pagadas-390-dia.png",
+  "alto": 1424,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pagadas-390-noche.png",
+  "alto": 1424,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-largo-390-dia.png",
+  "alto": 1685,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-largo-390-noche.png",
+  "alto": 1685,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pro-390-dia.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pro-390-noche.png",
+  "alto": 1609,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-base-320-dia.png",
+  "alto": 1701,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-base-320-noche.png",
+  "alto": 1701,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-nueva-320-dia.png",
+  "alto": 1659,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-nueva-320-noche.png",
+  "alto": 1659,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-muchos-320-dia.png",
+  "alto": 1815,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-muchos-320-noche.png",
+  "alto": 1815,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-ahorro-320-dia.png",
+  "alto": 1688,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-ahorro-320-noche.png",
+  "alto": 1688,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-ahorro-3m-320-dia.png",
+  "alto": 1677,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-ahorro-3m-320-noche.png",
+  "alto": 1677,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-deudas-320-dia.png",
+  "alto": 1268,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-sin-deudas-320-noche.png",
+  "alto": 1268,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pagadas-320-dia.png",
+  "alto": 1486,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pagadas-320-noche.png",
+  "alto": 1486,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-largo-320-dia.png",
+  "alto": 1825,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-largo-320-noche.png",
+  "alto": 1825,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pro-320-dia.png",
+  "alto": 1701,
+  "err": 0
+ },
+ {
+  "n": "v8-hoy-pro-320-noche.png",
+  "alto": 1701,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-base-440-dia.png",
+  "alto": 1249,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-base-440-noche.png",
+  "alto": 1249,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-nueva-440-dia.png",
+  "alto": 1215,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-nueva-440-noche.png",
+  "alto": 1215,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-muchos-440-dia.png",
+  "alto": 1249,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-muchos-440-noche.png",
+  "alto": 1249,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-ahorro-440-dia.png",
+  "alto": 1268,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-ahorro-440-noche.png",
+  "alto": 1268,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-ahorro-3m-440-dia.png",
+  "alto": 1249,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-ahorro-3m-440-noche.png",
+  "alto": 1249,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-deudas-440-dia.png",
+  "alto": 1180,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-deudas-440-noche.png",
+  "alto": 1180,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pagadas-440-dia.png",
+  "alto": 1196,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pagadas-440-noche.png",
+  "alto": 1196,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-largo-440-dia.png",
+  "alto": 1250,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-largo-440-noche.png",
+  "alto": 1249,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pro-440-dia.png",
+  "alto": 1250,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pro-440-noche.png",
+  "alto": 1249,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-base-390-dia.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-base-390-noche.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-nueva-390-dia.png",
+  "alto": 1226,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-nueva-390-noche.png",
+  "alto": 1226,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-muchos-390-dia.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-muchos-390-noche.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-ahorro-390-dia.png",
+  "alto": 1279,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-ahorro-390-noche.png",
+  "alto": 1279,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-ahorro-3m-390-dia.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-ahorro-3m-390-noche.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-deudas-390-dia.png",
+  "alto": 1171,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-deudas-390-noche.png",
+  "alto": 1171,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pagadas-390-dia.png",
+  "alto": 1187,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pagadas-390-noche.png",
+  "alto": 1187,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-largo-390-dia.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-largo-390-noche.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pro-390-dia.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pro-390-noche.png",
+  "alto": 1240,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-base-320-dia.png",
+  "alto": 1257,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-base-320-noche.png",
+  "alto": 1257,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-nueva-320-dia.png",
+  "alto": 1291,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-nueva-320-noche.png",
+  "alto": 1291,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-muchos-320-dia.png",
+  "alto": 1257,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-muchos-320-noche.png",
+  "alto": 1258,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-ahorro-320-dia.png",
+  "alto": 1320,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-ahorro-320-noche.png",
+  "alto": 1320,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-ahorro-3m-320-dia.png",
+  "alto": 1234,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-ahorro-3m-320-noche.png",
+  "alto": 1234,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-deudas-320-dia.png",
+  "alto": 1180,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-sin-deudas-320-noche.png",
+  "alto": 1180,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pagadas-320-dia.png",
+  "alto": 1181,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pagadas-320-noche.png",
+  "alto": 1180,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-largo-320-dia.png",
+  "alto": 1281,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-largo-320-noche.png",
+  "alto": 1282,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pro-320-dia.png",
+  "alto": 1257,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-pro-320-noche.png",
+  "alto": 1258,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-base-440-dia.png",
+  "alto": 1668,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-base-440-noche.png",
+  "alto": 1667,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-nueva-440-dia.png",
+  "alto": 1249,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-nueva-440-noche.png",
+  "alto": 1248,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-muchos-440-dia.png",
+  "alto": 1926,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-muchos-440-noche.png",
+  "alto": 1926,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-ahorro-440-dia.png",
+  "alto": 1607,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-ahorro-440-noche.png",
+  "alto": 1607,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-ahorro-3m-440-dia.png",
+  "alto": 1797,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-ahorro-3m-440-noche.png",
+  "alto": 1797,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-deudas-440-dia.png",
+  "alto": 1598,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-deudas-440-noche.png",
+  "alto": 1599,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pagadas-440-dia.png",
+  "alto": 2253,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pagadas-440-noche.png",
+  "alto": 2253,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-largo-440-dia.png",
+  "alto": 1763,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-largo-440-noche.png",
+  "alto": 1764,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pro-440-dia.png",
+  "alto": 1668,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pro-440-noche.png",
+  "alto": 1668,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-base-390-dia.png",
+  "alto": 1656,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-base-390-noche.png",
+  "alto": 1656,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-nueva-390-dia.png",
+  "alto": 1279,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-nueva-390-noche.png",
+  "alto": 1279,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-muchos-390-dia.png",
+  "alto": 1934,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-muchos-390-noche.png",
+  "alto": 1934,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-ahorro-390-dia.png",
+  "alto": 1616,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-ahorro-390-noche.png",
+  "alto": 1616,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-ahorro-3m-390-dia.png",
+  "alto": 1810,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-ahorro-3m-390-noche.png",
+  "alto": 1810,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-deudas-390-dia.png",
+  "alto": 1587,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-deudas-390-noche.png",
+  "alto": 1587,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pagadas-390-dia.png",
+  "alto": 2395,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pagadas-390-noche.png",
+  "alto": 2395,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-largo-390-dia.png",
+  "alto": 1794,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-largo-390-noche.png",
+  "alto": 1794,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pro-390-dia.png",
+  "alto": 1656,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pro-390-noche.png",
+  "alto": 1656,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-base-320-dia.png",
+  "alto": 1805,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-base-320-noche.png",
+  "alto": 1805,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-nueva-320-dia.png",
+  "alto": 1356,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-nueva-320-noche.png",
+  "alto": 1356,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-muchos-320-dia.png",
+  "alto": 2027,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-muchos-320-noche.png",
+  "alto": 2027,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-ahorro-320-dia.png",
+  "alto": 1717,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-ahorro-320-noche.png",
+  "alto": 1717,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-ahorro-3m-320-dia.png",
+  "alto": 1928,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-ahorro-3m-320-noche.png",
+  "alto": 1928,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-deudas-320-dia.png",
+  "alto": 1728,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-sin-deudas-320-noche.png",
+  "alto": 1728,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pagadas-320-dia.png",
+  "alto": 2513,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pagadas-320-noche.png",
+  "alto": 2513,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-largo-320-dia.png",
+  "alto": 1989,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-largo-320-noche.png",
+  "alto": 1989,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pro-320-dia.png",
+  "alto": 1805,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-pro-320-noche.png",
+  "alto": 1805,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-base-440-dia.png",
+  "alto": 1691,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-base-440-dia.png",
+  "alto": 1912,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-base-440-noche.png",
+  "alto": 1692,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-base-440-noche.png",
+  "alto": 1912,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-muchos-440-dia.png",
+  "alto": 1950,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-muchos-440-dia.png",
+  "alto": 3259,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-muchos-440-noche.png",
+  "alto": 1951,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-muchos-440-noche.png",
+  "alto": 3259,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-base-390-dia.png",
+  "alto": 1680,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-base-390-dia.png",
+  "alto": 1901,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-base-390-noche.png",
+  "alto": 1680,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-base-390-noche.png",
+  "alto": 1901,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-muchos-390-dia.png",
+  "alto": 1958,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-muchos-390-dia.png",
+  "alto": 3411,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-muchos-390-noche.png",
+  "alto": 1958,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-muchos-390-noche.png",
+  "alto": 3411,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-base-320-dia.png",
+  "alto": 1829,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-base-320-dia.png",
+  "alto": 2092,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-base-320-noche.png",
+  "alto": 1829,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-base-320-noche.png",
+  "alto": 2092,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-muchos-320-dia.png",
+  "alto": 2051,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-muchos-320-dia.png",
+  "alto": 3672,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-muchos-320-noche.png",
+  "alto": 2051,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-otras-abierto-muchos-320-noche.png",
+  "alto": 3672,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-base-440-dia.png",
+  "alto": 1553,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-base-440-noche.png",
+  "alto": 1553,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-pagadas-440-dia.png",
+  "alto": 1368,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-pagadas-440-noche.png",
+  "alto": 1368,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-base-390-dia.png",
+  "alto": 1544,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-base-390-noche.png",
+  "alto": 1544,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-pagadas-390-dia.png",
+  "alto": 1359,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-pagadas-390-noche.png",
+  "alto": 1359,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-base-320-dia.png",
+  "alto": 1613,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-base-320-noche.png",
+  "alto": 1613,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-pagadas-320-dia.png",
+  "alto": 1398,
+  "err": 0
+ },
+ {
+  "n": "lo-que-llevas-lista-pagadas-320-noche.png",
+  "alto": 1398,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-base-440-dia.png",
+  "alto": 1971,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-base-440-noche.png",
+  "alto": 1971,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-pagadas-440-dia.png",
+  "alto": 2425,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-pagadas-440-noche.png",
+  "alto": 2425,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-base-390-dia.png",
+  "alto": 1960,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-base-390-noche.png",
+  "alto": 1960,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-pagadas-390-dia.png",
+  "alto": 2567,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-pagadas-390-noche.png",
+  "alto": 2567,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-base-320-dia.png",
+  "alto": 2161,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-base-320-noche.png",
+  "alto": 2161,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-pagadas-320-dia.png",
+  "alto": 2731,
+  "err": 0
+ },
+ {
+  "n": "camino-recorrido-lista-pagadas-320-noche.png",
+  "alto": 2739,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-base-440-dia.png",
+  "alto": 1316,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-base-440-noche.png",
+  "alto": 1316,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-nueva-440-dia.png",
+  "alto": 956,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-nueva-440-noche.png",
+  "alto": 956,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-muchos-440-dia.png",
+  "alto": 1483,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-muchos-440-noche.png",
+  "alto": 1483,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-ahorro-440-dia.png",
+  "alto": 1320,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-ahorro-440-noche.png",
+  "alto": 1321,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-ahorro-3m-440-dia.png",
+  "alto": 1384,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-ahorro-3m-440-noche.png",
+  "alto": 1383,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-deudas-440-dia.png",
+  "alto": 1316,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-deudas-440-noche.png",
+  "alto": 1316,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pagadas-440-dia.png",
+  "alto": 1550,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pagadas-440-noche.png",
+  "alto": 1550,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-largo-440-dia.png",
+  "alto": 1425,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-largo-440-noche.png",
+  "alto": 1424,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pro-440-dia.png",
+  "alto": 1316,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pro-440-noche.png",
+  "alto": 1316,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-base-390-dia.png",
+  "alto": 1337,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-base-390-noche.png",
+  "alto": 1337,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-nueva-390-dia.png",
+  "alto": 916,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-nueva-390-noche.png",
+  "alto": 916,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-muchos-390-dia.png",
+  "alto": 1500,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-muchos-390-noche.png",
+  "alto": 1500,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-ahorro-390-dia.png",
+  "alto": 1317,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-ahorro-390-noche.png",
+  "alto": 1317,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-ahorro-3m-390-dia.png",
+  "alto": 1402,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-ahorro-3m-390-noche.png",
+  "alto": 1402,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-deudas-390-dia.png",
+  "alto": 1337,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-deudas-390-noche.png",
+  "alto": 1337,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pagadas-390-dia.png",
+  "alto": 1569,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pagadas-390-noche.png",
+  "alto": 1569,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-largo-390-dia.png",
+  "alto": 1461,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-largo-390-noche.png",
+  "alto": 1461,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pro-390-dia.png",
+  "alto": 1337,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pro-390-noche.png",
+  "alto": 1337,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-base-320-dia.png",
+  "alto": 1378,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-base-320-noche.png",
+  "alto": 1378,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-nueva-320-dia.png",
+  "alto": 975,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-nueva-320-noche.png",
+  "alto": 975,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-muchos-320-dia.png",
+  "alto": 1530,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-muchos-320-noche.png",
+  "alto": 1530,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-ahorro-320-dia.png",
+  "alto": 1428,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-ahorro-320-noche.png",
+  "alto": 1428,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-ahorro-3m-320-dia.png",
+  "alto": 1462,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-ahorro-3m-320-noche.png",
+  "alto": 1462,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-deudas-320-dia.png",
+  "alto": 1378,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-sin-deudas-320-noche.png",
+  "alto": 1378,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pagadas-320-dia.png",
+  "alto": 1618,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pagadas-320-noche.png",
+  "alto": 1618,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-largo-320-dia.png",
+  "alto": 1574,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-largo-320-noche.png",
+  "alto": 1574,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pro-320-dia.png",
+  "alto": 1378,
+  "err": 0
+ },
+ {
+  "n": "todo-un-camino-pro-320-noche.png",
+  "alto": 1378,
+  "err": 0
+ }
+]

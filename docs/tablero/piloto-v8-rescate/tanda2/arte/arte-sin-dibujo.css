@@ -1,0 +1,4 @@
+/* Tanda 2 · arte · opción «Sin dibujo» para las 3 hojas del gasto del año (la vista, «¿De cuál {mes}…?» y «Ya anotaste…»).
+   La maqueta final (aprobada, fila 12 del PASE) devuelve ahí el recibo a 96 × 72 con vidrio-hojas.css y vidrio-gasto-estados.css.
+   Esto solo vuelve a esconder ese dibujo, para que Wil compare. Nada más cambia: ningún nodo se mueve, ningún texto cambia. */
+#sheet #sheetBody>.card-art{display:none!important}

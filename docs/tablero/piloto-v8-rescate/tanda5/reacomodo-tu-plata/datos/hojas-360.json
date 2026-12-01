@@ -1,0 +1,28 @@
+{
+ "cuenta": {
+  "hojas-fuera": {
+   "si": 24,
+   "total": 24
+  },
+  "hojas-toques-44": {
+   "si": 18,
+   "total": 24
+  },
+  "hojas-espacio-8px": {
+   "si": 24,
+   "total": 24
+  },
+  "hojas-consola": {
+   "si": 2,
+   "total": 2
+  }
+ },
+ "fallas": [
+  "hojas-toques-44 · mes-en-barra·basico·pro·light·360 reac-toque 36.0×44.0 | reac-toque 31.4×44.0",
+  "hojas-toques-44 · mes-en-barra·basico·pro-gastos·light·360 reac-toque 36.0×44.0 | reac-toque 31.4×44.0",
+  "hojas-toques-44 · mes-en-barra·basico·pro-largo·light·360 reac-toque 36.0×44.0 | reac-toque 31.4×44.0",
+  "hojas-toques-44 · mes-en-barra·basico·pro·dark·360 reac-toque 36.0×44.0 | reac-toque 31.4×44.0",
+  "hojas-toques-44 · mes-en-barra·basico·pro-gastos·dark·360 reac-toque 36.0×44.0 | reac-toque 31.4×44.0",
+  "hojas-toques-44 · mes-en-barra·basico·pro-largo·dark·360 reac-toque 36.0×44.0 | reac-toque 31.4×44.0"
+ ]
+}

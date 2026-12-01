@@ -1,0 +1,21 @@
+HUELLA DISTINTA orden Lista «Cuánto va a cada deuda este mes» (la hoja de Hoy «Ver los 3 pagos del mes») 
+  v8: hoja: Pagos de este mes Por pagar ₡520,000 Pagaste ₡0 Tarjeta › toca pagar el 5 ₡140,000 Por pagar Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca 
+   orden: NO LLEGA: TimeoutError: locator.click: Timeout 4000ms exceeded.
+HUELLA DISTINTA orden Ver cuánto va a cada deuda este mes (las cifras, en la pantalla) 
+  v8: cifras: ₡140,000 ₡165,000 ₡215,000 
+   orden: cifras: 
+| Función | v8 de hoy | Una lista, un plan | El camino a casa | ¿misma hoja? |
+|---|---|---|---|---|
+| Abrir la hoja de una deuda (Tarjeta) | 1 | 1 | 1 | sí / sí |
+| Lista «Cuánto va a cada deuda este mes» (la hoja de Hoy «Ver los 3 pagos del mes») | 2 | null | 2 | NO / sí |
+| Ver cuánto va a cada deuda este mes (las cifras, en la pantalla) | 0 | null | 0 | NO / sí |
+| Cambiar mi pago | 1 | 1 | 1 | sí / sí |
+| ¿Y si…? | 1 | 1 | 1 | sí / sí |
+| Revisar mi plan paso a paso | 1 | 1 | 1 | sí / sí |
+| + Agregar una deuda | 1 | 1 | 1 | sí / sí |
+| Ver deuda por deuda | 1 | 1 | 1 | sí / sí |
+| ¿Cómo funciona esta pantalla? (el «?») | 1 | 1 | 1 | sí / sí |
+
+misma hoja 16 de 18
+FALLA 4
+salida 1

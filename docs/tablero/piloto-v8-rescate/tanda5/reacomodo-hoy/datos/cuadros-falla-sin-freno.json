@@ -1,0 +1,6 @@
+{
+ "n": 10,
+ "fallas": [
+  "con «reducir movimiento» algo se mueve o falta: {\"tramos\":[0,0,0],\"tope\":0,\"anima\":true,\"n\":4,\"fin\":600}"
+ ]
+}

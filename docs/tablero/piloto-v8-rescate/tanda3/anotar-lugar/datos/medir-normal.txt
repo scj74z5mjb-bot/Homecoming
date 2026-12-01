@@ -1,0 +1,32 @@
+solo-hoy · normal: listo · fallas hasta ahora 0
+barra · normal: listo · fallas hasta ahora 0
+barra-sin-repetidos · normal: listo · fallas hasta ahora 0
+/mnt/attach/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+
+Casos (versión × estado × idioma × tema × ancho × pestaña) sin falla: 288 de 288
+Contraste de texto (barra y hoja): 54 de 54 · círculo y dibujo ≥ 3:1: 54 de 72 · (propuesta «con aro», solo de día: 36 de 36)
+Peor texto: {"barra":{"t":"Today","ratio":6.54,"minimo":4.5,"texto":"#F6F1E7","fondo":"#304DB5","fs":12,"caso":"barra-normal-en-dia-320-hoy"},"hoja":{"t":"›","ratio":7.71,"minimo":4.5,"texto":"#D3D6DF","fondo":"#3B3A44","fs":20,"caso":"hoja-normal-es-dia-430-hoy"},"solo-hoy":{"t":"Today","ratio":6.54,"minimo":4.5,"texto":"#F6F1E7","fondo":"#304DB5","fs":12,"caso":"solo-hoy-normal-en-dia-320-hoy"}}
+Peor gráfico: {"circulo con aro de día":{"que":"circulo","ratio":11.05,"color":"#2A303E","fondo":"#F1EAE0","lado":"afuera","pasa":true,"caso":"barra-normal-en-dia-320-hoy-aro"},"dibujo con aro de día":{"que":"dibujo","ratio":7.79,"color":"#252B3A","fondo":"#F1B38C","lado":"hueco","pasa":true,"caso":"barra-normal-en-dia-320-hoy-aro"},"circulo de día":{"que":"circulo","ratio":1.47,"color":"#F1B38C","fondo":"#ECE6DF","lado":"hueco","pasa":false,"caso":"barra-normal-en-dia-320-hoy"},"dibujo de día":{"que":"dibujo","ratio":7.79,"color":"#252B3A","fondo":"#F1B38C","lado":"hueco","pasa":true,"caso":"barra-normal-en-dia-320-hoy"},"circulo de noche":{"que":"circulo","ratio":8.07,"color":"#F1B38C","fondo":"#242837","lado":"hueco","pasa":true,"caso":"barra-normal-en-noche-320-hoy"},"dibujo de noche":{"que":"dibujo","ratio":7.79,"color":"#252B3A","fondo":"#F1B38C","lado":"hueco","pasa":true,"caso":"barra-normal-en-noche-320-hoy"}}
+Pares a menos de 8 px que ya trae la base (iguales en la versión 1): 0 distintos · toques chicos que ya trae la base: {"way «Cuánto del camino llevás 2% ›»":36,"way «How far you have come 2% ›»":36}
+
+FALLA: 18 · por tipo {"circulo":18}
+barra-normal-en-dia-320-hoy: circulo 1.47:1 (mín 3) #F1B38C sobre #ECE6DF
+barra-normal-en-dia-360-hoy: circulo 1.54:1 (mín 3) #F1B38C sobre #F1ECE4
+barra-normal-en-dia-375-hoy: circulo 1.6:1 (mín 3) #F1B38C sobre #F6F0E7
+barra-normal-en-dia-390-hoy: circulo 1.57:1 (mín 3) #F1B38C sobre #F3EEE6
+barra-normal-en-dia-393-hoy: circulo 1.59:1 (mín 3) #F1B38C sobre #F4EFE6
+barra-normal-en-dia-402-hoy: circulo 1.6:1 (mín 3) #F1B38C sobre #F5F0E6
+barra-normal-en-dia-414-hoy: circulo 1.57:1 (mín 3) #F1B38C sobre #F2EEE4
+barra-normal-en-dia-430-hoy: circulo 1.57:1 (mín 3) #F1B38C sobre #F3EEE4
+barra-normal-en-dia-440-hoy: circulo 1.62:1 (mín 3) #F1B38C sobre #F7F1E7
+barra-normal-es-dia-320-hoy: circulo 1.47:1 (mín 3) #F1B38C sobre #ECE6DF
+barra-normal-es-dia-360-hoy: circulo 1.6:1 (mín 3) #F1B38C sobre #F6F0E7
+barra-normal-es-dia-375-hoy: circulo 1.59:1 (mín 3) #F1B38C sobre #F6EFE6
+barra-normal-es-dia-390-hoy: circulo 1.57:1 (mín 3) #F1B38C sobre #F4EEE4
+barra-normal-es-dia-393-hoy: circulo 1.58:1 (mín 3) #F1B38C sobre #F4EEE6
+barra-normal-es-dia-402-hoy: circulo 1.6:1 (mín 3) #F1B38C sobre #F5F0E6
+barra-normal-es-dia-414-hoy: circulo 1.57:1 (mín 3) #F1B38C sobre #F3EEE4
+barra-normal-es-dia-430-hoy: circulo 1.62:1 (mín 3) #F1B38C sobre #F7F1E7
+barra-normal-es-dia-440-hoy: circulo 1.6:1 (mín 3) #F1B38C sobre #F6F0E6
+exit 1

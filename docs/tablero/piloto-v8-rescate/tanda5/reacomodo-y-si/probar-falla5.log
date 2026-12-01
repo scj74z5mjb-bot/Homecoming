@@ -1,0 +1,14 @@
+OK    los mismos datos que las cajitas de la v8: 94 de 94
+OK    la respuesta grande es la que toca: 94 de 94
+OK    ningún texto que la v8 no pinte: 102 de 102
+OK    ningún texto de la v8 se pierde: 102 de 102
+OK    nada fuera de la pantalla: 102 de 102
+OK    toques de 44 o más: 102 de 102
+OK    8 px o más entre bloques: 102 de 102
+OK    «La respuesta arriba» lleva deslizador: 46 de 46
+OK    el deslizador no pasa de lo que se debe: 16 de 16
+OK    la pregunta va antes que la respuesta, y el monto después: 51 de 51
+OK    el deslizador da lo mismo que escribir: 41 de 41
+OK    sin cajitas en la v8, la capa no inventa respuesta: 8 de 8
+errores de consola: 0
+salida 0

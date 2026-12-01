@@ -1,0 +1,10 @@
+{
+ "sale-solo-en-la-persona-nueva": true,
+ "despues-de-listo-no-salen-los-de-pestana": true,
+ "saltar-a-la-mitad": true,
+ "atras-a-la-mitad-guarda-y-retoma": true,
+ "tocar-ya-pague-y-seguir": true,
+ "el-signo-abre-el-detalle": true,
+ "tocar-el-lugar-que-sigue-avanza": true,
+ "tocar-otro-lugar-no-hace-nada": true
+}

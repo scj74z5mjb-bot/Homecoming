@@ -1,0 +1,111 @@
+{
+ "falla": "cortado",
+ "rapido": true,
+ "props": [
+  "recorrido-al-dia",
+  "recorrido-por-paradas"
+ ],
+ "combos": 2,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 29,
+   "de": 29
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 29,
+   "de": 29
+  },
+  "ventana-cubre-60": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 29,
+   "de": 29
+  },
+  "toque-44": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-entera": {
+   "pasan": 0,
+   "de": 29
+  },
+  "espacio-8px": {
+   "pasan": 29,
+   "de": 29
+  },
+  "pasos": {
+   "pasan": 36,
+   "de": 36
+  },
+  "llega-al-final": {
+   "pasan": 7,
+   "de": 7
+  },
+  "no-se-pierde": {
+   "pasan": 107,
+   "de": 107
+  },
+  "contraste-texto": {
+   "pasan": 4,
+   "de": 4
+  },
+  "contraste-graficos": {
+   "pasan": 24,
+   "de": 26
+  },
+  "sin-errores": {
+   "pasan": 2,
+   "de": 2
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [],
+  "toque-44": [],
+  "tarjeta-entera": [
+   "al-dia base 440 día · today paso 1 (ct_today1_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · today paso 2 (ct_today2_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · today paso 3 (ct_today3_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · today paso 4 (an_door): tourT fuera de la tarjeta",
+   "al-dia base 440 día · today paso 5 (ct_today4_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · debts paso 1 (ct_debts1_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · debts paso 2 (ct_debts2_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · debts paso 3 (ct_debts3_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · savings paso 1 (ct_mn1_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · savings paso 2 (ct_mn2_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · progress paso 1 (ct_prog1_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · progress paso 2 (ct_prog_int_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · progress paso 3 (ct_prog_tl_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · progress paso 4 (ct_prog_fd_t): tourT fuera de la tarjeta",
+   "al-dia base 440 día · progress paso 5 (ct_prog2b_t): tourT fuera de la tarjeta",
+   "por-paradas base 440 día · viaje paso 1 (ct_today2_t): rec-linea fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; tourT fuera de la tarjeta",
+   "por-paradas base 440 día · viaje paso 2 (ct_debts2_t): rec-linea fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; tourT fuera de la tarjeta",
+   "por-paradas base 440 día · viaje paso 3 (an_door): rec-linea fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; tourT fuera de la tarjeta",
+   "por-paradas base 440 día · viaje paso 4 (ct_mn1_t): rec-linea fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; tourT fuera de la tarjeta",
+   "por-paradas base 440 día · viaje paso 5 (ct_prog1_t): rec-linea fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; tourT fuera de la tarjeta",
+   "por-paradas base 440 día · viaje paso 6 (ct_prog_int_t): rec-linea fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; [object SVGAnimatedString] fuera de la tarjeta; tourT fuera de la tarjeta",
+   "por-paradas base 440 día · «?» de Hoy paso 1 (ct_today1_t): tourT fuera de la tarjeta",
+   "por-paradas base 440 día · «?» de Hoy paso 2 (ct_today2_t): tourT fuera de la tarjeta",
+   "por-paradas base 440 día · «?» de Hoy paso 3 (ct_today3_t): tourT fuera de la tarjeta",
+   "por-paradas base 440 día · «?» de Hoy paso 4 (an_door): tourT fuera de la tarjeta",
+   "por-paradas base 440 día · «?» de Hoy paso 5 (ct_today4_t): tourT fuera de la tarjeta",
+   "por-paradas base 440 día · «?» de Deudas paso 1 (ct_debts1_t): tourT fuera de la tarjeta",
+   "por-paradas base 440 día · «?» de Deudas paso 2 (ct_debts2_t): tourT fuera de la tarjeta",
+   "por-paradas base 440 día · «?» de Deudas paso 3 (ct_debts3_t): tourT fuera de la tarjeta"
+  ],
+  "espacio-8px": [],
+  "llega-al-final": [],
+  "no-se-pierde": [],
+  "sin-errores": [],
+  "contraste-texto": [],
+  "contraste-graficos": [
+   "por-paradas-base-440-light-p1 parada-1-ahora 1.02 (#304DB5 sobre #50566E)",
+   "por-paradas-base-440-light-p1 aro-de-ahora 1 (#304DB5 sobre #304DB5)"
+  ]
+ }
+}

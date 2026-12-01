@@ -1,0 +1,12 @@
+extra-encabezado-y-dibujo {"x":0,"y":186,"width":390,"height":153}
+extra-monto {"x":0,"y":250,"width":390,"height":131}
+extra-rotulos-y-campos {"x":0,"y":390,"width":390,"height":278}
+extra-cuenta-en-filas {"x":0,"y":616,"width":390,"height":151}
+extra-boton {"x":0,"y":752,"width":390,"height":82}
+extra-error {"x":0,"y":274,"width":390,"height":394}
+extra-foco-fecha {"x":0,"y":544,"width":390,"height":124}
+extra-encabezado-noche {"x":0,"y":186,"width":390,"height":153}
+pago-encabezado {"x":0,"y":226,"width":390,"height":146}
+pago-dos-campos {"x":0,"y":518,"width":390,"height":216}
+pago-error {"x":0,"y":199,"width":390,"height":180}
+fin

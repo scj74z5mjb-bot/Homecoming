@@ -1,0 +1,28 @@
+/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/reac-tp/contraste-tp.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+== resultado
+fuera-cortado        396 de 396
+espacio-8px          396 de 396
+toques-44            252 de 396
+no-se-pierde         396 de 396
+llega-a-destino      156 de 156
+consola              396 de 396
+contraste-texto      396 de 396
+contraste-graficos   1665 de 1746
+
+-- toques-44: 144 fallas; las primeras:
+  toques-44 · mes-en-barra·base·light·320 reac-toque[yr] 12.5×44.0
+  toques-44 · mes-en-barra·gastos·light·320 reac-toque[yr] 12.5×44.0
+  toques-44 · mes-en-barra·pro·light·320 reac-toque[yr] 12.5×44.0
+  toques-44 · mes-en-barra·pro-gastos·light·320 reac-toque[yr] 12.5×44.0
+  toques-44 · mes-en-barra·cero·light·320 reac-toque[yr] 7.0×44.0
+  toques-44 · mes-en-barra·negativo·light·320 reac-toque[yr] 7.0×44.0
+
+-- contraste-graficos: 81 fallas; las primeras:
+  contraste-graficos · mes-en-barra-base-light-320 reac-s-left 1.59 (#F1B38C sobre #FAEEE6)
+  contraste-graficos · mes-en-barra-base-light-360 reac-s-left 1.59 (#F1B38C sobre #F9EEE4)
+  contraste-graficos · mes-en-barra-base-light-375 reac-s-left 1.6 (#F1B38C sobre #FBEEE4)
+  contraste-graficos · mes-en-barra-base-light-390 reac-s-left 1.6 (#F1B38C sobre #FBEEE4)
+  contraste-graficos · mes-en-barra-base-light-393 reac-s-left 1.6 (#F1B38C sobre #FBEEE4)
+  contraste-graficos · mes-en-barra-base-light-402 reac-s-left 1.6 (#F1B38C sobre #FBEEE4)
+salida 1

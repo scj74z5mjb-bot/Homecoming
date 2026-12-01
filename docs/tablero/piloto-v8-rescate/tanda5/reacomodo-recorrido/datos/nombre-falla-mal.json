@@ -1,0 +1,395 @@
+{
+ "falla": "mal",
+ "res": {
+  "nombre-es-el-de-la-barra": {
+   "n": 36,
+   "mal": [
+    "base 320 día paso 2 (ct_debts2_t): dice «Hoy» y la barra «Deudas»",
+    "base 320 día paso 3 (an_door): dice «Hoy» y la barra «Anotar»",
+    "base 320 día paso 4 (ct_mn1_t): dice «Hoy» y la barra «Tu plata»",
+    "base 320 día paso 5 (ct_prog1_t): dice «Hoy» y la barra «Progreso»",
+    "base 320 día paso 6 (ct_prog_int_t): dice «Hoy» y la barra «Progreso»",
+    "base 320 noche paso 2 (ct_debts2_t): dice «Hoy» y la barra «Deudas»",
+    "base 320 noche paso 3 (an_door): dice «Hoy» y la barra «Anotar»",
+    "base 320 noche paso 4 (ct_mn1_t): dice «Hoy» y la barra «Tu plata»",
+    "base 320 noche paso 5 (ct_prog1_t): dice «Hoy» y la barra «Progreso»",
+    "base 320 noche paso 6 (ct_prog_int_t): dice «Hoy» y la barra «Progreso»",
+    "base 440 día paso 2 (ct_debts2_t): dice «Hoy» y la barra «Deudas»",
+    "base 440 día paso 3 (an_door): dice «Hoy» y la barra «Anotar»",
+    "base 440 día paso 4 (ct_mn1_t): dice «Hoy» y la barra «Tu plata»",
+    "base 440 día paso 5 (ct_prog1_t): dice «Hoy» y la barra «Progreso»",
+    "base 440 día paso 6 (ct_prog_int_t): dice «Hoy» y la barra «Progreso»",
+    "base 440 noche paso 2 (ct_debts2_t): dice «Hoy» y la barra «Deudas»",
+    "base 440 noche paso 3 (an_door): dice «Hoy» y la barra «Anotar»",
+    "base 440 noche paso 4 (ct_mn1_t): dice «Hoy» y la barra «Tu plata»",
+    "base 440 noche paso 5 (ct_prog1_t): dice «Hoy» y la barra «Progreso»",
+    "base 440 noche paso 6 (ct_prog_int_t): dice «Hoy» y la barra «Progreso»",
+    "base 320 día inglés paso 1 (ct_today2_t): dice «Hoy» y la barra «Today»",
+    "base 320 día inglés paso 2 (ct_debts2_t): dice «Hoy» y la barra «Debts»",
+    "base 320 día inglés paso 3 (an_door): dice «Hoy» y la barra «Log»",
+    "base 320 día inglés paso 4 (ct_mn1_t): dice «Hoy» y la barra «Money»",
+    "base 320 día inglés paso 5 (ct_prog1_t): dice «Hoy» y la barra «Progress»",
+    "base 320 día inglés paso 6 (ct_prog_int_t): dice «Hoy» y la barra «Progress»",
+    "sin-deudas 320 día paso 2 (ct_debts1_t): dice «Hoy» y la barra «Deudas»",
+    "sin-deudas 320 día paso 3 (an_door): dice «Hoy» y la barra «Anotar»",
+    "sin-deudas 320 día paso 4 (ct_mn1_t): dice «Hoy» y la barra «Tu plata»",
+    "sin-deudas 320 día paso 5 (ct_prog1_t): dice «Hoy» y la barra «Progreso»",
+    "sin-deudas 320 día paso 6 (ct_prog_int_t): dice «Hoy» y la barra «Progreso»"
+   ]
+  },
+  "nombre-cabe": {
+   "n": 36,
+   "mal": []
+  },
+  "linea-igual": {
+   "n": 36,
+   "mal": []
+  },
+  "tarjeta-entera": {
+   "n": 36,
+   "mal": []
+  },
+  "tarjeta-no-tapa": {
+   "n": 36,
+   "mal": []
+  },
+  "pasos": {
+   "n": 6,
+   "mal": []
+  },
+  "sin-errores": {
+   "n": 6,
+   "mal": []
+  },
+  "tarjeta-del-mismo-alto": {
+   "n": 6,
+   "mal": []
+  }
+ },
+ "filas": [
+  {
+   "id": "base 320 día",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 día",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 día",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 día",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 día",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 día",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 440 día",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 198.3
+  },
+  {
+   "id": "base 440 día",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 día",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 día",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 día",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 día",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 198.3
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 173.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 65.9,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 1,
+   "kt": "ct_today1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 299.8
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 2,
+   "kt": "ct_debts1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Hoy",
+   "anchoNombre": 28.1,
+   "libre": 53.9,
+   "altoTarjeta": 223.8
+  }
+ ]
+}

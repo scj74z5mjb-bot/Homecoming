@@ -1,0 +1,11 @@
+/* Fallas a propósito para ver fallar medir.js (FALLA=1). Cada renglón tiene que salir en la salida:
+   1. el dibujo vuelve en «sin-dibujo» → «el dibujo sigue ahí» y la comparación con la 7.114 ya no tiene el renglón que falta (no falla por eso: sí por 1 en el chequeo propio)
+   2. en «al-lado» el dibujo baja 60 px y cruza la frase o el primer dato → «el dibujo cruza …»
+   3. la primera frase .hint/.body de la hoja escondida → «NO IGUAL A LA 7.114: faltan txt: …»
+   4. los botones de abajo a 30 px de alto → «zonas de toque chicas»
+   5. el título sin partir y 140 px más ancho que la hoja → «revisión fuera/cortado» */
+#sheet #sheetBody>.card-art{display:block!important}
+#sheet:not(.full) #sheetBody>.card-art{position:relative;top:60px}
+#sheet #sheetBody>h3+p{display:none!important}
+#sheet .btnrow .btn{min-height:0!important;height:30px!important;padding-top:0!important;padding-bottom:0!important}
+#sheet #sheetBody>h3{white-space:nowrap!important;margin-right:-140px!important;overflow:hidden!important}

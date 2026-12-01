@@ -1,0 +1,43 @@
+/* Homecoming v8 · maqueta «Dónde vive Anotar» (tanda 3). Va después de base-anotar.css (la hoja «¿Qué querés anotar?» de tanda2, sin cambios).
+   Solo con html[data-lugar] (versiones «Anotar en la barra» y «Anotar en la barra, sin repetidos»). Ningún color nuevo: --cr-apri y --cr-on-apri
+   son los de «Ya pagué»; el rótulo usa la letra y el color de los rótulos de las pestañas (.tab). */
+/* lo que sale de la vista sigue en la página, escondido (la fila de la hoja lo toca) */
+html[data-lugar] #view .lg-oculto{display:none!important}
+/* la barra: cinco columnas; las pestañas miden lo que su rótulo y se reparten el sobrante; el botón del centro mide su círculo */
+html[data-lugar] nav.tabs .in{grid-template-columns:repeat(2,minmax(min-content,1fr)) auto repeat(2,minmax(min-content,1fr));column-gap:var(--lg-col,8px);align-items:end}
+/* el dibujo de cada pestaña y su rótulo: 8 px (la 7.114 trae 4: «todo con su espacio»; acá no suma alto porque la barra ya la manda el botón del centro) */
+html[data-lugar] nav.tabs .tab{gap:8px;white-space:nowrap;padding-left:var(--lg-pad,4px);padding-right:var(--lg-pad,4px)}
+/* el botón «Anotar»: no es pestaña, nunca queda «on» */
+html[data-lugar] nav.tabs .tab.lg-anotar{gap:var(--lg-gap,6px);padding:0 0 6px;background:none!important;color:inherit;min-width:48px;cursor:pointer}
+html[data-lugar] nav.tabs .lg-anotar .lg-circ{display:grid;place-items:center;width:var(--lg-circ,48px);height:var(--lg-circ,48px);border-radius:999px;background:var(--cr-apri);color:var(--cr-on-apri);flex:none}
+html[data-lugar] nav.tabs .lg-anotar .lg-circ svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-lugar][data-lugar-aro=si] nav.tabs .lg-anotar .lg-circ{box-shadow:0 0 0 1.5px var(--cr-on-apri)}
+/* Hoy con un solo acceso redondo: el círculo queda solo, centrado (lo que hace la base con su rejilla de dos, sin la segunda) */
+html[data-lugar] #view .cr-accesos.lg-uno{grid-template-columns:minmax(0,1fr);max-width:180px}
+html[data-lugar] #view .cr-accesos.lg-vacio{display:none}
+/* alternativa «fila»: «Ver los N pagos del mes ›» bajo la tarjeta, como en «Corredor» (fila con flecha, sin círculo) */
+html[data-lugar] #view .pila>.door.lg-fila .cr-ico{display:none}
+/* Encargo 2 · variantes del círculo para que pase 3:1 de día (sin color nuevo):
+   tinta     = círculo en la tinta de la maqueta (--cr-ink) y dibujo en el color de la hoja (--cr-hoja); de noche los mismos tokens dan círculo crema y dibujo oscuro
+   tinta-dia = tinta solo de día (html.light); de noche queda el albaricoque */
+html[data-lugar][data-lugar-circulo=tinta] nav.tabs .lg-anotar .lg-circ,
+html.light[data-lugar][data-lugar-circulo=tinta-dia] nav.tabs .lg-anotar .lg-circ{background:var(--cr-ink);color:var(--cr-hoja)}
+/* Encargo 3 · sin círculo (data-lugar-circulo=sin): «Anotar» como un quinto lugar con el peso de las pestañas.
+   El dibujo aprobado a 22 px (el tamaño de los dibujos de las pestañas), trazo 1,6 como ellas, en la tinta de las pestañas sin elegir (la del botón .tab);
+   mismo relleno, el mismo espacio entre dibujo y rótulo (8 px) y la misma línea de base que las pestañas. Nunca queda elegido. */
+html[data-lugar][data-lugar-circulo=sin] nav.tabs .tab.lg-anotar{gap:8px;padding:6px var(--lg-pad,4px) 5px;min-width:44px}
+html[data-lugar][data-lugar-circulo=sin] nav.tabs .lg-anotar .lg-circ{width:22px;height:22px;background:none!important;color:inherit;border-radius:0;box-shadow:none!important}
+html[data-lugar][data-lugar-circulo=sin] nav.tabs .lg-anotar .lg-circ svg{width:22px;height:22px;stroke-width:1.6}
+/* Encargo 4 · la píldora de la pestaña elegida con aire (todas las formas de la barra). Con columnas de partes iguales, a 320 «Tu plata» y «Progreso»
+   tocaban o pasaban el borde de su píldora. Ahora cada columna mide su contenido y el sobrante se reparte entre ellas (space-between);
+   cada pestaña lleva 9 px de relleno a cada lado (la tinta de la «o» se sale 0,2 px de su caja: con 8 quedaba a 7,8 px) y bajo 340 px, 8,25 px, con la barra a 4 px de relleno a los lados en vez de 6 (la píldora queda a 4 px del borde, lo mínimo de la regla): con menos no entra a 320 en español (cuentas en MEDIDAS 12b) y 44 px de ancho como mínimo; «Anotar» lleva 8 px a cada lado,
+   que son el aire entre su dibujo y la píldora vecina. Letra de 12 px, sin cortar ni quitar nada.
+   Con círculo (albaricoque, tinta, aro), bajo 340 px de ancho el círculo pasa de 48 a 40 px: con 48 no entra a 320 en español (faltan 6 px).
+   data-lugar-pildora=vieja apaga este arreglo (solo para ver fallar pildora.js). */
+html[data-lugar]:not([data-lugar-pildora=vieja]) nav.tabs .in{grid-template-columns:repeat(5,auto);justify-content:space-between;column-gap:0}
+html[data-lugar]:not([data-lugar-pildora=vieja]) nav.tabs .tab{padding-left:var(--lg-pp,9px);padding-right:var(--lg-pp,9px);min-width:44px}
+html[data-lugar]:not([data-lugar-pildora=vieja]) nav.tabs .tab.lg-anotar.lg-anotar{padding-left:8px;padding-right:8px}
+@media (max-width:339px){html[data-lugar]:not([data-lugar-pildora=vieja]){--lg-pp:8.25px}html[data-lugar]:not([data-lugar-pildora=vieja]) nav.tabs{padding-left:4px;padding-right:4px}html[data-lugar]:not([data-lugar-pildora=vieja]):not([data-lugar-circulo=sin]){--lg-circ:40px}}
+/* Propuesta (encargo 4, no es lo de las capturas): data-lugar-pildora-radio=12 → la píldora de la pestaña elegida con radio 12 (el tercer radio del sistema)
+   en vez de 999: con 999 la curva se mete ~11 px a la altura del rótulo y a 320 el rótulo pisa la curva aunque tenga 8 px a los lados de la caja. */
+html[data-lugar][data-lugar-pildora-radio="12"] nav.tabs .tab.on{border-radius:12px}

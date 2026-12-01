@@ -1,0 +1,21 @@
+ancho 440 listo 2026-11-14T09:20:20.259Z
+== resultado (sabotaje: espacio) · anchos 440 · temas light, dark · 2 estados
+consola              13 de 13
+fuera-cortado        12 de 12
+espacio-8px          4 de 12
+toques-44            12 de 12
+no-se-pierde         12 de 12
+albaricoque-1        12 de 12
+linea-4px            8 de 8
+paradas=hoja         4 de 4
+contraste-texto      12 de 12
+contraste-graficos   46 de 46
+TODO                 135 de 143
+
+-- espacio-8px: 8 fallas; las primeras:
+  espacio-8px · hoy-ordenado·base·light·440 pegado div#hoyCajitas.cajitas.cr-vid «Ver los 3 pagos del mes›» / «Tus próximos pasos» 1px
+  espacio-8px · hoy-ordenado·uno-pagado·light·440 pegado div#hoyCajitas.cajitas.cr-vid «Ver los 3 pagos del mes1» / «Tus próximos pasos» 1px
+  espacio-8px · hoy-ordenado·base·dark·440 pegado div#hoyCajitas.cajitas.cr-vid «Ver los 3 pagos del mes›» / «Tus próximos pasos» 1px
+  espacio-8px · hoy-ordenado·uno-pagado·dark·440 pegado div#hoyCajitas.cajitas.cr-vid «Ver los 3 pagos del mes1» / «Tus próximos pasos» 1px
+  espacio-8px · mes-en-el-camino+todas·base·light·440 pegado div#hoyCajitas.cajitas «Tu deuda, en horas de tr» / «Tus próximos pasos» 1px
+  espacio-8px · mes-en-el-camino+todas·uno-pagado·light·440 pegado div#hoyCajitas.cajitas «Tu deuda, en horas de tr» / «Tus próximos pasos» 1px

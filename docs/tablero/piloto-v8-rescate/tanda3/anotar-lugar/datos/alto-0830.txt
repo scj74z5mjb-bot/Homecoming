@@ -1,0 +1,13 @@
+320 hoy       solo-hoy: página 1235, barra 63, libre arriba de la barra 497 · barra: página -20, barra +17, libre -17 · barra (Hoy con fila): página -72, barra +17, libre -17 · barra-sin-repetidos: página -20, barra +17, libre -17
+320 deudas    solo-hoy: página 1966, barra 63, libre arriba de la barra 497 · barra: página +0, barra +17, libre -17 · barra (Hoy con fila): página +0, barra +17, libre -17 · barra-sin-repetidos: página +0, barra +17, libre -17
+320 tu-plata  solo-hoy: página 1644, barra 63, libre arriba de la barra 497 · barra: página -52, barra +17, libre -17 · barra (Hoy con fila): página -52, barra +17, libre -17 · barra-sin-repetidos: página -52, barra +17, libre -17
+320 progreso  solo-hoy: página 1693, barra 63, libre arriba de la barra 497 · barra: página +0, barra +17, libre -17 · barra (Hoy con fila): página +0, barra +17, libre -17 · barra-sin-repetidos: página -106, barra +17, libre -17
+390 hoy       solo-hoy: página 1194, barra 63, libre arriba de la barra 769 · barra: página -20, barra +25, libre -25 · barra (Hoy con fila): página -72, barra +25, libre -25 · barra-sin-repetidos: página -20, barra +25, libre -25
+390 deudas    solo-hoy: página 1838, barra 63, libre arriba de la barra 769 · barra: página +0, barra +25, libre -25 · barra (Hoy con fila): página +0, barra +25, libre -25 · barra-sin-repetidos: página +0, barra +25, libre -25
+390 tu-plata  solo-hoy: página 1635, barra 63, libre arriba de la barra 769 · barra: página -52, barra +25, libre -25 · barra (Hoy con fila): página -52, barra +25, libre -25 · barra-sin-repetidos: página -52, barra +25, libre -25
+390 progreso  solo-hoy: página 1601, barra 63, libre arriba de la barra 769 · barra: página +0, barra +25, libre -25 · barra (Hoy con fila): página +0, barra +25, libre -25 · barra-sin-repetidos: página -106, barra +25, libre -25
+440 hoy       solo-hoy: página 1176, barra 63, libre arriba de la barra 881 · barra: página -20, barra +25, libre -25 · barra (Hoy con fila): página -72, barra +25, libre -25 · barra-sin-repetidos: página -20, barra +25, libre -25
+440 deudas    solo-hoy: página 1820, barra 63, libre arriba de la barra 881 · barra: página +0, barra +25, libre -25 · barra (Hoy con fila): página +0, barra +25, libre -25 · barra-sin-repetidos: página +0, barra +25, libre -25
+440 tu-plata  solo-hoy: página 1635, barra 63, libre arriba de la barra 881 · barra: página -52, barra +25, libre -25 · barra (Hoy con fila): página -52, barra +25, libre -25 · barra-sin-repetidos: página -52, barra +25, libre -25
+440 progreso  solo-hoy: página 1601, barra 63, libre arriba de la barra 881 · barra: página +0, barra +25, libre -25 · barra (Hoy con fila): página +0, barra +25, libre -25 · barra-sin-repetidos: página -106, barra +25, libre -25
+exit 0

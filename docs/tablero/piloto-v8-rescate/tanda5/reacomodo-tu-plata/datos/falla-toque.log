@@ -1,0 +1,31 @@
+ancho 440 listo
+/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/reac-tp/contraste-tp.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+== resultado (sabotaje: toque)
+fuera-cortado        8 de 8
+espacio-8px          4 de 8
+toques-44            0 de 8
+no-se-pierde         8 de 8
+llega-a-destino      16 de 16
+consola              8 de 8
+contraste-texto      8 de 8
+contraste-graficos   38 de 40
+
+-- toques-44: 8 fallas; las primeras:
+  toques-44 · una-cuenta·base·light·440 row-btn 360.0×30.0 | row-btn 360.0×30.0 | row-btn 360.0×30.0
+  toques-44 · una-cuenta·pro-gastos·light·440 row-btn 360.0×30.0 | row-btn 360.0×30.0
+  toques-44 · una-cuenta·base·dark·440 row-btn 360.0×30.0 | row-btn 360.0×30.0 | row-btn 360.0×30.0
+  toques-44 · una-cuenta·pro-gastos·dark·440 row-btn 360.0×30.0 | row-btn 360.0×30.0
+  toques-44 · mes-en-barra·base·light·440 reac-toque[yr] 15.0×44.0 | row-btn 360.0×30.0 | row-btn 360.0×30.0 | row-btn 360.0×30.0
+  toques-44 · mes-en-barra·pro-gastos·light·440 reac-toque[yr] 15.0×44.0 | row-btn 360.0×30.0 | row-btn 360.0×30.0
+
+-- espacio-8px: 4 fallas; las primeras:
+  espacio-8px · mes-en-barra·base·light·440 encimado span.reac-dot / «Ahorro de emergencia» -4px | encimado span.reac-dot / «Lo básico» -1.5px | encimado span.reac-dot / «Gastos del año» -1.5px
+  espacio-8px · mes-en-barra·pro-gastos·light·440 encimado span.reac-dot / «Ahorro de emergencia» -4px | encimado span.reac-dot / «Gastos del año» -1.5px | pegado span.reac-dot / «Lo básico» -1px
+  espacio-8px · mes-en-barra·base·dark·440 encimado span.reac-dot / «Ahorro de emergencia» -4px | encimado span.reac-dot / «Lo básico» -1.5px | encimado span.reac-dot / «Gastos del año» -1.5px
+  espacio-8px · mes-en-barra·pro-gastos·dark·440 encimado span.reac-dot / «Ahorro de emergencia» -4px | encimado span.reac-dot / «Gastos del año» -1.5px | pegado span.reac-dot / «Lo básico» -1px
+
+-- contraste-graficos: 2 fallas; las primeras:
+  contraste-graficos · mes-en-barra-base-light-440 reac-s-left 1.59 (#F1B38C sobre #FAEEE4)
+  contraste-graficos · mes-en-barra-pro-gastos-light-440 reac-s-left 1.59 (#F1B38C sobre #FAEEE4)
+salida 1

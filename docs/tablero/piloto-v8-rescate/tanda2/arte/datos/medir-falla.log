@@ -1,0 +1,143 @@
+pago-extra-390-noche           app: alto 660 importa 193.4 título 1 · sin-dibujo: alto 566 importa 111.5 título 1 · al-lado: alto 566 importa 111.5 título 1 · 7 fallas · 29 s
+pago-extra-390-dia             app: alto 660 importa 193.4 título 1 · sin-dibujo: alto 566 importa 111.5 título 1 · al-lado: alto 566 importa 111.5 título 1 · 14 fallas · 29 s
+por-dia-390-dia                app: alto 405 importa 102 título 1 · sin-dibujo: alto 414 importa 103 título 1 · al-lado: alto 388 importa 77 título 1 · 16 fallas · 30 s
+que-podes-mover-390-dia        app: alto 422 importa 102 título 1 · sin-dibujo: alto 413 importa 103 título 1 · al-lado: alto 387 importa 77 título 1 · 18 fallas · 56 s
+que-podes-mover-390-noche      app: alto 422 importa 102 título 1 · sin-dibujo: alto 413 importa 103 título 1 · al-lado: alto 387 importa 77 título 1 · 20 fallas · 56 s
+por-dia-390-noche              app: alto 405 importa 102 título 1 · sin-dibujo: alto 414 importa 103 título 1 · al-lado: alto 388 importa 77 título 1 · 22 fallas · 57 s
+queres-ahorrar-390-dia         app: alto 663 importa 122.3 título 2 · sin-dibujo: alto 692 importa 103 título 1 · al-lado: alto 666 importa 77 título 1 · 31 fallas · 83 s
+queres-ahorrar-390-noche       app: alto 663 importa 122.3 título 2 · sin-dibujo: alto 692 importa 103 título 1 · al-lado: alto 666 importa 77 título 1 · 40 fallas · 83 s
+siguiente-meta-390-dia         app: alto 345 importa 72.4 título 1 · sin-dibujo: alto 369 importa 77 título 1 · al-lado: alto 369 importa 77 título 1 · 44 fallas · 84 s
+siguiente-meta-390-noche       app: alto 345 importa 72.4 título 1 · sin-dibujo: alto 369 importa 77 título 1 · al-lado: alto 369 importa 77 título 1 · 48 fallas · 110 s
+camino-390-dia                 app: alto 332 importa 70.4 título 1 · sin-dibujo: alto 316 importa 77 título 1 · al-lado: alto 316 importa 77 título 1 · 52 fallas · 110 s
+camino-390-noche               app: alto 332 importa 70.4 título 1 · sin-dibujo: alto 316 importa 77 título 1 · al-lado: alto 316 importa 77 título 1 · 56 fallas · 111 s
+cual-conviene-390-dia          app: alto 423 importa 102 título 1 · sin-dibujo: alto 408 importa 103 título 1 · al-lado: alto 382 importa 77 título 1 · 60 fallas · 137 s
+cual-conviene-390-noche        app: alto 423 importa 102 título 1 · sin-dibujo: alto 408 importa 103 título 1 · al-lado: alto 382 importa 77 título 1 · 64 fallas · 138 s
+lo-basico-390-dia              app: alto 517 importa 311.9 título 1 · sin-dibujo: alto 383 importa 189.5 título 1 · al-lado: alto 365 importa 171.5 título 1 · 70 fallas · 139 s
+lo-basico-390-noche            app: alto 517 importa 311.9 título 1 · sin-dibujo: alto 383 importa 189.5 título 1 · al-lado: alto 365 importa 171.5 título 1 · 76 fallas · 164 s
+gasto-390-dia                  app: alto 559 importa 221.4 título 1 · aprobada: alto 524 importa 159 título 1 · sin-dibujo: alto 524 importa 159 título 1 · 83 fallas · 171 s
+gasto-390-noche                app: alto 559 importa 221.4 título 1 · aprobada: alto 524 importa 159 título 1 · sin-dibujo: alto 524 importa 159 título 1 · 90 fallas · 171 s
+gasto-ya-anotaste-390-dia      app: alto 297 importa 92.4 título 1 · aprobada: alto 185 importa — título 1 · sin-dibujo: alto 185 importa — título 1 · 98 fallas · 209 s
+gasto-de-cual-390-dia          app: alto 360 importa 157.1 título 1 · 99 fallas · 209 s
+gasto-de-cual-390-noche        app: alto 360 importa 157.1 título 1 · 100 fallas · 216 s
+gasto-ya-anotaste-390-noche    app: alto 297 importa 92.4 título 1 · aprobada: alto 185 importa — título 1 · sin-dibujo: alto 185 importa — título 1 · 106 fallas · 246 s
+
+FALLA: 106 fallas en 22 de 22 casos (hoja × ancho × tema)
+pago-extra-390-noche sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Pago extra que ya hiciste. Guardar para lo básico también vale."] sobran []
+pago-extra-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+pago-extra-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":365.5,"bottom":437.5,"left":278,"right":374,"w":96,"h":72}
+pago-extra-390-noche sin-dibujo: zonas de toque chicas ["xBtn 342×30"]
+pago-extra-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["txt: Pago extra que ya hiciste. Guardar para lo básico también vale."] sobran []
+pago-extra-390-noche al-lado: el dibujo cruza ["campo/botón xAmt"]
+pago-extra-390-noche al-lado: zonas de toque chicas ["xBtn 342×30"]
+pago-extra-390-dia sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Pago extra que ya hiciste. Guardar para lo básico también vale."] sobran []
+pago-extra-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+pago-extra-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":365.5,"bottom":437.5,"left":278,"right":374,"w":96,"h":72}
+pago-extra-390-dia sin-dibujo: zonas de toque chicas ["xBtn 342×30"]
+pago-extra-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["txt: Pago extra que ya hiciste. Guardar para lo básico también vale."] sobran []
+pago-extra-390-dia al-lado: el dibujo cruza ["campo/botón xAmt"]
+pago-extra-390-dia al-lado: zonas de toque chicas ["xBtn 342×30"]
+por-dia-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+por-dia-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":516.5,"bottom":588.5,"left":278,"right":374,"w":96,"h":72}
+que-podes-mover-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+que-podes-mover-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":517.7,"bottom":589.7,"left":278,"right":374,"w":96,"h":72}
+que-podes-mover-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+que-podes-mover-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":517.7,"bottom":589.7,"left":278,"right":374,"w":96,"h":72}
+por-dia-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+por-dia-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":516.5,"bottom":588.5,"left":278,"right":374,"w":96,"h":72}
+queres-ahorrar-390-dia sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Cualquier monto cuenta."] sobran []
+queres-ahorrar-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+queres-ahorrar-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":239.4,"bottom":311.4,"left":278,"right":374,"w":96,"h":72}
+queres-ahorrar-390-dia sin-dibujo: revisión {"fuera":[],"cortado":["sheetT 319>242"],"encima":[]}
+queres-ahorrar-390-dia sin-dibujo: zonas de toque chicas ["close 166×30","fund 166×30"]
+queres-ahorrar-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["txt: Cualquier monto cuenta."] sobran []
+queres-ahorrar-390-dia al-lado: el dibujo cruza ["texto «₡60,000»"]
+queres-ahorrar-390-dia al-lado: revisión {"fuera":[],"cortado":["sheetT 319>266"],"encima":[]}
+queres-ahorrar-390-dia al-lado: zonas de toque chicas ["close 166×30","fund 166×30"]
+queres-ahorrar-390-noche sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Cualquier monto cuenta."] sobran []
+queres-ahorrar-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+queres-ahorrar-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":239.4,"bottom":311.4,"left":278,"right":374,"w":96,"h":72}
+queres-ahorrar-390-noche sin-dibujo: revisión {"fuera":[],"cortado":["sheetT 319>242"],"encima":[]}
+queres-ahorrar-390-noche sin-dibujo: zonas de toque chicas ["close 166×30","fund 166×30"]
+queres-ahorrar-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["txt: Cualquier monto cuenta."] sobran []
+queres-ahorrar-390-noche al-lado: el dibujo cruza ["texto «₡60,000»"]
+queres-ahorrar-390-noche al-lado: revisión {"fuera":[],"cortado":["sheetT 319>266"],"encima":[]}
+queres-ahorrar-390-noche al-lado: zonas de toque chicas ["close 166×30","fund 166×30"]
+siguiente-meta-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+siguiente-meta-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":561.7,"bottom":633.7,"left":278,"right":374,"w":96,"h":72}
+siguiente-meta-390-dia sin-dibujo: revisión {"fuera":[],"cortado":["sheetT 279>242"],"encima":[]}
+siguiente-meta-390-dia al-lado: revisión {"fuera":[],"cortado":["sheetT 279>266"],"encima":[]}
+siguiente-meta-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+siguiente-meta-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":561.7,"bottom":633.7,"left":278,"right":374,"w":96,"h":72}
+siguiente-meta-390-noche sin-dibujo: revisión {"fuera":[],"cortado":["sheetT 279>242"],"encima":[]}
+siguiente-meta-390-noche al-lado: revisión {"fuera":[],"cortado":["sheetT 279>266"],"encima":[]}
+camino-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+camino-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":615.3,"bottom":687.3,"left":278,"right":374,"w":96,"h":72}
+camino-390-dia sin-dibujo: revisión {"fuera":[],"cortado":["sheetT 257>242"],"encima":[]}
+camino-390-dia al-lado: el dibujo cruza ["texto «₡16,695,051»","texto «· 2% pagado»"]
+camino-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+camino-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":615.3,"bottom":687.3,"left":278,"right":374,"w":96,"h":72}
+camino-390-noche sin-dibujo: revisión {"fuera":[],"cortado":["sheetT 257>242"],"encima":[]}
+camino-390-noche al-lado: el dibujo cruza ["texto «₡16,695,051»","texto «· 2% pagado»"]
+cual-conviene-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+cual-conviene-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":522.7,"bottom":594.7,"left":278,"right":374,"w":96,"h":72}
+cual-conviene-390-dia sin-dibujo: zonas de toque chicas ["close 342×30"]
+cual-conviene-390-dia al-lado: zonas de toque chicas ["close 342×30"]
+cual-conviene-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+cual-conviene-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":522.7,"bottom":594.7,"left":278,"right":374,"w":96,"h":72}
+cual-conviene-390-noche sin-dibujo: zonas de toque chicas ["close 342×30"]
+cual-conviene-390-noche al-lado: zonas de toque chicas ["close 342×30"]
+lo-basico-390-dia sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Casa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te queda."] sobran []
+lo-basico-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+lo-basico-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":548.5,"bottom":620.5,"left":278,"right":374,"w":96,"h":72}
+lo-basico-390-dia sin-dibujo: zonas de toque chicas ["ess-save 342×30"]
+lo-basico-390-dia al-lado: NO IGUAL A LA 7.114: faltan ["txt: Casa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te queda."] sobran []
+lo-basico-390-dia al-lado: zonas de toque chicas ["ess-save 342×30"]
+lo-basico-390-noche sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Casa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te queda."] sobran []
+lo-basico-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+lo-basico-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":548.5,"bottom":620.5,"left":278,"right":374,"w":96,"h":72}
+lo-basico-390-noche sin-dibujo: zonas de toque chicas ["ess-save 342×30"]
+lo-basico-390-noche al-lado: NO IGUAL A LA 7.114: faltan ["txt: Casa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te queda."] sobran []
+lo-basico-390-noche al-lado: zonas de toque chicas ["ess-save 342×30"]
+gasto-390-dia aprobada: NO IGUAL A LA 7.114: faltan ["txt: Se paga en diciembre: falta 1 mes."] sobran []
+gasto-390-dia aprobada: el dibujo cruza ["texto «Cambiar»","campo/botón yearly"]
+gasto-390-dia aprobada: zonas de toque chicas ["yearly-paid 342×30"]
+gasto-390-dia sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Se paga en diciembre: falta 1 mes."] sobran []
+gasto-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+gasto-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":407,"bottom":479,"left":278,"right":374,"w":96,"h":72}
+gasto-390-dia sin-dibujo: zonas de toque chicas ["yearly-paid 342×30"]
+gasto-390-noche aprobada: NO IGUAL A LA 7.114: faltan ["txt: Se paga en diciembre: falta 1 mes."] sobran []
+gasto-390-noche aprobada: el dibujo cruza ["texto «Cambiar»","campo/botón yearly"]
+gasto-390-noche aprobada: zonas de toque chicas ["yearly-paid 342×30"]
+gasto-390-noche sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Se paga en diciembre: falta 1 mes."] sobran []
+gasto-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+gasto-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":407,"bottom":479,"left":278,"right":374,"w":96,"h":72}
+gasto-390-noche sin-dibujo: zonas de toque chicas ["yearly-paid 342×30"]
+gasto-de-cual-390-dia aprobada: no abrió: TimeoutError: page.click: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sheet.open [data-action=yearly][data-id=y1]')[22m
+[2m    - locator 
+gasto-de-cual-390-noche aprobada: no abrió: TimeoutError: page.click: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sheet.open [data-action=yearly][data-id=y1]')[22m
+[2m    - locator 
+gasto-ya-anotaste-390-dia aprobada: NO IGUAL A LA 7.114: faltan ["txt: Ya anotaste el de dic. 2025 el 10 de diciembre de 2025. ¿Es otro pago?"] sobran []
+gasto-ya-anotaste-390-dia aprobada: zonas de toque chicas ["yearly-again 242×24","yearly-again 242×25.8"]
+gasto-ya-anotaste-390-dia sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Ya anotaste el de dic. 2025 el 10 de diciembre de 2025. ¿Es otro pago?"] sobran []
+gasto-ya-anotaste-390-dia sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+gasto-ya-anotaste-390-dia sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":746.2,"bottom":818.2,"left":278,"right":374,"w":96,"h":72}
+gasto-ya-anotaste-390-dia sin-dibujo: zonas de toque chicas ["yearly-again 242×24","yearly-again 242×25.8"]
+gasto-de-cual-390-dia sin-dibujo: no abrió: TimeoutError: page.click: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sheet.open [data-action=yearly][data-id=y1]')[22m
+[2m    - locator 
+gasto-de-cual-390-noche sin-dibujo: no abrió: TimeoutError: page.click: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sheet.open [data-action=yearly][data-id=y1]')[22m
+[2m    - locator 
+gasto-ya-anotaste-390-noche aprobada: NO IGUAL A LA 7.114: faltan ["txt: Ya anotaste el de dic. 2025 el 10 de diciembre de 2025. ¿Es otro pago?"] sobran []
+gasto-ya-anotaste-390-noche aprobada: zonas de toque chicas ["yearly-again 242×24","yearly-again 242×25.8"]
+gasto-ya-anotaste-390-noche sin-dibujo: NO IGUAL A LA 7.114: faltan ["txt: Ya anotaste el de dic. 2025 el 10 de diciembre de 2025. ¿Es otro pago?"] sobran []
+gasto-ya-anotaste-390-noche sin-dibujo: el dibujo sigue ahí: no es «sin dibujo»
+gasto-ya-anotaste-390-noche sin-dibujo: el .card-art de la hoja se ve {"id":"card-art","top":746.2,"bottom":818.2,"left":278,"right":374,"w":96,"h":72}
+gasto-ya-anotaste-390-noche sin-dibujo: zonas de toque chicas ["yearly-again 242×24","yearly-again 242×25.8"]
+salida 1

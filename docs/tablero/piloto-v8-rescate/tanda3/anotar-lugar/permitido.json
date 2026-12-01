@@ -1,0 +1,25 @@
+{ "porque": "Lo único que puede cambiar contra «Anotar solo en Hoy» (versión 1), por zona. Cada renglón con su cuenta EXACTA: d = lo que sale (−) o entra (+) cuando ese botón existe en la versión 1 (si no existe en ese estado, se espera 0). Los textos salen del diccionario de la app en el idioma de la prueba (clave) o de los textos nuevos de lugar.js (nuevo). Ver MEDIDAS-anotar-lugar.md §4.",
+  "zonas": {
+    "nav": [
+      { "tipo": "txt", "nuevo": "acceso", "d": 1, "en": ["barra", "barra-sin-repetidos"], "porque": "texto NUEVO del botón de la barra («Anotar» / «Log»)" },
+      { "tipo": "toca", "accion": "button", "nuevo": "acceso", "d": 1, "en": ["barra", "barra-sin-repetidos"], "porque": "el botón «Anotar» de la barra (no es pestaña: sin data-action)" }
+    ],
+    "today": [
+      { "tipo": "txt", "nuevo": "acceso-v1", "d": -1, "en": ["barra", "barra-sin-repetidos"], "porque": "sale de Hoy el acceso redondo «Anotar» de la versión 1 (su lugar es la barra; en la versión 1 dice «Anotar» también en inglés: tanda2 no pintó el inglés)" },
+      { "tipo": "toca", "accion": "button", "nuevo": "acceso-v1", "d": -1, "en": ["barra", "barra-sin-repetidos"], "porque": "ídem: el botón del acceso redondo" }
+    ],
+    "debts": [],
+    "savings": [
+      { "tipo": "txt", "clave": "pf_hand", "d": -1, "en": ["barra", "barra-sin-repetidos"], "porque": "sale de la vista «Anotar a mano» (sigue en la página, escondido; la fila lo toca)" },
+      { "tipo": "toca", "accion": "pf-hand", "clave": "pf_hand", "sufijo": " ›", "d": -1, "en": ["barra", "barra-sin-repetidos"], "porque": "ídem: su botón (su nombre lleva la flecha «›»)" },
+      { "tipo": "txt", "literal": "›", "si": "pf-hand", "d": -1, "en": ["barra", "barra-sin-repetidos"], "porque": "la flecha «›» de «Anotar a mano» sale con su botón (Tu plata tiene otras «›»: la cuenta baja en 1, solo si «Anotar a mano» existe en la versión 1; sin la tarjeta del presupuesto, como en el estado vacío, no hay esa fila)" }
+    ],
+    "progress": [
+      { "tipo": "txt", "clave": "sav_add", "d": -1, "en": ["barra-sin-repetidos"], "porque": "sale de la vista «Agregué» (escondido; la fila lo toca)" },
+      { "tipo": "txt", "clave": "sav_use", "d": -1, "en": ["barra-sin-repetidos"], "porque": "sale de la vista «Usé» (escondido; la fila lo toca)" },
+      { "tipo": "toca", "accion": "fund", "clave": "sav_add", "d": -1, "en": ["barra-sin-repetidos"], "porque": "ídem: su botón" },
+      { "tipo": "toca", "accion": "fund", "clave": "sav_use", "d": -1, "en": ["barra-sin-repetidos"], "porque": "ídem: su botón" }
+    ],
+    "hoja": []
+  }
+}

@@ -1,0 +1,54 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 0,
+   "total": 4
+  },
+  "espacio-8px": {
+   "si": 4,
+   "total": 4
+  },
+  "toques-44": {
+   "si": 4,
+   "total": 4
+  },
+  "no-se-pierde": {
+   "si": 4,
+   "total": 4
+  },
+  "nada-nuevo": {
+   "si": 4,
+   "total": 4
+  },
+  "orden-y-tope": {
+   "si": 4,
+   "total": 4
+  },
+  "reducir-movimiento": {
+   "si": 4,
+   "total": 4
+  },
+  "consola": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-graficos": {
+   "si": 76,
+   "total": 76
+  }
+ },
+ "total": {
+  "si": 108,
+  "tot": 112
+ },
+ "fallas": [
+  "fuera-cortado · todo-un-camino·base·light·440 fuera amt 382→472 | fuera amt 375→472",
+  "fuera-cortado · todo-un-camino·muchos·light·440 fuera amt 382→472 | fuera amt 382→472",
+  "fuera-cortado · todo-un-camino·base·dark·440 fuera amt 382→472 | fuera amt 375→472",
+  "fuera-cortado · todo-un-camino·muchos·dark·440 fuera amt 382→472 | fuera amt 382→472"
+ ]
+}

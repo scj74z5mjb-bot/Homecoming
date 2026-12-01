@@ -1,0 +1,827 @@
+{
+ "lista-440-dia": {
+  "lista": [
+   [
+    "Préstamo de la asociación",
+    12
+   ],
+   [
+    "Tarjeta",
+    17
+   ],
+   [
+    "Carro",
+    26
+   ]
+  ],
+  "camino": [
+   "Tarjeta",
+   "Carro",
+   "Préstamo de la asociación"
+  ],
+  "va": [
+   "Tarjeta"
+  ],
+  "pago": 477000,
+  "metodo": "avalanche"
+ },
+ "progreso-440-dia": {
+  "alto": {
+   "h": 1563,
+   "caja": [
+    618,
+    922
+   ]
+  },
+  "tuLista": {
+   "y": 625,
+   "h": 304
+  }
+ },
+ "orden-plan-440-dia": {
+  "alto": {
+   "h": 1509,
+   "caja": [
+    390,
+    1114
+   ]
+  },
+  "paradas": [
+   {
+    "id": "q1",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "q3",
+    "n": "Carro",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "q2",
+    "n": "Préstamo de la asociación",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "orden-lista-440-dia": {
+  "alto": {
+   "h": 1509,
+   "caja": [
+    390,
+    1114
+   ]
+  },
+  "paradas": [
+   {
+    "id": "q2",
+    "n": "Préstamo de la asociación",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "q1",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "q3",
+    "n": "Carro",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "ocho-entero-440-dia": {
+  "alto": {
+   "h": 2027,
+   "caja": [
+    390,
+    1632
+   ]
+  },
+  "paradas": [
+   {
+    "id": "o7",
+    "n": "Préstamo de mi hermana",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "o6",
+    "n": "Crédito de la mueblería para la sala y el comedor",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o2",
+    "n": "Tarjeta de crédito de la tienda de electrodomésticos",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o8",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o4",
+    "n": "Tarjeta oro",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o5",
+    "n": "Préstamo personal con la cooperativa del trabajo",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o3",
+    "n": "Préstamo del carro que usamos para trabajar",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o1",
+    "n": "Préstamo para la remodelación de la casa de mi mamá",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "ocho-plegado-440-dia": {
+  "alto": {
+   "h": 1621,
+   "caja": [
+    390,
+    1226
+   ]
+  },
+  "paradas": [
+   {
+    "id": "o7",
+    "n": "Préstamo de mi hermana",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "o6",
+    "n": "Crédito de la mueblería para la sala y el comedor",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o2",
+    "n": "Tarjeta de crédito de la tienda de electrodomésticos",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o8",
+    "n": "Tarjeta",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o4",
+    "n": "Tarjeta oro",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o5",
+    "n": "Préstamo personal con la cooperativa del trabajo",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o3",
+    "n": "Préstamo del carro que usamos para trabajar",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o1",
+    "n": "Préstamo para la remodelación de la casa de mi mamá",
+    "visible": false,
+    "va": false
+   }
+  ],
+  "frase": "Ver las otras 5"
+ },
+ "ocho-abierto-440-dia": {
+  "alto": {
+   "h": 2027,
+   "caja": [
+    390,
+    1632
+   ]
+  },
+  "paradas": [
+   {
+    "id": "o7",
+    "n": "Préstamo de mi hermana",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "o6",
+    "n": "Crédito de la mueblería para la sala y el comedor",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o2",
+    "n": "Tarjeta de crédito de la tienda de electrodomésticos",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o8",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o4",
+    "n": "Tarjeta oro",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o5",
+    "n": "Préstamo personal con la cooperativa del trabajo",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o3",
+    "n": "Préstamo del carro que usamos para trabajar",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o1",
+    "n": "Préstamo para la remodelación de la casa de mi mamá",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "lista-320-dia": {
+  "lista": [
+   [
+    "Préstamo de la asociación",
+    12
+   ],
+   [
+    "Tarjeta",
+    17
+   ],
+   [
+    "Carro",
+    26
+   ]
+  ],
+  "camino": [
+   "Tarjeta",
+   "Carro",
+   "Préstamo de la asociación"
+  ],
+  "va": [
+   "Tarjeta"
+  ],
+  "pago": 477000,
+  "metodo": "avalanche"
+ },
+ "progreso-320-dia": {
+  "alto": {
+   "h": 1685,
+   "caja": [
+    662,
+    1012
+   ]
+  },
+  "tuLista": {
+   "y": 669,
+   "h": 350
+  }
+ },
+ "orden-plan-320-dia": {
+  "alto": {
+   "h": 1615,
+   "caja": [
+    374,
+    1236
+   ]
+  },
+  "paradas": [
+   {
+    "id": "q1",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "q3",
+    "n": "Carro",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "q2",
+    "n": "Préstamo de la asociación",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "orden-lista-320-dia": {
+  "alto": {
+   "h": 1615,
+   "caja": [
+    374,
+    1236
+   ]
+  },
+  "paradas": [
+   {
+    "id": "q2",
+    "n": "Préstamo de la asociación",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "q1",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "q3",
+    "n": "Carro",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "ocho-entero-320-dia": {
+  "alto": {
+   "h": 2363,
+   "caja": [
+    374,
+    1984
+   ]
+  },
+  "paradas": [
+   {
+    "id": "o7",
+    "n": "Préstamo de mi hermana",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "o6",
+    "n": "Crédito de la mueblería para la sala y el comedor",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o2",
+    "n": "Tarjeta de crédito de la tienda de electrodomésticos",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o8",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o4",
+    "n": "Tarjeta oro",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o5",
+    "n": "Préstamo personal con la cooperativa del trabajo",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o3",
+    "n": "Préstamo del carro que usamos para trabajar",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o1",
+    "n": "Préstamo para la remodelación de la casa de mi mamá",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "ocho-plegado-320-dia": {
+  "alto": {
+   "h": 1783,
+   "caja": [
+    374,
+    1404
+   ]
+  },
+  "paradas": [
+   {
+    "id": "o7",
+    "n": "Préstamo de mi hermana",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "o6",
+    "n": "Crédito de la mueblería para la sala y el comedor",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o2",
+    "n": "Tarjeta de crédito de la tienda de electrodomésticos",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o8",
+    "n": "Tarjeta",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o4",
+    "n": "Tarjeta oro",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o5",
+    "n": "Préstamo personal con la cooperativa del trabajo",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o3",
+    "n": "Préstamo del carro que usamos para trabajar",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o1",
+    "n": "Préstamo para la remodelación de la casa de mi mamá",
+    "visible": false,
+    "va": false
+   }
+  ],
+  "frase": "Ver las otras 5"
+ },
+ "ocho-abierto-320-dia": {
+  "alto": {
+   "h": 2363,
+   "caja": [
+    374,
+    1984
+   ]
+  },
+  "paradas": [
+   {
+    "id": "o7",
+    "n": "Préstamo de mi hermana",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "o6",
+    "n": "Crédito de la mueblería para la sala y el comedor",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o2",
+    "n": "Tarjeta de crédito de la tienda de electrodomésticos",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o8",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o4",
+    "n": "Tarjeta oro",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o5",
+    "n": "Préstamo personal con la cooperativa del trabajo",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o3",
+    "n": "Préstamo del carro que usamos para trabajar",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o1",
+    "n": "Préstamo para la remodelación de la casa de mi mamá",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "lista-440-noche": {
+  "lista": [
+   [
+    "Préstamo de la asociación",
+    12
+   ],
+   [
+    "Tarjeta",
+    17
+   ],
+   [
+    "Carro",
+    26
+   ]
+  ],
+  "camino": [
+   "Tarjeta",
+   "Carro",
+   "Préstamo de la asociación"
+  ],
+  "va": [
+   "Tarjeta"
+  ],
+  "pago": 477000,
+  "metodo": "avalanche"
+ },
+ "progreso-440-noche": {
+  "alto": {
+   "h": 1563,
+   "caja": [
+    618,
+    922
+   ]
+  },
+  "tuLista": {
+   "y": 625,
+   "h": 304
+  }
+ },
+ "orden-plan-440-noche": {
+  "alto": {
+   "h": 1509,
+   "caja": [
+    390,
+    1114
+   ]
+  },
+  "paradas": [
+   {
+    "id": "q1",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "q3",
+    "n": "Carro",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "q2",
+    "n": "Préstamo de la asociación",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "orden-lista-440-noche": {
+  "alto": {
+   "h": 1509,
+   "caja": [
+    390,
+    1114
+   ]
+  },
+  "paradas": [
+   {
+    "id": "q2",
+    "n": "Préstamo de la asociación",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "q1",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "q3",
+    "n": "Carro",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "ocho-entero-440-noche": {
+  "alto": {
+   "h": 2027,
+   "caja": [
+    390,
+    1632
+   ]
+  },
+  "paradas": [
+   {
+    "id": "o7",
+    "n": "Préstamo de mi hermana",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "o6",
+    "n": "Crédito de la mueblería para la sala y el comedor",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o2",
+    "n": "Tarjeta de crédito de la tienda de electrodomésticos",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o8",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o4",
+    "n": "Tarjeta oro",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o5",
+    "n": "Préstamo personal con la cooperativa del trabajo",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o3",
+    "n": "Préstamo del carro que usamos para trabajar",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o1",
+    "n": "Préstamo para la remodelación de la casa de mi mamá",
+    "visible": true,
+    "va": false
+   }
+  ]
+ },
+ "ocho-plegado-440-noche": {
+  "alto": {
+   "h": 1621,
+   "caja": [
+    390,
+    1226
+   ]
+  },
+  "paradas": [
+   {
+    "id": "o7",
+    "n": "Préstamo de mi hermana",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "o6",
+    "n": "Crédito de la mueblería para la sala y el comedor",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o2",
+    "n": "Tarjeta de crédito de la tienda de electrodomésticos",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o8",
+    "n": "Tarjeta",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o4",
+    "n": "Tarjeta oro",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o5",
+    "n": "Préstamo personal con la cooperativa del trabajo",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o3",
+    "n": "Préstamo del carro que usamos para trabajar",
+    "visible": false,
+    "va": false
+   },
+   {
+    "id": "o1",
+    "n": "Préstamo para la remodelación de la casa de mi mamá",
+    "visible": false,
+    "va": false
+   }
+  ],
+  "frase": "Ver las otras 5"
+ },
+ "ocho-abierto-440-noche": {
+  "alto": {
+   "h": 2027,
+   "caja": [
+    390,
+    1632
+   ]
+  },
+  "paradas": [
+   {
+    "id": "o7",
+    "n": "Préstamo de mi hermana",
+    "visible": true,
+    "va": true
+   },
+   {
+    "id": "o6",
+    "n": "Crédito de la mueblería para la sala y el comedor",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o2",
+    "n": "Tarjeta de crédito de la tienda de electrodomésticos",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o8",
+    "n": "Tarjeta",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o4",
+    "n": "Tarjeta oro",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o5",
+    "n": "Préstamo personal con la cooperativa del trabajo",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o3",
+    "n": "Préstamo del carro que usamos para trabajar",
+    "visible": true,
+    "va": false
+   },
+   {
+    "id": "o1",
+    "n": "Préstamo para la remodelación de la casa de mi mamá",
+    "visible": true,
+    "va": false
+   }
+  ]
+ }
+}

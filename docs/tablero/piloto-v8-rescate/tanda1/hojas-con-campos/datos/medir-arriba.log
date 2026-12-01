@@ -1,0 +1,49 @@
+320 dia largo: 0 estados · 0 fallas hasta ahora · 12 s
+320 dia uno: 0 estados · 0 fallas hasta ahora · 23 s
+320 dia base: 2 estados · 0 fallas hasta ahora · 27 s
+320 dia seis: 0 estados · 0 fallas hasta ahora · 33 s
+320 noche largo: 0 estados · 0 fallas hasta ahora · 43 s
+320 noche base: 2 estados · 0 fallas hasta ahora · 53 s
+320 noche uno: 0 estados · 0 fallas hasta ahora · 54 s
+320 noche seis: 0 estados · 0 fallas hasta ahora · 63 s
+360 dia largo: 0 estados · 0 fallas hasta ahora · 74 s
+360 dia base: 2 estados · 0 fallas hasta ahora · 80 s
+360 dia uno: 0 estados · 0 fallas hasta ahora · 84 s
+360 dia seis: 0 estados · 0 fallas hasta ahora · 91 s
+360 noche largo: 0 estados · 0 fallas hasta ahora · 101 s
+360 noche base: 2 estados · 0 fallas hasta ahora · 110 s
+360 noche uno: 0 estados · 0 fallas hasta ahora · 112 s
+360 noche seis: 0 estados · 0 fallas hasta ahora · 121 s
+375 dia largo: 0 estados · 0 fallas hasta ahora · 131 s
+375 dia base: 2 estados · 0 fallas hasta ahora · 139 s
+375 dia uno: 0 estados · 0 fallas hasta ahora · 142 s
+375 dia seis: 0 estados · 0 fallas hasta ahora · 149 s
+375 noche largo: 0 estados · 0 fallas hasta ahora · 160 s
+375 noche base: 2 estados · 0 fallas hasta ahora · 169 s
+375 noche uno: 0 estados · 0 fallas hasta ahora · 171 s
+375 noche seis: 0 estados · 0 fallas hasta ahora · 179 s
+390 dia largo: 0 estados · 0 fallas hasta ahora · 190 s
+390 dia base: 2 estados · 0 fallas hasta ahora · 196 s
+390 dia uno: 0 estados · 0 fallas hasta ahora · 201 s
+390 dia seis: 0 estados · 0 fallas hasta ahora · 208 s
+390 noche largo: 0 estados · 0 fallas hasta ahora · 219 s
+390 noche base: 2 estados · 0 fallas hasta ahora · 228 s
+390 noche uno: 0 estados · 0 fallas hasta ahora · 231 s
+390 noche seis: 0 estados · 0 fallas hasta ahora · 240 s
+393 dia largo: 0 estados · 0 fallas hasta ahora · 251 s
+393 dia base: 2 estados · 0 fallas hasta ahora · 255 s
+page.goto: Target page, context or browser has been closed
+Call log:
+[2m  - navigating to "http://127.0.0.1:8124/index.html", waiting until "load"[22m
+
+    at Object.nuevo (/mnt/attach/project-files/diseno/v8-piloto/lib.js:10:12)
+    at async Object.nuevo (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/comun.js:19:21)
+    at async Object.correr (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/recorrido.js:98:21)
+    at async /mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/medir.js:36:5
+    at async uno (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/recorrido.js:108:153)
+    at async Object.pool (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/recorrido.js:108:170)
+    at async principal (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/medir.js:60:3) {
+  log: [
+    '  - navigating to "http://127.0.0.1:8124/index.html", waiting until "load"'
+  ]
+}

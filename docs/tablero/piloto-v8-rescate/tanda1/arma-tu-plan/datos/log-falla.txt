@@ -1,0 +1,11 @@
+p1-foco-390-dia FALLA faltan: txt: ¿Dónde la encuentro? ; txt: En el estado de cuenta dice «tasa de interés anual» o «tasa corriente». Si solo ves una tasa mensual, multiplicala por 12. || fila de dos: abajo 860/860 alto 52/44 || campos de distinto alto: {"44":1,"52":4} || no va de borde a borde: #wName input «Tarjeta, préstamo, carro…» 20→335 (margen 20) || albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «
+p1-seis-deudas-390-dia FALLA faltan: txt: ¿Dónde la encuentro? ; txt: En el estado de cuenta dice «tasa de interés anual» o «tasa corriente». Si solo ves una tasa mensual, multiplicala por 12. || fuera: wz-list atp-c1 20→410 ; wz-ed 40→392 ; wz-ed 40→392 ; wz-ed 40→392 ; wz-ed 40→392 ; wz-ed 40→392 ; wz-ed 40→392 || el documento mide 410 de ancho || fila de dos: abajo 1289/1289 alto 52/44 || campos de distinto alto: {"44":1,"
+p2-pago-390-dia FALLA albaricoque ×2: wiz-more-zero «Nada por ahora» ; wiz-next «Siguiente»
+p5-tu-plan-390-dia FALLA toque < 44: wiz-more5 «Cambiar» 78×24
+
+0 de 4 casos pasan
+FALLA:
+p1-foco-390-dia → faltan: txt: ¿Dónde la encuentro? ; txt: En el estado de cuenta dice «tasa de interés anual» o «tasa corriente». Si solo ves una tasa mensual, multiplicala por 12. || fila de dos: abajo 860/860 alto 52/44 || campos de distinto alto: {"44":1,"52":4} || no va de borde a borde: #wName input «Tarjeta, préstamo, carro…» 20→335 (margen 20) || albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «Ya anoté todas» || foco: {"borde":"rgb(246, 241, 231)","fondo":"#F6F1E7","ratio":1}
+p1-seis-deudas-390-dia → faltan: txt: ¿Dónde la encuentro? ; txt: En el estado de cuenta dice «tasa de interés anual» o «tasa corriente». Si solo ves una tasa mensual, multiplicala por 12. || fuera: wz-list atp-c1 20→410 ; wz-ed 40→392 ; wz-ed 40→392 ; wz-ed 40→392 ; wz-ed 40→392 ; wz-ed 40→392 ; wz-ed 40→392 || el documento mide 410 de ancho || fila de dos: abajo 1289/1289 alto 52/44 || campos de distinto alto: {"44":1,"52":4} || no va de borde a borde: #wName input «Tarjeta, préstamo, carro…» 20→335 (margen 20) || albaricoque ×2: wiz-add «Guardar y agregar otra» ; wiz-next «Ya anoté todas»
+p2-pago-390-dia → albaricoque ×2: wiz-more-zero «Nada por ahora» ; wiz-next «Siguiente»
+p5-tu-plan-390-dia → toque < 44: wiz-more5 «Cambiar» 78×24

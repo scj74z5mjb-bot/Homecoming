@@ -1,0 +1,94 @@
+{
+ "falla": "",
+ "rapido": true,
+ "props": [
+  "recorrido-en-la-barra"
+ ],
+ "combos": 4,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 53,
+   "de": 53
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 53,
+   "de": 53
+  },
+  "ventana-cubre-60": {
+   "pasan": 53,
+   "de": 53
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 53,
+   "de": 53
+  },
+  "toque-44": {
+   "pasan": 53,
+   "de": 53
+  },
+  "tarjeta-entera": {
+   "pasan": 53,
+   "de": 53
+  },
+  "espacio-8px": {
+   "pasan": 53,
+   "de": 53
+  },
+  "pasos": {
+   "pasan": 64,
+   "de": 64
+  },
+  "llega-al-final": {
+   "pasan": 11,
+   "de": 11
+  },
+  "no-se-pierde": {
+   "pasan": 103,
+   "de": 103
+  },
+  "contraste-texto": {
+   "pasan": 4,
+   "de": 4
+  },
+  "contraste-graficos": {
+   "pasan": 47,
+   "de": 48
+  },
+  "franja-sobre-la-barra": {
+   "pasan": 24,
+   "de": 24
+  },
+  "parada-sobre-su-lugar": {
+   "pasan": 24,
+   "de": 24
+  },
+  "marca-en-la-barra": {
+   "pasan": 24,
+   "de": 24
+  },
+  "sin-errores": {
+   "pasan": 4,
+   "de": 4
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [],
+  "franja-sobre-la-barra": [],
+  "parada-sobre-su-lugar": [],
+  "marca-en-la-barra": [],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "contraste-graficos": [
+   "en-la-barra-base-320-light-p2 aro-de-ahora 1.16 (#5E75C3 sobre #6D80C7)"
+  ],
+  "llega-al-final": [],
+  "no-se-pierde": [],
+  "sin-errores": [],
+  "contraste-texto": []
+ }
+}

@@ -1,0 +1,65 @@
+390 dia largo: 5 hojas · 11 fallas hasta ahora · 45 s
+390 dia base: 9 hojas · 25 fallas hasta ahora · 70 s
+390 dia muchos: 5 hojas · 36 fallas hasta ahora · 90 s
+390 dia vacia: 3 hojas · 41 fallas hasta ahora · 100 s
+390 dia cuotas: 1 hojas · 42 fallas hasta ahora · 106 s
+390 dia pro: 1 hojas · 42 fallas hasta ahora · 116 s
+/mnt/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+
+peor texto: {"k":"camino-base-390-dia","t":"Pagos anotados","ratio":1.74,"minimo":4.5,"texto":"#53596A","fondo":"#2E354B","fs":17}
+peor no-texto: {"k":"ahorro-base-390-dia","que":"borde Deshacer el último","ratio":1.2}
+dibujo que Wil aprobó quitar: 3 casos
+
+FALLA (leer-falla): 50 fallas en 23 de 24 casos
+deuda-largo-390-dia: revisión {"fuera":["fullBar -12→390"],"cortado":[],"encima":[]}
+deuda-largo-390-dia bajada: revisión {"fuera":["fullBar -12→390"],"cortado":[],"encima":[]}
+deuda-largo-390-dia: sin su espacio (< 8 px) ["«Azul» / .dc-dot encima"]
+deuda-largo-390-dia: espacio-lib: ["span.dc-dot | «Azul» -6 px h encimado"]
+deuda-largo-390-dia: margen 12/24 (debe 24)
+mes-largo-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Por pagar  (×3)"] sobran []
+historial-largo-390-dia: cifras de fila sin tabular o no a la derecha ["₡165,0008 h tab:false der:38","₡140,00014 h tab:false der:38","₡215,00013 h tab:false der:38","₡140,00013 h tab:false der:38"]
+hasta-largo-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Por pagar  (×3)"] sobran []
+gastos-largo-390-dia: revisión {"fuera":[],"cortado":[],"encima":["Ritevemarzo ✕ Tarjeta de crédito de la ","marzo ✕ Tarjeta de crédito de la ","₡14,500₡1,208 al mes ✕ ₡210,000₡17,500 al mes","₡1,208 al mes ✕ ₡210,000₡17,500 al mes","Tarjeta de crédito de la  ✕ Regalos de diciembredicie","diciembre ✕ Regalos de diciembredicie","₡210,000₡17,500 al mes ✕ ₡120,000₡10,000 al mes","₡17,500 al mes ✕ ₡120,000₡10,000 al mes"]}
+gastos-largo-390-dia: sin su espacio (< 8 px) ["«marzo» a -3.5 px del borde bottom de .row-btn","«₡1,208 al mes» a -3.5 px del borde bottom de .row-btn","«Tarjeta de crédito de la» / .row-btn encima","«₡210,000» / .row-btn encima","«Tarjeta de crédito de la» a 3.3 px del borde bottom de .row-btn","«diciembre» a -16.3 px del borde bottom de .row-btn","«₡17,500 al mes» a -3.5 px del borde bottom de .row-btn","«Regalos de diciembre» / .row-btn encima","«₡120,000» / .row-btn encima"]
+gastos-largo-390-dia: zonas de toque chicas ["yearly-view 342×30"]
+deuda-base-390-dia: revisión {"fuera":["fullBar -12→390"],"cortado":[],"encima":[]}
+deuda-base-390-dia bajada: revisión {"fuera":["fullBar -12→390"],"cortado":[],"encima":[]}
+deuda-base-390-dia: sin su espacio (< 8 px) ["«Azul» / .dc-dot encima"]
+deuda-base-390-dia: espacio-lib: ["span.dc-dot | «Azul» -6 px h encimado"]
+deuda-base-390-dia: margen 12/24 (debe 24)
+mes-base-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Por pagar  (×3)"] sobran []
+historial-base-390-dia: cifras de fila sin tabular o no a la derecha ["₡165,0008 h tab:false der:38","₡140,00014 h tab:false der:38","₡215,00013 h tab:false der:38","₡140,00013 h tab:false der:38"]
+intereses-base-390-dia: el dato «₡331,949» (28) no es el único más grande (máx 28: ["₡331,949","₡2,340,015"])
+dia-base-390-dia: letra fuera del sistema ["31/700 «₡1,300 por día»"]
+hasta-base-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Por pagar  (×3)"] sobran []
+ahorro-base-390-dia: no-texto bajo 3:1 ["borde Deshacer el último 1.2"]
+gastos-base-390-dia: revisión {"fuera":[],"cortado":[],"encima":["Ritevemarzo ✕ Marchamodiciembre","marzo ✕ Marchamodiciembre","₡14,500₡1,208 al mes ✕ ₡210,000₡17,500 al mes","₡1,208 al mes ✕ ₡210,000₡17,500 al mes","Marchamodiciembre ✕ Regalos de diciembredicie","diciembre ✕ Regalos de diciembredicie","₡210,000₡17,500 al mes ✕ ₡120,000₡10,000 al mes","₡17,500 al mes ✕ ₡120,000₡10,000 al mes"]}
+gastos-base-390-dia: sin su espacio (< 8 px) ["«marzo» a -3.5 px del borde bottom de .row-btn","«₡1,208 al mes» a -3.5 px del borde bottom de .row-btn","«Marchamo» / .row-btn encima","«₡210,000» / .row-btn encima","«diciembre» a -3.5 px del borde bottom de .row-btn","«₡17,500 al mes» a -3.5 px del borde bottom de .row-btn","«Regalos de diciembre» / .row-btn encima","«₡120,000» / .row-btn encima"]
+gastos-base-390-dia: zonas de toque chicas ["yearly-view 342×30"]
+deuda-muchos-390-dia: revisión {"fuera":["fullBar -12→390"],"cortado":[],"encima":[]}
+deuda-muchos-390-dia bajada: revisión {"fuera":["fullBar -12→390"],"cortado":[],"encima":[]}
+deuda-muchos-390-dia: sin su espacio (< 8 px) ["«Azul» / .dc-dot encima"]
+deuda-muchos-390-dia: espacio-lib: ["span.dc-dot | «Azul» -6 px h encimado"]
+deuda-muchos-390-dia: margen 12/24 (debe 24)
+mes-muchos-390-dia: NO IGUAL A LA 7.114: faltan ["txt: Por pagar  (×6)"] sobran []
+historial-muchos-390-dia: cifras de fila sin tabular o no a la derecha ["₡165,0008 h tab:false der:38","₡215,00013 h tab:false der:38","₡140,00014 h tab:false der:38","₡140,00013 h tab:false der:38"]
+ahorro-muchos-390-dia: no-texto bajo 3:1 ["borde Deshacer el último 1.2"]
+gastos-muchos-390-dia: revisión {"fuera":[],"cortado":[],"encima":["Ritevemarzo ✕ Riteve 3marzo","marzo ✕ Riteve 3marzo","₡14,500₡1,208 al mes ✕ ₡14,500₡1,208 al mes","₡1,208 al mes ✕ ₡14,500₡1,208 al mes","Riteve 3marzo ✕ Riteve 6marzo","marzo ✕ Riteve 6marzo","Riteve 6marzo ✕ Riteve 9marzo","marzo ✕ Riteve 9marzo","Riteve 9marzo ✕ Marchamodiciembre","marzo ✕ Marchamodiciembre","₡14,500₡1,208 al mes ✕ ₡210,000₡17,500 al mes","₡1,208 al mes ✕ ₡210,000₡17,500 al mes","Marchamodiciembre ✕ Regalos de diciembredicie","diciembre ✕ Regalos de diciembredicie","₡210,000₡17,500 al mes ✕ ₡120,000₡10,000 al mes","₡17,500 al mes ✕ ₡120,000₡10,000 al mes","Regalos de diciembredicie ✕ Marchamo 2diciembre","diciembre ✕ Marchamo 2diciembre","₡120,000₡10,000 al mes ✕ ₡210,000₡17,500 al mes","₡10,000 al mes ✕ ₡210,000₡17,500 al mes","Marchamo 2diciembre ✕ Regalos de diciembre 4dic","diciembre ✕ Regalos de diciembre 4dic","Regalos de diciembre 4dic ✕ Marchamo 5diciembre","diciembre ✕ Marchamo 5diciembre","Marchamo 5diciembre ✕ Regalos de diciembre 7dic","diciembre ✕ Regalos de diciembre 7dic","Regalos de diciembre 7dic ✕ Marchamo 8diciembre","diciembre ✕ Marchamo 8diciembre","Marchamo 8diciembre ✕ Regalos de diciembre 10di","diciembre ✕ Regalos de diciembre 10di"]}
+gastos-muchos-390-dia: sin su espacio (< 8 px) ["«marzo» a -3.5 px del borde bottom de .row-btn","«₡1,208 al mes» a -3.5 px del borde bottom de .row-btn","«Riteve 3» / .row-btn encima","«₡14,500» / .row-btn encima","«Riteve 6» / .row-btn encima","«Riteve 9» / .row-btn encima","«Marchamo» / .row-btn encima","«₡210,000» / .row-btn encima","«diciembre» a -3.5 px del borde bottom de .row-btn","«₡17,500 al mes» a -3.5 px del borde bottom de .row-btn"] y 9 más
+gastos-muchos-390-dia: zonas de toque chicas ["yearly-view 342×30"]
+deuda-vacia-390-dia: revisión {"fuera":["fullBar -12→390"],"cortado":[],"encima":[]}
+deuda-vacia-390-dia: sin su espacio (< 8 px) ["«Azul» / .dc-dot encima"]
+deuda-vacia-390-dia: espacio-lib: ["span.dc-dot | «Azul» -6 px h encimado"]
+deuda-vacia-390-dia: margen 12/24 (debe 24)
+intereses-vacia-390-dia: el dato «₡0» (28) no es el único más grande (máx 28: ["₡0","₡2,340,015"])
+cuotas-cuotas-390-dia: título en 3 líneas
+contraste camino-base-390-dia: «Semanas con pagos» 1.79 (#53596A/#2C3349); «Pagos anotados» 1.74 (#53596A/#2E354B)
+contraste camino-vacia-390-dia: «Semanas con pagos» 1.79 (#53596A/#2C3349); «Pagos anotados» 1.74 (#53596A/#2E354B)
+contraste deuda-base-390-dia-bajada: «Azul» 2.22 (#F6F1E7/#7BA3F6)
+contraste deuda-base-390-dia: «Azul» 2.22 (#F6F1E7/#7BA3F6)
+contraste deuda-largo-390-dia-bajada: «Azul» 2.22 (#F6F1E7/#7BA3F6)
+contraste deuda-largo-390-dia: «Azul» 2.22 (#F6F1E7/#7BA3F6)
+contraste deuda-muchos-390-dia: «Azul» 2.22 (#F6F1E7/#7BA3F6)
+contraste deuda-vacia-390-dia: «Azul» 2.22 (#F6F1E7/#7BA3F6)
+salida 1

@@ -1,0 +1,23 @@
+referencia pay: «Ya pagué» 277-1dm9ypz en today
+referencia extra: «Anotar un pago extra» 233-1kkordb en today
+referencia yearly: «Riteve» 220-1m3c9ic en savings
+referencia hand: «Anotar a mano» 106-f2oyz7 en savings
+referencia ess: «Lo básico» 237-nxdtda en savings
+referencia add: «Agregué a mi ahorro» 57-1e071lw en progress
+referencia use: «Usé mi ahorro» 42-12vbkq8 en progress
+Ya pagué (pago del mes)      Hoy 1/1/1 · Deudas 2/2/2 · Tu plata 2/2/2 · Progreso 2/2/2
+Anotar un pago extra         Hoy 2/2/2 · Deudas 3/2/2 · Tu plata 3/2/2 · Progreso 3/2/2
+Ya lo pagué (gasto del año)  Hoy 3/3/3 · Deudas 3/3/3 · Tu plata 2/2/2 · Progreso 3/3/3
+Anotar a mano (un gasto)     Hoy 2/2/2 · Deudas 2/2/2 · Tu plata 1/2/2 · Progreso 2/2/2
+Lo básico                    Hoy 2/2/2 · Deudas 2/2/2 · Tu plata 1/1/1 · Progreso 2/2/2
+Agregué (al ahorro)          Hoy 2/2/2 · Deudas 2/2/2 · Tu plata 2/2/2 · Progreso 1/1/2
+Usé (del ahorro)             Hoy 2/2/2 · Deudas 2/2/2 · Tu plata 2/2/2 · Progreso 1/1/2
+(cada celda: Anotar solo en Hoy / Anotar en la barra / Anotar en la barra, sin repetidos)
+
+PASA (normal): 84 de 84 celdas (acción × pestaña × versión) con un camino que llega a la misma hoja que el botón de verdad; cada fila de «Anotar» llega; «¿Qué querés anotar?» nunca queda debajo; 0 errores
+
+real	13m37.938s
+user	0m9.801s
+sys	0m2.838s
+
+[exited with code 0]

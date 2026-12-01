@@ -1,0 +1,31 @@
+OK    cada fila de «Tu mes» con monto lleva su barrita y su porcentaje: 180 de 180
+OK    la fila sin monto sigue a la vista con su nombre y su frase, y solo sale en los casos donde toca: 180 de 180
+OK    el porcentaje va con espacio en español y sin espacio en inglés: 180 de 180
+OK    el diccionario dice las frases que Wil vio al votar: 180 de 180
+OK    cuando alcanza, la franja queda como antes: «Lo que te queda este mes.» arriba y «Lo que te queda» bajo el número: 132 de 132
+OK    el rótulo «% de lo que te llega» sale una vez, en el renglón del título, a 8 px o más de él, en un renglón, dentro de la pantalla y alineado con los porcentajes: 180 de 180
+OK    el rótulo se lee: contraste de 4,5 o más: 180 de 180
+OK    «Te llega al mes» va llena y dice «100 %»: 180 de 180
+OK    el riel mide lo mismo en todas las filas (salvo con un porcentaje de cuatro cifras, que lo acorta): 732 de 732
+OK    el porcentaje sale del monto de su fila y de lo que te llega: 732 de 732
+OK    la barrita empieza en cero (±1 px): 732 de 732
+OK    el ancho de la barrita sale del monto de su fila (±1 px; mínimo 4): 732 de 732
+OK    el porcentaje no toca otro texto de la fila: 732 de 732
+OK    el porcentaje queda a 8 px o más de su barrita: 732 de 732
+OK    el porcentaje se lee: contraste de 4,5 o más: 732 de 732
+OK    nada del porcentaje fuera de la pantalla: 180 de 180
+OK    lo que te llega menos las filas da el número pintado arriba: 174 de 174
+OK    cuando no alcanza, «No alcanza por» va bajo el título, antes del número, y el rótulo chico no sale: 42 de 42
+OK    una fila sin monto no lleva barrita ni porcentaje: 18 de 18
+OK    una fila con plata que redondea a cero dice «<1 %»: 36 de 36
+OK    una fila mayor que lo que te llega dice su porcentaje real (más de 100): 54 de 54
+OK    un porcentaje de cuatro cifras va en un solo renglón: 6 de 6
+OK    los casos en inglés corren en inglés: 18 de 18
+OK    sin número arriba, la franja dice «Lo que te queda este mes.»: 6 de 6
+OJO   los porcentajes más lo que te queda no suman 100: 48 · negativo suma 103 | pasado suma 352 | ingreso-bajo suma 227 | mil-por-ciento suma 1761 | ingles-no-alcanza suma 352 | mitad-14-5 suma 101 | mitad-57-5 suma 119 | pro-no-alcanza suma 352
+OJO   filas sin monto: 18 · sin-ahorro Ahorro de emergencia Por apart | basico-sin-anotar Lo básico Anotar lo básico | apartado-sin-monto Ahorro de emergencia Apartado 
+OJO   fila que pasa de 100 %: 54 · pasado Lo básico 800000 de 400000 dice 200 % | pasado Tus deudas Por pagar 520000 de 400000 dice 130 % | ingreso-bajo Tus deudas Por pagar 520000 de 380000 dice 137 % | mil-por-ciento Lo básico 800000 de 80000 dice 1000 % | mil-por-ciento Tus deudas Por pagar 520000 de 80000 dice 650 % | ingles-no-alcanza Essentials 800000 de 400000 dice 200% | ingles-no-alcanza Your debts To pay 520000 de 400000 dice 130% | pro-no-alcanza Lo básico 800000 de 400000 dice 200 %
+OJO   sin número arriba (no se compara): 6 · basico-sin-anotar
+errores de consola: 0
+salida 0
+Sat Nov 14 09:41:36 UTC 2026

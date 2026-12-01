@@ -1,0 +1,34 @@
+{
+ "abrir": {
+  "animaciones": [
+   {
+    "que": "transform en sheet",
+    "ms": 320
+   }
+  ],
+  "duracion": 320
+ },
+ "volver": {
+  "animaciones": [
+   {
+    "que": "transform en sheet",
+    "ms": 320
+   },
+   {
+    "que": "visibility en sheet",
+    "ms": 320
+   }
+  ],
+  "duracion": 320
+ },
+ "consola": [],
+ "abrir-reducir": {
+  "animaciones": [],
+  "duracion": 0
+ },
+ "volver-reducir": {
+  "animaciones": [],
+  "duracion": 0
+ },
+ "consola-reducir": []
+}

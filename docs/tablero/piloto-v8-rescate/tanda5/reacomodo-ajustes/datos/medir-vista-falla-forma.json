@@ -1,0 +1,64 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 3,
+   "total": 3
+  },
+  "espacio-8px": {
+   "si": 3,
+   "total": 3
+  },
+  "toques-44": {
+   "si": 3,
+   "total": 3
+  },
+  "preferencias-a-la-vista": {
+   "si": 1,
+   "total": 1
+  },
+  "misma-forma-bajo-360": {
+   "si": 0,
+   "total": 1
+  },
+  "consola": {
+   "si": 3,
+   "total": 3
+  },
+  "abre-su-pantalla": {
+   "si": 2,
+   "total": 2
+  },
+  "un-solo-atras": {
+   "si": 2,
+   "total": 2
+  },
+  "atras-vuelve-a-ajustes": {
+   "si": 2,
+   "total": 2
+  },
+  "no-se-pierde": {
+   "si": 1,
+   "total": 1
+  },
+  "contraste-texto": {
+   "si": 3,
+   "total": 3
+  }
+ },
+ "fallas": [
+  "misma-forma-bajo-360 · numeros-a-la-vista@vista·base·light·320·raiz [[\"ess\",true,true,256,\"\\\"dl chev\\\" \\\"val chev\\\"\"],[\"fund\",true,true,256,\"\\\"dl chev\\\" \\\"val chev\\\"\"],[\"hrs\",false,false,256,\"\\\"dl val chev\\\"\"],[\"pay\",true,true,256,\"\\\"dl chev\\\" \\\"val chev\\\"\"],[\"name\",true,true,256,\"\\\"dl chev\\\" \\\"val chev\\\"\"]]"
+ ],
+ "total": [
+  23,
+  24
+ ],
+ "peorContraste": {
+  "t": "Borrar todo y empezar de cero",
+  "ratio": 5.01,
+  "minimo": 4.5,
+  "texto": "#F47C7C",
+  "fondo": "#283046",
+  "fs": 17,
+  "caso": "numeros-a-la-vista@vista-base-light-320-datos"
+ }
+}

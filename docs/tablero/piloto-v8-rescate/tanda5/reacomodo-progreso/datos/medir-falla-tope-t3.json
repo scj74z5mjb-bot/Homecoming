@@ -1,0 +1,56 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px": {
+   "si": 2,
+   "total": 4
+  },
+  "toques-44": {
+   "si": 4,
+   "total": 4
+  },
+  "no-se-pierde": {
+   "si": 4,
+   "total": 4
+  },
+  "nada-nuevo": {
+   "si": 4,
+   "total": 4
+  },
+  "orden-y-tope": {
+   "si": 0,
+   "total": 4
+  },
+  "reducir-movimiento": {
+   "si": 4,
+   "total": 4
+  },
+  "consola": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-graficos": {
+   "si": 76,
+   "total": 76
+  }
+ },
+ "total": {
+  "si": 106,
+  "tot": 112
+ },
+ "fallas": [
+  "orden-y-tope · todo-un-camino·ahorro-3m·light·440 a la vista 5 de 10 · [\"mov\",\"mov\",\"2026-09-15\",\"2026-09-05\",\"mov\"] · esperado [\"2026-11-11\",\"2026-09-24\",\"2026-09-15\",\"2026-09-05\",\"2026-09-02\"] · stickers [[\"fund3\",\"fund3\"],[],[],[],[]] esperado [[\"fund3\"],[],[],[],[]] · arriba [\"cabeza\",\"intCard\",\"fundProg\"]",
+  "espacio-8px · todo-un-camino·pagadas·light·440 pegado img.stk-img / img.stk-img -0.1px | pegado span.ach-slot.on / img.stk-img 7.9px | pegado img.stk-img / span.ach-slot.on 7.9px",
+  "orden-y-tope · todo-un-camino·pagadas·light·440 a la vista 5 de 12 · [\"2026-11-11\",\"2026-11-11\",\"2026-11-11\",\"mov\",\"2026-09-15\"] · esperado [\"2026-11-11\",\"2026-11-11\",\"2026-11-11\",\"2026-09-24\",\"2026-09-15\"] · stickers [[\"ontime3\",\"h1038\",\"debtall\",\"ontime3\"],[\"h346\",\"h519\",\"s_double\"],[\"extra1\",\"debt1\"],[],[]] esperado [[\"ontime3\",\"h1038\",\"debtall\"],[\"h346\",\"h519\",\"s_double\"],[\"extra1\",\"debt1\"],[],[]] · arriba [\"cabeza\",\"intCard\",\"fundProg\"]",
+  "orden-y-tope · todo-un-camino·ahorro-3m·dark·440 a la vista 5 de 10 · [\"mov\",\"mov\",\"2026-09-15\",\"2026-09-05\",\"mov\"] · esperado [\"2026-11-11\",\"2026-09-24\",\"2026-09-15\",\"2026-09-05\",\"2026-09-02\"] · stickers [[\"fund3\",\"fund3\"],[],[],[],[]] esperado [[\"fund3\"],[],[],[],[]] · arriba [\"cabeza\",\"intCard\",\"fundProg\"]",
+  "espacio-8px · todo-un-camino·pagadas·dark·440 pegado img.stk-img / img.stk-img -0.1px | pegado span.ach-slot.on / img.stk-img 7.9px | pegado img.stk-img / span.ach-slot.on 7.9px",
+  "orden-y-tope · todo-un-camino·pagadas·dark·440 a la vista 5 de 12 · [\"2026-11-11\",\"2026-11-11\",\"2026-11-11\",\"mov\",\"2026-09-15\"] · esperado [\"2026-11-11\",\"2026-11-11\",\"2026-11-11\",\"2026-09-24\",\"2026-09-15\"] · stickers [[\"ontime3\",\"h1038\",\"debtall\",\"ontime3\"],[\"h346\",\"h519\",\"s_double\"],[\"extra1\",\"debt1\"],[],[]] esperado [[\"ontime3\",\"h1038\",\"debtall\"],[\"h346\",\"h519\",\"s_double\"],[\"extra1\",\"debt1\"],[],[]] · arriba [\"cabeza\",\"intCard\",\"fundProg\"]"
+ ]
+}

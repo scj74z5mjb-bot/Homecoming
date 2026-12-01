@@ -1,0 +1,76 @@
+{
+ "cuenta": {
+  "fila-22-entrada": {
+   "si": 1,
+   "total": 1
+  },
+  "fuera-cortado": {
+   "si": 2,
+   "total": 6
+  },
+  "espacio-8px": {
+   "si": 6,
+   "total": 6
+  },
+  "toques-44": {
+   "si": 6,
+   "total": 6
+  },
+  "filas-mismo-alto": {
+   "si": 2,
+   "total": 2
+  },
+  "no-se-pierde": {
+   "si": 3,
+   "total": 3
+  },
+  "consola": {
+   "si": 6,
+   "total": 6
+  },
+  "seis-datos-y-tres-filas": {
+   "si": 1,
+   "total": 1
+  },
+  "una-pantalla-440x956": {
+   "si": 1,
+   "total": 1
+  },
+  "abre-su-pantalla": {
+   "si": 3,
+   "total": 3
+  },
+  "atras-vuelve-a-ajustes": {
+   "si": 3,
+   "total": 3
+  },
+  "contraste-texto": {
+   "si": 1,
+   "total": 6
+  }
+ },
+ "fallas": [
+  "fuera-cortado · ajustes-una-vez·base·light·440·entrada fuera val 396→491 | se sale de su fila «₡1,450,000» | fuera dl 20→458",
+  "fuera-cortado · ajustes-una-vez·base·light·440·abiertos fuera val 396→491 | se sale de su fila «₡1,450,000» | fuera dl 20→458",
+  "fuera-cortado · numeros-a-la-vista·base·light·440·raiz fuera val 40→471 | se sale de su fila «₡1,450,000» | se sale de su fila «₡800,000»",
+  "fuera-cortado · numeros-a-la-vista·base·light·440·app fuera val 422→487 | se sale de su fila «Español» | se sale de su fila «Tema»",
+  "contraste-texto · ajustes-una-vez-base-light-440-abiertos «›» 1.44 (#E9E5DC sobre #C3C0BD); «›» 1.44 (#E9E5DC sobre #C3C0BD); «›» 1.44 (#E9E5DC sobre #C3C0BD)",
+  "contraste-texto · ajustes-una-vez-base-light-440-entrada «›» 1.44 (#E9E5DC sobre #C3C0BD); «›» 1.44 (#E9E5DC sobre #C3C0BD); «›» 1.44 (#E9E5DC sobre #C3C0BD)",
+  "contraste-texto · numeros-a-la-vista-base-light-440-app «›» 1.37 (#ADBDF3 sobre #94A1D0); «›» 1.38 (#ACBCF3 sobre #92A0D0); «›» 1.4 (#ACBCF3 sobre #919FCF)",
+  "contraste-texto · numeros-a-la-vista-base-light-440-ayuda «›» 1.38 (#ACBCF3 sobre #92A0D0); «›» 1.4 (#ACBCF3 sobre #919FCF)",
+  "contraste-texto · numeros-a-la-vista-base-light-440-raiz «›» 1.35 (#C5D1F9 sobre #F6F1E7); «›» 1.33 (#ADBEF4 sobre #96A4D3); «›» 1.33 (#ADBEF4 sobre #96A4D3)"
+ ],
+ "total": [
+  35,
+  44
+ ],
+ "peorContraste": {
+  "t": "›",
+  "ratio": 1.33,
+  "minimo": 4.5,
+  "texto": "#ADBEF4",
+  "fondo": "#96A4D3",
+  "fs": 22,
+  "caso": "numeros-a-la-vista-base-light-440-raiz"
+ }
+}

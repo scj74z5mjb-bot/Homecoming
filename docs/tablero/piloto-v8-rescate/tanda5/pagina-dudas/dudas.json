@@ -1,0 +1,112 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-dudas/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-y-si/herramientas/accesos-vidrio.html",
+ "salida": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-dudas/dudas-de-las-barritas.html",
+ "title": "Dudas de las barritas",
+ "h1": "Tu plata: cuatro dudas después de la revisión",
+ "intro": [
+  "Tus votos del porcentaje ya están en la maqueta. Una segunda revisión leyó la pantalla sin explicación y rehízo la cuenta. De ahí salen tres dudas. La cuarta es el inglés.",
+  "Cada duda tiene su imagen y su tarjeta. Las variantes son bocetos: retoqué la pantalla para la captura, no están construidas."
+ ],
+ "secciones": [
+  {
+   "h": "1. El «%» no dice de qué es",
+   "p": "Un lector sin contexto (otro agente, no una persona real) vio solo las imágenes. Primero pensó que la barrita era cuánto lleva pagado de ese renglón, porque debajo dice «Por pagar». Entendió lo correcto después de hacer la cuenta. Ningún texto de la pantalla dice que es la parte de lo que te llega.",
+   "imgs": [
+    [
+     "q-de-que.png",
+     "El bloque «Tu mes» dos veces, con las filas «Te llega al mes», «Lo básico» y «Tus deudas». Primera, como está: a la derecha de cada barrita va «100 %», «55 %» y «36 %», sin nada que diga de qué. Segunda: en el renglón del título «Tu mes», a la derecha y con la misma letra, dice «% de lo que te llega», encima de la columna de porcentajes.",
+     "n"
+    ]
+   ],
+   "lista": [
+    "«% de lo que te llega» es texto nuevo. Busqué en el diccionario: no hay una frase que ya lo diga. En inglés sería «% of your income», también nuevo.",
+    "Va una sola vez, en el renglón de «Tu mes». No agrega altura.",
+    "El lector dijo que, a primera vista, parece el título de los montos. Al construir se alinea con la columna de porcentajes.",
+    "La revisión señaló otra lectura equivocada sin el rótulo: «36 %» al lado de «Tus deudas» se puede leer como una tasa de interés.",
+    "Recomiendo el rótulo."
+   ]
+  },
+  {
+   "h": "2. Una fila sin monto dice «0 %»",
+   "p": "Si no apartás ahorro al mes, la app dice «Por apartar, lo que puedas» y no muestra ningún monto. La maqueta le pone una barrita vacía y «0 %». El lector lo entendió como «llevás 0 % ahorrado».",
+   "imgs": [
+    [
+     "q-sin-monto.png",
+     "Las filas «Ahorro de emergencia · Por apartar, lo que puedas» y «Gastos del año −₡28,708», dos veces. Primera, como está: la fila del ahorro no tiene monto, lleva una barrita vacía y dice «0 %». Segunda: la fila del ahorro va sin barrita y sin porcentaje; «Gastos del año» sigue con su barrita y «2 %».",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Probado en «Por apartar, lo que puedas». Por el código, también pasaría en «Lo básico» sin anotar y en «Apartado ✓» sin monto al mes. Esas dos no las probé.",
+    "Recomiendo: sin monto, sin barrita y sin porcentaje. No es texto nuevo.",
+    "En el boceto queda un hueco donde estaba la barrita. Al construir se cierra."
+   ]
+  },
+  {
+   "h": "3. Cuando no alcanza, el número grande se lee como plata que te queda",
+   "p": "Esto es de la v8, no de las barritas. Cuando la cuenta da negativa, arriba dice «Lo que te queda este mes.», después «₡50,000» en grande y, debajo y en letra chica, «No alcanza por». El lector leyó de corrido «Lo que te queda este mes. ₡50,000» y entendió que le sobraban ₡50,000.",
+   "imgs": [
+    [
+     "q-negativo.png",
+     "La parte de arriba de Tu plata dos veces, con una cuenta que no alcanza por ₡50,000. Primera, como está: bajo el título dice «Lo que te queda este mes.», después «₡50,000» en grande y debajo, en letra chica, «No alcanza por». Segunda: bajo el título, en el lugar y con la letra de «Lo que te queda este mes.», dice «No alcanza por»; después «₡50,000» en grande; el rótulo chico de abajo no sale.",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Ningún texto es nuevo. «No alcanza por» pasa al lugar de «Lo que te queda este mes.», que en ese estado no sale.",
+    "Queda más grande y antes del número. El lector también dijo que el rótulo chico costaba verlo.",
+    "Cuando sí alcanza, la pantalla queda como está.",
+    "Recomiendo el cambio. Sin él, se puede entender lo contrario de lo que pasa."
+   ]
+  },
+  {
+   "h": "4. En inglés, con espacio o sin espacio",
+   "p": "Votaste «<1 %» y «36 %» para el español. En inglés lo usual es sin espacio: «<1%» y «36%». La app en inglés ya escribe «36%» en otras partes.",
+   "imgs": [
+    [
+     "q-ingles.png",
+     "El bloque «Your month» en inglés, dos veces, con ₡1,450,000 que llegan al mes y ₡5,000 de ahorro al mes. Primera, con espacio: «100 %», «55 %», «36 %», «<1 %» y «2 %». Segunda, sin espacio: «100%», «55%», «36%», «<1%» y «2%».",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Recomiendo sin espacio en inglés. El español queda como lo votaste.",
+    "Si aprobás el rótulo de la duda 1, en inglés también va.",
+    "En los dos idiomas la app sigue con otra forma en el anillo de «Debés en total»: «menos de 1%» y «less than 1%». No la cambio si no lo pedís."
+   ]
+  },
+  {
+   "h": "Lo que viene después y lo que cambió",
+   "p": "Al anotar un pago, «Tus deudas» se parte en «Pagado ✓» y «Por pagar». Cada parte redondea su propio monto al entero más cercano, igual que las demás filas. Por eso «36 %» pasa a «14 %» y «21 %», que suman 35.",
+   "imgs": [
+    [
+     "q-partida.png",
+     "Dos recortes de «Tu mes» (lo que te llega al mes es ₡1,450,000; esa fila no sale en el recorte). Primero, antes de anotar un pago: «Tus deudas · Por pagar −₡520,000» dice «36 %». Segundo, con ₡210,000 pagados: «Pagado ✓ −₡210,000» dice «14 %» y «Por pagar −₡310,000» dice «21 %».",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Esto no lo decido yo. Te lo pregunto en la tanda que sigue, con imagen. El lector también leyó las dos filas «Tus deudas» como dos deudas distintas. Viene una propuesta de una sola fila, con una barrita de dos tonos y un solo «36 %».",
+    "Una fila que da justo la mitad redondea hacia arriba: ₡145,000 de ₡1,000,000 dice «15 %». Antes decía «14 %» por un error de la cuenta con decimales.",
+    "Sin «Te llega al mes» no sale ninguna barrita. No hay contra qué medir.",
+    "Los porcentajes de las filas no siempre suman 100. Cada fila redondea sola y, cuando no alcanza, suman más de 100. Lo que te queda no lleva porcentaje.",
+    "Un porcentaje de cuatro cifras («1000 %») se partía en dos renglones. Ya cabe en uno; en esa fila la barrita queda un poco más corta."
+   ]
+  },
+  {
+   "h": "La prueba",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Con tus votos en la maqueta: 16 reglas en verde, en 24 casos, a 440, 390 y 320 de ancho, de día y de noche (144 pantallas). 0 errores de consola.",
+    "Nueve sabotajes: cada uno hizo fallar su regla. Corren en 8 casos, a 440 y 320.",
+    "La prueba no repite la cuenta de la maqueta: calcula el porcentaje de otra forma y lee de la pantalla el número de arriba.",
+    "Los bocetos de las cuatro dudas no tienen prueba. Son retoques para la captura.",
+    "Ocho revisores, en dos tandas, leyeron la página y las imágenes. Uno rehízo la cuenta por su lado: 91 casos, 468 porcentajes, 0 diferencias. Por ellos quité una pregunta, cambié el boceto de «No alcanza por» y corregí rótulos y frases. Ese boceto nuevo y esta versión del texto no pasaron por otra lectura.",
+    "No comprobado en iPhone, en Safari ni con lector de pantalla.",
+    "Skills: artifact-design y design-critique."
+   ]
+  }
+ ]
+}

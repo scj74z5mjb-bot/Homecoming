@@ -1,0 +1,10 @@
+| Función | Estado | Propuesta | Toques antes | Toques después | Llega a lo mismo | A dónde llega |
+|---|---|---|---|---|---|---|
+| Hoja «Pagos de este mes» | base | hoy-ordenado | 1 | 1 | sí | hoja «Pagos de este mes» (month) |
+| Hoja «Pagos de este mes» | base | mes-en-el-camino | 1 | 1 | sí | hoja «Pagos de este mes» (month) |
+| Hoja «Pagos de este mes» | base | mes-en-el-camino+todas | 1 | 1 | sí | hoja «Pagos de este mes» (month) |
+| Hoja de una deuda que falta pagar (Carro) | base | hoy-ordenado | 2 | 2 | sí | hoja «Carro» (hist:d3) |
+| Hoja de una deuda que falta pagar (Carro) | base | mes-en-el-camino | 2 | 1 | NO | no se pudo tocar #view .rc-ruta .rc-parada[data-id=d3] |
+| Hoja de una deuda que falta pagar (Carro) | base | mes-en-el-camino+todas | 2 | 1 | NO | no se pudo tocar #view .rc-ruta .rc-parada[data-id=d3] |
+
+toques: 4 de 6 llegan a lo mismo y sin errores

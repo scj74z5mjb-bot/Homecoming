@@ -1,0 +1,27 @@
+320 dia largo: 0 estados · 0 fallas hasta ahora · 12 s
+320 dia uno: 1 estados · 0 fallas hasta ahora · 34 s
+320 dia seis: 0 estados · 0 fallas hasta ahora · 44 s
+320 dia base: 5 estados · 0 fallas hasta ahora · 71 s
+320 noche largo: 0 estados · 0 fallas hasta ahora · 81 s
+320 noche uno: 1 estados · 0 fallas hasta ahora · 105 s
+320 noche base: 5 estados · 0 fallas hasta ahora · 115 s
+320 noche seis: 0 estados · 0 fallas hasta ahora · 117 s
+360 dia largo: 0 estados · 0 fallas hasta ahora · 126 s
+360 dia uno: 1 estados · 0 fallas hasta ahora · 147 s
+360 dia seis: 0 estados · 0 fallas hasta ahora · 157 s
+360 dia base: 5 estados · 0 fallas hasta ahora · 183 s
+360 noche largo: 0 estados · 0 fallas hasta ahora · 194 s
+360 noche uno: 1 estados · 0 fallas hasta ahora · 217 s
+360 noche seis: 0 estados · 0 fallas hasta ahora · 228 s
+360 noche base: 5 estados · 0 fallas hasta ahora · 229 s
+375 dia largo: 0 estados · 0 fallas hasta ahora · 240 s
+page.addStyleTag: Target page, context or browser has been closed
+    at Object.maqueta (/mnt/attach/project-files/diseno/v8-piloto/lib.js:43:61)
+    at async Object.maqueta (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/comun.js:36:3)
+    at async Object.correr (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/recorrido.js:98:64)
+    at async /mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/medir.js:36:5
+    at async uno (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/recorrido.js:108:153)
+    at async Object.pool (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/recorrido.js:108:170)
+    at async principal (/mnt/attach/project-files/diseno/v8-piloto/tanda1/hojas-con-campos/medir.js:60:3) {
+  log: []
+}

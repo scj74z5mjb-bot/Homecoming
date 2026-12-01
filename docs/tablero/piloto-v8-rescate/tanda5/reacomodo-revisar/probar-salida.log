@@ -1,0 +1,68 @@
+corrida completa · empieza 2026-11-14T10:46:40Z
+anchos 440, 390, 320 · estados base, sin-ahorro, largo, negativo, una, dos · bloques deudas, plan, corr, primera, raros · 24 casos
+OK    la prueba corre entera en cada caso: 24 de 24
+OK    «Tus deudas primero» abre en la misma pantalla que hoy: 18 de 18
+OK    la lista no pinta nada que la v8 no pinte: 18 de 18
+OK    el título cuenta las deudas de la lista: 18 de 18
+OK    todas las deudas de la v8 están en la lista: 18 de 18
+OK    nada fuera de la pantalla: 54 de 54
+OK    toques de 44 o más: 36 de 36
+OK    tocar una deuda abre lo mismo que hoy: 18 de 18
+OK    «+ Agregar una deuda» abre el formulario de hoy: 36 de 36
+OK    «Ya anoté todas» lleva al mismo paso de hoy: 18 de 18
+OK    «El plan primero» abre en el resumen: 18 de 18
+OK    el resumen trae lo mismo que el paso 5 de la v8: 18 de 18
+OK    sin ahorro, la fila «Ahorro al mes» sale en ₡0 con su «Cambiar»: 3 de 3
+OK    «Cambiar» del ahorro abre el paso del ahorro: 18 de 18
+OK    en el ahorro el botón dice «Volver a tu plan»: 18 de 18
+OK    del ahorro se vuelve al resumen, igual: 18 de 18
+OK    «‹ Atrás» en el ahorro vuelve al resumen: 18 de 18
+OK    «Cambiar» de «Empezás por» sale solo si hay dos caminos: 18 de 18
+OK    elegir el otro camino da el mismo resumen que en la v8: 3 de 3
+OK    volver a elegir el tuyo deja el resumen igual: 3 de 3
+OK    «Cambiar» de «Empezás por» abre el paso del orden: 3 de 3
+OK    del orden se vuelve al resumen, igual: 3 de 3
+OK    del formulario se vuelve al resumen, igual: 18 de 18
+OK    «‹ Atrás» del resumen sale y no cambia nada: 18 de 18
+OK    con un cambio sin guardar, «‹ Atrás» pregunta «¿Salir sin guardar?»: 18 de 18
+OK    «Seguir aquí» deja el resumen con el cambio: 18 de 18
+OK    «Salir» sale y no guarda nada: 18 de 18
+OK    «‹ Atrás» en el ahorro guarda lo escrito, como hoy: 18 de 18
+OK    con el ahorro cambiado con «‹ Atrás», el resumen pregunta al salir: 18 de 18
+OK    con «Lo de más» cambiado y el campo abierto, «‹ Atrás» pregunta: 18 de 18
+OK    con una deuda editada, «‹ Atrás» pregunta: 18 de 18
+OK    sin cambios, el botón dice «Listo» y sale sin guardar: 18 de 18
+OK    sin cambios, «Listo» deja guardado lo mismo que «Empezar mi plan» de la v8 (sin contar campos vacíos): 18 de 18
+OK    con un cambio, «Guardar cambios» guarda lo mismo que la v8 con ese cambio: 18 de 18
+OK    abrir una deuda y cerrarla sin tocar nada deja «Listo» y «‹ Atrás» no pregunta: 18 de 18
+OK    un cambio de verdad en una deuda (nombre, saldo, tasa, pago, «No la sé» quitado) deja «Guardar cambios»: 90 de 90
+OK    al revisar, el botón del formulario de la deuda dice «Volver a tu plan»: 48 de 48
+OK    abrir el resumen desde el botón de Deudas sube el historial UN nivel, como la v8: 18 de 18
+OK    abrir el resumen deja UNA entrada en el historial (la consulta de los dos caminos no deja ninguna): 18 de 18
+OK    el gesto de atrás en el resumen sin cambios sale en un gesto y no cambia nada: 18 de 18
+OK    lo que se abre desde el resumen es UN nivel más: 18 de 18
+OK    el gesto de atrás en la pregunta del ahorro vuelve al resumen con lo escrito: 18 de 18
+OK    el gesto de atrás en el resumen con un cambio pregunta «¿Salir sin guardar?»: 18 de 18
+OK    con la pregunta abierta, otro gesto de atrás la cierra y deja el cambio; «Salir» sale sin guardar: 18 de 18
+OK    el gesto de atrás en elegir camino vuelve al resumen, igual: 3 de 3
+OK    el gesto de atrás en una deuda o en el formulario vuelve al resumen, igual: 18 de 18
+OK    si agregar una deuda hace aparecer la elección, «‹ Atrás» y el gesto vuelven al resumen: 3 de 3
+OK    recargar con un cambio vuelve al resumen y mantiene «Guardar cambios»: 18 de 18
+OK    después de recargar con un cambio, el gesto de atrás pregunta «¿Salir sin guardar?»: 18 de 18
+OK    con «Lo de más» abierto, después de «Seguir aquí» el resumen queda al día: «Guardar cambios», el campo cerrado y el monto nuevo; y guarda lo mismo que la v8: 18 de 18
+OK    dos click() seguidos a «Listo» o a «‹ Atrás» del resumen no dan error: 18 de 18
+OK    lo que se abre desde el resumen no dice «Paso N de 4»: 18 de 18
+OK    después de elegir el otro camino, «Cambiar» de «Empezás por» abre la pantalla con el camino elegido: 3 de 3
+OK    «Listo» sale a Deudas sin aviso; «Guardar cambios» va a Deudas y sale el aviso «Tu plan está listo.»: 18 de 18
+OK    con un plan que no termina o con todas las deudas en cero, «Revisar» abre el recorrido de hoy: 6 de 6
+OK    la pantalla «¿A qué deuda fue?» sale igual que en la v8, sin «+ Agregar una deuda»: 3 de 3
+OK    después de contestar «¿A qué deuda fue?», el botón dice «Guardar cambios» y guarda la respuesta como la v8: 3 de 3
+OK    la primera vez, Armá tu plan queda como hoy: 6 de 6
+OK    la primera vez, el botón del formulario de la deuda dice «Guardar cambios»: 6 de 6
+OK    la primera vez, el historial cuenta los pasos como hoy: 6 de 6
+OK    con el pago guardado por debajo de los pagos del mes, el plan enseña el mismo «Al mes» que la v8, el botón dice «Guardar cambios» y «‹ Atrás» pregunta: 3 de 3
+OK    con el pago guardado por debajo de los pagos del mes, «Guardar cambios» deja guardado lo mismo que «Empezar mi plan» de la v8 y Deudas enseña lo mismo: 3 de 3
+reglas: 62 de 62 en verde
+errores de consola: 0
+salida 0
+termina 2026-11-14T10:52:43Z

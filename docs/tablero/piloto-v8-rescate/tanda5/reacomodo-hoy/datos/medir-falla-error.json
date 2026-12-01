@@ -1,0 +1,73 @@
+{
+ "anchos": [
+  440
+ ],
+ "temas": [
+  "light",
+  "dark"
+ ],
+ "estados": [
+  "base",
+  "uno-pagado"
+ ],
+ "cuenta": {
+  "consola": {
+   "si": 1,
+   "total": 13
+  },
+  "fuera-cortado": {
+   "si": 12,
+   "total": 12
+  },
+  "espacio-8px": {
+   "si": 12,
+   "total": 12
+  },
+  "toques-44": {
+   "si": 12,
+   "total": 12
+  },
+  "no-se-pierde": {
+   "si": 12,
+   "total": 12
+  },
+  "albaricoque-1": {
+   "si": 12,
+   "total": 12
+  },
+  "linea-4px": {
+   "si": 8,
+   "total": 8
+  },
+  "paradas=hoja": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 12,
+   "total": 12
+  },
+  "contraste-graficos": {
+   "si": 46,
+   "total": 46
+  }
+ },
+ "total": [
+  131,
+  143
+ ],
+ "fallas": [
+  "consola · hoy-ordenado·base·light·440 sabotaje | sabotaje",
+  "consola · hoy-ordenado·uno-pagado·light·440 sabotaje",
+  "consola · hoy-ordenado·base·dark·440 sabotaje",
+  "consola · hoy-ordenado·uno-pagado·dark·440 sabotaje",
+  "consola · mes-en-el-camino·base·light·440 sabotaje | sabotaje",
+  "consola · mes-en-el-camino·uno-pagado·light·440 sabotaje",
+  "consola · mes-en-el-camino·base·dark·440 sabotaje",
+  "consola · mes-en-el-camino·uno-pagado·dark·440 sabotaje",
+  "consola · mes-en-el-camino+todas·base·light·440 sabotaje | sabotaje",
+  "consola · mes-en-el-camino+todas·uno-pagado·light·440 sabotaje",
+  "consola · mes-en-el-camino+todas·base·dark·440 sabotaje",
+  "consola · mes-en-el-camino+todas·uno-pagado·dark·440 sabotaje"
+ ]
+}

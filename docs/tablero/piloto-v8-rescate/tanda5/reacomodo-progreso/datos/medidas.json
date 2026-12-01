@@ -1,0 +1,1646 @@
+{
+ "320": {
+  "a114": {
+   "base": {
+    "alto": 1824,
+    "altoHoja": 1755,
+    "bloques": 3,
+    "filasSueltas": 4,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  },
+  "v8": {
+   "base": {
+    "alto": 1701,
+    "altoHoja": 1353,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "nueva": {
+    "alto": 1659,
+    "altoHoja": 1287,
+    "bloques": 3,
+    "filasSueltas": 1,
+    "filasQueSeTocan": 6,
+    "montos": {
+     "₡0": 2,
+     "₡2,340,015": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 0,
+     "pagosConFecha": 0,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 2,
+     "logrosConFecha": 0
+    }
+   },
+   "muchos": {
+    "alto": 1815,
+    "altoHoja": 1467,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡153,205": 1,
+     "₡327,577": 1,
+     "₡40,000": 1,
+     "₡70,770": 1
+    },
+    "fechas": {
+     "pagos": 22,
+     "pagosConFecha": 22,
+     "movimientos": 3,
+     "movimientosConFecha": 3,
+     "logros": 13,
+     "logrosConFecha": 2
+    }
+   },
+   "sin-ahorro": {
+    "alto": 1688,
+    "altoHoja": 1340,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 7,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡0": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 5,
+     "logrosConFecha": 0
+    }
+   },
+   "ahorro-3m": {
+    "alto": 1677,
+    "altoHoja": 1329,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡2,400,000": 2
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 5,
+     "movimientosConFecha": 5,
+     "logros": 9,
+     "logrosConFecha": 1
+    }
+   },
+   "sin-deudas": {
+    "alto": 1268,
+    "altoHoja": 920,
+    "bloques": 2,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pagadas": {
+    "alto": 1486,
+    "altoHoja": 1138,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 8,
+     "pagosConFecha": 8,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 19,
+     "logrosConFecha": 11
+    }
+   },
+   "largo": {
+    "alto": 1825,
+    "altoHoja": 1453,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡9,936,929": 1,
+     "₡4,847,552": 1,
+     "₡1,116,220,000": 1,
+     "₡12,600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pro": {
+    "alto": 1701,
+    "altoHoja": 1353,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  },
+  "lo-que-llevas": {
+   "base": {
+    "alto": 1257,
+    "altoHoja": 909,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "nueva": {
+    "alto": 1291,
+    "altoHoja": 919,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 4,
+    "montos": {
+     "₡0": 2,
+     "₡2,340,015": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 0,
+     "pagosConFecha": 0,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 2,
+     "logrosConFecha": 0
+    }
+   },
+   "muchos": {
+    "alto": 1257,
+    "altoHoja": 909,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡153,205": 1,
+     "₡327,577": 1,
+     "₡40,000": 1,
+     "₡70,770": 1
+    },
+    "fechas": {
+     "pagos": 22,
+     "pagosConFecha": 22,
+     "movimientos": 3,
+     "movimientosConFecha": 3,
+     "logros": 13,
+     "logrosConFecha": 2
+    }
+   },
+   "sin-ahorro": {
+    "alto": 1320,
+    "altoHoja": 972,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡0": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 5,
+     "logrosConFecha": 0
+    }
+   },
+   "ahorro-3m": {
+    "alto": 1233,
+    "altoHoja": 885,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡2,400,000": 2
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 5,
+     "movimientosConFecha": 5,
+     "logros": 9,
+     "logrosConFecha": 1
+    }
+   },
+   "sin-deudas": {
+    "alto": 1180,
+    "altoHoja": 832,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pagadas": {
+    "alto": 1180,
+    "altoHoja": 832,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 8,
+     "pagosConFecha": 8,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 19,
+     "logrosConFecha": 11
+    }
+   },
+   "largo": {
+    "alto": 1281,
+    "altoHoja": 909,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡9,936,929": 1,
+     "₡4,847,552": 1,
+     "₡1,116,220,000": 1,
+     "₡12,600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pro": {
+    "alto": 1257,
+    "altoHoja": 909,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  },
+  "camino-recorrido": {
+   "base": {
+    "alto": 1805,
+    "altoHoja": 1457,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "nueva": {
+    "alto": 1356,
+    "altoHoja": 984,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 4,
+    "montos": {
+     "₡0": 2,
+     "₡2,340,015": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 0,
+     "pagosConFecha": 0,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 2,
+     "logrosConFecha": 0
+    }
+   },
+   "muchos": {
+    "alto": 2027,
+    "altoHoja": 1679,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 13,
+    "montos": {
+     "₡10,000": 3,
+     "₡102,000": 1,
+     "₡32,000": 1,
+     "₡153,205": 1,
+     "₡327,577": 1,
+     "₡40,000": 1,
+     "₡70,770": 1
+    },
+    "fechas": {
+     "pagos": 22,
+     "pagosConFecha": 22,
+     "movimientos": 3,
+     "movimientosConFecha": 3,
+     "logros": 13,
+     "logrosConFecha": 2
+    }
+   },
+   "sin-ahorro": {
+    "alto": 1717,
+    "altoHoja": 1369,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡165,000": 2,
+     "₡140,000": 2,
+     "₡215,000": 1,
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡0": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 5,
+     "logrosConFecha": 0
+    }
+   },
+   "ahorro-3m": {
+    "alto": 1928,
+    "altoHoja": 1580,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 12,
+    "montos": {
+     "₡600,000": 1,
+     "₡60,000": 1,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡2,400,000": 2
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 5,
+     "movimientosConFecha": 5,
+     "logros": 9,
+     "logrosConFecha": 1
+    }
+   },
+   "sin-deudas": {
+    "alto": 1728,
+    "altoHoja": 1380,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pagadas": {
+    "alto": 2513,
+    "altoHoja": 2165,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 22,
+    "montos": {
+     "₡9,200,000": 1,
+     "₡6,400,000": 1,
+     "₡620,000": 1,
+     "₡60,000": 1,
+     "₡165,000": 1,
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 8,
+     "pagosConFecha": 8,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 19,
+     "logrosConFecha": 11
+    }
+   },
+   "largo": {
+    "alto": 1989,
+    "altoHoja": 1617,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡11,162,200": 2,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡60,000": 1,
+     "₡9,936,929": 1,
+     "₡4,847,552": 1,
+     "₡1,116,220,000": 1,
+     "₡12,600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pro": {
+    "alto": 1805,
+    "altoHoja": 1457,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  },
+  "todo-un-camino": {
+   "base": {
+    "alto": 1378,
+    "altoHoja": 1030,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "nueva": {
+    "alto": 975,
+    "altoHoja": 603,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 3,
+    "montos": {
+     "₡0": 2
+    },
+    "fechas": {
+     "pagos": 0,
+     "pagosConFecha": 0,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 2,
+     "logrosConFecha": 0
+    }
+   },
+   "muchos": {
+    "alto": 1530,
+    "altoHoja": 1182,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 12,
+    "montos": {
+     "₡153,205": 1,
+     "₡40,000": 1,
+     "₡10,000": 3,
+     "₡102,000": 1,
+     "₡32,000": 1
+    },
+    "fechas": {
+     "pagos": 22,
+     "pagosConFecha": 22,
+     "movimientos": 3,
+     "movimientosConFecha": 3,
+     "logros": 13,
+     "logrosConFecha": 2
+    }
+   },
+   "sin-ahorro": {
+    "alto": 1428,
+    "altoHoja": 1080,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 9,
+    "montos": {
+     "₡331,949": 1,
+     "₡0": 1,
+     "₡165,000": 2,
+     "₡140,000": 2,
+     "₡215,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 5,
+     "logrosConFecha": 0
+    }
+   },
+   "ahorro-3m": {
+    "alto": 1462,
+    "altoHoja": 1114,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,400,000": 1,
+     "₡600,000": 1,
+     "₡60,000": 1,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 5,
+     "movimientosConFecha": 5,
+     "logros": 9,
+     "logrosConFecha": 1
+    }
+   },
+   "sin-deudas": {
+    "alto": 1378,
+    "altoHoja": 1030,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pagadas": {
+    "alto": 1618,
+    "altoHoja": 1270,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 18,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡9,200,000": 1,
+     "₡6,400,000": 1,
+     "₡620,000": 1,
+     "₡60,000": 1,
+     "₡165,000": 1
+    },
+    "fechas": {
+     "pagos": 8,
+     "pagosConFecha": 8,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 19,
+     "logrosConFecha": 11
+    }
+   },
+   "largo": {
+    "alto": 1574,
+    "altoHoja": 1202,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡9,936,929": 1,
+     "₡1,116,220,000": 1,
+     "₡11,162,200": 2,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡60,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pro": {
+    "alto": 1378,
+    "altoHoja": 1030,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  }
+ },
+ "440": {
+  "a114": {
+   "base": {
+    "alto": 1686,
+    "altoHoja": 1617,
+    "bloques": 3,
+    "filasSueltas": 4,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  },
+  "v8": {
+   "base": {
+    "alto": 1609,
+    "altoHoja": 1265,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "nueva": {
+    "alto": 1523,
+    "altoHoja": 1179,
+    "bloques": 3,
+    "filasSueltas": 1,
+    "filasQueSeTocan": 6,
+    "montos": {
+     "₡0": 2,
+     "₡2,340,015": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 0,
+     "pagosConFecha": 0,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 2,
+     "logrosConFecha": 0
+    }
+   },
+   "muchos": {
+    "alto": 1763,
+    "altoHoja": 1419,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡153,205": 1,
+     "₡327,577": 1,
+     "₡40,000": 1,
+     "₡70,770": 1
+    },
+    "fechas": {
+     "pagos": 22,
+     "pagosConFecha": 22,
+     "movimientos": 3,
+     "movimientosConFecha": 3,
+     "logros": 13,
+     "logrosConFecha": 2
+    }
+   },
+   "sin-ahorro": {
+    "alto": 1576,
+    "altoHoja": 1232,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 7,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡0": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 5,
+     "logrosConFecha": 0
+    }
+   },
+   "ahorro-3m": {
+    "alto": 1609,
+    "altoHoja": 1265,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡2,400,000": 2
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 5,
+     "movimientosConFecha": 5,
+     "logros": 9,
+     "logrosConFecha": 1
+    }
+   },
+   "sin-deudas": {
+    "alto": 1236,
+    "altoHoja": 892,
+    "bloques": 2,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pagadas": {
+    "alto": 1424,
+    "altoHoja": 1080,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 8,
+     "pagosConFecha": 8,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 19,
+     "logrosConFecha": 11
+    }
+   },
+   "largo": {
+    "alto": 1659,
+    "altoHoja": 1315,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡9,936,929": 1,
+     "₡4,847,552": 1,
+     "₡1,116,220,000": 1,
+     "₡12,600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pro": {
+    "alto": 1609,
+    "altoHoja": 1265,
+    "bloques": 3,
+    "filasSueltas": 2,
+    "filasQueSeTocan": 8,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  },
+  "lo-que-llevas": {
+   "base": {
+    "alto": 1249,
+    "altoHoja": 905,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "nueva": {
+    "alto": 1215,
+    "altoHoja": 871,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 4,
+    "montos": {
+     "₡0": 2,
+     "₡2,340,015": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 0,
+     "pagosConFecha": 0,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 2,
+     "logrosConFecha": 0
+    }
+   },
+   "muchos": {
+    "alto": 1249,
+    "altoHoja": 905,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡153,205": 1,
+     "₡327,577": 1,
+     "₡40,000": 1,
+     "₡70,770": 1
+    },
+    "fechas": {
+     "pagos": 22,
+     "pagosConFecha": 22,
+     "movimientos": 3,
+     "movimientosConFecha": 3,
+     "logros": 13,
+     "logrosConFecha": 2
+    }
+   },
+   "sin-ahorro": {
+    "alto": 1268,
+    "altoHoja": 924,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡0": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 5,
+     "logrosConFecha": 0
+    }
+   },
+   "ahorro-3m": {
+    "alto": 1249,
+    "altoHoja": 905,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡2,400,000": 2
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 5,
+     "movimientosConFecha": 5,
+     "logros": 9,
+     "logrosConFecha": 1
+    }
+   },
+   "sin-deudas": {
+    "alto": 1180,
+    "altoHoja": 836,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pagadas": {
+    "alto": 1196,
+    "altoHoja": 852,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 8,
+     "pagosConFecha": 8,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 19,
+     "logrosConFecha": 11
+    }
+   },
+   "largo": {
+    "alto": 1249,
+    "altoHoja": 905,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡9,936,929": 1,
+     "₡4,847,552": 1,
+     "₡1,116,220,000": 1,
+     "₡12,600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pro": {
+    "alto": 1249,
+    "altoHoja": 905,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 5,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  },
+  "camino-recorrido": {
+   "base": {
+    "alto": 1667,
+    "altoHoja": 1323,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "nueva": {
+    "alto": 1248,
+    "altoHoja": 904,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 4,
+    "montos": {
+     "₡0": 2,
+     "₡2,340,015": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 0,
+     "pagosConFecha": 0,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 2,
+     "logrosConFecha": 0
+    }
+   },
+   "muchos": {
+    "alto": 1926,
+    "altoHoja": 1582,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 13,
+    "montos": {
+     "₡10,000": 3,
+     "₡102,000": 1,
+     "₡32,000": 1,
+     "₡153,205": 1,
+     "₡327,577": 1,
+     "₡40,000": 1,
+     "₡70,770": 1
+    },
+    "fechas": {
+     "pagos": 22,
+     "pagosConFecha": 22,
+     "movimientos": 3,
+     "movimientosConFecha": 3,
+     "logros": 13,
+     "logrosConFecha": 2
+    }
+   },
+   "sin-ahorro": {
+    "alto": 1607,
+    "altoHoja": 1263,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡165,000": 2,
+     "₡140,000": 2,
+     "₡215,000": 1,
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡0": 1,
+     "₡184,616": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 5,
+     "logrosConFecha": 0
+    }
+   },
+   "ahorro-3m": {
+    "alto": 1797,
+    "altoHoja": 1453,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 12,
+    "montos": {
+     "₡600,000": 1,
+     "₡60,000": 1,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡2,400,000": 2
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 5,
+     "movimientosConFecha": 5,
+     "logros": 9,
+     "logrosConFecha": 1
+    }
+   },
+   "sin-deudas": {
+    "alto": 1598,
+    "altoHoja": 1254,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pagadas": {
+    "alto": 2253,
+    "altoHoja": 1909,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 22,
+    "montos": {
+     "₡9,200,000": 1,
+     "₡6,400,000": 1,
+     "₡620,000": 1,
+     "₡60,000": 1,
+     "₡165,000": 1,
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 8,
+     "pagosConFecha": 8,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 19,
+     "logrosConFecha": 11
+    }
+   },
+   "largo": {
+    "alto": 1763,
+    "altoHoja": 1419,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡11,162,200": 2,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡60,000": 1,
+     "₡9,936,929": 1,
+     "₡4,847,552": 1,
+     "₡1,116,220,000": 1,
+     "₡12,600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pro": {
+    "alto": 1667,
+    "altoHoja": 1323,
+    "bloques": 3,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡331,949": 1,
+     "₡2,340,015": 1,
+     "₡1,800,000": 1,
+     "₡600,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  },
+  "todo-un-camino": {
+   "base": {
+    "alto": 1316,
+    "altoHoja": 972,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "nueva": {
+    "alto": 956,
+    "altoHoja": 561,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 3,
+    "montos": {
+     "₡0": 2
+    },
+    "fechas": {
+     "pagos": 0,
+     "pagosConFecha": 0,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 2,
+     "logrosConFecha": 0
+    }
+   },
+   "muchos": {
+    "alto": 1482,
+    "altoHoja": 1138,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 12,
+    "montos": {
+     "₡153,205": 1,
+     "₡40,000": 1,
+     "₡10,000": 3,
+     "₡102,000": 1,
+     "₡32,000": 1
+    },
+    "fechas": {
+     "pagos": 22,
+     "pagosConFecha": 22,
+     "movimientos": 3,
+     "movimientosConFecha": 3,
+     "logros": 13,
+     "logrosConFecha": 2
+    }
+   },
+   "sin-ahorro": {
+    "alto": 1320,
+    "altoHoja": 976,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 9,
+    "montos": {
+     "₡331,949": 1,
+     "₡0": 1,
+     "₡165,000": 2,
+     "₡140,000": 2,
+     "₡215,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 0,
+     "movimientosConFecha": 0,
+     "logros": 5,
+     "logrosConFecha": 0
+    }
+   },
+   "ahorro-3m": {
+    "alto": 1383,
+    "altoHoja": 1039,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 11,
+    "montos": {
+     "₡331,949": 1,
+     "₡2,400,000": 1,
+     "₡600,000": 1,
+     "₡60,000": 1,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 5,
+     "movimientosConFecha": 5,
+     "logros": 9,
+     "logrosConFecha": 1
+    }
+   },
+   "sin-deudas": {
+    "alto": 1316,
+    "altoHoja": 972,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pagadas": {
+    "alto": 1549,
+    "altoHoja": 1205,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 18,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡9,200,000": 1,
+     "₡6,400,000": 1,
+     "₡620,000": 1,
+     "₡60,000": 1,
+     "₡165,000": 1
+    },
+    "fechas": {
+     "pagos": 8,
+     "pagosConFecha": 8,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 19,
+     "logrosConFecha": 11
+    }
+   },
+   "largo": {
+    "alto": 1424,
+    "altoHoja": 1080,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡9,936,929": 1,
+     "₡1,116,220,000": 1,
+     "₡11,162,200": 2,
+     "₡140,000": 1,
+     "₡35,000": 1,
+     "₡60,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   },
+   "pro": {
+    "alto": 1316,
+    "altoHoja": 972,
+    "bloques": 1,
+    "filasSueltas": 0,
+    "filasQueSeTocan": 10,
+    "montos": {
+     "₡331,949": 1,
+     "₡1,800,000": 1,
+     "₡60,000": 2,
+     "₡165,000": 1,
+     "₡140,000": 1,
+     "₡35,000": 1
+    },
+    "fechas": {
+     "pagos": 5,
+     "pagosConFecha": 5,
+     "movimientos": 4,
+     "movimientosConFecha": 4,
+     "logros": 8,
+     "logrosConFecha": 0
+    }
+   }
+  }
+ }
+}

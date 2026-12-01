@@ -1,0 +1,69 @@
+{
+ "anchos": [
+  440
+ ],
+ "temas": [
+  "light",
+  "dark"
+ ],
+ "estados": [
+  "base",
+  "uno-pagado"
+ ],
+ "cuenta": {
+  "consola": {
+   "si": 13,
+   "total": 13
+  },
+  "fuera-cortado": {
+   "si": 12,
+   "total": 12
+  },
+  "espacio-8px": {
+   "si": 4,
+   "total": 12
+  },
+  "toques-44": {
+   "si": 12,
+   "total": 12
+  },
+  "no-se-pierde": {
+   "si": 12,
+   "total": 12
+  },
+  "albaricoque-1": {
+   "si": 12,
+   "total": 12
+  },
+  "linea-4px": {
+   "si": 8,
+   "total": 8
+  },
+  "paradas=hoja": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 12,
+   "total": 12
+  },
+  "contraste-graficos": {
+   "si": 46,
+   "total": 46
+  }
+ },
+ "total": [
+  135,
+  143
+ ],
+ "fallas": [
+  "espacio-8px · hoy-ordenado·base·light·440 pegado div#hoyCajitas.cajitas.cr-vid «Ver los 3 pagos del mes›» / «Tus próximos pasos» 1px",
+  "espacio-8px · hoy-ordenado·uno-pagado·light·440 pegado div#hoyCajitas.cajitas.cr-vid «Ver los 3 pagos del mes1» / «Tus próximos pasos» 1px",
+  "espacio-8px · hoy-ordenado·base·dark·440 pegado div#hoyCajitas.cajitas.cr-vid «Ver los 3 pagos del mes›» / «Tus próximos pasos» 1px",
+  "espacio-8px · hoy-ordenado·uno-pagado·dark·440 pegado div#hoyCajitas.cajitas.cr-vid «Ver los 3 pagos del mes1» / «Tus próximos pasos» 1px",
+  "espacio-8px · mes-en-el-camino+todas·base·light·440 pegado div#hoyCajitas.cajitas «Tu deuda, en horas de tr» / «Tus próximos pasos» 1px",
+  "espacio-8px · mes-en-el-camino+todas·uno-pagado·light·440 pegado div#hoyCajitas.cajitas «Tu deuda, en horas de tr» / «Tus próximos pasos» 1px",
+  "espacio-8px · mes-en-el-camino+todas·base·dark·440 pegado div#hoyCajitas.cajitas «Tu deuda, en horas de tr» / «Tus próximos pasos» 1px",
+  "espacio-8px · mes-en-el-camino+todas·uno-pagado·dark·440 pegado div#hoyCajitas.cajitas «Tu deuda, en horas de tr» / «Tus próximos pasos» 1px"
+ ]
+}

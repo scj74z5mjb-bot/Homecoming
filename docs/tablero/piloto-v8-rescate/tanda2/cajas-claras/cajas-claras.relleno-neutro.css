@@ -1,0 +1,32 @@
+/* Vidrio · cajas claras dentro de la hoja oscura, todas las que halló barrer.js (13 nov). Va después de vidrio-hoja-cajas.css.
+   Causa única: la hoja oscura (vidrio.css, regla #sheet) redefine solo una parte de los tokens de la 7.114 (--text, --muted, --card, --hair,
+   --line, --accent). Los demás siguen con su valor de DÍA dentro de la hoja oscura cuando el tema es claro: --accent-soft (#DBE5F1),
+   --ink-2 (#ECE7DD), --hero, --green-soft, --cta (#304DB5), --green (#285F55), --red-text (#B3261E). De noche ya valen lo de noche.
+   Arreglo, solo de día y solo dentro de la hoja: las cajas pasan al bloque de la hoja (relleno --cr-block, borde --cr-field o sin caja,
+   letra --cr-ink), como en vidrio-hoja-cajas.css. La letra y los bordes índigo de día pasan al índigo de la hoja (--cr-indigo).
+   El verde y el rojo de las letras toman el valor que ya tienen de noche (los mismos que vidrio.css usa en la hoja). Sin texto nuevo, sin mover nada.
+   NO toca el botón principal (.btn sin .soft ni .apricot, fondo --cta): espera decisión (ver HALLAZGOS.md). */
+
+/* 1 · cajas: relleno del bloque de la hoja */
+html.light #sheet{--accent-soft:var(--cr-block);--ink-2:var(--cr-block);--hero:var(--cr-block);--green-soft:var(--cr-block);--hero-line:var(--cr-field);
+  /* 2 · letras de color: el valor de noche (vidrio.css ya pone --cr-green:#A8D4C8 en la hoja) */
+  --green:var(--cr-green);--red-text:#F47C7C}
+
+/* 3 · botón suave, fichas elegidas y opción elegida de un selector: letra de la hoja y borde del campo */
+html.light #sheet .btn.soft{color:var(--cr-ink);border-color:var(--cr-field)}
+html.light #sheet .chip.on,html.light #sheet .tab.on,html.light #sheet .rc-edit{color:var(--cr-ink);border-color:var(--cr-indigo)}
+html.light #sheet .hw-grid .chip.on,html.light #sheet .pf-grid .chip.on{color:var(--cr-ink)}
+html.light #sheet .seg button.on{color:var(--cr-ink);border-color:var(--cr-field)}
+
+/* 4 · letra índigo de día (--cta) sobre la hoja oscura: índigo de la hoja */
+html.light #sheet .ach-t em,html.light #sheet .link,html.light #sheet .linkbtn,html.light #sheet .add,html.light #sheet .step .n,
+html.light #sheet .focus-card .eyebrow,html.light #sheet .wz-help summary,html.light #sheet .pila-ok{color:var(--cr-indigo)}
+
+/* 5 · bordes índigo de día: campo enfocado y fila elegida */
+html.light #sheet input:focus,html.light #sheet select:focus,html.light #sheet .yp-amt:focus-within,html.light #sheet .pila-ok{border-color:var(--cr-indigo)}
+
+/* 6 · «todo con su espacio» (Wil, 13 nov; mínimo 8 px). Lo midió espacio.js con este arreglo puesto. Vale de día y de noche (es medida, no color).
+   Mueve 2 px las fichas y 8 px lo que sigue a las cajitas del ejemplo del PRO y a «Vas bien…»: ver «qué se mueve» en HALLAZGOS.md. */
+#sheet .chips{margin-top:8px}                      /* «¿Cada cuánto te pagan?» → fichas: de 6 a 8 px (caja de renglón) */
+#sheet .cajitas.pro-ex{margin-bottom:8px}          /* cajitas del ejemplo del PRO → «Son 5 grupos…»: de 0 a 8 px */
+#sheet .cah-sug .cah-why{margin-top:8px}           /* fila «1. Apartalo…» → caja «Vas bien…»: de 0 a 8 px */

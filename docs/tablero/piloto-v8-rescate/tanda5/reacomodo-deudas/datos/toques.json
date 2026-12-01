@@ -1,0 +1,213 @@
+{
+ "filas": [
+  {
+   "funcion": "Abrir la hoja de una deuda (Tarjeta)",
+   "r": "v8",
+   "toques": 1,
+   "huella": "hoja: Tarjeta SUS DATOS Cambiar Saldo ₡620,000 Tasa al año 36% Pago mínimo ₡55,500 Día que toca pagar 5 Color Azul › HISTORIAL DE PAGOS ₡280,000 Pagaste en total Bajó"
+  },
+  {
+   "funcion": "Lista «Cuánto va a cada deuda este mes» (la hoja de Hoy «Ver los 3 pagos del mes»)",
+   "r": "v8",
+   "toques": 2,
+   "huella": "hoja: Pagos de este mes Por pagar ₡520,000 Pagaste ₡0 Tarjeta › toca pagar el 5 ₡140,000 Por pagar Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca"
+  },
+  {
+   "funcion": "Ver cuánto va a cada deuda este mes (las cifras, en la pantalla)",
+   "r": "v8",
+   "toques": 0,
+   "huella": "cifras: ₡140,000 ₡165,000 ₡215,000"
+  },
+  {
+   "funcion": "Cambiar mi pago",
+   "r": "v8",
+   "toques": 1,
+   "huella": "hoja: Cuánto pago al mes Tus pagos ₡435,500 al mes ¿Cuánto más podés pagar? Lo de más, a tus deudas Al mes, en total ₡520,000 Guardar"
+  },
+  {
+   "funcion": "¿Y si…?",
+   "r": "v8",
+   "toques": 1,
+   "huella": "hoja: ¿Y si…? Nada se guarda. Pongo un pago extra Me entra más Gasto sorpresa Sin ingreso ¿Cuánto? (una sola vez) Va a Tarjeta. Terminás antes 1 mes Menos intereses ₡"
+  },
+  {
+   "funcion": "Revisar mi plan paso a paso",
+   "r": "v8",
+   "toques": 1,
+   "huella": "vista: ARMÁ TU PLAN Vamos paso a paso 4 pasos, unos 5 minutos. Tené a mano tu estado de cuenta. Si salís antes, no se cambia nada. Empezar Ahora no"
+  },
+  {
+   "funcion": "+ Agregar una deuda",
+   "r": "v8",
+   "toques": 1,
+   "huella": "hoja: Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago mínimo al mes Día que toca pagar Guardar"
+  },
+  {
+   "funcion": "Ver deuda por deuda",
+   "r": "v8",
+   "toques": 1,
+   "huella": "hoja: Lo que debés, deuda por deuda 57% 39% Debés en total ₡16,220,000 1,935 h de trabajo Carro es más de la mitad de lo que debés. Carro 57% de lo que debés · tasa 1"
+  },
+  {
+   "funcion": "¿Cómo funciona esta pantalla? (el «?»)",
+   "r": "v8",
+   "toques": 1,
+   "huella": "recorrido: Tu plan → A cuál le toca primero → Atajo para «Ya pagué»"
+  },
+  {
+   "funcion": "Abrir la hoja de una deuda (Tarjeta)",
+   "r": "orden",
+   "toques": 1,
+   "huella": "hoja: Tarjeta SUS DATOS Cambiar Saldo ₡620,000 Tasa al año 36% Pago mínimo ₡55,500 Día que toca pagar 5 Color Azul › HISTORIAL DE PAGOS ₡280,000 Pagaste en total Bajó"
+  },
+  {
+   "funcion": "Lista «Cuánto va a cada deuda este mes» (la hoja de Hoy «Ver los 3 pagos del mes»)",
+   "r": "orden",
+   "toques": 1,
+   "huella": "hoja: Pagos de este mes Por pagar ₡520,000 Pagaste ₡0 Tarjeta › toca pagar el 5 ₡140,000 Por pagar Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca"
+  },
+  {
+   "funcion": "Ver cuánto va a cada deuda este mes (las cifras, en la pantalla)",
+   "r": "orden",
+   "toques": 1,
+   "huella": "cifras: ₡140,000 ₡165,000 ₡215,000"
+  },
+  {
+   "funcion": "Cambiar mi pago",
+   "r": "orden",
+   "toques": 1,
+   "huella": "hoja: Cuánto pago al mes Tus pagos ₡435,500 al mes ¿Cuánto más podés pagar? Lo de más, a tus deudas Al mes, en total ₡520,000 Guardar"
+  },
+  {
+   "funcion": "¿Y si…?",
+   "r": "orden",
+   "toques": 1,
+   "huella": "hoja: ¿Y si…? Nada se guarda. Pongo un pago extra Me entra más Gasto sorpresa Sin ingreso ¿Cuánto? (una sola vez) Va a Tarjeta. Terminás antes 1 mes Menos intereses ₡"
+  },
+  {
+   "funcion": "Revisar mi plan paso a paso",
+   "r": "orden",
+   "toques": 1,
+   "huella": "vista: ARMÁ TU PLAN Vamos paso a paso 4 pasos, unos 5 minutos. Tené a mano tu estado de cuenta. Si salís antes, no se cambia nada. Empezar Ahora no"
+  },
+  {
+   "funcion": "+ Agregar una deuda",
+   "r": "orden",
+   "toques": 1,
+   "huella": "hoja: Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago mínimo al mes Día que toca pagar Guardar"
+  },
+  {
+   "funcion": "Ver deuda por deuda",
+   "r": "orden",
+   "toques": 1,
+   "huella": "hoja: Lo que debés, deuda por deuda 57% 39% Debés en total ₡16,220,000 1,935 h de trabajo Carro es más de la mitad de lo que debés. Carro 57% de lo que debés · tasa 1"
+  },
+  {
+   "funcion": "¿Cómo funciona esta pantalla? (el «?»)",
+   "r": "orden",
+   "toques": 1,
+   "huella": "recorrido: Tu plan → A cuál le toca primero → Atajo para «Ya pagué»"
+  },
+  {
+   "funcion": "Abrir la hoja de una deuda (Tarjeta)",
+   "r": "camino",
+   "toques": 1,
+   "huella": "hoja: Tarjeta SUS DATOS Cambiar Saldo ₡620,000 Tasa al año 36% Pago mínimo ₡55,500 Día que toca pagar 5 Color Azul › HISTORIAL DE PAGOS ₡280,000 Pagaste en total Bajó"
+  },
+  {
+   "funcion": "Lista «Cuánto va a cada deuda este mes» (la hoja de Hoy «Ver los 3 pagos del mes»)",
+   "r": "camino",
+   "toques": 2,
+   "huella": "hoja: Pagos de este mes Por pagar ₡520,000 Pagaste ₡0 Tarjeta › toca pagar el 5 ₡140,000 Por pagar Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca"
+  },
+  {
+   "funcion": "Ver cuánto va a cada deuda este mes (las cifras, en la pantalla)",
+   "r": "camino",
+   "toques": 0,
+   "huella": "cifras: ₡140,000 ₡165,000 ₡215,000"
+  },
+  {
+   "funcion": "Cambiar mi pago",
+   "r": "camino",
+   "toques": 1,
+   "huella": "hoja: Cuánto pago al mes Tus pagos ₡435,500 al mes ¿Cuánto más podés pagar? Lo de más, a tus deudas Al mes, en total ₡520,000 Guardar"
+  },
+  {
+   "funcion": "¿Y si…?",
+   "r": "camino",
+   "toques": 1,
+   "huella": "hoja: ¿Y si…? Nada se guarda. Pongo un pago extra Me entra más Gasto sorpresa Sin ingreso ¿Cuánto? (una sola vez) Va a Tarjeta. Terminás antes 1 mes Menos intereses ₡"
+  },
+  {
+   "funcion": "Revisar mi plan paso a paso",
+   "r": "camino",
+   "toques": 1,
+   "huella": "vista: ARMÁ TU PLAN Vamos paso a paso 4 pasos, unos 5 minutos. Tené a mano tu estado de cuenta. Si salís antes, no se cambia nada. Empezar Ahora no"
+  },
+  {
+   "funcion": "+ Agregar una deuda",
+   "r": "camino",
+   "toques": 1,
+   "huella": "hoja: Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago mínimo al mes Día que toca pagar Guardar"
+  },
+  {
+   "funcion": "Ver deuda por deuda",
+   "r": "camino",
+   "toques": 1,
+   "huella": "hoja: Lo que debés, deuda por deuda 57% 39% Debés en total ₡16,220,000 1,935 h de trabajo Carro es más de la mitad de lo que debés. Carro 57% de lo que debés · tasa 1"
+  },
+  {
+   "funcion": "¿Cómo funciona esta pantalla? (el «?»)",
+   "r": "camino",
+   "toques": 1,
+   "huella": "recorrido: Tu plan → A cuál le toca primero → Atajo para «Ya pagué»"
+  }
+ ],
+ "huellas": {
+  "Abrir la hoja de una deuda (Tarjeta)": {
+   "v8": "hoja: Tarjeta SUS DATOS Cambiar Saldo ₡620,000 Tasa al año 36% Pago mínimo ₡55,500 Día que toca pagar 5 Color Azul › HISTORIAL DE PAGOS ₡280,000 Pagaste en total Bajó",
+   "orden": "hoja: Tarjeta SUS DATOS Cambiar Saldo ₡620,000 Tasa al año 36% Pago mínimo ₡55,500 Día que toca pagar 5 Color Azul › HISTORIAL DE PAGOS ₡280,000 Pagaste en total Bajó",
+   "camino": "hoja: Tarjeta SUS DATOS Cambiar Saldo ₡620,000 Tasa al año 36% Pago mínimo ₡55,500 Día que toca pagar 5 Color Azul › HISTORIAL DE PAGOS ₡280,000 Pagaste en total Bajó"
+  },
+  "Lista «Cuánto va a cada deuda este mes» (la hoja de Hoy «Ver los 3 pagos del mes»)": {
+   "v8": "hoja: Pagos de este mes Por pagar ₡520,000 Pagaste ₡0 Tarjeta › toca pagar el 5 ₡140,000 Por pagar Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca",
+   "orden": "hoja: Pagos de este mes Por pagar ₡520,000 Pagaste ₡0 Tarjeta › toca pagar el 5 ₡140,000 Por pagar Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca",
+   "camino": "hoja: Pagos de este mes Por pagar ₡520,000 Pagaste ₡0 Tarjeta › toca pagar el 5 ₡140,000 Por pagar Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca"
+  },
+  "Ver cuánto va a cada deuda este mes (las cifras, en la pantalla)": {
+   "v8": "cifras: ₡140,000 ₡165,000 ₡215,000",
+   "orden": "cifras: ₡140,000 ₡165,000 ₡215,000",
+   "camino": "cifras: ₡140,000 ₡165,000 ₡215,000"
+  },
+  "Cambiar mi pago": {
+   "v8": "hoja: Cuánto pago al mes Tus pagos ₡435,500 al mes ¿Cuánto más podés pagar? Lo de más, a tus deudas Al mes, en total ₡520,000 Guardar",
+   "orden": "hoja: Cuánto pago al mes Tus pagos ₡435,500 al mes ¿Cuánto más podés pagar? Lo de más, a tus deudas Al mes, en total ₡520,000 Guardar",
+   "camino": "hoja: Cuánto pago al mes Tus pagos ₡435,500 al mes ¿Cuánto más podés pagar? Lo de más, a tus deudas Al mes, en total ₡520,000 Guardar"
+  },
+  "¿Y si…?": {
+   "v8": "hoja: ¿Y si…? Nada se guarda. Pongo un pago extra Me entra más Gasto sorpresa Sin ingreso ¿Cuánto? (una sola vez) Va a Tarjeta. Terminás antes 1 mes Menos intereses ₡",
+   "orden": "hoja: ¿Y si…? Nada se guarda. Pongo un pago extra Me entra más Gasto sorpresa Sin ingreso ¿Cuánto? (una sola vez) Va a Tarjeta. Terminás antes 1 mes Menos intereses ₡",
+   "camino": "hoja: ¿Y si…? Nada se guarda. Pongo un pago extra Me entra más Gasto sorpresa Sin ingreso ¿Cuánto? (una sola vez) Va a Tarjeta. Terminás antes 1 mes Menos intereses ₡"
+  },
+  "Revisar mi plan paso a paso": {
+   "v8": "vista: ARMÁ TU PLAN Vamos paso a paso 4 pasos, unos 5 minutos. Tené a mano tu estado de cuenta. Si salís antes, no se cambia nada. Empezar Ahora no",
+   "orden": "vista: ARMÁ TU PLAN Vamos paso a paso 4 pasos, unos 5 minutos. Tené a mano tu estado de cuenta. Si salís antes, no se cambia nada. Empezar Ahora no",
+   "camino": "vista: ARMÁ TU PLAN Vamos paso a paso 4 pasos, unos 5 minutos. Tené a mano tu estado de cuenta. Si salís antes, no se cambia nada. Empezar Ahora no"
+  },
+  "+ Agregar una deuda": {
+   "v8": "hoja: Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago mínimo al mes Día que toca pagar Guardar",
+   "orden": "hoja: Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago mínimo al mes Día que toca pagar Guardar",
+   "camino": "hoja: Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago mínimo al mes Día que toca pagar Guardar"
+  },
+  "Ver deuda por deuda": {
+   "v8": "hoja: Lo que debés, deuda por deuda 57% 39% Debés en total ₡16,220,000 1,935 h de trabajo Carro es más de la mitad de lo que debés. Carro 57% de lo que debés · tasa 1",
+   "orden": "hoja: Lo que debés, deuda por deuda 57% 39% Debés en total ₡16,220,000 1,935 h de trabajo Carro es más de la mitad de lo que debés. Carro 57% de lo que debés · tasa 1",
+   "camino": "hoja: Lo que debés, deuda por deuda 57% 39% Debés en total ₡16,220,000 1,935 h de trabajo Carro es más de la mitad de lo que debés. Carro 57% de lo que debés · tasa 1"
+  },
+  "¿Cómo funciona esta pantalla? (el «?»)": {
+   "v8": "recorrido: Tu plan → A cuál le toca primero → Atajo para «Ya pagué»",
+   "orden": "recorrido: Tu plan → A cuál le toca primero → Atajo para «Ya pagué»",
+   "camino": "recorrido: Tu plan → A cuál le toca primero → Atajo para «Ya pagué»"
+  }
+ }
+}

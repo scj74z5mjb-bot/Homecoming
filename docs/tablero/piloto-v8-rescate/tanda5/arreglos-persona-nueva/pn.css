@@ -1,0 +1,15 @@
+/* Capa de maqueta «arreglos-persona-nueva». Solo tokens de la v8. */
+.pn-fuera{display:none!important}
+/* (a2) Hoy antes del plan: las horas arriba, un solo botón */
+.pn-a2 .pn-horas{all:unset;cursor:pointer;display:inline-block;min-height:44px;font:inherit;color:inherit;letter-spacing:inherit}
+.pn-a2 .pn-horas:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:12px}
+.pn-a2 .pn-a2-b{order:5;margin:16px 0 0;font:400 15px/22px var(--ui);color:inherit;opacity:.92;text-align:center}
+/* (b) el símbolo dentro del campo: el mismo patrón que el campo grande de «Ya pagué» (.yp-amt) */
+.pn-amt{display:flex;align-items:center;gap:8px;padding:0 16px;box-sizing:border-box;width:100%}
+.pn-amt>input[data-amt]{flex:1;min-width:0;width:auto!important;height:100%!important;min-height:0!important;border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;padding:0!important;border-radius:0!important}
+.pn-amt:focus-within{border-color:var(--cr-indigo)!important;box-shadow:inset 0 0 0 1px var(--cr-indigo)}  /* el mismo foco del campo de la v8 */
+.pn-sym{font-family:inherit;line-height:1;color:var(--cr-muted);flex:none}  /* tamaño y peso: los del campo (los pone pn.js) */
+/* (b2) en la bienvenida el símbolo es una puerta: abre la hoja «Moneda» que ya existe */
+button.pn-puerta{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:6px;min-width:44px;height:44px;margin-left:-8px;padding:0 10px;border-radius:12px;background:var(--cr-celeste);color:var(--cr-indigo);font-family:inherit;line-height:1}
+button.pn-puerta:focus-visible{outline:2px solid var(--cr-indigo);outline-offset:2px}
+#hoyCajitas .pn-fuera+.cajita{border-top:0!important}

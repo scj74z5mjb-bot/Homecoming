@@ -1,0 +1,7 @@
+/* Falla a propósito (solo con FALLA=1, solo en «anotar»): para ver fallar medir.js.
+   1) vuelve a mostrar el acceso escondido (la bolsa de Hoy suma «Anotar un pago extra»); 2) filas de 30 px (toque < 44);
+   3) rótulo de fila en gris oscuro sobre la hoja oscura (contraste); 4) la línea chica corrida 400 px a la derecha (fuera de pantalla). */
+#view .cr-accesos .door.an-oculto{display:flex!important}
+#sheet #sheetBody .an-fila{min-height:30px!important;height:30px;padding:2px 0!important;overflow:hidden}
+#sheet #sheetBody .an-fila .an-t{color:#3A4356!important}
+#sheet #sheetBody .an-fila .an-s{position:relative;left:400px}

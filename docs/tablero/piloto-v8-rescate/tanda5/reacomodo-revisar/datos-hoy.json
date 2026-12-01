@@ -1,0 +1,72 @@
+[
+ {
+  "paso": 0,
+  "alto": 956,
+  "texto": "ARMÁ TU PLAN | Vamos paso a paso | 4 pasos, unos 5 minutos. | Tené a mano tu estado de cuenta. | Si salís antes, no se cambia nada. | Empezar | Ahora no",
+  "botones": [
+   "wiz-next:Empezar",
+   "wiz-exit:Ahora no"
+  ]
+ },
+ {
+  "paso": 1,
+  "alto": 1372,
+  "texto": "‹ Atrás | PASO 1 DE 4 · TUS DEUDAS | Deuda 4 | Una por una. Redondeado sirve. | Ya anotaste: | Tarjeta · ₡620,000 | Quitar | Préstamo personal · ₡6,400,000 | Quitar | Carro · ₡9,200,000 | Quitar | Tocá una para editarla. | Tipo | Tarjeta | Préstamo | Compra a cuotas | Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses. | Nombre | ¿Cuánto debés hoy? | Aparece como «saldo actual» o «saldo total». | Tasa de interés al año (%) | No la sé | ¿Dónde la encuentro? | Pago mínimo del mes | Día que toca pagar | El mínimo que te piden este mes. | Guardar y agregar otra | Ya anoté todas",
+  "botones": [
+   "wiz-back:‹ Atrás",
+   "wiz-edit:Tarjeta · ₡620,000",
+   "wiz-rm:Quitar",
+   "wiz-edit:Préstamo personal · ₡6,400,000",
+   "wiz-rm:Quitar",
+   "wiz-edit:Carro · ₡9,200,000",
+   "wiz-rm:Quitar",
+   "wiz-type:Tarjeta",
+   "wiz-type:Préstamo",
+   "wiz-type:Compra a cuotas",
+   "wiz-add:Guardar y agregar otra",
+   "wiz-next:Ya anoté todas"
+  ]
+ },
+ {
+  "paso": 2,
+  "alto": 956,
+  "texto": "‹ Atrás | PASO 2 DE 4 · TU PAGO AL MES | Tus pagos | ₡435,500 | al mes, ya está contado | ¿Cuánto más podés pagar cada mes? | Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0. | Monto (₡) | Nada por ahora | Con eso terminás unos 12 meses antes que pagando solo ₡435,500 al mes. | Siguiente",
+  "botones": [
+   "wiz-back:‹ Atrás",
+   "wiz-more-zero:Nada por ahora",
+   "wiz-next:Siguiente"
+  ]
+ },
+ {
+  "paso": 3,
+  "alto": 956,
+  "texto": "‹ Atrás | PASO 3 DE 4 · AHORRO DE EMERGENCIA | ¿Cuánto apartás al mes para tu ahorro de emergencia? | Plata guardada para un imprevisto, para que no se vuelva deuda nueva. Empezá con poco; cero también vale. | Monto (₡) | TE QUEDAN | ₡41,292 | al mes para todo lo demás | Siguiente",
+  "botones": [
+   "wiz-back:‹ Atrás",
+   "wiz-next:Siguiente"
+  ]
+ },
+ {
+  "paso": 4,
+  "alto": 956,
+  "texto": "‹ Atrás | PASO 4 DE 4 · CÓMO PAGAR | Tu plan empieza por Tarjeta | Es la más pequeña y la que cobra más intereses. Se empieza por ella de cualquier forma. | Por Tarjeta | ¿Cuál me conviene? | ›",
+  "botones": [
+   "wiz-back:‹ Atrás",
+   "wiz-choose:Por Tarjeta",
+   "method-info:¿Cuál me conviene?\n›"
+  ]
+ },
+ {
+  "paso": 5,
+  "alto": 1068,
+  "texto": "‹ Atrás | TU PLAN | Así arrancás | Al mes | ₡520,000 | 3 deudas | Terminás | mar. 2030 | en 40 meses | Empezás por | Tarjeta | Tus pagos | ₡435,500 | Lo de más | Cambiar | ₡84,500 | ESTE MES | Tarjeta | mínimo ₡55,500 + ₡84,500 | ₡140,000 | › | Préstamo personal | cuota | ₡165,000 | › | Carro | cuota | ₡215,000 | › | Tarjeta queda en cero en marzo de 2027 | ₡140,000 pasan a Préstamo personal | Ahorro al mes | ₡60,000 | Podés cambiarlo en Deudas. | Empezar mi plan",
+  "botones": [
+   "wiz-back:‹ Atrás",
+   "wiz-more5:Cambiar",
+   "wiz-edit5:Tarjeta\nmínimo ₡55,500 + ₡84,500\n₡140,00",
+   "wiz-edit5:Préstamo personal\ncuota\n₡165,000\n›",
+   "wiz-edit5:Carro\ncuota\n₡215,000\n›",
+   "wiz-finish:Empezar mi plan"
+  ]
+ }
+]

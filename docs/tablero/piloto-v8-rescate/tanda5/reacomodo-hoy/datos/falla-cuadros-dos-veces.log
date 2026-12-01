@@ -1,0 +1,13 @@
+cuadros (tramos de arriba a abajo, de 0 = sin dibujar a 1 = entero; tope = opacidad):
+    0 ms  tramos 0.00 0.00 0.00  tope 0.00
+  100 ms  tramos 0.67 0.00 0.00  tope 0.00
+  200 ms  tramos 1.00 0.33 0.00  tope 0.00
+  300 ms  tramos 1.00 1.00 0.00  tope 0.00
+  400 ms  tramos 1.00 1.00 0.67  tope 0.00
+  500 ms  tramos 1.00 1.00 1.00  tope 0.49
+  600 ms  tramos 1.00 1.00 1.00  tope 1.00
+  fin de la última animación: 600 ms · animaciones: 4
+con «reducir movimiento»: animaciones 0 · tramos 1.00 1.00 1.00 · tope 1
+
+movimiento (sabotaje: dos-veces): 9 de 10
+  FALLA · se repite al volver a pintar Hoy: {"tramos":[0,0,0],"tope":0,"anima":true,"n":4,"fin":600}

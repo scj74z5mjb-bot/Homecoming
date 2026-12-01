@@ -1,0 +1,19 @@
+ancho 440 listo 2026-11-14T10:44:02.311Z
+== resultado (sabotaje: franja-espacio) · anchos 440 · temas light, dark · 2 estados
+consola              5 de 5
+fuera-cortado        4 de 4
+espacio-8px          4 de 4
+linea-4px            4 de 4
+franja-camino        4 de 4
+espacio-8px-franja   2 de 4
+toques-44            4 de 4
+no-se-pierde         4 de 4
+albaricoque-1        4 de 4
+paradas=hoja         2 de 2
+contraste-texto      8 de 8
+contraste-graficos   34 de 34
+TODO                 79 de 81
+
+-- espacio-8px-franja: 2 fallas; las primeras:
+  espacio-8px-franja · camino-desde-arriba·base·light·440 pegado button.btn.wide «Ya pagué» / «Toca pagar el 5 de noviembre» 3px
+  espacio-8px-franja · camino-desde-arriba·base·dark·440 pegado button.btn.wide «Ya pagué» / «Toca pagar el 5 de noviembre» 3px

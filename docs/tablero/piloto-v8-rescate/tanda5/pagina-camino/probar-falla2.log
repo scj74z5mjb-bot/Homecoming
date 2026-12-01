@@ -1,0 +1,21 @@
+OK    orden del plan (como se votó): 18 de 18
+OK    parada resaltada = «Lo de más va a»: 36 de 36
+OK    orden como Tu lista: 18 de 18
+OK    se pliega solo con más de 5 deudas y 2 o más por guardar (orden del plan): 18 de 18
+OK    sin plegar, todas a la vista (orden del plan): 10 de 10
+FALLA se pliega solo con más de 5 deudas y 2 o más por guardar (orden de Tu lista): 17 de 18 [{"nombre":"azar-2","vivas":7,"ocultas":0,"hay":true}]
+FALLA sin plegar, todas a la vista (orden de Tu lista): 10 de 11 [{"nombre":"azar-2"}]
+OK    el ejemplo de la página tiene los dos órdenes distintos: 1 de 1
+FALLA a la vista: hasta la resaltada y dos más (mínimo tres) (orden del plan): 0 de 8 [{"nombre":"ocho-real","vista":2,"aLaVista":3},{"nombre":"azar-0","vista":2,"aLaVista":3},{"nombre":"azar-1","vista":2,"aLaVista":3}]
+FALLA el número de la frase = paradas guardadas (orden del plan): 0 de 8 [{"nombre":"ocho-real","tx":"Ver las otras 6","ocultas":5},{"nombre":"azar-0","tx":"Ver las otras 4","ocultas":3},{"nombre":"azar-1","tx":"Ver las otras 4","ocultas":3}]
+OK    la fila mide 44 px o más de alto (orden del plan): 8 de 8
+OK    un toque abre todas y quita la fila (orden del plan): 8 de 8
+OK    al volver a la pestaña, plegado otra vez (orden del plan): 8 de 8
+FALLA a la vista: hasta la resaltada y dos más (mínimo tres) (orden de Tu lista): 0 de 7 [{"nombre":"ocho-real","vista":2,"aLaVista":3},{"nombre":"azar-0","vista":2,"aLaVista":3},{"nombre":"azar-1","vista":2,"aLaVista":3}]
+FALLA el número de la frase = paradas guardadas (orden de Tu lista): 0 de 7 [{"nombre":"ocho-real","tx":"Ver las otras 6","ocultas":5},{"nombre":"azar-0","tx":"Ver las otras 4","ocultas":3},{"nombre":"azar-1","tx":"Ver las otras 4","ocultas":3}]
+OK    la fila mide 44 px o más de alto (orden de Tu lista): 7 de 7
+OK    un toque abre todas y quita la fila (orden de Tu lista): 7 de 7
+OK    al volver a la pestaña, plegado otra vez (orden de Tu lista): 7 de 7
+casos con más de 5 deudas vivas que quedaron plegados: con el orden del plan 8, con el orden de Tu lista 7
+casos al azar con los dos órdenes distintos: 6 de 10 · errores de consola: 0
+salida 1

@@ -1,0 +1,19 @@
+referencia pay: «Ya pagué» 277-1dm9ypz en today
+referencia extra: «Anotar un pago extra» 233-1kkordb en today
+referencia yearly: «Riteve» 220-1m3c9ic en savings
+referencia hand: «Anotar a mano» 106-f2oyz7 en savings
+referencia ess: «Lo básico» 237-nxdtda en savings
+referencia add: «Agregué a mi ahorro» 57-1e071lw en progress
+referencia use: «Usé mi ahorro» 42-12vbkq8 en progress
+Ya pagué (pago del mes)      Deudas 2
+Anotar un pago extra         Deudas 2
+Ya lo pagué (gasto del año)  Deudas 3
+Anotar a mano (un gasto)     Deudas 2
+Lo básico                    Deudas 2
+Agregué (al ahorro)          Deudas 2
+Usé (del ahorro)             Deudas 2
+(cada celda: Anotar solo en Hoy / Anotar en la barra / Anotar en la barra, sin repetidos)
+
+FALLA (1):
+barra · desde debts · Agregué (al ahorro) · camino anotar: la hoja no es la misma que la del botón de verdad (Agregué a mi ahorro 57-1e071lw progress | Usé mi ahorro 42-12vbkq8 progress)
+exit 1

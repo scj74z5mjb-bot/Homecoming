@@ -1,0 +1,73 @@
+{
+ "anchos": [
+  440
+ ],
+ "temas": [
+  "light",
+  "dark"
+ ],
+ "estados": [
+  "base",
+  "todos-pagados"
+ ],
+ "cuenta": {
+  "consola": {
+   "si": 5,
+   "total": 5
+  },
+  "fuera-cortado": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px": {
+   "si": 4,
+   "total": 4
+  },
+  "linea-4px": {
+   "si": 4,
+   "total": 4
+  },
+  "franja-camino": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px-franja": {
+   "si": 4,
+   "total": 4
+  },
+  "toques-44": {
+   "si": 4,
+   "total": 4
+  },
+  "no-se-pierde": {
+   "si": 4,
+   "total": 4
+  },
+  "albaricoque-1": {
+   "si": 4,
+   "total": 4
+  },
+  "paradas=hoja": {
+   "si": 2,
+   "total": 2
+  },
+  "contraste-texto": {
+   "si": 4,
+   "total": 8
+  },
+  "contraste-graficos": {
+   "si": 34,
+   "total": 34
+  }
+ },
+ "total": [
+  77,
+  81
+ ],
+ "fallas": [
+  "contraste-texto · camino-desde-arriba_base_dark_440_franja «Tarjeta» 2.51 (#5E76CC sobre #2C3C6C); «Toca pagar el 5 de noviembre.» 2.51 (#5E76CC sobre #2C3C6C)",
+  "contraste-texto · camino-desde-arriba_base_light_440_franja «Tarjeta» 1.74 (#5E76CC sobre #344CB4); «Toca pagar el 5 de noviembre.» 1.74 (#5E76CC sobre #344CB4)",
+  "contraste-texto · camino-desde-arriba_todos-pagados_dark_440_franja «₡520,000 en total. Nada más que hacer hasta tu día de pago, el 24.» 2.51 (#5E76CC sobre #2C3C6C)",
+  "contraste-texto · camino-desde-arriba_todos-pagados_light_440_franja «₡520,000 en total. Nada más que hacer hasta tu día de pago, el 24.» 1.74 (#5E76CC sobre #344CB4)"
+ ]
+}

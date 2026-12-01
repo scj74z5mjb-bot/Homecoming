@@ -1,0 +1,58 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px": {
+   "si": 4,
+   "total": 4
+  },
+  "toques-44": {
+   "si": 4,
+   "total": 4
+  },
+  "no-se-pierde": {
+   "si": 0,
+   "total": 4
+  },
+  "nada-nuevo": {
+   "si": 0,
+   "total": 4
+  },
+  "orden-y-tope": {
+   "si": 4,
+   "total": 4
+  },
+  "reducir-movimiento": {
+   "si": 4,
+   "total": 4
+  },
+  "consola": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-graficos": {
+   "si": 76,
+   "total": 76
+  }
+ },
+ "total": {
+  "si": 104,
+  "tot": 112
+ },
+ "fallas": [
+  "no-se-pierde · todo-un-camino·ahorro-3m·light·440 falta en la pantalla: [\"noviembre de 2026\"] · sale sin renglón en la lista: []",
+  "nada-nuevo · todo-un-camino·ahorro-3m·light·440 entra sin permiso: [\"octubre de 2026\"]",
+  "no-se-pierde · todo-un-camino·pagadas·light·440 falta en la pantalla: [\"noviembre de 2026\"] · sale sin renglón en la lista: []",
+  "nada-nuevo · todo-un-camino·pagadas·light·440 entra sin permiso: [\"octubre de 2026\"]",
+  "no-se-pierde · todo-un-camino·ahorro-3m·dark·440 falta en la pantalla: [\"noviembre de 2026\"] · sale sin renglón en la lista: []",
+  "nada-nuevo · todo-un-camino·ahorro-3m·dark·440 entra sin permiso: [\"octubre de 2026\"]",
+  "no-se-pierde · todo-un-camino·pagadas·dark·440 falta en la pantalla: [\"noviembre de 2026\"] · sale sin renglón en la lista: []",
+  "nada-nuevo · todo-un-camino·pagadas·dark·440 entra sin permiso: [\"octubre de 2026\"]"
+ ]
+}

@@ -4,7 +4,9 @@ Copias de los archivos de /mnt/project-files/diseno/v8-piloto/tanda1, tanda2, ta
 
 La única imagen citada por nombre, `tanda5/k101/k101-7114-y-v8-320-dia.png` (K101), se queda en su lugar.
 
-## Archivos
+Además (directora, 18:52Z, con las palabras de Wil de 18:51:51Z «sube todo lo que puedas a git, para eso está»): todos los demás archivos que no son imagen de esas cuatro carpetas, 2,353 más (html, json, js, md, css, py, sh, txt, log), con la misma ruta. Las imágenes (15,959 archivos, 4.95 GB) siguen en el project sin borrar.
+
+## Archivos citados por ruta
 - tanda1/LEEME-AGENTES.md
 - tanda1/arma-tu-plan/MEDIDAS-arma-tu-plan.md
 - tanda1/arma-tu-plan/arma-tu-plan.css

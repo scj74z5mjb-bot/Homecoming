@@ -1,0 +1,8 @@
+OK    cada fila de «Tu mes» lleva su barra: 32 de 32
+FALLA «Te llega al mes» va llena: 0 de 32 [{"id":"base·440","f":{"nombre":"Te llega al mes","monto":1450000,"barra":true,"W":360,"x0":10.796875,"x1":370.796875}},{"id":"gastos·440","f":{"nombre":"Te llega al mes","monto":1450000,"barra":true,"W":360,"x0":10.796875,"x1":370.796875}},{"id":"pro·440","f":{"nombre":"Te llega al mes","monto":1450000,"barra":true,"W":360,"x0":10.796875,"x1":370.796875}}]
+FALLA el pedazo empieza donde terminó la fila de arriba (±1 px): 0 de 132 [{"id":"base·440","f":{"nombre":"Lo básico","monto":800000,"barra":true,"W":360,"x0":10.796875,"x1":209.40625},"de":0},{"id":"base·440","f":{"nombre":"Tus deudas Por pagar","monto":520000,"barra":true,"W":360,"x0":209.40625,"x1":338.5},"de":198.6206896551724},{"id":"base·440","f":{"nombre":"Ahorro de emergencia Por apart","monto":60000,"barra":true,"W":360,"x0":338.515625,"x1":353.40625},"de":327.7241379310345}]
+OK    el ancho del pedazo sale del monto de su fila (±1 px; mínimo 4): 132 de 132
+OK    lo que te llega menos las filas da el número de arriba: 32 de 32
+OK    una fila sin plata para ella no pinta nada: 4 de 4
+errores de consola: 0
+salida 1

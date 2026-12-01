@@ -1,0 +1,29 @@
+solo-hoy · normal: listo · fallas hasta ahora 0
+barra · normal: listo · fallas hasta ahora 13
+/mnt/attach/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+
+Casos (versión × estado × idioma × tema × ancho × pestaña) sin falla: 0 de 4
+Contraste de texto (barra y hoja): 1 de 2 · círculo y dibujo ≥ 3:1: 0 de 2 · (propuesta «con aro», solo de día: 1 de 2)
+Peor texto: {"barra":{"t":"Anotar","ratio":1.28,"minimo":4.5,"texto":"#DDD6C8","fondo":"#F6F1E6","fs":12,"caso":"barra-normal-es-dia-390-hoy"},"hoja":{"t":"›","ratio":7.54,"minimo":4.5,"texto":"#D3D6DF","fondo":"#3E3B45","fs":20,"caso":"hoja-normal-es-dia-390-hoy"},"solo-hoy":{"t":"Hoy","ratio":6.54,"minimo":4.5,"texto":"#F6F1E7","fondo":"#304DB5","fs":12,"caso":"solo-hoy-normal-es-dia-390-hoy"}}
+Peor gráfico: {"circulo con aro de día":{"que":"circulo","ratio":12.34,"color":"#252B3A","fondo":"#F4EFE5","lado":"hueco","pasa":true,"caso":"barra-normal-es-dia-390-hoy-aro"},"dibujo con aro de día":{"que":"dibujo","ratio":1.14,"color":"#E9A57E","fondo":"#F1B38C","lado":"hueco","pasa":false,"caso":"barra-normal-es-dia-390-hoy-aro"},"circulo de día":{"que":"circulo","ratio":1.58,"color":"#F1B38C","fondo":"#F4EFE5","lado":"afuera","pasa":false,"caso":"barra-normal-es-dia-390-hoy"},"dibujo de día":{"que":"dibujo","ratio":1.14,"color":"#E9A57E","fondo":"#F1B38C","lado":"hueco","pasa":false,"caso":"barra-normal-es-dia-390-hoy"}}
+Pares a menos de 8 px que ya trae la base (iguales en la versión 1): 0 distintos · toques chicos que ya trae la base: {"way «Cuánto del camino llevás 2% ›»":1}
+
+FALLA: 16 · por tipo {"barra":4,"espacio en la barra":4,"texto en la hoja":1,"fuera/cortado/encimado":1,"toque menor":1,"otro":1,"no se pierde nada":1,"contraste":1,"circulo":1,"dibujo":1}
+barra-normal-es-dia-390-hoy: barra ["cortado: «Anotar» 39>24","el rótulo se sale de su botón: «Anotar» 183→222 en 171→219"]
+barra-normal-es-dia-390-hoy: espacio en la barra ["span.lg-circ | «Anotar» 3 px pegado"]
+barra-normal-es-dia-390-hoy: texto en la hoja que no existe en la app ["Pagué"]
+barra-normal-es-dia-390-hoy hoja: fuera/cortado/encimado {"fuera":["an-s 424→748","an-s 424→748","an-s 424→748","an-s 424→748"],"cortado":[],"encima":[]}
+barra-normal-es-dia-390-hoy hoja: toque menor de 44 × 44 [{"t":"BUTTON «Ya pagué Tarjeta ›»","w":342,"h":30},{"t":"BUTTON «Anotar un pago extra ›»","w":342,"h":30},{"t":"BUTTON «Ya lo pagué Gastos del año ›»","w":342,"h":30},{"t":"BUTTON «Anotar a mano ›»","w":342,"h":30},{"t":"BUTTON «Pagué ›»","w":342,"h":30},{"t":"BUTTON «Agregué Ahorro de emergencia ›»","w":342,"h":30},{"t":"BUTTON «Usé Ahorro de emergencia ›»","w":342,"h":30}]
+barra-normal-es-dia-390-hoy hoja: no es la misma que en la versión 1 ["«txt: Lo básico» falta 1 (no está en la lista)","«toca: button | lo básico ›» falta 1 (no está en la lista)","«txt: Pagué» sobra 1 (no está en la lista)","«toca: button | pagué ›» sobra 1 (no está en la lista)"]
+barra-normal-es-dia-390-deudas: barra ["cortado: «Anotar» 39>24","el rótulo se sale de su botón: «Anotar» 183→222 en 171→219"]
+barra-normal-es-dia-390-deudas: espacio en la barra ["span.lg-circ | «Anotar» 3 px pegado"]
+barra-normal-es-dia-390-tu-plata: barra ["cortado: «Anotar» 39>24","el rótulo se sale de su botón: «Anotar» 183→222 en 171→219"]
+barra-normal-es-dia-390-tu-plata: espacio en la barra ["span.lg-circ | «Anotar» 3 px pegado","button.tab.on «¢Tu plata» | «Anotar» 4.9 px pegado"]
+barra-normal-es-dia-390-tu-plata: no se pierde nada (savings) ["«txt: Anotar a mano» se esperaba -1 y dio 0","«toca: pf-hand | anotar a mano ›» se esperaba -1 y dio 0","«txt: ›» se esperaba -1 y dio 0"]
+barra-normal-es-dia-390-progreso: barra ["cortado: «Anotar» 39>24","el rótulo se sale de su botón: «Anotar» 183→222 en 171→219"]
+barra-normal-es-dia-390-progreso: espacio en la barra ["span.lg-circ | «Anotar» 3 px pegado"]
+barra-normal-es-dia-390-hoy: contraste «Anotar» 1.28:1 (mín 4.5)
+barra-normal-es-dia-390-hoy: circulo 1.58:1 (mín 3) #F1B38C sobre #F4EFE5
+barra-normal-es-dia-390-hoy: dibujo 1.14:1 (mín 3) #E9A57E sobre #F1B38C
+exit 1

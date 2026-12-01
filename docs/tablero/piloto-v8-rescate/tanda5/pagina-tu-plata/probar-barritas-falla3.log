@@ -1,0 +1,31 @@
+OK    cada fila de «Tu mes» con monto lleva su barrita y su porcentaje: 56 de 56
+OK    la fila sin monto sigue a la vista con su nombre y su frase, y solo sale en los casos donde toca: 56 de 56
+OK    el porcentaje va con espacio en español y sin espacio en inglés: 56 de 56
+OK    el diccionario dice las frases que Wil vio al votar: 56 de 56
+OK    cuando alcanza, la franja queda como antes: «Lo que te queda este mes.» arriba y «Lo que te queda» bajo el número: 36 de 36
+OK    el rótulo «% de lo que te llega» sale una vez, en el renglón del título, a 8 px o más de él, en un renglón, dentro de la pantalla y alineado con los porcentajes: 56 de 56
+OK    el rótulo se lee: contraste de 4,5 o más: 56 de 56
+OK    «Te llega al mes» va llena y dice «100 %»: 56 de 56
+FALLA el riel mide lo mismo en todas las filas (salvo con un porcentaje de cuatro cifras, que lo acorta): 204 de 216 [{"id":"mil-por-ciento·440·día","fila":"Tus deudas Por pagar","riel":305,"primero":308},{"id":"mil-por-ciento·440·día","fila":"Ahorro de emergencia Por apart","riel":305,"primero":308},{"id":"mil-por-ciento·440·día","fila":"Gastos del año","riel":305,"primero":308}]
+FALLA el porcentaje sale del monto de su fila y de lo que te llega: 56 de 216 [{"id":"base·440·día","fila":"Tus deudas Por pagar","monto":520000,"inc":1450000,"dice":"91 %","espera":"36 %"},{"id":"base·440·día","fila":"Ahorro de emergencia Por apart","monto":60000,"inc":1450000,"dice":"95 %","espera":"4 %"},{"id":"base·440·día","fila":"Gastos del año","monto":28708,"inc":1450000,"dice":"97 %","espera":"2 %"}]
+OK    la barrita empieza en cero (±1 px): 216 de 216
+FALLA el ancho de la barrita sale del monto de su fila (±1 px; mínimo 4): 80 de 216 [{"id":"base·440·día","f":{"nombre":"Tus deudas Por pagar","largoNombre":20,"monto":520000,"barra":true,"W":308,"x0":0,"x1":280.375,"pct":"91 %","fuera":false,"alto":16,"toca":[],"cerca":48.453125,"contraste":6.21},"ancho":110.45517241379311},{"id":"base·440·día","f":{"nombre":"Ahorro de emergencia Por apart","largoNombre":32,"monto":60000,"barra":true,"W":308,"x0":0,"x1":293.125,"pct":"95 %","fuera":false,"alto":16,"toca":[],"cerca":35.703125,"contraste":6.21},"ancho":12.744827586206897},{"id":"base·440·día","f":{"nombre":"Gastos del año","largoNombre":14,"monto":28708,"barra":true,"W":308,"x0":0,"x1":299.21875,"pct":"97 %","fuera":false,"alto":16,"toca":[],"cerca":29.609375,"contraste":6.2
+OK    el porcentaje no toca otro texto de la fila: 216 de 216
+OK    el porcentaje queda a 8 px o más de su barrita: 216 de 216
+OK    el porcentaje se lee: contraste de 4,5 o más: 216 de 216
+OK    nada del porcentaje fuera de la pantalla: 56 de 56
+OK    lo que te llega menos las filas da el número pintado arriba: 52 de 52
+OK    cuando no alcanza, «No alcanza por» va bajo el título, antes del número, y el rótulo chico no sale: 16 de 16
+OK    una fila sin monto no lleva barrita ni porcentaje: 12 de 12
+FALLA una fila con plata que redondea a cero dice «<1 %»: 0 de 16 [{"id":"largo·440·día","fila":"Gastos del año","monto":28708,"inc":11162200,"dice":"13 %"},{"id":"ingreso-alto·440·día","fila":"Ahorro de emergencia Por apart","monto":60000,"inc":87654321,"dice":"2 %"},{"id":"ingreso-alto·440·día","fila":"Gastos del año","monto":28708,"inc":87654321,"dice":"2 %"}]
+FALLA una fila mayor que lo que te llega dice su porcentaje real (más de 100): 12 de 24 [{"id":"pasado·440·día","fila":"Tus deudas Por pagar","monto":520000,"inc":400000,"dice":"330 %","espera":"130 %"},{"id":"mil-por-ciento·440·día","fila":"Tus deudas Por pagar","monto":520000,"inc":80000,"dice":"1650 %","espera":"650 %"},{"id":"ingles-no-alcanza·440·día","fila":"Your debts To pay","monto":520000,"inc":400000,"dice":"330%","espera":"130%"}]
+OK    un porcentaje de cuatro cifras va en un solo renglón: 4 de 4
+OK    los casos en inglés corren en inglés: 8 de 8
+OK    sin número arriba, la franja dice «Lo que te queda este mes.»: 4 de 4
+OJO   los porcentajes más lo que te queda no suman 100: 56 · base suma 341 | gastos suma 341 | negativo suma 362 | sin-ahorro suma 246 | largo suma 131 | pasado suma 1227 | ingreso-alto suma 105 | mil-por-ciento suma 6136
+OJO   filas sin monto: 12 · sin-ahorro Ahorro de emergencia Por apart | basico-sin-anotar Lo básico Anotar lo básico | apartado-sin-monto Ahorro de emergencia Apartado 
+OJO   fila que pasa de 100 %: 24 · pasado Lo básico 800000 de 400000 dice 200 % | pasado Tus deudas Por pagar 520000 de 400000 dice 330 % | mil-por-ciento Lo básico 800000 de 80000 dice 1000 % | mil-por-ciento Tus deudas Por pagar 520000 de 80000 dice 1650 % | ingles-no-alcanza Essentials 800000 de 400000 dice 200% | ingles-no-alcanza Your debts To pay 520000 de 400000 dice 330%
+OJO   sin número arriba (no se compara): 4 · basico-sin-anotar
+errores de consola: 0
+salida 1
+Sat Nov 14 09:49:44 UTC 2026

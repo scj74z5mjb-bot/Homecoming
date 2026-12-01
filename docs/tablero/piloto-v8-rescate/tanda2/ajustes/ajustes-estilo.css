@@ -1,0 +1,38 @@
+/* Ajustes · «Vidrio, solo estilo» (tanda 2, 12 nov). Se carga DESPUÉS de la maqueta final (corredor.css + vidrio*.css).
+   Lo que Wil ya vio (v8-construir/lado-ajustes-440.png): Ajustes como hoja oscura de pantalla completa, también de día;
+   el nombre de cada fila en índigo de noche (#B5C6FF, --cr-indigo de noche), el valor en crema (#F6F1E7), la misma lista plana, el mismo dibujo.
+   Solo tokens que ya existen: el fondo de la hoja de pantalla completa (--vd-sheet-full, --vd-sheet-warm, --vd-sheet-cool de vidrio.css)
+   y los tonos de adentro de la hoja oscura (#sheet en vidrio.css). Ninguna frase ni cifra cambia; no se mueve nada. */
+
+/* la pantalla entera: el fondo de la hoja de pantalla completa (vidrio.css, ronda 3), de día y de noche */
+body.set-mode,body.set-mode .app{background-color:var(--vd-sheet-full)!important;
+  background-image:radial-gradient(ellipse 80% 300px at 100% 0%,var(--vd-sheet-warm),rgba(241,179,140,0) 100%),radial-gradient(ellipse 90% 380px at 0% 100%,var(--vd-sheet-cool),rgba(48,77,181,0) 100%)!important}
+/* adentro, los tonos de la hoja oscura (los mismos de #sheet en vidrio.css) */
+body.set-mode #view,body.set-mode header.brand-bar{--cr-ink:#F6F1E7;--cr-muted:#D3D6DF;--cr-hair:rgba(255,255,255,.16);--cr-indigo:#B5C6FF;--cr-red:#F47C7C;
+  --text:#F6F1E7;--muted:#D3D6DF;--hair:rgba(255,255,255,.16);--accent:#B5C6FF;--red-text:#F47C7C;color:#F6F1E7}
+body.set-mode header.brand-bar{background:transparent!important}
+body.set-mode header.brand-bar .brand{color:#F6F1E7}
+
+/* «‹ Atrás» y el título: el título como el de las hojas de pantalla completa (22/600 desde 390, 17/600 más angosto; filas 8 y 9 del pase) */
+body.set-mode #view .set-scr .onb-back{color:#F6F1E7!important;font:500 15px/20px var(--cr-ui);min-height:44px}
+body.set-mode #view .set-scr>h1{font:600 22px/28px var(--cr-ui)!important;letter-spacing:-.01em;color:#F6F1E7!important;margin:4px 0 16px}
+@media (max-width:389px){body.set-mode #view .set-scr>h1{font:600 17px/24px var(--cr-ui)!important}}
+
+/* las filas: misma lista plana; nombre #B5C6FF, valor crema, «›» en tinta suave; línea fina entre filas */
+body.set-mode #view .set-scr .doors{margin-top:0;border-top:1px solid var(--cr-hair)}
+body.set-mode #view .set-scr .door{min-height:44px;padding:10px 0;border-bottom:1px solid var(--cr-hair);color:#B5C6FF;font:500 17px/24px var(--cr-ui)}
+body.set-mode #view .set-scr .doors:last-child>.door:last-child{border-bottom:0}
+body.set-mode #view .set-scr .door .dl{color:#B5C6FF;font:500 17px/24px var(--cr-ui)}
+body.set-mode #view .set-scr .door .val{color:#F6F1E7;font:500 17px/24px var(--cr-ui)}
+body.set-mode #view .set-scr .door small{color:#D3D6DF;font:400 13px/18px var(--cr-ui);margin-top:2px}
+body.set-mode #view .set-scr .door .chev{color:#D3D6DF;opacity:1;font:400 20px/24px var(--cr-ui)}
+
+/* «Más» (y las hojas de cada dato) en la base de la v8: de día los botones suaves quedaban celeste claro (--accent-soft de día, #DBE5F1)
+   con letra crema, casi invisibles. Se les pone el relleno del bloque de la hoja oscura (rgba(255,255,255,.08), --cr-block de #sheet en vidrio.css).
+   No es parte de lo que Wil vio; es lo mínimo para que «Más» se lea en la versión «estilo». */
+#sheet.set-sh .btn.soft{background:rgba(255,255,255,.08);color:#F6F1E7}
+/* En la misma base, dos colores de día sobre la hoja oscura no se leían (medido con contraste8.py, 390 de día):
+   la ✓ del ejemplo cargado (verde de día #285F55, 1,76:1) y «Borrar todo y empezar de cero» (rojo de día #B3261E, 1,89:1).
+   Pasan a su tono de noche, que ya existe (--cr-green #A8D4C8 y --cr-red #F47C7C de noche; el mismo arreglo de vidrio-gasto-estados.css). */
+#sheet .demo-list .row-btn>.ok{color:#A8D4C8}
+#sheet.set-sh .door.danger{color:#F47C7C}

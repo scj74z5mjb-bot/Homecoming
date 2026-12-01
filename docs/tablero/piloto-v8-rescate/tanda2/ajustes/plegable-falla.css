@@ -1,0 +1,15 @@
+/* Fallas a propósito para ver fallar plegable-medir.js (PLEG_FALLA=tanda2/ajustes/plegable-falla.css). Se carga después de plegable.css. */
+/* 1. la flecha casi invisible (3:1 de lo que no es texto) */
+html[data-ajustes-plegable] body.set-mode #view .aj-cab::after{opacity:.12!important}
+/* 2. sin anillo de foco */
+html[data-ajustes-plegable] body.set-mode #view .aj-cab:focus-visible{outline:none!important}
+/* 3. el encabezado de «Ayuda» chico (toque < 44) */
+html[data-ajustes-plegable] body.set-mode #view #ajCab-ayuda{min-height:0!important;padding:4px 0!important}
+/* 4. el cuerpo de «Tus datos» se ve aunque esté cerrado */
+html[data-ajustes-plegable] body.set-mode #view #ajCuerpo-datos[hidden]{display:block!important}
+/* 5. con todo abierto falta «Contanos» (no se pierde nada) */
+html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo [data-action=fb-sheet]{display:none!important}
+/* 6. «Preferencias» se sale por la derecha */
+html[data-ajustes-plegable] body.set-mode #view #ajCab-app{margin-left:60px!important}
+/* 7. el texto de «Tus números» oscuro sobre la hoja oscura (contraste de texto) */
+html[data-ajustes-plegable] body.set-mode #view #ajCab-num{color:#3A3F4E!important}

@@ -1,0 +1,145 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/al/p/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "anotar-lugar-v8.html",
+ "title": "Dónde vive Anotar",
+ "h1": "Dónde vive «Anotar» y qué botones repetidos se quitan",
+ "intro": [
+  "Aprobaste el atajo «Anotar» y dijiste que «nos ayuda a colapsar un montón de… Anotar que se ha tirado por toda la aplicación». Te debía qué botones repetidos se quitan.",
+  "Hay tres versiones. Cambia dónde está «Anotar» y qué botones salen. Ninguna función cambia."
+ ],
+ "secciones": [
+  {
+   "h": "Las tres versiones",
+   "p": "Recomiendo «Anotar en la barra»: deja «Anotar» a la mano en las cuatro pestañas. «Sin repetidos» ahorra poco y deja dos frases de la app nombrando botones que ya no están.",
+   "imgs": [],
+   "lista": [
+    "«Anotar solo en Hoy»: lo que ya aprobaste. No se quita nada.",
+    "«Anotar en la barra»: «Anotar» va en la barra de abajo, en las cuatro pestañas. Salen el acceso redondo «Anotar» de Hoy y la fila «Anotar a mano» de Tu plata.",
+    "«Anotar en la barra, sin repetidos»: lo mismo, y además salen «Agregué» y «Usé» de Progreso."
+   ],
+   "nota": "En las tres se quedan: «Ya pagué» en Hoy, las filas de cada deuda, «Ya lo pagué» en la hoja de un gasto del año y la fila «Lo básico»."
+  },
+  {
+   "h": "En Hoy",
+   "p": "Con la barra, en Hoy queda un solo acceso redondo.",
+   "imgs": [
+    [
+     "a-1-hoy.png",
+     "Pestaña Hoy. A la izquierda, «Anotar solo en Hoy», con dos accesos redondos. A la derecha, «Anotar en la barra», con un acceso redondo y «Anotar» en el centro de la barra de abajo",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "En Tu plata",
+   "p": "Sale la fila «Anotar a mano». Queda a dos toques en vez de uno.",
+   "imgs": [
+    [
+     "a-2-tu-plata.png",
+     "Final de la pestaña Tu plata. A la izquierda, con la fila «Anotar a mano». A la derecha, sin esa fila y con «Anotar» en la barra",
+     "n"
+    ]
+   ],
+   "nota": "Esa fila la pusiste vos ahí. Dijiste: «si pero que esté abajo mejor, arriba está muy atravesado». Con la barra, esa decisión cambia."
+  },
+  {
+   "h": "En Progreso",
+   "p": "Solo en «Anotar en la barra, sin repetidos» salen «Agregué» y «Usé». Quedan a dos toques en vez de uno.",
+   "imgs": [
+    [
+     "a-3-progreso.png",
+     "Bloque «Ahorro de emergencia» de Progreso. A la izquierda, con las filas «Agregué» y «Usé». A la derecha, sin ellas",
+     "n"
+    ]
+   ],
+   "nota": "Dos frases de la app nombran esos botones («Tocá «Agregué» y la barra sube» y un paso del recorrido). Sin los botones, habría que cambiarlas."
+  },
+  {
+   "h": "Cuántos toques",
+   "p": "Contados con toques de verdad, desde cada pestaña.",
+   "imgs": [],
+   "lista": [
+    "Anotar un pago extra desde Deudas, Tu plata o Progreso: 3 toques hoy, 2 con la barra.",
+    "«Anotar a mano» desde Tu plata: 1 toque hoy, 2 con la barra.",
+    "«Agregué» y «Usé» desde Progreso: 1 toque hoy y con la barra, 2 en «sin repetidos».",
+    "Las otras 22 combinaciones quedan igual."
+   ]
+  },
+  {
+   "h": "La forma del botón en la barra",
+   "p": "Tres formas, de día y de noche.",
+   "imgs": [
+    [
+     "a-4-formas.png",
+     "La barra de día con «Anotar» en tres formas: sin círculo, con círculo albaricoque y con círculo oscuro",
+     "n"
+    ],
+    [
+     "a-5-formas-noche.png",
+     "La barra de noche con las mismas tres formas",
+     "n"
+    ]
+   ],
+   "lista": [
+    "«Sin círculo»: la barra crece 6 px (de 63 a 69). Pasa las medidas de contraste. Puede parecer una pestaña más.",
+    "«Círculo albaricoque»: la barra crece 25 px (de 63 a 88). A 320 px crece 17, porque el círculo baja de 48 a 40 px. En Hoy quedan dos botones albaricoque. De día el relleno del círculo se distingue poco de la barra: 1,5 a 1, y la medida pide 3 a 1. El dibujo y el rótulo sí pasan.",
+    "«Círculo oscuro»: la barra crece lo mismo que con el albaricoque. Pasa las medidas. Pesa más que la pestaña elegida. De noche el círculo es claro."
+   ],
+   "nota": "Recomiendo «Sin círculo». El agente que la armó prefiere círculo oscuro de día y albaricoque de noche: cree que sin círculo se confunde con una pestaña. No se ha probado con personas."
+  },
+  {
+   "h": "En el teléfono más angosto",
+   "p": "A 320 px la barra lleva cinco cosas y caben, con la letra en 12 px.",
+   "imgs": [
+    [
+     "a-7-angosto.png",
+     "Pestaña Hoy a 320 px. A la izquierda, «Anotar solo en Hoy», con cuatro pestañas en la barra. A la derecha, «Anotar en la barra», con «Anotar» en el centro",
+     "n"
+    ]
+   ],
+   "nota": "A 320 px, en Progreso, el rótulo de la pestaña elegida pisa la curva de su fondo por 2,9 px. En lo que ya aprobaste la pisa por 1,1 px."
+  },
+  {
+   "h": "Los nombres de las filas",
+   "p": "Con los nombres propuestos cada fila se entiende sola. La línea pequeña queda solo en «Ya pagué», que dice cuál deuda.",
+   "imgs": [
+    [
+     "a-6-nombres.png",
+     "Hoja «¿Qué querés anotar?». A la izquierda, los nombres de hoy, cuatro con una línea pequeña debajo. A la derecha, los nombres propuestos: solo «Ya pagué» conserva la línea pequeña y la hoja queda más corta",
+     "n"
+    ]
+   ],
+   "lista": [
+    "«Ya lo pagué» pasa a «Pagué un gasto del año». Es texto nuevo. En inglés, «I paid a yearly expense».",
+    "«Anotar a mano» pasa a «Anotar un gasto». Es texto nuevo. En inglés, «Log an expense». Otra salida: la app ya tiene «Anotá un gasto» en el PRO, y usar esa no suma texto.",
+    "«Agregué» pasa a «Agregué a mi ahorro» y «Usé» a «Usé mi ahorro». Esos dos ya existen: son los títulos de sus hojas."
+   ]
+  },
+  {
+   "h": "Lo que queda para después de tu voto",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Dos frases de la app dicen «Anotalo en Hoy, en «Anotar un pago extra»». Hay que cambiarlas con cualquiera de las tres versiones. Te las traigo escritas.",
+    "Con la barra, el acceso que queda en Hoy puede ir como círculo o como fila. Te lo muestro dibujado.",
+    "Para esa curva hay una propuesta medida: esquinas de 12 px en la pestaña elegida. El rótulo queda a 6,5 px de la curva. Mejora, pero no llega a los 8 px. Te la muestro dibujada si elegís la barra."
+   ]
+  },
+  {
+   "h": "Cómo se midió y qué falta",
+   "p": "Todo se midió en la maqueta, no en la app.",
+   "imgs": [],
+   "lista": [
+    "Toques: 84 de 84 casos.",
+    "La barra con círculo albaricoque: 288 de 288 casos en el estado normal y 432 de 432 en los otros estados. Lo volví a medir después del último arreglo.",
+    "«Sin círculo»: 40 de 40 medidas. Contraste del dibujo, 18 de 18; del rótulo, 18 de 18.",
+    "El rótulo de la pestaña elegida se salía de su fondo de 320 a 402 px. Lo vi en las capturas; las pruebas no lo veían. Con una prueba nueva (9 anchos, 4 pestañas, español e inglés, tres formas): 165 de 216 antes del arreglo y 216 de 216 después. Esa prueba mide la caja del fondo, no su curva.",
+    "Con círculo, a 320 px no cabe el círculo de 48 px. Ahí baja a 40 px, en español y en inglés.",
+    "No se midió con el PRO encendido. La hoja en inglés no se dibujó.",
+    "Quién hizo qué: la maqueta y las pruebas son de un agente. Yo revisé las imágenes y pedí seis cambios. Pasó por una revisión independiente y corregí lo que halló.",
+    "No comprobado en iPhone, en Safari, con VoiceOver ni en el visor de claude.ai."
+   ]
+  }
+ ]
+}

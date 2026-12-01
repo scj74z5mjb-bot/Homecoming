@@ -1,0 +1,8 @@
+{
+ "n": 10,
+ "fallas": [
+  "a 600 ms falta línea o tope: {\"t\":600,\"tramos\":[0.666667,0.541667,0.416667,0.291667],\"tope\":1,\"anima\":true,\"n\":5,\"fin\":1237.5}",
+  "el tope llega antes que la línea: [[0,0],[100,0],[200,0],[300,0],[400,0],[500,0.488349],[600,1]]",
+  "el movimiento dura 1237.5 ms (tope: 600)"
+ ]
+}

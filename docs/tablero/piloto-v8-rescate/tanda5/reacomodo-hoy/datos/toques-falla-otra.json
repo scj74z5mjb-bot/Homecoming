@@ -1,0 +1,122 @@
+[
+ {
+  "fn": "Hoja «Pagos de este mes»",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja «Pagos de este mes»",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja «Pagos de este mes»",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de una deuda que falta pagar (Carro)",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de una deuda que falta pagar (Carro)",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 2,
+  "despues": 1,
+  "igual": false,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "huellaDespues": {
+   "error": "no se pudo tocar #view .rc-ruta .rc-parada[data-id=d3]"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de una deuda que falta pagar (Carro)",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 2,
+  "despues": 1,
+  "igual": false,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "huellaDespues": {
+   "error": "no se pudo tocar #view .rc-ruta .rc-parada[data-id=d3]"
+  },
+  "errores": []
+ }
+]

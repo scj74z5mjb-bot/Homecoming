@@ -1,0 +1,6 @@
+recorrido hoy-ordenado [["#hoursCard",true,0],["#view .focus-card",true,1],["#untilCard",true,2],[".tabs [data-tab=debts]",true,3]]
+recorrido mes-en-el-camino [["#hoursCard",true,0],["#view .focus-card",true,1],["#untilCard",true,2],[".tabs [data-tab=debts]",true,3]]
+recorrido camino-desde-arriba [["#hoursCard",true,0],["#view .focus-card",true,1],["#untilCard",true,2],[".tabs [data-tab=debts]",true,3]]
+
+en vivo (sabotaje: salto): 37 de 38
+  FALLA · (1) desde arriba, al pagar el último pago el texto de la franja salta: columna 80 → 68 · eje de la marca 54 → 54

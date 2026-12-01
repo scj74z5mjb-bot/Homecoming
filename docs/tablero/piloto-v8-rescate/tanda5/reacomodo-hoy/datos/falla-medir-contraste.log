@@ -1,0 +1,27 @@
+ancho 440 listo 2026-11-14T09:21:31.411Z
+== resultado (sabotaje: contraste) · anchos 440 · temas light, dark · 2 estados
+consola              13 de 13
+fuera-cortado        12 de 12
+espacio-8px          12 de 12
+toques-44            12 de 12
+no-se-pierde         12 de 12
+albaricoque-1        12 de 12
+linea-4px            8 de 8
+paradas=hoja         4 de 4
+contraste-texto      6 de 12
+contraste-graficos   42 de 46
+TODO                 133 de 143
+
+-- contraste-texto: 6 fallas; las primeras:
+  contraste-texto · hoy-ordenado_base_light_440 «Ver los 3 pagos del mes» 1.3 (#C9C3B8 sobre #DCDCF4)
+  contraste-texto · hoy-ordenado_uno-pagado_light_440 «Ver los 3 pagos del mes» 1.3 (#C9C3B8 sobre #DCDCF4)
+  contraste-texto · mes-en-el-camino+todas_base_light_440 «toca pagar el 5» 1.51 (#C9C3B8 sobre #F4ECEC); «toca pagar el 15» 1.59 (#C9C3B8 sobre #F4F4EC); «toca pagar el 20» 1.59 (#C9C3B8 sobre #F4F4EC)
+  contraste-texto · mes-en-el-camino+todas_uno-pagado_light_440 «pagado el 11» 1.59 (#C9C3B8 sobre #F4F4EC); «toca pagar el 15» 1.59 (#C9C3B8 sobre #F4F4EC); «toca pagar el 20» 1.59 (#C9C3B8 sobre #F4F4EC)
+  contraste-texto · mes-en-el-camino_base_light_440 «toca pagar el 15» 1.51 (#C9C3B8 sobre #F4ECEC); «toca pagar el 20» 1.59 (#C9C3B8 sobre #F4F4EC)
+  contraste-texto · mes-en-el-camino_uno-pagado_light_440 «toca pagar el 20» 1.51 (#C9C3B8 sobre #F4ECEC)
+
+-- contraste-graficos: 4 fallas; las primeras:
+  contraste-graficos · mes-en-el-camino+todas_base_light_440 tope 1.11 (#EFE6DA sobre #FDF0E7)
+  contraste-graficos · mes-en-el-camino+todas_uno-pagado_light_440 tope 1.11 (#EFE6DA sobre #FDF0E7)
+  contraste-graficos · mes-en-el-camino_base_light_440 tope 1.1 (#EFE6DA sobre #FDEFE5)
+  contraste-graficos · mes-en-el-camino_uno-pagado_light_440 tope 1.1 (#EFE6DA sobre #FCEFE7)

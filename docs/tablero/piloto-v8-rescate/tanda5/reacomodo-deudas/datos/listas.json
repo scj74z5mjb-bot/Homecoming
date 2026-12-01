@@ -1,0 +1,224 @@
+{
+ "base": {
+  "bloque": {
+   "titulo": "CUÁNTO VA A CADA DEUDA ESTE MES",
+   "filas": [
+    {
+     "nombre": "Tarjeta",
+     "linea": "mínimo ₡55,500 + ₡84,500 · toca pagar el 5",
+     "monto": "₡140,000"
+    },
+    {
+     "nombre": "Préstamo Popular",
+     "linea": "cuota · toca pagar el 15",
+     "monto": "₡165,000"
+    },
+    {
+     "nombre": "Carro",
+     "linea": "cuota · toca pagar el 20",
+     "monto": "₡215,000"
+    }
+   ],
+   "nota": "Suman ₡520,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes»."
+  },
+  "hoja": {
+   "titulo": "Pagos de este mes",
+   "filas": [
+    {
+     "nombre": "Tarjeta",
+     "linea": "toca pagar el 5",
+     "monto": "₡140,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Préstamo Popular",
+     "linea": "toca pagar el 15",
+     "monto": "₡165,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Carro",
+     "linea": "toca pagar el 20",
+     "monto": "₡215,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    }
+   ],
+   "resto": "Pagos de este mes Por pagar ₡520,000 Pagaste ₡0 Tarjeta › toca pagar el 5 ₡140,000 Por pagar Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca pagar el 20 ₡215,000 Por pagar Ya pagué Recordármelos en el calendario Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez.",
+   "botones": [
+    "Ya pagué",
+    "Recordármelos en el calendario"
+   ]
+  }
+ },
+ "pagada": {
+  "bloque": {
+   "titulo": "CUÁNTO VA A CADA DEUDA ESTE MES",
+   "filas": [
+    {
+     "nombre": "Tarjeta",
+     "linea": "pagado el 11",
+     "monto": "₡140,000"
+    },
+    {
+     "nombre": "Préstamo Popular",
+     "linea": "cuota · toca pagar el 15",
+     "monto": "₡165,000"
+    },
+    {
+     "nombre": "Carro",
+     "linea": "cuota · toca pagar el 20",
+     "monto": "₡215,000"
+    }
+   ],
+   "nota": "Suman ₡520,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes»."
+  },
+  "hoja": {
+   "titulo": "Pagos de este mes",
+   "filas": [
+    {
+     "nombre": "Tarjeta",
+     "linea": "pagado el 11",
+     "monto": "₡140,000",
+     "derecha": "✓",
+     "elegible": false
+    },
+    {
+     "nombre": "Préstamo Popular",
+     "linea": "toca pagar el 15",
+     "monto": "₡165,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Carro",
+     "linea": "toca pagar el 20",
+     "monto": "₡215,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    }
+   ],
+   "resto": "Pagos de este mes Por pagar ₡380,000 Pagaste ₡140,000 Tarjeta › pagado el 11 ₡140,000 ✓ Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca pagar el 20 ₡215,000 Por pagar Ya pagué Recordármelos en el calendario Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez.",
+   "botones": [
+    "Ya pagué",
+    "Recordármelos en el calendario"
+   ]
+  }
+ },
+ "ocho": {
+  "bloque": {
+   "titulo": "CUÁNTO VA A CADA DEUDA ESTE MES",
+   "filas": [
+    {
+     "nombre": "Préstamo para la remodelación de la casa de mi mamá",
+     "linea": "cuota · toca pagar el 3",
+     "monto": "₡9,800,000"
+    },
+    {
+     "nombre": "Tarjeta de crédito de la tienda de electrodomésticos",
+     "linea": "mínimo · toca pagar el 5",
+     "monto": "₡42,000"
+    },
+    {
+     "nombre": "Préstamo del carro que usamos para trabajar",
+     "linea": "cuota · toca pagar el 8",
+     "monto": "₡190,000"
+    },
+    {
+     "nombre": "Tarjeta oro",
+     "linea": "mínimo · toca pagar el 12",
+     "monto": "₡98,000"
+    },
+    {
+     "nombre": "Préstamo personal con la cooperativa del trabajo",
+     "linea": "cuota · toca pagar el 15",
+     "monto": "₡88,000"
+    },
+    {
+     "nombre": "Crédito de la mueblería para la sala y el comedor",
+     "linea": "cuota · toca pagar el 18",
+     "monto": "₡36,000"
+    },
+    {
+     "nombre": "Préstamo de mi hermana",
+     "linea": "cuota ₡25,000 + ₡84,500 · toca pagar el 22",
+     "monto": "₡109,500"
+    },
+    {
+     "nombre": "Tarjeta",
+     "linea": "mínimo · toca pagar el 27",
+     "monto": "₡61,000"
+    }
+   ],
+   "nota": "Suman ₡10,424,500, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 8 pagos del mes»."
+  },
+  "hoja": {
+   "titulo": "Pagos de este mes",
+   "filas": [
+    {
+     "nombre": "Préstamo para la remodelación de la casa de mi mamá",
+     "linea": "toca pagar el 3",
+     "monto": "₡9,800,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Tarjeta de crédito de la tienda de electrodomésticos",
+     "linea": "toca pagar el 5",
+     "monto": "₡42,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Préstamo del carro que usamos para trabajar",
+     "linea": "toca pagar el 8",
+     "monto": "₡190,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Tarjeta oro",
+     "linea": "toca pagar el 12",
+     "monto": "₡98,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Préstamo personal con la cooperativa del trabajo",
+     "linea": "toca pagar el 15",
+     "monto": "₡88,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Crédito de la mueblería para la sala y el comedor",
+     "linea": "toca pagar el 18",
+     "monto": "₡36,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Préstamo de mi hermana",
+     "linea": "toca pagar el 22",
+     "monto": "₡109,500",
+     "derecha": "Por pagar",
+     "elegible": true
+    },
+    {
+     "nombre": "Tarjeta",
+     "linea": "toca pagar el 27",
+     "monto": "₡61,000",
+     "derecha": "Por pagar",
+     "elegible": true
+    }
+   ],
+   "resto": "Pagos de este mes Por pagar ₡10,424,500 Pagaste ₡0 Préstamo para la remodelación de la casa de mi mamá › toca pagar el 3 ₡9,800,000 Por pagar Tarjeta de crédito de la tienda de electrodomésticos › toca pagar el 5 ₡42,000 Por pagar Préstamo del carro que usamos para trabajar › toca pagar el 8 ₡190,000 Por pagar Tarjeta oro › toca pagar el 12 ₡98,000 Por pagar Préstamo personal con la cooperativa del trabajo › toca pagar el 15 ₡88,000 Por pagar Crédito de la mueblería para la sala y el comedor › toca pagar el 18 ₡36,000 Por pagar Préstamo de mi hermana › toca pagar el 22 ₡109,500 Por pagar Tarje",
+   "botones": [
+    "Ya pagué",
+    "Recordármelos en el calendario"
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+FALLA los mismos datos que las cajitas de la v8: 16 de 80 [{"ib":"base·extra·300000·440·respuesta-grande","v8":["Terminás antes ¦ 1 mes ¦ ","Menos intereses ¦ ₡245,411 ¦ "],"capa":["Terminás antes ¦ 1 mes ¦ "]},{"ib":"base·extra·300000·440·respuesta-arriba·deslizador","v8":["Terminás antes ¦ 1 mes ¦ ","Menos intereses ¦ ₡245,411 ¦ "],"capa":["Terminás antes ¦ 1 mes ¦ "]},{"ib":"base·extra·1250000·440·respuesta-grande","v8":["Terminás antes ¦ 4 meses ¦ ","Menos intereses ¦ ₡873,353 ¦ "],"capa":["Terminás antes ¦ 4 meses ¦ "]}]
+OK    la respuesta grande es la que toca: 80 de 80
+OK    ningún texto que la v8 no pinte: 88 de 88
+FALLA ningún texto de la v8 se pierde: 24 de 88 [{"ib":"base·extra·300000·440·respuesta-grande","faltan":["Menos intereses","₡245,411"]},{"ib":"base·extra·300000·440·respuesta-arriba·deslizador","faltan":["Menos intereses","₡245,411"]},{"ib":"base·extra·1250000·440·respuesta-grande","faltan":["Menos intereses","₡873,353"]}]
+OK    nada fuera de la pantalla: 88 de 88
+OK    toques de 44 o más: 88 de 88
+OK    8 px o más entre bloques: 88 de 88
+OK    «La respuesta arriba» lleva deslizador: 40 de 40
+OK    el deslizador da lo mismo que escribir: 36 de 36
+OK    sin cajitas en la v8, la capa no inventa respuesta: 8 de 8
+errores de consola: 0
+salida 1

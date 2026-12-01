@@ -1,0 +1,3 @@
+/* Falla a propósito 2 (FALLA=falla2.css): el dibujo se esconde en todas las versiones. En «al-lado» y «aprobada» tiene que salir
+   «NO IGUAL A LA 7.114: faltan dibujo: …» (lista de permitidos vacía) y «el dibujo no se ve». */
+#sheet #sheetBody>.card-art{display:none!important}

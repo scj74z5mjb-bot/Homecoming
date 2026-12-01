@@ -1,0 +1,6 @@
+FALLA (deuda2-falla): 5 fallas en 2 de 2 casos
+deuda-base-390-dia: sin su espacio (< 8 px) ["«Sus datos» a 0.0 px del borde left de .dv","«Cambiar» a 0.0 px del borde right de .dv","«Tasa al año» a 0.0 px del borde left de .dv","«36%» a 0.0 px del borde right de .dv","«Pago mínimo» a 0.0 px del borde left de .dv","«₡55,500» a 0.0
+deuda-base-390-dia: regla 4: 2 cajas (máx 1) ["dv «Sus datosCambiarSald»","runway «Saldo₡620,000»"]
+deuda-base-390-dia: el dato «₡620,000» (17) no es el único más grande (máx 22: ["Tarjeta"])
+quincena-pro-390-dia: «Queda» no va en 17/700 ["400/17px","400/17px","400/17px","400/17px"]
+quincena-pro-390-dia: entre las dos quincenas 80 px (debe 24)

@@ -1,0 +1,8 @@
+OK    cada fila de «Tu mes» lleva su barra: 32 de 32
+OK    «Te llega al mes» va llena: 32 de 32
+OK    el pedazo empieza donde terminó la fila de arriba (±1 px): 132 de 132
+OK    el ancho del pedazo sale del monto de su fila (±1 px; mínimo 4): 132 de 132
+OK    lo que te llega menos las filas da el número de arriba: 32 de 32
+OK    una fila sin plata para ella no pinta nada: 4 de 4
+errores de consola: 0
+salida 0

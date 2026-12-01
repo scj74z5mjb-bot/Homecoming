@@ -1,0 +1,29 @@
+/* Capa de maqueta del reacomodo de «Revisar mi plan paso a paso». Ver reac.js. Todo cuelga de html[data-reac] y de #view>section.wiz. Solo tokens que ya existen. */
+html[data-reac] #view>section.wiz .rv-fuera{display:none!important}
+
+/* ---------- «Tus deudas primero»: paso 1 al revisar. La lista primero; el formulario vacío queda detrás de «+ Agregar una deuda» */
+html[data-reac] #view>section.wiz.rv-lista>div:not(.wz-list):not(.eyebrow),
+html[data-reac] #view>section.wiz.rv-lista>#wMinH,
+html[data-reac] #view>section.wiz.rv-lista>[data-action=wiz-add]{display:none!important}
+html[data-reac] #view>section.wiz.rv-lista .wz-list>.hint:first-child{display:none}            /* «Ya anotaste:» sale: el título ya dice «Tus deudas» */
+html[data-reac] #view>section.wiz.rv-lista .wz-list>.hint:first-child+.wz-item{border-top:0}
+html[data-reac] #view>section.wiz.rv-lista .wz-list{margin-top:16px;padding:4px 20px 12px}
+html[data-reac] #view>section.wiz.rv-lista .wz-item{min-height:64px}
+html[data-reac] #view>section.wiz.rv-lista .wz-ed{min-height:64px}
+html[data-reac] #view>section.wiz.rv-lista .wz-ed>span{flex:1;display:flex;flex-direction:column;gap:2px}
+html[data-reac] #view>section.wiz.rv-lista .rv-pt{display:none}
+html[data-reac] #view>section.wiz.rv-lista .rv-n{font:500 17px/24px var(--cr-ui,var(--ui));color:var(--cr-ink,var(--text))}
+html[data-reac] #view>section.wiz.rv-lista .rv-m{font:400 15px/20px var(--cr-ui,var(--ui));color:var(--cr-muted,var(--muted));font-variant-numeric:tabular-nums}
+/* «+ Agregar una deuda»: la misma fila de acción de Deudas */
+html[data-reac] #view>section.wiz .rv-add{display:flex;align-items:center;width:100%;min-height:52px;margin:8px 0 0;padding:0 20px;background:none;border:0;text-align:left;color:var(--cr-indigo,var(--accent));font:600 17px/24px var(--cr-ui,var(--ui));cursor:pointer}
+html[data-reac] #view>section.wiz.rv-lista>[data-action=wiz-next].rv-principal{margin-top:24px}
+
+/* ---------- «El plan primero»: el resumen es la pantalla de revisar; cada parte lleva su «Cambiar» */
+html[data-reac="plan-primero"] #view>section.wiz.rv-plan .wz-card.wz-starts.rv-fila{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+html[data-reac="plan-primero"] #view>section.wiz.rv-plan .wz-card.wz-starts.rv-fila>.wz-k{grid-column:1;grid-row:1;margin:0}
+html[data-reac="plan-primero"] #view>section.wiz.rv-plan .wz-card.wz-starts.rv-fila>.wz-v{grid-column:1;grid-row:2;margin:0}
+html[data-reac="plan-primero"] #view>section.wiz.rv-plan .wz-card.wz-starts.rv-fila>.rv-cambiar{grid-column:2;grid-row:1 / span 2}
+html[data-reac="plan-primero"] #view>section.wiz.rv-plan .rv-cambiar{min-height:44px;margin:0;padding:0 8px;border:0;background:none;color:var(--cr-indigo,var(--accent));font:600 15px/20px var(--cr-ui,var(--ui));border-radius:0;cursor:pointer}
+html[data-reac="plan-primero"] #view>section.wiz.rv-plan .wz-card.wz-fund{align-items:center}
+html[data-reac="plan-primero"] #view>section.wiz.rv-plan .wz-card.wz-fund>.rv-cambiar{margin-left:auto}
+html[data-reac="plan-primero"] #view>section.wiz.rv-plan .wz-rows+.rv-add{margin:0 0 16px;padding:0 20px}

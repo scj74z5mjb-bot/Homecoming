@@ -1,0 +1,65 @@
+/* Tanda 5 · el recorrido · maqueta. Solo tokens que ya existen (--cr-indigo, --cr-apri); espacios 4·8·12·16; radios 999 y los de la marca
+   (los mismos de .rc-marca, la marca del camino de Deudas, a escala). Nada de esto se ve en «El mismo recorrido, al día»: ahí la tarjeta es la de hoy. */
+
+/* ===================== «Un solo recorrido, por paradas» (data-rec=paradas) ===================== */
+/* la cuenta «2 de 6» ya no se ve: la dice la línea de paradas (y el lector de pantalla la lee como nombre del dibujo); los puntos de hoy salen */
+html[data-rec=paradas] .tour.rec-viaje .tour-n{display:none}
+html[data-rec=paradas] .tour.rec-viaje .tour-dots{display:none}
+/* el hueco del dibujo (#tourArt, vacío desde que la tarjeta no lleva arte) flota a la derecha y a 320 empujaba la línea 54 px hacia abajo */
+html[data-rec=paradas] .tour.rec-viaje .tour-art{display:none}
+/* la línea: cinco paradas en el orden de la barra de abajo y, al final, la marca (la casa). Vistas: llenas y con tramo seguido.
+   La de ahora: más grande, con aro (como la parada resaltada del camino). Las que faltan: huecas y con tramo punteado. */
+.tour .rec-linea{display:block;height:20px;margin:0 0 12px;line-height:0}
+.tour .rec-linea svg{display:block;overflow:visible}
+.tour .rec-linea .rec-p{fill:none;stroke:var(--cr-indigo);stroke-width:2}
+.tour .rec-linea .rec-p.vista,.tour .rec-linea .rec-p.ahora{fill:var(--cr-indigo);stroke:none}
+.tour .rec-linea .rec-aro{fill:none;stroke:var(--cr-indigo);stroke-width:2}
+.tour .rec-linea .rec-t{stroke:var(--cr-indigo);stroke-width:2;stroke-dasharray:4 4}
+.tour .rec-linea .rec-t.llena{stroke-dasharray:none}
+.tour .rec-linea .rec-tallo{fill:var(--cr-indigo)}
+.tour .rec-linea .rec-puerta{fill:var(--cr-apri)}
+/* tarjeta compacta (pantallas bajas): la línea va arriba, sola en su renglón */
+.tour.cmp .rec-linea{grid-column:1/-1;grid-row:1;margin:0 0 8px}
+.tour.cmp.rec-viaje h3{grid-row:2}.tour.cmp.rec-viaje p{grid-row:3}.tour.cmp.rec-viaje .btnrow{grid-row:4;grid-column:1/-1}
+/* cambio de pestaña dentro del recorrido: la ventana queda apagada mientras la pestaña entra (el !important le gana al fundido que la app
+   vuelve a lanzar al dar el paso; se quita cuando ese fundido ya terminó) */
+#tourLayer .tour-c,#tourLayer .tour-e,#tourLayer #tourVeil{transition:opacity 120ms linear}
+#tourLayer.rec-cruza .tour-c,#tourLayer.rec-cruza .tour-e{opacity:0!important}
+#tourLayer.rec-cruza #tourVeil{opacity:1!important}
+@media (prefers-reduced-motion:reduce){#tourLayer .tour-c,#tourLayer .tour-e,#tourLayer #tourVeil{transition:none}}
+
+/* ===================== las dos propuestas ===================== */
+/* ya venía así en la v8 de hoy (espacio-lib: 6 px): los puntos de la tarjeta, pegados entre sí. Con la capa, 8 px («todo con su espacio») */
+html[data-rec] .tour .tour-dots{gap:8px}
+
+/* Variante por votar: <html data-rec-nombre="1">. El nombre del lugar al lado de la línea, con la letra del contador de hoy (.tour-n). */
+html[data-rec=paradas][data-rec-nombre="1"] .tour.rec-viaje .rec-linea{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html[data-rec=paradas][data-rec-nombre="1"] .tour.rec-viaje .rec-linea .tour-n.rec-donde{display:block;margin:0;line-height:20px;white-space:nowrap;grid-column:auto;grid-row:auto}
+
+/* ===================== «El recorrido en la barra» (data-rec=barra) ===================== */
+/* Sin tarjeta flotante: #tour es una franja fija, 8 px encima de la barra (--rec-dock lo pone reac.js con el borde de arriba de la barra).
+   Adentro: título, la frase, «Saltar» y «Siguiente» (44 px) y, pegado a la barra, el riel: un punto encima de cada lugar, unidos por la línea del camino.
+   Solo tokens que ya existen (--cr-indigo, --cta). La franja no se mueve ni se apaga entre pasos: cambia el texto. */
+html[data-rec=barra] .tour.rec-barra{position:fixed!important;top:auto!important;bottom:var(--rec-dock,92px)!important;display:flex!important;flex-direction:column;align-items:stretch!important;padding:12px 16px 8px!important;border-radius:18px}
+html[data-rec=barra] .tour.rec-barra:not(.out){opacity:1!important}
+html[data-rec=barra] .tour.ghost{display:none!important}
+html[data-rec=barra] .tour.rec-barra .tour-n,html[data-rec=barra] .tour.rec-barra .tour-dots,html[data-rec=barra] .tour.rec-barra .tour-art{display:none!important}
+html[data-rec=barra] .tour.rec-barra h3{font-size:1.125rem;line-height:1.25;margin:0 0 4px}
+html[data-rec=barra] .tour.rec-barra p{margin:0;line-height:1.4}
+html[data-rec=barra] .tour.rec-barra .btnrow{display:flex!important;flex-wrap:nowrap;gap:8px;margin:12px 0 0!important;justify-content:stretch}
+html[data-rec=barra] .tour.rec-barra .btnrow .btn{flex:1 1 0!important;min-width:0!important;min-height:44px!important;padding:9px 12px!important;white-space:nowrap}
+html[data-rec=barra] .tour.rec-barra .rec-linea{order:9;display:block;height:20px;margin:12px 0 0!important;line-height:0}
+/* la barra queda a la vista, encima de la capa oscura: sus cinco lugares son las paradas */
+html[data-rec=barra] body.rec-b .tabs{z-index:30}
+/* encima de lo oscuro el vidrio se vería gris: va con el fondo liso que la app ya usa cuando no hay transparencia (--cr-glass-solid) */
+html[data-rec=barra] body.rec-b .tabs{background:var(--cr-glass-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* «Anotar» no es pestaña: cuando es la parada, lleva un aro (el color del marco de la ventana) y la página entera queda oscura */
+html[data-rec=barra] .tabs .tab.rec-aqui{outline:2px solid var(--cta);outline-offset:-2px;border-radius:16px}
+html[data-rec=barra] #tourLayer.rec-en-barra .tour-c,html[data-rec=barra] #tourLayer.rec-en-barra .tour-e{opacity:0!important}
+html[data-rec=barra] #tourLayer.rec-en-barra #tourVeil{opacity:1!important}
+/* al cambiar de pestaña la ventana se apaga de una vez (sin los 120 ms): la pestaña nueva no se ve por la ventana vieja */
+html[data-rec=barra] #tourLayer .tour-c,html[data-rec=barra] #tourLayer .tour-e,html[data-rec=barra] #tourLayer #tourVeil{transition:none}
+/* y mientras cambia, lo oscuro es parejo y cubre la pantalla entera (el mismo oscuro de la capa de la app): la página nueva puede ser más larga o más corta que la capa vieja */
+html[data-rec=barra] #tourLayer.rec-cruza{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:100%!important;background:rgba(12,15,24,.62)}
+html[data-rec=barra] #tourLayer.rec-cruza .tour-block{opacity:0!important}
+html[data-rec=barra] #tourLayer.rec-cruza #tourVeil{opacity:0!important}

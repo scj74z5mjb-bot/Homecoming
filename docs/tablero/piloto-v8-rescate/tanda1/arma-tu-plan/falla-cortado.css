@@ -1,0 +1,3 @@
+/* FALLA A PROPÓSITO (aparte de falla.css, porque las fallas de falla.css se tapan entre sí): el nombre de cada deuda anotada vuelve a la regla
+   de la 7.114 (un renglón, cortado con «…»). Tiene que salir «cortado» y «encimado» en medir.js. */
+#view>section.wiz .wz-item span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}

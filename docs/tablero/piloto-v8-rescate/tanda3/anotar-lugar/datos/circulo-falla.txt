@@ -1,0 +1,23 @@
+tinta        18 de 36 ≥ 3:1 · peor circulo de día 11.61:1 (#252B3A/#EEE8DF) · dibujo de día 2.02:1 (#53596A/#252B3A) · circulo de noche 13.17:1 (#F6F1E7/#232737) · dibujo de noche 1.34:1 (#CFD2DC/#F6F1E7)
+tinta · espacio y toques en la barra: 24 de 24 sin falla · capturas 0
+
+FALLA: 18
+tinta-dia-320: dibujo 2.02:1 (mín 3) #53596A sobre #252B3A
+tinta-dia-360: dibujo 2.02:1 (mín 3) #53596A sobre #252B3A
+tinta-dia-375: dibujo 2.02:1 (mín 3) #53596A sobre #252B3A
+tinta-dia-390: dibujo 2.02:1 (mín 3) #53596A sobre #252B3A
+tinta-dia-393: dibujo 2.02:1 (mín 3) #53596A sobre #252B3A
+tinta-dia-402: dibujo 2.02:1 (mín 3) #53596A sobre #252B3A
+tinta-dia-414: dibujo 2.02:1 (mín 3) #53596A sobre #252B3A
+tinta-dia-430: dibujo 2.02:1 (mín 3) #53596A sobre #252B3A
+tinta-dia-440: dibujo 2.02:1 (mín 3) #53596A sobre #252B3A
+tinta-noche-320: dibujo 1.34:1 (mín 3) #CFD2DC sobre #F6F1E7
+tinta-noche-360: dibujo 1.34:1 (mín 3) #CFD2DC sobre #F6F1E7
+tinta-noche-375: dibujo 1.34:1 (mín 3) #CFD2DC sobre #F6F1E7
+tinta-noche-390: dibujo 1.34:1 (mín 3) #CFD2DC sobre #F6F1E7
+tinta-noche-393: dibujo 1.34:1 (mín 3) #CFD2DC sobre #F6F1E7
+tinta-noche-402: dibujo 1.34:1 (mín 3) #CFD2DC sobre #F6F1E7
+tinta-noche-414: dibujo 1.34:1 (mín 3) #CFD2DC sobre #F6F1E7
+tinta-noche-430: dibujo 1.34:1 (mín 3) #CFD2DC sobre #F6F1E7
+tinta-noche-440: dibujo 1.34:1 (mín 3) #CFD2DC sobre #F6F1E7
+exit 1

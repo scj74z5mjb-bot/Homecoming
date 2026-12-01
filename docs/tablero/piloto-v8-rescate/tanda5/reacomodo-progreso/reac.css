@@ -1,0 +1,194 @@
+/* Tanda 5 · reacomodo de «Progreso» · maqueta (14 nov 2026). Solo tokens que ya existen (--cr-*, --ring-*); letra 17·15·13·12;
+   radios 999·24·12; espacios 4·8·12·16·20·24·32. Se inyecta encima de la v8 real; sin data-reac no hace nada. */
+#view .rp-fuera{display:none!important}
+
+/* ============ lo común a las dos propuestas ============ */
+/* el sticker, con el marcado del álbum (.ach-slot.on > .ach-stk): la cajita y el sticker pegado encima, girado como en el álbum.
+   El tamaño es el de la cajita del álbum (96 × 68); si no caben tres, se achican enteros (como la tira de la 7.81, 96/68) */
+#view .rp-slot{flex:none;width:100%;height:auto;aspect-ratio:96/68;border-radius:12px;background:var(--cr-hoja);border-color:var(--cr-hair)}
+#view .rp-tira{display:grid;grid-template-columns:repeat(3,minmax(0,96px));column-gap:24px;padding:16px 6px 8px}
+/* #stkCard deja de ser una fila suelta: sin la raya ni el margen de .doors */
+#view .cr-hoja #stkCard{margin-top:0;border-top:0}
+#view .cr-hoja #stkCard .door{border-top:0;border-bottom:0;margin:0}
+
+/* ============ «Lo que llevás» (data-reac=lo-que-llevas) ============ */
+/* 1 · «Tus logros» es un bloque: la fila de hoy arriba y, debajo, los últimos stickers ganados. Todo el bloque es el botón que abre el álbum */
+#view .cr-hoja #stkCard.rp-logros{margin:0 0 16px;padding:4px 20px 12px}
+#view .cr-hoja #stkCard.rp-logros .door{flex-wrap:wrap;row-gap:4px;min-height:52px;padding:14px 0 4px}
+#view .cr-hoja #stkCard.rp-logros .door>.dl{font-weight:600}
+#view .cr-hoja #stkCard.rp-logros .rp-tira{flex:0 0 100%}
+/* 2 · «Historial de pagos» es la última fila del bloque «Tus intereses» */
+#view .cr-hoja #intCard #paysRow{margin:0;border-top:0}
+#view .cr-hoja #intCard #paysRow .door{margin-top:0}
+/* 3 · la fila «¿Querés ahorrar? Acá te ayudo» dentro de la hoja «Siguiente paso» (toca la fila de siempre, escondida en Progreso) */
+#sheet .rp-cah{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin:16px 0 0;padding:14px 0;border:0;border-top:1px solid var(--cr-hair);
+  background:none;font:400 17px/24px var(--cr-ui);color:var(--cr-ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sheet .rp-cah .dl{flex:1;min-width:0}
+#sheet .rp-cah .chev{flex:none;margin-right:0;color:var(--cr-muted);font-size:20px;font-weight:400;line-height:24px}
+
+/* ============ «El camino recorrido» (data-reac=camino-recorrido) ============ */
+#view .cr-hoja .rp-camino{padding:8px 20px}
+#view .rp-ruta{position:relative;margin:0;padding:0}
+#view .rp-parada{position:relative}
+/* cada parada: punto · texto · cifra · flecha (la misma rejilla del camino de Deudas) */
+#view .rp-ruta .rp-parada>.row-btn,#view .rp-ruta .rp-cabeza .door{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto auto;column-gap:12px;row-gap:0;align-items:start;
+  width:100%;min-height:52px;margin:0!important;padding:12px 0!important;border:0!important;background:none;text-align:left}
+#view .rp-punto{grid-column:1;grid-row:1;display:block;width:12px;height:12px;border-radius:999px;margin:6px 8px 0;background:var(--rp-c,var(--cr-indigo));position:relative;z-index:1}
+#view .rp-ruta .row-btn>.name{grid-column:2;grid-row:1;min-width:0;overflow-wrap:normal}
+#view .rp-ruta .row-btn>.amt{grid-column:3;grid-row:1;text-align:right;white-space:nowrap}
+#view .rp-ruta .row-btn>.chev{grid-column:4;grid-row:1}
+/* un nombre que no cabe al lado de la cifra (nombres y montos largos a 320): la cifra baja a su renglón, no se parte la palabra */
+#view .rp-ruta .row-btn.rp-apilada>.name{grid-column:2 / 4;overflow-wrap:anywhere}
+#view .rp-ruta .row-btn.rp-apilada>.amt{grid-column:2 / 4;grid-row:2;text-align:left;margin-top:4px}
+/* plata que entró al ahorro: la cifra en verde, como en su hoja; plata que salió: el punto hueco */
+#view .rp-ruta .rp-entra .amt{color:var(--cr-green)}
+#view .rp-ruta .rp-sale .rp-punto{background:transparent;box-shadow:inset 0 0 0 3px var(--rp-c)}
+/* la cabeza: «Tus logros · 8 de 26» y los últimos stickers; punto más grande con su aro */
+#view .rp-cabeza .door>.dl{grid-column:2;grid-row:1;min-width:0;font-weight:600}
+#view .rp-cabeza .door>.val{grid-column:3;grid-row:1}
+#view .rp-cabeza .door>.chev{grid-column:4;grid-row:1}
+#view .rp-cabeza .door>.rp-tira{grid-column:2 / -1;grid-row:2;margin:0 0 4px}
+#view .rp-cabeza .rp-punto{width:16px;height:16px;margin:4px 6px 0;outline:2px solid var(--cr-indigo);outline-offset:3px}
+/* el sticker que trajo una parada (lo guarda el pago o la entrada del ahorro en .gave): debajo de su fila, con su nombre; tocarlo lo abre de cerca */
+#view .rp-gano{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:16px 24px;margin:0 0 12px 40px;padding:8px 6px 0}
+#view .rp-stk{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;max-width:96px;min-width:0;min-height:44px;margin:0;padding:0;border:0;background:none;
+  font:400 13px/18px var(--cr-ui);color:var(--cr-muted);text-align:left;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+#view .rp-stk .rp-slot{width:100%}
+#view .rp-stk .rp-stk-n{overflow-wrap:anywhere}
+#view .rp-stk:focus-visible,#view .rp-pliegue:focus-visible{outline:2px solid var(--cr-indigo);outline-offset:2px;border-radius:12px}
+
+/* la línea: un tramo por parada, del centro de su punto al centro del que sigue; 4 px libres antes y después de cada punto.
+   Entera (no punteada): es camino ya caminado (en Deudas lo que falta va punteado) */
+#view .rp-ruta .rp-parada::before{content:"";position:absolute;left:13px;top:34px;height:calc(100% - 20px);width:0;border-left:2px solid var(--cr-indigo);transform-origin:top;z-index:0}
+#view .rp-ruta .rp-cabeza::before{top:41px;height:calc(100% - 27px)}
+#view .rp-ruta .rp-parada.rp-ultima::before{display:none}
+/* la última a la vista, cuando hay más guardadas: el tramo llega hasta el borde y siguen tres puntos chicos */
+#view .rp-ruta .rp-parada.rp-sigue::before{height:calc(100% - 34px)}
+#view .rp-ruta .rp-cabeza.rp-sigue::before{height:calc(100% - 41px)}
+#view .rp-ruta .rp-plegada{display:none!important}
+
+/* el pie: las dos puertas a las hojas enteras (lo demás, los totales y «Deshacer») */
+#view .rp-pie{position:relative;margin:0 0 0 40px;padding:0}
+#view .rp-pie.rp-mas{padding-top:28px}
+#view .rp-pie.rp-mas::before{content:"";position:absolute;left:-28px;top:4px;width:4px;height:24px;background:radial-gradient(circle,var(--cr-indigo) 0 2px,transparent 2.2px) 0 0/4px 8px repeat-y}
+#view .cr-hoja .rp-pie #paysRow{margin:0;border-top:0}
+#view .cr-hoja .rp-pie .door{margin:0;min-height:52px;padding:14px 0;border-top:1px solid var(--cr-hair)}
+#view .cr-hoja .rp-pie>:first-child.door,#view .cr-hoja .rp-pie>:first-child .door{border-top:0}
+#view .cr-hoja .rp-pie.rp-raya>:first-child.door,#view .cr-hoja .rp-pie.rp-raya>:first-child .door{border-top:1px solid var(--cr-hair)}
+/* sin nada anotado: la frase del diccionario (history_empty), en gris, en la columna del texto */
+#view .rp-vacio{margin:0 0 12px 40px;font:400 15px/22px var(--cr-ui);color:var(--cr-muted)}
+/* variante por votar (data-reac-resto=otras): «Ver las otras {n}» abre el resto ahí mismo */
+#view .rp-pliegue{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:52px;margin:0;padding:8px 0 8px 40px;border:0;background:none;text-align:left;
+  font:600 15px/22px var(--cr-ui);color:var(--cr-indigo);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view .rp-pliegue .rp-puntos{position:absolute;left:12px;top:14px;width:4px;height:24px;background:radial-gradient(circle,var(--cr-indigo) 0 2px,transparent 2.2px) 0 0/4px 8px repeat-y}
+#view .rp-pliegue .rp-abajo{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 0 0 4px}
+
+/* ============ «Todo un camino» (data-reac=todo-un-camino) · ronda 3: un bloque, un camino con «Hoy» en medio ============ */
+/* Una sola rejilla en todo el bloque: marca 28 · texto · cifra · flecha 12, con 12 px entre columnas. Un borde izquierdo (el texto, a 40 px)
+   y uno derecho para cifras y barra (a 24 px del borde, donde empieza la columna de la flecha). Sin movimiento propio. */
+html[data-reac="todo-un-camino"] #view .cr-hoja .rt-todo{padding:8px 20px 12px}
+html[data-reac="todo-un-camino"] #view .rt-ruta{position:relative;margin:0;padding:0}
+html[data-reac="todo-un-camino"] #view .rt-parada,html[data-reac="todo-un-camino"] #view .rt-hoy{position:relative}
+html[data-reac="todo-un-camino"] #view .rt-todo .chev{width:12px;margin:0;text-align:right}
+/* lo hecho: punto lleno · nombre · cifra · flecha; debajo, qué fue y cuándo («Pagado · 15 de setiembre») */
+html[data-reac="todo-un-camino"] #view .rt-hecha>.row-btn{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto 12px;column-gap:12px;row-gap:0;align-items:start;width:100%;min-height:52px;margin:0!important;padding:12px 0!important;border:0!important;background:none;text-align:left}
+html[data-reac="todo-un-camino"] #view .rt-punto{grid-column:1;grid-row:1;display:block;width:12px;height:12px;border-radius:999px;margin:6px 8px 0;background:var(--rt-c,var(--cr-indigo));position:relative;z-index:1}
+html[data-reac="todo-un-camino"] #view .rt-punto.rt-hueco{background:transparent;box-shadow:inset 0 0 0 3px var(--rt-c,var(--cr-indigo))}
+html[data-reac="todo-un-camino"] #view .rt-hecha>.row-btn>.name{grid-column:2;grid-row:1;min-width:0;overflow-wrap:normal}
+html[data-reac="todo-un-camino"] #view .rt-n{display:block;font:400 17px/24px var(--cr-ui);color:var(--cr-ink)}
+html[data-reac="todo-un-camino"] #view .rt-hecha>.row-btn>.amt{grid-column:3;grid-row:1;text-align:right;white-space:nowrap}
+html[data-reac="todo-un-camino"] #view .rt-hecha>.row-btn>.chev{grid-column:4;grid-row:1}
+html[data-reac="todo-un-camino"] #view .rt-cuando{display:block;overflow:hidden;margin:0!important;font:400 15px/20px var(--cr-ui)!important;color:var(--cr-muted)}
+/* el «·» entre las dos partes va en CSS, como en «Tu lista»: si la segunda baja de renglón, el punto no queda colgando */
+html[data-reac="todo-un-camino"] #view .rt-cdi{display:flex;flex-wrap:wrap;margin-left:-.9em}
+html[data-reac="todo-un-camino"] #view .rt-cdi>*{position:relative;margin-left:.9em}
+html[data-reac="todo-un-camino"] #view .rt-cdi>*+*::before{content:"·";position:absolute;left:-.6em;font-weight:400;color:var(--cr-muted)}
+html[data-reac="todo-un-camino"] #view .rt-hecha>.row-btn>.rt-cuando{grid-column:2 / 4;grid-row:2}
+html[data-reac="todo-un-camino"] #view .rt-ok{font-weight:600;color:var(--cr-ink)}
+html[data-reac="todo-un-camino"] #view .rt-entra .amt{color:var(--cr-green)}
+/* una sola regla por pantalla: si un nombre no cabe al lado de su cifra, la cifra baja en todas las filas de lo hecho */
+html[data-reac="todo-un-camino"] #view .rt-apila .rt-hecha>.row-btn>.name{grid-column:2 / 4;overflow-wrap:anywhere}
+html[data-reac="todo-un-camino"] #view .rt-apila .rt-hecha>.row-btn>.amt{grid-column:2 / 4;grid-row:2;text-align:left}
+html[data-reac="todo-un-camino"] #view .rt-apila .rt-hecha>.row-btn>.rt-cuando{grid-row:3}
+/* hoy: la pastilla sobre la línea y, en la columna del texto, lo que tenés hoy */
+html[data-reac="todo-un-camino"] #view .rt-hoy{padding:8px 0 4px;--f:36px}
+html[data-reac="todo-un-camino"] #view .rt-pill{display:inline-block;position:relative;z-index:1;min-width:52px;margin:0 0 0 14px;padding:4px 10px;border-radius:999px;background:var(--cr-indigo);color:var(--cr-hoja);font:700 13px/20px var(--cr-ui);text-align:center;transform:translateX(-50%)}
+html[data-reac="todo-un-camino"] #view .rt-grupo{margin:0 0 0 40px}
+html[data-reac="todo-un-camino"] #view .rt-grupo>*+*{border-top:1px solid var(--cr-hair)}
+/* un total: rótulo, cifra grande, línea chica y lo que mira hacia adelante. Todo es un solo botón */
+html[data-reac="todo-un-camino"] #view .rt-total{display:grid;grid-template-columns:minmax(0,1fr) 12px;column-gap:12px;align-items:center;width:100%;margin:0;padding:12px 0;border:0;background:none;text-align:left;font:inherit;color:var(--cr-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html[data-reac="todo-un-camino"] #view .rt-total>*{grid-column:1;min-width:0}
+html[data-reac="todo-un-camino"] #view .rt-total>.eyebrow{display:block;margin:0 0 4px}
+html[data-reac="todo-un-camino"] #view .rt-big{display:block;font:700 28px/32px var(--cr-num);letter-spacing:-.02em;color:var(--cr-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+html[data-reac="todo-un-camino"] #view .rt-big.rt-big-ch{font:700 22px/28px var(--cr-num);white-space:normal;overflow-wrap:anywhere}
+html[data-reac="todo-un-camino"] #view .rt-sub{display:block;margin:4px 0 0;font:400 15px/20px var(--cr-ui);color:var(--cr-muted)}
+html[data-reac="todo-un-camino"] #view .rt-total>.chev{grid-column:2;grid-row:1 / 3;align-self:center}
+/* «Con tu plan te ahorrás ₡…»: rótulo y monto seguidos, como una frase; igual en todos los anchos */
+html[data-reac="todo-un-camino"] #view .rt-total .runway{display:block!important;min-height:0!important;margin:8px 0 0!important;padding:0!important;border:0!important;font:400 15px/20px var(--cr-ui)!important;color:var(--cr-ink)}
+html[data-reac="todo-un-camino"] #view .rt-total .runway strong{font:600 15px/20px var(--cr-ui)!important;white-space:nowrap}
+html[data-reac="todo-un-camino"] #view .rt-total .fundbar{margin-top:12px}
+html[data-reac="todo-un-camino"] #view .rt-total .fundmarks{margin-bottom:0}
+html[data-reac="todo-un-camino"] #view .rt-total:focus-visible{outline:2px solid var(--cr-indigo);outline-offset:2px;border-radius:12px}
+html[data-reac="todo-un-camino"] #view .rt-ahorro>.body{margin:0 0 12px}
+html[data-reac="todo-un-camino"] #view .rt-ahorro>.btn{margin:0 0 12px}
+/* las filas con flecha del bloque («Siguiente paso», «Tus logros», «Historial de pagos»): la misma rejilla */
+/* el rótulo a la izquierda y el dato a la derecha; si no caben en un renglón, el dato baja (no se parte ninguna palabra); la flecha, fija en su columna */
+html[data-reac="todo-un-camino"] #view .rt-todo .door{display:flex!important;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:0;position:relative;width:100%;min-height:52px;margin:0!important;padding:14px 24px 14px 0!important;border:0!important;text-align:left}
+html[data-reac="todo-un-camino"] #view .rt-todo .door>.dl{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+html[data-reac="todo-un-camino"] #view .rt-todo .door>.val{flex:0 0 auto;margin-left:auto;white-space:nowrap}
+html[data-reac="todo-un-camino"] #view .rt-todo .door>.chev{position:absolute;right:0;top:14px}
+html[data-reac="todo-un-camino"] #view .rt-ahorro>.door{border-top:1px solid var(--cr-hair)!important}
+/* «Siguiente paso»: el dato siempre debajo del rótulo, a la izquierda (a 390 no cabía al lado y a 440 sí: una sola forma en todos los anchos) */
+html[data-reac="todo-un-camino"] #view .rt-ahorro>#savNext>.dl{flex:0 0 100%}
+html[data-reac="todo-un-camino"] #view .rt-ahorro>#savNext>.val{flex:0 0 100%;margin-left:0}
+html[data-reac="todo-un-camino"] #view .rt-ahorro>#savNext>.chev{top:50%;transform:translateY(-50%)}
+html[data-reac="todo-un-camino"] #view .cr-hoja #stkCard.rt-logros{margin:0;border-top:1px solid var(--cr-hair)}
+html[data-reac="todo-un-camino"] #view .rt-logros .rp-tira{flex:0 0 100%;grid-template-columns:repeat(3,minmax(0,64px));column-gap:16px;padding:12px 6px 4px}
+/* la puerta a todo lo anotado, sobre la línea: los tres puntos van dentro del botón */
+html[data-reac="todo-un-camino"] #view .cr-hoja .rt-puerta #paysRow{margin:0;border:0}
+html[data-reac="todo-un-camino"] #view .rt-puerta{--f:38px}
+html[data-reac="todo-un-camino"] #view .rt-puerta .door{padding-left:40px!important}
+html[data-reac="todo-un-camino"] #view .rt-puntos{position:absolute;left:12px;top:14px;display:block;width:4px;height:24px;background:radial-gradient(circle,var(--cr-indigo) 0 2px,transparent 2.2px) 0 0/4px 8px repeat-y}
+/* lo que falta: aro hueco del color de la deuda · nombre · «en 4 meses · mar. 2027» */
+html[data-reac="todo-un-camino"] #view .rt-falta{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-items:start;padding:12px 0}
+html[data-reac="todo-un-camino"] #view .rt-falta>.name{grid-column:2;min-width:0}
+html[data-reac="todo-un-camino"] #view .rt-falta .eyebrow{display:block;margin:0 0 2px}
+html[data-reac="todo-un-camino"] #view .rt-falta .rt-n{overflow-wrap:anywhere}
+html[data-reac="todo-un-camino"] #view .rt-prox{--f:48px}
+html[data-reac="todo-un-camino"] #view .rt-prox .rt-punto{margin-top:24px}
+html[data-reac="todo-un-camino"] #view .rt-prox .rt-n{font-weight:600}
+html[data-reac="todo-un-camino"] #view .rt-falta .rt-cuando b{font-weight:600;color:var(--cr-ink)}
+/* el final: la marca de la casa (las formas de .brand i, como en Deudas) y «Terminás todo en unos N meses.» */
+html[data-reac="todo-un-camino"] #view .rt-fin{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-items:start;padding:12px 0 8px}
+html[data-reac="todo-un-camino"] #view .rt-fin>.name{grid-column:2;min-width:0}
+html[data-reac="todo-un-camino"] #view .rt-marca{grid-column:1;position:relative;display:block;width:24px;height:30px;margin-left:8px}
+html[data-reac="todo-un-camino"] #view .rt-marca::before{content:"";position:absolute;left:0;top:0;width:12px;height:30px;background:var(--cr-indigo);border-radius:3px 3px 6px 3px}
+html[data-reac="todo-un-camino"] #view .rt-marca::after{content:"";position:absolute;left:12px;top:12px;width:12px;height:18px;background:var(--cr-apri);border-radius:3px 8px 3px 3px}
+html[data-reac="todo-un-camino"] #view .rt-fin-t{margin:4px 0 0;font:600 15px/22px var(--cr-ui);color:var(--cr-ink);text-wrap:balance}
+/* las deudas ya pagadas: «Ya se fueron 3 de 3» y las tachadas (el marcado de «Tu lista») */
+html[data-reac="todo-un-camino"] #view .rt-tach{padding:12px 0}
+html[data-reac="todo-un-camino"] #view .rt-fin .rt-tach{padding:4px 0 0}
+html[data-reac="todo-un-camino"] #view .rt-tach .tl-count{display:block;font:600 15px/22px var(--cr-ui);color:var(--cr-ink)}
+html[data-reac="todo-un-camino"] #view .rt-tach .tl-done{margin:8px 0 0;padding:0;border:0}
+/* sin nada anotado: la frase del diccionario (history_empty), en la columna del texto */
+html[data-reac="todo-un-camino"] #view .rt-vacio{margin:8px 0 8px 40px;font:400 15px/22px var(--cr-ui);color:var(--cr-muted)}
+/* la línea: un tramo por parada, del final de su marca (--f) al principio de la que sigue (--np), con 4 px libres. Entera lo caminado; punteada lo que falta */
+html[data-reac="todo-un-camino"] #view .rt-ruta .rt-parada::before,html[data-reac="todo-un-camino"] #view .rt-ruta .rt-hoy::before{content:"";position:absolute;left:13px;top:calc(var(--f,30px) + 4px);height:calc(100% - var(--f,30px) - 8px + var(--np,18px));width:2px;background:repeating-linear-gradient(to bottom,var(--cr-indigo) 0 6px,transparent 6px 10px);z-index:0}
+html[data-reac="todo-un-camino"] #view .rt-ruta .rt-pasado::before{background:var(--cr-indigo)}
+html[data-reac="todo-un-camino"] #view .rt-ruta .rt-ultima::before{display:none}
+/* ---- la versión simple (data-reac-futuro=lista): sin línea, sin puntos, sin «Hoy»; el texto empieza en el borde del bloque */
+html[data-reac="todo-un-camino"] #view .rt-simple .rt-ruta{margin-left:-40px}
+html[data-reac="todo-un-camino"] #view .rt-simple .rt-punto,html[data-reac="todo-un-camino"] #view .rt-simple .rt-puntos{display:none}
+html[data-reac="todo-un-camino"] #view .rt-simple .rt-ruta .rt-parada::before,html[data-reac="todo-un-camino"] #view .rt-simple .rt-ruta .rt-hoy::before{display:none}
+html[data-reac="todo-un-camino"] #view .rt-simple .rt-hoy{padding:0}
+html[data-reac="todo-un-camino"] #view .rt-simple .rt-grupo{border-bottom:1px solid var(--cr-hair)}
+html[data-reac="todo-un-camino"] #view .cr-hoja .rt-simple .rt-lista{margin:0;padding:12px 0 4px;border-radius:0;background:none;box-shadow:none;border-left:0;border-right:0;border-bottom:0}
+
+/* movimiento: al entrar a la pestaña, la línea se dibuja de arriba hacia abajo una sola vez (450 ms repartidos entre las paradas)
+   y los tres puntos del pie llegan al final (450–600 ms). Con «reducir movimiento» aparece ya puesta */
+@media (prefers-reduced-motion:no-preference){
+  #view .rp-ruta.rp-anima .rp-parada::before{animation:rp-traza calc(450ms / var(--n)) linear both;animation-delay:calc(450ms / var(--n) * var(--i))}
+  #view .rp-ruta.rp-anima+.rp-pie.rp-mas::before,#view .rp-ruta.rp-anima .rp-pliegue .rp-puntos{animation:rp-llega 150ms ease-out 450ms both}
+}
+@keyframes rp-traza{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rp-llega{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}

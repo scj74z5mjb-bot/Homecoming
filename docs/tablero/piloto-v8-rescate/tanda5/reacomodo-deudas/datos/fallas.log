@@ -1,0 +1,89 @@
+== FALLA=1
+fuera     0 de 4
+cortado   4 de 4
+encimado  4 de 4
+espacio   4 de 4
+toque     4 de 4
+perdido   4 de 4
+consola   4 de 4
+contraste 4 de 4
+gráficos 2 de 2
+
+FALLAS (primeras 40):
+orden · base · 440 · dark [["fuera",["se desliza a los lados: 480 px","section#planCard.card «TU PLAN ₡520,000 al mes, a tus» 20…480","div#planHead «TU PLAN ₡520,000 al mes, a tus» 40…460","div.eyebrow «TU PLAN» 40…460","p.money «al mes, a tus deudas» 40…460","div#planSum.brk.receipt «Tus pagos ₡435,500 Lo de más ₡» 40…460","div.brk-row «Tus pagos ₡435,500» 40�
+camino · base · 440 · dark [["fuera",["se desliza a los lados: 480 px","section#planCard.card.rc-camino «TU PLAN ₡520,000 al mes, a tus» 20…480","div#planHead «TU PLAN ₡520,000 al mes, a tus» 40…460","div.eyebrow «TU PLAN» 40…460","div#planSum.brk.receipt «Tus pagos ₡435,500 Lo de más ₡» 40…460","div.rc-ruta.rc-anima «Tarjeta Este mes ₡140,000 · mí» 40…460","div
+orden · base · 440 · light [["fuera",["se desliza a los lados: 480 px","section#planCard.card «TU PLAN ₡520,000 al mes, a tus» 20…480","div#planHead «TU PLAN ₡520,000 al mes, a tus» 40…460","div.eyebrow «TU PLAN» 40…460","p.money «al mes, a tus deudas» 40…460","div#planSum.brk.receipt «Tus pagos ₡435,500 Lo de más ₡» 40…460","div.brk-row «Tus pagos ₡435,500» 40�
+salida 1
+== FALLA=2
+fuera     4 de 4
+cortado   0 de 4
+encimado  4 de 4
+espacio   4 de 4
+toque     4 de 4
+perdido   4 de 4
+consola   4 de 4
+contraste 4 de 4
+gráficos 2 de 2
+
+FALLAS (primeras 40):
+orden · base · 440 · light [["cortado",["div.big «₡520,000» ancho 40<140"]]]
+camino · base · 440 · light [["cortado",["div.big «₡520,000» ancho 40<140"]]]
+orden · base · 440 · dark [["cortado",["div.big «₡520,000» ancho 40<140"]]]
+salida 1
+== FALLA=3
+fuera     4 de 4
+cortado   4 de 4
+encimado  4 de 4
+espacio   4 de 4
+toque     4 de 4
+perdido   4 de 4
+consola   4 de 4
+contraste 4 de 4
+gráficos 2 de 2
+
+TODO PASA
+salida 0
+== FALLA=4
+fuera     4 de 4
+cortado   4 de 4
+encimado  4 de 4
+espacio   4 de 4
+toque     0 de 4
+perdido   4 de 4
+consola   4 de 4
+contraste 4 de 4
+gráficos 2 de 2
+
+FALLAS (primeras 40):
+orden · base · 440 · light [["toque",["button.btn.soft «Cuánto va a cada deuda este me» 360.0×31.0","button.btn.soft «Cambiar mi pago» 360.0×31.0","button.btn «¿Y si…?» 360.0×31.0","button.btn.soft «Revisar mi plan paso a paso» 360.0×31.0"]]]
+camino · base · 440 · light [["toque",["button.btn.soft «Cambiar mi pago» 360.0×30.0","button.btn «¿Y si…?» 360.0×31.0","button.btn.soft «Revisar mi plan paso a paso» 360.0×31.0","button.add «+ Agregar una deuda» 360.0×31.0"]]]
+orden · base · 440 · dark [["toque",["button.btn.soft «Cuánto va a cada deuda este me» 360.0×31.0","button.btn.soft «Cambiar mi pago» 360.0×31.0","button.btn «¿Y si…?» 360.0×31.0","button.btn.soft «Revisar mi plan paso a paso» 360.0×31.0"]]]
+salida 1
+== FALLA=5
+fuera     4 de 4
+cortado   4 de 4
+encimado  4 de 4
+espacio   4 de 4
+toque     4 de 4
+perdido   4 de 4
+consola   4 de 4
+contraste 2 de 4
+gráficos 2 de 2
+
+FALLAS (primeras 40):
+contraste camino-base-440-light [["contraste",["«al mes, a tus deudas» 1.31 (mín 4.5) #C9C9C9/#E5E4EF"]]]
+contraste orden-base-440-light [["contraste",["«al mes, a tus deudas» 1.56 (mín 4.5) #C9C9C9/#FBF8F3"]]]
+salida 1
+== FALLA=6
+fuera     4 de 4
+cortado   4 de 4
+encimado  4 de 4
+espacio   4 de 4
+toque     4 de 4
+perdido   4 de 4
+consola   4 de 4
+contraste 4 de 4
+gráficos 2 de 2
+
+TODO PASA
+salida 0

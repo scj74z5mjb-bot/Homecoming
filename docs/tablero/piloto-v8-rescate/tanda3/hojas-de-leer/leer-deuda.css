@@ -1,0 +1,21 @@
+/* Tanda 3b · la hoja de una deuda, versión «saldo arriba». Va DESPUÉS de leer.css. Solo presentación; leer-deuda.js solo cambia
+   espacios por espacios duros dentro de los mismos nodos de texto (ningún texto nuevo, ningún nodo se mueve).
+   Regla 4 de la familia: cajita solo para el dato que importa. Antes había dos bloques llenos de filas («Sus datos» y el historial). */
+
+/* «Sus datos» sin bloque: el rótulo con «Cambiar» a la derecha, como hoy; las filas directo sobre la hoja */
+#sheet#sheet[data-n=hist] .dv{background:none!important;border-radius:0!important;padding:0!important;margin:0 0 24px!important;box-shadow:none!important;border:0!important}
+/* el Saldo (primera fila de sus datos) pasa a la cajita, igual a «AL MES ₡115,000» de «Tus cuotas»: rótulo 12/600 en mayúscula arriba,
+   la cifra 28/700 abajo. Mismo nodo, mismo texto, mismo lugar (primero de sus datos). Es el dato que manda. */
+#sheet#sheet[data-n=hist] #dvRows .runway:first-child{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;background:var(--cr-block)!important;border:0!important;border-radius:24px!important;padding:16px 20px!important;margin:4px 0 8px!important;min-height:0!important}
+#sheet#sheet[data-n=hist] #dvRows .runway:first-child span{font:600 12px/16px var(--cr-ui)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted)!important}
+#sheet#sheet[data-n=hist] #dvRows .runway:first-child strong{font:700 28px/32px var(--cr-num)!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums!important;color:var(--cr-ink)!important;text-align:left}
+/* la fila que sigue a la cajita no lleva raya arriba (la cajita ya separa) */
+#sheet#sheet[data-n=hist] #dvRows .runway:nth-child(2){border-top:0!important}
+
+/* «Historial de pagos»: el rótulo queda; el bloque se va. «₡280,000 / Pagaste en total» a 20/700 (segundo nivel, como en «Tus intereses») */
+#sheet#sheet[data-n=hist] .cr-bloque{background:none!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important;border:0!important}
+#sheet#sheet[data-n=hist] #dhHero .big{font:700 20px/26px var(--cr-num)!important;letter-spacing:-.01em;font-variant-numeric:tabular-nums!important}
+#sheet#sheet[data-n=hist] #dhHero .hint{font:400 15px/20px var(--cr-ui)!important;color:var(--cr-muted)!important}
+
+/* cada pago: la fecha entera (leer-deuda.js le pone espacios duros); lo chico debajo puede bajar de renglón solo entre sus partes */
+#sheet#sheet[data-n=hist] #dhList .row-btn .name small{white-space:normal}

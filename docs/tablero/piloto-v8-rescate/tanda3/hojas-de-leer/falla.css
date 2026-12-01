@@ -1,0 +1,11 @@
+/* Fallas a propósito (FALLA=1 en medir.js): cada renglón tiene que hacer fallar una prueba distinta. */
+#sheet[data-n=month] .mp-r small{display:none!important}                         /* «no se pierde nada»: «Por pagar» escondido */
+#sheet#sheet[data-n=pays] .amt.amt{font-variant-numeric:normal!important}                     /* cifras sin números tabulares */
+#sheet[data-n=intereses] .big~.big,#sheet[data-n=intereses] .mx-hero~.mx-hero .big{font-size:28px!important} /* dos datos del mismo tamaño */
+#sheet[data-n=way] .runway span{color:#53596A!important}                             /* contraste: tinta suave de día sobre la hoja oscura */
+#sheet[data-n=yrlist] .row-btn{min-height:30px!important;height:30px!important;overflow:hidden} /* zona de toque chica (y texto cortado) */
+#sheet.full[data-n=hist]{padding-left:12px!important}                               /* margen distinto de 24 */
+#sheet[data-n=fundlog] .btn:not(.apricot){border-color:rgba(255,255,255,.1)!important} /* borde del botón bajo 3:1 */
+#sheet#sheet[data-n=perday] .mx-day.mx-day{font-size:31px!important}                              /* letra fuera del sistema */
+#sheet[data-n=cuotas] h3{white-space:normal!important;width:60px}                     /* título en dos líneas */
+#sheet#sheet.full[data-n=hist] .dc-dot{margin-right:-6px!important}                   /* todo con su espacio: el cuadrito de color a 2 px de «Azul» */

@@ -1,0 +1,221 @@
+{
+ "fallas": [
+  "aro-noche-320: circulo 1.04:1 (mín 3) #252B3A sobre #242837",
+  "aro-noche-360: circulo 1.13:1 (mín 3) #252B3A sobre #1C2132",
+  "aro-noche-375: circulo 1.12:1 (mín 3) #232938 sobre #1B202F",
+  "aro-noche-390: circulo 1.12:1 (mín 3) #252B3A sobre #1D2230",
+  "aro-noche-393: circulo 1.09:1 (mín 3) #232938 sobre #1D2230",
+  "aro-noche-402: circulo 1.12:1 (mín 3) #252B3A sobre #1D2231",
+  "aro-noche-414: circulo 1.08:1 (mín 3) #252B3A sobre #202534",
+  "aro-noche-430: circulo 1.13:1 (mín 3) #252B3A sobre #1C2130",
+  "aro-noche-440: circulo 1.16:1 (mín 3) #252B3A sobre #1A1F2F"
+ ],
+ "contraste": {
+  "albaricoque": {
+   "n": 36,
+   "ok": 27,
+   "peor": {
+    "circulo de día": {
+     "ratio": 1.49,
+     "color": "#F1B38C",
+     "fondo": "#EEE8DF",
+     "caso": "albaricoque-dia-320"
+    },
+    "dibujo de día": {
+     "ratio": 7.79,
+     "color": "#252B3A",
+     "fondo": "#F1B38C",
+     "caso": "albaricoque-dia-320"
+    },
+    "circulo de noche": {
+     "ratio": 8.07,
+     "color": "#F1B38C",
+     "fondo": "#242837",
+     "caso": "albaricoque-noche-320"
+    },
+    "dibujo de noche": {
+     "ratio": 7.79,
+     "color": "#252B3A",
+     "fondo": "#F1B38C",
+     "caso": "albaricoque-noche-320"
+    }
+   }
+  },
+  "aro": {
+   "n": 36,
+   "ok": 27,
+   "peor": {
+    "circulo de día": {
+     "ratio": 11.44,
+     "color": "#2A303E",
+     "fondo": "#F4EEE4",
+     "caso": "aro-dia-393"
+    },
+    "dibujo de día": {
+     "ratio": 7.79,
+     "color": "#252B3A",
+     "fondo": "#F1B38C",
+     "caso": "aro-dia-320"
+    },
+    "circulo de noche": {
+     "ratio": 1.04,
+     "color": "#252B3A",
+     "fondo": "#242837",
+     "caso": "aro-noche-320"
+    },
+    "dibujo de noche": {
+     "ratio": 7.79,
+     "color": "#252B3A",
+     "fondo": "#F1B38C",
+     "caso": "aro-noche-320"
+    }
+   }
+  },
+  "tinta": {
+   "n": 36,
+   "ok": 36,
+   "peor": {
+    "circulo de día": {
+     "ratio": 11.61,
+     "color": "#252B3A",
+     "fondo": "#EEE8DF",
+     "caso": "tinta-dia-320"
+    },
+    "dibujo de día": {
+     "ratio": 12.56,
+     "color": "#F6F1E7",
+     "fondo": "#252B3A",
+     "caso": "tinta-dia-320"
+    },
+    "circulo de noche": {
+     "ratio": 13.01,
+     "color": "#F6F1E7",
+     "fondo": "#242837",
+     "caso": "tinta-noche-320"
+    },
+    "dibujo de noche": {
+     "ratio": 13.6,
+     "color": "#202532",
+     "fondo": "#F6F1E7",
+     "caso": "tinta-noche-320"
+    }
+   }
+  },
+  "tinta-dia": {
+   "n": 36,
+   "ok": 36,
+   "peor": {
+    "circulo de día": {
+     "ratio": 8.07,
+     "color": "#F1B38C",
+     "fondo": "#242837",
+     "caso": "tinta-dia-noche-320"
+    },
+    "dibujo de día": {
+     "ratio": 7.79,
+     "color": "#252B3A",
+     "fondo": "#F1B38C",
+     "caso": "tinta-dia-noche-320"
+    }
+   }
+  }
+ },
+ "espacio": {
+  "tinta-dia-320-hoy": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-320-deudas": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-320-tu-plata": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-320-progreso": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-390-hoy": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-390-deudas": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-390-tu-plata": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-390-progreso": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-440-hoy": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-440-deudas": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-440-tu-plata": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-dia-440-progreso": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-320-hoy": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-320-deudas": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-320-tu-plata": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-320-progreso": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-390-hoy": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-390-deudas": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-390-tu-plata": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-390-progreso": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-440-hoy": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-440-deudas": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-440-tu-plata": {
+   "espacio": 0,
+   "toques": 0
+  },
+  "tinta-noche-440-progreso": {
+   "espacio": 0,
+   "toques": 0
+  }
+ }
+}

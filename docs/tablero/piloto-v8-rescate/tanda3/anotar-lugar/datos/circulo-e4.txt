@@ -1,0 +1,17 @@
+albaricoque  27 de 36 ≥ 3:1 · peor circulo de día 1.49:1 (#F1B38C/#EEE8DF) · dibujo de día 7.79:1 (#252B3A/#F1B38C) · circulo de noche 8.07:1 (#F1B38C/#242837) · dibujo de noche 7.79:1 (#252B3A/#F1B38C)
+aro          27 de 36 ≥ 3:1 · peor circulo de día 11.44:1 (#2A303E/#F4EEE4) · dibujo de día 7.79:1 (#252B3A/#F1B38C) · circulo de noche 1.04:1 (#252B3A/#242837) · dibujo de noche 7.79:1 (#252B3A/#F1B38C)
+tinta        36 de 36 ≥ 3:1 · peor circulo de día 11.61:1 (#252B3A/#EEE8DF) · dibujo de día 12.56:1 (#F6F1E7/#252B3A) · circulo de noche 13.01:1 (#F6F1E7/#242837) · dibujo de noche 13.6:1 (#202532/#F6F1E7)
+tinta-dia    36 de 36 ≥ 3:1 · peor circulo de día 8.07:1 (#F1B38C/#242837) · dibujo de día 7.79:1 (#252B3A/#F1B38C)
+tinta · espacio y toques en la barra: 24 de 24 sin falla · capturas 0
+
+FALLA: 9
+aro-noche-320: circulo 1.04:1 (mín 3) #252B3A sobre #242837
+aro-noche-360: circulo 1.13:1 (mín 3) #252B3A sobre #1C2132
+aro-noche-375: circulo 1.12:1 (mín 3) #232938 sobre #1B202F
+aro-noche-390: circulo 1.12:1 (mín 3) #252B3A sobre #1D2230
+aro-noche-393: circulo 1.09:1 (mín 3) #232938 sobre #1D2230
+aro-noche-402: circulo 1.12:1 (mín 3) #252B3A sobre #1D2231
+aro-noche-414: circulo 1.08:1 (mín 3) #252B3A sobre #202534
+aro-noche-430: circulo 1.13:1 (mín 3) #252B3A sobre #1C2130
+aro-noche-440: circulo 1.16:1 (mín 3) #252B3A sobre #1A1F2F
+exit 1

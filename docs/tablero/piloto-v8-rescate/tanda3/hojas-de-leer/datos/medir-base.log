@@ -1,0 +1,159 @@
+390 dia largo: 5 hojas · 12 fallas hasta ahora · 45 s
+390 dia base: 9 hojas · 37 fallas hasta ahora · 70 s
+390 dia muchos: 5 hojas · 51 fallas hasta ahora · 91 s
+390 dia vacia: 3 hojas · 58 fallas hasta ahora · 99 s
+390 dia cuotas: 1 hojas · 62 fallas hasta ahora · 107 s
+390 dia pro: 1 hojas · 64 fallas hasta ahora · 115 s
+390 noche largo: 5 hojas · 76 fallas hasta ahora · 159 s
+390 noche base: 9 hojas · 100 fallas hasta ahora · 176 s
+390 noche muchos: 5 hojas · 114 fallas hasta ahora · 205 s
+390 noche vacia: 3 hojas · 121 fallas hasta ahora · 206 s
+390 noche cuotas: 1 hojas · 125 fallas hasta ahora · 221 s
+390 noche pro: 1 hojas · 127 fallas hasta ahora · 222 s
+/mnt/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+
+peor texto: {"k":"quincena-pro-390-dia","t":"Entra","ratio":1,"minimo":4.5,"texto":"#F6F1E7","fondo":"#F6F1E7","fs":17}
+peor no-texto: {"k":"cuotas-cuotas-390-dia","que":"borde Entendido","ratio":0,"nota":"sin borde"}
+dibujo que Wil aprobó quitar: 6 casos
+
+FALLA (base): 138 fallas en 48 de 48 casos
+deuda-largo-390-dia: margen 22/22 (debe 24)
+deuda-largo-390-dia: cifras de fila sin tabular o no a la derecha ["₡620,000 tab:false der:0","₡55,500 tab:false der:0","₡140,00014 h tab:false der:0","₡140,00013 h tab:false der:0"]
+mes-largo-390-dia: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡520,000»","16/700 «₡140,000»","16/700 «₡165,000»","16/700 «₡215,000»"]
+mes-largo-390-dia: margen 22/22 (debe 24)
+mes-largo-390-dia: no-texto bajo 3:1 ["borde Tarjeta de crédito d 1.13","borde Recordármelos en el  1"]
+historial-largo-390-dia: letra fuera del sistema ["33.6/700 «₡825,000»","17/650 «₡165,0008 h»","17/650 «₡140,00014 h»","17/650 «₡215,00013 h»","17/650 «₡140,00013 h»"]
+historial-largo-390-dia: margen 22/22 (debe 24)
+hasta-largo-390-dia: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡520,000»","16/700 «₡140,000»","16/700 «₡165,000»","16/700 «₡215,000»"]
+hasta-largo-390-dia: margen 22/22 (debe 24)
+hasta-largo-390-dia: no-texto bajo 3:1 ["borde Tarjeta de crédito d 1.13","borde Recordármelos en el  1"]
+gastos-largo-390-dia: letra fuera del sistema ["17/650 «₡14,500₡1,208 al mes»","17/650 «₡210,000₡17,500 al mes»","17/650 «₡120,000₡10,000 al mes»"]
+gastos-largo-390-dia: margen 22/22 (debe 24)
+deuda-base-390-dia: margen 22/22 (debe 24)
+deuda-base-390-dia: cifras de fila sin tabular o no a la derecha ["₡620,000 tab:false der:0","₡55,500 tab:false der:0","₡140,00014 h tab:false der:0","₡140,00013 h tab:false der:0"]
+mes-base-390-dia: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡520,000»","16/700 «₡140,000»","16/700 «₡165,000»","16/700 «₡215,000»"]
+mes-base-390-dia: margen 22/22 (debe 24)
+mes-base-390-dia: no-texto bajo 3:1 ["borde Tarjeta\n›\ntoca pagar 1.13","borde Recordármelos en el  1"]
+historial-base-390-dia: letra fuera del sistema ["33.6/700 «₡825,000»","17/650 «₡165,0008 h»","17/650 «₡140,00014 h»","17/650 «₡215,00013 h»","17/650 «₡140,00013 h»"]
+historial-base-390-dia: margen 22/22 (debe 24)
+intereses-base-390-dia: el dato «₡331,949» (33.6) no es el único más grande (máx 33.6: ["₡331,949","₡2,340,015"])
+intereses-base-390-dia: letra fuera del sistema ["33.6/700 «₡331,949»","14/650 «Con tu plan te ahorrás en inte»","33.6/700 «₡2,340,015»"]
+intereses-base-390-dia: margen 22/22 (debe 24)
+intereses-base-390-dia: cifras de fila sin tabular o no a la derecha ["₡47,705 tab:false der:0","₡195,044 tab:false der:0","₡89,200 tab:false der:0","₡4,125,247 tab:false der:0","₡6,465,262 tab:false der:0"]
+dia-base-390-dia: letra fuera del sistema ["14/650 «Redondeado»","31.2/700 «₡1,300 por día»"]
+dia-base-390-dia: cifras de fila sin tabular o no a la derecha ["₡41,292 tab:false der:0"]
+hasta-base-390-dia: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡520,000»","16/700 «₡140,000»","16/700 «₡165,000»","16/700 «₡215,000»"]
+hasta-base-390-dia: margen 22/22 (debe 24)
+hasta-base-390-dia: no-texto bajo 3:1 ["borde Tarjeta\n›\n5 de novie 1.13","borde Recordármelos en el  1"]
+ahorro-base-390-dia: el dato «₡1,800,000» (22) no es el único más grande (máx 22: ["Entradas y salidas","₡1,655,000","₡1,800,000"])
+ahorro-base-390-dia: letra fuera del sistema ["13/650 «Lo que ya tenías»","13/650 «Tenés hoy»","17/650 «+₡60,000»","17/650 «−₡35,000»"]
+ahorro-base-390-dia: margen 22/22 (debe 24)
+ahorro-base-390-dia: cifras de fila sin tabular o no a la derecha ["₡1,655,000 tab:true der:17"]
+ahorro-base-390-dia: no-texto bajo 3:1 ["borde Deshacer el último 1"]
+camino-base-390-dia: letra fuera del sistema ["17/650 «₡475,051»","17/650 «₡16,695,051»"]
+camino-base-390-dia: no-texto bajo 3:1 ["barra bar thick 1.15"]
+gastos-base-390-dia: letra fuera del sistema ["17/650 «₡14,500₡1,208 al mes»","17/650 «₡210,000₡17,500 al mes»","17/650 «₡120,000₡10,000 al mes»"]
+gastos-base-390-dia: margen 22/22 (debe 24)
+deuda-muchos-390-dia: margen 22/22 (debe 24)
+deuda-muchos-390-dia: cifras de fila sin tabular o no a la derecha ["₡620,000 tab:false der:0","₡55,500 tab:false der:0","₡140,00014 h tab:false der:0","₡140,00013 h tab:false der:0"]
+mes-muchos-390-dia: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡871,000»","16/700 «₡55,500»","16/700 «₡165,000»","16/700 «₡215,000»"]
+mes-muchos-390-dia: margen 22/22 (debe 24)
+mes-muchos-390-dia: no-texto bajo 3:1 ["borde Tarjeta\n›\ntoca pagar 1.13","borde Recordármelos en el  1"]
+historial-muchos-390-dia: letra fuera del sistema ["33.6/700 «₡7,425,000»","17/650 «₡165,0008 h»","17/650 «₡215,00013 h»","17/650 «₡140,00014 h»","17/650 «₡140,00013 h»"]
+historial-muchos-390-dia: margen 22/22 (debe 24)
+ahorro-muchos-390-dia: el dato «₡1,800,000» (22) no es el único más grande (máx 22: ["Entradas y salidas","₡1,532,000","₡1,800,000"])
+ahorro-muchos-390-dia: letra fuera del sistema ["13/650 «Lo que ya tenías»","13/650 «Tenés hoy»","17/650 «+₡5,000»","17/650 «+₡6,000»","17/650 «+₡7,000»","17/650 «−₡8,000»","17/650 «+₡9,000»","17/650 «+₡10,000»"]
+ahorro-muchos-390-dia: margen 22/22 (debe 24)
+ahorro-muchos-390-dia: cifras de fila sin tabular o no a la derecha ["₡1,532,000 tab:true der:17"]
+ahorro-muchos-390-dia: no-texto bajo 3:1 ["borde Deshacer el último 1"]
+gastos-muchos-390-dia: letra fuera del sistema ["17/650 «₡14,500₡1,208 al mes»","17/650 «₡210,000₡17,500 al mes»","17/650 «₡120,000₡10,000 al mes»"]
+gastos-muchos-390-dia: margen 22/22 (debe 24)
+deuda-vacia-390-dia: margen 22/22 (debe 24)
+deuda-vacia-390-dia: cifras de fila sin tabular o no a la derecha ["₡620,000 tab:false der:0","₡55,500 tab:false der:0"]
+intereses-vacia-390-dia: el dato «₡0» (33.6) no es el único más grande (máx 33.6: ["₡0","₡2,340,015"])
+intereses-vacia-390-dia: letra fuera del sistema ["33.6/700 «₡0»","14/650 «Con tu plan te ahorrás en inte»","33.6/700 «₡2,340,015»"]
+intereses-vacia-390-dia: margen 22/22 (debe 24)
+intereses-vacia-390-dia: cifras de fila sin tabular o no a la derecha ["₡4,125,247 tab:false der:0","₡6,465,262 tab:false der:0"]
+camino-vacia-390-dia: letra fuera del sistema ["17/650 «₡0»","17/650 «₡16,220,000»"]
+cuotas-cuotas-390-dia: el dato «₡115,000» (22) no es el único más grande (máx 22: ["Tus cuotas","₡115,000"])
+cuotas-cuotas-390-dia: letra fuera del sistema ["13/650 «Al mes»","17/650 «₡15,000»","17/650 «₡100,000»","17/650 «₡245,000»","17/650 «₡360,000»"]
+cuotas-cuotas-390-dia: margen 22/22 (debe 24)
+cuotas-cuotas-390-dia: no-texto bajo 3:1 ["borde Entendido 0"]
+quincena-pro-390-dia: letra fuera del sistema ["13/650 «Del 1 al 15»","17/650 «₡652,500»","17/650 «−₡444,354»","17/650 «₡208,146»","13/650 «Del 16 al fin de mes»","17/650 «₡797,500»","17/650 «−₡414,354»","17/650 «₡383,146»"]
+quincena-pro-390-dia: cifras de fila sin tabular o no a la derecha ["₡652,500 tab:false der:0","−₡444,354 tab:false der:0","₡208,146 tab:false der:0","₡797,500 tab:false der:0","−₡414,354 tab:false der:0","₡383,146 tab:false der:0"]
+deuda-largo-390-noche: margen 22/22 (debe 24)
+deuda-largo-390-noche: cifras de fila sin tabular o no a la derecha ["₡620,000 tab:false der:0","₡55,500 tab:false der:0","₡140,00014 h tab:false der:0","₡140,00013 h tab:false der:0"]
+mes-largo-390-noche: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡520,000»","16/700 «₡140,000»","16/700 «₡165,000»","16/700 «₡215,000»"]
+mes-largo-390-noche: margen 22/22 (debe 24)
+mes-largo-390-noche: no-texto bajo 3:1 ["borde Recordármelos en el  1"]
+historial-largo-390-noche: letra fuera del sistema ["33.6/700 «₡825,000»","17/650 «₡165,0008 h»","17/650 «₡140,00014 h»","17/650 «₡215,00013 h»","17/650 «₡140,00013 h»"]
+historial-largo-390-noche: margen 22/22 (debe 24)
+hasta-largo-390-noche: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡520,000»","16/700 «₡140,000»","16/700 «₡165,000»","16/700 «₡215,000»"]
+hasta-largo-390-noche: margen 22/22 (debe 24)
+hasta-largo-390-noche: no-texto bajo 3:1 ["borde Recordármelos en el  1"]
+gastos-largo-390-noche: letra fuera del sistema ["17/650 «₡14,500₡1,208 al mes»","17/650 «₡210,000₡17,500 al mes»","17/650 «₡120,000₡10,000 al mes»"]
+gastos-largo-390-noche: margen 22/22 (debe 24)
+deuda-base-390-noche: margen 22/22 (debe 24)
+deuda-base-390-noche: cifras de fila sin tabular o no a la derecha ["₡620,000 tab:false der:0","₡55,500 tab:false der:0","₡140,00014 h tab:false der:0","₡140,00013 h tab:false der:0"]
+mes-base-390-noche: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡520,000»","16/700 «₡140,000»","16/700 «₡165,000»","16/700 «₡215,000»"]
+mes-base-390-noche: margen 22/22 (debe 24)
+mes-base-390-noche: no-texto bajo 3:1 ["borde Recordármelos en el  1"]
+historial-base-390-noche: letra fuera del sistema ["33.6/700 «₡825,000»","17/650 «₡165,0008 h»","17/650 «₡140,00014 h»","17/650 «₡215,00013 h»","17/650 «₡140,00013 h»"]
+historial-base-390-noche: margen 22/22 (debe 24)
+intereses-base-390-noche: el dato «₡331,949» (33.6) no es el único más grande (máx 33.6: ["₡331,949","₡2,340,015"])
+intereses-base-390-noche: letra fuera del sistema ["33.6/700 «₡331,949»","14/650 «Con tu plan te ahorrás en inte»","33.6/700 «₡2,340,015»"]
+intereses-base-390-noche: margen 22/22 (debe 24)
+intereses-base-390-noche: cifras de fila sin tabular o no a la derecha ["₡47,705 tab:false der:0","₡195,044 tab:false der:0","₡89,200 tab:false der:0","₡4,125,247 tab:false der:0","₡6,465,262 tab:false der:0"]
+dia-base-390-noche: letra fuera del sistema ["14/650 «Redondeado»","31.2/700 «₡1,300 por día»"]
+dia-base-390-noche: cifras de fila sin tabular o no a la derecha ["₡41,292 tab:false der:0"]
+hasta-base-390-noche: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡520,000»","16/700 «₡140,000»","16/700 «₡165,000»","16/700 «₡215,000»"]
+hasta-base-390-noche: margen 22/22 (debe 24)
+hasta-base-390-noche: no-texto bajo 3:1 ["borde Recordármelos en el  1"]
+ahorro-base-390-noche: el dato «₡1,800,000» (22) no es el único más grande (máx 22: ["Entradas y salidas","₡1,655,000","₡1,800,000"])
+ahorro-base-390-noche: letra fuera del sistema ["13/650 «Lo que ya tenías»","13/650 «Tenés hoy»","17/650 «+₡60,000»","17/650 «−₡35,000»"]
+ahorro-base-390-noche: margen 22/22 (debe 24)
+ahorro-base-390-noche: cifras de fila sin tabular o no a la derecha ["₡1,655,000 tab:true der:17"]
+ahorro-base-390-noche: no-texto bajo 3:1 ["borde Deshacer el último 1"]
+camino-base-390-noche: letra fuera del sistema ["17/650 «₡475,051»","17/650 «₡16,695,051»"]
+gastos-base-390-noche: letra fuera del sistema ["17/650 «₡14,500₡1,208 al mes»","17/650 «₡210,000₡17,500 al mes»","17/650 «₡120,000₡10,000 al mes»"]
+gastos-base-390-noche: margen 22/22 (debe 24)
+deuda-muchos-390-noche: margen 22/22 (debe 24)
+deuda-muchos-390-noche: cifras de fila sin tabular o no a la derecha ["₡620,000 tab:false der:0","₡55,500 tab:false der:0","₡140,00014 h tab:false der:0","₡140,00013 h tab:false der:0"]
+mes-muchos-390-noche: letra fuera del sistema ["14/650 «Por pagar»","33.6/700 «₡871,000»","16/700 «₡55,500»","16/700 «₡165,000»","16/700 «₡215,000»"]
+mes-muchos-390-noche: margen 22/22 (debe 24)
+mes-muchos-390-noche: no-texto bajo 3:1 ["borde Recordármelos en el  1"]
+historial-muchos-390-noche: letra fuera del sistema ["33.6/700 «₡7,425,000»","17/650 «₡165,0008 h»","17/650 «₡215,00013 h»","17/650 «₡140,00014 h»","17/650 «₡140,00013 h»"]
+historial-muchos-390-noche: margen 22/22 (debe 24)
+ahorro-muchos-390-noche: el dato «₡1,800,000» (22) no es el único más grande (máx 22: ["Entradas y salidas","₡1,532,000","₡1,800,000"])
+ahorro-muchos-390-noche: letra fuera del sistema ["13/650 «Lo que ya tenías»","13/650 «Tenés hoy»","17/650 «+₡5,000»","17/650 «+₡6,000»","17/650 «+₡7,000»","17/650 «−₡8,000»","17/650 «+₡9,000»","17/650 «+₡10,000»"]
+ahorro-muchos-390-noche: margen 22/22 (debe 24)
+ahorro-muchos-390-noche: cifras de fila sin tabular o no a la derecha ["₡1,532,000 tab:true der:17"]
+ahorro-muchos-390-noche: no-texto bajo 3:1 ["borde Deshacer el último 1"]
+gastos-muchos-390-noche: letra fuera del sistema ["17/650 «₡14,500₡1,208 al mes»","17/650 «₡210,000₡17,500 al mes»","17/650 «₡120,000₡10,000 al mes»"]
+gastos-muchos-390-noche: margen 22/22 (debe 24)
+deuda-vacia-390-noche: margen 22/22 (debe 24)
+deuda-vacia-390-noche: cifras de fila sin tabular o no a la derecha ["₡620,000 tab:false der:0","₡55,500 tab:false der:0"]
+intereses-vacia-390-noche: el dato «₡0» (33.6) no es el único más grande (máx 33.6: ["₡0","₡2,340,015"])
+intereses-vacia-390-noche: letra fuera del sistema ["33.6/700 «₡0»","14/650 «Con tu plan te ahorrás en inte»","33.6/700 «₡2,340,015»"]
+intereses-vacia-390-noche: margen 22/22 (debe 24)
+intereses-vacia-390-noche: cifras de fila sin tabular o no a la derecha ["₡4,125,247 tab:false der:0","₡6,465,262 tab:false der:0"]
+camino-vacia-390-noche: letra fuera del sistema ["17/650 «₡0»","17/650 «₡16,220,000»"]
+cuotas-cuotas-390-noche: el dato «₡115,000» (22) no es el único más grande (máx 22: ["Tus cuotas","₡115,000"])
+cuotas-cuotas-390-noche: letra fuera del sistema ["13/650 «Al mes»","17/650 «₡15,000»","17/650 «₡100,000»","17/650 «₡245,000»","17/650 «₡360,000»"]
+cuotas-cuotas-390-noche: margen 22/22 (debe 24)
+cuotas-cuotas-390-noche: no-texto bajo 3:1 ["borde Entendido 0"]
+quincena-pro-390-noche: letra fuera del sistema ["13/650 «Del 1 al 15»","17/650 «₡652,500»","17/650 «−₡444,354»","17/650 «₡208,146»","13/650 «Del 16 al fin de mes»","17/650 «₡797,500»","17/650 «−₡414,354»","17/650 «₡383,146»"]
+quincena-pro-390-noche: cifras de fila sin tabular o no a la derecha ["₡652,500 tab:false der:0","−₡444,354 tab:false der:0","₡208,146 tab:false der:0","₡797,500 tab:false der:0","−₡414,354 tab:false der:0","₡383,146 tab:false der:0"]
+contraste ahorro-base-390-dia: «Lo que ya tenías» 1.14 (#D3D6DF/#DBE5F1); «₡1,655,000» 1.13 (#F6F1E7/#DBE5F1); «Antes de anotar» 1.14 (#D3D6DF/#DBE5F1); «Tenés hoy» 1.14 (#D3D6DF/#DBE5F1); «₡1,800,000» 1.13 (#F6F1E7/#DBE5F1); «+₡60,000» 1.89 (#285F55/#252C3F); «+₡60,000» 1.89 (#285F55/#252C3F); «+₡60,000» 1.89 (#285F55/#252C3F)
+contraste ahorro-muchos-390-dia-bajada: «+₡5,000» 1.55 (#285F55/#383946); «+₡6,000» 1.68 (#285F55/#313444); «+₡8,000» 1.89 (#285F55/#252C3F); «+₡9,000» 1.89 (#285F55/#252C3F); «+₡10,000» 1.89 (#285F55/#252C3F); «+₡5,000» 1.89 (#285F55/#252C3F); «+₡6,000» 1.87 (#285F55/#262D40)
+contraste ahorro-muchos-390-dia: «Lo que ya tenías» 1.14 (#D3D6DF/#DBE5F1); «₡1,532,000» 1.13 (#F6F1E7/#DBE5F1); «Antes de anotar» 1.14 (#D3D6DF/#DBE5F1); «Tenés hoy» 1.14 (#D3D6DF/#DBE5F1); «₡1,800,000» 1.13 (#F6F1E7/#DBE5F1); «+₡5,000» 1.89 (#285F55/#252C3F); «+₡6,000» 1.89 (#285F55/#252C3F); «+₡7,000» 1.89 (#285F55/#252C3F); «+₡9,000» 1.89 (#285F55/#252C3F); «+₡10,000» 1.87 (#285F55/#262D40); «+₡11,000» 1.84 (#285F55/#262E42)
+contraste cuotas-cuotas-390-dia: «Al mes» 1.14 (#D3D6DF/#DBE5F1); «₡115,000» 1.13 (#F6F1E7/#DBE5F1)
+contraste hasta-base-390-dia: «Tarjeta» 1.13 (#F6F1E7/#DBE5F1); «›» 1.13 (#F6F1E7/#DBE5F1); «5 de noviembre» 1.14 (#D3D6DF/#DBE5F1); «₡140,000» 1.13 (#F6F1E7/#DBE5F1); «Por pagar» 1.14 (#D3D6DF/#DBE5F1)
+contraste hasta-largo-390-dia: «Tarjeta de crédito de la tienda» 1.13 (#F6F1E7/#DBE5F1); «Tarjeta de crédito de la tienda» 1.13 (#F6F1E7/#DBE5F1); «›» 1.13 (#F6F1E7/#DBE5F1); «5 de noviembre» 1.14 (#D3D6DF/#DBE5F1); «₡140,000» 1.13 (#F6F1E7/#DBE5F1); «Por pagar» 1.14 (#D3D6DF/#DBE5F1)
+contraste mes-base-390-dia: «Tarjeta» 1.13 (#F6F1E7/#DBE5F1); «›» 1.13 (#F6F1E7/#DBE5F1); «toca pagar el 5» 1.14 (#D3D6DF/#DBE5F1); «₡140,000» 1.13 (#F6F1E7/#DBE5F1); «Por pagar» 1.14 (#D3D6DF/#DBE5F1)
+contraste mes-largo-390-dia: «Tarjeta de crédito de la tienda» 1.13 (#F6F1E7/#DBE5F1); «Tarjeta de crédito de la tienda» 1.13 (#F6F1E7/#DBE5F1); «›» 1.13 (#F6F1E7/#DBE5F1); «toca pagar el 5» 1.14 (#D3D6DF/#DBE5F1); «₡140,000» 1.13 (#F6F1E7/#DBE5F1); «Por pagar» 1.14 (#D3D6DF/#DBE5F1)
+contraste mes-muchos-390-dia-bajada: «Tarjeta» 1.13 (#F6F1E7/#DBE5F1); «›» 1.13 (#F6F1E7/#DBE5F1); «toca pagar el 5» 1.14 (#D3D6DF/#DBE5F1); «₡55,500» 1.13 (#F6F1E7/#DBE5F1); «Por pagar» 1.14 (#D3D6DF/#DBE5F1)
+contraste mes-muchos-390-dia: «Tarjeta» 1.13 (#F6F1E7/#DBE5F1); «›» 1.13 (#F6F1E7/#DBE5F1); «toca pagar el 5» 1.14 (#D3D6DF/#DBE5F1); «₡55,500» 1.13 (#F6F1E7/#DBE5F1); «Por pagar» 1.14 (#D3D6DF/#DBE5F1)
+contraste quincena-pro-390-dia: «Del 1 al 15» 1.29 (#D3D6DF/#F6F1E7); «Entra» 1 (#F6F1E7/#F6F1E7); «₡652,500» 1 (#F6F1E7/#F6F1E7); «Sale» 1 (#F6F1E7/#F6F1E7); «−₡444,354» 1 (#F6F1E7/#F6F1E7); «Queda» 1 (#F6F1E7/#F6F1E7); «₡208,146» 1 (#F6F1E7/#F6F1E7); «Del 16 al fin de mes» 1.29 (#D3D6DF/#F6F1E7); «Entra» 1 (#F6F1E7/#F6F1E7); «₡797,500» 1 (#F6F1E7/#F6F1E7); «Sale» 1 (#F6F1E7/#F6F1E7); «−₡414,354» 1 (#F6F1E7/#F6F1E7); «Queda» 1 (#F6F1E7/#F6F1E7); «₡383,146» 1 (#F6F1E7/#F6F1E7)
+salida 1

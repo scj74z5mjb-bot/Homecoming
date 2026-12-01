@@ -1,0 +1,18 @@
+{
+ "duracion": {
+  "finMs": 600,
+  "pasa": true
+ },
+ "unaVez": {
+  "animacionesAlVolverARender": 0,
+  "animacionesAlEntrarOtraVez": 4,
+  "pasa": true
+ },
+ "reducir": {
+  "animaciones": 0,
+  "marcaOpacidad": 1,
+  "pasa": true
+ }
+}
+movimiento 3 de 3
+salida 0
