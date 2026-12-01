@@ -6,6 +6,8 @@ Caso de Revisión (revision/2026-12-01-k179-k97/k97.py): D0 tarjeta ₡500,000 a
   control_ya_pague  el mismo ₡203,500 anotado con «Ya pagué» a D1 (pago normal, no de la bienvenida): las filas igual que con K242 apagado
                  (P6 a, F5 A, K039 A: D0 ₡219,000, el mes ₡479,500)
   control_sin_exceso  ₡10,000 en la bienvenida con respuesta D1 (no pasa su parte): igual que con K242 apagado
+  tope_bienvenida  punto 5: D0 con «Ya pagué» ₡60,000 y ₡10,000 de la bienvenida a D0: solo cuentan esos ₡10,000; D1 pide ₡207,000
+                 (sin el tope, ₡173,000; sin K242, ₡217,000)
 Cifras esperadas: las del punto 9 del spec, cuentas a mano desde la regla. Mutante: K242=0 (window.__k242 = false) hace fallar c300 y c407.
 Uso (desde pruebas/): CHROME=… python3 v8/k242.py   (APPDIR=copia; SOLO=c300). Usa assert; solo Chromium; no comprobado en iPhone.
 """
@@ -25,8 +27,8 @@ def deudas():
             C.deuda('d2', 'D2', 'cuotas', 114000, 57000, 25, apr=0)]
 
 
-def bienvenida(total):
-    return {'id': 'g1', 'debt': 'gone', 'date': '2026-10-02', 'total': total, 'interest': 0, 'ins': 0, 'pre': 1, 'to': 'd1'}
+def bienvenida(total, to='d1'):
+    return {'id': 'g1', 'debt': 'gone', 'date': '2026-10-02', 'total': total, 'interest': 0, 'ins': 0, 'pre': 1, 'to': to}
 
 
 async def leer(b, est):
@@ -69,6 +71,15 @@ async def control_sin_exceso(b):
     return {'a': a, 'ok_control_igual_sin_k242': a['filas'] == a['sin'], 'errores': a['errores']}
 
 
+async def tope_bienvenida(b):
+    # punto 5 (tope del pago de la bienvenida; Revisión 1 dic 01:39Z: el mutante «sin tope» lo agarraba un caso de 307): D0 (parte ₡26,000)
+    # con «Ya pagué» ₡60,000 y ₡10,000 de la bienvenida con respuesta D0. Los pagos normales llenan la parte; del exceso de ₡44,000 solo cuentan
+    # los ₡10,000 de la bienvenida: D0 cuenta ₡36,000 y D1 pide 300,000 − 36,000 − 57,000 = ₡207,000. Sin tope: ₡173,000. Sin K242: ₡217,000.
+    a = await leer(b, C.estado(deudas(), [C.pago('n0', 'd0', '2026-10-02', 60000), bienvenida(10000, 'd0')], budget=300000, method='snowball'))
+    return {'a': a, 'ok_d1_pide_207000': (fila(a, 'd1') or [0, 0])[1] == 207000, 'ok_cuotas': fila(a, 'd2') == ['d2', 57000, False],
+            'ok_control_sin_k242_217000': next((x[1] for x in a['sin'] if x[0] == 'd1'), None) == 217000, 'errores': a['errores']}
+
+
 if __name__ == '__main__':
     C.correr([('c300', caso_plan(300000, 39500)), ('c407', caso_plan(407000, 146500)), ('control_ya_pague', control_ya_pague),
-              ('control_sin_exceso', control_sin_exceso)], 'k242')
+              ('control_sin_exceso', control_sin_exceso), ('tope_bienvenida', tope_bienvenida)], 'k242')
