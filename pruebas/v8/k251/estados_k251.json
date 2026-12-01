@@ -1,0 +1,334 @@
+{
+ "133": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 158188,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "name": "D0",
+    "type": "loan",
+    "balance": 714000,
+    "apr": 36,
+    "min": 46383,
+    "due": 24,
+    "ins": 12000
+   },
+   {
+    "id": "d1",
+    "name": "D1",
+    "type": "loan",
+    "balance": 1044000,
+    "apr": 36.48,
+    "min": 51247,
+    "due": 16,
+    "ins": 8000
+   },
+   {
+    "id": "d2",
+    "name": "D2",
+    "type": "card",
+    "balance": 662000,
+    "apr": 36,
+    "min": 36558,
+    "due": 21,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "q1",
+    "debt": "quitada",
+    "name": "Vieja",
+    "date": "2026-11-04",
+    "total": 48000,
+    "interest": 0,
+    "ins": 0
+   },
+   {
+    "id": "g1",
+    "debt": "gone",
+    "date": "2026-11-02",
+    "total": 158188,
+    "interest": 0,
+    "ins": 0,
+    "pre": 1,
+    "to": "d2"
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "179": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 146948,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "name": "D0",
+    "type": "card",
+    "balance": 344000,
+    "apr": 36.48,
+    "min": 17570,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "name": "D1",
+    "type": "loan",
+    "balance": 337000,
+    "apr": 36,
+    "min": 19178,
+    "due": 22,
+    "ins": 0
+   },
+   {
+    "id": "d2",
+    "name": "D2",
+    "type": "loan",
+    "balance": 1382000,
+    "apr": 12,
+    "min": 60200,
+    "due": 10,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "q1",
+    "debt": "quitada",
+    "name": "Vieja",
+    "date": "2026-11-04",
+    "total": 50000,
+    "interest": 0,
+    "ins": 0
+   },
+   {
+    "id": "g1",
+    "debt": "gone",
+    "date": "2026-11-02",
+    "total": 117558,
+    "interest": 0,
+    "ins": 0,
+    "pre": 1,
+    "to": "d1"
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "183": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 126053,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "name": "D0",
+    "type": "card",
+    "balance": 463000,
+    "apr": 0,
+    "min": 23713,
+    "due": 17,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "name": "D1",
+    "type": "loan",
+    "balance": 422000,
+    "apr": 0,
+    "min": 23546,
+    "due": 25,
+    "ins": 0
+   },
+   {
+    "id": "d2",
+    "name": "D2",
+    "type": "loan",
+    "balance": 959000,
+    "apr": 36,
+    "min": 50794,
+    "due": 23,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "q1",
+    "debt": "quitada",
+    "name": "Vieja",
+    "date": "2026-11-04",
+    "total": 56000,
+    "interest": 0,
+    "ins": 0
+   },
+   {
+    "id": "g1",
+    "debt": "gone",
+    "date": "2026-11-02",
+    "total": 126053,
+    "interest": 0,
+    "ins": 0,
+    "pre": 1,
+    "to": "d1"
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ },
+ "232": {
+  "lang": "es",
+  "theme": "light",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 400000,
+  "payday": 30,
+  "budget": 99111,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "d0",
+    "name": "D0",
+    "type": "loan",
+    "balance": 632000,
+    "apr": 36,
+    "min": 21633,
+    "due": 15,
+    "ins": 0
+   },
+   {
+    "id": "d1",
+    "name": "D1",
+    "type": "cuotas",
+    "balance": 140000,
+    "apr": 0,
+    "min": 28000,
+    "due": 20,
+    "ins": 0
+   },
+   {
+    "id": "d2",
+    "name": "D2",
+    "type": "card",
+    "balance": 610000,
+    "apr": 36,
+    "min": 38478,
+    "due": 17,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "q1",
+    "debt": "quitada",
+    "name": "Vieja",
+    "date": "2026-11-04",
+    "total": 22000,
+    "interest": 0,
+    "ins": 0
+   },
+   {
+    "id": "g1",
+    "debt": "gone",
+    "date": "2026-11-02",
+    "total": 138755,
+    "interest": 0,
+    "ins": 0,
+    "pre": 1,
+    "to": "d2"
+   }
+  ],
+  "toured": true,
+  "diaOk": true,
+  "tips": {
+   "today": true,
+   "debts": true,
+   "money": true,
+   "savings": true,
+   "progress": true
+  }
+ }
+}
