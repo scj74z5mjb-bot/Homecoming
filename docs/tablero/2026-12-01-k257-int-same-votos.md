@@ -18,3 +18,19 @@ Hallazgo: anexo de Revisión 2 (revision/2026-12-01-k252-k253/INFORME.md, 06:30Z
 - **El caso se parece a K253.** Ahí Wil eligió arreglarlo antes de la beta, con una frase que ya existe. Su voto no cubre esta hoja, pero dice hacia dónde se inclina él.
 - **Antes de la tarjeta hay que medir la causa.** Con 198 pares sin abrir no se puede proponer un arreglo ni decir si hay una frase que ya existe para ese caso. Puede ser redondeo (como en K253), el último mes, o compras a cuotas: no lo sé.
 - Recomendación de Tablero: no frena. Primero medir la causa (Revisión 2 o el Constructor, sin tocar la app). Después, una tarjeta con dos opciones: arreglar antes de la beta con un texto que ya exista, o mandarlo a la lista «después de la beta». No lo mandaría a la lista sin la tarjeta, porque es plata y la regla 8 (a) lo pone en tarjeta.
+
+## Después de la medida de Revisión 2 (06:51Z, revision/2026-12-01-k257/INFORME.md)
+
+- **Conteo:** 170 pares en la punta y 170 en beta-prueba (863400c2), no 198.
+- **Causa en 105 de 115:** al subir el pago, la parte del mes deja de estar pagada y la app suma un mes de interés sobre el saldo del 1 (8e.1 B, Wil 15 oct 18:39:18Z, «BBBBBBaby»). Con la parte pagada cuenta lo anotado. El pago de la bienvenida a «Todas mis deudas» se guarda con interés 0 (57 de 105).
+- **Mi lectura cambia: frena hasta la tarjeta.** Antes la leí como una frase falsa y leve. Ahora se sabe que la cifra también confunde (₡3,802 con ₡30,000 y ₡6,116 con ₡30,001). Además, el camino de la bienvenida es el más común al empezar. Si Wil dice «después de la beta», deja de frenar.
+- **U2 regla 2** (Wil, 6 oct) dice «ni se cuenta dos veces ni se pierde», pero habla del campo de intereses de «Ya pagué», no del plan. No lo cubre por la letra. Coincido con Revisión 2: ninguna regla votada lo arregla.
+
+## ¿K250 y K257 comparten causa?
+
+**Comparten el tema, no el camino del código.** Las dos son el interés del mes de un pago de la bienvenida.
+- **K250** (6v8.116) es el pago de la bienvenida **con respuesta**, asignado a una deuda d. La convención 3 de 6v8.108 le calcula interés y póliza (lectura 1, Wil 30 nov 15:51:36Z). Con dos pagos, cada uno cobraba el mes entero: **el interés se contaba dos veces**.
+- **K257**, en 57 de 105, es el pago de la bienvenida **a «Todas mis deudas»**, que no pasa por la convención 3 y se guarda con interés 0. Ahí **el interés se pierde** mientras la parte del mes está pagada, y vuelve entero al subir el pago.
+- 6v8.116 punto 3 dice que el arreglo de K250 no cambia «un solo pago de la bienvenida» ni «los pagos con `p.debt === d.id`». Así que **el arreglo de K250 no arregla K257.** Lectura mía del texto; no lo medí.
+- Las 48 de 105 restantes son pagos normales a otra deuda con menos interés anotado. No tienen que ver con la bienvenida ni con K250.
+- Para la tarjeta: un arreglo de K257 al estilo de la convención 3 (calcular el interés del mes del pago de la bienvenida) sería coherente con K250, pero cambia 8e.1 B o el pago guardado. Es matemática votada, así que es de Wil.

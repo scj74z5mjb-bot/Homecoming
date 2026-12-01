@@ -62,7 +62,7 @@ Total: 50 filas abiertas o en curso.
 
 ## Directora (3)
 
-- K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (198 pares, de antes)
+- K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (170 pares, de antes)
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
