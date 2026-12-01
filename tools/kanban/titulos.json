@@ -477,5 +477,9 @@
  "K280": "Dos pagos a la misma deuda: el aviso «sube» queda falso",
  "K281": "Fila pagada con «Sí, era todo» y el interés escrito más bajo",
  "K282": "Pago igual al interés redondeado: la hoja dice «no baja» y el plan la baja",
- "K283": "«Tus intereses» dice «de lo que anotaste» con interés estimado de la bienvenida"
+ "K283": "«Tus intereses» dice «de lo que anotaste» con interés estimado de la bienvenida",
+ "K284": "Rutas viejas del piloto de la v8 en el spec y las pruebas",
+ "K285": "Huecos de la prueba k258.py",
+ "K286": "«tu pago del {date}» nombra un pago de la bienvenida",
+ "K287": "Regla Y: R1 a R3, lo que la tarjeta no dijo"
 }

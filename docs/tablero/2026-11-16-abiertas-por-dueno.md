@@ -22,9 +22,6 @@ Total: 56 filas abiertas o en curso.
 - K277: «Terminás» en el mes pasado si la base del mes suma 0 (H-A de K264)
 - K278: la cajita del paso 5 nombra otra deuda que «La próxima» de Tu lista (A2 de K252)
 - K279: K257: borde de los céntimos del aviso «la deuda sube»
-- K280: Dos pagos a la misma deuda, la hoja dice «sube» aunque lo pagado llega al interés
-- K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
-- K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
 - K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - P194: Fecha al pie de la política
@@ -62,6 +59,9 @@ Total: 56 filas abiertas o en curso.
 - K245: Detalles de K229, K230 y K244 (LEEME, mensaje, 6v8.111 y 6v8.112)
 - P219: Hoy: más espacio entre «1 de 4 listos» y la tarjeta «Tu aguinaldo»
 - K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
+- K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
+- K284: Rutas viejas del piloto de la v8 en el spec y las pruebas
+- K285: Huecos de la prueba k258.py
 - K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
 
 ## App + Revisión (0)
@@ -74,9 +74,13 @@ Total: 56 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (6)
+## Directora (10)
 
-- K283: «Tus intereses» dice «de lo que anotaste» con interés estimado de la bienvenida
+- K287: Regla Y: R1 a R3, lo que la tarjeta no dijo
+- K280: Dos pagos a la misma deuda, la hoja dice «sube» aunque lo pagado llega al interés
+- K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
+- K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
+- K286: «tu pago del {date}» nombra un pago de la bienvenida
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
 - K260: «pagado el» con dos pagos de antes del plan da la fecha del primero
 - K262: El paso 4 y el paso 5 de Armá tu plan pueden nombrar deudas distintas
@@ -85,7 +89,7 @@ Total: 56 filas abiertas o en curso.
 
 ## Wil (4)
 
-- K274: Los archivos del project: 8.5 de 10 GB; ¿se borran copias viejas?
+- K283: «Tus intereses» dice «de lo que anotaste» con interés estimado de la bienvenida
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -99,8 +103,7 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (3)
-- K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
+## Revisión (2)
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 
