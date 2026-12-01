@@ -13,7 +13,7 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (46)
+## App · constructor v8 (49)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K269: mathcheck.py sin load()
 - K270: k003 falla contra la v7.82
@@ -23,6 +23,9 @@ Total: 56 filas abiertas o en curso.
 - K278: la cajita del paso 5 nombra otra deuda que «La próxima» de Tu lista (A2 de K252)
 - K279: K257: borde de los céntimos del aviso «la deuda sube»
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
+- K280: Dos pagos a la misma deuda, la hoja dice «sube» aunque lo pagado llega al interés
+- K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
+- K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
 - K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - P194: Fecha al pie de la política
@@ -80,11 +83,8 @@ Total: 56 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (7)
+## Wil (4)
 
-- K280: Dos pagos a la misma deuda, la hoja dice «sube» aunque lo pagado llega al interés
-- K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
-- K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
 - K274: Los archivos del project: 8.5 de 10 GB; ¿se borran copias viejas?
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
