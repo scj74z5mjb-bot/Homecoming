@@ -32,6 +32,9 @@ Spec 6v8.115 punto 7 (K252 b, hallazgo de Revisión 2 sobre K252, 1 dic):
   infinito_barrido    mide además, donde el punto 6 actúa (Infinity sin el arreglo, número con él), que minVsPlan().B es «solo el mínimo» desde
                       el saldo de hoy (simulate de cada deuda con soloMin), y exige que el punto 6 actúe al menos una vez.
 Mutante: K252B=0 (window.__k252b = false) hace fallar los dos. Con la punta c8d3ba49 (app 8711a4a6) fallan los dos.
+Desde 6v8.120 (K252, Wil 1 dic 07:32:25Z, «1. Mes del día 1, sin comparar»; deja sin efecto el punto 7): donde actúa el punto 6, «Tus intereses»
+no compara. infinito_intereses pide minVsPlan() = null y una tarjeta y una hoja sin «Con tu plan», «Solo el mínimo» ni «te ahorrás»;
+infinito_barrido pide minVsPlan() = null donde actúa el punto 6. Mutante: K252SC=0 (window.__k252sc = false) hace fallar los dos.
 Uso (desde pruebas/): CHROME=… python v8/k248.py   (APPDIR=carpeta de la app; SOLO=fijo|barrido|sin_interes|infinito|infinito_intereses|infinito_barrido). Usa assert; solo Chromium;
 tarda unos 6 min; no comprobado en iPhone.
 """
@@ -52,6 +55,8 @@ if os.environ.get('K248H') == '0':
     INIT = INIT + ('window.__k248h=false',)
 if os.environ.get('K252B') == '0':
     INIT = INIT + ('window.__k252b=false',)
+if os.environ.get('K252SC') == '0':
+    INIT = INIT + ('window.__k252sc=false',)
 SOLO = os.environ.get('SOLO', '')
 RELOJ = '2026-11-15T10:00:00-06:00'
 RX_N = re.compile(r'(?:terminás|you finish about) (\d+) (?:mes|meses|month|months) (?:antes|sooner)')
@@ -227,15 +232,15 @@ async def infinito_intereses(b):
             hoja = (await pg.evaluate("()=>(document.getElementById('sheet')||{}).innerText||''")).replace('\n', ' | ')
         V = r['V']; vistos.append((bud, V, r['card'][:120], hoja[:400]))
         print(f'infinito_intereses ₡{bud}: minVsPlan {V} · tarjeta «{r["card"][:120]}» · hoja «{hoja[:400]}»', flush=True)
-        if not V or V['A'] != V['B'] or V['save'] != 0: malos.append((bud, 'minVsPlan', V))
-        if 'te ahorrás' in r['card']: malos.append((bud, 'tarjeta', r['card'][:120]))
-        if re.search(r'te ahorrás en intereses[ |]*₡[1-9]', hoja): malos.append((bud, 'hoja', hoja[:200]))
+        if V is not None: malos.append((bud, 'minVsPlan (6v8.120 punto 3: no compara)', V))
+        if 'te ahorrás' in r['card'] or 'Con tu plan' in r['card']: malos.append((bud, 'tarjeta', r['card'][:120]))
+        if 'Con tu plan' in hoja or 'Solo el mínimo' in hoja or 'te ahorrás' in hoja: malos.append((bud, 'hoja', hoja[:200]))
         for x in (r['card'], hoja):
             if MALO.search(x): malos.append((bud, 'Infinity/NaN', MALO.search(x).group(0)))
         assert not errs, errs[:3]
         await ctx.close()
     assert not malos, malos
-    print('infinito_intereses: 3 de 3 (₡10,914, ₡12,000 y ₡15,000: «Con tu plan» y «Solo el mínimo» con la misma base, sin «te ahorrás» en la tarjeta)')
+    print('infinito_intereses: 3 de 3 (₡10,914, ₡12,000 y ₡15,000: «Tus intereses» no compara, 6v8.120)')
 
 
 def inf_azar(rnd):
@@ -285,7 +290,7 @@ async def infinito_barrido(b):
                 else: malos.append(dict(i=i, **x))
             if x.get('mv') is not None:
                 cuenta['k252_actua'] += 1; mv = x['mv']
-                if mv['B'] is not None and mv['B'] == mv['Bh']: cuenta['base_igual'] += 1
+                if mv['nulo']: cuenta['base_igual'] += 1   # 6v8.120 punto 3: donde actúa el punto 6, «Tus intereses» no compara
                 else: malos.append(dict(i=i, por='minVsPlan', **x))
     assert not errs, errs[:3]
     await ctx.close()
@@ -295,7 +300,7 @@ async def infinito_barrido(b):
     assert cuenta['infinito_antes'] >= 1, 'el azar no dio ningún Infinity de antes'
     assert cuenta['k252_actua'] >= 1, 'el punto 6 no actuó en ningún estado (K252 b no se midió)'
     assert not malos, f'{len(malos)} distintos'
-    print(f"infinito_barrido: {cuenta['igual']} de {cuenta['numero_antes']} iguales; {cuenta['numero_ahora']} de {cuenta['infinito_antes']} Infinity ahora con número; «solo el mínimo» desde el saldo de hoy {cuenta['base_igual']} de {cuenta['k252_actua']}")
+    print(f"infinito_barrido: {cuenta['igual']} de {cuenta['numero_antes']} iguales; {cuenta['numero_ahora']} de {cuenta['infinito_antes']} Infinity ahora con número; «Tus intereses» no compara donde actúa el punto 6 (6v8.120) {cuenta['base_igual']} de {cuenta['k252_actua']}")
 
 
 async def main():
