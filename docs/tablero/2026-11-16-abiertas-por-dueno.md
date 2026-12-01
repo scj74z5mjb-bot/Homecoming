@@ -71,9 +71,10 @@ Total: 56 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (6)
+## Directora (7)
 
 - K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
+- K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
 - K260: «pagado el» con dos pagos de antes del plan da la fecha del primero
 - K262: El paso 4 y el paso 5 de Armá tu plan pueden nombrar deudas distintas

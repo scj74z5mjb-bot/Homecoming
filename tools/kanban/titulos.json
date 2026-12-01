@@ -475,5 +475,6 @@
  "K278": "La cajita del paso 5 nombra otra deuda que «La próxima» de Tu lista",
  "K279": "Borde de los céntimos del aviso «la deuda sube»",
  "K280": "Dos pagos a la misma deuda: el aviso «sube» queda falso",
- "K281": "Fila pagada con «Sí, era todo» y el interés escrito más bajo"
+ "K281": "Fila pagada con «Sí, era todo» y el interés escrito más bajo",
+ "K282": "Pago igual al interés redondeado: la hoja dice «no baja» y el plan la baja"
 }

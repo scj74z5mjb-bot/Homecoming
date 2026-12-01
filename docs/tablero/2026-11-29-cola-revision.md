@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 28 de 69 abiertas esperan un informe de Revisión.**
+**Total: 28 de 70 abiertas esperan un informe de Revisión.**
 - 3 la tienen como lo próximo.
 - 24 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 16:08Z:** Revisión 3 entregó K257 (cumple la letra) y espera K261 del Constructor. Entra K282, que espera tarjeta y no nombra a Revisión. Total 28 de 70.
 - **1 dic 16:05Z:** entra K280 a la A (la Revisión de matemática mide los dos arreglos, por la directora). K281 va a tarjeta sin medida de Revisión. Total 28 de 69.
 - **1 dic 16:03Z:** K257 cumple (la Revisión de matemática) y sale de la A; espera a la directora. Entra K279 a la B. K280 y K281 esperan a la directora y no nombran a Revisión todavía. Total 27 de 69.
 - **1 dic 15:13Z:** punta 92c727b3. K257 subida; pasa de la B a la A.
