@@ -88,7 +88,8 @@ async def main():
             en = e.get('lang') == 'en'; pal = 'in interest and insurance' if en else 'intereses y pólizas'; pol = 'insurance' if en else 'pólizas'
             if modo == 'total':
                 if not tiny: ok(pal in r['why'], f'{k}: el paso 4 dice «{pal}»: «{r["why"]}»')
-                ok(r['plan'] is not None and pal in r['plan'], f'{k}: Tu plan dice «{pal}»: «{r["plan"]}»')
+                # Revisión 3, 1 dic (K244): el monto y «{pal}» en el mismo renglón de Tu plan, así otra cifra igual en otro renglón no basta
+                ok(any(pal in s and (abs(dh) < 1 or money(abs(d)) in s) for s in (r['plan'] or '').split(' | ')), f'{k}: Tu plan dice «{pal}»{"" if abs(dh) < 1 else " con " + money(abs(d)) + " en el mismo renglón"}: «{r["plan"]}»')
             else:
                 ok(pol not in r['why'] and pol not in (r['plan'] or ''), f'{k}: control, sin «{pol}» en el paso 4 ni en Tu plan')
             print(k, json.dumps({'dif_intereses': round(dI), 'dif_polizas': round(dF), 'horas': dh, 'sug': r['sug'], 'why': r['why'], 'plan': r['plan']}, ensure_ascii=False))
