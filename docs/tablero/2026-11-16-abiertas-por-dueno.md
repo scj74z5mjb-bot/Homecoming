@@ -13,7 +13,7 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (48)
+## App · constructor v8 (53)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K269: mathcheck.py sin load()
 - K270: k003 falla contra la v7.82
@@ -62,6 +62,11 @@ Total: 56 filas abiertas o en curso.
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - K284: Rutas viejas del piloto de la v8 en el spec y las pruebas
 - K285: Huecos de la prueba k258.py
+- K280: Dos pagos a la misma deuda, la hoja dice «sube» aunque lo pagado llega al interés
+- K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
+- K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
+- K283: «Tus intereses» dice «de lo que anotaste» con interés estimado de la bienvenida
+- K287: Regla Y: R1 a R3, lo que la tarjeta no dijo
 - K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
 
 ## App + Revisión (0)
@@ -74,12 +79,10 @@ Total: 56 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (10)
+## Directora (8)
 
 - K290: Qué falta para publicar en main, con fuente
-- K280: Dos pagos a la misma deuda, la hoja dice «sube» aunque lo pagado llega al interés
-- K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
-- K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
+- K291: Producción sirve la v7.16 sin noindex y con ejemplos; beta-- da 404
 - K286: «tu pago del {date}» nombra un pago de la bienvenida
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
 - K260: «pagado el» con dos pagos de antes del plan da la fecha del primero
@@ -87,11 +90,9 @@ Total: 56 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (6)
+## Wil (4)
 
-- K287: Regla Y: R1 a R3, lo que la tarjeta no dijo
 - K289: Comprar el dominio antes de invitar gente
-- K283: «Tus intereses» dice «de lo que anotaste» con interés estimado de la bienvenida
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
