@@ -9648,7 +9648,7 @@ Texto de la opción votada: «Una deuda: se asigna sola, como en Armá tu plan. 
 5. **No cambia nada más:** Armá tu plan, los casos «cubierto» y «se reparte», el paso 2, `d1State`, la partición de 6v8.108 y 6v8.116, y lo que se muestra cuando ya hay respuesta. Tampoco cambia «Lo de más» ni el aviso «Con ese monto pagás todas tus deudas de una vez» (116-Q56); ese aviso sale después de contestar, si aplica.
 6. **Caso de Revisión 2** (`revision/2026-12-01-k261/`, reloj 13 nov 2026). La bienvenida tiene «Todas mis deudas» ₡100,000 y ₡30,000 al mes. Se anota «Ya pagué» con ₡30,000. Armá tu plan se arma con «Préstamo del banco»: ₡71,667, 20 %, cuota ₡30,000, día 15, lo de más ₡0.
    - Después, «Cambiar mi pago» con ₡1 de más: el pago se asigna solo al préstamo.
-   - Hoy dice «Todo lo de este mes está pagado».
+   - Hoy pide solo el ₡1 de más («Tu próximo pago» ₡1, no ₡30,001). Con ₡0 de más el caso es «cubierto» y Hoy dice «Todo lo de este mes está pagado», sin asignar. (Corregido al construir, 1 dic: antes decía «Todo lo de este mes está pagado» también con ₡1 de más; medido en pantalla, no es así, y pedir el ₡1 es lo que dice la regla de lo de más.)
    - Deudas dice «Terminás todo en unos 3 meses» (feb. 2027), igual que con ₡0 de más. Antes decía 2 meses (ene. 2027), y el 1 dic volvía sola a feb.
    - Con una segunda deuda sin pago este mes en A, sale la pregunta.
 7. `window.__k261 = false` vuelve a como estaba: guarda el pago y cierra, sin asignar ni preguntar (solo pruebas). Prueba: `v8/k261.py`.
