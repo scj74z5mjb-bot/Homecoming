@@ -72,8 +72,9 @@ Total: 56 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (7)
+## Directora (8)
 
+- K280: Dos pagos a la misma deuda, la hoja dice «sube» aunque lo pagado llega al interés
 - K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
 - K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
@@ -97,8 +98,7 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (3)
-- K280: K257: dos pagos a la misma deuda, el aviso «sube» queda falso
+## Revisión (2)
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 
