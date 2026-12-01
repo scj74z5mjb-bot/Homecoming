@@ -9568,3 +9568,33 @@ Texto de la opción votada: «El mes coincide con el día 1 en 535 de 535; un me
 6. **No cambia:** los textos, `simulate`, `monthEnd`, F2, `balAdv`, la regla 9 de 6bo.7 fuera de este caso, lo que la app dice el día 1 del mes que viene, y Hoy.
 7. **Caso.** El primero de `revision/2026-12-01-k252-k253/guiones/portatil/casos_h2_535.json` (reloj 13 nov 2026): con un pago al mes donde actúa el punto 6, «Terminás» dice el mes que ese archivo trae como `dic1` y «Tus intereses» no compara; con un pago donde no actúa, todo igual que hoy.
 8. `window.__k252d1 = false` vuelve a la cuenta del saldo de hoy de 6v8.115 punto 6, y `window.__k252sc = false` vuelve a comparar como en 6v8.115 punto 7 (solo pruebas). Prueba: `v8/k252.py`.
+
+### 6v8.121 · K257: si lo anotado este mes ya llega al mínimo, el mes no vuelve a sumar el interés que la persona no anotó (Wil 1 dic 07:32:45Z, 1:32 a. m. de Costa Rica, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8sbPkeXMnrcwZeRSVBC3PG, «2. Antes de la beta»)
+Texto de la opción votada: «Se arregla respetando el interés que la persona anotó. Cambia cifras en 367 de 6,741 estados medidos. 5 a 6 horas más revisión.» Con este voto cambia una parte de 8e.1 B (Wil 15 oct 18:39:18Z). Sin texto nuevo. K258, que nombra la misma tarjeta (el interés del banco escrito a mano después de pagos `pre:1` a la misma deuda), no entra aquí. Su arreglo pide una regla que el voto no dice, y queda abierto hasta que se decida.
+1. **Dónde actúa.** En el final del mes 1 desde la base (8e.1 B, `monthEnd`), solo en dos ramas: «con algo que falta» (la fila de «Cuánto va» pide algo) y «sin fila». Ahí, el interés del mes que falta anotar (`pi`) es hoy el de su base F1 en céntimos, menos el ya anotado, sin bajar de 0. Con esta regla, `pi` es **0** cuando la suma de los totales de los pagos normales de este mes de esa deuda llega a su mínimo:
+   - Los pagos que cuentan son `monthRegK`: los suyos sin «extra», más las copias de los pagos de la bienvenida de 6v8.108.
+   - El mínimo es el de su base F1: `dueMin` de la deuda con el saldo de inicio de mes, en la moneda entera y hacia arriba, como se muestra.
+   - «Llega» quiere decir igual o mayor, con ₡0.005 de margen.
+   - Con `pi` en 0, ese interés tampoco suma a los intereses del mes 1 (`int` ni `ii`).
+2. **Por qué.** Si la persona ya pagó el mínimo, el interés del mes es el que anotó en «Ya pagué». Si escribió menos de lo que propone la app (por ejemplo, el de su estado de cuenta), ese es el interés que cobró el banco. Hoy, al subir el pago, la fila deja de estar pagada y el mes suma la diferencia. Por eso «Tus intereses» sube al subir el pago, con la frase «Subí el pago y ahorrás» (K257).
+3. **No cambia nada más:**
+   - la rama con la fila pagada, con la regla N2 de 6by.2 incluida;
+   - lo que propone «Ya pagué» (`payInt`);
+   - el reparto del mes 1 desde la base (la regla «el mayor entre…» de 8e.1);
+   - `monthPayments`, `simulate`, F2 y los textos.
+
+   Con el interés que propone la app (el camino de la pantalla sin editar el campo), lo anotado ya cubre el interés de F1 y `pi` ya era 0, así que tampoco cambia nada.
+4. **Medido antes de construir.** Medido por el Constructor en la punta 65621617, en `constructor/2026-12-01-k257/`, con el generador de Revisión 2 y 6,741 pares:
+   - «Con tu plan» y «Solo el mínimo» cambian en 367 pares.
+   - «Terminás» cambia en 17 pares: 8 más tarde y 9 antes.
+   - Los pares donde un pago más alto muestra más interés bajan de 1,233 a 215.
+5. **Caso.** Es el de Revisión 2 (`revision/2026-12-01-k257/`, imagen `k257-intereses-440.png`), con reloj 13 nov 2026. La deuda «Todas mis deudas» debe ₡100,000 al 20 %, con mínimo ₡30,000. Tiene ₡30,000 pagados este mes con «Ya pagué», con el interés escrito a mano en 0.
+
+   | Pago al mes | «Con tu plan» hoy | «Con tu plan» con 6v8.121 |
+   |---|---|---|
+   | ₡30,000 | ₡3,802 | ₡3,802 |
+   | ₡30,001 | ₡6,116 | ₡3,802 |
+   | ₡31,000 | ₡5,947 | ₡3,632, «te ahorrás ₡170» |
+
+   Son las cifras medidas en `constructor/2026-12-01-k257/LEEME.md`. La prueba las vuelve a medir.
+6. `window.__k257 = false` vuelve a 8e.1 B como estaba (solo pruebas). Prueba: `v8/k257.py`.
