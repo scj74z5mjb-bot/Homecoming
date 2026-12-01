@@ -37,7 +37,7 @@ const SPEC = {
     lg_read_priv: 'Read the privacy policy', lg_read_terms: 'Read the terms', lg_ver: 'Version of {date}' } };
 const FECHA = '[fecha]';
 const sinEtiquetas = s => s.replace(/<[^>]*>/g, '');
-const TXT = l => ({ ...SPEC[l], onb: sinEtiquetas(SPEC[l].lg_onb), ver: SPEC[l].lg_ver.replace('{date}', FECHA) });
+const TXT = l => ({ ...SPEC[l], onb: sinEtiquetas(SPEC[l].lg_onb), ver: SPEC[l].lg_ver.replace('{date}', DIA ? DIA[l] : FECHA) });
 const PAGINAS = { terminos: 'Términos de uso', privacidad: 'Política de privacidad' };
 
 // ---------- mutantes: sobre una copia temporal de app/ (y de pruebas/politica_vs_codigo.py) ----------
@@ -80,6 +80,11 @@ if (process.env.MUTANTE) { const M = MUTANTES[process.env.MUTANTE]; if (!M) thro
   APP = path.join(TMP, 'app', 'index.html'); M[1](path.join(TMP, 'app')); console.log(`MUTANTE ${process.env.MUTANTE}: ${M[0]}`);
   process.on('exit', () => { try { fs.rmSync(TMP, { recursive: true, force: true }); } catch (e) {} }); }
 const DIR = path.dirname(APP), URL_DE = f => 'file://' + path.join(DIR, f);
+// P194 (Wil 23 nov 20:53:12Z, «La del día que sale la beta»; Revisión 3, 1 dic, hallazgo 2): con LEGAL_DIA puesto por herramientas/fecha_legal.py,
+// lo que se espera en vez de «[fecha]» marcado es la fecha escrita según el idioma, una vez y sin marca; con LEGAL_DIA = null, «[fecha]» marcado como antes.
+const DIA = (() => { const m = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8').match(/const LEGAL_DIA = '(\d{4})-(\d{2})-(\d{2})';/); if (!m) return null;
+  const ES = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,setiembre,octubre,noviembre,diciembre'.split(','), EN = 'January,February,March,April,May,June,July,August,September,October,November,December'.split(',');
+  return { iso: `${m[1]}-${m[2]}-${m[3]}`, es: `${+m[3]} de ${ES[+m[2] - 1]} de ${m[1]}`, en: `${EN[+m[2] - 1]} ${+m[3]}, ${m[1]}` }; })();
 // spec 6v8.51 (Wil 21 nov 07:02:25Z): la política sigue al idioma de la app; en inglés abre privacy.html. Los términos también desde 6v8.59: terms.html en inglés.
 const POL = l => l === 'en' ? 'privacy.html' : 'privacidad.html';
 const TER = l => l === 'en' ? 'terms.html' : 'terminos.html';   // 6v8.59 (P195, Wil 23 nov 21:03:02Z): los términos siguen al idioma
@@ -144,21 +149,21 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
       `${p}: ${(src.match(/(src|href)\s*=\s*["']?\s*(https?:)?\/\/[^"' >]*|url\([^)]*\/\/[^)]*\)|@import[^;]*/gi) || []).slice(0, 3).join(' | ')}`);
     for (const th of ['light', 'dark']) for (const w of [320, 390, 440, 1024]) { const k = `${p} ${th} ${w}`;
       const [ctx, pg] = await nueva({ w, h: 800, th }); await pg.goto('file://' + archivo); await pg.waitForTimeout(250);
-      const x = await pg.evaluate(([fragHtml, titulo, FECHA]) => { const { N, vis, contraste, fondo } = window.__lg;
-        const dp = new DOMParser().parseFromString(fragHtml, 'text/html'); const esp = [...dp.body.querySelectorAll('p, h1, h2, h3, h4, li')].map(e => N(e.textContent));
+      const x = await pg.evaluate(([fragHtml, titulo, FECHA, FE]) => { const { N, vis, contraste, fondo } = window.__lg;
+        const dp = new DOMParser().parseFromString(fragHtml, 'text/html'); const esp = [...dp.body.querySelectorAll('p, h1, h2, h3, h4, li')].map(e => N(FE ? e.textContent.split(FECHA).join(FE) : e.textContent));
         const hay = [...document.body.querySelectorAll('p, h1, h2, h3, h4, li')].filter(vis).map(e => N(e.textContent));
         const textos = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) if (n.textContent.trim() && vis(n.parentElement)) textos.push(n.parentElement);
         const bajo = [...new Set(textos)].map(e => ({ e, c: contraste(e) })).filter(o => o.c.r < 4.5).map(o => `«${N(o.e.textContent).slice(0, 30)}» ${o.c.r.toFixed(2)} (${o.c.col} sobre ${o.c.bg})`);
         const marcas = [...document.body.querySelectorAll('*')].filter(e => N(e.textContent) === FECHA && vis(e) && ![...e.children].some(h => N(h.textContent) === FECHA));
-        const fechas = (document.body.innerText.match(/\[fecha\]/g) || []).length;
+        const fechas = (document.body.innerText.match(/\[fecha\]/g) || []).length, escritas = FE ? document.body.innerText.split(FE).length - 1 : 0, phs = [...document.querySelectorAll('.ph')].filter(vis).length;
         const marcaInfo = marcas.map(e => { const a = fondo(e), b = fondo(e.parentElement); return { a: a.slice(0, 3).map(Math.round), b: b.slice(0, 3).map(Math.round), propio: getComputedStyle(e).backgroundColor }; });
         const W = innerWidth, fuera = [...document.body.querySelectorAll('*')].filter(vis).filter(e => { const r = e.getBoundingClientRect(); return r.left < -.5 || r.right > W + .5; }).map(e => e.tagName + ' ' + N(e.textContent).slice(0, 20));
         const ps = [...document.body.querySelectorAll('p, h1, h3')].filter(vis).map(e => e.getBoundingClientRect());
         const cuerpo = fondo(document.body), color = getComputedStyle(document.body).color;
         const vp = document.querySelector('meta[name=viewport]');
         return { lang: document.documentElement.getAttribute('lang'), title: document.title, h1: [...document.querySelectorAll('h1')].map(e => N(e.textContent)), esp, hay, todo: N(document.body.innerText),
-          bajo, fechas, marcaInfo, fuera, sx: document.documentElement.scrollWidth, W, izq: Math.min(...ps.map(r => r.left)), der: Math.max(...ps.map(r => r.right)), ancho: Math.max(...ps.map(r => r.width)),
-          cuerpo: cuerpo.slice(0, 3).map(Math.round), color, vp: vp ? vp.content : null, scripts: document.scripts.length }; }, [frag[p], titulo, FECHA]);
+          bajo, fechas, escritas, phs, marcaInfo, fuera, sx: document.documentElement.scrollWidth, W, izq: Math.min(...ps.map(r => r.left)), der: Math.max(...ps.map(r => r.right)), ancho: Math.max(...ps.map(r => r.width)),
+          cuerpo: cuerpo.slice(0, 3).map(Math.round), color, vp: vp ? vp.content : null, scripts: document.scripts.length }; }, [frag[p], titulo, FECHA, DIA ? DIA.es : null]);
       const espTodo = [titulo, ...x.esp];
       if (th === 'light' && w === 390) {
         ok('1 lang="es-CR"', x.lang === 'es-CR', `${k}: ${x.lang}`);
@@ -168,9 +173,11 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
         ok('1 cada párrafo del .frag.html, tal cual y en orden', !faltan.length, `${k}: faltan o cambian ${faltan.length}: ${faltan.slice(0, 2).join(' / ')}`);
         ok('1 nada más que el título y el texto aprobado a la vista', x.todo === N(espTodo.join(' ')), `${k}: sobra o falta ${(() => { const a = x.todo, b = N(espTodo.join(' ')); let q = 0; while (q < a.length && a[q] === b[q]) q++; return JSON.stringify({ hay: a.slice(q, q + 60), esp: b.slice(q, q + 60) }); })()}`);
         ok('1 «San José» a la vista', x.todo.includes('San José'), k);
-        ok('1 «[fecha]» una vez', x.fechas === 1, `${k}: ${x.fechas}`); }
-      ok('1 «[fecha]» marcado (fondo distinto al del texto)', x.marcaInfo.length === 1 && x.marcaInfo[0].a.join() !== x.marcaInfo[0].b.join(), `${k}: ${JSON.stringify(x.marcaInfo)}`);
-      if (th === 'light') ok('1 de día, «[fecha]» en durazno #F8DCC8', x.marcaInfo.length === 1 && x.marcaInfo[0].a.every((v, i) => Math.abs(v - [248, 220, 200][i]) <= 3), `${k}: ${JSON.stringify(x.marcaInfo)}`);
+        if (DIA) ok('1 con LEGAL_DIA: la fecha escrita una vez y ningún «[fecha]»', x.escritas === 1 && x.fechas === 0, `${k}: «${DIA.es}» ${x.escritas}, «[fecha]» ${x.fechas}`);
+        else ok('1 «[fecha]» una vez', x.fechas === 1, `${k}: ${x.fechas}`); }
+      if (DIA) ok('1 con LEGAL_DIA: la fecha sin marca', x.phs === 0 && !x.marcaInfo.length, `${k}: marcas ${x.phs}, ${JSON.stringify(x.marcaInfo)}`);
+      else { ok('1 «[fecha]» marcado (fondo distinto al del texto)', x.marcaInfo.length === 1 && x.marcaInfo[0].a.join() !== x.marcaInfo[0].b.join(), `${k}: ${JSON.stringify(x.marcaInfo)}`);
+      if (th === 'light') ok('1 de día, «[fecha]» en durazno #F8DCC8', x.marcaInfo.length === 1 && x.marcaInfo[0].a.every((v, i) => Math.abs(v - [248, 220, 200][i]) <= 3), `${k}: ${JSON.stringify(x.marcaInfo)}`); }
       ok('1 colores: papel y tinta de día, #1A1E29 y #F6F1E7 de noche', th === 'light' ? x.cuerpo.join() === '246,241,231' && x.color === 'rgb(37, 43, 58)' : x.cuerpo.join() === '26,30,41' && x.color === 'rgb(246, 241, 231)', `${k}: fondo ${x.cuerpo} letra ${x.color}`);
       ok('1 contraste de todo texto ≥ 4,5:1', !x.bajo.length, `${k}: ${x.bajo.slice(0, 3).join(' | ')}`);
       if (w <= 440) { ok('1 sin desbordes', !x.fuera.length && x.sx <= x.W, `${k}: ${x.fuera.slice(0, 3).join(' | ')} ancho ${x.sx}`);

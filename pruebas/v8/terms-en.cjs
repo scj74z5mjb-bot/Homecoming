@@ -18,7 +18,11 @@ const cuerpo = s => s.slice(s.indexOf('<main>'), s.indexOf('</main>')).replace(/
 ok(/<html lang="en">/.test(en), 'lang no es "en"');
 ok(/<title>Homecoming · Terms of use<\/title>/.test(en), 'título');
 ok(tags(en, 'h1').join() === 'Terms of use', 'h1: ' + tags(en, 'h1'));
-ok(/<p class="ver">Version of <span class="ph">\[date\]<\/span><\/p>/.test(en), 'el pie no es «Version of [date]» marcado');
+// P194 (Revisión 3, 1 dic, hallazgo 2): con LEGAL_DIA puesto por herramientas/fecha_legal.py el pie es la fecha escrita en inglés, sin marca
+const DIA = (fs.readFileSync(path.join(APPD, 'index.html'), 'utf8').match(/const LEGAL_DIA = '(\d{4})-(\d{2})-(\d{2})';/) || null);
+if (DIA) { const EN = 'January,February,March,April,May,June,July,August,September,October,November,December'.split(','), f = `${EN[+DIA[2] - 1]} ${+DIA[3]}, ${DIA[1]}`;
+  ok(en.includes(`<p class="ver">Version of ${f}</p>`) && !/\[date\]|\[fecha\]/.test(en.replace(/<!--[\s\S]*?-->/g, '')), `con LEGAL_DIA el pie no es «Version of ${f}» sin marca`); }
+else ok(/<p class="ver">Version of <span class="ph">\[date\]<\/span><\/p>/.test(en), 'el pie no es «Version of [date]» marcado');
 const h3es = tags(es, 'h3').map(x => x.split('.')[0]), h3en = tags(en, 'h3').map(x => x.split('.')[0]);
 ok(h3en.length === 9 && JSON.stringify(h3en) === JSON.stringify(h3es), `secciones ${JSON.stringify(h3en)} contra ${JSON.stringify(h3es)}`);
 ok(tags(en, 'p').length === tags(es, 'p').length, `párrafos ${tags(en, 'p').length} contra ${tags(es, 'p').length}`);

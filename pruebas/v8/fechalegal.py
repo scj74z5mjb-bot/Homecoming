@@ -1,6 +1,7 @@
 """P194 (Wil 23 nov 20:53:12Z, «La del día que sale la beta»; spec 6v8.10, lg_ver): la fecha de la política y los términos, escrita según el idioma.
 herramientas/fecha_legal.py se corre en una copia de la app (nunca en app/):
-  marcada    la app de la rama, sin fecha: la hoja «Privacidad y términos» dice «Versión del [fecha]» y «Version of [fecha]», como hasta hoy (control)
+  marcada    la app de la rama, sin fecha: la hoja «Privacidad y términos» dice «Versión del [fecha]» y «Version of [fecha]», como hasta hoy (control);
+             si la rama ya trae LEGAL_DIA (el día de la subida), la fecha escrita según el idioma (Revisión 3, 1 dic, hallazgo 2)
   diciembre  fecha_legal.py 2026-12-04: la hoja «Versión del 4 de diciembre de 2026» / «Version of December 4, 2026»; privacidad.html y
              terminos.html «Versión del 4 de diciembre de 2026»; privacy.html y terms.html «Version of December 4, 2026»; sin «[fecha]» ni «[date]»
   setiembre  otra vez sobre la misma copia, 2026-09-15: «15 de setiembre de 2026» / «September 15, 2026» (se puede correr de nuevo)
@@ -58,9 +59,16 @@ def poner(dia):
     return r.returncode, (r.stdout + r.stderr).strip()[-300:]
 
 
+ES_M = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,setiembre,octubre,noviembre,diciembre'.split(',')
+EN_M = 'January,February,March,April,May,June,July,August,September,October,November,December'.split(',')
+
+
 async def marcada(b):
+    # Revisión 3, 1 dic, hallazgo 2: el día de la subida la app de la rama ya trae LEGAL_DIA; entonces la hoja dice la fecha escrita, no «[fecha]»
+    m = re.search(r"const LEGAL_DIA = '(\d{4})-(\d{2})-(\d{2})';", open(os.path.join(APP, 'index.html'), encoding='utf-8').read())
+    q_es, q_en = (f'{int(m[3])} de {ES_M[int(m[2]) - 1]} de {m[1]}', f'{EN_M[int(m[2]) - 1]} {int(m[3])}, {m[1]}') if m else ('[fecha]', '[fecha]')
     es, e1 = await hoja(b, APP, 'es'); en, e2 = await hoja(b, APP, 'en')
-    return {'es': es, 'en': en, 'ok_control_es': es == 'Versión del [fecha]', 'ok_control_en': en == 'Version of [fecha]', 'errores': e1 + e2}
+    return {'es': es, 'en': en, 'legal_dia': m[0] if m else None, 'ok_control_es': es == f'Versión del {q_es}', 'ok_control_en': en == f'Version of {q_en}', 'errores': e1 + e2}
 
 
 def caso(dia, es_txt, en_txt):
