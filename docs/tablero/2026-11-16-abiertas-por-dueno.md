@@ -13,7 +13,8 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (38)
+## App · constructor v8 (39)
+- K268: K264, medir los casos de F2 de la bienvenida
 - P194: Fecha al pie de la política
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 - K251: «Lo de más va a» nombra D0 y no la deuda del plan, con un pago asignado (de K242)
