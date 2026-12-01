@@ -13,7 +13,7 @@ Total: 55 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (37)
+## App · constructor v8 (36)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -49,7 +49,6 @@ Total: 55 filas abiertas o en curso.
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - P219: Hoy: más espacio entre «1 de 4 listos» y la tarjeta «Tu aguinaldo»
 - K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
-- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K255: La cifra de «Tus intereses» de K252 b sube al pagar más
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 
@@ -71,8 +70,9 @@ Total: 55 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (3)
+## Wil (4)
 
+- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
