@@ -437,6 +437,7 @@
  "K242": "k97: la app pide más que el plan del mes",
  "K243": "modelo_ind_mp d1 al día (de K242)",
  "K244": "Prueba: la línea de Tu plan solo por pólizas",
- "K245": "Detalles de K230 y K244",
- "K246": "solo_polizas: 4 meses contra 5"
+ "K245": "Detalles de K229, K230 y K244",
+ "K246": "solo_polizas: 4 meses contra 5",
+ "K247": "Falla falsa del caso 4 de planilla.cjs"
 }

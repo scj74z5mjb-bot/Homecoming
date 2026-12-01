@@ -13,7 +13,7 @@ Total: 50 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (29)
+## App · constructor v8 (30)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -43,7 +43,8 @@ Total: 50 filas abiertas o en curso.
 - K239: t70-c02 se cae sin mutante (K226)
 - K241: LEEME de cuenta196 con números viejos (P196)
 - K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
-- K245: Detalles de K230 y K244 (LEEME, mensaje, 6v8.112 punto 6)
+- K245: Detalles de K229, K230 y K244 (LEEME, mensaje, 6v8.111 y 6v8.112)
+- K247: Falla falsa del caso 4 de planilla.cjs al recargar por file://
 
 ## App + Revisión (0)
 
@@ -74,7 +75,7 @@ Total: 50 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (6)
+## Revisión (5)
 
 
 
@@ -82,7 +83,6 @@ K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida d
 - K246: solo_polizas: «unos 4 meses» contra 5 de simulate (K244)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - K242: El mes suma el plan con el pago de la bienvenida (Wil 00:46:48Z), arreglo A
-- K229: Préstamo rebajado de planilla restado dos veces (K196)
 - K236: «Terminás todo este mes.» con una fila que no termina (H1)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 
