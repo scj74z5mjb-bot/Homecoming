@@ -4,6 +4,9 @@
 # cada deuda») cobra a cada deuda el mayor entre el interés de su saldo de inicio (la base F1, en céntimos) y el que ya anotaron sus pagos normales de este
 # mes (`anot` en sim()); vale también para lo que se cobra (el mínimo o lo que debe). Una deuda que arranca el reparto en ₡0 no lleva interés (precisión del
 # 16 oct). Sin pagos normales este mes no cambia nada (sim y d1 no lo usan). El piso de 8d.1 (deudas quitadas) no entra en p6.
+# 1 dic (K242): en d1, el modo con respuesta (ask_to) con la regla de K179 (6v8.108 convención 2), la misma de mathcheck.py d1, y la de
+# 6v8.114 (lo que el pago de la bienvenida pasa la parte de su deuda cuenta dentro del pago al mes). Con window.__k179=false o
+# window.__k242=false en la app falla.
 # Uso: python modelo_ind_mp.py MODO N SEMILLA    MODO = sim (simulate: meses, intereses, reparto del mes 1) | d1 (pago antes de armar el plan) | p6 (pago a medias). APP_HTML=ruta para otra versión.
 import asyncio,os,sys,json,random,math,collections
 from playwright.async_api import async_playwright
@@ -98,7 +101,20 @@ async def main():
                 if to: pay['to']=to
                 R=B-CU-P
                 if to:
-                    mode='ask_to'; ref=sim(ds,B,method); sh=split(ref['alloc']); want={d['id']:max(0,sh[i]-(P if d['id']==to else 0)) for i,d in enumerate(ds)}
+                    # 6v8.108 (K179; Wil 29 nov 18:46:15Z «Sí, ya lo tiene restado»; convención 3, Wil 30 nov 15:51:36Z, lectura 1), la regla de
+                    # mathcheck.py d1 (567347b4): el pago es un pago regular de `to` este mes, ya restado de su saldo. Se parte con la tasa y la póliza
+                    # de `to` (punto 3) y su capital va a la base del mes de `to` (convención 2). Antes (v7.59) el plan salía del saldo crudo. K242, 1 dic.
+                    mode='ask_to'; k=next(i for i,d in enumerate(ds) if d['id']==to); dt=ds[k]; ins=min(dt.get('ins',0) or 0,P) if dt['type']=='loan' else 0
+                    it=math.floor((dt['balance']+P-ins)/(1+dt['apr']/1200)*dt['apr']/1200+0.5); it=min(it,P-ins)
+                    bs=[dict(d) for d in ds]; bs[k]['balance']=c2(dt['balance']+P-it-ins)
+                    ref=sim(bs,B,method); sh=split(ref['alloc'])
+                    if P>sh[k] and B>=sum(dmin(d) for d in bs):   # sin modo corto (pago bajo lo que cobra el banco), como monthSplit
+                        # 6v8.114 (K242; Wil 1 dic 00:46:48Z «El mes suma el plan»): lo que el pago pasa la parte de `to` cuenta dentro del pago al
+                        # mes; las demás se reparten B − P, nunca menos de lo que cobra el banco
+                        rs=[d for i,d in enumerate(bs) if i!=k]
+                        if rs:
+                            b2=max(sum(dmin(d) for d in rs),B-P); s2=split(sim(rs,b2,method)['alloc']); it2=iter(s2); sh=[P if i==k else next(it2) for i in range(len(bs))]
+                    want={d['id']:max(0,sh[i]-(P if d['id']==to else 0)) for i,d in enumerate(ds)}
                 elif R<=0:
                     mode='covered'; want={d['id']:(dmin(d) if d['type']=='cuotas' else 0) for d in ds}
                 elif R>=sumA:

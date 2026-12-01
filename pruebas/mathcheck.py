@@ -531,6 +531,13 @@ S.debts=ds.map(d=>({...d}));S.payments=ps.map(({hoy,...p})=>({...p,date:hoy?hoyI
             d1_modes['ask_to']+=1; k=next(i for i,d in enumerate(ds) if d['id']==to); dt=ds[k]; ins=min(dt.get('ins',0) or 0,P) if dt['type']=='loan' else 0
             it=est_interest((dt['balance']+P-ins)/(1+dt['apr']/1200),dt['apr'],cur); it=min(it,P-ins); bs=[dict(d) for d in ds]; bs[k]['balance']=cents(dt['balance']+P-it-ins)
             ref=sim(bs,B,method); plan=split(ref[5],cobro_mes1(bs,B),termina(bs,ref[3])) if ref[5] else [due_min(d) for d in bs]
+            if P>plan[k] and ref[5]:
+                # 6v8.114 (K242; Wil 1 dic 00:46:48Z, «El mes suma el plan»): lo que el pago pasa la parte de `to` cuenta dentro del pago al mes
+                # (puntos 2 y 3): `to` cuenta P y las demás se reparten B − P con el mismo reparto, nunca menos de lo que cobra el banco (punto 4)
+                rs=[d for i,d in enumerate(bs) if i!=k]
+                if rs:
+                    b2=max(sum(due_min(d) for d in rs),B-P); r2=sim(rs,b2,method); p2=split(r2[5],cobro_mes1(rs,b2),termina(rs,r2[3])) if r2[5] else [due_min(d) for d in rs]
+                    it2=iter(p2); plan=[P if i==k else next(it2) for i in range(len(bs))]
             for i,d in enumerate(ds): want[d['id']]=max(0,plan[i]-(P if d['id']==to else 0))
         elif R<=0:
             d1_modes['covered']+=1
