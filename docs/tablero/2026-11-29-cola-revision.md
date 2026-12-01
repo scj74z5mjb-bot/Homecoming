@@ -6,15 +6,16 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 20 de 49 abiertas esperan un informe de Revisión.**
+**Total: 21 de 49 abiertas esperan un informe de Revisión.**
 - 3 la tienen como lo próximo.
-- 16 la tienen después de otro paso.
+- 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **1 dic 02:27Z:** Wil votó K248, «Sí, antes de la beta». Entra a la B: el Constructor y después Revisión 2, en high.
 - **1 dic 02:20Z:** K240 cumple en parte (Revisión 3) y pasa a la B: vuelve al Constructor. K247 pasa a la A: Revisión 3 mide el arreglo 778718c3.
 - **1 dic 02:12Z:** K236 quedó hecha (Revisión 2; cumple en 76ee3afc). Entra K248 (su H1), que no pasa por Revisión hasta que decida la directora. Revisión 2 queda con K175.
 - **1 dic 01:56Z:** K246 quedó hecha (Revisión 2; lo cubre 6bl.3).
@@ -54,7 +55,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 - **K175** (30 nov 18:14Z, Revisión 2): la matemática va después de K179 manera 1. K136 quedó hecha a las 18:15Z; sus hallazgos pasaron a K209 a K216. P176, P178, K164 y P038 quedaron hechas.
 
-## B. Revisión va después de otro paso (16)
+## B. Revisión va después de otro paso (17)
+- **K248** (1 dic 02:27Z, Wil «Sí, antes de la beta»): el Constructor arregla la nota del paso 2 (wizBudgetPreview); después Revisión 2, en high.
 - **K240** (1 dic 02:20Z, Revisión 3: cumple en parte): el Constructor agrega al caso 6 los chequeos del número grande con gastos (mI) y de «Lo gastado» (mJ); después Revisión 3.
 
 
