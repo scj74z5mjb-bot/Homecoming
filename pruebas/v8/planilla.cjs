@@ -159,5 +159,5 @@ const medir = (pg, sel, ref) => pg.evaluate(({ sel, ref }) => {
   }
   await br.close();
   console.log(`${casos - fallas.length} de ${casos} comprobaciones pasan` + (MUT ? ` (MUTANTE=${MUT})` : ''));
-  fallas.slice(0, 20).forEach(f => console.log(' - ' + f)); process.exit(fallas.length ? 1 : 0);
+  fallas.forEach(f => console.log(' - ' + f)); process.exit(fallas.length ? 1 : 0);  // todas: con 20 no se veía el caso 4 de los mutantes (Revisión 3, K247)
 })();
