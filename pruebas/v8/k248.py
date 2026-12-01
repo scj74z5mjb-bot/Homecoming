@@ -10,7 +10,13 @@ Casos (reloj 15 nov 2026):
            tres montos y uno más por escenario (como revision/2026-11-30-k236/guiones/nota236.py): cada nota dice n = lo que baja Tu plan
            (0 si es wz2_same). Se exige 0 distintas y al menos 100 notas leídas.
 Mutante: K248=0 (window.__k248 = false) hace fallar los dos casos. Con la punta af5d1e2c (app 09148cf4) fallan los dos.
-Uso (desde pruebas/): CHROME=… python v8/k248.py   (APPDIR=carpeta de la app; SOLO=fijo|barrido). Usa assert; solo Chromium;
+Spec 6v8.117 (K253, Wil 1 dic 04:10:59Z, opción 1):
+  sin_interes  el caso de la tarjeta (revision/2026-12-01-k248, anexo de H2; reloj 13 nov, sin pagar noviembre): préstamo al 0 %, saldo ₡90,000,
+               cuota ₡30,000, ₡5,000 de más. La nota es wz2_ends con la cuenta de Tu plan: «Con eso terminás en 2 meses (enero de 2027).» y
+               «With that you finish in 2 months (January 2027).»; Tu plan dice los mismos meses con ₡30,000 y con ₡35,000. El caso fijo de arriba
+               (el interés baja) es el control: sigue con wz2_same.
+Mutante: K253=0 (window.__k253 = false) hace fallar sin_interes. Con la punta f14bbb74 (app 3b4379c0) falla sin_interes.
+Uso (desde pruebas/): CHROME=… python v8/k248.py   (APPDIR=carpeta de la app; SOLO=fijo|barrido|sin_interes). Usa assert; solo Chromium;
 tarda unos 6 min; no comprobado en iPhone.
 """
 import asyncio, json, os, random, re, sys, types
@@ -24,6 +30,8 @@ _src = open(REF, encoding='utf-8').read(); _src = _src[:_src.index('\nasync def 
 M = types.ModuleType('ref236'); M.__file__ = REF; exec(compile(_src, REF, 'exec'), M.__dict__)
 C = M.C
 INIT = ('window.__k248=false',) if os.environ.get('K248') == '0' else ()
+if os.environ.get('K253') == '0':
+    INIT = INIT + ('window.__k253=false',)
 SOLO = os.environ.get('SOLO', '')
 RELOJ = '2026-11-15T10:00:00-06:00'
 RX_N = re.compile(r'(?:terminás|you finish about) (\d+) (?:mes|meses|month|months) (?:antes|sooner)')
@@ -55,7 +63,11 @@ def n_de(nota, lang='es'):
     m = RX_N.search(nota or '')
     if m:
         return int(m.group(1))
-    return 0 if SAME[lang] in (nota or '') else None
+    if SAME[lang] in (nota or ''):
+        return 0
+    if (nota or '').startswith(('Con eso terminás ', 'With that you finish ')):   # wz2_ends: con los mínimos no termina, o (6v8.117, K253) misma fecha sin bajar el interés
+        return 'ends'
+    return None
 
 
 def fijo_est():
@@ -98,8 +110,17 @@ async def barrido(b):
                 continue
             _, nota = await paso2(pg, est, X=X)
             n = n_de(nota)
-            if n is None:
+            if n in (0, 'ends') and m0 is not None:   # 6v8.117 (K253): «pagás menos intereses» solo si el interés baja ₡1 o más
+                baja = await pg.evaluate("(X)=>{const W=wizAll(),m=wizMins(W),mt=wiz.method||'snowball';return Math.round(simulate(W,m,mt).interest-simulate(W,X,mt).interest)}", X)
+                if (n == 0) != (baja >= 1):
+                    cuenta['interes_mal'] = cuenta.get('interes_mal', 0) + 1
+                    malos.append(dict(i=c['i'], X=X, k253='same sin bajar' if n == 0 else 'ends bajando', baja=baja, txt=nota[:120]))
+                else:
+                    cuenta['interes_bien'] = cuenta.get('interes_bien', 0) + 1
+            if n is None or (n == 'ends' and m0 is None):
                 cuenta['sin_nota'] += 1; continue
+            if n == 'ends':
+                n = 0; cuenta['ends'] = cuenta.get('ends', 0) + 1
             r = await M.tu_plan(pg, est, X); mx = M.meses_de(M.RX_PLAN.search(r['v']))
             cuenta['notas'] += 1
             if m0 is not None and mx is not None and n == max(0, m0 - mx) and m0 - mx >= 0:
@@ -114,12 +135,37 @@ async def barrido(b):
         print('MAL', json.dumps(x, ensure_ascii=False))
     assert cuenta['notas'] >= 100, cuenta
     assert cuenta['distinta'] == 0, f"{cuenta['distinta']} de {cuenta['notas']} notas distintas de Tu plan"
+    assert cuenta.get('interes_mal', 0) == 0, f"{cuenta.get('interes_mal')} notas con la regla del interés al revés (6v8.117)"
     print(f"barrido: {cuenta['igual']} de {cuenta['notas']} notas iguales a Tu plan")
+
+
+ENDS = {'es': 'Con eso terminás en 2 meses (enero de 2027).', 'en': 'With that you finish in 2 months (January 2027).'}
+
+
+async def sin_interes(b):
+    malos = []
+    for lang in ('es', 'en'):
+        e = C.estado([C.deuda('p', 'Préstamo', 'loan', 90000, 30000, 20, apr=0)], [], budget=30000, salary=900000, lang=lang)
+        ctx, pg, errs = await C.abrir(b, e, reloj='2026-11-13T10:00:00-06:00', lang=lang, carpeta=APP, fijo=True, init=INIT)
+        mins, nota = await paso2(pg, e, mas=5000)
+        I = await pg.evaluate("()=>{const W=wizAll(),m=wizMins(W),mt=wiz.method||'snowball';return [simulate(W,m,mt).interest,simulate(W,m+5000,mt).interest]}")
+        ok = mins == 30000 and nota == ENDS[lang] and I == [0, 0]
+        if lang == 'es':
+            r0 = await M.tu_plan(pg, e, 30000); r1 = await M.tu_plan(pg, e, 35000)
+            m0, m1 = M.meses_de(M.RX_PLAN.search(r0['v'])), M.meses_de(M.RX_PLAN.search(r1['v']))
+            ok = ok and m0 == m1 == 2
+        print(f'sin_interes {lang}: mínimos {mins} · intereses {I} · nota «{nota}»' + (f' · Tu plan {m0} y {m1} meses' if lang == 'es' else ''), 'OK' if ok else 'FALLA', flush=True)
+        if not ok:
+            malos.append((lang, nota))
+        assert not errs, errs[:3]
+        await ctx.close()
+    assert not malos, malos
+    print('sin_interes: 2 de 2')
 
 
 async def main():
     from playwright.async_api import async_playwright
-    casos = [('fijo', fijo), ('barrido', barrido)]
+    casos = [('fijo', fijo), ('barrido', barrido), ('sin_interes', sin_interes)]
     res = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
@@ -132,7 +178,7 @@ async def main():
                 print(nom, 'FALLA', str(e)[:600], flush=True); res.append((nom, False))
         await b.close()
     ok = sum(1 for _, x in res if x)
-    print(f'k248: {ok} de {len(res)} casos pasan' + (' (K248=0)' if INIT else ''))
+    print(f'k248: {ok} de {len(res)} casos pasan' + (' (' + ', '.join(INIT) + ')' if INIT else ''))
     sys.exit(0 if ok == len(res) else 1)
 
 asyncio.run(main())

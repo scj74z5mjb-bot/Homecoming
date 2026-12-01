@@ -5775,7 +5775,7 @@ function wizBudgetPreview(){const we=$('wErr');if(we)we.innerHTML='';const raw=S
   else if(v<1)x=`<p class="brk-note">${t('wz2_zero',{mins:M,m:eq()})}</p>`;
   else if(!R0.ok)x=`<p class="brk-note">${t('wz2_ends',{m:eq()})}</p>`;
   else{const N=(b,Rb,mpb)=>{const e=planEndQ(W,b,mt,Rb,mpb,{to:window.__v8K104!==false?wizToP2(b):wizTo()});return calN(e.m,e.sh);}; /* K248 · spec 6v8.115 (Wil 1 dic 02:27:14Z) · la nota sale de la cuenta de «Terminás» (planEndQ, meses de calendario), como eq() */
-    const n=window.__k248===false?R0.months-R.months:N(m,R0,wizMP(W,m,mt))-N(m+v,R,mp);x=`<p class="brk-note">${n>=1?t('wz2_sooner',{n,mins:M}):t('wz2_same')}</p>`;}
+    const n=window.__k248===false?R0.months-R.months:N(m,R0,wizMP(W,m,mt))-N(m+v,R,mp);x=`<p class="brk-note">${n>=1?t('wz2_sooner',{n,mins:M}):window.__k253!==false&&Math.round(R0.interest-R.interest)<=0?t('wz2_ends',{m:eq()}):t('wz2_same')}</p>`;} /* K253 · spec 6v8.117 (Wil 1 dic 04:10:59Z, opción 1) · si el interés no baja, no dice «pagás menos intereses»: «Terminás» con la cuenta de Tu plan */
   $('wBudgetR').innerHTML=x;}
 function wizFundPreview(){const f=numK('wFund');let x='';
   if(S.essentials>0){const P=monthParts({budget:wiz.budget,fund:f}),inc=P.inc,ess=P.ess,yr=P.yr,pay=P.debt,room=inc-ess-yr,free=room-pay-P.fund; /* spec 6l R · las mismas partes redondeadas que Hoy, el recibo y Tu plata */
