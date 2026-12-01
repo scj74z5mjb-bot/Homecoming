@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 51 filas abiertas o en curso.
+Total: 50 filas abiertas o en curso.
 
 ## App (0)
 
@@ -46,7 +46,7 @@ Total: 51 filas abiertas o en curso.
 - K239: t70-c02 se cae sin mutante (K226)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - K241: LEEME de cuenta196 con números viejos (P196)
-- K243: modelo_ind_mp d1 con la regla de mathcheck (de K242)
+- K242: El mes suma el plan con el pago de la bienvenida (Wil 00:46:48Z), arreglo A
 - K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
 - K244: Prueba de la línea de Tu plan que sale solo por pólizas (K228)
 
@@ -65,9 +65,8 @@ Total: 51 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (4)
+## Wil (3)
 
-- K242: k97: ¿el mes suma el plan? (tarjeta 1 dic 00:29Z)
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
