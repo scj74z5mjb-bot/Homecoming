@@ -5,6 +5,7 @@ Casos de Revisión (revision/2026-11-30-k192-k196-medir/INFORME.md, sección 1; 
   c1552 · dos préstamos con pólizas: con el total la más cara ahorra ₡608,826 (50 h): el paso 4 sugiere la más cara y Tu plan dice ₡608,826;
   c461  · «Después de Tarjeta 4 da casi igual»: con el total la diferencia es ₡30,184 (2 h): ya no sale «da casi igual» y sale ₡30,184;
   control_sin_poliza · c1552 con las pólizas en 0: igual que la regla de solo intereses (pasa antes y después);
+  solo_polizas · meses e intereses redondeados iguales en los dos órdenes y pólizas distintas: la línea de Tu plan sale solo por las pólizas;
   control_igual · dos tarjetas y un préstamo con póliza que va de último en los dos órdenes: las pólizas redondean igual y todo queda como con solo intereses.
 Las cifras esperadas salen de simulate() de la app (interest y fees) y de la regla del spec, no de copiar la pantalla.
 Textos (Wil 21:36:46Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG1MRRvnG12hBtadWg2WcH5R, «Sí, «de intereses y pólizas»»): con pólizas que cambian entre
@@ -41,12 +42,18 @@ CASOS = {
     'control_centimos': (est([{"id": "d0", "onb": False, "name": "Préstamo 1", "type": "loan", "balance": 2353563, "apr": 45, "min": 115356, "due": 5, "ins": 0.14},
                               {"id": "d1", "onb": False, "name": "Tarjeta 2", "type": "card", "balance": 1688939, "apr": 15, "min": 101749, "due": 6, "ins": 0}],
                              339181, 1500000), 'igual'),
+    # solo las pólizas cambian entre órdenes (Revisión 2 y 3, 1 dic 00:39Z: el hueco de Tu plan): los dos órdenes terminan en 5 meses con
+    # ₡2,977 de intereses redondeados, y las pólizas dan ₡34,000 (más cara primero) y ₡26,000 (más pequeña primero). Sin K228 Tu plan no
+    # dice nada (two sale de meses e intereses); con K228 dice ₡8,000 «de intereses y pólizas». Estado hallado con simulate() de la app.
+    'solo_polizas': (est([{"id": "a", "onb": False, "name": "Préstamo A", "type": "loan", "balance": 100000, "apr": 0, "min": 55000, "due": 5, "ins": 8000},
+                          {"id": "b", "onb": False, "name": "Préstamo B", "type": "loan", "balance": 370000, "apr": 3, "min": 45000, "due": 9, "ins": 2000}],
+                         110000, 600000), 'total'),
 }
 # lee la app: el paso 4 (sugerencia y frase) y la línea de Tu plan; y las cuentas de simulate para lo esperado
 JS = """(e)=>{try{closeSheet(true)}catch(_){}S=e;save(true);wiz=null;wizOpen();wiz.step=4;render(true);
  const W=wizAll(),b=wiz.budget,A=simulate(W,b,'avalanche'),Sn=simulate(W,b,'snowball');
  const q=s=>document.querySelector(s),sec=q('.wz-sug'),why=(q('.wz-why')||{}).textContent||'';
- const r={b,okA:A.ok,okS:Sn.ok,iA:A.interest,iS:Sn.interest,fA:A.fees,fS:Sn.fees,hourly:hourly(),sug:sec?sec.dataset.sug:null,why};
+ const r={b,okA:A.ok,okS:Sn.ok,mA:A.months,mS:Sn.months,iA:A.interest,iS:Sn.interest,fA:A.fees,fS:Sn.fees,hourly:hourly(),sug:sec?sec.dataset.sug:null,why};
  wiz=null;tab='debts';render(true);const pc=q('#planCard');r.plan=pc?[...pc.querySelectorAll('p.hint')].map(p=>p.textContent).join(' | '):null;return r;}"""
 def money(x): return '₡' + format(round(x), ',')
 async def main():
@@ -66,6 +73,7 @@ async def main():
             r = await pg.evaluate(JS, e)
             ok(r['okA'] and r['okS'], f'{k}: los dos órdenes tienen plan')
             dI = r['iS'] - r['iA']; dF = r['fS'] - r['fA']; dT = dI + dF
+            if k == 'solo_polizas': ok(r['mA'] == r['mS'] and round(r['iA']) == round(r['iS']) and round(r['fA']) != round(r['fS']), f'{k}: control, mismos meses e intereses redondeados y pólizas distintas ({r["mA"]}/{r["mS"]}, {r["iA"]}/{r["iS"]}, {r["fA"]}/{r["fS"]})')
             if modo == 'igual': ok(round(r['fS']) == round(r['fA']), f'{k}: control, pólizas iguales en los dos órdenes ({r["fA"]}, {r["fS"]})')
             if modo == 'interes': ok(r['fS'] == 0 and r['fA'] == 0, f'{k}: control, sin pólizas')
             d = dT if modo == 'total' else dI
