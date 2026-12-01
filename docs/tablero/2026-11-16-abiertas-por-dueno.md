@@ -56,17 +56,17 @@ Total: 49 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (3)
+## Directora (2)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
-- K248: La nota «N meses antes» del paso 2 no coincide con Tu plan (H1 de K236)
 
-## Wil (3)
+## Wil (4)
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
+- K248: La nota «N meses antes» del paso 2 no coincide con Tu plan (H1 de K236)
 
 ## Kimi (5)
 - K214: k101.cjs mide 0 renglones
