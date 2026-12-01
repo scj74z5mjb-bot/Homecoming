@@ -18,6 +18,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 - **1 dic 08:27Z:** P219 cumple (Revisión 3, con revisor) y sale de la cola; espera la galería y el iPhone.
 - **1 dic 08:21Z:** K258 sigue en la B, ahora detrás de la directora (dos lecturas del voto).
 - **1 dic 08:17Z:** Revisión 2 revisó K233 (tres commits e igual_color); K233 sigue en la B, detrás del Constructor. K263 entra a la A a las 08:18Z: la mide Revisión 2.
+- **1 dic 08:29Z:** P194 segunda vuelta (Revisión 3): puntos 1, 4 y 5 cumplen; sigue en la B por los puntos 2 y 3 y el hallazgo 6 (Constructor).
 - **1 dic 08:10Z:** punta c6617431 (10 de 10 commits comprobados). K251 y P219 pasan a la A. P194 (puntos 1, 4 y 5) y K252 (spec 6v8.120) siguen en la B: falta código o puntos del Constructor; Revisión 3 escribe la referencia de K252.
 - **1 dic 08:09Z:** K252 y K255 siguen en la B, detrás del Constructor (tarjeta 4 cerrada por la directora, por delegación de Wil).
 - **1 dic 08:05Z:** K252 sigue en la B, ahora detrás del voto de Wil (tarjeta 4).
