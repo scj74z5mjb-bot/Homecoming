@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 54 filas abiertas o en curso.
+Total: 55 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,7 @@ Total: 54 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (35)
+## App · constructor v8 (36)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -47,6 +47,7 @@ Total: 54 filas abiertas o en curso.
 - K251: «Lo de más va a» nombra D0 y no la deuda del plan, con un pago asignado (de K242)
 - K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
+- K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K255: La cifra de «Tus intereses» de K252 b sube al pagar más
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
@@ -71,7 +72,7 @@ Total: 54 filas abiertas o en curso.
 
 ## Wil (4)
 
-- K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
+- P219: Hoy: más espacio entre «1 de 4 listos» y la tarjeta «Tu aguinaldo»
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
