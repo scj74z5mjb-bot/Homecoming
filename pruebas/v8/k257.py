@@ -16,6 +16,8 @@ Casos:
   k267        (punto 9, voto de K267) tarjeta ₡353,524 al 36 %, mínimo ₡5,000; «Ya pagué» ₡5,000 por la hoja con el interés en ₡0 y «No, me
               falta pagar»; con ₡25,000 al mes el fin del mes es ₡339,129.72 y «Terminás» mayo de 2028, como antes de 6v8.121 (el pago no llega al
               interés del mes). K257LLEGA=0 (window.__k257llega=false, sin esa condición) da ₡328,524 y abril, y tiene que fallar.
+  dolares     (Revisión 3, D1) la tarjeta en dólares, $3,535.20 al 36 % (la hoja dice $106.06): $106.03 con $0 no llega y el plan suma el
+              interés como sin K257; $106.06 llega y K257 actúa. Falla con estInterest(…,'₡') en la condición (mutante mDolar de Revisión 3).
   sinfila     (punto 7) un pago pre:1 sin respuesta que cubre el mes (D1 «cubierto»): la tarjeta no tiene fila; con y sin 6v8.121 todo igual.
   En spec y pantalla, la frase «te ahorrás» de la hoja con ₡31,000 es «Solo el mínimo» menos «Con tu plan» con las cifras que muestra.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k257.py · APPDIR= otra app · SOLO=spec,pantalla · K257=0 (window.__k257=false,
@@ -53,6 +55,9 @@ def est_p():   # 6v8.121 punto 10: préstamo ₡500,000 al 24 % (interés ₡10,
     return C.estado([d], [], budget=25000, startAt='2026-10-01')
 FIN = """(b)=>{const k=window.__k257,f=()=>{S.budget=b;const P=plan(),mp=monthPayments(),Q=planEndQ(S.debts,b,S.method,P,mp);return {fin:Q.F&&Q.F.bal[0],lbl:monthsLabel(Q.m,Q.sh)}};
  try{window.__k257=k;const a=f();window.__k257=false;const o=f();return {app:a,sin_k257:o}}finally{window.__k257=k}}"""
+
+def est_d(bal):   # Revisión 3 D1: la misma tarjeta en dólares; el interés de la hoja va al céntimo
+    return C.estado([C.deuda('v', 'Tarjeta', 'card', bal, 50.0, 20, apr=36)], [], budget=250, startAt='2026-10-01', cur='$')
 
 def est_v():
     return C.estado([C.deuda('v', 'Visa', 'card', 100000.0, 30000.0, 15, apr=20)], [], budget=30000)
@@ -158,6 +163,18 @@ async def main():
                 o = g and g['interest'] == 0 and abs((g['ins'] or 0) - 3000) < .005 and cuenta == (not llega) and not errs
                 bien = bien and bool(o); sal[n] = dict(ok=bool(o), guardado=g, plan=r, errs=errs[:3]); await ctx.close()
             caso('poliza', bien, dict(sal, quiero='₡12,999.99 con póliza ₡3,000: el plan suma el interés (igual que sin K257); ₡13,000: K257 actúa'))
+        if 'dolares' in solo or solo == ['spec', 'pantalla', 'campo', 'bajo']:
+            # Revisión 3 D1 (d4450abc): en dólares la condición compara con el interés de la hoja al céntimo (estInterest con S.cur).
+            # $3,535.20 al 36 %: interés $106.056, la hoja dice $106.06. $106.03 con $0 no llega: el plan suma el interés, igual que sin K257.
+            # $106.06 llega: K257 actúa. Con estInterest(…,'₡') (redondea a $106) $106.03 llegaría y este caso falla.
+            sal = {}; bien = True
+            for n, tot, llega in (('no_llega', 106.03, False), ('llega', 106.06, True)):
+                ctx, pg, errs = await C.abrir(b, est_d(3535.20), reloj=RELOJ, carpeta=APPDIR, init=INIT, fijo=True)
+                campo, preg, g = await anotar(pg, tot, 0); r = await pg.evaluate(FIN, 250)
+                cuenta = r['app']['fin'] is not None and abs(r['app']['fin'] - r['sin_k257']['fin']) < .005
+                o = g and g['interest'] == 0 and cuenta == (not llega) and not errs
+                bien = bien and bool(o); sal[n] = dict(ok=bool(o), guardado=g, plan=r, errs=errs[:3]); await ctx.close()
+            caso('dolares', bien, dict(sal, quiero='$106.03 con $0: el plan suma el interés (igual que sin K257); $106.06: K257 actúa'))
         await b.close()
     print(f'k257: {casos - len(malos)} de {casos} casos' + (' · fallan ' + ', '.join(malos) if malos else ''))
     sys.exit(1 if malos else 0)
