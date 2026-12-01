@@ -9652,6 +9652,7 @@ Texto de la opción votada: «Una deuda: se asigna sola, como en Armá tu plan. 
    - Deudas dice «Terminás todo en unos 3 meses» (feb. 2027), igual que con ₡0 de más. Antes decía 2 meses (ene. 2027), y el 1 dic volvía sola a feb.
    - Con una segunda deuda sin pago este mes en A, sale la pregunta.
 7. `window.__k261 = false` vuelve a como estaba: guarda el pago y cierra, sin asignar ni preguntar (solo pruebas). Prueba: `v8/k261.py`.
+8. **Doble toque** (como 6v8.19 b): la pregunta sale donde estaba «Guardar». Un toque en una deuda antes de 700 ms después de «Guardar» no cuenta: no guarda `to` y la pregunta sigue abierta. Sin esto, un doble toque en «Guardar» podía contestar por la persona. Lo agregó el Constructor al construir (1 dic), sin texto nuevo; `window.__k261doble = false` lo apaga (solo pruebas). Caso `doble` de `v8/k261.py`.
 
 ### 6v8.123 · K263: en el paso 5, lo ya pagado este mes sale en su propia fila, y la fila a medias pierde «cuota» y «mínimo {min} + {more}» (Wil 1 dic 08:34:48Z «arreglemos eso. Yo quiero que se vea bien como tiene que verse» y 08:43:19Z «Número 3 es la que me gusta porque es la más clara, pero si te fijas, el monto está pegado a la derecha. Necesito que esté en línea con los dos montos que están arriba de él.»)
 Maqueta de Revisión 2: `revision/2026-12-01-k263/MAQUETA.md` y `k263_maqueta_tres_opciones.png`, opción 3. Informe: `revision/2026-12-01-k263/INFORME.md`. Cruce de votos: `tablero/2026-12-01-k263-este-mes-pagas-votos.md`. Solo el paso 5 de Armá tu plan. Antes de la beta.
