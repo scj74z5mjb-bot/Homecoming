@@ -9598,6 +9598,11 @@ Texto de la opción votada: «Se arregla respetando el interés que la persona a
 
    Son las cifras medidas en `constructor/2026-12-01-k257/LEEME.md`. La prueba las vuelve a medir.
 6. `window.__k257 = false` vuelve a 8e.1 B como estaba (solo pruebas). Prueba: `v8/k257.py`.
+7. **Bordes (aclaración del 1 dic, por las preguntas de Revisión 3 al spec; sin voto nuevo):**
+   - **Céntimos.** «Llega» compara con el mínimo como se muestra, en la moneda entera y hacia arriba. Quien anota ₡29,999.40 con un mínimo de ₡30,000 no llega. Su fila ya pide ₡1 y no está pagada, así que el mes sigue sumando el interés que falta, como en un pago a medias (P6 a). Es lo querido: no pagó el mínimo. Ahí no hay salto al subir el pago, porque la fila ya estaba sin pagar.
+   - **Pagos de la bienvenida.** Las copias de 6v8.108 cuentan para «llega», con su total, igual que los pagos propios de la deuda (`monthRegK`).
+   - **Sin fila.** La regla también vale en la rama «sin fila». En las reglas de hoy, una deuda sin fila es una cubierta por D1, y no tiene pagos propios este mes, así que nunca llega y nada cambia.
+   - **La frase «te ahorrás».** Es «Solo el mínimo» menos «Con tu plan», como ya se calculaba. En el caso del punto 5 da ₡170 con las cifras que muestra la hoja.
 
 ### 6v8.122 · K261: «Cambiar mi pago» con un pago de antes del plan sin respuesta: con una deuda posible se asigna sola, con varias pregunta «¿A qué deuda fue?» (Wil 1 dic 07:42:20Z, 1:42 a. m. de Costa Rica, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGJieZFwMsqm24AXQBPMgFci, «1. Asignar sola y preguntar»)
 Texto de la opción votada: «Una deuda: se asigna sola, como en Armá tu plan. Varias: «Cambiar mi pago» pregunta «¿A qué deuda fue?». Flujo nuevo; corre la fecha.» Cambia, solo para «Cambiar mi pago», la última frase de la regla 5 de D1 (8 oct): «Sin respuesta (por Deudas) se pide el pago completo de cada una». Sin texto nuevo. Informe: `revision/2026-12-01-k261/INFORME.md`. Cruce de votos: `tablero/2026-12-01-k261-votos-d1.md`.
