@@ -13,7 +13,7 @@ Total: 48 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (29)
+## App · constructor v8 (30)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -44,6 +44,7 @@ Total: 48 filas abiertas o en curso.
 - K241: LEEME de cuenta196 con números viejos (P196)
 - K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
 - K245: Detalles de K229, K230 y K244 (LEEME, mensaje, 6v8.111 y 6v8.112)
+- K251: f5Base y monthPayments0 con deudas quitadas (m3 de K242)
 
 ## App + Revisión (0)
 
@@ -55,10 +56,11 @@ Total: 48 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (2)
+## Directora (3)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
+- K250: Dos pagos de la bienvenida a la misma deuda cobran dos veces el interés (M3 de K242)
 
 ## Wil (3)
 
@@ -74,13 +76,11 @@ Total: 48 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (4)
+## Revisión (2)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
-- K242: El mes suma el plan con el pago de la bienvenida (Wil 00:46:48Z), arreglo A
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - K248: La nota «N meses antes» del paso 2 no coincide con Tu plan (H1 de K236)
-- K249: «Te ahorrás» sube con el pago de la bienvenida (de K242)
 

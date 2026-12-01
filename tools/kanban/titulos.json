@@ -442,5 +442,7 @@
  "K247": "Falla falsa del caso 4 de planilla.cjs",
  "K248": "La nota «N meses antes» del paso 2 no coincide con Tu plan (H1 de K236)",
  "P218": "¿«Lo de más» se había cambiado a «extra» o «lo adicional»? (pregunta de Wil)",
- "K249": "«Te ahorrás» sube con el pago de la bienvenida (de K242)"
+ "K249": "«Te ahorrás» sube con el pago de la bienvenida (de K242)",
+ "K250": "Dos pagos de la bienvenida a la misma deuda cobran dos veces el interés (M3 de K242)",
+ "K251": "f5Base y monthPayments0 con deudas quitadas (m3 de K242)"
 }
