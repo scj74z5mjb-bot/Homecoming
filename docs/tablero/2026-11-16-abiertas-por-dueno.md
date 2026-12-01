@@ -13,13 +13,14 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (43)
+## App · constructor v8 (44)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K269: mathcheck.py sin load()
 - K270: k003 falla contra la v7.82
 - K271: v760d x6-01 falla (aire del paso 5 con dos cuotas)
 - K276: ysicuotas falla en 6 de «Gasto sorpresa» (orden del texto)
 - K277: «Terminás» en el mes pasado si la base del mes suma 0 (H-A de K264)
+- K278: la cajita del paso 5 nombra otra deuda que «La próxima» de Tu lista (A2 de K252)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - P194: Fecha al pie de la política
 - K251: «Lo de más va a» nombra D0 y no la deuda del plan, con un pago asignado (de K242)
@@ -93,9 +94,7 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (4)
-- K272: la última deuda de Tu lista y la cajita del paso 5, un mes antes que «Terminás»
-- K273: ¿Y si…? «Pongo un pago extra» dice «Más intereses»
+## Revisión (2)
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 
