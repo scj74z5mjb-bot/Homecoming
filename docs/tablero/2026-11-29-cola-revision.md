@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 20 de 48 abiertas esperan un informe de Revisión.**
-- 2 la tienen como lo próximo.
+**Total: 19 de 50 abiertas esperan un informe de Revisión.**
+- 1 la tiene como lo próximo.
 - 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 03:56Z:** Revisión 2 revisó K248: cumple, pero espera K252. K248, K252 y K253 quedan con la directora y salen de la cola.
 - **1 dic 03:24Z:** K250 entra a la B: el Constructor y después la Revisión de siempre (xhigh).
 - **1 dic 03:30Z:** K242 y K249 quedaron hechas (la Revisión de siempre). Entra K251 a la B. K250 (M3) espera a la directora y no entra a la cola.
 - **1 dic 03:11Z:** K175 quedó hecha (Revisión 2). K248 pasa a la A con Revisión 2 (high) y K249 a la A con la Revisión de siempre (xhigh; cumple, falta el informe).
@@ -48,8 +49,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (2)
-- **K248** (1 dic 03:11Z, d7888d7d): Revisión 2, en high.
+## A. Revisión es lo próximo (1)
 - **K240** (1 dic 02:58Z): Revisión 3 la mide; si la «FALTA» sigue, vuelve al Constructor.
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**

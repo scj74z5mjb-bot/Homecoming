@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 48 filas abiertas o en curso.
+Total: 50 filas abiertas o en curso.
 
 ## App (0)
 
@@ -57,10 +57,13 @@ Total: 48 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (2)
+## Directora (5)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
+- K248: La nota «N meses antes» del paso 2 no coincide con Tu plan (H1 de K236)
+- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
+- K253: «Pagás menos intereses» sin que baje el interés (H2 de K248)
 
 ## Wil (3)
 
@@ -76,11 +79,10 @@ Total: 48 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (1)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
-- K248: La nota «N meses antes» del paso 2 no coincide con Tu plan (H1 de K236)
 
