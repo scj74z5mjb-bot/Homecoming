@@ -69,7 +69,8 @@ Total: 56 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (3)
+## Wil (4)
+- K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
@@ -83,12 +84,11 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (5)
+## Revisión (4)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - P194: Fecha al pie de la política
 - K255: La cifra de «Tus intereses» de K252 b sube al pagar más
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
-- K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 
 
 
