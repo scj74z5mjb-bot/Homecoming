@@ -6,15 +6,16 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 27 de 66 abiertas esperan un informe de Revisión.**
+**Total: 28 de 67 abiertas esperan un informe de Revisión.**
 - 2 la tienen como lo próximo.
-- 24 la tienen después de otro paso.
+- 25 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **1 dic 11:55Z:** K264: Revisión 3 entregó el código (cumple en lo que se ve); sigue en la A, ahora con la Revisión de matemática (xhigh). Entra K275 a la B (el Constructor). Total sobre 67 abiertas.
 - **1 dic 11:14Z:** entra K274 (el espacio del project), que espera a Wil y no nombra a Revisión. Total sobre 66 abiertas.
 - **1 dic 11:13Z:** K263 cumple (Revisión 2, sin hallazgos) y sale de la A; espera la galería y el iPhone. Revisión 2 queda libre y espera al Constructor: la próxima entrega que no sea de matemática (K261, K266, P194 hallazgos 10 y 11, igual_color), según la directora. K264: Revisión 3 comprobó los 30 pares (11:07Z) y sigue con el código.
 - **1 dic 08:27Z:** P219 cumple (Revisión 3, con revisor) y sale de la cola; espera la galería y el iPhone.
@@ -96,7 +97,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## A. Revisión es lo próximo (2)
 
-- **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares comprobados a las 11:07Z): Revisión 3 (el código) y la Revisión de matemática (xhigh).
+- **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh) y la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
 
 
@@ -107,7 +108,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (24)
+## B. Revisión va después de otro paso (25)
+- **K275** (1 dic 11:55Z, H1 de K264): el Constructor; después Revisión 3 y la Revisión de matemática, con K264.
 - **K252** (1 dic 11:01Z, cumple el voto): espera K272 y K273; después la Revisión de matemática.
 - **K272** (1 dic 11:01Z): el Constructor arregla; después la Revisión de matemática.
 - **K273** (1 dic 11:01Z): el Constructor arregla; después la Revisión de matemática.

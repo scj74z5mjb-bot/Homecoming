@@ -13,7 +13,7 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (44)
+## App · constructor v8 (45)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K272: la última deuda de Tu lista y la cajita del paso 5, un mes antes que «Terminás»
 - K273: ¿Y si…? «Pongo un pago extra» dice «Más intereses»
@@ -58,6 +58,7 @@ Total: 56 filas abiertas o en curso.
 - K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
 - P219: Hoy: más espacio entre «1 de 4 listos» y la tarjeta «Tu aguinaldo»
 - K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
+- K275: K264: «Terminás» en el mes pasado con todas las deudas en cero
 - K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
 
 ## App + Revisión (0)
