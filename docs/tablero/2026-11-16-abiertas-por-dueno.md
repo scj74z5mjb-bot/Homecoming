@@ -13,7 +13,7 @@ Total: 49 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (33)
+## App · constructor v8 (34)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -47,6 +47,7 @@ Total: 49 filas abiertas o en curso.
 - K251: f5Base y monthPayments0 con deudas quitadas (m3 de K242)
 - K250: Dos pagos de la bienvenida a la misma deuda cobran dos veces el interés (M3 de K242)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
+- K253: «Pagás menos intereses» sin que baje el interés (H2 de K248)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 
 ## App + Revisión (0)
@@ -59,11 +60,10 @@ Total: 49 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (3)
+## Directora (2)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
-- K253: «Pagás menos intereses» sin que baje el interés (H2 de K248)
 
 ## Wil (3)
 

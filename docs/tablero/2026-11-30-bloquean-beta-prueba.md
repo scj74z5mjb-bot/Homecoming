@@ -4,11 +4,11 @@ Sale de `docs/PENDIENTES.md` en la rama claude/tablero, leído el 30 nov a las 1
 
 Orden fijo (regla 4): Kimi sube → hilo Kimi comprueba git → Revisión revisa → Constructor une → galería entera → Fable → Wil prueba en iPhone → beta-prueba.
 
-**Cuenta:** hay 49 filas abiertas (a las 10:02 p. m., K240 volvió al Constructor; a las 9:56 p. m., K248 quedó hecha; K252 pasa al Constructor y K253 va a tarjeta; a las 9:56 p. m., Revisión 2 revisó K248: cumple, pero se abrieron K252 («Infinity»), que frena, y K253 (H2), que no frena; a las 9:24 p. m., Wil: «Ok perfecto a ir arreglando todo eso»; K250 pasa al Constructor; a las 9:30 p. m., K242 y K249 quedaron hechas con el informe de la Revisión de siempre; se abrieron K250 (M3, decide la directora) y K251 (la sonda de m3, el Constructor), las dos frenan; a las 9:11 p. m., K175 quedó hecha con el informe de Revisión 2; K248 pasó a Revisión 2 y K249 a la Revisión de siempre, que espera su informe; a las 8:58 p. m., K247 quedó hecha con el informe de Revisión 3, que ahora mide K240; a las 8:47 p. m., P218 quedó hecha: Wil, «Ok entiendo, dejémoslo tal cual»; a las 8:41 p. m. se abrió K249, «te ahorrás» con el pago de la bienvenida, que frena; a las 8:35 p. m. se abrió P218, la pregunta de Wil sobre «Lo de más», que no frena; a las 8:27 p. m., Wil votó K248 «Sí, antes de la beta» y la fila pasó al Constructor (grupo 0); Revisión 2 revisó correr.sh v4 y pide arreglar una línea antes de correr; a las 8:20 p. m., K240 volvió al Constructor (cumple en parte: falta medir el número grande) y K247 pasó a Revisión 3 con el arreglo 778718c3; a las 8:12 p. m., la tarjeta de K248 quedó posteada y espera a Wil; a las 8:12 p. m., K236 quedó hecha con el informe de Revisión 2 y se abrió K248, su hallazgo H1 (la nota «N meses antes» del paso 2), que frena hasta que decida la directora; a las 7:56 p. m., K246 quedó hecha: no es un error, lo cubre 6bl.3; a las 7:53 p. m., K229 quedó hecha con el informe de Revisión 3 y se abrió K247, la falla falsa del caso 4 de planilla.cjs, que frena la corrida; a las 7:52 p. m., K230 y K244 quedaron hechas con los informes de Revisión 3; se abrieron K245, que no frena, y K246, que frena hasta saber y la tiene Revisión 2; a las 7:45 p. m., con la punta 75099fa0: K240 pasa a Revisión 3, la matemática de K236 quedó verde y K242 tiene las referencias al día; a las 7:37 p. m., Wil votó el punto 4 de K242, «Piden su mínimo»; a las 7:21 p. m., punta e4d815f9: K229, K230 y K244 pasan a Revisión 3 y K242 a la Revisión de siempre, en xhigh; en el Constructor quedan K233, K240 y P194, y de K236 faltan k2a_f1 y v759; a las 6:50 p. m., K236 quedó construida y pasa a Revisión 2; K243 queda descartada, absorbida por K242; el spec de K242 es fd8a7485; a las 6:46 p. m., Wil votó K242 «El mes suma el plan»: pasa al Constructor con el arreglo A y frena; K243 queda dentro de K242; a las 6:39 p. m., K228 quedó hecha con el informe de Revisión 2 y se abrió K244, su hueco de prueba, que frena; a las 6:33 p. m., la Revisión de siempre entregó K217, que pasa al Constructor y no frena; a las 6:29 p. m., la directora posteó la tarjeta de K242 y la fila espera a Wil; a las 6:19 p. m., llegó lo de la Revisión de siempre sobre K242: K242 pasa a la directora, que decide si hay tarjeta, y se abrió K243, la prueba, que frena la corrida; a las 6:13 p. m., se abrió K242, que frena: modelo_ind_mp falla en 4 de 300 desde K179, y la tiene la Revisión de siempre; a las 6:03 p. m., P196 quedó hecha con el informe de Revisión 3; se abrió K240, la prueba de la hoja «No alcanza por» con gastos, que frena, y K241, el LEEME viejo de cuenta196, que no frena; a las 5:55 p. m., K229 volvió al Constructor: al recargar en el paso del monto, la línea no sale; a las 5:53 p. m., K223 quedó hecha; a las 5:36 p. m., K229 quedó arreglada y pasa a Revisión 3; a las 5:27 p. m., Wil votó K236 «Sí, antes de la beta» y pasa al Constructor; a las 5:25 p. m., P205 y K226 quedaron hechas, K230 volvió al Constructor y se abrió K239, que no frena; a las 5:24 p. m., K229 volvió al Constructor porque el ajuste no cumple todavía; los textos de K228 quedaron revisados a las 5:19 p. m. y se abrió K238, que no frena; P206, P207, K209, K210 y K212 quedaron hechas a las 5:07 p. m. y se abrió K237, que no frena; K207 quedó hecha a las 5:05 p. m.; K235 quedó hecha a las 5:02 p. m.; a las 4:40 p. m., K229, K228 y K235 quedaron construidas y pasan a Revisión, y se abrió K236, el hallazgo H1 de Revisión 2, que frena; K235 pasó a frenar a las 3:52 p. m., decisión de la directora por K063; K206 quedó hecha a las 3:51 p. m. y se abrió K235, que no frena; P177 quedó hecha a las 3:38 p. m. y se abrió K234, que no frena; K203 quedó hecha a las 3:33 p. m.; K229 se construyó a las 3:23 p. m. y espera tres toques de Wil; se abrió K233, que frena la corrida; K211 quedó hecha a las 3:17 p. m. y se abrió K232, que no frena; K213 quedó hecha a las 3:14 p. m. y se abrió K231, que no frena; Wil pidió arreglar K228 antes de la beta a las 3:12 p. m.; Wil votó K229 a las 3:10 p. m.; K230 se abrió a las 3:11 p. m.; P177 y P205 resultaron construidas a las 3:07 p. m.; K228 y K229 pasaron a tarjeta de Wil a las 3:03 p. m.; K221 quedó hecha a las 3:00 p. m.; K227 quedó hecha a las 2:59 p. m.; K191, K192, K196 y K197 pasaron a después de la beta a las 2:52 p. m., con el voto de Wil; K228 y K229 se abrieron a las 2:43 p. m.; K191, K192, K196 y K197 pasaron a la tarjeta de Wil; K220 quedó hecha y K227 se abrió a las 2:43 p. m.; K218 quedó hecha a las 2:33 p. m.; K198 quedó hecha y K226 se abrió a las 2:29 p. m.; K223, K224 y K225 se abrieron a las 2:22 p. m., con la comprobación de la tanda 13; a las 2:19 p. m. Wil aprobó la lista «después de la beta» menos cuatro, y 12 filas pasaron a después; votó también que la beta no espera la tanda 13, así que K063 ya no frena; K179 y K208 quedaron hechas y K222 se abrió a las 2:20 p. m.; K221 se abrió a la 1:42 p. m.; Wil votó K207 a la 1:27 p. m.; K219 quedó hecha y K220 se abrió a la 1:16 p. m.; K219 se abrió a las 12:55 p. m.; K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 35 frenan la subida y 19 no frenan. 35 + 19 = 54.
+**Cuenta:** hay 49 filas abiertas (a las 10:10 p. m., Wil votó K253: pasa al Constructor y frena; a las 10:02 p. m., K240 volvió al Constructor; a las 9:56 p. m., K248 quedó hecha; K252 pasa al Constructor y K253 va a tarjeta; a las 9:56 p. m., Revisión 2 revisó K248: cumple, pero se abrieron K252 («Infinity»), que frena, y K253 (H2), que no frena; a las 9:24 p. m., Wil: «Ok perfecto a ir arreglando todo eso»; K250 pasa al Constructor; a las 9:30 p. m., K242 y K249 quedaron hechas con el informe de la Revisión de siempre; se abrieron K250 (M3, decide la directora) y K251 (la sonda de m3, el Constructor), las dos frenan; a las 9:11 p. m., K175 quedó hecha con el informe de Revisión 2; K248 pasó a Revisión 2 y K249 a la Revisión de siempre, que espera su informe; a las 8:58 p. m., K247 quedó hecha con el informe de Revisión 3, que ahora mide K240; a las 8:47 p. m., P218 quedó hecha: Wil, «Ok entiendo, dejémoslo tal cual»; a las 8:41 p. m. se abrió K249, «te ahorrás» con el pago de la bienvenida, que frena; a las 8:35 p. m. se abrió P218, la pregunta de Wil sobre «Lo de más», que no frena; a las 8:27 p. m., Wil votó K248 «Sí, antes de la beta» y la fila pasó al Constructor (grupo 0); Revisión 2 revisó correr.sh v4 y pide arreglar una línea antes de correr; a las 8:20 p. m., K240 volvió al Constructor (cumple en parte: falta medir el número grande) y K247 pasó a Revisión 3 con el arreglo 778718c3; a las 8:12 p. m., la tarjeta de K248 quedó posteada y espera a Wil; a las 8:12 p. m., K236 quedó hecha con el informe de Revisión 2 y se abrió K248, su hallazgo H1 (la nota «N meses antes» del paso 2), que frena hasta que decida la directora; a las 7:56 p. m., K246 quedó hecha: no es un error, lo cubre 6bl.3; a las 7:53 p. m., K229 quedó hecha con el informe de Revisión 3 y se abrió K247, la falla falsa del caso 4 de planilla.cjs, que frena la corrida; a las 7:52 p. m., K230 y K244 quedaron hechas con los informes de Revisión 3; se abrieron K245, que no frena, y K246, que frena hasta saber y la tiene Revisión 2; a las 7:45 p. m., con la punta 75099fa0: K240 pasa a Revisión 3, la matemática de K236 quedó verde y K242 tiene las referencias al día; a las 7:37 p. m., Wil votó el punto 4 de K242, «Piden su mínimo»; a las 7:21 p. m., punta e4d815f9: K229, K230 y K244 pasan a Revisión 3 y K242 a la Revisión de siempre, en xhigh; en el Constructor quedan K233, K240 y P194, y de K236 faltan k2a_f1 y v759; a las 6:50 p. m., K236 quedó construida y pasa a Revisión 2; K243 queda descartada, absorbida por K242; el spec de K242 es fd8a7485; a las 6:46 p. m., Wil votó K242 «El mes suma el plan»: pasa al Constructor con el arreglo A y frena; K243 queda dentro de K242; a las 6:39 p. m., K228 quedó hecha con el informe de Revisión 2 y se abrió K244, su hueco de prueba, que frena; a las 6:33 p. m., la Revisión de siempre entregó K217, que pasa al Constructor y no frena; a las 6:29 p. m., la directora posteó la tarjeta de K242 y la fila espera a Wil; a las 6:19 p. m., llegó lo de la Revisión de siempre sobre K242: K242 pasa a la directora, que decide si hay tarjeta, y se abrió K243, la prueba, que frena la corrida; a las 6:13 p. m., se abrió K242, que frena: modelo_ind_mp falla en 4 de 300 desde K179, y la tiene la Revisión de siempre; a las 6:03 p. m., P196 quedó hecha con el informe de Revisión 3; se abrió K240, la prueba de la hoja «No alcanza por» con gastos, que frena, y K241, el LEEME viejo de cuenta196, que no frena; a las 5:55 p. m., K229 volvió al Constructor: al recargar en el paso del monto, la línea no sale; a las 5:53 p. m., K223 quedó hecha; a las 5:36 p. m., K229 quedó arreglada y pasa a Revisión 3; a las 5:27 p. m., Wil votó K236 «Sí, antes de la beta» y pasa al Constructor; a las 5:25 p. m., P205 y K226 quedaron hechas, K230 volvió al Constructor y se abrió K239, que no frena; a las 5:24 p. m., K229 volvió al Constructor porque el ajuste no cumple todavía; los textos de K228 quedaron revisados a las 5:19 p. m. y se abrió K238, que no frena; P206, P207, K209, K210 y K212 quedaron hechas a las 5:07 p. m. y se abrió K237, que no frena; K207 quedó hecha a las 5:05 p. m.; K235 quedó hecha a las 5:02 p. m.; a las 4:40 p. m., K229, K228 y K235 quedaron construidas y pasan a Revisión, y se abrió K236, el hallazgo H1 de Revisión 2, que frena; K235 pasó a frenar a las 3:52 p. m., decisión de la directora por K063; K206 quedó hecha a las 3:51 p. m. y se abrió K235, que no frena; P177 quedó hecha a las 3:38 p. m. y se abrió K234, que no frena; K203 quedó hecha a las 3:33 p. m.; K229 se construyó a las 3:23 p. m. y espera tres toques de Wil; se abrió K233, que frena la corrida; K211 quedó hecha a las 3:17 p. m. y se abrió K232, que no frena; K213 quedó hecha a las 3:14 p. m. y se abrió K231, que no frena; Wil pidió arreglar K228 antes de la beta a las 3:12 p. m.; Wil votó K229 a las 3:10 p. m.; K230 se abrió a las 3:11 p. m.; P177 y P205 resultaron construidas a las 3:07 p. m.; K228 y K229 pasaron a tarjeta de Wil a las 3:03 p. m.; K221 quedó hecha a las 3:00 p. m.; K227 quedó hecha a las 2:59 p. m.; K191, K192, K196 y K197 pasaron a después de la beta a las 2:52 p. m., con el voto de Wil; K228 y K229 se abrieron a las 2:43 p. m.; K191, K192, K196 y K197 pasaron a la tarjeta de Wil; K220 quedó hecha y K227 se abrió a las 2:43 p. m.; K218 quedó hecha a las 2:33 p. m.; K198 quedó hecha y K226 se abrió a las 2:29 p. m.; K223, K224 y K225 se abrieron a las 2:22 p. m., con la comprobación de la tanda 13; a las 2:19 p. m. Wil aprobó la lista «después de la beta» menos cuatro, y 12 filas pasaron a después; votó también que la beta no espera la tanda 13, así que K063 ya no frena; K179 y K208 quedaron hechas y K222 se abrió a las 2:20 p. m.; K221 se abrió a la 1:42 p. m.; Wil votó K207 a la 1:27 p. m.; K219 quedó hecha y K220 se abrió a la 1:16 p. m.; K219 se abrió a las 12:55 p. m.; K218 se abrió a las 12:30 p. m.; P139 quedó hecha a las 12:30 p. m.; K188 quedó hecha, K217 se abrió y K205 se reabrió en parte a las 12:25 p. m.; K205 quedó hecha a las 12:24 p. m.; K136 quedó hecha y se abrieron K209 a K216 a las 12:15 p. m.; P176, P178, K164 y P038 quedaron hechas a las 12:14 p. m.; P119 quedó hecha a las 11:53 a. m.; K207 y K208 se abrieron a las 11:39 a. m.; K202 quedó hecha y K206 se abrió a las 11:39 a. m.; K205 se abrió a las 11:36 a. m.; K167 quedó hecha a las 11:35 a. m.; K204 se abrió a las 10:43 a. m. y K128 quedó hecha a las 10:48 a. m.; P199, K200, K199 y P210 quedaron hechas a las 11:33 a. m.). 35 frenan la subida y 19 no frenan. 35 + 19 = 54.
 
 Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no una decisión de la directora.
 
-## 0. Antes de Revisión: el Constructor (6 de 26)
+## 0. Antes de Revisión: el Constructor (7 de 27)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
@@ -18,8 +18,9 @@ Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no
 | K251 | m3 de K242: f5Base usa bud1 y monthPayments0 usa budget − gone; con deudas quitadas pueden dar distinto. Sin sonda. | El Constructor, después la Revisión de siempre |
 | K252 | «Infinity» en la nota del paso 2 (nuevo con K248) y en Tu plan (ya estaba), con un adelanto y el saldo menor que la cuota. Error, sin texto nuevo. El arreglo tiene que respetar la regla 9 de 6bo.7. | El Constructor, después Revisión 2 |
 | K240 | De P196: dc9dd47c cierra mI, mJ y mK, pero pasan otros cuatro mutantes (mL a mO) y el LEEME sigue viejo. La app está bien; falta la prueba. Revisión 3, 10:02 p. m. | El Constructor, después Revisión 3 |
+| K253 | H2 de K248: «pagás menos intereses» sin que baje el interés. Wil, 10:10 p. m., opción 1: si la diferencia de interés redondea a ₡0, sale «Con eso terminás en N meses» (frase que ya existe), con la misma cuenta que Tu plan. Afina 6e9 A solo para ese caso. | El Constructor, después Revisión 2 (high) |
 
-## 1. Revisión revisa (0 de 26)
+## 1. Revisión revisa (0 de 27)
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
 
@@ -31,7 +32,7 @@ Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada q
 
 Dos dependencias:
 
-## 2. La corrida de cierre (11 de 26)
+## 2. La corrida de cierre (11 de 27)
 
 Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos que no van a la lista «después»).
 
@@ -41,22 +42,22 @@ Son K123, K147, K148, K149, K150, K151, K152, K153, K154, K155 y K157 (los bajos
 - La destraba el Constructor, cuando K179 quede arreglada y revisada (K202 quedó hecha a las 11:39 a. m.).
 - Después de la corrida, cada fila pasa por Revisión 2, por Wil si hay voto, y por Kimi si hay arreglo.
 
-## 3. Galería entera (1 de 26)
+## 3. Galería entera (1 de 27)
 
 K204 (la abre la directora el 30 nov a las 10:43 a. m.): fotos a 440 px, de día y de noche, de todas las hojas y estados; el revisor mira la galería entera (salvaguarda 4). Va después de la corrida de cierre y antes de Fable. La destraba el Constructor, después el revisor.
 
-## 4. Fable (2 de 26)
+## 4. Fable (2 de 27)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
 | K139 | La revisión de Fable de la v8. Espera que la rama de la v8 quede comprobada y que Wil fije el día de Fable. | El Constructor, después Wil (día) |
 | K165 | Unida y confirmada por Revisión. Solo falta que Fable la vea. | Fable, dentro de K139 |
 
-## 5. K156, el caché (1 de 26)
+## 5. K156, el caché (1 de 27)
 
 K156: subir el caché de app/sw.js con el commit que va justo antes de publicar la v8 (regla 3 del CLAUDE.md). Lo destraba el Constructor. La nota no dice más; la cola de Revisión la tiene en «sin aclarar» porque Revisión debería verla antes de publicar (lectura de Tablero).
 
-## 6. El iPhone de Wil (4 de 26)
+## 6. El iPhone de Wil (4 de 27)
 
 | Fila | Qué falta |
 |---|---|
@@ -67,7 +68,7 @@ K156: subir el caché de app/sw.js con el commit que va justo antes de publicar 
 
 Las destraba Wil, después de Fable.
 
-## 7. Tarjetas y fecha (1 de 26)
+## 7. Tarjetas y fecha (1 de 27)
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
@@ -77,10 +78,9 @@ Las destraba Wil, después de Fable.
 
 Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; la tarjeta es cmsg_0133ZathTTJuAGqCPyYETvPGDDnFMQw9R8zKHDXDMjqq3d). 12 filas pasaron a después de la beta: K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201. Los otros 13 pedazos de la lista también pasaron; son de filas que cuentan en otro grupo o que ya están hechas. K191, K192, K196 y K197 siguen abiertas, en la sección 1.
 
-## No frenan la subida (23)
+## No frenan la subida (22)
 
 **No frenan (lectura de Tablero):**
-- K253: H2 de K248, «pagás menos intereses» sin que baje el interés. Viejo y leve; va a tarjeta para Wil (la directora), porque el arreglo cambia lo que se ve.
 - P188: GitHub Actions corre las pruebas en cada push.
 - P191: que dos hilos trabajen a la vez. Es coordinación.
 - P216: el barrido, el rápido contra el intermedio. La nota dice «Espera: la palabra de Wil, ahora o después de la beta». Si Wil dice «ahora», frena.
@@ -104,6 +104,6 @@ Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; l
 
 ## Cuenta
 
-- Frenan la subida: 6 + 0 + 11 + 1 + 2 + 1 + 4 + 1 = 26.
-- No frenan: 23. Sin aclarar: 0.
-- Total: 26 + 23 = 49.
+- Frenan la subida: 7 + 0 + 11 + 1 + 2 + 1 + 4 + 1 = 27.
+- No frenan: 22. Sin aclarar: 0.
+- Total: 27 + 22 = 49.

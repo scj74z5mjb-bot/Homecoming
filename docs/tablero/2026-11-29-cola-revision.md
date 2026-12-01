@@ -6,15 +6,16 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 20 de 49 abiertas esperan un informe de Revisión.**
+**Total: 21 de 49 abiertas esperan un informe de Revisión.**
 - 0 la tienen como lo próximo.
-- 19 la tienen después de otro paso.
+- 20 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **1 dic 04:10Z:** Wil votó K253 (opción 1). Entra a la B: el Constructor y después Revisión 2 (high).
 - **1 dic 04:02Z:** K240 vuelve a la B (Revisión 3, segunda vuelta: pasan mL a mO).
 - **1 dic 04:10Z:** K248 quedó hecha. K252 entra a la B: el Constructor y después Revisión 2.
 - **1 dic 03:56Z:** Revisión 2 revisó K248: cumple, pero espera K252. K248, K252 y K253 quedan con la directora y salen de la cola.
@@ -60,7 +61,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (19)
+## B. Revisión va después de otro paso (20)
+- **K253** (1 dic 04:10Z, Wil, opción 1 «Con eso terminás en N meses»): el Constructor la construye; después Revisión 2, en high.
 - **K240** (1 dic 04:02Z, segunda vuelta): el Constructor cierra mL a mO y el LEEME; después Revisión 3.
 - **K252** (1 dic 03:56Z, H1 de K248): el Constructor arregla «Infinity»; después Revisión 2.
 - **K250** (1 dic 03:24Z, Wil «Ok perfecto a ir arreglando todo eso»): el Constructor arregla M3; después la Revisión de siempre, en xhigh.
