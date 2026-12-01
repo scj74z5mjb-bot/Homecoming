@@ -99,6 +99,7 @@ Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
   python v7109test.py                         (../app/index.html)
   V7109_HTML=/ruta/index.html V7109_N=200 V7109_MESES=6 V7109_SEMILLA=7109 python v7109test.py
+  V7109_ESPERA=0.8 (segundos antes de «Anotar el pago», «¿Pagaste todo?» y la plata extra; K233, 6v8.19 reglas 2 y 3; 0 no espera y falla en la v8)
   V7109_BASE_HTML=/ruta/base.html (o V7109_BASE=0 para no comparar)   V7109_SOLO=k (solo el estado k; V7109_DEPURA=1 imprime cada mes)   FONTCONFIG_FILE=$PWD/letra-angosta.conf (la otra letra)
 JSON de resumen al final y assert. No comprobado en el iPhone ni en WebKit.
 """
@@ -122,6 +123,13 @@ SEMILLA = int(os.environ.get('V7109_SEMILLA', '7109'))
 BASE = os.environ.get('V7109_BASE', '1') != '0'
 ESTRICTO = os.environ.get('V7109_ESTRICTO') == '1'   # ya no cambia nada: ref_* hacen fallar siempre
 ERRS, TMP = [], []
+ESPERA = float(os.environ.get('V7109_ESPERA', '0.8'))   # K233 · 6v8.19 reglas 2 y 3: la app no acepta el mismo botón de guardar ni «¿Pagaste todo?» antes de 700 ms
+
+
+async def ev_espera(pg, js, arg=None):
+    """K233 (Revisión 3, 1 dic): espera como una persona antes de «Anotar el pago», de contestar «¿Pagaste todo?» y de la plata extra; V7109_ESPERA=0 no espera (falla)"""
+    await asyncio.sleep(ESPERA)
+    return await pg.evaluate(js, arg)
 
 
 def servir(html_bytes):
@@ -659,7 +667,7 @@ async def contestar(pg, P, R, did, si, ej, serie):
         if ej.get('acc') == 'propuesto':
             serie['pregunta_con_lo_propuesto'] += 1
             if len(serie['pregunta_ej']) < 3: serie['pregunta_ej'].append({**ej, 'deuda': did, 'pide': R.get('prop')})
-        await pg.evaluate(TODO, si)
+        await ev_espera(pg, TODO, si)
         if not si:
             f = await pg.evaluate(FILA, did)
             P.cumple('m1_pregunta_sin_faltar', not (f and f['done']), 0, {**ej, 'deuda': did, 'pagado': R.get('v') or R.get('v0'), 'fila_despues': f})
@@ -804,13 +812,13 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
                 else:
                     banco = None
                 a1 = 'parcial' if acc == 'parcial_faltan' else acc
-                R = await pg.evaluate(PAGAR, [r['id'], a1, rng.uniform(.1, .9) if a1 == 'parcial' else rng.uniform(.01, .3), banco])
+                R = await ev_espera(pg, PAGAR, [r['id'], a1, rng.uniform(.1, .9) if a1 == 'parcial' else rng.uniform(.01, .3), banco])
                 resto = acc == 'parcial_faltan' or (acc == 'banco' and rng.random() < .6)
                 await contestar(pg, P, R, r['id'], False if (resto or acc == 'propuesto') else rng.random() < .4, {**ej, 'acc': acc, 'paso': 1}, serie)
                 if resto:
                     # después, justo lo que trae «Ya pagué» (a medias y el resto; lo exacto del banco y el resto: M1)
                     if acc == 'banco': serie['banco_y_resto'] += 1
-                    R = await pg.evaluate(PAGAR, [r['id'], 'propuesto', 0, None])
+                    R = await ev_espera(pg, PAGAR, [r['id'], 'propuesto', 0, None])
                     if R.get('skip'):
                         R = {}
                     else:
@@ -859,7 +867,7 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
                     ii, pol_ = REF.interes_sugerido(Sx, dd, nuevos[0]['total'], dia)
                     INFO.ver('info_interes_yapague', nuevos[0]['interest'], ii, {**ej, 'deuda': dd['id'], 'total': nuevos[0]['total']}, tol=0.004)
             if rng.random() < .07:
-                await pg.evaluate(EXTRA, [rng.uniform(.02, .4)])
+                await ev_espera(pg, EXTRA, [rng.uniform(.02, .4)])
                 serie['extras'] += 1
         await pg.wait_for_timeout(30)
         S = json.loads(await pg.evaluate(GUARDADO, KEY))
@@ -1042,9 +1050,9 @@ async def nq_fijo(pg, P, nom, st, dia, parcial=None):
     for f in rf['filas']:
         if f['estado'] != 'pendiente': continue
         if parcial and f['id'] in parcial:
-            Rp = await pg.evaluate(PAGAR, [f['id'], 'banco', 0, parcial[f['id']]])
+            Rp = await ev_espera(pg, PAGAR, [f['id'], 'banco', 0, parcial[f['id']]])
             await contestar(pg, P, Rp, f['id'], False, {'estado': nom, 'mes': 0, 'dia': dia, 'acc': 'parcial'}, SERIE)
-        Rp = await pg.evaluate(PAGAR, [f['id'], 'propuesto', 0, None])
+        Rp = await ev_espera(pg, PAGAR, [f['id'], 'propuesto', 0, None])
         await contestar(pg, P, Rp, f['id'], False, {'estado': nom, 'mes': 0, 'dia': dia, 'acc': 'propuesto'}, SERIE)
         pedido[f['id']] = Rp.get('prop') if not Rp.get('skip') else Rp.get('skip')
     Sy = json.loads(await pg.evaluate(GUARDADO, KEY))
@@ -1070,7 +1078,7 @@ async def fijos_revision(pg, P, R, F):
     # A1 · modo corto con una deuda quitada: ₡12,737.50 a medias; la fila tiene que pedir ₡12,738 y, pagado eso, el banco recibe ₡25,475
     st, dia = F['a1_short2']
     await cargar_leer(pg, st, dia)
-    Rp = await pg.evaluate(PAGAR, ['A', 'banco', 0, 12737.5]); await contestar(pg, P, Rp, 'A', False, {'estado': 'a1_short2', 'acc': 'parcial'}, SERIE)
+    Rp = await ev_espera(pg, PAGAR, ['A', 'banco', 0, 12737.5]); await contestar(pg, P, Rp, 'A', False, {'estado': 'a1_short2', 'acc': 'parcial'}, SERIE)
     f1 = await pg.evaluate(FILA, 'A')
     R['a1_corto_quitada'] = {'ok': NQ['a1_short2']['ok'] and bool(f1) and mon(f1['amt']) == 12738, 'fila_tras_12737_50': f1, 'nadie': NQ['a1_short2']}
     # A1 · el patrón de los ₡613.50 (bienvenida sin deuda): la cuota pide ₡53,616 y, pagado eso, la tienda recibe ₡54,229
@@ -1081,9 +1089,9 @@ async def fijos_revision(pg, P, R, F):
     # M1 · lo exacto del banco (₡67,089.25) y después lo que trae «Ya pagué»: no sale «¿Pagaste todo?» y la fila queda ✓
     st, dia = F['m1_ask']
     await cargar_leer(pg, st, dia)
-    Rp = await pg.evaluate(PAGAR, ['L', 'banco', 0, 67089.25]); p1 = bool(Rp.get('pregunta')); await contestar(pg, P, Rp, 'L', False, {'estado': 'm1_ask', 'acc': 'banco'}, SERIE)
+    Rp = await ev_espera(pg, PAGAR, ['L', 'banco', 0, 67089.25]); p1 = bool(Rp.get('pregunta')); await contestar(pg, P, Rp, 'L', False, {'estado': 'm1_ask', 'acc': 'banco'}, SERIE)
     fa = await pg.evaluate(FILA, 'L')
-    Rp = await pg.evaluate(PAGAR, ['L', 'propuesto', 0, None]); p2 = bool(Rp.get('pregunta')); pide2 = Rp.get('prop')
+    Rp = await ev_espera(pg, PAGAR, ['L', 'propuesto', 0, None]); p2 = bool(Rp.get('pregunta')); pide2 = Rp.get('prop')
     await contestar(pg, P, Rp, 'L', False, {'estado': 'm1_ask', 'acc': 'propuesto'}, SERIE)
     fb = await pg.evaluate(FILA, 'L')
     R['m1_banco_y_resto'] = {'ok': not p1 and not p2 and bool(fa) and mon(fa['amt']) == 37911 and pide2 == 37911 and bool(fb) and fb['done'],
@@ -1091,7 +1099,7 @@ async def fijos_revision(pg, P, R, F):
     # M2 · c_quin: lo exacto del banco en L (vence el 5); la primera mitad lleva lo pagado + Faltan de L, la segunda la fila de C
     st, dia = F['m2_quin']
     await cargar_leer(pg, st, dia)
-    Rp = await pg.evaluate(PAGAR, ['L', 'banco', 0, 67089.25]); await contestar(pg, P, Rp, 'L', False, {'estado': 'm2_quin', 'acc': 'banco'}, SERIE)
+    Rp = await ev_espera(pg, PAGAR, ['L', 'banco', 0, 67089.25]); await contestar(pg, P, Rp, 'L', False, {'estado': 'm2_quin', 'acc': 'banco'}, SERIE)
     S2 = json.loads(await pg.evaluate(GUARDADO, KEY))
     V = await cargar_leer(pg, S2, dia); S2 = json.loads(await pg.evaluate(GUARDADO, KEY)); rf = REF.reparto(S2, dia)
     antes = {k: dict(v) for k, v in P.d.items() if k.startswith('m2_')}
@@ -1102,7 +1110,7 @@ async def fijos_revision(pg, P, R, F):
     # M5 · c_quin_all2: ₡80,000 a L con «Sí, era todo»; la primera mitad cuenta lo pagado (₡80,000), no la parte (₡105,000)
     st, dia = F['m5_all2']
     await cargar_leer(pg, st, dia)
-    Rp = await pg.evaluate(PAGAR, ['L', 'banco', 0, 80000]); preg5 = bool(Rp.get('pregunta'))
+    Rp = await ev_espera(pg, PAGAR, ['L', 'banco', 0, 80000]); preg5 = bool(Rp.get('pregunta'))
     await contestar(pg, P, Rp, 'L', True, {'estado': 'm5_all2', 'acc': 'parcial'}, SERIE)
     S2 = json.loads(await pg.evaluate(GUARDADO, KEY))
     V = await cargar_leer(pg, S2, dia); S2 = json.loads(await pg.evaluate(GUARDADO, KEY)); rf = REF.reparto(S2, dia)
@@ -1115,7 +1123,7 @@ async def fijos_revision(pg, P, R, F):
     st, dia = F['b4_horas']
     await cargar_leer(pg, st, dia)
     antes = {k: dict(v) for k, v in P.d.items() if k.startswith('b4_')}
-    Rp = await pg.evaluate(PAGAR, ['q', 'propuesto', 0, None]); await contestar(pg, P, Rp, 'q', False, {'estado': 'b4', 'acc': 'propuesto'}, SERIE)
+    Rp = await ev_espera(pg, PAGAR, ['q', 'propuesto', 0, None]); await contestar(pg, P, Rp, 'q', False, {'estado': 'b4', 'acc': 'propuesto'}, SERIE)
     S2 = json.loads(await pg.evaluate(GUARDADO, KEY))
     await ver_caja(pg, P, Rp, 'q', S2, dia, {'estado': 'b4_horas', 'mes': 0, 'dia': dia})
     b4 = {k: (P.d[k]['n'] - antes.get(k, {'n': 0})['n'], P.d[k]['fallan'] - antes.get(k, {'fallan': 0})['fallan']) for k in ('b4_caja_baja_vs_historial', 'b4_caja_horas_vs_historial') if k in P.d}
@@ -1124,7 +1132,7 @@ async def fijos_revision(pg, P, R, F):
     # M3 · con `red`, «Cuánto del camino llevás» = «Bajó la deuda» del historial (₡5,073)
     st, dia = F['cuota_red']
     await cargar_leer(pg, st, dia)
-    Rp = await pg.evaluate(PAGAR, ['q', 'propuesto', 0, None]); await contestar(pg, P, Rp, 'q', False, {'estado': 'm3', 'acc': 'propuesto'}, SERIE)
+    Rp = await ev_espera(pg, PAGAR, ['q', 'propuesto', 0, None]); await contestar(pg, P, Rp, 'q', False, {'estado': 'm3', 'acc': 'propuesto'}, SERIE)
     S2 = json.loads(await pg.evaluate(GUARDADO, KEY)); await cargar_leer(pg, S2, dia)
     cam = await leer_hoja(pg, "tab='progress';render(true);const L=I18N[S.lang]||I18N.es;const e=[...document.querySelectorAll('#view *')].find(x=>x.children.length===0&&x.textContent.trim()===L.eb_way);const b=e&&(e.closest('[data-action]')||e.closest('button')||e.parentElement);if(b)b.click()")
     his = await leer_hoja(pg, "shHist('q')")
@@ -1134,7 +1142,7 @@ async def fijos_revision(pg, P, R, F):
     # B1 · tarjeta al 0 % que termina con céntimos: paga lo que pide (₡701), `red` y no interés, historial «intereses ₡0», P111 ₡0
     st, dia = F['b1_cero']
     await cargar_leer(pg, st, dia)
-    Rp = await pg.evaluate(PAGAR, ['z', 'propuesto', 0, None]); await contestar(pg, P, Rp, 'z', False, {'estado': 'b1', 'acc': 'propuesto'}, SERIE)
+    Rp = await ev_espera(pg, PAGAR, ['z', 'propuesto', 0, None]); await contestar(pg, P, Rp, 'z', False, {'estado': 'b1', 'acc': 'propuesto'}, SERIE)
     S2 = json.loads(await pg.evaluate(GUARDADO, KEY)); await cargar_leer(pg, S2, dia)
     pz = [p for p in S2['payments'] if p['debt'] == 'z']
     his = await leer_hoja(pg, "shHist('z')")
@@ -1230,8 +1238,8 @@ async def fijos_correr(pg, pgb, P, R):
     rf = REF.reparto(S, dia)
     revisar(P, V, S, dia, {'estado': 'termina_colon', 'mes': 0, 'dia': dia}, rf)
     fl = {r['id']: mon(r['amt']) for r in (V.get('month') or {}).get('rows', [])}
-    Rp = await pg.evaluate(PAGAR, ['d1', 'propuesto', 0, None])
-    if Rp.get('pregunta'): await pg.evaluate(TODO, False)
+    Rp = await ev_espera(pg, PAGAR, ['d1', 'propuesto', 0, None])
+    if Rp.get('pregunta'): await ev_espera(pg, TODO, False)
     S2 = json.loads(await pg.evaluate(GUARDADO, KEY))
     b1 = next((d['balance'] for d in S2['debts'] if d['id'] == 'd1'), None)
     R['c8d_termina_colon'] = {'ok': fl.get('d1') == 50000 and fl.get('d2') == 29999 and Rp.get('prop') == 50000 and b1 == 0,
@@ -1242,8 +1250,8 @@ async def fijos_correr(pg, pgb, P, R):
                                     ('c588_banco_exacto_falta_1_b', 'e124b', 67089.25, False), ('c588_banco_sin_centimos_falta_1_b', 'e124b', 67089, False)):
         st, dia = F[cas]
         await cargar_leer(pg, st, dia)
-        Rp = await pg.evaluate(PAGAR, ['d1', 'banco', 0, monto])
-        if Rp.get('pregunta'): await pg.evaluate(TODO, False)
+        Rp = await ev_espera(pg, PAGAR, ['d1', 'banco', 0, monto])
+        if Rp.get('pregunta'): await ev_espera(pg, TODO, False)
         S2 = json.loads(await pg.evaluate(GUARDADO, KEY))
         V = await cargar_leer(pg, S2, dia)
         S2 = json.loads(await pg.evaluate(GUARDADO, KEY))
@@ -1258,8 +1266,8 @@ async def fijos_correr(pg, pgb, P, R):
     S = json.loads(await pg.evaluate(GUARDADO, KEY))
     revisar(P, V, S, dia, {'estado': 'cuota_red', 'mes': 0, 'dia': dia}, REF.reparto(S, dia))
     fila = next((r['amt'] for r in (V.get('month') or {}).get('rows', []) if r['id'] == 'q'), None)
-    Rp = await pg.evaluate(PAGAR, ['q', 'propuesto', 0, None])
-    if Rp.get('pregunta'): await pg.evaluate(TODO, False)
+    Rp = await ev_espera(pg, PAGAR, ['q', 'propuesto', 0, None])
+    if Rp.get('pregunta'): await ev_espera(pg, TODO, False)
     S2 = json.loads(await pg.evaluate(GUARDADO, KEY))
     pq = [p for p in S2['payments'] if p['debt'] == 'q']
     bq = next((d['balance'] for d in S2['debts'] if d['id'] == 'q'), None)
@@ -1276,8 +1284,8 @@ async def fijos_correr(pg, pgb, P, R):
       try{closeSheet(true)}catch(e){};window.HC_INTERESES=false;tab='today';render(true);return {fila,hoja:t};}""")
     # «Deshacer»: pagar otra vez desde el mismo estado y tocar el botón que sale después de anotar
     await cargar_leer(pg, st, dia)
-    Rp2 = await pg.evaluate(PAGAR, ['q', 'propuesto', 0, None])
-    if Rp2.get('pregunta'): await pg.evaluate(TODO, False)
+    Rp2 = await ev_espera(pg, PAGAR, ['q', 'propuesto', 0, None])
+    if Rp2.get('pregunta'): await ev_espera(pg, TODO, False)
     # Progreso › «Deshacer el último pago» y la confirmación
     des = await pg.evaluate("""()=>{try{closeSheet(true)}catch(e){};tab='progress';render(true);const L=I18N[S.lang]||I18N.es;
       /* v7.111 · spec 6cb: «Deshacer el último pago» pasa al final de la hoja «Historial de pagos» (shPays); antes, en la tarjeta de Progreso */
@@ -1303,8 +1311,8 @@ async def fijos_correr(pg, pgb, P, R):
     S = json.loads(await pg.evaluate(GUARDADO, KEY))
     revisar(P, V, S, dia, {'estado': 'yapague_mes_siguiente', 'mes': 0, 'dia': dia}, REF.reparto(S, dia))
     r = next((r for r in (V.get('month') or {}).get('rows', []) if r['id'] == 't'), None)
-    Rp = await pg.evaluate(PAGAR, ['t', 'propuesto', 0, None])
-    if Rp.get('pregunta'): await pg.evaluate(TODO, False)
+    Rp = await ev_espera(pg, PAGAR, ['t', 'propuesto', 0, None])
+    if Rp.get('pregunta'): await ev_espera(pg, TODO, False)
     S2 = json.loads(await pg.evaluate(GUARDADO, KEY))
     nv = [p for p in S2['payments'] if p['id'] != 'p1']
     bt = next((d['balance'] for d in S2['debts'] if d['id'] == 't'), None)
