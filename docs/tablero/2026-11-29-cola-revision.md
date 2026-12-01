@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 22 de 51 abiertas esperan un informe de Revisión.**
+**Total: 22 de 50 abiertas esperan un informe de Revisión.**
 - 3 la tienen como lo próximo.
 - 18 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
