@@ -5,6 +5,7 @@
 //  abajo: «Lo básico {M}» sin toque ni «›» a la vista, «Lo gastado −{Sg}» que abre la lista de lo básico, «Fuera de lo básico» y «Otros {O}»
 //  sin línea chica, 44 px, dentro y sin cortar, la resta M − Sg = número a la vista; los casos «te pasaste», «sin Otros» (sin el bloque),
 //  «nada anotado» (sin renglones) y Sg = 0 («Lo gastado ₡0» sin toque, voto A de Wil del 24 nov 02:28:19Z); con la capa apagada el número y Tu plata iguales;
+//  «No alcanza» con gastos (caso 6: «No alcanza por», «Lo básico: {M}», barra X ÷ M y renglones; mE, mF y mG de Revisión 3 fallan);
 //  controles con grupos (sin cambio); quitar el último gasto deja la hoja al día (6v8.60 punto 5) y Escape devuelve el foco (punto 6).
 //  440/390/320, día y noche, ES y EN; consola sin errores. MUTANTE=1 (window.__v8Cuenta196 = false) y MUTANTE=2 («Lo básico» con toque y «›»)
 //  tienen que fallar. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/cuenta196.cjs
@@ -43,7 +44,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
     // 6v8.83 (Wil 25 nov 14:50:03Z, «El número grande es lo que falta»): en un mes que no alcanza la hoja dice «No alcanza por».
     // Esta prueba mide la hoja de 6v8.61, que es la de un mes que alcanza (6v8.83 punto 6): el salario sube lo justo para que
     // leftNow() quede en ₡100,000 o más (Revisión 2, 29 nov, 2.1; con los datos de ejemplo solos leftNow() da −₡78,708)
-    { const f = leftNow(); if (f < 100000) S.salary = (S.salary || 0) + Math.ceil(100000 - f); }
+    if (!como.noSube) { const f = leftNow(); if (f < 100000) S.salary = (S.salary || 0) + Math.ceil(100000 - f); }   // 6: «No alcanza» sin subir
     save(true); if (typeof applyTheme === 'function') applyTheme(); tab = 'savings'; render(); window.scrollTo(0, 0);
   }, [lang, tema, como, GRUPOS.toString()]);
   const abrir = async pg => { if (await pg.evaluate(() => typeof sheetOpen === 'function' && sheetOpen())) { await pg.evaluate(() => closeSheet(true)); await pg.waitForTimeout(400); }
@@ -163,6 +164,24 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
         ok('Escape: el foco vuelve a la fila', enLista === 'bgl:' + l && f.k === 'tpbg' && f.l === l, `${et} ${l} ${enLista} ${JSON.stringify(f)}`);
       }
       ok('consola sin errores (teclado)', err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 6 · «No alcanza» con gastos (6v8.83 puntos 3 a 5; Revisión 3, 1 dic 00:03Z, P196): sin subir el salario el mes no alcanza
+    // (leftNow() < 0 con los datos de ejemplo) y la hoja dice «No alcanza por»; debajo «Lo básico: {M}» con M, no X; la barra con X ÷ M
+    // (vacía si te pasaste); abajo los mismos renglones que cuando alcanza. Los mutantes mE, mF y mG de Revisión 3 lo hacen fallar.
+    for (const [nom, gastos] of [['corto', [['casa', 90000], ['otros', 120000]]], ['corto-pasado', [['casa', 900000], ['otros', 120000]]]]) {
+      const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { gastos, noSube: true }); await pg.waitForTimeout(300); await abrir(pg); const r = await leer(pg);
+      const bas = await pg.evaluate(() => (document.querySelector('#sheetBody .p196-bas') || {}).textContent || null);
+      const ROT = lang === 'es' ? 'No alcanza por' : 'Short by', BAS = (lang === 'es' ? 'Lo básico: ' : 'Basics: ') + r.esp.M;
+      const [g1, g2] = r.bloques, f1 = g1 ? g1.filas : [], f2 = g2 ? g2.filas : [];
+      ok('no alcanza: control, el mes no alcanza', r.alcanza === false && r.k === 'tpbg' && !r.B.ok && r.B.Sg > 0, `${et} ${nom}: ${r.alcanza} ${r.k} ${JSON.stringify(r.B)}`);
+      ok('no alcanza: «No alcanza por» encima del número', r.rot === ROT && r.rotAntes, `${et} ${nom}: ${r.rot}`);
+      ok('no alcanza: «Lo básico: {M}» con M', bas === BAS, `${et} ${nom}: «${bas}» / «${BAS}»`);
+      ok('no alcanza: la barra con X ÷ M (vacía si te pasaste)', r.barPct != null && Math.abs(r.barPct - r.esp.pct) <= 1 && (nom === 'corto' ? r.esp.pct > 50 : r.esp.pct === 0), `${et} ${nom}: ${r.barPct} / ${r.esp.pct}`);
+      ok('no alcanza: renglones «Lo básico» M y «Lo gastado» −Sg', f1.length === 2 && f1[0].nombre === X.bas && f1[1].nombre === X.gas && f1[0].amt === r.esp.M && f1[1].amt === r.esp.Sg, `${et} ${nom}: ${JSON.stringify(r.bloques)}`);
+      ok('no alcanza: «Fuera de lo básico» y «Otros» aparte', !!g2 && g2.eye === X.fuera && f2.length === 1 && f2[0].nombre === X.otros && f2[0].amt === r.esp.O, `${et} ${nom}: ${JSON.stringify(g2)}`);
+      ok('no alcanza: 44 px, dentro, sin cortar', [...f1, ...f2].length === 3 && [...f1, ...f2].every(f => fila44(r, f)), `${et} ${nom}`);
+      ok(`consola sin errores (no alcanza ${nom})`, err.length === 0, `${et} ${err.join(' | ')}`);
       await ctx.close(); }
     // ---- 5 · control: con grupos, la hoja como con la capa apagada
     { const { ctx, pg, err } = await nueva(W, tema);
