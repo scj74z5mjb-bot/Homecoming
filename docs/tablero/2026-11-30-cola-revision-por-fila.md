@@ -32,7 +32,7 @@ Columnas:
 | K257 | «Tus intereses» sube al subir el pago con el interés editado a mano | Sí, xhigh | Revisión de matemática, después del arreglo | Cumple (la Revisión de matemática, 10:02 a. m.); salen K279, K280 y K281 |
 | K258 | Interés y póliza a mano después de pagos de antes del plan cuentan dos veces | Sí, xhigh | Cumple (la Revisión de matemática, xhigh, 2:45 p. m.); falta la galería y el iPhone de Wil | Votada 10:14 a. m. «1. Arreglo entero y total del año»; espera al Constructor |
 | K280, K281, K282 | La hoja «Ya pagué» y el plan cuentan distinto el interés del mes (dos pagos, mes dado por pagado, «cubre justo») | Sí, xhigh, con un revisor que no escribió el parche | Revisión 3 (xhigh, 2:53 p. m.): cumple la letra; R1 a R3 van a la tarjeta K287 | Votada (Wil 12:49 p. m.): «1. La hoja mira lo escrito» |
-| K261 | Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota | Sí, toca cifras | Revisión de matemática (xhigh), después del arreglo | Votada «Asignar sola y preguntar» (1:42 a. m.); espera al Constructor |
+| K261 | Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota | Sí, toca cifras | Revisión 3 (5:09 p. m.): no cumple todavía (K297 a K300); vuelve a mirarlo después del arreglo | Votada «Asignar sola y preguntar» (1:42 a. m.); espera al Constructor |
 | K252 | H1 de K248: «Infinity» con un adelanto | Sí, high | La Revisión de matemática (xhigh) | Frena: subida en ff4fadd1, espera el informe |
 | P194 | La fecha al pie de la política, que se pone el día que salga la beta | Sí | El Constructor (hallazgos 10 y 11), después Revisión 3 | Frena por el 10 y el 11 (lectura de Tablero; Revisión 3: «no frena hoy») |
 

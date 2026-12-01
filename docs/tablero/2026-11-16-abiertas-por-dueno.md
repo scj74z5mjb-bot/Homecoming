@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 80 filas abiertas o en curso.
+Total: 84 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,10 @@ Total: 80 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (52)
+## App · constructor v8 (55)
+- K297: K261 H1 y H2 con una deuda: aviso falso y recorte
+- K299: K261 H3: Deudas con el pago viejo al cerrar sin contestar
+- K300: K261 H4: huecos de k261.py
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K270: k003 falla contra la v7.82
 - K271: v760d x6-01 falla (aire del paso 5 con dos cuotas)
@@ -78,8 +81,9 @@ Total: 80 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (12)
+## Directora (13)
 
+- K298: K261 H1 y H2 con varias deudas: tarjeta a Wil
 - K295: K287 H4: saldo del banco a mitad de mes, interés de más (Wil)
 - K296: ¿Deuda sin ningún pago anotado suma el interés el día 1? (Wil)
 - K294: K287 H2: pago parcial y «No, me falta pagar» no suma el día 1

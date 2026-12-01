@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 29 de 80 abiertas esperan un informe de Revisión.**
+**Total: 29 de 84 abiertas esperan un informe de Revisión.**
 - 3 la tienen como lo próximo.
 - 25 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 23:09Z:** Revisión 3 revisó K261: no cumple todavía; sigue en la B. Entran K297 a K300 (hallazgos), que no nombran a Revisión aparte: van con K261. Revisión 3 queda libre. Total 29 de 84.
 - **1 dic 23:00Z:** K293 cumple (Revisión 2) y sale de la A; hecha. Total 29 de 80.
 - **1 dic 22:57Z:** K293 arreglada (fe50ce45) entra a la A (Revisión 2). Punta de lni42k b24f215a, solo pruebas. Total 30 de 81.
 - **1 dic 22:55Z:** decisiones 4 y 5 por delegación sobre K287. Entran K295 (H4, el Constructor) y K296 (pregunta a Wil), ninguna a Revisión. Total 29 de 81.
@@ -144,7 +145,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K252** (1 dic 14:38Z, A y B arreglados): cierra con K278; después la Revisión de matemática.
 - **K240** (1 dic 10:38Z, cumple en parte): el Constructor cierra el hueco del chequeo «se ve»; después Revisión 3.
 - **P194** (1 dic 10:05Z, tercera vuelta): el Constructor arregla los hallazgos 10 y 11; después Revisión 3 mide.
-- **K261** (1 dic 07:42Z, Wil «1. Asignar sola y preguntar»): el Constructor mide el costo, spec y código; después Revisión de matemática en xhigh.
+- **K261** (1 dic 07:42Z, Wil «1. Asignar sola y preguntar»; 23:09Z Revisión 3: no cumple todavía): el Constructor arregla K297, K299 y K300; Wil vota K298; después Revisión 3 vuelve a mirarlo.
 
 
 - **K233** (30 nov 21:23Z, según el Constructor): cuatro pruebas Python que leen «No se pudo guardar» salen rojas (sf_semana, revext, logro_una_vez, igual_color). A las 21:28Z, la directora la amplió a la lista entera de pruebas viejas del 29 nov (constructor/2026-11-30-pruebas-viejas.md, 35 filas). Primero el arreglo del Constructor, después Revisión. Frena la corrida.
