@@ -9568,6 +9568,13 @@ Texto de la opción votada: «El mes coincide con el día 1 en 535 de 535; un me
 6. **No cambia:** los textos, `simulate`, `monthEnd`, F2, `balAdv`, la regla 9 de 6bo.7 fuera de este caso, lo que la app dice el día 1 del mes que viene, y Hoy.
 7. **Caso.** El primero de `revision/2026-12-01-k252-k253/guiones/portatil/casos_h2_535.json` (reloj 13 nov 2026): con un pago al mes donde actúa el punto 6, «Terminás» dice el mes que ese archivo trae como `dic1` y «Tus intereses» no compara; con un pago donde no actúa, todo igual que hoy.
 8. `window.__k252d1 = false` vuelve a la cuenta del saldo de hoy de 6v8.115 punto 6, y `window.__k252sc = false` vuelve a comparar como en 6v8.115 punto 7 (solo pruebas). Prueba: `v8/k252.py`.
+9. **Las cifras de los puntos 4, 5 y 7 se midieron escribiendo el estado directo en `S`, sin `load()`** (hallazgo del revisor de Revisión 3, 1 dic; fila K265). Medidas otra vez con cada estado abierto como la app (localStorage, `load()`, `bgBoot()`, `capTexts()` y `dropOnb()`; 42 de 42 iguales a abrir la app de verdad), en `constructor/2026-12-01-k252-comb/con-load/`:
+   - en los 535 casos de la tarjeta, el punto 6 actúa en 363; ahí el mes es el del día 1 en 363 de 363 y «Tus intereses» no compara en 363 de 363;
+   - otra deuda sin pagar noviembre (punto 4): un mes de más en 22 de 145, un mes de menos en 0 (antes: 30 de 187);
+   - regla 9 (punto 5): 2 de 85, un mes antes, igual que antes;
+   - el día 1 no cambia nada: 4,495 de 4,495 pares.
+
+   La regla votada no cambia («el mes que la app dirá el día 1»). La prueba `v8/k252.py` abre todos sus estados así.
 
 ### 6v8.121 · K257: si lo anotado este mes ya llega al mínimo, el mes no vuelve a sumar el interés que la persona no anotó (Wil 1 dic 07:32:45Z, 1:32 a. m. de Costa Rica, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8sbPkeXMnrcwZeRSVBC3PG, «2. Antes de la beta»)
 Texto de la opción votada: «Se arregla respetando el interés que la persona anotó. Cambia cifras en 367 de 6,741 estados medidos. 5 a 6 horas más revisión.» Con este voto cambia una parte de 8e.1 B (Wil 15 oct 18:39:18Z). Sin texto nuevo. K258, que nombra la misma tarjeta (el interés del banco escrito a mano después de pagos `pre:1` a la misma deuda), no entra aquí. Su arreglo pide una regla que el voto no dice, y queda abierto hasta que se decida.
