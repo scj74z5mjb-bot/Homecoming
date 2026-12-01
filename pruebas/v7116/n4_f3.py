@@ -13,6 +13,8 @@ FALLAN con la v7.115 (6by.4 puntos 1 a 5): caso14, t2_entero, nopf_poliza, sie_t
 CONTROLES (pasan con la v7.115; 6by.4 puntos 6 a 10): c6_interes_bajo, c7_poliza_cero, c8_cero_interes0, c8_cero_n2_extra (c5p_ne de la Revisión),
 c9a_centimos, c9b_centimos_n2, c10_nada_anotado. El punto 11 (mathcheck.py, v725test.py, rev761/ronda2/ronda2test.py) se corre aparte.
 El barrido corre pruebas/rev761/ronda3/extras_azar.py (SEMILLA=1, N=60) con la app y con la v7.115 (unos 10 minutos); SOLO= sin «barrido» lo salta.
+Desde K257 (spec 6v8.121 punto 3) el barrido perdona solo los céntimos de redondeo que K257 ya no suma: ₡0.48 lo más por número en el
+interés y el saldo del fin del mes 1 (₡1 en el interés total), todo lo demás igual; hoy es el caso 36 (₡0.40). ok_tope_048 falla si se perdona ₡0.49.
 Cada caso imprime un JSON; ok_* tienen que ser verdaderos; info_* solo se leen. Solo Chromium; no comprobado en iPhone.
 """
 import asyncio, atexit, functools, json, os, shutil, subprocess, sys, tempfile, threading, traceback
@@ -547,6 +549,30 @@ def _barrido_sync(A):
     R['info_otros'] = len(otros)
     R['info_otros_distintos'] = {k: {c: [(a.get(k) or {}).get(c), (v.get(k) or {}).get(c)] for c in ('fechas', 'N', 'nums', 'ysi')
                                      if not mismo(c, (a.get(k) or {}).get(c), (v.get(k) or {}).get(c))} for k in dif[:5]}
+    # spec 6v8.121 punto 3 (K257, 1 dic): con el interés que propone la app, `pi` ya era 0 salvo céntimos de redondeo (₡0.48 lo más en la
+    # medida); con K257 esos céntimos ya no se suman. Se perdona solo eso: mismas fechas, N, ysi y meses; en cada número el fin del mes 1 de la
+    # app tiene el mismo cargo y a lo sumo ₡0.48 menos de interés y de saldo por deuda (nunca más), y el interés total a lo sumo ₡1 menos.
+    def k257c(x, y, tope=.48):
+        if not isinstance(x, list) or not isinstance(y, list) or len(x) != len(y):
+            return False
+        for p, q in zip(x, y):
+            if p == q:
+                continue
+            P, Q = p.get('F'), q.get('F')
+            if p.get('m') != q.get('m') or p.get('q') != q.get('q') or not P or not Q or P.get('fee') != Q.get('fee') or len(P['bal']) != len(Q['bal']):
+                return False
+            di = Q['int'] - P['int']; dt = q['int'] - p['int']; db = [w - u for u, w in zip(P['bal'], Q['bal'])]
+            if not (0 <= di <= tope + 1e-9 and all(0 <= z <= tope + 1e-9 for z in db) and 0 <= dt <= 1 + 1e-9):
+                return False
+        return True
+    perd = [k for k in dif if a.get(k) and v.get(k) and all(mismo(c, a[k].get(c), v[k].get(c)) for c in ('fechas', 'N', 'ysi')) and k257c(a[k].get('nums'), v[k].get('nums'))]
+    R['info_k257_centimos_perdonados'] = perd
+    # el mutante del tope: el mismo número con ₡0.49 de diferencia en el interés del mes 1 no se perdona
+    mal = [{'m': 12, 'q': True, 'int': 100.0, 'F': {'bal': [10.0], 'int': 5.0, 'fee': 0}}]
+    bien = [{'m': 12, 'q': True, 'int': 100.4, 'F': {'bal': [10.4], 'int': 5.4, 'fee': 0}}]
+    peor = [{'m': 12, 'q': True, 'int': 100.49, 'F': {'bal': [10.49], 'int': 5.49, 'fee': 0}}]
+    R['ok_tope_048_perdona_040_y_no_049'] = k257c(mal, bien) and not k257c(mal, peor) and not k257c(bien, mal)
+    dif = [k for k in dif if k not in perd]
     R['ok_los_otros_56_igual_que_la_v7115'] = len(otros) == 56 and not dif
     return R
 
