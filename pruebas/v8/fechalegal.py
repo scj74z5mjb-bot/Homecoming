@@ -1,0 +1,74 @@
+"""P194 (Wil 23 nov 20:53:12Z, «La del día que sale la beta»; spec 6v8.10, lg_ver): la fecha de la política y los términos, escrita según el idioma.
+herramientas/fecha_legal.py se corre en una copia de la app (nunca en app/):
+  marcada    la app de la rama, sin fecha: la hoja «Privacidad y términos» dice «Versión del [fecha]» y «Version of [fecha]», como hasta hoy (control)
+  diciembre  fecha_legal.py 2026-12-04: la hoja «Versión del 4 de diciembre de 2026» / «Version of December 4, 2026»; privacidad.html y
+             terminos.html «Versión del 4 de diciembre de 2026»; privacy.html y terms.html «Version of December 4, 2026»; sin «[fecha]» ni «[date]»
+  setiembre  otra vez sobre la misma copia, 2026-09-15: «15 de setiembre de 2026» / «September 15, 2026» (se puede correr de nuevo)
+Mutante: MUTANTE=1 escribe la fecha en español también en inglés (hace fallar diciembre y setiembre).
+Uso (desde pruebas/): CHROME=… python3 v8/fechalegal.py   (APPDIR=carpeta de la app). Usa assert; solo Chromium; no comprobado en iPhone.
+"""
+import os, re, shutil, subprocess, sys, tempfile
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v7116'))
+import _c116 as C  # noqa: E402
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+APP = os.environ.get('APPDIR') or os.path.join(RAIZ, 'app')
+HERR = os.path.join(RAIZ, 'herramientas', 'fecha_legal.py')
+MUT = os.environ.get('MUTANTE', '')
+TMP = tempfile.mkdtemp(prefix='fechalegal-', dir=os.environ.get('TMPDIR'))
+COPIA = os.path.join(TMP, 'app')
+shutil.copytree(APP, COPIA, ignore=shutil.ignore_patterns('stk'))
+if MUT == '1':
+    p = os.path.join(COPIA, 'index.html'); s = open(p, encoding='utf-8').read()
+    s2 = s.replace("t('date_long', { day: +m[3], month: monthName(+m[2] - 1), year: m[1] })", "(+m[3] + ' de ' + I18N.es.month_names.split(',')[+m[2] - 1] + ' de ' + m[1])")
+    assert s2 != s, 'el mutante no aplicó'
+    open(p, 'w', encoding='utf-8').write(s2)
+
+
+def pie(f):
+    s = open(os.path.join(COPIA, f), encoding='utf-8').read()
+    m = re.search(r'<p class="ver">(.*?)</p>', s)
+    return re.sub(r'<[^>]+>', '', m.group(1)) if m else None
+
+
+async def hoja(b, carpeta, lang):
+    ctx, pg, errs = await C.abrir(b, dict(C.estado([], []), lang=lang), lang=lang, carpeta=carpeta)
+    await pg.evaluate("()=>{const x=document.createElement('button');x.dataset.action='lg-legal';document.body.appendChild(x);x.click();x.remove()}")
+    await C.esperar(pg, 500)
+    t = await pg.evaluate("()=>{const e=document.querySelector('.lg-ver');return e?e.textContent.trim():null}")
+    await ctx.close()
+    return t, errs[:3]
+
+
+def poner(dia):
+    r = subprocess.run([sys.executable, HERR, dia, COPIA], capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).strip()[-300:]
+
+
+async def marcada(b):
+    es, e1 = await hoja(b, APP, 'es'); en, e2 = await hoja(b, APP, 'en')
+    return {'es': es, 'en': en, 'ok_control_es': es == 'Versión del [fecha]', 'ok_control_en': en == 'Version of [fecha]', 'errores': e1 + e2}
+
+
+def caso(dia, es_txt, en_txt):
+    async def fn(b):
+        code, out = poner(dia)
+        es, e1 = await hoja(b, COPIA, 'es'); en, e2 = await hoja(b, COPIA, 'en')
+        pies = {f: pie(f) for f in ('privacidad.html', 'terminos.html', 'privacy.html', 'terms.html')}
+        return {'herramienta': [code, out], 'hoja_es': es, 'hoja_en': en, 'pies': pies,
+                'ok_herramienta': code == 0,
+                'ok_hoja_es': es == f'Versión del {es_txt}', 'ok_hoja_en': en == f'Version of {en_txt}',
+                'ok_paginas_es': pies['privacidad.html'] == pies['terminos.html'] == f'Versión del {es_txt}',
+                'ok_paginas_en': pies['privacy.html'] == pies['terms.html'] == f'Version of {en_txt}',
+                'ok_sin_marca': not any('[fecha]' in (v or '') or '[date]' in (v or '') for v in list(pies.values()) + [es, en]),
+                'errores': e1 + e2}
+    return fn
+
+
+if __name__ == '__main__':
+    try:
+        C.correr([('marcada', marcada), ('diciembre', caso('2026-12-04', '4 de diciembre de 2026', 'December 4, 2026')),
+                  ('setiembre', caso('2026-09-15', '15 de setiembre de 2026', 'September 15, 2026'))], 'fechalegal')
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
