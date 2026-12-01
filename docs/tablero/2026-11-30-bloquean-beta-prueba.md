@@ -89,7 +89,7 @@ Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; l
 
 ## No frenan la subida (25)
 
-**No frenan (lectura de Tablero):**
+**No frenan (lectura de Tablero). Desde la 2:26 a. m. del 1 dic, las 25 están en pausa por uso del plan (decisión de la directora, por el mensaje de Wil de la 2:26 a. m.), hasta la subida o hasta que Wil diga otra cosa. Nada se descarta.**
 - K262: el título del paso 4 de Armá tu plan y el paso 5 pueden nombrar deudas distintas, también antes de K242. Observación para la lista «después de la beta» (la directora).
 - K259: 12 lecturas en dólares, $1 a $24 contra la referencia; la app sigue 6v8.114 y 6bh.3. Observación.
 - K260: «pagado el» con dos pagos de antes del plan da la fecha del primero; el spec no lo dice. Para la lista «después de la beta».
