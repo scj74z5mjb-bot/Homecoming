@@ -62,7 +62,7 @@ Total: 56 filas abiertas o en curso.
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - K284: Rutas viejas del piloto de la v8 en el spec y las pruebas
 - K285: Huecos de la prueba k258.py
-- K288: Escenarios: siempre en el proto de Wil, nunca en la beta
+- K288: Escenarios: también en el proto de Wil
 - K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
 
 ## App + Revisión (0)
