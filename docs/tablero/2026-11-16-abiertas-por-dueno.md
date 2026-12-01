@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 53 filas abiertas o en curso.
+Total: 54 filas abiertas o en curso.
 
 ## App (0)
 
@@ -44,7 +44,7 @@ Total: 53 filas abiertas o en curso.
 - K241: LEEME de cuenta196 con números viejos (P196)
 - K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
 - K245: Detalles de K229, K230 y K244 (LEEME, mensaje, 6v8.111 y 6v8.112)
-- K251: f5Base y monthPayments0 con deudas quitadas (m3 de K242)
+- K251: «Lo de más va a» nombra D0 y no la deuda del plan, con un pago asignado (de K242)
 - K255: La cifra de «Tus intereses» de K252 b sube al pagar más
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 
@@ -58,13 +58,14 @@ Total: 53 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (7)
+## Directora (8)
 
 - K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
 - K260: «pagado el» con dos pagos de antes del plan da la fecha del primero
 - K261: Con el plan armado, ₡1 más cambia «terminás en 3 meses» a 2, también en «Solo el mínimo»
+- K262: El paso 4 y el paso 5 de Armá tu plan pueden nombrar deudas distintas
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
