@@ -84,10 +84,9 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (4)
+## Revisión (3)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - P194: Fecha al pie de la política
-- K255: La cifra de «Tus intereses» de K252 b sube al pagar más
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 
 
