@@ -13,7 +13,7 @@ python onbtest.py        # bienvenida y onboarding
 python wiztest.py        # Armá tu plan de punta a punta, a 390/360/320
 python v710.py           # hojas y formularios: desbordes y alineación
 python achtest.py        # logros, stickers y carretes
-python mathcheck.py      # motor contra reimplementación independiente (240 + 400 escenarios; usa assert)
+python mathcheck.py      # motor contra reimplementación independiente (240 + 400 escenarios; usa assert). Desde K269 (1 dic) los estados de la fecha quieta se abren como la app (localStorage y load()); la referencia cuenta con los saldos que quedaron; FQ_CARGA=0 escribe S directo, como antes
 python stktest.py        # stickers: script de integración y uso en la app (usa assert)
 python nametest.py       # tu nombre: onboarding, saludo, Ajustes, borrar todo (usa assert)
 python hoytest.py        # Hoy, logo, carrete, chanchito, gastos básicos, edición en Armá tu plan, recorrido (usa assert)
