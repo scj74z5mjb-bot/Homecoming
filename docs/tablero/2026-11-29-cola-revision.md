@@ -40,7 +40,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K229** (1 dic 01:21Z, 9cf3984c, la recarga en el paso del monto): Revisión 3.
 - **K230** (1 dic 01:21Z, 9812910f, !a3.caja): Revisión 3.
 - **K244** (1 dic 01:21Z, 83b8922b, solo_polizas): Revisión 3.
-- **K242** (1 dic 01:21Z, f2ab67f1 y 03052dc9): la Revisión de siempre, en xhigh, con referencia aparte. Antes tiene que terminar la matemática del Constructor y llegar el toque de Wil en el punto 4.
+- **K242** (1 dic 01:21Z, f2ab67f1 y 03052dc9): la Revisión de siempre, en xhigh, con referencia aparte. Antes tiene que terminar la matemática del Constructor. Wil votó el punto 4 («Piden su mínimo», 01:37:28Z).
 - **K236** (1 dic 00:49Z, construida en 9f9869a4 y 76ee3afc; k236.py 11 de 11): Revisión 2, en high. Faltan de matemática bu_todo, k179, n4_f3, k2a_f1 y v759.
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**

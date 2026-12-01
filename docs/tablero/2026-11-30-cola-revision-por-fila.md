@@ -28,7 +28,7 @@ Columnas:
 | K236 | H1: «Terminás todo este mes.» con una fila que no termina la deuda | Sí, high | Revisión 2 | Sí, 76ee3afc (spec 9f9869a4) |
 | K240 | De P196: un caso «No alcanza» con gastos que falle con mE, mF y mG | No | Revisión 3, después del caso | Espera el caso del Constructor |
 | K244 | De K228: la línea de Tu plan que sale solo por pólizas (solo_polizas) | No | Revisión 3 | Sí, 83b8922b |
-| K242 | El mes suma el plan con el pago de la bienvenida | Sí, xhigh (Wil) | Revisión de siempre | Sí, f2ab67f1 (la mate del Constructor todavía corre; el punto 4 espera a Wil) |
+| K242 | El mes suma el plan con el pago de la bienvenida | Sí, xhigh (Wil) | Revisión de siempre | Sí, f2ab67f1 (la mate del Constructor todavía corre; Wil votó el punto 4, «Piden su mínimo») |
 | P194 | La fecha al pie de la política, que se pone el día que salga la beta | No | Ninguno | Espera la fecha de la beta |
 
 ### Esperan la corrida de cierre (11)
