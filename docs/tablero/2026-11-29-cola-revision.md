@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 26 de 75 abiertas esperan un informe de Revisión.**
+**Total: 26 de 77 abiertas esperan un informe de Revisión.**
 - 2 la tienen como lo próximo.
 - 23 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -153,10 +153,10 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 ## C. Sin aclarar (1)
 - **K156:** el caché de sw.js. Espera solo al constructor, pero Revisión lo tiene que ver antes de publicar.
 
-## Las 35 que no esperan a Revisión
+## Las 37 que no esperan a Revisión
 
-- **Esperan a Wil:** P212, P190 y K283 (tarjeta de 20:47Z).
-- **Esperan a la directora (tarjeta):** K287, y detrás K280, K281 y K282. K286 (lista «después de la beta»).
+- **Esperan a Wil:** P212, P190, K283 (tarjeta de 20:47Z) y K289 (el dominio).
+- **Esperan a la directora (tarjeta):** K287, y detrás K280, K281 y K282. K286 (lista «después de la beta»). K290 (qué falta para main, después de la corrida).
 - **Esperan la galería y el iPhone:** K258 (cumple, 20:45Z).
 - **Al Constructor, sin Revisión:** K284, K285 y K288. K229 (21:10:58Z) y K228 (21:12:03Z) pasaron al Constructor con el voto de Wil. K191, K192, K196 y K197 pasaron a después de la beta (30 nov 20:52:08Z, «Sí, quedan como están», según la directora). K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201 pasaron a después de la beta (30 nov 20:19:03Z, «Apruebo menos esas cuatro», según la directora). K169 pasó a después de la beta (08:16:28Z). K172 pasó a después de la beta (18:46:10Z). K180 pasó a después de la beta (18:46:34Z). K185 quedó hecha con el voto de Wil (18:46:38Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
 - **Esperan a Diseño o a Fable:** K165 (unida y confirmada por Revisión a las 16:19Z; falta Fable), K139, P133, P134, P137 y P169.
