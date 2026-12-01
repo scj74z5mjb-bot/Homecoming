@@ -5,7 +5,9 @@
 //  abajo: «Lo básico {M}» sin toque ni «›» a la vista, «Lo gastado −{Sg}» que abre la lista de lo básico, «Fuera de lo básico» y «Otros {O}»
 //  sin línea chica, 44 px, dentro y sin cortar, la resta M − Sg = número a la vista; los casos «te pasaste», «sin Otros» (sin el bloque),
 //  «nada anotado» (sin renglones) y Sg = 0 («Lo gastado ₡0» sin toque, voto A de Wil del 24 nov 02:28:19Z); con la capa apagada el número y Tu plata iguales;
-//  «No alcanza» con gastos (caso 6: «No alcanza por», «Lo básico: {M}», barra X ÷ M y renglones; mE, mF y mG de Revisión 3 fallan);
+//  «No alcanza» con gastos (caso 6, sin subir el salario: «No alcanza por» encima del número; el número = la franja de Tu plata = lo que falta,
+//  ₡78,708 «corto» y ₡178,708 «corto-pasado», a 40/32/28 px sin cortar; «{n} días…» como la cajita; «Lo básico: {M}» debajo; barra X ÷ M; renglones
+//  y montos; «Lo básico» sin toque; «Lo gastado» y «Otros» con toque, tocados por su nombre, abren su lista; mE a mO de Revisión 3 fallan);
 //  controles con grupos (sin cambio); quitar el último gasto deja la hoja al día (6v8.60 punto 5) y Escape devuelve el foco (punto 6).
 //  440/390/320, día y noche, ES y EN; consola sin errores. MUTANTE=1 (window.__v8Cuenta196 = false) y MUTANTE=2 («Lo básico» con toque y «›»)
 //  tienen que fallar. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/cuenta196.cjs
@@ -71,6 +73,14 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
   const lista = async (pg, l) => {
     const b = await pg.$(`#sheetBody .tp-rows .row-btn[data-l="${l}"]`); if (!b) return { k: null, h3: null, filas: [] };
     await b.click(); await pg.waitForTimeout(700);
+    return pg.evaluate(() => ({ k: SHCUR && SHCUR.k, h3: (document.querySelector('#sheetBody h3') || {}).textContent,
+      filas: [...document.querySelectorAll('#bgList .row-btn .amt')].map(e => e.textContent) }));
+  };
+  // la fila por su nombre (no la primera con ese data-l: con «Lo básico» tocable las dos dirían basico; hallazgo de la segunda vuelta de K240)
+  const listaDe = async (pg, nombre) => {
+    const h = await pg.evaluateHandle(n => [...document.querySelectorAll('#sheetBody .tp-rows .row-btn')].find(x => x.querySelector('.name').textContent.trim() === n) || null, nombre);
+    const el = h.asElement(); if (!el) return { k: null, h3: null, filas: [] };
+    await el.click(); await pg.waitForTimeout(700);
     return pg.evaluate(() => ({ k: SHCUR && SHCUR.k, h3: (document.querySelector('#sheetBody h3') || {}).textContent,
       filas: [...document.querySelectorAll('#bgList .row-btn .amt')].map(e => e.textContent) }));
   };
@@ -187,8 +197,20 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('no alcanza: renglones «Lo básico» M y «Lo gastado» −Sg', f1.length === 2 && f1[0].nombre === X.bas && f1[1].nombre === X.gas && f1[0].amt === r.esp.M && f1[1].amt === r.esp.Sg, `${et} ${nom}: ${JSON.stringify(r.bloques)}`);
       ok('no alcanza: «Fuera de lo básico» y «Otros» aparte', !!g2 && g2.eye === X.fuera && f2.length === 1 && f2[0].nombre === X.otros && f2[0].amt === r.esp.O, `${et} ${nom}: ${JSON.stringify(g2)}`);
       ok('no alcanza: 44 px, dentro, sin cortar', [...f1, ...f2].length === 3 && [...f1, ...f2].every(f => fila44(r, f)), `${et} ${nom}`);
-      const l6 = await lista(pg, 'basico'), g6 = gastos.find(x => x[0] === 'casa')[1];
+      // segunda vuelta de Revisión 3 (K240, 1 dic): mL, mM, mN y mO pasaban; las cifras fijas de cada estado; «Lo gastado» se toca por su nombre
+      const dias6 = r.mnDays[1] && r.mnDays[1].match(/\d+/), hasta6 = r.mnDays[2] && r.mnDays[2].match(/\d+/);
+      ok('no alcanza: el número con su cifra fija (₡78,708 / ₡178,708)', num(r.big) === (nom === 'corto' ? 78708 : 178708), `${et} ${nom}: ${r.big}`);
+      ok('no alcanza: «{n} días…» como la cajita de Tu plata (mM)', !!dias6 && !!hasta6 && r.pm === X.dias(dias6[0], hasta6[0]), `${et} ${nom}: «${r.pm}» ${JSON.stringify(r.mnDays)}`);
+      ok('no alcanza: el número a 40, 32 o 28 px y sin cortar (6v8.61 punto 2; mN)', ['40px', '32px', '28px'].includes(r.fs) && r.bigCabe === true, `${et} ${nom}: ${r.fs} ${r.bigCabe}`);
+      ok('no alcanza: «Lo básico» sin toque ni «›», y no es un botón (6v8.61 punto 5; mO)', f1.length === 2 && f1[0].dis && !f1[0].act && f1[0].chev === 'hidden', `${et} ${nom}: ${JSON.stringify(f1[0])}`);
+      ok('no alcanza: «Lo gastado» con toque y «›»', f1.length === 2 && !f1[1].dis && f1[1].act === 'bg-list' && f1[1].l === 'basico' && f1[1].chev === 'visible', `${et} ${nom}: ${JSON.stringify(f1[1])}`);
+      ok('no alcanza: «Otros» con toque y «›» (mL)', f2.length === 1 && !f2[0].dis && f2[0].act === 'bg-list' && f2[0].l === 'otros' && f2[0].chev === 'visible', `${et} ${nom}: ${JSON.stringify(f2[0])}`);
+      const t6 = await tocarFija(pg, X.bas);
+      ok('no alcanza: tocar «Lo básico» no hace nada (mO)', t6.llega && t6.k === 'tpbg' && t6.abierta, `${et} ${nom}: ${JSON.stringify(t6)}`);
+      const l6 = await listaDe(pg, X.gas), g6 = gastos.find(x => x[0] === 'casa')[1];
       ok('no alcanza: «Lo gastado» abre la lista de lo básico', l6.k === 'bgl:basico' && l6.h3 === X.bas && l6.filas.length === 1 && num(l6.filas[0]) === g6, `${et} ${nom}: ${JSON.stringify(l6)}`);
+      await abrir(pg); const o6 = await listaDe(pg, X.otros);
+      ok('no alcanza: «Otros» abre su lista (mL)', o6.k === 'bgl:otros' && o6.h3 === X.otros && o6.filas.length === 1 && num(o6.filas[0]) === 120000, `${et} ${nom}: ${JSON.stringify(o6)}`);
       ok(`consola sin errores (no alcanza ${nom})`, err.length === 0, `${et} ${err.join(' | ')}`);
       await ctx.close(); }
     // ---- 5 · control: con grupos, la hoja como con la capa apagada
