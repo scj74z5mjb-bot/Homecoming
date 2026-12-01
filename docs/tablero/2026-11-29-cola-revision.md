@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 21 de 54 abiertas esperan un informe de Revisión.**
+**Total: 23 de 54 abiertas esperan un informe de Revisión.**
 - 2 la tienen como lo próximo.
 - 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,8 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 07:33Z:** Wil votó K257 y K258 («2. Antes de la beta»): entran a la B, detrás del Constructor. K261: Revisión 2 entregó; pasa de la A a la B (espera la tarjeta).
+- **1 dic 07:32Z:** Wil votó K252 («1. Mes del día 1, sin comparar»). K252 y K255 siguen en la B, ahora detrás del Constructor.
 - **1 dic 07:22Z:** K251: la Revisión de siempre entregó; pasa de la A a la B (espera al Constructor). K262 no entra a la cola.
 - **1 dic 07:22Z:** K261 entra a la A: Revisión 2 mide la causa (la directora).
 - **1 dic 07:20Z:** Revisión 2 corrigió K257 por la pantalla (entregado; K257 espera la tarjeta). K261 no entra a la cola.
@@ -66,9 +68,8 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (2)
+## A. Revisión es lo próximo (1)
 
-- **K261** (1 dic 07:22Z, la directora): Revisión 2 mide la causa. No frena.
 - **P194** (1 dic 06:43Z, pasa en 65621617 según el Constructor): Revisión 3, después de K240.
 
 
@@ -79,10 +80,13 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (18)
+## B. Revisión va después de otro paso (21)
+- **K257** (1 dic 07:32Z, Wil «2. Antes de la beta»): el Constructor arregla (spec y código); después Revisión de matemática en xhigh.
+- **K258** (1 dic 07:32Z): con K257.
+- **K261** (1 dic 07:32Z, Revisión 2 midió la causa): espera el cruce de votos y la tarjeta de la directora; después el Constructor y Revisión.
 - **K251** (1 dic 07:22Z, informe xhigh entregado): el Constructor arregla `moreTo` (spec antes) con su prueba; después la Revisión de siempre.
-- **K252** (1 dic 06:54Z, contraste hecho): espera el voto de Wil; después el Constructor y Revisión 2.
-- **K255** (1 dic 06:54Z): con K252.
+- **K252** (1 dic 07:32Z, votada «1. Mes del día 1, sin comparar»): el Constructor mide la combinación, spec y código; después Revisión de matemática en xhigh.
+- **K255** (1 dic 07:32Z): con K252.
 - **K240** (1 dic 04:02Z, segunda vuelta): el Constructor cierra mL a mO y el LEEME; después Revisión 3.
 
 
