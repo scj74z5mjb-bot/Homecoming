@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 77 filas abiertas o en curso.
+Total: 79 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,8 @@ Total: 77 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (52)
+## App · constructor v8 (53)
+- K293: v7106test.py, prueba de idioma que no conoce int_guess_onb
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K270: k003 falla contra la v7.82
 - K271: v760d x6-01 falla (aire del paso 5 con dos cuotas)
@@ -78,8 +79,9 @@ Total: 77 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (9)
+## Directora (10)
 
+- K294: K287 H2: pago parcial y «No, me falta pagar» no suma el día 1
 - K292: Texto de la fila del historial de K287 (provisional, por confirmar con Wil)
 - K290: Qué falta para publicar en main, con fuente
 - K291: Producción sirve la v7.16 sin noindex y con ejemplos; beta-- da 404
