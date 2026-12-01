@@ -13,6 +13,9 @@ Casos:
   bienvenida  (punto 7) un pago pre:1 de ₡20,000 a la tarjeta (copia de 6v8.108, con su interés estimado) y un «Ya pagué» de ₡10,000 con el
               interés en 0: juntos llegan al mínimo; con ₡30,001 el interés del mes de la tarjeta (planEndQ F.ii) es lo anotado (copia + pago),
               y sin 6v8.121 suma más (lo que falta sobre F1).
+  k267        (punto 9, voto de K267) tarjeta ₡353,524 al 36 %, mínimo ₡5,000; «Ya pagué» ₡5,000 por la hoja con el interés en ₡0 y «No, me
+              falta pagar»; con ₡25,000 al mes el fin del mes es ₡339,129.72 y «Terminás» mayo de 2028, como antes de 6v8.121 (el pago no llega al
+              interés del mes). K257LLEGA=0 (window.__k257llega=false, sin esa condición) da ₡328,524 y abril, y tiene que fallar.
   sinfila     (punto 7) un pago pre:1 sin respuesta que cubre el mes (D1 «cubierto»): la tarjeta no tiene fila; con y sin 6v8.121 todo igual.
   En spec y pantalla, la frase «te ahorrás» de la hoja con ₡31,000 es «Solo el mínimo» menos «Con tu plan» con las cifras que muestra.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k257.py · APPDIR= otra app · SOLO=spec,pantalla · K257=0 (window.__k257=false,
@@ -23,6 +26,7 @@ from playwright.async_api import async_playwright
 APPDIR = os.environ.get('APPDIR') or os.path.join(AQUI, '..', '..', 'app')
 RELOJ = '2026-11-13T10:00:00-06:00'
 INIT = ('window.__k257=false;',) if os.environ.get('K257') == '0' else ()
+if os.environ.get('K257LLEGA') == '0': INIT += ('window.__k257llega=false;',)   # 6v8.121 punto 9: sin «llega al interés»; k267 tiene que fallar
 LEER = """(bs)=>bs.map(b=>{S.budget=b;const P=plan(),mp=monthPayments(),Q=P.ok?planEndQ(S.debts,b,S.method,P,mp):null,v=minVsPlan();
  return {b,A:v&&v.A,B:v&&v.B,save:v&&v.save,same:!!(v&&v.save===0&&v.mA>0&&v.later),t:Q&&Number.isFinite(Q.m)?calN(Q.m,Q.sh):null,filas:mp.map(x=>[x.d.id,x.amount,!!x.paid])}})"""
 DOS = """(bs)=>{const k=window.__k257,L=__LEER__;try{window.__k257=true;const a=L(bs);window.__k257=false;const b=L(bs);return {con:a,sin:b}}finally{window.__k257=k}}""".replace('__LEER__', LEER)
@@ -38,6 +42,9 @@ def est_b():
                     dict(id='w1', debt='v', date='2026-11-05', total=10000, interest=0, ins=0)], budget=30000)
 def est_s():
     return C.estado([C.deuda('v', 'Visa', 'card', 100000.0, 30000.0, 15, apr=20)], [dict(id='g1', debt='gone', date='2026-11-03', total=30000, interest=0, ins=0, pre=1)], budget=30000)
+def est_t():   # 6v8.121 punto 9 (K267): tarjeta ₡353,524 al 36 %, mínimo ₡5,000; el interés del mes es ₡10,605.72
+    return C.estado([C.deuda('v', 'Tarjeta', 'card', 353524.0, 5000.0, 20, apr=36)], [], budget=25000, startAt='2026-10-01')
+
 def est_v():
     return C.estado([C.deuda('v', 'Visa', 'card', 100000.0, 30000.0, 15, apr=20)], [], budget=30000)
 
@@ -109,6 +116,15 @@ async def main():
             r = await pg.evaluate(DOS, [30000, 30001, 31000, 45000])
             ok = r['con'] == r['sin'] and g and not errs
             caso(n, ok, dict(campo_proponia=campo, pregunta=preg, guardado=g, con=[[x['A'], x['B'], x['t']] for x in r['con']], iguales=r['con'] == r['sin'], errs=errs[:3])); await ctx.close()
+        if 'k267' in solo or solo == ['spec', 'pantalla', 'campo', 'bajo']:
+            # punto 9: «Ya pagué» ₡5,000 por la hoja con el interés escrito en ₡0 y «No, me falta pagar»; ₡5,000 no llega al interés del mes,
+            # así que el plan suma lo que falta, como antes de 6v8.121: fin del mes ₡339,129.72 y mayo de 2028. Sin la condición, ₡328,524 y abril.
+            ctx, pg, errs = await C.abrir(b, est_t(), reloj=RELOJ, carpeta=APPDIR, init=INIT, fijo=True)
+            campo, preg, g = await anotar(pg, 5000, 0)
+            r = await pg.evaluate("()=>{S.budget=25000;const P=plan(),mp=monthPayments(),Q=planEndQ(S.debts,25000,S.method,P,mp);return {fin:Q.F&&Q.F.bal[0],m:Q.m,lbl:monthsLabel(Q.m,Q.sh),fila:mp.map(x=>[x.amount,!!x.paid])}}")
+            aviso = await pg.evaluate("()=>{try{const d=S.debts[0];return payInt(d,5000,0).key}catch(e){return String(e)}}")
+            ok = g and g['interest'] == 0 and g['total'] == 5000 and r['fin'] is not None and abs(r['fin'] - 339129.72) < .005 and 'mayo de 2028' in r['lbl'] and not errs
+            caso('k267', ok, dict(campo_proponia=campo, pregunta=preg, guardado=g, plan=r, aviso_de_la_hoja=aviso, quiero='fin del mes ₡339,129.72, mayo de 2028 (sin la condición: ₡328,524, abril)', errs=errs[:3])); await ctx.close()
         await b.close()
     print(f'k257: {casos - len(malos)} de {casos} casos' + (' · fallan ' + ', '.join(malos) if malos else ''))
     sys.exit(1 if malos else 0)
