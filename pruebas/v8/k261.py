@@ -18,13 +18,18 @@ Casos:
               900 ms el toque sí cuenta. DOBLE=0 (window.__k261doble=false) tiene que fallar.
   todas       control de 116-Q56: con lo de más que paga todo, el caso es «se reparte»: no pregunta y sale «Con ese monto pagás todas tus deudas
               de una vez.» como antes.
+  pantalla    (H3 de Revisión 3, punto 4) préstamo y tarjeta, ₡25,000 de antes del plan, ₡50,000 al mes; por la pantalla de Deudas,
+              ₡12,000 de más y «Guardar»; se cierra la pregunta sin contestar con el fondo, atrás y Esc: guarda ₡52,000 sin to y Deudas dice
+              «TU PLAN ₡52,000 al mes» antes de cambiar de pestaña. H3=0 (window.__k261h3=false) tiene que fallar.
+  aviso       (H4, m4 de Revisión 3, punto 5) «pagás todas» con la pregunta abierta: el aviso no sale antes de contestar y sale al contestar.
+  ingles      (H4, m10 de Revisión 3) la pregunta en inglés: «Your plan», «Which debt did it go to?», nada en español.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k261.py · APPDIR= otra app · SOLO=una,varias · K261=0 (window.__k261=false)
 tiene que fallar en una, una_igual, varias, cerrar, modo y doble. Imprime JSON por caso y «k261: N de M casos». Sale con 1 si algo falla. No comprobado en iPhone."""
 import asyncio, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, '..', 'v7116')); import _c116 as C
 APPDIR = os.environ.get('APPDIR') or os.path.join(AQUI, '..', '..', 'app')
 RELOJ = '2026-11-13T10:00:00-06:00'
-INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ())
+INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ()) + (('window.__k261h3=false;',) if os.environ.get('H3') == '0' else ())
 P = lambda: C.deuda('p', 'Préstamo del banco', 'loan', 71667.0, 30000.0, 15, apr=20)
 T = lambda: C.deuda('t', 'Tarjeta', 'card', 50000.0, 10000.0, 20, apr=36)
 U = lambda: C.deuda('u', 'Celular', 'card', 20000.0, 5000.0, 25, apr=30)
@@ -47,7 +52,7 @@ async def main():
     res = {}; malos = []; casos = 0
     def caso(n, ok, d): nonlocal casos; casos += 1; (malos.append(n) if not ok else None); print(n, json.dumps(dict(ok=ok, **d), ensure_ascii=False))
     from playwright.async_api import async_playwright
-    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas']
+    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles']
     quietos_ok = lambda tos: tos.get('q1') is None and tos.get('q2') == 'u' and tos.get('q3') is None and tos.get('q4') is None and tos.get('q5') is None
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
@@ -105,6 +110,40 @@ async def main():
             r = await guardar(pg, 500000); mo = await pg.evaluate("()=>d1State(S.debts,S.budget).mode")
             ok = mo == 'share' and not r['botones'] and not r['abierta'] and any('pagás todas tus deudas de una vez' in x for x in r['toasts']) and not errs
             caso('todas', ok, dict(modo=mo, toasts=r['toasts'], abierta=r['abierta'], budget=r['budget'], errs=errs[:3])); await ctx.close()
+        if 'pantalla' in solo:
+            # H3 de Revisión 3 (revision/2026-12-01-k261-codigo/, casos r3_*): Deudas detrás de la pregunta; se cierra sin contestar por pantalla
+            # (fondo, atrás, Esc) y se lee «TU PLAN» antes de cambiar de pestaña: tiene que decir lo guardado (₡52,000), no el pago de antes
+            PLAN = "()=>{const m=(document.getElementById('view').innerText||'').replace(/\\s+/g,' ').match(/TU PLAN (\\S+) al mes/);return m?m[1]:null}"
+            vis = {}; bien = True; ee = []
+            for modo in ('fondo', 'atras', 'esc'):
+                ctx, pg, errs = await abrir(C.estado([P(), T()], [pre('w1', 'x1', 25000, '2026-11-03')], budget=50000))
+                await pg.evaluate("()=>{tab='debts';render(true)}"); await C.esperar(pg, 500)
+                await pg.click('[data-action=budget]'); await pg.wait_for_selector('#sheet [data-action=budget-save]', state='visible'); await C.esperar(pg, 400)
+                await C.llenar(pg, '#bAmt', '12000'); await C.esperar(pg, 200); await pg.click('#sheet [data-action=budget-save]'); await C.esperar(pg, 1200)
+                r = await pg.evaluate(ESTADO)
+                if modo == 'fondo': await pg.mouse.click(200, 20)
+                elif modo == 'atras': await pg.evaluate("()=>history.back()")
+                else: await pg.keyboard.press('Escape')
+                await C.esperar(pg, 900); s = await pg.evaluate(ESTADO); plan = await pg.evaluate(PLAN)
+                vis[modo] = dict(pregunta=r['botones'], guardado=s['budget'], abierta=s['abierta'], tos=s['tos'], plan=plan)
+                bien = bien and r['botones'] == ['p', 't'] and s['budget'] == 52000 and not s['abierta'] and s['tos'].get('w1') is None and plan == '₡52,000'
+                ee += errs[:3]; await ctx.close()
+            caso('pantalla', bien and not ee, dict(vis, errs=ee[:3]))
+        if 'aviso' in solo:
+            # H4 (m4 de Revisión 3): con «pagás todas» y la pregunta abierta, el aviso no sale antes de contestar (punto 5); sale al contestar
+            ctx, pg, errs = await abrir(C.estado([C.deuda('p', 'Préstamo', 'loan', 20000.0, 30000.0, 15, apr=20), C.deuda('t', 'Tarjeta', 'card', 3000.0, 5000.0, 20, apr=36)],
+                                                 [pre('w1', 'x1', 15000, '2026-11-03')], budget=23500))
+            r = await guardar(pg, 10000)
+            if r['botones']: await pg.click('#sheet [data-action=k261-to][data-id=p]'); await C.esperar(pg, 900)
+            s = await pg.evaluate(ESTADO); todas = 'Con ese monto pagás todas tus deudas de una vez.'
+            ok = r['abierta'] and r['botones'] == ['p', 't'] and todas not in r['toasts'] and todas in s['toasts'] and not errs
+            caso('aviso', ok, dict(pregunta=r['botones'], antes=r['toasts'], despues=s['toasts'], errs=errs[:3])); await ctx.close()
+        if 'ingles' in solo:
+            # H4 (m10 de Revisión 3): la pregunta en inglés, con las claves del diccionario (wz5_eb y f_extra_to)
+            e = e_varias(45000); e['lang'] = 'en'
+            ctx, pg, errs = await C.abrir(b, e, reloj=RELOJ, carpeta=APPDIR, init=INIT, fijo=True, lang='en'); r = await guardar(pg)
+            h = r['hoja']; ok = r['botones'] == ['p', 't'] and 'Your plan' in h and 'Which debt did it go to?' in h and '¿A qué deuda fue?' not in h and 'Tu plan' not in h and not errs
+            caso('ingles', ok, dict(hoja=h[:200], botones=r['botones'], errs=errs[:3])); await ctx.close()
         await b.close()
     print(f'k261: {casos - len(malos)} de {casos} casos' + (' · fallan ' + ', '.join(malos) if malos else ''))
     sys.exit(1 if malos else 0)
