@@ -13,7 +13,7 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (49)
+## App · constructor v8 (48)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K269: mathcheck.py sin load()
 - K270: k003 falla contra la v7.82
@@ -22,7 +22,6 @@ Total: 56 filas abiertas o en curso.
 - K277: «Terminás» en el mes pasado si la base del mes suma 0 (H-A de K264)
 - K278: la cajita del paso 5 nombra otra deuda que «La próxima» de Tu lista (A2 de K252)
 - K279: K257: borde de los céntimos del aviso «la deuda sube»
-- K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - K280: Dos pagos a la misma deuda, la hoja dice «sube» aunque lo pagado llega al interés
 - K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
 - K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
@@ -75,8 +74,9 @@ Total: 56 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (5)
+## Directora (6)
 
+- K283: «Tus intereses» dice «de lo que anotaste» con interés estimado de la bienvenida
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
 - K260: «pagado el» con dos pagos de antes del plan da la fecha del primero
 - K262: El paso 4 y el paso 5 de Armá tu plan pueden nombrar deudas distintas
@@ -99,7 +99,8 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (3)
+- K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 
