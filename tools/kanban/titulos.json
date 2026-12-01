@@ -434,5 +434,6 @@
  "K239": "t70-c02 se cae sin mutante (K226)",
  "K240": "Prueba de «No alcanza por» con gastos",
  "K241": "LEEME de cuenta196 al día",
- "K242": "modelo_ind_mp falla desde K179 (k97)"
+ "K242": "k97: la app pide más que el plan del mes",
+ "K243": "modelo_ind_mp d1 al día (de K242)"
 }
