@@ -78,7 +78,7 @@ Las destraba Wil, después de Fable.
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
-| K261 | «Ya pagué» antes del plan sin respuesta y después subir el pago: Hoy pide otra vez la cuota ya pagada y «Terminás» baja un mes (523 de 523; ya en beta-prueba). Revisión 2, 1:32 a. m. Nadie la construye todavía: espera el cruce de votos de Tablero y la tarjeta. | La directora |
+| K261 | «Ya pagué» antes del plan sin respuesta y después subir el pago: Hoy pide otra vez la cuota ya pagada y «Terminás» baja un mes (523 de 523; ya en beta-prueba). Revisión 2, 1:32 a. m. Cruce de Tablero hecho; tarjeta a Wil a la 1:38 a. m. (tres opciones). Nadie la construye todavía. | Wil |
 | P212 | Fijar la fecha de la beta y el corte de alcance. Estimado de la directora (7:47 p. m.), con el «ok» de Wil a las 7:48 p. m.: subida el jueves 3, con límite el viernes 4; Fable el miércoles 2; la prueba de Wil el miércoles 2 en la tarde o el jueves 3. No es una fecha votada. | Wil |
 
 ## La lista «después de la beta» ya tiene el voto de Wil
