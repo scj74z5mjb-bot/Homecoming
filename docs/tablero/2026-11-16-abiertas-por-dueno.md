@@ -62,7 +62,8 @@ Total: 56 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (6)
+## Directora (7)
+- K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
 
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
@@ -85,9 +86,8 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (1)
+## Revisión (0)
 
-- K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
 
 
 

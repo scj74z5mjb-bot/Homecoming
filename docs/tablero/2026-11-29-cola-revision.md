@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 24 de 56 abiertas esperan un informe de Revisión.**
-- 2 la tienen como lo próximo.
+**Total: 23 de 56 abiertas esperan un informe de Revisión.**
+- 1 la tiene como lo próximo.
 - 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -18,6 +18,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 - **1 dic 08:27Z:** P219 cumple (Revisión 3, con revisor) y sale de la cola; espera la galería y el iPhone.
 - **1 dic 08:21Z:** K258 sigue en la B, ahora detrás de la directora (dos lecturas del voto).
 - **1 dic 08:17Z:** Revisión 2 revisó K233 (tres commits e igual_color); K233 sigue en la B, detrás del Constructor. K263 entra a la A a las 08:18Z: la mide Revisión 2.
+- **1 dic 08:31Z:** Revisión 2 midió K263; sale de la A y pasa a la directora (tarjeta: dos puntos piden a Wil).
 - **1 dic 08:29Z:** P194 segunda vuelta (Revisión 3): puntos 1, 4 y 5 cumplen; sigue en la B por los puntos 2 y 3 y el hallazgo 6 (Constructor).
 - **1 dic 08:10Z:** punta c6617431 (10 de 10 commits comprobados). K251 y P219 pasan a la A. P194 (puntos 1, 4 y 5) y K252 (spec 6v8.120) siguen en la B: falta código o puntos del Constructor; Revisión 3 escribe la referencia de K252.
 - **1 dic 08:09Z:** K252 y K255 siguen en la B, detrás del Constructor (tarjeta 4 cerrada por la directora, por delegación de Wil).
@@ -79,9 +80,8 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (2)
+## A. Revisión es lo próximo (1)
 
-- **K263** (1 dic 08:18Z): Revisión 2 la mide (caso fijo, imagen, X de Y, beta-prueba, votos).
 - **K251** (1 dic 08:10Z, subida en c6617431): la Revisión de matemática (high).
 
 
