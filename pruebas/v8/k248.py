@@ -16,7 +16,16 @@ Spec 6v8.117 (K253, Wil 1 dic 04:10:59Z, opción 1):
                «With that you finish in 2 months (January 2027).»; Tu plan dice los mismos meses con ₡30,000 y con ₡35,000. El caso fijo de arriba
                (el interés baja) es el control: sigue con wz2_same.
 Mutante: K253=0 (window.__k253 = false) hace fallar sin_interes. Con la punta f14bbb74 (app 3b4379c0) falla sin_interes.
-Uso (desde pruebas/): CHROME=… python v8/k248.py   (APPDIR=carpeta de la app; SOLO=fijo|barrido|sin_interes). Usa assert; solo Chromium;
+Spec 6v8.115 punto 6 (H1 de la Revisión 2 de K248, «Infinity» con un adelanto):
+  infinito          el caso de Revisión 2 (revision/2026-12-01-k248/guiones/caso_fijo_inf.py, reloj 13 nov): préstamo ₡10,700 al 24 %, cuota ₡20,000,
+                    pagó la de noviembre y adelantó ₡5,000 de la de diciembre. Paso 2 con ₡6,000 de más: wz2_ends (el interés no baja, 6v8.117)
+                    «Con eso terminás en 1 mes (diciembre de 2026).»; con ₡0: «Pagando ₡10,914 al mes, terminás en 1 mes (diciembre de 2026).»; Tu plan con ₡10,914: «Terminás todo en 1 mes.». En ninguna «Infinity», «NaN» ni «undefined».
+  infinito_barrido  300 estados al azar (semilla 2486) con préstamos y tarjetas, pagos de este mes y adelantos, cuatro pagos al mes por estado
+                    (los mínimos, más un poco, el guardado y uno grande): planEndQ con y sin el arreglo (window.__k248h). Donde sin el arreglo da un
+                    número, con el arreglo da el mismo (meses y corrimiento); donde daba Infinity y simulate termina, da un número. Se exige al menos
+                    un Infinity de antes.
+Mutante: K248H=0 (window.__k248h = false) hace fallar infinito e infinito_barrido. Con la punta c0d090d9 (app 9e089131) falla infinito; con 007e1ebc también.
+Uso (desde pruebas/): CHROME=… python v8/k248.py   (APPDIR=carpeta de la app; SOLO=fijo|barrido|sin_interes|infinito|infinito_barrido). Usa assert; solo Chromium;
 tarda unos 6 min; no comprobado en iPhone.
 """
 import asyncio, json, os, random, re, sys, types
@@ -32,6 +41,8 @@ C = M.C
 INIT = ('window.__k248=false',) if os.environ.get('K248') == '0' else ()
 if os.environ.get('K253') == '0':
     INIT = INIT + ('window.__k253=false',)
+if os.environ.get('K248H') == '0':
+    INIT = INIT + ('window.__k248h=false',)
 SOLO = os.environ.get('SOLO', '')
 RELOJ = '2026-11-15T10:00:00-06:00'
 RX_N = re.compile(r'(?:terminás|you finish about) (\d+) (?:mes|meses|month|months) (?:antes|sooner)')
@@ -161,11 +172,91 @@ async def sin_interes(b):
         await ctx.close()
     assert not malos, malos
     print('sin_interes: 2 de 2')
+def inf_est(lang='es'):
+    ds = [C.deuda('p', 'Préstamo', 'loan', 10700.0, 20000.0, 15, apr=24)]
+    ps = [C.pago('n1', 'p', '2026-11-02', 20000.0, interest=700.0), C.pago('a1', 'p', '2026-11-09', 5000.0, interest=0, mes='2026-12')]
+    e = C.estado(ds, ps, budget=20000, salary=900000, essentials=300000, lang=lang); e['startAt'] = '2026-10-01'
+    return e
+
+
+MALO = re.compile(r'Infinity|NaN|undefined')
+
+
+async def infinito(b):
+    est = inf_est(); malos = []
+    ctx, pg, errs = await C.abrir(b, est, reloj='2026-11-13T10:00:00-06:00', lang='es', carpeta=APP, fijo=True, init=INIT)
+    mins, nota6 = await paso2(pg, est, mas=6000)
+    _, nota0 = await paso2(pg, est, mas=0)
+    r = await M.tu_plan(pg, est, 10914); v = r['v']; m = M.meses_de(M.RX_PLAN.search(v))
+    i = v.find('Terminás'); tp = v[i:i + 60] if i >= 0 else v[:120]
+    print(f'infinito: mínimos {mins} · +6,000 «{nota6}» · +0 «{nota0}» · Tu plan «{tp}»', flush=True)
+    if mins != 10914: malos.append(('mínimos', mins))
+    if nota6 != 'Con eso terminás en 1 mes (diciembre de 2026).': malos.append(('nota +6000', nota6))   # wz2_ends: el interés no baja (6v8.117, K253)
+    if nota0 != 'Pagando ₡10,914 al mes, terminás en 1 mes (diciembre de 2026).': malos.append(('nota +0', nota0))
+    if m != 1: malos.append(('Tu plan', tp))
+    for x in (nota6, nota0, v):
+        if MALO.search(x): malos.append(('Infinity/NaN', MALO.search(x).group(0)))
+    assert not errs, errs[:3]
+    await ctx.close()
+    assert not malos, malos
+    print('infinito: 4 de 4 (paso 2 con ₡6,000 y con ₡0, Tu plan, sin Infinity)')
+
+
+def inf_azar(rnd):
+    ds = []; ps = []
+    for j in range(rnd.randint(1, 3)):
+        ty = rnd.choice(['loan', 'loan', 'card']); cu = rnd.randint(5, 60) * 1000
+        bal = float(rnd.choice([rnd.randint(1, 3) * cu // 2, rnd.randint(2, 40) * cu // 3, rnd.randint(1000, cu)]))
+        apr = rnd.choice([0, 12, 24, 36]); ins = rnd.choice([0, 0, 2000]) if ty == 'loan' and cu > 4000 else 0
+        mn = float(cu if ty == 'loan' else max(3000, round(bal * .05)))
+        ds.append(C.deuda(f'd{j}', f'D{j}', ty, bal, mn, rnd.randint(1, 28), apr=apr, ins=ins))
+        if rnd.random() < .6:
+            ps.append(C.pago(f'r{j}', f'd{j}', '2026-11-0' + str(rnd.randint(1, 9)), mn, interest=round(bal * apr / 1200)))
+        if rnd.random() < .6:
+            ps.append(C.pago(f'a{j}', f'd{j}', '2026-11-1' + str(rnd.randint(0, 2)), float(rnd.choice([rnd.randint(1, int(mn)), round(mn / 2), mn])), interest=0, mes='2026-12'))
+    e = C.estado(ds, ps, budget=sum(d['min'] for d in ds) + rnd.choice([0, 1000, 5000, 20000]), method=rnd.choice(['snowball', 'avalanche']))
+    e['startAt'] = '2026-09-01'
+    return e
+
+
+PEQ = """(e)=>{S=JSON.parse(JSON.stringify(e));save(true);const mt=S.method,mins=S.debts.reduce((t,d)=>t+dueMin(d),0),out=[];
+ for(const b of [Math.round(mins),Math.round(mins)+1000,Math.round(S.budget),Math.round(mins)*3]){const P=simulate(S.debts,b,mt);if(!P.ok){out.push({b,sim:false});continue;}
+  const mp=monthPayments(S.debts,b,mt),k=window.__k248h;window.__k248h=false;let e0;try{e0=planEndQ(S.debts,b,mt,P,mp)}finally{window.__k248h=k}
+  const e1=planEndQ(S.debts,b,mt,P,mp);out.push({b,sim:true,m0:isFinite(e0.m)?e0.m:null,sh0:e0.sh||0,m1:isFinite(e1.m)?e1.m:null,sh1:e1.sh||0});}
+ return {adv:S.debts.some(d=>advP(d,localISO().slice(0,7))>.005),out}}"""
+
+
+async def infinito_barrido(b):
+    rnd = random.Random(2486); N = int(os.environ.get('N', '300'))
+    cuenta = dict(estados=0, con_adelanto=0, pagos=0, numero_antes=0, igual=0, infinito_antes=0, numero_ahora=0); malos = []
+    ctx, pg, errs = await C.abrir(b, inf_azar(rnd), reloj='2026-11-13T10:00:00-06:00', carpeta=APP, fijo=True, init=INIT)
+    for i in range(N):
+        r = await pg.evaluate(PEQ, inf_azar(rnd)); cuenta['estados'] += 1; cuenta['con_adelanto'] += r['adv']
+        for x in r['out']:
+            if not x['sim']:
+                continue
+            cuenta['pagos'] += 1
+            if x['m0'] is not None:
+                cuenta['numero_antes'] += 1
+                if (x['m1'], x['sh1']) == (x['m0'], x['sh0']): cuenta['igual'] += 1
+                else: malos.append(dict(i=i, **x))
+            else:
+                cuenta['infinito_antes'] += 1
+                if x['m1'] is not None: cuenta['numero_ahora'] += 1
+                else: malos.append(dict(i=i, **x))
+    assert not errs, errs[:3]
+    await ctx.close()
+    print('infinito_barrido', json.dumps(cuenta, ensure_ascii=False))
+    for x in malos[:6]:
+        print('MAL', json.dumps(x, ensure_ascii=False))
+    assert cuenta['infinito_antes'] >= 1, 'el azar no dio ningún Infinity de antes'
+    assert not malos, f'{len(malos)} distintos'
+    print(f"infinito_barrido: {cuenta['igual']} de {cuenta['numero_antes']} iguales; {cuenta['numero_ahora']} de {cuenta['infinito_antes']} Infinity ahora con número")
 
 
 async def main():
     from playwright.async_api import async_playwright
-    casos = [('fijo', fijo), ('barrido', barrido), ('sin_interes', sin_interes)]
+    casos = [('fijo', fijo), ('barrido', barrido), ('sin_interes', sin_interes), ('infinito', infinito), ('infinito_barrido', infinito_barrido)]
     res = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
