@@ -8,7 +8,9 @@
 //  «No alcanza» con gastos (caso 6, sin subir el salario: «No alcanza por» encima del número; el número = la franja de Tu plata = lo que falta,
 //  ₡78,708 «corto» y ₡178,708 «corto-pasado», a 40/32/28 px sin cortar; «{n} días…» como la cajita; «Lo básico: {M}» debajo; barra X ÷ M; renglones
 //  y montos; «Lo básico» sin toque; «Lo gastado» y «Otros» con toque, tocados por su nombre, abren su lista; mE a mO de Revisión 3 fallan);
-//  controles con grupos (sin cambio); quitar el último gasto deja la hoja al día (6v8.60 punto 5) y Escape devuelve el foco (punto 6).
+//  controles con grupos (sin cambio); quitar el último gasto deja la hoja al día (6v8.60 punto 5) y Escape devuelve el foco (punto 6), los dos
+//  también con el mes que no alcanza; «se ve» pide caja, letra y opacidad mayores que 0, dentro de la hoja, y que el toque en su centro caiga en
+//  él (mT a mY de la cuarta vuelta de Revisión 3); el rótulo a 17 px y «Lo básico: {M}» a 15 px; una cifra que no cabe a 40 px (caso 7).
 //  440/390/320, día y noche, ES y EN; consola sin errores. MUTANTE=1 (window.__v8Cuenta196 = false) y MUTANTE=2 («Lo básico» con toque y «›»)
 //  tienen que fallar. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/cuenta196.cjs
 const { chromium } = require('playwright');
@@ -64,13 +66,21 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
         return { nombre: n.textContent.trim(), small: !!n.querySelector('small'), amt: (e.querySelector('.amt') || {}).textContent, l: e.dataset.l || null, dis: e.tagName !== 'BUTTON' && !e.hasAttribute('tabindex') && !e.hasAttribute('role') && !e.disabled, act: e.getAttribute('data-action'),
           chev: ch ? getComputedStyle(ch).visibility : 'no', h: r.height, x0: r.left, x1: r.right, cortado: n.scrollWidth > n.clientWidth + 1 }; }) }));
     // tercera vuelta de Revisión 3 (K240, 1 dic): lo que se ve (mQ, mR) y el tamaño más grande que cabe (mP)
-    const ve = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden]');
+    // cuarta vuelta de Revisión 3 (K240, 1 dic, mT a mY): además ancho y alto mayores que 0, letra mayor que 0, opacidad mayor que 0 en él y
+    // en todos sus padres, la caja dentro de la hoja a lo ancho, y que el toque en su centro caiga en él (lo recortado o tapado no cuenta)
+    const ve = e => { if (!e || !e.getClientRects().length || getComputedStyle(e).visibility === 'hidden' || e.closest('[hidden]')) return false;
+      if (!(parseFloat(getComputedStyle(e).fontSize) > 0)) return false;
+      for (let a = e; a && a.nodeType === 1; a = a.parentElement) if (!(parseFloat(getComputedStyle(a).opacity) > 0)) return false;
+      e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0)) return false;
+      const H = document.getElementById('sheet').getBoundingClientRect(); if (r.left < H.left - 0.5 || r.right > H.right + 0.5) return false;
+      const x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), y = Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1), h = document.elementFromPoint(x, y);
+      return !!h && (h === e || e.contains(h)); };
     let fsMax = null; if (big) for (const px of [40, 32, 28]) { const c = big.cloneNode(true); c.style.setProperty('font-size', px + 'px', 'important'); c.style.setProperty('line-height', (px + 4) + 'px', 'important');
       big.after(c); const cabe = c.scrollWidth <= c.clientWidth + 0.5; c.remove(); if (cabe) { fsMax = px + 'px'; break; } }
     const bas = w && w.querySelector('.p196-bas');
     const md = document.querySelector('#view #mnDays'), mdt = md ? [...md.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).filter(Boolean) : [];
     return { k: SHCUR && SHCUR.k, alcanza: leftNow() >= 0, B: { ok: B.ok, M: B.M, X: B.X, Sg: B.Sg, O: B.O }, rot: rot ? rot.textContent : null, rotAntes: !!(rot && big && (rot.compareDocumentPosition(big) & 4)),
-      big: big ? big.textContent : null, fs: big ? getComputedStyle(big).fontSize : null, fsMax, ve: { rot: ve(rot), big: ve(big), pm: ve(pm), bas: bas ? ve(bas) : null }, bigCabe: big ? big.scrollWidth <= big.clientWidth + 0.5 : null,
+      big: big ? big.textContent : null, fs: big ? getComputedStyle(big).fontSize : null, fsMax, ve: { rot: ve(rot), big: ve(big), pm: ve(pm), bas: bas ? ve(bas) : null }, fsRot: rot ? getComputedStyle(rot).fontSize : null, fsBas: bas ? getComputedStyle(bas).fontSize : null, bigCabe: big ? big.scrollWidth <= big.clientWidth + 0.5 : null,
       pm: pm ? pm.textContent : null, barPct: bar && bi ? bi.getBoundingClientRect().width / bar.getBoundingClientRect().width * 100 : null,
       esp: { big: pfSigned(B.X), pct: B.M > 0 ? Math.max(0, Math.min(100, B.X / B.M * 100)) : 0, M: money(B.M), Sg: '−' + money(B.Sg), O: money(B.O), cero: money(0) },
       mnDays: mdt, bloques, shL: sh.left, shR: sh.right, smalls: b.querySelectorAll('.tp-rows small').length };
@@ -114,6 +124,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('arriba: el número = pfSigned(X), 40 px, sin cortar', r.big === r.esp.big && r.fs === '40px' && r.bigCabe, `${et} ${r.big}/${r.esp.big} ${r.fs} ${r.bigCabe}`);
       const dias = r.mnDays[1] && r.mnDays[1].match(/\d+/), hasta = r.mnDays[2] && r.mnDays[2].match(/\d+/);
       ok('arriba: «Te quedan», el número y los días se ven (tercera vuelta de Revisión 3)', r.ve.rot && r.ve.big && r.ve.pm, `${et} ${JSON.stringify(r.ve)}`);
+      ok('arriba: el rótulo a 17 px (6v8.61 punto 1; mV de Revisión 3)', r.fsRot === '17px', `${et} ${r.fsRot}`);
       ok('arriba: los días como la cajita de Tu plata', !!dias && !!hasta && r.pm === X.dias(dias[0], hasta[0]), `${et} «${r.pm}» ${JSON.stringify(r.mnDays)}`);
       ok('arriba: la barra llena con lo que queda', r.barPct != null && Math.abs(r.barPct - r.esp.pct) <= 1, `${et} ${r.barPct} / ${r.esp.pct}`);
       const [g1, g2] = r.bloques, f1 = g1 ? g1.filas : [], f2 = g2 ? g2.filas : [];
@@ -146,6 +157,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       const nombres = r.bloques.map(g => g.filas.map(f => f.nombre));
       ok('control: el mes alcanza (6v8.83 punto 6)', r.alcanza === true, `${et} ${nom}: leftNow ≤ 0`);
       ok(`${nom}: número, barra y días`, r.k === 'tpbg' && r.big === r.esp.big && r.fs === '40px' && r.bigCabe && Math.abs(r.barPct - r.esp.pct) <= 1 && /·/.test(r.pm || ''), `${et} ${r.big} ${r.fs} ${r.barPct}/${r.esp.pct} ${r.pm}`);
+      ok(`${nom}: el rótulo, el número y los días se ven, rótulo a 17 px (cuarta vuelta de Revisión 3, mT)`, r.ve.rot && r.ve.big && r.ve.pm && r.fsRot === '17px', `${et} ${nom}: ${JSON.stringify(r.ve)} ${r.fsRot}`);
       if (nom === 'pasado') ok('pasado: «Lo que te pasaste» y barra vacía', r.rot === X.over && r.B.X < 0 && r.barPct < 0.5 && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas], [X.otros]]), `${et} ${r.rot} ${r.barPct} ${JSON.stringify(nombres)}`);
       if (nom === 'sin-otros') ok('sin «Otros»: sin el bloque de afuera', r.rot === X.rot && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas]]) && r.bloques[0].eye === null, `${et} ${JSON.stringify(r.bloques)}`);
       if (nom === 'nada') ok('nada anotado: sin renglones', r.rot === X.rot && r.bloques.length === 0, `${et} ${JSON.stringify(r.bloques)}`);
@@ -158,27 +170,32 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok(`consola sin errores (${nom})`, err.length === 0, `${et} ${err.join(' | ')}`);
       await ctx.close(); }
     // ---- 3 · quitar el último gasto de «Otros» desde la lista (6v8.60 punto 5), sin y con grupos
-    for (const grupos of [0, 1]) { const { ctx, pg, err } = await nueva(W, tema);
-      await prep(pg, lang, tema, { grupos, gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+    // cuarta vuelta de Revisión 3: también con el mes que no alcanza (sin subir el salario); al quitar «Otros» el mes vuelve a alcanzar
+    for (const [grupos, noSube] of [[0, false], [1, false], [0, true]]) { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { grupos, noSube, gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+      const antes = await pg.evaluate(() => leftNow() >= 0);
       const sel = grupos ? '#sheetBody .tp-rows [data-tp-src="#bgOther"]' : '#sheetBody .tp-rows .row-btn[data-l="otros"]';
       const b = await pg.$(sel); if (b) { await b.click(); await pg.waitForTimeout(700); }
       try { await pg.click('#bgList .row-btn', { timeout: 3000 }); await pg.waitForTimeout(700);
         await pg.click('#sheetBody [data-action="pf-rm"]', { timeout: 3000 }); await pg.waitForTimeout(300); await pg.click('#confirmYes', { timeout: 3000 }); await pg.waitForTimeout(1200); } catch (e) { /* sin la fila: los ok de abajo fallan */ }
       const v = await pg.evaluate(() => { const B = bgState(); return { k: SHCUR && SHCUR.k, O: B.O, Sg: B.Sg, eye: document.querySelectorAll('#sheetBody .p196-eye').length,
+        alcanza: leftNow() >= 0, rot: (document.querySelector('#sheetBody .p196-rot') || {}).textContent || null,
         filas: [...document.querySelectorAll('#sheetBody .tp-rows > .row-btn:not(.tp-g):not(.tp-edit)')].map(e => [e.querySelector('.name').textContent.trim(), (e.querySelector('.amt') || {}).textContent]) }; });
-      ok('quitar el último: vuelve a la hoja al día', !!b && v.k === 'tpbg' && v.O === 0 && v.Sg === 90000 && v.eye === 0 && !v.filas.some(f => /^(Otros|Other)/.test(f[0])), `${et} g${grupos} ${JSON.stringify(v)}`);
+      ok(noSube ? 'quitar el último con el mes que no alcanza: vuelve a la hoja al día y el mes alcanza' : 'quitar el último: vuelve a la hoja al día',
+        !!b && v.k === 'tpbg' && v.O === 0 && v.Sg === 90000 && v.eye === 0 && !v.filas.some(f => /^(Otros|Other)/.test(f[0])) && antes === !noSube && (!noSube || (v.alcanza && v.rot === X.rot)), `${et} g${grupos} ${noSube} ${antes} ${JSON.stringify(v)}`);
       ok('consola sin errores (quitar)', err.length === 0, `${et} ${err.join(' | ')}`);
       await ctx.close(); }
     // ---- 4 · con el teclado, Escape desde la lista devuelve el foco a la fila que la abrió (6v8.60 punto 6)
-    if (tema === 'light') { const { ctx, pg, err } = await nueva(W, tema);
-      await prep(pg, lang, tema, { gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+    if (tema === 'light') for (const noSube of [false, true]) { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { noSube, gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300); await abrir(pg);
+      const al = await pg.evaluate(() => leftNow() >= 0); ok('Escape: control, el mes alcanza o no según el caso', al === !noSube, `${et} ${noSube} ${al}`);
       for (const l of ['basico', 'otros']) {
         const fb = await pg.$(`#sheetBody .tp-rows .row-btn[data-l="${l}"]`); if (!fb) { ok('Escape: el foco vuelve a la fila', false, `${et} ${l} sin la fila`); continue; }
         await fb.focus(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(700);
         const enLista = await pg.evaluate(() => SHCUR && SHCUR.k);
         await pg.keyboard.press('Escape'); await pg.waitForTimeout(700);
         const f = await pg.evaluate(() => { const a = document.activeElement; return { k: SHCUR && SHCUR.k, l: a && a.dataset ? a.dataset.l || null : null }; });
-        ok('Escape: el foco vuelve a la fila', enLista === 'bgl:' + l && f.k === 'tpbg' && f.l === l, `${et} ${l} ${enLista} ${JSON.stringify(f)}`);
+        ok(noSube ? 'Escape con el mes que no alcanza: el foco vuelve a la fila' : 'Escape: el foco vuelve a la fila', enLista === 'bgl:' + l && f.k === 'tpbg' && f.l === l, `${et} ${l} ${enLista} ${JSON.stringify(f)}`);
       }
       ok('consola sin errores (teclado)', err.length === 0, `${et} ${err.join(' | ')}`);
       await ctx.close(); }
@@ -210,6 +227,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('no alcanza: el número a 40, 32 o 28 px y sin cortar (6v8.61 punto 2; mN)', ['40px', '32px', '28px'].includes(r.fs) && r.bigCabe === true, `${et} ${nom}: ${r.fs} ${r.bigCabe}`);
       ok('no alcanza: el número al tamaño más grande que cabe, 40 px si cabe (6v8.61 punto 2; mP de Revisión 3)', !!r.fsMax && r.fs === r.fsMax, `${et} ${nom}: ${r.fs}, cabe ${r.fsMax}`);
       ok('no alcanza: «No alcanza por», el número, «{n} días…» y «Lo básico: {M}» se ven (6v8.83 puntos 2 y 3; mQ y mR de Revisión 3)', r.ve.rot && r.ve.big && r.ve.pm && r.ve.bas === true, `${et} ${nom}: ${JSON.stringify(r.ve)}`);
+      ok('no alcanza: el rótulo a 17 px y «Lo básico: {M}» a 15 px (6v8.61 punto 1, 6v8.83 punto 3; mV de Revisión 3)', r.fsRot === '17px' && r.fsBas === '15px', `${et} ${nom}: ${r.fsRot} ${r.fsBas}`);
       ok('no alcanza: «Lo básico» sin toque ni «›», y no es un botón (6v8.61 punto 5; mO)', f1.length === 2 && f1[0].dis && !f1[0].act && f1[0].chev === 'hidden', `${et} ${nom}: ${JSON.stringify(f1[0])}`);
       ok('no alcanza: «Lo gastado» con toque y «›»', f1.length === 2 && !f1[1].dis && f1[1].act === 'bg-list' && f1[1].l === 'basico' && f1[1].chev === 'visible', `${et} ${nom}: ${JSON.stringify(f1[1])}`);
       ok('no alcanza: «Otros» con toque y «›» (mL)', f2.length === 1 && !f2[0].dis && f2[0].act === 'bg-list' && f2[0].l === 'otros' && f2[0].chev === 'visible', `${et} ${nom}: ${JSON.stringify(f2[0])}`);
@@ -220,6 +238,15 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       await abrir(pg); const o6 = await listaDe(pg, X.otros);
       ok('no alcanza: «Otros» abre su lista (mL)', o6.k === 'bgl:otros' && o6.h3 === X.otros && o6.filas.length === 1 && num(o6.filas[0]) === 120000, `${et} ${nom}: ${JSON.stringify(o6)}`);
       ok(`consola sin errores (no alcanza ${nom})`, err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 7 · cuarta vuelta de Revisión 3 (punto 3): una cifra que no cabe a 40 px (₡40,000,000,000 de «Otros», sin subir el salario; ₡399,958,708 todavía cabe a 40 a 320 px).
+    // El número tiene que quedar al tamaño más grande que cabe y sin cortar; a 320 px 40 no cabe, así que un mutante que quite el paso a 32 y 28 falla
+    { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { noSube: true, gastos: [['casa', 90000], ['otros', 40000000000]] }); await pg.waitForTimeout(300); await abrir(pg); const r = await leer(pg);
+      ok('cifra grande: control, el mes no alcanza', r.alcanza === false && r.k === 'tpbg', `${et}: ${r.alcanza} ${r.k}`);
+      ok('cifra grande: el número al tamaño más grande que cabe y sin cortar (6v8.61 punto 2)', !!r.fsMax && r.fs === r.fsMax && r.bigCabe === true && r.ve.big, `${et}: ${r.big} ${r.fs}, cabe ${r.fsMax}, ${r.bigCabe}`);
+      if (W === 320) ok('cifra grande: a 320 px no cabe a 40 (el estado sirve)', r.fsMax === '32px' || r.fsMax === '28px', `${et}: ${r.big} cabe ${r.fsMax}`);
+      ok('consola sin errores (cifra grande)', err.length === 0, `${et} ${err.join(' | ')}`);
       await ctx.close(); }
     // ---- 5 · control: con grupos, la hoja como con la capa apagada
     { const { ctx, pg, err } = await nueva(W, tema);
