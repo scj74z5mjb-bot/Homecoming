@@ -25,7 +25,14 @@ Spec 6v8.115 punto 6 (H1 de la Revisión 2 de K248, «Infinity» con un adelanto
                     número, con el arreglo da el mismo (meses y corrimiento); donde daba Infinity y simulate termina, da un número. Se exige al menos
                     un Infinity de antes.
 Mutante: K248H=0 (window.__k248h = false) hace fallar infinito e infinito_barrido. Con la punta c0d090d9 (app 9e089131) falla infinito; con 007e1ebc también.
-Uso (desde pruebas/): CHROME=… python v8/k248.py   (APPDIR=carpeta de la app; SOLO=fijo|barrido|sin_interes|infinito|infinito_barrido). Usa assert; solo Chromium;
+Spec 6v8.115 punto 7 (K252 b, hallazgo de Revisión 2 sobre K252, 1 dic):
+  infinito_intereses  el caso de infinito con ₡10,914, ₡12,000 y ₡15,000 al mes, en Progreso por la pantalla (tarjeta «Tus intereses» y su hoja):
+                      «Con tu plan» y «Solo el mínimo» con la misma base (₡214 y ₡214), sin «Con tu plan te ahorrás» en la tarjeta ni monto
+                      de ahorro en la hoja. Antes: «te ahorrás ₡100» (₡214 contra ₡314).
+  infinito_barrido    mide además, donde el punto 6 actúa (Infinity sin el arreglo, número con él), que minVsPlan().B es «solo el mínimo» desde
+                      el saldo de hoy (simulate de cada deuda con soloMin), y exige que el punto 6 actúe al menos una vez.
+Mutante: K252B=0 (window.__k252b = false) hace fallar los dos. Con la punta c8d3ba49 (app 8711a4a6) fallan los dos.
+Uso (desde pruebas/): CHROME=… python v8/k248.py   (APPDIR=carpeta de la app; SOLO=fijo|barrido|sin_interes|infinito|infinito_intereses|infinito_barrido). Usa assert; solo Chromium;
 tarda unos 6 min; no comprobado en iPhone.
 """
 import asyncio, json, os, random, re, sys, types
@@ -43,6 +50,8 @@ if os.environ.get('K253') == '0':
     INIT = INIT + ('window.__k253=false',)
 if os.environ.get('K248H') == '0':
     INIT = INIT + ('window.__k248h=false',)
+if os.environ.get('K252B') == '0':
+    INIT = INIT + ('window.__k252b=false',)
 SOLO = os.environ.get('SOLO', '')
 RELOJ = '2026-11-15T10:00:00-06:00'
 RX_N = re.compile(r'(?:terminás|you finish about) (\d+) (?:mes|meses|month|months) (?:antes|sooner)')
@@ -202,6 +211,33 @@ async def infinito(b):
     print('infinito: 4 de 4 (paso 2 con ₡6,000 y con ₡0, Tu plan, sin Infinity)')
 
 
+INT = r"""()=>{const V=minVsPlan();return {V:V?{A:V.A,B:V.B,save:V.save,never:V.never}:null,card:((document.getElementById('intCard')||{}).innerText||'').replace(/\s+/g,' ')}}"""
+
+
+async def infinito_intereses(b):
+    malos = []; vistos = []
+    for bud in (10914, 12000, 15000):
+        est = inf_est(); est['budget'] = bud; est['planDone'] = True
+        ctx, pg, errs = await C.abrir(b, est, reloj='2026-11-13T10:00:00-06:00', lang='es', carpeta=APP, fijo=True, init=INIT, W=440, H=956)
+        await C.ir(pg, 'progress'); await C.esperar(pg, 400)
+        r = await pg.evaluate(INT); hoja = ''
+        loc = pg.locator('#intCard [data-action], #intCard button, #intCard .door')
+        if await loc.count():
+            await loc.last.scroll_into_view_if_needed(); await loc.last.click(); await C.esperar(pg, 600)
+            hoja = (await pg.evaluate("()=>(document.getElementById('sheet')||{}).innerText||''")).replace('\n', ' | ')
+        V = r['V']; vistos.append((bud, V, r['card'][:120], hoja[:400]))
+        print(f'infinito_intereses ₡{bud}: minVsPlan {V} · tarjeta «{r["card"][:120]}» · hoja «{hoja[:400]}»', flush=True)
+        if not V or V['A'] != V['B'] or V['save'] != 0: malos.append((bud, 'minVsPlan', V))
+        if 'te ahorrás' in r['card']: malos.append((bud, 'tarjeta', r['card'][:120]))
+        if re.search(r'te ahorrás en intereses[ |]*₡[1-9]', hoja): malos.append((bud, 'hoja', hoja[:200]))
+        for x in (r['card'], hoja):
+            if MALO.search(x): malos.append((bud, 'Infinity/NaN', MALO.search(x).group(0)))
+        assert not errs, errs[:3]
+        await ctx.close()
+    assert not malos, malos
+    print('infinito_intereses: 3 de 3 (₡10,914, ₡12,000 y ₡15,000: «Con tu plan» y «Solo el mínimo» con la misma base, sin «te ahorrás» en la tarjeta)')
+
+
 def inf_azar(rnd):
     ds = []; ps = []
     for j in range(rnd.randint(1, 3)):
@@ -222,13 +258,16 @@ def inf_azar(rnd):
 PEQ = """(e)=>{S=JSON.parse(JSON.stringify(e));save(true);const mt=S.method,mins=S.debts.reduce((t,d)=>t+dueMin(d),0),out=[];
  for(const b of [Math.round(mins),Math.round(mins)+1000,Math.round(S.budget),Math.round(mins)*3]){const P=simulate(S.debts,b,mt);if(!P.ok){out.push({b,sim:false});continue;}
   const mp=monthPayments(S.debts,b,mt),k=window.__k248h;window.__k248h=false;let e0;try{e0=planEndQ(S.debts,b,mt,P,mp)}finally{window.__k248h=k}
-  const e1=planEndQ(S.debts,b,mt,P,mp);out.push({b,sim:true,m0:isFinite(e0.m)?e0.m:null,sh0:e0.sh||0,m1:isFinite(e1.m)?e1.m:null,sh1:e1.sh||0});}
+  const e1=planEndQ(S.debts,b,mt,P,mp);let mv=null;
+  if(!isFinite(e0.m)&&isFinite(e1.m)){const bb=S.budget;S.budget=b;let V;try{V=minVsPlan()}finally{S.budget=bb}let Bh=0,nh=0;S.debts.forEach(d=>{if(!(d.balance>.005))return;const r=simulate([{...d,xc:0}],dueMin(d),mt,{soloMin:1});if(r.ok)Bh=cents(Bh+r.interest);else nh++;});
+   mv={B:V&&!(V.never&&V.never.length)?V.B:null,A:V?V.A:null,Bh:nh?null:Math.round(Bh),nulo:!V}} /* K252 b (6v8.115 punto 7): «solo el mínimo» desde el saldo de hoy */
+  out.push({b,sim:true,m0:isFinite(e0.m)?e0.m:null,sh0:e0.sh||0,m1:isFinite(e1.m)?e1.m:null,sh1:e1.sh||0,mv});}
  return {adv:S.debts.some(d=>advP(d,localISO().slice(0,7))>.005),out}}"""
 
 
 async def infinito_barrido(b):
     rnd = random.Random(2486); N = int(os.environ.get('N', '300'))
-    cuenta = dict(estados=0, con_adelanto=0, pagos=0, numero_antes=0, igual=0, infinito_antes=0, numero_ahora=0); malos = []
+    cuenta = dict(estados=0, con_adelanto=0, pagos=0, numero_antes=0, igual=0, infinito_antes=0, numero_ahora=0, k252_actua=0, base_igual=0); malos = []
     ctx, pg, errs = await C.abrir(b, inf_azar(rnd), reloj='2026-11-13T10:00:00-06:00', carpeta=APP, fijo=True, init=INIT)
     for i in range(N):
         r = await pg.evaluate(PEQ, inf_azar(rnd)); cuenta['estados'] += 1; cuenta['con_adelanto'] += r['adv']
@@ -244,19 +283,24 @@ async def infinito_barrido(b):
                 cuenta['infinito_antes'] += 1
                 if x['m1'] is not None: cuenta['numero_ahora'] += 1
                 else: malos.append(dict(i=i, **x))
+            if x.get('mv') is not None:
+                cuenta['k252_actua'] += 1; mv = x['mv']
+                if mv['B'] is not None and mv['B'] == mv['Bh']: cuenta['base_igual'] += 1
+                else: malos.append(dict(i=i, por='minVsPlan', **x))
     assert not errs, errs[:3]
     await ctx.close()
     print('infinito_barrido', json.dumps(cuenta, ensure_ascii=False))
     for x in malos[:6]:
         print('MAL', json.dumps(x, ensure_ascii=False))
     assert cuenta['infinito_antes'] >= 1, 'el azar no dio ningún Infinity de antes'
+    assert cuenta['k252_actua'] >= 1, 'el punto 6 no actuó en ningún estado (K252 b no se midió)'
     assert not malos, f'{len(malos)} distintos'
-    print(f"infinito_barrido: {cuenta['igual']} de {cuenta['numero_antes']} iguales; {cuenta['numero_ahora']} de {cuenta['infinito_antes']} Infinity ahora con número")
+    print(f"infinito_barrido: {cuenta['igual']} de {cuenta['numero_antes']} iguales; {cuenta['numero_ahora']} de {cuenta['infinito_antes']} Infinity ahora con número; «solo el mínimo» desde el saldo de hoy {cuenta['base_igual']} de {cuenta['k252_actua']}")
 
 
 async def main():
     from playwright.async_api import async_playwright
-    casos = [('fijo', fijo), ('barrido', barrido), ('sin_interes', sin_interes), ('infinito', infinito), ('infinito_barrido', infinito_barrido)]
+    casos = [('fijo', fijo), ('barrido', barrido), ('sin_interes', sin_interes), ('infinito', infinito), ('infinito_intereses', infinito_intereses), ('infinito_barrido', infinito_barrido)]
     res = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
