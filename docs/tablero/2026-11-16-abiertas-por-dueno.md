@@ -72,7 +72,8 @@ Total: 56 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (3)
+## Wil (4)
+- K267: K257 con interés escrito a mano menor y el aviso «la deuda sube»
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
