@@ -13,7 +13,7 @@ Total: 51 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (33)
+## App · constructor v8 (34)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -47,6 +47,7 @@ Total: 51 filas abiertas o en curso.
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - K241: LEEME de cuenta196 con números viejos (P196)
 - K243: modelo_ind_mp d1 con la regla de mathcheck (de K242)
+- K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
 - K228: Pólizas al comparar órdenes en el paso 4 (K192)
 
 ## App + Revisión (0)
@@ -79,11 +80,10 @@ Total: 51 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (1)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
-- K217: Huecos de la prueba de K188
 
