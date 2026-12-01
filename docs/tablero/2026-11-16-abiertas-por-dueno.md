@@ -13,7 +13,8 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (39)
+## App · constructor v8 (40)
+- K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - K268: K264, medir los casos de F2 de la bienvenida
 - P194: Fecha al pie de la política
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
@@ -88,8 +89,7 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
-- K240: Prueba de la hoja «No alcanza por» con gastos (P196)
+## Revisión (1)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 
 
