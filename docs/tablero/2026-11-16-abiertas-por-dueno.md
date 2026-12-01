@@ -13,7 +13,7 @@ Total: 50 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (34)
+## App · constructor v8 (32)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -46,8 +46,6 @@ Total: 50 filas abiertas o en curso.
 - K245: Detalles de K229, K230 y K244 (LEEME, mensaje, 6v8.111 y 6v8.112)
 - K251: f5Base y monthPayments0 con deudas quitadas (m3 de K242)
 - K250: Dos pagos de la bienvenida a la misma deuda cobran dos veces el interés (M3 de K242)
-- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
-- K253: «Pagás menos intereses» sin que baje el interés (H2 de K248)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 
 ## App + Revisión (0)
@@ -65,8 +63,9 @@ Total: 50 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (3)
+## Wil (4)
 
+- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
@@ -79,9 +78,10 @@ Total: 50 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (1)
+## Revisión (2)
 
 - K254: Cinco pruebas fuera de la lista de la corrida fallan en la punta
+- K255: «Hoy pagás lo mismo que con solo el mínimo» con ₡1,014 (caso fijo de K252)
 
 
 
