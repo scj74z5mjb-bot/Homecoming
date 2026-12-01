@@ -13,8 +13,9 @@ FALLAN con la v7.115 (6by.4 puntos 1 a 5): caso14, t2_entero, nopf_poliza, sie_t
 CONTROLES (pasan con la v7.115; 6by.4 puntos 6 a 10): c6_interes_bajo, c7_poliza_cero, c8_cero_interes0, c8_cero_n2_extra (c5p_ne de la Revisión),
 c9a_centimos, c9b_centimos_n2, c10_nada_anotado. El punto 11 (mathcheck.py, v725test.py, rev761/ronda2/ronda2test.py) se corre aparte.
 El barrido corre pruebas/rev761/ronda3/extras_azar.py (SEMILLA=1, N=60) con la app y con la v7.115 (unos 10 minutos); SOLO= sin «barrido» lo salta.
-Desde K257 (spec 6v8.121 punto 3) el barrido perdona solo los céntimos de redondeo que K257 ya no suma: ₡0.48 lo más por número en el
-interés y el saldo del fin del mes 1 (₡1 en el interés total), todo lo demás igual; hoy es el caso 36 (₡0.40). ok_tope_048 falla si se perdona ₡0.49.
+Desde K257 (spec 6v8.121 puntos 3 y 10) el barrido perdona solo los céntimos de redondeo que K257 ya no suma: menos de ₡0.50 (tope ₡0.495) por número
+en el interés y el saldo del fin del mes 1 (₡1 en el interés total), todo lo demás igual, y solo si la app con window.__k257 = false da en ese caso lo
+mismo que la v7.115 (otra corrida de extras_azar.py, ~5 min más); hoy es el caso 36 (₡0.40). ok_tope_0495 falla si se perdona ₡0.50.
 Cada caso imprime un JSON; ok_* tienen que ser verdaderos; info_* solo se leen. Solo Chromium; no comprobado en iPhone.
 """
 import asyncio, atexit, functools, json, os, shutil, subprocess, sys, tempfile, threading, traceback
@@ -552,7 +553,7 @@ def _barrido_sync(A):
     # spec 6v8.121 punto 3 (K257, 1 dic): con el interés que propone la app, `pi` ya era 0 salvo céntimos de redondeo (₡0.48 lo más en la
     # medida); con K257 esos céntimos ya no se suman. Se perdona solo eso: mismas fechas, N, ysi y meses; en cada número el fin del mes 1 de la
     # app tiene el mismo cargo y a lo sumo ₡0.48 menos de interés y de saldo por deuda (nunca más), y el interés total a lo sumo ₡1 menos.
-    def k257c(x, y, tope=.48):
+    def k257c(x, y, tope=.495):
         if not isinstance(x, list) or not isinstance(y, list) or len(x) != len(y):
             return False
         for p, q in zip(x, y):
@@ -566,12 +567,23 @@ def _barrido_sync(A):
                 return False
         return True
     perd = [k for k in dif if a.get(k) and v.get(k) and all(mismo(c, a[k].get(c), v[k].get(c)) for c in ('fechas', 'N', 'ysi')) and k257c(a[k].get('nums'), v[k].get('nums'))]
+    # R4 de Revisión 3 (1 dic 16:08Z): solo se perdona lo que viene de K257. La misma app con window.__k257 = false (de nacimiento) tiene que dar,
+    # en ese caso, lo mismo que la v7.115; si no, la diferencia no es de K257 y no se perdona
+    if perd:
+        off = tempfile.mkdtemp(prefix='n4-off-'); atexit.register(shutil.rmtree, off, True)
+        for f in os.listdir(A):
+            if f != 'index.html': os.symlink(os.path.join(A, f), os.path.join(off, f))
+        h = open(os.path.join(A, 'index.html'), encoding='utf-8').read(); assert h.count('<head>') == 1
+        open(os.path.join(off, 'index.html'), 'w', encoding='utf-8').write(h.replace('<head>', '<head><script>window.__k257=false</script>', 1))
+        rco, ao, rao, eao = _correr_extras(off)
+        R['info_k257_apagado_resumen'] = rao
+        perd = [k for k in perd if ao.get(k) and all(mismo(c, ao[k].get(c), v[k].get(c)) for c in ('fechas', 'N', 'nums', 'ysi'))]
     R['info_k257_centimos_perdonados'] = perd
-    # el mutante del tope: el mismo número con ₡0.49 de diferencia en el interés del mes 1 no se perdona
+    # el mutante del tope (6v8.121 punto 10): ₡0.49 se perdona y ₡0.50 no; al revés (la app con más interés) tampoco
     mal = [{'m': 12, 'q': True, 'int': 100.0, 'F': {'bal': [10.0], 'int': 5.0, 'fee': 0}}]
-    bien = [{'m': 12, 'q': True, 'int': 100.4, 'F': {'bal': [10.4], 'int': 5.4, 'fee': 0}}]
-    peor = [{'m': 12, 'q': True, 'int': 100.49, 'F': {'bal': [10.49], 'int': 5.49, 'fee': 0}}]
-    R['ok_tope_048_perdona_040_y_no_049'] = k257c(mal, bien) and not k257c(mal, peor) and not k257c(bien, mal)
+    bien = [{'m': 12, 'q': True, 'int': 100.49, 'F': {'bal': [10.49], 'int': 5.49, 'fee': 0}}]
+    peor = [{'m': 12, 'q': True, 'int': 100.5, 'F': {'bal': [10.5], 'int': 5.5, 'fee': 0}}]
+    R['ok_tope_0495_perdona_049_y_no_050'] = k257c(mal, bien) and not k257c(mal, peor) and not k257c(bien, mal)
     dif = [k for k in dif if k not in perd]
     R['ok_los_otros_56_igual_que_la_v7115'] = len(otros) == 56 and not dif
     return R
