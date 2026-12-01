@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 48 filas abiertas o en curso.
+Total: 49 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,7 @@ Total: 48 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (30)
+## App · constructor v8 (32)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -44,6 +44,8 @@ Total: 48 filas abiertas o en curso.
 - K237: H3 de K207: Math.ceil contra Math.round
 - K238: Detalles de los textos de K228
 - K239: t70-c02 se cae sin mutante (K226)
+- K240: Prueba de la hoja «No alcanza por» con gastos (P196)
+- K241: LEEME de cuenta196 con números viejos (P196)
 - K228: Pólizas al comparar órdenes en el paso 4 (K192)
 
 ## App + Revisión (0)
@@ -75,12 +77,11 @@ Total: 48 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (3)
+## Revisión (2)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 - K217: Huecos de la prueba de K188
-- P196: Lo básico: que se entienda cuánto queda (en curso)
 
