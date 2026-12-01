@@ -13,7 +13,7 @@ Total: 50 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (33)
+## App · constructor v8 (29)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -36,8 +36,6 @@ Total: 50 filas abiertas o en curso.
 - K231: detalles de K213 para el Constructor, después de la corrida
 - K222: Menores de la revisión de K179 manera 1
 - K225: v7602: 53 px contra 48 en «Lo de más»
-- K230: descargaaviso.cjs lee las dos líneas de P205
-- K229: Préstamo rebajado de planilla restado dos veces (K196)
 - K233: Las pruebas viejas de la corrida del 29 nov
 - K234: Detalles de P177 para el Constructor
 - K237: H3 de K207: Math.ceil contra Math.round
@@ -45,9 +43,7 @@ Total: 50 filas abiertas o en curso.
 - K239: t70-c02 se cae sin mutante (K226)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - K241: LEEME de cuenta196 con números viejos (P196)
-- K242: El mes suma el plan con el pago de la bienvenida (Wil 00:46:48Z), arreglo A
 - K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
-- K244: Prueba de la línea de Tu plan que sale solo por pólizas (K228)
 
 ## App + Revisión (0)
 
@@ -78,11 +74,15 @@ Total: 50 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (6)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
+- K244: Prueba de la línea de Tu plan que sale solo por pólizas (K228)
+- K242: El mes suma el plan con el pago de la bienvenida (Wil 00:46:48Z), arreglo A
+- K229: Préstamo rebajado de planilla restado dos veces (K196)
+- K230: descargaaviso.cjs lee las dos líneas de P205
 - K236: «Terminás todo este mes.» con una fila que no termina (H1)
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 
