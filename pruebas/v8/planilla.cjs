@@ -5,9 +5,10 @@
 // («Del 1 al 15», sin ing_quin) sale igual, debajo de las filas (punto 1, Wil 21:37:18Z «Sí, que salga siempre»). En la bienvenida
 // sale debajo de ob_h3note y cabe (punto 4, Wil 21:37:06Z «Sí, prenderla en la bienvenida»). 440/320, día y noche, ES y EN.
 // En el paso de las horas con «Otro número» (ob_h_note, misma clase) no sale y «Ver mis horas» queda a la vista a 390×844 y 440×956
-// (revisión 30 nov 23:24Z); llega por los toques de una persona nueva.
+// (revisión 30 nov 23:24Z); llega por los toques de una persona nueva. Caso 4: recargar en el paso del monto deja la línea una vez
+// (Revisión 3, 30 nov 23:55Z).
 // Uso, desde pruebas/: CHROME=… NODE_PATH=$(npm root -g) node v8/planilla.cjs   (APP=otra/index.html; FOTOS=carpeta guarda capturas;
-// SOLO=horas corre solo el caso 3)
+// SOLO=horas corre solo el caso 3; SOLO=recargar, solo el 4)
 // MUTANTE=1 la capa apagada (window.__v8Planilla = false), MUTANTE=2 la bienvenida apagada (__v8PlanillaBienvenida = false) y
 // MUTANTE=3 sin la línea con la quincena anotada (__v8PlanillaSiempre = false): cada una tiene que fallar. Sale con 1 si algo falla.
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
@@ -36,7 +37,8 @@ const medir = (pg, sel, ref) => pg.evaluate(({ sel, ref }) => {
 }, { sel, ref });
 (async () => {
   const br = await chromium.launch({ executablePath: process.env.CHROME || undefined });
-  if (process.env.SOLO !== 'horas') for (const W of [440, 320]) for (const tema of ['light', 'dark']) for (const lang of ['es', 'en']) {
+  const SOLO = process.env.SOLO || '';
+  if (!SOLO) for (const W of [440, 320]) for (const tema of ['light', 'dark']) for (const lang of ['es', 'en']) {
     const k = `${W} ${tema} ${lang}`, d = JSON.parse(JSON.stringify(BASE)); d.lang = lang; d.theme = tema;
     d.pro.q.on = false;   // sin «Del 1 al 15»: la hoja tiene ing_quin; el caso con la quincena anotada es el 1 b
     // 1. la hoja por los toques
@@ -103,22 +105,52 @@ const medir = (pg, sel, ref) => pg.evaluate(({ sel, ref }) => {
   // 3. bienvenida, paso de las horas («Paso 4 de 4») con «Otro número»: ahí la nota es ob_h_note, con la misma clase .onb-note3, y la
   // línea NO va (revisión 30 nov 23:24Z: a 390×844 empujaba «Ver mis horas» fuera de la pantalla). Por los toques de una persona nueva:
   // «Empezar», «Saltar» el nombre, deuda, pago, salario y día, «Siguiente» en cada paso, y «Otro número».
-  for (const [W, H, tema, lang] of [[390, 844, 'light', 'es'], [390, 844, 'dark', 'en'], [390, 844, 'light', 'en'], [440, 956, 'dark', 'es'], [320, 568, 'light', 'es']]) {
+  if (!SOLO || SOLO === 'horas') for (const [W, H, tema, lang] of [[390, 844, 'light', 'es'], [390, 844, 'dark', 'en'], [390, 844, 'light', 'en'], [440, 956, 'dark', 'es'], [320, 568, 'light', 'es']]) {
     const k = `${W}×${H} ${tema} ${lang} horas`, pg = await abrir(br, { W, H, tema, lang });
-    const toca = async (a) => { await pg.locator(`#view [data-action="${a}"]`).filter({ visible: true }).first().click(); await pg.waitForTimeout(700); };
-    if (lang === 'en') { await pg.locator('#langPill').click(); await pg.waitForTimeout(700); }
-    await toca('onb-next'); await toca('onb-skip');
-    for (const [m, dia] of [['1500000'], ['60000'], ['450000', '15']]) { await pg.fill('#onbIn', m); if (dia) await pg.selectOption('#onbDay', dia); await toca('onb-next'); }
-    const paso = await pg.evaluate(() => ({ hrs: !!document.querySelector('#view .onb-hrs'), plan: document.querySelectorAll('#view .onb-plan').length }));
-    ok(paso.hrs && paso.plan === 0, `${k}: control, llegó al paso de las horas sin la línea (${JSON.stringify(paso)})`);
-    await toca('onb-hw-other');
-    const r = await pg.evaluate(() => { const n = document.querySelector('#view .onb-hrs .onb-note3:not(.onb-plan)'), bt = document.querySelector('#view .onb-hrs [data-action=onb-next]'), c = bt && bt.getBoundingClientRect();
-      return { nota: n ? n.textContent : null, campo: !!document.querySelector('#view .onb-hrs #onbIn'), plan: document.querySelectorAll('#view .onb-plan').length, ver: bt ? bt.textContent : null, abajo: c ? Math.round(c.bottom) : null, alto: innerHeight }; });
-    ok(r.campo && r.nota === t2[lang].hnota && r.ver === t2[lang].ver, `${k}: control, «Otro número» abrió el campo con ob_h_note y «${r.ver}» (${JSON.stringify(r)})`);
-    ok(r.plan === 0, `${k}: la línea de planilla no sale en el paso de las horas (${r.plan})`);
-    if (H >= 844) ok(r.abajo !== null && r.abajo <= r.alto, `${k}: «${r.ver}» a la vista sin bajar (abajo ${r.abajo}, alto ${r.alto})`);
-    if (FOTOS) await pg.screenshot({ path: path.join(FOTOS, `horas-${W}-${tema}-${lang}.png`) });
-    ok(pg._err.length === 0, `${k}: consola ${pg._err.slice(0, 2).join(' / ')}`);
+    try {
+      const toca = async (a) => { await pg.locator(`#view [data-action="${a}"]`).filter({ visible: true }).first().click(); await pg.waitForTimeout(700); };
+      if (lang === 'en') { await pg.locator('#langPill').click(); await pg.waitForTimeout(700); }
+      // espera el paso que dejó el toque; si no llega, lo anota con el paso y el texto de la pantalla y sigue (no se cae la prueba entera)
+      const paso = async n => { try { await pg.waitForFunction(n => onbStep === n && !!document.querySelector(n >= 2 && n <= 4 ? '#view #onbIn' : '#view .onb'), n, { timeout: 15000 }); return true; }
+        catch (e) { const st = await pg.evaluate(() => [typeof onbStep === 'number' ? onbStep : null, ((document.getElementById('view') || {}).innerText || '').slice(0, 120), localStorage.getItem('homecoming.v7.proto.onb')]).catch(() => null); throw new Error(`no llegó al paso ${n}: ${JSON.stringify(st)}`); } };
+      await toca('onb-next'); await paso(1); await toca('onb-skip'); await paso(2);
+      for (const [m, dia, n] of [['1500000', 0, 3], ['60000', 0, 4], ['450000', '15', 5]]) { await pg.fill('#onbIn', m); if (dia) await pg.selectOption('#onbDay', dia); await toca('onb-next'); await paso(n); }
+      const enHoras = await pg.evaluate(() => ({ hrs: !!document.querySelector('#view .onb-hrs'), plan: document.querySelectorAll('#view .onb-plan').length }));
+      ok(enHoras.hrs && enHoras.plan === 0, `${k}: control, llegó al paso de las horas sin la línea (${JSON.stringify(enHoras)})`);
+      await toca('onb-hw-other');
+      const r = await pg.evaluate(() => { const n = document.querySelector('#view .onb-hrs .onb-note3:not(.onb-plan)'), bt = document.querySelector('#view .onb-hrs [data-action=onb-next]'), c = bt && bt.getBoundingClientRect();
+        return { nota: n ? n.textContent : null, campo: !!document.querySelector('#view .onb-hrs #onbIn'), plan: document.querySelectorAll('#view .onb-plan').length, ver: bt ? bt.textContent : null, abajo: c ? Math.round(c.bottom) : null, alto: innerHeight }; });
+      ok(r.campo && r.nota === t2[lang].hnota && r.ver === t2[lang].ver, `${k}: control, «Otro número» abrió el campo con ob_h_note y «${r.ver}» (${JSON.stringify(r)})`);
+      ok(r.plan === 0, `${k}: la línea de planilla no sale en el paso de las horas (${r.plan})`);
+      if (H >= 844) ok(r.abajo !== null && r.abajo <= r.alto, `${k}: «${r.ver}» a la vista sin bajar (abajo ${r.abajo}, alto ${r.alto})`);
+      if (FOTOS) await pg.screenshot({ path: path.join(FOTOS, `horas-${W}-${tema}-${lang}.png`) });
+      ok(pg._err.length === 0, `${k}: consola ${pg._err.slice(0, 2).join(' / ')}`);
+    } catch (e) { ok(false, `${k}: ${String(e.message || e).split('\n')[0]}`); }
+    await pg.context().close();
+  }
+  // 4. bienvenida, recargar en el paso del monto (Revisión 3, 30 nov 23:55Z): la línea sigue después de recargar y de escribir el monto.
+  // Por los toques de una persona nueva hasta «¿Cuánto te llega al mes?», recargar, escribir.
+  if (!SOLO || SOLO === 'recargar') for (const [W, H, tema, lang] of [[390, 844, 'light', 'es'], [390, 844, 'dark', 'en'], [320, 568, 'light', 'es']]) {
+    const k = `${W}×${H} ${tema} ${lang} recargar`, pg = await abrir(br, { W, H, tema, lang });
+    try {
+      const toca = async (a) => { await pg.locator(`#view [data-action="${a}"]`).filter({ visible: true }).first().click(); await pg.waitForTimeout(700); };
+      if (lang === 'en') { await pg.locator('#langPill').click(); await pg.waitForTimeout(700); }
+      const paso = async n => { try { await pg.waitForFunction(n => onbStep === n && !!document.querySelector(n >= 2 && n <= 4 ? '#view #onbIn' : '#view .onb'), n, { timeout: 15000 }); return true; }
+        catch (e) { const st = await pg.evaluate(() => [typeof onbStep === 'number' ? onbStep : null, ((document.getElementById('view') || {}).innerText || '').slice(0, 120), localStorage.getItem('homecoming.v7.proto.onb')]).catch(() => null); throw new Error(`no llegó al paso ${n}: ${JSON.stringify(st)}`); } };
+      await toca('onb-next'); await paso(1); await toca('onb-skip'); await paso(2);
+      for (const [m, n] of [['1500000', 3], ['60000', 4]]) { await pg.fill('#onbIn', m); await toca('onb-next'); await paso(n); }
+      const lee = () => pg.evaluate(() => ({ nota: (document.querySelector('#view .onb-note3:not(.onb-plan)') || {}).textContent || null, plan: [...document.querySelectorAll('#view .onb-plan')].map(p => p.textContent), dia: !!document.querySelector('#view #onbDay') }));
+      const a = await lee();
+      ok(a.nota === TX[lang].nota && a.dia && a.plan.length === 1 && a.plan[0] === TX[lang].plan, `${k}: control, antes de recargar la línea está una vez (${JSON.stringify(a)})`);
+      await pg.reload(); await pg.waitForTimeout(1500); await paso(4);
+      const b = await lee();
+      ok(b.nota === TX[lang].nota && b.dia, `${k}: control, recargar deja el paso del monto (${JSON.stringify(b)})`);
+      ok(b.plan.length === 1 && b.plan[0] === TX[lang].plan, `${k}: después de recargar la línea está una vez (${b.plan.length})`);
+      await pg.fill('#onbIn', '450000'); await pg.waitForTimeout(500);
+      const c = await lee();
+      ok(c.plan.length === 1 && c.plan[0] === TX[lang].plan, `${k}: después de escribir el monto la línea sigue una vez (${c.plan.length})`);
+      ok(pg._err.length === 0, `${k}: consola ${pg._err.slice(0, 2).join(' / ')}`);
+    } catch (e) { ok(false, `${k}: ${String(e.message || e).split('\n')[0]}`); }
     await pg.context().close();
   }
   await br.close();

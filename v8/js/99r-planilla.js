@@ -34,4 +34,5 @@
     });
   }
   (window.__v8runs = window.__v8runs || []).push(bienvenida);
+  bienvenida();   // también al cargar: recargar en el paso del monto dibuja la bienvenida antes de esta capa (Revisión 3, 30 nov 23:55Z)
 })();
