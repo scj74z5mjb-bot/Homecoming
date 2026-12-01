@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 08:09Z:** K252 y K255 siguen en la B, detrás del Constructor (tarjeta 4 cerrada por la directora, por delegación de Wil).
 - **1 dic 08:05Z:** K252 sigue en la B, ahora detrás del voto de Wil (tarjeta 4).
 - **1 dic 07:58Z:** K240 cumple en parte (Revisión 3 con su revisor) y pasa a la B. La A queda vacía; Revisión 3 queda libre.
 - **1 dic 07:55Z:** Revisión 3: P194 no cumple, pasa de la A a la B (Constructor). K240 pasa de la B a la A: medida, falta su revisor.
@@ -92,7 +93,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K258** (1 dic 07:32Z): con K257.
 - **K261** (1 dic 07:42Z, Wil «1. Asignar sola y preguntar»): el Constructor mide el costo, spec y código; después Revisión de matemática en xhigh.
 - **K251** (1 dic 07:22Z, informe xhigh entregado): el Constructor arregla `moreTo` (spec antes) con su prueba; después la Revisión de siempre.
-- **K252** (1 dic 08:05Z): la combinación medida rompe la regla 9 en 2 de 85; espera el voto de Wil (tarjeta 4); después el Constructor sube spec y código, y Revisión de matemática en xhigh.
+- **K252** (1 dic 08:09Z, tarjeta 4: la directora, por delegación de Wil, sigue con el voto): el Constructor sube spec y código; después la referencia de Revisión 3 y la xhigh, que mide los 2 de 85 de la regla 9.
 - **K255** (1 dic 07:32Z): con K252.
 
 
