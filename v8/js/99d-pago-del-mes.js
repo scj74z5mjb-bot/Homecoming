@@ -36,11 +36,11 @@
   const $q = id => document.getElementById(id);
   const esPrest = d => debtType(d) === 'loan', esCuo = d => debtType(d) === 'cuotas';
   // lo que trae «Ya pagué» sin tocar: [interés que falta, póliza que falta] en el mes ym
-  function falta(d, ym){ if (esCuo(d)) return [0, 0]; const pp = esPrest(d) ? insLeft(d, ym) : 0; return [payInt(d, 0, 0, ym).pend, pp]; }
+  function falta(d, ym){ if (esCuo(d)) return [0, 0]; const pp = esPrest(d) ? insProp(d, ym) : 0; return [payInt(d, 0, 0, ym).pend, pp]; }
   // lo que necesita para quedar en cero este mes (punto 4)
   function necesita(d, ym){ const [ip, pp] = falta(d, ym); return cents(d.balance + ip + pp); }
   // un pago «del mes» de tot a d: {i, ins} como «Ya pagué» con los campos sin tocar; menos que la póliza que falta: todo es póliza (punto 9)
-  function campos(d, tot, ym){ if (esCuo(d)) return { i: 0, ins: 0 }; const pp = esPrest(d) ? insLeft(d, ym) : 0;
+  function campos(d, tot, ym){ if (esCuo(d)) return { i: 0, ins: 0 }; const pp = esPrest(d) ? insProp(d, ym) : 0;
     if (tot < pp - .005) return { i: 0, ins: cents(tot) }; return { i: payInt(d, tot, pp, ym).field, ins: pp }; }
   // ¿se pasa? (4 a, como «Ya pagué»)
   function sePasa(d, v, nec){ return esCuo(d) ? v > cuoTop(d) : v - nec >= DEUDA_EN_CERO - 1e-9; }
