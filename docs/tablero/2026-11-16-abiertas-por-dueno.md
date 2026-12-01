@@ -75,10 +75,9 @@ Total: 56 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (11)
+## Directora (10)
 
 - K290: Qué falta para publicar en main, con fuente
-- K287: Regla Y: R1 a R3, lo que la tarjeta no dijo
 - K280: Dos pagos a la misma deuda, la hoja dice «sube» aunque lo pagado llega al interés
 - K281: Fila pagada con «Sí, era todo» y el interés escrito más bajo
 - K282: K257, A1: pago igual al interés redondeado, la hoja dice «no baja» y el plan la baja
@@ -89,8 +88,9 @@ Total: 56 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (5)
+## Wil (6)
 
+- K287: Regla Y: R1 a R3, lo que la tarjeta no dijo
 - K289: Comprar el dominio antes de invitar gente
 - K283: «Tus intereses» dice «de lo que anotaste» con interés estimado de la bienvenida
 
