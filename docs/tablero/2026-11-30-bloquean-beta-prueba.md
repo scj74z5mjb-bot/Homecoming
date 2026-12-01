@@ -66,7 +66,7 @@ Las destraba Wil, después de Fable.
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
-| P212 | Fijar la fecha de la beta y el corte de alcance. | Wil |
+| P212 | Fijar la fecha de la beta y el corte de alcance. Estimado de la directora (7:47 p. m.), con el «ok» de Wil a las 7:48 p. m.: subida el jueves 3, con límite el viernes 4; Fable el miércoles 2; la prueba de Wil el miércoles 2 en la tarde o el jueves 3. No es una fecha votada. | Wil |
 
 ## La lista «después de la beta» ya tiene el voto de Wil
 
