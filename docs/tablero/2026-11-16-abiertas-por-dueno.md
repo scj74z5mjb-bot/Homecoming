@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 49 filas abiertas o en curso.
+Total: 50 filas abiertas o en curso.
 
 ## App (0)
 
@@ -77,11 +77,12 @@ Total: 49 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (3)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
 - K175: Poner al día n4_f3.py y extras_azar.py (fuera de la lista oficial, a Kimi) (tanda 12 unida en c3657537)
 - K217: Huecos de la prueba de K188
+- K242: modelo_ind_mp falla en 4 de 300 desde K179 (caso k97)
 
