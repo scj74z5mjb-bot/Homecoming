@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 52 filas abiertas o en curso.
+Total: 50 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,7 @@ Total: 52 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (35)
+## App · constructor v8 (34)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -47,7 +47,6 @@ Total: 52 filas abiertas o en curso.
 - K251: f5Base y monthPayments0 con deudas quitadas (m3 de K242)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K255: La cifra de «Tus intereses» de K252 b sube al pagar más
-- K256: El marco del paso 4 de Progreso a 320 deja afuera «AHORRO DE EMERGENCIA»
 - K250: Dos pagos de la bienvenida a la misma deuda cobran dos veces el interés (M3 de K242)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 
@@ -81,9 +80,8 @@ Total: 52 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (1)
+## Revisión (0)
 
-- K254: Cinco pruebas fuera de la lista de la corrida fallan en la punta
 
 
 
