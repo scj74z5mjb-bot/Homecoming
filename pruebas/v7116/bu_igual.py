@@ -15,6 +15,11 @@ Casos (SOLO=caso):
                    fecha) dice «pagado el {día}» en vez de «toca pagar el N»; se cambia esa fila, que puede estar una vez por deuda pagada o ninguna.
                    Un pago de otro mes no se permite (no está en estos datos; si aparece, falla y se nombra).
                  El recorrido de journey.py y mathcheck.py se corren aparte (ya existen).
+                 Puesta al día con la v8 (K233, 1 dic): c19_* y c24_abre comparan contra la v7.115 de beta-prueba (4aacf93d) con las
+                 capas de la v8 de la rama (v115_v8(); V115_FLECHA=carpeta usa otra), como flechita_q51b.py; y al_dia_v8 escribe en el
+                 texto de la v7.115 lo votado que cambia estas pantallas: 6v8.86 T1 («tocaba pagar el N») y A4 («En N deudas.» solo con
+                 saldo), 6v8.87 A7 (entradas del ahorro del ejemplo hasta el saldo) y 6v8.112 (con «y pólizas» se tapa el monto; lo mide
+                 v8/k228.py). Con la punta 1afc4474 pasan los 12; sin al_dia_v8 fallan 5 c19; con «tocaba» vuelto a «toca» falla c19_base.
   c24_abre       S.salary = 1e17, S.budget = 5,056,000 con deudas de ₡1,120,000 y una deuda con min 60,000,000 y apr 360, puestos antes de cargar:
                  la app abre sin cambiar ningún dato (localStorage igual) y Hoy, Tu plata y Progreso se ven igual que en la v7.115.
   c24_sin_tocar  «Lo que te llega al mes» → «Guardar» sin tocar → S igual, sin aviso.   Mutante: un tope revisado en un campo sin tocar.
@@ -49,6 +54,8 @@ async def textos(b, carpeta, demo):
     out = {}
     masc = await pg.evaluate(MASCARA)
     out['_pagado'] = await pg.evaluate(PAGADO_JS)   # v7.116 · 6bz.2 (solo se usa el de la app)
+    out['_n_saldo'] = await pg.evaluate("()=>S.debts.filter(d=>d.balance>.005).length")   # K233 · 6v8.86 A4 (solo se usa el de la v7.115)
+    out['_fondo'] = await pg.evaluate("()=>S.demo?{log:S.fund.log,balance:S.fund.balance}:null")   # K233 · 6v8.87 A7, solo en los ejemplos
     for tab in TABS:
         await C.ir(pg, tab)
         t = C.norm(await pg.evaluate(VIEW))
@@ -98,13 +105,78 @@ def al_dia_116(v, pagado, R):
     return v, all(x.startswith('ok') for x in hechos.values())
 
 
+_V8 = {}
+
+
+def v115_v8():
+    """K233 (1 dic): la v7.115 de beta-prueba (4aacf93d) con las capas de la v8 de esta rama (herramientas/armar_v8.py y v8/), como
+    flechita_q51b.py (V115_FLECHA). Sin las capas, el reskin de la v8 (6v8 y 6v8.8: rótulos en mayúscula) cambia cada pestaña.
+    V115_FLECHA=carpeta usa otra (correr.sh de la corrida de cierre la arma así)."""
+    if 'p' in _V8:
+        return _V8['p']
+    p = os.environ.get('V115_FLECHA')
+    if p:
+        _V8['p'] = os.path.abspath(p); return _V8['p']
+    import atexit, shutil, subprocess, tempfile
+    tmp = tempfile.mkdtemp(prefix='bu-igual-v115v8-')
+    atexit.register(shutil.rmtree, tmp, True)
+    a = subprocess.run(['git', '-C', C.RAIZ, 'archive', '4aacf93d', 'app'], capture_output=True, check=True).stdout
+    subprocess.run(['tar', '-x', '-C', tmp], input=a, check=True)
+    os.makedirs(os.path.join(tmp, 'herramientas'))
+    shutil.copy(os.path.join(C.RAIZ, 'herramientas', 'armar_v8.py'), os.path.join(tmp, 'herramientas'))
+    shutil.copytree(os.path.join(C.RAIZ, 'v8'), os.path.join(tmp, 'v8'))
+    subprocess.run([sys.executable, os.path.join(tmp, 'herramientas', 'armar_v8.py')], capture_output=True, check=True)
+    _V8['p'] = os.path.join(tmp, 'app')
+    return _V8['p']
+
+
+POLIZAS_6V8_112 = re.compile(r'₡[\d,]+ menos de intereses(?: y pólizas)?')
+
+
+def al_dia_v8(v, a, R):
+    """K233 (1 dic): el texto de la v7.115 con lo votado en la v8 que cambia estas pantallas, escrito de forma explícita; lo demás queda igual.
+    · 6v8.86 punto 2 (T1; Wil 25 nov 14:34:08Z, «Sí, los dos»): «toca pagar el {day}» con el día ya pasado dice «tocaba pagar el {day}»
+      (reloj de C.abrir: 13 nov, así que los días 1 a 12).
+    · 6v8.86 punto 1 (A4; la misma tarjeta): «En {count} deudas.» cuenta solo las deudas con saldo y sale solo si son más de una.
+    · 6v8.87 punto 2 (A7; Wil 25 nov 14:34:12Z, «Sí, los dos»): en los ejemplos, las entradas del ahorro se agregan de la más vieja a la más
+      nueva solo mientras su suma no pasa el saldo; «Entradas y salidas {n}» dice cuántas quedan.
+    · 6v8.112 (K228; Wil 30 nov 21:12:02Z y 21:36:46Z): al comparar los órdenes se suman las pólizas. El monto no se reescribe aquí: donde
+      la app dice «y pólizas», se tapa el monto en las dos (lo mide v8/k228.py)."""
+    v = dict(v); R['info_al_dia_v8'] = hechos = []
+    n = v.pop('_n_saldo'); fondo = v.pop('_fondo')
+    for k in list(v):
+        if not isinstance(v[k], str):
+            continue
+        t = re.sub(r'\btoca pagar el (\d+)', lambda m: ('tocaba' if int(m.group(1)) < 13 else 'toca') + ' pagar el ' + m.group(1), v[k])
+        if t != v[k]:
+            hechos.append([k, '6v8.86 T1']); v[k] = t
+        if k == 'debts':
+            t = re.sub(r' En \d+ deudas\.', (' En %d deudas.' % n) if n > 1 else '', v[k])
+            if t != v[k]:
+                hechos.append([k, '6v8.86 A4: %d' % n]); v[k] = t
+        if k == 'progress' and fondo:
+            log = sorted(fondo['log'], key=lambda x: x['date']); s = 0; quedan = 0
+            for x in log:
+                if s + x['amount'] > fondo['balance'] + .005:
+                    break
+                s += x['amount']; quedan += 1
+            t = v[k].replace('Entradas y salidas %d ›' % len(log), 'Entradas y salidas %d ›' % quedan)
+            if t != v[k]:
+                hechos.append([k, '6v8.87 A7: %d de %d' % (quedan, len(log))]); v[k] = t
+        if 'y pólizas' in (a.get(k) or ''):
+            a[k] = POLIZAS_6V8_112.sub('¤ menos de intereses', a[k]); v[k] = POLIZAS_6V8_112.sub('¤ menos de intereses', v[k])
+            hechos.append([k, '6v8.112 tapado'])
+    return v
+
+
 def c19(demo):
     async def fn(b):
         R = {}
         a, ma, ea = await textos(b, C.APPDIR, demo)
-        v, mv, ev = await textos(b, C.v115(), demo)
-        pagado = a.pop('_pagado'); v.pop('_pagado')
+        v, mv, ev = await textos(b, v115_v8(), demo)   # K233 · la v7.115 con las capas de la v8
+        pagado = a.pop('_pagado'); v.pop('_pagado'); a.pop('_n_saldo'); a.pop('_fondo')
         v, ok6bz = al_dia_116(v, pagado, R)   # v7.116 · spec 6bx.2 y 6bz.2
+        v = al_dia_v8(v, a, R)   # K233 · 6v8.86, 6v8.87 y 6v8.112
         C.ok(R, 'control_pagado_6bz2_una_fila_como_mucho', ok6bz and pagado is not None, R['info_pagado_6bz2'])
         R['info_filas_tapadas_6bu8'] = ma
         for k in sorted(set(a) | set(v)):
@@ -130,7 +202,7 @@ LS = f"()=>{{const o=JSON.parse(localStorage.getItem('{C.KEY}'));delete o.bkAt;d
 async def c24_abre(b):
     R = {}
     out = {}
-    for quien, carpeta in (('app', C.APPDIR), ('v115', C.v115())):
+    for quien, carpeta in (('app', C.APPDIR), ('v115', v115_v8())):   # K233 · la v7.115 con las capas de la v8 (sin ellas, el reskin 6v8 y 6v8.8)
         ctx, pg, errs = await C.abrir(b, viejo(), carpeta=carpeta)
         await C.esperar(pg, 800)
         e = viejo(); s = json.loads(await pg.evaluate(LS))
