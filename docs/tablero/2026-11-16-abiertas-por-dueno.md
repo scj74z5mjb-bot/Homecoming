@@ -59,14 +59,14 @@ Total: 51 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (3)
+## Directora (2)
 
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
-- K242: k97, la app pide más que el plan del mes con el pago de la bienvenida: ¿tarjeta?
 
-## Wil (3)
+## Wil (4)
 
+- K242: k97: ¿el mes suma el plan? (tarjeta 1 dic 00:29Z)
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
