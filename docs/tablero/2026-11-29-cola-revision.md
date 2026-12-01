@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 28 de 65 abiertas esperan un informe de Revisión.**
-- 3 la tienen como lo próximo.
+**Total: 27 de 65 abiertas esperan un informe de Revisión.**
+- 2 la tienen como lo próximo.
 - 24 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 11:13Z:** K263 cumple (Revisión 2, sin hallazgos) y sale de la A; espera la galería y el iPhone. Revisión 2 queda libre y espera al Constructor: la próxima entrega que no sea de matemática (K261, K266, P194 hallazgos 10 y 11, igual_color), según la directora. K264: Revisión 3 comprobó los 30 pares (11:07Z) y sigue con el código.
 - **1 dic 08:27Z:** P219 cumple (Revisión 3, con revisor) y sale de la cola; espera la galería y el iPhone.
 - **1 dic 08:21Z:** K258 sigue en la B, ahora detrás de la directora (dos lecturas del voto).
 - **1 dic 08:17Z:** Revisión 2 revisó K233 (tres commits e igual_color); K233 sigue en la B, detrás del Constructor. K263 entra a la A a las 08:18Z: la mide Revisión 2.
@@ -92,11 +93,10 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (3)
+## A. Revisión es lo próximo (2)
 
-- **K264** (1 dic 11:04Z, subida en c23e1b8e): Revisión 3 (los 30 pares) y la Revisión de matemática (xhigh).
+- **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares comprobados a las 11:07Z): Revisión 3 (el código) y la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
-- **K263** (1 dic 10:52Z, subida en e20852bf): Revisión 2.
 
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
