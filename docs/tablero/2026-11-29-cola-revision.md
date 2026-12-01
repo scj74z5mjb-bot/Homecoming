@@ -7,14 +7,15 @@
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
 **Total: 22 de 51 abiertas esperan un informe de Revisión.**
-- 2 la tienen como lo próximo.
-- 19 la tienen después de otro paso.
+- 1 la tienen como lo próximo.
+- 20 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **1 dic 00:39Z:** K228 quedó hecha (Revisión 2). Entra K244 a la B. Revisión 2 sigue con K175 hasta que haya punta de K236.
 - **1 dic 00:19Z:** la Revisión de siempre entregó K242; sale de la A y pasa a la directora. K243 (la prueba) es del Constructor y no pasa por Revisión.
 - **1 dic 00:13Z:** entra K242 a la A, con la Revisión de siempre.
 - **1 dic 00:03Z:** P196 quedó hecha (Revisión 3). Entra K240 a la B: el Constructor arma el caso «No alcanza» con gastos y después lo ve Revisión 3. K241 (LEEME) no pasa por Revisión.
@@ -32,8 +33,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (2)
-- **K228** (construida el 30 nov a las 22:40Z en 5434c1c3, según el Constructor; ahora Revisión 2 con referencia aparte en high) (Wil votó las frases el 30 nov a las 21:36:46Z, «Sí, «de intereses y pólizas»», según la directora; ahora el Constructor construye en high) (30 nov 21:12:03Z, Wil en palabras: «quiero que se arregle antes de la beta y correrlo en high o en medium»): primero el Constructor trae el spec y las frases, Wil las vota, se construye, y después Revisión 2 con referencia aparte en high. Frena la corrida, detrás de K229.
+## A. Revisión es lo próximo (1)
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
 
@@ -43,7 +43,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 - **K175** (30 nov 18:14Z, Revisión 2): la matemática va después de K179 manera 1. K136 quedó hecha a las 18:15Z; sus hallazgos pasaron a K209 a K216. P176, P178, K164 y P038 quedaron hechas.
 
-## B. Revisión va después de otro paso (19)
+## B. Revisión va después de otro paso (20)
+- **K244** (1 dic 00:39Z, Revisión 2 en el informe de K228; la directora): la línea de Tu plan que sale solo por pólizas no la mide nadie. El Constructor suma un caso a k228.py, visto fallar; después Revisión. Frena por la lectura de K063.
 - **K240** (1 dic 00:03Z, Revisión 3 en el informe de P196; la directora): ninguna prueba pasa por la hoja «No alcanza por» con gastos. El Constructor arma un caso que falle con mE, mF y mG; después Revisión 3. Frena por la lectura de K063.
 - **K229** (Revisión 3, 23:55Z: al recargar en el paso del monto la línea no sale; vuelve al Constructor y después Revisión 3) (30 nov 21:10:58Z, Wil votó «Agregar la frase antes de la beta», según la directora): el Constructor construye la frase de la planilla; el inglés espera tarjeta. Después Revisión. Frena la corrida. Construida el 30 nov a las 21:23Z (b8f33dcb, según el Constructor); Wil votó las tres tarjetas a las 21:37Z (bienvenida sí, siempre sí, inglés con «paycheck»; según la directora); ahora el Constructor ajusta.
 - **K236** (Wil votó «Sí, antes de la beta» el 30 nov a las 23:27:37Z, según la directora; ahora el Constructor hace el spec y el arreglo, y después Revisión 2 con referencia aparte, en high) (30 nov 22:40Z, la directora): el hallazgo H1 de Revisión 2, «Terminás todo este mes.» con una fila que no termina la deuda. Posible (a). Revisión 2 lo cierra en su informe, y después la directora arma la tarjeta. Frena.

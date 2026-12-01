@@ -48,7 +48,7 @@ Total: 51 filas abiertas o en curso.
 - K241: LEEME de cuenta196 con números viejos (P196)
 - K243: modelo_ind_mp d1 con la regla de mathcheck (de K242)
 - K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
-- K228: Pólizas al comparar órdenes en el paso 4 (K192)
+- K244: Prueba de la línea de Tu plan que sale solo por pólizas (K228)
 
 ## App + Revisión (0)
 
