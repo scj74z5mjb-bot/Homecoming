@@ -45,3 +45,6 @@ Elegir entre las dos es de Wil (regla 8 c). Es también algo falso sobre la plat
 - Leí la tabla de U2 y sus notas en el spec de 92c727b3. No leí el código.
 - Supuse, por 6t.4 B, que un pago de ₡5,000 con mínimo ₡5,000 cumple `dueMin` y saca «¿Pagaste todo?». El informe lo confirma con su tabla («Sí, era todo», ₡25,000), pero no lo medí yo.
 - «El motor sí haría crecer la deuda» de U2 es una nota del spec dentro de lo que Wil votó como opción A. No sé si Wil leyó esa nota.
+
+## Corrección (16:05Z, la directora)
+La lectura de c estaba mal. La opción de K267 se llama «1. Sumar lo que falta, **como hoy**». En la fila pagada, hoy el plan **no** suma lo que falta (8e.1 B y 6by.2). Así que «como hoy» no describe ese caso, y la letra no cubre c. Tablero leyó la pregunta de la tarjeta (general) y no el «como hoy» de la opción. c (K281) va a tarjeta. b (K280) también, con los dos arreglos medidos por la Revisión de matemática. Lección: leer la letra de la opción votada, no solo la pregunta.

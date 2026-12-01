@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 27 de 69 abiertas esperan un informe de Revisión.**
-- 2 la tienen como lo próximo.
+**Total: 28 de 69 abiertas esperan un informe de Revisión.**
+- 3 la tienen como lo próximo.
 - 24 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 16:05Z:** entra K280 a la A (la Revisión de matemática mide los dos arreglos, por la directora). K281 va a tarjeta sin medida de Revisión. Total 28 de 69.
 - **1 dic 16:03Z:** K257 cumple (la Revisión de matemática) y sale de la A; espera a la directora. Entra K279 a la B. K280 y K281 esperan a la directora y no nombran a Revisión todavía. Total 27 de 69.
 - **1 dic 15:13Z:** punta 92c727b3. K257 subida; pasa de la B a la A.
 - **1 dic 14:38Z:** K272 y K273 hechas (la Revisión de matemática, xhigh) y salen de la A. Entra K278 a la B (el Constructor). La Revisión de matemática sigue con K264. Total 27 de 66.
@@ -103,8 +104,9 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (2)
+## A. Revisión es lo próximo (3)
 
+- **K280** (1 dic 16:05Z, dos pagos de K257): la Revisión de matemática mide los dos arreglos; después la tarjeta.
 - **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
 
