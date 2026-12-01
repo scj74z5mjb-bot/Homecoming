@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 51 filas abiertas o en curso.
+Total: 52 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,7 @@ Total: 51 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (33)
+## App · constructor v8 (35)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -45,6 +45,8 @@ Total: 51 filas abiertas o en curso.
 - K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
 - K245: Detalles de K229, K230 y K244 (LEEME, mensaje, 6v8.111 y 6v8.112)
 - K251: f5Base y monthPayments0 con deudas quitadas (m3 de K242)
+- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
+- K255: La cifra de «Tus intereses» de K252 b sube al pagar más
 - K256: El marco del paso 4 de Progreso a 320 deja afuera «AHORRO DE EMERGENCIA»
 - K250: Dos pagos de la bienvenida a la misma deuda cobran dos veces el interés (M3 de K242)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
@@ -59,14 +61,14 @@ Total: 51 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (2)
+## Directora (3)
 
+- K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (198 pares, de antes)
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (4)
+## Wil (3)
 
-- K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
@@ -79,10 +81,9 @@ Total: 51 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (1)
 
 - K254: Cinco pruebas fuera de la lista de la corrida fallan en la punta
-- K255: «Hoy pagás lo mismo que con solo el mínimo» con ₡1,014 (caso fijo de K252)
 
 
 
