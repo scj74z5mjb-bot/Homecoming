@@ -113,7 +113,9 @@ async function barrido(br, e, out) {
   // JUNTAR=1: las filas nuevas reemplazan a las mismas de la corrida anterior; lo demás se queda. Sirve para mirar lo que cambió.
   // Cada fila lleva la huella de su app, scripts y datos (h): si la anterior es de otra versión, comprobar.cjs falla hasta la corrida entera.
   let previo = null, juntado = false;
-  if (process.env.JUNTAR === '1') { try { previo = JSON.parse(fs.readFileSync(path.join(SALIDA, 'resultado.json'), 'utf8')); } catch (e) {}
+  // un resultado.json que existe y no se lee no se pisa en silencio: se sale con error (Revisión 2, 1 dic; la escritura va por .tmp y renameSync)
+  if (process.env.JUNTAR === '1') { const rj = path.join(SALIDA, 'resultado.json');
+    if (fs.existsSync(rj)) { try { previo = JSON.parse(fs.readFileSync(rj, 'utf8')); } catch (e) { console.error('JUNTAR: ' + rj + ' existe y no se lee (' + e.message + '); no se junta ni se pisa'); process.exit(1); } }
     if (previo && previo.huella !== C.huellaApp()) console.log('JUNTAR: la corrida anterior es de otra app; se junta para mirar, pero comprobar.cjs va a fallar hasta la corrida entera'); }
   if (previo) {
     const nuevas = new Set(filas.map(f => f.estado + '|' + f.vista + '|' + f.tema));
@@ -122,12 +124,17 @@ async function barrido(br, e, out) {
     juntado = true;
   }
   const res = { app: path.relative(C.RAIZ, C.APP), barra: pb, huella: C.huellaApp(), hecho: new Date().toISOString(), reloj: C.RELOJ, ancho: C.ANCHO, alto: C.ALTO, escala: ESCALA,
-    completa: (!EST.length && !VF && TEM.length === C.TEMAS.length) || (juntado && !!previo.completa), juntada: juntado || undefined,
+    completa: (!EST.length && !VF && TEM.length === C.TEMAS.length) || (juntado && !!previo.completa)
+      // corrida de cierre por estado (correr.sh v4, 1 dic): completa cuando lo juntado tiene todos los estados, cada parte con los dos temas y sin VISTAS
+      || (!VF && TEM.length === C.TEMAS.length && (!juntado || (!previo.parcialVistas && (previo.temas || []).length === C.TEMAS.length && (previo.completa || previo.porEstado)))
+          && ESTADOS.every(e => (juntado ? previo.estados : []).concat(estados.map(x => x.id)).includes(e.id))),
+    porEstado: (!VF && TEM.length === C.TEMAS.length && (!juntado || !!previo.completa || !!previo.porEstado)) || undefined, parcialVistas: !!VF || (juntado && !!previo.parcialVistas) || undefined, juntada: juntado || undefined,
     estados: juntado ? [...new Set(previo.estados.concat(estados.map(e => e.id)))] : estados.map(e => e.id), temas: TEM, minutos: +((Date.now() - t0) / 60000).toFixed(1), filas };
-  fs.writeFileSync(path.join(SALIDA, 'resultado.json'), JSON.stringify(res, null, 1));
+  const escribir = (f, t) => { fs.writeFileSync(f + '.tmp', t); fs.renameSync(f + '.tmp', f); };
+  escribir(path.join(SALIDA, 'resultado.json'), JSON.stringify(res, null, 1));
   if (BARRIDO) { let toques = barr;
-    if (juntado) { try { const vb = JSON.parse(fs.readFileSync(path.join(SALIDA, 'barrido.json'), 'utf8')); const re = new Set(barr.map(t => t.estado)); toques = vb.toques.filter(t => !re.has(t.estado)).concat(barr); } catch (e) {} }
-    fs.writeFileSync(path.join(SALIDA, 'barrido.json'), JSON.stringify({ huella: res.huella, toques }, null, 1)); }
+    if (juntado && fs.existsSync(path.join(SALIDA, 'barrido.json'))) { let vb; try { vb = JSON.parse(fs.readFileSync(path.join(SALIDA, 'barrido.json'), 'utf8')); } catch (e) { console.error('JUNTAR: barrido.json existe y no se lee (' + e.message + '); no se pisa'); process.exit(1); } try { const re = new Set(barr.map(t => t.estado)); toques = vb.toques.filter(t => !re.has(t.estado)).concat(barr); } catch (e) {} }
+    escribir(path.join(SALIDA, 'barrido.json'), JSON.stringify({ huella: res.huella, toques }, null, 1)); }
   const n = k => filas.filter(f => f.resultado === k).length;
   console.log(`\n${filas.length} vistas: ${n('ok')} con foto, ${n('no-aplica')} no aplican, ${n('falla')} fallan · ${filas.reduce((a, f) => a + f.fotos.length, 0)} fotos · ${res.minutos} min`);
   for (const f of filas.filter(f => f.resultado === 'falla')) console.log('FALLA', f.estado, f.tema, f.vista, '·', f.razon);

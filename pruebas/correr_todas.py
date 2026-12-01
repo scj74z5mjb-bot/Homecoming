@@ -102,7 +102,8 @@ def correr(item, salida, tope):
         estado = 'ver'
     r = {'prueba': nombre + (' (letra angosta)' if env_extra else ''), 'codigo': code, 'segundos': seg, 'estado': estado, 'vieja': nombre in viejas(),
          'log': log, 'final': txt[-600:]}
-    json.dump(r, open(log + '.json', 'w'), ensure_ascii=False)  # REANUDAR=1 la toma como hecha
+    with open(log + '.json.tmp', 'w') as fh: json.dump(r, fh, ensure_ascii=False)
+    os.replace(log + '.json.tmp', log + '.json')  # REANUDAR=1 la toma como hecha; con .tmp un corte nunca deja un .json a medias
     return r
 
 
@@ -127,7 +128,8 @@ def main():
         for it in items:
             j = os.path.join(salida, it[0].replace('/', '__') + ('.angosta' if it[1] else '') + '.txt.json')
             if os.path.exists(j):
-                res.append(json.load(open(j))); hechas.append(it)
+                try: res.append(json.load(open(j))); hechas.append(it)
+                except ValueError: print(f'REANUDAR: {j} no se lee; se corre otra vez', flush=True)  # un .json ilegible no cuenta como hecha (Revisión 2, 1 dic)
         items = [it for it in items if it not in hechas]
         print(f'REANUDAR: {len(hechas)} ya hechas', flush=True)
     print(f'{len(items)} corridas en {n} tandas; salida en {salida}', flush=True)
@@ -137,7 +139,8 @@ def main():
     total = round(time.time() - t0)
     resumen = resumir(res)
     inf = {'tandas': n, 'segundos_total': total, 'corridas': len(res), 'resumen': resumen, 'resultados': res}
-    json.dump(inf, open(os.path.join(salida, 'resultado.json'), 'w'), ensure_ascii=False, indent=1)
+    with open(os.path.join(salida, 'resultado.json.tmp'), 'w') as fh: json.dump(inf, fh, ensure_ascii=False, indent=1)
+    os.replace(os.path.join(salida, 'resultado.json.tmp'), os.path.join(salida, 'resultado.json'))
     for g, nombre in (('python', 'Lista'), ('angosta', 'Letra angosta')):
         x = resumen[g]
         if x['cuentan'] + x['viejas'] + x['webkit'] == 0:
