@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 21 de 50 abiertas esperan un informe de Revisión.**
-- 3 la tienen como lo próximo.
+**Total: 20 de 52 abiertas esperan un informe de Revisión.**
+- 2 la tienen como lo próximo.
 - 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 07:11Z:** K250 quedó hecha (la Revisión de siempre, xhigh) y sale. K258, K259 y K260 no entran a la cola.
 - **1 dic 06:54Z:** Revisión 2 contrastó la tabla de K252. K252 y K255 vuelven a la B, detrás del voto de Wil.
 - **1 dic 06:43Z:** K252 y K255 pasan a la A (Revisión 2 contrasta la tabla de formas). P194 pasa a la A (Revisión 3, después de K240).
 - **1 dic 06:38Z:** K254 quedó hecha (Revisión 3, con revisor) y sale. K256 quedó hecha: no era error.
@@ -62,12 +63,11 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (3)
+## A. Revisión es lo próximo (2)
 
 - **P194** (1 dic 06:43Z, pasa en 65621617 según el Constructor): Revisión 3, después de K240.
 - **K251** (1 dic 06:26Z): la Revisión de siempre, después de K250. En 3 de 84 estados ¿Y si…? depende de si f5Base usa K242.
 
-- **K250** (1 dic 05:18Z, spec 3e37ae5e, código 9f6aaa9d): la Revisión de siempre, en xhigh.
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
 

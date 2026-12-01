@@ -450,5 +450,8 @@
  "K254": "Cinco pruebas fuera de la lista de la corrida fallan en la punta",
  "K255": "La cifra de «Tus intereses» de K252 b sube al pagar más",
  "K256": "El marco del paso 4 de Progreso a 320 deja afuera «AHORRO DE EMERGENCIA»",
- "K257": "«Subí el pago y ahorrás» sin que un pago más alto baje el interés (170 pares, de antes)"
+ "K257": "«Subí el pago y ahorrás» sin que un pago más alto baje el interés (170 pares, de antes)",
+ "K258": "Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de la bienvenida",
+ "K259": "12 lecturas en dólares difieren de la referencia ($1 a $24)",
+ "K260": "«pagado el» con dos pagos de la bienvenida da la fecha del primero"
 }

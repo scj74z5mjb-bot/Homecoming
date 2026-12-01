@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 50 filas abiertas o en curso.
+Total: 52 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,7 @@ Total: 50 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (33)
+## App · constructor v8 (32)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -46,7 +46,6 @@ Total: 50 filas abiertas o en curso.
 - K245: Detalles de K229, K230 y K244 (LEEME, mensaje, 6v8.111 y 6v8.112)
 - K251: f5Base y monthPayments0 con deudas quitadas (m3 de K242)
 - K255: La cifra de «Tus intereses» de K252 b sube al pagar más
-- K250: Dos pagos de la bienvenida a la misma deuda cobran dos veces el interés (M3 de K242)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 
 ## App + Revisión (0)
@@ -59,9 +58,12 @@ Total: 50 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (3)
+## Directora (6)
 
 - K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (170 pares, de antes)
+- K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de la bienvenida
+- K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
+- K260: «pagado el» con dos pagos de la bienvenida da la fecha del primero
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
