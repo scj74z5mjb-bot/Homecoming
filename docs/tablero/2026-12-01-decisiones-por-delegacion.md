@@ -12,3 +12,12 @@ Cada fila dice «decisión de la directora por delegación de Wil (1 dic 16:34:0
 ## Lo que la directora no decidió por delegación y dejó a Wil
 - K274 (17:01Z): «¿Borro las tandas 1, 2, 3 y 5 del piloto?». Borrar sin copia no lo cubre la delegación.
 - K280, K281 y K282 (tarjeta de 17:47Z): toca la tabla de U2 (6 oct) y 8e.1 B (15 oct).
+
+## Segunda delegación (desde 1 dic 22:36:03Z)
+
+Wil, 1 dic 22:36:03Z (4:36 p. m. CR): «Ahorita voy a salir, entonces toma las decisiones por mí, tomando en cuenta lo que yo te digo. Quiero que la matemática siempre quede impecable y si se atrasa, tiene que atrasarse. [...] buscar un equilibrio entre que tengamos algo bien hecho a que futuras y grandes mejoras puedan ir entrando pronto, pero no tienen que entrar ya». Vale hasta que Wil vuelva a escribir.
+
+Criterio: la matemática impecable aunque atrase; lo demás, equilibrio; las mejoras grandes pueden entrar después. Cada fila: decisión, razón y cómo se deshace. No es voto de Wil.
+
+### Decisiones
+1. **1 dic 22:38Z, K292 (texto de la fila del historial de K287).** Provisional: «Intereses de {month} que el pago no cubrió» / «{Month} interest your payment didn't cover»; con póliza: «Intereses y póliza de {month} que el pago no cubrió» / «{Month} interest and insurance your payment didn't cover». Candidatas que no eligió: «Intereses que faltaron en {month}» y «Subió: intereses de {month} sin cubrir». Razón: dice la causa con palabras que la app ya usa. Se deshace: cambiando dos claves de texto. Por confirmar con Wil.

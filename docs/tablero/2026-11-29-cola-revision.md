@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 31 de 77 abiertas esperan un informe de Revisión.**
+**Total: 31 de 78 abiertas esperan un informe de Revisión.**
 - 2 la tienen como lo próximo.
 - 28 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 22:36Z:** Wil votó las preguntas 5, 6 y 7 de K287; sigue en la B (construcción, después la Revisión de matemática). Entra K292 (texto de la fila del historial), que no va a Revisión. Total 31 de 78.
 - **1 dic 22:31Z:** Wil votó K283; entra a la B (Revisión 2). Total 31 de 77.
 - **1 dic 22:30Z:** Wil votó K287; entra a la B con K280, K281 y K282 detrás. Total 30 de 77.
 - **1 dic 20:53Z:** K258 cumple (la Revisión de matemática, 20:45Z) y sale de la A. Revisión 3 entregó la regla Y (K280 a K282 salen de la B; esperan la tarjeta K287). K274 hecha. Entran K284 a K287, ninguna a Revisión. Total 26 de 74.
@@ -127,7 +128,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## B. Revisión va después de otro paso (28)
 
-- **K287** (1 dic 22:30:23Z, Wil «2. Sumarlo al saldo el día 1»): borrador del spec hecho; esperan tres tarjetas de convenciones a Wil (preguntas 5, 6 y 7, 22:35Z); construcción y referencia aparte; después la Revisión de matemática (xhigh).
+- **K287** (1 dic 22:30:23Z, Wil «2. Sumarlo al saldo el día 1»; convenciones votadas 22:35Z: (a+), fila en el historial, gana el saldo escrito a mano): el Constructor construye; referencia aparte; después la Revisión de matemática (xhigh). El texto de la fila va en K292.
 - **K280, K281 y K282**: detrás de K287.
 - **K283** (1 dic 22:31:25Z, Wil «según tus pagos»): el Constructor, después del borrador de K287; después Revisión 2.
 - **K279** (1 dic 16:03Z, céntimos de K257): el Constructor; después la Revisión de matemática.

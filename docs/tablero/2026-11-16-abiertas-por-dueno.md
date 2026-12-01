@@ -79,8 +79,9 @@ Total: 56 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (8)
+## Directora (9)
 
+- K292: Texto de la fila del historial de K287 (provisional, por confirmar con Wil)
 - K290: Qué falta para publicar en main, con fuente
 - K291: Producción sirve la v7.16 sin noindex y con ejemplos; beta-- da 404
 - K286: «tu pago del {date}» nombra un pago de la bienvenida
