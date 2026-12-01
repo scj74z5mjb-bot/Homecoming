@@ -462,5 +462,8 @@
  "K265": "Pruebas que cargan estados sin load()",
  "K266": "«Empezás por» del paso 5 antes de «Listo»",
  "K267": "Interés escrito a mano con el aviso «la deuda sube»",
- "K268": "Medir K264 con pagos de la bienvenida (F2)"
+ "K268": "Medir K264 con pagos de la bienvenida (F2)",
+ "K269": "mathcheck.py con la carga de la app",
+ "K270": "La prueba k003 falla contra la v7.82",
+ "K271": "La prueba x6-01 del paso 5 falla a 320 px"
 }
