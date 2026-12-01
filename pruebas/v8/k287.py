@@ -1,0 +1,242 @@
+"""v8 · spec 6v8.129 (K287; Wil 1 dic 22:30:23Z «2. Sumarlo al saldo el día 1»; 22:35:20Z «Sí, en los dos casos»; 22:35:22Z «Sí, con una fila»;
+22:35:27Z «Sí, gana lo que escribió»): el interés que el pago no cubrió (y la póliza que faltó) se suma al saldo guardado al abrir la app en el
+mes siguiente, con el mismo monto que el plan contaba en el mes (k287Falta = la parte de monthEnd), y «Terminás» del 30 y del 1 es el mismo.
+Estados abiertos como la app (localStorage y recarga, reloj fijo). La prueba la escribe quien construye; la referencia independiente va aparte.
+  fijo        caso c de Revisión 3: tarjeta ₡353,524 al 36 %, «Ya pagué» de ₡5,000 con ₡0 de interés y «Sí, era todo» el 13 nov (saldo guardado
+              ₡348,524). 30 nov: julio de 2028. 1 dic: saldo ₡359,129.72 (₡348,524 + ₡10,605.72), b0 sube lo mismo, julio de 2028, «Debés en total»
+              ₡359,130; recargar el mismo día no suma otra vez; abrir el 9 ene suma lo mismo una sola vez (diciembre sin pagos no suma).
+              Con window.__k287=false el 1 dic dice junio de 2028 y el saldo no cambia.
+  n2          (a+) el mismo pago con ₡5,000 de interés escrito (nada de capital): suma ₡5,605.72; saldo ₡359,129.72 y julio de 2028 los dos días.
+  poliza      préstamo de ₡600,000 al 24 % con póliza ₡10,000, cuota ₡30,000, pagó ₡8,000 con ₡0 de interés y «Sí»: suma ₡12,000 + ₡10,000: suma interés + póliza que faltó; la fila usa la clave
+              con póliza.
+  mano_antes  el saldo escrito a mano el 20 nov (después del pago): el 30 nov el plan no suma ese interés y el 1 dic tampoco (gana lo que escribió).
+  mano_despues después de la suma, el saldo escrito a mano el 5 dic y después «Deshacer» del pago de noviembre: la nota y el saldo no se tocan.
+  deshacer    después de la suma, «Deshacer el último pago» (Progreso, por toques) del pago de noviembre: la fila ya no está pagada, la nota se va y el
+              saldo vuelve a ₡353,524 (el de antes del pago).
+  tarde       después de la suma, un pago de ₡20,000 con ₡0 de interés y fecha 20 nov que se guarda el 3 dic: la cuenta de noviembre se rehace por
+              diferencia (el pago ya llega al interés: la nota se va y el saldo queda en ₡328,524 = ₡348,524 − ₡20,000).
+  dolares     tarjeta de $1,000 al 30 %, pagó $10 con $0 de interés y «Sí»: suma $25 al céntimo; con $0.60 que falta no suma (menos de 1, como monthEnd).
+  desde       datos sin S.k287 (la app de antes) abiertos el 1 dic: no se toca noviembre; S.k287.desde queda en 2026-12 al guardar.
+  onb         «Faltan de anotar» no se cierra.
+  historial   hoja de la deuda a 320 y 440, ES y EN, día y noche: la fila «Intereses de noviembre que el pago no cubrió» / «November interest your
+              payment didn't cover» con «+₡10,606», arriba del pago, sin horas; «Pagaste en total» sigue en ₡5,000; la fila cabe (sin cortar).
+  sin_fecha   tarjeta ₡500,000 al 36 %, pago al mes ₡15,100: el 1 dic el saldo pasa a ₡510,000, el plan no termina y Hoy y Tu plan dicen los textos de
+              hoy («Tu pago no cubre los intereses», «son más que tu pago»), sin texto nuevo.
+Mutante: K287=0 (window.__k287=false al cargar) hace fallar fijo, n2, poliza, deshacer, tarde, dolares e historial. Uso (desde pruebas/):
+CHROME=… python3 v8/k287.py (APPDIR=copia; SOLO=fijo). Usa assert; solo Chromium; no comprobado en iPhone.
+"""
+import json, os, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v7116'))
+import _c116 as C  # noqa: E402
+
+INIT = ('window.__k287=false',) if os.environ.get('K287') == '0' else ()
+D30, D1, E9 = '2026-11-30T10:00:00-06:00', '2026-12-01T10:00:00-06:00', '2027-01-09T10:00:00-06:00'
+LEER = """()=>{const R=plan(),mp=monthPayments(),P=R&&R.ok?planEndQ(S.debts,S.budget,S.method,R,mp):null;
+ return {bal:S.debts.map(d=>d.balance),b0:S.debts.map(d=>d.b0==null?null:d.b0),n:(S.k287&&S.k287.n)||null,desde:S.k287?S.k287.desde:null,
+  fin:P&&R.ok&&Number.isFinite(P.m)?monthShort(P.m,P.sh):null,ok:!!(R&&R.ok)}}"""
+GUARDADO = "()=>{const o=JSON.parse(localStorage.getItem('%s')||'{}');return {bal:(o.debts||[]).map(d=>d.balance),k287:o.k287||null}}" % C.KEY
+
+
+def tarjeta(bal, b0, apr=36, mn=5000, id='t1', name='Tarjeta'):
+    d = C.deuda(id, name, 'card', bal, mn, 10, apr=apr); d['b0'] = b0; return d
+
+
+def est(debts, pagos, budget=25000, k287=True, **k):
+    e = C.estado(debts, pagos, budget=budget, salary=900000, **k)
+    if k287:
+        e['k287'] = {'desde': '2026-11', 'n': [], 's': {}}
+    return e
+
+
+def fijo_est(interest=0):
+    return est([tarjeta(348524 if interest == 0 else 353524, 353524)], [C.pago('p1', 't1', '2026-11-13', 5000, interest=interest, all=1)])
+
+
+async def abrir(b, e, reloj, **k):
+    return await C.abrir(b, e, reloj=reloj, fijo=True, init=INIT, **k)
+
+
+async def leer_en(b, e, reloj):
+    ctx, pg, errs = await abrir(b, e, reloj); r = await pg.evaluate(LEER); g = await pg.evaluate(GUARDADO); await ctx.close(); return r, g, errs
+
+
+async def fijo(b):
+    R = {'errores': []}
+    r30, _, e1 = await leer_en(b, fijo_est(), D30)
+    ctx, pg, e2 = await abrir(b, fijo_est(), D1)
+    r1 = await pg.evaluate(LEER)
+    await C.ir(pg, 'debts'); tot = await pg.evaluate("()=>document.getElementById('view').innerText.replace(/\\s+/g,' ')")
+    await C.recargar(pg); r1b = await pg.evaluate(LEER); g1 = await pg.evaluate(GUARDADO)
+    await ctx.close()
+    r9, _, e3 = await leer_en(b, fijo_est(), E9)
+    R['info'] = {'30nov': r30, '1dic': r1, '1dic_recarga': r1b, '9ene': r9}
+    C.ok(R, '30nov_julio', r30['fin'] == 'jul. 2028' and r30['bal'] == [348524], r30)
+    C.ok(R, '1dic_suma_y_julio', r1['bal'] == [359129.72] and r1['b0'] == [364129.72] and r1['fin'] == 'jul. 2028'
+         and r1['n'] == [{'d': 't1', 'ym': '2026-11', 'a': 10605.72, 'at': '2026-12-01'}], r1)
+    C.ok(R, '1dic_debes_en_total', 'DEBÉS EN TOTAL ₡359,130' in tot.upper() or 'Debés en total ₡359,130' in tot, tot[:200])
+    C.ok(R, '1dic_recargar_no_suma_otra_vez', r1b['bal'] == [359129.72] and len(r1b['n']) == 1 and g1['bal'] == [359129.72], [r1b, g1])
+    C.ok(R, '9ene_suma_una_vez', r9['bal'] == [359129.72] and len(r9['n']) == 1, r9)
+    R['errores'] += e1[:3] + e2[:3] + e3[:3]
+    return R
+
+
+async def n2(b):
+    R = {'errores': []}
+    r30, _, e1 = await leer_en(b, fijo_est(5000), D30); r1, _, e2 = await leer_en(b, fijo_est(5000), D1)
+    R['info'] = [r30, r1]
+    C.ok(R, 'suma_5605_72_y_mismo_mes', r30['bal'] == [353524] and r1['bal'] == [359129.72] and r1['n'] and r1['n'][0]['a'] == 5605.72
+         and r30['fin'] == r1['fin'] == 'jul. 2028', [r30, r1])
+    R['errores'] += e1[:3] + e2[:3]
+    return R
+
+
+async def poliza(b):
+    R = {'errores': []}
+    d = C.deuda('l1', 'Préstamo', 'loan', 600000 - 8000, 30000, 10, apr=24, ins=10000); d['b0'] = 600000
+    e = est([d], [C.pago('p1', 'l1', '2026-11-13', 8000, interest=0, all=1)], budget=30000)
+    r30, _, e1 = await leer_en(b, e, D30)
+    ctx, pg, e2 = await abrir(b, e, D1); r1 = await pg.evaluate(LEER)
+    await pg.evaluate("()=>shHist('l1')"); await C.esperar(pg, 500)
+    fila = await pg.evaluate("()=>{const r=document.querySelector('#dhList .dh-k287');return r?r.innerText.replace(/\\s+/g,' '):null}")
+    await ctx.close()
+    pi = round(600000 * 24 / 1200, 2)   # ₡12,000 de interés del mes; anotado ₡0; póliza que faltó ₡10,000
+    R['info'] = {'30nov': r30, '1dic': r1, 'fila': fila}
+    C.ok(R, 'suma_interes_y_poliza', r1['n'] and r1['n'][0]['a'] == round(pi + 10000, 2) and r1['n'][0].get('pf') == 1 and r1['bal'] == [round(592000 + pi + 10000, 2)], r1)
+    C.ok(R, 'mismo_mes', r30['fin'] == r1['fin'] and r30['fin'], [r30['fin'], r1['fin']])
+    C.ok(R, 'fila_con_poliza', fila is not None and 'Intereses y póliza de noviembre que el pago no cubrió' in fila, fila)
+    R['errores'] += e1[:3] + e2[:3]
+    return R
+
+
+async def mano_antes(b):
+    R = {'errores': []}
+    e = fijo_est(); e['debts'][0]['balAt'] = '2026-11-20'; e['debts'][0]['balance'] = 359130
+    r30, _, e1 = await leer_en(b, e, D30); r1, _, e2 = await leer_en(b, e, D1)
+    e0 = fijo_est(); e0['debts'][0]['balance'] = 359130   # el mismo saldo sin balAt
+    r1x, _, e3 = await leer_en(b, e0, D1)
+    R['info'] = {'30nov': r30, '1dic': r1, '1dic_sin_balAt': r1x}
+    C.ok(R, '1dic_no_suma', r1['bal'] == [359130] and not r1['n'], r1)
+    C.ok(R, '30nov_igual_que_1dic', r30['fin'] == r1['fin'], [r30['fin'], r1['fin']])
+    C.ok(R, 'control_sin_balAt_el_1dic_suma', r1x['bal'] == [370053.9], r1x)   # el mismo saldo sin balAt: se suma otra vez (lo que evita la regla); F1 = 359,130 + 5,000 de capital, 3 % = 10,923.90
+    R['errores'] += e1[:3] + e2[:3] + e3[:3]
+    return R
+
+
+async def undo_por_toques(pg):
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(_){};shPays()}"); await C.esperar(pg, 500)
+    await pg.click('#undoPay'); await C.esperar(pg, 400)
+    await pg.click('#confirmYes'); await C.esperar(pg, 700)
+
+
+async def deshacer(b):
+    R = {'errores': []}
+    ctx, pg, errs = await abrir(b, fijo_est(), D1)
+    a = await pg.evaluate(LEER); await undo_por_toques(pg); d = await pg.evaluate(LEER); g = await pg.evaluate(GUARDADO); await ctx.close()
+    R['info'] = {'antes': a, 'despues': d, 'guardado': g}
+    C.ok(R, 'nota_se_va_y_saldo_vuelve', a['bal'] == [359129.72] and d['bal'] == [353524] and d['n'] == [] and g['bal'] == [353524], [a, d])
+    R['errores'] += errs[:3]
+    return R
+
+
+async def mano_despues(b):
+    R = {'errores': []}
+    ctx, pg, errs = await abrir(b, fijo_est(), '2026-12-05T10:00:00-06:00')
+    a = await pg.evaluate(LEER)
+    await pg.evaluate("()=>shDebt('t1','dBal')"); await C.esperar(pg, 500)
+    await C.llenar(pg, '#dBal', '360000'); await pg.click('#sheet [data-action=debt-save]'); await C.esperar(pg, 700)
+    m = await pg.evaluate(LEER); at = await pg.evaluate("()=>S.debts[0].balAt")
+    await undo_por_toques(pg); d = await pg.evaluate(LEER); await ctx.close()
+    R['info'] = {'abrir': a, 'a_mano': m, 'balAt': at, 'deshacer': d}
+    C.ok(R, 'a_mano_guarda_fecha', m['bal'] == [360000] and at == '2026-12-05', [m['bal'], at])
+    C.ok(R, 'deshacer_no_toca_la_nota', d['n'] == a['n'] and d['bal'] == [365000], d)   # 360,000 + los ₡5,000 del pago que se deshace
+    R['errores'] += errs[:3]
+    return R
+
+
+async def tarde(b):
+    R = {'errores': []}
+    ctx, pg, errs = await abrir(b, fijo_est(), '2026-12-03T10:00:00-06:00')
+    a = await pg.evaluate(LEER)
+    await pg.evaluate("()=>{S.payments.push({id:'p2',debt:'t1',date:'2026-11-20',total:20000,interest:0,ins:0});S.debts[0].balance=cents(S.debts[0].balance-20000);save();}")
+    d = await pg.evaluate(LEER); await ctx.close()
+    R['info'] = {'antes': a, 'despues': d}
+    C.ok(R, 'se_rehace_noviembre', a['bal'] == [359129.72] and d['n'] == [] and d['bal'] == [328524] and d['b0'] == [353524], d)
+    R['errores'] += errs[:3]
+    return R
+
+
+async def dolares(b):
+    R = {'errores': []}
+    e = est([tarjeta(990, 1000, apr=30, mn=30)], [C.pago('p1', 't1', '2026-11-13', 10, interest=0, all=1)], budget=60, cur='$')
+    r1, _, e1 = await leer_en(b, e, D1)
+    e2s = est([tarjeta(39.4, 40, apr=30, mn=10)], [C.pago('p1', 't1', '2026-11-13', 0.6, interest=0.4, all=1)], budget=20, cur='$')
+    r2, _, e2 = await leer_en(b, e2s, D1)
+    R['info'] = [r1, r2]
+    C.ok(R, 'suma_25', r1['bal'] == [1015] and r1['n'] and r1['n'][0]['a'] == 25, r1)
+    C.ok(R, 'menos_de_1_no_suma', r2['bal'] == [39.4] and not r2['n'], r2)
+    R['errores'] += e1[:3] + e2[:3]
+    return R
+
+
+async def desde(b):
+    R = {'errores': []}
+    e = fijo_est(); del e['k287']
+    ctx, pg, errs = await abrir(b, e, D1)
+    a = await pg.evaluate(LEER); g = await pg.evaluate(GUARDADO)
+    await pg.evaluate("()=>save()"); g2 = await pg.evaluate(GUARDADO); await ctx.close()
+    R['info'] = {'abrir': a, 'guardado': g, 'guardado_despues': g2}
+    C.ok(R, 'noviembre_no_se_toca', a['bal'] == [348524] and a['desde'] == '2026-12' and g['bal'] == [348524], a)
+    C.ok(R, 'desde_se_guarda', (g2['k287'] or {}).get('desde') == '2026-12', g2)
+    R['errores'] += errs[:3]
+    return R
+
+
+async def onb(b):
+    R = {'errores': []}
+    o = C.deuda('o1', 'Faltan de anotar', 'card', 195000, 6000, 10, apr=20); o['onb'] = True; o['o0'] = 200000; o['m0'] = 6000
+    e = est([o, tarjeta(348524, 353524)], [C.pago('p1', 't1', '2026-11-13', 5000, interest=0, all=1), C.pago('p0', 'o1', '2026-11-13', 5000, interest=0, all=1)], budget=40000)
+    r1, _, e1 = await leer_en(b, e, D1)
+    R['info'] = r1
+    C.ok(R, 'faltan_de_anotar_sin_nota', r1['n'] is not None and all(n['d'] != 'o1' for n in r1['n']), r1)
+    R['errores'] += e1[:3]
+    return R
+
+
+async def historial(b):
+    R = {'errores': []}
+    TX = {'es': ('Intereses de noviembre que el pago no cubrió', '+₡10,606'), 'en': ("November interest your payment didn't cover", '+₡10,606')}
+    for lang in ('es', 'en'):
+        for W in (320, 440):
+            for tema in ('light', 'dark'):
+                ctx, pg, errs = await abrir(b, fijo_est(), D1, lang=lang, W=W, H=900, tema=tema)
+                await pg.evaluate("()=>shHist('t1')"); await C.esperar(pg, 500)
+                r = await pg.evaluate("""()=>{const L=[...document.querySelectorAll('#dhList .row-btn')],k=document.querySelector('#dhList .dh-k287');if(!k)return null;const s=k.querySelector('small'),a=k.querySelector('.amt');
+                  return {pos:L.indexOf(k),n:L.length,txt:s.textContent,amt:a.textContent,horas:!!a.querySelector('small'),corta:s.scrollWidth>s.clientWidth+1||a.scrollWidth>a.clientWidth+1,der:k.getBoundingClientRect().right<=innerWidth,
+                   total:(document.querySelector('#dhHero .big')||{}).textContent||null}}""")
+                k = f'{lang}_{W}_{tema}'; R[k] = r
+                C.ok(R, f'{k}_fila', r is not None and r['txt'] == TX[lang][0] and r['amt'] == TX[lang][1] and not r['horas'] and r['pos'] == 0 and r['n'] == 2, r)
+                C.ok(R, f'{k}_cabe_y_total_igual', r is not None and not r['corta'] and r['der'] and (r['total'] or '').strip() == '₡5,000', r)
+                R['errores'] += errs[:3]; await ctx.close()
+    return R
+
+
+async def sin_fecha(b):
+    R = {'errores': []}
+    d = tarjeta(495000, 500000, mn=15000)
+    e = est([d], [C.pago('p1', 't1', '2026-11-13', 5000, interest=0, all=1)], budget=15100)
+    ctx, pg, errs = await abrir(b, e, D1)
+    r = await pg.evaluate(LEER)
+    await C.ir(pg, 'today'); hoy = await pg.evaluate("()=>document.getElementById('view').innerText.replace(/\\s+/g,' ')")
+    await C.ir(pg, 'debts'); deu = await pg.evaluate("()=>document.getElementById('view').innerText.replace(/\\s+/g,' ')")
+    await ctx.close()
+    R['info'] = {'leer': r, 'hoy': hoy[:600], 'deudas': deu[:600]}
+    C.ok(R, 'saldo_510000_sin_fin', r['bal'] == [510000] and not r['ok'], r)
+    C.ok(R, 'textos_de_hoy', 'Tu pago no cubre los intereses' in hoy and 'son más que tu pago' in deu and 'Terminás' not in deu, R['info'])
+    R['errores'] += errs[:3]
+    return R
+
+
+if __name__ == '__main__':
+    C.correr([('fijo', fijo), ('n2', n2), ('poliza', poliza), ('mano_antes', mano_antes), ('mano_despues', mano_despues), ('deshacer', deshacer),
+              ('tarde', tarde), ('dolares', dolares), ('desde', desde), ('onb', onb), ('historial', historial), ('sin_fecha', sin_fecha)], 'k287')
