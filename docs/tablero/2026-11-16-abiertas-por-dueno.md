@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 50 filas abiertas o en curso.
+Total: 51 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,7 @@ Total: 50 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (32)
+## App · constructor v8 (33)
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -45,6 +45,7 @@ Total: 50 filas abiertas o en curso.
 - K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
 - K245: Detalles de K229, K230 y K244 (LEEME, mensaje, 6v8.111 y 6v8.112)
 - K251: f5Base y monthPayments0 con deudas quitadas (m3 de K242)
+- K256: El marco del paso 4 de Progreso a 320 deja afuera «AHORRO DE EMERGENCIA»
 - K250: Dos pagos de la bienvenida a la misma deuda cobran dos veces el interés (M3 de K242)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 
