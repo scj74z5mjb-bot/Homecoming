@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 27 de 65 abiertas esperan un informe de Revisión.**
+**Total: 27 de 66 abiertas esperan un informe de Revisión.**
 - 2 la tienen como lo próximo.
 - 24 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 11:14Z:** entra K274 (el espacio del project), que espera a Wil y no nombra a Revisión. Total sobre 66 abiertas.
 - **1 dic 11:13Z:** K263 cumple (Revisión 2, sin hallazgos) y sale de la A; espera la galería y el iPhone. Revisión 2 queda libre y espera al Constructor: la próxima entrega que no sea de matemática (K261, K266, P194 hallazgos 10 y 11, igual_color), según la directora. K264: Revisión 3 comprobó los 30 pares (11:07Z) y sigue con el código.
 - **1 dic 08:27Z:** P219 cumple (Revisión 3, con revisor) y sale de la cola; espera la galería y el iPhone.
 - **1 dic 08:21Z:** K258 sigue en la B, ahora detrás de la directora (dos lecturas del voto).
