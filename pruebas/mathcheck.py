@@ -390,10 +390,10 @@ async def main():
         # cierre (B6) · la fecha de «Terminás todo» con los pagos de este mes anotados (S.payments solo mientras se lee la fecha); hoy y los nombres de los meses salen de la página
         ym,prev=await pg.evaluate("()=>{const n=today(),p=new Date(n.getFullYear(),n.getMonth()-1,1);return [localISO().slice(0,7),p.getFullYear()+'-'+String(p.getMonth()+1).padStart(2,'0')]}")
         fq=[fq_armar(c,ym,prev) for c in fq_casos()]; fqk=[x[4] for x in fq]; fq=[x[:4] for x in fq]
-        # K269 (spec regla 10; medida de K265, 1 dic): cada estado se abre como la app, guardado con la clave de la app y leído con load() (que deja en 0 un saldo de menos de ₡1, 6y.2) y dropOnb si
-        # hay plan; la referencia recibe los saldos que quedaron (FQ_CARGA=0 escribe S directo, como antes). Después se dejan S y localStorage como estaban
+        # K269 (spec regla 10; medida de K265, 1 dic): cada estado se abre como la app, guardado con la clave de la app y leído con load() (que deja en 0 un saldo de menos de ₡1, 6y.2), bgBoot, capTexts, dropOnb y el cierre del mes
+        # (K287), en el orden del arranque de la app y con la bienvenida terminada (nota 1 de la revisión de K269: sin onboarded, dropOnb no corría nunca); la referencia recibe los saldos que quedaron (FQ_CARGA=0 escribe S directo, como antes). Después se dejan S y localStorage como estaban
         resfq=await pg.evaluate("""([cs,carga])=>{const keepS=S,keepL=localStorage.getItem(KEY),keep=[S.debts,S.payments,S.budget,S.method],out=cs.map(([ds,ps,b,m])=>{
-          if(carga){localStorage.setItem(KEY,JSON.stringify({...keepS,debts:ds,payments:ps,budget:b,method:m}));load();if(S.onboarded&&dropOnb())save(true);}
+          if(carga){localStorage.setItem(KEY,JSON.stringify({...keepS,debts:ds,payments:ps,budget:b,method:m,onboarded:true}));load();bgBoot();capTexts();if(S.onboarded&&dropOnb())save(true);if(typeof k287Paso==='function'&&k287Paso())save(true);}
           else{S.debts=ds.map(d=>({...d}));S.payments=ps.map(p=>({...p}));S.budget=b;S.method=m;}
           const R=simulate(S.debts,b,m),mp=monthPayments(S.debts,b,m),e=typeof planEndQ==='function'?planEndQ(S.debts,b,m,R,mp):(R.ok?{...planEnd(S.debts,R,mp),q:false}:null); /* lo que usan los pasos 2 y 5 (en la v7.60.2, planEnd) */
           return [R.ok,e?e.m:null,e?e.sh:null,Object.fromEntries(S.debts.map(d=>[d.id,d.balance]))];});S=keepS;[S.debts,S.payments,S.budget,S.method]=keep;if(keepL===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,keepL);return out;}""",[fq,_os.environ.get('FQ_CARGA')!='0'])
