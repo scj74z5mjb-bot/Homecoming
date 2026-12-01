@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 07:55Z:** Revisión 3: P194 no cumple, pasa de la A a la B (Constructor). K240 pasa de la B a la A: medida, falta su revisor.
 - **1 dic 07:43Z:** P219 entra a la B (Wil levantó el corte), detrás del Constructor.
 - **1 dic 07:42Z:** Wil votó K261 («1. Asignar sola y preguntar»); sigue en la B, detrás del Constructor. P219 no entra a la cola (espera a Wil por el corte).
 - **1 dic 07:33Z:** Wil votó K257 y K258 («2. Antes de la beta»): entran a la B, detrás del Constructor. K261: Revisión 2 entregó; pasa de la A a la B (espera la tarjeta).
@@ -72,7 +73,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## A. Revisión es lo próximo (1)
 
-- **P194** (1 dic 06:43Z, pasa en 65621617 según el Constructor): Revisión 3, después de K240.
+- **K240** (1 dic 07:55Z, tercera vuelta, 990 de 990): falta el revisor de Revisión 3.
 
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
@@ -83,6 +84,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 
 ## B. Revisión va después de otro paso (22)
+- **P194** (1 dic 07:55Z, no cumple): el Constructor pone el cambio en v8/js/51-legal.js, arregla las tres pruebas y agrega el control del día de la subida; después Revisión 3.
 - **P219** (1 dic 07:43Z, Wil «antes de la beta»): el Constructor hace el espacio con su prueba; sin imagen para Wil (07:44:05Z, «dale aprobado»); después galería entera y revisión.
 - **K257** (1 dic 07:32Z, Wil «2. Antes de la beta»): el Constructor arregla (spec y código); después Revisión de matemática en xhigh.
 - **K258** (1 dic 07:32Z): con K257.
@@ -90,7 +92,6 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K251** (1 dic 07:22Z, informe xhigh entregado): el Constructor arregla `moreTo` (spec antes) con su prueba; después la Revisión de siempre.
 - **K252** (1 dic 07:32Z, votada «1. Mes del día 1, sin comparar»): el Constructor mide la combinación, spec y código; después Revisión de matemática en xhigh.
 - **K255** (1 dic 07:32Z): con K252.
-- **K240** (1 dic 04:02Z, segunda vuelta): el Constructor cierra mL a mO y el LEEME; después Revisión 3.
 
 
 - **K233** (30 nov 21:23Z, según el Constructor): cuatro pruebas Python que leen «No se pudo guardar» salen rojas (sf_semana, revext, logro_una_vez, igual_color). A las 21:28Z, la directora la amplió a la lista entera de pruebas viejas del 29 nov (constructor/2026-11-30-pruebas-viejas.md, 35 filas). Primero el arreglo del Constructor, después Revisión. Frena la corrida.
