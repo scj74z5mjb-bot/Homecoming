@@ -1400,3 +1400,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 1 dic 22:56Z: K295 (H4 de la referencia de K287, viene de 6bo.7 v7.114): con el saldo del banco escrito a mitad de mes que ya trae el interés, el interés del mes sale de más (₡90 con ₡3,000 al 36 %). El Constructor recomienda que no frene; la directora lo deja para Wil, en tarjeta con K296.
 - 1 dic 22:57Z: punta de lni42k b24f215a, solo pruebas: K293 arreglada en fe50ce45 (pasa a Revisión 2), nota 1 de K269 atendida en b24f215a. K287 sin subir (k287.py 38 de 38); H2 y H7 esperan a Wil.
 - 1 dic 23:00Z: K293 hecha: Revisión 2 dice «cumple» en fe50ce45 (9 de 9; los mutantes fallan).
+- 1 dic 23:07Z: tarjetas a Wil: K296 (cmsg_0133ZathTTJuAGqCPyYETvPGLAGniuMbcypU9ginjtPP1j), recomendada «1. No sumar por ahora»; K295 (cmsg_0133ZathTTJuAGqCPyYETvPGSPFQ8Jv4kawGMrCZCpS5Fr), recomendada «1. Medir primero».
