@@ -67,3 +67,6 @@ Lectura de Tablero: no es un choque con un voto. Es algo que Wil no vio y que se
 - Que 6t.4 no choca es una cuenta mía (saldo − X, capital + X), sin medir.
 - Lo de K267 es una lectura del porqué de la tarjeta («El banco cobra ese interés»), no de su letra, que es solo para K257.
 - No leí el código ni corrí nada: solo spec, FORMAS.md, LEEME.md y las tres tarjetas.
+
+## Corrección (14:08Z)
+El Constructor contó otra vez (`constructor/2026-12-01-k258/CASO-FORMAS.md`): lo escrito menor que lo estimado son **121 de 296**, no 116. Tablero citó el 116 de FORMAS.md. En los 121, 1B cuenta lo estimado y 1D lo escrito (121 de 121); en 94 de los 121, 1D da menos interés del mes que 1B. La tarjeta de las 14:07:58Z (cmsg_0133ZathTTJuAGqCPyYETvPGWSrjZeysXhL9uFviGkZkbE) eligió «lo mayor», como K267, y no cita el 116.

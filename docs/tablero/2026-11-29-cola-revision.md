@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 14:07Z:** K258 sigue en la B, ahora detrás del voto de Wil (tarjeta de las tres formas).
 - **1 dic 13:43Z:** K267 hecha (no estaba en la cola). Total sobre 67 abiertas.
 - **1 dic 13:41Z:** Wil votó K267 («1. Sumar lo que falta, como hoy»); K257 sigue en la B, detrás del Constructor, ya sin esperar el voto.
 - **1 dic 13:09Z:** punta f5e22e38. K272 y K273 pasan de la B a la A (la Revisión de matemática); K275 pasa de la B a la A (Revisión 3). Entra K276, que no nombra a Revisión. Total sobre 68 abiertas.
@@ -121,7 +122,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **P194** (1 dic 10:05Z, tercera vuelta): el Constructor arregla los hallazgos 10 y 11; después Revisión 3 mide.
 - **K266** (1 dic 09:21Z): el Constructor arregla (F6 A); después la Revisión de matemática.
 - **K257** (1 dic 07:32Z, Wil «2. Antes de la beta»): el Constructor arregla (spec y código); después Revisión de matemática en xhigh.
-- **K258** (1 dic 08:21Z): el Constructor paró; espera a la directora (cruce y, si hace falta, tarjeta); después el Constructor y Revisión de matemática.
+- **K258** (1 dic 14:07Z): tarjeta a Wil (tres formas); después el Constructor y la Revisión de matemática (xhigh).
 - **K261** (1 dic 07:42Z, Wil «1. Asignar sola y preguntar»): el Constructor mide el costo, spec y código; después Revisión de matemática en xhigh.
 
 
