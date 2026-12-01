@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 16:14Z:** Wil votó K258; sigue en la B, detrás del Constructor.
 - **1 dic 16:08Z:** Revisión 3 entregó K257 (cumple la letra) y espera K261 del Constructor. Entra K282, que espera tarjeta y no nombra a Revisión. Total 28 de 70.
 - **1 dic 16:05Z:** entra K280 a la A (la Revisión de matemática mide los dos arreglos, por la directora). K281 va a tarjeta sin medida de Revisión. Total 28 de 69.
 - **1 dic 16:03Z:** K257 cumple (la Revisión de matemática) y sale de la A; espera a la directora. Entra K279 a la B. K280 y K281 esperan a la directora y no nombran a Revisión todavía. Total 27 de 69.
@@ -128,7 +129,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K240** (1 dic 10:38Z, cumple en parte): el Constructor cierra el hueco del chequeo «se ve»; después Revisión 3.
 - **P194** (1 dic 10:05Z, tercera vuelta): el Constructor arregla los hallazgos 10 y 11; después Revisión 3 mide.
 - **K266** (1 dic 09:21Z): el Constructor arregla (F6 A); después la Revisión de matemática.
-- **K258** (1 dic 14:07Z): tarjeta a Wil (tres formas); después el Constructor y la Revisión de matemática (xhigh).
+- **K258** (1 dic 16:14Z, Wil «1. Arreglo entero y total del año»): el Constructor; después la Revisión de matemática (xhigh).
 - **K261** (1 dic 07:42Z, Wil «1. Asignar sola y preguntar»): el Constructor mide el costo, spec y código; después Revisión de matemática en xhigh.
 
 
