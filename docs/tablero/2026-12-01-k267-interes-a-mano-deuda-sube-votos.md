@@ -34,3 +34,7 @@ Pedido de la directora (relay de 10:29:42Z). Fuentes: el mensaje del Constructor
 - Opción a, «respetar lo escrito»: el plan cuenta ₡0 (18 meses). Para que la pantalla no mienta, el aviso tendría que cambiar o no salir con el interés editado. Eso sería texto o vista: otro voto.
 - Opción b, «como hoy»: el plan suma lo que falta hasta el estimado (19 meses) y el aviso queda cierto. K257 se aplica solo cuando lo anotado llega al interés (la forma «con capital» más esta condición). Sin texto nuevo.
 - Conviene decirle a Wil que la cifra de la tarjeta de K257 era falsa (71 de 8,302, no 367 de 6,741) y cruzar esto con K258, que también es interés escrito a mano.
+
+## Voto (1 dic 13:41:08Z)
+
+Wil votó por botón «1. Sumar lo que falta, como hoy»: el plan cuenta el interés estimado (19 meses), el aviso queda cierto y K257 aplica solo si lo anotado llega al interés. Sin texto nuevo. Lo transmite la directora (relay 13:41:19Z); Tablero no leyó la tarjeta porque el relay no trae su id.

@@ -69,16 +69,16 @@ Total: 56 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (5)
+## Directora (6)
 
+- K267: K257 con interés escrito a mano menor y el aviso «la deuda sube» (votada 13:41Z; falta el id de la tarjeta)
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
 - K260: «pagado el» con dos pagos de antes del plan da la fecha del primero
 - K262: El paso 4 y el paso 5 de Armá tu plan pueden nombrar deudas distintas
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (5)
-- K267: K257 con interés escrito a mano menor y el aviso «la deuda sube»
+## Wil (4)
 - K274: Los archivos del project: 8.5 de 10 GB; ¿se borran copias viejas?
 
 - P212: Fijar de nuevo la fecha de la beta y el corte

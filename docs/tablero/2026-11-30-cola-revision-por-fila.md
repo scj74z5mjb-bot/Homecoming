@@ -29,7 +29,7 @@ Columnas:
 | K264 | «Terminás» un mes antes en la ventana de C4 (R1 de Revisión 3) | Sí, toca cifras | El Constructor (mide, spec), Revisión 3 (referencia), código, Revisión de matemática (xhigh) | Frena: Wil 3:16 y 3:30 a. m. (manda K264) |
 | K265 | Pruebas y medidas que cargan estados sin load() | Sí, cambia cifras de prueba | El Constructor (mide y pasa a load()) | Frena, antes de la corrida de cierre |
 | P219 | Más espacio entre «1 de 4 listos» y «Tu aguinaldo» en Hoy | No, es diseño (sin imagen para Wil, 1:44 a. m.) | La revisión y la galería, después del Constructor | Wil «antes de la beta» (1:43 a. m.); espera al Constructor |
-| K257 | «Tus intereses» sube al subir el pago con el interés editado a mano | Sí, xhigh | Revisión de matemática, después del arreglo | Votada «Antes de la beta» (1:32 a. m.); espera al Constructor |
+| K257 | «Tus intereses» sube al subir el pago con el interés editado a mano | Sí, xhigh | Revisión de matemática, después del arreglo | Votada «Antes de la beta» (1:32 a. m.); K267 votada (7:41 a. m., sumar lo que falta); espera al Constructor |
 | K258 | Interés y póliza a mano después de pagos de antes del plan cuentan dos veces | Sí, xhigh | Revisión de matemática, con K257 | Frena: Wil 2:45 a. m. «3. Arreglo entero antes»; el Constructor mide formas, cruce de Tablero, tarjeta de las dos reglas |
 | K261 | Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota | Sí, toca cifras | Revisión de matemática (xhigh), después del arreglo | Votada «Asignar sola y preguntar» (1:42 a. m.); espera al Constructor |
 | K252 | H1 de K248: «Infinity» con un adelanto | Sí, high | La Revisión de matemática (xhigh) | Frena: subida en ff4fadd1, espera el informe |
