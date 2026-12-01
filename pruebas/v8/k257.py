@@ -9,6 +9,12 @@ Casos:
   campo       control: lo mismo con el interés que propone el campo (sin tocarlo): con y sin 6v8.121 (window.__k257) todo igual, en la misma
               página: A, B, «Terminás» y las filas, a ₡30,000, ₡30,001, ₡31,000 y ₡45,000.
   bajo        control: ₡20,000 anotados con el interés en 0 (menos que el mínimo): con y sin 6v8.121 todo igual.
+  centimos    (6v8.121 punto 7) ₡29,999.40 anotados con un mínimo de ₡30,000: no llega; la fila pide ₡1 y con y sin 6v8.121 todo igual.
+  bienvenida  (punto 7) un pago pre:1 de ₡20,000 a la tarjeta (copia de 6v8.108, con su interés estimado) y un «Ya pagué» de ₡10,000 con el
+              interés en 0: juntos llegan al mínimo; con ₡30,001 el interés del mes de la tarjeta (planEndQ F.ii) es lo anotado (copia + pago),
+              y sin 6v8.121 suma más (lo que falta sobre F1).
+  sinfila     (punto 7) un pago pre:1 sin respuesta que cubre el mes (D1 «cubierto»): la tarjeta no tiene fila; con y sin 6v8.121 todo igual.
+  En spec y pantalla, la frase «te ahorrás» de la hoja con ₡31,000 es «Solo el mínimo» menos «Con tu plan» con las cifras que muestra.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k257.py · APPDIR= otra app · SOLO=spec,pantalla · K257=0 (window.__k257=false,
 la regla de antes) tiene que fallar en spec y pantalla. Imprime JSON por caso y «k257: N de M casos». Sale con 1 si algo falla. No comprobado en iPhone."""
 import asyncio, json, os, sys
@@ -24,6 +30,14 @@ DOS = """(bs)=>{const k=window.__k257,L=__LEER__;try{window.__k257=true;const a=
 def est_o(tot):
     d = C.deuda('o', 'Todas mis deudas', 'loan', 100000.0, 30000.0, 15, apr=20, onb=True)
     return C.estado([d], [dict(id='w1', debt='o', date='2026-11-02', total=tot, interest=0, ins=0, pre=1)], budget=30000)
+def est_c():
+    d = C.deuda('o', 'Todas mis deudas', 'loan', 100000.6, 30000.0, 15, apr=20, onb=True)
+    return C.estado([d], [dict(id='w1', debt='o', date='2026-11-02', total=29999.4, interest=0, ins=0, pre=1)], budget=30000)
+def est_b():
+    return C.estado([C.deuda('v', 'Visa', 'card', 80000.0, 30000.0, 15, apr=20)], [dict(id='g1', debt='gone', date='2026-11-03', total=20000, interest=0, ins=0, pre=1, to='v'),
+                    dict(id='w1', debt='v', date='2026-11-05', total=10000, interest=0, ins=0)], budget=30000)
+def est_s():
+    return C.estado([C.deuda('v', 'Visa', 'card', 100000.0, 30000.0, 15, apr=20)], [dict(id='g1', debt='gone', date='2026-11-03', total=30000, interest=0, ins=0, pre=1)], budget=30000)
 def est_v():
     return C.estado([C.deuda('v', 'Visa', 'card', 100000.0, 30000.0, 15, apr=20)], [], budget=30000)
 
@@ -66,6 +80,28 @@ async def main():
                   and mA in h1 and not errs)
             caso('pantalla', ok, dict(campo_proponia=campo, pregunta=preg, guardado=g, A=[x['A'] for x in r], same=[x['same'] for x in r], frase_30001=frase, monto=mA,
                                       hoja_30001=h1[:400], errs=errs[:3])); await ctx.close()
+        AH = r"""()=>{const L=(document.getElementById('sheet').innerText||'').split('\n').map(x=>x.trim()).filter(Boolean),n=x=>+String(x).replace(/[^0-9]/g,''),i=L.indexOf('Con tu plan te ahorrás en intereses'),
+          p=L.findIndex(x=>x==='Con tu plan'),m=L.findIndex(x=>x==='Solo el mínimo'),num=k=>{for(let j=k+1;j<L.length;j++)if(/₡/.test(L[j]))return n(L[j]);return null};return {ah:i<0?null:num(i),plan:p<0?null:num(p),min:m<0?null:num(m)}}"""
+        if 'spec' in solo or 'pantalla' in solo:
+            for n, e in (('frase_spec', est_o(30000)),):
+                ctx, pg, errs = await C.abrir(b, e, reloj=RELOJ, carpeta=APPDIR, init=INIT, fijo=True)
+                await pg.evaluate("()=>{S.budget=31000;save(true);tab='progress';render(true);shInt()}"); await C.esperar(pg, 700)
+                h = await pg.evaluate(AH)
+                ok = h['ah'] is not None and h['plan'] is not None and h['min'] is not None and h['ah'] == h['min'] - h['plan'] and not errs
+                caso(n, ok, dict(hoja=h, quiero='te ahorrás = Solo el mínimo − Con tu plan, como se ven', errs=errs[:3])); await ctx.close()
+        for n, e in (('centimos', est_c()), ('sinfila', est_s())):
+            if n not in solo and solo != ['spec', 'pantalla', 'campo', 'bajo']: continue
+            ctx, pg, errs = await C.abrir(b, e, reloj=RELOJ, carpeta=APPDIR, fijo=True)
+            r = await pg.evaluate(DOS, [30000, 30001, 31000])
+            fila = await pg.evaluate("()=>{S.budget=30000;return monthPayments().map(x=>[x.d.id,x.amount,!!x.paid])}")
+            extra = (fila == [['o', 1, False]]) if n == 'centimos' else (not any(f[0] == 'v' for f in fila))
+            caso(n, r['con'] == r['sin'] and extra and not errs, dict(filas_30000=fila, iguales=r['con'] == r['sin'], con=[[x['A'], x['B'], x['t']] for x in r['con']], errs=errs[:3])); await ctx.close()
+        if 'bienvenida' in solo or solo == ['spec', 'pantalla', 'campo', 'bajo']:
+            ctx, pg, errs = await C.abrir(b, est_b(), reloj=RELOJ, carpeta=APPDIR, init=INIT, fijo=True)
+            r = await pg.evaluate("""()=>{const d=S.debts[0],rec=monthRegK(d).reduce((t,p)=>t+(+p.interest||0),0),tot=monthRegK(d).reduce((t,p)=>t+(+p.total||0),0);S.budget=30001;const P=plan(),mp=monthPayments(),Q=planEndQ(S.debts,30001,S.method,P,mp);
+              const k=window.__k257;window.__k257=false;let s0;try{const Q2=planEndQ(S.debts,30001,S.method,plan(),monthPayments());s0=Q2.F&&Q2.F.ii[0]}finally{window.__k257=k}return {rec,tot,ii:Q.F&&Q.F.ii[0],sin:s0,copias:k179Of(d).length}}""")
+            ok = r['copias'] == 1 and r['tot'] >= 30000 and r['ii'] is not None and abs(r['ii'] - r['rec']) < .005 and r['sin'] > r['rec'] + .005 and not errs
+            caso('bienvenida', ok, dict(r, quiero='ii = lo anotado (copia + pago) con 6v8.121; más sin ella', errs=errs[:3])); await ctx.close()
         for n, inter, tot in (('campo', None, 30000), ('bajo', 0, 20000)):
             if n not in solo: continue
             ctx, pg, errs = await C.abrir(b, est_v(), reloj=RELOJ, carpeta=APPDIR, fijo=True)
