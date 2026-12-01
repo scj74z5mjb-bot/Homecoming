@@ -9483,3 +9483,23 @@ Lo que Wil leyó en la tarjeta: «Caso: préstamo ₡14,776 al 0 %. Pago de ₡1
 3. **Qué no cambia.** `simulate`, `monthPayments` (las filas de «Cuánto va a cada deuda»), `d1State` (el modo sigue siendo «cubierto»; Armá tu plan no pregunta), «Cubierto» con A no vacía, «pregunta», «reparte», el día del adelanto con A no vacía (6bo.7 regla 10 a) y todo lo que no pasa por `planEndQ0`. Cambia la caja «Terminás» de Tu plan, la del paso 5 y el paso 2 de Armá tu plan, y lo que lea `planEndQ`.
 4. Caso de Revisión 2 (H1, el de la tarjeta, reloj 15 nov 2026): con ₡14,776 Tu plan dice «Terminás todo en 1 mes.», igual que con ₡15,749.
 5. `window.__k236 = false` vuelve a lo de antes (solo pruebas). Prueba: `v7116/k236.py`.
+
+### 6v8.114 · K242: el pago de la bienvenida con respuesta cuenta dentro del pago al mes · «El mes suma el plan» (Wil 1 dic 00:46:48Z, 6:46 p. m. de Costa Rica, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGQiyD9F3wTY36MtJsLPe4s5)
+Lo que Wil leyó en la tarjeta: «Cuando la persona anotó en la bienvenida un pago mayor que la cuota de esa deuda, ¿el mes debe sumar su plan (₡300,000) o puede pedirle más (₡479,500, como hoy)?» Caso: plan ₡300,000, bola de nieve, ₡203,500 de la bienvenida a D1. Hoy las filas del mes suman ₡479,500 y «hasta tu día de pago» queda en ₡20,500. Opción elegida: «El mes suma el plan» («El «Ya pagué» normal y el saldo de D1 no cambian.»).
+
+**Por qué pasaba.** Con 6v8.108 (convención 2) el capital de ese pago va a la base del mes de D1, así que D1 deja de ser la más pequeña y la bola de nieve le da lo de más a D0 (₡219,000). D1 recibió ₡203,500 sobre una parte de ₡24,000 y sale pagada con lo pagado (P6 a); lo de más sobre su parte quedaba fuera del mes, como plata extra (F5 A, 14 oct; 6ak.1, K039 A).
+
+**Convención (K242).**
+1. **Qué pago.** Solo el pago de la bienvenida con respuesta que cuenta para d por 6v8.108 (la respuesta guardada, `p.to`, o la de Armá tu plan todavía sin guardar, convención 6). Los pagos de «Ya pagué» no cambian.
+2. **Cuenta dentro del pago al mes.** Si lo pagado a d este mes (sus pagos regulares más ese pago) pasa la parte de d en el reparto del mes, lo que pasa, hasta el total de ese pago, cuenta dentro del pago al mes. Lo que cuenta para d es su parte más ese exceso.
+3. **Las demás se reparten lo que queda.** Las otras deudas se reparten el pago al mes menos lo que cuenta para d, con el mismo reparto de siempre (`monthSplit`: el mismo orden, lo que cobra el banco, lo de más a la que toca). Si con ese reparto otra deuda queda igual (otro pago de la bienvenida con respuesta que pasa su parte), se repite con ella.
+4. **Nunca menos de lo que cobra el banco.** Si lo que queda no alcanza para lo que cobran las demás, cada una pide lo que cobra (como «cubierto», 8d.1). Solo entonces el mes suma más que el plan.
+5. **Lo de «Ya pagué» sigue igual.** Si d tiene además un pago normal de este mes, solo el exceso que viene del pago de la bienvenida cuenta dentro del mes (a lo sumo el total de ese pago); el resto sigue fuera del mes, como dicen P6 a, F5 A y 6ak.1 (K039 A).
+6. **El saldo no cambia.** `d.balance` sigue en el saldo que se anotó («Sí, ya lo tiene restado», 6v8.108) y la base del mes de d tampoco (convención 2).
+7. **Excepciones que crea.** A F5 A (lo pagado de más que la parte cuenta como «Me cayó plata extra») y a la línea de la convención 2 de 6v8.108 que lo trata como cualquier pago regular, solo para este pago y solo en lo que dice el punto 2. La viñeta «ESPERA A WIL» de la convención 6 no cambia.
+8. **Dónde.** `monthPayments0` (las filas de «Cuánto va a cada deuda», Hoy, Tu plata, la quincena) y `f5Base` (la base de «Terminás», F6, 17c y el paso 5: ese exceso no cuenta como plata extra). `monthEnd` lee las filas. No cambian `simulate`, `monthSplit`, `d1State` ni el saldo.
+9. **Casos (cuentas a mano desde la regla; los mide la prueba).** D0 tarjeta ₡500,000 (mínimo ₡26,000), D1 tarjeta ₡465,000 al 36 % (mínimo ₡24,000), compra a cuotas ₡57,000; ₡203,500 en la bienvenida con respuesta D1; bola de nieve.
+   - Con ₡300,000: D1 pagada con ₡203,500, D0 ₡39,500, cuotas ₡57,000; el mes suma ₡300,000. Hoy (antes de K242): D0 ₡219,000 y el mes ₡479,500.
+   - Con ₡407,000: D0 ₡146,500; el mes suma ₡407,000, sin «No alcanza». Hoy: D0 ₡326,000.
+   - Control: el mismo pago de ₡203,500 anotado con «Ya pagué» a D1 (no en la bienvenida) sigue como hoy.
+10. `window.__k242 = false` vuelve a lo de antes (solo pruebas). Prueba: `v8/k242.py`. Las referencias aparte `mathcheck.py` (d1) y `modelo_ind_mp.py` (d1) siguen esta regla.
