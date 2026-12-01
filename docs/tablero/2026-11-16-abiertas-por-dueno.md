@@ -13,7 +13,7 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (49)
+## App · constructor v8 (48)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K269: mathcheck.py sin load()
 - K270: k003 falla contra la v7.82
@@ -62,7 +62,6 @@ Total: 56 filas abiertas o en curso.
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
 - K284: Rutas viejas del piloto de la v8 en el spec y las pruebas
 - K285: Huecos de la prueba k258.py
-- K288: Escenarios: también en el proto de Wil
 - K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
 
 ## App + Revisión (0)
