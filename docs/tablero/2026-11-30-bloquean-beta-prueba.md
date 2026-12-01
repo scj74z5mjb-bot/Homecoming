@@ -26,7 +26,7 @@ Filas que esperan un informe (además de la tabla por hilo):
 
 | Fila | Qué falta | La destraba |
 |---|---|---|
-| K263 | Paso 5 con un pago a medias. Revisión 2 midió (2:31 a. m.): la cifra lleva «porque» (cubierta). Piden a Wil: las filas sin lo ya pagado (recomienda «después de la beta») y la palabra de la fila a medias, hallazgo (a), 136 filas en 39 de 149 estados (recomienda tarjeta). Frena, por decidir. | La directora (tarjeta) |
+| K263 | Paso 5 con un pago a medias. Revisión 2 midió (2:31 a. m.): la cifra lleva «porque» (cubierta). Piden a Wil: las filas sin lo ya pagado (recomienda «después de la beta») y la palabra de la fila a medias, hallazgo (a), 136 filas en 39 de 149 estados (recomienda tarjeta). Frena, por decidir. | Wil (tarjeta 5, 2:32 a. m.) |
 | K251 | Subida (c6617431, 2:10 a. m.): spec 6v8.118, prueba v8/k251.py y código. | La Revisión de matemática (high) |
 
 Esperan el informe de Revisión. K188 no es algo construido: es la otra mirada que pide la regla 12. K164 no nombra hilo en su nota; Tablero la pone en Revisión 2 por la cola nueva de la directora (30 nov 8:30 a. m.).
