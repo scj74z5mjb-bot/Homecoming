@@ -10,7 +10,8 @@
 //  y montos; «Lo básico» sin toque; «Lo gastado» y «Otros» con toque, tocados por su nombre, abren su lista; mE a mO de Revisión 3 fallan);
 //  controles con grupos (sin cambio); quitar el último gasto deja la hoja al día (6v8.60 punto 5) y Escape devuelve el foco (punto 6), los dos
 //  también con el mes que no alcanza; «se ve» pide caja, letra y opacidad mayores que 0, dentro de la hoja, y que el toque en su centro caiga en
-//  él (mT a mY de la cuarta vuelta de Revisión 3); el rótulo a 17 px y «Lo básico: {M}» a 15 px; una cifra que no cabe a 40 px (caso 7).
+//  él (mT a mY de la cuarta vuelta de Revisión 3); el rótulo a 17 px y «Lo básico: {M}» a 15 px; una cifra que no cabe a 40 px (caso 7) y otra que a 320 px solo cabe a 28 (caso 7b, Q3); «se ve al abrir» mide sin mover la hoja, el orden
+//  de arriba abajo y el color (Q1 y Q2 de la quinta vuelta de Revisión 3: mD, mE2 y mC fallan).
 //  440/390/320, día y noche, ES y EN; consola sin errores. MUTANTE=1 (window.__v8Cuenta196 = false) y MUTANTE=2 («Lo básico» con toque y «›»)
 //  tienen que fallar. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/cuenta196.cjs
 const { chromium } = require('playwright');
@@ -75,11 +76,24 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       const H = document.getElementById('sheet').getBoundingClientRect(); if (r.left < H.left - 0.5 || r.right > H.right + 0.5) return false;
       const x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), y = Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1), h = document.elementFromPoint(x, y);
       return !!h && (h === e || e.contains(h)); };
+    // quinta vuelta de Revisión 3 (K240, 1 dic, Q1 y Q2): «arriba se ve» al abrir la hoja, sin moverla (mD), en su orden de arriba abajo
+    // como se dibuja (mE2) y con color que no es transparente ni el del fondo (mC). Se mide antes de ve(), que mueve la hoja
+    const fondo = e => { for (let a = e; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a).backgroundColor, m = c.match(/[\d.]+/g); if (m && (m.length < 4 || +m[3] > 0.5)) return c; } return getComputedStyle(document.body).backgroundColor; };
+    const va = e => { if (!e || !e.getClientRects().length || getComputedStyle(e).visibility === 'hidden' || e.closest('[hidden]')) return false;
+      if (!(parseFloat(getComputedStyle(e).fontSize) > 0)) return false;
+      for (let a = e; a && a.nodeType === 1; a = a.parentElement) if (!(parseFloat(getComputedStyle(a).opacity) > 0)) return false;
+      const r = e.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0)) return false;
+      const H = document.getElementById('sheet').getBoundingClientRect();
+      if (r.left < H.left - 0.5 || r.right > H.right + 0.5 || r.top < Math.max(0, H.top) - 0.5 || r.bottom > Math.min(innerHeight, H.bottom) + 0.5) return false;
+      const c = getComputedStyle(e).color, m = c.match(/[\d.]+/g); if (!m || (m.length >= 4 && !(+m[3] > 0.5)) || c === fondo(e)) return false;
+      const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && (h === e || e.contains(h)); };
+    const bx = e => e ? e.getBoundingClientRect() : null, RR = bx(rot), RB = bx(big), RP = bx(pm);
+    const alAbrir = { rot: va(rot), big: va(big), pm: va(pm), orden: !!(RR && RB && RP && RR.bottom <= RB.top + 1 && RB.bottom <= RP.top + 1) };
     let fsMax = null; if (big) for (const px of [40, 32, 28]) { const c = big.cloneNode(true); c.style.setProperty('font-size', px + 'px', 'important'); c.style.setProperty('line-height', (px + 4) + 'px', 'important');
       big.after(c); const cabe = c.scrollWidth <= c.clientWidth + 0.5; c.remove(); if (cabe) { fsMax = px + 'px'; break; } }
-    const bas = w && w.querySelector('.p196-bas');
+    const bas = w && w.querySelector('.p196-bas'); if (bas) alAbrir.bas = va(bas);
     const md = document.querySelector('#view #mnDays'), mdt = md ? [...md.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).filter(Boolean) : [];
-    return { k: SHCUR && SHCUR.k, alcanza: leftNow() >= 0, B: { ok: B.ok, M: B.M, X: B.X, Sg: B.Sg, O: B.O }, rot: rot ? rot.textContent : null, rotAntes: !!(rot && big && (rot.compareDocumentPosition(big) & 4)),
+    return { k: SHCUR && SHCUR.k, alAbrir, alcanza: leftNow() >= 0, B: { ok: B.ok, M: B.M, X: B.X, Sg: B.Sg, O: B.O }, rot: rot ? rot.textContent : null, rotAntes: !!(rot && big && (rot.compareDocumentPosition(big) & 4)),
       big: big ? big.textContent : null, fs: big ? getComputedStyle(big).fontSize : null, fsMax, ve: { rot: ve(rot), big: ve(big), pm: ve(pm), bas: bas ? ve(bas) : null }, fsRot: rot ? getComputedStyle(rot).fontSize : null, fsBas: bas ? getComputedStyle(bas).fontSize : null, bigCabe: big ? big.scrollWidth <= big.clientWidth + 0.5 : null,
       pm: pm ? pm.textContent : null, barPct: bar && bi ? bi.getBoundingClientRect().width / bar.getBoundingClientRect().width * 100 : null,
       esp: { big: pfSigned(B.X), pct: B.M > 0 ? Math.max(0, Math.min(100, B.X / B.M * 100)) : 0, M: money(B.M), Sg: '−' + money(B.Sg), O: money(B.O), cero: money(0) },
@@ -124,6 +138,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('arriba: el número = pfSigned(X), 40 px, sin cortar', r.big === r.esp.big && r.fs === '40px' && r.bigCabe, `${et} ${r.big}/${r.esp.big} ${r.fs} ${r.bigCabe}`);
       const dias = r.mnDays[1] && r.mnDays[1].match(/\d+/), hasta = r.mnDays[2] && r.mnDays[2].match(/\d+/);
       ok('arriba: «Te quedan», el número y los días se ven (tercera vuelta de Revisión 3)', r.ve.rot && r.ve.big && r.ve.pm, `${et} ${JSON.stringify(r.ve)}`);
+      ok('arriba: se ven al abrir la hoja, sin moverla, en su orden y con color (quinta vuelta de Revisión 3, Q1 y Q2: mD, mE2, mC)', r.alAbrir.rot && r.alAbrir.big && r.alAbrir.pm && r.alAbrir.orden, `${et} ${JSON.stringify(r.alAbrir)}`);
       ok('arriba: el rótulo a 17 px (6v8.61 punto 1; mV de Revisión 3)', r.fsRot === '17px', `${et} ${r.fsRot}`);
       ok('arriba: los días como la cajita de Tu plata', !!dias && !!hasta && r.pm === X.dias(dias[0], hasta[0]), `${et} «${r.pm}» ${JSON.stringify(r.mnDays)}`);
       ok('arriba: la barra llena con lo que queda', r.barPct != null && Math.abs(r.barPct - r.esp.pct) <= 1, `${et} ${r.barPct} / ${r.esp.pct}`);
@@ -158,6 +173,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('control: el mes alcanza (6v8.83 punto 6)', r.alcanza === true, `${et} ${nom}: leftNow ≤ 0`);
       ok(`${nom}: número, barra y días`, r.k === 'tpbg' && r.big === r.esp.big && r.fs === '40px' && r.bigCabe && Math.abs(r.barPct - r.esp.pct) <= 1 && /·/.test(r.pm || ''), `${et} ${r.big} ${r.fs} ${r.barPct}/${r.esp.pct} ${r.pm}`);
       ok(`${nom}: el rótulo, el número y los días se ven, rótulo a 17 px (cuarta vuelta de Revisión 3, mT)`, r.ve.rot && r.ve.big && r.ve.pm && r.fsRot === '17px', `${et} ${nom}: ${JSON.stringify(r.ve)} ${r.fsRot}`);
+      ok(`${nom}: se ven al abrir la hoja, sin moverla, en su orden y con color (Q1 y Q2)`, r.alAbrir.rot && r.alAbrir.big && r.alAbrir.pm && r.alAbrir.orden, `${et} ${nom}: ${JSON.stringify(r.alAbrir)}`);
       if (nom === 'pasado') ok('pasado: «Lo que te pasaste» y barra vacía', r.rot === X.over && r.B.X < 0 && r.barPct < 0.5 && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas], [X.otros]]), `${et} ${r.rot} ${r.barPct} ${JSON.stringify(nombres)}`);
       if (nom === 'sin-otros') ok('sin «Otros»: sin el bloque de afuera', r.rot === X.rot && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas]]) && r.bloques[0].eye === null, `${et} ${JSON.stringify(r.bloques)}`);
       if (nom === 'nada') ok('nada anotado: sin renglones', r.rot === X.rot && r.bloques.length === 0, `${et} ${JSON.stringify(r.bloques)}`);
@@ -227,6 +243,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('no alcanza: el número a 40, 32 o 28 px y sin cortar (6v8.61 punto 2; mN)', ['40px', '32px', '28px'].includes(r.fs) && r.bigCabe === true, `${et} ${nom}: ${r.fs} ${r.bigCabe}`);
       ok('no alcanza: el número al tamaño más grande que cabe, 40 px si cabe (6v8.61 punto 2; mP de Revisión 3)', !!r.fsMax && r.fs === r.fsMax, `${et} ${nom}: ${r.fs}, cabe ${r.fsMax}`);
       ok('no alcanza: «No alcanza por», el número, «{n} días…» y «Lo básico: {M}» se ven (6v8.83 puntos 2 y 3; mQ y mR de Revisión 3)', r.ve.rot && r.ve.big && r.ve.pm && r.ve.bas === true, `${et} ${nom}: ${JSON.stringify(r.ve)}`);
+      ok('no alcanza: se ven al abrir la hoja, sin moverla, en su orden y con color (Q1 y Q2)', r.alAbrir.rot && r.alAbrir.big && r.alAbrir.pm && r.alAbrir.bas === true && r.alAbrir.orden, `${et} ${nom}: ${JSON.stringify(r.alAbrir)}`);
       ok('no alcanza: el rótulo a 17 px y «Lo básico: {M}» a 15 px (6v8.61 punto 1, 6v8.83 punto 3; mV de Revisión 3)', r.fsRot === '17px' && r.fsBas === '15px', `${et} ${nom}: ${r.fsRot} ${r.fsBas}`);
       ok('no alcanza: «Lo básico» sin toque ni «›», y no es un botón (6v8.61 punto 5; mO)', f1.length === 2 && f1[0].dis && !f1[0].act && f1[0].chev === 'hidden', `${et} ${nom}: ${JSON.stringify(f1[0])}`);
       ok('no alcanza: «Lo gastado» con toque y «›»', f1.length === 2 && !f1[1].dis && f1[1].act === 'bg-list' && f1[1].l === 'basico' && f1[1].chev === 'visible', `${et} ${nom}: ${JSON.stringify(f1[1])}`);
@@ -247,6 +264,14 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('cifra grande: el número al tamaño más grande que cabe y sin cortar (6v8.61 punto 2)', !!r.fsMax && r.fs === r.fsMax && r.bigCabe === true && r.ve.big, `${et}: ${r.big} ${r.fs}, cabe ${r.fsMax}, ${r.bigCabe}`);
       if (W === 320) ok('cifra grande: a 320 px no cabe a 40 (el estado sirve)', r.fsMax === '32px' || r.fsMax === '28px', `${et}: ${r.big} cabe ${r.fsMax}`);
       ok('consola sin errores (cifra grande)', err.length === 0, `${et} ${err.join(' | ')}`);
+      await ctx.close(); }
+    // ---- 7b · quinta vuelta de Revisión 3 (Q3): ₡400,000,000,000 de «Otros» (₡399,999,958,708). Medido el 1 dic: a 320 px no cabe a 32 y
+    // cabe a 28 (a 390, a 32; a 440, a 40). Así se usa el paso a 28 y un mutante que lo quite falla
+    { const { ctx, pg, err } = await nueva(W, tema);
+      await prep(pg, lang, tema, { noSube: true, gastos: [['casa', 90000], ['otros', 400000000000]] }); await pg.waitForTimeout(300); await abrir(pg); const r = await leer(pg);
+      ok('cifra muy grande: el número al tamaño más grande que cabe y sin cortar (6v8.61 punto 2)', !!r.fsMax && r.fs === r.fsMax && r.bigCabe === true && r.ve.big && r.alAbrir.big, `${et}: ${r.big} ${r.fs}, cabe ${r.fsMax}, ${r.bigCabe}`);
+      if (W === 320) ok('cifra muy grande: a 320 px solo cabe a 28 (el estado sirve)', r.fsMax === '28px', `${et}: ${r.big} cabe ${r.fsMax}`);
+      ok('consola sin errores (cifra muy grande)', err.length === 0, `${et} ${err.join(' | ')}`);
       await ctx.close(); }
     // ---- 5 · control: con grupos, la hoja como con la capa apagada
     { const { ctx, pg, err } = await nueva(W, tema);
