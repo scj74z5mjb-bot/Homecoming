@@ -22,11 +22,15 @@ const t2 = { es: { hnota: 'Un número aproximado sirve. Si trabajás por día, s
 const fallas = []; let casos = 0; const ok = (c, m) => { casos++; if (!c) fallas.push(m); };
 async function abrir(br, { W, H, tema, lang, datos }) {
   const ctx = await br.newContext({ viewport: { width: W, height: H || (W === 320 ? 568 : 956) }, colorScheme: tema, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'es-CR', timezoneId: 'America/Costa_Rica' });
-  await ctx.addInitScript(({ v, mut }) => { if (!sessionStorage.getItem('f')) { sessionStorage.setItem('f', '1'); localStorage.clear(); if (v) localStorage.setItem('homecoming.v7.proto', v); }
-    if (mut === '1') window.__v8Planilla = false; if (mut === '2') window.__v8PlanillaBienvenida = false; if (mut === '3') window.__v8PlanillaSiempre = false; }, { v: datos ? JSON.stringify(datos) : '', mut: MUT });
+  // Revisión 3, 1 dic 01:43Z: el contexto nuevo ya empieza con localStorage vacío; los datos se ponen una sola vez después de abrir (abajo),
+  // no en un script de inicio, que dependía de una marca en sessionStorage y a veces borraba lo guardado al recargar (caso 4, 1 de 4 corridas).
+  await ctx.addInitScript(({ mut }) => {
+    if (mut === '1') window.__v8Planilla = false; if (mut === '2') window.__v8PlanillaBienvenida = false; if (mut === '3') window.__v8PlanillaSiempre = false; }, { mut: MUT });
   const pg = await ctx.newPage(); pg._err = []; pg.on('pageerror', e => pg._err.push(String(e).slice(0, 200)));
   pg.on('console', m => { if (m.type() === 'error') pg._err.push(m.text().slice(0, 200)); });
-  await pg.goto('file://' + APP); await pg.waitForTimeout(1300); return pg;
+  await pg.goto('file://' + APP);
+  if (datos) { await pg.evaluate(v => { localStorage.clear(); localStorage.setItem('homecoming.v7.proto', v); }, JSON.stringify(datos)); await pg.reload(); }
+  await pg.waitForTimeout(1300); return pg;
 }
 // la línea p.sel: texto, letra y color contra la de referencia (ref), dentro de la pantalla, sin cortar y sin pisar lo de abajo
 const medir = (pg, sel, ref) => pg.evaluate(({ sel, ref }) => {
