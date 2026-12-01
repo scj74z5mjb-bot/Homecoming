@@ -37,4 +37,4 @@ Pedido de la directora (relay de 10:29:42Z). Fuentes: el mensaje del Constructor
 
 ## Voto (1 dic 13:41:08Z)
 
-Wil votó por botón «1. Sumar lo que falta, como hoy»: el plan cuenta el interés estimado (19 meses), el aviso queda cierto y K257 aplica solo si lo anotado llega al interés. Sin texto nuevo. Lo transmite la directora (relay 13:41:19Z); Tablero no leyó la tarjeta porque el relay no trae su id.
+Wil votó por botón «1. Sumar lo que falta, como hoy»: el plan cuenta el interés estimado (19 meses), el aviso queda cierto y K257 aplica solo si lo anotado llega al interés. Sin texto nuevo. Lo transmite la directora (relay 13:41:19Z); Tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGHKW4kbYEp3KtQFJRJw7t12 (13:38:40Z), leída por Tablero a las 13:43Z: la pregunta y las opciones cuadran.

@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 28 de 68 abiertas esperan un informe de Revisión.**
+**Total: 28 de 67 abiertas esperan un informe de Revisión.**
 - 5 la tienen como lo próximo.
 - 22 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 13:43Z:** K267 hecha (no estaba en la cola). Total sobre 67 abiertas.
 - **1 dic 13:41Z:** Wil votó K267 («1. Sumar lo que falta, como hoy»); K257 sigue en la B, detrás del Constructor, ya sin esperar el voto.
 - **1 dic 13:09Z:** punta f5e22e38. K272 y K273 pasan de la B a la A (la Revisión de matemática); K275 pasa de la B a la A (Revisión 3). Entra K276, que no nombra a Revisión. Total sobre 68 abiertas.
 - **1 dic 11:55Z:** K264: Revisión 3 entregó el código (cumple en lo que se ve); sigue en la A, ahora con la Revisión de matemática (xhigh). Entra K275 a la B (el Constructor). Total sobre 67 abiertas.
