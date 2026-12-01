@@ -44,8 +44,11 @@ ARMA = 'Armá tu plan'
 # El almacenamiento deja de guardar: setItem tira el error que tira un teléfono lleno o en modo privado.
 ROTO = "()=>{Storage.prototype.setItem=function(){throw new DOMException('lleno','QuotaExceededError')}}"
 # Cada cambio de #toast (texto, clase) queda en window.__log como [ms, ¿se ve?, ¿es de logro?, texto]. «Se ve» = clase .on.
-OBS = """()=>{window.__log=[];const t=document.getElementById('toast');
- const f=()=>window.__log.push([Math.round(performance.now()),t.classList.contains('on'),t.classList.contains('ach'),t.textContent.replace(/\\s+/g,' ').trim()]);
+# K233 (spec 6v8.75, P205): el aviso de «No se pudo guardar» es una caja (.cg-caja: .cg-t con la primera línea y .cg-2 con la segunda, «×» y «Descargar respaldo») que se
+# queda. En el registro el texto del aviso es su PRIMERA línea (el primer texto de .cg-t) y el quinto lugar dice si es la caja; sin caja es todo el texto.
+L1 = """(t)=>{const c=t.classList.contains('cg-caja')&&t.querySelector('.cg-t');return c?[...c.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').replace(/\\s+/g,' ').trim():t.textContent.replace(/\\s+/g,' ').trim()}"""
+OBS = """()=>{window.__log=[];window.__l1=""" + L1 + """;const t=document.getElementById('toast');
+ const f=()=>window.__log.push([Math.round(performance.now()),t.classList.contains('on'),t.classList.contains('ach'),window.__l1(t),t.classList.contains('cg-caja')]);
  new MutationObserver(f).observe(t,{childList:true,characterData:true,subtree:true,attributes:true});}"""
 # Lo que de la hoja o de la confirmación queda debajo del aviso que se ve (rectángulos que se cruzan más de 1 px en los dos sentidos).
 TAPA = """(sel)=>{const t=document.getElementById('toast');if(!t||!t.classList.contains('on'))return {on:false,hits:[]};
@@ -54,9 +57,15 @@ TAPA = """(sel)=>{const t=document.getElementById('toast');if(!t||!t.classList.c
   const q=e.getBoundingClientRect();if(q.width<1||q.height<1)continue;
   const ix=Math.min(r.right,q.right)-Math.max(r.left,q.left),iy=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);
   if(ix>1&&iy>1)hits.push((e.id||e.dataset.action||e.tagName)+'|'+e.textContent.replace(/\\s+/g,' ').trim().slice(0,28));}
- return {on:true,texto:t.textContent.replace(/\\s+/g,' ').trim().slice(0,40),hits:hits.slice(0,6)};}"""
+ const c=t.classList.contains('cg-caja')&&t.querySelector('.cg-t');   // K233: de la caja de 6v8.75 se lee la primera línea
+ return {on:true,texto:(c?[...c.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(''):t.textContent).replace(/\\s+/g,' ').trim().slice(0,40),hits:hits.slice(0,6)};}"""
 SEL_HOJA = '#sheet input,#sheet button,#sheet summary,#sheet h3,#sheet p,#sheet label'
 SEL_CONF = '#confirmText,#confirmYes,#confirmNo'
+
+
+# K233 (spec 6v8.85 punto 6, capa v8/js/99f-sin-logros.js): los logros están fuera de la beta; las pruebas que miden el aviso «Logro nuevo» lo prenden con un init script
+# antes de cargar la página. Solo estos casos lo piden (preparar(..., logros=True) o nueva(..., init=LOGROS)); el ayudante _v764 no cambia para las demás pruebas.
+LOGROS = ["window.__v8Logros = true;"]
 
 
 # ---------------------------------------------------------------- ayudas
@@ -70,9 +79,9 @@ async def aviso_fuera(pg, max_ms=7000):
     return False
 
 
-async def preparar(nueva, lang='es', W=390, H=844, demo='base'):
+async def preparar(nueva, lang='es', W=390, H=844, demo='base', logros=False):
     """La app con los datos de ejemplo (como los guiones de la revisión), en el idioma pedido, sin aviso a la vista."""
-    ctx, pg, errs = await nueva(W, H)
+    ctx, pg, errs = await nueva(W, H, init=LOGROS if logros else ())
     await pg.evaluate("([l,k])=>{S.lang=l;loadDemo(k);S.lang=l;S.tips={today:true,debts:true,money:true,savings:true,progress:true};S.toured=true;save(true);render(true);}", [lang, demo])
     await esperar(pg, 900)
     await aviso_fuera(pg)
@@ -117,6 +126,8 @@ async def hacer_extra(pg, lang):
     await pg.click('.tabs [data-tab=today]'); await esperar(pg, 500)
     await pg.evaluate("document.querySelector('#view [data-action=extra]').click()"); await esperar(pg, 700)
     await pg.fill('#xAmt', '1000')
+    # 6v8.78 (P210): la hoja pregunta «¿De dónde salió esta plata?» y sin respuesta no anota: «De otro lado» es el pago extra de siempre (como 5f9c3b69 en v710.py)
+    await pg.evaluate("()=>{const b=document.querySelector('#sheet.open #xFromSeg [data-v=otro]');if(b)b.click();}"); await esperar(pg, 200)
     await pg.click('#xBtn'); await esperar(pg, 600)
     yes = pg.locator('#confirmYes')
     if await pg.evaluate("()=>document.getElementById('confirm').classList.contains('open')"):
@@ -133,7 +144,7 @@ GUARDADO = {
 
 
 async def una_vez_h(nueva, lang, que, falla):
-    ctx, pg, errs = await preparar(nueva, lang)
+    ctx, pg, errs = await preparar(nueva, lang, logros=True)   # K233: con la capa 99f los logros no salen; el caso mide que con la falla no se anuncian y que sin ella sí
     antes = await pg.evaluate(GUARDADO[que])
     await pg.evaluate(OBS)
     if falla:
@@ -203,7 +214,7 @@ async def caso_arranque(nueva):
     await ctx.close()
     return {'info_vistos_sin_tocar': vistos, 'info_vistos_tras_tocar': vistos2,
             'ok_control_el_almacenamiento_estaba_roto': roto,
-            'ok_sin_aviso_al_arrancar': visto_al_cargar != ERR['es'] and ERR['es'] not in vistos,
+            'ok_sin_aviso_al_arrancar': not (visto_al_cargar or '').startswith(ERR['es']) and ERR['es'] not in vistos,   # K233: la caja trae más texto después de la primera línea
             'ok_control_tras_tocar_si_avisa': ERR['es'] in vistos2,
             'errores': errs}
 
@@ -282,7 +293,7 @@ def caso_s2(W, H):
     async def fn(nueva):
         R = {}
         # --- camino 1: pagar y abrir enseguida el siguiente «Ya pagué»
-        ctx, pg, errs = await preparar(nueva, 'es', W, H)
+        ctx, pg, errs = await preparar(nueva, 'es', W, H, logros=True)
         await pg.click('#view [data-action=pay]'); await esperar(pg, 700)
         await pg.click('#sheet [data-action=pay-confirm]'); await esperar(pg, 900)
         antes = await pg.evaluate(TAPA, '#view')
@@ -299,7 +310,7 @@ def caso_s2(W, H):
         R['errores_1'] = errs
         await ctx.close()
         # --- camino 2: deshacer dos pagos seguidos
-        ctx, pg, errs = await preparar(nueva, 'es', W, H)
+        ctx, pg, errs = await preparar(nueva, 'es', W, H, logros=True)
         await pg.click('.tabs [data-tab=progress]'); await esperar(pg, 700)
         await pg.click('#view [data-action=pays]'); await esperar(pg, 800)
         await pg.click('#sheet [data-action=undo-pay]'); await esperar(pg, 500)
@@ -318,7 +329,7 @@ def caso_s2(W, H):
         R['errores_2'] = errs
         await ctx.close()
         # --- logro a la vista que una hoja iba a tapar: se va, no vuelve con la hoja abierta, vuelve al cerrarla
-        ctx, pg, errs = await nueva(W, H)
+        ctx, pg, errs = await nueva(W, H, init=LOGROS)
         await pg.evaluate(OBS)
         await pg.evaluate("()=>{loadDemo('base');S.tips={today:true,debts:true,money:true,savings:true,progress:true};S.toured=true;save(true);render(true);}")
         t = 0
@@ -345,14 +356,14 @@ def caso_s2(W, H):
         R['errores_3'] = errs
         await ctx.close()
         # --- lo mismo con el aviso de 6bq.1 («No se pudo guardar…»): se va al abrir la hoja y vuelve al cerrarla
-        ctx, pg, errs = await preparar(nueva, 'es', W, H)
+        ctx, pg, errs = await preparar(nueva, 'es', W, H, logros=True)
         await pg.evaluate(OBS)
         await pg.evaluate(ROTO)
         await pg.click('#view [data-action=pay]'); await esperar(pg, 700)
         await pg.click('#sheet [data-action=pay-confirm]')
         await clic_si_era_todo(pg)
         t = 0
-        while t < 3000 and not await pg.evaluate("(e)=>{const x=document.getElementById('toast');return x.classList.contains('on')&&x.textContent.trim()===e}", ERR['es']):
+        while t < 3000 and not await pg.evaluate("(e)=>{const x=document.getElementById('toast');return x.classList.contains('on')&&window.__l1(x)===e}", ERR['es']):
             await esperar(pg, 100); t += 100
         await esperar(pg, 400)
         antes = await pg.evaluate(TAPA, '#view')

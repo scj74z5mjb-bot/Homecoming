@@ -80,6 +80,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from _p006 import *  # noqa: F401,F403
 from m2_logro_adelanto import para_diciembre, adelantar  # noqa: E402
 
+# K233 (spec 6v8.85 punto 6, capa v8/js/99f-sin-logros.js): con los logros fuera de la beta no sale ningún «Logro nuevo». Esta prueba mide el aviso del logro, así que lo prende
+# con un init script antes de cargar la página. Solo esta prueba: el ayudante _p006 no cambia para las demás.
+_abrir_p006 = abrir
+
+
+async def abrir(nueva, e, iso, W=390, H=844, tema=None, hh='10:00', init=()):  # noqa: F811
+    return await _abrir_p006(nueva, e, iso, W=W, H=H, tema=tema, hh=hh, init=["window.__v8Logros = true;"] + list(init))
+
 LOGRO_ES = 'Logro nuevo: Dos meses al día'          # el aviso del 1 dic (B-1, M-2)
 NO_GUARDO = {'es': 'No se pudo guardar en este teléfono.', 'en': "Couldn't save on this phone."}   # spec 6bq.1, tal cual
 NO_GUARDO_L2 = {'es': 'Si cerrás la app ahora, lo que acabás de hacer se pierde.', 'en': "If you close the app now, you'll lose what you just did."}   # spec 6v8.75, tal cual

@@ -57,7 +57,9 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
     async def abrir(url,**kw):
-      ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale='es-CR',**kw); pg=await ctx.new_page(); await pg.clock.install(time=RELOJ); errs=[]
+      ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale='es-CR',**kw)
+      await ctx.add_init_script('window.__v8Logros = true;')   # K233 (spec 6v8.85 punto 6, capa 99f): esta prueba mide el álbum y la caída de los stickers, que con los logros fuera de la beta no salen
+      pg=await ctx.new_page(); await pg.clock.install(time=RELOJ); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00')  # reloj fijo: un pago anotado del 1 al 4 del mes gana la sorpresa «s_early» y la caída tenía un sticker de más según el día en que se corría
       await pg.goto(url); await pg.wait_for_timeout(300); return ctx,pg,errs

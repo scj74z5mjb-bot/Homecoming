@@ -25,8 +25,9 @@ async def main():
   R={}
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
-    async def nueva(W=390,H=844,tema='light',locale='es-CR'):
+    async def nueva(W=390,H=844,tema='light',locale='es-CR',logros=False):
       ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=1,locale=locale,timezone_id='America/Costa_Rica',color_scheme=tema)
+      if logros: await ctx.add_init_script('window.__v8Logros = true;')   # K233 (spec 6v8.85 punto 6, capa 99f): el caso «consejos» mide el último paso de Progreso = el álbum, que con los logros fuera de la beta no está; solo ese caso los prende
       pg=await ctx.new_page(); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.clock.set_fixed_time(HOY); await pg.goto(APP); await pg.wait_for_timeout(400)
@@ -229,7 +230,7 @@ async def main():
 
     # 5) consejos de las otras pestañas: a medias no se dan por vistos, no insisten en la misma vez y vuelven al abrir la app, en su paso
     if not SOLO or SOLO=='consejos':
-      ctx,pg,errs=await nueva(390,844)
+      ctx,pg,errs=await nueva(390,844,logros=True)
       await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={};save();tab='today';render()"); await pg.wait_for_timeout(400)
       await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(1400)
       R['consejos_salen']=await pg.evaluate("tourI===0&&tourTab==='debts'")

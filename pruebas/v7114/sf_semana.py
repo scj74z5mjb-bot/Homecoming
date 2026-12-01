@@ -35,12 +35,15 @@ SEM = BASICO * 12 / 52   # 92,307.69: una semana de lo básico
 assert AHORRO < SEM <= AHORRO + AGREGA, 'el caso tiene que cruzar la semana'
 
 # setItem tira el error de un teléfono lleno mientras window.__FALLA sea verdadero; y cada cambio de #toast queda en window.__log como [ms, ¿se ve?, texto].
+# K233 (spec 6v8.75, P205): el aviso de error es una caja (.cg-caja) con dos líneas, «×» y «Descargar respaldo», y se queda. Lo que se compara es la PRIMERA línea
+# (el primer texto de .cg-t, que es save_fail); sin caja es todo el texto. window.__l1 lo lee igual en el observador y en la mirada.
 GUION = """()=>{const o=Storage.prototype.setItem;window.__FALLA=false;window.__tiros=0;
+ window.__l1=(t)=>{const c=t.classList.contains('cg-caja')&&t.querySelector('.cg-t');return c?[...c.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').replace(/\\s+/g,' ').trim():t.textContent.replace(/\\s+/g,' ').trim()};
  Storage.prototype.setItem=function(k,v){if(window.__FALLA){window.__tiros++;throw new DOMException('The quota has been exceeded.','QuotaExceededError')}return o.call(this,k,v)};
  window.__log=[];const t=document.getElementById('toast');
- const f=()=>window.__log.push([Math.round(performance.now()),t.classList.contains('on'),t.textContent.replace(/\\s+/g,' ').trim()]);
+ const f=()=>window.__log.push([Math.round(performance.now()),t.classList.contains('on'),window.__l1(t)]);
  new MutationObserver(f).observe(t,{childList:true,characterData:true,subtree:true,attributes:true});}"""
-MIRA = "()=>{const t=document.getElementById('toast');return [Math.round(performance.now()),t.classList.contains('on'),t.textContent.replace(/\\s+/g,' ').trim()]}"
+MIRA = "()=>{const t=document.getElementById('toast');return [Math.round(performance.now()),t.classList.contains('on'),window.__l1(t)]}"
 GUARDADO = "()=>{try{return JSON.parse(localStorage.getItem('homecoming.v7.proto')).fund.balance}catch(e){return null}}"
 
 
@@ -132,6 +135,9 @@ def caso_c(W, H, L):
         R['ok_1_sale_el_aviso_de_que_no_guardo'] = ERR[L] in v1
         R['ok_1_no_sale_el_aviso_de_la_semana'] = SEMANA[L] not in v1
         await pg.evaluate("()=>{const s=document.getElementById('sheet');if(s&&s.classList.contains('open'))closeSheet()}"); await esperar(pg, 500)
+        # la caja de 6v8.75 se queda hasta la «×» (o hasta que el teléfono vuelve a guardar): se cierra con la «×», como lo haría la persona
+        if await pg.evaluate("()=>!!document.querySelector('#toast.cg-caja.on .cg-x')"):
+            await pg.click('#toast .cg-x'); await esperar(pg, 400)
         for _ in range(40):   # que no quede aviso a la vista (el de 6bq.1 vuelve al cerrar la hoja)
             if not (await pg.evaluate(MIRA))[1]:
                 break

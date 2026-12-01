@@ -32,12 +32,14 @@ const MEDIR = () => { const W = innerWidth, out = []; const vis = e => { const s
     if (e.clientWidth > 2 && e.scrollWidth > e.clientWidth + 1 && s.overflowX !== 'visible') out.push('cortado: ' + quien + ` ${e.scrollWidth} > ${e.clientWidth}`);
   }
   const marca = document.querySelector('.brand'); if (marca && vis(marca) && !/^"?PJS v8/.test(getComputedStyle(marca).fontFamily)) out.push('la marca no usa PJS v8: ' + getComputedStyle(marca).fontFamily);
-  const big = document.querySelector('#sheet.open') ? null : document.querySelector('#view .cr-heroe .big, #view .onb-reveal .big'); let par = null;
+  const big = document.querySelector('#sheet.open') ? null : document.querySelector('#view .cr-heroe .big, #view .onb-reveal .big'); let par = null, arriba = null;
   if (big && vis(big)) { if (!/^"?PJS v8/.test(getComputedStyle(big).fontFamily)) out.push('el dato grande no usa PJS v8');
     const B = big.getBoundingClientRect(); const sig = [...big.parentElement.children].filter(x => x !== big && vis(x) && x.textContent.trim()).map(x => [x, x.getBoundingClientRect()]).filter(([, r]) => r.top >= B.top + B.height / 2).sort((a, b) => a[1].top - b[1].top)[0];
-    if (sig) { const L = sig[1]; const x0 = Math.max(0, Math.min(B.left, L.left)), x1 = Math.min(W, Math.max(B.right, L.right)); par = { x: Math.floor(x0), y: Math.floor(B.top), width: Math.ceil(x1 - x0), height: Math.ceil(L.bottom - B.top), corte: B.bottom - B.top, rotulo: sig[0].textContent.trim().slice(0, 20) }; } }
+    if (sig) { const L = sig[1]; const x0 = Math.max(0, Math.min(B.left, L.left)), x1 = Math.min(W, Math.max(B.right, L.right)); par = { x: Math.floor(x0), y: Math.floor(B.top), width: Math.ceil(x1 - x0), height: Math.ceil(L.bottom - B.top), corte: B.bottom - B.top, rotulo: sig[0].textContent.trim().slice(0, 20) }; }
+    // 6v8.1 fila 35 y 6v8.8 dif. 11: en Tu plata el rótulo va ARRIBA del dato («Lo que te queda» y debajo la cifra, nada más en la caja); no hay rótulo de abajo que medir, y se pide el de arriba
+    else { const ar = [...big.parentElement.children].filter(x => x !== big && vis(x) && x.textContent.trim() && x.getBoundingClientRect().bottom <= B.top + 1).pop(); if (ar) arriba = ar.textContent.trim().slice(0, 20); } }
   const inp = document.querySelector('#sheet.open .yp-amt input'); if (inp && inp.scrollWidth > inp.clientWidth + 1) out.push(`el monto no cabe en su campo: ${inp.scrollWidth} > ${inp.clientWidth}`);
-  return { out, par, scroll: scrollY }; };
+  return { out, par, arriba, scroll: scrollY }; };
 // en la captura: filas con tinta (algún píxel que difiere del borde izquierdo de su fila); el hueco más grande entre la tinta de arriba (la cifra) y la de abajo (el rótulo)
 const HUECO = ([png, corte]) => new Promise(res => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data;
   const tinta = []; for (let y = 0; y < c.height; y++) { const b = (y * c.width) * 4; let t = false; for (let i = 1; i < c.width; i++) { const k = b + i * 4; if (Math.max(Math.abs(d[k] - d[b]), Math.abs(d[k + 1] - d[b + 1]), Math.abs(d[k + 2] - d[b + 2])) > 60) { t = true; break; } } tinta.push(t); }
@@ -69,6 +71,7 @@ const HUECO = ([png, corte]) => new Promise(res => { const im = new Image(); im.
           if (m.par) { const png = await pg.screenshot({ clip: { x: m.par.x, y: m.par.y, width: m.par.width, height: m.par.height } });
             const h = await pg.evaluate(HUECO, [png.toString('base64'), m.par.corte]); peor = Math.min(peor, h.hueco);
             if (h.hueco < 8) fallas.push(`${k}: la cifra grande a ${h.hueco} px de «${m.par.rotulo}»`); }
+          else if (nom === 'tu-plata' && m.arriba) { /* rótulo arriba (6v8.8 dif. 11): no hay hueco de abajo que medir */ }
           else if (['hoy', 'deudas', 'tu-plata', 'progreso', 'bienvenida'].includes(nom)) fallas.push(`${k}: no se halló el dato grande con su rótulo`);
         } catch (e) { fallas.push(`${k}: no se pudo medir: ${String(e.message).split('\n')[0]}`); } }
       if (err.length) fallas.push(`${w} ${th} ${lang} ${est}: errores ${[...new Set(err)].join(' | ')}`);

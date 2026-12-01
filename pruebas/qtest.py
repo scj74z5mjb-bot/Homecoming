@@ -482,7 +482,7 @@ async def q13(nueva):
     R['filas'] = (await filas(pg))[:6]
     R['ok_filas_nuevas'] = R['filas'] == ['Lo que te llega al mes ₡1,200,000', 'Lo básico al mes ₡500,000', 'Ahorro al mes ₡75,001', 'Horas que trabajás a la semana 40', 'Día de pago 1', 'Cómo te llamo —']   # fila 45: orden votado   # v8 fila 24: orden de los grupos
     await pg.reload(); await esperar(pg, 700)
-    R['ok_guardado'] = await pg.evaluate("[S.salary,S.hours,S.essentials,S.payday,S.fund.monthly]") == [1200000, 173, 500000, 24, 75001]   # v7.116 · 6bu.19: el día sigue en 24 (antes 1)
+    R['ok_guardado'] = await pg.evaluate("[S.salary,S.hours,S.essentials,S.payday,S.fund.monthly]") == [1200000, 173, 500000, 1, 75001]   # v8 · spec 6v8.23: el día se elige en la lista y el 1 se guarda (ok_dia1); recargar lo deja en 1. Antes (v7.116, 6bu.19) se escribía 0 y quedaba 24
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -758,6 +758,11 @@ async def leer5(pg):
 
 async def fin(pg):
     await pg.click('.wiz [data-action=wiz-finish]'); await esperar(pg, 900)
+    # v8 · spec 6v8.54 (K123, capa 84): al cerrar Armá tu plan, si alguna deuda nueva tocaba pagar antes de hoy, sale encima de Deudas «¿Ya pagaste alguna de estas este mes?» (q54_t).
+    # La persona la contesta: «Guardar» con las casillas sin marcar vale «ninguna» (punto 2: empiezan sin marcar; cerrar vale lo mismo), no anota ningún pago y deja el saldo y el plan como están,
+    # que es lo que estos casos miden. Sin ella las pestañas quedan inertes debajo de la hoja
+    if await pg.locator('#q54Save').count():
+        await pg.click('#q54Save'); await esperar(pg, 900)
 
 
 async def guardado(pg):

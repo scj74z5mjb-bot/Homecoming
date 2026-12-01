@@ -106,7 +106,8 @@ const own=e=>N([...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent)
 const eqT=(root,s)=>{const a=leaves(root,e=>L(e.textContent)===L(s));const b=[...root.querySelectorAll('*')].filter(e=>vis(e)&&L(own(e))===L(s)&&!a.some(x=>x===e||e.contains(x)||x.contains(e)));return a.concat(b).sort((x,y)=>x.compareDocumentPosition(y)&4?-1:1)};  /* el texto entero del elemento, o su texto propio (un rótulo con <small> adentro) */
 const incT=(root,s)=>leaves(root,e=>L(e.textContent).includes(L(s)));
 const tocable=e=>e&&e.closest('button,[role=button],a,[data-action]');
-const topKid=e=>{let x=e;while(x&&x.parentElement!==view)x=x.parentElement;return x};
+// K233 (spec 6v8.1 fila 1, «Corredor»: la pestaña es franja + hoja; el orden y las tarjetas viven dentro de `.cr-hoja`): el hijo de primer nivel es el de la hoja si está ahí
+const topKid=e=>{let x=e;while(x&&x.parentElement!==view&&!(x.parentElement&&x.parentElement.classList.contains('cr-hoja')))x=x.parentElement;return x};
 const recorte=e=>{const r=e.getBoundingClientRect();let l=r.left,rt=r.right;for(let x=e.parentElement;x&&x!==document.documentElement;x=x.parentElement){const ov=getComputedStyle(x).overflowX;if(ov!=='visible'){const b=x.getBoundingClientRect();l=Math.max(l,b.left);rt=Math.min(rt,b.right)}}return {l,r:rt}};  /* lo que un ancestro recorta (overflow) no se ve: no cuenta */
 const fuera=root=>[root,...root.querySelectorAll('*')].filter(e=>{if(!vis(e))return false;const r=e.getBoundingClientRect();if(!(r.width>.5&&r.height>.5))return false;const c=recorte(e);return c.r-c.l>.5&&(c.l<-.5||c.r>CW()+.5)}).slice(0,6).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,30),txt:N(e.textContent).slice(0,24),r:R2(e.getBoundingClientRect())}));
 const piggyHoy=()=>{const d=document.createElement('div');d.innerHTML=art('piggy');const i=d.querySelector('img');return i?i.getAttribute('src'):null};
@@ -159,7 +160,8 @@ const leerTarjeta=(card,a)=>{const l=a.l,all=[...card.querySelectorAll('*')],ix=
 """
 
 PROGRESO = "(a)=>{" + H + LEER_TARJETA + r"""
-  const l=a.l,kids=[...view.children],o={tab};
+  // K233 (6v8.1 fila 1): las tarjetas de Progreso son hijas de `.cr-hoja`, no de #view (en #view solo están la franja y la hoja)
+  const hoja=view.querySelector(':scope>.cr-hoja');const l=a.l,kids=[...(hoja||view).children],o={tab};
   const idx=s=>kids.findIndex(k=>eqT(k,s).length>0);
   const cards=tarjetaAhorro(l);o.n_tarjetas=cards.length;
   o.i_lista=idx(l.lista);o.i_logros=kids.findIndex(k=>leaves(k,e=>L(e.textContent).startsWith(L(l.logros))).length>0);
@@ -297,6 +299,8 @@ def solo_si(nombre):
 async def nueva(b, W=390):
     ctx = await b.new_context(viewport={'width': W, 'height': TAM.get(W, 900)}, device_scale_factor=2, is_mobile=True, has_touch=True,
                               locale='es-CR', timezone_id='America/Costa_Rica', service_workers='block', reduced_motion='reduce')
+    # K233 · spec 6v8.85 punto 6 (capa 99f): con los logros fuera de la beta no sale «Tus logros»; esta prueba mide su lugar, así que los prende
+    await ctx.add_init_script('window.__v8Logros = true;')
     ctx.set_default_timeout(8000); ctx.set_default_navigation_timeout(60000)
     pg = await ctx.new_page()
     errs = []
@@ -435,7 +439,9 @@ async def revisar_progreso(pg, X, k, W, sin_basico=False):
     P = await pg.evaluate(PROGRESO, {'l': X['l'], 'saldo': X['saldo'], 'meses': X['meses'], 'sig': X['sig']})
     G[f'ok_control_{k}_progreso_dibujado'] = P['tab'] == 'progress' and P['i_lista'] >= 0 and P['i_logros'] >= 0
     G[f'ok_{k}_progreso_una_sola_tarjeta'] = P['n_tarjetas'] == 1
-    G[f'ok_{k}_progreso_entre_tu_lista_y_tus_logros'] = P['i_card'] >= 0 and P['i_card'] == P['i_lista'] + 1 and P['i_logros'] == P['i_card'] + 1
+    # K233 · spec 6v8.31 (fila 41, Wil 17 nov) y 6v8.85 punto 6: «Tus logros» sube arriba de todo (primera tarjeta de la hoja); el ahorro «sigue debajo de «Tu lista»» (6z.1 vía 6v8.31).
+    # Antes (6z.1): Tu lista, el ahorro, Tus logros, uno detrás de otro. Ahora: Tus logros arriba, y el ahorro justo después de Tu lista.
+    G[f'ok_{k}_progreso_logros_arriba_y_ahorro_debajo_de_tu_lista'] = P['i_card'] >= 0 and P['i_logros'] == 0 and P['i_logros'] < P['i_lista'] and P['i_card'] == P['i_lista'] + 1
     G[f'ok_{k}_progreso_id_fundProg'] = bool(P['card']) and P['card']['id'] == 'fundProg'
     G[f'ok_{k}_progreso_sin_chanchito'] = P['n_piggy_vista'] == 0   # v7.114 · spec 6bq.5b 5 (antes, 6z.2: uno solo)
     J, info = limpiar(juzgar(P['card'], X, k, sin_basico=sin_basico))

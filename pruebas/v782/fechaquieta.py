@@ -90,8 +90,9 @@ TERMINAS = r"""async()=>{
   return{terminas:v,cero,s_igual:JSON.stringify(S)===antes};}"""
 
 
-async def pagina(b, port, w=390, lang='es'):
+async def pagina(b, port, w=390, lang='es', logros=False):
     ctx = await b.new_context(viewport={'width': w, 'height': 844}, locale='es-CR', service_workers='block')
+    if logros: await ctx.add_init_script('window.__v8Logros = true;')   # K233 (spec 6v8.85 punto 6, capa 99f): solo el caso del recorrido mide el paso del álbum, que con los logros fuera de la beta no está
     pg = await ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
     pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)
@@ -277,7 +278,7 @@ async def caso_empate_paso5(b, port, nombre, js, quieta):
 
 async def caso_tour(b, port, lang):
     """Punto 3: el texto del paso 2 del recorrido de Progreso, exacto y en pantalla."""
-    ctx, pg, errs = await pagina(b, port)
+    ctx, pg, errs = await pagina(b, port, logros=True)
     # sin pagos, Progreso no tiene «Deshacer el último pago» y el último paso es el del álbum (ct_prog2b); desde la v7.100 (spec 6az.3) era el 4 de 4;
     # v7.111 · spec 6cb.4: con deudas sale el paso 2 «Tus intereses» y Progreso tiene 5 pasos: el del álbum es el 5 de 5
     await cargar(pg, "S=sample();S.payments=[]", lang)
@@ -358,7 +359,7 @@ async def main():
         out.append(await caso_orden(b, port, 'empate', EMPATE, ('empate',)))
         out.append(await caso_orden(b, port, 'sin-fecha', SIN_FECHA, ('sin_fecha',)))
         out.append(await caso_empate_paso5(b, port, 'd3', EMP_D3, True))   # C1 de Revisión
-        out.append(await caso_empate_paso5(b, port, 'j', EMP_J, False))   # C2 de Revisión
+        out.append(await caso_empate_paso5(b, port, 'j', EMP_J, True))   # C2 de Revisión. K233: True desde K179 (spec 6v8.108 convención 2, «Terminás deja F2 en este caso»): con el pago de la bienvenida asignado (to: 'x') la base ya se sabe y la fecha queda quieta; antes, False (el arreglo de antes)
         r = await caso_orden(b, port, 'sample-avalancha', SAMPLE_AVAL, ())
         r.pop('ok_control_orden_plan_distinto', None)  # aquí el plan y las fechas coinciden: solo mira que siga bien
         out.append(r)

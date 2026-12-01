@@ -29,7 +29,8 @@ const MUT = process.env.MUTANTE === '1';
   const LEE = () => { const D = S.debts.find(d => isOnbDebt(d)); const mo = monthName(today().getMonth());
     const f15 = [t('focus_body', { date: t('date_dm', { day: ordDay(15), month: mo }) }), t('focus_body_late', { date: t('date_dm', { day: ordDay(15), month: mo }) })];
     const fc = document.querySelector('#view .focus-card'); const lin = fc && fc.querySelector('.linea');
-    return { id: D && D.id, name: D && D.name, due: D && D.due, dueOk: D && D.dueOk, f15, d15: t('due_day', { day: ordDay(15) }), o15: t('due_on', { day: ordDay(15) }),
+    return { id: D && D.id, name: D && D.name, due: D && D.due, dueOk: D && D.dueOk, f15, d15: t('due_past', { day: ordDay(15) }), o15: t('due_past', { day: ordDay(15) }),   // 6v8.86 punto 2 (T1, K151): el reloj va fijo en el 23 y el 15, el 10 y el 20 ya pasaron: la app dice due_past («tocaba pagar el N»), no «toca pagar»
+   
       linea: lin ? lin.innerText.replace(/\s+/g, ' ').trim() : null, big: fc ? (fc.querySelector('.big') || {}).textContent : null }; };
   const fila = (pg, id) => pg.evaluate(id => { const b = document.querySelector(`#view [data-action=dhist][data-id="${id}"]`); return b ? { t: b.innerText.replace(/\s+/g, ' ').trim(), amt: (b.querySelector('.amt') || {}).textContent } : null; }, id);
   const casos = [[440, 'es', 30], [320, 'es', 30], [440, 'en', 30], [320, 'en', 30], [440, 'es', 15]];
@@ -72,7 +73,7 @@ const MUT = process.env.MUTANTE === '1';
       await pg.evaluate(() => shMonth()); await pg.waitForTimeout(500);
       const M = await pg.evaluate(([id, o15, o10]) => { const sh = document.getElementById('sheet'); const rows = [...sh.querySelectorAll('.mp-l')]; const r = rows.find(x => x.querySelector(`[data-id="${id}"]`)), c = rows.find(x => x.querySelector('[data-id="k10"]'));
         return { r: r ? r.innerText.replace(/\s+/g, ' ') : null, c: c ? c.innerText.replace(/\s+/g, ' ') : null, o10 }; }, [L.id, L.o15, null]);
-      const o10 = await pg.evaluate(() => t('due_on', { day: ordDay(10) }));
+      const o10 = await pg.evaluate(() => t('due_past', { day: ordDay(10) }));   // 6v8.86 T1: el 10 ya pasó (hoy es 23)
       ok(M.r && !M.r.includes(L.o15), `${k}: «Pagos de este mes» dice el 15: ${M.r}`); ok(M.c && M.c.includes(o10), `${k}: control: la otra deuda sin «${o10}» en «Pagos de este mes» (${M.c})`);
       await pg.evaluate(() => { if (typeof closeSheet === 'function') closeSheet(); }); await pg.waitForTimeout(400);
       // d. «Cuánto va a cada deuda este mes»
@@ -93,7 +94,7 @@ const MUT = process.env.MUTANTE === '1';
         await pg.evaluate(id => shDebt(id), L.id); await pg.waitForTimeout(600);
         await pg.selectOption('#dDue', '20').catch(async () => { await pg.fill('#dDue', '20'); }); await pg.evaluate(id => debtSave(id), L.id); await pg.waitForTimeout(600);
         const g1 = await pg.evaluate(id => { const d = S.debts.find(x => x.id === id); return [d.due, d.dueOk, isOnbDebt(d)]; }, L.id); ok(g1[0] === 20 && g1[1] === true, `${k}: guardar el 20 dejó ${JSON.stringify(g1)}`);
-        await pg.evaluate(() => { if (typeof closeSheet === 'function') closeSheet(); }); await ir(pg, 'debts'); const F3 = await fila(pg, L.id); const d20 = await pg.evaluate(() => t('due_day', { day: ordDay(20) }));
+        await pg.evaluate(() => { if (typeof closeSheet === 'function') closeSheet(); }); await ir(pg, 'debts'); const F3 = await fila(pg, L.id); const d20 = await pg.evaluate(() => t('due_past', { day: ordDay(20) }));   // 6v8.86 T1: el 20 ya pasó (hoy es 23)
         ok(F3 && F3.t.includes(d20), `${k}: con el día guardado Deudas no dice «${d20}»: ${F3 && F3.t}`);
         const ics2 = await pg.evaluate(() => remindersICS(false)); ok(ics2.includes('UID:homecoming-' + L.id), `${k}: con el día guardado el .ics sigue sin su recordatorio`);
       }

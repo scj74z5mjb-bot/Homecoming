@@ -39,7 +39,10 @@ async def main():
         await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(700)
         after=await pg.evaluate("({b:S.debts.find(d=>d.id==='d1').balance,paid:monthPayments().find(x=>x.d.id==='d1').paid?1:0,n:S.payments.length,last:S.payments[S.payments.length-1]})")
         R['extra_lowers_balance']=after['b']==before['b']-100000; R['extra_not_monthly']=after['paid']==before['paid']; R['extra_flag']=after['last'].get('extra')==True
-        await pg.evaluate("S.payments=S.payments.filter(p=>p.date.slice(0,7)!==new Date().toISOString().slice(0,7));S.payments.push(...S.debts.map(d=>({id:'m'+d.id,debt:d.id,date:new Date().toISOString().slice(0,10),total:d.min,interest:0,ins:0})));save();tab='today';render()"); await pg.wait_for_timeout(300)
+        # K233 · spec 6l S «Pago a medias» (P6 a, v7.59; lo explica el docstring de monthPayments): un pago menor que la parte del plan de la deuda la deja pendiente. Antes el estado «todo pagado» pagaba d.min a cada deuda;
+        # la tarjeta d1 recibe más que su mínimo (plan 140,000 contra min 55,500) y quedaba pendiente, con «Ya pagué» en Hoy. Ahora cada deuda paga su parte (plan): el estado es el que la clave dice.
+        # #extraCard no salió: sigue en la página, escondido con lg-oculto (6v8.1 filas 23 y 26: «siguen en la página escondidos para que la fila los toque»), así que la mitad extraCard de la clave se mide igual.
+        await pg.evaluate("S.payments=S.payments.filter(p=>p.date.slice(0,7)!==new Date().toISOString().slice(0,7));const pl=monthPayments();S.payments.push(...S.debts.map(d=>({id:'m'+d.id,debt:d.id,date:new Date().toISOString().slice(0,10),total:(pl.find(x=>x.d.id===d.id)||{plan:d.min}).plan,interest:0,ins:0})));save();tab='today';render()"); await pg.wait_for_timeout(300)
         R['done_state_extra']=await pg.evaluate("!!document.querySelector('#extraCard [data-action=extra]')&&!document.querySelector('.focus-card [data-action=pay]')")
         await pg.screenshot(path='x-today-done.png')
         await pg.evaluate("S=sample();S.debts=[{id:'u',name:'Todas mis deudas',type:'loan',balance:10000000,apr:20,min:50000,due:15,ins:0}];S.budget=50000;S.payments=[];save();tab='today';render()"); await pg.wait_for_timeout(200)

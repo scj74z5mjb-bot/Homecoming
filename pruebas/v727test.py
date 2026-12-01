@@ -82,7 +82,12 @@ async def main():
     def filas_ok(fs,cero,toca):
       z=[f for f in fs if not f[0]]; v=[f for f in fs if f[0]]
       # v7.116 · 6bz.2: con saldo, la fila sin pago del mes dice «toca pagar el …» y la que tiene la fila del mes pagada termina en «pagado el {día}» (sin «toca pagar»)
-      bien=lambda f: (toca in f[2]) if not f[3] else (f[2].endswith(' · '+pagado(f[3],toca)) and toca not in f[2])
+      # v8 · spec 6v8.86 punto 2 (T1, K151): con el día de este mes ya pasado y sin pagar, «tocaba pagar el {día}» / «was due the {día}»; el de hoy y los que vienen siguen con «toca pagar» / «due the». La fila dice el día del mes (HOY es 28; el 31 cae en el 30)
+      hoy_d=int(HOY[8:10]); pasado=lambda f:min(int(_re.findall(r'\d+',f[2])[-1]),30)<hoy_d
+      frase=lambda f:(('tocaba pagar el ' if toca.startswith('toca') else 'was due the ') if pasado(f) else toca)
+      # v8 · 6v8.8 dif. 9 (capa 13-partes-enteras): cada parte de «a · b» va entera y el «·» lleva un espacio duro antes («a\u00a0· b»); el texto «sigue siendo a · b», así que se lee con el espacio duro como espacio
+      tx=lambda f:f[2].replace('\u00a0',' ')
+      bien=lambda f: ((frase(f) in tx(f)) and (pasado(f) or ('tocaba' not in tx(f) and 'was due' not in tx(f)))) if not f[3] else (tx(f).endswith(' · '+pagado(f[3],toca)) and toca not in tx(f))
       # v7.114 · spec 6n.8 c (Wilmer «b», 11 nov): en dh_zero el espacio entre «en» y «cero.» (y entre «at» y «zero.») es un espacio que no parte (U+00A0);
       # «Las palabras no cambian». La fila se compara con la frase del spec leyendo U+00A0 como espacio; cualquier otra diferencia sigue fallando
       return len(z)>=1 and len(v)>=1 and all(f[2].replace('\u00a0',' ')==cero for f in z) and all(bien(f) for f in v)
@@ -109,7 +114,10 @@ async def main():
     R['debt_rows_ordinal']={'en':fo,'es':fo_es}
     # spec 6l S (2, v7.56): la fila dice el día del mes; HOY es 28 de setiembre (30 días), así que la deuda del 31 dice «30th» / «el 30» (el dato sigue en 31)
     dm=lambda n:min(n,30)
-    R['debt_rows_ordinal_en']=len(fo)==10 and any(f[1]=='cuotas' for f in fo) and all(f[2].endswith(f'due the {dm(f[0])}{suf(dm(f[0]))}') for f in fo) and all(any(s.endswith(f'toca pagar el {dm(n)}') for s in fo_es) for n in (1,2,3,11,12,13,21,22,23,31))
+    # v8 · spec 6v8.86 punto 2 (T1, K151): el día de este mes ya pasado (menor que el de hoy, 28) y sin pagar dice «tocaba pagar» / «was due»; el 30 (el 31 en setiembre) no ha pasado
+    FRASE_ES=lambda n:'tocaba pagar' if n<int(HOY[8:10]) else 'toca pagar'
+    FRASE_EN=lambda n:'was due' if n<int(HOY[8:10]) else 'due'
+    R['debt_rows_ordinal_en']=len(fo)==10 and any(f[1]=='cuotas' for f in fo) and all(f[2].endswith(f'{FRASE_EN(dm(f[0]))} the {dm(f[0])}{suf(dm(f[0]))}') for f in fo) and all(any(s.endswith(f'{FRASE_ES(dm(n))} el {dm(n)}') for s in fo_es) for n in (1,2,3,11,12,13,21,22,23,31))
     R['debt_cards_ordinal']=fc_es==0 and fc_en==0 and await pg.evaluate("document.querySelectorAll('#view #dList .row-btn[data-action=dhist]').length")==9   # v7.114 · spec 6bq.5b 1 (M1): sin tarjetas del carrusel; las 9 deudas que no son compra a cuotas van en filas de #dList
     # ronda 2 (N3 del adversario): ¿Y si…? → Gasto sorpresa en inglés con un mes: «1 more month», no «1 more months»; con 2, plural; en español sigue «1 mes más»
     sp=await pg.evaluate("(()=>{const en=[wiMo(1),wiMo(2)];S.lang='es';const es=wiMo(1);S.lang='en';return [...en,es]})()")   # v7.65 · 6n.11 (T5): wi_surprise_part salió; los meses van en la cajita «Terminás después» (month_one con 1)
@@ -373,7 +381,8 @@ async def main():
       k=f'{demo}_{W}'
       await pg.click('#untilCard'); await pg.wait_for_timeout(900)   # v7.64 · 6m.2 a: la cajita entera es el botón
       # spec 6l T6 opción A: el recibo se fue; «Ver de dónde sale ›» lleva a «Tu mes» en Tu plata (antes: receipt_{k} y receipt_no_overflow_{k} sobre la hoja)
-      rc=await pg.evaluate("""(()=>{const f=freeCash(),p=document.getElementById('payOrder'),t=p?p.innerText:'';
+      # v8 · fila 35 (6v8.1, capa 52): «Lo que te queda» (#mnTot) sale de #payOrder (.tp-fuera) y el total vive en la franja #moneyCard; se lee de ahí
+      rc=await pg.evaluate("""(()=>{const f=freeCash(),p=document.getElementById('payOrder'),mc=document.getElementById('moneyCard'),t=mc?mc.innerText:'';
         return {open:!sheetOpen()&&tab==='savings'&&!!p,tot:t.includes(money(Math.abs(f))),
           over:document.documentElement.scrollWidth>innerWidth||(p?[...p.querySelectorAll('*')]:[]).some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+.5})};})()""")
       R[f'tumes_{k}']=rc['open'] and rc['tot']
