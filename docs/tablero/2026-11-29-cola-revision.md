@@ -83,7 +83,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 
 ## B. Revisión va después de otro paso (22)
-- **P219** (1 dic 07:43Z, Wil «antes de la beta»): el Constructor hace el espacio y entrega la imagen lado a lado; la revisión mira la imagen.
+- **P219** (1 dic 07:43Z, Wil «antes de la beta»): el Constructor hace el espacio con su prueba; sin imagen para Wil (07:44:05Z, «dale aprobado»); después galería entera y revisión.
 - **K257** (1 dic 07:32Z, Wil «2. Antes de la beta»): el Constructor arregla (spec y código); después Revisión de matemática en xhigh.
 - **K258** (1 dic 07:32Z): con K257.
 - **K261** (1 dic 07:42Z, Wil «1. Asignar sola y preguntar»): el Constructor mide el costo, spec y código; después Revisión de matemática en xhigh.

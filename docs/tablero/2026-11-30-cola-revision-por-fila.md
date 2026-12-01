@@ -24,7 +24,7 @@ Columnas:
 | K233 | Las pruebas viejas de la corrida del 29 nov, la lista entera (35 filas; empezó con cuatro pruebas Python rojas) | No | Ninguno todavía | Espera el arreglo del Constructor |
 | K240 | De P196: la hoja «No alcanza» con gastos en cuenta196 (caso 6); dc9dd47c cierra mI a mK, pasan mL a mO | Sí | Revisión 3, después del arreglo | Espera el arreglo del Constructor |
 | K251 | «Lo de más va a» nombra D0 y no la deuda del plan, con un pago asignado (de K242) | Sí, xhigh | La Revisión de siempre, después del arreglo del Constructor | Informe entregado (1:22 a. m.): error en `moreTo`; espera el arreglo |
-| P219 | Más espacio entre «1 de 4 listos» y «Tu aguinaldo» en Hoy | No, es diseño (imagen lado a lado a 440, día y noche) | La revisión mira la imagen, después del Constructor | Wil «antes de la beta» (1:43 a. m.); espera al Constructor |
+| P219 | Más espacio entre «1 de 4 listos» y «Tu aguinaldo» en Hoy | No, es diseño (sin imagen para Wil, 1:44 a. m.) | La revisión y la galería, después del Constructor | Wil «antes de la beta» (1:43 a. m.); espera al Constructor |
 | K257 | «Tus intereses» sube al subir el pago con el interés editado a mano | Sí, xhigh | Revisión de matemática, después del arreglo | Votada «Antes de la beta» (1:32 a. m.); espera al Constructor |
 | K258 | Interés y póliza a mano después de pagos de antes del plan cuentan dos veces | Sí, xhigh | Revisión de matemática, con K257 | Votada con K257; espera al Constructor |
 | K261 | Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota | Sí, toca cifras | Revisión de matemática (xhigh), después del arreglo | Votada «Asignar sola y preguntar» (1:42 a. m.); espera al Constructor |
