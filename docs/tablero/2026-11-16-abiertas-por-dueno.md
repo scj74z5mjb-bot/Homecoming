@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 55 filas abiertas o en curso.
+Total: 56 filas abiertas o en curso.
 
 ## App (0)
 
@@ -63,11 +63,12 @@ Total: 55 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (5)
+## Directora (6)
 
 - K259: 12 lecturas en dólares difieren de la referencia ($1 a $24)
 - K260: «pagado el» con dos pagos de antes del plan da la fecha del primero
 - K262: El paso 4 y el paso 5 de Armá tu plan pueden nombrar deudas distintas
+- K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
