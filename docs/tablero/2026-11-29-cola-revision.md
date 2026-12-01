@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 08:21Z:** K258 sigue en la B, ahora detrás de la directora (dos lecturas del voto).
 - **1 dic 08:17Z:** Revisión 2 revisó K233 (tres commits e igual_color); K233 sigue en la B, detrás del Constructor. K263 entra a la A a las 08:18Z: la mide Revisión 2.
 - **1 dic 08:10Z:** punta c6617431 (10 de 10 commits comprobados). K251 y P219 pasan a la A. P194 (puntos 1, 4 y 5) y K252 (spec 6v8.120) siguen en la B: falta código o puntos del Constructor; Revisión 3 escribe la referencia de K252.
 - **1 dic 08:09Z:** K252 y K255 siguen en la B, detrás del Constructor (tarjeta 4 cerrada por la directora, por delegación de Wil).
@@ -94,7 +95,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K240** (1 dic 07:58Z, cumple en parte): el Constructor cierra mP, mQ y mR; después Revisión 3.
 - **P194** (1 dic 07:55Z, no cumple): el Constructor pone el cambio en v8/js/51-legal.js, arregla las tres pruebas y agrega el control del día de la subida; después Revisión 3.
 - **K257** (1 dic 07:32Z, Wil «2. Antes de la beta»): el Constructor arregla (spec y código); después Revisión de matemática en xhigh.
-- **K258** (1 dic 07:32Z): con K257.
+- **K258** (1 dic 08:21Z): el Constructor paró; espera a la directora (cruce y, si hace falta, tarjeta); después el Constructor y Revisión de matemática.
 - **K261** (1 dic 07:42Z, Wil «1. Asignar sola y preguntar»): el Constructor mide el costo, spec y código; después Revisión de matemática en xhigh.
 - **K252** (1 dic 08:09Z, tarjeta 4: la directora, por delegación de Wil, sigue con el voto): el Constructor sube spec y código; después la referencia de Revisión 3 y la xhigh, que mide los 2 de 85 de la regla 9.
 - **K255** (1 dic 07:32Z): con K252.
