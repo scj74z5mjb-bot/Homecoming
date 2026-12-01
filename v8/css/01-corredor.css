@@ -175,7 +175,7 @@ body{font-family:var(--cr-ui);background-color:var(--cr-hoja);
 #view #hoyCajitas .cajita{min-height:76px}
 #view .cr-hoja #stepsCard{background:none;padding:0;border-radius:0;margin:32px 0 0}
 #view #stepsCard h2{margin:0 0 12px}
-#view #stepsCard .steps-count{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;margin:0 0 4px;font:700 13px/18px var(--cr-num);color:var(--cr-ink)}
+#view #stepsCard .steps-count{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;margin:0 0 12px;font:700 13px/18px var(--cr-num);color:var(--cr-ink)}
 #view #stepsCard .steps-count .bar{height:6px;margin:0;background:var(--cr-track)}
 #view #stepsCard .steps-count .bar i{background:var(--cr-indigo)}
 #view #stepsCard .step-row{border:0;background:var(--cr-block);border-radius:24px;margin:0 0 12px;padding:0 20px}
