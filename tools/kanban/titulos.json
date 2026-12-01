@@ -469,5 +469,6 @@
  "K272": "Tu lista y el paso 5 dicen un mes antes que «Terminás»",
  "K273": "¿Y si…? dice «Más intereses» con un pago extra",
  "K274": "Espacio del project casi lleno: ¿se borran copias viejas?",
- "K275": "«Terminás» en el mes pasado con todas las deudas en cero"
+ "K275": "«Terminás» en el mes pasado con todas las deudas en cero",
+ "K276": "ysicuotas falla en 6 casos de «Gasto sorpresa»"
 }
