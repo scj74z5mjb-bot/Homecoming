@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 81 filas abiertas o en curso.
+Total: 80 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,8 +13,7 @@ Total: 81 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (53)
-- K293: v7106test.py, prueba de idioma que no conoce int_guess_onb
+## App · constructor v8 (52)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K270: k003 falla contra la v7.82
 - K271: v760d x6-01 falla (aire del paso 5 con dos cuotas)
