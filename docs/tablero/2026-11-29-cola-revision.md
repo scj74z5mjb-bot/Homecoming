@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 23 de 55 abiertas esperan un informe de Revisión.**
+**Total: 24 de 55 abiertas esperan un informe de Revisión.**
 - 2 la tienen como lo próximo.
 - 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **1 dic 07:43Z:** P219 entra a la B (Wil levantó el corte), detrás del Constructor.
 - **1 dic 07:42Z:** Wil votó K261 («1. Asignar sola y preguntar»); sigue en la B, detrás del Constructor. P219 no entra a la cola (espera a Wil por el corte).
 - **1 dic 07:33Z:** Wil votó K257 y K258 («2. Antes de la beta»): entran a la B, detrás del Constructor. K261: Revisión 2 entregó; pasa de la A a la B (espera la tarjeta).
 - **1 dic 07:32Z:** Wil votó K252 («1. Mes del día 1, sin comparar»). K252 y K255 siguen en la B, ahora detrás del Constructor.
@@ -81,7 +82,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (21)
+## B. Revisión va después de otro paso (22)
+- **P219** (1 dic 07:43Z, Wil «antes de la beta»): el Constructor hace el espacio y entrega la imagen lado a lado; la revisión mira la imagen.
 - **K257** (1 dic 07:32Z, Wil «2. Antes de la beta»): el Constructor arregla (spec y código); después Revisión de matemática en xhigh.
 - **K258** (1 dic 07:32Z): con K257.
 - **K261** (1 dic 07:42Z, Wil «1. Asignar sola y preguntar»): el Constructor mide el costo, spec y código; después Revisión de matemática en xhigh.
