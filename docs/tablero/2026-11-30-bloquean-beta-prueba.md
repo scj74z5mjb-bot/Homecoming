@@ -127,4 +127,4 @@ Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; l
 
 - Frenan la subida: 15 + 2 + 11 + 2 + 2 + 1 + 4 + 2 = 39.
 - No frenan: 24. Sin aclarar: 0.
-- Total: 38 + 25 = 63.
+- Total: 39 + 24 = 63.

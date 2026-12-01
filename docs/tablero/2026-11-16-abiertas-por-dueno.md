@@ -13,7 +13,7 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (43)
+## App · constructor v8 (42)
 - K269: mathcheck.py sin load()
 - K270: k003 falla contra la v7.82
 - K271: v760d x6-01 falla (aire del paso 5 con dos cuotas)
@@ -25,7 +25,6 @@ Total: 56 filas abiertas o en curso.
 - K266: «Empezás por» del paso 5 antes de «Listo» nombra otra deuda
 - K265: Pruebas y medidas que cargan estados sin load(): medir y pasar a load()
 - K258: Interés y póliza escritos a mano en «Ya pagué» cuentan dos veces con pagos de antes del plan
-- K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
@@ -92,7 +91,8 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (1)
+## Revisión (2)
+- K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 
 
