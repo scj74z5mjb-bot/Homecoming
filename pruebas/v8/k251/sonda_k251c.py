@@ -1,7 +1,8 @@
 """K251, tercera vuelta de la sonda. sonda_k251b.py miró Hoy, Deudas, Tu plata, Progreso y la hoja del mes; f5Base también lo usan
 targetDebt/wiOrder (¿Y si…?) y renderWiz (Armá tu plan). Esta vuelta, en los mismos 84 estados (ENTRADA=k251.json):
   sin      ¿Y si…? (las 4 preguntas con su monto de fábrica) y Armá tu plan paso por paso hasta el 5, con f5Base SIN K242 contra la app tal cual
-  control  en los primeros 10 estados, f5Base con los saldos ×2 (window.__k251mut): si esas pantallas no cambian, la sonda no ve f5Base
+  control  en los primeros 10 estados, f5Base con la primera deuda con saldo al 1 % (window.__k251mut; ×2 a todas no cambia el orden y no servía):
+           si esas pantallas no cambian, la sonda no ve f5Base
 Uso (desde pruebas/): CHROME=… APPDIR=<carpeta app> ENTRADA=k251.json python3 v8/k251/sonda_k251c.py (SALIDA=archivo.json). Sale 1 si «sin» cambia
 algo o si el control no cambia nada.
 """
@@ -13,7 +14,7 @@ import _c116 as C  # noqa: E402
 APP = os.environ.get('APPDIR'); RELOJ = '2026-11-13T10:00:00-06:00'
 PATCH = r"""()=>{if(window.__k251c)return;window.__k251c=1;
  const o=f5Base;window.f5Base=function(...a){let r;if(!window.__k251sin)r=o(...a);else{const k=window.__k242;window.__k242=false;try{r=o(...a)}finally{window.__k242=k}}
- return window.__k251mut?r.map(d=>({...d,balance:d.balance*2})):r};}"""
+ if(!window.__k251mut)return r;let k=0;return r.map(d=>d.balance>.005&&!k++?{...d,balance:cents(d.balance*.01)}:d)};}"""
 TXT = "()=>{const s=document.querySelector('.sheet.open')||document.querySelector('.wiz');return s?(s.innerText||'').replace(/\\s+/g,' '):''}"
 
 
@@ -29,7 +30,9 @@ async def pantallas(pg):
         out['wiz_%s' % st] = await pg.evaluate(TXT)
         if st is None or st >= 5:
             break
-        bt = pg.locator('.wiz [data-action=wiz-next]').first
+        bt = pg.locator('.wiz [data-action=wiz-choose]').first
+        if not await bt.count():
+            bt = pg.locator('.wiz [data-action=wiz-next]').first
         if not await bt.count():
             break
         await bt.click(); await C.esperar(pg, 400)
