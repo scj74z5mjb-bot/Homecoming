@@ -12,6 +12,11 @@ Casos:
   c         (punto 3) ₡5,000 con ₡0 escrito y «Sí, era todo»: el fin del mes ₡359,129.72 y julio de 2028; apagado, ₡348,524 y junio de 2028.
   c_dolares (punto 3) la tarjeta en dólares, $3,535.24, $250 al mes: $50 con $0 y «Sí»: fin $3,591.30; apagado, $3,485.24.
   k267      control (6v8.121 punto 9): ₡5,000 con ₡0 y «No»: con y sin las tres, ₡339,129.72 y mayo de 2028, y #pOver dice «la deuda sube».
+Casos dirigidos de Revisión 3 (revision/2026-12-01-k280-reglaY/guiones/dirigidos.py, hallazgo H1; copiados con su cuenta), solo con la regla prendida:
+  t1_centimos (punto 3, borde) tarjeta ₡353,520: ₡10,605.80 con ₡0 y «Sí»: fin ₡353,519.80 y «la deuda sube» (comparado en céntimos daría ₡342,914.20).
+  t2_poliza   (punto 3, póliza) préstamo ₡500,000 al 24 %, cuota y pago al mes ₡12,000, póliza ₡3,000: ₡12,500 con ₡0: fin ₡500,500.
+  t3_poliza   (punto 1, póliza) el préstamo con cuota ₡15,000: ₡8,000 con ₡0 y «No»; después ₡4,500: la hoja sigue con «la deuda sube».
+  t4_mes      (punto 2, solo este mes) «Ya pagué» con fecha 20 oct por lo que pide octubre y ₡0 escrito: la misma línea con y sin __k282.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k280.py · APPDIR= otra app · SOLO=b,c · Imprime JSON por caso y «k280: N de M
 casos». Sale con 1 si algo falla. No comprobado en iPhone."""
 import asyncio, json, os, sys
@@ -56,10 +61,59 @@ async def correr(b, nombre, apagado):
 def sube(h): return bool(h['over']) and 'la deuda sube' in h['over']
 def justo(h): return bool(h['hint']) and 'cubre justo' in h['hint']
 
+G = "(id)=>{const e=document.getElementById(id);return e?(e.innerText||e.textContent||'').replace(/\\s+/g,' ').trim():''}"
+FIN = "(b)=>{S.budget=b;const ds=S.debts,g=goneSum(ds,b),E=f5Base(ds,b,S.method,g),F=monthEnd(ds,b,S.method,undefined,E,g);return F&&{bal:F.bal[0],ii:F.ii[0],fila:monthPayments().map(x=>[x.amount,!!x.paid])}}"
+def prestamo(mn=15000.0, budget=30000): return C.estado([C.deuda('v', 'Préstamo', 'loan', 500000.0, mn, 20, apr=24, ins=3000.0)], [], budget=budget, startAt='2026-10-01')
+async def abrir_hoja(pg):
+    await pg.evaluate("()=>{closeSheet&&closeSheet(true);tab='today';render(true);shPay('v')}")
+    await pg.wait_for_selector('#sheet [data-action=pay-confirm]', state='visible'); await C.esperar(pg, 400)
+async def anotar2(pg, tot, interes, si, ins=None):
+    await abrir_hoja(pg); await C.llenar(pg, '#pTotal', str(tot)); await C.esperar(pg, 300)
+    if interes is not None or ins is not None:
+        await pg.click('#sheet details.yp-more summary'); await C.esperar(pg, 300)
+        if interes is not None: await C.llenar(pg, '#pInt', str(interes)); await C.esperar(pg, 250)
+        if ins is not None: await C.llenar(pg, '#pIns', str(ins)); await C.esperar(pg, 250)
+    vis = {'over': await pg.evaluate(G, 'pOver'), 'hint': await pg.evaluate(G, 'pHint')}
+    await pg.click('#sheet [data-action=pay-confirm]'); await C.esperar(pg, 1200)
+    preg = await pg.evaluate("(si)=>{const b=[...document.querySelectorAll('#sheet.open [data-action=pay-all]')];const x=b.find(e=>e.dataset.v===(si?'1':'0'));if(!x)return false;x.click();return true}", si)
+    await C.esperar(pg, 1200); await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await C.esperar(pg, 300)
+    g = await pg.evaluate("()=>{const p=S.payments[S.payments.length-1];return p&&{total:p.total,interest:p.interest,ins:p.ins,date:p.date}}")
+    return vis, preg, g
+
+async def dirigidos(b, cuales):
+    """Los cuatro casos de Revisión 3 (dirigidos.py), con su cuenta; cada uno falla con su mutante (K281 en céntimos, K281 sin póliza, K280 sin póliza, K282 sin «solo este mes»)."""
+    res = {}
+    if 't1_centimos' in cuales:
+        ctx, pg, errs = await C.abrir(b, est(353520.0), reloj=RELOJ, carpeta=APPDIR, fijo=True)
+        vis, preg, g = await anotar2(pg, 10605.8, 0, True); f = await pg.evaluate(FIN, 25000)
+        res['t1_centimos'] = (bool(preg and g['interest'] == 0 and f and abs(f['bal'] - 353519.80) < .005 and 'la deuda sube' in vis['over'] and not errs), dict(vis=vis, guardado=g, plan=f, errs=errs[:3])); await ctx.close()
+    if 't2_poliza' in cuales:
+        ctx, pg, errs = await C.abrir(b, prestamo(12000.0, 12000), reloj=RELOJ, carpeta=APPDIR, fijo=True)
+        vis, preg, g = await anotar2(pg, 12500, 0, True, ins=3000); f = await pg.evaluate(FIN, 12000)
+        res['t2_poliza'] = (bool(g['interest'] == 0 and g['ins'] == 3000 and f and f['fila'] and f['fila'][0][1] and abs(f['bal'] - 500500) < .005 and not errs), dict(vis=vis, guardado=g, plan=f, errs=errs[:3])); await ctx.close()
+    if 't3_poliza' in cuales:
+        ctx, pg, errs = await C.abrir(b, prestamo(), reloj=RELOJ, carpeta=APPDIR, fijo=True)
+        v1, p1, g1 = await anotar2(pg, 8000, 0, False, ins=3000)
+        await abrir_hoja(pg); await C.llenar(pg, '#pTotal', '4500'); await C.esperar(pg, 400)
+        v2 = {'over': await pg.evaluate(G, 'pOver'), 'ins': await pg.evaluate("()=>$('pIns')?num('pIns'):null"), 'key': await pg.evaluate("()=>payInt(S.debts[0],numK('pTotal'),$('pIns')?numK('pIns'):0).key")}
+        res['t3_poliza'] = (bool(g1['interest'] == 0 and g1['ins'] == 3000 and v2['ins'] == 0 and 'la deuda sube' in v2['over'] and v2['key'] == 'pay_int_over' and not errs), dict(primero=g1, segundo=v2, errs=errs[:3])); await ctx.close()
+    if 't4_mes' in cuales:
+        out = {}
+        for nom, init in (('con', ()), ('sin282', ('window.__k282=false;',))):
+            ctx, pg, errs = await C.abrir(b, est(353520.0), reloj=RELOJ, carpeta=APPDIR, init=init, fijo=True)
+            await abrir_hoja(pg); await pg.click('#sheet details.yp-more summary'); await C.esperar(pg, 300)
+            await pg.fill('#pDate', '2026-10-20'); await pg.dispatch_event('#pDate', 'input'); await pg.dispatch_event('#pDate', 'change'); await C.esperar(pg, 400)
+            pend = await pg.evaluate("()=>payInt(S.debts[0],0,0,'2026-10').pend")
+            await C.llenar(pg, '#pTotal', str(pend)); await C.esperar(pg, 300); await C.llenar(pg, '#pInt', '0'); await C.esperar(pg, 300)
+            out[nom] = dict(pend=pend, fecha=await pg.evaluate("()=>$('pDate').value"), hint=await pg.evaluate(G, 'pHint'),
+                            key=await pg.evaluate("()=>payInt(S.debts[0],numK('pTotal'),0,'2026-10').key"), errs=errs[:3]); await ctx.close()
+        res['t4_mes'] = (bool(out['con']['fecha'] == '2026-10-20' and out['con']['hint'] == out['sin282']['hint'] and out['con']['key'] == 'pay_int_eq' and not out['con']['errs']), out)
+    return res
+
 async def main():
     res = {'app': APPDIR}; malos = []; casos = 0
     def caso(n, ok, d): nonlocal casos; casos += 1; ok = bool(ok); res[n] = dict(ok=ok, **d); (malos.append(n) if not ok else None); print(n, json.dumps(res[n], ensure_ascii=False))
-    todos = ['b', 'a1', 'a1_bajo', 'a1_campo', 'c', 'c_dolares', 'k267']; solo = C.SOLO or todos
+    todos = ['b', 'a1', 'a1_bajo', 'a1_campo', 'c', 'c_dolares', 'k267']; dirs = ['t1_centimos', 't2_poliza', 't3_poliza', 't4_mes']; solo = C.SOLO or (todos + dirs)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
         for n in todos:
@@ -81,6 +135,8 @@ async def main():
                 ok = fin(pc, 339129.72) and fin(ps, 339129.72) and 'mayo de 2028' in pc['lbl'] and sube(hc) and sube(hs)
             ok = ok and not con['errs'] and not sin['errs']
             caso(n, ok, dict(con=con, sin=sin))
+        if any(n in solo for n in dirs):
+            for n, (ok, d) in (await dirigidos(b, [n for n in dirs if n in solo])).items(): caso(n, ok, d)
         await b.close()
     print(f'k280: {casos - len(malos)} de {casos} casos' + (' · fallan ' + ', '.join(malos) if malos else ''))
     sys.exit(1 if malos else 0)
