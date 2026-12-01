@@ -13,7 +13,7 @@ Total: 56 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (44)
+## App · constructor v8 (43)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K269: mathcheck.py sin load()
 - K270: k003 falla contra la v7.82
@@ -55,7 +55,6 @@ Total: 56 filas abiertas o en curso.
 - K241: LEEME de cuenta196 con números viejos (P196)
 - K217: Subir la prueba nueva de K188 y el renglón 166 del LEEME
 - K245: Detalles de K229, K230 y K244 (LEEME, mensaje, 6v8.111 y 6v8.112)
-- K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
 - P219: Hoy: más espacio entre «1 de 4 listos» y la tarjeta «Tu aguinaldo»
 - K263: Paso 5 con pago a medias: «Este mes pagás» suma la fila entera y la fila dice solo lo que falta
 - K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
@@ -94,7 +93,8 @@ Total: 56 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (3)
+- K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 
