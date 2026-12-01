@@ -127,7 +127,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## B. Revisión va después de otro paso (28)
 
-- **K287** (1 dic 22:30:23Z, Wil «2. Sumarlo al saldo el día 1»): el Constructor escribe el borrador del spec; tarjeta de convenciones a Wil; construcción y referencia aparte; después la Revisión de matemática (xhigh).
+- **K287** (1 dic 22:30:23Z, Wil «2. Sumarlo al saldo el día 1»): borrador del spec hecho; esperan tres tarjetas de convenciones a Wil (preguntas 5, 6 y 7, 22:35Z); construcción y referencia aparte; después la Revisión de matemática (xhigh).
 - **K280, K281 y K282**: detrás de K287.
 - **K283** (1 dic 22:31:25Z, Wil «según tus pagos»): el Constructor, después del borrador de K287; después Revisión 2.
 - **K279** (1 dic 16:03Z, céntimos de K257): el Constructor; después la Revisión de matemática.
