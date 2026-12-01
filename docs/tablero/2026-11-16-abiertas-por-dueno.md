@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 50 filas abiertas o en curso.
+Total: 49 filas abiertas o en curso.
 
 ## App (0)
 
@@ -75,12 +75,11 @@ Total: 50 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (5)
+## Revisión (4)
 
 
 
 K063 quedó medida (21:27Z); lo siguiente es la tanda 3 de K157 con la corrida de cierre. Su otra tarea es revisar la galería entera de la punta de lni42k, y para eso espera al constructor (29 nov 03:24Z, según la directora).
-- K246: solo_polizas: «unos 4 meses» contra 5 de simulate (K244)
 - K240: Prueba de la hoja «No alcanza por» con gastos (P196)
 - K242: El mes suma el plan con el pago de la bienvenida (Wil 00:46:48Z), arreglo A
 - K236: «Terminás todo este mes.» con una fila que no termina (H1)
