@@ -1,6 +1,6 @@
 // spec 6v8.50 (Wil 20 nov 06:48:46Z y 06:50:34Z): «Datos de ejemplo» solo donde prueba Wil. La escribió quien construye.
-// Qué mide, a 440 y 320, de día y de noche, en cinco lugares (beta-prueba, beta, producción, localhost y file:):
-//  A · la bienvenida trae «Ver con datos de ejemplo» (onb-demo) solo en beta-prueba, localhost y file:; «Empezar» (onb-next) siempre (control).
+// Qué mide, a 440 y 320, de día y de noche, en siete lugares (beta-prueba, el proto de Wil, otra rama de Netlify, beta, producción, localhost y file:):
+//  A · la bienvenida trae «Ver con datos de ejemplo» (onb-demo) solo en beta-prueba, proto-v8-wil (6v8.50 punto 6), localhost y file:; «Empezar» (onb-next) siempre (control).
 //  B · Ajustes trae la fila «Datos de ejemplo» (more) solo en esos tres; «Ver el recorrido otra vez» (tour) siempre (control).
 //  C · en la beta y en producción, un toque a un botón demo-load que aparezca igual no carga el ejemplo.
 //  D · nada se sale a lo ancho y la página no tira errores.
@@ -14,6 +14,8 @@ const fallas = []; const cuenta = {}; let casos = 0;
 const ok = (regla, c, m) => { casos++; cuenta[regla] = cuenta[regla] || [0, 0]; cuenta[regla][1]++; if (c) cuenta[regla][0]++; else fallas.push(regla + ' · ' + m); };
 const LUGARES = [
   ['beta-prueba', 'beta-prueba--nacatamal.netlify.app', true],
+  ['proto de Wil', 'proto-v8-wil--nacatamal.netlify.app', true],   // 6v8.50 punto 6 (Wil 1 dic 21:25:21Z)
+  ['otra rama', 'proto-otra--nacatamal.netlify.app', false],          // control: solo el proto de Wil
   ['beta', 'beta--nacatamal.netlify.app', false],
   ['producción', 'nacatamal.netlify.app', false],
   ['localhost', 'localhost', true],
