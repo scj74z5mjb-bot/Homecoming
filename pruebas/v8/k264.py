@@ -38,6 +38,7 @@ if MUT == 'L':  # R1 de Revisión 3: el mes 2 desde los saldos del fin del mes 1
     _s = _s.replace(_a, 'const h4=[],FL={...F,bal:F.bal.map((b,i)=>Math.max(0,cents(b-advP(ds[i],localISO().slice(0,7)))))},Q4=simulate(ds,budget,method,{first:FL,hits:h4})')
     open(_h, 'w', encoding='utf-8').write(_s); APP = os.path.join(_d, 'app')
 INIT = ('window.__k264=false',) if os.environ.get('K264') == '0' else ()
+if os.environ.get('K264H1') == '0': INIT += ('window.__k264h1=false',)   # 6v8.124 punto 9: con esto, el caso cero y el barrido fallan
 SOLO = os.environ.get('SOLO', '')
 R13 = '2026-11-13T10:00:00-06:00'; R1 = '2026-12-01T10:00:00-06:00'
 def carga(n): return json.load(open(os.path.join(AQUI, *n), encoding='utf-8'))
@@ -45,13 +46,13 @@ def carga(n): return json.load(open(os.path.join(AQUI, *n), encoding='utf-8'))
 # por cada pago al mes: «Terminás» como AAAA-MM con la regla puesta (m) y con window.__k264 = false (m0), por dónde salió y el mes real
 JS = r"""([e,bs])=>{const fin=(n)=>{const [y,mm]=localISO().slice(0,7).split('-').map(Number);const t=y*12+mm-1+n;return Math.floor(t/12)+'-'+String(t%12+1).padStart(2,'0')};const finq=(q)=>(!q||!Number.isFinite(q.m))?null:fin(calN(q.m,q.sh||0));
 localStorage.setItem(KEY,JSON.stringify(e));load();bgBoot();capTexts();if(S.onboarded&&dropOnb())save(true);const mt=S.method||'snowball',ds=S.debts;
-const live=ds.filter(d=>!d.gone&&d.balance>.005);if(!live.length)return [];const mh=live.reduce((t,d)=>t+dueMin(d),0),sb=live.reduce((t,d)=>t+d.balance,0),mb=monthBase(ds).filter(d=>!d.gone&&d.balance>.005).reduce((t,d)=>t+dueMin(d),0);
+const live=ds.filter(d=>!d.gone&&d.balance>.005);const mh=live.reduce((t,d)=>t+dueMin(d),0),sb=live.reduce((t,d)=>t+d.balance,0),mb=monthBase(ds).filter(d=>!d.gone&&d.balance>.005).reduce((t,d)=>t+dueMin(d),0);
 const lista=[...new Set([...(bs||[]),mh,mh+1000,2*mh,mh+.1*sb,mb-.5,mb-.26,mb-.01,mb,S.budget].map(x=>Math.round(x*100)/100))].filter(x=>x>0);const out=[],k0=window.__k264;
 const D2=(b)=>{const D=d1State(ds,b);return !!((D.mode==='covered'&&D.A.length)||(D.att.length&&window.__k179===false))};const pe=(b,R,mp,off)=>{window.__k264=off?false:k0;try{return planEndQ(ds,b,mt,R,mp)}finally{window.__k264=k0}};
 const c6=mh-1>0?mh-1:null;if(c6){S.budget=c6;out.push({c6:true,plan:!!plan().ok});}
 for(const b of lista){S.budget=b;const R=simulate(ds,b,mt);if(!R.ok)continue;const mp=monthPayments(ds,b,mt),q=pe(b,R,mp,false),q0=pe(b,R,mp,true);window.__k264=false;const mp0=monthPayments(ds,b,mt);window.__k264=k0;const hoy=JSON.stringify(mp)===JSON.stringify(mp0);
  let real=null;const g=goneSum(ds,b),E=f5Base(ds,b,mt,g),F=monthEnd(ds,b,mt,undefined,E,g);if(F&&F.bal){const tot=F.bal.reduce((t,x)=>t+Math.max(0,x),0);if(tot<=.005)real=fin(calN(1,0));else{const r=simulate(ds.map((d,i)=>({...d,balance:Math.max(0,F.bal[i])})),b,mt);if(r.ok)real=fin(calN(1+r.months,0));}}
- out.push({b,orig:(bs||[]).some(x=>Math.abs(x-b)<.001),ven:b<mb-.001,m:finq(q),m0:finq(q0),k264:!!(q&&q.k264),k252:!!(q&&q.k252),k252_0:!!(q0&&q0.k252),real,hoy,f2:D2(b),dist:Math.round((mb-b)*100)/100});}
+ out.push({b,mq:q&&Number.isFinite(q.m)?q.m:null,vivas:live.length,orig:(bs||[]).some(x=>Math.abs(x-b)<.001),ven:b<mb-.001,m:finq(q),m0:finq(q0),k264:!!(q&&q.k264),k252:!!(q&&q.k252),k252_0:!!(q0&&q0.k252),real,hoy,f2:D2(b),dist:Math.round((mb-b)*100)/100});}
 return out}"""
 
 
@@ -106,18 +107,35 @@ async def caso(b):
     return ok
 
 
+async def cero(b):
+    """6v8.124 punto 9 (H1 del revisor de Revisión 3): el caso 2113 de los 535 (todo en $0 al abrirlo, un adelanto de diciembre), con $7, $7.50
+    y $7.99 al mes, reloj 13 nov: «Terminás» sale por K264 y es diciembre (m = 2: el mes 1 y el plan desde F.bal), nunca antes de este mes; con
+    window.__k264h1 = false sale m = 0, el mes pasado."""
+    c = [x for x in carga(('k252', 'casos_h2_535.json')) if x['j'] == 2113][0]
+    ctx, pg, errs = await pagina(b, R13); malos = []; n = 0
+    for bud in (7, 7.5, 7.99):
+        for x in await pg.evaluate(JS, [dict(c['estado'], budget=bud, lang='es', theme='light'), [bud]]):
+            if x.get('c6') or abs(x['b'] - bud) > .001: continue
+            n += 1; print('cero', json.dumps({k: x[k] for k in ('b', 'mq', 'm', 'm0', 'real', 'k264', 'vivas')}), flush=True)
+            if not x['k264'] or x['mq'] is None or x['mq'] < 1 or x['m'] != '2026-12' or x['m'] != x['real']: malos.append(x['b'])
+    assert not errs, errs[:3]
+    await ctx.close()
+    return n == 3 and not malos
+
+
 async def barrido(b):
     ok = True
     for nom, reloj, estados, *ini in conjuntos():
         ctx, pg, errs = await C.abrir(b, None, reloj=reloj, carpeta=APP, fijo=True, init=INIT + (ini[0] if ini else ()))
         t = dict(pares=0, con_real=0, a_real=0, cambia=0, cambia_fuera=0, real_movida=0, cambia_orig_estados=0, directo_despues=0, directo_antes=0,
                  dentro_despues=0, dentro_antes=0, a_sin_mes=0, de_sin_mes=0, sin_k264_cambia=0, hoy_distinto=0, c6=0, c6_con_plan=0, f2=0, f2_cambia=0,
-                 antes_orig=0, antes_de_k252=0, antes_real=0, antes_lejos_sin_k252=0); ej = []
+                 antes_orig=0, antes_de_k252=0, antes_real=0, antes_lejos_sin_k252=0, sin_vivas=0, m_bajo=0, m_bajo_sin_k264=0); ej = []
         for i, L in enumerate(await correr(pg, estados)):
             orig = False
             for x in L:
                 if x.get('c6'): t['c6'] += 1; t['c6_con_plan'] += x['plan']; continue
-                t['pares'] += 1; t['hoy_distinto'] += not x['hoy']
+                t['pares'] += 1; t['hoy_distinto'] += not x['hoy']; t['sin_vivas'] += not x['vivas']
+                if x['mq'] is not None and x['mq'] < 1: t['m_bajo' if x['k264'] else 'm_bajo_sin_k264'] += 1   # 6v8.124 punto 9: nunca antes de este mes
                 if x['f2']: t['f2'] += 1; t['f2_cambia'] += x['m'] != x['m0']
                 if x['m'] != x['m0']:
                     if not x['k264']: t['sin_k264_cambia'] += 1
@@ -143,7 +161,7 @@ async def barrido(b):
             ok = ok and t['f2'] > 0 and t['f2_cambia'] == 0; continue
         ok = (ok and t['a_real'] == t['con_real'] and t['cambia_fuera'] == 0 and t['real_movida'] == 0 and t['cambia'] > 0 and t['sin_k264_cambia'] == 0
               and t['hoy_distinto'] == 0 and t['c6_con_plan'] == 0 and t['f2_cambia'] == 0 and t['a_sin_mes'] == 0
-              and t['antes_orig'] == 0 and t['antes_lejos_sin_k252'] == 0)
+              and t['antes_orig'] == 0 and t['antes_lejos_sin_k252'] == 0 and t['m_bajo'] == 0)
         if nom == '535 (1 dic)': ok = ok and t['cambia_orig_estados'] == 10
         if nom == '398 (13 nov)': ok = ok and t['cambia_orig_estados'] == 1
     if os.environ.get('ANTES'):
@@ -176,7 +194,7 @@ async def k252(b):
 
 async def main():
     from playwright.async_api import async_playwright
-    casos = [('caso', caso), ('barrido', barrido), ('k252', k252)]
+    casos = [('caso', caso), ('cero', cero), ('barrido', barrido), ('k252', k252)]
     if SOLO: casos = [c for c in casos if c[0] in SOLO.split(',')]
     pasan = []
     async with async_playwright() as p:
