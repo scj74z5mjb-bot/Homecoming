@@ -6,10 +6,15 @@ herramientas/fecha_legal.py se corre en una copia de la app (nunca en app/):
              terminos.html «Versión del 4 de diciembre de 2026»; privacy.html y terms.html «Version of December 4, 2026»; sin «[fecha]» ni «[date]»
   setiembre  otra vez sobre la misma copia, 2026-09-15: «15 de setiembre de 2026» / «September 15, 2026» (se puede correr de nuevo)
   rearmado   (Revisión 3, 1 dic, hallazgo 1) la copia lleva también v8/ y herramientas/armar_v8.py: después de la herramienta,
-             `armar_v8.py --comprobar` da 0 (la fecha quedó en v8/js/51-legal.js igual que en index.html), rearmar la capa da 0 y la
-             hoja sigue con «15 de setiembre de 2026»; y con un pie que no calza la herramienta no escribe ningún archivo (hallazgo 4)
+             `armar_v8.py --comprobar` da 0 (la fecha quedó en v8/js/51-legal.js igual que en index.html). Después, como el día de la
+             subida, la herramienta sin carpeta desde la raíz de la copia (2026-10-20); se vacía la capa de index.html y se arma de verdad
+             (segunda vuelta, hallazgo 8); `--comprobar` da 0, LEGAL_DIA queda una vez en index.html y en la capa, y la hoja dice
+             «20 de octubre de 2026» / «October 20, 2026»; y con un pie que no calza la herramienta no escribe ningún archivo (hallazgo 4)
+  otra_copia (segunda vuelta, hallazgo 6) una copia de la app con otro nombre (app-prueba, al lado de app/ y v8/): la herramienta no escribe
+             nada (ni la copia, ni app/, ni la capa) y lo dice; con un enlace app-enlace → app, escribe app/ y su capa, y `--comprobar` da 0
 Mutantes: MUTANTE=1 escribe la fecha en español también en inglés (hace fallar diciembre y setiembre); MUTANTE=2 deja
-v8/js/51-legal.js sin P194, como estaba hasta el 1 dic (hace fallar rearmado).
+v8/js/51-legal.js sin P194, como estaba hasta el 1 dic (hace fallar rearmado); MUTANTE=3 corre la herramienta sin la regla de la
+carpeta «app» (hace fallar otra_copia).
 Uso (desde pruebas/): CHROME=… python3 v8/fechalegal.py   (APPDIR=carpeta de la app). Usa assert; solo Chromium; no comprobado en iPhone.
 """
 import os, re, shutil, subprocess, sys, tempfile
@@ -54,8 +59,14 @@ async def hoja(b, carpeta, lang):
     return t, errs[:3]
 
 
-def poner(dia):
-    r = subprocess.run([sys.executable, HERR, dia, COPIA], capture_output=True, text=True)
+if MUT == '3':
+    h = open(HERR, encoding='utf-8').read(); k = "    if os.path.basename(app) != 'app':"
+    assert h.count(k) == 1, 'el mutante 3 no aplicó'
+    h = h.replace(k, "    if False:"); HERR = os.path.join(TMP, 'herramientas', 'fecha_legal_m3.py'); open(HERR, 'w', encoding='utf-8').write(h)
+
+
+def poner(dia, carpeta=COPIA, cwd=None):
+    r = subprocess.run([sys.executable, HERR, dia] + ([carpeta] if carpeta else []), capture_output=True, text=True, cwd=cwd)
     return r.returncode, (r.stdout + r.stderr).strip()[-300:]
 
 
@@ -92,9 +103,14 @@ def armar(*a):
 
 
 async def rearmado(b):
-    c1 = armar('--comprobar'); c2 = armar(); c3 = armar('--comprobar')
-    es, e1 = await hoja(b, COPIA, 'es')
-    capa = open(CAPA, encoding='utf-8').read().count("const LEGAL_DIA = '2026-09-15';")
+    c1 = armar('--comprobar')
+    raiz = poner('2026-10-20', None, TMP)  # el día de la subida: sin carpeta, desde la raíz (hallazgo 8)
+    p = os.path.join(COPIA, 'index.html'); s = open(p, encoding='utf-8').read(); i = s.index('/*v8:js:inicio*/') + len('/*v8:js:inicio*/'); j = s.index('/*v8:js:fin*/')
+    open(p, 'w', encoding='utf-8').write(s[:i] + s[j:])  # capa vacía: el armado tiene que escribirla de verdad desde v8/js
+    vacia = armar('--comprobar'); c2 = armar(); c3 = armar('--comprobar')
+    es, e1 = await hoja(b, COPIA, 'es'); en, e1b = await hoja(b, COPIA, 'en'); e1 = e1 + e1b
+    capa = open(CAPA, encoding='utf-8').read().count("const LEGAL_DIA = '2026-10-20';")
+    app_dia = open(p, encoding='utf-8').read().count("const LEGAL_DIA = '2026-10-20';")
     # hallazgo 4: un pie que no calza (terms.html a mano) y la herramienta no escribe nada
     p = os.path.join(COPIA, 'terms.html'); t0 = open(p, encoding='utf-8').read()
     open(p, 'w', encoding='utf-8').write(re.sub(r'<p class="ver">[^<]*</p>', '<p class="ver">Version: hecha a mano</p>', t0, count=1))
@@ -104,18 +120,34 @@ async def rearmado(b):
     igual = all(open(os.path.join(COPIA, f), encoding='utf-8').read() == v for f, v in antes.items()) and open(CAPA, encoding='utf-8').read() == antes_capa
     open(p, 'w', encoding='utf-8').write(t0)
     code2, out2 = poner('2026-02-30')
-    return {'comprobar_antes': c1, 'armar': c2, 'comprobar_despues': c3, 'hoja_es': es, 'capa_con_fecha': capa, 'pie_malo': [code, out], 'fecha_mala': [code2, out2],
-            'ok_comprobar_antes': c1[0] == 0, 'ok_armar': c2[0] == 0 and c3[0] == 0,
-            'ok_hoja_sigue': es == 'Versión del 15 de setiembre de 2026', 'ok_capa': capa == 1,
+    return {'comprobar_antes': c1, 'desde_la_raiz': raiz, 'con_capa_vacia': vacia, 'armar': c2, 'comprobar_despues': c3, 'hoja_es': es, 'hoja_en': en,
+            'capa_con_fecha': capa, 'app_con_fecha': app_dia, 'pie_malo': [code, out], 'fecha_mala': [code2, out2],
+            'ok_comprobar_antes': c1[0] == 0, 'ok_desde_la_raiz': raiz[0] == 0, 'ok_capa_vacia_se_nota': vacia[0] != 0, 'ok_armar': c2[0] == 0 and c3[0] == 0,
+            'ok_hoja_sigue': es == 'Versión del 20 de octubre de 2026' and en == 'Version of October 20, 2026', 'ok_capa': capa == 1 and app_dia == 1,
             'ok_pie_malo_no_escribe': code != 0 and igual and 'No escribí nada' in out,
             'ok_fecha_mala': code2 != 0 and 'no es una fecha que exista' in out2 and 'Traceback' not in out2,
             'errores': e1}
+
+
+async def otra_copia(b):
+    otra = os.path.join(TMP, 'app-prueba'); shutil.copytree(COPIA, otra)
+    fs = lambda c: {f: open(os.path.join(c, f), encoding='utf-8').read() for f in ('index.html', 'privacidad.html', 'terminos.html', 'privacy.html', 'terms.html')}
+    antes, antes_otra, antes_capa = fs(COPIA), fs(otra), open(CAPA, encoding='utf-8').read()
+    code, out = poner('2026-11-11', otra)
+    igual = fs(COPIA) == antes and fs(otra) == antes_otra and open(CAPA, encoding='utf-8').read() == antes_capa
+    enl = os.path.join(TMP, 'app-enlace'); os.symlink(COPIA, enl)
+    code2, out2 = poner('2026-11-12', enl); c = armar('--comprobar')
+    dia = open(os.path.join(COPIA, 'index.html'), encoding='utf-8').read().count("const LEGAL_DIA = '2026-11-12';") + open(CAPA, encoding='utf-8').read().count("const LEGAL_DIA = '2026-11-12';")
+    es, e1 = await hoja(b, COPIA, 'es')
+    return {'copia': [code, out], 'enlace': [code2, out2], 'comprobar': c, 'hoja_es': es,
+            'ok_copia_no_escribe': code != 0 and igual and 'No escribí nada' in out, 'ok_enlace': code2 == 0 and dia == 2 and c[0] == 0,
+            'ok_hoja': es == 'Versión del 12 de noviembre de 2026', 'errores': e1}
 
 
 if __name__ == '__main__':
     try:
         C.correr([('marcada', marcada), ('diciembre', caso('2026-12-04', '4 de diciembre de 2026', 'December 4, 2026')),
                   ('setiembre', caso('2026-09-15', '15 de setiembre de 2026', 'September 15, 2026')),
-                  ('rearmado', rearmado)], 'fechalegal')
+                  ('rearmado', rearmado), ('otra_copia', otra_copia)], 'fechalegal')
     finally:
         shutil.rmtree(TMP, ignore_errors=True)

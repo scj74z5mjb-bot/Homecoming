@@ -6,6 +6,7 @@ Uso (desde la raíz del repo): python3 herramientas/fecha_legal.py AAAA-MM-DD [c
 - privacidad.html y terminos.html: «Versión del 1 de diciembre de 2026»; privacy.html y terms.html: «Version of December 1, 2026».
   Los meses son los de month_names de la app (español con «setiembre»). Se puede correr otra vez con otra fecha.
 - Revisa los seis archivos antes de escribir: si uno no calza, no escribe ninguno (hallazgo 4).
+- La carpeta tiene que llamarse app (se mira con realpath): con una copia o un enlace con otro nombre no escribe nada (segunda vuelta, hallazgo 6).
 Después hay que subir el caché de app/sw.js (regla 3) y correr pruebas/v8/fechalegal.py y pruebas/v8/legal.cjs.
 """
 import datetime, os, re, sys
@@ -21,7 +22,9 @@ def main():
         d = datetime.date.fromisoformat(sys.argv[1])
     except ValueError:
         sys.exit(f'{sys.argv[1]} no es una fecha que exista (AAAA-MM-DD). No escribí nada.')
-    app = sys.argv[2] if len(sys.argv) > 2 else 'app'
+    app = os.path.realpath(sys.argv[2] if len(sys.argv) > 2 else 'app')
+    if os.path.basename(app) != 'app':  # Revisión 3, 1 dic, segunda vuelta, hallazgo 6: con otra carpeta (una copia o un enlace) escribía la capa de la app del repo
+        sys.exit(f'No escribí nada: la carpeta de la app tiene que llamarse «app», con v8/ al lado (la del repo o una copia entera); {app} no.')
     es = f'{d.day} de {ES[d.month - 1]} de {d.year}'; en = f'{EN[d.month - 1]} {d.day}, {d.year}'
     capa = os.path.join(os.path.dirname(os.path.abspath(app)), 'v8', 'js', '51-legal.js')
     tareas = [(os.path.join(app, 'index.html'), r"const LEGAL_DIA = (?:null|'\d{4}-\d{2}-\d{2}');", f"const LEGAL_DIA = '{d.isoformat()}';", 'LEGAL_DIA'),
