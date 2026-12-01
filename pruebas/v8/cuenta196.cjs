@@ -13,7 +13,8 @@
 //  él (mT a mY de la cuarta vuelta de Revisión 3); el rótulo a 17 px y «Lo básico: {M}» a 15 px; una cifra que no cabe a 40 px (caso 7) y otra que a 320 px solo cabe a 28 (caso 7b, Q3); «se ve al abrir» mide sin mover la hoja, el orden
 //  de arriba abajo y el color (Q1 y Q2 de la quinta vuelta de Revisión 3: mD, mE2 y mC fallan).
 //  440/390/320, día y noche, ES y EN; consola sin errores. MUTANTE=1 (window.__v8Cuenta196 = false) y MUTANTE=2 («Lo básico» con toque y «›»)
-//  tienen que fallar. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/cuenta196.cjs
+//  tienen que fallar. Uso: CHROME=… NODE_PATH=$(npm root -g) node v8/cuenta196.cjs · APP= la ruta de otro index.html (la copia de un mutante,
+//  con la carpeta app/ entera al lado; sin APP, ../../app/index.html)
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const APP = process.env.APP || path.resolve(__dirname, '../../app/index.html');
