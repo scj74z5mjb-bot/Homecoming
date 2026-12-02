@@ -99,6 +99,10 @@ Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
   python v7109test.py                         (../app/index.html)
   V7109_HTML=/ruta/index.html V7109_N=200 V7109_MESES=6 V7109_SEMILLA=7109 python v7109test.py
+  V7109_K287=1 (K287 prendido, 6v8.129: antes de cada p4_saldos la referencia suma a cada deuda lo que cambió la suma de sus notas S.k287.n[].a, al céntimo;
+    así p4_saldos pide saldo = pagos según ref6bh + notas de K287 de esa deuda; k287_notas cuenta las sumas). Por defecto corre con window.__k287=false
+    (6v8.129 punto 7) y k287_sin_notas pide que no haya ninguna nota. V7109_K287_SIN=1 con V7109_K287=1 no suma las notas: p4_saldos tiene que fallar.
+  V7109_XOTRO=0 (no contesta «¿De dónde salió esta plata?» antes de anotar la plata extra; extra_se_anota falla; K233, H1 de Revisión 2, 6v8.78 punto 2)
   V7109_ESPERA=0.8 (segundos antes de «Anotar el pago», «¿Pagaste todo?» y la plata extra; K233, 6v8.19 reglas 2 y 3; 0 no espera y falla en la v8)
   V7109_BASE_HTML=/ruta/base.html (o V7109_BASE=0 para no comparar)   V7109_SOLO=k (solo el estado k; V7109_DEPURA=1 imprime cada mes)   FONTCONFIG_FILE=$PWD/letra-angosta.conf (la otra letra)
 JSON de resumen al final y assert. No comprobado en el iPhone ni en WebKit.
@@ -357,9 +361,41 @@ PAGAR = r"""([id,acc,f,banco])=>{try{closeSheet(true)}catch(e){};shMonth();
 
 TODO = r"""(si)=>{const pa=document.querySelectorAll('[data-action="pay-all"]');if(!pa.length)return 0;(si?pa[0]:pa[1]).click();return 1;}"""
 
-EXTRA = r"""([f])=>{try{closeSheet(true)}catch(e){};if(!S.debts.some(d=>d.balance>.005))return null;shExtra();const x=document.getElementById('xAmt');if(!x)return null;
- const d=S.debts.find(z=>z.id===document.getElementById('xDebt').value);const b=d?d.balance:0;const v=Math.max(1,Math.round(b*f*100)/100);
- x.value=String(v);x.dispatchEvent(new Event('input',{bubbles:true}));const bt=document.getElementById('xBtn');if(bt&&!bt.disabled)bt.click();try{closeSheet(true)}catch(e){};return v;}"""
+EXTRA = r"""([f,otro])=>{try{closeSheet(true)}catch(e){};if(!S.debts.some(d=>d.balance>.005))return null;shExtra();const x=document.getElementById('xAmt');if(!x)return null;
+ const d=S.debts.find(z=>z.id===document.getElementById('xDebt').value);const b=d?d.balance:0;const v=Math.max(1,Math.round(b*f*100)/100);const n0=S.payments.filter(p=>p.extra).length;
+ x.value=String(v);x.dispatchEvent(new Event('input',{bubbles:true}));
+ if(otro){const o=document.querySelector('#xFromSeg [data-v=otro]');if(o)o.click();}
+ const bt=document.getElementById('xBtn');if(bt&&!bt.disabled)bt.click();try{closeSheet(true)}catch(e){};return {v,b,n0,n1:S.payments.filter(p=>p.extra).length};}"""
+# K233 (Revisión 2, 1 dic, H1; 6v8.78 punto 2): en la v8 la hoja pregunta «¿De dónde salió esta plata?» y sin contestar no guarda. La prueba toca
+# «De otro lado» (el monto entero, como antes). V7109_XOTRO=0 no la toca: extra_se_anota tiene que fallar.
+XOTRO = os.environ.get('V7109_XOTRO', '1') != '0'
+# K233 (2 dic): el modelo de saldos de esta prueba (ref6bh, p4_saldos) no sabe de 6v8.129 (K287: el día 1 se suma al saldo el interés que el pago no cubrió).
+# Por defecto corre con window.__k287=false (6v8.129 punto 7, «solo pruebas»); con V7109_K287=1, p4_saldos pide los saldos con las notas de K287 sumadas (sumar_notas).
+# V7109_K287=1 lo deja prendido: p4_saldos falla (N=10: 73 de 346 sin contestar la plata extra; N=40: 108).
+K287 = os.environ.get('V7109_K287', '0') == '1'
+K287_SIN = os.environ.get('V7109_K287_SIN') == '1'   # control: K287 prendido sin sumar las notas a la referencia
+
+
+def notas287(S):
+    """Suma de las notas de K287 por deuda (6v8.129: cada nota es lo que la app sumó al saldo el día 1)."""
+    n = {}
+    for x in ((S.get('k287') or {}).get('n') or []):
+        n[x['d']] = n.get(x['d'], 0.0) + float(x.get('a') or 0)
+    return n
+
+
+def sumar_notas(refbal, visto, S, P, ej, serie):
+    """Lo que cambió la suma de notas de cada deuda desde la última lectura entra a la referencia, al céntimo."""
+    N = notas287(S)
+    if not K287:
+        P.cumple('k287_sin_notas', not N, sum(N.values()), ej); return
+    for i in refbal:
+        dlt = REF.cents(N.get(i, 0.0) - visto.get(i, 0.0))
+        if abs(dlt) >= .005:
+            serie['k287_notas'] += 1; serie['k287_monto'] = REF.cents(serie['k287_monto'] + dlt)
+            if not K287_SIN:
+                refbal[i] = REF.cents(max(0.0, refbal[i] + dlt))
+        visto[i] = N.get(i, 0.0)
 
 
 # ---------------------------------------------------------------- números de lo que se ve
@@ -587,6 +623,8 @@ async def abrir(br, url, nm, st, dia):
     ctx = await br.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', timezone_id='America/Costa_Rica',
                                reduced_motion='reduce', locale='es-CR')
     await ctx.add_init_script(SEMBRAR)
+    if not K287:
+        await ctx.add_init_script('window.__k287=false')
     pg = await ctx.new_page()
     pg.on('pageerror', lambda e, nm=nm: ERRS.append((nm, 'pageerror: ' + str(e)[:200])))
     pg.on('console', lambda m, nm=nm: ERRS.append((nm, 'console: ' + m.text[:200])) if m.type == 'error' and '404' not in m.text and 'favicon' not in m.text else None)
@@ -737,6 +775,7 @@ def ver_saldos(P, refbal, S, ej):
 
 async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
     refbal = {d['id']: d['balance'] for d in st['debts']}
+    visto = dict(notas287(st))   # K287: el saldo de partida ya trae las notas que tenga
     pol = rng.choice(['1', '15', '28', 'ult', 'azar'])
     maxp = []
     for m in range(MESES):
@@ -753,12 +792,12 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
             kk = min(t, d['balance'])
             st['payments'].append(pago(f'fu{k}_{m}', d['id'], f'{ym}-{rng.randint(day + 1, u):02d}', t, interest=round(t - kk, 2)))
             d['balance'] = round(max(0, d['balance'] - kk), 2); d['balance'] = 0 if d['balance'] < 1 else d['balance']
-            refbal[d['id']] = d['balance']
+            refbal[d['id']] = d['balance']; visto[d['id']] = notas287(st).get(d['id'], 0.0)
         if live and rng.random() < .05:
             d = rng.choice(live); t = round(rng.randint(500, 20000) + rng.choice([0, .5]), 2); kk = min(t, d['balance'])
             st['payments'].append(pago(f'fn{k}_{m}', d['id'], f'{mes_mas(ym, 1)}-{rng.randint(1, 28):02d}', t, interest=round(t - kk, 2)))
             d['balance'] = round(max(0, d['balance'] - kk), 2); d['balance'] = 0 if d['balance'] < 1 else d['balance']
-            refbal[d['id']] = d['balance']
+            refbal[d['id']] = d['balance']; visto[d['id']] = notas287(st).get(d['id'], 0.0)
         if rng.random() < .03:
             p = pago(f'pre{k}_{m}', 'onb0', f'{ym}-{rng.randint(1, day):02d}', round(rng.randint(1000, 40000) + rng.choice([0, .5]), 2), pre=1, name='Todas mis deudas')
             ids = [d['id'] for d in st['debts'] if d['type'] != 'cuotas']
@@ -776,6 +815,7 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
         rf = REF.reparto(S, dia)
         revisar(P, V, S, dia, {**ej, 'cuando': 'antes'}, rf)
         await ver_quincena(pg, P, V, S, dia, rf, {**ej, 'cuando': 'antes'}, serie)
+        sumar_notas(refbal, visto, S, P, {**ej, 'cuando': 'antes'}, serie)
         ver_saldos(P, refbal, S, {**ej, 'cuando': 'antes'})
         if BASE:
             comparar_base(B, V, await cargar_leer(pgb, S, dia), {**ej, 'cuando': 'antes'})
@@ -867,8 +907,11 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
                     ii, pol_ = REF.interes_sugerido(Sx, dd, nuevos[0]['total'], dia)
                     INFO.ver('info_interes_yapague', nuevos[0]['interest'], ii, {**ej, 'deuda': dd['id'], 'total': nuevos[0]['total']}, tol=0.004)
             if rng.random() < .07:
-                await ev_espera(pg, EXTRA, [rng.uniform(.02, .4)])
-                serie['extras'] += 1
+                xr = await ev_espera(pg, EXTRA, [rng.uniform(.02, .4), XOTRO])
+                if xr:
+                    serie['extras_intentos'] += 1; serie['extras'] += xr['n1'] > xr['n0']
+                    if xr['b'] >= xr['v']:
+                        P.cumple('extra_se_anota', xr['n1'] == xr['n0'] + 1, abs(xr['n1'] - xr['n0'] - 1), {**ej, 'monto': xr['v'], 'saldo': xr['b']})
         await pg.wait_for_timeout(30)
         S = json.loads(await pg.evaluate(GUARDADO, KEY))
         aplicar_nuevos(refbal, S0, S, P, ej)
@@ -887,6 +930,7 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
         rf = REF.reparto(S, dia)
         revisar(P, V, S, dia, {**ej, 'cuando': 'despues'}, rf)
         await ver_quincena(pg, P, V, S, dia, rf, {**ej, 'cuando': 'despues'}, serie)
+        sumar_notas(refbal, visto, S, P, {**ej, 'cuando': 'despues'}, serie)
         ver_saldos(P, refbal, S, {**ej, 'cuando': 'despues'})
         if BASE:
             comparar_base(B, V, await cargar_leer(pgb, S, dia), {**ej, 'cuando': 'despues'})
@@ -1328,7 +1372,7 @@ async def main():
     rng = random.Random(SEMILLA)
     P, B = Par(), {}
     R = {'resumen': 'v7109test', 'html': HTML, 'base': vbn, 'semilla': SEMILLA, 'n': N, 'meses': MESES}
-    serie = {'pagos': 0, 'extras': 0, 'quitadas': 0, 'lecturas': 0, 'fuera_modelo': 0, 'pregunta_con_lo_propuesto': 0, 'pregunta_ej': [], 'p0_tipos': {}, 'corto': 0, 'banco_y_resto': 0, 'm2_lecturas': 0}
+    serie = {'pagos': 0, 'extras': 0, 'extras_intentos': 0, 'k287_notas': 0, 'k287_monto': 0.0, 'quitadas': 0, 'lecturas': 0, 'fuera_modelo': 0, 'pregunta_con_lo_propuesto': 0, 'pregunta_ej': [], 'p0_tipos': {}, 'corto': 0, 'banco_y_resto': 0, 'm2_lecturas': 0}
     maxs = []
     async with async_playwright() as p:
         br = await p.chromium.launch(executable_path=CHROME)
