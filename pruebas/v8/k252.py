@@ -49,6 +49,7 @@ INIT = ()
 if os.environ.get('K252D1') == '0': INIT += ('window.__k252d1=false',)
 if os.environ.get('K252SC') == '0': INIT += ('window.__k252sc=false',)
 if os.environ.get('K252DM') == '0': INIT += ('window.__k252dm=false',)
+if os.environ.get('K252A2') == '0': INIT += ('window.__k252a2=false',)
 SOLO = os.environ.get('SOLO', '')
 R13 = '2026-11-13T10:00:00-06:00'; R1 = '2026-12-01T10:00:00-06:00'
 MALO = re.compile(r'Infinity|NaN|undefined')
@@ -330,7 +331,8 @@ async def filas(b):
     datos, y la última es el mes de «Terminás»; en los 535 (con su pago), sus variantes 535v y los 600 del generador (con la lista de pagos de
     regla9). Hallazgo A de la revisión de matemática: con 512e53e8, 165 de 328 (535v) y 464 de 625 (generador); la última, 82 de 145 y 211 de 285.
     Además, en el paso 5 por los toques (estados de los 535 con dos deudas o más), la cajita «{name} queda en cero en …» dice el mes de la fila
-    de esa deuda en Tu lista (antes 24 de 41)."""
+    de esa deuda en Tu lista (antes 24 de 41), y (punto 10 d, A2) nombra la primera de Tu lista, «La próxima» (antes del arreglo: otra deuda en 17 de 142 páginas
+    de la revisión). K252A2=0 (window.__k252a2=false) tiene que fallar."""
     fuentes = {'535': [(f"535-{c['j']}", c['estado'] | {'budget': c['b']}, [c['b']]) for c in CASOS], '535v': v535(),
                'gen': [(f"g{g['semilla']}-{g['k']}", g['estado'], None) for g in GEN]}
     ctx, pg, errs = await pagina(b); malos = []; cuenta = {}
@@ -354,7 +356,7 @@ async def filas(b):
     print('filas: ' + ' · '.join(f'{fu}: filas = 1 dic {a} de {n}, última = «Terminás» {c} de {d}' for fu, (a, n, c, d) in cuenta.items()), flush=True)
     # la cajita del paso 5, por los toques
     p5 = [(nom, e, bs[0]) for nom, e, bs in fuentes['535'] if len([d for d in e['debts'] if not d.get('gone') and d['balance'] > .005]) >= 2]
-    n5 = i5 = 0
+    n5 = i5 = n5p = p5p = 0
     for nom, e, bud in p5:
         h = (await pg.evaluate(TL, [e, [bud]]))[0]
         if not h['sim'] or not h['k252'] or len(h['filas']) < 2: continue
@@ -375,11 +377,13 @@ async def filas(b):
             if mio:
                 n5 += 1; i5 += caj in mio
                 if caj not in mio: malos.append((nom, bud, 'cajita', caj, 'Tu lista', mio))
+            n5p += 1; p5p += caj == esp[0]   # punto 10 d (A2): la cajita nombra la primera de Tu lista, «La próxima»
+            if caj != esp[0]: malos.append((nom, bud, 'cajita', caj, 'La próxima', esp[0]))
         await pg.evaluate("()=>{wiz=null;try{closeSheet(true)}catch(_){};render()}")
         if n5 >= 45: break
     assert not errs, errs[:3]
     await ctx.close()
-    print(f'filas: paso 5, la cajita dice el mes de su fila de Tu lista en {i5} de {n5}', flush=True)
+    print(f'filas: paso 5, la cajita dice el mes de su fila de Tu lista en {i5} de {n5}; nombra «La próxima» en {p5p} de {n5p}', flush=True)
     for x in malos[:6]: print('MAL', json.dumps(x, ensure_ascii=False))
     assert cuenta['535v'][1] >= 300 and cuenta['gen'][1] >= 500 and n5 >= 40, (cuenta, n5)
     assert not malos, f'{len(malos)} distintos'
