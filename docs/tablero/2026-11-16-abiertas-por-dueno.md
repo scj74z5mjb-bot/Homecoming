@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 85 filas abiertas o en curso.
+Total: 91 filas abiertas o en curso.
 
 ## App (0)
 
@@ -85,8 +85,14 @@ Total: 85 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (9)
+## Directora (15)
 
+- K308: K287 D1: céntimos o colones enteros al comparar
+- K309: K287 HA: póliza sin pagar con todo a interés
+- K310: K287 H3: saldo a mano el mismo día del pago
+- K311: K287 H5: «+₡…» con una mitad y en dólares
+- K312: K287 H6: cuándo va la frase con póliza
+- K313: K287 H8: rehacer con saldo a mano antes del día 1
 - K303: K266: «Terminás» sin la respuesta por dentro (para después, espera a Wil)
 - K290: Qué falta para publicar en main, con fuente
 - K291: Producción sirve la v7.16 sin noindex y con ejemplos; beta-- da 404

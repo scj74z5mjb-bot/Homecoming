@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 32 de 85 abiertas esperan un informe de Revisión.**
+**Total: 32 de 91 abiertas esperan un informe de Revisión.**
 - 9 la tienen como lo próximo.
 - 22 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 04:17Z:** la referencia de K287 está lista (bro5m1 0ef862a7; la app 216 de 218). Entran K308 a K313 (D1 y los huecos HA, H3, H5, H6 y H8), sin aclarar, que no van a Revisión por ahora. Total 32 de 91.
 - **2 dic 04:00Z:** punta de lni42k f366e3c4. P194 pasa de la B a la A (Revisión 3, después de K261). Entra K307 (la xhigh de K287, K298, K302 y K278 espera el permiso escrito de Wil), que no va a Revisión. Total 32 de 85.
 - **2 dic 03:55Z:** punta de lni42k 4552470f. Pasan de la B a la A: K298, K305 y K306 (Revisión 3; K298 también la Revisión de matemática en xhigh). K287 sigue en la B: H2 y H7 construidos (ff0e3aa8, 4552470f); espera la referencia independiente, después xhigh. Total 32 de 84.
 - **2 dic 03:42Z:** Wil votó el texto de K292 «Dejarlo así»; va con K287 al Constructor (no está en la cola). Total 32 de 84.
