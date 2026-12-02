@@ -33,7 +33,8 @@ async function abrir(br, file, w, th) {
 // lee los pasos que TIPS define y cuáles encuentran su elemento, sin abrir el recorrido
 const ESTATICO = tb => {
   if (!TIPS[tb]) return null;
-  return TIPS[tb]().map(x => (x && x.t === 'ct_mn1f_t' ? Object.assign({}, x, { t: 'ct_mn1_t' }) : x)).map(x => { // 6v8.89 (t4, Wil 25 y 29 nov): con «No alcanza por» el paso 1 de Tu plata cambia solo de clave y de texto const el = document.querySelector(x.sel) || (x.alt ? document.querySelector(x.alt) : null);
+  return TIPS[tb]().map(x => (x && x.t === 'ct_mn1f_t' ? Object.assign({}, x, { t: 'ct_mn1_t' }) : x)).map(x => { // 6v8.89 (t4, Wil 25 y 29 nov): con «No alcanza por» el paso 1 de Tu plata cambia solo de clave y de texto
+    const el = document.querySelector(x.sel) || (x.alt ? document.querySelector(x.alt) : null);
     return { t: x.t, sel: x.sel, alt: x.alt || '', hay: !!el }; });
 };
 // corre el recorrido y anota cada paso que de verdad sale
