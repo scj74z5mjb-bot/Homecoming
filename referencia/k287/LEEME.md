@@ -1,143 +1,132 @@
-# K287 · referencia independiente (spec 6v8.129)
+# K287 · referencia independiente, versión 2 (spec 6v8.129 en ff0e3aa8)
 
-Fuente única: el spec en `ace78de2` (rama `claude/project-thread-lni42k`), sección 6v8.129 puntos 1 a 8, más las reglas que esa sección nombra. La escribió el hilo de Kimi, que no construye la app. Fecha: 1 dic 2026.
+Fuente de la regla: el spec en `ff0e3aa8` (rama `claude/project-thread-lni42k`), sección 6v8.129, con los cambios H2 y H7 que Wil aprobó por escrito el 2 dic a las 03:42:14Z (9:42 p. m. del 1 dic en Costa Rica). La escribió el hilo de Kimi, que no construye la app. Fecha: 2 dic 2026. Reemplaza la versión 1 (`c7ea78bb`, spec `ace78de2`).
+
+## Resultado
+
+- La referencia: **20 de 20** casos fijos. **14 de 14** mutantes de la referencia tumban al menos un caso fijo.
+- La app en `4552470f` contra la referencia: ****216 de 218** casos (sin mutante): **200 de 200** al azar y **16 de 18** fijos; 1,019 fotos comparadas. Los dos fijos que fallan son los bordes de 6v8.121 punto 10 (abajo). `hueco_n2_poliza` no cuenta (hueco HA) y `bienvenida` no se corre.**
+- Las diferencias y los huecos están abajo, cada uno con un caso en colones.
 
 ## Qué leí y qué no
 
-- **Leí (solo el spec, `docs/HOMECOMING-v7-SPEC.md` en `ace78de2`):**
-  - 6v8.129 entero, con el punto 8 (los «Detalles de construcción»);
-  - 6v8.126 (regla Y, sobre todo el punto 3, K281);
-  - 6v8.121 (K257, K267 y K279, sobre todo los puntos 1, 9 y 10: `estInterest`);
-  - 6by.2 y 6by.3 (N2 este mes, el umbral de ₡1);
-  - 8e.1 B y 8e.4 (el final del mes 1 y la póliza que falta);
-  - F1 (la base del mes y el capital de un pago);
-  - C2 y C3 (el orden del mes y el redondeo a céntimos);
-  - lo que el spec dice de `balAdv` y de la regla 9 de 6bo.7, solo para saber qué es un adelanto.
-- **No abrí:**
-  - `app/index.html` ni `v8/js/` para esta tarea;
-  - las pruebas del Constructor para K287;
-  - nada de `/mnt/project-files/constructor/2026-12-01-k287/`, ni siquiera el borrador que cita el spec;
-  - ningún commit del Constructor después de `ace78de2`. De `ace78de2` leí solo el spec.
-- **Código de la app que vi antes, en otras tareas:**
-  - el 30 nov leí `slotRoll`, `jarState`, `hoursFloor`, `loadDemo` y el `render` que hace rodar los números;
-  - el 29 nov leí `extraConfirm` y `payCommit` en `v8/js/99d-pago-del-mes.js`, cerca de la línea 128.
-  - Nada de eso es `monthEnd`, `monthEnd0`, el interés del mes ni el cierre del mes.
+- **Leí, del spec en `ff0e3aa8`** (`docs/HOMECOMING-v7-SPEC.md`):
+  - 6v8.129 entero (puntos 1 a 8, con H2 y H7 ya escritos);
+  - 6v8.126 punto 3 (K281) y 6v8.121 puntos 1, 9 y 10 (K257, K267 y K279: `estInterest`);
+  - 6by.2 (N2), 8e.1 B y 8e.4 (el fin del mes 1 y la póliza que falta), F1 (el capital de un pago).
+- **No abrí:** el código de `app/index.html` ni de `v8/js/`; las pruebas del Constructor (`v8/k287.py` u otras); `/mnt/project-files/constructor/2026-12-01-k287/`; ningún commit del Constructor fuera del spec de `ff0e3aa8`.
+- **Lo que sí miré de la app, y cómo (hay que pesarlo):** para escribir `prueba_app.cjs` abrí la app de `4552470f` en Chromium y miré el estado **mientras corría**, sin leer su código:
+  - los campos de `S.debts` (`balance`, `apr`, `min`, `ins`, `b0`, `balAt`) y de `S.payments` (`debt`, `date`, `total`, `interest`, `ins`, `extra`);
+  - `S.k287` (`desde`, `n` con `d`, `ym`, `a`, `at`, y `s`);
+  - que existen `loadDemo`, `save` y `render`, y el botón `[data-action=dhist]` de la hoja de la deuda;
+  - que la app no guarda un `desde` de un mes que todavía no llegó (lo baja al mes del reloj).
+  - Nada de eso entra en la regla de `k287_ref.py`. Una corrección de la referencia salió de comparar con la app (ver «Lo que corregí»); la decide el texto del spec, que cito.
 
 ## Archivos
 
-- `k287_ref.py`: la referencia. Solo usa la biblioteca de Python. Todas las cuentas son con `Decimal`; no hay floats.
-  - Al correrla, comprueba los casos fijos con `assert` y escribe los casos al azar.
-  - Hoy da **18 de 18** casos fijos.
-- `casos-k287.json`: los casos que la prueba usa para comparar la app con la referencia. Son **18 fijos y 200 al azar** (`N=200`, `SEMILLA=287`). En los casos al azar hay **243 filas K287**. El md5 es `3a01912f` y no cambia al correrla otra vez.
-  - **Cada caso trae:**
-    - `deudas`;
-    - `eventos` con fecha: `alta`, `pago`, `extra`, `saldo` a mano, `deshacer`, `pago_atrasado` y `abrir`;
-    - `desde`;
-    - `esperado`, con cuatro partes:
-      - `saldos_al_abrir`: el saldo de cada deuda el primer día que se abre la app en cada mes, ya con la suma;
-      - `filas`: las filas del historial, con la fecha, el mes, el monto, el texto «+₡…», la clave y si cuentan en «Pagaste»;
-      - `notas`;
-      - `b0_sube`.
-  - La prueba arma el mismo estado en la app con los mismos eventos y reloj, y compara.
-- La cuenta de una deuda en un mes es `cuenta_del_mes()`. Devuelve también los pasos (F1, el interés, `pi`, `pf`, lo pagado, `n2`, `k281` y la razón), para que una diferencia se pueda ubicar.
+- `k287_ref.py`: la referencia. Solo usa la biblioteca de Python y `Decimal` (sin floats). Al correrla comprueba los casos fijos y escribe `casos-k287.json`.
+- `casos-k287.json`: 20 casos fijos y 200 al azar (`N=200`, `SEMILLA=287`; 216 intentos, porque se descartan los que caen en un hueco o dejan un saldo negativo). Sale igual cada vez (md5 `4b95e980`).
+  - Cada caso trae `deudas`, `eventos` con fecha (`alta`, `abrir`, `pago`, `pago_atrasado` con `para`, `deshacer`, `extra`, `saldo` a mano) y `esperado`:
+    - `fotos`: en cada `abrir`, ya con los cierres, el saldo y el `b0` de cada deuda y las notas (deuda, mes, monto);
+    - `filas`: las filas del historial (fecha, mes, monto, «+₡…», clave) y las que 8 d rehízo (`rehecho`, `antes`);
+    - `huecos`: las cuentas que el spec no decide (la referencia no las llena);
+    - `otra_mitad`: las mismas fotos redondeando la mitad hacia abajo (H1), o nada si no hay empates.
+- `prueba_app.cjs`: arma cada caso en la app y compara (abajo).
+- `mutantes_ref.py`: los 14 mutantes de la referencia.
 
 ## La regla, como la lee la referencia
 
-Para cada deuda que no sea compra a cuotas ni «Faltan de anotar» (8 b), y para cada mes M ya terminado desde el mes `desde` (8 a), el cierre corre la primera vez que se abre la app en un mes posterior (punto 2):
+Para cada deuda que no sea compra a cuotas ni «Faltan de anotar» (8 b), y para cada mes M terminado desde `desde` (8 a), el cierre corre la primera vez que se abre la app en un mes posterior; si pasaron varios meses, cada uno en orden (punto 2).
 
-1. Los pagos que cuentan son los normales de M a esa deuda. Si no hay ninguno, no se suma nada (punto 2).
-2. El capital de cada pago es `max(0, total − interés − póliza)` (F1, 14 oct).
-3. La base es `F1 = saldo guardado al terminar M + Σ capital` (F1).
-4. El interés de la base es `cents(F1 × tasa ÷ 1200)` (6by.2, 6v8.126 punto 3).
-5. `pi = max(0, interés de la base − Σ interés escrito)` (6by.2, 8e.1 B).
-6. `pf = max(0, póliza del mes − Σ póliza escrita)` (8e.4).
-7. Hace falta la fila pagada: algún pago de M dice «Sí, era todo», o el caso trae `_cubre` (punto 1; ver H2).
-8. Hace falta una de estas dos condiciones:
-   - N2: `Σ capital ≤ 0.005` y saldo `> 0.005` (6by.2);
-   - K281: `Σ (total − póliza) < estInterest − 0.005`. `estInterest` va en colones enteros, o en céntimos si es en dólares (6v8.126 punto 3 y 6v8.121 punto 10).
-9. Además, `pi + pf ≥ 1` (₡1 o US$1).
-10. Si el saldo se escribió a mano el día del último pago normal de M o después, no se suma (punto 3).
-11. Se suma `pi + pf` en céntimos, sin redondear. El saldo de inicio (`b0`) sube lo mismo, y queda una nota con la deuda, el mes, el monto y el día (puntos 1, 2 y 4).
-12. **La fila** (punto 5 y 8 e) lleva:
-    - la fecha del día en que se sumó;
-    - la clave `dh_row_k287`, o `dh_row_k287_ins` si `pf > 0` (H6);
-    - el mes en minúscula en español;
-    - «+₡10,606» redondeado a la unidad (H5);
-    - que no cuenta en «Pagaste en total» ni en «Historial de pagos».
-13. **Pago de un mes cerrado que se deshace o se agrega con fecha vieja** (8 d):
-    - el saldo al final de M se rearma como el saldo de hoy, más el capital de los pagos normales de los meses siguientes, menos las sumas de M y de los siguientes;
-    - se rehace la cuenta de M, y el saldo cambia por la diferencia contra la nota;
-    - si el saldo se escribió a mano después de M, no se toca.
+1. Cuentan los pagos normales de M a esa deuda (no «Me cayó plata extra»). Sin ninguno, no se suma nada (punto 1, voto del 2 dic 00:50Z).
+2. **La respuesta de la fila no entra** («Sí», «No» o sin contestar): H2.
+3. Capital de un pago: `max(0, total − interés − póliza)` (F1).
+4. `F1 = saldo guardado al terminar M + Σ capital`.
+5. `interés_F1 = F1 × tasa ÷ 1200`, a céntimos. `est` es el mismo, a colones enteros (en dólares, a céntimos): el de la hoja «Ya pagué» (6v8.121 punto 10).
+6. `pi = max(0, interés_F1 − Σ interés escrito)`; `pf = max(0, póliza del mes − Σ póliza escrita)` (8e.4).
+7. Si `pi + pf < 1` (₡1 o US$1), nada.
+8. Si lo pagado (`Σ (total − póliza)`) llega a `est`, con ₡0.005 de margen, «cubrió»: nada (punto 1). Con N2 y póliza que falta: hueco HA.
+9. Si el saldo se escribió a mano en M después del último pago normal, nada (punto 3). El mismo día: hueco H3. Antes: caso H4.
+10. Si no, se suma `pi + pf` en céntimos, sin redondear. `b0` sube lo mismo (punto 4). Queda la nota (deuda, mes, monto, día) y una fila.
+11. **La fila** (punto 5 y 8 e): el día en que se sumó; `dh_row_k287` («Intereses de noviembre que el pago no cubrió»), o `dh_row_k287_ins` («Intereses y póliza de noviembre que el pago no cubrió») si se sumó póliza (`pf > 0`, H6); el monto a la unidad, «+₡10,606».
+12. **8 d con H7.** Si se agrega o se deshace un pago de un mes cerrado M0: para M0 y cada mes cerrado después, en orden,
+    - fin de M = saldo de hoy + capital de los pagos de los meses después de M (también los extras: ver «Lo que corregí») − las notas de M y de los meses después;
+    - se rehace la cuenta de M; el saldo y `b0` cambian por la diferencia contra la nota; la nota se cambia o se quita.
+    - Con un saldo escrito a mano en esa deuda, no se rehace: hueco H8.
 
-## Casos fijos (18 de 18)
+## Casos fijos (20 de 20)
 
-| Caso | De dónde | Saldo esperado |
+| Caso | De dónde | Saldo final |
 |---|---|---|
-| `borrador_353524` | directora (borrador) y 6v8.126 caso (c): ₡353,524 al 36 %, ₡5,000 con ₡0 de interés, «Sí» | ₡359,129.72 el 1 dic |
-| `borrador_con_no` | el mismo, con «No, me falta pagar» | ₡348,524 (H2) |
-| `n2_700000` | 6by.2: ₡700,000 al 36 %, ₡18,000 todo de interés, «Sí» | ₡703,000 |
-| `llega_100000` | 6v8.121 punto 5, con «Sí» | ₡70,000, sin suma |
-| `borde_A` y `borde_B` | 6v8.121 punto 10, con «Sí» | A suma ₡10,605.60 (₡353,520.00); B no suma (₡342,908) |
-| `poliza_no_llega`, `poliza_llega` y `poliza_falta` | 6v8.121 punto 10 y 8e.4 | ₡500,000.01; ₡490,000; ₡508,000 con `dh_row_k287_ins` |
-| `a_mano_despues` y `a_mano_antes` | punto 3 | no suma; suma |
-| `desde_diciembre` | 8 a | noviembre no se cierra |
-| `bienvenida` | 8 b | no se cierra |
-| `dos_meses` y `dos_cierres` | punto 2 | ₡359,129.72; ₡364,903.61 |
-| `dolares` y `menos_de_1` | punto 1 (US$1) | US$2,030.00; US$40 (N2 con `pi` de US$0.50) |
-| `deshacer` | 8 d | la suma se quita: ₡353,524.00 |
+| `borrador` | ₡353,524 al 36 %, ₡5,000 con ₡0 de interés, «Sí» | ₡359,129.72 |
+| `borrador_con_no` | el mismo con «No, me falta pagar» (H2) | ₡359,129.72 |
+| `n2_700000` | 6by.2: ₡700,000 al 36 %, ₡18,000 todo de interés | ₡703,000 |
+| `llega` | 6v8.121 punto 5: ₡100,000 al 20 %, ₡30,000 | ₡70,000, sin suma |
+| `borde_A`, `borde_B` | 6v8.121 punto 10 | A suma ₡10,605.60 (₡353,520.00); B no (₡342,908) |
+| `poliza_no_llega`, `poliza_llega`, `poliza_falta` | 6v8.121 punto 10 y 8e.4 | ₡500,000.01; ₡490,000; ₡508,000 con póliza |
+| `a_mano_despues` | punto 3 | ₡360,000, sin suma |
+| `desde_diciembre` | 8 a | ₡348,524: noviembre no se cierra |
+| `bienvenida` | 8 b | ₡348,524: no se cierra |
+| `dos_meses`, `dos_cierres` | punto 2 | ₡359,129.72; ₡364,903.61 |
+| `dolares`, `menos_de_1` | punto 1 (US$1) | US$2,030.00; US$40 |
+| `deshacer` | 8 d | ₡353,524.00: la suma se quita |
+| `h7_octubre` | H7: deshacer en diciembre un pago de octubre con noviembre cerrado | ₡359,129.72 |
+| `extra_y_deshacer` | 8 d con un extra en diciembre | ₡259,129.72 |
+| `hueco_n2_poliza` | hueco HA | ₡500,000 y un hueco |
 
-**La comprobación puede fallar.** Medí 10 mutantes de la referencia, y cada uno tumba al menos un caso fijo:
-- estInterest en céntimos también en colones: 2 casos;
-- quitar la póliza del capital: 2;
-- no mirar «Sí»: 1;
-- `pf = 0`: 1;
-- sin el umbral de 1: 1;
-- sin la guarda del saldo a mano: 1;
-- F1 sin el capital: 7;
-- sin `desde`: 1;
-- cerrar «Faltan de anotar»: 1;
-- no rehacer: 1.
+**Mutantes de la referencia (14 de 14 tumban algo):** la hoja en céntimos (2 casos), el capital sin la póliza (2), sin H2 (1), `pf = 0` (2), sin el umbral de 1 (1), sin la guarda del saldo a mano (1), F1 sin el capital (9), sin `desde` (1), cerrar «Faltan de anotar» (1), sin H7 (1), sin rehacer al deshacer (2), comparar el interés escrito en vez de lo pagado (3), sin los extras en 8 d (1), `b0` sin subir (12).
 
-**Las ramas en los 200 casos al azar** (cuentas de cierre por deuda y mes):
-- se suma: 593 (365 con N2 y 567 con K281; algunas cumplen las dos);
-- fila sin pagar: 1,548;
-- lo pagado cubrió el interés: 523;
-- mes sin pagos: 566;
-- menos de 1: 146;
-- saldo a mano: 28.
+**Casos al azar:** de 1 a 3 deudas (35 de 200 casos en dólares; 35 % préstamos con póliza), de septiembre a diciembre de 2026 y la apertura de enero. 1,392 pagos, 87 extras, 107 saldos a mano, 38 deshacer y 34 pagos con fecha vieja; 515 filas K287 y 62 rehechas por 8 d; 30 casos con un empate de H1. Lo que el generador evita: pagos de un mes por encima del mínimo (F5 A pide el plan), un saldo a mano el mismo día o antes de un pago del mes (H3, H4), un saldo a mano junto con deshacer o fecha vieja en la misma deuda (H8), y los casos con un hueco.
 
-## Hallazgos: puntos que el spec no decide o donde se contradice
+## La prueba de la app (`prueba_app.cjs`)
 
-- **H2, importante. La fila sin pagar no suma nada, y eso deja abierto el problema de R3.**
-  - El punto 1 dice «el mismo monto que `monthEnd` suma al fin de M **con la fila pagada (`x.paid`)**». Lo leí como una condición.
-  - Entonces, si alguien anota ₡5,000 con ₡0 de interés, contesta «No, me falta pagar» y no paga más, el 1 dic no se suma nada: queda en ₡348,524.
-  - El mismo pago con «Sí, era todo» sí suma: queda en ₡359,129.72.
-  - En el caso de 6v8.121 punto 9, durante el mes el plan cuenta ese interés por la rama «con algo que falta». El día 1 la base no lo trae, y «Terminás» puede salir antes sin que la persona haga nada. Es el mismo problema que el «De dónde viene» de 6v8.129 quiere cerrar, pero para la fila sin pagar.
-  - **Hay que decidir** si la fila que termina el mes sin pagar también suma el interés que lo pagado no cubrió. Es matemática, así que no lo adiviné.
-  - Además, `x.paid` sin «Sí» depende de «lo que el plan le pide ese mes» (6v8.126 punto 3). La referencia no calcula el plan. Toma la fila como pagada solo con «Sí», o con `_cubre` en el caso. En los casos al azar, un mes sin «Sí» paga menos que el mínimo, y supongo que la fila pide al menos el mínimo (C4). Con «Sí», lo pagado no pasa del mínimo, para que F5 A no actúe.
-- **H1. El redondeo de un empate no está escrito.** C3 dice «a céntimos» y 6v8.121 punto 10 dice «a colones enteros», pero no dice qué pasa con una mitad exacta. La referencia redondea la mitad hacia arriba, sobre el valor exacto. La app redondea con floats, así que en una mitad exacta las dos pueden diferir sin que haya error. Los casos al azar las evitan; los fijos no tienen ninguna.
-- **H3. El punto 3 compara días, no horas.** Si el saldo se escribe a mano el mismo día del último pago, aunque sea antes de anotarlo, cuenta como «igual o posterior» y no se suma. Además, «su último pago del mes M» no dice si cuenta «Me cayó plata extra». Usé solo los pagos normales.
-- **H4. Saldo escrito a mano a mitad de mes, antes de un pago.** F1 suma el capital de todos los pagos normales del mes, también los de antes del saldo escrito. Esos ya estaban en el número del banco. Entonces F1 sale más alto que el saldo de inicio real, y el interés también. El spec no lo dice. La referencia sigue F1 tal cual.
-- **H5. Cómo se ve el monto de la fila.** 8 e da «+₡10,606» para ₡10,605.72, o sea, redondeado a colones. No dice si es la mitad hacia arriba, ni cómo va en dólares. La referencia da la unidad entera también en dólares («+$50»); ese texto no es parte de la cuenta.
-- **H6. Cuándo va «con póliza».** Del punto 5 leí que `dh_row_k287_ins` va cuando la suma trae póliza que faltó (`pf > 0`). La otra lectura sería que va cuando la deuda tiene póliza, aunque `pf` sea 0.
-- **H7. 8 d rehace solo «ese mes».** Si se deshace un pago de octubre cuando noviembre también está cerrado, la base de noviembre cambia, pero su nota no se rehace. El saldo queda distinto del que daría cerrar todo otra vez. No sé si es lo querido.
-- **H8. Dos condiciones distintas para el saldo a mano.** El punto 4 dice «después del día 1» y 8 d dice «después de la nota». No dicen lo mismo cuando no hay nota: un mes que no sumó y que ahora suma por un pago con fecha vieja. La referencia usa «un saldo escrito en un mes posterior a M».
+- Para cada caso abre la app (440 × 956, hora de Costa Rica) el día del alta, escribe el estado (las deudas, sin pagos, con el plan armado) y aplica los eventos en orden. En cada `abrir` pone el reloj en ese día y recarga: ahí corren los cierres.
+- Compara, deuda por deuda, el saldo, `b0` y las notas de `S.k287.n` con la foto de la referencia, a menos de ₡0.005. Con un empate de H1 vale también la otra forma de redondear.
+- En los casos fijos con una sola fila al final, abre la hoja de la deuda y busca el renglón votado y «+₡…» (o que ya no esté, si 8 d lo quitó). El navegador del contenedor escribe «CRC» y «USD»: la prueba los toma como «₡» y «$».
+- **Lo que no puede probar:**
+  - la respuesta «Sí» o «No»: la prueba escribe los pagos en `S.payments` y no sabe dónde guarda la app la respuesta. H2 se prueba con pagos de menos del mínimo (la fila queda sin pagar). Ver el mutante `k287h2`.
+  - `bienvenida`: cómo marca la app la deuda de «Faltan de anotar» no se ve en el estado. No se corre.
+  - Con `desde`, el alta y lo de antes se escriben con el reloj en el día 1 del mes `desde`, como datos de la versión de antes.
+- Un caso con hueco no cuenta como verde ni como rojo: se dice qué hizo la app.
+- Mutantes de la app (`MUTANTE=k287`, `k287h2` o `k287h7` pone `window.__…=false`): medidos con los fijos y los primeros 60 al azar. Sin mutante pasan todos menos los dos bordes (D1).
+  - `k287` (sin cierre): **13 de 78** (6 de 18 fijos, 7 de 60 al azar). La prueba lo agarra.
+  - `k287h7` (rehace solo el mes cambiado): **71 de 78** (15 de 18, 56 de 60): caen `h7_octubre` y 4 al azar. La prueba lo agarra.
+  - `k287h2` (suma solo con la fila pagada): **13 de 78**, igual que `k287`, caso por caso. Quiere decir que en esta prueba la app nunca ve una fila «pagada»: la respuesta «Sí» no llega al estado que escribe la prueba. Con H2 encendido la respuesta no cambia la cuenta, así que lo que se compara es la regla votada; pero el camino de la app con «Sí» contestado de verdad **no está probado aquí**. Lo tiene que cubrir `v8/k287.py` o un recorrido por toques.
 
-## Fuera de la referencia (no está en los casos)
+## Lo que corregí en la referencia al comparar con la app
 
-- **Adelantos.** El punto 4 dice «no entran en la cuenta de M, como en `monthEnd` (`balAdv`)». Un adelanto es un pago de la cuota del mes que viene (6bo.7 regla 9). No modelé cómo se guarda ni a qué mes va.
-- **Las copias de los pagos de la bienvenida** (6v8.108, K261) y **K258.** El punto 4 dice «como en `monthEnd`». Contarlas pide reglas que no leí enteras.
-- **F5 A** (lo pagado de más que la parte del mes cuenta como extra) y el modo «cubierto» (D1). Las dos piden el plan.
-- **Deudas quitadas** (el punto 4 dice «nada»). La referencia tiene la marca `quitada`, pero ningún caso la usa.
-- **El archivo de respaldo** con notas (8 c).
-- **Si el plan deja de terminar** (punto 6).
-- **La parte del plan durante el mes** del punto 3 (que `monthEnd` tampoco sume ese interés).
-- **«Debés en total» y las horas** (punto 5). Salen del saldo, así que basta comparar el saldo.
+- **8 d y los extras.** La primera versión de hoy rearmaba el fin de M con el capital de los pagos *normales* de los meses siguientes. En el caso `azar-30` la nota de noviembre rehecha salió distinta de la de la app (₡28,260.32 contra ₡33,869.01), y la diferencia en F1 era justo el extra de ₡149,565 de diciembre. El texto de 8 d dice «más el capital de los pagos de los meses siguientes (sin adelantos, que ya cuenta `balAdv`)»: dice «los pagos», no «los pagos normales» como el punto 1, y solo saca los adelantos. Un extra baja el saldo por todo su monto, así que sin él el fin de M sale bajo. La app tenía razón. Corregí la referencia y agregué el caso `extra_y_deshacer` y el mutante M14.
+
+## Diferencias de la app contra el spec
+
+- **D1. Los bordes del interés de la hoja (casos `borde_A` y `borde_B`).** La app compara lo pagado con el interés **en céntimos**; el spec dice que se compara con el de la hoja «Ya pagué», **a colones enteros**.
+  - Texto: 6v8.129 punto 1, «Si lo pagado cubrió el interés del mes (llega al de la hoja «Ya pagué»), no se suma nada»; 6v8.121 punto 10, «El interés con el que se compara lo anotado es el que dice la hoja «Ya pagué»: `estInterest` … en colones, redondeado a colones enteros».
+  - A: tarjeta de ₡353,520 al 36 % (interés ₡10,605.60; la hoja dice «unos ₡10,606»), «Ya pagué» de ₡10,605.60 con ₡0 de interés. No llega a ₡10,606: el spec suma ₡10,605.60 el 1 dic (₡353,520.00). **La app no suma nada** (₡342,914.40) ni muestra la fila.
+  - B: tarjeta de ₡353,513 al 36 % (interés ₡10,605.39; la hoja dice «unos ₡10,605»), «Ya pagué» de ₡10,605 con ₡0 de interés. Llega: el spec no suma (₡342,908). **La app suma ₡10,605.39** (₡353,513.39), aunque la hoja no le dijo a la persona que la deuda subía.
+  - Diferencia máxima: un pago a menos de ₡0.50 del interés. En los 200 al azar no pasa: conté 0 cuentas de cierre donde céntimos y colones enteros deciden distinto. Por eso los 200 dan verde.
+  - No sé si es un error de la app o un cambio que el spec no escribió: la cuenta del cierre puede estar usando `interés_F1` donde el spec dice `est`. Lo decide quien construye o la directora; la referencia sigue el texto.
+
+## Huecos: lo que el spec no decide (no los llené)
+
+- **HA. N2 con póliza que falta y el interés cubierto.** Préstamo de ₡500,000 al 24 % (interés ₡10,000), póliza ₡3,000. «Ya pagué» de ₡10,000, todo escrito como interés y ₡0 de póliza. El punto 1 dice «Si lo pagado cubrió el interés del mes (llega al de la hoja «Ya pagué»), no se suma nada»: lo pagado sin póliza, ₡10,000, llega. Pero el mismo punto dice que vale «en los dos casos de `monthEnd`», también N2 (todo a interés), y 8e.4 suma la póliza que falta (`pf` = ₡3,000). Una lectura da ₡500,000; la otra, ₡503,000. **La app da ₡503,000.** Caso `hueco_n2_poliza`.
+- **H3. El saldo a mano el mismo día del último pago.** El punto 3 dice «igual o posterior a su último pago del mes M» y compara días. Tarjeta de ₡353,524 al 36 %: la persona escribe ₡353,524 a mano el 13 nov en la mañana y anota «Ya pagué» de ₡5,000 (₡0 de interés) el 13 nov en la tarde. El saldo escrito no trae ese pago, pero por «igual» el 1 dic no se suma nada: ₡348,524 en vez de ₡359,129.72. ¿Gana el día o el orden?
+- **H5. El monto de la fila en una mitad y en dólares.** 8 e da «+₡10,606» para ₡10,605.72. No dice qué pasa con ₡10,605.50, ni si en dólares lleva céntimos. Con US$2,000 al 30 % y US$20 sin interés, la app muestra «+US$50» (en el contenedor, «USD»). La referencia da la unidad, y la prueba no lo compara en una mitad exacta.
+- **H6. Cuándo va «Intereses y póliza…».** La referencia usa `dh_row_k287_ins` solo si se sumó póliza (`pf > 0`). Préstamo de ₡500,000 al 24 %, póliza ₡3,000: «Ya pagué» de ₡5,000 con ₡0 de interés y ₡3,000 de póliza. Se suman ₡10,000 de interés y nada de póliza. ¿«Intereses de noviembre…» o «Intereses y póliza de noviembre…»?
+- **H8. Rehacer con un saldo escrito a mano antes del día 1.** 8 d y el punto 4 dicen «si la persona escribió el saldo a mano después del día 1, no se toca». No dicen qué pasa si lo escribió antes. Tarjeta de ₡353,524 al 36 %; ₡5,000 en octubre (₡0 de interés); el 20 nov escribe ₡360,000 a mano; el 2 dic deshace el pago de octubre. ¿Se rehace octubre (−₡10,605.72) encima de un saldo que el banco ya dio? La referencia no lo llena: marca el hueco.
+- **H4 (no lo pregunto: lo dejo fuera de los casos).** Un saldo escrito a mano antes de un pago del mes. F1 suma el capital de todos los pagos del mes, también los de antes del saldo escrito. No encontré un número que salga mal, pero tampoco lo probé contra la app.
+- **H1 (lo arreglé en la referencia).** Un empate de medio céntimo o de medio colón: la referencia guarda las dos formas de redondear y la prueba acepta cualquiera.
+- **Supuesto, no hueco de K287:** deshacer un pago devuelve su capital al saldo (es lo que la app ya hace; no está en 6v8.129).
+
+## Fuera de la referencia
+
+Adelantos (`balAdv`), las copias de los pagos de la bienvenida (6v8.108, K261) y K258, F5 A y el modo «cubierto», deudas quitadas, el archivo de respaldo con notas (8 c), si el plan deja de terminar (punto 6) y la parte de `monthEnd` durante el mes (punto 3).
 
 ## Cómo se corre
 
 ```
 cd referencia/k287
-python3 k287_ref.py                    # 18 de 18 casos fijos y casos-k287.json (N=200, SEMILLA=287)
-N=500 SEMILLA=7 python3 k287_ref.py --salida /tmp/otros.json
+python3 k287_ref.py          # 20 de 20 casos fijos y casos-k287.json (N=200, SEMILLA=287)
+python3 mutantes_ref.py      # 14 de 14 mutantes
+APP=ruta/a/app/index.html CHROME=/opt/pw-browsers/chromium node prueba_app.cjs      # fijos y 200 al azar
+APP=… MUTANTE=k287h7 node prueba_app.cjs                                              # tiene que fallar
 ```
