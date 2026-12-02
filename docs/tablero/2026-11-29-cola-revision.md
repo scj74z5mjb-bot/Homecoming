@@ -7,14 +7,15 @@
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
 **Total: 23 de 90 abiertas esperan un informe de Revisión.**
-- 6 la tienen como lo próximo.
-- 16 la tienen después de otro paso.
+- 8 la tienen como lo próximo.
+- 14 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **2 dic 09:43Z:** K339 (6b3d2db6) y K240 Q4 (48e7025a) construidas: pasan de la B a la A (Revisión 3; K339 primero, K240 después de K265). Total 23 de 90.
 - **2 dic 09:30Z:** Revisión 3 entregó P194 octava vuelta con revisor: la fecha no frena; K336 hecha (no estaba en la cola). Entra K339 a la B (el Constructor, después Revisión 3). Total 23 de 90.
 - **2 dic 09:24Z:** K265 construida (e014e78a), entra a la A: Revisión 3, después de K233 y K336, mide las 18 de 50 con código 1 (decisión de orden). K240 Q4 sin subir. Total 22 de 90.
 - **2 dic 09:12Z:** Revisión 3 entregó K334 y K335 con revisor: K334 hecha (el hueco de la prueba va con K233, al Constructor) y K335 hecha sin cambio (no se llega por toques). Salen de la A. K315 pedida a la Revisión de matemática; K338 al Constructor después de K265 y K240 Q4, antes de K304 (la directora). Total 21 de 90.
@@ -173,8 +174,10 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (6)
+## A. Revisión es lo próximo (8)
 
+- **K339** (2 dic 09:40Z, 6b3d2db6): Revisión 3, primero.
+- **K240** (2 dic 09:40Z, Q4 en 48e7025a): Revisión 3, después de K265.
 - **K265** (2 dic 09:21Z, e014e78a): Revisión 3, después de K233 y K336; mide las 18 de 50 que salen con código 1.
 - **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
@@ -190,11 +193,9 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (16)
+## B. Revisión va después de otro paso (14)
 
-- **K339** (2 dic 09:27Z, P194 octava, el caché puede salir viejo): el Constructor; después Revisión 3.
 - **K279** (1 dic 16:03Z, céntimos de K257): el Constructor; después la Revisión de matemática.
-- **K240** (1 dic 10:38Z, cumple en parte): el Constructor cierra el hueco del chequeo «se ve»; después Revisión 3.
 
 
 
