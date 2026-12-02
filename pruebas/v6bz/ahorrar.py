@@ -51,6 +51,47 @@ sys.path.insert(0, os.path.join(AQUI, '..'))
 from _v7100 import (abrir, recargar, ir, sale, recorrer, ilumina, region, resumen, norm, ok, correr, combos, base_vacia,  # noqa: E402
                     TX as TX_TOUR, TEMAS)
 from _comun import esperar  # noqa: E402
+
+# K344 (2 dic): en la v8 el paso «Tu ahorro de emergencia» dice qué parte suya no se puede cortar (keep: la barrita, sus marcas y «Agregué» y «Usé») y
+# cuál es su monto (.big). Si no cabe, el marco se corta por ARRIBA y deja esa parte y el monto adentro (capa 58 (6) y regla 10 de la capa 59, arreglo
+# del 17 nov; Wil 17 nov 20:33:57Z: el monto no queda fuera del marco). El control de antes solo aceptaba el corte por abajo de 6l G.
+PARTES = r"""()=>{const add=document.querySelector('#view [data-action=fund][data-k=add]');const fc=add?(add.closest('section')||add.closest('.card')):null;if(!fc)return null;
+  const R=e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom}};const vis=[...fc.querySelectorAll('.fundbar,.fundmarks,[data-action=fund]')].filter(e=>e.checkVisibility());
+  if(!vis.length)return null;const k=vis.map(R);const keep={l:Math.min(...k.map(x=>x.l)),t:Math.min(...k.map(x=>x.t)),r:Math.max(...k.map(x=>x.r)),b:Math.max(...k.map(x=>x.b))};
+  const m=fc.querySelector('.big');return {keep,monto:m&&m.checkVisibility()?R(m):null}}"""
+
+
+def corte_arriba(p, X, partes):
+    """El corte por arriba de la regla 10: no cabe entero; el marco va de lado a lado de X, empieza dentro de X y termina en su borde de abajo
+    (±1, sin pasar 24 px), y deja adentro la parte que no se corta y el monto."""
+    M, C = p.get('hole'), p.get('card')
+    if not (M and X and partes and partes.get('keep')):
+        return False, 'el marco no calza con lo que tiene que iluminar (sin la parte que no se corta)'
+    hueco = p['tabs'] - 10 - (max(0, p['hdr']) + 8)
+    if X['h'] + 18 + 10 + (C['h'] if C else 0) <= hueco:
+        return False, 'el marco no calza con lo que tiene que iluminar (y cabe entero)'
+    K, mo = partes['keep'], partes.get('monto')
+    dentro = lambda a: a['l'] >= M['l'] - 1 and a['r'] <= M['r'] + 1 and a['t'] >= M['t'] - 1 and a['b'] <= M['b'] + 1
+    bien = (M['l'] <= X['l'] + 1 and M['r'] >= X['r'] - 1 and M['t'] > X['t'] + 1 and M['b'] >= X['b'] - 1 and M['b'] <= X['b'] + TOL_CORTE
+            and dentro(K) and (mo is None or dentro(mo)))
+    return bien, ('cortado por arriba (regla 10)' if bien else 'el corte por arriba deja fuera la parte que no se corta o el monto')
+
+
+TOL_CORTE = 24
+
+
+def corte_abajo_deja_parte(p, partes):
+    """Regla 10: el corte por abajo de siempre vale solo si la parte que no se corta queda adentro o no cabe ni así."""
+    M, C = p.get('hole'), p.get('card')
+    if not (M and partes and partes.get('keep')):
+        return False, 'cortado (no cabe), sin la parte que no se corta'
+    K = partes['keep']
+    if K['t'] >= M['t'] - 1 and K['b'] <= M['b'] + 1:
+        return True, 'cortado (no cabe) con la parte adentro'
+    hueco = p['tabs'] - 10 - (max(0, p['hdr']) + 8)
+    if (K['b'] - K['t']) + 18 + 10 + (C['h'] if C else 0) > hueco:
+        return True, 'cortado (no cabe): la parte que no se corta tampoco cabe'
+    return False, 'cortado por abajo y deja fuera la parte que no se corta (regla 10)'
 from _pant781 import toca_afuera  # noqa: E402
 
 # ---------------------------------------------------------------- los textos: 6bz.3 (nuevos) y v7.105 (los que ya existen)
@@ -263,8 +304,11 @@ def hacer_caso(demo):
                 # ---- el recorrido de Progreso: paso «Tu ahorro de emergencia» (6az.3, paso 3)
                 await ir(pg, 'progress')
 
+                partes = {}
+
                 async def en_paso(pg_, i, p):
                     f = await fila(pg_)
+                    partes[i] = await pg_.evaluate(PARTES)   # K344: la parte que no se corta y el monto (capa 58 (6), regla 10 de la capa 59)
                     return f['fila']['rect'] if f.get('fila') else None
                 p0 = await sale(pg)
                 ok(R, f'{k}_tour_sale', p0 is not None)
@@ -278,9 +322,15 @@ def hacer_caso(demo):
                     fr, M = p3.get('extra'), p3.get('hole')
                     ok(R, f'{k}_tour_p3_sin_fila', bool(fr) and bool(M) and not solapan(M, fr),
                        {'n': p3['n'], 'marco': M, 'fila': fr or 'no hay fila'})
-                    bien, modo = ilumina(p3, region(p3['obj']['fund'], p3['obj']['fundBtns']), p3['obj']['fund'])
-                    ok(R, f'control_{k}_tour_p3', bien, {'modo': modo, 'marco': M})
+                    X3 = region(p3['obj']['fund'], p3['obj']['fundBtns'])
+                    bien, modo = ilumina(p3, X3, p3['obj']['fund'])
+                    if not bien:
+                        bien, modo = corte_arriba(p3, X3, partes.get(pasos.index(p3)))
+                    elif modo == 'cortado (no cabe)':
+                        bien, modo = corte_abajo_deja_parte(p3, partes.get(pasos.index(p3)))
+                    ok(R, f'control_{k}_tour_p3', bien, {'modo': modo, 'marco': M, 'X': X3, 'partes': partes.get(pasos.index(p3))})
                     R[f'info_{k}_tour_p3_n'] = p3['n']
+                    R[f'info_{k}_tour_p3_modo'] = {'modo': modo, 'marco': M, 'X': X3, 'partes': partes.get(pasos.index(p3))}
                 await esperar(pg, 300)
 
                 # ---- la fila en Progreso
