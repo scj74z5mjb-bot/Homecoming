@@ -30,6 +30,11 @@ regla) falla lista.
 Sexta vuelta (Revisión 3, 2 dic 07:07Z, revision/2026-12-02-p194-quinta/): medianoche, en un repo de git con los seis archivos sin commit, con
 `git add` y con commit, y un cambio sin commit en app/sw.js: se sigue el mensaje del candado y quedan la fecha de hoy y el cambio de sw.js. Con el
 mensaje de la quinta vuelta (`git checkout -- app v8`) falla: sin commit pierde sw.js y con `git add` queda la fecha de ayer.
+Séptima vuelta (Revisión 3, 2 dic 07:29Z, revision/2026-12-02-p194-sexta/): cuatro estados (sin commit, `git add`, commit y el día de la subida, con
+la copia ya fechada), «ayer» corre con FECHA_LEGAL_TEXTO_NUEVO=1 como ese día; del mensaje se sacan el comando y la lista de `git add … y git commit`
+(tienen que ser los seis archivos) y se corren tal cual desde la raíz; la fecha de hoy tiene que quedar en la carpeta y en HEAD (2 LEGAL_DIA y 4 pies),
+y sw.js con su cambio y fuera del commit. Falla con la herramienta de 741f3b43 (15 claves) y de bad67a81 (19), y con 5 mutantes del mensaje (sin
+FECHA_LEGAL_TEXTO_NUEVO=1, sin app/terms.html en el git add, sin git commit, con git checkout antes, con otra forma del comando).
 Las demás corridas de la herramienta llevan FECHA_LEGAL_OTRO_DIA=1 y FECHA_LEGAL_TEXTO_NUEVO=1, porque usan fechas fijas sobre la misma copia.
 Uso (desde pruebas/): CHROME=… python3 v8/fechalegal.py   (APPDIR=carpeta de la app). Usa assert; solo Chromium; no comprobado en iPhone.
 """
@@ -268,36 +273,57 @@ async def lista(b):
             'ok_sin_perilla_ver': r0['estado'] == 'ver', 'ok_con_perilla_pasa': r1['estado'] == 'pasa', 'ok_otra_prueba_pasa': r2['estado'] == 'pasa'}
 
 
+SEIS = ('app/index.html', 'v8/js/51-legal.js', 'app/privacidad.html', 'app/terminos.html', 'app/privacy.html', 'app/terms.html')
+
+
 async def medianoche(b):
-    """Sexta vuelta (Revisión 3, 2 dic 07:07Z, revision/2026-12-02-p194-quinta/): la herramienta corrió ayer (antes de las 12) y ya es hoy. En un repo de git
-    de verdad, con los seis archivos sin commit, con `git add` y con commit, y un cambio del día sin commit en app/sw.js, se sigue lo que dice el mensaje
-    del candado (si nombra `git checkout -- app v8`, se hace eso cuando no hay commit, como decía la quinta vuelta). Tiene que quedar la fecha de hoy en los
-    dos LEGAL_DIA y el cambio de sw.js tiene que seguir ahí."""
+    """Sexta y séptima vuelta (Revisión 3 y su revisor, 2 dic 07:07Z y 07:29Z; revision/2026-12-02-p194-quinta/ y -sexta/): la herramienta corrió ayer
+    (antes de las 12) y ya es hoy. En un repo de git de verdad, con los seis archivos sin commit, con `git add` y con commit, y un cambio del día sin
+    commit en app/sw.js, se SIGUE el mensaje del candado: se sacan de él el comando de la herramienta y el `git add … y git commit`, y se corren tal
+    cual desde la raíz. Tiene que quedar la fecha de hoy en la carpeta y en HEAD (los seis archivos), y el cambio de sw.js en la carpeta y fuera del
+    commit. El mensaje del final dice la misma receta y ninguno nombra otro comando de git (solo «No uses git checkout»). Cuarto estado, dia_de_subida
+    (H1 del revisor): la copia ya trae la fecha de hoy, como la rama ese día; la corrida de «ayer» lleva la perilla y el caso pasa igual."""
     R = {}
     hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).date(); ayer = hoy - datetime.timedelta(days=1)
-    for estado in ('sin_commit', 'git_add', 'commit'):
+    CMD = re.compile(r'(FECHA_LEGAL_TEXTO_NUEVO=1) python3 (herramientas/fecha_legal\.py) AAAA-MM-DD')
+    ADD = re.compile(r'git add ((?:[\w./-]+ )+)y git commit')
+    for estado in ('sin_commit', 'git_add', 'commit', 'dia_de_subida'):
         z = os.path.join(TMP, 'mn-' + estado)
         shutil.copytree(APP, os.path.join(z, 'app'), ignore=shutil.ignore_patterns('stk')); shutil.copytree(os.path.join(RAIZ, 'v8'), os.path.join(z, 'v8'))
+        os.makedirs(os.path.join(z, 'herramientas')); shutil.copy(HERR, os.path.join(z, 'herramientas', 'fecha_legal.py'))
         g = lambda *a: subprocess.run(['git', '-c', 'user.name=prueba', '-c', 'user.email=prueba@ejemplo', *a], cwd=z, capture_output=True, text=True)
-        g('init', '-q'); g('add', 'app', 'v8'); g('commit', '-q', '-m', 'base')
-        c0, o0 = poner(ayer.isoformat(), os.path.join(z, 'app'), nuevo=False)          # ayer, antes de las 12 (por eso FECHA_LEGAL_OTRO_DIA)
-        if estado == 'git_add': g('add', 'app', 'v8')
-        if estado == 'commit': g('add', 'app', 'v8'); g('commit', '-q', '-m', 'fecha')
+        if estado == 'dia_de_subida': poner(hoy.isoformat(), os.path.join(z, 'app'), otro_dia=False, nuevo=False)   # la rama ese día ya trae la fecha de hoy
+        g('init', '-q'); g('add', 'app', 'v8', 'herramientas'); g('commit', '-q', '-m', 'base')
+        c0, o0 = poner(ayer.isoformat(), os.path.join(z, 'app'))   # ayer, antes de las 12 (por eso las dos perillas: otro día y, si ya hay fecha, texto nuevo)
+        if estado == 'git_add': g('add', *SEIS)
+        if estado == 'commit': g('add', *SEIS); g('commit', '-q', '-m', 'fecha')
         sw = os.path.join(z, 'app', 'sw.js'); open(sw, 'a', encoding='utf-8').write('\n// cambio del día sin commit\n')
-        c1, o1 = poner(hoy.isoformat(), os.path.join(z, 'app'), otro_dia=False, nuevo=False)   # el mensaje del candado
-        if 'git checkout -- app v8' in o1 and estado != 'commit':
-            g('checkout', '--', 'app', 'v8'); c2, o2 = poner(hoy.isoformat(), os.path.join(z, 'app'), otro_dia=False, nuevo=False)
-        else:
-            c2, o2 = poner(hoy.isoformat(), os.path.join(z, 'app'), otro_dia=False, nuevo=True)
+        c1, o1 = poner(hoy.isoformat(), None, cwd=z, otro_dia=False, nuevo=False)   # el candado, desde la raíz
+        m, a = CMD.search(o1), ADD.search(o1)
+        c2 = o2 = None
+        if m:   # el comando del mensaje, tal cual, con el día nuevo en lugar de AAAA-MM-DD
+            env = dict(os.environ); env.pop('FECHA_LEGAL_OTRO_DIA', None); env.pop('FECHA_LEGAL_TEXTO_NUEVO', None); k, v = m.group(1).split('=')
+            env[k] = v; r = subprocess.run([sys.executable, m.group(2), hoy.isoformat()], cwd=z, capture_output=True, text=True, env=env)
+            c2, o2 = r.returncode, (r.stdout + r.stderr).strip()
+        if a:
+            g('add', *a.group(1).split()); g('commit', '-q', '-m', 'la fecha de hoy')
         k = f"const LEGAL_DIA = '{hoy.isoformat()}';"
-        n = open(os.path.join(z, 'app', 'index.html'), encoding='utf-8').read().count(k) + open(os.path.join(z, 'v8', 'js', '51-legal.js'), encoding='utf-8').read().count(k)
-        guarda = 'cambio del día sin commit' in open(sw, encoding='utf-8').read()
-        R[estado] = {'ayer': [c0, o0[-200:]], 'candado': [c1, o1[-600:]], 'receta': [c2, o2[-200:]], 'legal_dia_hoy': n, 'sw_queda': guarda}
+        carpeta = sum(open(os.path.join(z, f), encoding='utf-8').read().count(k) for f in SEIS[:2])
+        head = sum(g('show', 'HEAD:' + f).stdout.count(k) for f in SEIS[:2])
+        pies_head = sum(g('show', 'HEAD:' + f).stdout.count(t) for f, t in zip(SEIS[2:], (f'{hoy.day} de {ES_M[hoy.month - 1]} de {hoy.year}',) * 2 + (f'{EN_M[hoy.month - 1]} {hoy.day}, {hoy.year}',) * 2))
+        sw_carpeta = 'cambio del día sin commit' in open(sw, encoding='utf-8').read()
+        sw_fuera = 'cambio del día sin commit' not in g('show', 'HEAD:app/sw.js').stdout
+        otros_git = sorted(set(re.findall(r'git [a-z]+', (o1 or '') + (o2 or ''))) - {'git add', 'git commit', 'git checkout'})
+        R[estado] = {'ayer': [c0, o0[-160:]], 'candado': [c1, o1[-900:]], 'receta': [c2, (o2 or '')[-300:]], 'add': a.group(1) if a else None,
+                     'legal_dia_carpeta': carpeta, 'legal_dia_head': head, 'pies_head': pies_head, 'sw_carpeta': sw_carpeta, 'sw_fuera_del_commit': sw_fuera}
         R[f'ok_{estado}_ayer_escribio'] = c0 == 0
         R[f'ok_{estado}_candado_no_escribe'] = c1 != 0 and 'No escribí nada' in o1
-        R[f'ok_{estado}_fecha_de_hoy'] = c2 == 0 and n == 2
-        R[f'ok_{estado}_sw_sin_commit_queda'] = guarda
-        R[f'ok_{estado}_una_sola_receta'] = 'git checkout --' not in o1 and 'FECHA_LEGAL_TEXTO_NUEVO=1' in o1
+        R[f'ok_{estado}_mensaje_con_comando_y_commit'] = bool(m) and bool(a) and sorted(a.group(1).split()) == sorted(SEIS)
+        R[f'ok_{estado}_final_dice_lo_mismo'] = bool(o2) and m is not None and a is not None and m.group(0) in o2 and a.group(0) in o2
+        R[f'ok_{estado}_sin_otro_git'] = not otros_git and 'git checkout --' not in (o1 + (o2 or '')) and 'git restore' not in o1 and 'git stash' not in o1
+        R[f'ok_{estado}_fecha_de_hoy_carpeta'] = c2 == 0 and carpeta == 2
+        R[f'ok_{estado}_fecha_de_hoy_en_head'] = head == 2 and pies_head == 4
+        R[f'ok_{estado}_sw_queda_y_fuera_del_commit'] = sw_carpeta and sw_fuera
         shutil.rmtree(z, ignore_errors=True)
     return R
 
