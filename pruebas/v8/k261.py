@@ -21,18 +21,25 @@ Casos:
   pantalla    (H3 de Revisión 3, punto 4) préstamo y tarjeta, ₡25,000 de antes del plan, ₡50,000 al mes; por la pantalla de Deudas,
               ₡12,000 de más y «Guardar»; se cierra la pregunta sin contestar con el fondo, atrás y Esc: guarda ₡52,000 sin to y Deudas dice
               «TU PLAN ₡52,000 al mes» antes de cambiar de pestaña. H3=0 (window.__k261h3=false) tiene que fallar.
-  aviso       (H4, m4 de Revisión 3, punto 5) «pagás todas» con la pregunta abierta: el aviso no sale antes de contestar y sale al contestar.
+  aviso       (H4, m4 de Revisión 3, punto 5) con la pregunta abierta el aviso no sale antes de contestar; desde K298 (punto 10 b) tampoco al
+              contestar «Préstamo»: con lo escrito (₡33,424) «Terminás» dice el mes que viene; antes guardaba ₡23,424 con el aviso y
+              «en 1 mes» (falso); ahora queda lo escrito, sin aviso.
   ingles      (H4, m10 de Revisión 3) la pregunta en inglés: «Your plan», «Which debt did it go to?», nada en español.
   borde       (punto 9, H1 de Revisión 3 con una deuda) tarjeta ₡16,400 al 0 %, mínimo ₡20,500, ₡15,000 de la bienvenida: con ₡33,000 de más
               guarda ₡31,400, «pagás todas», «Terminás» este mes y Hoy pide ₡16,400; con ₡0 de más, como antes (₡16,400, el mes que viene, ₡5,500).
               UNA=0 (window.__k261una=false) tiene que fallar.
+  viejo       (K301, punto 9 con un `to` viejo) el borde con el pago contestado «Celular» y el Celular quitado por su hoja: ₡31,400, «pagás todas»,
+              este mes, Hoy ₡16,400. VIEJO=0 (window.__k261viejo=false) tiene que fallar.
+  m13         (K300) préstamo ₡100,000 al 36 %, póliza ₡6,000, cuota ₡27,000, ₡20,000 de la bienvenida, ₡150,000 escritos: ₡129,000 con el aviso y
+              «Terminás» este mes (el mutante m13 de Revisión 3, sin mirar el modo, guardaba ₡120,001 y decía «en 1 mes»).
+  varias_todas, varias_cerrar, varias_reparte  (punto 10, K298) ver cada caso; VARIAS=0 (window.__k261varias=false) tiene que fallar en los tres.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k261.py · APPDIR= otra app · SOLO=una,varias · K261=0 (window.__k261=false)
 tiene que fallar en una, una_igual, varias, cerrar, modo y doble. Imprime JSON por caso y «k261: N de M casos». Sale con 1 si algo falla. No comprobado en iPhone."""
 import asyncio, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, '..', 'v7116')); import _c116 as C
 APPDIR = os.environ.get('APPDIR') or os.path.join(AQUI, '..', '..', 'app')
 RELOJ = '2026-11-13T10:00:00-06:00'
-INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ()) + (('window.__k261h3=false;',) if os.environ.get('H3') == '0' else ()) + (('window.__k261una=false;',) if os.environ.get('UNA') == '0' else ())
+INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ()) + (('window.__k261h3=false;',) if os.environ.get('H3') == '0' else ()) + (('window.__k261una=false;',) if os.environ.get('UNA') == '0' else ()) + (('window.__k261varias=false;',) if os.environ.get('VARIAS') == '0' else ()) + (('window.__k261viejo=false;',) if os.environ.get('VIEJO') == '0' else ())
 P = lambda: C.deuda('p', 'Préstamo del banco', 'loan', 71667.0, 30000.0, 15, apr=20)
 T = lambda: C.deuda('t', 'Tarjeta', 'card', 50000.0, 10000.0, 20, apr=36)
 U = lambda: C.deuda('u', 'Celular', 'card', 20000.0, 5000.0, 25, apr=30)
@@ -55,7 +62,7 @@ async def main():
     res = {}; malos = []; casos = 0
     def caso(n, ok, d): nonlocal casos; casos += 1; (malos.append(n) if not ok else None); print(n, json.dumps(dict(ok=ok, **d), ensure_ascii=False))
     from playwright.async_api import async_playwright
-    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles', 'borde']
+    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles', 'borde', 'viejo', 'm13', 'varias_todas', 'varias_cerrar', 'varias_reparte']
     quietos_ok = lambda tos: tos.get('q1') is None and tos.get('q2') == 'u' and tos.get('q3') is None and tos.get('q4') is None and tos.get('q5') is None
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
@@ -138,9 +145,11 @@ async def main():
                                                  [pre('w1', 'x1', 15000, '2026-11-03')], budget=23500))
             r = await guardar(pg, 10000)
             if r['botones']: await pg.click('#sheet [data-action=k261-to][data-id=p]'); await C.esperar(pg, 900)
-            s = await pg.evaluate(ESTADO); todas = 'Con ese monto pagás todas tus deudas de una vez.'
-            ok = r['abierta'] and r['botones'] == ['p', 't'] and todas not in r['toasts'] and todas in s['toasts'] and not errs
-            caso('aviso', ok, dict(pregunta=r['botones'], antes=r['toasts'], despues=s['toasts'], errs=errs[:3])); await ctx.close()
+            s = await pg.evaluate(ESTADO); todas = 'Con ese monto pagás todas tus deudas de una vez.'; tq = await termina(pg, s['budget'])
+            # desde K298 (punto 10 b, voto de Wil 2 dic 00:50:36Z «avisa solo si de verdad terminás este mes»): con «Préstamo» y lo escrito (₡33,424)
+            # «Terminás» dice el mes que viene, así que el aviso que antes salía al contestar era falso (H1/H2 de Revisión 3); queda lo escrito
+            ok = r['abierta'] and r['botones'] == ['p', 't'] and todas not in r['toasts'] and todas not in s['toasts'] and s['budget'] == 33424 and tq['t'] >= 1 and not errs
+            caso('aviso', ok, dict(pregunta=r['botones'], antes=r['toasts'], despues=s['toasts'], budget=s['budget'], termina=tq['t'], errs=errs[:3])); await ctx.close()
         if 'ingles' in solo:
             # H4 (m10 de Revisión 3): la pregunta en inglés, con las claves del diccionario (wz5_eb y f_extra_to)
             e = e_varias(45000); e['lang'] = 'en'
@@ -161,6 +170,77 @@ async def main():
                 bien = bien and (r['budget'], t1['t'], todas, pide) == quiero and not r['abierta']
                 ee += errs[:3]; await ctx.close()
             caso('borde', bien and not ee, dict(vis, errs=ee[:3]))
+        ST = """()=>{const R=plan(),mp=monthPayments(),Q=planEndQ(S.debts,S.budget,S.method,R,mp);return {budget:S.budget,tos:Object.fromEntries(S.payments.map(p=>[p.id,p.to===undefined?null:p.to])),
+          t:calN(Q.m,Q.sh),toasts:(window.__toasts||[]).map(x=>x[1]),botones:[...document.querySelectorAll('#sheet [data-action=k261-to]')].map(x=>x.dataset.id),abierta:sheetOpen()}}"""
+        TODAS = 'Con ese monto pagás todas tus deudas de una vez.'
+        CHICA = lambda: C.estado([C.deuda('a', 'Tarjeta', 'card', 3000.0, 10000.0, 20, apr=24), C.deuda('c', 'Celular', 'card', 2000.0, 5000.0, 25, apr=30)], [pre('w1', 'onb', 5000, '2026-11-05')], budget=5000)
+        async def hoy_pide(pg):
+            await pg.evaluate("()=>{try{closeSheet(true)}catch(_){};tab='today';render(true)}"); await C.esperar(pg, 600)
+            v = await pg.evaluate("()=>(document.getElementById('view').innerText||'').replace(/\\s+/g,' ')")
+            return v.split('TU PRÓXIMO PAGO ')[1].split(' ')[0] if 'TU PRÓXIMO PAGO ' in v else None
+        if 'viejo' in solo:
+            # K301 (H-A de Revisión 3, revision/2026-12-02-k261-b010/): el pago se contestó «Celular» y después se quitó el Celular por su hoja;
+            # «Cambiar mi pago» con ₡33,000 de más: lo mismo que sin el `to` viejo (₡31,400, «pagás todas», este mes, Hoy ₡16,400). VIEJO=0 falla.
+            e = C.estado([C.deuda('t', 'Tarjeta', 'card', 16400.0, 20500.0, 20, apr=0), C.deuda('x', 'Celular', 'card', 5000.0, 2000.0, 25, apr=30)],
+                         [pre('w1', 'onb', 15000, '2026-11-05', to='x')], budget=18400)
+            ctx, pg, errs = await abrir(e)
+            await pg.evaluate("()=>{tab='debts';render(true)}"); await C.esperar(pg, 500)
+            await pg.locator('#view [data-action=dhist][data-id=x]').first.click(); await C.esperar(pg, 700)
+            await pg.locator('#sheet [data-action=edit][data-id=x]').first.click(); await pg.wait_for_selector('#sheet [data-action=debt-remove]', state='visible'); await C.esperar(pg, 400)
+            await pg.click('#sheet [data-action=debt-remove]'); await pg.wait_for_selector('#confirmYes', state='visible'); await C.esperar(pg, 300)
+            await pg.click('#confirmYes'); await C.esperar(pg, 900)
+            antes = await pg.evaluate("()=>({debts:S.debts.filter(d=>!d.gone).map(d=>d.id),to:S.payments[0].to})")
+            r = await guardar(pg, 33000); s1 = await pg.evaluate(ST); pide = await hoy_pide(pg)
+            ok = antes['to'] == 'x' and 'x' not in antes['debts'] and s1['budget'] == 31400 and TODAS in s1['toasts'] and s1['t'] == 0 and pide == '₡16,400' and not errs
+            caso('viejo', ok, dict(antes=antes, budget=s1['budget'], aviso=TODAS in s1['toasts'], termina=s1['t'], hoy=pide, tos=s1['tos'], errs=errs[:3])); await ctx.close()
+        if 'm13' in solo:
+            # K300 (m13 de Revisión 3): préstamo ₡100,000 al 36 %, póliza ₡6,000, cuota ₡27,000, ₡20,000 de la bienvenida, ₡150,000 escritos:
+            # el aviso sale solo si «Terminás» dice este mes (con el mutante m13 guardaba ₡120,001 y decía «en 1 mes»)
+            ctx, pg, errs = await abrir(C.estado([C.deuda('p', 'Préstamo', 'loan', 100000.0, 27000.0, 15, apr=36, ins=6000)], [pre('w1', 'onb', 20000, '2026-11-05')], budget=27000))
+            r = await guardar(pg, 123000); s1 = await pg.evaluate(ST)
+            ok = TODAS in s1['toasts'] and s1['t'] == 0 and s1['budget'] == 129000 and not errs
+            caso('m13', ok, dict(budget=s1['budget'], aviso=TODAS in s1['toasts'], termina=s1['t'], errs=errs[:3])); await ctx.close()
+        if 'varias_todas' in solo:
+            # punto 10 (K298, voto de Wil 2 dic 00:50:36Z): Tarjeta ₡3,000 (mínimo ₡10,000) y Celular ₡2,000 (mínimo ₡5,000), ₡5,000 de la
+            # bienvenida sin respuesta, ₡2,000 de más (₡7,110 escritos): se guarda lo escrito y se pregunta, sin aviso; «Tarjeta» recorta a ₡5,110 y
+            # avisa (este mes); «Celular» deja ₡7,110 sin aviso («Terminás» el mes que viene). VARIAS=0 falla.
+            vis = {}; bien = True; ee = []
+            for resp, quiero in (('a', (5110, True, 0)), ('c', (7110, False, 1))):
+                ctx, pg, errs = await abrir(CHICA()); r = await guardar(pg, 2000); s0 = await pg.evaluate(ST)
+                if s0['botones']: await pg.click(f'#sheet [data-action=k261-to][data-id={resp}]'); await C.esperar(pg, 900)
+                s1 = await pg.evaluate(ST)
+                vis[resp] = dict(pregunta=s0['botones'], antes=[s0['budget'], s0['toasts']], despues=[s1['budget'], TODAS in s1['toasts'], s1['t'], s1['tos']])
+                bien = bien and s0['botones'] == ['a', 'c'] and s0['budget'] == 7110 and not s0['toasts'] and (s1['budget'], TODAS in s1['toasts'], s1['t']) == quiero and s1['tos'].get('w1') == resp and not s1['abierta']
+                ee += errs[:3]; await ctx.close()
+            caso('varias_todas', bien and not ee, dict(vis, errs=ee[:3]))
+        if 'varias_cerrar' in solo:
+            # punto 10 c: el mismo estado; se cierra la pregunta con el fondo, atrás y Esc: queda ₡7,110, sin `to`, sin aviso, y Deudas lo dice
+            vis = {}; bien = True; ee = []
+            for modo in ('fondo', 'atras', 'esc'):
+                ctx, pg, errs = await abrir(CHICA())
+                await pg.evaluate("()=>{tab='debts';render(true)}"); await C.esperar(pg, 500)
+                await pg.click('[data-action=budget]'); await pg.wait_for_selector('#sheet [data-action=budget-save]', state='visible'); await C.esperar(pg, 400)
+                await C.llenar(pg, '#bAmt', '2000'); await C.esperar(pg, 200); await pg.click('#sheet [data-action=budget-save]'); await C.esperar(pg, 1200)
+                s0 = await pg.evaluate(ST)
+                if modo == 'fondo': await pg.mouse.click(200, 20)
+                elif modo == 'atras': await pg.evaluate("()=>history.back()")
+                else: await pg.keyboard.press('Escape')
+                await C.esperar(pg, 900); s1 = await pg.evaluate(ST)
+                plan = await pg.evaluate("()=>{const m=(document.getElementById('view').innerText||'').replace(/\\s+/g,' ').match(/TU PLAN (\\S+) al mes/);return m?m[1]:null}")
+                vis[modo] = dict(pregunta=s0['botones'], budget=s1['budget'], aviso=TODAS in s1['toasts'], to=s1['tos'].get('w1'), plan=plan)
+                bien = bien and s0['botones'] == ['a', 'c'] and s1['budget'] == 7110 and TODAS not in s1['toasts'] and s1['tos'].get('w1') is None and not s1['abierta'] and plan == '₡7,110'
+                ee += errs[:3]; await ctx.close()
+            caso('varias_cerrar', bien and not ee, dict(vis, errs=ee[:3]))
+        if 'varias_reparte' in solo:
+            # punto 10 a, lo primero para Revisión 3: Préstamo ₡20,000 (cuota ₡30,000) y Tarjeta ₡3,000 (mínimo ₡5,000), ₡15,000 de la
+            # bienvenida sin respuesta, ₡30,000 de más (₡53,424 escritos): con lo escrito D1 «reparte», con lo recortado (₡23,424) «pregunta».
+            # No sale pregunta; vale 116-Q56: guarda ₡23,424 con «pagás todas» y «Terminás» este mes. VARIAS=0 pregunta (falla).
+            ctx, pg, errs = await abrir(C.estado([C.deuda('p', 'Préstamo', 'loan', 20000.0, 30000.0, 15, apr=20), C.deuda('t', 'Tarjeta', 'card', 3000.0, 5000.0, 20, apr=36)],
+                                                 [pre('w1', 'x1', 15000, '2026-11-03')], budget=23500))
+            modos = await pg.evaluate("()=>{const m=mins();return [m,d1State(S.debts,m+30000).mode,d1State(S.debts,m).mode,d1State(S.debts,m).A.length]}")
+            r = await guardar(pg, 30000); s1 = await pg.evaluate(ST)
+            ok = modos[1] != 'ask' and modos[2] == 'ask' and modos[3] >= 2 and not s1['botones'] and not s1['abierta'] and s1['budget'] == 23424 and TODAS in s1['toasts'] and s1['t'] == 0 and not errs
+            caso('varias_reparte', ok, dict(mins_y_modos=modos, budget=s1['budget'], aviso=TODAS in s1['toasts'], termina=s1['t'], pregunta=s1['botones'], errs=errs[:3])); await ctx.close()
         await b.close()
     print(f'k261: {casos - len(malos)} de {casos} casos' + (' · fallan ' + ', '.join(malos) if malos else ''))
     sys.exit(1 if malos else 0)
