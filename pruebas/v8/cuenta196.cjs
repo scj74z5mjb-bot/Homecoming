@@ -100,6 +100,34 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       esp: { big: pfSigned(B.X), pct: B.M > 0 ? Math.max(0, Math.min(100, B.X / B.M * 100)) : 0, M: money(B.M), Sg: '−' + money(B.Sg), O: money(B.O), cero: money(0) },
       mnDays: mdt, bloques, shL: sh.left, shR: sh.right, smalls: b.querySelectorAll('.tp-rows small').length };
   });
+  // K240 Q4 (sexta vuelta de Revisión 3, 1 dic, revision/2026-12-01-k240/INFORME.md): «se pinta». Al abrir la hoja, sin moverla, se toma la caja
+  // del texto (un Range sobre su contenido, no la del <p> de 342 px, donde el toque al centro cae en espacio vacío) con y sin visibility:hidden en
+  // el elemento. Los píxeles que cambian más de 48 en algún canal tienen que ser 60 o más y el 5 % o más de la caja; la caja, de 12 px de alto o
+  // más, dentro de la hoja y de la pantalla. Lo transparente, con filtro, recortado, del color del fondo, tapado, con letra de 1 px o corrido fuera
+  // no se pinta (mFil, mTF, mClip, mInk, mTap, mM1, mOp y mInd del revisor de la sexta vuelta fallan)
+  const pinta = async pg => {
+    const out = {};
+    for (const [k, sel] of [['rot', '.tp-num .p196-rot'], ['big', '.tp-num .big'], ['pm', '.tp-num p.money'], ['bas', '.tp-num .p196-bas']]) {
+      const c = await pg.evaluate(s => { const e = document.querySelector('#sheetBody ' + s); if (!e) return null;
+        const rg = document.createRange(); rg.selectNodeContents(e); const r = rg.getBoundingClientRect(), H = document.getElementById('sheet').getBoundingClientRect();
+        const dentro = r.width > 0 && r.height > 0 && r.left >= H.left - 0.5 && r.right <= H.right + 0.5 && r.top >= Math.max(0, H.top) - 0.5 && r.bottom <= Math.min(innerHeight, H.bottom) + 0.5;
+        return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, dentro }; }, sel);
+      if (!c) { out[k] = null; continue; }
+      if (!c.dentro || c.h < 12) { out[k] = { ok: false, n: 0, w: Math.round(c.w), h: Math.round(c.h), dentro: c.dentro }; continue; }
+      const clip = { x: Math.floor(c.x), y: Math.floor(c.y), width: Math.ceil(c.x + c.w) - Math.floor(c.x), height: Math.ceil(c.y + c.h) - Math.floor(c.y) };
+      const a = await pg.screenshot({ clip });
+      await pg.evaluate(s => document.querySelector('#sheetBody ' + s).style.setProperty('visibility', 'hidden', 'important'), sel);
+      const b = await pg.screenshot({ clip });
+      await pg.evaluate(s => document.querySelector('#sheetBody ' + s).style.removeProperty('visibility'), sel);
+      const n = await pg.evaluate(async ([A, B]) => { const im = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/png;base64,' + s; });
+        const [ia, ib] = await Promise.all([im(A), im(B)]), cv = document.createElement('canvas'); cv.width = ia.width; cv.height = ia.height; const x = cv.getContext('2d');
+        x.drawImage(ia, 0, 0); const da = x.getImageData(0, 0, cv.width, cv.height).data; x.clearRect(0, 0, cv.width, cv.height); x.drawImage(ib, 0, 0); const db = x.getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0; for (let i = 0; i < da.length; i += 4) if (Math.max(Math.abs(da[i] - db[i]), Math.abs(da[i + 1] - db[i + 1]), Math.abs(da[i + 2] - db[i + 2])) > 48) n++; return n; }, [a.toString('base64'), b.toString('base64')]);
+      out[k] = { ok: n >= 60 && n >= 0.05 * c.w * c.h, n, w: Math.round(c.w), h: Math.round(c.h) };
+    }
+    return out;
+  };
+  const pin = p => Object.entries(p).filter(([, v]) => v).map(([k, v]) => `${k}:${v.n}/${v.w}x${v.h}${v.ok ? '' : '✗'}`).join(' ');
   const lista = async (pg, l) => {
     const b = await pg.$(`#sheetBody .tp-rows .row-btn[data-l="${l}"]`); if (!b) return { k: null, h3: null, filas: [] };
     await b.click(); await pg.waitForTimeout(700);
@@ -132,7 +160,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
     { const { ctx, pg, err } = await nueva(W, tema);
       await prep(pg, lang, tema, { gastos: [['casa', 90000], ['otros', 120000]] }); await pg.waitForTimeout(300);
       const vOn = await pg.evaluate(() => document.getElementById('view').innerText);
-      await abrir(pg); const r = await leer(pg);
+      await abrir(pg); const p = await pinta(pg), r = await leer(pg);
       ok('control: el mes alcanza (6v8.83 punto 6)', r.alcanza === true, `${et}: leftNow ≤ 0`);
       ok('hoja tpbg sin grupos y cifras del escenario', r.k === 'tpbg' && !r.B.ok && r.B.M === 800000 && r.B.Sg === 90000 && r.B.O === 120000 && r.B.X === 710000, `${et} ${r.k} ${JSON.stringify(r.B)}`);
       ok('arriba: «Te quedan» encima del número', r.rot === X.rot && r.rotAntes, `${et} ${r.rot} ${r.rotAntes}`);
@@ -140,6 +168,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       const dias = r.mnDays[1] && r.mnDays[1].match(/\d+/), hasta = r.mnDays[2] && r.mnDays[2].match(/\d+/);
       ok('arriba: «Te quedan», el número y los días se ven (tercera vuelta de Revisión 3)', r.ve.rot && r.ve.big && r.ve.pm, `${et} ${JSON.stringify(r.ve)}`);
       ok('arriba: se ven al abrir la hoja, sin moverla, en su orden y con color (quinta vuelta de Revisión 3, Q1 y Q2: mD, mE2, mC)', r.alAbrir.rot && r.alAbrir.big && r.alAbrir.pm && r.alAbrir.orden, `${et} ${JSON.stringify(r.alAbrir)}`);
+      ok('arriba: «Te quedan», el número y los días se pintan al abrir la hoja (K240 Q4, sexta vuelta de Revisión 3)', !!(p.rot && p.rot.ok && p.big && p.big.ok && p.pm && p.pm.ok), `${et} ${pin(p)}`);
       ok('arriba: el rótulo a 17 px (6v8.61 punto 1; mV de Revisión 3)', r.fsRot === '17px', `${et} ${r.fsRot}`);
       ok('arriba: los días como la cajita de Tu plata', !!dias && !!hasta && r.pm === X.dias(dias[0], hasta[0]), `${et} «${r.pm}» ${JSON.stringify(r.mnDays)}`);
       ok('arriba: la barra llena con lo que queda', r.barPct != null && Math.abs(r.barPct - r.esp.pct) <= 1, `${et} ${r.barPct} / ${r.esp.pct}`);
@@ -169,12 +198,13 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
     // ---- 2 · te pasaste, sin «Otros», nada anotado, solo «Otros» (Sg = 0)
     for (const [nom, gastos] of [['pasado', [['casa', 900000], ['otros', 120000]]], ['sin-otros', [['casa', 90000]]], ['nada', []], ['sg0', [['otros', 120000]]]]) {
       const { ctx, pg, err } = await nueva(W, tema);
-      await prep(pg, lang, tema, { gastos }); await pg.waitForTimeout(300); await abrir(pg); const r = await leer(pg);
+      await prep(pg, lang, tema, { gastos }); await pg.waitForTimeout(300); await abrir(pg); const p = await pinta(pg), r = await leer(pg);
       const nombres = r.bloques.map(g => g.filas.map(f => f.nombre));
       ok('control: el mes alcanza (6v8.83 punto 6)', r.alcanza === true, `${et} ${nom}: leftNow ≤ 0`);
       ok(`${nom}: número, barra y días`, r.k === 'tpbg' && r.big === r.esp.big && r.fs === '40px' && r.bigCabe && Math.abs(r.barPct - r.esp.pct) <= 1 && /·/.test(r.pm || ''), `${et} ${r.big} ${r.fs} ${r.barPct}/${r.esp.pct} ${r.pm}`);
       ok(`${nom}: el rótulo, el número y los días se ven, rótulo a 17 px (cuarta vuelta de Revisión 3, mT)`, r.ve.rot && r.ve.big && r.ve.pm && r.fsRot === '17px', `${et} ${nom}: ${JSON.stringify(r.ve)} ${r.fsRot}`);
       ok(`${nom}: se ven al abrir la hoja, sin moverla, en su orden y con color (Q1 y Q2)`, r.alAbrir.rot && r.alAbrir.big && r.alAbrir.pm && r.alAbrir.orden, `${et} ${nom}: ${JSON.stringify(r.alAbrir)}`);
+      ok(`${nom}: el rótulo, el número y los días se pintan al abrir la hoja (K240 Q4)`, !!(p.rot && p.rot.ok && p.big && p.big.ok && p.pm && p.pm.ok), `${et} ${nom}: ${pin(p)}`);
       if (nom === 'pasado') ok('pasado: «Lo que te pasaste» y barra vacía', r.rot === X.over && r.B.X < 0 && r.barPct < 0.5 && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas], [X.otros]]), `${et} ${r.rot} ${r.barPct} ${JSON.stringify(nombres)}`);
       if (nom === 'sin-otros') ok('sin «Otros»: sin el bloque de afuera', r.rot === X.rot && JSON.stringify(nombres) === JSON.stringify([[X.bas, X.gas]]) && r.bloques[0].eye === null, `${et} ${JSON.stringify(r.bloques)}`);
       if (nom === 'nada') ok('nada anotado: sin renglones', r.rot === X.rot && r.bloques.length === 0, `${et} ${JSON.stringify(r.bloques)}`);
@@ -222,7 +252,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
     // (vacía si te pasaste); abajo los mismos renglones que cuando alcanza. Los mutantes mE, mF y mG de Revisión 3 lo hacen fallar.
     for (const [nom, gastos] of [['corto', [['casa', 90000], ['otros', 120000]]], ['corto-pasado', [['casa', 900000], ['otros', 120000]]]]) {
       const { ctx, pg, err } = await nueva(W, tema);
-      await prep(pg, lang, tema, { gastos, noSube: true }); await pg.waitForTimeout(300); await abrir(pg); const r = await leer(pg);
+      await prep(pg, lang, tema, { gastos, noSube: true }); await pg.waitForTimeout(300); await abrir(pg); const p = await pinta(pg), r = await leer(pg);
       const bas = await pg.evaluate(() => (document.querySelector('#sheetBody .p196-bas') || {}).textContent || null);
       const fr = await pg.evaluate(() => { const f = document.querySelector('#view #moneyCard .big'), l = document.querySelector('#sheetBody .p196-bas');
         return { franja: f ? f.textContent : null, falta: money(-leftNow()), basDespues: !!(l && l.previousElementSibling && l.previousElementSibling.matches('p.money')) }; });
@@ -245,6 +275,7 @@ const money0 = n => '₡' + n.toLocaleString('en-US');
       ok('no alcanza: el número al tamaño más grande que cabe, 40 px si cabe (6v8.61 punto 2; mP de Revisión 3)', !!r.fsMax && r.fs === r.fsMax, `${et} ${nom}: ${r.fs}, cabe ${r.fsMax}`);
       ok('no alcanza: «No alcanza por», el número, «{n} días…» y «Lo básico: {M}» se ven (6v8.83 puntos 2 y 3; mQ y mR de Revisión 3)', r.ve.rot && r.ve.big && r.ve.pm && r.ve.bas === true, `${et} ${nom}: ${JSON.stringify(r.ve)}`);
       ok('no alcanza: se ven al abrir la hoja, sin moverla, en su orden y con color (Q1 y Q2)', r.alAbrir.rot && r.alAbrir.big && r.alAbrir.pm && r.alAbrir.bas === true && r.alAbrir.orden, `${et} ${nom}: ${JSON.stringify(r.alAbrir)}`);
+      ok('no alcanza: «No alcanza por», el número, «{n} días…» y «Lo básico: {M}» se pintan al abrir la hoja (K240 Q4)', !!(p.rot && p.rot.ok && p.big && p.big.ok && p.pm && p.pm.ok && p.bas && p.bas.ok), `${et} ${nom}: ${pin(p)}`);
       ok('no alcanza: el rótulo a 17 px y «Lo básico: {M}» a 15 px (6v8.61 punto 1, 6v8.83 punto 3; mV de Revisión 3)', r.fsRot === '17px' && r.fsBas === '15px', `${et} ${nom}: ${r.fsRot} ${r.fsBas}`);
       ok('no alcanza: «Lo básico» sin toque ni «›», y no es un botón (6v8.61 punto 5; mO)', f1.length === 2 && f1[0].dis && !f1[0].act && f1[0].chev === 'hidden', `${et} ${nom}: ${JSON.stringify(f1[0])}`);
       ok('no alcanza: «Lo gastado» con toque y «›»', f1.length === 2 && !f1[1].dis && f1[1].act === 'bg-list' && f1[1].l === 'basico' && f1[1].chev === 'visible', `${et} ${nom}: ${JSON.stringify(f1[1])}`);
