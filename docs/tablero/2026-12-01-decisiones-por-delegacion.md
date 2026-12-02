@@ -38,3 +38,4 @@ Criterio: la matemática impecable aunque atrase; lo demás, equilibrio; las mej
 
 - 2 dic 03:42:14Z: Wil aprobó por escrito H2 y H7 (decisiones 4 y 5) en el hilo del Constructor (cmsg_0133ZathTTJuAGqCPyYETvPGMjYT2tE4QBrQWcJXipwYnt). Ya son voto.
 - 2 dic 03:42:35Z: Wil votó «1. Dejarlo así» al texto de la decisión 1 (K292, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGCg7ibkGifMHqcMSLX9Z3mK). Ya es voto. La variante con póliza no estaba en la tarjeta.
+- 2 dic 03:45:32Z: Wil votó «1. Sí, los dos» al inglés y a la variante con póliza de K292 (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG3yVxqWAY5p9urWLnwauj2P). La decisión 1 queda entera con voto. La decisión 3 (las cinco reglas chicas) sigue sin respuesta de Wil; las puede cambiar antes de la xhigh.

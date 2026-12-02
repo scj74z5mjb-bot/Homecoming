@@ -14,7 +14,7 @@ Total: 84 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 
 ## App · constructor v8 (59)
-- K292: Texto de la fila del historial de K287 (votado; falta medir a 440 y el inglés)
+- K292: Textos de la fila del historial de K287 (votados ES, EN y póliza; falta medir a 440)
 - K306: K261: «Rehacer el plan» pierde la respuesta con un `to` viejo
 - K305: K261: dos huecos de prueba (mC, `borde`)
 - K304: K266: 7 de 9 partes sin prueba
