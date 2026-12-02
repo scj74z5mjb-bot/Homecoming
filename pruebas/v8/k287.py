@@ -27,6 +27,7 @@ Estados abiertos como la app (localStorage y recarga, reloj fijo). La prueba la 
   h2_toques   (H2 por pantalla, la directora 2 dic 04:28Z) «Ya pagué» de ₡5,000 el 13 nov por toques con ₡0 de interés, «No» y «Sí»; el 1 dic los dos suman.
   h7          (H7, Wil 2 dic 03:42:14Z) quitar un pago de octubre con noviembre cerrado rehace octubre y noviembre.
 K287H2=0 (window.__k287h2=false) hace fallar h2 y h2_toques (su «No»), y K287H7=0 (window.__k287h7=false) hace fallar h7.
+K287H3=0 (window.__k287h3=false, la regla del día) hace fallar h3 (tarjeta); con APPDIR= una copia con la lectura (a) (la hora del pago sola, sin mirar la fecha) falla h3 (atrasada).
 MUTANTE_H8=1 (deshacer sin devolver el capital encima de un saldo escrito a mano después del pago) hace fallar mano_despues (H8, voto de Wil 2 dic 05:35:20Z).
 Mutante: K287=0 (window.__k287=false al cargar) hace fallar fijo, n2, poliza, deshacer, tarde, dolares e historial. Uso (desde pruebas/):
 CHROME=… python3 v8/k287.py (APPDIR=copia; SOLO=fijo). Usa assert; solo Chromium; no comprobado en iPhone.
@@ -36,7 +37,7 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v7116'))
 import _c116 as C  # noqa: E402
 
-INIT = (('window.__k287=false',) if os.environ.get('K287') == '0' else ()) + (('window.__k287h2=false',) if os.environ.get('K287H2') == '0' else ()) + (('window.__k287h7=false',) if os.environ.get('K287H7') == '0' else ())
+INIT = (('window.__k287=false',) if os.environ.get('K287') == '0' else ()) + (('window.__k287h2=false',) if os.environ.get('K287H2') == '0' else ()) + (('window.__k287h7=false',) if os.environ.get('K287H7') == '0' else ()) + (('window.__k287h3=false',) if os.environ.get('K287H3') == '0' else ())
 D30, D1, E9 = '2026-11-30T10:00:00-06:00', '2026-12-01T10:00:00-06:00', '2027-01-09T10:00:00-06:00'
 LEER = """()=>{const R=plan(),mp=monthPayments(),P=R&&R.ok?planEndQ(S.debts,S.budget,S.method,R,mp):null;
  return {bal:S.debts.map(d=>d.balance),b0:S.debts.map(d=>d.b0==null?null:d.b0),n:(S.k287&&S.k287.n)||null,desde:S.k287?S.k287.desde:null,
@@ -219,6 +220,64 @@ async def h2_toques(b):
     return R
 
 
+async def h3_paso(pg, que, hora):
+    """Por toques, a la hora dada del 13 nov: «saldo» escribe ₡353,524 (o ₡350,000 en el inverso) en la hoja de la deuda; «pago» anota «Ya pagué»
+    de ₡5,000 con ₡0 en «Intereses incluidos» y contesta «Sí, era todo»."""
+    await pg.clock.set_fixed_time('2026-11-13T%s:00-06:00' % hora); await C.esperar(pg, 200)
+    if que[0] == 'saldo':
+        await pg.evaluate("()=>{try{closeSheet(true)}catch(_){};shDebt('t1','dBal')}"); await C.esperar(pg, 500)
+        await C.llenar(pg, '#dBal', que[1]); await pg.click('#sheet [data-action=debt-save]'); await C.esperar(pg, 700)
+        await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}}"); await C.esperar(pg, 300)
+        return
+    await pg.evaluate("()=>{tab='today';render(true);shPay('t1')}"); await pg.wait_for_selector('#sheet [data-action=pay-confirm]', state='visible'); await C.esperar(pg, 400)
+    await C.llenar(pg, '#pTotal', '5000'); await C.esperar(pg, 300)
+    await pg.click('#sheet details.yp-more summary'); await C.esperar(pg, 300)
+    if len(que) > 1:   # la fecha del pago, atrasada
+        await pg.fill('#pDate', que[1]); await pg.dispatch_event('#pDate', 'change'); await C.esperar(pg, 400)
+    await C.llenar(pg, '#pInt', '0'); await C.esperar(pg, 900)
+    await pg.click('#sheet [data-action=pay-confirm]'); await C.esperar(pg, 1200)
+    if await pg.locator('#sheet.open [data-action=pay-all][data-v="1"]').count():
+        await pg.click('#sheet.open [data-action=pay-all][data-v="1"]'); await C.esperar(pg, 1500)
+
+
+async def h3(b):
+    """H3 (voto de Wil 2 dic 05:35:50Z, «2. Guardar la hora ya»; spec 6v8.129 punto 3): el mismo día gana lo que pasó último. Tarjeta al 36 %,
+    todo por toques el 13 nov.
+      tarjeta  el caso de la tarjeta: saldo ₡353,524 escrito a las 9 a. m. y «Ya pagué» de ₡5,000 con ₡0 de interés y «Sí» a las 3 p. m.:
+               el 1 dic se suman los ₡10,605.72 (₡359,129.72). Con la regla del día (la app de antes del voto) da ₡348,524: falla.
+      inverso  «Ya pagué» a las 9 a. m. y el saldo del banco, ₡350,000, escrito a las 3 p. m.: el 1 dic no se suma y queda ₡350,000 (control: pasa
+               también con la regla del día; falla si la app suma sin mirar el saldo escrito).
+      atrasada el saldo ₡353,524 escrito a las 9 a. m. y a las 3 p. m. «Ya pagué» con fecha 10 nov: el día del saldo es posterior a la fecha del
+               pago, gana lo escrito como hoy (₡348,524, sin nota). Falla con la hora del pago sola (la lectura (a) que la directora descartó).
+    sin_hora (caso aparte) datos guardados sin hora: saldo escrito el 13 nov (balAt, sin balT) y el pago del 13 nov sin anotT: como hoy, gana lo escrito."""
+    R = {'errores': []}; inf = {}
+    for nom, pasos, quiero in (('tarjeta', ((('saldo', '353524'), '09:00'), (('pago',), '15:00')), 359129.72),
+                               ('inverso', ((('pago',), '09:00'), (('saldo', '350000'), '15:00')), 350000),
+                               ('atrasada', ((('saldo', '353524'), '09:00'), (('pago', '2026-11-10'), '15:00')), 348524)):
+        ctx, pg, errs = await abrir(b, est([tarjeta(360000, 360000)], []), '2026-11-13T08:00:00-06:00')
+        for que, hora in pasos:
+            await h3_paso(pg, que, hora)
+        g13 = await pg.evaluate("()=>({bal:S.debts[0].balance,balAt:S.debts[0].balAt||null,pagos:S.payments.map(p=>({total:p.total,interest:p.interest,all:p.all||null,date:p.date}))})")
+        await pg.clock.set_fixed_time(D1); await C.recargar(pg); await C.esperar(pg, 600)
+        r1 = await pg.evaluate(LEER); g1 = await pg.evaluate(GUARDADO); await ctx.close()
+        inf[nom] = {'13nov': g13, '1dic': r1}
+        bal13 = 350000 if nom == 'inverso' else 348524
+        C.ok(R, f'{nom}_13nov_por_toques', g13['bal'] == bal13 and g13['balAt'] == '2026-11-13'
+             and g13['pagos'] == [{'total': 5000, 'interest': 0, 'all': 1, 'date': '2026-11-10' if nom == 'atrasada' else '2026-11-13'}], g13)
+        if nom == 'tarjeta':
+            C.ok(R, 'tarjeta_1dic_suma', r1['bal'] == [quiero] and g1['bal'] == [quiero] and bool(r1['n']) and r1['n'][0]['a'] == 10605.72, r1)
+        else:
+            C.ok(R, f'{nom}_1dic_gana_lo_escrito', r1['bal'] == [quiero] and g1['bal'] == [quiero] and not r1['n'], r1)
+        R['errores'] += errs[:3]
+    # sin_hora: lo guardado antes de esta regla (balAt sin balT, pago sin anotT), el mismo día: como hoy
+    e = fijo_est(); e['debts'][0]['balAt'] = '2026-11-13'
+    r1, g1, errs = await leer_en(b, e, D1); inf['sin_hora'] = r1
+    C.ok(R, 'sin_hora_1dic_gana_lo_escrito', r1['bal'] == [348524] and g1['bal'] == [348524] and not r1['n'], r1)
+    R['errores'] += errs[:3]
+    R['info'] = inf
+    return R
+
+
 async def h7(b):
     """H7 (Wil 2 dic 03:42:14Z): deshacer un pago de octubre con noviembre cerrado rehace octubre y noviembre. Tarjeta ₡353,524 al 36 % al
     empezar octubre, ₡5,000 con ₡0 de interés y «Sí» el 13 oct y el 13 nov. El 1 dic: octubre suma ₡10,605.72 y noviembre ₡10,773.89
@@ -311,5 +370,5 @@ async def sin_fecha(b):
 
 
 if __name__ == '__main__':
-    C.correr([('fijo', fijo), ('n2', n2), ('poliza', poliza), ('mano_antes', mano_antes), ('mano_despues', mano_despues), ('deshacer', deshacer),
+    C.correr([('fijo', fijo), ('n2', n2), ('poliza', poliza), ('mano_antes', mano_antes), ('mano_despues', mano_despues), ('h3', h3), ('deshacer', deshacer),
               ('tarde', tarde), ('dolares', dolares), ('desde', desde), ('onb', onb), ('historial', historial), ('sin_fecha', sin_fecha), ('h2', h2), ('h2_toques', h2_toques), ('h7', h7)], 'k287')
