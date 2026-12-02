@@ -184,7 +184,8 @@ async def main():
     await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(500)
     R['tour_until_says_payday']=await pg.evaluate("""(()=>{const f=()=>{for(let i=0;i<8&&tourI>=0;i++){if(tourL[tourI].t==='ct_today3_t')return $('tourB').textContent;tourStep(1);}return ''};
       const a=f();endTour();S.essentials=0;save();startTour('today');const b=f();endTour();
-      return a.includes('cálculo')&&a.includes('hasta tu día de pago')&&b.includes('Anotá lo básico')&&b.includes('hasta tu día de pago')&&I18N.en.ct_today3_b.includes('until your payday')&&I18N.en.ct_today3n_b.includes('until your payday')})()""")
+      return a.includes('cálculo')&&a.includes('lo que te llega, menos lo que sale')&&b.includes('Anotá lo básico')&&b.includes('hasta tu día de pago')&&I18N.en.ct_today3_b.includes('what comes in, minus what goes out')&&I18N.en.ct_today3n_b.includes('until your payday')})()""")
+    # K344: ct_today3_b con el texto de 6v8.73 (Wil 24 nov 17:12:30Z, «Cambiar cuatro»); ct_today3n_b no cambia (6v8.73 punto 2)
     await pg.evaluate("tab='today';render()"); await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
     R['settings_says_your_payday']=await pg.evaluate("document.querySelector('#view .door[data-k=pay] .dl').textContent")=='Día de pago' and await pg.evaluate("I18N.en.f_payday")=='Payday'  # ronda 2 (N4): la etiqueta va sin «Tu», como sus vecinas y como la escribe el spec 6l B4b («Día de pago › 15»)
     # cierre (M1 del adversario de Hoy A): con una sola deuda, «Recordármelo en el calendario ›» toma el lugar de la puerta a la lista (pendiente, o con su pago del mes
