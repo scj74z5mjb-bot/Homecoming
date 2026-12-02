@@ -35,6 +35,10 @@ la copia ya fechada), «ayer» corre con FECHA_LEGAL_TEXTO_NUEVO=1 como ese día
 (tienen que ser los seis archivos) y se corren tal cual desde la raíz; la fecha de hoy tiene que quedar en la carpeta y en HEAD (2 LEGAL_DIA y 4 pies),
 y sw.js con su cambio y fuera del commit. Falla con la herramienta de 741f3b43 (15 claves) y de bad67a81 (19), y con 5 mutantes del mensaje (sin
 FECHA_LEGAL_TEXTO_NUEVO=1, sin app/terms.html en el git add, sin git commit, con git checkout antes, con otra forma del comando).
+Octava vuelta (Revisión 3 y su revisor, 2 dic 08:06Z, revision/2026-12-02-p194-septima/, H1 y H4): en hoy, la lista del final en su orden (commit de
+los seis, el caché en CACHE_HOY, app/sw.js y APP_V con u4_contanos y su commit, y al final el clon de HEAD con DIA_DE_SUBIDA=1 v8/subida_fecha.py);
+head, en un repo con la fecha de ayer en HEAD y la de hoy en la carpeta, sigue el clon y subida_fecha del mensaje: sin el commit falla, con el commit
+del mensaje pasa (lo publicado se mide). En medianoche, git clone se permite.
 Las demás corridas de la herramienta llevan FECHA_LEGAL_OTRO_DIA=1 y FECHA_LEGAL_TEXTO_NUEVO=1, porque usan fechas fijas sobre la misma copia.
 Uso (desde pruebas/): CHROME=… python3 v8/fechalegal.py   (APPDIR=carpeta de la app). Usa assert; solo Chromium; no comprobado en iPhone.
 """
@@ -196,7 +200,22 @@ async def hoy(b):
     puesto = open(os.path.join(COPIA, 'index.html'), encoding='utf-8').read().count(f"const LEGAL_DIA = '{h.isoformat()}';") + open(CAPA, encoding='utf-8').read().count(f"const LEGAL_DIA = '{h.isoformat()}';")
     return {'hoy_cr': h.isoformat(), 'ayer': [c1, o1], 'anio_0001': [c2, o2], 'hoy': [c3, o3],
             'ok_ayer_no_escribe': c1 != 0 and 'No escribí nada' in o1, 'ok_0001_no_escribe': c2 != 0 and 'No escribí nada' in o2, 'ok_nada_cambio': igual,
-            'ok_hoy_escribe': c3 == 0 and puesto == 2, 'ok_lista_del_dia': c3 == 0 and 'subida_fecha.py' in o3 and 'terms-en.cjs' in o3}
+            'ok_hoy_escribe': c3 == 0 and puesto == 2, 'ok_lista_del_dia': c3 == 0 and 'subida_fecha.py' in o3 and 'terms-en.cjs' in o3,
+            # octava vuelta (Revisión 3, 2 dic 08:06Z, H1 y H4): lista, commit de los seis, el caché en sus tres lugares con u4_contanos y su commit, y al final el clon de HEAD
+            'ok_lista_en_orden': c3 == 0 and _orden(o3, ['armar_v8.py --comprobar', 'git add app/index.html v8/js/51-legal.js', 'git commit', 'pruebas/cache_hoy.py', 'APP_V',
+                                                          'v7112/u4_contanos.py', 'git add pruebas/cache_hoy.py app/sw.js app/index.html y git commit', 'git clone -q --shared . ',
+                                                          'DIA_DE_SUBIDA=1 python3 v8/subida_fecha.py; si no pasa']),
+            'ok_caché_en_tres_lugares': c3 == 0 and all(x in o3 for x in ('CACHE_HOY', 'app/sw.js', 'APP_V'))}
+
+
+def _orden(texto, pasos):
+    """Cada paso aparece en el texto después del anterior (la primera vez desde donde terminó el anterior)."""
+    i = 0
+    for x in pasos:
+        j = texto.find(x, i)
+        if j < 0: return False
+        i = j + len(x)
+    return True
 
 
 async def enlace_v8(b):
@@ -313,7 +332,7 @@ async def medianoche(b):
         pies_head = sum(g('show', 'HEAD:' + f).stdout.count(t) for f, t in zip(SEIS[2:], (f'{hoy.day} de {ES_M[hoy.month - 1]} de {hoy.year}',) * 2 + (f'{EN_M[hoy.month - 1]} {hoy.day}, {hoy.year}',) * 2))
         sw_carpeta = 'cambio del día sin commit' in open(sw, encoding='utf-8').read()
         sw_fuera = 'cambio del día sin commit' not in g('show', 'HEAD:app/sw.js').stdout
-        otros_git = sorted(set(re.findall(r'git [a-z]+', (o1 or '') + (o2 or ''))) - {'git add', 'git commit', 'git checkout'})
+        otros_git = sorted(set(re.findall(r'git [a-z]+', (o1 or '') + (o2 or ''))) - {'git add', 'git commit', 'git checkout', 'git clone'})   # git clone: el último paso de la octava vuelta, en una carpeta nueva
         R[estado] = {'ayer': [c0, o0[-160:]], 'candado': [c1, o1[-900:]], 'receta': [c2, (o2 or '')[-300:]], 'add': a.group(1) if a else None,
                      'legal_dia_carpeta': carpeta, 'legal_dia_head': head, 'pies_head': pies_head, 'sw_carpeta': sw_carpeta, 'sw_fuera_del_commit': sw_fuera}
         R[f'ok_{estado}_ayer_escribio'] = c0 == 0
@@ -325,6 +344,44 @@ async def medianoche(b):
         R[f'ok_{estado}_fecha_de_hoy_en_head'] = head == 2 and pies_head == 4
         R[f'ok_{estado}_sw_queda_y_fuera_del_commit'] = sw_carpeta and sw_fuera
         shutil.rmtree(z, ignore_errors=True)
+    return R
+
+
+async def head(b):
+    """Octava vuelta (Revisión 3 y su revisor, 2 dic 08:06Z, H1; revision/2026-12-02-p194-septima/): se mide lo que se publica. En un repo de git con
+    la fecha de ayer en HEAD y la de hoy en la carpeta (el `git commit` que no se hizo), se sigue el último paso del mensaje del final: del mensaje
+    salen el `git clone -q --shared . …` y el `DIA_DE_SUBIDA=1 python3 v8/subida_fecha.py`, y se corren tal cual (el clon en una carpeta nueva de la
+    prueba). Sin el commit tiene que fallar; después del `git add … y git commit` del mensaje, en un clon nuevo, tiene que pasar."""
+    R = {}
+    hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).date(); ayer = hoy - datetime.timedelta(days=1)
+    CLON = re.compile(r'git clone -q --shared \. (\S+) ')
+    SUB = re.compile(r'en \S+/pruebas, (DIA_DE_SUBIDA=1) python3 (v8/subida_fecha\.py)')
+    ADD = re.compile(r'git add ((?:[\w./-]+ )+)y git commit')
+    z = os.path.join(TMP, 'head')
+    shutil.copytree(APP, os.path.join(z, 'app')); shutil.copytree(os.path.join(RAIZ, 'v8'), os.path.join(z, 'v8'))
+    os.makedirs(os.path.join(z, 'herramientas')); os.makedirs(os.path.join(z, 'pruebas', 'v8')); os.makedirs(os.path.join(z, 'pruebas', 'v7116'))
+    shutil.copy(HERR, os.path.join(z, 'herramientas', 'fecha_legal.py')); shutil.copy(os.path.join(RAIZ, 'herramientas', 'armar_v8.py'), os.path.join(z, 'herramientas'))
+    shutil.copy(os.path.join(RAIZ, 'pruebas', 'v8', 'subida_fecha.py'), os.path.join(z, 'pruebas', 'v8')); shutil.copy(os.path.join(RAIZ, 'pruebas', 'v7116', '_c116.py'), os.path.join(z, 'pruebas', 'v7116'))
+    g = lambda *a: subprocess.run(['git', '-c', 'user.name=prueba', '-c', 'user.email=prueba@ejemplo', *a], cwd=z, capture_output=True, text=True)
+    c0, o0 = poner(ayer.isoformat(), os.path.join(z, 'app'))   # HEAD con la fecha de ayer
+    g('init', '-q'); g('add', '.'); g('commit', '-q', '-m', 'ayer')
+    c1, o1 = poner(hoy.isoformat(), None, cwd=z, otro_dia=False, nuevo=True)   # la de hoy en la carpeta, sin commit (el commit que no se hizo)
+    m, sb, a = CLON.search(o1), SUB.search(o1), ADD.search(o1)
+    def publicado(nombre):
+        if not (m and sb): return None, 'el mensaje no trae el clon o subida_fecha'
+        d = os.path.join(TMP, nombre); g('clone', '-q', '--shared', '.', d)   # «una carpeta que no exista»: la de la prueba en lugar de la del mensaje
+        env = dict(os.environ); env.pop('DIA_DE_SUBIDA', None); k, v = sb.group(1).split('='); env[k] = v; env.pop('APPDIR', None)
+        r = subprocess.run([sys.executable, sb.group(2)], cwd=os.path.join(d, 'pruebas'), capture_output=True, text=True, env=env)
+        return r.returncode, (r.stdout + r.stderr).strip()[-400:]
+    s1, so1 = publicado('head-sin-commit')
+    if a: g('add', *a.group(1).split()); g('commit', '-q', '-m', 'la fecha de hoy')
+    s2, so2 = publicado('head-con-commit')
+    R['info'] = {'ayer': c0, 'hoy': c1, 'clon': m.group(0) if m else None, 'sub': sb.group(0) if sb else None, 'sin_commit': [s1, so1], 'con_commit': [s2, so2]}
+    R['ok_mensaje_trae_el_clon_y_subida_fecha'] = c0 == 0 and c1 == 0 and bool(m) and bool(sb) and bool(a)
+    R['ok_sin_commit_lo_publicado_falla'] = s1 is not None and s1 != 0
+    R['ok_con_commit_lo_publicado_pasa'] = s2 == 0
+    shutil.rmtree(z, ignore_errors=True)
+    for x in ('head-sin-commit', 'head-con-commit'): shutil.rmtree(os.path.join(TMP, x), ignore_errors=True)
     return R
 
 
@@ -349,6 +406,6 @@ if __name__ == '__main__':
         C.correr([('marcada', marcada), ('diciembre', caso('2026-12-04', '4 de diciembre de 2026', 'December 4, 2026')),
                   ('setiembre', caso('2026-09-15', '15 de setiembre de 2026', 'September 15, 2026')),
                   ('rearmado', rearmado), ('otra_copia', otra_copia), ('hoy', hoy), ('enlace_v8', enlace_v8), ('candado', candado), ('enlaces', enlaces),
-                  ('pies', pies), ('perilla', perilla), ('lista', lista), ('medianoche', medianoche)], 'fechalegal')
+                  ('pies', pies), ('perilla', perilla), ('lista', lista), ('medianoche', medianoche), ('head', head)], 'fechalegal')
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
