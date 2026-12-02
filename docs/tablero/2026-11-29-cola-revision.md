@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 07:15Z:** orden de Revisión 3 (la directora): K322, la revisión de K233, K334. K332 (P194 sexta vuelta): Revisión 3 dice que ya no frena nada (07:14:34Z); falta su revisor independiente. El Constructor: K265, después K240 Q4, K304 al final (decisión de orden).
 - **2 dic 07:13Z:** K233 subida (be041d48), pasa a la A (Revisión 3). K328 hecha. Entra K334 a la A (Revisión 3, después de K322). Total 32 de 94.
 - **2 dic 07:12Z:** la Revisión de matemática entregó K298 en xhigh: cumple; sale de la A (galería). El caso de ₡1 menos es K169 (después). Total 31 de 94.
 - **2 dic 07:11Z:** K332 construida (P194 sexta vuelta, 741f3b43); entra a la A (Revisión 3). Total 32 de 94.
