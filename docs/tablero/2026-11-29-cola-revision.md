@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 30 de 97 abiertas esperan un informe de Revisión.**
-- 8 la tienen como lo próximo.
+**Total: 31 de 98 abiertas esperan un informe de Revisión.**
+- 9 la tienen como lo próximo.
 - 21 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 12:08Z:** Revisión 3: ningún revisor de hoy cumplió la regla 12 (sin effort escrito, sin revisor-entrega.md). K265 se reabre y entra a la A. K345 espera al repetido (toolu_01XaPrC4mBqwW1wJvvpEKY3J). Se repiten también los de K233, K265, K343, K342 y K339. Total 31 de 98.
 - **2 dic 12:01Z:** el revisor independiente de K345 coincide («cumple»); K345 sigue en la A hasta que el informe traiga id, modelo y esfuerzo del revisor. Entra K350 a la B. Total 30 de 97.
 - **2 dic 11:42Z:** punta 0c8548f5. K344: Revisión 3 recibe el relleno del teclado, las VIEJAS contra sus votos, v734 y hoytest; el resto sigue con el Constructor. K345 «cumple» en Revisión 3; espera a su revisor independiente. Total sin cambio.
 - **2 dic 11:26Z:** Revisión 3 entregó K233 y K265 con revisores. K265 hecha. K233 pasa de la A a la B (espera K348). Entran K348 y K349 a la B. Total 29 de 96.
@@ -184,8 +185,9 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (8)
+## A. Revisión es lo próximo (9)
 
+- **K265** (reabierta 2 dic 12:08Z): Revisión 3 repite el revisor con la regla 12 (effort escrito y revisor-entrega.md). Los revisores de K233, K343, K342 y K339 también se repiten; mientras tanto no cuentan para cerrar.
 - **K345** (2 dic 11:11Z, 78e5cf2c y 431da462): Revisión 3, junto con K342.
 - **K342** (2 dic 11:03Z, 80152ad4): Revisión 3, con su sonda reel.py, antes de la galería.
 - **K346** (2 dic 10:51Z, 6b40f281 y 96997a84): Revisión 3, con K339.
