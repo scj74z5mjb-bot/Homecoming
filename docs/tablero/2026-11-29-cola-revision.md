@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 21 de 90 abiertas esperan un informe de Revisión.**
-- 5 la tienen como lo próximo.
+**Total: 22 de 90 abiertas esperan un informe de Revisión.**
+- 6 la tienen como lo próximo.
 - 15 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 09:24Z:** K265 construida (e014e78a), entra a la A: Revisión 3, después de K233 y K336, mide las 18 de 50 con código 1 (decisión de orden). K240 Q4 sin subir. Total 22 de 90.
 - **2 dic 09:12Z:** Revisión 3 entregó K334 y K335 con revisor: K334 hecha (el hueco de la prueba va con K233, al Constructor) y K335 hecha sin cambio (no se llega por toques). Salen de la A. K315 pedida a la Revisión de matemática; K338 al Constructor después de K265 y K240 Q4, antes de K304 (la directora). Total 21 de 90.
 - **2 dic 08:45Z:** la Revisión de matemática entregó la xhigh final de K287 (226 de 226). Salen de la A K287, K310 y K329 (las dos últimas hechas; K287 a la galería) y K330 (medida; pasa a la tanda de Wil con K331). Salen de la B K280, K281 y K282 (galería, con K287) y K277 (unida a K331). K315 sigue en la A: el informe no la nombra. K233 y K336: revisadas por Revisión 3, corre su revisor. Entra K338 al Constructor, sin Revisión. Total 23 de 92.
 - **2 dic 08:06Z:** Revisión 3 (con revisor) entregó P194 séptima vuelta: ya no frena; K332 hecha y sale de la B. Entran K336 y K337 para el Constructor, sin Revisión. Total 31 de 95.
@@ -171,8 +172,9 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (5)
+## A. Revisión es lo próximo (6)
 
+- **K265** (2 dic 09:21Z, e014e78a): Revisión 3, después de K233 y K336; mide las 18 de 50 que salen con código 1.
 - **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
 - **K261** (2 dic 04:39Z, cuarta vuelta: K298, K305 y K306 cumplen): espera K298 y K302 en la xhigh y K301 en la galería.
