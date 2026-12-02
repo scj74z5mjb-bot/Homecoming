@@ -7,8 +7,9 @@ Estados abiertos como la app (localStorage y recarga, reloj fijo). La prueba la 
               ₡359,130; recargar el mismo día no suma otra vez; abrir el 9 ene suma lo mismo una sola vez (diciembre sin pagos no suma).
               Con window.__k287=false el 1 dic dice junio de 2028 y el saldo no cambia.
   n2          (a+) el mismo pago con ₡5,000 de interés escrito (nada de capital): suma ₡5,605.72; saldo ₡359,129.72 y julio de 2028 los dos días.
-  poliza      préstamo de ₡600,000 al 24 % con póliza ₡10,000, cuota ₡30,000, pagó ₡8,000 con ₡0 de interés y «Sí»: suma ₡12,000 + ₡10,000: suma interés + póliza que faltó; la fila usa la clave
-              con póliza.
+  poliza      préstamo de ₡600,000 al 24 % con póliza ₡10,000, cuota ₡30,000, pagó ₡18,000 con la póliza dentro (₡10,000) y ₡0 de interés, y «Sí»:
+              suma solo los ₡12,000 de interés, sin póliza, y la fila es la de intereses. En Costa Rica la póliza viene en la cuota y se paga siempre
+              (Wil 2 dic 05:33:34Z); hasta K338 (2 dic) este caso pagaba ₡8,000 sin la póliza, una entrada que en Costa Rica no pasa.
   mano_antes  el saldo escrito a mano el 20 nov (después del pago): el 30 nov el plan no suma ese interés y el 1 dic tampoco (gana lo que escribió).
   mano_despues después de la suma, el saldo escrito a mano el 5 dic (₡360,000) y después «Deshacer» del pago de noviembre: la nota no se toca y el
               saldo sube los ₡5,000 del pago, a ₡365,000 (H8, voto de Wil 2 dic 05:35:20Z «1. Como hoy: devuelve el pago»).
@@ -106,18 +107,19 @@ async def n2(b):
 
 async def poliza(b):
     R = {'errores': []}
+    # K338 (2 dic): el pago trae la póliza dentro (Wil 2 dic 05:33:34Z: en Costa Rica la póliza se paga sí o sí, ya viene en la cuota)
     d = C.deuda('l1', 'Préstamo', 'loan', 600000 - 8000, 30000, 10, apr=24, ins=10000); d['b0'] = 600000
-    e = est([d], [C.pago('p1', 'l1', '2026-11-13', 8000, interest=0, all=1)], budget=30000)
+    e = est([d], [C.pago('p1', 'l1', '2026-11-13', 18000, interest=0, ins=10000, all=1)], budget=30000)
     r30, _, e1 = await leer_en(b, e, D30)
     ctx, pg, e2 = await abrir(b, e, D1); r1 = await pg.evaluate(LEER)
     await pg.evaluate("()=>shHist('l1')"); await C.esperar(pg, 500)
     fila = await pg.evaluate("()=>{const r=document.querySelector('#dhList .dh-k287');return r?r.innerText.replace(/\\s+/g,' '):null}")
     await ctx.close()
-    pi = round(600000 * 24 / 1200, 2)   # ₡12,000 de interés del mes; anotado ₡0; póliza que faltó ₡10,000
+    pi = round(600000 * 24 / 1200, 2)   # ₡12,000 de interés del mes; anotado ₡0; la póliza vino en el pago
     R['info'] = {'30nov': r30, '1dic': r1, 'fila': fila}
-    C.ok(R, 'suma_interes_y_poliza', r1['n'] and r1['n'][0]['a'] == round(pi + 10000, 2) and r1['n'][0].get('pf') == 1 and r1['bal'] == [round(592000 + pi + 10000, 2)], r1)
+    C.ok(R, 'suma_solo_el_interes', r1['n'] and r1['n'][0]['a'] == pi and not r1['n'][0].get('pf') and r1['bal'] == [round(592000 + pi, 2)], r1)
     C.ok(R, 'mismo_mes', r30['fin'] == r1['fin'] and r30['fin'], [r30['fin'], r1['fin']])
-    C.ok(R, 'fila_con_poliza', fila is not None and 'Intereses y póliza de noviembre que el pago no cubrió' in fila, fila)
+    C.ok(R, 'fila_de_intereses', fila is not None and 'Intereses de noviembre que el pago no cubrió' in fila and 'póliza' not in fila, fila)
     R['errores'] += e1[:3] + e2[:3]
     return R
 
@@ -259,7 +261,9 @@ async def h3(b):
                también con la regla del día; falla si la app suma sin mirar el saldo escrito).
       atrasada el saldo ₡353,524 escrito a las 9 a. m. y a las 3 p. m. «Ya pagué» con fecha 10 nov: el día del saldo es posterior a la fecha del
                pago, gana lo escrito como hoy (₡348,524, sin nota). Falla con la hora del pago sola (la lectura (a) que la directora descartó).
-    sin_hora (caso aparte) datos guardados sin hora: saldo escrito el 13 nov (balAt, sin balT) y el pago del 13 nov sin anotT: como hoy, gana lo escrito."""
+    sin_hora (caso aparte) datos guardados sin hora: saldo escrito el 13 nov (balAt, sin balT) y el pago del 13 nov sin anotT: como hoy, gana lo escrito.
+    hora_rota (K338, 3 d) datos guardados con balT roto ('x', −5, NaN) y el pago del 13 nov con hora: al abrir el balT se borra (de S y de lo
+             guardado después de save) y gana lo escrito (₡348,524, sin nota). Falla si el código no borra la hora rota al abrir."""
     R = {'errores': []}; inf = {}
     for nom, pasos, quiero in (('tarjeta', ((('saldo', '353524'), '09:00'), (('pago',), '15:00')), 359129.72),
                                ('inverso', ((('pago',), '09:00'), (('saldo', '350000'), '15:00')), 350000),
@@ -284,6 +288,18 @@ async def h3(b):
     r1, g1, errs = await leer_en(b, e, D1); inf['sin_hora'] = r1
     C.ok(R, 'sin_hora_1dic_gana_lo_escrito', r1['bal'] == [348524] and g1['bal'] == [348524] and not r1['n'], r1)
     R['errores'] += errs[:3]
+    # K338 (3 d, informe revision/2026-12-02-k287/final/ punto 5): una hora rota del saldo en los datos del teléfono se borra al abrir (cleanPays en
+    # load), como la del pago; la cifra no cambia (sin hora válida gana lo escrito, 3 b)
+    for nom, malo in (('x', 'x'), ('negativa', -5), ('nan', 'NaN')):
+        e = fijo_est(); e['debts'][0]['balAt'] = '2026-11-13'; e['debts'][0]['balT'] = malo
+        e['payments'][0]['anotT'] = int(__import__('datetime').datetime(2026, 11, 13, 15, 0, tzinfo=__import__('datetime').timezone(__import__('datetime').timedelta(hours=-6))).timestamp() * 1000)
+        ctx, pg, errs = await abrir(b, e, D1)
+        r1 = await pg.evaluate(LEER); en_s = await pg.evaluate("()=>'balT' in S.debts[0]")
+        await pg.evaluate("()=>save(true)"); guardado = await pg.evaluate("()=>'balT' in (JSON.parse(localStorage.getItem('%s')).debts[0])" % C.KEY)
+        await ctx.close(); inf['hora_rota_' + nom] = {'1dic': r1, 'balT_en_S': en_s, 'balT_guardado': guardado}
+        C.ok(R, f'hora_rota_{nom}_se_borra_al_abrir', not en_s and not guardado, inf['hora_rota_' + nom])
+        C.ok(R, f'hora_rota_{nom}_gana_lo_escrito', r1['bal'] == [348524] and not r1['n'], r1)
+        R['errores'] += errs[:3]
     R['info'] = inf
     return R
 
