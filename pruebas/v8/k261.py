@@ -37,6 +37,9 @@ Casos:
               caso (₡65,800 al 21 %, póliza ₡4,700, cuota ₡68,200, ₡27,700 el 10 nov) con ₡110,200 guarda ₡93,501 o menos; en cada uno, con ₡1 menos
               escrito no hay aviso y «Terminás» no dice este mes. K302=0 (window.__k302=false) tiene que fallar.
   varias_todas, varias_cerrar, varias_reparte  (punto 10, K298) ver cada caso; VARIAS=0 (window.__k261varias=false) tiene que fallar en los tres.
+  rehacer_vigente, rehacer_mezcla, rehacer_cuotas  (K306, hueco de Revisión 3, cuarta vuelta, revision/2026-12-02-k261-cuarta/, casos B, C y D del revisor):
+              «Rehacer el plan» deja quieto un `to` a una deuda que sigue en la lista (Celular: «en 1 mes», Hoy ₡20,000) y reescribe uno a una compra a
+              cuotas; con el mutante M7 (K306 pisa todo `to`) fallan vigente y mezcla, con M10 (sin la excepción de cuotas) falla cuotas (APPDIR= la copia mutada).
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k261.py · APPDIR= otra app · SOLO=una,varias · K261=0 (window.__k261=false)
 tiene que fallar en una, una_igual, varias, cerrar, modo y doble. Imprime JSON por caso y «k261: N de M casos». Sale con 1 si algo falla. No comprobado en iPhone."""
 import asyncio, json, os, sys
@@ -66,7 +69,7 @@ async def main():
     res = {}; malos = []; casos = 0
     def caso(n, ok, d): nonlocal casos; casos += 1; (malos.append(n) if not ok else None); print(n, json.dumps(dict(ok=ok, **d), ensure_ascii=False))
     from playwright.async_api import async_playwright
-    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles', 'borde', 'viejo', 'm13', 'tramos', 'varias_todas', 'varias_cerrar', 'varias_reparte', 'varias_sin_tocar', 'rehacer_viejo']
+    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles', 'borde', 'viejo', 'm13', 'tramos', 'varias_todas', 'varias_cerrar', 'varias_reparte', 'varias_sin_tocar', 'rehacer_viejo', 'rehacer_vigente', 'rehacer_mezcla', 'rehacer_cuotas']
     quietos_ok = lambda tos: tos.get('q1') is None and tos.get('q2') == 'u' and tos.get('q3') is None and tos.get('q4') is None and tos.get('q5') is None
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
@@ -182,6 +185,30 @@ async def main():
             await pg.evaluate("()=>{try{closeSheet(true)}catch(_){};tab='today';render(true)}"); await C.esperar(pg, 600)
             v = await pg.evaluate("()=>(document.getElementById('view').innerText||'').replace(/\\s+/g,' ')")
             return v.split('TU PRÓXIMO PAGO ')[1].split(' ')[0] if 'TU PRÓXIMO PAGO ' in v else None
+        async def rehacer_por_toques(e, total, resp):
+            """«Rehacer el plan» desde Deudas (wiz-open), el paso 2 con `total` al mes (None: sin tocar), el paso 5 contesta `resp` si pregunta,
+            «Listo», recarga. Devuelve lo guardado, «Terminás» (calN) y lo que pide Hoy (como rv4_rehacer.py del revisor de Revisión 3)."""
+            ctx, pg, errs = await abrir(e); pregunto = []
+            await pg.evaluate("()=>{tab='debts';render(true)}"); await C.esperar(pg, 500)
+            await pg.click('#view [data-action=wiz-open]'); await C.esperar(pg, 700); escrito = False
+            for _ in range(40):
+                st = await pg.evaluate("()=>wiz&&wiz.step")
+                if st == 5 and await pg.locator('#view [data-action=wiz-finish]').count() and not await pg.locator('#view [data-action=wiz-pre]').count(): break
+                if st == 2 and not escrito and await pg.locator('#wBudget').count():
+                    if total is not None:
+                        mn = await pg.evaluate("()=>wizMins()"); await C.llenar(pg, '#wBudget', str(round(total - mn))); await C.esperar(pg, 400)
+                    escrito = True; await pg.locator('.wiz [data-action=wiz-next]').first.click(); await C.esperar(pg, 500); continue
+                if await pg.locator('#view [data-action=wiz-pre]').count():
+                    pregunto.append(await pg.evaluate("()=>[...document.querySelectorAll('#view [data-action=wiz-pre]')].map(x=>x.dataset.id)"))
+                    await pg.locator(f'#view [data-action=wiz-pre][data-id={resp}]').first.click(); await C.esperar(pg, 500); continue
+                if st == 4 and await pg.locator('.wiz [data-action=wiz-choose]').count():
+                    await pg.locator('.wiz [data-action=wiz-choose]').first.click(); await C.esperar(pg, 400); continue
+                nx = pg.locator('.wiz [data-action=wiz-next]')
+                if not await nx.count(): break
+                await nx.first.click(); await C.esperar(pg, 400)
+            await pg.locator('#view [data-action=wiz-finish]').first.click(); await C.esperar(pg, 900); await C.recargar(pg)
+            s1 = await pg.evaluate(ST); modo = await pg.evaluate("()=>d1State(S.debts,S.budget).mode"); pide = await hoy_pide(pg); await ctx.close()
+            return dict(pregunto=pregunto, budget=s1['budget'], tos=s1['tos'], termina=s1['t'], modo=modo, hoy=pide), errs
         if 'viejo' in solo:
             # K301 (H-A de Revisión 3, revision/2026-12-02-k261-b010/): el pago se contestó «Celular» y después se quitó el Celular por su hoja;
             # «Cambiar mi pago» con ₡33,000 de más: lo mismo que sin el `to` viejo (₡31,400, «pagás todas», este mes, Hoy ₡16,400). VIEJO=0 falla.
@@ -284,28 +311,34 @@ async def main():
             async def rehacer(viejo):
                 e = C.estado([C.deuda('p', 'Préstamo', 'loan', 20000.0, 30000.0, 15, apr=20), C.deuda('t', 'Tarjeta', 'card', 3000.0, 5000.0, 20, apr=36)],
                              [pre('w1', 'x1', 15000, '2026-11-03', **(dict(to='x') if viejo else {}))], budget=23500)
-                ctx, pg, errs = await abrir(e); pregunto = False
-                await pg.evaluate("()=>{tab='debts';render(true)}"); await C.esperar(pg, 500)
-                await pg.click('#view [data-action=wiz-open]'); await C.esperar(pg, 700); escrito = False
-                for _ in range(30):
-                    st = await pg.evaluate("()=>wiz&&wiz.step")
-                    if st == 5 and await pg.locator('#view [data-action=wiz-finish]').count() and not await pg.locator('#view [data-action=wiz-pre]').count(): break
-                    if st == 2 and not escrito and await pg.locator('#wBudget').count():
-                        mn = await pg.evaluate("()=>wizMins()"); await C.llenar(pg, '#wBudget', str(round(33424 - mn))); await C.esperar(pg, 400); escrito = True
-                        await pg.locator('.wiz [data-action=wiz-next]').first.click(); await C.esperar(pg, 500); continue
-                    q = pg.locator('#view [data-action=wiz-pre][data-id=p]')
-                    if await q.count(): pregunto = True; await q.first.click(); await C.esperar(pg, 500); continue
-                    if st == 4 and await pg.locator('.wiz [data-action=wiz-choose]').count():
-                        await pg.locator('.wiz [data-action=wiz-choose]').first.click(); await C.esperar(pg, 400); continue
-                    nx = pg.locator('.wiz [data-action=wiz-next]')
-                    if not await nx.count(): break
-                    await nx.first.click(); await C.esperar(pg, 400)
-                await pg.locator('#view [data-action=wiz-finish]').first.click(); await C.esperar(pg, 900); await C.recargar(pg)
-                s1 = await pg.evaluate(ST); pide = await hoy_pide(pg); await ctx.close()
-                return dict(pregunto=pregunto, budget=s1['budget'], to=s1['tos'].get('w1'), termina=s1['t'], hoy=pide), errs
+                r, errs = await rehacer_por_toques(e, 33424, 'p')
+                return dict(pregunto=bool(r['pregunto']), budget=r['budget'], to=r['tos'].get('w1'), termina=r['termina'], hoy=r['hoy']), errs
             v, e1 = await rehacer(True); l, e2 = await rehacer(False)
             ok = v['pregunto'] and l['pregunto'] and v['to'] == 'p' and l['to'] == 'p' and v['budget'] == l['budget'] == 33424 and v['termina'] == l['termina'] == 1 and v['hoy'] == l['hoy'] == '₡15,334' and not e1 and not e2
             caso('rehacer_viejo', ok, dict(viejo=v, limpio=l, errs=(e1 + e2)[:3]))
+        P5 = lambda: C.deuda('p', 'Préstamo', 'loan', 20000.0, 30000.0, 15, apr=20)
+        T5 = lambda: C.deuda('t', 'Tarjeta', 'card', 3000.0, 5000.0, 20, apr=36)
+        U5 = lambda: C.deuda('u', 'Celular', 'card', 20000.0, 5000.0, 25, apr=30)
+        if 'rehacer_vigente' in solo:
+            # K306, hueco de Revisión 3 (cuarta vuelta, revision/2026-12-02-k261-cuarta/, caso B del revisor): «Un `to` a una deuda que sigue en la lista
+            # no se toca». Pago contestado «Celular» (sigue en la lista) y otro sin respuesta; «Rehacer el plan» sin tocar el monto (₡30,000), el paso 5
+            # pregunta por el segundo, «Préstamo», «Listo»: Celular se queda, «Terminás» en 1 mes, Hoy ₡20,000. Con M7 (K306 pisa todo `to`) el primero
+            # pasa a Préstamo: «en unos 2 meses», Hoy ₡5,000.
+            r, errs = await rehacer_por_toques(C.estado([P5(), T5(), U5()], [pre('w1', 'x1', 15000, '2026-11-03', to='u'), pre('w2', 'x2', 10000, '2026-11-05')], budget=30000), None, 'p')
+            ok = r['pregunto'] == [['p', 't']] and r['tos'].get('w1') == 'u' and r['tos'].get('w2') == 'p' and r['budget'] == 30000 and r['termina'] == 1 and r['hoy'] == '₡20,000' and not errs
+            caso('rehacer_vigente', ok, dict(r, errs=errs[:3]))
+        if 'rehacer_mezcla' in solo:
+            # caso C del revisor: un `to` viejo (deuda quitada) y uno vigente; «Tarjeta»: el viejo pasa a Tarjeta, el vigente sigue en Celular.
+            r, errs = await rehacer_por_toques(C.estado([P5(), T5(), U5()], [pre('w1', 'x1', 15000, '2026-11-03', to='x'), pre('w2', 'x2', 10000, '2026-11-05', to='u')], budget=30000), None, 't')
+            ok = r['pregunto'] == [['p', 't']] and r['tos'].get('w1') == 't' and r['tos'].get('w2') == 'u' and r['termina'] == 1 and r['hoy'] == '₡20,334' and not errs
+            caso('rehacer_mezcla', ok, dict(r, errs=errs[:3]))
+        if 'rehacer_cuotas' in solo:
+            # caso D del revisor (M10): un `to` a una compra a cuotas que sigue en la lista: D1 no lo cuenta, el paso 5 pregunta y K306 lo reescribe
+            # («Préstamo»): queda 'p' y D1 sale de «pregunta». Con M10 (sin la excepción de cuotas) queda 'k' y D1 en «pregunta».
+            K5 = lambda: C.deuda('k', 'Tele a cuotas', 'cuotas', 60000.0, 10000.0, 10, apr=0)
+            r, errs = await rehacer_por_toques(C.estado([P5(), T5(), K5()], [pre('w1', 'x1', 15000, '2026-11-03', to='k')], budget=33424), None, 'p')
+            ok = r['pregunto'] == [['p', 't']] and r['tos'].get('w1') == 'p' and r['modo'] != 'ask' and r['budget'] == 33424 and r['hoy'] == '₡10,000' and not errs
+            caso('rehacer_cuotas', ok, dict(r, errs=errs[:3]))
         if 'varias_sin_tocar' in solo:
             # K305, hueco 1 de Revisión 3: punto 10 b con el campo sin tocar. Estado CHICA, ₡2,000 de más, se cierra la pregunta; «Guardar» otra vez
             # sin tocar el campo y se contesta «Tarjeta»: el monto no se cambió en el campo, así que no se recorta ni se avisa (queda ₡7,110).
