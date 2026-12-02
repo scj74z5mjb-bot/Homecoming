@@ -17,7 +17,8 @@
 //  F. La frase de «Lo básico»: «Te quedan ₡X de ₡Y» (bg_left_of) solo con algo anotado (X ≠ Y); pasado, «−₡X» y «te pasaste de ₡Y».
 //  G. Ingreso 0: ninguna barrita. Si lo que te llega menos las filas no da leftNow() (se le suma 7 a leftNow en la página): ninguna barrita y un error en la consola.
 //  H. Toques: «Gastos del año» abre «Gastos del año» con la cajita «Apartá al mes» arriba y «+ Agregar un gasto del año» al final, que abre el
-//     formulario; sin PRO, «Lo básico» abre la hoja de la app con «Lo que anotaste ›» solo si hay algo anotado (y abre la lista); con el PRO,
+//     formulario; sin grupos, «Lo básico» trae «Lo gastado ›» solo si hay algo anotado y abre la lista «Lo básico» (6v8.61 punto 6; antes
+//     «Lo que anotaste ›»; la regla «abre shEss» es VIEJA por 6v8.45, pieza C del LEEME); con el PRO,
 //     «Lo básico», «Otros y lo que te pasaste» y un toque `bg-go` desde Hoy abren la hoja de grupos (montos de bgState, «de ₡X» solo si es
 //     distinto), un grupo abre su hoja, «Cambiar montos…» y «Lo que anotaste» abren lo mismo que los originales; todo dentro de la pantalla.
 //  I. Los cuatro votos de Wil del 14 nov (spec fila 35, punto 4; los agregó quien construye, el 16 nov):
@@ -379,11 +380,16 @@ let t_es; // se define con los textos de la página
       for (const st of ['base', 'gastos']) { await estado(pg, st, th); const tEss = await oraculo(pg, 'shEss()'), tAll = st === 'gastos' ? await oraculo(pg, "shBgList('all')") : null;
         await pg.locator('#payOrder > button.row-btn[data-action="ess"]').click(); await espera(600);
         const tt = await tituloHoja(pg); ok('H sin PRO, «Lo básico» abre la hoja de la app (shEss)', tt === tEss, { id: id + st, tt, tEss });
-        const la = await pg.evaluate(() => { const sb = document.querySelector('#sheet #sheetBody'); const b = [...sb.querySelectorAll('button')].filter(e => e.checkVisibility()).find(e => /^Lo que anotaste|^What you wrote down|^What you logged/.test(e.textContent.trim()) || (e.querySelector('.name') && e.querySelector('.name').textContent.trim() === t('bg_all')));
-          const frase = sb.querySelector('p.body'); return { hay: !!b, tx: b ? b.textContent.replace(/\s+/g, ' ').trim() : null, debajo: b && frase ? !!(frase.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) : null, monto: money(bgList('all').reduce((a, x) => a + x.a, 0)) }; });
-        ok('H «Lo que anotaste ›» en la hoja de lo básico solo con algo anotado, debajo de su frase', st === 'gastos' ? la.hay && la.debajo && la.tx.includes(la.monto) : !la.hay, { id: id + st, la });
-        if (st === 'gastos' && la.hay) { await pg.evaluate(() => { const b = [...document.querySelectorAll('#sheet #sheetBody button')].filter(e => e.checkVisibility()).find(e => e.textContent.includes(money(bgList('all').reduce((a, x) => a + x.a, 0)))); b.click(); }); await espera(600);
-          ok('H «Lo que anotaste» abre la lista (shBgList all)', (await tituloHoja(pg)) === tAll, { id, tt: await tituloHoja(pg), tAll }); }
+        // K344 (2 dic): desde 6v8.61 punto 6 (P196, Wil 24 nov 01:32:39Z, «La cuenta a la vista») la hoja trae «Lo gastado −{Sg}» debajo del renglón
+        // «Lo básico {M}», y al tocarlo abre la lista de lo anotado con el título «Lo básico» (mn_o_ess); antes pedía «Lo que anotaste ›» debajo de su frase
+        const la = await pg.evaluate(() => { const sb = document.querySelector('#sheet #sheetBody'); const vis = [...sb.querySelectorAll('button, .row-btn')].filter(e => e.checkVisibility());
+          const nom = e => ((e.querySelector('.name') || {}).textContent || '').trim(); const b = vis.find(e => e.tagName === 'BUTTON' && nom(e) === t('pp_spent_k'));
+          const ess = vis.find(e => nom(e) === t('mn_o_ess')); const Sg = bgList('basico').reduce((a, x) => a + x.a, 0);
+          return { hay: !!b, tx: b ? b.textContent.replace(/\s+/g, ' ').trim() : null, debajo: b && ess ? !!(ess.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) : null, monto: '−' + money(Sg) }; });
+        ok('H «Lo gastado ›» en la hoja de lo básico solo con algo anotado, debajo de «Lo básico» (6v8.61 punto 6)', st === 'gastos' ? la.hay && la.debajo && la.tx.includes(la.monto) : !la.hay, { id: id + st, la });
+        if (st === 'gastos' && la.hay) { await pg.evaluate(() => { const b = [...document.querySelectorAll('#sheet #sheetBody button')].filter(e => e.checkVisibility()).find(e => ((e.querySelector('.name') || {}).textContent || '').trim() === t('pp_spent_k')); b.click(); }); await espera(600);
+          const tBas = await pg.evaluate(() => t('mn_o_ess'));
+          ok('H «Lo gastado» abre la lista de lo anotado con el título «Lo básico» (6v8.61 punto 6)', (await tituloHoja(pg)) === tBas, { id, tt: await tituloHoja(pg), tBas }); }
         await cerrarHojas(pg); }
       // con el PRO: la hoja de grupos desde la fila, «Otros…», bg-go desde Hoy
       await estado(pg, 'pro-pasado', th); const B = await pg.evaluate(() => { const B = bgState(); return { grp: B.grp.map(g => ({ id: g.id, r: g.r, a: g.a, rM: (g.r < 0 ? '−' : '') + money(Math.abs(g.r)), aM: money(g.a), n: typeof bgGNameOf === 'function' ? bgGNameOf(g) : null })), G: B.G, title: t('bg_title') }; });
@@ -416,32 +422,46 @@ let t_es; // se define con los textos de la página
       await revHoja('`bg-go` desde Hoy'); await cerrarHojas(pg);
     } catch (e) { ok('toques que no se pudieron hacer', false, { w, th, e: String(e.message).slice(0, 300) }); await cerrarHojas(pg).catch(() => {}); }
 
-    // ---------- (b) sin el PRO listo: «Otros» y «Lo que te pasaste» abren la hoja «Lo básico» de la app con «Lo que anotaste ›» ----------
+    // ---------- (b) «Otros» y «Lo que te pasaste» abren «Lo básico hasta tu día de pago» con los renglones de 6v8.61 (K344; antes: sin el PRO listo, shEss con «Lo que anotaste ›») ----------
     for (const st of ['otros-sin-pro', 'bg-pasado']) { const id = `b-${st}·${w}·${dn}`; try {
-      await estado(pg, st, th); const tEss = await oraculo(pg, 'shEss()'); const listo = await pg.evaluate(() => pfReady());
+      await estado(pg, st, th); const tBg = await pg.evaluate(() => t('bg_title'));
       const fila = pg.locator('#payOrder > button.row-btn#bgMore, #payOrder > button.row-btn[data-scroll="bgCard"]');
       if (!(await fila.count())) { ok('(b) sin PRO: la fila «Otros» / «Lo que te pasaste» está', false, { id }); continue; }
       await fila.first().click(); await espera(650);
-      const h = await pg.evaluate(() => { const sb = document.querySelector('#sheet #sheetBody'); if (!sb) return null; const m = money(bgList('all').reduce((a, x) => a + x.a, 0));
-        const b = [...sb.querySelectorAll('button')].filter(e => e.checkVisibility()).find(e => e.textContent.replace(/\s+/g, ' ').includes(m) && /Lo que anotaste|What you/.test(e.textContent)); return { hay: !!b, m }; });
-      ok('(b) sin el PRO listo, «Otros» o «Lo que te pasaste» abre la hoja «Lo básico» (shEss) con «Lo que anotaste ›»', !listo && (await tituloHoja(pg)) === tEss && h && h.hay, { id, listo, titulo: await tituloHoja(pg), tEss, h });
+      // K344 (2 dic): en la beta el PRO va siempre prendido (6v8.45, «Sin PRO», Wil 20 nov 06:39:47Z) y «sin el PRO listo» no existe; la fila abre
+      // «Lo básico hasta tu día de pago» y, sin grupos, la hoja trae los renglones de 6v8.61 (Wil 24 nov 01:32:39Z): «Lo gastado −{Sg}» (o «₡0» sin
+      // toque, 6v8.61 punto 7) y, con «Otros», «Otros {O}» aparte. Antes pedía shEss con «Lo que anotaste ›»
+      const h = await pg.evaluate(() => { const sb = document.querySelector('#sheet #sheetBody'); if (!sb) return null; const B = bgState();
+        const vis = [...sb.querySelectorAll('button, .row-btn')].filter(e => e.checkVisibility()); const nom = e => ((e.querySelector('.name') || {}).textContent || '').trim(); const am = e => ((e.querySelector('.amt') || {}).textContent || '').replace(/\s+/g, '');
+        const gas = vis.find(e => nom(e) === t('pp_spent_k')), otr = vis.find(e => e.tagName === 'BUTTON' && nom(e) === t('bg_other'));
+        const gasOk = !!gas && (B.Sg > 0 ? gas.tagName === 'BUTTON' && am(gas) === ('−' + money(B.Sg)).replace(/\s+/g, '') : gas.tagName !== 'BUTTON' && am(gas) === money(0).replace(/\s+/g, ''));
+        const otrOk = B.O > 0 ? !!otr && am(otr) === money(B.O).replace(/\s+/g, '') : !otr;
+        return { ok: !B.ok && gasOk && otrOk, gruposOk: B.ok, Sg: B.Sg, O: B.O, gastado: gas && am(gas), otros: otr && am(otr) }; });
+      ok('(b) «Otros» o «Lo que te pasaste» abre «Lo básico hasta tu día de pago» con «Lo gastado» y, si hay, «Otros» (6v8.45 y 6v8.61)', (await tituloHoja(pg)) === tBg && h && h.ok, { id, titulo: await tituloHoja(pg), tBg, h });
       await cerrarHojas(pg); } catch (e) { ok('(b) sin PRO: no se pudo tocar la fila', false, { id, e: String(e.message).slice(0, 200) }); await cerrarHojas(pg).catch(() => {}); } }
 
-    // ---------- (c) el recorrido del PRO: #bgCard se ve y el hueco la rodea; al terminar se esconde y las barritas siguen ----------
+    // ---------- (c) el recorrido del PRO: un paso en la fila «Lo básico», #bgCard no se destapa (6v8.29); al terminar las barritas siguen ----------
     try { const id = `c-recorrido·${w}·${dn}`; await estado(pg, 'pro', th);
       await pg.evaluate(() => startTour('pro')); await espera(1500);
+      // K344 (2 dic): desde la fila 39 (spec 6v8.29, Wil 16 nov 23:06:29Z a 23:08:07Z) el recorrido del PRO es UN paso en la fila «Lo básico» y
+      // #bgCard ya no se destapa (v8/js/58-recorrido-pasos.js). Antes: #bgCard se veía y el hueco la rodeaba, a 390 como la v7.114, y cada paso
+      // siguiente iluminaba algo de #bgCard. Las tres reglas miden ahora lo votado
       const c = await pg.evaluate(() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
-        const bc = document.getElementById('bgCard'), ho = document.getElementById('tourHole');
-        return { vis: !!bc && bc.checkVisibility() && bc.getBoundingClientRect().height > 0, bc: R(bc), hole: ho && ho.checkVisibility() ? R(ho) : null, H: innerHeight }; });
-      const hb = c.hole, bb = c.bc; const rodea = !!(hb && bb && c.vis && hb.l <= bb.l + 0.5 && bb.l - hb.l <= 16 && hb.r >= bb.r - 0.5 && hb.r - bb.r <= 16 && hb.t <= bb.t + 0.5 && bb.t - hb.t <= 16 && hb.b >= Math.min(bb.b, hb.t + 200));
-      ok('(c) durante el recorrido del PRO #bgCard se ve y el hueco la rodea', rodea, { id, bgCard: bb && [bb.l, bb.t, bb.w, bb.h].map(Math.round), hueco: hb && [hb.l, hb.t, hb.w, hb.h].map(Math.round), visible: c.vis });
-      if (w === 390) ok('(c) a 390 el hueco del paso 1 cerca de [11,5,368,515] (el de la v7.114; ±12 px en x, y y ancho)', hb && Math.abs(hb.l - 11) <= 12 && Math.abs(hb.t - 5) <= 12 && Math.abs(hb.w - 368) <= 12 && hb.h >= 300, { id, hueco: hb && [hb.l, hb.t, hb.w, hb.h].map(Math.round) });
+        const bc = document.getElementById('bgCard'), ho = document.getElementById('tourHole'), fe = document.querySelector('#payOrder > button.row-btn[data-action="ess"]');
+        // la tinta de la fila: sus renglones de texto y sus barritas (regla 3 de la capa 59: una fila del medio se ilumina por su tinta, a 9 px)
+        const tinta = e => { if (!e) return null; let l = 1e9, t = 1e9, r = -1e9, b = -1e9, n = 0; const m = q => { if (q.width > 1 && q.height > 1) { l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); n++; } };
+          const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let x = tw.nextNode(); x; x = tw.nextNode()) { if (!x.nodeValue.trim() || !x.parentElement.checkVisibility()) continue; const g = document.createRange(); g.selectNodeContents(x); [...g.getClientRects()].forEach(m); }
+          e.querySelectorAll('img,svg,canvas,.bar,[class*=riel],[class*=bar]').forEach(x => { if (x.checkVisibility()) m(x.getBoundingClientRect()); }); return n ? { l, t, r, b, w: r - l, h: b - t } : null; };
+        return { vis: !!bc && bc.checkVisibility() && bc.getBoundingClientRect().height > 0, fila: fe && fe.checkVisibility() ? R(fe) : null, tinta: fe && fe.checkVisibility() ? tinta(fe) : null, hole: ho && ho.checkVisibility() ? R(ho) : null, H: innerHeight }; });
+      const hb = c.hole, bb = c.tinta; const rodea = !!(hb && bb && hb.l <= bb.l + 0.5 && bb.l - hb.l <= 16 && hb.r >= bb.r - 0.5 && hb.r - bb.r <= 16 && hb.t <= bb.t + 0.5 && bb.t - hb.t <= 16 && hb.b >= bb.b - 0.5 && hb.b - bb.b <= 16);
+      ok('(c) durante el recorrido del PRO el hueco rodea la tinta de la fila «Lo básico» (6v8.29; regla 3 de la capa 59)', rodea, { id, fila: c.fila && [c.fila.l, c.fila.t, c.fila.w, c.fila.h].map(Math.round), tinta: bb && [bb.l, bb.t, bb.w, bb.h].map(Math.round), hueco: hb && [hb.l, hb.t, hb.w, hb.h].map(Math.round) });
+      ok('(c) durante el recorrido del PRO #bgCard no se destapa (6v8.29)', !c.vis, { id, visible: c.vis });
       // los pasos siguientes con «Siguiente», como la persona, hasta que termina
       let pasos = 1, malos = [];
       for (let i = 0; i < 8; i++) { const sig = pg.locator('#tourNext'); if (!(await sig.count()) || !(await sig.first().isVisible())) break; await sig.first().click(); await espera(1100);
         const s = await pg.evaluate(() => { const ho = document.getElementById('tourHole'), tl = typeof tourI === 'number' ? tourI : -1; if (tl < 0 || !ho || !ho.checkVisibility()) return null; const r = ho.getBoundingClientRect(), bc = document.getElementById('bgCard'), B = bc && bc.checkVisibility() ? bc.getBoundingClientRect() : null; return { tl, w: r.width, h: r.height, t: r.top, b: r.bottom, H: innerHeight, bg: !!B && B.height > 0 && r.left < B.right && r.right > B.left && r.top < B.bottom && r.bottom > B.top }; });
         if (!s) break; pasos++; if (!(s.w >= 40 && s.h >= 30 && s.b > 0 && s.t < s.H && s.bg)) malos.push(s); }
-      ok('(c) cada paso siguiente del recorrido del PRO ilumina algo de #bgCard, que se ve', malos.length === 0 && pasos >= 2, { id, pasos, malos });
+      ok('(c) el recorrido del PRO tiene un solo paso (6v8.29)', pasos === 1, { id, pasos, malos });
       await espera(600); const fin = await pg.evaluate(() => typeof tourI === 'number' ? tourI : -1);
       if (fin >= 0) { await pg.evaluate(() => endTour()); await espera(600); }
       const d = await pg.evaluate(() => { const bc = document.getElementById('bgCard'); const filas = [...document.querySelectorAll('#payOrder > button.row-btn')].filter(b => b.checkVisibility());
