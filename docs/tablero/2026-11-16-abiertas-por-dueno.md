@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 92 filas abiertas o en curso.
+Total: 93 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,8 @@ Total: 92 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (62)
+## App · constructor v8 (63)
+- K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
 - K319: K306: nada mide que un to vigente no se toque
 - K316: P194: subida_fecha falla desde el día siguiente a la subida
 - K317: P194: enlaces más adentro de v8/ (baja)

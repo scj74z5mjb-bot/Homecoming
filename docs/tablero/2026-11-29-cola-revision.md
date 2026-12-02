@@ -6,15 +6,16 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 34 de 92 abiertas esperan un informe de Revisión.**
+**Total: 35 de 93 abiertas esperan un informe de Revisión.**
 - 10 la tienen como lo próximo.
-- 23 la tienen después de otro paso.
+- 24 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **2 dic 04:43Z:** entra K321 a la B (el Constructor, con K233; después Revisión). Total 35 de 93.
 - **2 dic 04:39Z:** Revisión 3, cuarta vuelta de K261: K305 y K306 cumplen y salen (hechas); K298 cumple y queda en la A solo para la xhigh; K261 pasa de la B a la A. Entran K319 (no frena) y K320 (sin aclarar), que no van a Revisión. Total 34 de 92.
 - **2 dic 04:38Z:** K308 hecha (D1 era un error de la prueba de la referencia; la app 218 de 218, bro5m1 0fdbe180). No estaba en la cola. Total 36 de 92.
 - **2 dic 04:35Z:** Revisión 3 entregó P194 sobre f366e3c4: cumple (fechalegal 7 de 7; subida_fecha 16 de 16 con la fecha de hoy); sale de la A. Entra K316 a la B (el Constructor, después Revisión 3). K317 y K318 no van a Revisión. Total 36 de 93.
@@ -159,7 +160,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (23)
+## B. Revisión va después de otro paso (24)
+- **K321** (2 dic 04:43Z, cerrar «¿Pagaste todo?» deja el pago sin mes): el Constructor, con K233; después Revisión.
 - **K316** (2 dic 04:35Z, P194: subida_fecha falla desde el día siguiente a la subida): el Constructor arregla; después Revisión 3.
 - **K315** (2 dic 04:31Z, v7109test p4_saldos con K287 prendido): el Constructor hace la corrida que prueba la diferencia al céntimo; después la Revisión de matemática.
 
