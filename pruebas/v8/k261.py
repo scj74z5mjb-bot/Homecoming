@@ -23,13 +23,16 @@ Casos:
               «TU PLAN ₡52,000 al mes» antes de cambiar de pestaña. H3=0 (window.__k261h3=false) tiene que fallar.
   aviso       (H4, m4 de Revisión 3, punto 5) «pagás todas» con la pregunta abierta: el aviso no sale antes de contestar y sale al contestar.
   ingles      (H4, m10 de Revisión 3) la pregunta en inglés: «Your plan», «Which debt did it go to?», nada en español.
+  borde       (punto 9, H1 de Revisión 3 con una deuda) tarjeta ₡16,400 al 0 %, mínimo ₡20,500, ₡15,000 de la bienvenida: con ₡33,000 de más
+              guarda ₡31,400, «pagás todas», «Terminás» este mes y Hoy pide ₡16,400; con ₡0 de más, como antes (₡16,400, el mes que viene, ₡5,500).
+              UNA=0 (window.__k261una=false) tiene que fallar.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k261.py · APPDIR= otra app · SOLO=una,varias · K261=0 (window.__k261=false)
 tiene que fallar en una, una_igual, varias, cerrar, modo y doble. Imprime JSON por caso y «k261: N de M casos». Sale con 1 si algo falla. No comprobado en iPhone."""
 import asyncio, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, '..', 'v7116')); import _c116 as C
 APPDIR = os.environ.get('APPDIR') or os.path.join(AQUI, '..', '..', 'app')
 RELOJ = '2026-11-13T10:00:00-06:00'
-INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ()) + (('window.__k261h3=false;',) if os.environ.get('H3') == '0' else ())
+INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ()) + (('window.__k261h3=false;',) if os.environ.get('H3') == '0' else ()) + (('window.__k261una=false;',) if os.environ.get('UNA') == '0' else ())
 P = lambda: C.deuda('p', 'Préstamo del banco', 'loan', 71667.0, 30000.0, 15, apr=20)
 T = lambda: C.deuda('t', 'Tarjeta', 'card', 50000.0, 10000.0, 20, apr=36)
 U = lambda: C.deuda('u', 'Celular', 'card', 20000.0, 5000.0, 25, apr=30)
@@ -52,7 +55,7 @@ async def main():
     res = {}; malos = []; casos = 0
     def caso(n, ok, d): nonlocal casos; casos += 1; (malos.append(n) if not ok else None); print(n, json.dumps(dict(ok=ok, **d), ensure_ascii=False))
     from playwright.async_api import async_playwright
-    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles']
+    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles', 'borde']
     quietos_ok = lambda tos: tos.get('q1') is None and tos.get('q2') == 'u' and tos.get('q3') is None and tos.get('q4') is None and tos.get('q5') is None
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
@@ -144,6 +147,20 @@ async def main():
             ctx, pg, errs = await C.abrir(b, e, reloj=RELOJ, carpeta=APPDIR, init=INIT, fijo=True, lang='en'); r = await guardar(pg)
             h = r['hoja']; ok = r['botones'] == ['p', 't'] and 'Your plan' in h and 'Which debt did it go to?' in h and '¿A qué deuda fue?' not in h and 'Tu plan' not in h and not errs
             caso('ingles', ok, dict(hoja=h[:200], botones=r['botones'], errs=errs[:3])); await ctx.close()
+        if 'borde' in solo:
+            # punto 9 (H1 de Revisión 3 con una sola deuda posible): «pagás todas» se decide con la respuesta que quedaría guardada con cada monto
+            BORDE = lambda: C.estado([C.deuda('t', 'Tarjeta', 'card', 16400.0, 20500.0, 20, apr=0)], [pre('w1', 'onb', 15000, '2026-11-05')], budget=16400)
+            vis = {}; bien = True; ee = []
+            for mas, quiero in ((33000, (31400, 0, True, '₡16,400')), (0, (16400, 1, False, '₡5,500'))):
+                ctx, pg, errs = await abrir(BORDE()); r = await guardar(pg, mas); t1 = await termina(pg, r['budget'])
+                await pg.evaluate("()=>{closeSheet(true);tab='today';render(true)}"); await C.esperar(pg, 600)
+                hoy = await pg.evaluate("()=>(document.getElementById('view').innerText||'').replace(/\\s+/g,' ')")
+                pide = (hoy.split('TU PRÓXIMO PAGO ')[1].split(' ')[0]) if 'TU PRÓXIMO PAGO ' in hoy else None
+                todas = any('pagás todas tus deudas de una vez' in x for x in r['toasts'])
+                vis[str(mas)] = dict(budget=r['budget'], termina=t1['t'], aviso=todas, hoy=pide, tos=r['tos'])
+                bien = bien and (r['budget'], t1['t'], todas, pide) == quiero and not r['abierta']
+                ee += errs[:3]; await ctx.close()
+            caso('borde', bien and not ee, dict(vis, errs=ee[:3]))
         await b.close()
     print(f'k261: {casos - len(malos)} de {casos} casos' + (' · fallan ' + ', '.join(malos) if malos else ''))
     sys.exit(1 if malos else 0)
