@@ -23,8 +23,9 @@ Estados abiertos como la app (localStorage y recarga, reloj fijo). La prueba la 
   sin_fecha   tarjeta ₡500,000 al 36 %, pago al mes ₡15,100: el 1 dic el saldo pasa a ₡510,000, el plan no termina y Hoy y Tu plan dicen los textos de
               hoy («Tu pago no cubre los intereses», «son más que tu pago»), sin texto nuevo.
   h2          (H2, Wil 2 dic 03:42:14Z) la fila sin pagar también suma: «No, me falta pagar», cerrar la pregunta y un pago menor (₡3,000).
+  h2_toques   (H2 por pantalla, la directora 2 dic 04:28Z) «Ya pagué» de ₡5,000 el 13 nov por toques con ₡0 de interés, «No» y «Sí»; el 1 dic los dos suman.
   h7          (H7, Wil 2 dic 03:42:14Z) quitar un pago de octubre con noviembre cerrado rehace octubre y noviembre.
-K287H2=0 (window.__k287h2=false) hace fallar h2 y K287H7=0 (window.__k287h7=false) hace fallar h7.
+K287H2=0 (window.__k287h2=false) hace fallar h2 y h2_toques (su «No»), y K287H7=0 (window.__k287h7=false) hace fallar h7.
 Mutante: K287=0 (window.__k287=false al cargar) hace fallar fijo, n2, poliza, deshacer, tarde, dolares e historial. Uso (desde pruebas/):
 CHROME=… python3 v8/k287.py (APPDIR=copia; SOLO=fijo). Usa assert; solo Chromium; no comprobado en iPhone.
 """
@@ -183,6 +184,30 @@ async def h2(b):
     return R
 
 
+async def h2_toques(b):
+    """H2 por pantalla (la directora, 2 dic 04:28Z): «Ya pagué» de ₡5,000 el 13 nov tocando la hoja (₡0 en «Intereses incluidos»), y a «¿Pagaste todo?»
+    «No» o «Sí» («No» no guarda `all`: payCommit con all=false, como cerrar). Después, el reloj al 1 dic y recargar: con las dos respuestas se suman los ₡10,605.72 (₡359,129.72). K287H2=0 tumba «No»."""
+    R = {'errores': []}; inf = {}
+    for nom, v in (('no', '0'), ('si', '1')):
+        ctx, pg, errs = await abrir(b, est([tarjeta(353524, 353524)], []), '2026-11-13T10:00:00-06:00')
+        await pg.evaluate("()=>{tab='today';render(true);shPay('t1')}"); await pg.wait_for_selector('#sheet [data-action=pay-confirm]', state='visible'); await C.esperar(pg, 400)
+        await C.llenar(pg, '#pTotal', '5000'); await C.esperar(pg, 300)
+        await pg.click('#sheet details.yp-more summary'); await C.esperar(pg, 300); await C.llenar(pg, '#pInt', '0'); await C.esperar(pg, 900)
+        await pg.click('#sheet [data-action=pay-confirm]'); await C.esperar(pg, 1200)
+        preg = await pg.locator(f'#sheet.open [data-action=pay-all][data-v="{v}"]').count()
+        if preg:
+            await pg.click(f'#sheet.open [data-action=pay-all][data-v="{v}"]'); await C.esperar(pg, 1500)
+        g13 = await pg.evaluate("()=>{const p=S.payments[S.payments.length-1];return p&&{total:p.total,interest:p.interest,all:p.all===undefined?null:p.all,bal:S.debts[0].balance}}")
+        await pg.clock.set_fixed_time(D1); await C.recargar(pg); await C.esperar(pg, 600)
+        r1 = await pg.evaluate(LEER); g1 = await pg.evaluate(GUARDADO); await ctx.close()
+        inf[nom] = {'13nov': g13, '1dic': r1}
+        C.ok(R, f'{nom}_pregunta_y_respuesta', bool(preg) and g13 and g13['total'] == 5000 and g13['interest'] == 0 and g13['all'] == (1 if v == '1' else None) and g13['bal'] == 348524, g13)
+        C.ok(R, f'{nom}_suma', r1['bal'] == [359129.72] and g1['bal'] == [359129.72] and bool(r1['n']) and r1['n'][0]['a'] == 10605.72, r1)
+        R['errores'] += errs[:3]
+    R['info'] = inf
+    return R
+
+
 async def h7(b):
     """H7 (Wil 2 dic 03:42:14Z): deshacer un pago de octubre con noviembre cerrado rehace octubre y noviembre. Tarjeta ₡353,524 al 36 % al
     empezar octubre, ₡5,000 con ₡0 de interés y «Sí» el 13 oct y el 13 nov. El 1 dic: octubre suma ₡10,605.72 y noviembre ₡10,773.89
@@ -276,4 +301,4 @@ async def sin_fecha(b):
 
 if __name__ == '__main__':
     C.correr([('fijo', fijo), ('n2', n2), ('poliza', poliza), ('mano_antes', mano_antes), ('mano_despues', mano_despues), ('deshacer', deshacer),
-              ('tarde', tarde), ('dolares', dolares), ('desde', desde), ('onb', onb), ('historial', historial), ('sin_fecha', sin_fecha), ('h2', h2), ('h7', h7)], 'k287')
+              ('tarde', tarde), ('dolares', dolares), ('desde', desde), ('onb', onb), ('historial', historial), ('sin_fecha', sin_fecha), ('h2', h2), ('h2_toques', h2_toques), ('h7', h7)], 'k287')
