@@ -15,7 +15,7 @@ Total: 93 filas abiertas o en curso.
 
 ## App · constructor v8 (65)
 - K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
-- K323: K321: falta un caso de cerrar_adelanto con la fecha cambiada
+- K328: K233: igual_color_cifras deja 30 diferencias sin sección
 - K325: P194: el candado mira solo LEGAL_DIA
 - K326: P194: la medianoche no dice qué hacer
 - K327: P194: subida_fecha.py sin DIA_DE_SUBIDA=1 en K156 y correr_todas
