@@ -525,5 +525,7 @@
  "K328": "K233: igual_color_cifras deja 30 diferencias sin sección",
  "K329": "K287 D2: deshacer el único pago esconde la fila de los intereses",
  "K330": "K287 H9: el mismo número escrito no cuenta como saldo a mano",
- "K331": "Paso 2 con todo en ₡0: «este mes» nombra el mes anterior"
+ "K331": "Paso 2 con todo en ₡0: «este mes» nombra el mes anterior",
+ "K332": "P194: la receta de medianoche con git checkout borra trabajo",
+ "K333": "P194: menores de la quinta vuelta"
 }
