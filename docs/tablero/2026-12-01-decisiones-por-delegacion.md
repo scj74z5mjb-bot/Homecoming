@@ -32,3 +32,9 @@ Criterio: la matemática impecable aunque atrase; lo demás, equilibrio; las mej
 **Corrección, 1 dic 22:55Z:** las decisiones 4 y 5 no valen por delegación. El sistema bloqueó al Constructor el cambio del spec porque lo pidió la directora y no Wil. Quedan como propuestas de la directora; las destraba Wil escribiendo la aprobación en el hilo del Constructor (la directora se lo pidió en el chat a las 22:56Z). Regla: un cambio de spec de matemática no se hace por delegación; necesita las palabras de Wil en el hilo.
 
 **Terminada: 2 dic 00:50:08Z** (6:50 p. m. del 1 dic CR), cuando Wil votó la tarjeta de K296. Lectura de la directora: Wil no lo dijo con palabras. Desde ahí la directora no decide por él.
+
+
+## Después de la delegación
+
+- 2 dic 03:42:14Z: Wil aprobó por escrito H2 y H7 (decisiones 4 y 5) en el hilo del Constructor (cmsg_0133ZathTTJuAGqCPyYETvPGMjYT2tE4QBrQWcJXipwYnt). Ya son voto.
+- 2 dic 03:42:35Z: Wil votó «1. Dejarlo así» al texto de la decisión 1 (K292, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGCg7ibkGifMHqcMSLX9Z3mK). Ya es voto. La variante con póliza no estaba en la tarjeta.
