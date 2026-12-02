@@ -102,7 +102,9 @@ async def main():
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.yearly=[{id:'y1',name:'Útiles',amount:120000,month:2},{id:'y2',name:'Marchamo',amount:210000,month:12}];save();tab='savings';render()"); await w(pg)
     ym0=await pg.evaluate("yearlyMonthly()"); fc0=await pg.evaluate("freeCash()")
-    await pg.click('#yrSee'); await w(pg); await pg.click('#sheet .row-btn[data-id=y1]'); await w(pg)   # v7.82 · spec 6w.7: las filas de los gastos del año, en su pantalla («Ver los {n} gastos del año ›»)
+    # K345 (2 dic): en la v8 el bloque de «Gastos del año» con «Ver los {n} gastos del año ›» (#yrSee) sale de Tu plata (6v8.1 fila 35, votos del 14 nov);
+    # se llega a la misma lista (shYrList) por la fila «Gastos del año» de «Tu mes» (v8/js/52-tu-plata.js). Antes de la v8, por #yrSee
+    await pg.locator('#yrSee:visible, #view [data-scroll=yearlyCard]:visible').first.click(); await w(pg); await pg.click('#sheet .row-btn[data-id=y1]'); await w(pg)   # v7.82 · spec 6w.7: las filas de los gastos del año, en su pantalla («Ver los {n} gastos del año ›»)
     body=await pg.inner_text('#sheetBody')
     R['yearly_view']=all(x.lower() in body.lower() for x in ('Gasto del año','Sus datos','Monto','¿Cada cuánto?','Apartá al mes','Ya lo pagué')) and 'faltan 5 meses' in body
     await pg.click('#sheetBody .yv-h .rc-edit'); await w(pg)   # v7.64 · 6m.2 d: en la hoja del gasto del año «Sus datos» son cajitas 2 × 2 (#yvCajitas) y «Cambiar» queda en su encabezado (.yv-h)
@@ -113,10 +115,12 @@ async def main():
     R['yearly_once_paid_stops_counting']=ym1==ym0-10000 and fc1==fc0+10000 and 'Pagado ✓' in await pg.inner_text('#sheetBody')
     await pg.click('[data-action=yearly-unpaid]'); await w(pg)
     R['yearly_undo']=await pg.evaluate("yearlyMonthly()")==ym0
-    await pg.evaluate("closeSheet(true);tab='progress';render()"); await w(pg,500)
+    # K345 (2 dic): los logros salen de la beta (6v8.85, Wil 25 nov 14:50:17Z «Quitarlos de la beta»); su capa dice que las pruebas que miden el
+    # álbum prenden window.__v8Logros = true, y así este caso sigue midiendo el álbum como antes
+    await pg.evaluate("closeSheet(true);window.__v8Logros=true;tab='progress';render()"); await w(pg,500)
     await pg.click('#view #stkCard [data-action=album]'); await w(pg); await pg.click('#sheetBody .ach-slot:not(.on) >> nth=0'); await w(pg)   # v7.82 · spec 6w.8 (P054): la tira salió; las cajitas vacías están en el álbum («Tus logros ›»)
     R['empty_sticker_opens']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody .slot-big')")
-    await pg.evaluate("closeSheet(true);tab='debts';render();shWhatIf('extra')"); await w(pg)
+    await pg.evaluate("closeSheet(true);window.__v8Logros=false;tab='debts';render();shWhatIf('extra')"); await w(pg)   # K345: los logros otra vez fuera, como en la beta
     inp=await pg.evaluate("document.querySelector('#sheetBody input').id")
     await pg.fill('#'+inp,'1000000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
     wi=await pg.inner_text('#sheetBody')
@@ -161,10 +165,10 @@ async def main():
     for i in range(n):
       ok.append(await pg.evaluate("(()=>{const e=tourEl(),c=document.getElementById('tour').getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect(),h=document.getElementById('tourHole');return !!e&&!h.hidden&&c.bottom<=tb.top+1})()"))
       await pg.click('#tourNext'); await w(pg,600)
-    R['today_tour_4']=n==4 and all(ok)
+    R['today_tour_4']=n==5 and all(ok)   # K345 (2 dic): en la v8 Hoy tiene 5 pasos, con «Anotar» de 4.º (6v8.29, Wil 16 nov 23:06:29Z a 23:08:07Z); antes 4
     R['tips_pending_after_today']=await pg.evaluate("S.toured===true&&!!S.tips&&!S.tips.debts")
     await pg.evaluate("document.querySelector('.tabs [data-tab=savings]').click()"); await w(pg,1400)
-    R['savings_tips_auto']=await pg.evaluate("tourI===0&&tourTab==='savings'&&tourL.length===2")
+    R['savings_tips_auto']=await pg.evaluate("tourI===0&&tourTab==='savings'&&tourL.length===3")   # K345: Tu plata, 3 pasos en la v8 (6v8.29: la franja, «Tu mes» y «Anotar»); antes 2
     await pg.go_back(); await w(pg,500)
     R['back_ends_tips']=await pg.evaluate("tourI<0&&!S.tips.money&&!!S.tourStep&&S.tourStep.t==='money'&&S.tourStep.i===0")  # v7.34 · Tu plata guarda sus consejos con la clave money. spec 6l A (F2): atrás los cierra sin darlos por vistos; vuelven al abrir la app otra vez, en el mismo paso
     await pg.evaluate("tab='savings';render()"); await w(pg,1200)
