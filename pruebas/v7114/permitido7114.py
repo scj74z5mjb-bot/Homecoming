@@ -263,11 +263,11 @@ MES_6BS = {'es': ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio'
 T6 = {'es': {'fila': r'^.* al mes · (?:faltan (\d+)|falta (1)) · ', 'faltan': r'(?<= al mes · )(?:faltan \d+|falta 1)(?= · )', 'prox': r'La próxima termina en ([^\n]+)',
              'calc': r'Termina en ([^\n]+?)\.(?=\n|$)', 'left': r'(?<=Cuotas que faltan\n)(\d+)',
              'etq': ('¿Cuántas cuotas faltan, contando la de este mes?', '¿Cuántas cuotas faltan?'),
-             'card': r'Tus cuotas\n+([^\n]*: (?:última cuota|últimas cuotas) este mes\. Desde [^\n]*)\n*'},
+             'card': r'(?i:Tus cuotas)\n+([^\n]*: (?:última cuota|últimas cuotas) este mes\. Desde [^\n]*)\n*'},
       'en': {'fila': r'^.* a month · (\d+)() left · ', 'faltan': r'(?<= a month · )\d+ left(?= · )', 'prox': r'The next one ends in ([^\n]+)',
              'calc': r'It ends in ([^\n]+?)\.(?=\n|$)', 'left': r'(?<=Installments left\n)(\d+)',
              'etq': ("How many installments are left, counting this month's?", 'How many installments are left?'),
-             'card': r'Your installments\n+([^\n]*: (?:last installment|last installments) this month\. From [^\n]*)\n*'}}
+             'card': r'(?i:Your installments)\n+([^\n]*: (?:last installment|last installments) this month\. From [^\n]*)\n*'}}
 TAPA = '«6bs»'
 
 
