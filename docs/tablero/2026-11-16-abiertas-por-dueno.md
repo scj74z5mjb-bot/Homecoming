@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 103 filas abiertas o en curso.
+Total: 104 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,7 @@ Total: 103 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (71)
+## App · constructor v8 (72)
 - K348: igual_color_cifras no ve errores de plata (13 de 118)
 - K349: La sonda de K265 no abre los estados como la app (k287Paso)
 - K350: «Tocaba pagar» con el día igual a hoy, sin prueba
@@ -21,7 +21,8 @@ Total: 103 filas abiertas o en curso.
 - K352: startAt al juntar dos teléfonos, sin prueba (con P187)
 - K353: cuenta196 no compara el color del texto (K240 Q4)
 - K354: P194 novena: huecos de la prueba y del mensaje del guion
-- K265: Pruebas que escriben S directo, sin load() (reabierta: revisor sin regla 12)
+- K356: «Logro nuevo» en el toast con el álbum apagado (lector de pantalla)
+- K357: Clave del respaldo corregida en 0,3 s no se activa (con P187)
 - K347: v7109 punto 5: la parte B no ve el orden ni los renglones quitados
 - K342: Hoy: el número de horas no rueda en la v8
 - K344: Las pruebas de K265 con y sin cita de un voto
