@@ -16,7 +16,8 @@ cambia); los demás son lo nuevo y fallan con la v7.104.
                   · ok_*_relleno_puntos   en 15 puntos (5 alturas × izquierda, centro, derecha) lo que está encima es la hoja o un fondo del
                                           color de la hoja (elementFromPoint con pointer-events forzado, para ver también ::before/::after y
                                           capas que no se tocan); nunca la página (#view, header, .tabs, #shade, html o body sin capa)
-                  · ok_*_relleno_foto     en la foto de esa franja, el 99.5 % o más de los píxeles son del color de la hoja (desde K344, spec 6v8.131: el fondo de la hoja o su fondo opaco --vd-sheet-solid; antes --card)
+                  · ok_*_relleno_foto     en la foto de esa franja, el 99.5 % o más de los píxeles son iguales al primer renglón de su columna (spec 6v8.131 punto 8: el degradé de la hoja sigue derecho; antes, un solo color, --card)
+                  · ok_*_relleno_borde    el peor ΔE2000 a lo ancho entre lo que se ve justo encima del borde de abajo de la hoja y el relleno es 6 o menos y no más que con <html data-k344="no"> (6v8.131 puntos 7 y 8; pruebas/k344_borde.py)
                   · ok_*_corrido_*        a 390 y 440 con lo visible corrido (offsetTop 100): lo mismo debajo de la hoja
                   · ok_control_*_sin_teclado_*   al quitar el teclado la hoja vuelve a terminar abajo y lo de abajo es la hoja
                   · ok_control_*_cerrada_*       al cerrar la hoja (teclado quitado antes, o hoja cerrada con el teclado todavía arriba y
@@ -52,7 +53,7 @@ Uso (desde pruebas/):
   FONTCONFIG_FILE=$PWD/letra-angosta.conf python v7105test.py   (la letra angosta)
 Sale con error (assert) si algún caso falla. No comprobado en iPhone (iOS 26 y su barra transparente) ni en WebKit.
 """
-import asyncio, io, json, os, re, sys
+import asyncio, math, io, json, os, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v799'))
@@ -60,6 +61,8 @@ sys.path.insert(0, os.path.join(AQUI, 'v7100'))
 sys.path.insert(0, os.path.join(AQUI, 'v789'))
 from _v799 import (HOJAS, PANTALLAS, TECLADO, nueva, leer as leer_hoja, abrir_hoja, cerrar, esperar, ok, correr, cerca)  # noqa: E402
 import _v7100  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from k344_borde import borde, BORDE_MAX  # noqa: E402
 from _v7100 import TX, est_base, grp_de, MAQUETA_A, norm  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -140,9 +143,21 @@ async def relleno(pg, R, t, W, H, y0):
     malos = [x for x in p['puntos'] if not (x['k'] == 'hoja' or x['k'] == 'relleno')]
     # K344 (spec 6v8.131, 6be.1 «el mismo fondo de la hoja»): antes pedía card == hoja, que en la v8 (hojas oscuras, tabla de 6v8 fila 1) no se cumple
     ok(R, f'{t}_relleno_puntos', not malos, {'malos': malos[:6], 'card': p['card'], 'hoja': p['hoja'], 'solida': p['solida']})
-    im = await foto(pg, y0 + 1, H, W)
-    fr = max(fraccion_color(im, rgb(p['hoja'])), fraccion_color(im, rgb(p['solida'])))
-    ok(R, f'{t}_relleno_foto', fr >= 0.995, {'fraccion_del_color_de_la_hoja': fr, 'franja': [y0 + 1, H], 'hoja': p['hoja'], 'solida': p['solida']})
+    # K344 punto 2 (directora 2 dic 13:03Z, Revisión 3: con la fila del botón en rojo la foto de antes seguía pasando): el relleno se compara
+    # con lo que se ve justo encima del borde de abajo de la hoja (la fila del botón cuando existe), en el peor punto a lo ancho
+    peor, donde = await borde(pg, y0, W)
+    await pg.evaluate("()=>{document.documentElement.dataset.k344='no'}"); await esperar(pg, 150)
+    antes, _ = await borde(pg, y0, W)
+    await pg.evaluate("()=>{delete document.documentElement.dataset.k344}"); await esperar(pg, 150)
+    ok(R, f'{t}_relleno_borde', peor <= BORDE_MAX and peor <= antes + 0.05, {'peor_de2000': peor, 'donde': donde, 'antes_de_k344': antes, 'tope': BORDE_MAX})
+    # la franja entera, de arriba abajo igual: cada columna del relleno es del color de su primer renglón (el degradé de la hoja sigue derecho)
+    im = await foto(pg, y0 + 1, H, W); q = im.load(); Wf, Hf = im.size; bien = 0
+    for y in range(Hf):
+        for x in range(Wf):
+            if all(abs(u - v) <= 4 for u, v in zip(q[x, y], q[x, 0])):
+                bien += 1
+    fr = round(bien / max(1, Wf * Hf), 4)
+    ok(R, f'{t}_relleno_foto', fr >= 0.995, {'fraccion_igual_a_su_primer_renglon': fr, 'franja': [y0 + 1, H], 'hoja': p['hoja'], 'solida': p['solida']})
 
 
 async def teclado_una(pg, R, k, W, H, kb, nom, js, sel, pantalla):

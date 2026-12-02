@@ -16,6 +16,7 @@ En las dos, con el foco en un campo de la hoja:
                            el relleno termina en el borde de la pantalla: en (a) le faltan 578 px, en (b) mide casi 0
   · ok_*_franja            (solo en (a), donde hay pantalla debajo de lo visible) entre el borde de abajo de la hoja y el de la pantalla, en
                            15 puntos (elementFromPoint, a los lados y al centro), lo que se ve es la hoja o algo del color de la hoja (6be.1)
+  · ok_*_borde             (solo en (a)) el peor ΔE2000 a lo ancho entre lo que se ve justo encima del borde de abajo de la hoja y el relleno: 6 o menos y no más que con <html data-k344="no"> (spec 6v8.131 puntos 7 y 8; pruebas/k344_borde.py)
   · con «Cuánto va a cada grupo» (bgsplit, pantalla entera de PANT):
     ok_*_app_escondida     `.app` no se ve (display none, visibility hidden, opacidad 0 o sin tamaño)
     ok_*_pestanas_escondidas  .tabs no se ven
@@ -42,6 +43,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'v799'))
 from _v799 import estado, HOJAS, PANTALLAS, TECLADO, TECLADO_INIT, leer, cerrar, esperar, ok, cerca  # noqa: E402
 import _v790  # noqa: E402
+sys.path.insert(0, os.path.join(AQUI, '..'))
+from k344_borde import borde, BORDE_MAX  # noqa: E402
 from _v790 import base_de, vigilar, cerrar_recorrido, KEY_POR_DEFECTO, RELOJ, FUENTE, LETRA, CHROME, resultado, async_playwright  # noqa: E402
 
 TAM = {440: 956, 390: 844, 320: 568}
@@ -195,6 +198,12 @@ async def un_caso(pg, R, k, W, H, kb, modo, nom, js, sel, pantalla):
         p = await pg.evaluate(FRANJA, [y0 + 1, H - 0.5])
         malos = [x for x in p if x['k'] not in ('hoja', 'relleno')]
         ok(R, f'{t}_franja', not malos, malos[:6])
+        # K344 punto 2 (directora 2 dic 13:03Z): el relleno contra lo que se ve justo encima del borde de abajo, en el peor punto, y nunca peor que antes de K344
+        peor, donde = await borde(pg, y0, W)
+        await pg.evaluate("()=>{document.documentElement.dataset.k344='no'}"); await esperar(pg, 150)
+        antes, _ = await borde(pg, y0, W)
+        await pg.evaluate("()=>{delete document.documentElement.dataset.k344}"); await esperar(pg, 150)
+        ok(R, f'{t}_borde', peor <= BORDE_MAX and peor <= antes + 0.05, {'peor_de2000': peor, 'donde': donde, 'antes_de_k344': antes, 'tope': BORDE_MAX})
     if pantalla:
         ok(R, f'{t}_app_escondida', not m['app'], m['app'])
         ok(R, f'{t}_pestanas_escondidas', not m['tabs'], m['tabs'])
