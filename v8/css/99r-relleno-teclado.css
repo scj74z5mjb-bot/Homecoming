@@ -1,7 +1,14 @@
 /* spec 6v8.131 (K344, arreglo de error sin voto nuevo; cruce de Tablero fe99c1ff): con el teclado abierto, el relleno de 6be.1 y 6bj.3
    debajo de la hoja toma el fondo de la hoja oscura de la v8, no --card (papel claro de día). Las hojas de pantalla entera llevan
    --vd-sheet-full (su mismo fondo); las demás, --vd-sheet-solid (el fondo opaco de la hoja: barra de arriba y «menos transparencia»).
-   Dónde empieza, cuánto baja y cuándo se prende no cambian. Interruptor: <html data-k344="no"> lo deja en --card, como antes. */
-html.kb-on:not([data-k344="no"])::after{background:var(--vd-sheet-solid)}
-html.kb-on:not([data-k344="no"]):has(#sheet.full)::after{background:var(--vd-sheet-full)}
+   Dónde empieza, cuánto baja y cuándo se prende no cambian. Interruptor: <html data-k344="no"> lo deja en --card, como antes.
+   Segunda vuelta (6v8.131 punto 7, directora 2 dic 13:03Z): el relleno sigue las capas que se ven en el borde de abajo de la hoja: --vd-sheet
+   (la hoja de vidrio; --vd-sheet-solid sin backdrop-filter o con «menos transparencia», como la hoja), el resplandor --vd-sheet-cool tal como
+   llega al borde (la fila de abajo del radial-gradient de la hoja: de la izquierda al 90 % del ancho) y, con la fila del botón, su velo (--card
+   de la hoja, blanco al 8 %). Sin color nuevo. */
+html.kb-on:not([data-k344="no"])::after{background-color:var(--vd-sheet-solid);background-image:linear-gradient(to right,var(--vd-sheet-cool),rgba(48,77,181,0) 90%)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){html.kb-on:not([data-k344="no"])::after{background-color:var(--vd-sheet)}}
+@media (prefers-reduced-transparency:reduce){html.kb-on:not([data-k344="no"])::after{background-color:var(--vd-sheet-solid)}}
+html.kb-on:not([data-k344="no"]):has(#sheet.full)::after{background-color:var(--vd-sheet-full)}
+html.kb-on:not([data-k344="no"]):has(#sheet.kb .kb-pie)::after{background-image:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),linear-gradient(to right,var(--vd-sheet-cool),rgba(48,77,181,0) 90%)}
 html.kb-full:not([data-k344="no"]),html.kb-full:not([data-k344="no"]) body{background:var(--vd-sheet-full)}
