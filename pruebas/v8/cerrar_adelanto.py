@@ -9,6 +9,8 @@ Falla si:
   · no sale la pregunta o hay errores de consola.
 Control (sin adelanto): reloj 15 oct, la fila de octubre de Visa sin pagar, «Ya pagué» ₡50,000: Esc y «No» guardan lo mismo, sin `mes`.
 MUTANTE=1 (closeSheet borra el mes del pago pendiente, como antes del arreglo) tiene que fallar. Con la app de antes de 6v8.130 falla en los cuatro cierres.
+adelanto_fecha (H1 de Revisión 3, revision/2026-12-02-k321/INFORME.md): lo mismo con la fecha del pago cambiada al 28 oct (6bo.6 regla 3); el mes sigue
+siendo noviembre. MUTANTE=2 (el del revisor: pierde el mes solo si la fecha no es la de hoy) pasa adelanto y tiene que fallar adelanto_fecha.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/cerrar_adelanto.py   (APP= otra carpeta, como p006). Solo Chromium; no comprobado en iPhone.
 """
 import asyncio, importlib.util, os, sys
@@ -25,15 +27,23 @@ W = _cargar('_v7704_cerrar', os.path.join(AQUI, '..', 'v7704', '_v7704.py'))
 MUT = os.environ.get('MUTANTE')
 # el mutante: lo que hacía closeSheet antes del arreglo (payCommit sin el mes)
 MUTAR = "()=>{const o=closeSheet;window.closeSheet=closeSheet=function(...a){if(payPend&&sheetOpen()&&$('paCajitas'))payPend.mes=null;return o.apply(this,a);}}"
+# MUTANTE=2 (el del revisor de Revisión 3, H1 de revision/2026-12-02-k321/): pierde el mes solo cuando la fecha del pago no es la de hoy
+MUTAR2 = "()=>{const o=closeSheet;window.closeSheet=closeSheet=function(...a){if(payPend&&sheetOpen()&&$('paCajitas')&&payPend.date!==localISO())payPend.mes=null;return o.apply(this,a);}}"
+FECHA = '2026-10-28'   # la fecha cambiada (6bo.6 regla 3 deja cambiarla; el mes sigue siendo el de la fila)
 
 
-async def pregunta_y(pg, como):
-    """Con «Ya pagué» abierto y ₡50,000: «Anotar el pago», la pregunta, y «no» o un cierre de 6t.8."""
+async def pregunta_y(pg, como, fecha=None):
+    """Con «Ya pagué» abierto y ₡50,000 (y, con fecha, la fecha cambiada en «Cambiar intereses o fecha»): «Anotar el pago», la pregunta, y «no» o un cierre de 6t.8."""
     await pg.fill('#pTotal', '50000'); await esperar(pg, 300)
+    if fecha:
+        if not await pg.evaluate("()=>document.querySelector('#sheet details.yp-more').open"):   # en la fila del mes siguiente ya viene abierta
+            await pg.click('#sheet details.yp-more summary'); await esperar(pg, 300)
+        await pg.fill('#pDate', fecha); await pg.dispatch_event('#pDate', 'change'); await esperar(pg, 400)
     await pg.locator('#sheet [data-action=pay-confirm]').first.click(); await esperar(pg, 900)
     hay = await pg.locator('#sheet [data-action=pay-all]').count() > 0
     if not hay: return False
     if MUT == '1': await pg.evaluate(MUTAR)
+    if MUT == '2': await pg.evaluate(MUTAR2)
     if como == 'no':
         await pg.locator('#sheet [data-action=pay-all][data-v="0"]').first.click(); await esperar(pg, 900)
     else:
@@ -46,12 +56,12 @@ def pago_visa(s, viejos):
     return [{k: p.get(k) for k in ('date', 'total', 'mes', 'all')} for p in n]
 
 
-async def adelanto(nueva, como):
+async def adelanto(nueva, como, fecha=None):
     ctx, pg, errs = await abrir(nueva, T18.estado_oct(), '2026-10-30')
     if not await tocar_si(pg):
         await ctx.close(); return None, None, False, errs
     await T18.abrir_pago_de_noviembre(pg, 'v')
-    hay = await pregunta_y(pg, como)
+    hay = await pregunta_y(pg, como, fecha)
     g = pago_visa(await estado_app(pg), {'o2'})
     await cerrar(pg); await mover(pg, '2026-11-05')
     mes = await abrir_mes(pg)
@@ -69,6 +79,24 @@ async def caso_adelanto(nueva):
     R['ok_no_fila_5_nov_pide_60000'] = f0 == ('₡60,000', False)
     for c in W.CIERRES:
         g, f, h, e = await adelanto(nueva, c); E += e
+        R[f'info_{c}'] = {'guardado': g, 'fila_5_nov': f}
+        R[f'ok_{c}_pregunta'] = h
+        R[f'ok_{c}_guarda_lo_mismo_que_no'] = g == g0 and g is not None
+        R[f'ok_{c}_fila_5_nov_igual_que_no'] = f == f0 and f is not None
+    R['errores'] = sin_errores(E)
+    return R
+
+
+async def caso_adelanto_fecha(nueva):
+    """H1 de Revisión 3 (2 dic): lo mismo con la fecha del pago cambiada al 28 oct. «No» guarda {28 oct, ₡50,000, mes 2026-11}; cada cierre, lo mismo."""
+    R = {}; E = []
+    g0, f0, h0, e = await adelanto(nueva, 'no', FECHA); E += e
+    R['info_no'] = {'guardado': g0, 'fila_5_nov': f0}
+    R['ok_no_pregunta'] = h0
+    R['ok_no_guarda_fecha_y_mes_noviembre'] = g0 == [{'date': FECHA, 'total': 50000, 'mes': '2026-11', 'all': None}]
+    R['ok_no_fila_5_nov_pide_60000'] = f0 == ('₡60,000', False)
+    for c in W.CIERRES:
+        g, f, h, e = await adelanto(nueva, c, FECHA); E += e
         R[f'info_{c}'] = {'guardado': g, 'fila_5_nov': f}
         R[f'ok_{c}_pregunta'] = h
         R[f'ok_{c}_guarda_lo_mismo_que_no'] = g == g0 and g is not None
@@ -97,7 +125,7 @@ async def caso_control(nueva):
             'ok_escape_igual_que_no': ge == gn, 'errores': sin_errores(e1 + e2)}
 
 
-CASOS = [('adelanto', caso_adelanto), ('control_sin_adelanto', caso_control)]
+CASOS = [('adelanto', caso_adelanto), ('adelanto_fecha', caso_adelanto_fecha), ('control_sin_adelanto', caso_control)]
 
 if __name__ == '__main__':
     asyncio.run(correr_casos(CASOS, 'cerrar_adelanto' + (' MUTANTE=' + MUT if MUT else '')))
