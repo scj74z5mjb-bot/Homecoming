@@ -10,7 +10,8 @@ Estados abiertos como la app (localStorage y recarga, reloj fijo). La prueba la 
   poliza      préstamo de ₡600,000 al 24 % con póliza ₡10,000, cuota ₡30,000, pagó ₡8,000 con ₡0 de interés y «Sí»: suma ₡12,000 + ₡10,000: suma interés + póliza que faltó; la fila usa la clave
               con póliza.
   mano_antes  el saldo escrito a mano el 20 nov (después del pago): el 30 nov el plan no suma ese interés y el 1 dic tampoco (gana lo que escribió).
-  mano_despues después de la suma, el saldo escrito a mano el 5 dic y después «Deshacer» del pago de noviembre: la nota y el saldo no se tocan.
+  mano_despues después de la suma, el saldo escrito a mano el 5 dic (₡360,000) y después «Deshacer» del pago de noviembre: la nota no se toca y el
+              saldo sube los ₡5,000 del pago, a ₡365,000 (H8, voto de Wil 2 dic 05:35:20Z «1. Como hoy: devuelve el pago»).
   deshacer    después de la suma, «Deshacer el último pago» (Progreso, por toques) del pago de noviembre: la fila ya no está pagada, la nota se va y el
               saldo vuelve a ₡353,524 (el de antes del pago).
   tarde       después de la suma, un pago de ₡20,000 con ₡0 de interés y fecha 20 nov que se guarda el 3 dic: la cuenta de noviembre se rehace por
@@ -26,6 +27,7 @@ Estados abiertos como la app (localStorage y recarga, reloj fijo). La prueba la 
   h2_toques   (H2 por pantalla, la directora 2 dic 04:28Z) «Ya pagué» de ₡5,000 el 13 nov por toques con ₡0 de interés, «No» y «Sí»; el 1 dic los dos suman.
   h7          (H7, Wil 2 dic 03:42:14Z) quitar un pago de octubre con noviembre cerrado rehace octubre y noviembre.
 K287H2=0 (window.__k287h2=false) hace fallar h2 y h2_toques (su «No»), y K287H7=0 (window.__k287h7=false) hace fallar h7.
+MUTANTE_H8=1 (deshacer sin devolver el capital encima de un saldo escrito a mano después del pago) hace fallar mano_despues (H8, voto de Wil 2 dic 05:35:20Z).
 Mutante: K287=0 (window.__k287=false al cargar) hace fallar fijo, n2, poliza, deshacer, tarde, dolares e historial. Uso (desde pruebas/):
 CHROME=… python3 v8/k287.py (APPDIR=copia; SOLO=fijo). Usa assert; solo Chromium; no comprobado en iPhone.
 """
@@ -55,6 +57,12 @@ def est(debts, pagos, budget=25000, k287=True, **k):
 
 def fijo_est(interest=0):
     return est([tarjeta(348524 if interest == 0 else 353524, 353524)], [C.pago('p1', 't1', '2026-11-13', 5000, interest=interest, all=1)])
+
+
+MUT_H8 = os.environ.get('MUTANTE_H8') == '1'
+# el mutante de H8: deshacer no devuelve el capital si el saldo se escribió a mano el día del pago o después
+MUTAR_H8 = "()=>{const o=principalOf;principalOf=function(p){const d=S.debts.find(x=>x.id===p.debt);return d&&d.balAt&&d.balAt>=p.date?0:o(p);}}"
+cents_ = lambda x: round(x * 100) / 100
 
 
 async def abrir(b, e, reloj, **k):
@@ -150,10 +158,13 @@ async def mano_despues(b):
     await pg.evaluate("()=>shDebt('t1','dBal')"); await C.esperar(pg, 500)
     await C.llenar(pg, '#dBal', '360000'); await pg.click('#sheet [data-action=debt-save]'); await C.esperar(pg, 700)
     m = await pg.evaluate(LEER); at = await pg.evaluate("()=>S.debts[0].balAt")
+    if MUT_H8: await pg.evaluate(MUTAR_H8)
     await undo_por_toques(pg); d = await pg.evaluate(LEER); await ctx.close()
     R['info'] = {'abrir': a, 'a_mano': m, 'balAt': at, 'deshacer': d}
     C.ok(R, 'a_mano_guarda_fecha', m['bal'] == [360000] and at == '2026-12-05', [m['bal'], at])
     C.ok(R, 'deshacer_no_toca_la_nota', d['n'] == a['n'] and d['bal'] == [365000], d)   # 360,000 + los ₡5,000 del pago que se deshace
+    # H8 (voto de Wil 2 dic 05:35:20Z, «1. Como hoy: devuelve el pago»; spec 6v8.129 punto 4): deshacer devuelve el capital del pago encima del saldo escrito
+    C.ok(R, 'h8_deshacer_devuelve_el_pago', m['bal'] == [360000] and d['bal'] == [cents_(m['bal'][0] + 5000)], [m['bal'], d['bal']])
     R['errores'] += errs[:3]
     return R
 
