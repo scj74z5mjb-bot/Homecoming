@@ -86,8 +86,14 @@ def main():
     for p, s2 in listos:
         open(p, 'w', encoding='utf-8').write(s2)
     print(f'fecha {d.isoformat()}: «{es}» / «{en}» en', ', '.join(p for p, _ in listos))
-    print('Falta, en este orden (desde pruebas/ las cuatro primeras): DIA_DE_SUBIDA=1 python3 v8/subida_fecha.py; python3 v8/fechalegal.py; '
-          'node v8/legal.cjs; node v8/terms-en.cjs; desde la raíz python3 herramientas/armar_v8.py --comprobar; y, al final, subir el caché de app/sw.js.')
+    # octava vuelta (Revisión 3, 2 dic 08:06Z): H1, el commit y al final un clon de HEAD (lo que se publica); H4, el caché en sus tres lugares
+    print('Falta, en este orden. Desde pruebas/: DIA_DE_SUBIDA=1 python3 v8/subida_fecha.py; python3 v8/fechalegal.py; node v8/legal.cjs; '
+          'node v8/terms-en.cjs. Desde la raíz: python3 herramientas/armar_v8.py --comprobar; git add app/index.html v8/js/51-legal.js '
+          'app/privacidad.html app/terminos.html app/privacy.html app/terms.html y git commit. Después, el caché (K156) como lo pide '
+          'pruebas/cache_hoy.py: el mismo nombre nuevo en CACHE_HOY de pruebas/cache_hoy.py, en app/sw.js y en APP_V de app/index.html; '
+          'desde pruebas/, python3 v7112/u4_contanos.py y las que leen sw.js (pruebas/LEEME.md, «Después de K156»); git add pruebas/cache_hoy.py '
+          'app/sw.js app/index.html y git commit. Al final, lo que se publica: desde la raíz, git clone -q --shared . /tmp/hc-head (una carpeta '
+          'que no exista) y, en /tmp/hc-head/pruebas, DIA_DE_SUBIDA=1 python3 v8/subida_fecha.py; si no pasa, el commit no se hizo y no se publica.')
     print(MEDIANOCHE)
 
 main()
