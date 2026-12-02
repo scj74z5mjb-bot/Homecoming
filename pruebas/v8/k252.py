@@ -27,6 +27,8 @@ j, b, dic1 y estado; v8/k252/gen_r9.json son los 600 del generador de la medida 
               nuevos de la app: la cuenta del día 1 es la de la app el 1 dic con esas deudas. Los 9 de la tabla de la revisión de matemática
               dicen «Menos intereses». Con ff4fadd1 falla (16 de 333); con 512e53e8 (ya con K264) no hay estado con B en 1,078 lecturas de
               los 535 y 535v (YSI_N=100000 YSI_V=1), así que K252DM=0 la hace fallar solo en `filas`.
+              K278 (1): los 9 de la tabla se leen otra vez con window.__k264=false, sin K264 que tape el arreglo; así K252DM=0 hace
+              fallar ysi (16 distintos de 342 lecturas el 2 dic, entre ellos «Más intereses» en 415-7226 y 2136-17278).
 Excepción de 6v8.124 punto 4 (K264, Wil 1 dic 09:30:16Z «1. Manda K264»): donde el plan desde la base no termina y la cuenta de pagar lo
 que pide Hoy y después el pago al mes sí termina, manda esa cuenta y no la del día 1. En los pagos al mes de esta prueba no cambia ningún caso;
 regla9 dice cuántos pares salen por K264 (con el adelanto). De los 183 pares en que antes actuaba la cuenta del día 1 y ahora actúa K264, los 63 en que actúa en su lugar y
@@ -422,7 +424,17 @@ async def ysi(b):
             r = await pg.evaluate(YSI, [e, c['b'], amt]); mm = NUM.search(r['txt'] or '')
             if not mm or not r['e0']: continue
             vis = int(mm.group(2).replace(',', '')) * (-1 if mm.group(1) in ('Más intereses', 'More interest') else 1)
-            lect.append((c, e, amt, tb, vis, r))
+            lect.append((c, e, amt, tb, vis, r, False))
+    # K278 (1): los 9 de la tabla también con window.__k264=false, para que la prueba vea el arreglo de K273 (punto 10 b) aunque K264 no lo tape
+    await pg.evaluate("()=>{window.__k264=false}")
+    for c in [c for c in CASOS if (c['j'], c['b']) in TABLA]:
+        e = c['estado'] | {'budget': c['b']}
+        for amt in TABLA[(c['j'], c['b'])]:
+            r = await pg.evaluate(YSI, [e, c['b'], amt]); mm = NUM.search(r['txt'] or '')
+            if not mm or not r['e0']: malos.append((c['j'], c['b'], amt, 'sin K264: sin lectura')); continue
+            vis = int(mm.group(2).replace(',', '')) * (-1 if mm.group(1) in ('Más intereses', 'More interest') else 1)
+            lect.append((c, e, amt, True, vis, r, True))
+    await pg.evaluate("()=>{delete window.__k264}")
     # la clase de cada cuenta, sin los campos nuevos de la app: con la marca k252, la cuenta del día 1 es la que la app hace el 1 dic con esas
     # mismas deudas y ese pago al mes (6v8.120 punto 2); su fecha quieta (q) es la clase de adentro. Si el 1 dic no da número, es la del saldo de hoy.
     await pg.clock.set_fixed_time(R1)
@@ -432,19 +444,23 @@ async def ysi(b):
         if not x['k252']: return 'h'
         d = await pg.evaluate(D1, [e, bud, x['ds']])
         return 'd' + d if d else 'h'
-    for c, e, amt, tb, vis, r in lect:
+    tabla0 = 0
+    for c, e, amt, tb, vis, r, sin264 in lect:
+        await pg.evaluate("(x)=>{if(x)window.__k264=false;else delete window.__k264}", sin264)
         e0, e1 = r['e0'], r['e1']; k0, k1 = await cls(e0, e, c['b']), await cls(e1, e, c['b']); mismo = k0 == k1; n += 1; dist += not mismo
+        tabla0 += sin264
         esp = round(e0['i'] - e1['i']) if mismo else round(e0['Q'] - e1['Q'])
         if abs(vis - esp) > 1: malos.append((c['j'], c['b'], amt, r['txt'][:90], 'clases', k0, k1, 'pide', esp))
-        if tb:
+        if tb and not sin264:
             tabla += 1
+        if tb:
             if vis < 0: malos.append((c['j'], c['b'], amt, 'tabla: «Más intereses»', r['txt'][:90]))
             if c['j'] == 2964 and r['deben'] != 1: malos.append((c['j'], 'no es de una deuda'))
     assert not errs, errs[:3]
     await ctx.close()
-    print(f'ysi: {n - len(malos)} de {n} lecturas con la resta de la regla ({dist} con las dos cuentas de clase distinta); la tabla de la revisión {tabla} de 9 leídas', flush=True)
+    print(f'ysi: {n - len(malos)} de {n} lecturas con la resta de la regla ({dist} con las dos cuentas de clase distinta); la tabla de la revisión {tabla} de 9 leídas, y {tabla0} de 9 con window.__k264=false (K278)', flush=True)
     for x in malos[:6]: print('MAL', json.dumps(x, ensure_ascii=False))
-    assert n >= 300 and tabla == 9, (n, tabla)
+    assert n >= 300 and tabla == 9 and tabla0 == 9, (n, tabla, tabla0)
     assert not malos, f'{len(malos)} distintos'
 
 
