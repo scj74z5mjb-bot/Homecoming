@@ -160,8 +160,18 @@ async def mano_despues(b):
     await C.llenar(pg, '#dBal', '360000'); await pg.click('#sheet [data-action=debt-save]'); await C.esperar(pg, 700)
     m = await pg.evaluate(LEER); at = await pg.evaluate("()=>S.debts[0].balAt")
     if MUT_H8: await pg.evaluate(MUTAR_H8)
-    await undo_por_toques(pg); d = await pg.evaluate(LEER); await ctx.close()
-    R['info'] = {'abrir': a, 'a_mano': m, 'balAt': at, 'deshacer': d}
+    await undo_por_toques(pg); d = await pg.evaluate(LEER)
+    # K329 (D2 de la referencia v3; spec 6v8.129 punto 5, «También sin pagos»): la hoja de la deuda, por toques desde Deudas, sin pagos y con la nota
+    await pg.click('nav.tabs [data-tab=debts], .tabs [data-tab=debts]'); await C.esperar(pg, 700)
+    await pg.locator('#view [data-action=dhist][data-id=t1]').first.click(); await C.esperar(pg, 800)
+    h = await pg.evaluate("""()=>{const sh=document.getElementById('sheet'),k=sh.querySelector('#dhList .dh-k287'),L=[...sh.querySelectorAll('#dhList .row-btn')];
+      return {abierta:sheetOpen(),fila:k?k.querySelector('small').textContent:null,monto:k?k.querySelector('.amt').textContent:null,filas:L.length,
+       frase:[...sh.querySelectorAll('p.body')].some(p=>p.textContent===t('dh_empty')),hero:!!sh.querySelector('#dhHero'),
+       orden:k&&[...sh.querySelectorAll('p.body')].some(p=>p.textContent===t('dh_empty')&&(p.compareDocumentPosition(k)&Node.DOCUMENT_POSITION_FOLLOWING))}}""")
+    await ctx.close()
+    R['info'] = {'abrir': a, 'a_mano': m, 'balAt': at, 'deshacer': d, 'hoja_sin_pagos': h}
+    C.ok(R, 'k329_fila_sin_pagos', h['abierta'] and h['fila'] == 'Intereses de noviembre que el pago no cubrió' and h['monto'] == '+₡10,606' and h['filas'] == 1, h)
+    C.ok(R, 'k329_frase_se_queda_y_fila_debajo', h['frase'] and h['orden'] and not h['hero'], h)
     C.ok(R, 'a_mano_guarda_fecha', m['bal'] == [360000] and at == '2026-12-05', [m['bal'], at])
     C.ok(R, 'deshacer_no_toca_la_nota', d['n'] == a['n'] and d['bal'] == [365000], d)   # 360,000 + los ₡5,000 del pago que se deshace
     # H8 (voto de Wil 2 dic 05:35:20Z, «1. Como hoy: devuelve el pago»; spec 6v8.129 punto 4): deshacer devuelve el capital del pago encima del saldo escrito
