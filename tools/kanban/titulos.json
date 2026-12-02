@@ -543,5 +543,6 @@
  "K346": "sinperdidas.json sin seguimiento hace fallar el último paso",
  "K347": "v7109 punto 5: la parte B no ve el orden ni los renglones quitados",
  "K348": "igual_color_cifras no ve errores de plata (13 de 118)",
- "K349": "La sonda de K265 no abre los estados como la app (k287Paso)"
+ "K349": "La sonda de K265 no abre los estados como la app (k287Paso)",
+ "K350": "«Tocaba pagar» con el día igual a hoy, sin prueba"
 }

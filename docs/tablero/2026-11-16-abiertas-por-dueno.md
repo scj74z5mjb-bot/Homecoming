@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 96 filas abiertas o en curso.
+Total: 97 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,9 +13,10 @@ Total: 96 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (65)
+## App · constructor v8 (66)
 - K348: igual_color_cifras no ve errores de plata (13 de 118)
 - K349: La sonda de K265 no abre los estados como la app (k287Paso)
+- K350: «Tocaba pagar» con el día igual a hoy, sin prueba
 - K347: v7109 punto 5: la parte B no ve el orden ni los renglones quitados
 - K342: Hoy: el número de horas no rueda en la v8
 - K344: Las pruebas de K265 con y sin cita de un voto
