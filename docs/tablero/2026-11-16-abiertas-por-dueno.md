@@ -13,14 +13,13 @@ Total: 92 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (63)
+## App · constructor v8 (62)
+- K319: K306: nada mide que un to vigente no se toque
 - K316: P194: subida_fecha falla desde el día siguiente a la subida
 - K317: P194: enlaces más adentro de v8/ (baja)
 - K318: P194: menores de texto
 - K315: v7109test p4_saldos falla con K287 prendido
 - K292: Textos de la fila del historial de K287 (votados ES, EN y póliza; falta medir a 440)
-- K306: K261: «Rehacer el plan» pierde la respuesta con un `to` viejo
-- K305: K261: dos huecos de prueba (mC, `borde`)
 - K304: K266: 7 de 9 partes sin prueba
 - K302: K261 H5: no siempre guarda el monto más chico (11 de 300)
 - K301: K261 H-A: aviso falso con un `to` viejo
@@ -89,8 +88,9 @@ Total: 92 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (12)
+## Directora (13)
 
+- K320: K261: «Terminás» dice «este mes» con un pago sin respuesta
 - K309: K287 HA: póliza sin pagar con todo a interés
 - K310: K287 H3: saldo a mano el mismo día del pago
 - K313: K287 H8: rehacer con saldo a mano antes del día 1

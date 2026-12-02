@@ -512,5 +512,7 @@
  "K315": "v7109test p4_saldos falla con K287 prendido",
  "K316": "P194: subida_fecha falla desde el día siguiente a la subida",
  "K317": "P194: enlaces más adentro de v8/ (baja)",
- "K318": "P194: menores de texto"
+ "K318": "P194: menores de texto",
+ "K319": "K306: nada mide que un to vigente no se toque",
+ "K320": "K261: «Terminás» dice «este mes» con un pago sin respuesta"
 }
