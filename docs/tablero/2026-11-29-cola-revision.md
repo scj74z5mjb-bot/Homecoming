@@ -6,15 +6,16 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 28 de 95 abiertas esperan un informe de Revisión.**
-- 10 la tienen como lo próximo.
-- 17 la tienen después de otro paso.
+**Total: 29 de 96 abiertas esperan un informe de Revisión.**
+- 8 la tienen como lo próximo.
+- 20 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **2 dic 11:26Z:** Revisión 3 entregó K233 y K265 con revisores. K265 hecha. K233 pasa de la A a la B (espera K348). Entran K348 y K349 a la B. Total 29 de 96.
 - **2 dic 11:14Z:** la Revisión de matemática entregó K338 y K340 con revisor: hechas, salen de la A. Entra K347 a la B. Punta 431da462: K345 construida, pasa de la B a la A (Revisión 3, con K342). Total 28 de 95.
 - **2 dic 11:05Z:** punta de lni42k 80152ad4. K342 construida, pasa de la B a la A (Revisión 3, con reel.py). Total 29 de 96.
 - **2 dic 10:55Z:** punta de lni42k 96997a84. K346 construida, entra a la A (Revisión 3, con K339). recorrido.cjs vuelve a correr (3 de 5) y se suma a K344. Total 29 de 96.
@@ -181,18 +182,16 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (10)
+## A. Revisión es lo próximo (8)
 
 - **K345** (2 dic 11:11Z, 78e5cf2c y 431da462): Revisión 3, junto con K342.
 - **K342** (2 dic 11:03Z, 80152ad4): Revisión 3, con su sonda reel.py, antes de la galería.
 - **K346** (2 dic 10:51Z, 6b40f281 y 96997a84): Revisión 3, con K339.
 - **K343** (2 dic 10:24Z, sin aclarar): Revisión 3, después de K339 y K240 Q4 (decisión de orden); mide si la fila o la prueba (y de dónde salen los 52 px).
 - **K339** (2 dic 09:40Z, 6b3d2db6): Revisión 3, primero.
-- **K240** (2 dic 09:40Z, Q4 en 48e7025a): Revisión 3, después de K265.
-- **K265** (2 dic 09:21Z, e014e78a): Revisión 3, después de K233 y K336; mide las 18 de 50 que salen con código 1.
+- **K240** (2 dic 09:40Z, Q4 en 48e7025a): Revisión 3 (K265 ya hecha).
 - **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
-- **K233** (2 dic 07:13Z, be041d48: igual_color forma b e igual_color_cifras atribuidas): Revisión 3; revisada, corre su revisor independiente (08:39Z, según la directora).
 
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**
@@ -202,8 +201,9 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (17)
+## B. Revisión va después de otro paso (20)
 
+- **K233, K348 y K349** (2 dic 11:23Z): el Constructor (K348 es lo de K233; K349 la sonda con k287Paso); después Revisión 3.
 - **K344** (2 dic 10:24Z, de K265): el Constructor; después Revisión 3.
 - **K347** (2 dic 11:10Z, la parte B de v7109): el Constructor; después la Revisión de matemática.
 - **K279** (1 dic 16:03Z, céntimos de K257): el Constructor; después la Revisión de matemática.

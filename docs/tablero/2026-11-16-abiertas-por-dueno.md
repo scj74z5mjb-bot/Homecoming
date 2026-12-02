@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 95 filas abiertas o en curso.
+Total: 96 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,9 @@ Total: 95 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (64)
+## App · constructor v8 (65)
+- K348: igual_color_cifras no ve errores de plata (13 de 118)
+- K349: La sonda de K265 no abre los estados como la app (k287Paso)
 - K347: v7109 punto 5: la parte B no ve el orden ni los renglones quitados
 - K342: Hoy: el número de horas no rueda en la v8
 - K344: Las pruebas de K265 con y sin cita de un voto
@@ -38,7 +40,6 @@ Total: 95 filas abiertas o en curso.
 - P194: Fecha al pie de la política
 - K251: «Lo de más va a» nombra D0 y no la deuda del plan, con un pago asignado (de K242)
 - K266: «Empezás por» del paso 5 antes de «Listo» nombra otra deuda
-- K265: Pruebas y medidas que cargan estados sin load(): medir y pasar a load()
 
 - K147: A4: «En 5 deudas» cuenta una en ₡0
 - K148: A5: sticker sin ganar dice «Terminaste»
