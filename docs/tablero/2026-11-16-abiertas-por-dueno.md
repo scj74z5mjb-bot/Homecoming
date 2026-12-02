@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 93 filas abiertas o en curso.
+Total: 92 filas abiertas o en curso.
 
 ## App (0)
 
@@ -105,9 +105,8 @@ Total: 93 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (5)
+## Wil (4)
 
-- K307: La xhigh de K287, K298, K302 y K278 espera el permiso de Wil
 - K289: Comprar el dominio antes de invitar gente
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
