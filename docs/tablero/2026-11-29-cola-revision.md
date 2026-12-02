@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 06:36Z:** K310 construida; espera la referencia de K287 y después la xhigh (sigue en la B). K325, K326 y K327 construidas (dcc7d048, 5b8ca075, f99b9fec): Revisión 3, sin frenar. Total 30 de 92 (las tres no frenan y no se cuentan en la cola que frena).
 - **2 dic 06:30Z:** Wil aprobó por escrito (a') de K310; sigue en la B (el Constructor sube el código). Total 30 de 92.
 - **2 dic 06:30Z:** Wil votó K320 «1. Quitar la fecha hasta saber»; entra a la B (el Constructor primero). Total 30 de 92.
 - **2 dic 06:07Z:** Revisión 3 entregó P194 cuarta vuelta: K316, K317 y K318 cumplen (hechas). Entran K325, K326 y K327 para el Constructor, sin Revisión. K324 hecha en f6f5bd80. Total 29 de 92.
@@ -179,7 +180,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K287** (1 dic 22:30:23Z, Wil «2. Sumarlo al saldo el día 1»; convenciones votadas 22:35Z: (a+), fila en el historial, gana el saldo escrito a mano): el Constructor construye; referencia aparte; después la Revisión de matemática (xhigh). El texto de la fila va en K292. 2 dic 03:42Z: Wil aprobó H2 y H7 por escrito; el Constructor los construye. 2 dic 03:55Z: construidos en 4552470f; espera la referencia desde ff0e3aa8.
 - **K280, K281 y K282**: detrás de K287.
 - **K320** (2 dic 06:30:12Z, Wil «1. Quitar la fecha hasta saber»): el Constructor escribe el spec (después de H3) y construye; después Revisión 3.
-- **K310** (2 dic 05:35:50Z, Wil «2. Guardar la hora ya»; spec en 56bcb3ab): (a') aprobado por Wil a las 06:30:34Z; el Constructor sube el código; después la referencia rehace K287 y la Revisión de matemática mide en xhigh, con un barrido contra la punta anterior.
+- **K310** (2 dic 05:35:50Z, Wil «2. Guardar la hora ya»; spec en 56bcb3ab): (a') aprobado por Wil a las 06:30:34Z; construida (05a837fd, f22d41e6, bad67a81); después la referencia rehace K287 y la Revisión de matemática mide en xhigh, con un barrido contra la punta anterior.
 - **K279** (1 dic 16:03Z, céntimos de K257): el Constructor; después la Revisión de matemática.
 - **K277** (1 dic 14:08Z, H-A de K264): el Constructor; después Revisión 3 y la Revisión de matemática, con K264.
 - **K240** (1 dic 10:38Z, cumple en parte): el Constructor cierra el hueco del chequeo «se ve»; después Revisión 3.
