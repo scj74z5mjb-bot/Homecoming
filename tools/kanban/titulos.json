@@ -518,5 +518,8 @@
  "K321": "Cerrar «¿Pagaste todo?» deja el pago sin mes",
  "K322": "K302: con ₡1 menos, «Terminás» y una fila se contradicen (16 de 282)",
  "K323": "K321: falta un caso de cerrar_adelanto con la fecha cambiada",
- "K324": "Spec 6v8.122 punto 9 sin la excepción de las cuotas"
+ "K324": "Spec 6v8.122 punto 9 sin la excepción de las cuotas",
+ "K325": "P194: el candado mira solo LEGAL_DIA",
+ "K326": "P194: la medianoche no dice qué hacer",
+ "K327": "P194: subida_fecha.py sin DIA_DE_SUBIDA=1 en K156 y correr_todas"
 }

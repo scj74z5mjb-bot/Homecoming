@@ -13,13 +13,12 @@ Total: 93 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (64)
+## App · constructor v8 (63)
 - K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
 - K323: K321: falta un caso de cerrar_adelanto con la fecha cambiada
-- K324: Spec 6v8.122 punto 9 sin la excepción de las cuotas
-- K316: P194: subida_fecha falla desde el día siguiente a la subida
-- K317: P194: enlaces más adentro de v8/ (baja)
-- K318: P194: menores de texto
+- K325: P194: el candado mira solo LEGAL_DIA
+- K326: P194: la medianoche no dice qué hacer
+- K327: P194: subida_fecha.py sin DIA_DE_SUBIDA=1 en K156 y correr_todas
 - K315: v7109test p4_saldos falla con K287 prendido
 - K292: Textos de la fila del historial de K287 (votados ES, EN y póliza; falta medir a 440)
 - K304: K266: 7 de 9 partes sin prueba
