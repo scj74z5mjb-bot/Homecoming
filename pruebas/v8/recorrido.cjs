@@ -105,6 +105,14 @@ const CAMINO_SALE = (tb, t, s, todo, rc, txt, txt7) => { if (tb !== 'debts' || !
   // vale si la misma deuda (el renglón de arriba en la v7) está en la parada con su «este mes …»
   if (t === 'ct_debts3_t') { if (!/ · [\d.,]+% ·/.test(s)) return false; const nom = txt7[txt7.indexOf(s) - 1], j = txt.indexOf(nom); return !!nom && j >= 0 && /^este mes ₡/.test(txt[j + 1] || ''); }
   return false; };
+// K344 (2 dic): dos votos que la v7.114 no tiene y que esta prueba no perdonaba:
+//  · P130 (spec 6bx.2; Wil 13 nov 02:21:36Z, confirmado el 14 nov 09:37:07Z): tres nombres de los ejemplos cambian; lo que la v7 ilumina se lee con el nombre nuevo;
+//  · 6v8.85 punto 3 (Wil 25 nov 14:50:17Z, «Quitarlos de la beta»): con los logros apagados (window.__v8Logros !== true) Progreso pierde el paso «Tu álbum»
+//    (ct_prog2b_t, sobre #stkCard). Solo ese paso, solo en Progreso y solo con los logros apagados
+const P130 = [['préstamo popular', 'préstamo del banco'], ['tarjeta credix', 'tarjeta de crédito'], ['celular en gollo', 'celular']];
+const MUT = +(process.env.MUTANTE || 0);   // MUTANTE=1 sin los nombres de P130, MUTANTE=2 sin la excepción del álbum: cada uno tiene que fallar
+const nombreP130 = s => MUT === 1 ? s : P130.reduce((a, [v, n]) => a.split(v).join(n), s);
+const SIN_ALBUM = (tb, t, logros) => MUT !== 2 && tb === 'progress' && t === 'ct_prog2b_t' && !logros;
 (async () => {
   const br = await chromium.launch();
   const inf = { v7: V7, v8: V8, casos: 0, fallas: [], pasosV7: 0, pasosV8: 0 };
@@ -119,11 +127,13 @@ const CAMINO_SALE = (tb, t, s, todo, rc, txt, txt7) => { if (tb !== 'debts' || !
       await p7.waitForTimeout(300);
       const [e7, e8] = await Promise.all([p7.evaluate(ESTATICO, tb), p8.evaluate(ESTATICO, tb)]);
       const [c7, c8] = await Promise.all([p7.evaluate(CORRER, tb), p8.evaluate(CORRER, tb)]);
+      const logros8 = await p8.evaluate(() => window.__v8Logros === true);
+      for (const q of c7) q.txt = q.txt.map(nombreP130);   // P130: los nombres de la v7 con los votados
       inf.casos++; inf.pasosV7 += c7.length; inf.pasosV8 += c8.length;
       const caso = `${w} ${th} ${est} ${tb}`, f = [];
       const t7 = c7.map(p => p.t), t8 = c8.map(p => p.t);
       const pro1 = PRO_UN_PASO(tb, c8);
-      for (const t of t7) if (!t8.includes(t) && !(pro1 && /^pro_t[234]_t$/.test(t))) f.push('paso que la v7 muestra y aquí no: ' + t + (e8 && e8.find(x => x.t === t && !x.hay) ? ' (su selector no encuentra nada)' : ''));
+      for (const t of t7) if (!t8.includes(t) && !(pro1 && /^pro_t[234]_t$/.test(t)) && !SIN_ALBUM(tb, t, logros8)) f.push('paso que la v7 muestra y aquí no: ' + t + (e8 && e8.find(x => x.t === t && !x.hay) ? ' (su selector no encuentra nada)' : ''));
       for (const t of t8) if (!t7.includes(t) && !(t === 'an_door' && ANOTAR_OK(tb, t8))) f.push('paso nuevo: ' + t);
       if (!ANOTAR_OK(tb, t8)) f.push('«Anotar» en un lugar que la fila 39 no pide: ' + t8.join(' > '));
       if (t7.join() === t8.join() || !f.length) { if (t7.filter(t => t8.includes(t)).join() !== t8.filter(t => t7.includes(t)).join()) f.push('otro orden: ' + t8.join(' > ')); }
@@ -133,7 +143,7 @@ const CAMINO_SALE = (tb, t, s, todo, rc, txt, txt7) => { if (tb !== 'debts' || !
         // día de pago» siguen en #mnTop, justo debajo, sin iluminar. Es una diferencia anotada para que Wilmer la vea con la familia del recorrido.
         if (falta.length) f.push(`paso ${p.t}: ilumina sin ${falta.slice(0, 4).map(s => '«' + s.slice(0, 40) + '»').join(', ')}`); }
       for (const p of c8) if (p.problema) { const q = c7.find(x => x.t === p.t); if (!q || q.problema !== p.problema) f.push(`paso ${p.t}: ${p.problema}` + (q && q.problema ? ` (v7: ${q.problema})` : '')); }
-      { const k7 = e7 && e7.map(x => x.t), k8 = e8 && e8.filter(x => !(x.t === 'an_door' && ANOTAR_OK(tb, e8.map(y => y.t)))).map(x => x.t);
+      { const k7 = e7 && e7.map(x => x.t).filter(t => !SIN_ALBUM(tb, t, logros8)), k8 = e8 && e8.filter(x => !(x.t === 'an_door' && ANOTAR_OK(tb, e8.map(y => y.t)))).map(x => x.t);
         const proOk = tb === 'pro' && pro1 && k8 && k8.join() === 'pro_t1_t' && k7 && k7[0] === 'pro_t1_t';
         if (!proOk && JSON.stringify(k7) !== JSON.stringify(k8)) f.push('TIPS distinto'); }
       if (f.length) inf.fallas.push({ caso, fallas: f, v7: c7, v8: c8 });
