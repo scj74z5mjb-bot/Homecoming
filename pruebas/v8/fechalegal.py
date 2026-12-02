@@ -23,6 +23,10 @@ Mutantes: MUTANTE=1 escribe la fecha en español también en inglés (falla dici
 sin P194, como estaba hasta el 1 dic (falla diciembre, setiembre, rearmado, otra_copia, hoy, candado y enlaces); MUTANTE=3 corre la herramienta sin la regla de la
 carpeta «app» (falla otra_copia); MUTANTE=4 sin la regla del día de hoy (falla hoy); MUTANTE=5 sin realpath sobre v8/ ni la regla de cada archivo (falla enlace_v8 y enlaces);
 MUTANTE=6 sin el candado (falla candado); MUTANTE=7 sin la regla de cada archivo (falla enlaces).
+Quinta vuelta (Revisión 3, 2 dic 06:07Z, revision/2026-12-02-p194-cuarta/): pies (los dos LEGAL_DIA en null y los pies con fecha: no escribe), perilla
+(«true», «0», «yes», « 1» no abren el candado), lista (correr_todas.py marca subida_fecha.py «ver» sin DIA_DE_SUBIDA=1) y, en candado, el mensaje de
+medianoche. MUTANTE=8 (el candado sin los pies) falla pies; MUTANTE=9 (la perilla con cualquier valor) falla perilla; MUTANTE=10 (correr_todas sin la
+regla) falla lista.
 Las demás corridas de la herramienta llevan FECHA_LEGAL_OTRO_DIA=1 y FECHA_LEGAL_TEXTO_NUEVO=1, porque usan fechas fijas sobre la misma copia.
 Uso (desde pruebas/): CHROME=… python3 v8/fechalegal.py   (APPDIR=carpeta de la app). Usa assert; solo Chromium; no comprobado en iPhone.
 """
@@ -72,6 +76,12 @@ if MUT == '3':
     h = open(HERR, encoding='utf-8').read(); k = "    if os.path.basename(app) != 'app':"
     assert h.count(k) == 1, 'el mutante 3 no aplicó'
     h = h.replace(k, "    if False:"); HERR = os.path.join(TMP, 'herramientas', 'fecha_legal_m3.py'); open(HERR, 'w', encoding='utf-8').write(h)
+if MUT in ('8', '9'):   # quinta vuelta: 8, el candado sin los pies; 9, la perilla abre con cualquier valor
+    h = open(HERR, encoding='utf-8').read()
+    k, n = {'8': ("            puestos.update(fecha_del_pie(s))", "            pass"),
+            '9': ("    if otros and os.environ.get('FECHA_LEGAL_TEXTO_NUEVO') != '1':", "    if otros and not os.environ.get('FECHA_LEGAL_TEXTO_NUEVO'):")}[MUT]
+    assert h.count(k) == 1, f'el mutante {MUT} no aplicó'
+    HERR = os.path.join(TMP, 'herramientas', f'fecha_legal_m{MUT}.py'); open(HERR, 'w', encoding='utf-8').write(h.replace(k, n))
 if MUT in ('4', '5', '6', '7'):
     h = open(HERR, encoding='utf-8').read(); k = {'4': "    if d != hoy and os.environ.get('FECHA_LEGAL_OTRO_DIA') != '1':", '5': "    if os.path.realpath(v8) != v8:",
                                                   '6': "    if otros and os.environ.get('FECHA_LEGAL_TEXTO_NUEVO') != '1':",
@@ -83,12 +93,12 @@ if MUT in ('4', '5', '6', '7'):
     HERR = os.path.join(TMP, 'herramientas', f'fecha_legal_m{MUT}.py'); open(HERR, 'w', encoding='utf-8').write(h)
 
 
-def poner(dia, carpeta=COPIA, cwd=None, otro_dia=True, nuevo=True):
+def poner(dia, carpeta=COPIA, cwd=None, otro_dia=True, nuevo=True, valor='1'):
     env = dict(os.environ); env.pop('FECHA_LEGAL_OTRO_DIA', None); env.pop('FECHA_LEGAL_TEXTO_NUEVO', None)
     if otro_dia: env['FECHA_LEGAL_OTRO_DIA'] = '1'
-    if nuevo: env['FECHA_LEGAL_TEXTO_NUEVO'] = '1'
+    if nuevo: env['FECHA_LEGAL_TEXTO_NUEVO'] = valor
     r = subprocess.run([sys.executable, HERR, dia] + ([carpeta] if carpeta else []), capture_output=True, text=True, cwd=cwd, env=env)
-    return r.returncode, (r.stdout + r.stderr).strip()[-300:]
+    return r.returncode, (r.stdout + r.stderr).strip()[-1500:]
 
 
 ES_M = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,setiembre,octubre,noviembre,diciembre'.split(',')
@@ -200,7 +210,59 @@ async def candado(b):
     puesto = open(os.path.join(COPIA, 'index.html'), encoding='utf-8').read().count("const LEGAL_DIA = '2026-11-27';") + open(CAPA, encoding='utf-8').read().count("const LEGAL_DIA = '2026-11-27';")
     return {'otro_dia': [c1, o1], 'mismo_dia': [c2, o2], 'con_perilla': [c3, o3],
             'ok_otro_dia_no_escribe': c1 != 0 and 'No escribí nada' in o1 and 'FECHA_LEGAL_TEXTO_NUEVO=1' in o1, 'ok_nada_cambio': igual,
-            'ok_mismo_dia_corre': c2 == 0, 'ok_con_perilla_escribe': c3 == 0 and puesto == 2}
+            'ok_mismo_dia_corre': c2 == 0, 'ok_con_perilla_escribe': c3 == 0 and puesto == 2,
+            # quinta vuelta, b: el mensaje dice qué hacer si pasó la medianoche y no dice «salió la beta»
+            'ok_mensaje_medianoche': 'medianoche' in o1 and 'git checkout -- app v8' in o1 and 'salió la beta' not in o1}
+
+
+async def pies(b):
+    """Quinta vuelta, a: los dos LEGAL_DIA vuelven a null (una unión de ramas vieja) y las cuatro páginas siguen con su fecha: no escribe nada."""
+    poner('2026-11-21')
+    for f in (os.path.join(COPIA, 'index.html'), CAPA):
+        t = open(f, encoding='utf-8').read(); open(f, 'w', encoding='utf-8').write(t.replace("const LEGAL_DIA = '2026-11-21';", 'const LEGAL_DIA = null;'))
+    antes, antes_capa = _fs(COPIA), open(CAPA, encoding='utf-8').read()
+    c1, o1 = poner('2026-11-28', nuevo=False)
+    igual = _fs(COPIA) == antes and open(CAPA, encoding='utf-8').read() == antes_capa
+    c2, o2 = poner('2026-11-28')   # con la perilla sí (texto nuevo de la política)
+    return {'sin_perilla': [c1, o1], 'con_perilla': [c2, o2], 'pies_antes': {f: v.count('21 de noviembre de 2026') + v.count('November 21, 2026') for f, v in antes.items()},
+            'ok_no_escribe': c1 != 0 and 'No escribí nada' in o1 and '2026-11-21' in o1, 'ok_nada_cambio': igual, 'ok_con_perilla_escribe': c2 == 0}
+
+
+async def perilla(b):
+    """Quinta vuelta, d: la perilla del candado abre solo con «1»."""
+    poner('2026-11-22'); R = {}
+    antes, antes_capa = _fs(COPIA), open(CAPA, encoding='utf-8').read()
+    for v in ('true', '0', 'yes', ' 1'):
+        c, o = poner('2026-11-29', valor=v); R[repr(v)] = [c, o[-120:]]
+        R[f'ok_{v.strip() or "espacio"}_no_abre'] = c != 0 and 'No escribí nada' in o
+    R['ok_nada_cambio'] = _fs(COPIA) == antes and open(CAPA, encoding='utf-8').read() == antes_capa
+    return R
+
+
+async def lista(b):
+    """Quinta vuelta, c: correr_todas.py marca v8/subida_fecha.py «ver» si corre sin DIA_DE_SUBIDA=1, y «pasa» con la perilla (subprocess falso que da 16 de 16)."""
+    import types
+    src = open(os.path.join(RAIZ, 'pruebas', 'correr_todas.py'), encoding='utf-8').read()
+    if MUT == '10':
+        k = "    if nombre == 'v8/subida_fecha.py' and env.get('DIA_DE_SUBIDA') != '1' and estado == 'pasa':"
+        assert src.count(k) == 1, 'el mutante 10 no aplicó'; src = src.replace(k, '    if False:')
+    m = types.ModuleType('correr_todas_p'); m.__file__ = os.path.join(RAIZ, 'pruebas', 'correr_todas.py')
+    exec(compile(src.replace("if __name__ == '__main__':", 'if False:'), m.__file__, 'exec'), m.__dict__)
+    class Falso:
+        returncode = 0
+    def run(args, cwd=None, env=None, stdout=None, stderr=None, timeout=None):
+        stdout.write(f'subida_fecha: 16 de 16 (DIA_DE_SUBIDA={env.get("DIA_DE_SUBIDA")})\n'); return Falso()
+    m.subprocess = types.SimpleNamespace(run=run, TimeoutExpired=subprocess.TimeoutExpired, STDOUT=subprocess.STDOUT)
+    sal = os.path.join(TMP, 'lista'); os.makedirs(sal, exist_ok=True); viejo = os.environ.pop('DIA_DE_SUBIDA', None)
+    try:
+        r0 = m.correr(('v8/subida_fecha.py', {}), sal, 60)
+        os.environ['DIA_DE_SUBIDA'] = '1'; r1 = m.correr(('v8/subida_fecha.py', {}), sal, 60)
+        os.environ.pop('DIA_DE_SUBIDA'); r2 = m.correr(('v8/k287.py', {}), sal, 60)
+    finally:
+        os.environ.pop('DIA_DE_SUBIDA', None)
+        if viejo is not None: os.environ['DIA_DE_SUBIDA'] = viejo
+    return {'sin_perilla': r0['estado'], 'con_perilla': r1['estado'], 'otra_prueba': r2['estado'],
+            'ok_sin_perilla_ver': r0['estado'] == 'ver', 'ok_con_perilla_pasa': r1['estado'] == 'pasa', 'ok_otra_prueba_pasa': r2['estado'] == 'pasa'}
 
 
 async def enlaces(b):
@@ -223,6 +285,7 @@ if __name__ == '__main__':
     try:
         C.correr([('marcada', marcada), ('diciembre', caso('2026-12-04', '4 de diciembre de 2026', 'December 4, 2026')),
                   ('setiembre', caso('2026-09-15', '15 de setiembre de 2026', 'September 15, 2026')),
-                  ('rearmado', rearmado), ('otra_copia', otra_copia), ('hoy', hoy), ('enlace_v8', enlace_v8), ('candado', candado), ('enlaces', enlaces)], 'fechalegal')
+                  ('rearmado', rearmado), ('otra_copia', otra_copia), ('hoy', hoy), ('enlace_v8', enlace_v8), ('candado', candado), ('enlaces', enlaces),
+                  ('pies', pies), ('perilla', perilla), ('lista', lista)], 'fechalegal')
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
