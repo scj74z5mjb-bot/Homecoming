@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 91 filas abiertas o en curso.
+Total: 96 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,11 @@ Total: 91 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (61)
+## App · constructor v8 (65)
+- K342: Hoy: el número de horas no rueda en la v8
+- K344: Las pruebas de K265 con y sin cita de un voto
+- K345: v729test y cuotastest se caen: estados sin medir
+- K346: sinperdidas.json sin seguimiento hace fallar el último paso
 - K340: v7109: actualizar la comparación de texto del punto 5
 - K339: P194: la lista de la subida puede publicar el caché viejo
 - K338: Huecos de la xhigh final de K287 (3 a, 3 d, caso con póliza), sin tarjeta
@@ -120,7 +124,8 @@ Total: 91 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (3)
+- K343: Tu plata: «Lo básico» sin monto, 21 px arriba y 6.5 abajo
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 
