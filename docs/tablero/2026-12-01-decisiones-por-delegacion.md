@@ -13,7 +13,7 @@ Cada fila dice «decisión de la directora por delegación de Wil (1 dic 16:34:0
 - K274 (17:01Z): «¿Borro las tandas 1, 2, 3 y 5 del piloto?». Borrar sin copia no lo cubre la delegación.
 - K280, K281 y K282 (tarjeta de 17:47Z): toca la tabla de U2 (6 oct) y 8e.1 B (15 oct).
 
-## Segunda delegación (desde 1 dic 22:36:03Z)
+## Segunda delegación (1 dic 22:36:03Z a 2 dic 00:50:08Z)
 
 Wil, 1 dic 22:36:03Z (4:36 p. m. CR): «Ahorita voy a salir, entonces toma las decisiones por mí, tomando en cuenta lo que yo te digo. Quiero que la matemática siempre quede impecable y si se atrasa, tiene que atrasarse. [...] buscar un equilibrio entre que tengamos algo bien hecho a que futuras y grandes mejoras puedan ir entrando pronto, pero no tienen que entrar ya». Vale hasta que Wil vuelva a escribir.
 
@@ -30,3 +30,5 @@ Criterio: la matemática impecable aunque atrase; lo demás, equilibrio; las mej
 - K296: ¿una deuda sin ningún pago anotado en el mes suma el interés el día 1? Hoy no suma; la app no distingue «no pagó» de «no anotó». No está mandada a «después de la beta».
 
 **Corrección, 1 dic 22:55Z:** las decisiones 4 y 5 no valen por delegación. El sistema bloqueó al Constructor el cambio del spec porque lo pidió la directora y no Wil. Quedan como propuestas de la directora; las destraba Wil escribiendo la aprobación en el hilo del Constructor (la directora se lo pidió en el chat a las 22:56Z). Regla: un cambio de spec de matemática no se hace por delegación; necesita las palabras de Wil en el hilo.
+
+**Terminada: 2 dic 00:50:08Z** (6:50 p. m. del 1 dic CR), cuando Wil votó la tarjeta de K296. Lectura de la directora: Wil no lo dijo con palabras. Desde ahí la directora no decide por él.
