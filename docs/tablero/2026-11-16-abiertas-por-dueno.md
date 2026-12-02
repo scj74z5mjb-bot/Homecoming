@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 92 filas abiertas o en curso.
+Total: 93 filas abiertas o en curso.
 
 ## App (0)
 
@@ -121,7 +121,8 @@ Total: 92 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (2)
+## Revisión (3)
+- K322: K302: con ₡1 menos, «Terminás» y una fila se contradicen (16 de 282)
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 

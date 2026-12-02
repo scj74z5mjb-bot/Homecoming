@@ -515,5 +515,6 @@
  "K318": "P194: menores de texto",
  "K319": "K306: nada mide que un to vigente no se toque",
  "K320": "K261: «Terminás» dice «este mes» con un pago sin respuesta",
- "K321": "Cerrar «¿Pagaste todo?» deja el pago sin mes"
+ "K321": "Cerrar «¿Pagaste todo?» deja el pago sin mes",
+ "K322": "K302: con ₡1 menos, «Terminás» y una fila se contradicen (16 de 282)"
 }
