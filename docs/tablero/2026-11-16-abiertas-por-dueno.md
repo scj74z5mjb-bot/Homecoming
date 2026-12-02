@@ -89,12 +89,9 @@ Total: 92 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (13)
+## Directora (10)
 
 - K320: K261: «Terminás» dice «este mes» con un pago sin respuesta
-- K309: K287 HA: póliza sin pagar con todo a interés
-- K310: K287 H3: saldo a mano el mismo día del pago
-- K313: K287 H8: rehacer con saldo a mano antes del día 1
 - K303: K266: «Terminás» sin la respuesta por dentro (para después, espera a Wil)
 - K290: Qué falta para publicar en main, con fuente
 - K291: Producción sirve la v7.16 sin noindex y con ejemplos; beta-- da 404
@@ -105,8 +102,11 @@ Total: 92 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (4)
+## Wil (7)
 
+- K309: K287 HA: póliza sin pagar con todo a interés (tarjeta)
+- K310: K287 H3: saldo a mano el mismo día del pago (tarjeta)
+- K313: K287 H8: rehacer con saldo a mano antes del día 1 (tarjeta)
 - K289: Comprar el dominio antes de invitar gente
 
 - P212: Fijar de nuevo la fecha de la beta y el corte

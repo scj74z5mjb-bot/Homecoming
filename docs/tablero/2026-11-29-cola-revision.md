@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 35 de 92 abiertas esperan un informe de Revisión.**
-- 10 la tienen como lo próximo.
+**Total: 32 de 92 abiertas esperan un informe de Revisión.**
+- 7 la tienen como lo próximo.
 - 24 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 05:00Z:** la Revisión de matemática midió HA, H3 y H8 por pantalla (04:51:06Z); K309, K310 y K313 salen de la A y esperan a Wil (tarjetas de la directora). Total 32 de 92.
 - **2 dic 04:53Z:** Wil subió la Revisión de matemática a xhigh (cmsg_0133ZathTTJuAGqCPyYETvPGBNnjA5Peifc6GhCNjDRS1M); K307 hecha (no estaba en la cola). Total 35 de 92.
 - **2 dic 04:43Z:** entra K321 a la B (el Constructor, con K233; después Revisión). Total 35 de 93.
 - **2 dic 04:39Z:** Revisión 3, cuarta vuelta de K261: K305 y K306 cumplen y salen (hechas); K298 cumple y queda en la A solo para la xhigh; K261 pasa de la B a la A. Entran K319 (no frena) y K320 (sin aclarar), que no van a Revisión. Total 34 de 92.
@@ -143,14 +144,13 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (10)
+## A. Revisión es lo próximo (7)
 
 - **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
 - **K302** (2 dic 02:30Z, construida en 2702d71a y ee7e87d7): la Revisión de matemática (xhigh).
 - **K298** (2 dic 04:39Z, camino 2 cumple en Revisión 3): la búsqueda, la Revisión de matemática (xhigh).
 - **K261** (2 dic 04:39Z, cuarta vuelta: K298, K305 y K306 cumplen): espera K298 y K302 en la xhigh y K301 en la galería.
-- **K309, K310 y K313** (2 dic 04:28Z, huecos HA, H3 y H8 de K287): la Revisión de matemática los mide por pantalla; después tarjeta a Wil.
 - **K278 y K252** (2 dic 02:30Z, K278 completa en 08351616 y 4620f507): la Revisión de matemática (xhigh).
 
 
@@ -193,7 +193,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## Las 32 que no esperan a Revisión
 
-- **Esperan a Wil:** P212, P190 y K289 (el dominio).
+- **Esperan a Wil:** P212, P190, K289 (el dominio) y las tarjetas K309, K310 y K313 (huecos de K287).
 - **Esperan a la directora:** K286 (lista «después de la beta»). K290 (qué falta para main, después de la corrida) y K291 (el día de la subida a main).
 - **Esperan la galería y el iPhone:** K258 (cumple, 20:45Z).
 - **Al Constructor, sin Revisión:** K284 y K285. K229 (21:10:58Z) y K228 (21:12:03Z) pasaron al Constructor con el voto de Wil. K191, K192, K196 y K197 pasaron a después de la beta (30 nov 20:52:08Z, «Sí, quedan como están», según la directora). K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201 pasaron a después de la beta (30 nov 20:19:03Z, «Apruebo menos esas cuatro», según la directora). K169 pasó a después de la beta (08:16:28Z). K172 pasó a después de la beta (18:46:10Z). K180 pasó a después de la beta (18:46:34Z). K185 quedó hecha con el voto de Wil (18:46:38Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
