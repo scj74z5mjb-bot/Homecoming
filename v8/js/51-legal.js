@@ -7,9 +7,9 @@
    · el texto de las frases no lleva nada del usuario (no hace falta esc()). */
 (function(){
   if (typeof render !== 'function' || typeof openSheet !== 'function') return;
-  const LEGAL_FECHA = '[fecha]';   // la pone Wil el día que se publica (spec 6v8.10); hasta entonces va marcada
+  const LEGAL_MARCA = '[fecha]';   // lo que dice la hoja mientras no hay fecha (spec 6v8.10, cuarta vuelta d)
   const LEGAL_DIA = null;   // P194 (Wil 23 nov 20:53:12Z, «La del día que sale la beta»): ese día, «AAAA-MM-DD» con herramientas/fecha_legal.py
-  const legalFecha = () => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(LEGAL_DIA || ''); return m ? t('date_long', { day: +m[3], month: monthName(+m[2] - 1), year: m[1] }) : LEGAL_FECHA; };   // escrita según el idioma de la app
+  const legalFecha = () => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(LEGAL_DIA || ''); return m ? t('date_long', { day: +m[3], month: monthName(+m[2] - 1), year: m[1] }) : LEGAL_MARCA; };   // escrita según el idioma de la app
   const LINK = (h, x) => `<a href="${h}" target="_blank" rel="noopener">${x}</a>`;
   // spec 6v8.51 (Wil, 21 nov 07:02:25Z): la política sigue al idioma de la app; en inglés, privacy.html.
   const POLITICA = () => (typeof S === 'object' && S && S.lang === 'en') ? 'privacy.html' : 'privacidad.html';

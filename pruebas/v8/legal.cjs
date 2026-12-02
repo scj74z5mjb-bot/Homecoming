@@ -3,7 +3,7 @@
 //     «San José», sin «[provincia]», «[operador]» ni «[correo]»; «[fecha]» marcado (fondo distinto; de día, durazno #F8DCC8); título, lang="es-CR",
 //     viewport; ninguna URL http(s) cargada ni escrita en script/link/url()/@import; papel y tinta de día, #1A1E29 y #F6F1E7 de noche; columna de 560 px
 //     como máximo y 16 px a los lados; sin desbordes a 320/390/440; contraste de todo texto ≥ 4,5:1, de día y de noche; ninguna de las tres páginas legales (también app/privacy.html) está en CORE de sw.js.
-//  2. Diccionario: las 8 claves en I18N.es e I18N.en con el texto exacto del spec (lg_onb sin etiquetas, con 2 enlaces); {date} en lg_ver; LEGAL_FECHA = «[fecha]».
+//  2. Diccionario: las 8 claves en I18N.es e I18N.en con el texto exacto del spec (lg_onb sin etiquetas, con 2 enlaces); {date} en lg_ver; LEGAL_MARCA = «[fecha]» (hasta el 2 dic se llamaba LEGAL_FECHA; spec 6v8.10, cuarta vuelta d).
 //  3. Bienvenida, primera pantalla (app recién abierta, sin datos): la línea lg_onb debajo de ob_privacy a 4 px (±1), misma letra (13/18, centrada, peso,
 //     familia, color); dos enlaces subrayados a terminos.html y privacidad.html con target=_blank y 44 px o más de toque (medido con elementFromPoint);
 //     nada fuera de la pantalla ni encimado a 320×568, 375×667, 390×844 y 440×956, día y noche, ES y EN; solo en la primera pantalla; el idioma la cambia;
@@ -190,7 +190,7 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
 
   // ================= 2. Diccionario =================
   { const [ctx, pg] = await nueva({ w: 390, h: 844 }); await abrirApp(pg);
-    const D = await pg.evaluate(() => { let f; try { f = LEGAL_FECHA; } catch (e) { f = undefined; }
+    const D = await pg.evaluate(() => { let f; try { f = LEGAL_MARCA; } catch (e) { f = undefined; }
       const c = {}; for (const l of ['es', 'en']) c[l] = Object.fromEntries(['lg_onb', 'lg_row', 'lg_p1', 'lg_p2', 'lg_p3', 'lg_read_priv', 'lg_read_terms', 'lg_ver'].map(k => [k, I18N[l][k]])); return { c, f }; });
     for (const l of ['es', 'en']) for (const k of Object.keys(SPEC[l])) { const v = D.c[l][k];
       if (k === 'lg_onb') { ok('2 lg_onb: el texto del spec sin etiquetas', typeof v === 'string' && sinEtiquetas(v) === sinEtiquetas(SPEC[l][k]), `${l}: ${v}`);
@@ -198,8 +198,8 @@ const AYUDA = () => { const N = s => (s || '').replace(/\s+/g, ' ').trim();
           && [...v.matchAll(/<a\b[^>]*>([^<]*)<\/a>/g)].map(m => m[1]).join('|') === [...SPEC[l][k].matchAll(/<a>([^<]*)<\/a>/g)].map(m => m[1]).join('|'), `${l}: ${v}`); }
       else ok('2 claves con el texto exacto del spec', v === SPEC[l][k], `${l}.${k}: ${JSON.stringify(v)}`); }
     ok('2 {date} en lg_ver en los dos idiomas', ['es', 'en'].every(l => typeof D.c[l].lg_ver === 'string' && D.c[l].lg_ver.includes('{date}')), JSON.stringify([D.c.es.lg_ver, D.c.en.lg_ver]));
-    { const src = fs.readFileSync(APP, 'utf8').split('\n').filter(l => !l.includes('const WEBP=')).join('\n'); const m = [...src.matchAll(/\bLEGAL_FECHA\s*=\s*(['"`])([^'"`]*)\1/g)].map(x => x[2]);
-      ok('2 la constante LEGAL_FECHA es «[fecha]»', D.f === FECHA || (D.f === undefined && m.length === 1 && m[0] === FECHA), `global ${D.f}; en el código ${JSON.stringify(m)}`); }
+    { const src = fs.readFileSync(APP, 'utf8').split('\n').filter(l => !l.includes('const WEBP=')).join('\n'); const m = [...src.matchAll(/\bLEGAL_MARCA\s*=\s*(['"`])([^'"`]*)\1/g)].map(x => x[2]);
+      ok('2 la constante LEGAL_MARCA es «[fecha]»', D.f === FECHA || (D.f === undefined && m.length === 1 && m[0] === FECHA), `global ${D.f}; en el código ${JSON.stringify(m)}`); }
     consola('diccionario', pg); await ctx.close(); }
 
   // ================= 3. Bienvenida =================

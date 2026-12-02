@@ -13,7 +13,7 @@ Encuesta:
 - Exige que, de los campos de 567352ea~1, falten exactamente `pago`, `rebajo` y `bancos`.
 - Las preguntas nuevas del hilo de la encuesta (hoy `citar`, `ndecir`, `npiensa`, `nsabe`, `pareja`) solo se anotan como «(nota)»: no se juzgan aquí.
 
-`LEGAL_FECHA` vive dentro de una función que se llama al cargarse. Por eso la prueba la busca en el código fuente y no en la página.
+`LEGAL_MARCA` (hasta el 2 dic `LEGAL_FECHA`; spec 6v8.10, cuarta vuelta d) vive dentro de una función que se llama al cargarse. Por eso la prueba la busca en el código fuente y no en la página.
 
 Lo que no mide:
 - un iPhone real ni WebKit;
