@@ -180,7 +180,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## A. Revisión es lo próximo (9)
 
-- **K343** (2 dic 10:24Z, sin aclarar): Revisión 3 mide si la fila o la prueba (y de dónde salen los 52 px).
+- **K343** (2 dic 10:24Z, sin aclarar): Revisión 3, después de K339 y K240 Q4 (decisión de orden); mide si la fila o la prueba (y de dónde salen los 52 px).
 - **K338** (2 dic 10:11Z, toca app/ en 809b3acb): la Revisión de matemática, antes de K264; confirma que las cifras de K287 no cambian.
 - **K340** (2 dic 10:11Z, 83531ea5): la Revisión de matemática, antes de K264.
 - **K339** (2 dic 09:40Z, 6b3d2db6): Revisión 3, primero.
