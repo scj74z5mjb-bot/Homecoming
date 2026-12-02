@@ -13,9 +13,8 @@ Total: 93 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (64)
+## App · constructor v8 (63)
 - K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
-- K328: K233: igual_color_cifras deja 30 diferencias sin sección
 - K329: K287 D2: deshacer el único pago esconde la fila de los intereses
 - K332: P194: la receta de medianoche con git checkout borra trabajo
 - K333: P194: menores de la quinta vuelta
@@ -121,11 +120,12 @@ Total: 93 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (4)
+## Revisión (5)
 - K322: K302: con ₡1 menos, «Terminás» y una fila se contradicen (16 de 282)
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 - K330: K287 H9: el mismo número escrito no cuenta como saldo a mano
+- K334: K233: la tarjeta «última cuota este mes» de Hoy no aparece en la v8
 
 
 
