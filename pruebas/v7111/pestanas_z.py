@@ -38,6 +38,11 @@ BARRIDO = r"""async (paso)=>{const tb=document.querySelector('.tabs');if(!tb)ret
   const add=document.querySelector('#view [data-action=fund][data-k=add]');const fund=add?(add.closest('section')||add.closest('.card')):null;
   const desc=e=>e?(e.tagName+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/)[0]:'')):null;
   // z-index propio del elemento o de su ::before/::after (elementsFromPoint devuelve el elemento cuando se toca su ::before/::after)
+  // K344 (2 dic): en la v8 la barra es una pastilla flotante con esquinas redondas (6v8 «Vidrio con crema», tabla fila 1), no de borde a borde:
+  // los puntos van solo dentro de su forma (su caja menos las esquinas de su border-radius). Lo de fuera de la pastilla es la página y no cuenta
+  const enBarra=(r,x,y)=>{const q=getComputedStyle(tb);const rad=Math.min(parseFloat(q.borderTopLeftRadius)||0,r.height/2,r.width/2);
+    if(x<r.left+1||x>r.right-1||y<r.top+1||y>r.bottom-1)return false;const cx=Math.min(Math.max(x,r.left+rad),r.right-rad),cy=Math.min(Math.max(y,r.top+rad),r.bottom-rad);
+    return Math.hypot(x-cx,y-cy)<=rad-1};
   const zPropio=e=>[null,'::before','::after'].some(p=>getComputedStyle(e,p).zIndex!=='auto');
   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);const malos=[];let detras=0,posiciones=0,puntos=0;
   const espera=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
@@ -48,7 +53,7 @@ BARRIDO = r"""async (paso)=>{const tb=document.querySelector('.tabs');if(!tb)ret
     for(let y=Math.max(0,t0-tr.bottom);y<=Math.min(max,b0-tr.top);y+=2)ys0.push(-1-y);}
   for(const y0 of ys0){const fino=y0<0;const y=fino?-1-y0:y0;window.scrollTo(0,y);await espera();posiciones++;
     const r=tb.getBoundingClientRect();const ys=[r.top+3,(r.top+r.bottom)/2,r.bottom-3];
-    for(let x=fino?0.5:3;x<innerWidth-0.5;x+=fino?1:6)for(const yy of ys){if(yy<0||yy>=innerHeight)continue;puntos++;
+    for(let x=fino?0.5:3;x<innerWidth-0.5;x+=fino?1:6)for(const yy of ys){if(yy<0||yy>=innerHeight)continue;if(!enBarra(r,x,yy))continue;puntos++;
       const els=document.elementsFromPoint(x,yy);const top=els[0];
       if(!top||!tb.contains(top))malos.push({scroll:Math.round(scrollY),x,y:Math.round(yy),arriba:desc(top),del_ahorro:!!(fund&&top&&fund.contains(top))});
       if(fund&&els.some(e=>fund.contains(e)&&e!==fund&&zPropio(e)))detras++;}}
@@ -57,7 +62,9 @@ BARRIDO = r"""async (paso)=>{const tb=document.querySelector('.tabs');if(!tb)ret
 
 HOJA = r"""()=>{const tb=document.querySelector('.tabs');const sh=document.getElementById('sheet');if(!tb)return {tabs:false};
   const r=tb.getBoundingClientRect();const out=[];let n=0;
-  for(let x=3;x<innerWidth-2;x+=12)for(const yy of [r.top+3,(r.top+r.bottom)/2]){n++;const e=document.elementFromPoint(x,yy);if(e&&tb.contains(e))out.push({x,y:Math.round(yy)})}
+  const q=getComputedStyle(tb);const rad=Math.min(parseFloat(q.borderTopLeftRadius)||0,r.height/2,r.width/2);   // K344: solo dentro de la pastilla (ver BARRIDO)
+  const enBarra=(x,y)=>{if(x<r.left+1||x>r.right-1)return false;const cx=Math.min(Math.max(x,r.left+rad),r.right-rad),cy=Math.min(Math.max(y,r.top+rad),r.bottom-rad);return Math.hypot(x-cx,y-cy)<=rad-1};
+  for(let x=3;x<innerWidth-2;x+=12)for(const yy of [r.top+3,(r.top+r.bottom)/2]){if(!enBarra(x,yy))continue;n++;const e=document.elementFromPoint(x,yy);if(e&&tb.contains(e))out.push({x,y:Math.round(yy)})}
   return {tabs:true,abierta:!!sh&&sh.classList.contains('open'),n,de_pestanas:out.slice(0,6),n_de_pestanas:out.length}}"""
 
 

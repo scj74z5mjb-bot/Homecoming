@@ -191,7 +191,7 @@ node v8/k176_linea.cjs            # v8, K176 (spec 6v8.14, nota del 29 nov): en 
 python v7111/a1_solo_minimo.py   # v7.111, spec 6bj.1: «Solo el mínimo» no cuenta dos veces el pago de este mes (usa assert)
 python v7111/a2_deshacer_hoja.py # v7.111, spec 6bj.2: el historial se dibuja otra vez al deshacer (usa assert)
 python v7111/k046_teclado.py     # v7.111, spec 6bj.3 (K046): el relleno bajo la hoja con el teclado (usa assert) K344 (2 dic, spec 6v8.131): relleno y fondo de la página del color de la hoja oscura, no --card; Chromium 246 de 246, con `data-k344="no"` 198 de 246.
-python v7111/pestanas_z.py       # v7.111, spec 6bj.5: las pestañas van por encima de todo (usa assert)
+python v7111/pestanas_z.py       # v7.111, spec 6bj.5: las pestañas van por encima de todo (usa assert) K344 (2 dic): los puntos van solo dentro de la pastilla de la barra de la v8 (su caja menos las esquinas redondas); antes cubrían todo el ancho, como la barra de borde a borde de la v7, y fuera de la pastilla está la página. 24 de 24; con las pestañas detrás de la página en Progreso, falla `*_pestanas_encima`.
 python v7111/q_ahorro.py         # v7.111, spec 6bj.4: la sugerencia de «¿Querés ahorrar?» (usa assert)
 python v7112/ics_monto.py  # el monto de cada recordatorio del calendario (K063) y la suscripción webcal (spec 6ab.2, 6bs.9)
 python v785/calendario.py  # el monto de cada recordatorio del calendario (K063) y la suscripción webcal (spec 6ab.2, 6bs.9)
