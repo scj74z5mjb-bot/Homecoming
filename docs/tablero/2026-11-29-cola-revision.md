@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 31 de 94 abiertas esperan un informe de Revisión.**
-- 10 la tienen como lo próximo.
+**Total: 32 de 94 abiertas esperan un informe de Revisión.**
+- 11 la tienen como lo próximo.
 - 20 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 07:11Z:** K332 construida (P194 sexta vuelta, 741f3b43); entra a la A (Revisión 3). Total 32 de 94.
 - **2 dic 07:08Z:** Revisión 3 entregó P194 quinta vuelta (K325 a K327 hechas); entran K332 y K333 para el Constructor, sin Revisión. K329 construida, pasa de la B a la A. Revisión 3 empezó K322. Total 31 de 94.
 - **2 dic 07:03Z:** K320 sale de la B: dos huecos del voto, espera a Wil. Total 31 de 95.
 - **2 dic 07:02Z:** K322 pasa a Revisión 3 (decisión de orden). Entra K331 (sin aclarar; va a Wil, no a Revisión). Total 32 de 95.
@@ -162,7 +163,7 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (10)
+## A. Revisión es lo próximo (11)
 
 - **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
@@ -171,6 +172,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K322** (2 dic 05:15Z, sin aclarar): Revisión 3 lo mide por pantalla cuando termine la quinta vuelta de P194 (decisión de orden de la directora, 07:02Z; la Revisión de matemática no lo tenía).
 - **K315** (2 dic 05:08Z, v7109test mide K287 en 63e8b54f): la Revisión de matemática, con K287; decide el punto 5 (base v7.108).
 - **K287 y K310** (2 dic 06:59Z, referencia v3 bro5m1 c48d82c8 contra bad67a81: 225 de 226): la Revisión de matemática en xhigh (decisión de orden de la directora, tercera delegación).
+- **K332** (2 dic 07:11Z, P194 sexta vuelta, 741f3b43): Revisión 3.
 - **K329** (2 dic 07:08Z, D2 construida, punta b54a8de2): la Revisión de matemática, dentro de la xhigh de K287.
 - **K330** (2 dic 06:57Z, H9, sin aclarar): la Revisión de matemática mide por pantalla; después Wil en la tanda de su regreso.
 
