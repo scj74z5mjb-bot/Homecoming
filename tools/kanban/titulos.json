@@ -547,5 +547,7 @@
  "K350": "«Tocaba pagar» con el día igual a hoy, sin prueba",
  "K351": "Las horas de Hoy no ruedan con «No la sé» ni con la copia vencida",
  "K352": "startAt al juntar dos teléfonos, sin prueba (con P187)",
- "K353": "cuenta196 no compara el color del texto (K240 Q4)"
+ "K353": "cuenta196 no compara el color del texto (K240 Q4)",
+ "K354": "P194 novena: huecos de la prueba y del mensaje del guion",
+ "K355": "Cómo se sube la v8 a beta-prueba (no es ancestro; 67 choques)"
 }
