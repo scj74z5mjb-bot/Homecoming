@@ -59,7 +59,8 @@ async function correrCaso(b, cs) {
   // El estado del alta: las deudas del caso, sin pagos, con el plan armado y sin recorridos.
   await pg.evaluate(([deudas, altas, usd, desde]) => {
     loadDemo('base');
-    S.demo = false; S.cur = usd ? 'USD' : 'CRC'; S.lang = 'es';
+    // S.cur: los valores que guarda la hoja «Moneda» de Ajustes al tocarla ('₡' y '$'; visto en la app corriendo).
+    S.demo = false; S.cur = usd ? '$' : '₡'; S.lang = 'es';
     S.debts = deudas.map((x, j) => ({id: x.id, name: x.nombre, type: +x.poliza > 0 ? 'loan' : 'card',
       balance: +altas[x.id], apr: +x.apr, min: +x.minimo, due: 15, ins: +(x.poliza || 0), color: j % 12, b0: +altas[x.id]}));
     S.payments = [];
@@ -122,8 +123,7 @@ async function correrCaso(b, cs) {
     }, e);
   }
   // La fila del historial (punto 5), en los casos fijos con una sola fila K287 al final. Se mira la última versión de
-  // cada (deuda, mes): si quedó en ₡0 (8d la quitó), la hoja ya no debe mostrar el renglón. El navegador del contenedor
-  // escribe «CRC» y «USD» donde el iPhone escribe «₡» y «$»: se aceptan los dos (en dólares, «US$» y «$»).
+  // cada (deuda, mes): si quedó en ₡0 (8d la quitó), la hoja ya no debe mostrar el renglón.
   let fila = null;
   const ult = {};
   for (const f of cs.esperado.filas) ult[f.deuda + '|' + f.mes] = f;
@@ -136,7 +136,7 @@ async function correrCaso(b, cs) {
     await pg.click(`#view [data-action=dhist][data-id=${f.deuda}]`);
     await pg.waitForTimeout(400);
     const txt = (await pg.evaluate(() => (document.querySelector('#sheet.open') || {}).innerText || ''))
-      .replace(/\u00a0|\u202f/g, ' ').replace(/CRC/g, '\u20a1').replace(/USD|US\$/g, '$');
+      .replace(/\u00a0|\u202f/g, ' ');
     const renglon = (base.clave === 'dh_row_k287_ins' ? 'Intereses y póliza de ' : 'Intereses de ') + base.month_es + ' que el pago no cubrió';
     const monto = queda ? f.texto_monto : null;
     fila = queda ? {renglon: txt.includes(renglon), monto: txt.includes(monto), esperado: [renglon, monto]}
