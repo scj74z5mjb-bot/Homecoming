@@ -31,19 +31,20 @@ def genera(rng):
     for k, i in enumerate(['a', 'b'][:rng.choice([1, 1, 2])]):
         ty = rng.choice(['card', 'card', 'loan']); bal = float(rng.randint(50, 800) * 1000)
         d = C.deuda(i, 'Deuda ' + i, ty, bal, float(max(5000, round(bal * rng.uniform(.02, .08) / 100) * 100)), rng.randint(1, 28),
-                    apr=rng.choice([0, 12, 24, 30, 36]), ins=(rng.randint(1, 20) * 500 if ty == 'loan' and rng.random() < .5 else 0))
+                    apr=rng.choice([12, 24, 30, 36, 36]), ins=(rng.randint(1, 20) * 500 if ty == 'loan' and rng.random() < .5 else 0))
         d['b0'] = bal
         dias = sorted(rng.sample(range(1, 29), rng.choice([0, 1, 1, 2, 3])))
         for j, dia in enumerate(dias):
-            p = C.pago(f'{i}{j}', i, '2026-11-%02d' % dia, rng.randint(2, 60) * 1000, interest=(0 if rng.random() < .6 else rng.randint(1, 10) * 500))
+            tot = rng.randint(1, 15) * 1000 if rng.random() < .6 else rng.randint(2, 60) * 1000   # pagos chicos: que haya interés sin cubrir
+            p = C.pago(f'{i}{j}', i, '2026-11-%02d' % dia, tot, interest=(0 if rng.random() < .8 else min(tot, rng.randint(1, 10) * 500)))
             if rng.random() < .5: p['all'] = 1
             if rng.random() < .75:
-                otro = dia if rng.random() < .7 else min(30, dia + rng.randint(1, 5))   # a veces anotado días después de su fecha
+                otro = dia if rng.random() < .6 else min(30, dia + rng.randint(1, 8))   # a veces anotado días después de su fecha
                 p['anotT'] = ms(otro, rng.randint(7, 21), rng.randint(0, 59))
             pays.append(p)
-        if rng.random() < .7:
+        if rng.random() < .55:
             u = dias[-1] if dias else rng.randint(1, 28)
-            dia = rng.choice([u, u, u, max(1, u - 1), min(30, u + 1), rng.randint(1, 30)])
+            dia = rng.choice([u, u, u, max(1, u - 1), min(30, u + 1), min(30, u + 3), rng.randint(1, 30)])
             d['balAt'] = '2026-11-%02d' % dia
             if rng.random() < .75:
                 d['balT'] = ms(dia, rng.randint(7, 21), rng.randint(0, 59))
