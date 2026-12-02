@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 29 de 96 abiertas esperan un informe de Revisión.**
-- 11 la tienen como lo próximo.
+**Total: 28 de 95 abiertas esperan un informe de Revisión.**
+- 10 la tienen como lo próximo.
 - 17 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 11:14Z:** la Revisión de matemática entregó K338 y K340 con revisor: hechas, salen de la A. Entra K347 a la B. Punta 431da462: K345 construida, pasa de la B a la A (Revisión 3, con K342). Total 28 de 95.
 - **2 dic 11:05Z:** punta de lni42k 80152ad4. K342 construida, pasa de la B a la A (Revisión 3, con reel.py). Total 29 de 96.
 - **2 dic 10:55Z:** punta de lni42k 96997a84. K346 construida, entra a la A (Revisión 3, con K339). recorrido.cjs vuelve a correr (3 de 5) y se suma a K344. Total 29 de 96.
 - **2 dic 10:28Z:** Revisión 3 midió las 18 de K265 sin la sonda (su revisor corre; K265 sigue en la A). Entran K343 a la A (sin aclarar), K342, K344 y K345 a la B (el Constructor primero) y K346 al Constructor sin Revisión. Total 28 de 96.
@@ -180,13 +181,12 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (11)
+## A. Revisión es lo próximo (10)
 
+- **K345** (2 dic 11:11Z, 78e5cf2c y 431da462): Revisión 3, junto con K342.
 - **K342** (2 dic 11:03Z, 80152ad4): Revisión 3, con su sonda reel.py, antes de la galería.
 - **K346** (2 dic 10:51Z, 6b40f281 y 96997a84): Revisión 3, con K339.
 - **K343** (2 dic 10:24Z, sin aclarar): Revisión 3, después de K339 y K240 Q4 (decisión de orden); mide si la fila o la prueba (y de dónde salen los 52 px).
-- **K338** (2 dic 10:11Z, toca app/ en 809b3acb): la Revisión de matemática, antes de K264; confirma que las cifras de K287 no cambian.
-- **K340** (2 dic 10:11Z, 83531ea5): la Revisión de matemática, antes de K264.
 - **K339** (2 dic 09:40Z, 6b3d2db6): Revisión 3, primero.
 - **K240** (2 dic 09:40Z, Q4 en 48e7025a): Revisión 3, después de K265.
 - **K265** (2 dic 09:21Z, e014e78a): Revisión 3, después de K233 y K336; mide las 18 de 50 que salen con código 1.
@@ -204,7 +204,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## B. Revisión va después de otro paso (17)
 
-- **K344 y K345** (2 dic 10:24Z, de K265): el Constructor; después Revisión 3.
+- **K344** (2 dic 10:24Z, de K265): el Constructor; después Revisión 3.
+- **K347** (2 dic 11:10Z, la parte B de v7109): el Constructor; después la Revisión de matemática.
 - **K279** (1 dic 16:03Z, céntimos de K257): el Constructor; después la Revisión de matemática.
 
 
