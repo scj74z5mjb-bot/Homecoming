@@ -46,6 +46,13 @@ Lo que mide (6bh.4, puntos 1 a 6):
          «toca pagar el N» (y la base, «toca pagar el N»); las demás, «toca pagar el N». Lo demás de cada deuda se compara igual (deudas_6bz).
      Medido el 11 nov con 138b78d0: pasa. Falla con la v7.113 (eb7fd82d: Hoy trae las dos cajitas y Deudas el carrusel), con la v7.108
      como app nueva (₡47,110) y con un mutante de la v7.114 que suma ₡1 al saldo de cada fila de «Tus deudas».
+     K340 (2 dic; revision/2026-12-02-k315/INFORME.md): la v8 cambió Hoy, Deudas, Tu plata y la hoja «Pagos de este mes» con regla
+     escrita (6v8.1 filas 1, 26, 31, 35 y 38; 6bq.5b; 6bo.1; 6bz.2; 6v8.36; 6v8.45; 6v8.76; 6v8.86) y la comparación de texto fallaba
+     siempre ahí, así que no veía un cambio de cifra. Esas cuatro se miden ahora con v7109_pantallas.py (la medición de cifras_p5.py de
+     la Revisión, con sus listas para azar18): montos y renglones contra la base, cada cambio con su regla, y las cifras nuevas calculadas
+     aparte (porcentajes de Tu plata, la franja, cada fila de Deudas, «Debés en total» y el aviso). Ya no cuentan tab_today ni
+     tab_debts_sin_tus_deudas; lo demás de comparar_hoy_deudas sigue. Medido el 2 dic en 809b3acb (V7109_N=0): pasa, 0 marcas. Falla con
+     el saldo de Deudas +₡1 (20 marcas), con el porcentaje floor(100·m/I) (2) y con la v7.108 como app nueva (18).
   6. e124 (mínimo de ₡67,089.25 que solo paga su mínimo) pide ₡67,090 en la fila y en «Ya pagué»; el ejemplo de 6bd.3 (₡200.50
      con ₡50.50 pagado) pide ₡150. Más uno de K065: lo de este mes pagado solo con fecha futura (B1 de la Revisión K038).
   0. p0_pago_se_anota: tocar «Anotar el pago» con lo que pide la app, con lo exacto del banco, o con un monto cuyo interés y póliza
@@ -114,6 +121,7 @@ from playwright.async_api import async_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import ref6bh as REF
+import v7109_pantallas as PANT5   # K340: el punto 5 en las cuatro pantallas que la v8 cambió
 
 REPO = os.path.abspath(os.path.join(AQUI, '..'))
 _h = os.environ.get('V7109_HTML') or os.path.join(REPO, 'app', 'index.html')
@@ -1229,11 +1237,20 @@ async def fijos_correr(pg, pgb, P, R):
         for t in V['tabs']:
             if t == 'progress': continue   # v7.111 · spec 6cb: Progreso «Y2» cambia contra la v7.108 por su lado (las cifras de abajo sí se comparan)
             if t in ('today', 'debts'): continue   # v7.114 · spec 6bq.5b 1, 2 y 7: se comparan abajo, con lo que M1 y M2 quitaron apartado
+            if t in PANT5.PANT: continue   # K340: Tu plata se mide abajo (v7109_pantallas.py)
             if tapar(V['tabs'][t], nums) != tapar(Vb['tabs'][t], nums): otros.append('tab_' + t)
         o2, i2 = comparar_hoy_deudas(V, Vb, nums, S.get('debts') or [])
-        otros += o2; f5['hoy_y_deudas'] = i2
+        # K340: el texto entero de Hoy y la falta de «Tus deudas» (6v8.1 fila 31 la quita) ya no se comparan así: lo mide v7109_pantallas.py
+        otros += [x for x in o2 if x not in ('tab_today', 'tab_debts_sin_tus_deudas')]; f5['hoy_y_deudas'] = i2
         for t in V['texts']:
+            if t in PANT5.PANT: continue   # K340: la hoja «Pagos de este mes» se mide abajo
             if tapar(V['texts'][t] or '', nums) != tapar(Vb['texts'][t] or '', nums): otros.append('hoja_' + t)
+        # K340 (2 dic; revision/2026-12-02-k315/INFORME.md): Hoy, Deudas, Tu plata y la hoja del mes, renglón por renglón y monto por monto
+        # contra la base, con la regla de cada cambio, y las cifras nuevas calculadas aparte. Falla con el saldo de Deudas +₡1 y con el
+        # porcentaje de Tu plata con floor(100·m/I) (los dos mutantes del informe)
+        m5, i5 = PANT5.medir(V, Vb, nums, S, int(dia[-2:]), td.get('pagado'), td.get('por_pagar'))
+        f5['pantallas_k340'] = {'malos': m5, **i5}
+        if m5: otros.append('pantallas_k340')
         ca, cb = cifras(V), cifras(Vb)
         for c in set(ca) | set(cb):
             if c in ('tumes_pagado', 'tumes_por_pagar'): continue
