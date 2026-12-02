@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 84 filas abiertas o en curso.
+Total: 83 filas abiertas o en curso.
 
 ## App (0)
 
@@ -81,11 +81,10 @@ Total: 84 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (13)
+## Directora (12)
 
 - K298: K261 H1 y H2 con varias deudas: tarjeta a Wil
 - K295: K287 H4: saldo del banco a mitad de mes, interés de más (Wil)
-- K296: ¿Deuda sin ningún pago anotado suma el interés el día 1? (Wil)
 - K294: K287 H2: pago parcial y «No, me falta pagar» no suma el día 1
 - K292: Texto de la fila del historial de K287 (provisional, por confirmar con Wil)
 - K290: Qué falta para publicar en main, con fuente

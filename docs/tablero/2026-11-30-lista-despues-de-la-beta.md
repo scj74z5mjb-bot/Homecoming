@@ -118,6 +118,10 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 | K199, parte 3 | cazatest no ve qué se contesta a K165 (con «Sí» también pasa); hoy lo mide k6/k165/. | No (prueba de una cifra) |
 | K195 | Check-in mensual y lectura de correos del banco, con investigación primero. Son funciones nuevas que todavía no existen. | No |
 
+## Agregadas con voto de Wil después del 30 nov
+
+- K296 (2 dic 00:50:08Z, 6:50 p. m. del 1 dic CR): «¿Una deuda sin ningún pago anotado en el mes suma el interés al saldo el día 1?». Wil tocó «1. No sumar por ahora» (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGLAGniuMbcypU9ginjtPP1j). La tarjeta dice: «Queda como hoy. El saldo puede quedar por debajo del banco si no anotás nada. Va a la lista «después de la beta».»
+
 ## Cómo se cuenta
 
 - Parte 1: 11 + 2 = 13 filas, ya en «después» con su voto.

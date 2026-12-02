@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 32 de 84 abiertas esperan un informe de Revisión.**
+**Total: 32 de 83 abiertas esperan un informe de Revisión.**
 - 6 la tienen como lo próximo.
 - 25 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 00:50Z:** Wil votó K296 «No sumar por ahora»: pasa a después de la beta (no estaba en la cola). Total 32 de 83.
 - **2 dic 00:26Z:** K297, K299 y K300 hechos (lni42k b010de2d) entran a la A (Revisión 3). Total 32 de 84.
 - **1 dic 23:09Z:** Revisión 3 revisó K261: no cumple todavía; sigue en la B. Entran K297 a K300 (hallazgos), que no nombran a Revisión aparte: van con K261. Revisión 3 queda libre. Total 29 de 84.
 - **1 dic 23:00Z:** K293 cumple (Revisión 2) y sale de la A; hecha. Total 29 de 80.
