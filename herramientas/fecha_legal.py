@@ -5,7 +5,7 @@ Uso (desde la raíz del repo): python3 herramientas/fecha_legal.py AAAA-MM-DD [c
   Las dos a la vez, así `herramientas/armar_v8.py --comprobar` sigue en 0 y un rearmado no borra la fecha (Revisión 3, 1 dic, hallazgo 1).
 - privacidad.html y terminos.html: «Versión del 1 de diciembre de 2026»; privacy.html y terms.html: «Version of December 1, 2026».
   Los meses son los de month_names de la app (español con «setiembre»).
-- Con la fecha ya puesta (LEGAL_DIA con un día en index.html o en la capa) no escribe nada: la fecha de la política no se mueve sola después de la
+- Con la fecha ya puesta (LEGAL_DIA con un día en index.html o en la capa, o un pie de las cuatro páginas con una fecha: quinta vuelta, a) no escribe nada: la fecha de la política no se mueve sola después de la
   subida (cuarta vuelta, a). Solo cambia con un texto nuevo de la política: FECHA_LEGAL_TEXTO_NUEVO=1. Con el mismo día puede correr otra vez.
 - Cada uno de los seis archivos tiene que ser él mismo: realpath igual a su ruta y sin enlaces duros (nlink 1); si no, no escribe ninguno (cuarta vuelta, c).
 - Revisa los seis archivos antes de escribir: si uno no calza, no escribe ninguno (hallazgo 4).
@@ -20,6 +20,21 @@ import datetime, os, re, sys
 
 ES = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,setiembre,octubre,noviembre,diciembre'.split(',')
 EN = 'January,February,March,April,May,June,July,August,September,October,November,December'.split(',')
+
+
+MEDIANOCHE = ('Si pasa la medianoche de Costa Rica antes de terminar la lista, la fecha tiene que ser la del día en que sale la beta: si estos seis archivos '
+              'todavía no están en un commit, git checkout -- app v8 y esta herramienta otra vez con el día nuevo; si ya están en un commit, esta herramienta '
+              'con el día nuevo y FECHA_LEGAL_TEXTO_NUEVO=1. Después, la lista otra vez desde el primer paso (spec 6v8.10, quinta vuelta, b).')
+
+
+def fecha_del_pie(s):
+    """Las fechas (AAAA-MM-DD) que ya dicen los pies «Versión del 1 de diciembre de 2026» / «Version of December 1, 2026»; «[fecha]» no cuenta."""
+    out = set()
+    for d, m, a in re.findall(r'<p class="ver">Versión del (\d{1,2}) de ([a-z]+) de (\d{4})</p>', s):
+        if m in ES: out.add(f'{a}-{ES.index(m) + 1:02d}-{int(d):02d}')
+    for m, d, a in re.findall(r'<p class="ver">Version of ([A-Za-z]+) (\d{1,2}), (\d{4})</p>', s):
+        if m in EN: out.add(f'{a}-{EN.index(m) + 1:02d}-{int(d):02d}')
+    return out
 
 
 def main():
@@ -54,6 +69,8 @@ def main():
         s = open(p, encoding='utf-8').read()
         if que == 'LEGAL_DIA':
             puestos.update(re.findall(r"const LEGAL_DIA = '(\d{4}-\d{2}-\d{2})';", s))
+        else:  # quinta vuelta, a: un pie que ya dice una fecha también es fecha puesta (LEGAL_DIA pudo volver a null con una unión de ramas)
+            puestos.update(fecha_del_pie(s))
         s2, n = re.subn(pat, lambda m: nuevo, s)
         if n != 1:
             malos.append(f'{p}: {que} aparece {n} veces (tiene que ser 1)'); continue
@@ -62,12 +79,13 @@ def main():
         sys.exit('No escribí nada:\n  ' + '\n  '.join(malos))
     otros = sorted(puestos - {d.isoformat()})
     if otros and os.environ.get('FECHA_LEGAL_TEXTO_NUEVO') != '1':  # cuarta vuelta, a: la fecha de la subida no se mueve por accidente
-        sys.exit(f'No escribí nada: la fecha legal ya está puesta ({", ".join(otros)}). Es la del día que salió la beta y solo cambia con un texto nuevo '
-                 'de la política; para eso: FECHA_LEGAL_TEXTO_NUEVO=1.')
+        sys.exit(f'No escribí nada: la fecha legal ya está puesta ({", ".join(otros)}) en LEGAL_DIA o en un pie de las páginas. Solo cambia con un texto nuevo '
+                 'de la política: FECHA_LEGAL_TEXTO_NUEVO=1.\n' + MEDIANOCHE)
     for p, s2 in listos:
         open(p, 'w', encoding='utf-8').write(s2)
     print(f'fecha {d.isoformat()}: «{es}» / «{en}» en', ', '.join(p for p, _ in listos))
-    print('Falta, en este orden: DIA_DE_SUBIDA=1 pruebas/v8/subida_fecha.py, pruebas/v8/fechalegal.py, pruebas/v8/legal.cjs, pruebas/v8/terms-en.cjs, '
-          'herramientas/armar_v8.py --comprobar y, al final, subir el caché de app/sw.js')
+    print('Falta, en este orden (desde pruebas/ las cuatro primeras): DIA_DE_SUBIDA=1 python3 v8/subida_fecha.py; python3 v8/fechalegal.py; '
+          'node v8/legal.cjs; node v8/terms-en.cjs; desde la raíz python3 herramientas/armar_v8.py --comprobar; y, al final, subir el caché de app/sw.js.')
+    print(MEDIANOCHE)
 
 main()
