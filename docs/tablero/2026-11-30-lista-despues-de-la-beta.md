@@ -127,6 +127,7 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 
 - K303 (2 dic 01:55Z): nota 1 de K266. «Terminás» del paso 5 cuenta por dentro sin la respuesta lo pagado a deudas quitadas; no se ve en pantalla (588 de 588).
 - **K309** (2 dic 05:36Z): HA de K287. «Ya pagué» propone la póliza primero; el caso solo sale si la persona escribe ₡0 en «Pólizas y cargos incluidos». Propuesta de la directora: que el campo no acepte menos que la póliza del mes. No entra sin las palabras de Wil.
+- **K341** (2 dic 09:54Z): la tasa en la línea de cada deuda de Deudas con un plan que no termina. La fila 31 la saca en «Salen» y su párrafo «Plan que no termina» no la nombra; la v8 la muestra. No toca cifras. Propuesta de la directora por la regla 8. La maqueta no se pudo abrir. No entra sin las palabras de Wil.
 
 ## Cómo se cuenta
 

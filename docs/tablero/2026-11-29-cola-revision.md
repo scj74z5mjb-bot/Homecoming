@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 22 de 90 abiertas esperan un informe de Revisión.**
+**Total: 22 de 91 abiertas esperan un informe de Revisión.**
 - 6 la tienen como lo próximo.
 - 15 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 09:56Z:** K264 a la xhigh de la Revisión de matemática (decisión de orden). Entra K341 (para Wil, sin Revisión). Total 22 de 91.
 - **2 dic 09:53Z:** la Revisión de matemática entregó K315: hecha, sale de la A. Entra K340 a la B (el Constructor actualiza v7109; después la Revisión de matemática). K261 sale de la A: K298 y K302 ya cumplen, queda la galería. La Revisión de matemática queda libre: lo próximo suyo es K264 (xhigh). Total 22 de 90.
 - **2 dic 09:43Z:** K339 (6b3d2db6) y K240 Q4 (48e7025a) construidas: pasan de la B a la A (Revisión 3; K339 primero, K240 después de K265). Total 23 de 90.
 - **2 dic 09:30Z:** Revisión 3 entregó P194 octava vuelta con revisor: la fecha no frena; K336 hecha (no estaba en la cola). Entra K339 a la B (el Constructor, después Revisión 3). Total 23 de 90.
@@ -215,9 +216,9 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 ## C. Sin aclarar (1)
 - **K156:** el caché de sw.js. Espera solo al constructor, pero Revisión lo tiene que ver antes de publicar.
 
-## Las 37 que no esperan a Revisión
+## Las 38 que no esperan a Revisión
 
-- **Esperan a Wil:** P212, P190, K289 (el dominio) y la tanda de su regreso: K320 (dos preguntas), K330 y K331.
+- **Esperan a Wil:** P212, P190, K289 (el dominio), K341 (la tasa en Deudas, candidata a después) y la tanda de su regreso: K320 (dos preguntas), K330 y K331.
 - **Esperan a la directora:** K286 (lista «después de la beta»). K290 (qué falta para main, después de la corrida) y K291 (el día de la subida a main).
 - **Esperan la galería y el iPhone:** K258 (cumple, 20:45Z). K261 (2 dic 09:53Z). K287, K280, K281 y K282 (la xhigh final de K287 cumple, 2 dic 08:25Z).
 - **Al Constructor, sin Revisión:** K338 (huecos de la xhigh final de K287). K284 y K285. K229 (21:10:58Z) y K228 (21:12:03Z) pasaron al Constructor con el voto de Wil. K191, K192, K196 y K197 pasaron a después de la beta (30 nov 20:52:08Z, «Sí, quedan como están», según la directora). K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201 pasaron a después de la beta (30 nov 20:19:03Z, «Apruebo menos esas cuatro», según la directora). K169 pasó a después de la beta (08:16:28Z). K172 pasó a después de la beta (18:46:10Z). K180 pasó a después de la beta (18:46:34Z). K185 quedó hecha con el voto de Wil (18:46:38Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
