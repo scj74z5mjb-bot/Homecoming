@@ -176,7 +176,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 - **K287** (1 dic 22:30:23Z, Wil «2. Sumarlo al saldo el día 1»; convenciones votadas 22:35Z: (a+), fila en el historial, gana el saldo escrito a mano): el Constructor construye; referencia aparte; después la Revisión de matemática (xhigh). El texto de la fila va en K292. 2 dic 03:42Z: Wil aprobó H2 y H7 por escrito; el Constructor los construye. 2 dic 03:55Z: construidos en 4552470f; espera la referencia desde ff0e3aa8.
 - **K280, K281 y K282**: detrás de K287.
-- **K310** (2 dic 05:35:50Z, Wil «2. Guardar la hora ya»; spec en 56bcb3ab): el Constructor construye; después la referencia rehace K287 y la Revisión de matemática mide en xhigh, con un barrido contra la punta anterior.
+- **K310** (2 dic 05:35:50Z, Wil «2. Guardar la hora ya»; spec en 56bcb3ab): primero la línea escrita de Wil sobre (a') en el hilo del Constructor; después el Constructor construye; después la referencia rehace K287 y la Revisión de matemática mide en xhigh, con un barrido contra la punta anterior.
 - **K279** (1 dic 16:03Z, céntimos de K257): el Constructor; después la Revisión de matemática.
 - **K277** (1 dic 14:08Z, H-A de K264): el Constructor; después Revisión 3 y la Revisión de matemática, con K264.
 - **K240** (1 dic 10:38Z, cumple en parte): el Constructor cierra el hueco del chequeo «se ve»; después Revisión 3.
@@ -202,7 +202,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## Las 32 que no esperan a Revisión
 
-- **Esperan a Wil:** P212, P190, K289 (el dominio) y la tarjeta K320.
+- **Esperan a Wil:** P212, P190, K289 (el dominio), la tarjeta K320 y la línea de K310 (a').
 - **Esperan a la directora:** K286 (lista «después de la beta»). K290 (qué falta para main, después de la corrida) y K291 (el día de la subida a main).
 - **Esperan la galería y el iPhone:** K258 (cumple, 20:45Z).
 - **Al Constructor, sin Revisión:** K284 y K285. K229 (21:10:58Z) y K228 (21:12:03Z) pasaron al Constructor con el voto de Wil. K191, K192, K196 y K197 pasaron a después de la beta (30 nov 20:52:08Z, «Sí, quedan como están», según la directora). K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201 pasaron a después de la beta (30 nov 20:19:03Z, «Apruebo menos esas cuatro», según la directora). K169 pasó a después de la beta (08:16:28Z). K172 pasó a después de la beta (18:46:10Z). K180 pasó a después de la beta (18:46:34Z). K185 quedó hecha con el voto de Wil (18:46:38Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).
