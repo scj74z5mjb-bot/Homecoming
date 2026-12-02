@@ -169,7 +169,9 @@ async def main():
     if quiero('a6'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
       R['a6_money']=await pg.evaluate("[money(-0.3),money(-0),money(0.4),money(-1.6)]")
-      await pg.evaluate("S.debts[0].min=0;S.debts[0].balance=0.3;save();render()"); await pg.wait_for_timeout(300)
+      # K265 (2 dic): el estado se abre como lo abre la app (guardado y recarga, que pasa por load() y ceroFix), no escrito en S directo
+      await pg.evaluate("S.debts[0].min=0;S.debts[0].balance=0.3;save()"); await pg.reload(); await pg.wait_for_timeout(500)
+      R['a6_saldo_al_abrir']=await pg.evaluate("S.debts[0].balance")
       vistos=[]
       for tb in ('today','debts','savings','progress'):
         await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(300)

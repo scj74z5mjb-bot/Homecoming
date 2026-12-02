@@ -32,8 +32,11 @@ async def main():
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.clock.set_fixed_time(cuando); await pg.goto(APP); await pg.wait_for_timeout(300)
       return ctx,pg,errs
-    async def estado(pg,js='',tb='today'):
-      await pg.evaluate(f"S=sample();S.onboarded=true;S.toured=true;{js};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='{tb}';render()"); await pg.wait_for_timeout(250)
+    async def estado(pg,js='',tb='today',abrir=False):
+      # abrir=True (K265, 2 dic): se guarda sin dibujar y se recarga, así el estado pasa por load() como cuando la app abre
+      await pg.evaluate(f"S=sample();S.onboarded=true;S.toured=true;{js};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save()" + ("" if abrir else f";tab='{tb}';render()"))
+      if abrir: await pg.reload(); await pg.wait_for_timeout(500); await pg.evaluate(f"tab='{tb}';render()")
+      await pg.wait_for_timeout(250)
 
     # 1) fechas locales y montos con punto de miles
     ctx,pg,errs=await nueva()
@@ -61,7 +64,7 @@ async def main():
     inv={}
     ctx,pg,errs=await nueva()
     for k,js in escenarios.items():
-      await estado(pg,js)
+      await estado(pg,js,abrir=k=='casi_cero')   # K265 (2 dic): casi_cero se abre como lo abre la app (load() y ceroFix), no escrito en S directo
       await pg.evaluate("shMonth()"); await pg.wait_for_timeout(200)  # v7.52 · Hoy A: la lista del mes vive en su hoja
       hoy=await pg.evaluate(f"(()=>{{const m={MONEY};return [...document.querySelectorAll('#payList .mp-row')].map(r=>[r.querySelector('.mp-n span').textContent,m(r.querySelector('.amt').textContent)])}})()")
       mp=await pg.evaluate("monthPayments().map(x=>[x.d.name,Math.round(x.paid?x.paidTotal:x.amount),x.d.balance>.005])")
