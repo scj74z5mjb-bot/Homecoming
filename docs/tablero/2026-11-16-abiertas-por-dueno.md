@@ -13,10 +13,11 @@ Total: 93 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (63)
+## App · constructor v8 (64)
 - K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
 - K329: K287 D2: deshacer el único pago esconde la fila de los intereses
-- K332: P194: la receta de medianoche con git checkout borra trabajo
+- K336: P194: ningún paso mide HEAD; orden caché contra u4_contanos
+- K337: P194: bajas de la séptima vuelta
 - K333: P194: menores de la quinta vuelta
 - K310: K287 H3, la hora: votado y (a') aprobado; falta el código
 - K315: v7109test p4_saldos falla con K287 prendido
