@@ -122,6 +122,10 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 
 - K296 (2 dic 00:50:08Z, 6:50 p. m. del 1 dic CR): «¿Una deuda sin ningún pago anotado en el mes suma el interés al saldo el día 1?». Wil tocó «1. No sumar por ahora» (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGLAGniuMbcypU9ginjtPP1j). La tarjeta dice: «Queda como hoy. El saldo puede quedar por debajo del banco si no anotás nada. Va a la lista «después de la beta».»
 
+## Candidatas nuevas (propuesta de la directora, esperan las palabras de Wil)
+
+- K303 (2 dic 01:55Z): nota 1 de K266. «Terminás» del paso 5 cuenta por dentro sin la respuesta lo pagado a deudas quitadas; no se ve en pantalla (588 de 588).
+
 ## Cómo se cuenta
 
 - Parte 1: 11 + 2 = 13 filas, ya en «después» con su voto.

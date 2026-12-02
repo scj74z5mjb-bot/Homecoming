@@ -6,8 +6,8 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 33 de 83 abiertas esperan un informe de Revisión.**
-- 3 la tienen como lo próximo.
+**Total: 32 de 85 abiertas esperan un informe de Revisión.**
+- 2 la tienen como lo próximo.
 - 29 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 01:55Z:** K266 cumple (la Revisión de matemática) y sale de la A; espera la galería y el iPhone. Entran K303 y K304, que no van a Revisión. La Revisión de matemática queda libre: K264 espera K275 y K277; K278 espera que el Constructor confirme dos partes; K287 xhigh espera H2 y H7 de Wil. Total 32 de 85.
 - **2 dic 01:12Z:** Revisión 3 midió K302 (11 de 300); pasa de la A a la B (el Constructor, después xhigh). Total 33 de 83.
 - **2 dic 01:01Z:** K302 entra a la A: Revisión 3 la mide antes de que decida la directora. Total 33 de 83.
 - **2 dic 00:58Z:** Revisión 3 entregó la segunda vuelta de K261: K297 y K299 cumplen y salen de la A (hechas); K300 sale de la A y vuelve al Constructor (faltan m13 y el `to` viejo), después Revisión 3: pasa a la B. Entra K301 a la B. K302 espera el cruce de la directora y no va a Revisión todavía. Total 32 de 83.
@@ -126,11 +127,10 @@ La directora abrió un segundo hilo de Revisión el 29 nov a las 07:21Z: «Revis
 
 Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien que vayamos a ayudarle a revisión». Para K104 y K105 eso quiere decir que no hay un arreglo aparte en beta-prueba: esperan a la v8.
 
-## A. Revisión es lo próximo (3)
+## A. Revisión es lo próximo (2)
 
 - **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
-- **K266** (1 dic 22:40Z, subida en 6c747a7f, spec 6v8.127): la Revisión de matemática.
 
 
 **Al final de la cola, detrás de todo lo que frena (la directora, 30 nov 20:22Z y 20:51Z):**

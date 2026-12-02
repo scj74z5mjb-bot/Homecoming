@@ -24,7 +24,7 @@ Columnas:
 | K233 | Las pruebas viejas de la corrida del 29 nov, la lista entera (35 filas; empezó con cuatro pruebas Python rojas) | No | Ninguno todavía | Espera el arreglo del Constructor |
 | K240 | De P196: la hoja «No alcanza» con gastos en cuenta196 (caso 6); dc9dd47c cierra mI a mK, pasan mL a mO | Sí | El Constructor (hueco del chequeo «se ve»), después Revisión 3 | Cumple en parte (4:38 a. m.); la app está bien |
 | K251 | «Lo de más va a» nombra D0 y no la deuda del plan, con un pago asignado (de K242) | Sí, xhigh | El Constructor (spec 6v8.118 puntos 1 y 4); la revisión ya está | Frena: el código cumple (3:21 a. m.) |
-| K266 | «Empezás por» del paso 5 antes de «Listo» nombra otra deuda | Sí, toca cifras | La Revisión de matemática (subida 6c747a7f, 1 dic 4:40 p. m.) | Frena; lo cubre F6 A |
+| K266 | «Empezás por» del paso 5 antes de «Listo» nombra otra deuda | Sí, toca cifras | La Revisión de matemática: cumple (7:55 p. m. del 1 dic CR; 588 de 588) | Espera la galería y el iPhone |
 | K263 | Paso 5 con un pago a medias: «Este mes pagás» y las filas no cuadran a la vista | Sí, toca cifras | Revisión 2 dice que cumple (5:13 a. m.); falta la galería y el iPhone de Wil | Frena: texto aprobado (Wil 2:43 a. m.) |
 | K264 | «Terminás» un mes antes en la ventana de C4 (R1 de Revisión 3) | Sí, toca cifras | El Constructor (mide, spec), Revisión 3 (referencia), código, Revisión de matemática (xhigh) | Frena: Wil 3:16 y 3:30 a. m. (manda K264) |
 | K265 | Pruebas y medidas que cargan estados sin load() | Sí, cambia cifras de prueba | El Constructor (mide y pasa a load()) | Frena, antes de la corrida de cierre |

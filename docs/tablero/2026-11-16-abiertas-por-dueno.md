@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 83 filas abiertas o en curso.
+Total: 85 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,8 @@ Total: 83 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (57)
+## App · constructor v8 (58)
+- K304: K266: 7 de 9 partes sin prueba
 - K302: K261 H5: no siempre guarda el monto más chico (11 de 300)
 - K301: K261 H-A: aviso falso con un `to` viejo
 - K295: K287 H4: medir el saldo del banco a mitad de mes (Wil votó «Medir primero»)
@@ -83,8 +84,9 @@ Total: 83 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (10)
+## Directora (11)
 
+- K303: K266: «Terminás» sin la respuesta por dentro (para después, espera a Wil)
 - K294: K287 H2: pago parcial y «No, me falta pagar» no suma el día 1
 - K292: Texto de la fila del historial de K287 (provisional, por confirmar con Wil)
 - K290: Qué falta para publicar en main, con fuente
