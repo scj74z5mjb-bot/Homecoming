@@ -8526,6 +8526,7 @@ Wilmer (08:38Z): «por que no hay monto para poder ahorrar?… se volvió una ta
 - No cambia el tamaño ni el lugar de la hoja, ni 6aw.2 b y c. Sin texto nuevo.
 - **Prueba (la escribe otro):** en WebKit y en Chromium, a 440 × 956 con el teclado simulado de dos formas: (a) como 6aw.5 (`visualViewport` más chico, la pantalla igual) y (b) la pantalla misma más baja. En las dos: el relleno va desde el borde de abajo de lo visible hasta al menos un alto de pantalla más abajo; con «Cuánto va a cada grupo», `.app` y las pestañas no se ven y el fondo de la página es `--card`; al cerrar el teclado todo vuelve. Tiene que fallar con la v7.110.
 - **No queda hecho** hasta otra captura de Wilmer en su iPhone.
+- **En la v8 (2 dic, K344):** el relleno y el fondo de la página toman el fondo de la hoja oscura, no `--card`. Ver 6v8.131.
 
 ### 6bj.4 · Hoja de ahorro: la sugerencia es el botón, y «Atrás» abajo (Wilmer eligió Q, 7 nov 04:17:14Z)
 - Pedido de Wilmer (7 nov 02:21:21Z y 02:23:46Z): el botón no repite la cifra de arriba, y la hoja lleva «Atrás» abajo, junto a «Agregué». Opciones en `/mnt/project-files/app/ahorro-boton/` (Q de Fable sin contexto; S y W con contexto). Eligió Q.
@@ -9785,3 +9786,16 @@ Lo halló el Constructor el 2 dic al revisar si «No» sin `all` cambia algo (pe
 3. **El arreglo.** closeSheet pasa el mes del pago pendiente a payCommit, igual que «pay-all». Nada más cambia: fuera de un adelanto el mes es nulo y cerrar guarda lo mismo que hoy.
 4. **Sin texto nuevo.** No cambia la matemática: es la rama de «No». Va a Revisión con el caso.
 5. **Prueba** (`pruebas/v8/cerrar_adelanto.py`): el caso del punto 1 con «No» y con los cierres de 6t.8 punto 2 que se pueden hacer en Chromium (Esc, tocar afuera, atrás); cada cierre tiene que guardar lo mismo que «No» (fecha, monto, `mes`, sin `all`) y dar la misma fila el 5 nov. Control: un pago de este mes (sin adelanto) cerrado y con «No» guarda lo mismo antes y después del arreglo. `MUTANTE=1` (closeSheet sin el mes) tiene que fallar.
+
+### 6v8.131 · K344: el relleno del teclado toma el fondo de la hoja oscura (arreglo de error, sin voto nuevo)
+Base: Wil, «Mira como se parte» (6 nov 04:05:05Z, 6be.1) y «Se sigue partiendo» (7 nov 02:18:30Z, 6bj.3); las hojas oscuras de la v8 (12 nov 03:54:05Z y tarjeta «Vidrio con crema» 05:08:51Z, 6v8.1 tabla, fila 1). Cruce de Tablero: `docs/tablero/2026-12-02-k344-relleno-teclado-cruce.md` (rama `claude/tablero`, fe99c1ff), veredicto «cubre», no choca. Límite que dijo Tablero: Wil nunca votó el color del relleno con estas palabras. Lo pasó la directora el 2 dic 11:20Z, por la delegación de Wil del 2 dic 06:30:55Z.
+1. **Qué pasaba.** 6be.1 y 6bj.3 dicen «el mismo fondo de la hoja (`--card`)». En la v7 la hoja era `--card`. En la v8 la hoja es de vidrio oscuro: `rgba(37,43,58,.96)` de día y `rgba(22,26,36,.96)` de noche, y la de pantalla entera es opaca (`--vd-sheet-full`). El relleno (`html.kb-on::after`) y el fondo de la página con una hoja de pantalla entera (`html.kb-full`) seguían en `--card`: papel claro de día, `rgb(39,46,61)` de noche. Con el teclado abierto quedaba una franja de otro color debajo de una hoja oscura. Es lo que Wil llamó «partirse».
+2. **Regla.** Con el teclado abierto, el relleno debajo de la hoja tiene el fondo de la hoja, sin transparencia:
+   - hoja de pantalla entera (`#sheet.full`): `--vd-sheet-full`, el mismo fondo que la hoja;
+   - las demás hojas: `--vd-sheet-solid` (#2A3040 de día, #1E2330 de noche), el fondo opaco de la hoja que ya usan la barra de arriba y «menos transparencia» (6v8 Vidrio).
+   Con una hoja de pantalla entera, el fondo de la página (`html.kb-full` y su `body`) es también `--vd-sheet-full`.
+3. Lo de 6be.1 y 6bj.3 no cambia: dónde empieza el relleno, cuánto baja, cuándo se toma el teclado como abierto, el tamaño y el lugar de la hoja, y lo que se esconde. Solo CSS: sin texto nuevo y sin cifras.
+4. Interruptor: `<html data-k344="no">` (`document.documentElement.dataset.k344 = "no"`) deja el relleno en `--card`, como antes. Capa CSS `v8/css/99r-relleno-teclado.css`.
+5. Prueba: `v7105test.py`, caso `teclado`: en los 15 puntos lo que hay debajo de la hoja es la hoja o una capa con el fondo de la hoja (su color calculado o `--vd-sheet-solid`), y en la foto de la franja el 99,5 % de los píxeles tienen ese color. Antes pedía `--card == hoja`, que en la v8 no se cumple (30 de 168). Con el relleno en `--card` falla (108 de 168). También `v7111/k046_teclado.py` (6bj.3): el relleno y, con «Cuánto va a cada grupo», el fondo de la página (`ok_*_fondo_card`, la clave conserva su nombre) son del color de la hoja; con el relleno en `--card` da 198 de 246 en Chromium. WebKit no está en el contenedor: esa mitad no se corrió.
+6. **No comprobado en el iPhone.** Como dice 6bj.3, no queda hecho hasta otra captura de Wil en su iPhone (P190). Cambia lo que se ve: va a la galería.
+

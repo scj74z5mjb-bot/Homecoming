@@ -10,7 +10,7 @@ Lo que pide 6bj.3 («Prueba»), en WebKit y en Chromium, con el teclado simulado
       sigue en H en Chromium (con CDP, como en el teléfono, donde la pantalla física no cambia); en WebKit baja con la pantalla.
 El aviso «Logro nuevo» (#toast) se esconde para medir, como en v7105test (saldría abajo y taparía la franja).
 En las dos, con el foco en un campo de la hoja:
-  · ok_*_relleno           hay algo pintado con `--card` (el color de la hoja), fijo, de lado a lado, que empieza a 1 px o menos del borde de
+  · ok_*_relleno           hay algo pintado con el color de la hoja (desde K344, spec 6v8.131: el fondo de la hoja o --vd-sheet-solid; antes `--card`), fijo, de lado a lado, que empieza a 1 px o menos del borde de
                            abajo de lo visible (visualViewport.offsetTop + height) y llega por lo menos un alto de pantalla (innerHeight) más abajo.
                            Se busca entre los elementos y los ::before/::after con position fixed (6bj.3 no dice cuál es). Con la v7.110 (6be.1)
                            el relleno termina en el borde de la pantalla: en (a) le faltan 578 px, en (b) mide casi 0
@@ -19,7 +19,7 @@ En las dos, con el foco en un campo de la hoja:
   · con «Cuánto va a cada grupo» (bgsplit, pantalla entera de PANT):
     ok_*_app_escondida     `.app` no se ve (display none, visibility hidden, opacidad 0 o sin tamaño)
     ok_*_pestanas_escondidas  .tabs no se ven
-    ok_*_fondo_card        el fondo de la página (el del lienzo: el de <html>, o el de <body> si <html> es transparente) es `--card`
+    ok_*_fondo_card        el fondo de la página (el del lienzo: el de <html>, o el de <body> si <html> es transparente) es el de la hoja (desde K344, spec 6v8.131; antes `--card`)
   · al cerrar el teclado (sin foco y el teclado quitado):
     ok_*_vuelve            `.app` y .tabs se ven como antes de abrir el teclado y el fondo de la página es el de antes
                            (lo de antes = la hoja abierta, sin teclado)
@@ -60,6 +60,7 @@ CASOS = {'bgsplit': (PANTALLAS['bgsplit'][0], PANTALLAS['bgsplit'][1], True),
 MIRAR = r"""()=>{const tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9px;top:0;width:1px;height:1px;background:var(--card)';
   document.body.appendChild(tmp);const card=getComputedStyle(tmp).backgroundColor;tmp.remove();
   const sh=document.getElementById('sheet');const hoja=sh?getComputedStyle(sh).backgroundColor:null;
+  const solida=sh?(()=>{const q=document.createElement('div');q.style.cssText='position:absolute;left:-9px;top:0;width:1px;height:1px;background:var(--vd-sheet-solid,'+hoja+')';sh.appendChild(q);const c=getComputedStyle(q).backgroundColor;q.remove();return c})():null;const deHoja=c=>!!c&&(c===hoja||c===solida); /* K344, spec 6v8.131: el fondo de la hoja oscura (o su fondo opaco), no --card */
   const vv=window.visualViewport;const vtop=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;const vbot=vtop+vh;
   const transp=c=>!c||c==='transparent'||c==='rgba(0, 0, 0, 0)';
   const hb=getComputedStyle(document.documentElement).backgroundColor,bb=getComputedStyle(document.body).backgroundColor;const lienzo=transp(hb)?bb:hb;
@@ -70,12 +71,12 @@ MIRAR = r"""()=>{const tmp=document.createElement('div');tmp.style.cssText='posi
   const W=innerWidth,H=innerHeight;const cands=[];
   for(const e of document.querySelectorAll('*')){if(e===sh)continue;
     const q=getComputedStyle(e);
-    if(q.position==='fixed'&&(q.backgroundColor===card||q.backgroundColor===hoja)&&seVe(e)){const r=e.getBoundingClientRect();
+    if(q.position==='fixed'&&deHoja(q.backgroundColor)&&seVe(e)){const r=e.getBoundingClientRect();
       cands.push({que:desc(e),top:r.top,bottom:r.bottom,left:r.left,right:r.right,bg:q.backgroundColor})}
     if(q.display==='none'||q.visibility==='hidden'||opac(e)<=0.01)continue;
     for(const p of ['::before','::after']){const s=getComputedStyle(e,p);
       if(s.content==='none'||s.content==='normal'||s.display==='none'||s.visibility==='hidden'||+s.opacity<=0.01)continue;
-      if(!(s.backgroundColor===card||s.backgroundColor===hoja))continue;
+      if(!deHoja(s.backgroundColor))continue;
       let L,T,Wd,Ht;Ht=parseFloat(s.height);Wd=s.width==='auto'?W:parseFloat(s.width);if(!(Ht>0&&Wd>0))continue;
       if(s.position==='fixed'){L=s.left==='auto'?(s.right==='auto'?0:W-parseFloat(s.right)-Wd):parseFloat(s.left);
         T=s.top!=='auto'?parseFloat(s.top):H-(parseFloat(s.bottom)||0)-Ht;}
@@ -86,7 +87,7 @@ MIRAR = r"""()=>{const tmp=document.createElement('div');tmp.style.cssText='posi
   const R1=x=>Math.round(x*10)/10;
   const relleno=cands.filter(c=>c.top<=vbot+1&&c.bottom>=vbot+H-1&&c.left<=0.5&&c.right>=W-0.5);
   const sr=sh?sh.getBoundingClientRect():null;
-  return {card,hoja,lienzo,html_bg:hb,body_bg:bb,vtop:R1(vtop),vh:R1(vh),vbot:R1(vbot),W,H,screenH:screen.height,
+  return {card,hoja,solida,lienzo,html_bg:hb,body_bg:bb,vtop:R1(vtop),vh:R1(vh),vbot:R1(vbot),W,H,screenH:screen.height,
     app:seVe(document.querySelector('.app')),hayApp:!!document.querySelector('.app'),tabs:seVe(document.querySelector('.tabs')),
     hoja_abierta:!!sh&&sh.classList.contains('open'),hoja_full:!!sh&&sh.classList.contains('full'),hoja_bottom:sr?R1(sr.bottom):null,
     foco:document.activeElement?(document.activeElement.id||document.activeElement.tagName):null,
@@ -97,6 +98,7 @@ MIRAR = r"""()=>{const tmp=document.createElement('div');tmp.style.cssText='posi
 FRANJA = r"""([y0,y1])=>{const st=document.createElement('style');st.textContent='*,*::before,*::after{pointer-events:auto!important}';document.head.appendChild(st);
   const tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9px;top:0;width:1px;height:1px;background:var(--card)';document.body.appendChild(tmp);
   const card=getComputedStyle(tmp).backgroundColor;tmp.remove();const sh=document.getElementById('sheet');const hoja=sh?getComputedStyle(sh).backgroundColor:null;
+  const solida=sh?(()=>{const q=document.createElement('div');q.style.cssText='position:absolute;left:-9px;top:0;width:1px;height:1px;background:var(--vd-sheet-solid,'+hoja+')';sh.appendChild(q);const c=getComputedStyle(q).backgroundColor;q.remove();return c})():null;const deHoja=c=>!!c&&(c===hoja||c===solida); /* K344, spec 6v8.131: el fondo de la hoja oscura (o su fondo opaco), no --card */
   const W=innerWidth;const xs=[2,Math.round(W/2),W-2];const ys=[0.05,0.3,0.5,0.7,0.95].map(f=>y0+(y1-y0)*f);
   const pagina=e=>!!(e.closest&&e.closest('.app,#view,header,.tabs,main'));
   const desc=e=>e.tagName+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:'');
@@ -107,9 +109,9 @@ FRANJA = r"""([y0,y1])=>{const st=document.createElement('style');st.textContent
   const out=[];
   for(const y of ys)for(const x of xs){const e=document.elementFromPoint(x,y);let k;
     if(!e)k='nada';else if(sh&&sh.contains(e))k='hoja';
-    else if(e===document.documentElement||e===document.body){const c=capa(e,x,y);const bg=c?c.bg:efectivo(e);k=(bg===card||bg===hoja)?'relleno':'pagina:'+desc(e)+':'+bg}
+    else if(e===document.documentElement||e===document.body){const c=capa(e,x,y);const bg=c?c.bg:efectivo(e);k=deHoja(bg)?'relleno':'pagina:'+desc(e)+':'+bg}
     else if(pagina(e))k='pagina:'+desc(e);
-    else{const c=efectivo(e);k=(c===card||c===hoja)?'relleno':'otro:'+desc(e)+':'+c}
+    else{const c=efectivo(e);k=deHoja(c)?'relleno':'otro:'+desc(e)+':'+c}
     out.push({x,y:Math.round(y*10)/10,k})}
   st.remove();return out}"""
 
@@ -183,7 +185,7 @@ async def un_caso(pg, R, k, W, H, kb, modo, nom, js, sel, pantalla):
     await pg.locator(sel).first.click(); await esperar(pg, 300)
     await teclado_on(pg, modo, W, H, kb)
     m = await pg.evaluate(MIRAR)
-    R[f'info_{t}_con_teclado'] = {x: m[x] for x in ('vbot', 'H', 'screenH', 'hoja_bottom', 'lienzo', 'card', 'app', 'tabs', 'relleno', 'candidatos')}
+    R[f'info_{t}_con_teclado'] = {x: m[x] for x in ('vbot', 'H', 'screenH', 'hoja_bottom', 'lienzo', 'card', 'hoja', 'solida', 'app', 'tabs', 'relleno', 'candidatos')}
     ok(R, f'control_{t}_foco', m['foco'] == sel.lstrip('#'), m['foco'])
     ok(R, f'control_{t}_hoja_encima', m['hoja_abierta'] and m['hoja_bottom'] is not None and cerca(m['hoja_bottom'], m['vbot'], 1),
        {'hoja_bottom': m['hoja_bottom'], 'vbot': m['vbot']})
@@ -196,7 +198,8 @@ async def un_caso(pg, R, k, W, H, kb, modo, nom, js, sel, pantalla):
     if pantalla:
         ok(R, f'{t}_app_escondida', not m['app'], m['app'])
         ok(R, f'{t}_pestanas_escondidas', not m['tabs'], m['tabs'])
-        ok(R, f'{t}_fondo_card', m['lienzo'] == m['card'], {'lienzo': m['lienzo'], 'card': m['card'], 'html': m['html_bg'], 'body': m['body_bg']})
+        # K344 (spec 6v8.131): con la hoja de pantalla entera, el fondo de la página es el de la hoja (--vd-sheet-full), no --card; la clave conserva su nombre
+        ok(R, f'{t}_fondo_card', m['lienzo'] == m['hoja'], {'lienzo': m['lienzo'], 'hoja': m['hoja'], 'card': m['card'], 'html': m['html_bg'], 'body': m['body_bg']})
     else:
         R[f'info_{t}_app_con_teclado'] = {'app': m['app'], 'tabs': m['tabs'], 'lienzo': m['lienzo']}
     await teclado_off(pg, modo, W, H)

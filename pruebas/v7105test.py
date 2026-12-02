@@ -16,7 +16,7 @@ cambia); los demás son lo nuevo y fallan con la v7.104.
                   · ok_*_relleno_puntos   en 15 puntos (5 alturas × izquierda, centro, derecha) lo que está encima es la hoja o un fondo del
                                           color de la hoja (elementFromPoint con pointer-events forzado, para ver también ::before/::after y
                                           capas que no se tocan); nunca la página (#view, header, .tabs, #shade, html o body sin capa)
-                  · ok_*_relleno_foto     en la foto de esa franja, el 99.5 % o más de los píxeles son del color de la hoja (= --card)
+                  · ok_*_relleno_foto     en la foto de esa franja, el 99.5 % o más de los píxeles son del color de la hoja (desde K344, spec 6v8.131: el fondo de la hoja o su fondo opaco --vd-sheet-solid; antes --card)
                   · ok_*_corrido_*        a 390 y 440 con lo visible corrido (offsetTop 100): lo mismo debajo de la hoja
                   · ok_control_*_sin_teclado_*   al quitar el teclado la hoja vuelve a terminar abajo y lo de abajo es la hoja
                   · ok_control_*_cerrada_*       al cerrar la hoja (teclado quitado antes, o hoja cerrada con el teclado todavía arriba y
@@ -78,6 +78,9 @@ TECLADO_HOJAS = {
 PUNTOS = r"""([y0,y1])=>{const st=document.createElement('style');st.textContent='*,*::before,*::after{pointer-events:auto!important}';document.head.appendChild(st);
   const tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9px;top:0;width:1px;height:1px;background:var(--card)';document.body.appendChild(tmp);
   const card=getComputedStyle(tmp).backgroundColor;tmp.remove();const sh=document.getElementById('sheet');const hoja=sh?getComputedStyle(sh).backgroundColor:null;
+  /* K344 (spec 6v8.131): en la v8 la hoja es de vidrio oscuro; su fondo opaco es --vd-sheet-solid (el de la barra y de «menos transparencia»). El relleno vale si es el fondo de la hoja o ese mismo fondo opaco; --card ya no */
+  let solida=null;if(sh){const q=document.createElement('div');q.style.cssText='position:absolute;left:-9px;top:0;width:1px;height:1px;background:var(--vd-sheet-solid,'+hoja+')';sh.appendChild(q);solida=getComputedStyle(q).backgroundColor;q.remove();}
+  const deHoja=c=>c===hoja||c===solida;
   const W=innerWidth;const xs=[2,Math.round(W/2),W-2];const ys=[0.08,0.3,0.5,0.7,0.95].map(f=>y0+(y1-y0)*f);
   const pagina=e=>!!(e.closest&&e.closest('#view,header,.tabs,#shade,.shade,main'));
   const desc=e=>e.tagName+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:'');
@@ -88,16 +91,20 @@ PUNTOS = r"""([y0,y1])=>{const st=document.createElement('style');st.textContent
   const out=[];
   for(const y of ys)for(const x of xs){const e=document.elementFromPoint(x,y);let k;
     if(!e)k='nada';else if(sh&&sh.contains(e))k='hoja';
-    else if(e===document.documentElement||e===document.body){const c=capa(e,x,y);k=c?(c.bg===card||c.bg===hoja?'relleno':'capa_de_otro_color:'+c.bg):'pagina:'+desc(e)}
+    else if(e===document.documentElement||e===document.body){const c=capa(e,x,y);k=c?(deHoja(c.bg)?'relleno':'capa_de_otro_color:'+c.bg):'pagina:'+desc(e)}
     else if(pagina(e))k='pagina:'+desc(e);
-    else{const c=efectivo(e);k=(c===card||c===hoja)?'relleno':'otro:'+desc(e)+':'+c}
+    else{const c=efectivo(e);k=deHoja(c)?'relleno':'otro:'+desc(e)+':'+c}
     out.push({x,y:Math.round(y*10)/10,k})}
-  st.remove();return {card,hoja,puntos:out}}"""
+  st.remove();return {card,hoja,solida,puntos:out}}"""
 
 
 def rgb(s):
     m = re.findall(r'[\d.]+', str(s or ''))
-    return tuple(int(float(x)) for x in m[:3]) if len(m) >= 3 else None
+    if len(m) < 3:
+        return None
+    if str(s).startswith('color(srgb'):   # K344: el fondo de la hoja de pantalla entera de la v8 (color-mix) sale en 0..1
+        return tuple(round(float(x) * 255) for x in m[:3])
+    return tuple(int(float(x)) for x in m[:3])
 
 
 async def foto(pg, y0, y1, W):
@@ -131,10 +138,11 @@ async def relleno(pg, R, t, W, H, y0):
     """Lo que hay entre y0 (el borde de abajo de la hoja) y H: puntos y foto."""
     p = await pg.evaluate(PUNTOS, [y0 + 1, H - 0.5])
     malos = [x for x in p['puntos'] if not (x['k'] == 'hoja' or x['k'] == 'relleno')]
-    ok(R, f'{t}_relleno_puntos', not malos and p['card'] == p['hoja'], {'malos': malos[:6], 'card': p['card'], 'hoja': p['hoja']})
+    # K344 (spec 6v8.131, 6be.1 «el mismo fondo de la hoja»): antes pedía card == hoja, que en la v8 (hojas oscuras, tabla de 6v8 fila 1) no se cumple
+    ok(R, f'{t}_relleno_puntos', not malos, {'malos': malos[:6], 'card': p['card'], 'hoja': p['hoja'], 'solida': p['solida']})
     im = await foto(pg, y0 + 1, H, W)
-    fr = fraccion_color(im, rgb(p['card']))
-    ok(R, f'{t}_relleno_foto', fr >= 0.995, {'fraccion_del_color_de_la_hoja': fr, 'franja': [y0 + 1, H], 'card': p['card']})
+    fr = max(fraccion_color(im, rgb(p['hoja'])), fraccion_color(im, rgb(p['solida'])))
+    ok(R, f'{t}_relleno_foto', fr >= 0.995, {'fraccion_del_color_de_la_hoja': fr, 'franja': [y0 + 1, H], 'hoja': p['hoja'], 'solida': p['solida']})
 
 
 async def teclado_una(pg, R, k, W, H, kb, nom, js, sel, pantalla):
