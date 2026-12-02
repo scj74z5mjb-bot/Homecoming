@@ -32,6 +32,10 @@ Casos:
               este mes, Hoy ₡16,400. VIEJO=0 (window.__k261viejo=false) tiene que fallar.
   m13         (K300) préstamo ₡100,000 al 36 %, póliza ₡6,000, cuota ₡27,000, ₡20,000 de la bienvenida, ₡150,000 escritos: ₡129,000 con el aviso y
               «Terminás» este mes (el mutante m13 de Revisión 3, sin mirar el modo, guardaba ₡120,001 y decía «en 1 mes»).
+  tramos      (K302, H5 de Revisión 3; 6v8.108, viñeta de «Cuánto pago al mes») una sola deuda posible: el caso del spec (préstamo ₡24,000 al 36 %,
+              póliza ₡6,000, cuota ₡27,000, ₡20,000 de la bienvenida) con ₡48,000 y ₡80,000 escritos guarda ₡44,000 con el aviso y este mes; el peor
+              caso (₡65,800 al 21 %, póliza ₡4,700, cuota ₡68,200, ₡27,700 el 10 nov) con ₡110,200 guarda ₡93,501 o menos; en cada uno, con ₡1 menos
+              escrito no hay aviso y «Terminás» no dice este mes. K302=0 (window.__k302=false) tiene que fallar.
   varias_todas, varias_cerrar, varias_reparte  (punto 10, K298) ver cada caso; VARIAS=0 (window.__k261varias=false) tiene que fallar en los tres.
 Uso (desde pruebas/): CHROME=/opt/pw-browsers/chromium python3 v8/k261.py · APPDIR= otra app · SOLO=una,varias · K261=0 (window.__k261=false)
 tiene que fallar en una, una_igual, varias, cerrar, modo y doble. Imprime JSON por caso y «k261: N de M casos». Sale con 1 si algo falla. No comprobado en iPhone."""
@@ -39,7 +43,7 @@ import asyncio, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, '..', 'v7116')); import _c116 as C
 APPDIR = os.environ.get('APPDIR') or os.path.join(AQUI, '..', '..', 'app')
 RELOJ = '2026-11-13T10:00:00-06:00'
-INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ()) + (('window.__k261h3=false;',) if os.environ.get('H3') == '0' else ()) + (('window.__k261una=false;',) if os.environ.get('UNA') == '0' else ()) + (('window.__k261varias=false;',) if os.environ.get('VARIAS') == '0' else ()) + (('window.__k261viejo=false;',) if os.environ.get('VIEJO') == '0' else ())
+INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ()) + (('window.__k261h3=false;',) if os.environ.get('H3') == '0' else ()) + (('window.__k261una=false;',) if os.environ.get('UNA') == '0' else ()) + (('window.__k261varias=false;',) if os.environ.get('VARIAS') == '0' else ()) + (('window.__k261viejo=false;',) if os.environ.get('VIEJO') == '0' else ()) + (('window.__k302=false;',) if os.environ.get('K302') == '0' else ())
 P = lambda: C.deuda('p', 'Préstamo del banco', 'loan', 71667.0, 30000.0, 15, apr=20)
 T = lambda: C.deuda('t', 'Tarjeta', 'card', 50000.0, 10000.0, 20, apr=36)
 U = lambda: C.deuda('u', 'Celular', 'card', 20000.0, 5000.0, 25, apr=30)
@@ -62,7 +66,7 @@ async def main():
     res = {}; malos = []; casos = 0
     def caso(n, ok, d): nonlocal casos; casos += 1; (malos.append(n) if not ok else None); print(n, json.dumps(dict(ok=ok, **d), ensure_ascii=False))
     from playwright.async_api import async_playwright
-    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles', 'borde', 'viejo', 'm13', 'varias_todas', 'varias_cerrar', 'varias_reparte']
+    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles', 'borde', 'viejo', 'm13', 'tramos', 'varias_todas', 'varias_cerrar', 'varias_reparte']
     quietos_ok = lambda tos: tos.get('q1') is None and tos.get('q2') == 'u' and tos.get('q3') is None and tos.get('q4') is None and tos.get('q5') is None
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
@@ -200,6 +204,24 @@ async def main():
             r = await guardar(pg, 123000); s1 = await pg.evaluate(ST)
             ok = TODAS in s1['toasts'] and s1['t'] == 0 and s1['budget'] == 129000 and not errs
             caso('m13', ok, dict(budget=s1['budget'], aviso=TODAS in s1['toasts'], termina=s1['t'], errs=errs[:3])); await ctx.close()
+        if 'tramos' in solo:
+            # K302 (H5 de Revisión 3, revision/2026-12-02-k302-h5/; spec 6v8.108, viñeta de «Cuánto pago al mes»): con una sola deuda posible, «lo que se
+            # debe» es el monto más chico hasta lo escrito, por los tramos de D1 (116-Q56). Para cada monto que se guarda, con ₡1 menos escrito ya no
+            # sale el aviso y «Terminás» no dice este mes. K302=0 (window.__k302=false) tiene que fallar.
+            SPEC = lambda: C.estado([C.deuda('p', 'Préstamo', 'loan', 24000.0, 27000.0, 15, apr=36, ins=6000)], [pre('w1', 'onb', 20000, '2026-11-05')], budget=27000)
+            PEOR = lambda: C.estado([C.deuda('d0', 'Préstamo', 'loan', 65800.0, 68200.0, 20, apr=21, ins=4700)], [pre('w1', 'onb', 27700, '2026-11-10')], budget=68200)
+            vis = {}; bien = True; ee = []
+            async def una_vez(e, tot):
+                ctx, pg, errs = await abrir(e); m = await pg.evaluate("()=>S.budget"); r = await guardar(pg, tot - m); s1 = await pg.evaluate(ST); pide = await hoy_pide(pg)
+                await ctx.close(); return dict(escrito=tot, budget=s1['budget'], aviso=TODAS in s1['toasts'], termina=s1['t'], hoy=pide, tos=s1['tos'], abierta=s1['abierta']), errs
+            for nom, e, tots, quiero in (('spec', SPEC, (48000, 80000), 44000), ('peor', PEOR, (110200,), None)):
+                for tot in tots:
+                    d, errs = await una_vez(e(), tot); ee += errs[:3]
+                    x = d['budget']; ok = d['aviso'] and d['termina'] == 0 and not d['abierta'] and (x == quiero if quiero else x <= 93501)
+                    d1, errs = await una_vez(e(), x - 1); ee += errs[:3]
+                    ok = ok and not d1['aviso'] and d1['budget'] == x - 1 and d1['termina'] >= 1
+                    vis[f'{nom}_{tot}'] = dict(d, menos_uno=d1); bien = bien and ok
+            caso('tramos', bien and not ee, dict(vis, errs=ee[:3]))
         if 'varias_todas' in solo:
             # punto 10 (K298, voto de Wil 2 dic 00:50:36Z): Tarjeta ₡3,000 (mínimo ₡10,000) y Celular ₡2,000 (mínimo ₡5,000), ₡5,000 de la
             # bienvenida sin respuesta, ₡2,000 de más (₡7,110 escritos): se guarda lo escrito y se pregunta, sin aviso; «Tarjeta» recorta a ₡5,110 y
