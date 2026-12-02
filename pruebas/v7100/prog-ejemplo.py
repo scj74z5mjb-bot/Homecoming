@@ -35,7 +35,7 @@ async def caso(b):
     R = {'errores': []}
     for W, H, tema, lang in combos():
         k = f'{W}_{tema}_{lang}'
-        ctx, pg, errs = await abrir(b, W, H, base_vacia(lang), tema, lang)
+        ctx, pg, errs = await abrir(b, W, H, base_vacia(lang), tema, lang, init=('window.__v8Logros=true',))  # K233: con logros (6v8.85 punto 6)
         try:
             await ejemplo(pg)
             c = await pg.evaluate("""()=>({deudas:S.debts.length,pagos:S.payments.length,basico:S.essentials,pro:!!(S.pro&&S.pro.on)})""")

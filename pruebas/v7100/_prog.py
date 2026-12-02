@@ -16,11 +16,14 @@ def objeto(p, que):
     return o[que], None
 
 
+INIT = ()  # K233 (Revisión 2, 1 dic, revision/2026-12-01-k233/INFORME.md §3; 6v8.85 punto 6): las variantes con logros ponen ('window.__v8Logros=true',)
+
+
 async def variante(b, R, k, W, H, tema, lang, est_, ajuste, esperado, control_js, control_ok, demo=True, int_ahorro=None):
     """est_: el estado de arranque; con demo=True encima se cargan los datos de ejemplo y luego `ajuste` (JS sobre S).
     int_ahorro (6cb.4, corrección): True/False = la tarjeta #intCard tiene que mostrar / no mostrar «Con tu plan te ahorrás» (control del caso:
     de eso depende si el paso 2 dice ct_prog_int_b o ct_prog_int_b0)."""
-    ctx, pg, errs = await abrir(b, W, H, est_, tema, lang)
+    ctx, pg, errs = await abrir(b, W, H, est_, tema, lang, init=INIT)
     try:
         if demo:
             await ejemplo(pg, ajuste=ajuste)

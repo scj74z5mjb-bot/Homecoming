@@ -10,6 +10,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7100 import base_vacia, combos, correr_uno  # noqa: E402
 from _prog import variante, TAM_VAR  # noqa: E402
+import _prog  # noqa: E402
+_prog.INIT = ('window.__v8Logros=true',)  # K233: mide «Tus logros», así que corre con logros (6v8.85 punto 6, «Las pruebas que miden la fila, el álbum o el aviso corren con `true`»)
 
 ESPERADO = [('ct_prog1_t', 'ct_prog1_b', 'jar'), ('ct_prog_int_t', 'ct_prog_int_b', 'int'), ('ct_prog_tl_t', 'ct_prog_tl_b', 'tl'), ('ct_prog_fd_t', 'ct_prog_fdn_b', 'fund'),
             ('ct_prog2b_t', 'ct_prog2b_b', 'stk')]   # 6cb.3
