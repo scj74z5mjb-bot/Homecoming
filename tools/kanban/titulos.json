@@ -516,5 +516,7 @@
  "K319": "K306: nada mide que un to vigente no se toque",
  "K320": "K261: «Terminás» dice «este mes» con un pago sin respuesta",
  "K321": "Cerrar «¿Pagaste todo?» deja el pago sin mes",
- "K322": "K302: con ₡1 menos, «Terminás» y una fila se contradicen (16 de 282)"
+ "K322": "K302: con ₡1 menos, «Terminás» y una fila se contradicen (16 de 282)",
+ "K323": "K321: falta un caso de cerrar_adelanto con la fecha cambiada",
+ "K324": "Spec 6v8.122 punto 9 sin la excepción de las cuotas"
 }
