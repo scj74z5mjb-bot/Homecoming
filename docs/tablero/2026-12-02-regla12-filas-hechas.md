@@ -41,7 +41,7 @@ La Revisión de matemática cerró K272, K273, K292, K310, K329, K315, K338 y K3
 
 ## C. El informe no nombra revisor independiente (4 filas)
 
-K255 (Revisión 3, k255), K269 (Revisión de matemática, k269), K293 (Revisión 2, k293) y K288 (Revisión 2, ejemplos-proto). No es el problema del esfuerzo: en el informe no aparece ningún revisor. K288 no frenaba; las otras tres sí.
+K255 (Revisión 3, k255), K269 (Revisión de matemática, k269), K293 (Revisión 2, k293) y K288 (Revisión 2, ejemplos-proto). No es el problema del esfuerzo: en el informe no aparece ningún revisor. K255 y K293 frenaban; K288 no; la fila de K269 no lo dice (es la prueba de la regla 10).
 
 ## D. Sin revisor de Revisión (12 filas)
 
