@@ -5585,7 +5585,7 @@ function k287Falta(d,F1i,regs,rec,b0,ym){if(!(b0>.005&&(regs.reduce((t,p)=>t+pri
   if(k287Mano(d,regs))return null;const pi=Math.max(0,cents(Math.max(F1i.balance,0)*d.apr/1200)-rec),pf=insLeft(d,ym);return pi+pf>=1?{pi,pf}:null;}
 /* el mes M cerrado, con los saldos del fin de M (k287Ds): lo que monthEnd sumaba ese mes, por deuda (en el orden de ds) */
 function k287Mes(ds,ym){const mp=monthPayments(ds,S.budget,S.method,MARCA_MUEVE_PLAN?{ym}:{ym,sinMarca:1}),F1=monthBase(ds,ym),row={};mp.forEach(x=>{if(!x.d.gone)row[x.d.id]=x;});
-  return ds.map((d,i)=>{if(d.type==='cuotas'||isOnbDebt(d))return null;const x=row[d.id];if(!(x&&x.paid))return null;const regs=monthRegK(d,ym),rec=cents(regs.reduce((t,p)=>t+(+p.interest||0),0));return k287Falta(d,F1[i],regs,rec,balAdv(d,ym),ym);});}
+  return ds.map((d,i)=>{if(d.type==='cuotas'||isOnbDebt(d))return null;const x=row[d.id],regs=monthRegK(d,ym);if(!(x&&x.paid)&&(window.__k287h2===false||!regs.length))return null; /* spec 6v8.129 punto 1, H2 (Wil 2 dic 03:42:14Z) · con al menos un pago normal en M, con la fila pagada o no */const rec=cents(regs.reduce((t,p)=>t+(+p.interest||0),0));return k287Falta(d,F1[i],regs,rec,balAdv(d,ym),ym);});}
 /* 8 d · el saldo al fin de M: el de hoy más el capital de los pagos de los meses siguientes (sin adelantos: los cuenta balAdv) menos las sumas de M y las siguientes */
 function k287Ds(M){const N=S.k287&&Array.isArray(S.k287.n)?S.k287.n:[];return S.debts.map(d=>{const k=S.payments.reduce((t,p)=>p&&p.debt===d.id&&!p.mes&&typeof p.date==='string'&&p.date.slice(0,7)>M?t+principalOf(p):t,0),a=N.reduce((t,n)=>n.d===d.id&&n.ym>=M?t+n.a:t,0);return k||a?{...d,balance:cents(d.balance+k-a)}:d;});}
 function k287Sig(M){return S.payments.filter(p=>p&&typeof p.date==='string'&&(inMes(p,M)||p.date.startsWith(M))).map(p=>[p.id,p.debt,p.date,p.mes||'',+p.total||0,+p.interest||0,+p.ins||0,p.all||0,p.pre||0,p.to||'',p.extra?1:0].join(':')).sort().join('|');}
@@ -5597,7 +5597,7 @@ let K287ON=false;
 function k287Paso(){if(window.__k287===false||K287ON||!S||S.onboarded!==true||!Array.isArray(S.debts)||!Array.isArray(S.payments))return false;K287ON=true;try{
   const now=localISO().slice(0,7);if(!k287Ok(S.k287))S.k287={desde:now,n:[],s:{}};const K=S.k287;if(!K.s)K.s={};let ch=false;
   const ms=new Set();S.payments.forEach(p=>{if(!p||typeof p.date!=='string')return;[mesDe(p),p.date.slice(0,7)].forEach(m=>{if(m>=K.desde&&m<now)ms.add(m);});});Object.keys(K.s).forEach(m=>{if(m>=K.desde&&m<now)ms.add(m);});
-  [...ms].sort().forEach(M=>{const sg=k287Sig(M);if(K.s[M]===sg)return;const ds=k287Ds(M),Z=k287Mes(ds,M);K.s[M]=sg;ch=true;
+  let otra=false;[...ms].sort().forEach(M=>{const sg=k287Sig(M);if(K.s[M]===sg&&!(otra&&window.__k287h7!==false))return;otra=true; /* spec 6v8.129 puntos 4 y 8 d, H7 (Wil 2 dic 03:42:14Z) · si se rehace un mes, se rehacen en orden los cerrados después */const ds=k287Ds(M),Z=k287Mes(ds,M);K.s[M]=sg;ch=true;
     S.debts.forEach((d,i)=>{const n=K.n.find(x=>x.d===d.id&&x.ym===M);if(n&&typeof d.balAt==='string'&&d.balAt>=n.at)return; /* punto 4 · escrito a mano después de la suma: no se toca */
       const z=Z[i],a=z?cents(z.pi+z.pf):0,a0=n?n.a:0;if(Math.abs(a-a0)<.005)return;d.balance=cents(Math.max(0,d.balance+a-a0));if(typeof d.b0==='number'&&isFinite(d.b0)&&d.b0>0)d.b0=cents(d.b0+a-a0);
       if(n){if(a>0){n.a=a;if(z.pf>=.005)n.pf=1;else delete n.pf;}else K.n.splice(K.n.indexOf(n),1);}else K.n.push(Object.assign({d:d.id,ym:M,a,at:localISO()},z.pf>=.005?{pf:1}:{}));});});

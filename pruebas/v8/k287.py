@@ -22,6 +22,9 @@ Estados abiertos como la app (localStorage y recarga, reloj fijo). La prueba la 
               payment didn't cover» con «+₡10,606», arriba del pago, sin horas; «Pagaste en total» sigue en ₡5,000; la fila cabe (sin cortar).
   sin_fecha   tarjeta ₡500,000 al 36 %, pago al mes ₡15,100: el 1 dic el saldo pasa a ₡510,000, el plan no termina y Hoy y Tu plan dicen los textos de
               hoy («Tu pago no cubre los intereses», «son más que tu pago»), sin texto nuevo.
+  h2          (H2, Wil 2 dic 03:42:14Z) la fila sin pagar también suma: «No, me falta pagar», cerrar la pregunta y un pago menor (₡3,000).
+  h7          (H7, Wil 2 dic 03:42:14Z) quitar un pago de octubre con noviembre cerrado rehace octubre y noviembre.
+K287H2=0 (window.__k287h2=false) hace fallar h2 y K287H7=0 (window.__k287h7=false) hace fallar h7.
 Mutante: K287=0 (window.__k287=false al cargar) hace fallar fijo, n2, poliza, deshacer, tarde, dolares e historial. Uso (desde pruebas/):
 CHROME=… python3 v8/k287.py (APPDIR=copia; SOLO=fijo). Usa assert; solo Chromium; no comprobado en iPhone.
 """
@@ -30,7 +33,7 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v7116'))
 import _c116 as C  # noqa: E402
 
-INIT = ('window.__k287=false',) if os.environ.get('K287') == '0' else ()
+INIT = (('window.__k287=false',) if os.environ.get('K287') == '0' else ()) + (('window.__k287h2=false',) if os.environ.get('K287H2') == '0' else ()) + (('window.__k287h7=false',) if os.environ.get('K287H7') == '0' else ())
 D30, D1, E9 = '2026-11-30T10:00:00-06:00', '2026-12-01T10:00:00-06:00', '2027-01-09T10:00:00-06:00'
 LEER = """()=>{const R=plan(),mp=monthPayments(),P=R&&R.ok?planEndQ(S.debts,S.budget,S.method,R,mp):null;
  return {bal:S.debts.map(d=>d.balance),b0:S.debts.map(d=>d.b0==null?null:d.b0),n:(S.k287&&S.k287.n)||null,desde:S.k287?S.k287.desde:null,
@@ -166,6 +169,40 @@ async def tarde(b):
     return R
 
 
+async def h2(b):
+    """H2 (Wil 2 dic 03:42:14Z): con la fila sin pagar también se suma. Fijo con «No, me falta pagar» (all:0), cerrando la pregunta (sin all) y un
+    pago menor de ₡3,000 sin respuesta: el 1 dic se suman los ₡10,605.72 que el pago no cubrió (₡359,129.72; con ₡3,000, ₡361,129.72)."""
+    R = {'errores': []}; inf = {}
+    for nom, total, extra, quiero in (('no', 5000, {'all': 0}, 359129.72), ('cerrar', 5000, {}, 359129.72), ('menor', 3000, {}, 361129.72)):
+        e = est([tarjeta(353524 - total, 353524)], [C.pago('p1', 't1', '2026-11-13', total, interest=0, **extra)])
+        r30, _, e1 = await leer_en(b, e, D30); r1, g1, e2 = await leer_en(b, e, D1)
+        inf[nom] = {'30nov': r30, '1dic': r1}
+        C.ok(R, f'{nom}_suma', r1['bal'] == [quiero] and g1['bal'] == [quiero] and r1['n'] and r1['n'][0]['a'] == 10605.72, [r30, r1])
+        R['errores'] += e1[:3] + e2[:3]
+    R['info'] = inf
+    return R
+
+
+async def h7(b):
+    """H7 (Wil 2 dic 03:42:14Z): deshacer un pago de octubre con noviembre cerrado rehace octubre y noviembre. Tarjeta ₡353,524 al 36 % al
+    empezar octubre, ₡5,000 con ₡0 de interés y «Sí» el 13 oct y el 13 nov. El 1 dic: octubre suma ₡10,605.72 y noviembre ₡10,773.89
+    (3 % de ₡359,129.72); saldo ₡364,903.61. Se quita el pago de octubre (saldo + ₡5,000): octubre ya no suma y noviembre suma ₡10,605.72
+    (3 % de ₡353,524): saldo ₡359,129.72. Sin H7 noviembre quedaba en ₡10,773.89 (saldo ₡359,297.89)."""
+    R = {'errores': []}
+    e = est([tarjeta(343524, 353524)], [C.pago('p0', 't1', '2026-10-13', 5000, interest=0, all=1), C.pago('p1', 't1', '2026-11-13', 5000, interest=0, all=1)])
+    e['k287'] = {'desde': '2026-10', 'n': [], 's': {}}
+    ctx, pg, errs = await abrir(b, e, D1)
+    a = await pg.evaluate(LEER)
+    await pg.evaluate("()=>{S.payments=S.payments.filter(p=>p.id!=='p0');S.debts[0].balance=cents(S.debts[0].balance+5000);save();}")
+    d = await pg.evaluate(LEER); g = await pg.evaluate(GUARDADO); await ctx.close()
+    nota = lambda r, ym: [n['a'] for n in (r['n'] or []) if n['ym'] == ym]
+    R['info'] = {'antes': a, 'despues': d}
+    C.ok(R, 'antes_dos_meses', a['bal'] == [364903.61] and nota(a, '2026-10') == [10605.72] and nota(a, '2026-11') == [10773.89], a)
+    C.ok(R, 'despues_rehace_noviembre', d['bal'] == [359129.72] and g['bal'] == [359129.72] and nota(d, '2026-10') == [] and nota(d, '2026-11') == [10605.72], d)
+    R['errores'] += errs[:3]
+    return R
+
+
 async def dolares(b):
     R = {'errores': []}
     e = est([tarjeta(990, 1000, apr=30, mn=30)], [C.pago('p1', 't1', '2026-11-13', 10, interest=0, all=1)], budget=60, cur='$')
@@ -239,4 +276,4 @@ async def sin_fecha(b):
 
 if __name__ == '__main__':
     C.correr([('fijo', fijo), ('n2', n2), ('poliza', poliza), ('mano_antes', mano_antes), ('mano_despues', mano_despues), ('deshacer', deshacer),
-              ('tarde', tarde), ('dolares', dolares), ('desde', desde), ('onb', onb), ('historial', historial), ('sin_fecha', sin_fecha)], 'k287')
+              ('tarde', tarde), ('dolares', dolares), ('desde', desde), ('onb', onb), ('historial', historial), ('sin_fecha', sin_fecha), ('h2', h2), ('h7', h7)], 'k287')
