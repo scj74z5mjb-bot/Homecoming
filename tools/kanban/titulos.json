@@ -522,5 +522,7 @@
  "K325": "P194: el candado mira solo LEGAL_DIA",
  "K326": "P194: la medianoche no dice qué hacer",
  "K327": "P194: subida_fecha.py sin DIA_DE_SUBIDA=1 en K156 y correr_todas",
- "K328": "K233: igual_color_cifras deja 30 diferencias sin sección"
+ "K328": "K233: igual_color_cifras deja 30 diferencias sin sección",
+ "K329": "K287 D2: deshacer el único pago esconde la fila de los intereses",
+ "K330": "K287 H9: el mismo número escrito no cuenta como saldo a mano"
 }

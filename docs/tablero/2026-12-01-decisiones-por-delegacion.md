@@ -46,3 +46,4 @@ Criterio: la matemática impecable aunque atrase; lo demás, equilibrio; las mej
 ## Tercera delegación
 
 - TERCERA DELEGACIÓN (Wil 2 dic 06:30:55Z, «Voy a dormir, toma el timón, adiós», cmsg_0133ZathTTJuAGqCPyYETvPGSyCefLGwb5SFsAYNTciFRz). Vale hasta que Wil vuelva a escribir. Lectura de la directora, dicha a Wil: decide el orden del trabajo, qué hilo revisa qué, y arreglos de error que una regla votada ya cubre (con cruce de Tablero). NO decide reglas de cálculo, textos nuevos, «después de la beta», ni subir a beta-prueba o main. Si un voto no nombra un caso, no se llena con lectura: lo mide Revisión y va a Wil en UNA tanda de tarjetas al volver.
+- 2 dic 06:59Z (12:59 a. m. CR), decisión de orden de la directora por la tercera delegación: K287 (con K310) pasa a la Revisión de matemática en xhigh, con la referencia v3 bro5m1 c48d82c8 contra la app en bad67a81 (225 de 226). Cómo se deshace: se detiene ese hilo; no cambia código.
