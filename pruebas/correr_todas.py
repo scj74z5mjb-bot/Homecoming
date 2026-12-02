@@ -98,6 +98,8 @@ def correr(item, salida, tope):
     fuente = open(os.path.join(AQUI, nombre), errors='replace').read() if os.path.exists(os.path.join(AQUI, nombre)) else ''
     usa_assert = 'assert' in fuente or 'sys.exit(1)' in fuente or 'exit(1)' in fuente
     estado = 'pasa' if code == 0 and usa_assert else ('ver' if code == 0 else 'falla')
+    if nombre == 'v8/subida_fecha.py' and env.get('DIA_DE_SUBIDA') != '1' and estado == 'pasa':
+        estado = 'ver'  # spec 6v8.10, quinta vuelta, c: sin DIA_DE_SUBIDA=1 no mira que la fecha sea la de hoy; el día de la subida, la lista va con DIA_DE_SUBIDA=1
     if code == 0 and re.search(r'\bFAIL|\bFALLA\b|Traceback', txt):
         estado = 'ver'
     r = {'prueba': nombre + (' (letra angosta)' if env_extra else ''), 'codigo': code, 'segundos': seg, 'estado': estado, 'vieja': nombre in viejas(),
