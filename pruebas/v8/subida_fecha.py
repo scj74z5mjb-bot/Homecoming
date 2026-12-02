@@ -1,13 +1,15 @@
 """P194, control del día de la subida (Revisión 3, 1 dic, hallazgo 3): que la beta no salga con «[fecha]».
-Se corre ese día, después de herramientas/fecha_legal.py AAAA-MM-DD y antes de subir el caché (K156), junto a P137. Hasta ese día FALLA a propósito.
+Se corre ese día con DIA_DE_SUBIDA=1, después de herramientas/fecha_legal.py AAAA-MM-DD y antes de subir el caché (K156), junto a P137. Hasta ese día FALLA a propósito.
 Mide, sobre la carpeta de la app (APPDIR, por defecto app/ de la rama):
   dia      `const LEGAL_DIA = 'AAAA-MM-DD';` una vez en index.html y la misma en v8/js/51-legal.js (la fuente de la capa)
   capa     herramientas/armar_v8.py --comprobar sale con 0
   paginas  privacidad.html, terminos.html, privacy.html y terms.html, abiertas en Chromium: ningún «[fecha]» ni «[date]» a la vista y el pie es la
            fecha de LEGAL_DIA escrita según el idioma («Versión del 4 de diciembre de 2026» / «Version of December 4, 2026»)
   hoja     la hoja «Privacidad y términos» en español y en inglés dice esa fecha, sin «[fecha]»
-  hoy      (Revisión 3, tercera vuelta, hallazgo 10; Wil: «La del día que sale la beta») LEGAL_DIA es el día de hoy en Costa Rica (UTC−6).
-           HOY=AAAA-MM-DD cambia «hoy» solo para probar esta prueba. Sin fecha, los mensajes dicen «sin fecha» (hallazgo 14).
+  hoy      (Revisión 3, tercera vuelta, hallazgo 10; Wil: «La del día que sale la beta») con DIA_DE_SUBIDA=1, LEGAL_DIA es el día de hoy en
+           Costa Rica (UTC−6). Sin esa perilla (cuarta vuelta, b: los días después de la subida), LEGAL_DIA es un día que no pasa de hoy: así la
+           prueba no falla desde el día siguiente ni invita a correr la herramienta otra vez. HOY=AAAA-MM-DD cambia «hoy» solo para probar esta
+           prueba; la salida lo dice. Sin fecha, los mensajes dicen «sin fecha» (hallazgo 14).
 No se engaña con un rearmado: si la capa borra LEGAL_DIA, falla «dia» (la cuenta tiene que ser 1, no 0). Usa assert; solo Chromium.
 Uso (desde pruebas/): CHROME=… python3 v8/subida_fecha.py
 """
@@ -39,7 +41,10 @@ async def main():
     ok(r.returncode == 0, f'capa: armar_v8.py --comprobar salió con {r.returncode}: {(r.stdout + r.stderr).strip()[-150:]}')
     hoy = os.environ.get('HOY') or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).date().isoformat()
     dia = '-'.join(mi[0]) if mi else None
-    ok(dia == hoy, f'hoy: LEGAL_DIA es {dia or "sin fecha"} y hoy en Costa Rica es {hoy}')
+    if os.environ.get('DIA_DE_SUBIDA') == '1':
+        ok(dia == hoy, f'hoy: LEGAL_DIA es {dia or "sin fecha"} y hoy en Costa Rica es {hoy} (DIA_DE_SUBIDA=1)')
+    else:
+        ok(dia is not None and dia <= hoy, f'hoy: LEGAL_DIA es {dia or "sin fecha"}; tiene que ser un día que no pasa de hoy en Costa Rica ({hoy})')
     if mi:
         y, m, d = mi[0]; f_es, f_en = f'{int(d)} de {ES[int(m) - 1]} de {y}', f'{EN[int(m) - 1]} {int(d)}, {y}'
     else:
@@ -59,7 +64,7 @@ async def main():
             t = await pg.evaluate("()=>{const e=document.querySelector('.lg-ver');return e?e.textContent.trim():null}")
             ok(t == f'{pre} {fe}', f'hoja {lang}: «{t}», quiero «{pre} {fe}»'); ok(not errs, f'hoja {lang}: errores de consola {errs[:2]}'); await ctx.close()
         await b.close()
-    print(f'subida_fecha: {n - len(fallas)} de {n}')
+    print(f'subida_fecha: {n - len(fallas)} de {n}' + (' (DIA_DE_SUBIDA=1)' if os.environ.get('DIA_DE_SUBIDA') == '1' else '') + (f' (HOY={hoy} a mano)' if os.environ.get('HOY') else ''))
     for x in fallas: print('FALLA', x)
     assert not fallas, 'no se sube con la fecha sin poner'
 

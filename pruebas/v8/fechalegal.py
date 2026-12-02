@@ -15,10 +15,15 @@ herramientas/fecha_legal.py se corre en una copia de la app (nunca en app/):
   hoy        (tercera vuelta, hallazgos 10 y 11) sin FECHA_LEGAL_OTRO_DIA: con ayer en Costa Rica y con 0001-01-01 no escribe nada y lo dice;
              con hoy en Costa Rica escribe, y al terminar nombra v8/subida_fecha.py y v8/terms-en.cjs
   enlace_v8  (tercera vuelta, hallazgo 12) z/app copia entera con z/v8 enlazado a otra v8/: no escribe nada, ni z/app ni la v8/ del enlace
-Mutantes: MUTANTE=1 escribe la fecha en español también en inglés (hace fallar diciembre y setiembre); MUTANTE=2 deja
-v8/js/51-legal.js sin P194, como estaba hasta el 1 dic (hace fallar rearmado); MUTANTE=3 corre la herramienta sin la regla de la
-carpeta «app» (hace fallar otra_copia); MUTANTE=4 sin la regla del día de hoy (hace fallar hoy); MUTANTE=5 sin realpath sobre v8/
-(hace fallar enlace_v8). Las demás corridas de la herramienta llevan FECHA_LEGAL_OTRO_DIA=1, porque usan fechas fijas.
+  candado    (cuarta vuelta, a) con la fecha ya puesta y sin FECHA_LEGAL_TEXTO_NUEVO: otro día no escribe nada (ningún archivo cambia) y nombra la
+             perilla; el mismo día sí corre; con la perilla, otro día escribe
+  enlaces    (cuarta vuelta, c; las variantes del revisor) en copias enteras: la capa 51-legal.js enlazada a la de otra copia, index.html con un
+             enlace duro, privacy.html enlazado: no escribe nada, ni en la copia ni en el archivo del otro lado
+Mutantes: MUTANTE=1 escribe la fecha en español también en inglés (falla diciembre, setiembre y rearmado); MUTANTE=2 deja v8/js/51-legal.js
+sin P194, como estaba hasta el 1 dic (falla diciembre, setiembre, rearmado, otra_copia, hoy, candado y enlaces); MUTANTE=3 corre la herramienta sin la regla de la
+carpeta «app» (falla otra_copia); MUTANTE=4 sin la regla del día de hoy (falla hoy); MUTANTE=5 sin realpath sobre v8/ ni la regla de cada archivo (falla enlace_v8 y enlaces);
+MUTANTE=6 sin el candado (falla candado); MUTANTE=7 sin la regla de cada archivo (falla enlaces).
+Las demás corridas de la herramienta llevan FECHA_LEGAL_OTRO_DIA=1 y FECHA_LEGAL_TEXTO_NUEVO=1, porque usan fechas fijas sobre la misma copia.
 Uso (desde pruebas/): CHROME=… python3 v8/fechalegal.py   (APPDIR=carpeta de la app). Usa assert; solo Chromium; no comprobado en iPhone.
 """
 import datetime, os, re, shutil, subprocess, sys, tempfile
@@ -38,7 +43,7 @@ os.makedirs(os.path.join(TMP, 'herramientas')); shutil.copy(os.path.join(RAIZ, '
 CAPA = os.path.join(TMP, 'v8', 'js', '51-legal.js')
 if MUT == '2':
     s = open(CAPA, encoding='utf-8').read(); i = s.index('  const LEGAL_DIA = null;'); j = s.index('\n', s.index('const legalFecha', i)) + 1
-    s2 = s[:i] + s[j:]; s2 = s2.replace("${t('lg_ver', { date: legalFecha() })}", "${t('lg_ver', { date: LEGAL_FECHA })}")
+    s2 = s[:i] + s[j:]; s2 = s2.replace("${t('lg_ver', { date: legalFecha() })}", "${t('lg_ver', { date: LEGAL_MARCA })}")
     assert s2 != s and 'LEGAL_DIA' not in s2, 'el mutante 2 no aplicó'
     open(CAPA, 'w', encoding='utf-8').write(s2)
 if MUT == '1':
@@ -67,15 +72,21 @@ if MUT == '3':
     h = open(HERR, encoding='utf-8').read(); k = "    if os.path.basename(app) != 'app':"
     assert h.count(k) == 1, 'el mutante 3 no aplicó'
     h = h.replace(k, "    if False:"); HERR = os.path.join(TMP, 'herramientas', 'fecha_legal_m3.py'); open(HERR, 'w', encoding='utf-8').write(h)
-if MUT in ('4', '5'):
-    h = open(HERR, encoding='utf-8').read(); k = {'4': "    if d != hoy and os.environ.get('FECHA_LEGAL_OTRO_DIA') != '1':", '5': "    if os.path.realpath(v8) != v8:"}[MUT]
+if MUT in ('4', '5', '6', '7'):
+    h = open(HERR, encoding='utf-8').read(); k = {'4': "    if d != hoy and os.environ.get('FECHA_LEGAL_OTRO_DIA') != '1':", '5': "    if os.path.realpath(v8) != v8:",
+                                                  '6': "    if otros and os.environ.get('FECHA_LEGAL_TEXTO_NUEVO') != '1':",
+                                                  '7': "        if os.path.realpath(p) != p or os.stat(p).st_nlink != 1:"}[MUT]
     assert h.count(k) == 1, f'el mutante {MUT} no aplicó'
-    h = h.replace(k, "    if False:"); HERR = os.path.join(TMP, 'herramientas', f'fecha_legal_m{MUT}.py'); open(HERR, 'w', encoding='utf-8').write(h)
+    h = h.replace(k, k[:len(k) - len(k.lstrip())] + "if False:")
+    if MUT == '5':   # sin ninguna regla de enlaces: desde la cuarta vuelta, c, la regla de cada archivo también ve v8/ enlazado
+        k7 = "        if os.path.realpath(p) != p or os.stat(p).st_nlink != 1:"; assert h.count(k7) == 1, 'el mutante 5 no aplicó'; h = h.replace(k7, "        if False:")
+    HERR = os.path.join(TMP, 'herramientas', f'fecha_legal_m{MUT}.py'); open(HERR, 'w', encoding='utf-8').write(h)
 
 
-def poner(dia, carpeta=COPIA, cwd=None, otro_dia=True):
-    env = dict(os.environ); env.pop('FECHA_LEGAL_OTRO_DIA', None)
+def poner(dia, carpeta=COPIA, cwd=None, otro_dia=True, nuevo=True):
+    env = dict(os.environ); env.pop('FECHA_LEGAL_OTRO_DIA', None); env.pop('FECHA_LEGAL_TEXTO_NUEVO', None)
     if otro_dia: env['FECHA_LEGAL_OTRO_DIA'] = '1'
+    if nuevo: env['FECHA_LEGAL_TEXTO_NUEVO'] = '1'
     r = subprocess.run([sys.executable, HERR, dia] + ([carpeta] if carpeta else []), capture_output=True, text=True, cwd=cwd, env=env)
     return r.returncode, (r.stdout + r.stderr).strip()[-300:]
 
@@ -179,10 +190,39 @@ async def enlace_v8(b):
     return {'herramienta': [code, out], 'ok_no_escribe': code != 0 and 'No escribí nada' in out, 'ok_nada_cambio': igual}
 
 
+async def candado(b):
+    poner('2026-11-20')   # la fecha puesta, como el día de la subida
+    antes, antes_capa = _fs(COPIA), open(CAPA, encoding='utf-8').read()
+    c1, o1 = poner('2026-11-27', nuevo=False)
+    igual = _fs(COPIA) == antes and open(CAPA, encoding='utf-8').read() == antes_capa
+    c2, o2 = poner('2026-11-20', nuevo=False)
+    c3, o3 = poner('2026-11-27')
+    puesto = open(os.path.join(COPIA, 'index.html'), encoding='utf-8').read().count("const LEGAL_DIA = '2026-11-27';") + open(CAPA, encoding='utf-8').read().count("const LEGAL_DIA = '2026-11-27';")
+    return {'otro_dia': [c1, o1], 'mismo_dia': [c2, o2], 'con_perilla': [c3, o3],
+            'ok_otro_dia_no_escribe': c1 != 0 and 'No escribí nada' in o1 and 'FECHA_LEGAL_TEXTO_NUEVO=1' in o1, 'ok_nada_cambio': igual,
+            'ok_mismo_dia_corre': c2 == 0, 'ok_con_perilla_escribe': c3 == 0 and puesto == 2}
+
+
+async def enlaces(b):
+    R = {}
+    def copia(nombre):
+        z = os.path.join(TMP, 'enl-' + nombre); shutil.copytree(COPIA, os.path.join(z, 'app')); shutil.copytree(os.path.join(TMP, 'v8'), os.path.join(z, 'v8')); return z
+    otra = copia('otra')   # el otro lado de cada enlace
+    for nombre, rel in (('capa_enlazada', os.path.join('v8', 'js', '51-legal.js')), ('index_enlace_duro', os.path.join('app', 'index.html')), ('privacy_enlazado', os.path.join('app', 'privacy.html'))):
+        z = copia(nombre); p = os.path.join(z, rel); os.unlink(p)
+        (os.link if nombre == 'index_enlace_duro' else os.symlink)(os.path.join(otra, rel), p)
+        fs = lambda: {**_fs(os.path.join(z, 'app')), 'capa': open(os.path.join(z, 'v8', 'js', '51-legal.js'), encoding='utf-8').read(),
+                      'otra': _fs(os.path.join(otra, 'app')), 'otra_capa': open(os.path.join(otra, 'v8', 'js', '51-legal.js'), encoding='utf-8').read()}
+        antes = fs(); code, out = poner('2026-11-14', os.path.join(z, 'app'))
+        R[nombre] = [code, out]
+        R[f'ok_{nombre}_no_escribe'] = code != 0 and 'No escribí nada' in out and fs() == antes
+    return R
+
+
 if __name__ == '__main__':
     try:
         C.correr([('marcada', marcada), ('diciembre', caso('2026-12-04', '4 de diciembre de 2026', 'December 4, 2026')),
                   ('setiembre', caso('2026-09-15', '15 de setiembre de 2026', 'September 15, 2026')),
-                  ('rearmado', rearmado), ('otra_copia', otra_copia), ('hoy', hoy), ('enlace_v8', enlace_v8)], 'fechalegal')
+                  ('rearmado', rearmado), ('otra_copia', otra_copia), ('hoy', hoy), ('enlace_v8', enlace_v8), ('candado', candado), ('enlaces', enlaces)], 'fechalegal')
     finally:
         shutil.rmtree(TMP, ignore_errors=True)

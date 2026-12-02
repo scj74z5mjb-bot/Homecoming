@@ -4,14 +4,17 @@ Uso (desde la raíz del repo): python3 herramientas/fecha_legal.py AAAA-MM-DD [c
 - app/index.html y su fuente v8/js/51-legal.js: LEGAL_DIA = 'AAAA-MM-DD' (la hoja la escribe con date_long del idioma de la app).
   Las dos a la vez, así `herramientas/armar_v8.py --comprobar` sigue en 0 y un rearmado no borra la fecha (Revisión 3, 1 dic, hallazgo 1).
 - privacidad.html y terminos.html: «Versión del 1 de diciembre de 2026»; privacy.html y terms.html: «Version of December 1, 2026».
-  Los meses son los de month_names de la app (español con «setiembre»). Se puede correr otra vez con otra fecha.
+  Los meses son los de month_names de la app (español con «setiembre»).
+- Con la fecha ya puesta (LEGAL_DIA con un día en index.html o en la capa) no escribe nada: la fecha de la política no se mueve sola después de la
+  subida (cuarta vuelta, a). Solo cambia con un texto nuevo de la política: FECHA_LEGAL_TEXTO_NUEVO=1. Con el mismo día puede correr otra vez.
+- Cada uno de los seis archivos tiene que ser él mismo: realpath igual a su ruta y sin enlaces duros (nlink 1); si no, no escribe ninguno (cuarta vuelta, c).
 - Revisa los seis archivos antes de escribir: si uno no calza, no escribe ninguno (hallazgo 4).
 - La carpeta tiene que llamarse app (se mira con realpath): con una copia o un enlace con otro nombre no escribe nada (segunda vuelta, hallazgo 6).
 - v8/ tiene que estar al lado de app sin enlaces (realpath también sobre v8/): si es un enlace a otra carpeta no escribe nada (tercera vuelta, hallazgo 12).
 - El día tiene que ser el de hoy en Costa Rica (UTC−6): con otro día no escribe nada (tercera vuelta, hallazgo 10). Las pruebas que usan
   fechas fijas lo piden con FECHA_LEGAL_OTRO_DIA=1; el día de la subida no se usa.
-Después hay que subir el caché de app/sw.js (regla 3) y correr pruebas/v8/subida_fecha.py, pruebas/v8/fechalegal.py, pruebas/v8/legal.cjs,
-pruebas/v8/terms-en.cjs y herramientas/armar_v8.py --comprobar (tercera vuelta, hallazgo 11).
+Después, en este orden (6v8.10; tercera vuelta, hallazgo 11; cuarta vuelta, d): DIA_DE_SUBIDA=1 pruebas/v8/subida_fecha.py, pruebas/v8/fechalegal.py,
+pruebas/v8/legal.cjs, pruebas/v8/terms-en.cjs y herramientas/armar_v8.py --comprobar, y al final subir el caché de app/sw.js (regla 3, K156).
 """
 import datetime, os, re, sys
 
@@ -42,19 +45,29 @@ def main():
     for f, pre, txt in (('privacidad.html', 'Versión del', es), ('terminos.html', 'Versión del', es), ('privacy.html', 'Version of', en), ('terms.html', 'Version of', en)):
         tareas.append((os.path.join(app, f), r'<p class="ver">' + re.escape(pre) + r' [^<]*(?:<span class="ph">[^<]*</span>)?</p>', f'<p class="ver">{pre} {txt}</p>', f'el pie «{pre} …»'))
     listos, malos = [], []
+    puestos = set()
     for p, pat, nuevo, que in tareas:
         if not os.path.isfile(p):
             malos.append(f'{p}: no existe'); continue
+        if os.path.realpath(p) != p or os.stat(p).st_nlink != 1:  # cuarta vuelta, c (arreglo probado por el revisor de Revisión 3)
+            malos.append(f'{p}: es un enlace o tiene enlaces duros (realpath {os.path.realpath(p)}, nlink {os.stat(p).st_nlink})'); continue
         s = open(p, encoding='utf-8').read()
+        if que == 'LEGAL_DIA':
+            puestos.update(re.findall(r"const LEGAL_DIA = '(\d{4}-\d{2}-\d{2})';", s))
         s2, n = re.subn(pat, lambda m: nuevo, s)
         if n != 1:
             malos.append(f'{p}: {que} aparece {n} veces (tiene que ser 1)'); continue
         listos.append((p, s2))
     if malos:
         sys.exit('No escribí nada:\n  ' + '\n  '.join(malos))
+    otros = sorted(puestos - {d.isoformat()})
+    if otros and os.environ.get('FECHA_LEGAL_TEXTO_NUEVO') != '1':  # cuarta vuelta, a: la fecha de la subida no se mueve por accidente
+        sys.exit(f'No escribí nada: la fecha legal ya está puesta ({", ".join(otros)}). Es la del día que salió la beta y solo cambia con un texto nuevo '
+                 'de la política; para eso: FECHA_LEGAL_TEXTO_NUEVO=1.')
     for p, s2 in listos:
         open(p, 'w', encoding='utf-8').write(s2)
     print(f'fecha {d.isoformat()}: «{es}» / «{en}» en', ', '.join(p for p, _ in listos))
-    print('Falta: subir el caché de app/sw.js y correr pruebas/v8/subida_fecha.py, pruebas/v8/fechalegal.py, pruebas/v8/legal.cjs, pruebas/v8/terms-en.cjs y herramientas/armar_v8.py --comprobar')
+    print('Falta, en este orden: DIA_DE_SUBIDA=1 pruebas/v8/subida_fecha.py, pruebas/v8/fechalegal.py, pruebas/v8/legal.cjs, pruebas/v8/terms-en.cjs, '
+          'herramientas/armar_v8.py --comprobar y, al final, subir el caché de app/sw.js')
 
 main()
