@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 93 filas abiertas o en curso.
+Total: 92 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,15 +13,13 @@ Total: 93 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (64)
+## App · constructor v8 (61)
+- K338: Huecos de la xhigh final de K287 (3 a, 3 d, caso con póliza), sin tarjeta
 - K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
-- K329: K287 D2: deshacer el único pago esconde la fila de los intereses
 - K336: P194: ningún paso mide HEAD; orden caché contra u4_contanos
 - K337: P194: bajas de la séptima vuelta
 - K333: P194: menores de la quinta vuelta
-- K310: K287 H3, la hora: votado y (a') aprobado; falta el código
 - K315: v7109test p4_saldos falla con K287 prendido
-- K292: Textos de la fila del historial de K287 (votados ES, EN y póliza; falta medir a 440)
 - K304: K266: 7 de 9 partes sin prueba
 - K302: K261 H5: no siempre guarda el monto más chico (11 de 300)
 - K301: K261 H-A: aviso falso con un `to` viejo
@@ -30,7 +28,6 @@ Total: 93 filas abiertas o en curso.
 - K270: k003 falla contra la v7.82
 - K271: v760d x6-01 falla (aire del paso 5 con dos cuotas)
 - K276: ysicuotas falla en 6 de «Gasto sorpresa» (orden del texto)
-- K277: «Terminás» en el mes pasado si la base del mes suma 0 (H-A de K264)
 - K278: la cajita del paso 5 nombra otra deuda que «La próxima» de Tu lista (A2 de K252)
 - K279: K257: borde de los céntimos del aviso «la deuda sube»
 - K257: «Subí el pago y ahorrás» sin que un pago más alto baje el interés (solo con el interés editado a mano)
@@ -90,7 +87,7 @@ Total: 93 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (10)
+## Directora (11)
 
 - K303: K266: «Terminás» sin la respuesta por dentro (para después, espera a Wil)
 - K290: Qué falta para publicar en main, con fuente
@@ -101,7 +98,8 @@ Total: 93 filas abiertas o en curso.
 - K262: El paso 4 y el paso 5 de Armá tu plan pueden nombrar deudas distintas
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
-- K331: Paso 2 con todo en ₡0: «este mes» nombra el mes anterior
+- K331: Paso 2 con todo en ₡0: el mes que nombra (con K277 unida); tarjeta a Wil
+- K330: K287 H9: el mismo número escrito no cuenta como saldo a mano; tarjeta a Wil
 
 ## Wil (6)
 
@@ -121,11 +119,10 @@ Total: 93 filas abiertas o en curso.
 - K224: Hallazgos chicos de la tanda 13
 
 
-## Revisión (5)
+## Revisión (4)
 - K335: Pago de la bienvenida sin deuda sale como «Deuda que quitaste»
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
-- K330: K287 H9: el mismo número escrito no cuenta como saldo a mano
 - K334: K233: la tarjeta «última cuota este mes» de Hoy no aparece en la v8
 
 
