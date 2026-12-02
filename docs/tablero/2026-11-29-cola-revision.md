@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 11:42Z:** punta 0c8548f5. K344: Revisión 3 recibe el relleno del teclado, las VIEJAS contra sus votos, v734 y hoytest; el resto sigue con el Constructor. K345 «cumple» en Revisión 3; espera a su revisor independiente. Total sin cambio.
 - **2 dic 11:26Z:** Revisión 3 entregó K233 y K265 con revisores. K265 hecha. K233 pasa de la A a la B (espera K348). Entran K348 y K349 a la B. Total 29 de 96.
 - **2 dic 11:14Z:** la Revisión de matemática entregó K338 y K340 con revisor: hechas, salen de la A. Entra K347 a la B. Punta 431da462: K345 construida, pasa de la B a la A (Revisión 3, con K342). Total 28 de 95.
 - **2 dic 11:05Z:** punta de lni42k 80152ad4. K342 construida, pasa de la B a la A (Revisión 3, con reel.py). Total 29 de 96.
