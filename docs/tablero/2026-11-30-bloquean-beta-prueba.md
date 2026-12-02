@@ -33,7 +33,7 @@ Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no
 | K225 | v7602test: «Lo de más» del paso 5 mide 53 px y la prueba pide 48 o menos. Ya fallaba en ff4fadd1. La directora la pone para la corrida de cierre (4:52 a. m.). | El Constructor |
 | K252 | A y B arreglados (la Revisión de matemática, xhigh, 8:38 a. m.). No cierra hasta K278 (A2). | El Constructor (K278), después la Revisión de matemática |
 
-| K301 | K261 H-A: aviso falso con un `to` viejo (₡16,400, termina en diciembre). Arreglo de error (116-Q56 y 116-Q57), junto con K298. | El Constructor, después Revisión 3 |
+| K301 | K261 H-A: aviso falso con un `to` viejo (₡16,400, termina en diciembre). Arreglo de error (116-Q56 y 116-Q57), solo el camino (a), junto con K298. | El Constructor, después Revisión 3 |
 | K300 | k261.py: faltan m13 y el caso del `to` viejo (Revisión 3, 6:58 p. m.). | El Constructor |
 ## 1. Revisión revisa (3 de 52)
 
@@ -146,7 +146,7 @@ Wil tocó «Apruebo menos esas cuatro» a las 2:19 p. m. (según la directora; l
 ## Sin aclarar (1)
 
 No se dijo si frena la subida:
-- K302: K261 H5, «Cambiar mi pago» a veces no guarda el monto más chico. Espera el cruce de la directora.
+- K302: K261 H5, «Cambiar mi pago» a veces no guarda el monto más chico. Espera la medida de Revisión 3 (X de Y, peor caso, letra de 116-Q56); después decide la directora: arreglo, tarjeta o lista.
 
 
 ## Cuenta
