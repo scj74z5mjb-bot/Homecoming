@@ -90,9 +90,8 @@ Total: 93 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (11)
+## Directora (10)
 
-- K309: K287 HA: retirada por Wil, caso no posible en CR (espera cruce)
 - K320: K261: «Terminás» dice «este mes» con un pago sin respuesta
 - K303: K266: «Terminás» sin la respuesta por dentro (para después, espera a Wil)
 - K290: Qué falta para publicar en main, con fuente
@@ -104,8 +103,9 @@ Total: 93 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (5)
+## Wil (6)
 
+- K309: K287 HA: propuesta para después de la beta (campo de póliza), espera a Wil
 - K310: K287 H3: saldo a mano el mismo día del pago (tarjeta)
 - K289: Comprar el dominio antes de invitar gente
 

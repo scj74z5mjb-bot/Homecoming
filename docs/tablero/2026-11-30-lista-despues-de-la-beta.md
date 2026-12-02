@@ -126,6 +126,7 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 ## Candidatas nuevas (propuesta de la directora, esperan las palabras de Wil)
 
 - K303 (2 dic 01:55Z): nota 1 de K266. «Terminás» del paso 5 cuenta por dentro sin la respuesta lo pagado a deudas quitadas; no se ve en pantalla (588 de 588).
+- **K309** (2 dic 05:36Z): HA de K287. «Ya pagué» propone la póliza primero; el caso solo sale si la persona escribe ₡0 en «Pólizas y cargos incluidos». Propuesta de la directora: que el campo no acepte menos que la póliza del mes. No entra sin las palabras de Wil.
 
 ## Cómo se cuenta
 
