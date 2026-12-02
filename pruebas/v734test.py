@@ -42,7 +42,8 @@ async def main():
     await pg.evaluate("S.essentials=0;save();render()"); await w(pg)
     t0=await pg.inner_text('#moneyCard'); R['no_ess_asks']='Anotá lo básico' in t0 and not await pg.evaluate("!!document.getElementById('mnDay')")   # v7.66 · 6o.1 C5: sin lo básico no hay «Por día» (antes mnWeek)
     await pg.evaluate("S.essentials=1400000;save();render()"); await w(pg)
-    t1=await pg.inner_text('#moneyCard'); R['short_no_week']='no alcanza por' in t1.lower() and not await pg.evaluate("!!document.getElementById('mnDay')") and 'Por semana' not in await pg.inner_text('#payOrder')
+    t1=await pg.evaluate("(document.querySelector('.cr-franja')||document.getElementById('moneyCard')).innerText")   # K344: en la v8 «No alcanza por» va arriba del número, en la franja y fuera de #moneyCard (fila 35 punto 4 c, Wil 14 nov 09:08:48Z)
+    R['short_no_week']='no alcanza por' in t1.lower() and not await pg.evaluate("!!document.getElementById('mnDay')") and 'Por semana' not in await pg.inner_text('#payOrder')
     R['errors_cases']=errs; await ctx.close()
 
     # 3) el orden: los ✓ salen de lo anotado y tocar no cambia números
