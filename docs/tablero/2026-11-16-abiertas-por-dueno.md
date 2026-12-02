@@ -92,7 +92,7 @@ Total: 93 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (9)
+## Directora (10)
 
 - K303: K266: «Terminás» sin la respuesta por dentro (para después, espera a Wil)
 - K290: Qué falta para publicar en main, con fuente
@@ -103,6 +103,7 @@ Total: 93 filas abiertas o en curso.
 - K262: El paso 4 y el paso 5 de Armá tu plan pueden nombrar deudas distintas
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
+- K331: Paso 2 con todo en ₡0: «este mes» nombra el mes anterior
 
 ## Wil (5)
 
