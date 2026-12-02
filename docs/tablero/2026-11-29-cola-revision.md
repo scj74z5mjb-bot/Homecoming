@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 07:26Z:** Revisión 3 midió K322: unida a K169 (después de la beta). Entra K335 a la A (Revisión 3, después de K334). Total igual.
 - **2 dic 07:15Z:** orden de Revisión 3 (la directora): K322, la revisión de K233, K334. K332 (P194 sexta vuelta): Revisión 3 dice que ya no frena nada (07:14:34Z); falta su revisor independiente. El Constructor: K265, después K240 Q4, K304 al final (decisión de orden).
 - **2 dic 07:13Z:** K233 subida (be041d48), pasa a la A (Revisión 3). K328 hecha. Entra K334 a la A (Revisión 3, después de K322). Total 32 de 94.
 - **2 dic 07:12Z:** la Revisión de matemática entregó K298 en xhigh: cumple; sale de la A (galería). El caso de ₡1 menos es K169 (después). Total 31 de 94.
@@ -171,7 +172,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
 - **K261** (2 dic 04:39Z, cuarta vuelta: K298, K305 y K306 cumplen): espera K298 y K302 en la xhigh y K301 en la galería.
-- **K322** (2 dic 05:15Z, sin aclarar): Revisión 3 lo mide por pantalla cuando termine la quinta vuelta de P194 (decisión de orden de la directora, 07:02Z; la Revisión de matemática no lo tenía).
+- **K335** (2 dic 07:26Z, sin aclarar): Revisión 3, después de K334; primero, si se llega desde la app.
 - **K315** (2 dic 05:08Z, v7109test mide K287 en 63e8b54f): la Revisión de matemática, con K287; decide el punto 5 (base v7.108).
 - **K287 y K310** (2 dic 06:59Z, referencia v3 bro5m1 c48d82c8 contra bad67a81: 225 de 226): la Revisión de matemática en xhigh (decisión de orden de la directora, tercera delegación).
 - **K233** (2 dic 07:13Z, be041d48: igual_color forma b e igual_color_cifras atribuidas): Revisión 3.

@@ -121,7 +121,7 @@ Total: 93 filas abiertas o en curso.
 
 
 ## Revisión (5)
-- K322: K302: con ₡1 menos, «Terminás» y una fila se contradicen (16 de 282)
+- K335: Pago de la bienvenida sin deuda sale como «Deuda que quitaste»
 - K268: K264, medir los casos de F2 de la bienvenida
 - K264: «Terminás» un mes antes cuando el pago queda a menos de ₡1 de los mínimos redondeados de la base
 - K330: K287 H9: el mismo número escrito no cuenta como saldo a mano
