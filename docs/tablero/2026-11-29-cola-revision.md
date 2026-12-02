@@ -6,16 +6,16 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 32 de 83 abiertas esperan un informe de Revisión.**
+**Total: 33 de 83 abiertas esperan un informe de Revisión.**
 - 6 la tienen como lo próximo.
-- 25 la tienen después de otro paso.
+- 26 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
-- **2 dic 00:50Z:** Wil votó K296 «No sumar por ahora»: pasa a después de la beta (no estaba en la cola). Total 32 de 83.
+- **2 dic 00:50Z:** Wil votó K296 «No sumar por ahora» (después de la beta), K295 «Medir primero» y K298 «Guardar lo escrito y preguntar»; K298 entra a la B (el Constructor, después Revisión 3). Total 33 de 83.
 - **2 dic 00:26Z:** K297, K299 y K300 hechos (lni42k b010de2d) entran a la A (Revisión 3). Total 32 de 84.
 - **1 dic 23:09Z:** Revisión 3 revisó K261: no cumple todavía; sigue en la B. Entran K297 a K300 (hallazgos), que no nombran a Revisión aparte: van con K261. Revisión 3 queda libre. Total 29 de 84.
 - **1 dic 23:00Z:** K293 cumple (Revisión 2) y sale de la A; hecha. Total 29 de 80.
@@ -138,7 +138,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (25)
+## B. Revisión va después de otro paso (26)
 
 - **K287** (1 dic 22:30:23Z, Wil «2. Sumarlo al saldo el día 1»; convenciones votadas 22:35Z: (a+), fila en el historial, gana el saldo escrito a mano): el Constructor construye; referencia aparte; después la Revisión de matemática (xhigh). El texto de la fila va en K292.
 - **K280, K281 y K282**: detrás de K287.
@@ -149,6 +149,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K240** (1 dic 10:38Z, cumple en parte): el Constructor cierra el hueco del chequeo «se ve»; después Revisión 3.
 - **P194** (1 dic 10:05Z, tercera vuelta): el Constructor arregla los hallazgos 10 y 11; después Revisión 3 mide.
 - **K261** (1 dic 07:42Z, Wil «1. Asignar sola y preguntar»; 23:09Z Revisión 3: no cumple todavía): el Constructor arregla K297, K299 y K300; Wil vota K298; después Revisión 3 vuelve a mirarlo.
+- **K298** (2 dic 00:50:36Z, Wil «1. Guardar lo escrito y preguntar»): el Constructor; después Revisión 3.
 
 
 - **K233** (30 nov 21:23Z, según el Constructor): cuatro pruebas Python que leen «No se pudo guardar» salen rojas (sf_semana, revext, logro_una_vez, igual_color). A las 21:28Z, la directora la amplió a la lista entera de pruebas viejas del 29 nov (constructor/2026-11-30-pruebas-viejas.md, 35 filas). Primero el arreglo del Constructor, después Revisión. Frena la corrida.

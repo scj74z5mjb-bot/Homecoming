@@ -13,7 +13,9 @@ Total: 83 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (55)
+## App · constructor v8 (57)
+- K295: K287 H4: medir el saldo del banco a mitad de mes (Wil votó «Medir primero»)
+- K298: K261 con varias deudas: «Guardar lo escrito y preguntar» (votada)
 - K297: K261 H1 y H2 con una deuda: aviso falso y recorte
 - K299: K261 H3: Deudas con el pago viejo al cerrar sin contestar
 - K300: K261 H4: huecos de k261.py
@@ -81,10 +83,8 @@ Total: 83 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (12)
+## Directora (10)
 
-- K298: K261 H1 y H2 con varias deudas: tarjeta a Wil
-- K295: K287 H4: saldo del banco a mitad de mes, interés de más (Wil)
 - K294: K287 H2: pago parcial y «No, me falta pagar» no suma el día 1
 - K292: Texto de la fila del historial de K287 (provisional, por confirmar con Wil)
 - K290: Qué falta para publicar en main, con fuente
