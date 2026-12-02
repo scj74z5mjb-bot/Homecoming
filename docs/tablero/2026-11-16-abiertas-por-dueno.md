@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 104 filas abiertas o en curso.
+Total: 105 filas abiertas o en curso.
 
 ## App (0)
 
@@ -112,7 +112,8 @@ Total: 104 filas abiertas o en curso.
 - K331: Paso 2 con todo en ₡0: el mes que nombra (con K277 unida); tarjeta a Wil
 - K330: K287 H9: el mismo número escrito no cuenta como saldo a mano; tarjeta a Wil
 
-## Wil (8)
+## Wil (9)
+- P220: Pausa por uso del plan hasta el lunes 7 dic
 - K355: Cómo se sube la v8 a beta-prueba (no es ancestro; 67 choques)
 - K341: Tasa en Deudas con un plan que no termina, candidata a después, espera a Wil
 
