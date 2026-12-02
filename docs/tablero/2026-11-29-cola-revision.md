@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 05:35Z:** Wil votó K310 (H3) «2. Guardar la hora ya»: va al Constructor (spec primero); después la referencia rehace K287 y la Revisión de matemática en xhigh. No entra a la A todavía.
 - **2 dic 05:35Z:** Wil votó K313 «Como hoy: devuelve el pago»; el Constructor lo cita en el spec. No va a Revisión. Total 30 de 93.
 - **2 dic 05:33Z:** Wil retiró el toque de K309 (el caso no es posible en Costa Rica); pasa a la directora. No estaba en la cola. Total 30 de 93.
 - **2 dic 05:17Z:** punta de lni42k 8439dd1e. K316 pasa de la B a la A (Revisión 3, P194 cuarta vuelta, con K317 y K318). Total 30 de 93.
@@ -198,7 +199,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 
 ## Las 32 que no esperan a Revisión
 
-- **Esperan a Wil:** P212, P190, K289 (el dominio) y la tarjeta K310 (hueco H3 de K287).
+- **Esperan a Wil:** P212, P190 y K289 (el dominio).
 - **Esperan a la directora:** K286 (lista «después de la beta»). K290 (qué falta para main, después de la corrida) y K291 (el día de la subida a main).
 - **Esperan la galería y el iPhone:** K258 (cumple, 20:45Z).
 - **Al Constructor, sin Revisión:** K284 y K285. K229 (21:10:58Z) y K228 (21:12:03Z) pasaron al Constructor con el voto de Wil. K191, K192, K196 y K197 pasaron a después de la beta (30 nov 20:52:08Z, «Sí, quedan como están», según la directora). K076, K078, K101, K160, K162, K166, K174, K177, K189, K194, K195 y K201 pasaron a después de la beta (30 nov 20:19:03Z, «Apruebo menos esas cuatro», según la directora). K169 pasó a después de la beta (08:16:28Z). K172 pasó a después de la beta (18:46:10Z). K180 pasó a después de la beta (18:46:34Z). K185 quedó hecha con el voto de Wil (18:46:38Z). P217, la pasada de Marco al inglés, pasó a después de la beta (07:59:57Z).

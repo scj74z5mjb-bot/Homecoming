@@ -13,7 +13,7 @@ Total: 93 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (64)
+## App · constructor v8 (65)
 - K313: K287 H8: votado «Como hoy: devuelve el pago»; citar en el spec
 - K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
 - K319: K306: nada mide que un to vigente no se toque
@@ -79,6 +79,7 @@ Total: 93 filas abiertas o en curso.
 - K283: «Tus intereses» dice «de lo que anotaste» con interés estimado de la bienvenida
 - K287: Regla Y: R1 a R3, lo que la tarjeta no dijo
 - K261: Subir el pago sobre lo ya pagado antes del plan: Hoy pide otra vez la cuota y «Terminás» baja un mes
+- K310: K287 H3 votado «Guardar la hora ya»: spec de la hora primero
 
 ## App + Revisión (0)
 
@@ -103,10 +104,9 @@ Total: 93 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (6)
+## Wil (5)
 
 - K309: K287 HA: propuesta para después de la beta (campo de póliza), espera a Wil
-- K310: K287 H3: saldo a mano el mismo día del pago (tarjeta)
 - K289: Comprar el dominio antes de invitar gente
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
