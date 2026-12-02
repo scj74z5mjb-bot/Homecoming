@@ -13,7 +13,8 @@ Total: 93 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (63)
+## App · constructor v8 (64)
+- K313: K287 H8: votado «Como hoy: devuelve el pago»; citar en el spec
 - K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
 - K319: K306: nada mide que un to vigente no se toque
 - K316: P194: subida_fecha falla desde el día siguiente a la subida
@@ -89,8 +90,9 @@ Total: 93 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (10)
+## Directora (11)
 
+- K309: K287 HA: retirada por Wil, caso no posible en CR (espera cruce)
 - K320: K261: «Terminás» dice «este mes» con un pago sin respuesta
 - K303: K266: «Terminás» sin la respuesta por dentro (para después, espera a Wil)
 - K290: Qué falta para publicar en main, con fuente
@@ -102,11 +104,9 @@ Total: 93 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (7)
+## Wil (5)
 
-- K309: K287 HA: póliza sin pagar con todo a interés (tarjeta)
 - K310: K287 H3: saldo a mano el mismo día del pago (tarjeta)
-- K313: K287 H8: rehacer con saldo a mano antes del día 1 (tarjeta)
 - K289: Comprar el dominio antes de invitar gente
 
 - P212: Fijar de nuevo la fecha de la beta y el corte
