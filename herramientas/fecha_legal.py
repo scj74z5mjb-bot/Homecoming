@@ -7,7 +7,11 @@ Uso (desde la raíz del repo): python3 herramientas/fecha_legal.py AAAA-MM-DD [c
   Los meses son los de month_names de la app (español con «setiembre»). Se puede correr otra vez con otra fecha.
 - Revisa los seis archivos antes de escribir: si uno no calza, no escribe ninguno (hallazgo 4).
 - La carpeta tiene que llamarse app (se mira con realpath): con una copia o un enlace con otro nombre no escribe nada (segunda vuelta, hallazgo 6).
-Después hay que subir el caché de app/sw.js (regla 3) y correr pruebas/v8/fechalegal.py y pruebas/v8/legal.cjs.
+- v8/ tiene que estar al lado de app sin enlaces (realpath también sobre v8/): si es un enlace a otra carpeta no escribe nada (tercera vuelta, hallazgo 12).
+- El día tiene que ser el de hoy en Costa Rica (UTC−6): con otro día no escribe nada (tercera vuelta, hallazgo 10). Las pruebas que usan
+  fechas fijas lo piden con FECHA_LEGAL_OTRO_DIA=1; el día de la subida no se usa.
+Después hay que subir el caché de app/sw.js (regla 3) y correr pruebas/v8/subida_fecha.py, pruebas/v8/fechalegal.py, pruebas/v8/legal.cjs,
+pruebas/v8/terms-en.cjs y herramientas/armar_v8.py --comprobar (tercera vuelta, hallazgo 11).
 """
 import datetime, os, re, sys
 
@@ -22,11 +26,17 @@ def main():
         d = datetime.date.fromisoformat(sys.argv[1])
     except ValueError:
         sys.exit(f'{sys.argv[1]} no es una fecha que exista (AAAA-MM-DD). No escribí nada.')
+    hoy = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).date()
+    if d != hoy and os.environ.get('FECHA_LEGAL_OTRO_DIA') != '1':  # Revisión 3, tercera vuelta, hallazgo 10; Wil 23 nov 20:53:12Z: «La del día que sale la beta»
+        sys.exit(f'No escribí nada: {d.isoformat()} no es hoy en Costa Rica ({hoy.isoformat()}). La fecha es la del día que sale la beta.')
     app = os.path.realpath(sys.argv[2] if len(sys.argv) > 2 else 'app')
     if os.path.basename(app) != 'app':  # Revisión 3, 1 dic, segunda vuelta, hallazgo 6: con otra carpeta (una copia o un enlace) escribía la capa de la app del repo
         sys.exit(f'No escribí nada: la carpeta de la app tiene que llamarse «app», con v8/ al lado (la del repo o una copia entera); {app} no.')
     es = f'{d.day} de {ES[d.month - 1]} de {d.year}'; en = f'{EN[d.month - 1]} {d.day}, {d.year}'
-    capa = os.path.join(os.path.dirname(os.path.abspath(app)), 'v8', 'js', '51-legal.js')
+    v8 = os.path.join(os.path.dirname(app), 'v8')
+    if os.path.realpath(v8) != v8:  # Revisión 3, tercera vuelta, hallazgo 12: con v8/ enlazado escribía la capa de otra carpeta
+        sys.exit(f'No escribí nada: {v8} es un enlace a {os.path.realpath(v8)}; la capa tiene que estar al lado de la app, sin enlaces.')
+    capa = os.path.join(v8, 'js', '51-legal.js')
     tareas = [(os.path.join(app, 'index.html'), r"const LEGAL_DIA = (?:null|'\d{4}-\d{2}-\d{2}');", f"const LEGAL_DIA = '{d.isoformat()}';", 'LEGAL_DIA'),
               (capa, r"const LEGAL_DIA = (?:null|'\d{4}-\d{2}-\d{2}');", f"const LEGAL_DIA = '{d.isoformat()}';", 'LEGAL_DIA')]
     for f, pre, txt in (('privacidad.html', 'Versión del', es), ('terminos.html', 'Versión del', es), ('privacy.html', 'Version of', en), ('terms.html', 'Version of', en)):
@@ -45,6 +55,6 @@ def main():
     for p, s2 in listos:
         open(p, 'w', encoding='utf-8').write(s2)
     print(f'fecha {d.isoformat()}: «{es}» / «{en}» en', ', '.join(p for p, _ in listos))
-    print('Falta: subir el caché de app/sw.js y correr pruebas/v8/fechalegal.py, pruebas/v8/legal.cjs y herramientas/armar_v8.py --comprobar')
+    print('Falta: subir el caché de app/sw.js y correr pruebas/v8/subida_fecha.py, pruebas/v8/fechalegal.py, pruebas/v8/legal.cjs, pruebas/v8/terms-en.cjs y herramientas/armar_v8.py --comprobar')
 
 main()

@@ -12,12 +12,16 @@ herramientas/fecha_legal.py se corre en una copia de la app (nunca en app/):
              «20 de octubre de 2026» / «October 20, 2026»; y con un pie que no calza la herramienta no escribe ningún archivo (hallazgo 4)
   otra_copia (segunda vuelta, hallazgo 6) una copia de la app con otro nombre (app-prueba, al lado de app/ y v8/): la herramienta no escribe
              nada (ni la copia, ni app/, ni la capa) y lo dice; con un enlace app-enlace → app, escribe app/ y su capa, y `--comprobar` da 0
+  hoy        (tercera vuelta, hallazgos 10 y 11) sin FECHA_LEGAL_OTRO_DIA: con ayer en Costa Rica y con 0001-01-01 no escribe nada y lo dice;
+             con hoy en Costa Rica escribe, y al terminar nombra v8/subida_fecha.py y v8/terms-en.cjs
+  enlace_v8  (tercera vuelta, hallazgo 12) z/app copia entera con z/v8 enlazado a otra v8/: no escribe nada, ni z/app ni la v8/ del enlace
 Mutantes: MUTANTE=1 escribe la fecha en español también en inglés (hace fallar diciembre y setiembre); MUTANTE=2 deja
 v8/js/51-legal.js sin P194, como estaba hasta el 1 dic (hace fallar rearmado); MUTANTE=3 corre la herramienta sin la regla de la
-carpeta «app» (hace fallar otra_copia).
+carpeta «app» (hace fallar otra_copia); MUTANTE=4 sin la regla del día de hoy (hace fallar hoy); MUTANTE=5 sin realpath sobre v8/
+(hace fallar enlace_v8). Las demás corridas de la herramienta llevan FECHA_LEGAL_OTRO_DIA=1, porque usan fechas fijas.
 Uso (desde pruebas/): CHROME=… python3 v8/fechalegal.py   (APPDIR=carpeta de la app). Usa assert; solo Chromium; no comprobado en iPhone.
 """
-import os, re, shutil, subprocess, sys, tempfile
+import datetime, os, re, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v7116'))
 import _c116 as C  # noqa: E402
@@ -63,10 +67,16 @@ if MUT == '3':
     h = open(HERR, encoding='utf-8').read(); k = "    if os.path.basename(app) != 'app':"
     assert h.count(k) == 1, 'el mutante 3 no aplicó'
     h = h.replace(k, "    if False:"); HERR = os.path.join(TMP, 'herramientas', 'fecha_legal_m3.py'); open(HERR, 'w', encoding='utf-8').write(h)
+if MUT in ('4', '5'):
+    h = open(HERR, encoding='utf-8').read(); k = {'4': "    if d != hoy and os.environ.get('FECHA_LEGAL_OTRO_DIA') != '1':", '5': "    if os.path.realpath(v8) != v8:"}[MUT]
+    assert h.count(k) == 1, f'el mutante {MUT} no aplicó'
+    h = h.replace(k, "    if False:"); HERR = os.path.join(TMP, 'herramientas', f'fecha_legal_m{MUT}.py'); open(HERR, 'w', encoding='utf-8').write(h)
 
 
-def poner(dia, carpeta=COPIA, cwd=None):
-    r = subprocess.run([sys.executable, HERR, dia] + ([carpeta] if carpeta else []), capture_output=True, text=True, cwd=cwd)
+def poner(dia, carpeta=COPIA, cwd=None, otro_dia=True):
+    env = dict(os.environ); env.pop('FECHA_LEGAL_OTRO_DIA', None)
+    if otro_dia: env['FECHA_LEGAL_OTRO_DIA'] = '1'
+    r = subprocess.run([sys.executable, HERR, dia] + ([carpeta] if carpeta else []), capture_output=True, text=True, cwd=cwd, env=env)
     return r.returncode, (r.stdout + r.stderr).strip()[-300:]
 
 
@@ -144,10 +154,35 @@ async def otra_copia(b):
             'ok_hoja': es == 'Versión del 12 de noviembre de 2026', 'errores': e1}
 
 
+def _fs(c):
+    return {f: open(os.path.join(c, f), encoding='utf-8').read() for f in ('index.html', 'privacidad.html', 'terminos.html', 'privacy.html', 'terms.html')}
+
+
+async def hoy(b):
+    h = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).date(); ayer = h - datetime.timedelta(days=1)
+    antes, antes_capa = _fs(COPIA), open(CAPA, encoding='utf-8').read()
+    c1, o1 = poner(ayer.isoformat(), otro_dia=False); c2, o2 = poner('0001-01-01', otro_dia=False)
+    igual = _fs(COPIA) == antes and open(CAPA, encoding='utf-8').read() == antes_capa
+    c3, o3 = poner(h.isoformat(), otro_dia=False)
+    puesto = open(os.path.join(COPIA, 'index.html'), encoding='utf-8').read().count(f"const LEGAL_DIA = '{h.isoformat()}';") + open(CAPA, encoding='utf-8').read().count(f"const LEGAL_DIA = '{h.isoformat()}';")
+    return {'hoy_cr': h.isoformat(), 'ayer': [c1, o1], 'anio_0001': [c2, o2], 'hoy': [c3, o3],
+            'ok_ayer_no_escribe': c1 != 0 and 'No escribí nada' in o1, 'ok_0001_no_escribe': c2 != 0 and 'No escribí nada' in o2, 'ok_nada_cambio': igual,
+            'ok_hoy_escribe': c3 == 0 and puesto == 2, 'ok_lista_del_dia': c3 == 0 and 'subida_fecha.py' in o3 and 'terms-en.cjs' in o3}
+
+
+async def enlace_v8(b):
+    z = os.path.join(TMP, 'z'); otra_v8 = os.path.join(TMP, 'v8-otra'); shutil.copytree(os.path.join(TMP, 'v8'), otra_v8)
+    shutil.copytree(COPIA, os.path.join(z, 'app')); os.symlink(otra_v8, os.path.join(z, 'v8'))
+    capa_otra = os.path.join(otra_v8, 'js', '51-legal.js'); antes, antes_capa = _fs(os.path.join(z, 'app')), open(capa_otra, encoding='utf-8').read()
+    code, out = poner('2026-11-13', os.path.join(z, 'app'))
+    igual = _fs(os.path.join(z, 'app')) == antes and open(capa_otra, encoding='utf-8').read() == antes_capa
+    return {'herramienta': [code, out], 'ok_no_escribe': code != 0 and 'No escribí nada' in out, 'ok_nada_cambio': igual}
+
+
 if __name__ == '__main__':
     try:
         C.correr([('marcada', marcada), ('diciembre', caso('2026-12-04', '4 de diciembre de 2026', 'December 4, 2026')),
                   ('setiembre', caso('2026-09-15', '15 de setiembre de 2026', 'September 15, 2026')),
-                  ('rearmado', rearmado), ('otra_copia', otra_copia)], 'fechalegal')
+                  ('rearmado', rearmado), ('otra_copia', otra_copia), ('hoy', hoy), ('enlace_v8', enlace_v8)], 'fechalegal')
     finally:
         shutil.rmtree(TMP, ignore_errors=True)

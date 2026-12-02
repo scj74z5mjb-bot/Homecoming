@@ -6,10 +6,12 @@ Mide, sobre la carpeta de la app (APPDIR, por defecto app/ de la rama):
   paginas  privacidad.html, terminos.html, privacy.html y terms.html, abiertas en Chromium: ningún «[fecha]» ni «[date]» a la vista y el pie es la
            fecha de LEGAL_DIA escrita según el idioma («Versión del 4 de diciembre de 2026» / «Version of December 4, 2026»)
   hoja     la hoja «Privacidad y términos» en español y en inglés dice esa fecha, sin «[fecha]»
+  hoy      (Revisión 3, tercera vuelta, hallazgo 10; Wil: «La del día que sale la beta») LEGAL_DIA es el día de hoy en Costa Rica (UTC−6).
+           HOY=AAAA-MM-DD cambia «hoy» solo para probar esta prueba. Sin fecha, los mensajes dicen «sin fecha» (hallazgo 14).
 No se engaña con un rearmado: si la capa borra LEGAL_DIA, falla «dia» (la cuenta tiene que ser 1, no 0). Usa assert; solo Chromium.
 Uso (desde pruebas/): CHROME=… python3 v8/subida_fecha.py
 """
-import asyncio, os, re, subprocess, sys
+import asyncio, datetime, os, re, subprocess, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v7116'))
 import _c116 as C  # noqa: E402
 
@@ -35,8 +37,13 @@ async def main():
     ok(len(mc) == 1 and mc == mi, f'dia: en v8/js/51-legal.js {mc}, en index.html {mi}')
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(APP), 'herramientas', 'armar_v8.py'), '--comprobar'], capture_output=True, text=True)
     ok(r.returncode == 0, f'capa: armar_v8.py --comprobar salió con {r.returncode}: {(r.stdout + r.stderr).strip()[-150:]}')
-    y, m, d = mi[0] if mi else ('0', '1', '1')
-    f_es, f_en = f'{int(d)} de {ES[int(m) - 1]} de {y}', f'{EN[int(m) - 1]} {int(d)}, {y}'
+    hoy = os.environ.get('HOY') or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).date().isoformat()
+    dia = '-'.join(mi[0]) if mi else None
+    ok(dia == hoy, f'hoy: LEGAL_DIA es {dia or "sin fecha"} y hoy en Costa Rica es {hoy}')
+    if mi:
+        y, m, d = mi[0]; f_es, f_en = f'{int(d)} de {ES[int(m) - 1]} de {y}', f'{EN[int(m) - 1]} {int(d)}, {y}'
+    else:
+        f_es = f_en = 'sin fecha'
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
