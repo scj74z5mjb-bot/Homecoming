@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 86 filas abiertas o en curso.
+Total: 85 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,13 +13,12 @@ Total: 86 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (59)
+## App · constructor v8 (58)
 - K306: K261: «Rehacer el plan» pierde la respuesta con un `to` viejo
 - K305: K261: dos huecos de prueba (mC, `borde`)
 - K304: K266: 7 de 9 partes sin prueba
 - K302: K261 H5: no siempre guarda el monto más chico (11 de 300)
 - K301: K261 H-A: aviso falso con un `to` viejo
-- K295: K287 H4: medir el saldo del banco a mitad de mes (Wil votó «Medir primero»)
 - K298: K261 con varias deudas: «Guardar lo escrito y preguntar» (votada)
 - K252: «Infinity» en el paso 2 y en Tu plan con un adelanto (H1 de K248)
 - K270: k003 falla contra la v7.82

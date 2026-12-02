@@ -121,6 +121,7 @@ P148 (stickers y álbum) no está aquí: el álbum ya salió de la beta con el v
 ## Agregadas con voto de Wil después del 30 nov
 
 - K296 (2 dic 00:50:08Z, 6:50 p. m. del 1 dic CR): «¿Una deuda sin ningún pago anotado en el mes suma el interés al saldo el día 1?». Wil tocó «1. No sumar por ahora» (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGLAGniuMbcypU9ginjtPP1j). La tarjeta dice: «Queda como hoy. El saldo puede quedar por debajo del banco si no anotás nada. Va a la lista «después de la beta».»
+- K295 (2 dic 03:40:32Z, 9:40 p. m. del 1 dic CR): «El interés del mes sale ₡90 de más cuando escribís el saldo del banco a mitad de mes (K295). ¿Cuándo lo arreglamos?». Wil tocó «1. Después de la beta» (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGYQNoCwncFCmLQ3MmndcnxW). La tarjeta dice: «Queda como hoy. La comparación de «Tus intereses» puede salir alta en ese caso. Va a la lista «después de la beta».»
 
 ## Candidatas nuevas (propuesta de la directora, esperan las palabras de Wil)
 
