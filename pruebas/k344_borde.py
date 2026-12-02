@@ -2,7 +2,8 @@
 pasando, porque comparaban el relleno con el token de la hoja y nunca con lo que se ve). Lo usan v7105test.py y v7111/k046_teclado.py.
 
 borde(pg, y0, W): foto de la franja del borde de abajo de la hoja (y0, en px CSS) y el peor ΔE2000, cada 4 px a lo ancho, entre lo que se ve
-3 px arriba del borde y el relleno 3 px y 30 px abajo. Devuelve (peor, dónde). No es una prueba."""
+de 8 a 2 px arriba del borde y el relleno de 2 a 8 px y de 26 a 32 px abajo (la mediana de cada tramo: una raya de 1 px del contenido que se
+ve a través de la fila del botón, que es translúcida, no cuenta como el fondo). Devuelve (peor, dónde, xs). No es una prueba."""
 import io, math
 from PIL import Image
 
@@ -36,20 +37,53 @@ def de2000(c1, c2):
     return math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * (dC / SC) * (dH / SH))
 
 
+COLUMNAS_MIN = 5   # al menos 5 columnas de fondo a lo ancho (en «Cuánto va a cada grupo» el contenido llega al borde: quedan 15 de 80 a 320)
 BORDE_MAX = 6.0   # spec 6v8.131 punto 8: el peor punto medido con la segunda vuelta es 5,7 (la fila del botón más arriba del borde; CSS no sabe si está pegada); antes de K344, de noche 6,1–6,6 y de día 59–73
 
 
-async def borde(pg, y0, W):
+FONDO = r"""([y,W])=>{const sh=document.getElementById('sheet'),out=[];if(!sh)return out;
+  const TAG=/^(BUTTON|INPUT|TEXTAREA|SELECT|A|LABEL|IMG|SVG|CANVAS|PICTURE|VIDEO)$/i;
+  const tinta=(e,x,y)=>[...e.childNodes].some(t=>{if(t.nodeType!==3||!t.textContent.trim())return false;const r=document.createRange();r.selectNodeContents(t);return [...r.getClientRects()].some(q=>x>=q.left-1&&x<=q.right+1&&y>=q.top-1&&y<=q.bottom+1);});
+  const st=document.createElement('style');st.textContent='*,*::before,*::after{pointer-events:auto!important}';document.head.appendChild(st);
+  for(let x=1;x<W-1;x+=4){const pila=document.elementsFromPoint(x,y),k=pila.indexOf(sh);if(k<0)continue;let ok=true;
+    /* todo lo que está encima de la hoja en ese punto, y sus padres hasta la hoja: sin fondo propio, sin botón ni campo, sin texto ahí (la fila del botón sí vale) */
+    for(const e of pila.slice(0,k))for(let n=e;n&&n!==sh;n=n.parentElement){const q=getComputedStyle(n);if(n.classList.contains('kb-pie'))continue;
+      const fondo=!/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(q.backgroundColor)||q.backgroundImage!=='none'||q.boxShadow!=='none'&&n===e;
+      if(fondo||TAG.test(n.tagName)||tinta(n,x,y)){ok=false;break;}}
+    if(ok)out.push(x);}
+  st.remove();return out}"""
+
+
+async def borde(pg, y0, W, xs=None):
+    """El peor ΔE2000 entre el fondo que se ve de 8 a 2 px arriba del borde de abajo de la hoja (la hoja o la fila del botón: sin botones,
+    campos, textos ni bloques con fondo propio encima, a 3 y a 8 px, que el relleno no puede seguir) y el relleno de 2 a 8 px y de 26 a 32 px
+    abajo, cada 4 px a lo ancho; cada tramo vale por su mediana. Devuelve (peor, dónde, xs): xs son las columnas medidas (se pasan otra vez
+    para medir lo de antes en las mismas)."""
     y0 = int(round(y0))
-    png = await pg.screenshot(clip={'x': 0, 'y': y0 - 4, 'width': W, 'height': 38})
+    if xs is None:
+        a3 = await pg.evaluate(FONDO, [y0 - 3, W]); a8 = set(await pg.evaluate(FONDO, [y0 - 8, W]))
+        xs = [x for x in a3 if x in a8]
+    png = await pg.screenshot(clip={'x': 0, 'y': y0 - 10, 'width': W, 'height': 44})
     im = Image.open(io.BytesIO(png)).convert('RGB'); px = im.load(); e = im.size[0] / W; peor = (0, None)
-    for x in range(1, W - 1, 4):
-        a = px[int(x * e), int(1 * e)]
-        for y in (7, 34):
-            b = px[int(x * e), int(y * e)]
+
+    def tramo(x, d0, d1):   # mediana de los renglones de y0+d0 a y0+d1 (px CSS), canal por canal
+        ys = range(int((10 + d0) * e), int((10 + d1) * e) + 1)
+        cs = [px[int(x * e), y] for y in ys]
+        return tuple(sorted(c[i] for c in cs)[len(cs) // 2] for i in range(3))
+    for x in xs:
+        a = tramo(x, -8, -2)
+        for d0, d1 in ((2, 8), (26, 32)):
+            b = tramo(x, d0, d1)
             d = de2000(a, b)
             if d > peor[0]:
-                peor = (round(d, 2), {'x': x, 'abajo': y - 4, 'hoja': a, 'relleno': b})
-    return peor
+                peor = (round(d, 2), {'x': x, 'abajo': [d0, d1], 'hoja': a, 'relleno': b})
+    return peor[0], dict(peor[1] or {}, columnas=len(xs), de=len(range(1, W - 1, 4))), xs
 
 
+def parejo(im, tol=4):
+    """Fracción de los píxeles del relleno iguales (±tol) a la mediana de su columna: el relleno sigue derecho hacia abajo."""
+    q = im.load(); W, H = im.size; bien = 0
+    for x in range(W):
+        col = sorted(q[x, y] for y in range(H)); m = col[len(col) // 2]
+        bien += sum(1 for y in range(H) if all(abs(u - v) <= tol for u, v in zip(q[x, y], m)))
+    return round(bien / max(1, W * H), 4)

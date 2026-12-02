@@ -44,7 +44,7 @@ sys.path.insert(0, os.path.join(AQUI, '..', 'v799'))
 from _v799 import estado, HOJAS, PANTALLAS, TECLADO, TECLADO_INIT, leer, cerrar, esperar, ok, cerca  # noqa: E402
 import _v790  # noqa: E402
 sys.path.insert(0, os.path.join(AQUI, '..'))
-from k344_borde import borde, BORDE_MAX  # noqa: E402
+from k344_borde import borde, BORDE_MAX, COLUMNAS_MIN  # noqa: E402
 from _v790 import base_de, vigilar, cerrar_recorrido, KEY_POR_DEFECTO, RELOJ, FUENTE, LETRA, CHROME, resultado, async_playwright  # noqa: E402
 
 TAM = {440: 956, 390: 844, 320: 568}
@@ -199,11 +199,11 @@ async def un_caso(pg, R, k, W, H, kb, modo, nom, js, sel, pantalla):
         malos = [x for x in p if x['k'] not in ('hoja', 'relleno')]
         ok(R, f'{t}_franja', not malos, malos[:6])
         # K344 punto 2 (directora 2 dic 13:03Z): el relleno contra lo que se ve justo encima del borde de abajo, en el peor punto, y nunca peor que antes de K344
-        peor, donde = await borde(pg, y0, W)
+        peor, donde, xs = await borde(pg, y0, W)
         await pg.evaluate("()=>{document.documentElement.dataset.k344='no'}"); await esperar(pg, 150)
-        antes, _ = await borde(pg, y0, W)
+        antes, _, _ = await borde(pg, y0, W, xs)
         await pg.evaluate("()=>{delete document.documentElement.dataset.k344}"); await esperar(pg, 150)
-        ok(R, f'{t}_borde', peor <= BORDE_MAX and peor <= antes + 0.05, {'peor_de2000': peor, 'donde': donde, 'antes_de_k344': antes, 'tope': BORDE_MAX})
+        ok(R, f'{t}_borde', donde['columnas'] >= COLUMNAS_MIN and peor <= BORDE_MAX and peor <= antes + 0.05, {'peor_de2000': peor, 'donde': donde, 'antes_de_k344': antes, 'tope': BORDE_MAX})
     if pantalla:
         ok(R, f'{t}_app_escondida', not m['app'], m['app'])
         ok(R, f'{t}_pestanas_escondidas', not m['tabs'], m['tabs'])
