@@ -546,5 +546,6 @@
  "K349": "La sonda de K265 no abre los estados como la app (k287Paso)",
  "K350": "«Tocaba pagar» con el día igual a hoy, sin prueba",
  "K351": "Las horas de Hoy no ruedan con «No la sé» ni con la copia vencida",
- "K352": "startAt al juntar dos teléfonos, sin prueba (con P187)"
+ "K352": "startAt al juntar dos teléfonos, sin prueba (con P187)",
+ "K353": "cuenta196 no compara el color del texto (K240 Q4)"
 }

@@ -6,15 +6,16 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 32 de 100 abiertas esperan un informe de Revisión.**
+**Total: 33 de 101 abiertas esperan un informe de Revisión.**
 - 8 la tienen como lo próximo.
-- 23 la tienen después de otro paso.
+- 24 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **2 dic 13:03Z:** K344: el revisor (high escrito) halla la noche del relleno un poco peor; vuelve al Constructor (ya estaba en la B). K240 Q4 cumple; sigue en la A hasta su revisor. Entra K353 a la B. Total 33 de 101.
 - **2 dic 12:29Z:** K345: el revisor repetido (high escrito, revisor-entrega.md) cumple y coincide. Pasa de la A a la B: falta correrlas con la sonda. K265 repite su revisor desde las 6:28 a. m. (toolu_01QBCDYKvg9SvFWQp2vogZQ4). K344 no se repite (#53 cumple). Total 32 de 100.
 - **2 dic 12:21Z:** K350 medida por Revisión 3 sin hallazgo (falta la prueba). K344: el revisor con high escrito corre. Entra K351 a la B. K352 (`startAt`) espera a P187, sin Revisión por ahora. Total 32 de 100.
 - **2 dic 12:08Z:** Revisión 3: ningún revisor de hoy cumplió la regla 12 (sin effort escrito, sin revisor-entrega.md). K265 se reabre y entra a la A. K345 espera al repetido (toolu_01XaPrC4mBqwW1wJvvpEKY3J). Se repiten también los de K233, K265, K343, K342 y K339. Total 31 de 98.
@@ -194,7 +195,7 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **K346** (2 dic 10:51Z, 6b40f281 y 96997a84): Revisión 3, con K339.
 - **K343** (2 dic 10:24Z, sin aclarar): Revisión 3, después de K339 y K240 Q4 (decisión de orden); mide si la fila o la prueba (y de dónde salen los 52 px).
 - **K339** (2 dic 09:40Z, 6b3d2db6): Revisión 3, primero.
-- **K240** (2 dic 09:40Z, Q4 en 48e7025a): Revisión 3 (K265 ya hecha).
+- **K240** (2 dic 09:40Z, Q4 en 48e7025a): Revisión 3 dio «cumple» (13:02Z); falta su revisor.
 - **K264** (1 dic 11:04Z, subida en c23e1b8e; los 30 pares a las 11:07Z; el código cumple, Revisión 3, 11:55Z): la Revisión de matemática (xhigh).
 - **K268** (1 dic 11:04Z, medida: no cambia ninguno): Revisión 3, con K264.
 
@@ -206,10 +207,11 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (23)
+## B. Revisión va después de otro paso (24)
 
 - **K233, K348 y K349** (2 dic 11:23Z): el Constructor (K348 es lo de K233; K349 la sonda con k287Paso); después Revisión 3.
 - **K345** (2 dic 12:29Z): las pruebas al día cumplen; el Constructor las corre con la sonda (después de K349); después Revisión 3.
+- **K353** (2 dic 13:03Z, de K240 Q4): el Constructor agrega el color del texto a cuenta196; después Revisión 3.
 - **K351** (2 dic 12:21Z, del revisor de K342): el Constructor (capas 57 y 27); después Revisión 3.
 - **K350** (2 dic 12:01Z, del revisor de K345): el Constructor escribe la prueba de «tocaba pagar» con el día igual a hoy; después Revisión 3.
 - **K344** (2 dic 10:24Z, de K265): el Constructor; después Revisión 3.
