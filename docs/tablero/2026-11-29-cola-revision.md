@@ -6,7 +6,7 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 36 de 93 abiertas esperan un informe de Revisión.**
+**Total: 36 de 92 abiertas esperan un informe de Revisión.**
 - 11 la tienen como lo próximo.
 - 24 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
@@ -15,6 +15,7 @@ Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 75
 
 ## Quién revisa cada fila
 
+- **2 dic 04:38Z:** K308 hecha (D1 era un error de la prueba de la referencia; la app 218 de 218, bro5m1 0fdbe180). No estaba en la cola. Total 36 de 92.
 - **2 dic 04:35Z:** Revisión 3 entregó P194 sobre f366e3c4: cumple (fechalegal 7 de 7; subida_fecha 16 de 16 con la fecha de hoy); sale de la A. Entra K316 a la B (el Constructor, después Revisión 3). K317 y K318 no van a Revisión. Total 36 de 93.
 - **2 dic 04:31Z:** punta de lni42k 5088c484. K311, K312 y K314 hechas (no estaban en la cola). Entra K315 a la B (el Constructor, después la Revisión de matemática). Total 36 de 90.
 - **2 dic 04:28Z:** K309, K310 y K313 entran a la A (la Revisión de matemática mide por pantalla; después tarjeta a Wil). K308 espera a la referencia; K311, K312 y K314 al Constructor; no van a Revisión. Total 35 de 92.

@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 93 filas abiertas o en curso.
+Total: 92 filas abiertas o en curso.
 
 ## App (0)
 
@@ -89,9 +89,8 @@ Total: 93 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (13)
+## Directora (12)
 
-- K308: K287 D1: céntimos o colones enteros al comparar
 - K309: K287 HA: póliza sin pagar con todo a interés
 - K310: K287 H3: saldo a mano el mismo día del pago
 - K313: K287 H8: rehacer con saldo a mano antes del día 1

@@ -55,3 +55,7 @@ Qué pasa: la app compara lo pagado con el interés del mes en céntimos. El spe
 - HA y H8: los votos se inclinan, pero no los nombran.
 - H3: ningún voto.
 - Toca la matemática (regla 10 de CLAUDE.md, criterio de Wil del 1 dic). Un cambio del spec necesita las palabras de Wil en el hilo del Constructor.
+
+## Corrección (2 dic 04:40Z = 10:40 p. m. CR)
+
+D1 no existe. Era un error de la prueba de la referencia: ponía la moneda «CRC» y la app guarda «₡». El hilo de la referencia lo comprobó por pantalla (bro5m1 0fdbe180, 04:38Z). Con la línea corregida, la app en 4552470f da 218 de 218, y los casos A y B dan lo del spec. K308 queda hecha. La lectura del voto de arriba sigue valiendo para el spec: la regla de colones enteros sale de K267, «El aviso queda cierto», y la app ya la cumple.
