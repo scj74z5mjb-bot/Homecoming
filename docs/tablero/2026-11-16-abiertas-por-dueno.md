@@ -13,12 +13,14 @@ Total: 93 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (63)
+## App · constructor v8 (65)
 - K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
 - K323: K321: falta un caso de cerrar_adelanto con la fecha cambiada
 - K325: P194: el candado mira solo LEGAL_DIA
 - K326: P194: la medianoche no dice qué hacer
 - K327: P194: subida_fecha.py sin DIA_DE_SUBIDA=1 en K156 y correr_todas
+- K320: votado «Quitar la fecha hasta saber»: spec primero
+- K310: K287 H3, la hora: votado y (a') aprobado; falta el código
 - K315: v7109test p4_saldos falla con K287 prendido
 - K292: Textos de la fila del historial de K287 (votados ES, EN y póliza; falta medir a 440)
 - K304: K266: 7 de 9 partes sin prueba
@@ -101,7 +103,7 @@ Total: 93 filas abiertas o en curso.
 - P191: Constructor y Kimi a la vez, desde el lunes
 - K157: Los 49 bajos: tanda 3 votada entera (07:53Z), al Constructor
 
-## Wil (7)
+## Wil (5)
 
 - K309: K287 HA: propuesta para después de la beta (campo de póliza), espera a Wil
 - K289: Comprar el dominio antes de invitar gente
@@ -109,8 +111,6 @@ Total: 93 filas abiertas o en curso.
 - P212: Fijar de nuevo la fecha de la beta y el corte
 - P190: Probar la v8 en el iPhone, una sola pasada
 - P216: Barrido: probar el rápido contra el intermedio (sin fecha)
-- K320: «Terminás» con un pago sin respuesta (tarjeta 11:39 p. m.)
-- K310: K287 H3, la hora: falta la línea de Wil sobre (a')
 
 ## Kimi (5)
 - K214: k101.cjs mide 0 renglones
