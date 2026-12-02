@@ -22,9 +22,9 @@ ES = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,setiembre,octubre,noviem
 EN = 'January,February,March,April,May,June,July,August,September,October,November,December'.split(',')
 
 
-MEDIANOCHE = ('Si pasa la medianoche de Costa Rica antes de terminar la lista, la fecha tiene que ser la del día en que sale la beta: si estos seis archivos '
-              'todavía no están en un commit, git checkout -- app v8 y esta herramienta otra vez con el día nuevo; si ya están en un commit, esta herramienta '
-              'con el día nuevo y FECHA_LEGAL_TEXTO_NUEVO=1. Después, la lista otra vez desde el primer paso (spec 6v8.10, quinta vuelta, b).')
+MEDIANOCHE = ('Si pasa la medianoche de Costa Rica antes de terminar la lista, la fecha tiene que ser la del día en que sale la beta: esta herramienta otra '
+              'vez con el día nuevo y FECHA_LEGAL_TEXTO_NUEVO=1. Sirve con los seis archivos con commit o sin él, y no toca ningún otro archivo. No uses git '
+              'checkout: borra lo que no tiene commit. Después, la lista otra vez desde el primer paso (spec 6v8.10, sexta vuelta).')
 
 
 def fecha_del_pie(s):

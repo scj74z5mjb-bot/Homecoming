@@ -20,13 +20,16 @@ herramientas/fecha_legal.py se corre en una copia de la app (nunca en app/):
   enlaces    (cuarta vuelta, c; las variantes del revisor) en copias enteras: la capa 51-legal.js enlazada a la de otra copia, index.html con un
              enlace duro, privacy.html enlazado: no escribe nada, ni en la copia ni en el archivo del otro lado
 Mutantes: MUTANTE=1 escribe la fecha en español también en inglés (falla diciembre, setiembre y rearmado); MUTANTE=2 deja v8/js/51-legal.js
-sin P194, como estaba hasta el 1 dic (falla diciembre, setiembre, rearmado, otra_copia, hoy, candado y enlaces); MUTANTE=3 corre la herramienta sin la regla de la
+sin P194, como estaba hasta el 1 dic (falla diciembre, setiembre, rearmado, otra_copia, hoy, candado y pies; desde la quinta vuelta no enlaces); MUTANTE=3 corre la herramienta sin la regla de la
 carpeta «app» (falla otra_copia); MUTANTE=4 sin la regla del día de hoy (falla hoy); MUTANTE=5 sin realpath sobre v8/ ni la regla de cada archivo (falla enlace_v8 y enlaces);
 MUTANTE=6 sin el candado (falla candado); MUTANTE=7 sin la regla de cada archivo (falla enlaces).
 Quinta vuelta (Revisión 3, 2 dic 06:07Z, revision/2026-12-02-p194-cuarta/): pies (los dos LEGAL_DIA en null y los pies con fecha: no escribe), perilla
 («true», «0», «yes», « 1» no abren el candado), lista (correr_todas.py marca subida_fecha.py «ver» sin DIA_DE_SUBIDA=1) y, en candado, el mensaje de
 medianoche. MUTANTE=8 (el candado sin los pies) falla pies; MUTANTE=9 (la perilla con cualquier valor) falla perilla; MUTANTE=10 (correr_todas sin la
 regla) falla lista.
+Sexta vuelta (Revisión 3, 2 dic 07:07Z, revision/2026-12-02-p194-quinta/): medianoche, en un repo de git con los seis archivos sin commit, con
+`git add` y con commit, y un cambio sin commit en app/sw.js: se sigue el mensaje del candado y quedan la fecha de hoy y el cambio de sw.js. Con el
+mensaje de la quinta vuelta (`git checkout -- app v8`) falla: sin commit pierde sw.js y con `git add` queda la fecha de ayer.
 Las demás corridas de la herramienta llevan FECHA_LEGAL_OTRO_DIA=1 y FECHA_LEGAL_TEXTO_NUEVO=1, porque usan fechas fijas sobre la misma copia.
 Uso (desde pruebas/): CHROME=… python3 v8/fechalegal.py   (APPDIR=carpeta de la app). Usa assert; solo Chromium; no comprobado en iPhone.
 """
@@ -212,7 +215,7 @@ async def candado(b):
             'ok_otro_dia_no_escribe': c1 != 0 and 'No escribí nada' in o1 and 'FECHA_LEGAL_TEXTO_NUEVO=1' in o1, 'ok_nada_cambio': igual,
             'ok_mismo_dia_corre': c2 == 0, 'ok_con_perilla_escribe': c3 == 0 and puesto == 2,
             # quinta vuelta, b: el mensaje dice qué hacer si pasó la medianoche y no dice «salió la beta»
-            'ok_mensaje_medianoche': 'medianoche' in o1 and 'git checkout -- app v8' in o1 and 'salió la beta' not in o1}
+            'ok_mensaje_medianoche': 'medianoche' in o1 and 'salió la beta' not in o1}   # la receta la mide el caso medianoche (sexta vuelta)
 
 
 async def pies(b):
@@ -265,6 +268,40 @@ async def lista(b):
             'ok_sin_perilla_ver': r0['estado'] == 'ver', 'ok_con_perilla_pasa': r1['estado'] == 'pasa', 'ok_otra_prueba_pasa': r2['estado'] == 'pasa'}
 
 
+async def medianoche(b):
+    """Sexta vuelta (Revisión 3, 2 dic 07:07Z, revision/2026-12-02-p194-quinta/): la herramienta corrió ayer (antes de las 12) y ya es hoy. En un repo de git
+    de verdad, con los seis archivos sin commit, con `git add` y con commit, y un cambio del día sin commit en app/sw.js, se sigue lo que dice el mensaje
+    del candado (si nombra `git checkout -- app v8`, se hace eso cuando no hay commit, como decía la quinta vuelta). Tiene que quedar la fecha de hoy en los
+    dos LEGAL_DIA y el cambio de sw.js tiene que seguir ahí."""
+    R = {}
+    hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).date(); ayer = hoy - datetime.timedelta(days=1)
+    for estado in ('sin_commit', 'git_add', 'commit'):
+        z = os.path.join(TMP, 'mn-' + estado)
+        shutil.copytree(APP, os.path.join(z, 'app'), ignore=shutil.ignore_patterns('stk')); shutil.copytree(os.path.join(RAIZ, 'v8'), os.path.join(z, 'v8'))
+        g = lambda *a: subprocess.run(['git', '-c', 'user.name=prueba', '-c', 'user.email=prueba@ejemplo', *a], cwd=z, capture_output=True, text=True)
+        g('init', '-q'); g('add', 'app', 'v8'); g('commit', '-q', '-m', 'base')
+        c0, o0 = poner(ayer.isoformat(), os.path.join(z, 'app'), nuevo=False)          # ayer, antes de las 12 (por eso FECHA_LEGAL_OTRO_DIA)
+        if estado == 'git_add': g('add', 'app', 'v8')
+        if estado == 'commit': g('add', 'app', 'v8'); g('commit', '-q', '-m', 'fecha')
+        sw = os.path.join(z, 'app', 'sw.js'); open(sw, 'a', encoding='utf-8').write('\n// cambio del día sin commit\n')
+        c1, o1 = poner(hoy.isoformat(), os.path.join(z, 'app'), otro_dia=False, nuevo=False)   # el mensaje del candado
+        if 'git checkout -- app v8' in o1 and estado != 'commit':
+            g('checkout', '--', 'app', 'v8'); c2, o2 = poner(hoy.isoformat(), os.path.join(z, 'app'), otro_dia=False, nuevo=False)
+        else:
+            c2, o2 = poner(hoy.isoformat(), os.path.join(z, 'app'), otro_dia=False, nuevo=True)
+        k = f"const LEGAL_DIA = '{hoy.isoformat()}';"
+        n = open(os.path.join(z, 'app', 'index.html'), encoding='utf-8').read().count(k) + open(os.path.join(z, 'v8', 'js', '51-legal.js'), encoding='utf-8').read().count(k)
+        guarda = 'cambio del día sin commit' in open(sw, encoding='utf-8').read()
+        R[estado] = {'ayer': [c0, o0[-200:]], 'candado': [c1, o1[-600:]], 'receta': [c2, o2[-200:]], 'legal_dia_hoy': n, 'sw_queda': guarda}
+        R[f'ok_{estado}_ayer_escribio'] = c0 == 0
+        R[f'ok_{estado}_candado_no_escribe'] = c1 != 0 and 'No escribí nada' in o1
+        R[f'ok_{estado}_fecha_de_hoy'] = c2 == 0 and n == 2
+        R[f'ok_{estado}_sw_sin_commit_queda'] = guarda
+        R[f'ok_{estado}_una_sola_receta'] = 'git checkout --' not in o1 and 'FECHA_LEGAL_TEXTO_NUEVO=1' in o1
+        shutil.rmtree(z, ignore_errors=True)
+    return R
+
+
 async def enlaces(b):
     R = {}
     def copia(nombre):
@@ -286,6 +323,6 @@ if __name__ == '__main__':
         C.correr([('marcada', marcada), ('diciembre', caso('2026-12-04', '4 de diciembre de 2026', 'December 4, 2026')),
                   ('setiembre', caso('2026-09-15', '15 de setiembre de 2026', 'September 15, 2026')),
                   ('rearmado', rearmado), ('otra_copia', otra_copia), ('hoy', hoy), ('enlace_v8', enlace_v8), ('candado', candado), ('enlaces', enlaces),
-                  ('pies', pies), ('perilla', perilla), ('lista', lista)], 'fechalegal')
+                  ('pies', pies), ('perilla', perilla), ('lista', lista), ('medianoche', medianoche)], 'fechalegal')
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
