@@ -169,7 +169,11 @@ const J = x => JSON.stringify(x), ord = a => J([...a].map(J).sort());
           else ok('D sin cajitas en la app, no hay .ys-res', !C.hayR, { id });
           const d = difMs(C.textos, Sn.textos); ok('D ningún texto visible nuevo en la hoja', !d.nuevos.length, { id, nuevos: d.nuevos.slice(0, 5) }); ok('D ningún texto visible perdido', !d.faltan.length, { id, faltan: d.faltan.slice(0, 5) });
           ok('D las frases de #wRes fuera de las cajitas, iguales y en su lugar', J(C.seq) === J(Sn.seq), { id, con: C.seq, sin: Sn.seq });
-          if (p7) { const S7 = await L(p7); ok('D las cajitas sin capa = las de la v7.114', J(S7.caj) === J(Sn.caj), { id, v7: S7.caj, v8: Sn.caj }); } }
+          // K344 (2 dic): desde la v7.116, con 0 o fuera de rango ¿Y si…? no responde: pide el dato (6bu.21 «Sí, pedir el monto» y 6bu.22 «Sí, de 1 a 100»,
+          // Wil 13 nov 07:26:52Z y 07:26:55Z; también num_bad, 116-Q22). La v7.114 sí respondía. En esos casos se pide el aviso, no las cajitas de la v7.114
+          if (p7) { const S7 = await L(p7); const aviso = await ps.evaluate(() => { const w = document.getElementById('wRes'), x = w ? w.textContent.replace(/\s+/g, ' ').trim() : ''; return ['wi_amt_hint', 'wi_raise_hint', 'num_bad'].find(k => x === t(k)) || null; });
+            if (aviso) ok('D con 0 o fuera de rango, sin capa: solo el aviso de 6bu.21/6bu.22 y sin cajitas', !Sn.caj.length, { id, aviso, v8: Sn.caj });
+            else ok('D las cajitas sin capa = las de la v7.114', J(S7.caj) === J(Sn.caj), { id, v7: S7.caj, v8: Sn.caj }); } }
         // S. el deslizador en esta pregunta (solo en la página CON)
         await abrir(pc, q); const r0 = await L(pc);
         if (q === 'job') { ok('S «Sin ingreso» (job) sin campo ni deslizador', !r0.rango && !r0.campo, { id: `${lang} ${e} job`, rango: r0.rango }); continue; }
