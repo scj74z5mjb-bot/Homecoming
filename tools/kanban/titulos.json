@@ -507,5 +507,6 @@
  "K310": "K287 H3: saldo a mano el mismo día del pago",
  "K311": "K287 H5: «+₡…» con una mitad y en dólares",
  "K312": "K287 H6: cuándo va la frase con póliza",
- "K313": "K287 H8: rehacer con saldo a mano antes del día 1"
+ "K313": "K287 H8: rehacer con saldo a mano antes del día 1",
+ "K314": "K287: prueba h2_toques en v8/k287.py"
 }

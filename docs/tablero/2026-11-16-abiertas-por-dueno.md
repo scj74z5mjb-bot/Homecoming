@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 91 filas abiertas o en curso.
+Total: 92 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,7 +13,10 @@ Total: 91 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (59)
+## App · constructor v8 (62)
+- K314: K287: prueba h2_toques en v8/k287.py
+- K312: K287 H6: cuándo va la frase con póliza (citar en el spec)
+- K311: K287 H5: «+₡…» con una mitad y en dólares (citar en el spec)
 - K292: Textos de la fila del historial de K287 (votados ES, EN y póliza; falta medir a 440)
 - K306: K261: «Rehacer el plan» pierde la respuesta con un `to` viejo
 - K305: K261: dos huecos de prueba (mC, `borde`)
@@ -85,13 +88,11 @@ Total: 91 filas abiertas o en curso.
 ## App · constructor v8 + Narrativa (0)
 
 
-## Directora (15)
+## Directora (13)
 
 - K308: K287 D1: céntimos o colones enteros al comparar
 - K309: K287 HA: póliza sin pagar con todo a interés
 - K310: K287 H3: saldo a mano el mismo día del pago
-- K311: K287 H5: «+₡…» con una mitad y en dólares
-- K312: K287 H6: cuándo va la frase con póliza
 - K313: K287 H8: rehacer con saldo a mano antes del día 1
 - K303: K266: «Terminás» sin la respuesta por dentro (para después, espera a Wil)
 - K290: Qué falta para publicar en main, con fuente
