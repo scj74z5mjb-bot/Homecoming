@@ -203,8 +203,8 @@ async def hoy(b):
             'ok_hoy_escribe': c3 == 0 and puesto == 2, 'ok_lista_del_dia': c3 == 0 and 'subida_fecha.py' in o3 and 'terms-en.cjs' in o3,
             # octava vuelta (Revisión 3, 2 dic 08:06Z, H1 y H4): lista, commit de los seis, el caché en sus tres lugares con u4_contanos y su commit, y al final el clon de HEAD
             'ok_lista_en_orden': c3 == 0 and _orden(o3, ['armar_v8.py --comprobar', 'git add app/index.html v8/js/51-legal.js', 'git commit', 'pruebas/cache_hoy.py', 'APP_V',
-                                                          'v7112/u4_contanos.py', 'git add pruebas/cache_hoy.py app/sw.js app/index.html y git commit', 'git clone -q --shared . ',
-                                                          'DIA_DE_SUBIDA=1 python3 v8/subida_fecha.py; si no pasa']),
+                                                          'v7112/u4_contanos.py', 'Desde la raíz: git add pruebas/cache_hoy.py app/sw.js app/index.html y git commit',
+                                                          '/herramientas/ultimo_paso.py']),   # novena vuelta (K339): el último tramo es el guion
             'ok_caché_en_tres_lugares': c3 == 0 and all(x in o3 for x in ('CACHE_HOY', 'app/sw.js', 'APP_V'))}
 
 
@@ -348,40 +348,62 @@ async def medianoche(b):
 
 
 async def head(b):
-    """Octava vuelta (Revisión 3 y su revisor, 2 dic 08:06Z, H1; revision/2026-12-02-p194-septima/): se mide lo que se publica. En un repo de git con
-    la fecha de ayer en HEAD y la de hoy en la carpeta (el `git commit` que no se hizo), se sigue el último paso del mensaje del final: del mensaje
-    salen el `git clone -q --shared . …` y el `DIA_DE_SUBIDA=1 python3 v8/subida_fecha.py`, y se corren tal cual (el clon en una carpeta nueva de la
-    prueba). Sin el commit tiene que fallar; después del `git add … y git commit` del mensaje, en un clon nuevo, tiene que pasar."""
+    """Novena vuelta (K339; Revisión 3 y su revisor, 2 dic 09:27Z, revision/2026-12-02-p194-octava/): el último tramo es herramientas/ultimo_paso.py.
+    En un repo de git con un origin propio (beta-prueba = lo publicado, con la fecha de ayer y el caché de hoy), del mensaje del final sale la ruta
+    del guion y se corre tal cual desde pruebas/ (no desde la raíz) y con APPDIR apuntando a la carpeta de trabajo (A1 del revisor). Tiene que fallar
+    con la fecha sin commit, sin cambiar el caché, con el caché solo en sw.js, con el caché sin commit (H1 y H2 de la octava) y con un archivo nuevo
+    sin commit; y pasar con los dos commits, dos veces seguidas (H3: carpeta nueva cada vez), sin dejar clones."""
     R = {}
     hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).date(); ayer = hoy - datetime.timedelta(days=1)
-    CLON = re.compile(r'git clone -q --shared \. (\S+) ')
-    SUB = re.compile(r'en \S+/pruebas, (DIA_DE_SUBIDA=1) python3 (v8/subida_fecha\.py)')
+    GUION = re.compile(r'python3 (\S+/herramientas/ultimo_paso\.py)')
     ADD = re.compile(r'git add ((?:[\w./-]+ )+)y git commit')
-    z = os.path.join(TMP, 'head')
+    z, zo, tz = os.path.join(TMP, 'head'), os.path.join(TMP, 'head-origin.git'), os.path.join(TMP, 'head-tmp')
     shutil.copytree(APP, os.path.join(z, 'app')); shutil.copytree(os.path.join(RAIZ, 'v8'), os.path.join(z, 'v8'))
-    os.makedirs(os.path.join(z, 'herramientas')); os.makedirs(os.path.join(z, 'pruebas', 'v8')); os.makedirs(os.path.join(z, 'pruebas', 'v7116'))
-    shutil.copy(HERR, os.path.join(z, 'herramientas', 'fecha_legal.py')); shutil.copy(os.path.join(RAIZ, 'herramientas', 'armar_v8.py'), os.path.join(z, 'herramientas'))
-    shutil.copy(os.path.join(RAIZ, 'pruebas', 'v8', 'subida_fecha.py'), os.path.join(z, 'pruebas', 'v8')); shutil.copy(os.path.join(RAIZ, 'pruebas', 'v7116', '_c116.py'), os.path.join(z, 'pruebas', 'v7116'))
+    for x in ('herramientas', os.path.join('pruebas', 'v8'), os.path.join('pruebas', 'v7116')): os.makedirs(os.path.join(z, x))
+    shutil.copy(HERR, os.path.join(z, 'herramientas', 'fecha_legal.py'))
+    for x in (os.path.join('herramientas', 'armar_v8.py'), os.path.join('herramientas', 'ultimo_paso.py'), os.path.join('pruebas', 'v8', 'subida_fecha.py'),
+              os.path.join('pruebas', 'v7116', '_c116.py'), os.path.join('pruebas', 'cache_hoy.py')):
+        if os.path.isfile(os.path.join(RAIZ, x)): shutil.copy(os.path.join(RAIZ, x), os.path.join(z, x))
+    os.makedirs(tz)
     g = lambda *a: subprocess.run(['git', '-c', 'user.name=prueba', '-c', 'user.email=prueba@ejemplo', *a], cwd=z, capture_output=True, text=True)
-    c0, o0 = poner(ayer.isoformat(), os.path.join(z, 'app'))   # HEAD con la fecha de ayer
-    g('init', '-q'); g('add', '.'); g('commit', '-q', '-m', 'ayer')
-    c1, o1 = poner(hoy.isoformat(), None, cwd=z, otro_dia=False, nuevo=True)   # la de hoy en la carpeta, sin commit (el commit que no se hizo)
-    m, sb, a = CLON.search(o1), SUB.search(o1), ADD.search(o1)
-    def publicado(nombre):
-        if not (m and sb): return None, 'el mensaje no trae el clon o subida_fecha'
-        d = os.path.join(TMP, nombre); g('clone', '-q', '--shared', '.', d)   # «una carpeta que no exista»: la de la prueba en lugar de la del mensaje
-        env = dict(os.environ); env.pop('DIA_DE_SUBIDA', None); k, v = sb.group(1).split('='); env[k] = v; env.pop('APPDIR', None)
-        r = subprocess.run([sys.executable, sb.group(2)], cwd=os.path.join(d, 'pruebas'), capture_output=True, text=True, env=env)
-        return r.returncode, (r.stdout + r.stderr).strip()[-400:]
-    s1, so1 = publicado('head-sin-commit')
-    if a: g('add', *a.group(1).split()); g('commit', '-q', '-m', 'la fecha de hoy')
-    s2, so2 = publicado('head-con-commit')
-    R['info'] = {'ayer': c0, 'hoy': c1, 'clon': m.group(0) if m else None, 'sub': sb.group(0) if sb else None, 'sin_commit': [s1, so1], 'con_commit': [s2, so2]}
-    R['ok_mensaje_trae_el_clon_y_subida_fecha'] = c0 == 0 and c1 == 0 and bool(m) and bool(sb) and bool(a)
-    R['ok_sin_commit_lo_publicado_falla'] = s1 is not None and s1 != 0
-    R['ok_con_commit_lo_publicado_pasa'] = s2 == 0
-    shutil.rmtree(z, ignore_errors=True)
-    for x in ('head-sin-commit', 'head-con-commit'): shutil.rmtree(os.path.join(TMP, x), ignore_errors=True)
+    c0, _ = poner(ayer.isoformat(), os.path.join(z, 'app'))   # lo publicado: la fecha de ayer y el caché de hoy
+    g('init', '-q'); g('add', '.'); g('commit', '-q', '-m', 'publicada')
+    subprocess.run(['git', 'init', '-q', '--bare', zo], capture_output=True); g('remote', 'add', 'origin', zo); g('push', '-q', 'origin', 'HEAD:beta-prueba')
+    c1, o1 = poner(hoy.isoformat(), None, cwd=z, otro_dia=False, nuevo=True)   # el día de la subida: la herramienta desde la raíz
+    m, a = GUION.search(o1), ADD.search(o1)
+    def paso(nombre):
+        if not m: return None, 'el mensaje no nombra herramientas/ultimo_paso.py'
+        env = dict(os.environ); env['APPDIR'] = os.path.join(z, 'app'); env['TMPDIR'] = tz; env.pop('PUBLICADA', None); env.pop('DIA_DE_SUBIDA', None)
+        r = subprocess.run([sys.executable, m.group(1)], cwd=os.path.join(z, 'pruebas'), capture_output=True, text=True, env=env)   # desde pruebas/, tal cual
+        o = (r.stdout + r.stderr).strip(); R['info'][nombre] = [r.returncode, o[-500:]]; return r.returncode, o
+    def cache(nombre, tres=True):
+        for f, viejo, nuevo in (('app/sw.js', "const CACHE='", "const CACHE='"), ('pruebas/cache_hoy.py', "CACHE_HOY = '", "CACHE_HOY = '"), ('app/index.html', "const APP_V='", "const APP_V='")):
+            if not tres and f != 'app/sw.js': continue
+            p = os.path.join(z, f); t = open(p, encoding='utf-8').read()
+            t = re.sub(re.escape(viejo) + r"(homecoming-v)?[^']+'", lambda k: viejo + (k.group(1) or '') + nombre + "'", t, count=1)
+            open(p, 'w', encoding='utf-8').write(t)
+    R['info'] = {'ayer': c0, 'hoy': c1, 'guion': m.group(1) if m else None}
+    R['ok_mensaje_nombra_el_guion_con_su_ruta'] = c0 == 0 and c1 == 0 and bool(m) and bool(a) and os.path.isabs(m.group(1)) if m else False
+    r1, o1b = paso('fecha_sin_commit')
+    R['ok_fecha_sin_commit_falla'] = r1 not in (None, 0) and 'git status' in o1b
+    g('add', *(a.group(1).split() if a else SEIS)); g('commit', '-q', '-m', 'la fecha de hoy')
+    r2, o2 = paso('cache_sin_cambiar')
+    R['ok_cache_sin_cambiar_falla'] = r2 not in (None, 0) and 'mismo de lo publicado' in o2
+    cache('8.0-prueba9', tres=False); g('add', 'app/sw.js'); g('commit', '-q', '-m', 'solo sw')
+    r3, o3 = paso('cache_solo_sw')
+    R['ok_cache_solo_sw_falla'] = r3 not in (None, 0) and 'tres lugares' in o3
+    cache('8.0-prueba9')
+    r4, o4 = paso('cache_sin_commit')
+    R['ok_cache_sin_commit_falla'] = r4 not in (None, 0) and 'git status' in o4
+    g('add', 'pruebas/cache_hoy.py', 'app/sw.js', 'app/index.html'); g('commit', '-q', '-m', 'el caché')
+    nuevo = os.path.join(z, 'app', 'a_medias.html'); open(nuevo, 'w').write('<p>a medias</p>')
+    r5, o5 = paso('archivo_nuevo_sin_commit')
+    R['ok_archivo_nuevo_sin_commit_falla'] = r5 not in (None, 0) and 'a_medias.html' in o5
+    os.unlink(nuevo)
+    r6, o6 = paso('todo'); r7, o7 = paso('todo_otra_vez')
+    R['ok_todo_pasa_dos_veces'] = r6 == 0 and r7 == 0 and 'ultimo_paso:' in o6
+    R['info']['quedan_en_tmp'] = sorted(os.listdir(tz)); R['ok_sin_clones_que_queden'] = not [x for x in os.listdir(tz) if x.startswith('ultimo-paso-')]   # lo de subida_fecha no cuenta
+    shutil.rmtree(z, ignore_errors=True); shutil.rmtree(zo, ignore_errors=True); shutil.rmtree(tz, ignore_errors=True)
     return R
 
 
