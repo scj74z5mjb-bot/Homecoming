@@ -13,8 +13,9 @@ Uso (desde la raíz del repo): python3 herramientas/fecha_legal.py AAAA-MM-DD [c
 - v8/ tiene que estar al lado de app sin enlaces (realpath también sobre v8/): si es un enlace a otra carpeta no escribe nada (tercera vuelta, hallazgo 12).
 - El día tiene que ser el de hoy en Costa Rica (UTC−6): con otro día no escribe nada (tercera vuelta, hallazgo 10). Las pruebas que usan
   fechas fijas lo piden con FECHA_LEGAL_OTRO_DIA=1; el día de la subida no se usa.
-Después, en este orden (6v8.10; tercera vuelta, hallazgo 11; cuarta vuelta, d): DIA_DE_SUBIDA=1 pruebas/v8/subida_fecha.py, pruebas/v8/fechalegal.py,
-pruebas/v8/legal.cjs, pruebas/v8/terms-en.cjs y herramientas/armar_v8.py --comprobar, y al final subir el caché de app/sw.js (regla 3, K156).
+Después, en el orden que imprime al terminar (6v8.10, octava y novena vuelta): DIA_DE_SUBIDA=1 pruebas/v8/subida_fecha.py, pruebas/v8/fechalegal.py,
+pruebas/v8/legal.cjs, pruebas/v8/terms-en.cjs y herramientas/armar_v8.py --comprobar; el commit de los seis; el caché (K156) en CACHE_HOY, app/sw.js
+y APP_V con u4_contanos y su commit; y al final herramientas/ultimo_paso.py, que mide en un clon de HEAD la fecha y el caché (K339).
 """
 import datetime, os, re, sys
 
@@ -25,7 +26,7 @@ EN = 'January,February,March,April,May,June,July,August,September,October,Novemb
 MEDIANOCHE = ('Si pasa la medianoche de Costa Rica antes de terminar la lista, la fecha tiene que ser la del día en que sale la beta. Desde la raíz del '
               'repo: FECHA_LEGAL_TEXTO_NUEVO=1 python3 herramientas/fecha_legal.py AAAA-MM-DD, con el día nuevo; sirve con los seis archivos con commit o sin '
               'él y no toca ningún otro archivo. Después: git add app/index.html v8/js/51-legal.js app/privacidad.html app/terminos.html app/privacy.html '
-              'app/terms.html y git commit, aunque ya los hubieras agregado: la lista mide la carpeta, no lo que va en el commit. No uses git checkout: '
+              'app/terms.html y git commit, aunque ya los hubieras agregado: lo que se publica es lo que tiene commit. No uses git checkout: '
               'borra lo que no tiene commit. Después, la lista otra vez desde el primer paso (spec 6v8.10, séptima vuelta).')
 
 
@@ -91,9 +92,9 @@ def main():
           'node v8/terms-en.cjs. Desde la raíz: python3 herramientas/armar_v8.py --comprobar; git add app/index.html v8/js/51-legal.js '
           'app/privacidad.html app/terminos.html app/privacy.html app/terms.html y git commit. Después, el caché (K156) como lo pide '
           'pruebas/cache_hoy.py: el mismo nombre nuevo en CACHE_HOY de pruebas/cache_hoy.py, en app/sw.js y en APP_V de app/index.html; '
-          'desde pruebas/, python3 v7112/u4_contanos.py y las que leen sw.js (pruebas/LEEME.md, «Después de K156»); git add pruebas/cache_hoy.py '
-          'app/sw.js app/index.html y git commit. Al final, lo que se publica: desde la raíz, git clone -q --shared . /tmp/hc-head (una carpeta '
-          'que no exista) y, en /tmp/hc-head/pruebas, DIA_DE_SUBIDA=1 python3 v8/subida_fecha.py; si no pasa, el commit no se hizo y no se publica.')
+          'desde pruebas/, python3 v7112/u4_contanos.py y las que leen sw.js (pruebas/LEEME.md, «Después de K156»). Desde la raíz: git add '
+          'pruebas/cache_hoy.py app/sw.js app/index.html y git commit. Al final, lo que se publica (novena vuelta, K339): python3 '
+          f'{os.path.dirname(app)}/herramientas/ultimo_paso.py, desde cualquier carpeta; mide en un clon de HEAD la fecha y el caché. Si no sale 0, no se publica.')
     print(MEDIANOCHE)
 
 main()
