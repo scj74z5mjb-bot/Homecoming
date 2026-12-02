@@ -1,7 +1,8 @@
 // K287 · la app contra la referencia independiente (referencia/k287/k287_ref.py, casos-k287.json).
-// Spec 6v8.129 en ff0e3aa8. Escrita sin leer el código de la app ni las pruebas del Constructor: el estado se arma
+// Spec 6v8.129 en 05a837fd. Escrita sin leer el código de la app ni las pruebas del Constructor: el estado se arma
 // con los campos que la app muestra al correrla (S.debts: balance, apr, min, ins, b0, balAt; S.payments: debt, date,
-// total, interest, ins, extra; S.k287.n: d, ym, a, at), mirados en la app abierta, no en su código.
+// total, interest, ins, extra, all, anotT; deuda: balT; S.k287.n: d, ym, a, at), mirados en la app abierta al tocarla
+// (escribir el saldo en la hoja de la deuda, anotar «Ya pagué» y contestar «Sí»/«No»), no en su código.
 //
 // Cada caso: el día del alta se abre la app y se escribe el estado; después, en orden, cada evento. En cada «abrir»
 // se pone el reloj en ese día y se recarga: ahí corren los cierres (punto 2). Se compara, deuda por deuda:
@@ -11,7 +12,7 @@
 // Al final, en los casos fijos con fila, la hoja de la deuda tiene que mostrar el renglón votado y «+₡…».
 //
 // Uso: APP=ruta/a/app/index.html CHROME=/opt/pw-browsers/chromium node prueba_app.cjs
-//      [SOLO=borrador,azar-3] [N=200] [HILOS=4] [MUTANTE=k287|k287h2|k287h7] [SALIDA=resultado.json]
+//      [SOLO=borrador,azar-3] [N=200] [HILOS=4] [MUTANTE=k287|k287h2|k287h3|k287h7] [SALIDA=resultado.json]
 const {chromium} = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -42,8 +43,8 @@ async function correrCaso(b, cs) {
   const pg = await ctx.newPage();
   const errores = [];
   pg.on('pageerror', e => errores.push(String(e)));
-  const abrir = async f => {
-    await pg.clock.setFixedTime(f + 'T10:00:00-06:00');
+  const abrir = async (f, h) => {
+    await pg.clock.setFixedTime(f + 'T' + (h || '06:00') + ':00-06:00');
     await pg.goto(APP);
     await pg.waitForFunction("typeof loadDemo==='function' && typeof save==='function'");
     await pg.waitForTimeout(60);
@@ -77,7 +78,7 @@ async function correrCaso(b, cs) {
     if (e.tipo === 'alta') continue;
     if (e.tipo === 'abrir' && antes(e)) { nf++; continue; }
     if (e.tipo === 'abrir') {
-      await abrir(e.fecha);
+      await abrir(e.fecha, e.hora);
       const app = await pg.evaluate(() => JSON.stringify({d: S.debts.map(x => [x.id, x.balance, x.b0]),
         n: ((S.k287 || {}).n || []).map(x => [x.d, x.ym, x.a, x.at])}));
       const A = JSON.parse(app);
@@ -102,13 +103,15 @@ async function correrCaso(b, cs) {
       nf++;
       continue;
     }
-    if (!antes(e)) await pg.clock.setFixedTime(e.fecha + 'T11:00:00-06:00');
+    if (!antes(e)) await pg.clock.setFixedTime(e.fecha + 'T' + (e.hora || '11:00') + ':00-06:00');
     await pg.evaluate(e => {
       const cap = p => Math.max(0, Math.round((p.total - p.interest - p.ins) * 100) / 100);
       const deu = id => S.debts.find(x => x.id === id);
       const r2 = x => Math.round(x * 100) / 100;
       if (e.tipo === 'pago' || e.tipo === 'pago_atrasado') {
         const p = {id: e.id, debt: e.deuda, date: e.para || e.fecha, total: +e.total, interest: +e.interes, ins: +e.poliza};
+        if (e.respuesta === 'si') p.all = 1;  // «Sí, era todo» (visto: la app guarda all: 1; con «No», nada)
+        if (e.hora) p.anotT = Date.now();     // la hora en que se anotó (visto: anotT, ms; el reloj está en esa hora)
         S.payments.push(p); deu(e.deuda).balance = r2(deu(e.deuda).balance - cap(p));
       } else if (e.tipo === 'deshacer') {
         const i = S.payments.findIndex(x => x.id === e.id), p = S.payments[i];
@@ -117,7 +120,13 @@ async function correrCaso(b, cs) {
         S.payments.push({id: 'x' + e.fecha + e.deuda, debt: e.deuda, date: e.fecha, total: +e.total, interest: 0, ins: 0, extra: true});
         deu(e.deuda).balance = r2(deu(e.deuda).balance - +e.total);
       } else if (e.tipo === 'saldo') {
-        const x = deu(e.deuda); x.balance = +e.valor; x.balAt = e.fecha; x.b0 = +e.valor;
+        // Visto al escribir el saldo en la hoja de la deuda: con un número distinto guarda balance, balAt y balT (ms) y
+        // mueve b0 lo mismo que el saldo; con el mismo número no guarda nada. Sin hora (datos de antes de 3 d) no va balT.
+        const x = deu(e.deuda);
+        if (+e.valor !== x.balance) {
+          x.b0 = r2(x.b0 + (+e.valor - x.balance)); x.balance = +e.valor; x.balAt = e.fecha;
+          if (e.hora) x.balT = Date.now(); else delete x.balT;
+        }
       }
       save(true);
     }, e);
@@ -137,6 +146,7 @@ async function correrCaso(b, cs) {
     await pg.waitForTimeout(400);
     const txt = (await pg.evaluate(() => (document.querySelector('#sheet.open') || {}).innerText || ''))
       .replace(/\u00a0|\u202f/g, ' ');
+    if (process.env.VER) console.log(txt);
     const renglon = (base.clave === 'dh_row_k287_ins' ? 'Intereses y póliza de ' : 'Intereses de ') + base.month_es + ' que el pago no cubrió';
     const monto = queda ? f.texto_monto : null;
     fila = queda ? {renglon: txt.includes(renglon), monto: txt.includes(monto), esperado: [renglon, monto]}

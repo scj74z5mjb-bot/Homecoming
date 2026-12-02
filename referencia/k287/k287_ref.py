@@ -1,10 +1,11 @@
-"""Referencia independiente de K287 · spec 6v8.129 en ff0e3aa8 (rama claude/project-thread-lni42k), versión 2.
+"""Referencia independiente de K287 · spec 6v8.129 en 05a837fd (rama claude/project-thread-lni42k), versión 3.
 
 El día 1 (o el primer día que se abre la app en un mes nuevo), cada deuda con al menos un pago normal en el mes que
 terminó suma a su saldo el interés que lo pagado no cubrió, más la póliza que faltó (`pi + pf`).
 
 Escrita SOLO desde el spec, sin abrir app/index.html, v8/js ni las pruebas del Constructor. Cada regla cita su sección:
-  · 6v8.129 puntos 1 a 5 y 8 (K287), con H2 y H7 aprobados por Wil (2 dic 03:42:14Z).
+  · 6v8.129 puntos 1 a 5 y 8 (K287), con H2 y H7 aprobados por Wil (2 dic 03:42:14Z), H3 (punto 3, votado 05:35:50Z;
+    3 a aprobado 06:30:34Z) y H8 (punto 4, votado 05:35:20Z).
   · F1 · «La base del mes» y F1 · «El capital de un pago» (aclaraciones del 14 oct).
   · 8e.4 (la póliza que falta), 6by.2 (N2), 6v8.126 punto 3 (K281), 6v8.121 punto 10 (`estInterest`).
 Lo que no cubre y los huecos que el spec deja están en LEEME.md. Donde el spec no decide, la referencia NO elige:
@@ -101,15 +102,24 @@ def cuenta_del_mes(saldo_fin, pagos_normales, deuda, mes, ultimo_saldo_a_mano=No
         r['por'] = 'hueco_n2_poliza' if (n2 and pf >= 1) else 'cubrio'
         return r
     if ultimo_saldo_a_mano is not None:
+        # Punto 3 con H3. ultimo_saldo_a_mano = (día, hora o None) del último saldo escrito a mano en M.
+        dia_s, hora_s = ultimo_saldo_a_mano
         ultimo_pago = max(p['fecha'] for p in pagos_normales)
-        if ultimo_saldo_a_mano == ultimo_pago:
-            r['por'] = 'hueco_mismo_dia'  # H3: el spec compara días; el orden dentro del día no está escrito
+        if dia_s > ultimo_pago:
+            r['por'] = 'saldo_a_mano'  # punto 3 y 3 a: un día posterior, gana lo escrito
             return r
-        if ultimo_saldo_a_mano > ultimo_pago:
-            r['por'] = 'saldo_a_mano'  # punto 3
-            return r
-        r['por'] = 'hueco_a_mano_antes'  # H4: F1 suma capital que el saldo escrito ya traía
-        return r
+        if dia_s == ultimo_pago:
+            # 3 a: el mismo día, la hora desempata contra la hora en que se anotó el último pago de esa fecha (el
+            # más tardío). 3 b: si el saldo o un pago de esa fecha no tiene hora, la regla del día: gana lo escrito.
+            de_ese_dia = [p for p in pagos_normales if p['fecha'] == ultimo_pago]
+            if hora_s is None or any(p.get('anot') is None for p in de_ese_dia):
+                r['por'] = 'saldo_a_mano_sin_hora'
+                return r
+            if (dia_s, hora_s) > max(p['anot'] for p in de_ese_dia):
+                r['por'] = 'saldo_a_mano_despues'  # escrito después del pago: gana lo escrito
+                return r
+            # escrito antes del pago: se suma (el caso de la tarjeta del voto)
+        # Un día anterior al último pago: el punto 3 no frena (antes era el caso H4 de esta referencia).
     r['suma'] = str(pi + pf)  # en céntimos, sin redondear
     r['por'] = 'suma'
     return r
@@ -129,7 +139,8 @@ def correr(caso, modo=ROUND_HALF_UP):
       pago_atrasado {…, para}        «Ya pagué» con fecha `para`, de un mes ya cerrado (8 d)
       deshacer {id}                  se deshace un pago normal (8 d)
       extra {deuda, total}           «Me cayó plata extra»
-      saldo {deuda, valor}           el saldo escrito a mano (b0 = valor)
+      saldo {deuda, valor, hora?}    el saldo escrito a mano (solo si cambia el número; b0 se mueve lo mismo)
+    Pagos y saldos pueden llevar `hora` (HH:MM, 3 d); sin ella, la regla del día (3 b).
     La app también cierra al primer evento de un día nuevo (punto 2): todo evento pasa con la app abierta.
     """
     deudas = {x['id']: dict(x) for x in caso['deudas']}
@@ -147,8 +158,8 @@ def correr(caso, modo=ROUND_HALF_UP):
         return [p for p in pagos if p['deuda'] == k and mes_de(p['fecha']) == m]
 
     def ultimo_a_mano(k, m):
-        fs = [f for f in a_mano.get(k, []) if mes_de(f) == m]
-        return max(fs) if fs else None
+        fs = [f for f in a_mano.get(k, []) if mes_de(f[0]) == m]
+        return max(fs, key=lambda f: (f[0], f[1] or '')) if fs else None
 
     def se_cierra(k):
         x = deudas[k]
@@ -177,19 +188,21 @@ def correr(caso, modo=ROUND_HALF_UP):
     def fila(k, m, a, hoy, pf):
         x = deudas[k]
         n = int(m[5:7]) - 1
-        ins = None if (pf == 0 and d(x.get('poliza', 0)) > 0) else (pf > 0)  # H6: sin decidir si hay póliza y pf es 0
+        ins = pf >= MEDIO_CENT  # punto 5 (H6 cubierto, directora 2 dic 04:28Z): «_ins» solo si se sumó póliza que faltó
         return {'deuda': k, 'mes': m, 'fecha': hoy, 'monto': str(a), 'texto_monto': texto_monto(a, x.get('moneda', 'CRC')),
-                'clave': None if ins is None else ('dh_row_k287_ins' if ins else 'dh_row_k287'),
+                'clave': 'dh_row_k287_ins' if ins else 'dh_row_k287',
                 'month_es': MESES_ES[n], 'month_en': MESES_EN[n]}
 
     def rehacer(k, m0, hoy):
         """8 d con H7: se rehace M0 y, en orden, cada mes cerrado después."""
         if not se_cierra(k) or m0 < desde or m0 >= cerrado_hasta:
             return
-        if a_mano.get(k):
-            huecos.append({'deuda': k, 'mes': m0, 'hueco': 'hueco_a_mano_y_rehacer'})  # H8
-            return
         for m in meses_entre(m0, cerrado_hasta):
+            # Punto 4 y 8 d: «si la persona escribió el saldo a mano después del día 1, no se toca». El día 1 es el del
+            # cierre de M (3 c: la suma pasa al abrir, antes de que se pueda escribir un saldo ese día). H8 (voto de
+            # Wil 05:35:20Z): el pago deshecho igual devuelve su capital (ya hecho arriba) y la nota no se toca.
+            if any(f[0] >= mes_siguiente(m) + '-01' for f in a_mano.get(k, [])):
+                continue
             # 8 d: «más el capital de los pagos de los meses siguientes (sin adelantos…)». Dice «los pagos», no «los
             # pagos normales» del punto 1: entra «Me cayó plata extra», que baja el saldo por todo su monto. Corrección
             # de esta referencia del 2 dic: la primera versión contaba solo los normales (ver LEEME, «Lo que corregí»).
@@ -197,7 +210,7 @@ def correr(caso, modo=ROUND_HALF_UP):
                 sum((d(x['total']) for x in extras if x['deuda'] == k and mes_de(x['fecha']) > m), D(0))
             sumas = sum((n_['monto'] for (kk, mm), n_ in notas.items() if kk == k and mm >= m), D(0))
             fin_m = saldo[k] + despues - sumas  # 8 d
-            r = cuenta_del_mes(fin_m, normales(k, m), deudas[k], m, None, modo)
+            r = cuenta_del_mes(fin_m, normales(k, m), deudas[k], m, ultimo_a_mano(k, m), modo)
             anotar(r)
             nuevo = d(r['suma'])
             viejo = notas[(k, m)]['monto'] if (k, m) in notas else D(0)
@@ -236,6 +249,7 @@ def correr(caso, modo=ROUND_HALF_UP):
         elif t in ('pago', 'pago_atrasado'):
             p = dict(e)
             p['fecha'] = e.get('para', hoy)
+            p['anot'] = (hoy, e['hora']) if e.get('hora') else None  # H3: la hora en que se anotó (3 d: `anotT`)
             pagos.append(p)
             saldo[p['deuda']] -= capital(p)
             if mes_de(p['fecha']) < mes_de(hoy):
@@ -250,9 +264,14 @@ def correr(caso, modo=ROUND_HALF_UP):
             saldo[e['deuda']] -= d(e['total'])
             extras.append(e)
         elif t == 'saldo':
-            saldo[e['deuda']] = d(e['valor'])
-            b0[e['deuda']] = d(e['valor'])
-            a_mano.setdefault(e['deuda'], []).append(hoy)
+            # Punto 3: «el día en que la persona cambia el saldo». Escribir el mismo número no es un cambio (H9).
+            if d(e['valor']) != saldo[e['deuda']]:
+                # b0 sube o baja lo mismo que el saldo, para que lo pagado no cambie (el mismo principio del punto 4).
+                # No es regla de K287: es lo que la app ya hace al escribir el saldo (visto con la app corriendo:
+                # ₡360,000 escrito con ₡5,000 pagados deja b0 en ₡365,000). Corrección de la v3; la v2 ponía b0 = valor.
+                b0[e['deuda']] += d(e['valor']) - saldo[e['deuda']]
+                saldo[e['deuda']] = d(e['valor'])
+                a_mano.setdefault(e['deuda'], []).append((hoy, e.get('hora')))
         else:
             raise ValueError(t)
     foto(dia)
@@ -276,6 +295,13 @@ def deuda(id_='t', apr=36, minimo=5000, **kw):
 def pago(fecha, total, interes=0, poliza=0, k='t', id_=None, tipo='pago', **kw):
     return dict({'fecha': fecha, 'tipo': tipo, 'id': id_ or f'p{fecha}-{k}-{total}', 'deuda': k, 'total': str(total),
                  'interes': str(interes), 'poliza': str(poliza)}, **kw)
+
+
+def saldo_(fecha, valor, hora=None, k='t'):
+    e = {'fecha': fecha, 'tipo': 'saldo', 'deuda': k, 'valor': str(valor)}
+    if hora:
+        e['hora'] = hora
+    return e
 
 
 def abrir(f):
@@ -313,9 +339,6 @@ def casos_fijos():
          {'p': '500000.01'}, 1, 0),
         (caso('poliza_llega', [pr], [500000], [pago('2026-11-13', 13000, 0, 3000, 'p'), abrir('2026-12-01')]),
          {'p': '490000'}, 0, 0),
-        # 8e.4: ₡5,000 sin interés ni póliza escritos: suma ₡10,000 + ₡3,000 de póliza.
-        (caso('poliza_falta', [pr], [500000], [pago('2026-11-13', 5000, 0, 0, 'p'), abrir('2026-12-01')]),
-         {'p': '508000'}, 1, 0),
         # Punto 3: saldo escrito a mano después del último pago: no se suma.
         (caso('a_mano_despues', [t], [353524], [pago('2026-11-13', 5000),
                                                 {'fecha': '2026-11-20', 'tipo': 'saldo', 'deuda': 't', 'valor': '360000'},
@@ -359,9 +382,47 @@ def casos_fijos():
                                                   {'fecha': '2026-12-10', 'tipo': 'extra', 'deuda': 't', 'total': '100000'},
                                                   {'fecha': '2026-12-12', 'tipo': 'deshacer', 'id': 'y'}, abrir('2026-12-12')]),
          {'t': '259129.72'}, 1, 0),
-        # Hueco HA: préstamo con póliza ₡3,000, ₡10,000 todo de interés (cubre el interés de ₡10,000), póliza ₡0 escrita.
-        (caso('hueco_n2_poliza', [pr], [500000], [pago('2026-11-13', 10000, 10000, 0, 'p'), abrir('2026-12-01')]),
-         {'p': '500000'}, 0, 1),
+        # ---- H3 (punto 3 y 3 a–3 c; voto 05:35:50Z, 3 a aprobado 06:30:34Z). Tarjeta al 36 %, ₡5,000 con ₡0 de interés.
+        # El caso de la tarjeta: saldo ₡353,524 escrito el 13 nov a las 9 a. m., pago a las 3 p. m., «Sí» → ₡359,129.72.
+        (caso('h3_tarjeta', [t], [350000], [saldo_('2026-11-13', 353524, '09:00'),
+                                            pago('2026-11-13', 5000, hora='15:00', respuesta='si'), abrir('2026-12-01')]),
+         {'t': '359129.72'}, 1, 0),
+        # Inverso: el pago a las 9 a. m. y el saldo escrito a las 3 p. m. → gana lo escrito.
+        (caso('h3_inverso', [t], [353524], [pago('2026-11-13', 5000, hora='09:00', respuesta='si'),
+                                            saldo_('2026-11-13', 348600, '15:00'), abrir('2026-12-01')]),
+         {'t': '348600'}, 0, 0),
+        # 3 b: el saldo guardado sin hora → la regla del día: gana lo escrito.
+        (caso('h3_saldo_sin_hora', [t], [350000], [saldo_('2026-11-13', 353524),
+                                                   pago('2026-11-13', 5000, hora='15:00'), abrir('2026-12-01')]),
+         {'t': '348524'}, 0, 0),
+        # 3 b: el pago de esa fecha guardado sin hora → la regla del día.
+        (caso('h3_pago_sin_hora', [t], [350000], [saldo_('2026-11-13', 353524, '09:00'), pago('2026-11-13', 5000),
+                                                  abrir('2026-12-01')]),
+         {'t': '348524'}, 0, 0),
+        # 3 a: un día posterior al último pago, gana lo escrito aunque la hora sea más temprana.
+        (caso('h3_dia_despues', [t], [353524], [pago('2026-11-13', 5000, hora='15:00'),
+                                                saldo_('2026-11-14', 348600, '08:00'), abrir('2026-12-01')]),
+         {'t': '348600'}, 0, 0),
+        # Un día anterior al último pago: el punto 3 no frena → se suma.
+        (caso('h3_dia_antes', [t], [350000], [saldo_('2026-11-12', 353524, '20:00'),
+                                              pago('2026-11-13', 5000, hora='09:00'), abrir('2026-12-01')]),
+         {'t': '359129.72'}, 1, 0),
+        # 3 a: un pago con fecha del 13, anotado el 15, después del saldo escrito el 13 a las 9 a. m. → lo último es el pago.
+        (caso('h3_atrasado', [t], [350000], [saldo_('2026-11-13', 353524, '09:00'),
+                                             pago('2026-11-15', 5000, hora='10:00', tipo='pago_atrasado', para='2026-11-13'),
+                                             abrir('2026-12-01')]),
+         {'t': '359129.72'}, 1, 0),
+        # H9 (lectura de «cambia», sin voto): escribir el mismo número que ya tiene no es un saldo escrito → se suma.
+        (caso('h9_mismo_numero', [t], [353524], [pago('2026-11-13', 5000, hora='09:00'),
+                                                 saldo_('2026-11-13', 348524, '15:00'), abrir('2026-12-01')]),
+         {'t': '359129.72'}, 1, 0),
+        # ---- H8 (punto 4; voto 05:35:20Z, «Como hoy: devuelve el pago»). El caso medido: suma del 1 dic, saldo escrito el
+        # 5 dic en ₡360,000 y «Deshacer» del pago de ₡5,000 del 13 nov → ₡365,000; la nota de noviembre no se toca.
+        (caso('h8_mano_despues', [t], [353524], [pago('2026-11-13', 5000, id_='x', hora='15:00'), abrir('2026-12-01'),
+                                                 saldo_('2026-12-05', 360000, '10:00'),
+                                                 {'fecha': '2026-12-06', 'tipo': 'deshacer', 'id': 'x', 'hora': '10:00'},
+                                                 abrir('2026-12-06')]),
+         {'t': '365000'}, 1, 0),
     ]
     return c
 
@@ -388,27 +449,41 @@ def comprobar_fijos():
 # ---------------------------------------------------------------- casos al azar
 
 def caso_azar(rng, i):
-    """Cuatro meses (sep a dic 2026) y la apertura de enero. Lo que el generador evita, y por qué:
+    """Cuatro meses (sep a dic 2026) y la apertura de enero. Cada pago y cada saldo escrito lleva hora (3 d), salvo
+    uno de cada diez, que va sin hora (3 b). Lo que el generador evita, y por qué:
     · pagos de un mes que pasan del mínimo (F5 A pide el plan: fuera de la referencia);
-    · saldo a mano el mismo día que un pago o antes de un pago del mes (H3, H4) y junto con deshacer (H8);
-    · N2 con póliza que falta y el interés cubierto (HA); los empates de H1 se quedan, con los dos valores."""
+    · préstamos con un pago que no lleva la póliza entera (la directora, 2 dic 06:36Z: en Costa Rica el pago de un
+      préstamo siempre la lleva); por eso un préstamo tiene a lo sumo un pago por mes y no se deshace;
+    · un pago con fecha vieja a una deuda con saldo escrito a mano;
+    · escribir a mano el mismo número que ya tiene (H9);
+    · dos cosas a la misma hora del mismo día. Los empates de H1 se quedan, con los dos valores."""
     usd = rng.random() < .2
     paso = CENT if usd else D(1)
     deudas, ev = [], []
+    hora = lambda: f'{rng.randrange(7, 21):02d}:{rng.randrange(60):02d}'
     for j in range(1 + rng.randrange(3)):
         prestamo = rng.random() < .35
         s0 = (D(rng.randrange(100, 5000)) + D(rng.randrange(100)) / 100) if usd else \
             (D(rng.randrange(50, 2000)) * 1000 + D(rng.randrange(1000)))
         minimo = redondear(s0 * D(rng.choice([2, 3, 4, 5])) / 100, D(1), ROUND_CEILING)
         pol = (D(rng.randrange(1, 15)) if usd else D(rng.randrange(500, 5000))) if prestamo else D(0)
+        if prestamo:
+            minimo = max(minimo, pol + paso * 10)
         deudas.append({'id': f'd{j}', 'nombre': f'Deuda {j}', 'apr': str(rng.choice([12, 18, 24, 30, 36, '36.48', 45, '51.51'])),
                        'minimo': str(minimo), 'poliza': str(pol), 'moneda': 'USD' if usd else 'CRC'})
         ev.append({'fecha': '2026-09-01', 'tipo': 'alta', 'deuda': f'd{j}', 'saldo': str(s0)})
     ev.append(abrir('2026-09-01'))
-    vivos = []  # (id, deuda, mes) de pagos normales
+    vivos = []  # (id, deuda, mes) de pagos normales que se pueden deshacer
     pid = 0
     a_mano = set()
-    tocadas = set()  # deudas con deshacer o pago atrasado
+    tocadas = set()  # deudas con pago de fecha vieja
+    usadas = set()  # (fecha, hora) ya usadas
+    def hora_libre(f):
+        while True:
+            h = hora()
+            if (f, h) not in usadas:
+                usadas.add((f, h))
+                return h
     for m in ['2026-09', '2026-10', '2026-11', '2026-12']:
         if m != '2026-09':
             if rng.random() < .15:
@@ -416,7 +491,8 @@ def caso_azar(rng, i):
             ev.append(abrir(f'{m}-{rng.choice(["01", "01", "02", "09"])}'))
         for x in deudas:
             k = x['id']
-            dias = sorted(rng.sample(range(10, 27), rng.choice([0, 1, 1, 1, 2, 3])))
+            prestamo = d(x['poliza']) > 0
+            dias = sorted(rng.sample(range(10, 27), rng.choice([0, 1, 1, 1] if prestamo else [0, 1, 1, 1, 2, 3])))
             pagado = D(0)
             for dia in dias:
                 cabe = d(x['minimo']) - pagado
@@ -424,39 +500,50 @@ def caso_azar(rng, i):
                     break
                 base = d(x['minimo']) * D(rng.choice(['0.2', '0.5', '0.8', '1', '1']))
                 total = min(cabe, max(paso, redondear(base, paso)))
-                pol = min(total, d(x['poliza'])) if rng.random() < .7 else D(0)
+                pol = d(x['poliza'])
+                if prestamo:
+                    total = max(total, pol + paso)  # la póliza entera y algo más
                 forma = rng.choice(['cero', 'todo', 'medio', 'parte'])
                 inte = {'cero': D(0), 'todo': total - pol, 'medio': redondear((total - pol) / 2, CENT),
                         'parte': redondear((total - pol) * D('0.9'), CENT)}[forma]
                 pid += 1
-                ev.append(pago(f'{m}-{dia:02d}', total, inte, pol, k, f'q{pid}', respuesta=rng.choice(['si', 'no', None])))
-                vivos.append((f'q{pid}', k, m))
+                f = f'{m}-{dia:02d}'
+                extra_h = {} if rng.random() < .1 else {'hora': hora_libre(f)}
+                ev.append(pago(f, total, inte, pol, k, f'q{pid}', respuesta=rng.choice(['si', 'no', None]), **extra_h))
+                if not prestamo:
+                    vivos.append((f'q{pid}', k, m))
                 pagado += total
-            if rng.random() < .07 and k not in tocadas:
-                ev.append({'fecha': f'{m}-28', 'tipo': 'saldo', 'deuda': k, 'valor': 'X'})  # valor se pone al correr
+            if rng.random() < .12 and k not in tocadas:
+                # El saldo escrito: la mitad de las veces el mismo día de un pago (antes o después, por la hora).
+                dia = rng.choice(dias) if (dias and rng.random() < .5) else rng.randrange(10, 29)
+                f = f'{m}-{dia:02d}'
+                extra_h = {} if rng.random() < .1 else {'hora': hora_libre(f)}
+                ev.append(dict({'fecha': f, 'tipo': 'saldo', 'deuda': k, 'valor': 'X'}, **extra_h))  # valor: al correr
                 a_mano.add(k)
             if rng.random() < .06:
-                ev.append({'fecha': f'{m}-27', 'tipo': 'extra', 'deuda': k, 'total': 'X'})
-        # deshacer o pagar con fecha vieja, en un mes ya cerrado, a una deuda sin saldo a mano (H8)
+                ev.append({'fecha': f'{m}-27', 'tipo': 'extra', 'deuda': k, 'total': 'X', 'hora': hora_libre(f'{m}-27')})
+        # deshacer (también con saldo escrito: H8) o pagar con fecha vieja (sin saldo escrito), en un mes ya cerrado
         if m in ('2026-11', '2026-12') and rng.random() < .3:
-            viejos = [v for v in vivos if v[2] < m and v[1] not in a_mano]
+            viejos = [v for v in vivos if v[2] < m]
             if viejos and rng.random() < .6:
                 v = rng.choice(viejos)
                 vivos.remove(v)
-                ev.append({'fecha': f'{m}-28', 'tipo': 'deshacer', 'id': v[0]})
-                tocadas.add(v[1])
-                ev.append(abrir(f'{m}-28'))
+                ev.append({'fecha': f'{m}-28', 'tipo': 'deshacer', 'id': v[0], 'hora': '22:00'})
+                ev.append(dict(abrir(f'{m}-28'), hora='23:00'))
             else:
                 x = rng.choice(deudas)
-                if x['id'] not in a_mano:
+                if x['id'] not in a_mano and d(x['poliza']) == 0:
                     mm = '2026-10' if m == '2026-11' else rng.choice(['2026-10', '2026-11'])
                     pid += 1
                     tot = redondear(d(x['minimo']) * D('0.3'), paso)
-                    ev.append(pago(f'{m}-28', tot, 0, 0, x['id'], f'q{pid}', tipo='pago_atrasado', para=f'{mm}-25'))
+                    ev.append(pago(f'{m}-28', tot, 0, 0, x['id'], f'q{pid}', tipo='pago_atrasado', para=f'{mm}-25',
+                                   hora='21:00'))
                     tocadas.add(x['id'])
-                    ev.append(abrir(f'{m}-28'))
+                    ev.append(dict(abrir(f'{m}-28'), hora='23:00'))
     ev.append(abrir('2027-01-0' + rng.choice('1239')))
-    ev.sort(key=lambda e: e['fecha'])
+    # Orden: por día y, el mismo día, por hora (abrir sin hora va primero: a las 6 a. m.; sin hora, a las 11 a. m.).
+    orden = {'alta': '00:00', 'abrir': '06:00'}
+    ev.sort(key=lambda e: (e['fecha'], e.get('hora') or orden.get(e['tipo'], '11:00')))
     cs = {'nombre': f'azar-{i}', 'deudas': deudas, 'eventos': ev}
     # Valores que dependen del saldo del momento (saldo a mano y extra): se ponen corriendo la referencia hasta ahí.
     for j, e in enumerate(ev):
@@ -464,7 +551,7 @@ def caso_azar(rng, i):
             antes = correr({'deudas': deudas, 'eventos': ev[:j] + [abrir(e['fecha'])]})['fotos'][-1]['saldo'][e['deuda']]
             s = d(antes)
             if e['tipo'] == 'saldo':
-                e['valor'] = str(redondear(s * D(rng.choice(['0.98', '1', '1.02'])), CENT))
+                e['valor'] = str(redondear(s * D(rng.choice(['0.98', '0.99', '1.01', '1.02'])), CENT))
             else:
                 e['total'] = str(max(paso, redondear(s * D('0.1'), paso)))
     return cs
@@ -501,7 +588,7 @@ def main():
         c['esperado'] = esperado(cs)
         fijos.append(c)
     with open(salida, 'w', encoding='utf-8') as f:
-        json.dump({'spec': '6v8.129 en ff0e3aa8', 'semilla': semilla, 'fijos': fijos, 'azar': azar}, f,
+        json.dump({'spec': '6v8.129 en 05a837fd', 'semilla': semilla, 'fijos': fijos, 'azar': azar}, f,
                   ensure_ascii=False, indent=1, sort_keys=True)
     sumas = sum(len([x for x in c['esperado']['filas'] if not x.get('rehecho')]) for c in azar)
     rehechas = sum(len([x for x in c['esperado']['filas'] if x.get('rehecho')]) for c in azar)
