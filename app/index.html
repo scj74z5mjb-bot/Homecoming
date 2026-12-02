@@ -9614,7 +9614,8 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
       hoja del PRO (pf-pro) se quita. La hoja del PRO (shPro, capa 60) queda sin entrada; su código y «Lo que viene» se quedan (voto 00:06:50Z).
    5. P178: la hoja «Lo básico hasta tu día de pago» (k 'tpbg', capa 52) sin grupos válidos trae, debajo del título, el número, la línea
       «te quedan de / te pasaste de» y la barra de #bgCard (6ad.3). Con grupos no cambia. Copias de nodos de la app: ni texto ni cifra nuevos.
-   window.__v8ProBeta = false la apaga entera; window.__v8LoBasicoNum = false apaga solo el punto 5 (las dos, solo pruebas). */
+   window.__v8ProBeta = false la apaga entera; window.__v8LoBasicoNum = false apaga solo el punto 5; window.__v8K342 = false deja el render()
+   del punto 1 sin volver a poner los carretes, como antes de K342 (las tres, solo pruebas). */
 (function () {
   if (typeof proS !== 'function' || typeof proOn !== 'function' || typeof t !== 'function') return;
   const apagada = () => window.__v8ProBeta === false;
@@ -9663,13 +9664,14 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   let pintando = false;
   (window.__v8runs = window.__v8runs || []).push(() => {
     if (pintando) return;
-    if (prender()) { pintando = true; try { render(); } finally { pintando = false; } }
+    // K342 (6v8.45, nota): si el primer render() acaba de poner los carretes (6h), este render() los vuelve a poner; si no, Hoy queda sin rodar
+    if (prender()) { pintando = true; try { if (window.__v8K342 !== false && document.querySelector('#view .reel')) rollNext = true; render(); } finally { pintando = false; } }
     sinFila();
   });
   const mo = new MutationObserver(() => { try { enHoja(); } catch (e) { setTimeout(() => { throw e; }); } });
   const arrancar = () => { const b = $i('sheetBody'); if (b) mo.observe(b, { childList: true }); else setTimeout(arrancar, 200); };
   arrancar();
-  if (prender() && typeof render === 'function') render();
+  if (prender() && typeof render === 'function') { if (window.__v8K342 !== false && document.querySelector('#view .reel')) rollNext = true; render(); }   // K342: lo mismo al abrir la app
   sinFila();
 })();
 
