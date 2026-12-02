@@ -43,7 +43,7 @@ import asyncio, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, '..', 'v7116')); import _c116 as C
 APPDIR = os.environ.get('APPDIR') or os.path.join(AQUI, '..', '..', 'app')
 RELOJ = '2026-11-13T10:00:00-06:00'
-INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ()) + (('window.__k261h3=false;',) if os.environ.get('H3') == '0' else ()) + (('window.__k261una=false;',) if os.environ.get('UNA') == '0' else ()) + (('window.__k261varias=false;',) if os.environ.get('VARIAS') == '0' else ()) + (('window.__k261viejo=false;',) if os.environ.get('VIEJO') == '0' else ()) + (('window.__k302=false;',) if os.environ.get('K302') == '0' else ()) + (('window.__k298b=false;',) if os.environ.get('K298B') == '0' else ())
+INIT = ('window.__k261=false;',) if os.environ.get('K261') == '0' else () + (('window.__k261doble=false;',) if os.environ.get('DOBLE') == '0' else ()) + (('window.__k261h3=false;',) if os.environ.get('H3') == '0' else ()) + (('window.__k261una=false;',) if os.environ.get('UNA') == '0' else ()) + (('window.__k261varias=false;',) if os.environ.get('VARIAS') == '0' else ()) + (('window.__k261viejo=false;',) if os.environ.get('VIEJO') == '0' else ()) + (('window.__k302=false;',) if os.environ.get('K302') == '0' else ()) + (('window.__k298b=false;',) if os.environ.get('K298B') == '0' else ()) + (('window.__k306=false;',) if os.environ.get('K306') == '0' else ())
 P = lambda: C.deuda('p', 'Préstamo del banco', 'loan', 71667.0, 30000.0, 15, apr=20)
 T = lambda: C.deuda('t', 'Tarjeta', 'card', 50000.0, 10000.0, 20, apr=36)
 U = lambda: C.deuda('u', 'Celular', 'card', 20000.0, 5000.0, 25, apr=30)
@@ -66,7 +66,7 @@ async def main():
     res = {}; malos = []; casos = 0
     def caso(n, ok, d): nonlocal casos; casos += 1; (malos.append(n) if not ok else None); print(n, json.dumps(dict(ok=ok, **d), ensure_ascii=False))
     from playwright.async_api import async_playwright
-    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles', 'borde', 'viejo', 'm13', 'tramos', 'varias_todas', 'varias_cerrar', 'varias_reparte', 'varias_sin_tocar']
+    solo = C.SOLO or ['una', 'una_igual', 'varias', 'cerrar', 'modo', 'doble', 'todas', 'pantalla', 'aviso', 'ingles', 'borde', 'viejo', 'm13', 'tramos', 'varias_todas', 'varias_cerrar', 'varias_reparte', 'varias_sin_tocar', 'rehacer_viejo']
     quietos_ok = lambda tos: tos.get('q1') is None and tos.get('q2') == 'u' and tos.get('q3') is None and tos.get('q4') is None and tos.get('q5') is None
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=C.CHROME)
@@ -276,6 +276,36 @@ async def main():
                     vis[f'{tot}_{resp or "cerrar"}'] = dict(m=m, pregunta=s0['botones'], antes=[s0['budget'], TODAS in s0['toasts']], despues=[s1['budget'], TODAS in s1['toasts'], s1['t'], s1['tos'].get('w1')])
                     bien = bien and ok0 and ok1 and not s1['abierta']; ee += errs[:3]; await ctx.close()
             caso('varias_reparte', bien and not ee, dict(vis, errs=ee[:3]))
+        if 'rehacer_viejo' in solo:
+            # K306 (hallazgo 2 de Revisión 3; regla 5 de D1, v7.59: «La respuesta se guarda como `to` en todos los pagos huérfanos»): estado de
+            # varias_reparte con el pago contestado a una deuda que después se quitó (to='x'); «Rehacer el plan» desde Deudas, ₡33,424 en total,
+            # el paso 5 pregunta, «Préstamo», «Listo»: el pago queda con to='p' y todo da lo mismo que sin el `to` viejo («Terminás» el mes que viene,
+            # Hoy ₡15,334). K306=0 (window.__k306=false) tiene que fallar (quedaba 'x', este mes y ₡20,334).
+            async def rehacer(viejo):
+                e = C.estado([C.deuda('p', 'Préstamo', 'loan', 20000.0, 30000.0, 15, apr=20), C.deuda('t', 'Tarjeta', 'card', 3000.0, 5000.0, 20, apr=36)],
+                             [pre('w1', 'x1', 15000, '2026-11-03', **(dict(to='x') if viejo else {}))], budget=23500)
+                ctx, pg, errs = await abrir(e); pregunto = False
+                await pg.evaluate("()=>{tab='debts';render(true)}"); await C.esperar(pg, 500)
+                await pg.click('#view [data-action=wiz-open]'); await C.esperar(pg, 700); escrito = False
+                for _ in range(30):
+                    st = await pg.evaluate("()=>wiz&&wiz.step")
+                    if st == 5 and await pg.locator('#view [data-action=wiz-finish]').count() and not await pg.locator('#view [data-action=wiz-pre]').count(): break
+                    if st == 2 and not escrito and await pg.locator('#wBudget').count():
+                        mn = await pg.evaluate("()=>wizMins()"); await C.llenar(pg, '#wBudget', str(round(33424 - mn))); await C.esperar(pg, 400); escrito = True
+                        await pg.locator('.wiz [data-action=wiz-next]').first.click(); await C.esperar(pg, 500); continue
+                    q = pg.locator('#view [data-action=wiz-pre][data-id=p]')
+                    if await q.count(): pregunto = True; await q.first.click(); await C.esperar(pg, 500); continue
+                    if st == 4 and await pg.locator('.wiz [data-action=wiz-choose]').count():
+                        await pg.locator('.wiz [data-action=wiz-choose]').first.click(); await C.esperar(pg, 400); continue
+                    nx = pg.locator('.wiz [data-action=wiz-next]')
+                    if not await nx.count(): break
+                    await nx.first.click(); await C.esperar(pg, 400)
+                await pg.locator('#view [data-action=wiz-finish]').first.click(); await C.esperar(pg, 900); await C.recargar(pg)
+                s1 = await pg.evaluate(ST); pide = await hoy_pide(pg); await ctx.close()
+                return dict(pregunto=pregunto, budget=s1['budget'], to=s1['tos'].get('w1'), termina=s1['t'], hoy=pide), errs
+            v, e1 = await rehacer(True); l, e2 = await rehacer(False)
+            ok = v['pregunto'] and l['pregunto'] and v['to'] == 'p' and l['to'] == 'p' and v['budget'] == l['budget'] == 33424 and v['termina'] == l['termina'] == 1 and v['hoy'] == l['hoy'] == '₡15,334' and not e1 and not e2
+            caso('rehacer_viejo', ok, dict(viejo=v, limpio=l, errs=(e1 + e2)[:3]))
         if 'varias_sin_tocar' in solo:
             # K305, hueco 1 de Revisión 3: punto 10 b con el campo sin tocar. Estado CHICA, ₡2,000 de más, se cierra la pregunta; «Guardar» otra vez
             # sin tocar el campo y se contesta «Tarjeta»: el monto no se cambió en el campo, así que no se recorta ni se avisa (queda ₡7,110).
