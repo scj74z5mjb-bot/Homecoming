@@ -14,9 +14,9 @@ Total: 90 filas abiertas o en curso.
 - P169: Ver la regla 10 del recorrido a 320
 
 ## App · constructor v8 (61)
+- K339: P194: la lista de la subida puede publicar el caché viejo
 - K338: Huecos de la xhigh final de K287 (3 a, 3 d, caso con póliza), sin tarjeta
 - K321: Cerrar «¿Pagaste todo?» deja el pago sin mes
-- K336: P194: ningún paso mide HEAD; orden caché contra u4_contanos
 - K337: P194: bajas de la séptima vuelta
 - K333: P194: menores de la quinta vuelta
 - K315: v7109test p4_saldos falla con K287 prendido
