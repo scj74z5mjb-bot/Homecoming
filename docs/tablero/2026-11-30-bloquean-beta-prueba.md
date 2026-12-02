@@ -18,6 +18,7 @@ Qué fila «frena» es lectura de Tablero según la «Espera:» de cada nota, no
 | K281 | Igual que K280. Espera K287. | El Constructor (K287) |
 | K282 | Igual que K280. Espera K287. | El Constructor (K287) |
 | K233 | Las pruebas viejas de la corrida del 29 nov, la lista entera (constructor/2026-11-30-pruebas-viejas.md, 39 filas; las 36 a 39 llegaron a las 11:51 p. m., sin arreglo ni cita para VIEJA). El plan v3 las espera rojas, así que la corrida no cerraría. Puede salir una espera a Wil por las «VIEJA por clave». Frena la corrida. | El Constructor, después Revisión |
+| K313 | H8 votado por Wil (11:35 p. m.): «Como hoy: devuelve el pago» (₡365,000). Falta la cita en el spec 6v8.129. Dos notas del Constructor sin medir. | El Constructor |
 | K265 | Pruebas y medidas que escriben S directo, sin load(): 9 de 32 archivos desde el 30 nov (k248.py, k252.py, medidas de K252 y K257) y 120 de 330 en la corrida de cierre. Medir cuántos estados cambian con load(); pasar las que den más de 0; confirmar K248 y K253. Antes de la corrida de cierre. | El Constructor |
 | K251 | El código cumple (Revisión de matemática, xhigh, 3:21 a. m.). Falta corregir los puntos 1 y 4 del spec 6v8.118 («Ninguna cifra», pero cambian «Tu aguinaldo» y lo de arriba de ¿Y si…?) y decir si esas cifras son las de antes de K242. | El Constructor |
 | K240 | De P196, cuarta vuelta (4:38 a. m.): cumple en parte. La app está bien, pero el chequeo «se ve» de la prueba no ve seis formas de esconder (1050 de 1050 con mutantes) y el caso 2 no tiene chequeo. | El Constructor, después Revisión 3 |
@@ -38,7 +39,6 @@ Filas que esperan un informe (además de la tabla por hilo):
 | K268 | Los casos de F2 de la bienvenida, medidos (5:04 a. m.): no cambia ninguno. Va con K264. | Revisión 3 |
 | K315 | v7109test mide K287 al céntimo (63e8b54f; 0 fallas). Falta que la Revisión de matemática decida el punto 5 (base v7.108, cuatro pantallas sin VIEJO). | La Revisión de matemática, con K287 |
 | K321 | Construida (spec 6v8.130 b36e2faa, código cb670736; cerrar_adelanto 18 de 18). | Revisión 3 |
-| K313 | H8 votado por Wil (11:35 p. m.): «Como hoy: devuelve el pago» (₡365,000). Falta la cita en el spec 6v8.129. Dos notas del Constructor sin medir. | El Constructor |
 | K316 | P194 cuarta vuelta: la fecha legal no se mueve después de la subida (spec 3aa93b10, código 24f2f028 y 8439dd1e; fechalegal 9 de 9). | Revisión 3 |
 | K298 | Camino 2 cumple (Revisión 3, 10:39 p. m.: 0 avisos falsos en 300 de 300). Falta la búsqueda en la xhigh. | La Revisión de matemática (xhigh) |
 | K261 | K298, K305 y K306 cumplen (Revisión 3, 10:39 p. m.). Quedan K298 y K302 en la xhigh y K301 en la galería. | La Revisión de matemática (xhigh) y la galería |
