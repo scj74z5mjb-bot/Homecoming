@@ -6,15 +6,16 @@
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero). Junté las filas abiertas cuya última «Espera:» nombra a Revisión, y las que dicen «queda abierta hasta el informe de Revisión (regla 9)».
 
-**Total: 35 de 92 abiertas esperan un informe de Revisión.**
+**Total: 36 de 90 abiertas esperan un informe de Revisión.**
 - 12 la tienen como lo próximo.
-- 22 la tienen después de otro paso.
+- 23 la tienen después de otro paso.
 - 1 tiene el paso que sigue sin aclarar.
 
 Cuenta de la sección A: 28 + 1 = 29. A las 14:37Z la punta de lni42k pasó a 759e9486, y llegaron seis filas construidas: K104, K116, K117, K168, K171 y K173. K163 quedó hecha (e3498074). K119 quedó hecha a las 14:17Z. K165 pasó a la sección B a las 13:15Z: Revisión ya entregó la referencia, y ahora construye el Constructor. A las 12:40Z quedaron hechas K069, K073, K074, K096, K098, K099, K100, K103 y K106, con el informe de Revisión 2 de la tanda 4 sin matemática. K101 pasó a la sección 5. K133 llegó desde la B: solo le falta el informe de cierre. K119 volvió a la A a las 12:27Z: el Constructor ya la midió. A las 10:16Z quedaron hechas K102, K115, K118, K120 y K121, con el informe de Revisión 2 de la Parte D. K116 y K117 pasaron a la sección B. K119 pasó a la sección B. K136 y K168 tienen informe desde las 09:23Z: K168 pasó a la sección B y K136 espera a la directora. K040 quedó hecha a las 09:15Z con el informe de Revisión 2. K105 quedó hecha a las 08:12Z con el informe de Revisión 2. K104 pasó a la sección B: espera un arreglo del Constructor. Un script comprobó que cada id aparece una sola vez y que todos son filas abiertas.
 
 ## Quién revisa cada fila
 
+- **2 dic 04:31Z:** punta de lni42k 5088c484. K311, K312 y K314 hechas (no estaban en la cola). Entra K315 a la B (el Constructor, después la Revisión de matemática). Total 36 de 90.
 - **2 dic 04:28Z:** K309, K310 y K313 entran a la A (la Revisión de matemática mide por pantalla; después tarjeta a Wil). K308 espera a la referencia; K311, K312 y K314 al Constructor; no van a Revisión. Total 35 de 92.
 - **2 dic 04:17Z:** la referencia de K287 está lista (bro5m1 0ef862a7; la app 216 de 218). Entran K308 a K313 (D1 y los huecos HA, H3, H5, H6 y H8), sin aclarar, que no van a Revisión por ahora. Total 32 de 91.
 - **2 dic 04:00Z:** punta de lni42k f366e3c4. P194 pasa de la B a la A (Revisión 3, después de K261). Entra K307 (la xhigh de K287, K298, K302 y K278 espera el permiso escrito de Wil), que no va a Revisión. Total 32 de 85.
@@ -155,7 +156,8 @@ Wil, 29 nov 07:21:26Z (1:21 a. m. CR): «si hay que esperar la v8 y está bien q
 - **Los 15 pedidos y las 6 votadas:** Revisión 2 las corrió otra vez en ca60c22f a las 22:37Z. Quedaron hechas 13: P130, P144, P149, P155, P159, P170, P173, P175, P183, P186, P198, P200 y P208. P038 espera a la directora, y las 7 con prueba vieja pasaron a la sección B.
 
 
-## B. Revisión va después de otro paso (22)
+## B. Revisión va después de otro paso (23)
+- **K315** (2 dic 04:31Z, v7109test p4_saldos con K287 prendido): el Constructor hace la corrida que prueba la diferencia al céntimo; después la Revisión de matemática.
 
 - **K287** (1 dic 22:30:23Z, Wil «2. Sumarlo al saldo el día 1»; convenciones votadas 22:35Z: (a+), fila en el historial, gana el saldo escrito a mano): el Constructor construye; referencia aparte; después la Revisión de matemática (xhigh). El texto de la fila va en K292. 2 dic 03:42Z: Wil aprobó H2 y H7 por escrito; el Constructor los construye. 2 dic 03:55Z: construidos en 4552470f; espera la referencia desde ff0e3aa8.
 - **K280, K281 y K282**: detrás de K287.

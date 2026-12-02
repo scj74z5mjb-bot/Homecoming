@@ -1,7 +1,7 @@
 # Filas abiertas por dueño (al día el 29 nov 2026, 07:30Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 92 filas abiertas o en curso.
+Total: 90 filas abiertas o en curso.
 
 ## App (0)
 
@@ -13,10 +13,8 @@ Total: 92 filas abiertas o en curso.
 - P134: Preguntas y puerta de la bienvenida en Vidrio (en curso)
 - P169: Ver la regla 10 del recorrido a 320
 
-## App · constructor v8 (62)
-- K314: K287: prueba h2_toques en v8/k287.py
-- K312: K287 H6: cuándo va la frase con póliza (citar en el spec)
-- K311: K287 H5: «+₡…» con una mitad y en dólares (citar en el spec)
+## App · constructor v8 (60)
+- K315: v7109test p4_saldos falla con K287 prendido
 - K292: Textos de la fila del historial de K287 (votados ES, EN y póliza; falta medir a 440)
 - K306: K261: «Rehacer el plan» pierde la respuesta con un `to` viejo
 - K305: K261: dos huecos de prueba (mC, `borde`)
