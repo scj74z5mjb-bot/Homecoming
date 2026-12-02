@@ -52,3 +52,19 @@ K255 (Revisión 3, k255), K269 (Revisión de matemática, k269), K293 (Revisión
 - Solo la palabra del Constructor, comprobada en git: K314, K323, K324 y K328.
 
 Estas no dependen de la regla 12.
+
+## B, al día (2 dic 6:35 a. m.; tabla de la Revisión de matemática, `revision/2026-12-02-regla12-matematica/TABLA.md`)
+
+La tabla sale del registro de la sesión de ese hilo. En todas, `revisor-entrega.md` llegó entero como instrucciones del agente.
+
+- **No cumplen.** K272 y K273: el revisor de k252-arreglo (1 dic 14:31:22Z) corrió sin esfuerzo escrito, con high.
+- **Cumplen (xhigh escrito).** K287 con K292, K310 y K329 (07:55:37Z), K298, K315, y K340 con K338. Las continuaciones no tienen campo de esfuerzo.
+- **Se repiten en xhigh**, de una en una después de K264 (orden de la directora, 12:33:53Z):
+  1. K287, con K292, K310 y K329: una pasada sobre lo arreglado después.
+  2. K272 y K273, K266, K249, K250, K251, K252, K257 con K267, y K258.
+- **No se repiten.** K242 (xhigh a las 01:34:43Z) y K278 con K302 (segunda pasada xhigh).
+- **Fuera de la matemática.** K217 (k188-mirada) no es de matemática y queda en esta lista para Wil.
+- **K179** (k179-k97) llevó high escrito, no xhigh, y es de matemática.
+- Del 29 y 30 nov hay 31 llamadas de ese hilo sin esfuerzo escrito. Nadie las midió fila por fila.
+
+Filas hechas que se tocan: K272, K273, K249, K250, K267, K292, K310, K329 y K179. No reabrí ninguna.
