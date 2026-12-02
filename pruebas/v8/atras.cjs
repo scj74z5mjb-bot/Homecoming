@@ -10,7 +10,7 @@
 // defecto ../app/index.html) igual: falla lo que la versión nueva hace mal, y se dice si la v7 ya lo hacía mal.
 // Para el reacomodo P045 no depende de DÓNDE está cada toque: recorre lo que haya en cada pestaña.
 // Uso (desde pruebas/): V7=/ruta/v7.114/app/index.html node v8/atras.cjs
-//   ANCHOS=390 · TEMAS=light · ESTADOS=base,pro,cuotas · SOLO=texto · SALIDA=archivo.json. Sale con 1 si hay alguna falla nueva.
+//   ANCHOS=390 · TEMAS=light · ESTADOS=base,pro,cuotas · SOLO=texto · SALIDA=archivo.json (por defecto atras.json en la carpeta temporal, K346). Sale con 1 si hay alguna falla nueva.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const AQUI = path.dirname(__dirname), APP = path.join(AQUI, '..', 'app', 'index.html');
@@ -163,7 +163,7 @@ async function f35b(pg, c, f) {
     await Promise.all([p7.context().close(), p8.context().close()]);
   }
   await br.close();
-  const sal = process.env.SALIDA || path.join(AQUI, 'atras.json'); fs.writeFileSync(sal, JSON.stringify(inf, null, 1));
+  const sal = process.env.SALIDA || path.join(require('os').tmpdir(), 'atras.json') /* K346: fuera del repo, así git status queda vacío para el último paso */; fs.writeFileSync(sal, JSON.stringify(inf, null, 1));
   const malas = inf.fallasNuevas.length + inf.fallasDeAntes.length;
   console.log(`${inf.rutas - malas} de ${inf.rutas} toques: atrás vuelve a donde estabas · ${inf.fallasNuevas.length} fallas nuevas · ${inf.fallasDeAntes.length} que la v7.114 ya tenía · ${inf.soloV7.length} toques que la v7 tiene en una pestaña y la nueva no`);
   for (const f of inf.fallasNuevas.slice(0, 15)) console.log(' ✗ ' + f.ruta + ': ' + f.fallas.join(' · '));

@@ -8,7 +8,7 @@
 //   CAPA=carpeta: además inyecta esa maqueta en la v8 (CAPA=../v8/maqueta V8=$V7 prueba la maqueta sola)
 //   MODO=igual CAPA7=../v8/maqueta V8=../app/index.html V7=<v7.114>: la v8 construida tiene que verse IGUAL que la v7.114 con la maqueta
 //     (cada elemento visible: caja, letra, colores, bordes, radios, sombra, opacidad). Sirve al traducir la maqueta a la app.
-//   CONF=440-light,440-dark,320-light   ESTADOS=base,vacio,...   PROF=2   SALIDA=archivo.json   SOLO=texto (filtra rutas)
+//   CONF=440-light,440-dark,320-light   ESTADOS=base,vacio,...   PROF=2   SALIDA=archivo.json (por defecto sinperdidas.json en la carpeta temporal, K346)   SOLO=texto (filtra rutas)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const AQUI = __dirname, APP = path.join(AQUI, '..', '..', 'app', 'index.html');
 // V7: la v7.114 (beta-prueba b7c29897). Sacarla con:  git worktree add /tmp/w114 b7c29897   → V7=/tmp/w114/app/index.html
@@ -507,7 +507,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
   informe.inventario = { funciones: SH.length, alcanzadas: [...alcanzadas].sort(), noAlcanzadas: SH.filter(n => !alcanzadas.has(n)) };
   const hojas = Object.entries(informe.hojas); const sinP = hojas.filter(([, h]) => !h.conPerdida).length;
   informe.resumen = `${sinP} de ${hojas.length} hojas y pantallas sin pérdidas · ${informe.rutas - informe.conPerdida} de ${informe.rutas} rutas · funciones de hoja alcanzadas ${alcanzadas.size} de ${SH.length}`;
-  const sal = process.env.SALIDA || path.join(AQUI, 'sinperdidas.json'); fs.writeFileSync(sal, JSON.stringify(informe, null, 1));
+  const sal = process.env.SALIDA || path.join(require('os').tmpdir(), 'sinperdidas.json') /* K346: fuera del repo, así git status queda vacío para el último paso */; fs.writeFileSync(sal, JSON.stringify(informe, null, 1));
   console.log(informe.resumen); console.log('detalle:', sal);
   await br.close(); process.exit(informe.conPerdida ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

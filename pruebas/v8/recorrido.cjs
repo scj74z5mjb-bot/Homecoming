@@ -8,7 +8,7 @@
 //   3. compara con la v7.114 (V7=): lo que la v7 ilumina en cada paso (sus renglones de texto) tiene que estar en lo iluminado nuevo; un paso que la v7 muestra y la versión nueva no, o un paso que la versión nueva muestra
 //      sin elemento visible o fuera del hueco, es una falla. Sale con 1 si hay alguna.
 // Uso (desde pruebas/): V7=/ruta/v7.114/app/index.html node v8/recorrido.cjs
-//   V8= otra app (por defecto ../app/index.html) · ANCHOS=320,390,440 · TEMAS=light,dark · ESTADOS=base,cards,... · SALIDA=archivo.json
+//   V8= otra app (por defecto ../app/index.html) · ANCHOS=320,390,440 · TEMAS=light,dark · ESTADOS=base,cards,... · SALIDA=archivo.json (por defecto recorrido.json en la carpeta temporal, K346)
 // No imprime el contenido de index.html.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -141,7 +141,7 @@ const CAMINO_SALE = (tb, t, s, todo, rc, txt, txt7) => { if (tb !== 'debts' || !
     await Promise.all([p7.context().close(), p8.context().close()]);
   }
   await br.close();
-  const sal = process.env.SALIDA || path.join(AQUI, 'recorrido.json'); fs.writeFileSync(sal, JSON.stringify(inf, null, 1));
+  const sal = process.env.SALIDA || path.join(require('os').tmpdir(), 'recorrido.json') /* K346: fuera del repo, así git status queda vacío para el último paso */; fs.writeFileSync(sal, JSON.stringify(inf, null, 1));
   console.log(`${inf.casos - new Set(inf.fallas.map(f => f.caso)).size} de ${inf.casos} recorridos iguales a la v7 y con cada paso visible · pasos v7 ${inf.pasosV7}, nuevos ${inf.pasosV8}`);
   for (const f of inf.fallas.slice(0, 12)) console.log(' ✗ ' + f.caso + ': ' + f.fallas.join(' · '));
   console.log('detalle: ' + sal);
